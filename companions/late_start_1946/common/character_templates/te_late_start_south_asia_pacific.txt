@@ -654,7 +654,7 @@ te_late_start_PHI_manuel_roxas = {
 	traits = { ambitious experienced_political_operator }
 }
 te_late_start_PHI_luis_taruc = {
-	first_name = te_late_start_luis
+	first_name = te_late_start_luis_2
 	last_name = te_late_start_taruc
 	historical = yes
 	birth_date = 1913.6.21

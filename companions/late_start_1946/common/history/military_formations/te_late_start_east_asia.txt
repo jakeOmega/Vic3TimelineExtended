@@ -149,7 +149,7 @@ MILITARY_FORMATIONS = {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_northeast_asia
-			name = te_late_start_northeast_democratic_allied_army
+			name = te_late_start_northeast_people_s_autonomous_army
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_NORTHERN_MANCHURIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_NORTHERN_MANCHURIA count = 10 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SHANDONG count = 1 }
@@ -229,8 +229,9 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_north_china
 			name = te_late_start_mongolian_people_s_army
 			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_ULIASTAI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ULIASTAI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_URGA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ULIASTAI count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_URGA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_URGA count = 4 }
 			save_scope_as = te_late_start_MGL_14
 		}
 		create_character = { template = te_late_start_MGL_choibalsan_khorloogiin save_scope_as = te_late_start_MGL_14_commander }

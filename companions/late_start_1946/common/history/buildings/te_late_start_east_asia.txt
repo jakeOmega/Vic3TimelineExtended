@@ -530,7 +530,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -1533,14 +1533,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_repeaters" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_firearms_manufacturing" "pm_carbon_capture_na_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_CHONGQING" }
@@ -1877,7 +1869,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -2054,6 +2046,14 @@ BUILDINGS = {
 	}
 	s:STATE_GUANGXI = {
 		region_state:CHI = {
+			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
@@ -3330,7 +3330,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -4811,6 +4811,14 @@ BUILDINGS = {
 	s:STATE_NORTHERN_ANHUI = {
 		region_state:CHI = {
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_CHONGQING" }
@@ -5045,10 +5053,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:PCN" levels = 3 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:PCN" levels = 4 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -5845,7 +5853,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -6703,7 +6711,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 34 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 33 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6915,14 +6923,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_breech_loaders" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_foundries" "pm_carbon_capture_na_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 21 region = "STATE_CHONGQING" }
@@ -6941,7 +6941,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 20 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -8317,6 +8317,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_recoiled_barrels" "pm_rotary_valve_engine_building_arms_industry" "pm_maintenance" "pm_no_carbon_capture_foundries" "pm_no_carbon_capture_automation_building_arms_industry" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 6 region = "STATE_KANTO" }
@@ -8872,6 +8880,14 @@ BUILDINGS = {
 	}
 	s:STATE_ULIASTAI = {
 		region_state:MGL = {
+			create_building = {
+				building = "building_logging_camp"
+				add_ownership = {
+					building = { type = "building_logging_camp" country = "c:MGL" levels = 1 region = "STATE_ULIASTAI" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_steam_donkey_building_logging_camp" "pm_road_carts" }
+			}
 			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
@@ -9553,7 +9569,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 7 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -9757,7 +9773,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -9962,7 +9978,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"

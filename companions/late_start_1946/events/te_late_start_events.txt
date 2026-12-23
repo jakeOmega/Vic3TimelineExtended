@@ -5,6 +5,7 @@
 # 1 Iran evacuated  2 Tabriz  3 Trieste  4 India  5 Palestine  6, 7 Germany  8, 9 Indonesia
 
 te_late_start.1 = {
+	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
 	type = country_event
 	placement = ROOT
 
@@ -133,6 +134,7 @@ te_late_start.2 = {
 }
 
 te_late_start.3 = {
+	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
 	type = country_event
 	placement = ROOT
 

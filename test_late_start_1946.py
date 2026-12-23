@@ -240,6 +240,37 @@ class PeopleTest(unittest.TestCase):
         self.assertEqual(20, sum(n for (_, unit), n in units.items() if "aircraft" in unit))
 
 
+class SettlementsTest(unittest.TestCase):
+    """The events for the settlements left open in 1946 are sent, have their text and call effects that exist."""
+
+    @classmethod
+    def setUpClass(cls):
+        def read(path):
+            return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+        cls.events = read("events/te_late_start_events.txt")
+        cls.pulse = read("common/on_actions/zz_te_late_start_on_actions.txt")
+        cls.effects = "".join(read(f"common/scripted_effects/{p.name}") for p in (MOD / "common" / "scripted_effects").iterdir())
+        cls.loc = (MOD / "localization" / "english" / "te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
+
+    def test_every_event_is_sent(self):
+        events = set(re.findall(r"^(te_late_start\.\d+) = {", self.events, re.M))
+        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events)))
+
+    def test_every_text_exists(self):
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events))
+        modifiers = {"te_late_start_army_overruled"}
+        self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
+
+    def test_every_effect_called_exists(self):
+        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects))
+        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects, re.M)))
+
+    def test_provinces_moved_by_an_event_are_in_their_state(self):
+        owners = load_tool().ownership()
+        for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):
+            self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
+
+
 class NationsTest(unittest.TestCase):
     """What a country starts with follows from its row, and each mistake in a row is reported."""
 

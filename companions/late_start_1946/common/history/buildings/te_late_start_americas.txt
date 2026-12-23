@@ -1859,7 +1859,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 10 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 29 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_dragline_excavators_copper_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
@@ -1915,7 +1915,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CAN" levels = 3 }
+					country = { country = "c:CAN" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_centralized_traffic_control" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -1923,7 +1923,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 10 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 17 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_centralized_control_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3476,6 +3476,10 @@ BUILDINGS = {
 	}
 	s:STATE_COSTA_RICA = {
 		region_state:COS = {
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
+			force_resource_discovery = building_rubber_plantation
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
@@ -3563,6 +3567,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bleached_paper" "pm_watertube_boiler_building_paper_mill" "pm_no_effluent_filtration" "pm_maintenance" "pm_no_carbon_capture_automation_building_paper_mill" }
+			}
+			create_building = {
+				building = "building_rubber_plantation"
+				add_ownership = {
+					building = { type = "building_rubber_plantation" country = "c:COS" levels = 1 region = "STATE_COSTA_RICA" }
+				}
+				reserves = 1
+				activate_production_methods = { "automatic_irrigation_building_rubber_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
 				building = "building_steel_mill"
@@ -5210,6 +5222,10 @@ BUILDINGS = {
 	}
 	s:STATE_GUAYANA = {
 		region_state:GBR = {
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
+			force_resource_discovery = building_oil_rig
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
@@ -5225,6 +5241,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_watertube_boiler_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
+			}
+			create_building = {
+				building = "building_oil_rig"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:GBR" levels = 4 region = "STATE_HOME_COUNTIES" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_electrified_rotary_drilling_rigs" "pm_rail_transport_building_oil_rig" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -5249,6 +5273,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
+				building = "building_power_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
 			}
 		}
 		region_state:FRA = {
@@ -12025,7 +12057,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 15 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 39 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_dragline_excavators_copper_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
@@ -12153,7 +12185,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CAN" levels = 68 }
+					country = { country = "c:CAN" levels = 70 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_centralized_traffic_control" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -12161,7 +12193,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 42 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 51 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_centralized_control_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -13557,14 +13589,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
-				building = "building_iron_mine"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 42 region = "STATE_ONTARIO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_dragline_excavators_iron_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
-			}
-			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CAN" levels = 1 region = "STATE_ONTARIO" }
@@ -13647,7 +13671,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:CAN" levels = 13 }
+					country = { country = "c:CAN" levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_centralized_traffic_control" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -13655,7 +13679,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 30 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 14 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_centralized_control_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -17877,22 +17901,6 @@ BUILDINGS = {
 			force_resource_discovery = building_oil_rig
 			force_resource_discovery = building_oil_rig
 			create_building = {
-				building = "building_aerospace_industry"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 2 region = "STATE_HOME_COUNTIES" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_aeroplane_production" "pm_no_rockets" "pm_manual_production" "pm_maintenance" "pm_carbon_capture_na_aeroplanes" }
-			}
-			create_building = {
-				building = "building_electrics_industry_radio"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_vhf_and_uhf_transmission" "pm_manual_assembly" "pm_maintenance" }
-			}
-			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 4 region = "STATE_WEST_INDIES" }
@@ -17919,10 +17927,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 1 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 9 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electrified_rotary_drilling_rigs" "pm_rail_transport_building_oil_rig" "pm_ultra_deep_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
+				activate_production_methods = { "pm_electrified_rotary_drilling_rigs" "pm_rail_transport_building_oil_rig" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
 			}
 			create_building = {
 				building = "building_paper_mill"
@@ -17991,7 +17999,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 2 }
+					country = { country = "c:GBR" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_centralized_traffic_control" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -17999,7 +18007,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 3 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 4 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }

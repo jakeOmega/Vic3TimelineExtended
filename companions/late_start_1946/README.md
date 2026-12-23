@@ -2,8 +2,8 @@
 
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
-The 1946 map, governments, laws, technology, people and buildings are in. There are no armies, leaders, treaties or
-scripted events yet. **It hasn't been loaded in the game**: only the date change has.
+The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
+nine events for the settlements that were still open. **It hasn't been loaded in the game**: only the date change has.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -31,3 +31,20 @@ scripted events yet. **It hasn't been loaded in the game**: only the date change
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
+
+## Leaders and forces
+
+`data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
+writes the characters, formations, barracks and naval bases. [docs/people_method.md](docs/people_method.md) has the
+rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+
+## Written by hand
+
+- `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
+- `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany and Indonesia. The monthly pulse in
+  `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first option is what
+  happened, and the AI nearly always takes it. The effects are in `common/scripted_effects/te_late_start_settlements.txt`.
+- The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+
+The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
+copy of the repository and run `scripts/run_audits.py` there.

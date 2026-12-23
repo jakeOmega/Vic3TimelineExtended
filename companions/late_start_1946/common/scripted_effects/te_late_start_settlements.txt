@@ -210,3 +210,30 @@ te_late_start_hand_over_the_indies = {
 	}
 	s:STATE_WESTERN_NEW_GUINEA = { add_claim = c:IDN }
 }
+
+# Any scope: TAG joins the United Nations as a founding member, once. SEAT is yes for the permanent members.
+te_late_start_join_un = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_journal_entry = je_united_nations
+				un_membership_eligible = yes
+				NOT = { has_variable = te_late_start_un_member }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_un_member
+			if = {
+				limit = { NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } } }
+				un_join_organisation = yes
+				un_state_on = { MODIFIER = un_founding_member_modifier }
+			}
+			if = {
+				limit = { always = $SEAT$ }
+				un_state_on = { MODIFIER = un_security_council_modifier }
+				un_state_on = { MODIFIER = un_permanent_member_modifier }
+				un_p5_display_refresh = yes
+			}
+		}
+	}
+}

@@ -474,7 +474,7 @@ BUILDINGS = {
 		region_state:MGL = {
 			create_building = {
 				building = "building_barrack"
-				add_ownership = { country = { country = "c:MGL" levels = 2 } }
+				add_ownership = { country = { country = "c:MGL" levels = 3 } }
 				reserves = 1
 				activate_production_methods = { "pm_general_training" }
 			}
@@ -484,7 +484,7 @@ BUILDINGS = {
 		region_state:MGL = {
 			create_building = {
 				building = "building_barrack"
-				add_ownership = { country = { country = "c:MGL" levels = 3 } }
+				add_ownership = { country = { country = "c:MGL" levels = 5 } }
 				reserves = 1
 				activate_production_methods = { "pm_general_training" }
 			}
