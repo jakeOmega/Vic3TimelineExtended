@@ -151,6 +151,9 @@ ADVANCE_TIMEOUT_S = ENTER_TIMEOUT_S + LONG_TIMEOUT_S + 2 * TICK_SETTLE_ALLOWANCE
 #   try ending at its deadline, plus a probe round), the debugger (about 30 s), and the stop a failure runs (300 s):
 #   about 2500 s, under START_TIMEOUT_S. A `--save` start makes no fixture and takes 1150 s less.
 START_TIMEOUT_S = 2800.0
+# `start --slow-load N` adds this for each step of N past 1: the waits it stretches (the fixture's limit, the window's
+# and the console's).
+SLOW_LOAD_EXTRA_S = fixture.FIXTURE_LIMIT_S + session.WINDOW_WAIT_S + session.LOAD_WAIT_S
 # `fixture`: the run's own watch limit (the plan's `limit_s`) and this much more: its snapshot, launch, restore and
 # rename (about 160 s), its restore's retries (30 + 60 s), and the stop after it (STOP_TIMEOUT_S), with room.
 FIXTURE_MARGIN_S = 1200.0
@@ -862,7 +865,12 @@ def cmd_start(args) -> tuple[dict, int]:
         body["capture"] = True
     if args.gui_from is not None:
         body["gui_from"] = os.path.abspath(args.gui_from)
-    return start_session(_backup_root(), body, spawn_server)
+    timeout = START_TIMEOUT_S
+    if args.slow_load is not None:
+        body["slow_load"] = args.slow_load
+        if 1 < args.slow_load <= session.MAX_SLOW_LOAD:     # the server refuses any other
+            timeout += (args.slow_load - 1) * SLOW_LOAD_EXTRA_S
+    return start_session(_backup_root(), body, spawn_server, timeout=timeout)
 
 
 def fixture_verb(args, paths: session.Paths, backup_root: Path, spawn) -> tuple[dict, int]:
@@ -1183,6 +1191,9 @@ def add_verbs(sub) -> None:
                    help="how long the game's window may not respond before a verb calls the game gone (game_gone), "
                         "for every verb of the session: %g s by default, up to %g. For a late save whose ticks freeze "
                         "the window longer (#1905)" % (session.UNRESPONSIVE_S, session.MAX_UNRESPONSIVE_S))
+    p.add_argument("--slow-load", type=float, metavar="N",
+                   help="stretch every wait on the game's load N times over (1 to %g), the hung-load check's silence "
+                        "included, for a PC that loads slowly" % session.MAX_SLOW_LOAD)
     p.add_argument("--tick-settle-s", type=float, metavar="S",
                    help="how long each round's pause may wait for a long tick to end before anything is typed "
                         "(#1963; the game's CPU rate back to its paused rate): %g s by default, %g to %g, and "
