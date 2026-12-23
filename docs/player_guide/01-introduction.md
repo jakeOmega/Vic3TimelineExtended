@@ -331,8 +331,10 @@ already on its way to another star pause instead, and carry on when the rule is
 turned back on. Turned back on, the Banking Cycle, Monuments, Colonial Empire,
 Covert Warfare, Cultural Hegemony and space race entries come back within a
 month or two wherever their conditions are met (Covert Warfare with no
-operations or agent networks). The other systems' entries, World War's
-included, don't return in that campaign.
+operations or agent networks). So does the World War entry, unless a world war
+was being fought or winding down when you turned the rule off, and the United
+Nations, which has to be founded anew. The other systems' entries don't return
+in that campaign.
 
 The mod is balanced with its default systems on, and switching one off removes
 its costs along with its benefits. A choice whose drawback lives in a disabled

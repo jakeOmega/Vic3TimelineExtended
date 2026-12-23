@@ -195,9 +195,11 @@ under the old standard may not under the new one. The technology tooltip shows
 the penalty. It also keeps education relevant in the late game, because the
 gain has to be kept up as the bar rises.
 
-Each of the four also raises the Schools institution's maximum investment by one
-level. Funding schools and the laws that raise education access are how a
-country holds its literacy against the drop.
+The other three also raise the Schools institution's maximum investment by one
+level, and Public Works Programs unlocks [Compulsory Secondary
+Education](06-politics.md#new-laws-in-base-game-law-groups), a law that allows one level
+more than Compulsory Primary School. Funding schools and the laws that raise
+education access are how a country holds its literacy against the drop.
 
 AI Tutors (era 11, after Digital Education) works the other way. A personal
 tutor for every child adds 10 points of education access, speeds literacy growth
@@ -884,7 +886,7 @@ These sections follow:
 | Awaiting Dedication | Open | Only while one of your Grand Monuments is a construction site: a row for each site, with its levels built, the grandeur they come to and whether levels are still being built, and a Dedicate button under it. |
 | Archaeological Expeditions | Open | Only while you dig a buried site or one is open to you: the digs under way and the innovation they divert each week, each with its state, its weekly innovation and, abroad, its terms; then the sites you can dig, with the levels each will raise, the terms if you would dig it abroad, and a button for each method you can use. |
 | National Effects | Open | The four monument policy buttons first. Then a row for each national effect in force: Prestige and Prestige (%), Legitimacy, Cultural Pull, Education Access under Public Education, each dedication's own effect, such as Authority or Max Innovation, and each [unique dedication](#unique-dedications)'s. Each row's bar shows how far the step now being filled has come. Hover the row for the full effect, the grandeur behind it and where its next step completes. Below them, Interest Group Approval lists each group with a total; hover a group for the monuments it approves of, those it objects to, the contested ones it resents and its fading record. Fading Legitimacy shows what remains from pulling monuments down (The Old Order Torn Down) and from levels finished in hard times (Palaces amid Hardship). Opportunities Seized lists each boon in force with its months left, and each unique dedication you hold for a monument still to come. |
-| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views: Full is these rows; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
+| Our Monuments | Open | A row for each finished monument that is not contested: its status as an icon with the word beneath, its name and dedication, and its state and grandeur. An upheld monument's row has Rename and Name It under it, and Clear Name once you have typed a name. A monument shows Unsettled for a moment after a change of government, until the month's check decides whether it still fits. A monument you can carry off as a trophy has Carry It Off, and the least grand of six in one state has Clear It Away. A monument that stands beside a state's own has a row after the states' rows, with where it stands. Buttons at the top switch between three views: Full is these rows, the ten grandest first and the rest under Show All; Short is one line for each monument, with its status and grandeur, the rest on hover and only Carry It Off and Clear It Away kept; Collapsed shows only how many monuments are listed and their grandeur together. The section opens in Full, and your choice lasts until you leave the game. |
 | Trophies | Open | Only while you hold a trophy or The Homecoming runs: what your trophies count for, The Homecoming's months left, and a row for each trophy with its monument's picture, what it was, where it came from and when, its worth here, who claims it, and Return It or Bring It Home. Full, Short and Collapsed buttons at the top work as in Our Monuments: Short is one line for each trophy, with what it counts for and Return It or Bring It Home, the rest on hover; Collapsed shows only what your trophies count for and The Homecoming. |
 | Held Abroad | Open | Only while a trophy taken from your lands stands abroad: a row for each, with its holder and where it stands. It has the same three views: Short is one line for each trophy, with its holder; Collapsed shows only how many are abroad. |
 
@@ -1398,13 +1400,15 @@ keep the innovation, or
 restart it by Systematic Stratigraphy once you have Empiricism to bring it out
 whole; the progress is kept either way.
 
-A site opens when you own a part of its state and have its technology:
+A site can turn up once you own a part of its state and have its technology:
 Romanticism for Nineveh, Empiricism for Troy, Mycenae, Pergamon, Olympia and
 Sidon, and later ones for the finds of the twentieth century, up to E-commerce
-for Göbekli Tepe. Some are known and open at once, and The Scholars Know Where
-to Look tells you when one is. The rest are found by chance: once you have the
-technology, each month there is about a 1% chance that a plow, a railway
-cutting or a hiker turns one up, and Something Under the Spade tells you. Both
+for Göbekli Tepe. Scholars look for most of them, and find each at a random time
+from two to about ten years after you have the technology, five on average; The
+Scholars Know Where to Look tells you when they do. The rest are found by
+chance: once you have the technology, each month there is about a 1% chance that
+a plow, a railway cutting or a hiker turns one up, and Something Has Turned Up
+tells you. Both
 events name the place and the state, say what was found, add a short note on
 how it was found in history, and offer the dig.
 
@@ -1446,8 +1450,9 @@ Forensic.
 #### Digging abroad
 
 Two treaty articles let you dig the buried sites in another country's state.
-Both name a state that has a site open to you: a known site whose technology
-you have, or a chance find already turned up. The country that owns it
+Both name a state that has a site open to you: one scholars look for, whose
+technology you have (you need not wait for its owner to find it), or a chance
+find already turned up. The country that owns it
 concedes, and you pay the influence. While the article stands, the site is
 listed in your Archaeological Expeditions with the terms, and you dig it as you
 would at home, diverting the same innovation.

@@ -330,7 +330,7 @@ III to V give +5 to +10. Without either modifier there is no floor.
 
 Universal Translation (era 11, after Globalization and Social Media) narrows the
 language gap for good: it raises your acceptance of cultures that share no
-language with yours by 10, and of those that share only a language family by 5,
+language with yours, or share only a language family with it, by 5
 under every citizenship law. It also unlocks the Ubiquitous Translation language
 law.
 
@@ -801,7 +801,7 @@ tourism off entirely.
 
 ### Tourism throughput
 
-Four sources set a state's throughput bonus, and each capped one shows a bar
+Five sources set a state's throughput bonus, and each capped one shows a bar
 toward its cap:
 
 | Source | Bonus | Cap |
@@ -810,6 +810,7 @@ toward its cap:
 | Art | +1% per Creative Industry level up to 20, +0.25% up to 100, +0.05% up to 500, +0.01% up to 1,500 | +70% |
 | Parks | +25% with a National Park, rising with Base Appeal to +37.5% | +37.5% |
 | Skyscraper | +10% | none |
+| Visa Waivers | From the [treaty article](09-diplomacy.md), by the share of the world's GDP your partners hold together: +10% at a tenth of it, +15% at three tenths | +20%, never quite reached |
 
 Railways and Highways raise Excess Infrastructure by supplying infrastructure.
 Each building you add uses some, so a crowded industrial state has little to
@@ -862,9 +863,11 @@ Census: Deaths. The Birth Rate and Mortality lines it takes over, on most laws a
 technologies, end in (Demographics).
 
 Under Full the census also sets each state's workforce, from who is of working
-age and how many of them work. The working ages run from 15 (children of 10 to
-14 work at a share each child labor law lists among its modifiers) to the pension age, or with no
-pension law for as long as people's health allows. Men of working age mostly
+age and how many of them work. The working ages run from 15, or 17 under Compulsory
+Secondary Education (children of 10 to
+14 work at a share each child labor law lists among its modifiers), to the pension age, or with no
+pension law for as long as people's health allows. Those two years of school cost a
+young, growing country about 7% of its workers and an old, rich one about 4%. Men of working age mostly
 work; how many women work depends on the women's rights laws, the technologies
 that free women's time and the state's lower strata, whose women work under any
 law. This replaces the laws' and technologies' own flat workforce lines: in 1836
