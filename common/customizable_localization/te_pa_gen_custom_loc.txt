@@ -20557,6 +20557,10 @@ te_pa_od_law_c = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -21404,6 +21408,10 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 210 }
 		localization_key = law_confessional_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 211 }
+		localization_key = law_service_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -22255,6 +22263,10 @@ te_pa_od_law_rpl = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -23102,6 +23114,10 @@ te_pa_od_law_rdm = {
 	text = {
 		trigger = { var:te_pa_r_odemand ?= 210 }
 		localization_key = law_confessional_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 211 }
+		localization_key = law_service_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -23953,6 +23969,10 @@ te_pa_od_law_cn = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_od_stage ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -24800,6 +24820,10 @@ te_pa_pje_olaw_1 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_1 ?= 210 }
 		localization_key = law_confessional_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 211 }
+		localization_key = law_service_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -25651,6 +25675,10 @@ te_pa_pje_olaw_2 = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -26498,6 +26526,10 @@ te_pa_pje_olaw_3 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_3 ?= 210 }
 		localization_key = law_confessional_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 211 }
+		localization_key = law_service_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -27349,6 +27381,10 @@ te_pa_pje_olaw_4 = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -28198,6 +28234,10 @@ te_pa_pje_olaw_5 = {
 		localization_key = law_confessional_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 211 }
+		localization_key = law_service_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -29045,6 +29085,10 @@ te_pa_pje_olaw_6 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_6 ?= 210 }
 		localization_key = law_confessional_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 211 }
+		localization_key = law_service_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none

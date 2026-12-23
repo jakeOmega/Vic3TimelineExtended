@@ -2552,6 +2552,8 @@ law_minority_rights_cultural_assimilation = {
 		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2671,6 +2673,8 @@ law_minority_rights_discrimination = {
 		law_racial_segregation
 		law_confessional_citizenship
 		law_cultural_exclusion
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2885,6 +2889,8 @@ law_minority_rights_protection = {
 		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2990,6 +2996,8 @@ law_minority_rights_affirmative_action = {
 		law_national_supremacy
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {

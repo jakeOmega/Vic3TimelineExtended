@@ -310,7 +310,8 @@ class ParityArithmeticTest(unittest.TestCase):
         law = _top_level(_code(_read(path)), "law_minority_rights_affirmative_action")
         self.assertEqual(set(re.findall(r"law_\w+", _sub(law, "unlocking_laws"))),
                          {"law_subjecthood", "law_official_nationality", "law_national_supremacy",
-                          "law_cultural_exclusion", "law_multicultural"})
+                          "law_cultural_exclusion", "law_multicultural",
+                          "law_service_citizenship", "law_proprietary_citizenship"})
         bonus = _heritage_lines(_sub(law, "modifier"))
         for name in ("law_national_supremacy", "law_cultural_exclusion", "law_multicultural"):
             self.assertEqual({f + b for f, b in zip(self._by_era_9()[name], bonus)}, {20.0}, name)

@@ -75,6 +75,8 @@ STATIC_MEANS_ADD = {"te_demog_family_limitation": M.P.FAMILY_LIMITATION_MEANS}
 STRATA_OF_CLASS = {
     "upper_class": "upper", "middle_class": "middle", "lower_class": "lower",
     "brahmins": "upper", "kshatriyas": "middle", "vaishyas": "middle", "shudras": "lower", "dalit": "lower",
+    "te_officers_class": "middle", "te_soldiers_class": "lower", "te_officers_caste": "middle",
+    "te_soldiers_caste": "lower",
     "strata_samurai_high": "upper", "strata_samurai_low": "middle", "strata_religious": "middle",
     "strata_commoners_peasants": "lower", "strata_commoners_townspeople": "lower", "strata_outcastes": "lower",
 }

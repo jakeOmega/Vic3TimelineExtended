@@ -8571,6 +8571,7 @@ extra_law_events.94 = {
 			is_enacting_law = law_type:law_national_supremacy
 			is_enacting_law = law_type:law_cultural_exclusion
 			is_enacting_law = law_type:law_multicultural
+			is_enacting_law = law_type:law_service_citizenship
 		}
 		OR = {
 			exists = ig:ig_intelligentsia
@@ -8630,6 +8631,178 @@ extra_law_events.94 = {
 			name = amendment_purist_modifier
 		}
 		scope:residence_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+	}
+}
+
+# ======================================================================
+#  95 – The Third Line of the Oath  (Citizenship – Amendment)
+#  The scripted way in for amendment_citizenship_through_service: the
+#  Armed Forces ask that service count under the new citizenship law. The
+#  trigger names the amendment's allowed_laws. Pooled in
+#  on_law_checkpoint_debate.
+# ======================================================================
+extra_law_events.95 = {
+	type = country_event
+	placement = root
+
+	title = extra_law_events.95.t
+	desc = extra_law_events.95.d
+	flavor = extra_law_events.95.f
+
+	category = enactment
+
+	event_image = { video = "unspecific_military_parade" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		OR = {
+			is_enacting_law = law_type:law_subjecthood
+			is_enacting_law = law_type:law_official_nationality
+			is_enacting_law = law_type:law_racial_segregation
+			is_enacting_law = law_type:law_national_supremacy
+			is_enacting_law = law_type:law_cultural_exclusion
+			is_enacting_law = law_type:law_confessional_citizenship
+		}
+		exists = ig:ig_armed_forces
+		NOT = {
+			currently_enacting_law = {
+				has_amendment = amendment_type:amendment_citizenship_through_service
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		ig:ig_armed_forces = {
+			save_scope_as = service_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = { # Attach it
+		name = extra_law_events.95.a
+		currently_enacting_law = {
+			add_amendment = {
+				type = amendment_citizenship_through_service
+				sponsor = scope:service_ig
+				cooldown = 120
+			}
+		}
+		add_enactment_modifier = {
+			name = amendment_compromise_modifier
+		}
+		ig:ig_landowners ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		discriminated_pops_loyalty_effect = { VALUE = small_radicals }
+	}
+
+	option = { # Leave it out
+		name = extra_law_events.95.b
+		default_option = yes
+		add_enactment_modifier = {
+			name = amendment_purist_modifier
+		}
+		scope:service_ig ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+	}
+}
+
+# ======================================================================
+#  96 – A Schedule of Qualifying Property  (Citizenship – Amendment)
+#  The scripted way in for amendment_citizenship_by_investment: the
+#  Industrialists ask that owning a business or an estate count under the
+#  new citizenship law. The trigger names the amendment's allowed_laws and
+#  asks for private owners. Pooled in on_law_checkpoint_debate.
+# ======================================================================
+extra_law_events.96 = {
+	type = country_event
+	placement = root
+
+	title = extra_law_events.96.t
+	desc = extra_law_events.96.d
+	flavor = extra_law_events.96.f
+
+	category = enactment
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = normal_modifier_time }
+
+	trigger = {
+		OR = {
+			is_enacting_law = law_type:law_racial_segregation
+			is_enacting_law = law_type:law_national_supremacy
+			is_enacting_law = law_type:law_cultural_exclusion
+			is_enacting_law = law_type:law_confessional_citizenship
+		}
+		exists = ig:ig_industrialists
+		any_scope_pop = { is_pop_type = capitalists }
+		NOT = {
+			currently_enacting_law = {
+				has_amendment = amendment_type:amendment_citizenship_by_investment
+			}
+		}
+	}
+
+	immediate = {
+		currently_enacting_law = {
+			save_scope_as = current_law_scope
+		}
+		ig:ig_industrialists = {
+			save_scope_as = investment_ig
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = { # Attach it
+		name = extra_law_events.96.a
+		currently_enacting_law = {
+			add_amendment = {
+				type = amendment_citizenship_by_investment
+				sponsor = scope:investment_ig
+				cooldown = 120
+			}
+		}
+		add_enactment_modifier = {
+			name = amendment_compromise_modifier
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+	}
+
+	option = { # Leave it out
+		name = extra_law_events.96.b
+		default_option = yes
+		add_enactment_modifier = {
+			name = amendment_purist_modifier
+		}
+		scope:investment_ig ?= {
 			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
 		}
 	}

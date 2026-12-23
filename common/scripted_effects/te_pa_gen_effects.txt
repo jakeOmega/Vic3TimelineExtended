@@ -116665,6 +116665,7 @@ te_pa_gen_od_no = {
 	else_if = { limit = { var:$VAR$ ?= 208 } te_pa_no_law = { LAW = law_compulsory_secondary_education } te_pa_no_firms = { LAW = law_compulsory_secondary_education } te_pa_no_orgs = { LAW = law_compulsory_secondary_education } }
 	else_if = { limit = { var:$VAR$ ?= 209 } te_pa_no_law = { LAW = law_sectoral_bargaining } te_pa_no_firms = { LAW = law_sectoral_bargaining } te_pa_no_orgs = { LAW = law_sectoral_bargaining } }
 	else_if = { limit = { var:$VAR$ ?= 210 } te_pa_no_law = { LAW = law_confessional_citizenship } te_pa_no_orgs = { LAW = law_confessional_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 211 } te_pa_no_law = { LAW = law_service_citizenship } te_pa_no_orgs = { LAW = law_service_citizenship } }
 }
 
 # Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
@@ -116881,6 +116882,7 @@ te_pa_gen_od_not_now = {
 	else_if = { limit = { var:$VAR$ ?= 208 } te_pa_nn_law_asker = { LAW = law_compulsory_secondary_education } te_pa_nn_firms = { LAW = law_compulsory_secondary_education } te_pa_nn_orgs = { LAW = law_compulsory_secondary_education } te_pa_nn_law_step = { LAW = law_compulsory_secondary_education } }
 	else_if = { limit = { var:$VAR$ ?= 209 } te_pa_nn_law_asker = { LAW = law_sectoral_bargaining } te_pa_nn_firms = { LAW = law_sectoral_bargaining } te_pa_nn_orgs = { LAW = law_sectoral_bargaining } te_pa_nn_law_step = { LAW = law_sectoral_bargaining } }
 	else_if = { limit = { var:$VAR$ ?= 210 } te_pa_nn_law_asker = { LAW = law_confessional_citizenship } te_pa_nn_orgs = { LAW = law_confessional_citizenship } te_pa_nn_law_step = { LAW = law_confessional_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 211 } te_pa_nn_law_asker = { LAW = law_service_citizenship } te_pa_nn_orgs = { LAW = law_service_citizenship } te_pa_nn_law_step = { LAW = law_service_citizenship } }
 }
 
 # Scope: a country, te_pa_actions_resume (the rule on again; scope:te_pa_home saved, te_pa_off_gap the months
@@ -117343,6 +117345,8 @@ te_pa_gen_no_resume = {
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_national_quotas }
 	te_pa_month_shift = { VAR = te_pa_lawbar_law_confessional_citizenship }
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_confessional_citizenship }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_service_citizenship }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_service_citizenship }
 }
 
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal

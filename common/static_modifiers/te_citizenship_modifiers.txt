@@ -1,0 +1,45 @@
+﻿# The Hindu castes' side of the class limits in te_citizenship_laws.txt and of the two
+# amendments (extra_amendments.txt), held by countries with the caste hierarchy while the
+# law or amendment is in force: te_cit_caste_sync (te_citizenship_effects.txt).
+#
+# Brahmins stand at 80 or more under Caste Not Enforced, and a minimum beats a maximum
+# (read in game, 2026-12-22), so Service takes a point off their minimum. The kshatriyas
+# are aristocrats, capitalists and engineers; the vaishyas clerks, farmers, shopkeepers.
+te_cit_caste_service = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_te_soldiers_caste_acceptance_min_add = 80
+	country_te_officers_caste_acceptance_min_add = 80
+	country_te_spacers_class_caste_acceptance_min_add = 80
+	country_brahmins_acceptance_min_add = -1
+	country_brahmins_acceptance_max_add = 79
+	country_kshatriyas_acceptance_max_add = 79
+	country_vaishyas_acceptance_max_add = 79
+	country_shudras_acceptance_max_add = 79
+	country_dalit_acceptance_max_add = 79
+}
+
+te_cit_caste_proprietary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_kshatriyas_acceptance_min_add = 80
+	country_brahmins_acceptance_min_add = 60
+	country_vaishyas_acceptance_min_add = 60
+	country_shudras_acceptance_max_add = 59
+	country_dalit_acceptance_max_add = 59
+	country_te_officers_caste_acceptance_min_add = 60
+	country_te_soldiers_caste_acceptance_min_add = 60
+	country_te_soldiers_caste_acceptance_max_add = 79
+	country_te_spacers_class_caste_acceptance_min_add = 60
+	country_te_spacers_class_caste_acceptance_max_add = 79
+}
+
+te_cit_caste_through_service = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_te_soldiers_caste_acceptance_min_add = 60
+	country_te_officers_caste_acceptance_min_add = 60
+	country_te_spacers_class_caste_acceptance_min_add = 60
+}
+
+te_cit_caste_by_investment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_kshatriyas_acceptance_min_add = 60
+}

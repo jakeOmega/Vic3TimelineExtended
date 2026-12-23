@@ -285,7 +285,11 @@ class TestClassShares(unittest.TestCase):
     def test_shares(self):
         text = VALUES.read_text(encoding="utf-8-sig")
         body = _body(text, "te_demog_sk_law_mult")
-        self.assertEqual(sorted(re.findall(r"has_social_class = (\w+)", body)), sorted(self.ROSTERS))
+        named = re.findall(r"has_social_class = (\w+)", body)
+        self.assertEqual(sorted(named), sorted([*self.ROSTERS, "te_officers_caste", "te_soldiers_caste"]))
+        # The mod's split classes read their old caste's lines, so the rosters keep their professions.
+        self.assertIn("OR = { has_social_class = kshatriyas has_social_class = te_officers_caste }", body)
+        self.assertIn("OR = { has_social_class = shudras has_social_class = te_soldiers_caste }", body)
         for c, roster in self.ROSTERS.items():
             share = len(roster & self.BINDING) / 8
             for kind, want in (("same", share), ("other", 1 - share)):
