@@ -525,6 +525,49 @@ te_rb_nm_fits = {
 	}
 }
 
+# Bloc scope (scope:te_rb_nm_dm the bloc itself), te_rb_nm_dir_prefer: no other bloc of its country lies further along
+# AXIS (te_rb_gy north, te_rb_gx east), nor squarely at the compass point POINT (te_rb_nm_oct, set for every bloc by
+# te_rb_name_all; one with a point above 0 has its place). A Central bloc doesn't count: it has its own name.
+te_rb_nm_most = {
+	NOT = {
+		scope:te_rb_home = {
+			any_in_list = {
+				variable = te_pa_cas
+				has_tag = te_pa_ca
+				var:te_pa_ca_type ?= 2
+				NOT = { this = scope:te_rb_nm_dm }
+				has_variable = te_rb_nm_oct
+				var:te_rb_nm_oct > 0
+				NOT = { var:te_rb_nm_oct = 19 }
+				OR = {
+					var:te_rb_nm_oct = $POINT$
+					var:$AXIS$ > scope:te_rb_nm_dm.var:$AXIS$
+				}
+			}
+		}
+	}
+}
+# The same the other way: none lies further south, or further west.
+te_rb_nm_least = {
+	NOT = {
+		scope:te_rb_home = {
+			any_in_list = {
+				variable = te_pa_cas
+				has_tag = te_pa_ca
+				var:te_pa_ca_type ?= 2
+				NOT = { this = scope:te_rb_nm_dm }
+				has_variable = te_rb_nm_oct
+				var:te_rb_nm_oct > 0
+				NOT = { var:te_rb_nm_oct = 19 }
+				OR = {
+					var:te_rb_nm_oct = $POINT$
+					var:$AXIS$ < scope:te_rb_nm_dm.var:$AXIS$
+				}
+			}
+		}
+	}
+}
+
 # Bloc scope, the name: a heavier bloc of its country (one named this year, te_rb_nm_yr) already took the candidate
 # local_var:te_rb_nm_c (with the same faith or people, scope:te_rb_nm_cs).
 te_rb_nm_taken = {

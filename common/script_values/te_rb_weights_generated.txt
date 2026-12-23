@@ -568,5 +568,8 @@ te_rb_nm_central = 2.5
 # a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other
 te_rb_nm_diag = 2.414
 
+# a diagonal bloc takes north or south before east or west, up to this many times as far east or west
+te_rb_nm_lean = 2
+
 # a bloc's income a year as a share of its member states' GDP (under the Funds cap)
 te_rb_income_share = 0.0002

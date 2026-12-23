@@ -29,6 +29,29 @@ class UnitedStatesTest(unittest.TestCase):
         self.assertEqual([s for s in self.us.s if not self.us.slot.get(s)], [])
 
 
+class CompassTest(unittest.TestCase):
+    """A bloc is named for a side of the country before a diagonal (owner, 2026-12-23)."""
+
+    def test_the_united_states_reads_north_south_and_west(self):
+        got = model.bloc_compass(model.run("USA"))
+        self.assertEqual(got, {"STATE_NEW_YORK": "N", "STATE_VIRGINIA": "S", "STATE_OHIO": "W"})
+
+    def test_two_diagonal_halves_are_north_and_south(self):
+        self.assertEqual(model.compass({"a": (3, -2.5), "b": (-3, 2.5)}), {"a": "N", "b": "S"})
+
+    def test_a_country_that_runs_east_to_west_is_split_that_way(self):
+        self.assertEqual(model.compass({"a": (2.2, -5), "b": (-2.2, 5)}), {"a": "W", "b": "E"})
+
+    def test_a_side_another_bloc_holds_is_left_to_it(self):
+        # b lies due south, so a, southwest of the centre, takes west; with a western bloc too it stays southwestern
+        self.assertEqual(model.compass({"a": (-3, -3), "b": (-6, 0)})["a"], "W")
+        self.assertEqual(model.compass({"a": (-3, -3), "b": (-6, 0), "c": (0, -6)})["a"], "SW")
+
+    def test_no_two_diagonal_blocs_take_one_side(self):
+        got = model.compass({"nw": (4, -4), "ne": (3, 3), "sw": (-3, -3), "se": (-4, 4)})
+        self.assertEqual(len(set(got.values())), 4)
+
+
 class WorldTest(unittest.TestCase):
     def test_no_country_holds_more_than_the_cap_or_an_unincorporated_anchor(self):
         cap = rb_weights.value("cap_max")

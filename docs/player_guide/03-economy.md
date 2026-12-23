@@ -2190,7 +2190,9 @@ A bloc is named for what most holds it together. Where its way of life does,
 it takes its defining trait, as in the Industrial State Coalition or the
 Slaveholding State Coalition. Where its people or faith do, it takes theirs, as
 in the Catholic League. Where land does, it takes the part of the country it
-lies in, as in the Western Province League. The middle word is what your
+lies in, as in the Western Province League: north, south, east or west where it
+can, and a name like Northwestern only where other blocs have the better claim
+to both. The middle word is what your
 country calls its units: the United States, Mexico and Germany say State,
 France and much of South America Department, Switzerland Canton, Japan
 Prefecture, Russia Governorate, Britain County and the Ottoman Empire Vilayet.
