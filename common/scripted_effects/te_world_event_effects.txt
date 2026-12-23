@@ -1007,12 +1007,12 @@ te_we_log_add = {
 			add_to_variable_list = { name = te_we_log target = scope:te_we_l_new }
 			# The oldest goes once there are too many.
 			if = {
-				limit = { variable_list_size = { name = te_we_log target > te_we_log_max } }
+				# te_we_log_max + 1. A count, since variable_list_size doesn't load.
+				limit = { any_in_list = { variable = te_we_log count >= 61 has_tag = te_we_rec } }
 				ordered_in_list = {
 					variable = te_we_log
+					position = 0
 					order_by = te_we_log_oldest
-					max = 1
-					check_range_bounds = no
 					save_scope_as = te_we_l_old
 				}
 				remove_list_variable = { name = te_we_log target = scope:te_we_l_old }
@@ -1021,6 +1021,11 @@ te_we_log_add = {
 			te_we_past_write = { GRP = $GRP$ }
 			if = {
 				limit = { exists = scope:te_we_l_old }
+				# It may stand on the card of any event, so all four are written again.
+				te_we_past_write = { GRP = 1 }
+				te_we_past_write = { GRP = 2 }
+				te_we_past_write = { GRP = 3 }
+				te_we_past_write = { GRP = 4 }
 				scope:te_we_l_old = { destroy_container = yes }
 			}
 		}
