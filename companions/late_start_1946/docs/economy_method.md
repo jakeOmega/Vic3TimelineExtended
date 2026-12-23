@@ -16,10 +16,13 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    market produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
+   A country's buildings may add no more value than its real income allows (`Territory.output`), so jobs give way
+   where the game's methods make too much for the workers a poor country had. The rest work their own land.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between markets, and trade centers are sized to that.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
    Government offices, universities, railways, power plants and ports follow population and what the state's buildings
-   use. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
+   use. A country without a coast trades through a neighbor's ports, by a transit rights article in
+   `common/history/treaties/`: without one it can't buy or sell anything. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
    A split state's land and deposits are shared as the game does: a prime province counts five times, an impassable one
    not at all, and the result is rounded (matched against the first test game's log).
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,

@@ -252,6 +252,13 @@ class Territory:
     def income(self) -> float:
         return 500 * max(1, round(self.gdp / 500))
 
+    @property
+    def output(self) -> float:
+        """The value its buildings may add in a week, at base prices. The game's money spreads incomes less than history
+        did, because people without a job still feed themselves and even the poor buy what a wealth of 5 or 6 asks for:
+        the American figure is what full employment gives, and others fall from it by a power below one."""
+        return self.population * 7.2 / 52 * (self.gdp / 9042) ** 0.85
+
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
         if building in FARMS:
@@ -423,6 +430,11 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
             land[j, i] = float(r.building in FARMS)
+    # What its buildings add to the economy, held to its real income (Territory.output)
+    added = lil_matrix((m, n))
+    for j, t in enumerate(members):
+        for i, r in enumerate(t.recipes, starts[j]):
+            added[j, i] = sum(amount * price(good) for good, amount in r.goods.items())
     acres = np.array([sum(round(regions()[s]["arable"] * t.share[s]) for s in t.people) for t in members])
     imports = np.array([foreign.get(good, 0) for good in goods] + [0.0] * 3 * m)
     supply: dict[str, float] = {}
@@ -433,19 +445,21 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
                 if good in at or good in LOCAL:
                     want[at[good] if good in at else g + 3 * j + LOCAL.index(good), j] = amount
         spending = np.asarray(want.T @ prices).ravel()
-        # Unknowns: levels, living standards, shortages, gluts, jobs not filled
+        # Unknowns: levels, living standards, shortages, gluts, jobs not filled, and those past two fifths of a sector
         cost = np.concatenate([np.zeros(n), -1.5 * spending, 2 * prices, 0.3 * prices[:g], np.zeros(3 * m),
-                               np.full(3 * m, 0.15)])
-        equal = hstack([net, -want, identity(rows), -identity(rows), csr_matrix((rows, 3 * m))])
-        filled = hstack([work, csr_matrix((3 * m, m + 2 * rows)), identity(3 * m)])
+                               np.full(3 * m, 0.15), np.full(3 * m, 1.0)])
+        equal = hstack([net, -want, identity(rows), -identity(rows), csr_matrix((rows, 6 * m))])
+        filled = hstack([work, csr_matrix((3 * m, m + 2 * rows)), identity(3 * m), identity(3 * m)])
         below = vstack([
             -filled,
-            hstack([work, csr_matrix((3 * m, m + 2 * rows + 3 * m))]),
-            hstack([limits, csr_matrix((limits.shape[0], m + 2 * rows + 3 * m))]),
-            hstack([land, csr_matrix((m, m + 2 * rows + 3 * m))]),
+            hstack([work, csr_matrix((3 * m, m + 2 * rows + 6 * m))]),
+            hstack([limits, csr_matrix((limits.shape[0], m + 2 * rows + 6 * m))]),
+            hstack([land, csr_matrix((m, m + 2 * rows + 6 * m))]),
+            hstack([added, csr_matrix((m, m + 2 * rows + 6 * m))]),
         ])
-        ceilings = np.concatenate([-targets, 1.1 * targets + 500, caps, acres])
-        bounds = [(0, v) for v in top] + [(0.2, 1.2)] * m + [(0, None)] * (2 * rows + 3 * m)
+        ceilings = np.concatenate([-targets, 1.1 * targets + 500, caps, acres, [t.output for t in members]])
+        bounds = [(0, v) for v in top] + [(0.2, 1.2)] * m + [(0, None)] * (2 * rows) \
+            + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
         answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
         if not answer.success:
             raise ValueError(f"{members[0].owner}'s market has no solution: {answer.message}")

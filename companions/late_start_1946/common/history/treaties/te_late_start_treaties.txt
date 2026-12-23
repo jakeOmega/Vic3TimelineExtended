@@ -343,4 +343,114 @@ TREATIES = {
 			}
 		}
 	}
+	# A country without a coast reaches the world market only through a neighbor's ports. In the second test game the
+	# trade of Switzerland, Austria and Czechoslovakia was zero, and their industry stood still.
+	create_treaty = {
+		name = te_late_start_treaty_swiss_transit
+		first_country = c:FRA
+		second_country = c:SWI
+		is_draft = no
+		entered_into_force_on = 1909.10.13
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# Marseille and the French railways. Genoa and Antwerp mattered as much
+			{ article = transit_rights source_country = c:FRA target_country = c:SWI }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_austrian_transit
+		first_country = c:ITA
+		second_country = c:AUS
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# Trieste, which the Allies kept open for occupied Austria
+			{ article = transit_rights source_country = c:ITA target_country = c:AUS }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_czechoslovak_transit
+		first_country = c:POL
+		second_country = c:CZH
+		is_draft = no
+		entered_into_force_on = 1945.12.1
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# Gdynia and Stettin. The formal agreement came in 1947
+			{ article = transit_rights source_country = c:POL target_country = c:CZH }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_hungarian_transit
+		first_country = c:ROM
+		second_country = c:HUN
+		is_draft = no
+		entered_into_force_on = 1921.7.23
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# The Danube, open to all since the statute of 1921
+			{ article = transit_rights source_country = c:ROM target_country = c:HUN }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_bolivian_transit
+		first_country = c:CHL
+		second_country = c:BOL
+		is_draft = no
+		entered_into_force_on = 1904.10.20
+		binding_period = { years = 100 }
+		articles_to_create = {
+			# The peace of 1904 gave Bolivia free transit to Arica and Antofagasta for good
+			{ article = transit_rights source_country = c:CHL target_country = c:BOL }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_paraguayan_transit
+		first_country = c:ARG
+		second_country = c:PRG
+		is_draft = no
+		entered_into_force_on = 1876.2.3
+		binding_period = { years = 100 }
+		articles_to_create = {
+			# The Paraná and Paraguay rivers, free to ships of all nations since the peace of 1876
+			{ article = transit_rights source_country = c:ARG target_country = c:PRG }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_ethiopian_transit
+		first_country = c:FRA
+		second_country = c:ETH
+		is_draft = no
+		entered_into_force_on = 1908.1.10
+		binding_period = { years = 99 }
+		articles_to_create = {
+			# The railway from Djibouti
+			{ article = transit_rights source_country = c:FRA target_country = c:ETH }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_luxembourg_transit
+		first_country = c:BEL
+		second_country = c:LUX
+		is_draft = no
+		entered_into_force_on = 1922.5.1
+		binding_period = { years = 50 }
+		articles_to_create = {
+			# The Belgium-Luxembourg economic union
+			{ article = transit_rights source_country = c:BEL target_country = c:LUX }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_mongolian_transit
+		first_country = c:RUS
+		second_country = c:MGL
+		is_draft = no
+		entered_into_force_on = 1936.3.12
+		binding_period = { years = 20 }
+		articles_to_create = {
+			# All of Mongolia's trade went through the Soviet Union
+			{ article = transit_rights source_country = c:RUS target_country = c:MGL }
+		}
+	}
 }
