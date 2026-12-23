@@ -7,3 +7,11 @@ QTR = { # Qatar
 	cultures = { bedouin }
 	capital = STATE_ABU_DHABI
 }
+
+IMO = { # Imamate of Oman
+	color = { 206 190 150 }
+	country_type = unrecognized
+	tier = principality
+	cultures = { bedouin }
+	capital = STATE_OMAN
+}
