@@ -72,8 +72,8 @@ class TickTests(unittest.TestCase):
         cycle = {k: c["ch_we_call_months"] + c["ch_we_build_months"] + gap + 1 for k, gap in gaps.items()}
         self.assertEqual(cycle, {"fair": 60, "games": 48, "cup": 48})
         # the building modifier lasts the build
-        tick = block(read(EFFECTS), "ch_we_tick")
-        self.assertIn(f"months = {c['ch_we_build_months']}\n", tick)
+        bill = block(read(EFFECTS), "ch_we_start_bill")
+        self.assertIn(f"months = {c['ch_we_build_months']}\n", bill)
 
     def test_the_games_and_the_cup_wait_for_their_technology(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")
@@ -204,11 +204,32 @@ class HostingTests(unittest.TestCase):
         self.assertIn("add_modifier = { name = ch_we_hosting months = 12 }", tick)
         self.assertIn("add_modifier = { name = ch_we_hosting months = 12 }", shown)
         team = r"name = ch_we_took_part\s*years = 4\s*multiplier = ch_we_part_score"
-        self.assertRegex(tick, team)
+        self.assertIn("trigger_event = { id = ch_world_events.31 }", tick)
+        self.assertRegex(block(effects, "ch_we_team_home"), team)
         self.assertRegex(shown, team)
         self.assertEqual(shown.count("show_as_tooltip = {"), shown.count("add_modifier = {"))
         self.assertLess(tick.index("name = ch_we_gain value = var:ch_we_$E$_spike"), tick.index("remove_variable = ch_we_$E$_spike"))
         self.assertIn(f"falls by {constants(values)['ch_we_pull_decay']} at each recount", text["ch_we_held_total_even_tt"])
+
+    def test_a_multiplier_is_only_read_with_the_country_as_root(self):
+        """The month's pulse has no ROOT, where a multiplier reads as 1: a host's bill was one pound a week."""
+        effects, events = read(EFFECTS), read(EVENTS)
+        live = re.sub(r"#[^\n]*", "", effects)
+        readers = {
+            name
+            for name in re.findall(r"(?m)^(\w+) = \{", live)
+            if re.search(r"\bmultiplier = [^\d\s-]", block(live, name))
+        }
+        self.assertEqual(readers, {"ch_we_start_bill", "ch_we_team_home", "ch_we_show_hosting"})
+        for name in ("ch_we_start_bill", "ch_we_team_home"):
+            self.assertEqual(len(re.findall(rf"\b{name} = ", live)), 1, f"{name} is for its hidden event alone")
+        for number, call in (("30", "ch_we_start_bill = { E = "), ("31", "ch_we_team_home = yes")):
+            event = block(events, f"ch_world_events.{number}")
+            self.assertIn("hidden = yes", event)
+            self.assertIn(call, event)
+            self.assertIn(f"trigger_event = {{ id = ch_world_events.{number} }}", block(live, "ch_we_tick"))
+        for key in ("fair", "games", "cup"):
+            self.assertIn(f"ch_we_start_bill = {{ E = {key} }}", block(events, "ch_world_events.30"))
 
     def test_a_build_events_bill_prints_a_short_sum(self):
         """The engine's own line printed "loses £-8671242882.21" for a late game's bill (seen in game, 2026-12-22)."""
@@ -301,7 +322,7 @@ class GreeceTests(unittest.TestCase):
 
     def test_a_host_without_a_bid_pays_nothing(self):
         tick = block(read(EFFECTS), "ch_we_tick")
-        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*add_modifier = \{\s*name = ch_we_\$E\$_building")
+        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*set_variable = ch_we_\$E\$_bill\s*trigger_event = \{ id = ch_world_events.30 \}")
         self.assertRegex(tick, r"global_var:ch_we_code_now = 2\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*\}\s*ch_we_games_enter_all = yes")
         enter = block(read(EFFECTS), "ch_we_games_enter_all")
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)

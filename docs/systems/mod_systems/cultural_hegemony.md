@@ -95,7 +95,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 | `scripts/image_pipeline/gen_ch_model_pie_textures.py` | Generates the 15 per-model pie/swatch textures under `gfx/interface/journal_entry_widgets/ch_model_pie/`; its `MODELS` tuple is the pie's slice order |
 | `common/scripted_effects/te_history_cultural_hegemony_effects.txt` | The annual global political-model snapshots, capped at 100, in one parentless store |
 | `common/static_modifiers/extra_modifiers.txt` | Timed event modifiers plus the persistent JE policy modifiers |
-| `events/ch_world_events.txt` | The World's Fair, Olympic Games and World Cup: the award, build incidents, the host's year (§ World Events) |
+| `events/ch_world_events.txt` | The World's Fair, Olympic Games and World Cup: the award, build incidents, the host's year, and two hidden events (`.30`, `.31`) that put on the host's weekly bill and a team's prestige with the country as ROOT (§ World Events) |
 | `events/cultural_hegemony_events.txt` | Annual soft-power events for both hegemon and target countries |
 | `events/te_debug_ch_events.txt` | Console test harness (`event te_debug_ch.1`) for the widget's awkward states |
 
