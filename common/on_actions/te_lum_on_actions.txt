@@ -120,6 +120,7 @@ te_lum_world_year_on_action = {
 							has_role = character_role_te_scientist
 							has_role = character_role_te_artist
 							has_role = character_role_te_star
+							has_role = character_role_te_pioneer
 						}
 						var:te_lum_since <= te_lum_check_since
 					}

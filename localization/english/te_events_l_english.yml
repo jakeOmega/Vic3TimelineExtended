@@ -7004,6 +7004,13 @@
  te_lum_stand_events.7.d:0 "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead."
  te_lum_stand_events.7.f:0 "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\n\n\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\"\n\nThere were questions. The card went back into the pocket, and nobody got an answer."
  te_lum_stand_events.7.t:0 "The Athlete Who Won't Play"
+ te_lum_stand_events.8.a:0 "Pay for it."
+ te_lum_stand_events.8.b:0 "Thank [SCOPE.sCharacter('te_lum_c').GetLastName], and decline."
+ te_lum_stand_events.8.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page."
+ te_lum_stand_events.8.d_fly:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page."
+ te_lum_stand_events.8.d_space:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page."
+ te_lum_stand_events.8.f:0 "\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\n\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\""
+ te_lum_stand_events.8.t:0 "One More Time"
 
 #
 # TE_MANDATE

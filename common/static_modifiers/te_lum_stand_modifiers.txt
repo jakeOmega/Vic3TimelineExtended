@@ -70,3 +70,8 @@ te_lum_stand_absent = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_prestige_mult = -0.03
 }
+
+te_lum_stand_mission = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_space_race_progress_mult = 0.1
+}
