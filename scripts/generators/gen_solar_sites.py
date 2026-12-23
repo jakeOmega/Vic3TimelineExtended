@@ -3207,7 +3207,10 @@ def render_population_values() -> list[str]:
             "sr_emig_weight_total = {", "\tvalue = 0"]
     out += [f"\tadd = sr_emig_weight_{s.key}" for s in SITES]
     out += ["}", "sr_emig_open_room_total = {", "\tvalue = 0"]
-    out += [f"\tif = {{ limit = {{ sr_emig_weight_{s.key} > 0 }} add = sr_site_free_room_{s.key} }}" for s in SITES]
+    # An open colony: it serves THIS at a priority above closed. Not its weight,
+    # which works out the free room a second time (0 adds nothing; #2080).
+    out += [f"\tif = {{ limit = {{ {site_serves(s)} sr_emig_prio_weight_{s.key} > 0 }} add = sr_site_free_room_{s.key} }}"
+            for s in SITES]
     out += ["}", "sr_offworld_pop_total = {", "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ global_var:sr_site_holder_{s.key} ?= this }} add = sr_site_pop_value_{s.key} }}"
             for s in SITES]
@@ -3434,7 +3437,11 @@ def _hab_values(site: Site) -> list[str]:
     for t in FACILITY_TYPES:
         if t in generic_types(site):
             pers = f" multiply = sr_site_pers_share_{k}" if t in PERSONNEL_TYPES else ""
-            out.append(f"sr_site_{t}_staffed_{k} = {{ value = sr_site_{t}_value_{k} multiply = sr_site_staffing_{k}{pers} }}")
+            # The staffing only where there is a level to staff: it sums the world's
+            # modules and crews, and the country totals the panel reads each frame
+            # (sr_mod_units_yard, the rooms) ask every world we hold (#2080).
+            out.append(f"sr_site_{t}_staffed_{k} = {{ value = sr_site_{t}_value_{k} "
+                       f"if = {{ limit = {{ sr_site_{t}_value_{k} > 0 }} multiply = sr_site_staffing_{k}{pers} }} }}")
     out += _boon_values(site)
     for b in ROOM_BUILDINGS:
         out += site_room_values(b, site)
