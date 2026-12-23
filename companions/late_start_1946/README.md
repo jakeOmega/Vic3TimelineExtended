@@ -52,6 +52,8 @@ rules. Run `build_economy.py` after a change to `data/forces/`, because arms fac
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. The list comes from reading each entry's conditions, so
   a game may still show one it missed.
+- Vanilla's 2,407 events are inventoried in [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md), with a
+  recommendation for each. None of the 116 marked for disabling has been switched off yet.
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
 copy of the repository and run `scripts/run_audits.py` there.
