@@ -64,7 +64,18 @@ GLOBAL = {
 			name = nuclear_weapon_stockpile
 			value = 2
 		}
+		# Its first bomb was in 1945, so the next ones come at the faster rate, and no other country counts as first
+		set_variable = {
+			name = nuclear_weapons_program_first_nuke_done
+			value = 1
+		}
+		set_variable = {
+			name = nuclear_program_first_device_year
+			value = 1945
+		}
+		set_variable = { name = is_world_first_nuclear_power value = yes }
 	}
+	set_global_variable = { name = world_first_nuclear_weapon value = yes }
 	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
 	# pulse ranks each country's parties.
 	te_late_start_first_past_the_post = { TAG = USA }

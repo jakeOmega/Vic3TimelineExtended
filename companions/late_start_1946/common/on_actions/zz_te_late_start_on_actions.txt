@@ -10,6 +10,7 @@ on_monthly_pulse = {
 	on_actions = {
 		te_late_start_selfcheck_month
 		te_late_start_united_nations
+		te_late_start_nuclear_programs
 		te_late_start_settlements
 	}
 }
@@ -164,6 +165,21 @@ te_late_start_united_nations = {
 			te_late_start_join_un = { TAG = URU SEAT = no }
 			te_late_start_join_un = { TAG = VNZ SEAT = no }
 			te_late_start_join_un = { TAG = YUG SEAT = no }
+		}
+	}
+}
+
+# The nuclear programs under way in 1946. The main mod's entry opens unfunded, so each gets its steps once the entry is
+# there. A step is a point a month toward the 100 of a first bomb: at 2 the Soviet Union would have its bomb late in
+# 1949, and at 1 Britain in 1953 (it was August 1949 and October 1952). After the first, a step is worth ten times as
+# much. The AI changes the funding as it likes from then on.
+te_late_start_nuclear_programs = {
+	effect = {
+		if = {
+			limit = { game_date < 1947.1.1 }
+			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 5 }
+			te_late_start_fund_nuclear_program = { TAG = RUS STEPS = 2 }
+			te_late_start_fund_nuclear_program = { TAG = GBR STEPS = 1 }
 		}
 	}
 }

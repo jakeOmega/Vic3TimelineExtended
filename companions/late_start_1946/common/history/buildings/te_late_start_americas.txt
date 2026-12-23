@@ -18238,7 +18238,7 @@ BUILDINGS = {
 					country = { country = "c:GBR" levels = 1 }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_analytical_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
+				activate_production_methods = { "pm_analytical_philosophy_department" "pm_military_research" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
 			}
 			create_building = {
 				building = "building_port"

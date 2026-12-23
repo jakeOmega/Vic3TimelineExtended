@@ -57,7 +57,8 @@ era 5 and half of era 6. Era 5 ends about 1920 and era 6 about 1945.
 - Grade a country on what it **could make and staff itself**, not on what it bought. A colony takes its own level, not
   its ruler's.
 - Use `techs` for exceptions: a name adds one, a `-` before it takes one away. **`nuclear_weapons` belongs to the United
-  States alone**, so any other country at military level 6 needs `-nuclear_weapons`. Jet engines and similar era 7 work
+  States, Britain and the Soviet Union alone**: the main mod runs a weapons program only for a country that has it, and
+  those two had begun theirs. Any other country at military level 6 needs `-nuclear_weapons`. Jet engines and similar era 7 work
   that was flying in 1945 can be added.
 - `show TAG` prints what a country ends up with. Read it, and fix anything absurd with `techs`.
 - One general source per country is enough for its levels. Consistency between countries matters more than precision, so
