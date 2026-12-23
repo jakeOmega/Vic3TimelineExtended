@@ -10,14 +10,14 @@ Madras and Mysore,HND,MADRAS;CIRCARS;KURNOOL;MYSORE,59000,MADRAS=28970;CIRCARS=1
 "Travancore, Cochin and Malabar",HND,TRAVANCORE,12140,TRAVANCORE=12140,650,57,19,45,,,"1941 census figures for districts and princely states, grouped by hand into the game's states and raised 6.5 percent to 1946"
 Andaman and Nicobar Islands,HND,PEGU,26,,550,75,10,20,,,"About 34,000 people in 1941, less the deaths under Japanese occupation"
 Burma,BUR,,17300,SHAN_STATES=1750;KACHIN=1900;MANDALAY=4850;PEGU=5400;ARAKAN=1200;TENASSERIM=2200,420,71,10,50,,,"The 1941 census counted 16.8 million. Income was far below the prewar level: oil, mines and mills were wrecked. About half the million Indians had fled"
-Ceylon,CEY,,6620,,1080,54,12,58,sinhala=70;tamil=29;british=1,,Census of March 1946: 6.66 million. Tamil takes in the Ceylon and plantation Tamils and the Tamil-speaking Moors
+Ceylon,CEY,,6620,,1080,54,12,58,sinhala=69;tamil=30;british=1,sri_lanka_demographics,"Census of March 1946: 6,657,000, 69 percent of them Sinhalese. Tamil takes in the Ceylon and plantation Tamils and the Tamil-speaking Moors"
 Maldives,MLD,,81,,500,70,10,60,,,An estimate from the censuses of 1931 and 1946
 Chagos Islands,GBR,CEYLON,1,,700,80,5,10,,,A few coconut plantations run from Mauritius
 Mauritius and Seychelles,GBR,INDIAN_OCEAN_TERRITORY,465,,1500,50,20,35,bihari=48;tamil=9;afro_antillean=36;hakka=3;french=4,,"About 430,000 on Mauritius and 35,000 on the Seychelles. The Creoles are shown as the nearest culture in the game"
 Reunion,FRA,INDIAN_OCEAN_TERRITORY,237,,1200,60,16,35,afro_antillean=60;french=25;tamil=13;hakka=2,,"Census of 1946: about 241,000. The Creoles are shown as the nearest culture in the game"
 Pondicherry and Karikal,FRA,MADRAS,285,,700,60,18,25,,,"Census of 1941 for French India less Chandernagore, Mahe and Yanam"
 "Goa, Daman and Diu",POR,GUJARAT;BOMBAY,650,BOMBAY=545;GUJARAT=105,750,62,12,22,,,"The Portuguese census of 1940 counted 541,000 in Goa"
-Malaya and Singapore,GBR,MALAYA,5150,,1150,60,13,38,malay=39;min=24;hakka=10;yue=15;tamil=10;panjabi=1;british=1,,"The 1947 census counted 5.85 million with Kedah and Perlis, which are in the next row. Singapore had 940,000"
+Malaya and Singapore,GBR,MALAYA,5150,,1150,60,13,38,malay=39;min=24;hakka=10;yue=15;tamil=10;panjabi=1;british=1,malaya_populations,"The 1947 census counted 4.91 million in the peninsula with Kedah and Perlis, which are in the next row, and about 0.94 million in Singapore"
 Kedah and Perlis,GBR,TENASSERIM,610,,800,78,7,30,malay=69;min=16;yue=5;tamil=9;thai=1,,"From the 1947 census: 625,000"
 Southern Siam,SIA,TENASSERIM,2200,,800,84,5,45,thai=70;malay=25;min=5,,"The peninsular provinces in the 1947 census, a little lower"
 British Borneo,GBR,NORTH_BORNEO,900,,800,80,7,15,dayak=52;malay=20;min=8;hakka=12;moro=8,,"From the 1947 census of Sarawak and Brunei (546,000 and 41,000) and the 1951 census of North Borneo (334,000)"
