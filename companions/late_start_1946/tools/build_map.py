@@ -4,7 +4,7 @@
     build_map.py                    write the game files
     build_map.py --check            list what is wrong in the tables, and any game file that is out of date
     build_map.py report [GROUP]     how many rows still have no source
-    build_map.py map PNG OUT [AREA] draw who owns what (needs the game's map_data/provinces.png)
+    build_map.py map PNG OUT [AREA] draw who owns what, striped where claimed (needs the game's map_data/provinces.png)
     build_map.py where AREA|STATE   each province's old owner, longitude and latitude, to write a split from
     build_map.py centers PNG        refresh data/province_centers.csv after the game's map changes
 """
@@ -329,7 +329,8 @@ def draw_map(png: str, out: str, area: str | None = None) -> None:
     names, index = _read_png(png)
     at = {name: i for i, name in enumerate(names)}
     colors = country_colors()
-    land = {p: tag.rstrip("*") for parts in ownership().values() for tag, ps in parts.items() for p in ps}
+    by_state = ownership()
+    land = {p: tag.rstrip("*") for parts in by_state.values() for tag, ps in parts.items() for p in ps}
     drawn = sorted(set(land.values()))
     owner = np.zeros(len(names), dtype=np.uint16)
     for p, tag in land.items():
@@ -339,6 +340,15 @@ def draw_map(png: str, out: str, area: str | None = None) -> None:
     palette = np.array([(188, 208, 222), *(colors.get(t, (255, 0, 255)) for t in drawn)], dtype=np.uint8)
     who = owner[index]
     image = palette[who]
+    ys, xs = np.indices(index.shape, dtype=np.int32)
+    band = (xs + ys) // 4
+    for area_name in [a for group in GROUPS.values() for a in group]:
+        for row in read_table(DATA / "states" / f"{area_name}.csv"):
+            for turn, claimant in enumerate(claimants := tags(row["claims"]), 1):
+                lost = [at[p.upper().replace("X", "x")] for tag, ps in by_state[row["state"]].items()
+                        if tag.rstrip("*") != claimant for p in ps]
+                stripe = np.isin(index, lost) & (band % (len(claimants) + 1) == turn)
+                image[stripe] = colors.get(claimant, (255, 0, 255))
     edge = np.zeros(who.shape, dtype=bool)
     edge[:, 1:] |= who[:, 1:] != who[:, :-1]
     edge[1:] |= who[1:] != who[:-1]
