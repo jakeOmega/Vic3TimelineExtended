@@ -18,6 +18,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:sorb
+		add_claim = c:CZH
 	}
 	s:STATE_UPPER_SILESIA = {
 		create_state = {
@@ -26,6 +27,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:polish
+		add_claim = c:CZH
 	}
 	s:STATE_GREATER_POLAND = {
 		create_state = {
@@ -94,7 +96,7 @@ STATES = {
 	}
 	s:STATE_BEKES = {
 		create_state = {
-			country = c:HUN
+			country = c:ROM
 			owned_provinces = { x5161A0 xAF5C60 xEAAEFA x9021A0 x134D95 x5D1E04 }
 		}
 		add_homeland = cu:hungarian
@@ -103,7 +105,11 @@ STATES = {
 	s:STATE_TRANSDANUBIA = {
 		create_state = {
 			country = c:HUN
-			owned_provinces = { xF0E001 x6F8D2A x716180 x27F483 x3C6913 xCF2020 x906A5F x715F5D xCACEBC xC139B7 xCFDFDF x2668FB xB02121 x1CAC04 xA709B7 x124D73 x30A020 }
+			owned_provinces = { xF0E001 x6F8D2A x716180 x27F483 x3C6913 xCF2020 x906A5F x715F5D xCACEBC xC139B7 xCFDFDF x2668FB xB02121 x1CAC04 x30A020 }
+		}
+		create_state = {
+			country = c:YUG
+			owned_provinces = { xA709B7 x124D73 }
 		}
 		add_homeland = cu:hungarian
 	}
@@ -118,11 +124,7 @@ STATES = {
 	s:STATE_BANAT = {
 		create_state = {
 			country = c:ROM
-			owned_provinces = { x90E021 x1161A0 x15C7D1 x078D13 x2C0A00 x4D9139 xD1FEBD }
-		}
-		create_state = {
-			country = c:YUG
-			owned_provinces = { xF56517 xC381B6 }
+			owned_provinces = { x90E021 x1161A0 x15C7D1 xF56517 x078D13 xC381B6 x2C0A00 x4D9139 xD1FEBD }
 		}
 		add_homeland = cu:hungarian
 		add_homeland = cu:romanian
