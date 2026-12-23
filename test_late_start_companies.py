@@ -50,6 +50,26 @@ class CompaniesTest(unittest.TestCase):
                 if m[2] in self.tool.PUBLIC:
                     self.assertNotIn("company = ", m[3])
 
+    def test_oil_companies_own_wells_abroad_unless_that_is_switched_off(self):
+        def abroad(tool):
+            files = tool.hand_over(self.before)
+            found, land = set(), ""
+            for path in self.before:
+                for m in re.finditer(r'region_state:(\w+) = |company = \{ type = \w+ country = "c:(\w+)"', files[path]):
+                    land = m[1] or land
+                    if m[2] and m[2] != land:
+                        found.add((m[2], land))
+            return found, files[tool.CHECKS]
+        found, checks = abroad(self.tool)
+        self.assertLessEqual({("GBR", "PER"), ("GBR", "IRQ"), ("USA", "VNZ"), ("NET", "VNZ")}, found)
+        self.assertIn("c:PER ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:GBR", checks)
+        self.assertIn("late_start_companies_abroad", checks)
+        tool = load_tool("build_companies")
+        tool.ABROAD = False
+        found, checks = abroad(tool)
+        self.assertEqual(set(), {pair for pair in found if tool.foreign(*pair)})
+        self.assertNotIn("late_start_companies_abroad", checks)
+
     def test_a_second_run_is_refused(self):
         """It would give the companies a share of what is left."""
         with self.assertRaisesRegex(ValueError, "run build_economy.py first"):
@@ -113,7 +133,7 @@ class ProblemsTest(unittest.TestCase):
         for values, text in (
                 ({"headquarters": "BAVARIA"}, "USA does not hold BAVARIA"),
                 ({"holdings": "textile_mill=10"}, "can't own textile_mill"),
-                ({"holdings": "DEI:steel_mill=10"}, "DEI is not a subject of USA"),
+                ({"holdings": "QQQ:steel_mill=10"}, "QQQ owns no land"),
                 ({"holdings": "steel_mill=101"}, "101% of USA's steel_mill"),
                 ({"size": "0", "strategy": "0"}, "under 50"),
                 ({"founded": "1961.1.1"}, "founded 1961"),

@@ -32,8 +32,8 @@ for size and dates have a source where `sources` names one. The marks, and every
 A company needs 50 points. A country takes the highest scores, but not two companies with the same main business, and at
 most one fewer than its limit, so that the player and the AI can found one of their own. `status` says what became of each:
 `pick`; `no`, with the reason in `basis`; `blocked`, where the start itself keeps it out (seized German trusts, railways and
-ports, which the start gives to the state); and `abroad`, foreign oil companies that should be owned from London or New
-York, which waits until a test shows that a company may own land in a country that isn't its subject.
+ports, which the start gives to the state); and `abroad`, a company that was really a branch of one in another country,
+which owns its buildings instead.
 
 Three kinds of country needed an answer of their own:
 
@@ -54,6 +54,12 @@ be out of date, such as Bolckow Vaughan (Dorman Long by 1946).
 where most are. The highest score chooses first. If the percentages come to fewer than five levels, the company gets more of
 the same buildings, and if there aren't five at all, it is left out until there are. So nothing here depends on today's
 building levels.
+
+Holdings may lie in any country: Anglo-Iranian owns Iran's wells, and Standard Oil (New Jersey), Shell and Anglo-Iranian
+share Venezuela's and Iraq's. Vanilla starts with companies owning land only in their country's subjects, but with Dutch
+investors owning part of a trade center in independent Japan, without a treaty on investment. So this should work, and the
+self-check `late_start_companies_abroad` says whether it did. If it didn't, set `ABROAD = False` in the tool and run
+`build_economy.py`: the wells go back to local owners. No treaty gives these companies the right to build more there.
 
 `build_economy.py` calls `hand_over()` as its last step. Without it, `python3 tools/build_companies.py` does the same to the
 building files on disk, once. `report` prints each company's score and levels, `wanted` what the start lacks for the ones
@@ -78,20 +84,21 @@ percent either way, because trade in it settles differently after any change. No
 
 ## Buildings the start lacks
 
-`build_companies.py wanted` prints the current list. On December 23 the gaps that history argues against, whatever the
-companies need, were: Japan without shipyards, silk, chemicals or copper; British India without textile mills; Australia
-without iron or coal; South Africa without gold; the British zone of Germany without cars or chemicals; Burma, the Dutch
-East Indies and Saudi Arabia without oil; Bolivia with one mine; Austria, Chile and the Philippines without the one
-industry their company needs.
+`build_companies.py wanted` prints the current list. After 18ed049 the gaps that history argues against, whatever the
+companies need, are: South Africa without gold; Saudi Arabia and Kuwait without oil, and Iran and Iraq with next to none;
+Japan without silk; Bolivia with one mine; Chile and Austria without arms factories. Thirteen more companies are a few
+levels short of five, in Cuba, Brazil, Sweden, Switzerland, Denmark, the German zones and elsewhere.
 
 ## To check in the game
 
 1. `TE_SELF_CHECK OK late_start_companies` in the first month and in January 1947.
-2. A few headquarters stand in the right states, with the levels that `report` gives: US Steel (Pennsylvania), Azneft
+2. `TE_SELF_CHECK OK late_start_companies_abroad` at the same times. `TE_LATE_START company abroad` lists each country's
+   holdings in another; the ones marked `(subject)` are what vanilla does too, so if they say NO, the check is wrong.
+3. A few headquarters stand in the right states, with the levels that `report` gives: US Steel (Pennsylvania), Azneft
    (Azerbaijan), Royal Dutch Shell (Holland, once the East Indies have oil) and Bayer (North Rhine).
-3. The Soviet headquarters runs as "government run", and its levels no longer count as the state's.
-4. No country is over its limit in the companies panel: the United States shows 6 of 7.
-5. Private Actors gives each company its firm in the first month, and nothing in `error.log` names a company.
-6. The new names show, such as Pemex and Vickers-Armstrongs, in the panel and in Private Actors.
-7. Misr isn't led by Talaat Harb.
-8. The census of August 1947 against the run before: GDP of the big six, and offices' share of jobs.
+4. The Soviet headquarters runs as "government run", and its levels no longer count as the state's.
+5. No country is over its limit in the companies panel: the United States shows 6 of 7.
+6. Private Actors gives each company its firm in the first month, and nothing in `error.log` names a company.
+7. The new names show, such as Pemex and Vickers-Armstrongs, in the panel and in Private Actors.
+8. Misr isn't led by Talaat Harb.
+9. The census of August 1947 against the run before: GDP of the big six, and offices' share of jobs.

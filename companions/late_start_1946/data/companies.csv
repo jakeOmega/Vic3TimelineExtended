@@ -1,5 +1,5 @@
 country,type,name,headquarters,founded,size,strategy,fit,politics,status,holdings,sources,basis
-USA,standard_oil,Standard Oil (New Jersey),NEW_YORK,1882.8.5,5,5,4,4,pick,oil_rig=15,ftc_big_ten;us_assets,Largest manufacturer in America by assets in 1948 (3.5 billion dollars). Oil ran the war economy. The trust was broken up in 1911 and the New Jersey company was its main heir
+USA,standard_oil,Standard Oil (New Jersey),NEW_YORK,1882.8.5,5,5,4,4,pick,oil_rig=15;VNZ:oil_rig=50;IRQ:oil_rig=25;ARA:oil_rig=100,ftc_big_ten;us_assets,"Largest manufacturer in America by assets in 1948 (3.5 billion dollars). Oil ran the war economy. The trust was broken up in 1911 and the New Jersey company was its main heir. Owned most of Venezuela's oil through Creole and a share of Iraq's. The Saudi concession was held by two other heirs of the trust (California and Texas), and New Jersey bought in later; the wells go to this one for want of theirs"
 USA,us_steel,,PENNSYLVANIA,1901.2.25,5,5,5,4,pick,steel_mill=33;iron_mine=30;coal_mine=5,ftc_big_ten;us_assets,"Third by assets in 1948 (2.5 billion dollars), about a third of American steel, and the company every steel strike was settled with"
 USA,general_electric,,NEW_YORK,1892.4.15,5,4,5,3,pick,electrics_industry=25;electrics_industry_radio=15,ftc_big_ten;us_assets,"Ninth by assets in 1948 (1.2 billion dollars). Turbines, radar and jet engines"
 USA,dupont,,DELAWARE,1802.7.19,5,4,5,3,pick,chemical_plant=20;synthetics_plant_rubber=10;explosives_factory=35,ftc_big_ten;us_assets,"Eighth by assets in 1948 (1.2 billion dollars). Nylon, explosives and the Hanford plutonium works"
@@ -27,9 +27,9 @@ CHL,csfa,,ANTOFAGASTA,1872.11.18,2,3,2,2,no,,,Nitrates had long passed to larger
 PEU,eea,,LIMA,1906.1.1,3,3,5,2,pick,power_plant=60,,Lima's power and tramways
 BOL,estanifera_llallagua,Patiño Mines,POTOSI,1924.7.5,5,5,5,5,pick,lead_mine=50;copper_mine=50,patino,"Owned the Llallagua mine and, by itself, a large part of an economy that lived on tin. Governments rose and fell by it until 1952. The game has no tin, so lead and copper stand for it"
 VNZ,electricidad_de_caracas,,MIRANDA,1895.11.27,3,3,5,1,pick,power_plant=50,,Caracas's power company
-VNZ,caribbean_petroleum,,ZULIA,1912.1.1,5,5,4,4,abroad,oil_rig=35,,"Shell's Venezuelan company. Should be owned from the Netherlands and Britain, not from Caracas"
+VNZ,caribbean_petroleum,,ZULIA,1912.1.1,5,5,4,4,abroad,,,"Shell's Venezuelan company, so Royal Dutch Shell owns its wells. Standard Oil (New Jersey) has the larger share"
 GBR,armstrong_whitworth,Vickers-Armstrongs,YORKSHIRE,1927.10.31,5,5,4,3,pick,shipyard=30;motor_industry=10;munition_plant=30,uk_employers_1935;uk_employers_1955,"Armstrong Whitworth merged into it in 1927. 44,000 workers in 1935 and 70,000 in 1955. Warships, tanks, guns and aircraft"
-GBR,bp,Anglo-Iranian Oil Company,HOME_COUNTIES,1909.4.14,4,5,5,5,pick,oil_rig=60,abadan,"Half owned by the government, and owner of the Abadan refinery. Its Iranian fields are in the list of holdings abroad"
+GBR,bp,Anglo-Iranian Oil Company,HOME_COUNTIES,1909.4.14,4,5,5,5,pick,oil_rig=60;PER:oil_rig=100;IRQ:oil_rig=25;KUW:oil_rig=50,abadan,"Half owned by the government, and owner of the Abadan refinery and every well in Iran, with a share of Iraq's and half of Kuwait's"
 GBR,rolls_royce,,MIDLANDS,1906.3.15,3,5,5,3,pick,aerospace_industry=30;motor_industry=5,uk_employers_1955,"Merlin and jet engines. 37,500 workers by 1955"
 GBR,bolckow_vaughan,Dorman Long,YORKSHIRE,1889.1.1,4,4,4,3,pick,steel_mill=15;iron_mine=10;coal_mine=3,uk_employers_1935;uk_employers_1955,"Bolckow Vaughan merged into it in 1929. 27,000 workers in 1935. Labour had promised to nationalize steel"
 GBR,j_p_coats,,LOWLANDS,1830.1.1,4,2,5,1,pick,textile_mill=12,,Thread. Among the largest British firms by value before the war
@@ -49,7 +49,7 @@ FRA,fcm,,PROVENCE,1856.1.1,2,3,5,2,no,shipyard=30,,Shipyards at La Seyne
 FRA,societe_mokta_el_hadid,,CONSTANTINE,1865.1.1,2,2,4,2,no,iron_mine=10,,Algerian iron
 FRA,dmc,,BURGUNDY,1746.1.1,2,1,5,1,no,textile_mill=5,,Cotton thread
 FRA,dassault_aviation,,ILE_DE_FRANCE,1929.1.1,1,3,4,2,no,,,Marcel Bloch came back from Buchenwald in 1945 and took the name Dassault in 1947
-NET,shell,Royal Dutch Shell,HOLLAND,1907.4.23,5,5,5,4,pick,oil_rig=70;DEI:oil_rig=60;chemical_plant=15;synthetics_plant_rubber=20,,Forty percent British. Its Dutch head office came home from Curaçao after the war
+NET,shell,Royal Dutch Shell,HOLLAND,1907.4.23,5,5,5,4,pick,oil_rig=70;DEI:oil_rig=60;chemical_plant=15;synthetics_plant_rubber=20;VNZ:oil_rig=35;IRQ:oil_rig=25,,"Forty percent British. Its Dutch head office came home from Curaçao after the war. Second in Venezuela, with a share of Iraq's oil"
 NET,philips,,GELRE,1891.5.15,4,4,5,2,pick,electrics_industry=60;electrics_industry_radio=60,,The largest Dutch manufacturer
 NET,nhm,,HOLLAND,1824.3.29,3,3,5,3,pick,DEI:coffee_plantation=20;DEI:sugar_plantation=30;DEI:dye_plantation=20,,"Bank and owner of Java estates, which the Indonesian revolution put at risk"
 NET,van_vlissingen_en_dudok_van_heel,Werkspoor,HOLLAND,1827.1.1,2,3,4,1,pick,motor_industry=40;tooling_workshop=10,,"The name the firm took. Engines, trains and bridges"
@@ -107,9 +107,9 @@ EGY,suez_company,,SINAI,1858.12.15,4,5,5,5,pick,trade_center=30,,"An Egyptian co
 MOR,office_cherifien_des_phosphates,,MARRAKECH,1920.8.7,5,5,5,4,pick,sulfur_mine=80;chemical_plant=60,ocp,The protectorate's state phosphate company
 SAF,de_beers,,CAPE_COLONY,1888.3.13,5,4,4,4,pick,gold_mine=30,,"Diamonds, and through Anglo American much of the gold"
 ETH,imperial_ethiopian_railways,,OROMIA,1908.1.1,4,4,3,4,blocked,,,"The French line from Djibouti, still under British military control. The start gives railways to the state"
-PER,anglo_persian_oil,,KHUZESTAN,1909.4.14,5,5,3,5,abroad,oil_rig=100,abadan,"The same firm as the British one, so Iran should not hold it as its own. All its wells should be owned from Britain"
-IRQ,turkish_petroleum,Iraq Petroleum Company,MOSUL,1912.1.1,5,5,4,5,abroad,oil_rig=100,,"Owned by British, French, Dutch and American companies, not from Baghdad"
-ARA,saudi_aramco,Arabian American Oil Company,NEJD,1933.11.8,5,5,4,4,abroad,oil_rig=100,,American-owned. Took the name in 1944
+PER,anglo_persian_oil,,KHUZESTAN,1909.4.14,5,5,3,5,abroad,,abadan,"The same firm as Anglo-Iranian, which owns its wells from London"
+IRQ,turkish_petroleum,Iraq Petroleum Company,MOSUL,1912.1.1,5,5,4,5,abroad,,,"Owned in equal shares by British, Dutch, American and French companies. The first three own its wells; the game has no French one"
+ARA,saudi_aramco,Arabian American Oil Company,NEJD,1933.11.8,5,5,4,4,abroad,,,"American-owned. Took the name in 1944. In the United States it would score just under Boeing, with no slot left, so Standard Oil owns its wells"
 AFG,da_afghan_nassaji_sherkat,,BALKH,1937.1.1,4,2,5,2,pick,textile_mill=80,,"Cotton mills of the north, backed by the national bank"
 HND,tata,,BOMBAY,1868.1.1,5,5,5,4,pick,steel_mill=70;textile_mill=3,tata_steel,Jamshedpur was the largest steel plant in the British Empire in 1939
 HND,bengal_coal_company,,WEST_BENGAL,1843.1.1,3,4,5,1,pick,coal_mine=8,,Coal of the Raniganj field
