@@ -327,8 +327,8 @@ class ArmyLimitTests(unittest.TestCase):
         self.assertEqual(ARMY.count("te_ta_army_ai_cut = yes"), 1)
 
     def test_the_ai_wants_no_army_over_its_limit(self):
-        inject = strip_comments(read("common/script_values/zz_te_army_limit_injections.txt"))
-        body = block(inject, "INJECT:wanted_army_size_script_value = {")
+        inject = strip_comments(read("common/script_values/zz_te_ai_army_size.txt"))
+        body = block(inject, "wanted_army_size_script_value = {")
         self.assertIn("max = var:te_ta_army_limit", body)
 
 
