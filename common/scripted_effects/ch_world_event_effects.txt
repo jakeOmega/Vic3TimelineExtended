@@ -4,22 +4,50 @@
 # awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
 # ============================================================================
 
-# Once a month for the world, from the monthly country on-action behind the
-# lock ch_we_tick_lock. Founds each event when its condition first holds, then
-# moves each one on a month.
+# Once a month for the world, from te_we_month_on_action (on_monthly_pulse, no
+# scope). It ran from the monthly country pulse behind a 25-day lock, but that
+# pulse falls on a different day per country, so the world's month came round
+# every 25 days or so. Founds each event when its condition first holds, then
+# moves each one on a month. The Fair and the Games begin once the journal
+# entry can open, since nobody can bid before.
 ch_we_monthly = {
 	if = {
-		limit = { NOT = { has_global_variable = ch_we_fair_stage } }
+		limit = {
+			NOT = { has_global_variable = ch_we_fair_stage }
+			any_country = { ch_we_knows_mass_media = yes }
+		}
 		set_global_variable = { name = ch_we_fair_stage value = 0 }
 		set_global_variable = { name = ch_we_fair_timer value = 6 }
 	}
+	# A save from when the Fair was called from the first month.
+	else_if = {
+		limit = {
+			has_global_variable = ch_we_fair_stage
+			global_var:ch_we_fair_stage < 2
+			NOT = { any_country = { ch_we_knows_mass_media = yes } }
+		}
+		remove_global_variable = ch_we_fair_stage
+		remove_global_variable = ch_we_fair_timer
+	}
+	# Bids are open to countries with the journal entry, so to none before the
+	# world has Mass Media. The Games can be revived long before that.
+	if = {
+		limit = { any_country = { has_journal_entry = je_cultural_hegemony } }
+		set_global_variable = { name = ch_we_bids_on value = yes }
+	}
+	else_if = {
+		limit = { has_global_variable = ch_we_bids_on }
+		remove_global_variable = ch_we_bids_on
+	}
+	ch_we_games_greece = yes
 	if = {
 		limit = {
 			NOT = { has_global_variable = ch_we_games_stage }
 			any_country = { ch_we_knows_mass_media = yes }
 		}
 		set_global_variable = { name = ch_we_games_stage value = 0 }
-		set_global_variable = { name = ch_we_games_timer value = 6 }
+		# a year behind the Fair's
+		set_global_variable = { name = ch_we_games_timer value = 18 }
 	}
 	if = {
 		limit = {
@@ -118,6 +146,13 @@ ch_we_tick = {
 				}
 				ch_we_place_bid = { E = $E$ TIER = 1 }
 			}
+			if = {
+				limit = {
+					global_var:ch_we_code_now = 2
+					NOT = { has_global_variable = ch_we_bids_on }
+				}
+				ch_we_games_enter_all = yes
+			}
 			te_we_bidders = { E = $E$ }
 		}
 		# ---- the award ----
@@ -199,10 +234,14 @@ ch_we_tick = {
 						limit = { has_modifier = ch_we_$E$_building }
 						remove_modifier = ch_we_$E$_building
 					}
-					add_modifier = {
-						name = ch_we_$E$_building
-						months = 45
-						multiplier = ch_we_weekly_cost
+					# a host drawn without a bid (0) builds for nothing
+					if = {
+						limit = { var:ch_we_$E$_bid >= 1 }
+						add_modifier = {
+							name = ch_we_$E$_building
+							months = 45
+							multiplier = ch_we_weekly_cost
+						}
 					}
 				}
 				# A player who bid hears of it in an event, any other in the
@@ -210,11 +249,17 @@ ch_we_tick = {
 				every_country = {
 					limit = {
 						is_ai = no
-						has_journal_entry = je_cultural_hegemony
+						OR = {
+							has_journal_entry = je_cultural_hegemony
+							NOT = { has_global_variable = ch_we_bids_on }
+						}
 					}
 					set_variable = { name = ch_we_event_code value = $CODE$ }
 					if = {
-						limit = { has_variable = ch_we_$E$_bid }
+						limit = {
+							has_variable = ch_we_$E$_bid
+							var:ch_we_$E$_bid >= 1
+						}
 						trigger_event = { id = ch_world_events.5 }
 					}
 					else = {
@@ -261,9 +306,13 @@ ch_we_tick = {
 			}
 			global_var:ch_we_$E$_host = { save_scope_as = ch_we_host }
 			# halfway: about half of builds pass without incident. The rest
-			# draw one of five, never the one this host saw last.
+			# draw one of five, never the one this host saw last. A host that
+			# pays nothing for its building has no bill to argue over.
 			if = {
-				limit = { global_var:ch_we_$E$_timer = 22 }
+				limit = {
+					global_var:ch_we_$E$_timer = 22
+					scope:ch_we_host = { has_modifier = ch_we_$E$_building }
+				}
 				scope:ch_we_host = {
 					set_variable = { name = ch_we_event_code value = $CODE$ }
 					random = {
@@ -386,7 +435,10 @@ ch_we_tick = {
 				every_country = {
 					limit = {
 						is_ai = no
-						has_journal_entry = je_cultural_hegemony
+						OR = {
+							has_journal_entry = je_cultural_hegemony
+							NOT = { has_global_variable = ch_we_bids_on }
+						}
 						NOT = { this = scope:ch_we_host }
 					}
 					post_notification = ch_we_held_$E$
@@ -396,7 +448,13 @@ ch_we_tick = {
 					limit = { global_var:ch_we_code_now > 1 }
 					every_country = {
 						limit = {
-							has_journal_entry = je_cultural_hegemony
+							OR = {
+								has_journal_entry = je_cultural_hegemony
+								AND = {
+									NOT = { has_global_variable = ch_we_bids_on }
+									NOT = { is_country_type = decentralized }
+								}
+							}
 							NOT = { has_variable = ch_we_$E$_boycott }
 						}
 						if = {
@@ -556,7 +614,11 @@ ch_we_show_hosting = {
 	show_as_tooltip = {
 		add_modifier = { name = ch_we_hosting months = 12 }
 	}
-	custom_tooltip = ch_we_hosting_tt
+	# Soft Power comes with the journal entry
+	if = {
+		limit = { has_journal_entry = je_cultural_hegemony }
+		custom_tooltip = ch_we_hosting_tt
+	}
 	# the Games and the Cup: the host sends a team too
 	if = {
 		limit = {
@@ -572,5 +634,81 @@ ch_we_show_hosting = {
 				multiplier = ch_we_part_score
 			}
 		}
+	}
+}
+
+# The Games and the base game's decision Revive the Olympic Games, which only
+# Greece can take and which sets var:revive_olympics_decision_taken on it. Once
+# in a game (global_var:ch_we_greek_games) Greece hosts without a bid and at no
+# cost: it founds the Games if nobody has, and otherwise hosts the next ones no
+# host is chosen for yet. Without the decision the Games wait for Mass Media
+# (ch_we_monthly). From ch_we_monthly, before the Games' tick.
+ch_we_games_greece = {
+	# bids open while a draw without them stands: call it again, with bids
+	if = {
+		limit = {
+			has_global_variable = ch_we_bids_on
+			has_global_variable = ch_we_games_stage
+			global_var:ch_we_games_stage = 1
+			any_country = { var:ch_we_games_bid ?= 0 }
+		}
+		every_country = {
+			limit = { var:ch_we_games_bid ?= 0 }
+			remove_variable = ch_we_games_bid
+			remove_variable = ch_we_games_w
+		}
+		set_global_variable = { name = ch_we_games_stage value = 0 }
+		set_global_variable = { name = ch_we_games_timer value = 1 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_variable = ch_we_greek_games }
+			ch_we_greece_revived = yes
+		}
+		c:GRE = { save_scope_as = ch_we_winner }
+		if = {
+			limit = { NOT = { has_global_variable = ch_we_games_stage } }
+			ch_we_games_to_greece = { MONTHS = ch_we_first_games_months NEWS = ch_we_games_revived }
+		}
+		else_if = {
+			# the month the call would open
+			limit = {
+				global_var:ch_we_games_stage = 0
+				global_var:ch_we_games_timer <= 1
+			}
+			ch_we_games_to_greece = { MONTHS = ch_we_no_call_months NEWS = ch_we_games_to_athens }
+		}
+	}
+}
+
+# $MONTHS$ until Greece (scope:ch_we_winner) holds the Games, one more than that
+# since the tick that follows takes one off; $NEWS$ what the players are told.
+ch_we_games_to_greece = {
+	set_global_variable = { name = ch_we_greek_games value = yes }
+	set_global_variable = { name = ch_we_games_stage value = 2 }
+	set_global_variable = { name = ch_we_games_timer value = $MONTHS$ }
+	set_global_variable = { name = ch_we_games_boycotts value = 0 }
+	set_global_variable = { name = ch_we_games_host value = scope:ch_we_winner }
+	scope:ch_we_winner = {
+		set_variable = { name = ch_we_games_spike value = ch_we_spike_base }
+	}
+	every_country = {
+		limit = { is_ai = no }
+		post_notification = $NEWS$
+	}
+}
+
+# Before anyone can bid, every country that knows Organized Sports and is at
+# peace stands for the Games at a bid of 0, and the draw goes by its quality and
+# its rank (ch_we_no_bid_weight).
+ch_we_games_enter_all = {
+	every_country = {
+		limit = {
+			has_technology_researched = organized_sports
+			NOT = { is_country_type = decentralized }
+			is_at_war = no
+		}
+		set_variable = { name = ch_we_games_bid value = 0 }
+		set_variable = { name = ch_we_games_w value = ch_we_no_bid_weight }
 	}
 }

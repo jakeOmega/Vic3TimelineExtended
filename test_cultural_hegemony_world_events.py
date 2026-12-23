@@ -1,6 +1,7 @@
 """Cultural Hegemony's World Events (docs/systems/mod_systems/cultural_hegemony.md § World Events): the World's
 Fair, the Olympic Games and the World Cup are called, awarded by a weighted draw among bidders, built for and held,
 from one monthly tick; a bid pays what its tooltip says and a loser gets half back."""
+import json
 import re
 import unittest
 from decimal import Decimal
@@ -45,11 +46,18 @@ def loc():
 
 
 class TickTests(unittest.TestCase):
-    def test_the_world_ticks_once_a_month_behind_a_lock(self):
-        hook = read(ON_ACTIONS)
-        self.assertRegex(hook, r"(?s)limit = \{ NOT = \{ has_global_variable = ch_we_tick_lock \} \}\s*"
-                               r"set_global_variable = \{ name = ch_we_tick_lock value = yes days = 25 \}\s*"
-                               r"ch_we_monthly = yes")
+    def test_the_world_ticks_on_the_worlds_month(self):
+        """The country pulse falls on a different day per country, so a timed lock behind it lets a tick through every
+        25 days or so."""
+        self.assertNotIn("ch_we_monthly = yes", read(ON_ACTIONS))
+        hook = read(ON_ACTIONS.with_name("te_world_event_on_actions.txt"))
+        self.assertRegex(hook, r"(?s)on_monthly_pulse = \{\s*on_actions = \{ te_we_month_on_action \}")
+        self.assertRegex(block(hook, "te_we_month_on_action"), r"(?s)ch_we_monthly = yes.*te_we_month = yes")
+
+    def test_the_fair_waits_until_someone_can_bid(self):
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertRegex(monthly, r"(?s)NOT = \{ has_global_variable = ch_we_fair_stage \}\s*"
+                                  r"any_country = \{ ch_we_knows_mass_media = yes \}")
 
     def test_each_event_is_ticked_with_its_own_code(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")
@@ -170,7 +178,7 @@ class HostingTests(unittest.TestCase):
                 body = block(events, f"ch_world_events.{num}")
                 self.assertTrue(text[f"ch_world_events.{num}.d"].startswith("$ch_we_runup_line$"))
                 self.assertEqual(body.count("custom_tooltip = ch_we_runup_tt"), body.count("option = {"))
-        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+) \}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
+        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+)\s*scope:ch_we_host = \{ has_modifier = ch_we_\$E\$_building \}\s*\}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
         self.assertIn(f"about {months.group(1)} months", text["ch_we_runup_line"])
         for outcome in ("triumph", "scandal", "protest", "empty"):
             self.assertTrue(text[f"ch_world_events.20.d_{outcome}"].startswith("$ch_we_held_line$"))
@@ -202,6 +210,19 @@ class HostingTests(unittest.TestCase):
         self.assertLess(tick.index("name = ch_we_gain value = var:ch_we_$E$_spike"), tick.index("remove_variable = ch_we_$E$_spike"))
         self.assertIn(f"falls by {constants(values)['ch_we_pull_decay']} at each recount", text["ch_we_held_total_even_tt"])
 
+    def test_a_build_events_bill_prints_a_short_sum(self):
+        """The engine's own line printed "loses £-8671242882.21" for a late game's bill (seen in game, 2026-12-22)."""
+        events, wrapped = read(EVENTS), r"text = ch_we_incident_cost_tt\s*add_treasury = \{ value = ch_we_incident_cost multiply = -1 \}"
+        self.assertEqual(len(re.findall(wrapped, events)), events.count("add_treasury = {"))
+        self.assertIn("ScriptValue('ch_we_incident_cost')|K]", loc()["ch_we_incident_cost_tt"])
+
+    def test_the_text_agrees_with_a_plural_event_name(self):
+        # "Olympic Games" is plural, so no present-tense verb may follow the event's name
+        for key, value in loc().items():
+            if key.startswith(("ch_we_", "ch_world_events.")):
+                with self.subTest(key=key):
+                    self.assertNotRegex(value, r"GetCustom\('ch_we_event_name'\)\] (has|is|was|opens|adds)\b")
+
     def test_other_players_are_told_an_event_was_held(self):
         self.assertIn("post_notification = ch_we_held_$E$", block(read(EFFECTS), "ch_we_tick"))
         messages, text = read(ROOT / "common/messages/ch_world_event_messages.txt"), loc()
@@ -213,7 +234,8 @@ class HostingTests(unittest.TestCase):
     def test_only_the_games_and_the_cup_have_teams(self):
         tick = block(read(EFFECTS), "ch_we_tick")
         self.assertRegex(tick, r"(?s)limit = \{ global_var:ch_we_code_now > 1 \}\s*every_country = \{\s*limit = \{\s*"
-                               r"has_journal_entry = je_cultural_hegemony\s*NOT = \{ has_variable = ch_we_\$E\$_boycott \}")
+                               r"OR = \{\s*has_journal_entry = je_cultural_hegemony\s*AND = \{\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*"
+                               r"NOT = \{ is_country_type = decentralized \}\s*\}\s*\}\s*NOT = \{ has_variable = ch_we_\$E\$_boycott \}")
         self.assertEqual(KEYS["fair"], 1)
 
     def test_a_build_incident_never_repeats_for_a_host(self):
@@ -247,6 +269,54 @@ class HostingTests(unittest.TestCase):
                 continue
             with self.subTest(key=key):
                 self.assertIn(key, text)
+
+
+class GreeceTests(unittest.TestCase):
+    """The owner, 2026-12-22: the base game's decision founds the Games, first held in Greece; a host is drawn until
+    bids open; a late decision gives Greece the next Games; without it they start as before."""
+
+    def test_the_decision_still_sets_what_the_trigger_reads(self):
+        decision = json.loads((ROOT / "vanilla_parsed/common/decisions.json").read_text())["revive_olympic_games_decision"]
+        self.assertIn('"when_taken"', json.dumps(decision))
+        self.assertIn("revive_olympics_decision_taken", json.dumps(decision[1]["when_taken"]))
+        self.assertIn("has_variable = revive_olympics_decision_taken", block(read(TRIGGERS), "ch_we_greece_revived"))
+
+    def test_greece_founds_the_games_or_gets_the_next_once(self):
+        greece = block(read(EFFECTS), "ch_we_games_greece")
+        self.assertRegex(greece, r"NOT = \{ has_global_variable = ch_we_greek_games \}\s*ch_we_greece_revived = yes")
+        self.assertRegex(greece, r"NOT = \{ has_global_variable = ch_we_games_stage \} \}\s*ch_we_games_to_greece = \{ MONTHS = ch_we_first_games_months")
+        self.assertRegex(greece, r"ch_we_games_stage = 0\s*global_var:ch_we_games_timer <= 1\s*\}\s*ch_we_games_to_greece = \{ MONTHS = ch_we_no_call_months")
+        give = block(read(EFFECTS), "ch_we_games_to_greece")
+        self.assertIn("set_global_variable = { name = ch_we_greek_games value = yes }", give)
+        self.assertNotIn("add_treasury", give)
+        # before the Mass Media founding, and before the tick
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertLess(monthly.index("ch_we_games_greece = yes"), monthly.index("name = ch_we_games_stage value = 0"))
+        # the tick takes a month off at once
+        c = constants(read(VALUES))
+        self.assertEqual(c["ch_we_first_games_months"], 2 * 12 + 1)
+        self.assertEqual(c["ch_we_no_call_months"], c["ch_we_call_months"] + c["ch_we_build_months"] + 1)
+        self.assertIn("in two years", loc()["notification_ch_we_games_revived_desc"])
+        self.assertIn("two years later", read(LOC_DIR / "replace/timeline_extended_override_l_english.yml"))
+
+    def test_a_host_without_a_bid_pays_nothing(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*add_modifier = \{\s*name = ch_we_\$E\$_building")
+        self.assertRegex(tick, r"global_var:ch_we_code_now = 2\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*\}\s*ch_we_games_enter_all = yes")
+        enter = block(read(EFFECTS), "ch_we_games_enter_all")
+        self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
+        self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
+
+    def test_the_window_offers_no_bids_while_a_host_is_drawn(self):
+        mode = block(read(ROOT / "common/script_values/te_world_event_values.txt"), "te_we_games_mode")
+        self.assertRegex(mode, r"ch_we_games_stage = 1\s*has_global_variable = ch_we_bids_on\s*\}\s*value = 2")
+        self.assertRegex(mode, r"NOT = \{ has_global_variable = ch_we_bids_on \} \}\s*value = 6")
+        gui = read(ROOT / "gui/te_world_events.gui")
+        self.assertEqual(gui.count("ScriptValue('te_we_games_mode'), '(CFixedPoint)6'"), 1)
+        self.assertIn('text = "te_we_games_draw"', gui)
+        month = block(read(ROOT / "common/scripted_effects/te_world_event_effects.txt"), "te_we_month")
+        self.assertRegex(month, r"(?s)NOT = \{ has_global_variable = ch_we_bids_on \} \}.*?name = te_wy_b2 value = 0")
+        self.assertIn("A host is drawn in", loc()["te_we_games_l6"])
 
 
 class BoycottTests(unittest.TestCase):

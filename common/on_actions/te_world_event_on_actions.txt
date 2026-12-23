@@ -45,11 +45,18 @@ on_monthly_pulse = {
 te_we_month_on_action = {
 	trigger = {
 		OR = {
-			has_global_variable = ch_we_fair_stage
+			te_cultural_hegemony_on = yes
 			te_lum_on = yes
 		}
 	}
-	effect = { te_we_month = yes }
+	effect = {
+		# The hosted events first, so the calendar shows this month's state.
+		if = {
+			limit = { te_cultural_hegemony_on = yes }
+			ch_we_monthly = yes
+		}
+		te_we_month = yes
+	}
 }
 
 on_yearly_pulse = {

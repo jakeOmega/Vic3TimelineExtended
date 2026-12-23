@@ -19,7 +19,7 @@ gm_arch_launch_antiquarian_sgui = {
 	is_shown = {
 		exists = scope:gm_arch
 		scope:gm_arch = {
-			gm_arch_site_open = yes
+			gm_arch_site_open = { WHO = root }
 			gm_arch_may_dig_ground = { WHO = root }
 		}
 		gm_arch_method_antiquarian_ok = yes
@@ -54,7 +54,7 @@ gm_arch_launch_systematic_sgui = {
 	is_shown = {
 		exists = scope:gm_arch
 		scope:gm_arch = {
-			gm_arch_site_open = yes
+			gm_arch_site_open = { WHO = root }
 			gm_arch_may_dig_ground = { WHO = root }
 		}
 		gm_arch_method_systematic_ok = yes
@@ -89,7 +89,7 @@ gm_arch_launch_forensic_sgui = {
 	is_shown = {
 		exists = scope:gm_arch
 		scope:gm_arch = {
-			gm_arch_site_open = yes
+			gm_arch_site_open = { WHO = root }
 			gm_arch_may_dig_ground = { WHO = root }
 		}
 		gm_arch_method_forensic_ok = yes

@@ -706,7 +706,10 @@ te_we_month = {
 	te_we_year_write = { K = 8 }
 	te_we_year_write = { K = 9 }
 	if = {
-		limit = { has_global_variable = ch_we_fair_stage }
+		limit = {
+			has_global_variable = ch_we_fair_stage
+			te_cultural_hegemony_on = yes
+		}
 		set_global_variable = {
 			name = te_we_h
 			value = {
@@ -727,7 +730,10 @@ te_we_month = {
 		te_we_mark = { N = 1 K = 2 CYCLE = 60 }
 	}
 	if = {
-		limit = { has_global_variable = ch_we_games_stage }
+		limit = {
+			has_global_variable = ch_we_games_stage
+			te_cultural_hegemony_on = yes
+		}
 		set_global_variable = {
 			name = te_we_h
 			value = {
@@ -746,9 +752,22 @@ te_we_month = {
 		te_we_mark = { N = 2 K = 0 CYCLE = 48 }
 		te_we_mark = { N = 2 K = 1 CYCLE = 48 }
 		te_we_mark = { N = 2 K = 2 CYCLE = 48 }
+		# no bids to open yet: a host is drawn
+		if = {
+			limit = { NOT = { has_global_variable = ch_we_bids_on } }
+			global_var:te_we_store = {
+				every_in_list = {
+					variable = te_we_years
+					set_variable = { name = te_wy_b2 value = 0 }
+				}
+			}
+		}
 	}
 	if = {
-		limit = { has_global_variable = ch_we_cup_stage }
+		limit = {
+			has_global_variable = ch_we_cup_stage
+			te_cultural_hegemony_on = yes
+		}
 		set_global_variable = {
 			name = te_we_h
 			value = {
@@ -777,6 +796,14 @@ te_we_month = {
 		te_we_mark_prize = { K = 4 }
 	}
 	remove_global_variable = te_we_h
+	if = {
+		limit = { has_global_variable = te_we_mark_held }
+		remove_global_variable = te_we_mark_held
+	}
+	if = {
+		limit = { has_global_variable = te_we_mark_bids }
+		remove_global_variable = te_we_mark_bids
+	}
 	te_we_bidders = { E = fair }
 	te_we_bidders = { E = games }
 	te_we_bidders = { E = cup }
@@ -825,22 +852,42 @@ te_we_year_write = {
 
 # Event $N$'s holding $K$ cycles on from the next (global_var:te_we_h, its
 # month), and the opening of its bids, on the years they fall in. A call that
-# has already closed is not marked.
+# has already closed is not marked. The years are worked out first: in a limit
+# var:te_wy_y = { value = ... } is a scope, true in every year.
 te_we_mark = {
+	set_global_variable = {
+		name = te_we_mark_held
+		value = {
+			value = global_var:te_we_h
+			add = {
+				value = $CYCLE$
+				multiply = $K$
+			}
+			divide = 12
+			floor = yes
+		}
+	}
+	set_global_variable = {
+		name = te_we_mark_bids
+		value = {
+			value = global_var:te_we_h
+			add = {
+				value = $CYCLE$
+				multiply = $K$
+			}
+			subtract = ch_we_build_months
+			subtract = ch_we_call_months
+			divide = 12
+			floor = yes
+		}
+	}
 	global_var:te_we_store = {
 		every_in_list = {
 			variable = te_we_years
 			if = {
 				limit = {
-					var:te_wy_y = {
-						value = global_var:te_we_h
-						add = {
-							value = $CYCLE$
-							multiply = $K$
-						}
-						divide = 12
-						floor = yes
-					}
+					var:te_wy_y >= global_var:te_we_mark_held
+					var:te_wy_y <= global_var:te_we_mark_held
 				}
 				set_variable = { name = te_wy_$N$ value = 1 }
 			}
@@ -854,17 +901,8 @@ te_we_mark = {
 						}
 						subtract = ch_we_build_months
 					}
-					var:te_wy_y = {
-						value = global_var:te_we_h
-						add = {
-							value = $CYCLE$
-							multiply = $K$
-						}
-						subtract = ch_we_build_months
-						subtract = ch_we_call_months
-						divide = 12
-						floor = yes
-					}
+					var:te_wy_y >= global_var:te_we_mark_bids
+					var:te_wy_y <= global_var:te_we_mark_bids
 				}
 				set_variable = { name = te_wy_b$N$ value = 1 }
 			}
@@ -873,18 +911,23 @@ te_we_mark = {
 }
 
 te_we_mark_prize = {
+	set_global_variable = {
+		name = te_we_mark_held
+		value = {
+			value = te_wp_gap
+			multiply = $K$
+			add = te_history_month_index
+			add = global_var:te_wp_timer
+			divide = 12
+			floor = yes
+		}
+	}
 	global_var:te_we_store = {
 		every_in_list = {
 			variable = te_we_years
 			limit = {
-				var:te_wy_y = {
-					value = te_wp_gap
-					multiply = $K$
-					add = te_history_month_index
-					add = global_var:te_wp_timer
-					divide = 12
-					floor = yes
-				}
+				var:te_wy_y >= global_var:te_we_mark_held
+				var:te_wy_y <= global_var:te_we_mark_held
 			}
 			set_variable = {
 				name = te_wy_4

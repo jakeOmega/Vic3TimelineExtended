@@ -480,3 +480,27 @@ ch_we_world_raw = {
 	}
 	min = 1
 }
+
+# ---- the Games before bidding opens ------------------------------------------
+
+# Months to the Games Greece holds, one more than that for the tick that takes
+# one off at once: two years when it founds them, and the call and the build
+# together when they are running already.
+ch_we_first_games_months = 25
+ch_we_no_call_months = 48
+
+# What a country weighs in the draw for a host while nobody can bid.
+ch_we_no_bid_weight = {
+	value = ch_we_games_quality
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		multiply = 1
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		multiply = 0.5
+	}
+	else = {
+		multiply = 0.05
+	}
+}

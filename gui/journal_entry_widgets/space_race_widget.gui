@@ -5132,6 +5132,8 @@ types space_race_widget_types
 	### the rows are the colonies' names, whose hovers give their
 	### specializations' effects. Listed for as long as we hold one, whether or
 	### not the program runs. Open by default; the flag is sr_panel_colonies_closed.
+	### Full screen fills the four colonies_* blocks with a flag of its own, closed
+	### by default (gen_te_systems_window.SR_COLONIES_FULL; #2080).
 	type te_sr_sec_colonies = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -5144,18 +5146,26 @@ types space_race_widget_types
 				text = "je_space_race_widget_colonies_header"
 			}
 			blockoverride "onclick" {
-				onclick = "[GetVariableSystem.Toggle('sr_panel_colonies_closed')]"
+				block "colonies_onclick" {
+					onclick = "[GetVariableSystem.Toggle('sr_panel_colonies_closed')]"
+				}
 			}
 			blockoverride "onclick_showmore" {
-				visible = "[GetVariableSystem.Exists('sr_panel_colonies_closed')]"
+				block "colonies_showmore" {
+					visible = "[GetVariableSystem.Exists('sr_panel_colonies_closed')]"
+				}
 			}
 			blockoverride "onclick_showless" {
-				visible = "[Not(GetVariableSystem.Exists('sr_panel_colonies_closed'))]"
+				block "colonies_showless" {
+					visible = "[Not(GetVariableSystem.Exists('sr_panel_colonies_closed'))]"
+				}
 			}
 		}
 
 		te_sr_panel = {
-			visible = "[Not(GetVariableSystem.Exists('sr_panel_colonies_closed'))]"
+			block "colonies_visible" {
+				visible = "[Not(GetVariableSystem.Exists('sr_panel_colonies_closed'))]"
+			}
 
 			te_sr_value_row = {
 				blockoverride "row_label" {

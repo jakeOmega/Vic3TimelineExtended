@@ -92,7 +92,10 @@ ch_world_events.10 = {
 		name = ch_world_events.10.a
 		default_option = yes
 		custom_tooltip = ch_we_runup_tt
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -134,7 +137,10 @@ ch_world_events.11 = {
 		name = ch_world_events.11.a
 		default_option = yes
 		custom_tooltip = ch_we_runup_tt
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		add_loyalists = { value = very_small_radicals pop_type = laborers }
 		ai_chance = {
 			base = 5
@@ -222,7 +228,10 @@ ch_world_events.13 = {
 		name = ch_world_events.13.a
 		default_option = yes
 		custom_tooltip = ch_we_runup_tt
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -265,7 +274,10 @@ ch_world_events.14 = {
 		name = ch_world_events.14.a
 		default_option = yes
 		custom_tooltip = ch_we_runup_tt
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ch_we_spike_change = { BY = 5 KEY = p5 }
 		ai_chance = {
 			base = 5
