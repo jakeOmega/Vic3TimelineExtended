@@ -1,6 +1,7 @@
 """Cultural Hegemony's World Events (docs/systems/mod_systems/cultural_hegemony.md § World Events): the World's
 Fair, the Olympic Games and the World Cup are called, awarded by a weighted draw among bidders, built for and held,
 from one monthly tick; a bid pays what its tooltip says and a loser gets half back."""
+import json
 import re
 import unittest
 from decimal import Decimal
@@ -170,7 +171,7 @@ class HostingTests(unittest.TestCase):
                 body = block(events, f"ch_world_events.{num}")
                 self.assertTrue(text[f"ch_world_events.{num}.d"].startswith("$ch_we_runup_line$"))
                 self.assertEqual(body.count("custom_tooltip = ch_we_runup_tt"), body.count("option = {"))
-        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+) \}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
+        months = re.search(r"global_var:ch_we_\$E\$_timer = (\d+)\s*scope:ch_we_host = \{ has_modifier = ch_we_\$E\$_building \}\s*\}\s*scope:ch_we_host = \{\s*set_variable = \{ name = ch_we_event_code", tick)
         self.assertIn(f"about {months.group(1)} months", text["ch_we_runup_line"])
         for outcome in ("triumph", "scandal", "protest", "empty"):
             self.assertTrue(text[f"ch_world_events.20.d_{outcome}"].startswith("$ch_we_held_line$"))
@@ -226,7 +227,8 @@ class HostingTests(unittest.TestCase):
     def test_only_the_games_and_the_cup_have_teams(self):
         tick = block(read(EFFECTS), "ch_we_tick")
         self.assertRegex(tick, r"(?s)limit = \{ global_var:ch_we_code_now > 1 \}\s*every_country = \{\s*limit = \{\s*"
-                               r"has_journal_entry = je_cultural_hegemony\s*NOT = \{ has_variable = ch_we_\$E\$_boycott \}")
+                               r"OR = \{\s*has_journal_entry = je_cultural_hegemony\s*AND = \{\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*"
+                               r"NOT = \{ is_country_type = decentralized \}\s*\}\s*\}\s*NOT = \{ has_variable = ch_we_\$E\$_boycott \}")
         self.assertEqual(KEYS["fair"], 1)
 
     def test_a_build_incident_never_repeats_for_a_host(self):
@@ -260,6 +262,43 @@ class HostingTests(unittest.TestCase):
                 continue
             with self.subTest(key=key):
                 self.assertIn(key, text)
+
+
+class GreeceTests(unittest.TestCase):
+    """The owner, 2026-12-22: the base game's decision founds the Games, first held in Greece; a host is drawn until
+    bids open; a late decision gives Greece the next Games; without it they start as before."""
+
+    def test_the_decision_still_sets_what_the_trigger_reads(self):
+        decision = json.loads((ROOT / "vanilla_parsed/common/decisions.json").read_text())["revive_olympic_games_decision"]
+        self.assertIn('"when_taken"', json.dumps(decision))
+        self.assertIn("revive_olympics_decision_taken", json.dumps(decision[1]["when_taken"]))
+        self.assertIn("has_variable = revive_olympics_decision_taken", block(read(TRIGGERS), "ch_we_greece_revived"))
+
+    def test_greece_founds_the_games_or_gets_the_next_once(self):
+        greece = block(read(EFFECTS), "ch_we_games_greece")
+        self.assertRegex(greece, r"NOT = \{ has_global_variable = ch_we_greek_games \}\s*ch_we_greece_revived = yes")
+        self.assertRegex(greece, r"NOT = \{ has_global_variable = ch_we_games_stage \} \}\s*ch_we_games_to_greece = \{ MONTHS = ch_we_first_games_months")
+        self.assertRegex(greece, r"ch_we_games_stage = 0\s*global_var:ch_we_games_timer <= 1\s*\}\s*ch_we_games_to_greece = \{ MONTHS = ch_we_no_call_months")
+        give = block(read(EFFECTS), "ch_we_games_to_greece")
+        self.assertIn("set_global_variable = { name = ch_we_greek_games value = yes }", give)
+        self.assertNotIn("add_treasury", give)
+        # before the Mass Media founding, and before the tick
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertLess(monthly.index("ch_we_games_greece = yes"), monthly.index("ch_we_knows_mass_media = yes"))
+        # the tick takes a month off at once
+        c = constants(read(VALUES))
+        self.assertEqual(c["ch_we_first_games_months"], 2 * 12 + 1)
+        self.assertEqual(c["ch_we_no_call_months"], c["ch_we_call_months"] + c["ch_we_build_months"] + 1)
+        self.assertIn("in two years", loc()["notification_ch_we_games_revived_desc"])
+        self.assertIn("two years later", read(LOC_DIR / "replace/timeline_extended_override_l_english.yml"))
+
+    def test_a_host_without_a_bid_pays_nothing(self):
+        tick = block(read(EFFECTS), "ch_we_tick")
+        self.assertRegex(tick, r"limit = \{ var:ch_we_\$E\$_bid >= 1 \}\s*add_modifier = \{\s*name = ch_we_\$E\$_building")
+        self.assertRegex(tick, r"global_var:ch_we_code_now = 2\s*NOT = \{ has_global_variable = ch_we_bids_on \}\s*\}\s*ch_we_games_enter_all = yes")
+        enter = block(read(EFFECTS), "ch_we_games_enter_all")
+        self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
+        self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
 
 
 class BoycottTests(unittest.TestCase):

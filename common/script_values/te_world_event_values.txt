@@ -811,3 +811,12 @@ te_we_cup_w_3 = {
 	value = ch_we_cup_quality
 	multiply = ch_we_bid_weight_3
 }
+
+# What the Games' building costs us a week: nothing for a host without a bid.
+te_we_games_cost = {
+	value = 0
+	if = {
+		limit = { has_modifier = ch_we_games_building }
+		value = ch_we_weekly_cost
+	}
+}
