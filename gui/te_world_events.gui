@@ -577,6 +577,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_1'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -1062,6 +1063,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_2'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -1547,6 +1549,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_3'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -1744,6 +1747,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_4'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes

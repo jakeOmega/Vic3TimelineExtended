@@ -7196,3 +7196,11 @@ The diplomatic lens lists articles with no inputs only. An article that has `req
 ## A Pop Takes No Variables
 
 `set_variable` in pop scope logs `This scope doesn't support variables. Scope: Pop …` to `error.log` and sets nothing; a GUI's `Pop.MakeScope.Var(...)` then never reads a value. Seen on 1.15.3, 2026-12-20, the first in-game test of the pop panel's cross-heritage icon. Keep a pop's record on its state (a variable list of cultures, say) and read it from the pop with `GuiScope.SetRoot( Pop.MakeScope ).AddScope( 'name', Pop.GetState.MakeScope ).ScriptValue('...')`, a script value that reads `scope:name`. Example: `te_hc_mark_pop` and `te_hc_gui_people`.
+
+## `var:x = { value = ... }` in a Trigger Opens a Scope and Is Always True
+
+An `=` followed by a script-value block is not a comparison when its left side is a scope link such as `var:x`, `global_var:x` or `var:a.var:b`: the engine enters the scope and the math inside tests nothing. Seen in game on 2026-12-23: `var:te_wy_y = { value = 5 }` held for a year of 1840, where `= 5` and `>= { value = 5000 }` were both read as numbers, and no log line said so. Work the figure out into a variable first and compare with `>=` and `<=` (`te_we_mark`). `test_var_equals_value_block.py` fails on the form.
+
+## A Timed Lock Behind `on_monthly_pulse_country` Runs More Than Once a Month
+
+The country pulse falls on a different day for each country, so "the first country to take a 25-day global lock" comes round every 25 to 26 days, not every month. World Events counted about fourteen months a year this way. Put a job for the world on `on_monthly_pulse`, which has no scope and fires once a month; a lock on the country pulse is only for work that may safely repeat.
