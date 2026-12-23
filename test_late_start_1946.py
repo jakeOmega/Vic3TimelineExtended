@@ -1,4 +1,4 @@
-"""The 1946 start's map tables cover the whole map and its game files are up to date. No game install needed."""
+"""The 1946 start's map and nation tables hold together and its game files are up to date. No game install needed."""
 
 import csv
 import importlib.util
@@ -12,8 +12,8 @@ REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "late_start_1946"
 
 
-def load_tool():
-    spec = importlib.util.spec_from_file_location("late_start_build_map", MOD / "tools" / "build_map.py")
+def load_tool(name: str = "build_map"):
+    spec = importlib.util.spec_from_file_location(f"late_start_{name}", MOD / "tools" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
@@ -36,9 +36,9 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = self.build.outputs()
+        outputs = self.build.outputs() | load_tool("build_nations").outputs()
         for path, text in outputs.items():
-            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run build_map.py")
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         for folder in ("common/history", "common/country_definitions", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, outputs, "nothing writes this file")
@@ -105,6 +105,71 @@ class ProblemsTest(unittest.TestCase):
 
     def test_missing_state(self):
         self.assert_reported(self.edit("states/central_america", "JAMAICA", state="CUB"), "JAMAICA is missing")
+
+
+class NationsTest(unittest.TestCase):
+    """What a country starts with follows from its row, and each mistake in a row is reported."""
+
+    USA = {"tag": "USA", "profile": "western_democracy", "laws": "", "production": "6", "military": "6",
+           "society": "6", "techs": "", "ruling": "trade_unions", "election": "1948.11.2", "sources": "", "note": ""}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.nations = load_tool("build_nations")
+
+    def problems_with(self, **values: str) -> list[str]:
+        return self.nations.nation_problems(self.USA | values)
+
+    def assert_reported(self, found: list[str], text: str):
+        self.assertTrue(any(text in line for line in found), found)
+
+    def test_every_profile_is_whole_and_consistent(self):
+        groups = {law["group"] for law in self.nations.laws().values()} - self.nations.SPECIAL_LAWGROUPS
+        for name, held in self.nations.profiles().items():
+            with self.subTest(name):
+                self.assertEqual(groups, set(held))
+                for group, law in held.items():
+                    self.assertEqual(group, self.nations.laws()[law]["group"])
+                self.assertEqual([], self.nations.law_problems(held))
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.nations.problems())
+
+    def test_a_good_row_has_no_problems(self):
+        self.assertEqual([], self.problems_with())
+
+    def test_levels_give_whole_eras_then_part_of_the_next(self):
+        eras = {t: v[0] for t, v in self.nations.technologies().items()}
+        for level, latest in (("5", 5), ("5.5", 6), ("6", 6)):
+            row = self.USA | {c: level for c in self.nations.CATEGORIES}
+            known = self.nations.nation_techs(row)
+            self.assertEqual(latest, max(eras[t] for t in known))
+            self.assertLessEqual({t for t, era in eras.items() if era <= int(float(level))}, known)
+            self.assertEqual([], self.nations.nation_problems(row))
+
+    def test_exceptions_add_and_take_away(self):
+        known = self.nations.nation_techs(self.USA | {"techs": "-nuclear_weapons;transistors"})
+        self.assertNotIn("nuclear_weapons", known)
+        self.assertIn("transistors", known)
+
+    def test_mistakes_in_a_country(self):
+        self.assert_reported(self.problems_with(profile="republic"), "no law profile")
+        self.assert_reported(self.problems_with(laws="free_money"), "no such law or technology: free_money")
+        self.assert_reported(self.problems_with(techs="warp_drive"), "no such law or technology: warp_drive")
+        self.assert_reported(self.problems_with(laws="factory_councils"), "is barred by")
+        self.assert_reported(self.problems_with(military="7.5"), "military level")
+        self.assert_reported(self.problems_with(techs="-rocketry"), "nuclear_weapons needs rocketry")
+        self.assert_reported(self.problems_with(ruling="farmers"), "no interest group")
+        self.assert_reported(self.problems_with(election="1945.11.2"), "isn't a date after the start")
+
+    def test_populations_known_by_state(self):
+        def found(state_pops: str) -> list[str]:
+            row = {"states": "", "population": "100", "state_pops": state_pops}
+            return self.nations.known_population_problems(row, {"OHIO", "IOWA"}, "x")
+        self.assertEqual([], found("OHIO=60;IOWA=40"))
+        self.assert_reported(found("OHIO:60"), "write state_pops as")
+        self.assert_reported(found("TEXAS=60"), "names TEXAS")
+        self.assert_reported(found("OHIO=60;IOWA=50"), "add up to more")
 
 
 if __name__ == "__main__":
