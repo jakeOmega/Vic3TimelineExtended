@@ -237,6 +237,10 @@ te_demog_rf_selfcheck = {
 			NOT = { has_global_variable = te_demog_rf_selfcheck_done }
 			has_variable = te_dg_rf_out
 			var:te_dg_rf_out >= 5000
+			# not from a seed's count: at the first one of a game state_population already lacked those who fled after it
+			# (Cundinamarca, 1836, in two AI runs: a false BROKEN, though its pops had fallen by the number sent)
+			has_variable = te_dg_stepped
+			var:te_dg_stepped = 1
 			# a change of borders brings or takes people of its own (te_dg_land_net)
 			local_var:te_dg_land < 1
 		}

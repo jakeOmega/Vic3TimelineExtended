@@ -564,6 +564,24 @@ class TestFlight(unittest.TestCase):
         self.assertEqual(hooked.count("violent_hostility_on_action"), 1)
         self.assertLess(hooked.index("te_demog_state_yearly_on_action"), hooked.index("violent_hostility_on_action"))
 
+    def test_a_population_transfer_is_a_known_move_at_both_ends(self):
+        """3.6 million people of one treaty read as unexplained migrants (Arabistan, 1880, in an AI run)."""
+        body = _block(_text(EXTRA_EFFECTS), "population_transfer_effect")
+        move = body.index("move_pop = scope:destination_state")
+        for need in ("name = te_dg_expelled value = { value = total_size", "SIDE = o NAME = te_dg_rs_out", "SIDE = i NAME = te_dg_rs_in"):
+            self.assertEqual(body.count(need), 1, need)
+            self.assertLess(body.index(need), move, "the pop is still in the state it leaves")
+
+    def test_a_population_transfer_takes_no_more_than_live_there(self):
+        """The owner's ruling, 2026-12-23. A partial move would free slaves, so they go only when everyone does."""
+        values = _text(ROOT / "common" / "script_values" / "extra_script_values.txt")
+        self.assertIn("max = scope:target_country.te_demog_total_population", _block(values, "population_transfer_number"))
+        body = _block(_text(EXTRA_EFFECTS), "population_transfer_effect")
+        self.assertLess(body.index("name = te_pt_share value = population_transfer_share"), body.index("every_scope_pop"),
+                        "the share is fixed before anyone moves")
+        self.assertRegex(body, r"local_var:te_pt_share >= 1\s*NOT = \{ is_pop_type = slaves \}")
+        self.assertRegex(body, r"population = \{ value = local_var:te_dg_expelled \}")
+
     def test_expulsions_choose_by_the_same_rule(self):
         body = _block(_text(EXTRA_EFFECTS), "trigger_mass_migration")
         self.assertEqual(body.count("te_demog_rf_state_open = yes"), 2)

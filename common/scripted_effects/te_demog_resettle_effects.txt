@@ -44,8 +44,8 @@ te_demog_rs_total = {
 	}
 }
 
-# THIS = a state at either end of a flight abroad (te_demog_rf_move) or of Violent Hostility's expulsions
-# (trigger_mass_migration): local te_dg_expelled, the
+# THIS = a state at either end of a flight abroad (te_demog_rf_move), of Violent Hostility's expulsions
+# (trigger_mass_migration) or of a Population Transfer treaty (population_transfer_effect): local te_dg_expelled, the
 # people moved, as a known move of refugees (profile code 4, special_settlements). SIDE and NAME: o and te_dg_rs_out for
 # the state they left, i and te_dg_rs_in for the one that took them.
 te_demog_note_expelled = {
