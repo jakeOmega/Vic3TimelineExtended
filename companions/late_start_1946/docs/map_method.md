@@ -146,6 +146,11 @@ entries or events, and Jake approves that list first. Nothing in it changes the 
   however soon it came.
 - `sources`: as in the other tables. `note`: other ways it could plausibly have gone, which are the player's choices.
 
+A demand counts when a government made it. One from a party, a movement or local leaders counts only if the government in
+control had it on the table that day, in talks, a promised settlement or an official vote. So Pakistan is listed. A Karen
+state, Moroccan, Tunisian and Algerian independence, South Schleswig and Sicily are not. The main mod's decolonization
+system covers independence movements in play.
+
 Cover transfers, independence, unions, partitions, plebiscites, and occupations due to end. Leave out anything smaller
 than a province unless it was a quarrel between governments, and say so in the note. A dispute across two groups
 goes once, with the group that holds most of the land.
