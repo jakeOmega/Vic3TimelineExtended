@@ -2,10 +2,10 @@
 # when it queues, and where. Its numbers and their reasons are in
 # common/script_values/te_construction_market_ai_values.txt, THE PASS.
 
-# Country scope. An AI government the engine has left with nothing queued for a
-# month, that the rate lets build, with the surplus the engine's own budget AI
-# asks for before it adds spending, and no level of the pass's still followed.
-te_ai_build_pass_may_queue = {
+# Country scope. An AI government that the rate lets build, with the surplus the
+# engine's own budget AI asks for before it adds spending, and no level of the
+# pass's still followed.
+te_ai_build_pass_can_pay = {
 	is_country_alive = yes
 	is_ai = yes
 	NOT = { is_country_type = decentralized }
@@ -13,9 +13,7 @@ te_ai_build_pass_may_queue = {
 	in_default = no
 	is_at_war = no
 	is_construction_paused = no
-	has_variable = te_ai_build_pass_idle
 	NOT = { has_variable = te_ai_build_pass_pending_kind }
-	NOT = { construction_queue_num_queued_government_levels > 0 }
 	has_variable = te_construction_market_price_stabilizer
 	net_fixed_income > 0
 	OR = {
@@ -23,6 +21,42 @@ te_ai_build_pass_may_queue = {
 		te_ai_build_pass_surplus_share >= TE_AI_BUILD_PASS_SURPLUS_SHARE
 	}
 	te_ai_build_pass_means >= 0
+}
+
+# Country scope. Such a government the engine has left with nothing queued for a
+# month: it gets the first entry of THE ORDER that applies.
+te_ai_build_pass_may_queue = {
+	te_ai_build_pass_can_pay = yes
+	has_variable = te_ai_build_pass_idle
+	NOT = { construction_queue_num_queued_government_levels > 0 }
+}
+
+# Country scope. Such a government with something queued, no university level
+# among it, and a surplus that pays for the queue and a university behind it
+# within MAX_WEEKS: it gets a university and nothing else (#1877, 2026-12-23).
+# In the 1836-1935 AI run the queue of the 20 largest stood empty in 4 to 15% of
+# the years they were under nine-tenths of their innovation cap, so a pass that
+# waited for an empty queue seldom acted, and the engine's queue held no
+# university in four years of five.
+te_ai_build_pass_may_queue_university_behind = {
+	te_ai_build_pass_can_pay = yes
+	construction_queue_num_queued_government_levels > 0
+	te_ai_build_pass_university_behind_weeks <= TE_AI_BUILD_PASS_MAX_WEEKS
+	te_ai_build_pass_university_queued = no
+	te_ai_build_pass_wants_university = yes
+}
+
+# Country scope. A university level in the construction queue: a queued building
+# exists at once at level 0 and is_under_construction while its first level is
+# built.
+te_ai_build_pass_university_queued = {
+	any_scope_building = {
+		is_building_type = building_university
+		OR = {
+			is_under_construction = yes
+			te_construction_market_building_queued_levels > 0
+		}
+	}
 }
 
 # What the pass queues: the first entry of THE ORDER (te_ai_build_pass_effect, the one place it is written) that

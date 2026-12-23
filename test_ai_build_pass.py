@@ -113,19 +113,30 @@ class Wiring(unittest.TestCase):
                          "trigger = { is_ai = yes } effect = { te_ai_build_pass_effect = yes }")
 
     def test_it_queues_only_where_the_engine_has_not_and_the_budget_ai_would(self):
-        may = _norm(_block(_code(TRIGGERS), "te_ai_build_pass_may_queue"))
+        self.assertEqual(_norm(_block(_code(TRIGGERS), "te_ai_build_pass_may_queue")),
+                         "te_ai_build_pass_can_pay = yes has_variable = te_ai_build_pass_idle "
+                         "NOT = { construction_queue_num_queued_government_levels > 0 }")
+        may = _norm(_block(_code(TRIGGERS), "te_ai_build_pass_can_pay"))
         self.assertTrue(may.startswith("is_country_alive = yes is_ai = yes"))
         for part in ("NOT = { is_country_type = decentralized }", "te_free_market_construction_on = yes",
                      "in_default = no", "is_at_war = no", "is_construction_paused = no",
-                     "has_variable = te_ai_build_pass_idle",
                      "NOT = { has_variable = te_ai_build_pass_pending_kind }",
-                     "NOT = { construction_queue_num_queued_government_levels > 0 }",
                      "has_variable = te_construction_market_price_stabilizer", "net_fixed_income > 0",
                      "OR = { net_fixed_income >= TE_AI_BUILD_PASS_SURPLUS_MIN "
                      "te_ai_build_pass_surplus_share >= TE_AI_BUILD_PASS_SURPLUS_SHARE }",
                      "te_ai_build_pass_means >= 0"):
             with self.subTest(part=part):
                 self.assertIn(part, may)
+
+    def test_behind_the_engines_queue_only_a_university_the_surplus_pays_for(self):
+        self.assertEqual(_norm(_block(_code(TRIGGERS), "te_ai_build_pass_may_queue_university_behind")),
+                         "te_ai_build_pass_can_pay = yes construction_queue_num_queued_government_levels > 0 "
+                         "te_ai_build_pass_university_behind_weeks <= TE_AI_BUILD_PASS_MAX_WEEKS "
+                         "te_ai_build_pass_university_queued = no te_ai_build_pass_wants_university = yes")
+        effect = _norm(_block(_code(EFFECTS), "te_ai_build_pass_effect"))
+        behind = effect.index("else_if = { limit = { te_ai_build_pass_may_queue_university_behind = yes } "
+                              "te_ai_build_pass_queue_university = yes }")
+        self.assertGreater(behind, effect.rindex("te_ai_build_pass_try"))
 
 
 class TheOrder(unittest.TestCase):
@@ -288,7 +299,7 @@ class WhatEachEntryNeeds(unittest.TestCase):
             with self.subTest(part=part):
                 self.assertIn(part, grid)
         # The pass itself holds the grid's other tests: not in default, and an empty government queue.
-        may = _norm(_block(self.triggers, "te_ai_build_pass_may_queue"))
+        may = _norm(_block(self.triggers, "te_ai_build_pass_can_pay") + _block(self.triggers, "te_ai_build_pass_may_queue"))
         self.assertIn("in_default = no", may)
         self.assertIn("NOT = { construction_queue_num_queued_government_levels > 0 }", may)
         # For a country with no power the site is a partner's station near (the market-area branch needs power).
@@ -546,6 +557,13 @@ class WhatItQueues(Env):
                 with self.subTest(kind=kind, income=income * scale):
                     self.assertEqual(self.value(c, f"te_ai_build_pass_{kind}_weeks") <= purchase.PASS_MAX_WEEKS,
                                      fits)
+
+    def test_a_university_behind_the_queue_counts_the_queue(self):
+        c = purchase.Country(60000.0, 20000.0)
+        behind = [self.value(c, "te_ai_build_pass_university_behind_weeks",
+                             construction_queue_num_queued_government_levels=float(n)) for n in (0, 3)]
+        self.assertAlmostEqual(behind[0], self.value(c, "te_ai_build_pass_university_weeks"))
+        self.assertAlmostEqual(behind[1], 4 * behind[0])
 
     def test_close_to_net_zero_is_two_hundredths_of_usage(self):
         c = purchase.Country(30000.0, 6000.0)

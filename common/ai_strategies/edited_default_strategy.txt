@@ -78,6 +78,12 @@
 				limit = { te_tax_ai_owes_institution = { ARG = 1 } }
 				add = te_tax_ai_promise_institution_score
 			}
+			# Under nine in ten can read: schools come before the police and the rest (#1877, 2026-12-23;
+			# docs/systems/mod_systems/ai.md § AI Institution Scores: Schools).
+			if = {
+				limit = { literacy_rate < te_ai_schools_literacy_target }
+				add = te_ai_schools_literacy_score
+			}
 		}
 		institution_police = {
 			value = 10

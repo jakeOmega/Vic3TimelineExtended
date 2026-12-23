@@ -1074,9 +1074,16 @@ class InstitutionHookTest(unittest.TestCase):
         for arg, institution in ((1, "institution_schools"), (2, "institution_health_system")):
             body = flat(block(scores.replace("\n\t\t", "\n"), institution))
             with self.subTest(institution=institution):
+                # The schools also take the literacy score (#1877; ai.md § AI Institution Scores: Schools).
+                literacy = (" if = { limit = { literacy_rate < te_ai_schools_literacy_target } "
+                            "add = te_ai_schools_literacy_score }" if arg == 1 else "")
                 self.assertEqual(body, f"value = 10 if = {{ limit = {{ te_tax_ai_owes_institution = {{ ARG = {arg} }} }} "
-                                       f"add = te_tax_ai_promise_institution_score }}")
+                                       f"add = te_tax_ai_promise_institution_score }}{literacy}")
         self.assertEqual(text.count("te_tax_ai_owes_institution"), 2)
+        # A promised level still outweighs the literacy score.
+        values = read("common/script_values/te_ai_institution_values.txt")
+        literacy_score = int(re.search(r"(?m)^te_ai_schools_literacy_score = (\d+)$", values).group(1))
+        self.assertLess(literacy_score, int(TUNABLES["te_tax_ai_promise_institution_score"]))
         for path in sorted((ROOT / "common/ai_strategies").glob("*.txt")):
             if path.name != "edited_default_strategy.txt":
                 with self.subTest(path=path.name):
