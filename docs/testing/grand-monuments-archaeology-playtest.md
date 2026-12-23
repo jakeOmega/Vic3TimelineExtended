@@ -13,7 +13,7 @@ game can show. A fixed item is struck through with the commit that fixed it.
 - **Start a game in 1836** with the Grand Monuments rule on. The sites are seeded by the first monthly pulse, so wait one month
   (or press option a of `event te_debug_monuments.7`).
 - **Logs.** Read `debug.log`, not `error.log`; grep `TE_MONUMENTS` and `TE_SELF_CHECK`.
-- **Console.** `event te_debug_monuments.7` is the archaeology harness: a seeds the sites and turns up every incidental one; b
+- **Console.** `event te_debug_monuments.7` is the archaeology harness: a seeds the sites and turns up every one still buried; b
   digs the grandest site we may dig by the best method we have; c takes our digs to 99% and runs the pass (they finish); d runs the
   pass and logs the sites that have moved on. Vic3 has no `effect` command.
 
