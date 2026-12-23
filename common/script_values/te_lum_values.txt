@@ -566,6 +566,11 @@ te_lum_astro_now = {
 	value = 3
 	multiply = te_lum_pio_times
 }
+# Born last month or this one, for the self-check te_lum_job.
+te_lum_just_born = {
+	value = te_history_month_index
+	subtract = 1
+}
 # Whoever's fame is from this month or before has lost half of it.
 te_lum_fame_half_since = {
 	value = te_history_month_index
