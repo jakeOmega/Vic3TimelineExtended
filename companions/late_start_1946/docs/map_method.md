@@ -34,6 +34,9 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
    pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
 8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
    government or foreign affairs. Aid, influence or troops nearby don't make one, so Tabriz and Mahabad are independent.
+   Canada, Australia, New Zealand and South Africa are the exception: they ran their own foreign policy, but stay British
+   `dominion`s, their title at the time. The main mod gives a dominion its own UN seat. Jake may change this at the end of
+   phase 1.
 9. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
    phase 3.
 
