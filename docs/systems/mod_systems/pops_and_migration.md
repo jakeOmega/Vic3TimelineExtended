@@ -85,7 +85,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Homeland Acceptance
 
-`country_acceptance_homeland_add` raises (or lowers) acceptance for pops living in their culture's homeland. Only laws carry it:
+`country_acceptance_homeland_add` raises (or lowers) acceptance for pops living in their culture's homeland. Laws carry it, and since 2026-12-23 (owner) the civil rights movement's modifiers, gains and losses, at the same figure as their line for pops away from home (`test_homeland_acceptance.py`). The Colonial Empire's modifiers don't. The laws:
 
 | Law | Points | From |
 |---|---|---|

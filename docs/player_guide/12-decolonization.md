@@ -433,7 +433,7 @@ enemy in a diplomatic play.
 
 | Button | Needs | What happens |
 |---|---|---|
-| Release | nothing more | The subject becomes independent, a former colony of yours. Relations rise by 30, the Landowners strongly disapprove, and you gain +1 stability a month for 8 months and ten years of Peaceful Decolonization. With the Neocolonialism law you can instead free it on your terms: it takes Neocolonial Dependency, you take Neocolonial Economic Concessions, and relations fall by 10. |
+| Release | nothing more | The subject becomes independent, a former colony of yours. Relations rise by 30, the Landowners strongly disapprove, and you gain +1 stability a month for 8 months and ten years of Peaceful Decolonization (+15% prestige, +50 influence and 200 authority used, all fading). Only one Peaceful Decolonization is held at a time, and each release renews it. With the Neocolonialism law you can instead free it on your terms: it takes Neocolonial Dependency, you take Neocolonial Economic Concessions, and relations fall by 10. |
 | Dominion | a Colony that can become a dominion, and no change of its autonomy by you lately | It becomes a Dominion, as with the base game's Increase Autonomy: its liberty desire falls by 30 and you take a five-year truce with it. A dominion isn't a colonial subject, so it stops keeping the entry running and your band no longer raises its liberty desire. It still joins your wars, and it may start diplomatic plays of its own. |
 
 A chartered company or a protectorate has no looser kind of subject to become,
@@ -727,8 +727,13 @@ in the same strategic region, and player great powers, get a notification.
 
 The AI plays by the same rules and uses the same programs. It releases a
 territory through decisions that offer it the most populous candidates, by grant
-or at a Round Table, and frees subjects through events; the buttons beside each
-territory and subject are yours. Once a month it reviews its programs. It lowers a program by a level when that level is
+or at a Round Table; the buttons beside each
+territory and subject are yours. Besides the events that offer it a subject's
+freedom, it reviews its colonial subjects every month. It frees one at 75 liberty
+desire or more. Otherwise, an elected government without Colonial Exploitation or
+Outlawed Dissent raises a Colony at 50 or more to a Dominion. After either, it
+waits six months, or a year while its overlord supports its empire. Once a month
+it also reviews its programs. It lowers a program by a level when that level is
 wasted, or when it can no longer pay for it: in default, or with weekly income
 below its expenses, for Investment; short of authority or bureaucracy for the
 other two. A level is wasted when, without it, the bar's monthly change would

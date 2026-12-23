@@ -2850,20 +2850,28 @@ civil_rights_government_endorsement_modifier = {
 	political_movement_pop_attraction_mult = 0.25
 }
 
+# The civil rights movement's gains and losses (from here through
+# movement_crushed_expulsion_modifier) reach peoples in their homelands too, at
+# the same figure (owner, 2026-12-23): country_acceptance_not_homeland_add alone
+# gave a colony's natives nothing. The Colonial Empire's own modifiers above
+# keep the one line. test_homeland_acceptance.py holds the pairs.
 segregation_exception_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_bureaucracy_mult = -0.03
 	country_acceptance_not_homeland_add = 5
+	country_acceptance_homeland_add = 5
 }
 
 minority_rights_reform_push_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_acceptance_not_homeland_add = 5
+	country_acceptance_homeland_add = 5
 }
 
 cultural_renaissance_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_acceptance_not_homeland_add = 10
+	country_acceptance_homeland_add = 10
 	country_prestige_mult = 0.05
 	country_cultural_pull_add = 5
 }
@@ -2878,6 +2886,7 @@ cultural_cooptation_modifier = {
 human_rights_reform_pledge_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_acceptance_not_homeland_add = 3
+	country_acceptance_homeland_add = 3
 	country_improve_relations_speed_mult = 0.05
 }
 
@@ -2885,6 +2894,7 @@ civil_rights_triumph_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.15
 	country_acceptance_not_homeland_add = 15
+	country_acceptance_homeland_add = 15
 	country_acceptance_no_shared_heritage_trait_add = 10
 }
 
@@ -2938,6 +2948,7 @@ cr_federal_protection_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_bureaucracy_mult = -0.05
 	country_acceptance_not_homeland_add = 5
+	country_acceptance_homeland_add = 5
 	country_authority_mult = -0.05
 	# The entry completes on Multicultural (with Minority Protection): federal
 	# backing speeds that enactment, segregation slows it (1.15, #1453).
@@ -2948,12 +2959,14 @@ cr_gradualist_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_turmoil_effects_mult = -0.05
 	country_acceptance_not_homeland_add = 2
+	country_acceptance_homeland_add = 2
 }
 
 cr_cooptation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_turmoil_effects_mult = -0.10
 	country_acceptance_not_homeland_add = 3
+	country_acceptance_homeland_add = 3
 	country_legitimacy_ideological_incoherence_mult = 0.05
 }
 
@@ -2974,6 +2987,7 @@ cr_segregationist_modifier = {
 	country_authority_mult = 0.10
 	state_radicals_from_political_movements_mult = 0.30
 	country_acceptance_not_homeland_add = -10
+	country_acceptance_homeland_add = -10
 	country_enactment_speed_law_multicultural_mult = -0.25
 }
 
@@ -2986,6 +3000,7 @@ civil_rights_triumph_federal_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.20
 	country_acceptance_not_homeland_add = 20
+	country_acceptance_homeland_add = 20
 	country_authority_mult = -0.05
 }
 
@@ -2993,6 +3008,7 @@ civil_rights_triumph_grassroots_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.15
 	country_acceptance_not_homeland_add = 15
+	country_acceptance_homeland_add = 15
 	political_movement_pop_attraction_mult = 0.10
 }
 
@@ -3000,6 +3016,7 @@ civil_rights_triumph_gradualist_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.10
 	country_acceptance_not_homeland_add = 10
+	country_acceptance_homeland_add = 10
 	state_turmoil_effects_mult = -0.05
 }
 
@@ -3007,6 +3024,7 @@ civil_rights_triumph_coopted_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_prestige_mult = 0.05
 	country_acceptance_not_homeland_add = 8
+	country_acceptance_homeland_add = 8
 	country_legitimacy_ideological_incoherence_mult = 0.05
 }
 
@@ -3040,12 +3058,14 @@ refugee_emigration_safety_valve_modifier = {
 minority_business_protection_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_acceptance_not_homeland_add = 3
+	country_acceptance_homeland_add = 3
 	country_bureaucracy_mult = -0.02
 }
 
 anti_minority_boycott_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_acceptance_not_homeland_add = -5
+	country_acceptance_homeland_add = -5
 	state_turmoil_effects_mult = 0.10
 }
 
@@ -3059,6 +3079,7 @@ solidarity_boycott_movement_momentum = {
 civil_rights_martyrdom_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_acceptance_not_homeland_add = 10
+	country_acceptance_homeland_add = 10
 	country_prestige_mult = 0.05
 }
 
@@ -3072,6 +3093,7 @@ civil_rights_investigation_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_prestige_mult = 0.02
 	country_acceptance_not_homeland_add = 3
+	country_acceptance_homeland_add = 3
 }
 
 # Event 16: Civil disobedience modifiers
@@ -3085,6 +3107,7 @@ civil_disobedience_crackdown_modifier = {
 civil_disobedience_concessions_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_acceptance_not_homeland_add = 5
+	country_acceptance_homeland_add = 5
 	country_authority_cost_add = 25
 }
 
@@ -3112,6 +3135,7 @@ movement_crushed_assimilation_drive_modifier = {
 movement_crushed_segregation_enforced_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_acceptance_not_homeland_add = -10
+	country_acceptance_homeland_add = -10
 	state_turmoil_effects_mult = -0.10
 	country_authority_add = 75
 }
@@ -3127,6 +3151,7 @@ movement_crushed_expulsion_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
 	country_mass_migration_attraction_mult = -0.25
 	country_acceptance_not_homeland_add = -15
+	country_acceptance_homeland_add = -15
 	country_authority_add = 100
 	country_prestige_mult = -0.05
 }

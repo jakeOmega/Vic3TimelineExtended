@@ -747,6 +747,40 @@ colonial_ai_holds_colonies_in_civil_war = {
 	colonial_in_own_civil_war = yes
 }
 
+# The AI's monthly review of its colonial subjects (decol_ai_review_subjects):
+# not within the wait after its last change, not for a player's AI subject,
+# whose overlord decides (it lets none go on its own), and not through our own
+# civil war while the empire holds. Country scope (the empire).
+decol_ai_may_devolve = {
+	is_ai = yes
+	NOT = { has_variable = decol_ai_review_wait }
+	decol_overlord_decides = no
+	colonial_ai_holds_colonies_in_civil_war = no
+}
+
+# Scope: a direct subject. Ready to be freed, or to be made a dominion, by the
+# review: a colonial subject no war goal is already freeing and that isn't our
+# enemy in a play. The 75 is .3's, the 50 .1's.
+decol_ai_subject_to_free = {
+	is_qualifying_colonial_subject = yes
+	liberty_desire >= 75
+	is_subject_of_and_not_being_freed = overlord
+	NOT = { is_diplomatic_play_enemy_of = root }
+}
+decol_ai_subject_to_raise = {
+	is_subject_type = subject_type_colony
+	liberty_desire >= 50
+	can_increase_autonomy = yes
+	is_subject_of_and_not_being_freed = overlord
+	NOT = { is_diplomatic_play_enemy_of = root }
+	NOT = {
+		any_diplomatic_catalyst = {
+			is_diplomatic_catalyst_type = catalyst_autonomy_change_imposed
+			target = root
+		}
+	}
+}
+
 # Country-scope (evaluated on a METROPOLE): is it fighting a colonial war?
 # At war, and one of:
 #   - its colonial crackdown is running (colonial_crackdown_modifier, from

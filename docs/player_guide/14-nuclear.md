@@ -689,8 +689,10 @@ target's are counted as the world can see them on both. A line shows how far
 Precision Guided Munitions multiply a side's exposure, when they do. A part
 with warheads under it shows even at 0, so you can see why it gives nothing.
 
-From Confrontation on, the target is pressed every six weeks unless talks are
-open. Talks are open while a proposal to stand down or to trade awaits an
+From Confrontation on, an AI target is pressed every six weeks unless talks are
+open. You are pressed at most twice: six weeks into the Confrontation, and when the
+crisis turns Acute. You can concede or propose a stand-down from the panel at
+any time. Talks are open while a proposal to stand down or to trade awaits an
 answer, and for six weeks after one side answers The Exercise They Mistook by
 sharing its schedule (the threatening side accepting, if the other shared it).
 Either side can still make a proposal during those six weeks.

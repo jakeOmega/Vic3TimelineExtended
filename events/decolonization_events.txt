@@ -155,11 +155,7 @@ decolonization_events.1 = {
 			make_independent = yes
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = peaceful_decolonization_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_peaceful_modifier = { DAYS = long_modifier_time }
 		change_relations = {
 			country = scope:restless_subject
 			value = 30
@@ -174,7 +170,7 @@ decolonization_events.1 = {
 		}
 		# Prestige boost from moral leadership, but landowners furious
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
-		add_modifier = { name = colonial_stability_positive_event days = 150 }
+		add_modifier = { name = colonial_stability_positive_event months = 8 }
 	}
 
 	# Option D: Neocolonialism - release but extract economic concessions
@@ -1251,11 +1247,7 @@ decolonization_events.9 = {
 			form_decolonized_country = yes
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = peaceful_decolonization_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 		# Landowners furious at losing territory
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
 		add_modifier = { name = colonial_stability_positive_event days = 240 }
@@ -3080,11 +3072,7 @@ decolonization_events.19 = {
 			text = GP_ACCEPT_NATIONALIZATION_TT
 			set_variable = { name = gp_accepted_nationalization days = long_modifier_time }
 		}
-		add_modifier = {
-			name = peaceful_decolonization_modifier
-			days = normal_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 		change_relations = {
 			country = scope:nationalizing_country
 			value = 20
@@ -5051,13 +5039,13 @@ decolonization_events.400 = {
 		if = {
 			limit = { has_variable = decolonization_path_round_table }
 			add_modifier = { name = colonial_stability_positive_event months = 12 }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 			ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		}
 		else_if = {
 			limit = { has_variable = decolonization_path_release_single }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			add_modifier = { name = colonial_stability_positive_event months = 8 }
 		}
 		# Cleanup: clear all preview region markers from metropole's remaining
@@ -5101,13 +5089,13 @@ decolonization_events.400 = {
 		if = {
 			limit = { has_variable = decolonization_path_round_table }
 			add_modifier = { name = colonial_stability_positive_event months = 12 }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 			ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		}
 		else_if = {
 			limit = { has_variable = decolonization_path_release_single }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			add_modifier = { name = colonial_stability_positive_event months = 8 }
 		}
 		every_scope_state = {
@@ -5148,13 +5136,13 @@ decolonization_events.400 = {
 		if = {
 			limit = { has_variable = decolonization_path_round_table }
 			add_modifier = { name = colonial_stability_positive_event months = 12 }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 			ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 		}
 		else_if = {
 			limit = { has_variable = decolonization_path_release_single }
-			add_modifier = { name = peaceful_decolonization_modifier days = normal_modifier_time is_decaying = yes }
+			decol_renew_peaceful_modifier = { DAYS = normal_modifier_time }
 			add_modifier = { name = colonial_stability_positive_event months = 8 }
 		}
 		every_scope_state = {
@@ -5267,11 +5255,7 @@ decolonization_events.401 = {
 			decol_planned_step = yes
 		}
 		decol_record_chosen_release = yes
-		add_modifier = {
-			name = peaceful_decolonization_modifier
-			days = long_modifier_time
-			is_decaying = yes
-		}
+		decol_renew_peaceful_modifier = { DAYS = long_modifier_time }
 		remove_variable = decolonization_path_planned
 		remove_variable = decolonization_planned_count
 		decol_offer_clear = yes
@@ -5464,26 +5448,7 @@ decolonization_events.403 = {
 		}
 		ai_chance = { base = 1 }
 
-		scope:decol_offer_subject = {
-			post_notification = colonial_independence_granted_notice
-			decol_clear_subject_pressure = yes
-			decol_mark_former_colony = { OVERLORD = root }
-			make_independent = yes
-		}
-		change_relations = {
-			country = scope:decol_offer_subject
-			value = 30
-		}
-		create_diplomatic_catalyst = { type = catalyst_event_positive target = scope:decol_offer_subject }
-		add_lobby_appeasement_from_diplomacy_unidirectional = {
-			FIRST = root
-			SECOND = scope:decol_offer_subject
-			PRO_AMOUNT = 1
-			ANTI_AMOUNT = -1
-			FACTOR = appeasement_relations_increased
-		}
-		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
-		decol_chosen_release_rewards = { DAYS = long_modifier_time MONTHS = 8 }
+		decol_free_offered_subject = yes
 		decol_offer_clear = yes
 		if = {
 			limit = { has_journal_entry = je_colonial_empire }
@@ -5581,15 +5546,7 @@ decolonization_events.404 = {
 		ai_chance = { base = 1 }
 
 		custom_tooltip = decolonization_events.404.a_tt
-		scope:decol_offer_subject = {
-			decol_clear_subject_pressure = yes
-			increase_autonomy = yes
-			add_liberty_desire = -30
-			hidden_effect = {
-				create_diplomatic_catalyst = { type = catalyst_autonomy_change_imposed target = root }
-			}
-		}
-		create_unidirectional_truce = { country = scope:decol_offer_subject months = 60 }
+		decol_raise_offered_subject = yes
 		decol_offer_clear = yes
 		if = {
 			limit = { has_journal_entry = je_colonial_empire }
