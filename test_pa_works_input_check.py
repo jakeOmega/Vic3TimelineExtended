@@ -34,9 +34,9 @@ def block(src: str, name: str) -> str:
 def verdict(before: float, after: float, want: float, n: int, tries: int = 5) -> str:
     """The check's rule, as te_pa_wk_sc_input writes it."""
     d, half = after - before, want * 0.5
-    if d >= half:
+    if half <= d <= 10 * want:
         return "OK"
-    if d > -half:
+    if -half < d < half:
         return "BROKEN"
     return "INCONCLUSIVE" if n >= tries else "swamped"
 
@@ -64,7 +64,7 @@ class WorksInputCheckTest(unittest.TestCase):
         self.assertIn("global_var:te_pa_sc_wk_in_n >= te_pa_sc_wk_in_tries", self.check)
         self.assertRegex(text(DEBUG_VALUES), re.compile(r"^te_pa_sc_wk_in_tries = 5$", re.M))
         # Only a verdict ends it; a swamped reading leaves the count for the next.
-        self.assertEqual(self.check.count("set_global_variable = { name = te_pa_sc_wk_in_done_v2 value = 1 }"), 3)
+        self.assertEqual(self.check.count("set_global_variable = { name = te_pa_sc_wk_in_done_v3 value = 1 }"), 3)
 
     def test_the_readings_of_2026_12_18_give_no_verdict(self):
         # #2760's two readings: other buyers fell 13 and 7 times the input.
@@ -72,6 +72,10 @@ class WorksInputCheckTest(unittest.TestCase):
         self.assertEqual(verdict(2494.98, 2362.87, 18.05, 1), "swamped")
         self.assertEqual(verdict(2494.98, 2362.87, 18.05, 5), "INCONCLUSIVE")
         self.assertEqual(verdict(1000, 1010, 18.05, 1), "OK")
+        # 2026-12-23: a purchase multiplied by the headquarters' staffed levels read OK
+        self.assertEqual(verdict(246.91, 849.39, 7.69, 1), "swamped")
+        self.assertIn("global_var:te_pa_sc_wk_in_d <= te_pa_sc_wk_in_most", self.check)
+        self.assertRegex(text(DEBUG_VALUES), r"te_pa_sc_wk_in_most = \{ value = global_var:te_pa_sc_wk_in_want multiply = 10 \}")
         self.assertEqual(verdict(1000, 1002, 18.05, 1), "BROKEN")
         self.assertEqual(verdict(1000, 992, 18.05, 1), "BROKEN")
 

@@ -30,7 +30,10 @@ te_ai_power_pass_on_action = {
 # first batches decided are the quick builds, so a verdict on those would read OK whatever the loss rate.
 #   START       a plain marker, logged first: with no verdict line after it, the templated line was dropped.
 #   OK          a quarter or fewer of the decided levels lost.
-#   BROKEN      half or more lost: queued plants are not built. Fallback: the owner's (2026-11-28) "If that doesn't
+#   BROKEN      half or more lost: not built within the follow's 36 months, or gone from the queue. In the 1836-1935
+#               run (November 1883: 19 of 37) they were mostly slow, not dropped: a batch was followed about 28 of its
+#               36 months on average, and 10 to 41 levels past theirs still stood in the queues of the 1886 to 1935
+#               saves, many in countries as small as the Orange Free State (#2211). Fallback: the owner's (2026-11-28) "If that doesn't
 #               work ... you can explore other options": create the batch at once with create_building and charge its
 #               cost to the treasury.
 #   NO_VERDICT  between.
@@ -51,7 +54,7 @@ te_ai_power_pass_selfcheck = {
 			}
 			else_if = {
 				limit = { te_ai_power_lost_share >= 0.5 }
-				debug_log = "TE_SELF_CHECK BROKEN ai_power_pass batches=[SCOPE.ScriptValue('te_ai_power_batches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_cohort_decided_g')|0] cohort_built=[SCOPE.ScriptValue('te_ai_power_cohort_built_g')|0] cohort_lost=[SCOPE.ScriptValue('te_ai_power_cohort_lost_g')|0] decided=[SCOPE.ScriptValue('te_ai_power_decided_g')|0] built=[SCOPE.ScriptValue('te_ai_power_built_g')|0] lost=[SCOPE.ScriptValue('te_ai_power_lost_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (half or more of the queued plant levels were dropped: fallback in te_ai_power_pass_on_actions.txt)"
+				debug_log = "TE_SELF_CHECK BROKEN ai_power_pass batches=[SCOPE.ScriptValue('te_ai_power_batches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_cohort_decided_g')|0] cohort_built=[SCOPE.ScriptValue('te_ai_power_cohort_built_g')|0] cohort_lost=[SCOPE.ScriptValue('te_ai_power_cohort_lost_g')|0] decided=[SCOPE.ScriptValue('te_ai_power_decided_g')|0] built=[SCOPE.ScriptValue('te_ai_power_built_g')|0] lost=[SCOPE.ScriptValue('te_ai_power_lost_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (half or more of the queued plant levels weren't built within 36 months: known for the 1870s and 80s, #2211)"
 			}
 			else = {
 				debug_log = "TE_SELF_CHECK NO_VERDICT ai_power_pass batches=[SCOPE.ScriptValue('te_ai_power_batches_g')|0] levels=[SCOPE.ScriptValue('te_ai_power_levels_g')|0] cohort=[SCOPE.ScriptValue('te_ai_power_cohort_decided_g')|0] cohort_built=[SCOPE.ScriptValue('te_ai_power_cohort_built_g')|0] cohort_lost=[SCOPE.ScriptValue('te_ai_power_cohort_lost_g')|0] decided=[SCOPE.ScriptValue('te_ai_power_decided_g')|0] built=[SCOPE.ScriptValue('te_ai_power_built_g')|0] lost=[SCOPE.ScriptValue('te_ai_power_lost_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between a quarter and half lost)"

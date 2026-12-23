@@ -125,6 +125,12 @@ class MechanismATest(unittest.TestCase):
         self.assertIn(f"goods_output_works_investment_add = {base}", method)
         self.assertIn("unscaled = {", method)
         self.assertIn("divide = te_pa_wk_hq_base", block(text(VALUES), "te_pa_wk_in_units"))
+        # the engine runs a goods line at the staffed levels, so the units are over them, stored before they are read
+        self.assertIn("value = var:te_pa_wk_staff", block(text(VALUES), "te_pa_wk_in_units"))
+        self.assertIn("value = occupancy", block(text(VALUES), "te_pa_wk_staffed"))
+        monthly = block(text(EFFECTS), "te_pa_wk_monthly")
+        self.assertLess(monthly.index("name = te_pa_wk_staff value = scope:te_pa_wk_hq_b.te_pa_wk_staffed"),
+                        monthly.index("value = te_pa_wk_in_units"))
         self.assertIn("value = te_pa_wk_in_units", block(text(VALUES), "te_pa_wk_out_units"))
         self.assertIn("pmg_te_pa_works", block(text("common/buildings/zz_te_build_works_injects.txt"),
                                                "INJECT:building_company_headquarter"))
