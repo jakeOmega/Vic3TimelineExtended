@@ -398,7 +398,7 @@ def offices(t: Territory) -> list[tuple[str, float, Recipe]]:
             if (options := ways(building, t.techs, t.laws, t.income))]
 
 
-def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
+def buys(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     """The goods a territory's people would buy, given how well each good is supplied (0 to 1)."""
     workers = t.workforce * (1 - t.farm * (1 - t.market_farm) * 0.85)
     spenders = workers * (1 + 0.5 * 0.72 / 0.28) / 10000
@@ -417,6 +417,12 @@ def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
         for good, weight in weights.items():
             if total:
                 found[good] += spenders * value * weight / total / price(good)
+    return found
+
+
+def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
+    """What its people buy, and what its offices, new buildings and shipping use."""
+    found = buys(t, supply)
     # New building beyond repairs, and what offices and universities use
     found["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
     for _, levels, recipe in offices(t):

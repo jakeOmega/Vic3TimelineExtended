@@ -2,9 +2,10 @@
 
 # State scope: sets the standard of living and literacy its people begin with. WEALTH is the level of a machinist or
 # farmer, LITERACY the share of adults who can read. The game works wealth out again as it sets a new game up, so this
-# is only where it begins, and te_late_start_wealth_again puts it back.
+# is only where it begins, and te_late_start_people_again puts it back.
 te_late_start_people = {
 	set_variable = { name = te_late_start_wealth value = $WEALTH$ }
+	set_variable = { name = te_late_start_literacy value = $LITERACY$ }
 	every_scope_pop = {
 		set_pop_wealth = {
 			wealth_distribution = {
@@ -47,10 +48,13 @@ te_late_start_people = {
 	}
 }
 
-# As the campaign opens: the wealth of te_late_start_people again, for those the game's own reckoning left below it.
+# As the campaign opens: the wealth and literacy of te_late_start_people again, since the game's own reckoning replaces both.
+# Every country began the fifth test game with between a fifth and two fifths of its people literate, the United States
+# (96% in the tables) at 29% and Ethiopia (3%) at 21%, so nobody could fill the engineers' jobs.
+# The wealth is for those the game left below it.
 # Without this Americans began at a wealth of 12.7 in place of 22 in the third test game. Pops the game made richer keep
 # what they have: in the fourth, setting China's lower cost it a quarter of its output in a month.
-te_late_start_wealth_again = {
+te_late_start_people_again = {
 	every_state = {
 		limit = { has_variable = te_late_start_wealth }
 		every_scope_pop = {
@@ -77,9 +81,42 @@ te_late_start_wealth_again = {
 					min = wealth
 				}
 			}
+			set_pop_literacy = {
+				literacy_rate = {
+					value = state.var:te_late_start_literacy
+					if = {
+						limit = {
+							OR = {
+								strata = upper
+								strata = middle
+							}
+						}
+						add = 0.3
+					}
+					max = 0.99
+				}
+			}
 		}
 		remove_variable = te_late_start_wealth
+		remove_variable = te_late_start_literacy
 	}
+}
+
+# As the campaign opens, after te_late_start_people_again: the main mod has already worked out each state's skills, and so
+# who qualifies for which job, from the literacy the game made up. Without its figures a state counts as new to the skills
+# and starts at its target, so they are taken off and the main mod's opening census runs again.
+te_late_start_skills_again = {
+	every_state = {
+		limit = { has_variable = te_dg_sk_year }
+		remove_variable = te_dg_sk_year
+		remove_variable = te_dg_sk_letters
+		remove_variable = te_dg_sk_science
+		remove_variable = te_dg_sk_mechanics
+		remove_variable = te_dg_sk_crafts
+		remove_variable = te_dg_sk_commerce
+		remove_variable = te_dg_sk_command
+	}
+	every_country = { trigger_event = { id = te_demog_events.1 } }
 }
 
 # Global scope: gives TAG the first past the post amendment and what te_fptp_effects.txt expects beside it

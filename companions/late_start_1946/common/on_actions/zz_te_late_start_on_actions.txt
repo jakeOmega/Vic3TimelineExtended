@@ -26,7 +26,8 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
-		te_late_start_wealth_again = yes
+		te_late_start_people_again = yes
+		te_late_start_skills_again = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
@@ -144,6 +145,16 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
+			if = {
+				limit = {
+					c:USA ?= { literacy_rate > 0.85 }
+					c:ETH ?= { literacy_rate < 0.15 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_literacy"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_literacy (nearly all Americans and few Ethiopians should read: the game replaced the literacy of history/population, and te_late_start_people_again did not put it back)"
+			}
 		}
 	}
 }

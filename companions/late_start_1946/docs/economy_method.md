@@ -46,10 +46,12 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 - Railways are sized for infrastructure, so transportation is cheap in rich countries.
 - War damage is only in the income figures.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
-- The game works out wealth again when a new game starts, and comes out much lower in rich countries.
-  `te_late_start_wealth_again` raises those left below the tables' wealth right after that. The census of the first day is
-  logged before it. In the fourth test game this gave the first month a jump and little more: American GDP still took a
-  year and a half to triple.
+- The game works out wealth and literacy again when a new game starts. Wealth comes out much lower in rich countries, and
+  literacy between 20% and 40% everywhere, whatever the tables say: Americans at 29% in place of 96%, Ethiopians at 21% in
+  place of 3%. `te_late_start_people_again` raises those left below the tables' wealth and sets the tables' literacy right
+  after that, and `te_late_start_skills_again` has the main mod work out who can do skilled work again. The census of the
+  first day is logged before both. In the first five test games literacy was still the game's own, so engineers ran out
+  (0.9 to 1.0 trained for each job in the big economies) and factories stayed partly empty.
 
 ## Tuning after a test
 
