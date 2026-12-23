@@ -24,9 +24,18 @@ te_late_start_unrest_in_the_north = {
 	}
 }
 
-# Any scope: British India becomes India and Pakistan
+# Any scope: British India becomes India and Pakistan. The game's Punjab is Pakistan's half of the province but for
+# Amritsar (xCEAF5E), so Pakistan takes the state and hands that province back. STATE_HILL_PUNJAB, STATE_WEST_BENGAL and
+# STATE_ASSAM are all on India's side of the 1947 line, and STATE_EAST_BENGAL, with Sylhet, on Pakistan's.
 te_late_start_partition_india = {
 	c:HND ?= {
+		if = {
+			limit = {
+				p:xCEAF5E.state.owner = c:HND
+				p:xF58253.state.owner = c:HND
+			}
+			set_global_variable = te_late_start_punjab_cut # for te_late_start_selfcheck_punjab
+		}
 		create_country = {
 			tag = PAK
 			origin = c:HND
@@ -40,10 +49,21 @@ te_late_start_partition_india = {
 			}
 		}
 		if = {
+			limit = { p:xCEAF5E.state.owner = c:PAK }
+			s:STATE_PUNJAB = {
+				set_owner_of_provinces = {
+					country = c:HND
+					provinces = { xCEAF5E }
+				}
+			}
+			s:STATE_PUNJAB.region_state:HND ?= { set_state_type = incorporated }
+		}
+		if = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
 		set_country_type = recognized
+		# Amritsar's people had their radicals in Pakistan's on_created
 		every_scope_state = {
 			limit = {
 				OR = {
