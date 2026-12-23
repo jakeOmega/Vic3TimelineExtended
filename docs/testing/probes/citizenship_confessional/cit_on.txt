@@ -1,0 +1,2 @@
+﻿# Prussia: Protestant state, Catholic north Germans in Brandenburg.
+	activate_law = law_type:law_confessional_citizenship

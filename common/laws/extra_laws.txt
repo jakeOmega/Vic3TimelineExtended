@@ -2313,6 +2313,7 @@ law_minority_rights_violent_hostility = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 	}
 
 	modifier = {
@@ -2430,6 +2431,7 @@ law_minority_rights_ghettoization = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 	}
 
 	modifier = {
@@ -2547,6 +2549,7 @@ law_minority_rights_cultural_assimilation = {
 	unlocking_laws = {
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
 	}
@@ -2666,6 +2669,7 @@ law_minority_rights_discrimination = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
 	}
 
@@ -2878,6 +2882,7 @@ law_minority_rights_protection = {
 		law_official_nationality # 1.15: Subjecthood's Russian variant
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
 	}

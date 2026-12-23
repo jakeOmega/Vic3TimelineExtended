@@ -2925,3 +2925,98 @@ amendment_petition_events.29 = {
 		}
 	}
 }
+
+# ======================================================================
+#  30 – The Years They Have Lived Here  (Naturalization by Residence)
+#  A foreign community still kept at a distance; the Intelligentsia or the
+#  Trade Unions ask that years of residence count.
+# ======================================================================
+amendment_petition_events.30 = {
+	type = country_event
+	placement = root
+
+	title = amendment_petition_events.30.t
+	desc = amendment_petition_events.30.d
+	flavor = amendment_petition_events.30.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	cooldown = { days = very_long_modifier_time }
+
+	trigger = {
+		te_ap_window_open = yes
+		te_ap_law_ok_naturalization_by_residence = yes
+		OR = {
+			ig:ig_intelligentsia ?= { is_marginal = no }
+			ig:ig_trade_unions ?= { is_marginal = no }
+		}
+		te_ap_newcomers_waiting = yes
+	}
+
+	immediate = {
+		set_variable = { name = te_ap_recent_petition years = 5 }
+		active_law:lawgroup_citizenship ?= { save_scope_as = petition_law }
+		if = {
+			limit = { ig:ig_intelligentsia ?= { is_marginal = no } }
+			ig:ig_intelligentsia = { save_scope_as = petition_sponsor_ig }
+		}
+		else = {
+			ig:ig_trade_unions ?= { save_scope_as = petition_sponsor_ig }
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { te_ap_law_ok_naturalization_by_residence = yes }
+	}
+
+	option = { # Residence makes a citizen
+		name = amendment_petition_events.30.a
+		scope:petition_law = {
+			add_amendment = {
+				type = amendment_naturalization_by_residence
+				sponsor = scope:petition_sponsor_ig
+				cooldown = 60
+			}
+		}
+		scope:petition_sponsor_ig = {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		discriminated_pops_loyalty_effect = { VALUE = small_radicals }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { scope:petition_sponsor_ig = { is_in_government = yes } }
+				add = 2
+			}
+			modifier = {
+				trigger = { scope:petition_sponsor_ig = { is_powerful = yes } }
+				add = 1
+			}
+		}
+	}
+
+	option = { # The law stands as it is
+		name = amendment_petition_events.30.b
+		default_option = yes
+		scope:petition_sponsor_ig = {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		discriminated_pops_radicalism_effect = { VALUE = very_small_radicals }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+				add = 1
+			}
+		}
+	}
+}

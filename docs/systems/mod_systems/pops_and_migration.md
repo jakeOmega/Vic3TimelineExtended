@@ -94,6 +94,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 | Multilingual Federalism | +15 | mod |
 | Local Vernacular | 0 (−5 away from the homeland) | mod |
 | Civic Monolingualism, Linguistic Purity, State-Led Language Reform, Ubiquitous Translation | −5 | mod |
+| Confessional Citizenship | −10, cancelling No Colonial Affairs (`citizenship.md`) | mod |
 
 The owner's rule (2026-12-22): Sovereign Subjecthood stays the largest single boost, and with No Colonial Affairs and Multilingual Federalism it should give decent acceptance at home (55). Every language law went down by 5 together, so the gaps between them are as they were. Before, Local Vernacular's +5 put Austria's Czechs, Hungarians and Italians and Russia's Ukrainians on exactly 80, full acceptance, from the first day; now they start on 75, as in the base game. At −10, most of British India's natives would sit exactly on 40. `test_homeland_acceptance.py` holds the table.
 

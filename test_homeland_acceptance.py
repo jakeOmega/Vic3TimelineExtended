@@ -18,6 +18,7 @@ EXPECTED = {
     "law_linguistic_purity": -5,
     "law_state_led_language_reform": -5,
     "law_ubiquitous_translation": -5,
+    "law_confessional_citizenship": -10,  # cancels No Colonial Affairs (test_citizenship_laws.py)
 }
 
 

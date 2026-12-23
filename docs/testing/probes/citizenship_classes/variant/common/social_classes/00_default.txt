@@ -1,0 +1,55 @@
+﻿# Replaces the base game file of the same name: soldiers and officers get classes of their own.
+upper_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = upper
+
+	allowed_professions = {
+		aristocrats
+		capitalists
+	}
+}
+
+middle_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = middle
+
+	allowed_professions = {
+		academics
+		bureaucrats
+		clergymen
+		engineers
+		farmers
+		shopkeepers
+	}
+}
+
+te_cit_officers_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+}
+
+lower_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = lower
+
+	allowed_professions = {
+		clerks
+		laborers
+		machinists
+		peasants
+		slaves
+	}
+}
+
+te_cit_soldiers_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = lower
+
+	allowed_professions = {
+		soldiers
+	}
+}

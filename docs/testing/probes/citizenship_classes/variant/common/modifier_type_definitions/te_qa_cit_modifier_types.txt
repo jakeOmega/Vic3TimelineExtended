@@ -1,0 +1,169 @@
+﻿country_upper_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_upper_class_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_middle_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_middle_class_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_officers_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_officers_class_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_lower_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_lower_class_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_soldiers_class_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_soldiers_class_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_brahmins_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_officers_caste_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_officers_caste_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_shudras_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_soldiers_caste_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_te_cit_soldiers_caste_acceptance_max_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}
+
+country_dalit_acceptance_min_add = {
+	decimals = 0
+	color = good
+	percent = no
+	game_data = {
+		ai_value = 0
+		tags = { cultural_acceptance }
+	}
+}

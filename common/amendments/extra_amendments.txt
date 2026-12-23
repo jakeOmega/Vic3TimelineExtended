@@ -128,6 +128,54 @@ amendment_language_naturalization_requirement = {
 	amendment_activism_multiplier = 0.5
 }
 
+# Naturalization by Residence (#627) - years lived here make a citizen. A
+# culture new to a state starts 40 points of acceptance down
+# (CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN) and recovers a point a year; one
+# more a year (state_yearly_cultural_acceptance_add_on_action) closes the gap in
+# 20 years instead of 40. Not on the laws that decide membership by blood, race or
+# faith: residence changes none of those. Its parent, Assimilatory Citizenship, is
+# the law whose supporters want newcomers to become citizens.
+amendment_naturalization_by_residence = {
+	parent = law_cultural_exclusion
+
+	allowed_laws = {
+		law_national_supremacy
+		law_cultural_exclusion
+		law_multicultural
+	}
+
+	modifier = {
+		state_yearly_cultural_acceptance_add = 1
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_cultural_exclusion
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
 # Official Bilingualism - makes the top minority language a co-official
 # language alongside the national tongue. Expensive but powerful for
 # stability in diverse nations.
