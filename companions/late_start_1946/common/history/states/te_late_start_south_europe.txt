@@ -25,6 +25,7 @@ STATES = {
 		create_state = {
 			country = c:GBR
 			owned_provinces = { x015121 x3A8B51 }
+			state_type = unincorporated
 		}
 		add_homeland = cu:maltese
 	}
@@ -198,6 +199,7 @@ STATES = {
 		create_state = {
 			country = c:GBR
 			owned_provinces = { xBC6ED3 }
+			state_type = unincorporated
 		}
 		add_homeland = cu:spanish
 	}
@@ -294,6 +296,7 @@ STATES = {
 			owned_provinces = { x7BE071 xC42EC6 x71C0E0 xD0A061 x5A148F xC771E0 x51A061 x68131C xB77F92 }
 		}
 		add_homeland = cu:albanian
+		add_claim = c:GRE
 	}
 	s:STATE_BOSNIA = {
 		create_state = {
@@ -311,6 +314,7 @@ STATES = {
 		}
 		add_homeland = cu:turkish
 		add_homeland = cu:bulgarian
+		add_claim = c:GRE
 	}
 	s:STATE_BULGARIA = {
 		create_state = {
@@ -356,18 +360,17 @@ STATES = {
 		create_state = {
 			country = c:YUG
 			owned_provinces = { x56C78A xB061C0 x36B2E3 xF0A040 }
+			state_type = unincorporated
 		}
 		create_state = {
 			country = c:TRE
-			owned_provinces = { x3060BF }
-		}
-		create_state = {
-			country = c:ITA
-			owned_provinces = { x108021 }
+			owned_provinces = { x3060BF x108021 }
 		}
 		add_homeland = cu:croat
 		add_homeland = cu:slovene
 		add_homeland = cu:north_italian
+		add_claim = c:YUG
+		add_claim = c:ITA
 	}
 	s:STATE_MONTENEGRO = {
 		create_state = {
@@ -417,10 +420,16 @@ STATES = {
 	s:STATE_EAST_AEGEAN_ISLANDS = {
 		create_state = {
 			country = c:GRE
-			owned_provinces = { x2190A0 xE011A0 xC56452 }
+			owned_provinces = { x2190A0 xC56452 }
+		}
+		create_state = {
+			country = c:GBR
+			owned_provinces = { xE011A0 }
+			state_type = unincorporated
 		}
 		add_homeland = cu:turkish
 		add_homeland = cu:greek
+		add_claim = c:GRE
 	}
 	s:STATE_ATTICA = {
 		create_state = {
