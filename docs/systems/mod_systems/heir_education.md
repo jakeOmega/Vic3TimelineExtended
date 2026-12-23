@@ -5,7 +5,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 ## Heir Education System (`je_heir_education`)
 
 ### Overview
-Allows monarchies to shape their heir's education through focus selection and random events. Inspired by EU4/CK3 heir education mechanics. The system uses a monthly probabilistic pulse where active focuses each have a small chance to advance investments, ultimately resolving into ruler aptitude traits, ideology, and interest group alignment when the heir reaches adulthood.
+Allows monarchies (Monarchy or Social Monarchy, `country_has_monarchy_law`) to shape their heir's education through focus selection and random events. Inspired by EU4/CK3 heir education mechanics. The system uses a monthly probabilistic pulse where active focuses each have a small chance to advance investments, ultimately resolving into ruler aptitude traits, ideology, and interest group alignment when the heir reaches adulthood.
 
 ### Architecture
 - **Journal Entry:** `je_heir_education` — main controller with monthly pulse, scripted buttons, progress bar

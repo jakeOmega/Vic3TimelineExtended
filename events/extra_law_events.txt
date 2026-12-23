@@ -2105,6 +2105,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Hebrew
@@ -2126,6 +2130,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2149,6 +2157,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Ge'ez
@@ -2166,6 +2178,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2189,6 +2205,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Pali
@@ -2210,6 +2230,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2233,6 +2257,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Classical Arabic
@@ -2254,6 +2282,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2277,6 +2309,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			strata = lower
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Classical Greek
@@ -2298,6 +2334,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2321,6 +2361,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Coptic
@@ -2342,6 +2386,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2365,6 +2413,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Old Norse
@@ -2386,6 +2438,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2409,6 +2465,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Classic Mayan
@@ -2431,6 +2491,10 @@ extra_law_events.25 = {
 			value = very_small_radicals
 			pop_type = bureaucrats
 		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
 	}
 
 	option = { # Revive Old Prussian
@@ -2448,6 +2512,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
@@ -2470,6 +2538,10 @@ extra_law_events.25 = {
 		add_radicals = {
 			value = very_small_radicals
 			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
 		}
 	}
 
