@@ -4385,18 +4385,17 @@ types banking_dashboard_widget_types
 		### Manual or Automatic, over every economy's tools: Automatic presses the AI's
 		### buttons for the player once a month (banking_auto_monthly). Ops of
 		### banking_auto_sgui: 0 Manual, 1 Automatic; the setting in force is drawn
-		### pressed. 176 + 4 + 136 + 4 + 136 = 456, in the slot's 520 like the rows below.
-		flowcontainer = {
-			direction = vertical
-			ignoreinvisible = yes
-			minimumsize = { 520 -1 }
+		### pressed. 176 + 4 + 136 + 4 + 136 = 456, centred in a
+		### 520 slot like the rows below (gotcha #52).
+		widget = {
+			size = { 520 32 }
 			visible = "[GetScriptedGui('banking_auto_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
 
 			flowcontainer = {
 				direction = horizontal
 				ignoreinvisible = yes
 				spacing = 4
-				parentanchor = hcenter
+				parentanchor = center
 				datacontext = "[GetScriptedGui('banking_auto_sgui')]"
 				tooltip = "banking_auto_tt"
 
