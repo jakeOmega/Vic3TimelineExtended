@@ -201,6 +201,7 @@ The seventeenth update pass (2026-12-22) brought all six languages up together, 
 
 - **Read the lines that insert each other side by side, in every language.** The World Prize event ends "the winner [deed]", and the deeds sat in another chunk: Russian wrote them as nouns (*завершение войны*), which broke the sentence. The prize's own name carries its article (`Der Weltpreis`, `El Premio Mundial`), so mid-sentence it now stands in quotes after a noun („die Auszeichnung „…““, «el galardón «…»»).
 - **A template can join lines that differ in meaning.** "The [company] Prize" and "The [founder] Prize" are one template, so Russian named the founder's prize *Премия компании*. Check the copies whose swapped value is a different kind of thing.
+- **Run `test_nation_tab.py` before pushing.** It fails when two modifiers the Nation tab lists read the same in one language. It caught Contraception Restrictions beside Restricted Contraception in Korean, and Anchor Currency beside Anchored Currency in Chinese.
 - **`te_world_event` lines call the event *World Event* in the game text and prose alike**; Korean had it two ways (세계적 사건, 세계 행사) and now uses 세계 행사.
 
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
