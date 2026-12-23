@@ -1265,6 +1265,8 @@
  TE_SHIP_CONSTRUCTION_USED_N:0 "[Country.GetShipConstructionUsage|0]"
  TE_SHIP_CONSTRUCTION_USED_OF_TOTAL:0 "#v [SelectLocalization( LessThan_CFixedPoint( Country.GetShipConstructionUsage, '(CFixedPoint)1000' ), 'TE_SHIP_CONSTRUCTION_USED_N', 'TE_SHIP_CONSTRUCTION_USED_K' )]#!/[SelectLocalization( LessThan_CFixedPoint( Country.GetShipConstruction, '(CFixedPoint)1000' ), 'TE_SHIP_CONSTRUCTION_TOTAL_N', 'TE_SHIP_CONSTRUCTION_TOTAL_K' )]"
  TE_SHIP_CONSTRUCTION_VALUE_PANEL:0 "[SelectLocalization(Country.IsShipConstructionPaused, 'CONSTRUCTION_DURATION_PAUSED', 'TE_SHIP_CONSTRUCTION_USED_OF_TOTAL')]"
+ TE_SHIP_CONSTRUCTION_WEEKLY_USED_K:0 "#v [Country.MakeScope.ScriptValue('te_ship_construction_used_weekly')|K]#!/"
+ TE_SHIP_CONSTRUCTION_WEEKLY_USED_N:0 "#v [Country.MakeScope.ScriptValue('te_ship_construction_used_weekly')|0]#!/"
  TE_STATE_ARABLE_ROW_MULT:0 "Multiplier"
  TE_STATE_ARABLE_ROW_REGIONAL:0 "Regional"
  TE_STATE_ARABLE_ROW_TOTAL:0 "Total"

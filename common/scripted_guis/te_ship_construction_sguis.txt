@@ -1,0 +1,30 @@
+﻿# The ship construction in use, copied from the engine into a variable once a week for the box under the date.
+#
+# The engine's Country.GetShipConstructionUsage walks every ship and supply ship being built. Shown live, it is worked out
+# after every tick: about 7 s of every game week in a 2050 game (docs/audits/late_game_performance_2050.md, finding 5).
+# Only the interface can read it, so a 1x1 widget in the launcher's root (gui/te_systems_window.gui) passes it here when
+# is_shown says the last copy is a week old: about one evaluation a week, for the played country alone.
+#
+# Two timed variables: te_ship_construction_used_fresh says when to ask again, and te_ship_construction_used, the figure,
+# outlives it by a week, so the box doesn't blink at each refresh, and falls back to the total alone if none comes.
+te_ship_construction_used_refresh_sgui = {
+	scope = country
+	saved_scopes = { te_ship_used }
+
+	is_shown = {
+		NOT = { has_variable = te_ship_construction_used_fresh }
+	}
+
+	ai_is_valid = { always = no }
+
+	# The widget can send this twice before the first lands: the repeat is refused.
+	is_valid = {
+		exists = scope:te_ship_used
+		NOT = { has_variable = te_ship_construction_used_fresh }
+	}
+
+	effect = {
+		set_variable = { name = te_ship_construction_used value = scope:te_ship_used days = 14 }
+		set_variable = { name = te_ship_construction_used_fresh days = 7 }
+	}
+}
