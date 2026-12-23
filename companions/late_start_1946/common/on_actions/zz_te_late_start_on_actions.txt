@@ -29,6 +29,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
 		te_late_start_skills_again = yes
+		te_late_start_treasuries = yes
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
@@ -159,6 +160,27 @@ te_late_start_selfcheck_month = {
 			}
 			if = {
 				limit = {
+					c:USA ?= { scaled_gold_reserves > 0.75 }
+					c:GBR ?= { scaled_debt > 0.5 scaled_debt < 0.9 }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_treasuries"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_treasuries (the United States should have its gold reserves nearly full and Britain a debt of about 70% of its limit: te_late_start_treasury read a limit as 0 as the campaign opened, or the first month's budget swept it away. The budget lines have the figures)"
+			}
+			if = {
+				limit = {
+					c:USA ?= { institution_investment_level = { institution = institution_schools value >= 5 } }
+					c:RUS ?= { institution_investment_level = { institution = institution_home_affairs value >= 4 } }
+					c:NZL ?= { institution_investment_level = { institution = institution_health_system value >= 4 } }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_services"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_services (American schools, the Soviet home ministry and New Zealand's hospitals should start at 5, 4 and 4 or more: the game dropped the levels of history/countries/zz_te_late_start_services.txt, or the AI cut them in the first month)"
+			}
+			if = {
+				limit = {
 					c:USA ?= {
 						any_scope_state = {
 							count >= 10
@@ -195,6 +217,7 @@ te_late_start_census = {
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
 		te_late_start_log_idle = yes
+		te_late_start_log_budgets = yes
 	}
 }
 

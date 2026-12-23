@@ -70,7 +70,9 @@ def workers(name: str) -> dict[str, float]:
     """The jobs of a production method by profession."""
     found: dict[str, float] = defaultdict(float)
     block = model.game()["PMs"][name]
-    for part in (model.body(block["building_modifiers"]) if "building_modifiers" in block else {}).values():
+    for scale, part in (model.body(block["building_modifiers"]) if "building_modifiers" in block else {}).items():
+        if scale == "unscaled":     # a few hundred for the whole building, however many levels it has
+            continue
         for key, value in model.body(part).items():
             if m := re.fullmatch(r"building_employment_(\w+)_add", key):
                 found[m[1]] += float(model.body(value))
@@ -130,9 +132,11 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
                 chosen = re.search(r"activate_production_methods = \{([^}]*)\}", part)
                 methods = tuple(re.findall(r'"(\w[\w-]*)"', chosen[1] if chosen else ""))
                 add(tag, building, methods if power else without_power(building, methods), levels)
-                owner = re.search(r'type = "?(\w+)', part)
-                if owner and owner[1] in OWNERS:
-                    add(tag, owner[1], owner_method(owner[1]), levels)
+                for owner, n in re.findall(r'type = "?(\w+)"? country = "c:\w+" levels = (\d+)', part):
+                    if owner in OWNERS:
+                        add(tag, owner, owner_method(owner), int(n))
+                    elif owner.startswith("company_"):      # its headquarters employs half as many as a financial district
+                        add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2)
                 urban[tag] += levels * model.urbanization(building)
     text = (HISTORY / "production_methods" / "te_late_start_towns.txt").read_text(encoding="utf-8-sig")
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):

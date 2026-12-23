@@ -2567,10 +2567,6 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost CHI law_ministry_of_propaganda"
 		}
 		if = {
-			limit = { NOT = { has_law_or_variant = law_type:law_pro_capital_ministry_of_labor } }
-			debug_log = "TE_LATE_START law lost CHI law_pro_capital_ministry_of_labor"
-		}
-		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_state_secrets } }
 			debug_log = "TE_LATE_START law lost CHI law_state_secrets"
 		}
