@@ -7,6 +7,8 @@
 # .10 to .14 a host's build: overruns, a labor dispute, a corruption scandal,
 #            residents displaced, a design the world admires
 # .20        the event is held: a triumph, a scandal, a protest or empty stands
+# .30, .31   hidden: a host's bill and a team's prestige, which need the country
+#            as ROOT (ch_we_tick's comment)
 # Each desc of .10 to .14 and .20 opens on a line saying which it is
 # (ch_we_runup_line, ch_we_held_line).
 # All are fired by ch_we_tick (common/scripted_effects/ch_world_event_effects.txt),
@@ -450,5 +452,27 @@ ch_world_events.20 = {
 		custom_tooltip = ch_we_held_total_even_tt
 		ch_we_show_hosting = yes
 		add_loyalists = { value = very_small_radicals }
+	}
+}
+
+# A new host's weekly bill (ch_we_start_bill).
+ch_world_events.30 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		ch_we_start_bill = { E = fair }
+		ch_we_start_bill = { E = games }
+		ch_we_start_bill = { E = cup }
+	}
+}
+
+# A country that sent a team to the Games or the Cup (ch_we_team_home).
+ch_world_events.31 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		ch_we_team_home = yes
 	}
 }
