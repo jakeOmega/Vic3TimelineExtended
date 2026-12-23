@@ -113,7 +113,9 @@ years.
 ### How the civil rights struggle ends
 
 The ending depends on how the struggle finished and which policy ran longest; a
-policy must run more than 18 months to count. Results decay over ten years.
+policy must run more than 18 months to count. Results decay over ten years. The
+acceptance they give or take also reaches peoples in their homelands, such as
+those of your colonies.
 
 | Ending | When | Result |
 |---|---|---|

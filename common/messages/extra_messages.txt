@@ -2412,6 +2412,60 @@ sr_earth_hostile_notice = {
 	color = bad
 }
 
+# Another country completed a milestone in which we have no stake
+# (sr_notify_milestone_achievement; with one, space_race_events.20 pops up). One
+# a milestone, so the text is the popup's opening line.
+sr_milestone_suborbital_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_orbital_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_moon_landing_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_probe_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_moon_base_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_mars_landing_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+sr_milestone_interstellar_probe_abroad_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# An AI overlord raised a colony to a dominion (decol_ai_review_subjects).
+colonial_dominion_granted_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
 # A nation runs one Space Command (sr_sc_one_per_nation): one came with land
 # we took or formed, and the smaller was dismantled. One a building, naming its
 # state (scope:sr_sc_dismantled) and the one kept (scope:sr_sc_keeper).

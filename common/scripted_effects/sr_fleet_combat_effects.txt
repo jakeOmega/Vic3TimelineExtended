@@ -943,9 +943,8 @@ sr_bt_apply_bs = {
 # 6. Country scope, a power in the battle: war support's record, for thirty
 # days, the later battle's verdict standing (+0.1 a beat when the enemy lost
 # the larger share of its strength, -0.1 when we did; +-0.25 when a side's
-# force there was destroyed outright), and a player's report (.101): one a
-# battle, at most one a tick (sr_battle_notice_pending, 6 days); after a tick
-# of the batteries' fire alone, at most one a month (sr_battery_notice_pending).
+# force there was destroyed outright), and a player's report (.101): at most
+# one a month (sr_battle_report_wait).
 sr_bt_record = {
 	if = {
 		limit = { sr_bt_fought = yes }
@@ -970,62 +969,100 @@ sr_bt_record = {
 		else = {
 			set_variable = { name = sr_ws_battle value = { value = sr_ws_battle multiply = -1 } days = 30 }
 		}
-		# One report a tick: a battle's, or the batteries' fire alone at most once a
-		# month. The report reads its figures a day later, so a battle elsewhere
-		# in the same tick takes over a batteries' report already queued instead
-		# of queuing a second (sr_battle_notice_batteries, a day; review of #2069).
+		# A player's report: the first at once, then at most one a month, each
+		# summing what was fought since the last (owner, 2026-12-23).
+		# sr_battle_report_wait runs from a queued report to a month after it
+		# opens; a report waits it out, so the figures gather until then
+		# (sr_battle_report_open, which the event clears; it lapses in case the
+		# event never comes). The
+		# batteries' fire alone counts the same way, and names the place only
+		# while no battle has.
 		if = {
-			limit = {
-				is_player = yes
-				local_var:sr_bt_battle = 1
-				has_variable = sr_battle_notice_batteries
+			limit = { is_player = yes }
+			set_local_variable = { name = sr_bt_report_open value = 0 }
+			if = {
+				limit = { has_variable = sr_battle_report_open }
+				set_local_variable = { name = sr_bt_report_open value = 1 }
 			}
-			remove_variable = sr_battle_notice_batteries
-			set_variable = { name = sr_battle_loc value = $CODE$ }
+			if = {
+				limit = {
+					OR = {
+						local_var:sr_bt_battle = 1
+						local_var:sr_bt_report_open = 0
+					}
+				}
+				set_variable = { name = sr_battle_loc value = $CODE$ }
+			}
 			sr_bt_note_figures = yes
-		}
-		else_if = {
-			limit = {
-				is_player = yes
-				NOT = { has_variable = sr_battle_notice_pending }
-				OR = {
-					local_var:sr_bt_battle = 1
-					NOT = { has_variable = sr_battery_notice_pending }
+			if = {
+				limit = { local_var:sr_bt_report_open = 0 }
+				set_variable = { name = sr_battle_report_open value = yes days = 45 }
+				if = {
+					limit = { has_variable = sr_battle_report_wait }
+					set_variable = { name = sr_battle_report_wait value = yes days = 60 }
+					trigger_event = { id = space_race_events.101 days = 30 }
+				}
+				else = {
+					set_variable = { name = sr_battle_report_wait value = yes days = 31 }
+					trigger_event = { id = space_race_events.101 days = 1 }
 				}
 			}
-			set_variable = { name = sr_battle_notice_pending value = yes days = 6 }
-			if = {
-				limit = { local_var:sr_bt_battle = 0 }
-				set_variable = { name = sr_battery_notice_pending value = yes days = 25 }
-				set_variable = { name = sr_battle_notice_batteries value = yes days = 1 }
-			}
-			set_variable = { name = sr_battle_loc value = $CODE$ }
-			sr_bt_note_figures = yes
-			trigger_event = { id = space_race_events.101 days = 1 }
 		}
 	}
 }
-# The report's figures beside sr_battle_loc, read by space_race_events.101 a
-# day later.
+# Adds this battle to the report being gathered (sr_battle_*, beside
+# sr_battle_loc). space_race_events.101 moves the sums to sr_br_* when it opens,
+# which its text reads, and clears these.
 sr_bt_note_figures = {
-	set_variable = { name = sr_battle_lost value = var:sr_bt_lost }
-	set_variable = { name = sr_battle_dealt value = sr_bt_enemy_lost }
+	sr_bt_note_add = { VAR = sr_battle_count BY = 1 }
+	sr_bt_note_add = { VAR = sr_battle_lost BY = var:sr_bt_lost }
+	sr_bt_note_add = { VAR = sr_battle_dealt BY = sr_bt_enemy_lost }
+	# What is left there: the latest battle's, shown only for a single one.
 	set_variable = { name = sr_battle_left value = { value = var:sr_bt_before subtract = var:sr_bt_lost min = 0 } }
 	# The crews that died with the destroyed half (space forces personnel
 	# design § 7): what sr_fl_cut_role booked in this battle, so the
 	# Orbital Battlestation's share of the losses (no crew) and the
 	# full-strength floor are left out (review of #2020).
-	set_variable = { name = sr_battle_dead value = var:sr_bt_dead }
-	# Colony ships aboard our fleets in the battle, and lost (colony ships
-	# design § 3.5): .101's colony ships line, only when any were aboard.
+	sr_bt_note_add = { VAR = sr_battle_dead BY = var:sr_bt_dead }
+	# Colony ships aboard our fleets, and lost (colony ships design § 3.5):
+	# .101's colony ships line, only when any were aboard. Aboard is the most in
+	# any one battle, since the same ships may be in several, and never under
+	# what was lost in all.
 	if = {
 		limit = { has_variable = sr_bt_cf_aboard }
-		set_variable = { name = sr_battle_cf_aboard value = var:sr_bt_cf_aboard }
-		set_variable = { name = sr_battle_cf_lost value = var:sr_bt_cf_lost }
+		sr_bt_note_add = { VAR = sr_battle_cf_lost BY = var:sr_bt_cf_lost }
+		if = {
+			limit = { NOT = { has_variable = sr_battle_cf_aboard } }
+			set_variable = { name = sr_battle_cf_aboard value = 0 }
+		}
+		if = {
+			limit = { var:sr_battle_cf_aboard < var:sr_bt_cf_aboard }
+			set_variable = { name = sr_battle_cf_aboard value = var:sr_bt_cf_aboard }
+		}
+		if = {
+			limit = { var:sr_battle_cf_aboard < var:sr_battle_cf_lost }
+			set_variable = { name = sr_battle_cf_aboard value = var:sr_battle_cf_lost }
+		}
 	}
-	else = {
-		if = { limit = { has_variable = sr_battle_cf_aboard } remove_variable = sr_battle_cf_aboard }
-		if = { limit = { has_variable = sr_battle_cf_lost } remove_variable = sr_battle_cf_lost }
+}
+# $VAR$ += $BY$ on the country, from 0 when unset.
+sr_bt_note_add = {
+	if = {
+		limit = { NOT = { has_variable = $VAR$ } }
+		set_variable = { name = $VAR$ value = 0 }
+	}
+	change_variable = { name = $VAR$ add = $BY$ }
+}
+# space_race_events.101, as it opens: one gathered figure to the report's.
+sr_bt_report_take = {
+	if = {
+		limit = { has_variable = sr_br_$F$ }
+		remove_variable = sr_br_$F$
+	}
+	if = {
+		limit = { has_variable = sr_battle_$F$ }
+		set_variable = { name = sr_br_$F$ value = var:sr_battle_$F$ }
+		remove_variable = sr_battle_$F$
 	}
 }
 

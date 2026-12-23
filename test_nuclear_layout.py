@@ -904,7 +904,8 @@ class LabelBudgetTest(unittest.TestCase):
         figures = set(re.findall(r'nd_crisis_cell_figure = \{\s*text = "(\w+)"', sec))
         self.assertEqual(len(figures), 4)
         self._fits(figures, 218, ROW, "crisis cell figure")
-        self._fits(["nd_next_pressure_none", "nd_next_pressure_paused", "nd_next_pressure_weeks"], 218, ROW, "next pressure")
+        self._fits(["nd_next_pressure_none", "nd_next_pressure_paused", "nd_next_pressure_weeks",
+                    "nd_next_pressure_acute", "nd_next_pressure_over"], 218, ROW, "next pressure")
         row = _type_body(det, "nd_outcome_row")
         self.assertEqual([int(w) for w in re.findall(r"size = \{ (\d+) 24 \}", row)], [170, 192, 104])
         self._fits(_block_texts(sec, "outcome_label"), 170, ROW, "outcome")

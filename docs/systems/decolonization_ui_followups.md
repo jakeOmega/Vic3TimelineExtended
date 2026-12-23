@@ -15,18 +15,11 @@ it did not build. Each item says what the change would be and what it costs.
    devolution" path it was historically (India and Pakistan in 1947 were dominions first), but would make the panel's
    button strictly better than vanilla's. A cost is the other way to set them apart: the Armed Forces' or the
    Landowners' disapproval, or prestige.
-2. **A freed subject's stability boost** is the unilateral territory release's, +1 a month for 8 months. The event
-   that offers the same grant to a restless subject (A Political Fact, `.1.c`) gives 150 days. One figure for both
-   would be simpler; which?
-3. **The AI's single releases still stack Peaceful Decolonization.** A release from a row grants it only when not
-   held (`decol_chosen_release_rewards`), because a row at a time would pile up +15% prestige each. The AI's
-   Release a Colonial Territory and Round Table (`.400`) still add a copy per release, as do the subject events and
-   Planned Full Decolonization. Bringing `.400` and the subject events under the same helper would make the rule
-   one rule; it changes AI balance a little.
-4. **Should the AI use the per-target paths?** It frees subjects only when an event offers it (`.1`, `.3`) and
-   never asks for dominion status. An AI review like the programmes' (monthly, a few gates: a colony at high
-   liberty desire under a liberal government → dominion; a subject at 75+ → release) would make AI empires devolve
-   more like history did. It needs its own weights and a self-check line.
+2. **A freed subject's stability boost**: settled 2026-12-23, 8 months from the button and from `.1.c` alike.
+3. **Stacked Peaceful Decolonization**: settled 2026-12-23. One at a time for everyone, renewed by each release
+   (`decol_renew_peaceful_modifier`).
+4. **The AI's per-target paths**: settled 2026-12-23. A monthly review frees or raises one subject at a time
+   (`decol_ai_review_subjects`).
 5. **Font sizes.** The panel still sets its rows in the medium tooltip face (14). The style guide's ladder (rows 17,
    subheadings 20, overview 16; `gui_style_guide.md` rule 3) has not reached this panel. A pass would widen every
    fixed cell, and the territory row is already at its 476 budget with the Release button; it would need two-line

@@ -734,6 +734,8 @@ class HoldingsTest(unittest.TestCase):
         self.assertIn("can_increase_autonomy = yes", gate)
         self.assertIn("catalyst_autonomy_change_imposed", gate)
         grant = _options(_block(self.events, "decolonization_events.404"))[0]
+        self.assertIn("decol_raise_offered_subject = yes", grant)
+        grant = _block(self.effects, "decol_raise_offered_subject")
         for line in ("increase_autonomy = yes", "add_liberty_desire = -30",
                      "type = catalyst_autonomy_change_imposed", "create_unidirectional_truce",
                      "decol_clear_subject_pressure = yes"):
@@ -741,7 +743,8 @@ class HoldingsTest(unittest.TestCase):
 
     def test_freed_subjects_are_former_colonies_without_the_band_pressure(self):
         options = _options(_block(self.events, "decolonization_events.403"))
-        for option in options[:2]:
+        self.assertIn("decol_free_offered_subject = yes", options[0])
+        for option in (_block(self.effects, "decol_free_offered_subject"), options[1]):
             self.assertIn("decol_mark_former_colony = { OVERLORD = root }", option)
             self.assertIn("make_independent = yes", option)
             self.assertIn("decol_clear_subject_pressure = yes", option)
@@ -751,10 +754,28 @@ class HoldingsTest(unittest.TestCase):
             self.assertIn(f"has_modifier = colonial_overlord_{band}_subject_ld_modifier", clear)
 
     def test_the_prestige_reward_does_not_stack(self):
+        """One at a time, renewed by each release, for players and the AI alike (owner, 2026-12-23)."""
         rewards = _block(self.effects, "decol_chosen_release_rewards")
-        self.assertRegex(rewards, r"limit = \{ NOT = \{ has_modifier = peaceful_decolonization_modifier \} \}"
-                                  r"\s*add_modifier = \{\s*name = peaceful_decolonization_modifier")
+        self.assertIn("decol_renew_peaceful_modifier = { DAYS = $DAYS$ }", rewards)
         self.assertIn("decol_record_chosen_release = yes", rewards)
+        renew = _block(self.effects, "decol_renew_peaceful_modifier")
+        self.assertLess(renew.index("remove_modifier = peaceful_decolonization_modifier"), renew.index("add_modifier"))
+        adds = r"add_modifier = \{\s*name = peaceful_decolonization_modifier"
+        self.assertEqual(len(re.findall(adds, renew)), 2)
+        self.assertEqual(len(re.findall(adds, self.effects)), 2)
+        self.assertNotRegex(self.events, adds)
+
+    def test_the_ai_review(self):
+        review = _block(self.effects, "decol_ai_review_subjects")
+        self.assertLess(review.index("decol_free_offered_subject = yes"), review.index("decol_raise_offered_subject = yes"))
+        self.assertIn("decol_ai_illiberal = no", review)
+        self.assertEqual(review.count("decol_ai_review_wait_start = yes"), 2)
+        may = _block(self.triggers, "decol_ai_may_devolve")
+        for line in ("is_ai = yes", "decol_overlord_decides = no", "colonial_ai_holds_colonies_in_civil_war = no",
+                     "NOT = { has_variable = decol_ai_review_wait }"):
+            self.assertIn(line, may)
+        self.assertIn("liberty_desire >= 75", _block(self.triggers, "decol_ai_subject_to_free"))
+        self.assertIn("liberty_desire >= 50", _block(self.triggers, "decol_ai_subject_to_raise"))
 
     def test_the_subject_snapshot(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
