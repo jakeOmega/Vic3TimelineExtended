@@ -1,0 +1,82 @@
+﻿# Step 1 test only: the 1836 world at a 1946 date, with a few changes to the United States that are easy to
+# see in the lobby. The 1946 history files replace all of this.
+
+on_game_started = {
+	on_actions = {
+		te_late_start_setup
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		te_late_start_selfcheck_start
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_late_start_selfcheck_month
+	}
+}
+
+te_late_start_setup = {
+	effect = {
+		c:USA ?= {
+			# Vanilla's 1836.12.7 is in the past at this start date
+			set_next_election_date = 1948.11.2
+			add_era_researched = era_1
+			add_era_researched = era_2
+			add_era_researched = era_3
+			add_era_researched = era_4
+			add_era_researched = era_5
+			add_era_researched = era_6
+			activate_law = law_type:law_slavery_banned
+			activate_law = law_type:law_womens_suffrage
+			annex = c:TEX
+			annex = c:HAW
+			annex = c:ALK
+		}
+	}
+}
+
+# Does the campaign open on the new date, and did the setup reach the map?
+te_late_start_selfcheck_start = {
+	effect = {
+		if = {
+			limit = {
+				game_date >= 1946.1.1
+				game_date < 1946.2.1
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_date date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_date (START_DATE was not read: check the load order and the defines file) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		if = {
+			limit = {
+				c:USA ?= {
+					has_law = law_type:law_womens_suffrage
+					any_scope_state = { state_region = s:STATE_HAWAIIAN_ISLANDS }
+				}
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_setup date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_setup (the United States lacks Hawaii or women's suffrage: on_game_started did not run or its effects failed) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# Once a game: the simulation got through its first month.
+te_late_start_selfcheck_month = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_late_start_month_done }
+				game_date >= 1946.1.15
+			}
+			set_global_variable = { name = te_late_start_month_done value = 1 }
+			debug_log = "TE_SELF_CHECK OK late_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

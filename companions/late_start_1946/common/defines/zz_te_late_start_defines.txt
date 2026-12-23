@@ -1,0 +1,5 @@
+﻿# The start date. END_DATE stays Vic3TimelineExtended's (extra_defines.txt).
+# The last define loaded wins, and files load in name order, so keep the zz_ prefix.
+NGame = {
+	START_DATE = "1946.1.1"
+}
