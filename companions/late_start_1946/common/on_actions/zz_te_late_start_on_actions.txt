@@ -26,6 +26,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
+		te_late_start_log_idle = yes
 		te_late_start_people_again = yes
 		te_late_start_skills_again = yes
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
@@ -193,6 +194,7 @@ te_late_start_census = {
 	effect = {
 		te_late_start_log_census = yes
 		te_late_start_log_markets = yes
+		te_late_start_log_idle = yes
 	}
 }
 

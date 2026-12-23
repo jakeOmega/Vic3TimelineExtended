@@ -39,6 +39,11 @@ beside the real incomes.
   standards sank from the second month, and peasants rose in every big country (3% to 18% in the US). The market lines are
   new since: gluts would mean too few buyers, shortages a good the building model missed, and half-empty buildings with
   normal prices too few workers.
+- **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
+  India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
+  the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
+- **Idle workers in China.** 17% there in every game, while farms stand partly empty. The `TE_LATE_START idle` lines say in
+  which states, and whether they have free farmland.
 - **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
