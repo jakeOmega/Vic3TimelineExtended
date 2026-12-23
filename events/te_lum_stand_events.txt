@@ -407,9 +407,21 @@ te_lum_stand_events.7 = {
 		}
 		if = {
 			limit = { exists = scope:te_lum_cu }
-			add_acceptance = {
-				target = scope:te_lum_cu
-				value = 5
+			# A state's effect, on its community of that culture; one line for them all.
+			custom_tooltip = {
+				text = te_lum_stand_accept_tt
+				every_scope_state = {
+					save_scope_as = te_lum_accept_st
+					if = {
+						limit = {
+							scope:te_lum_cu = { culture_has_community_in_state = scope:te_lum_accept_st }
+						}
+						add_acceptance = {
+							target = scope:te_lum_cu
+							value = 5
+						}
+					}
+				}
 			}
 		}
 		ig:ig_petty_bourgeoisie ?= {

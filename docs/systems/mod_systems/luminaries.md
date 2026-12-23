@@ -124,7 +124,7 @@ speaking up. One takes at most two stands in a career (`te_lum_st_n`), and a cou
 | `.4` | A novelist, poet or playwright under Censorship or Outlawed Dissent, with a movement in `te_lum_book_movement` | Lift the ban (authority), let it stand (movement famous and angrier), exile them (they move abroad, 50 Soft Power) |
 | `.5` | A film star or singer who is no pacifist, at war | Send them on tour (10% less war support lost to casualties until the peace, 5% chance they are killed), keep them home (Armed Forces) |
 | `.6` | A pacifist or humanitarian star, at war | Excuse them (5% more war support lost to casualties until the peace), bring charges (radicals, hurt) |
-| `.7` | An athlete whose culture we discriminate against, while the Games or the Cup are ours | Promise changes (their culture's acceptance +5, Petty Bourgeoisie), let them stay away (-3% prestige), bar them (their people's radicals, hurt) |
+| `.7` | An athlete whose culture we discriminate against, while the Games or the Cup are ours | Promise changes (their culture's acceptance +5 in each state it has a community in, fading, Petty Bourgeoisie), let them stay away (-3% prestige), bar them (their people's radicals, hurt) |
 | `.8` | A pioneer whose fame has half faded (five years) | Pay for the next attempt (two university levels: their fame starts again, and an astronaut brings +10% Space Race progress for five years), decline (nothing) |
 
 An answer they take well or badly is stored on them (`te_lum_st_c`, `te_lum_st_v`) and is the appeal term

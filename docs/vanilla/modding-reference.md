@@ -684,7 +684,7 @@ activate_building = { type = X }           — Activate building
 deactivate_building = { type = X }         — Deactivate building
 set_state_type = {type}                   — Set incorporated/unincorporated
 set_state_owner = {country}               — Transfer state
-add_acceptance = { culture = X value = Y } — Add acceptance delta
+add_acceptance = { target = <culture> value = Y } — Add acceptance delta (state scope: on a country it does nothing)
 force_resource_discovery = {bg}            — Force discovery
 convert_population = { ... }               — Religious conversion
 ```
