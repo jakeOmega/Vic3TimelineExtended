@@ -3,6 +3,7 @@
 import csv
 import importlib.util
 import json
+import math
 import re
 import shutil
 import sys
@@ -597,6 +598,49 @@ class SettlementsTest(unittest.TestCase):
         owners = load_tool().ownership()
         for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):
             self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
+
+
+class SystemsTest(unittest.TestCase):
+    """The main mod's empires, spies and expected living standards start as docs/systems_method.md says."""
+
+    @classmethod
+    def setUpClass(cls):
+        def read(path):
+            return re.sub(r"#.*", "", (MOD / "common" / path).read_text(encoding="utf-8-sig"))
+        cls.effects = read("scripted_effects/te_late_start_systems.txt")
+        cls.pulse = read("on_actions/zz_te_late_start_on_actions.txt")
+        cls.values = read("script_values/te_late_start_expectations.txt")
+        nations = load_tool("build_nations")
+        cls.rows = {r["tag"]: r for p in (MOD / "data" / "nations").glob("*.csv") for r in load_tool().read_table(p)}
+        cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
+        cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
+
+    def test_remembered_living_standards_follow_the_incomes(self):
+        with (MOD / "data" / "prewar_incomes.csv").open(encoding="utf-8") as f:
+            wanted = {r["tag"]: round(0.6 * 17 * math.log(float(r["income_1938"]) / float(r["income_after"])) / math.log(23), 1)
+                      for r in csv.DictReader(f)}
+        found = re.findall(r"limit = { c:(\w+) \?= this }\s*add = ([\d.]+)", self.values)
+        self.assertEqual(wanted, {tag: float(amount) for tag, amount in found})
+        self.assertLessEqual(set(wanted), set(self.rows))
+
+    def test_empires_given_a_stability_have_the_entrys_technology(self):
+        shaken = set(re.findall(r"te_late_start_shake_empire = { TAG = (\w+)", self.pulse))
+        self.assertEqual({"GBR", "FRA", "NET"}, shaken)
+        self.assertEqual(shaken | {"USA"}, {tag for tag, known in self.known.items() if "decolonization" in known})
+
+    def test_every_service_with_a_network_has_its_law(self):
+        services = set(re.findall(r"te_late_start_(?:plant_network|train_spies) = { TAG = (\w+)", self.effects))
+        targets = set(re.findall(r"te_late_start_plant_network = { TAG = \w+ TARGET = (\w+)", self.effects))
+        self.assertLessEqual(services | targets, set(self.rows))
+        for tag in services:
+            self.assertIn("law_ministry_of_intelligence_and_security", self.laws[tag].values(), tag)
+
+    def test_the_rocket_head_start_meets_the_technologys_requirements(self):
+        for tag in re.findall(r"c:(\w+) \?= { te_late_start_learn_guidance", self.effects):
+            self.assertLessEqual({"rocketry", "radar"}, self.known[tag], tag)
+            self.assertNotIn("inertial_navigation_systems", self.known[tag], tag)
+        for zone in ("GUS", "GUK", "GFR", "GSV"):
+            self.assertNotIn("rocketry", self.known[zone], zone)
 
 
 class NationsTest(unittest.TestCase):
