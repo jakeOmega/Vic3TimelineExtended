@@ -80,8 +80,8 @@ beside the real incomes.
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
   high inflation, such as Mexico, Ecuador and Morocco, may break early.
-- **The loan.** As the US, `event te_late_start.21`, then as Britain `te_late_start.22`: Britain's debt falls by about 9% of
-  its GDP and America's gold by the same sum. `event te_late_start.25` as the Netherlands ties its rate to America's.
+- **The loan.** As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
+  its GDP and America's gold by the same sum. `event te_late_start.30` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates

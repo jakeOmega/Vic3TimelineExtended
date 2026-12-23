@@ -100,7 +100,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in
   `common/scripted_effects/te_late_start_settlements.txt`.
-- Money, events 21 to 25 of the same file: the American loan to Britain, the convertible pound of 1947 and the parities of
+- Money, events 26 to 30 of the same file: the American loan to Britain, the convertible pound of 1947 and the parities of
   the Monetary Fund. The effects are in `common/scripted_effects/te_late_start_money.txt`.
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that

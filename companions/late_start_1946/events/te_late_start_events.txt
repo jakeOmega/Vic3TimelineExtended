@@ -7,8 +7,8 @@
 # 16 Britain and France are offered pacts instead  13, 14, 15, 17 hidden steps
 # 18 Newfoundland votes  19 Canada answers it
 # 20 a hidden step: the power comes on
-# 21 America votes on the loan to Britain  22 Britain takes it  23 or is refused  24 the pound becomes convertible
-# 25 a member of the Monetary Fund sets its parity
+# 26 America votes on the loan to Britain  27 Britain takes it  28 or is refused  29 the pound becomes convertible
+# 30 a member of the Monetary Fund sets its parity
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -1085,13 +1085,13 @@ te_late_start.20 = {
 	immediate = { te_late_start_power_on = yes }
 }
 
-te_late_start.21 = {
+te_late_start.26 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_late_start.21.t
-	desc = te_late_start.21.d
-	flavor = te_late_start.21.f
+	title = te_late_start.26.t
+	desc = te_late_start.26.d
+	flavor = te_late_start.26.f
 
 	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1106,11 +1106,11 @@ te_late_start.21 = {
 	}
 
 	option = {
-		name = te_late_start.21.a
+		name = te_late_start.26.a
 		default_option = yes
 		custom_tooltip = te_late_start_loan_lent
 		hidden_effect = {
-			c:GBR = { trigger_event = { id = te_late_start.22 days = 2 popup = yes } }
+			c:GBR = { trigger_event = { id = te_late_start.27 days = 2 popup = yes } }
 		}
 		if = {
 			limit = { exists = c:GBR }
@@ -1120,10 +1120,10 @@ te_late_start.21 = {
 	}
 
 	option = {
-		name = te_late_start.21.b
+		name = te_late_start.26.b
 		custom_tooltip = te_late_start_loan_not_lent
 		hidden_effect = {
-			c:GBR = { trigger_event = { id = te_late_start.23 days = 2 popup = yes } }
+			c:GBR = { trigger_event = { id = te_late_start.28 days = 2 popup = yes } }
 		}
 		if = {
 			limit = { exists = c:GBR }
@@ -1133,13 +1133,13 @@ te_late_start.21 = {
 	}
 }
 
-te_late_start.22 = {
+te_late_start.27 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_late_start.22.t
-	desc = te_late_start.22.d
-	flavor = te_late_start.22.f
+	title = te_late_start.27.t
+	desc = te_late_start.27.d
+	flavor = te_late_start.27.f
 
 	event_image = { texture = "gfx/event_pictures/state_bank_reserves.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1147,14 +1147,14 @@ te_late_start.22 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.21 queues this for Britain and tests the same things; cancels if they are at war by then
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.26 queues this for Britain and tests the same things; cancels if they are at war by then
 		c:GBR ?= this
 		exists = c:USA
 		NOT = { has_war_with = c:USA }
 	}
 
 	option = {
-		name = te_late_start.22.a
+		name = te_late_start.27.a
 		default_option = yes
 		custom_tooltip = te_late_start_loan_terms
 		te_late_start_take_loan = yes
@@ -1162,7 +1162,7 @@ te_late_start.22 = {
 	}
 
 	option = {
-		name = te_late_start.22.b
+		name = te_late_start.27.b
 		custom_tooltip = te_late_start_loan_declined
 		if = {
 			limit = { exists = c:USA }
@@ -1172,13 +1172,13 @@ te_late_start.22 = {
 	}
 }
 
-te_late_start.23 = {
+te_late_start.28 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_late_start.23.t
-	desc = te_late_start.23.d
-	flavor = te_late_start.23.f
+	title = te_late_start.28.t
+	desc = te_late_start.28.d
+	flavor = te_late_start.28.f
 
 	event_image = { texture = "gfx/event_pictures/trade_commerce_port.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1186,25 +1186,25 @@ te_late_start.23 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.21 queues this for Britain, which is all it asks
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.26 queues this for Britain, which is all it asks
 		c:GBR ?= this
 	}
 
 	option = {
-		name = te_late_start.23.a
+		name = te_late_start.28.a
 		default_option = yes
 		custom_tooltip = te_late_start_loan_refused
 		ai_chance = { base = 20 }
 	}
 }
 
-te_late_start.24 = {
+te_late_start.29 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_late_start.24.t
-	desc = te_late_start.24.d
-	flavor = te_late_start.24.f
+	title = te_late_start.29.t
+	desc = te_late_start.29.d
+	flavor = te_late_start.29.f
 
 	event_image = { texture = "gfx/event_pictures/bank_run_crowd.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1218,7 +1218,7 @@ te_late_start.24 = {
 	}
 
 	option = {
-		name = te_late_start.24.a
+		name = te_late_start.29.a
 		default_option = yes
 		add_treasury = te_late_start_dollars_lost
 		if = {
@@ -1229,7 +1229,7 @@ te_late_start.24 = {
 	}
 
 	option = {
-		name = te_late_start.24.b
+		name = te_late_start.29.b
 		add_treasury = te_late_start_dollars_all_lost
 		add_modifier = {
 			name = te_late_start_pound_kept
@@ -1243,7 +1243,7 @@ te_late_start.24 = {
 	}
 
 	option = {
-		name = te_late_start.24.c
+		name = te_late_start.29.c
 		trigger = { te_mon_is_anchored = no }
 		add_treasury = te_late_start_dollars_lost
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_MINUS_10_DESC POINTS = -26 }
@@ -1255,13 +1255,13 @@ te_late_start.24 = {
 	}
 }
 
-te_late_start.25 = {
+te_late_start.30 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_late_start.25.t
-	desc = te_late_start.25.d
-	flavor = te_late_start.25.f
+	title = te_late_start.30.t
+	desc = te_late_start.30.d
+	flavor = te_late_start.30.f
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1279,7 +1279,7 @@ te_late_start.25 = {
 	}
 
 	option = {
-		name = te_late_start.25.a
+		name = te_late_start.30.a
 		default_option = yes
 		custom_tooltip = te_late_start_parity_fixed
 		te_late_start_fix_to_dollar = yes
@@ -1311,7 +1311,7 @@ te_late_start.25 = {
 	}
 
 	option = {
-		name = te_late_start.25.b
+		name = te_late_start.30.b
 		custom_tooltip = te_late_start_parity_declared
 		if = {
 			limit = { exists = c:USA }
@@ -1321,7 +1321,7 @@ te_late_start.25 = {
 	}
 
 	option = {
-		name = te_late_start.25.c
+		name = te_late_start.30.c
 		custom_tooltip = te_late_start_fund_left
 		if = {
 			limit = { exists = c:USA }

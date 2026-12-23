@@ -55,11 +55,11 @@ dollar**, though both had a parity against it.
 
 ## Events
 
-- **The American loan** (events 21 to 23, July 1946): 9% of British GDP, repaid at 3.73% a year from December 1951. The
+- **The American loan** (events 26 to 28, July 1946): 9% of British GDP, repaid at 3.73% a year from December 1951. The
   real loan was $3.75 billion at 2% over 50 years. Canada's loan of the same year is left out.
-- **Convertibility** (event 24, August 1947), only if Britain took the loan. Suspending costs 2.5% of GDP, about the
+- **Convertibility** (event 29, August 1947), only if Britain took the loan. Suspending costs 2.5% of GDP, about the
   billion dollars Britain really lost.
-- **The Monetary Fund** (event 25, December 18, 1946, and April 1947 for later members): fix the currency to the dollar,
+- **The Monetary Fund** (event 30, December 18, 1946, and April 1947 for later members): fix the currency to the dollar,
   declare a parity and keep a rate of one's own, or stay out. AI Britain and France keep their own, and so does nearly
   every AI country with inflation above 10%. The members that asked for more time are left out: Brazil, China, the Dominican
   Republic, Greece, Poland, Uruguay and Yugoslavia. So are those already tied to the dollar or the pound.

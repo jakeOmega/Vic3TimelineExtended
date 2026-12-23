@@ -588,7 +588,7 @@ te_late_start_settlements = {
 				exists = c:USA
 			}
 			set_global_variable = te_late_start_sent_21
-			c:USA = { trigger_event = { id = te_late_start.21 days = 12 popup = yes } }
+			c:USA = { trigger_event = { id = te_late_start.26 days = 12 popup = yes } }
 		}
 		# The pound could be changed for dollars from July 15, 1947 until August 20
 		if = {
@@ -599,7 +599,7 @@ te_late_start_settlements = {
 				exists = c:GBR
 			}
 			set_global_variable = te_late_start_sent_24
-			c:GBR = { trigger_event = { id = te_late_start.24 days = 18 popup = yes } }
+			c:GBR = { trigger_event = { id = te_late_start.29 days = 18 popup = yes } }
 		}
 		# The first payment was due on December 31, 1951
 		if = {
@@ -621,19 +621,19 @@ te_late_start_settlements = {
 				exists = c:USA
 			}
 			set_global_variable = te_late_start_sent_25
-			c:GBR ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:FRA ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:BEL ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:LUX ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:NET ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:NOR ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:DEN ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:CZH ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:ETH ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:PER ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:CHL ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:PEU ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:PRG ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
+			c:GBR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:FRA ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:BEL ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:LUX ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:NET ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:NOR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:DEN ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:CZH ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:ETH ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PER ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:CHL ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PEU ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:PRG ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
 		}
 		# Members from March and April 1947
 		if = {
@@ -643,9 +643,9 @@ te_late_start_settlements = {
 				exists = c:USA
 			}
 			set_global_variable = te_late_start_sent_25_later
-			c:TUR ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:SYR ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
-			c:LEB ?= { trigger_event = { id = te_late_start.25 days = 17 popup = yes } }
+			c:TUR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:SYR ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
+			c:LEB ?= { trigger_event = { id = te_late_start.30 days = 17 popup = yes } }
 		}
 		# NATO was signed on April 4, 1949. The offer waits for a Soviet bloc to stand against, and needs the DLC for blocs
 		if = {
