@@ -13,7 +13,7 @@ crash, the last three to August 1947.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries these `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
   `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy`, `late_start_power`,
-  `late_start_treasuries` and `late_start_services`, and `late_start_punjab` in the month
+  `late_start_treasuries`, `late_start_services`, `late_start_money` and `late_start_currency_areas`, and `late_start_punjab` in the month
   after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
@@ -45,6 +45,12 @@ crash, the last three to August 1947.
 country needs for them. [docs/services_method.md](docs/services_method.md) has the rules. Run it after `build_nations.py`,
 since laws decide which services a country has, and after a change to literacy or income in `data/economy/`.
 
+## Inflation, interest rates and currency areas
+
+`data/money.csv` gives each country's inflation, its bank's rate, whose money it follows and when price controls end.
+`tools/build_money.py` writes them. [docs/money_method.md](docs/money_method.md) has the rules. Run it after
+`build_nations.py`, since a country needs paper money to have a row.
+
 ## Merged cultures
 
 Americans, Germans, Italians and the French start as one culture each, with the main mod's four culture merges complete.
@@ -68,6 +74,8 @@ writes the characters, formations and naval bases (battalions bring their own ba
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in
   `common/scripted_effects/te_late_start_settlements.txt`.
+- Money, events 21 to 25 of the same file: the American loan to Britain, the convertible pound of 1947 and the parities of
+  the Monetary Fund. The effects are in `common/scripted_effects/te_late_start_money.txt`.
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.

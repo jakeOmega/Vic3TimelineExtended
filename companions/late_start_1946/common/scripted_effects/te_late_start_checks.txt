@@ -2817,6 +2817,12 @@ te_late_start_log_laws = {
 			debug_log = "TE_LATE_START law lost HAI law_state_secrets"
 		}
 	}
+	c:HND ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
+			debug_log = "TE_LATE_START law lost HND law_fiat_currency"
+		}
+	}
 	c:HON ?= {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_dirigisme } }
@@ -3035,6 +3041,12 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_outlawed_dissent } }
 			debug_log = "TE_LATE_START law lost MLD law_outlawed_dissent"
+		}
+	}
+	c:MOR ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
+			debug_log = "TE_LATE_START law lost MOR law_fiat_currency"
 		}
 	}
 	c:NEP ?= {
@@ -3347,6 +3359,12 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_ministry_of_war } }
 			debug_log = "TE_LATE_START law lost TNG law_ministry_of_war"
+		}
+	}
+	c:TUN ?= {
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
+			debug_log = "TE_LATE_START law lost TUN law_fiat_currency"
 		}
 	}
 	c:TUR ?= {
