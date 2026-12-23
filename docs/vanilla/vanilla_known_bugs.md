@@ -945,13 +945,13 @@ has_strategic_region_interest_tier trigger [ Invalid Country or StrategicRegion!
 
 A country that loses every state while it is still at war stays alive until that war ends, with no `capital` and no `market_capital` (the `market` lines are those links' follow-on). Vanilla evaluates journal entries, buttons and events against it with no `exists` guard: the Corn Laws `possible` (`market_capital.market`), the Canada/Australia and Iberian Union `capital = { is_in_geographic_region … }` checks, Struggle for the Highveld's `any_country = { capital = { … } }`, the metro event's `ROOT.market_capital`, the trade-route event's `capital.market`, and Foreign Investment Rights' `scope:source_country.capital.region`. 2026-10-04: Khiva, 22:24:15 to 22:31:11 (about 70 game weeks, ~380 lines from these files). They stopped when that war ended. The mod's own sites of this shape are guarded with `exists = capital` / `exists = market_capital.owner`, so a mod file in one of these lines is a mod bug. 2026-10-05: four more vanilla sites in one 25-second burst, while the AI weighed treaties: the `goods_valid_trigger` of No Tariffs (`common/treaty_articles/21_no_tariffs.txt:117`, 130 lines) and No Subventions (`common/treaty_articles/26_no_subventions.txt:90`, 65 lines), both `root.market = { … }`; the Indochina intervention event's `capital = { region = … }` (`events/indochina.txt:29`); and the lobby event's `ROOT.market_capital = { owner = ROOT }` (`events/soi_events/00_lobbies_events_04.txt:3758`). 2026-11-08 (observer, 1854–1856): Goods Transfer's `possible`, `market = { is_adjacent_to_market = scope:other_country.market }` (`common/treaty_articles/13_goods_transfer.txt:44`, 42 lines), in a burst of about 10,300 lines in six minutes from these sites (mostly No Subventions and No Tariffs), which rotated every `error.log` generation. The stateless country was Mecklenburg-Strelitz (`MST`, a country made in the game), whose land was gone in the 1855 and 1856 autosaves and which was dead by 1857, with Zululand and Tuat stateless beside it in 1855. 2026-11-17: 6,523 lines in game.log and error.log over about five hours of a 1929–1954 game, No Tariffs 3,574 and No Subventions 2,479 of them, the rest the trade-route, silkworm and Corn Laws reads, every stack without a mod frame: the AI weighing treaties with a stateless country for game-years, not a new cause (the global-market article's 2,010 that day are under its own entry).
 
-### `events/brazil/culture_south_america.txt:386` — the old South American culture is compared before it is saved
+### `events/brazil/culture_south_america.txt:386, 894` — the old South American culture is compared before it is saved
 
 ```
 Invalid right side during comparison 'scope'
 ```
 
-`culture = scope:old_south_american_culture` inside a `limit`, read where that scope was never saved. 198 lines in one tick, 2026-10-04.
+`culture = scope:old_south_american_culture` inside a `limit`, read where that scope was never saved. 198 lines in one tick, 2026-10-04. Line 894 is event 3's only option, `culture = scope:old_national_culture`: event 1 saves `old_south_american_culture`, so where nothing saved the other name no pop converts. 459 lines in one second, 2026-12-23.
 
 ### `events/agitators_events/agitators_election_events.txt:66, 341` and `events/agitators_events/agitator_law_events_2.txt:2859` — saved agitator, party and interest-group scopes read when unset
 
@@ -1531,7 +1531,27 @@ abandon_revolution effect [ InterestGroup's country doesn't have a valid growing
 
 The post-revolution cleanup runs `abandon_revolution = yes` on every interest group with `ig_to_take_power`, whether or not its country still has a revolution growing. The same message comes from vanilla's peoples_springtime.txt:1270 (its own entry above), which the morning's games logged too. One line in the same game (2026-11-05).
 
-### `common/journal_entries/00_communism.txt:1092` — the Five-Year Plan's monthly pulse reads its drafting timer after it lapses (1.15)
+### `common/scripted_buttons/06_iberia_buttons.txt:39`, `common/journal_entries/05_prestige_goods.txt:126, 831`, `common/journal_entries/06_economic_regeneration.txt:1226`, `common/character_traits/skill_traits.txt:601, 618, 635, 652`, `common/treaty_articles/14_treaty_port.txt:151`, `events/law_events/unable_to_enact_events.txt:149`, `events/russia_events/ip5_revolutions.txt:47`, `events/election_events/election_contextual_events.txt:587` — links, variables and effects read or run without a guard (1.15.3)
+- stack: vanilla only
+
+```
+Failed to fetch variable for 'iberia_shared_laws_var' due to not being set
+Event target link 'global_var' returned an unset scope
+Invalid left side during comparison 'global_var'
+Got value of type 'none'
+Failed to fetch variable for 'je_spa_economic_regeneration_modernise_agriculture_timer_var' due to not being set
+Event target link 'var' returned an unset scope
+Invalid left side during comparison 'var'
+Event target link 'owner' returned an invalid object
+Event target link 'input_state' returned an invalid object
+Event target link 'currently_enacting_law' returned an invalid object
+cancel_enactment effect [ Country is not enacting any law ]
+set_as_interest_group_leader effect [ Character has a role that forbids them from becoming an interest group leader ]
+```
+
+One to ten lines each in the AI run of 1836–1935 (build `6e2ac79`, 2026-12-23), no mod file in any stack and none of these files overridden by the mod. Read in the script: the Iberian Union button compares `global_var:iberia_shared_laws_var`, the Spanish regeneration entry its agriculture timer and the clothes and fish prestige-good entries their timers with no `has_variable`; the commander traits read `owner` in their weight; the treaty port article reads `input_state` of other articles; the unable-to-enact event's cancellation reads `currently_enacting_law` after the law is gone; and the Russian revolution event cancels an enactment that may not be under way. Harmless.
+
+### `common/journal_entries/00_communism.txt:1165` — the Five-Year Plan's monthly pulse reads its drafting timer after it lapses (1.15)
 - stack: vanilla only
 
 ```
@@ -1540,7 +1560,7 @@ Event target link 'var' returned an unset scope
 Invalid left side during comparison 'var'
 ```
 
-`je_five_year_plan`'s `on_monthly_pulse` compares `var:five_year_plan_drafting_var > 0` with no `has_variable`, and the variable is a timed one (line 967 sets it with `months = 6`), so every monthly pulse after it lapses logs these three lines; the entry's own lines 1123 and 1138 do test `has_variable`. 224 of each in the 2026-11-05/06 sessions. The mod neither overrides the file nor writes the variable. Harmless: the decrement the comparison guards has nothing to do once the timer is gone.
+`je_five_year_plan`'s `on_monthly_pulse` compares `var:five_year_plan_drafting_var > 0` with no `has_variable`, and the variable is a timed one (line 1040 sets it with `months = 6`), so every monthly pulse after it lapses logs these three lines; the entry's own lines 1196 and 1211 do test `has_variable` (1.15.3's lines; the read was at 1092 in 1.15.2). 1,355 of each in the 1836–1935 run of 2026-12-23, that log's most frequent script error. 224 of each in the 2026-11-05/06 sessions. The mod neither overrides the file nor writes the variable. Harmless: the decrement the comparison guards has nothing to do once the timer is gone.
 
 ### `common/journal_entries/08_ip5_communism.txt:99` and `common/scripted_effects/00_victoria_ip5_scripted_effects.txt:28, 41, 143` — Reform or Revolution reads its own variables before it sets them (1.15)
 - stack: vanilla only
@@ -2598,7 +2618,7 @@ This Law group lawgroup_navy_model has no active law
 
 `lawgroup_navy_model` is the one vanilla law group with an `enable` gate (`any_scope_state = { is_coastal = yes }`, `common/law_groups/00_laws.txt:69`), so a landlocked country has no active law in it. Vanilla's political-movement code walks every law group regardless and warns when one comes back empty. The mod's two extra navy laws (`law_littoral_defense`, `law_auxiliary_fleet`) follow vanilla's own `is_visible = { any_scope_state = { is_coastal = yes } }` shape and don't change the group's membership rules. Six lines per session; cosmetic. The signature names the group so a *different* law group turning up empty still surfaces.
 
-**Traced 2026-12-22 (#2211): a coastal country can also be left with no law in the group**, and the engine then logs about eight lines a day for as long as that country is enacting one. The mod mends it monthly. In the AI run of 1836–1900 (build `fb8763f`) Makran, made again about November 1847 on the coast of Baluchistan, held none; its AI started Professional Navy in January 1849 at the moment the flood began and passed it when the flood ended, 3,408 of the run's 3,452 lines. Poland, holding coastal Lithuania, had none in the 1858 save of an earlier run. `te_navy_model_backfill` (`extra_effects.txt`) now gives such a country Merchant Navy, the group's default, at its monthly pulse. Whether unmodded vanilla does the same hasn't been tested. The few lines before a country's first pulse and those of landlocked countries stay; a flood would mean the mend fails.
+**Traced 2026-12-22 (#2211): a coastal country can also be left with no law in the group**, and the engine then logs about eight lines a day for as long as that country is enacting one. The mod mends it monthly. In the AI run of 1836–1900 (build `fb8763f`) Makran, made again about November 1847 on the coast of Baluchistan, held none; its AI started Professional Navy in January 1849 at the moment the flood began and passed it when the flood ended, 3,408 of the run's 3,452 lines. Poland, holding coastal Lithuania, had none in the 1858 save of an earlier run. `te_navy_model_backfill` (`extra_effects.txt`) now gives such a country Merchant Navy, the group's default, at its monthly pulse. Whether unmodded vanilla does the same hasn't been tested. The few lines before a country's first pulse and those of landlocked countries stay; a flood would mean the mend fails. The run of 1836–1935 (`6e2ac79`, 2026-12-23), the first with the mend, logged 12 lines, all in one second of 1836, and none after.
 
 ### `virtualfilesystem.cpp:569` — vanilla `gui/texticons.gui` references `alert_icons/repairing.dds`, which ships in no game files
 - source: `virtualfilesystem.cpp:569`

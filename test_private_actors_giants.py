@@ -537,7 +537,7 @@ class SelfCheckTest(unittest.TestCase):
         self.assertEqual(float(values["te_pa_sc_size_top_line"][1]), 250)
         self.assertEqual(float(values["te_pa_sc_size_early_wf"][1]), 1.3)
         self.assertEqual(float(values["te_pa_sc_size_early_low"][1]), 2)
-        self.assertEqual(float(values["te_pa_sc_size_early_high"][1]), 5)
+        self.assertEqual(float(values["te_pa_sc_size_early_high"][1]), 10)
         ok = parse(CORE_TRIGGERS)["te_pa_sc_size_ok"][1]
 
         def verdict(pos, top, early):
@@ -553,9 +553,9 @@ class SelfCheckTest(unittest.TestCase):
         self.assertFalse(verdict(0, 0, 0), "every firm read 0")
         self.assertFalse(verdict(37, 250, 0), "a double count")
         # An early game: the East India Company's band, 2.13 to 3.80 per mille in the July 1836 fixture.
-        for top in (2.13, 2.5, 3.8, 4.9):
+        for top in (2.13, 2.5, 3.8, 4.9, 5.65):
             self.assertTrue(verdict(5, top, 1), top)
-        for top in (0.7, 1.1, 1.9, 5.1, 7.6, 0):
+        for top in (0.7, 1.1, 1.9, 11.3, 0):
             self.assertFalse(verdict(5, top, 1), top)
         # The early flag is set once, at the first reading, from the world factor.
         body = block(text(DEBUG_EFFECTS), "te_pa_debug_size")

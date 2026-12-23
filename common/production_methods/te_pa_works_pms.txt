@@ -7,8 +7,9 @@
 # docs/guides/scripting_best_practices.md, "A Goods Modifier Script Adds Must Be `_mult`".
 #
 # The base is te_pa_wk_hq_base (te_pa_wk_values.txt; test_pa_works.py holds the two equal): small, since every
-# headquarters trades it all the time, works or no works, and the two lines pay for each other. Unscaled, so a
-# headquarters' levels don't multiply a works' purchase.
+# headquarters trades it all the time, works or no works, and the two lines pay for each other. The engine runs a
+# goods line at the building's staffed levels whatever block it sits in, `unscaled` too, so te_pa_wk_in_units divides
+# by them (te_pa_wk_staffed).
 #
 # Direct construction makes no construction good, so there the rule forces the empty twin.
 pm_te_pa_works = {
@@ -17,8 +18,8 @@ pm_te_pa_works = {
 	is_hidden_when_unavailable = yes
 	building_modifiers = {
 		unscaled = {
-			goods_input_construction_add = 0.01
-			goods_output_works_investment_add = 0.01
+			goods_input_construction_add = 0.001
+			goods_output_works_investment_add = 0.001
 		}
 	}
 }
