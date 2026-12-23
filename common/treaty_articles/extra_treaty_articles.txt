@@ -3192,7 +3192,6 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 	cost = 150
 
 	flags = {
-		show_in_lens
 		can_be_enforced
 		hostile
 		is_one_time
@@ -3201,6 +3200,19 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 	usage_limit = once_per_side
 
 	maintenance_paid_by = target_country
+
+	# Negotiated amount (owner, 2026-12-23): the percentage of the people who
+	# could go that do (te_ta_pop_transfer_pct). The receiving country's own
+	# population still limits it.
+	required_inputs = {
+		quantity
+	}
+	quantity_min_value = {
+		value = te_ta_pop_transfer_pct_min
+	}
+	quantity_max_value = {
+		value = 100
+	}
 
 	unlocked_by_technologies = {
 		pan-nationalism
@@ -3288,6 +3300,9 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { request }
+		quantity_input_value = {
+			value = 100
+		}
 		evaluation_chance = {
 			# Root-only proposal frequency; partner preferences belong in acceptance.
 			value = 0.01
@@ -3371,6 +3386,18 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 				add = {
 					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
 					value = -50
+				}
+				# A smaller share is less to give up: up to +18 at a tenth.
+				if = {
+					limit = { te_ta_pop_transfer_pct < 100 }
+					add = {
+						desc = "te_ta_ai_pop_transfer_share"
+						value = {
+							value = 100
+							subtract = te_ta_pop_transfer_pct
+							multiply = 0.2
+						}
+					}
 				}
 				# Great powers resist losing population
 				if = {
@@ -3544,6 +3571,16 @@ population_transfer = {  # REVIEWED 2026-11-03 (involvement): a one-off concessi
 					divide = 10000000
 					add = 1
 					max = 2.0
+				}
+			}
+			# A smaller share costs less: x1 for everyone, x0.55 at a tenth.
+			if = {
+				limit = { exists = scope:quantity }
+				multiply = {
+					desc = "te_ta_infamy_pop_transfer_share"
+					value = scope:quantity
+					divide = 200
+					add = 0.5
 				}
 			}
 		}
