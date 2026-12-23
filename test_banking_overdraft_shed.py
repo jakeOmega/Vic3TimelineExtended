@@ -62,7 +62,8 @@ EFFECT_FILES = ("common/scripted_effects/banking_cycle_effects.txt",
                 "common/scripted_effects/banking_policy_effects.txt",
                 "common/scripted_effects/banking_external_effects.txt",
                 "common/scripted_effects/extra_effects.txt",
-                "common/scripted_effects/banking_regulator_effects.txt")
+                "common/scripted_effects/banking_regulator_effects.txt",
+                "common/scripted_effects/te_banking_auto_generated.txt")
 LEFT_OUT = {"banking_bank_holiday": "timed: it ends on its own within ninety days"}
 FAMILIES = (("banking_", "market"), ("planning_", "command"), ("cooperative_", "coop"))
 POLICY = "common/scripted_effects/banking_policy_effects.txt"
@@ -401,7 +402,8 @@ class EarlierStepsTest(unittest.TestCase):
     """Whatever lifts a tool before the chain, in the same pulse, marks the pulse."""
 
     LIFTING = {"banking_cycle_eliq_wind_down", "banking_cycle_cleanup_capital_controls",
-               "banking_directed_credit_enforce_cap", "banking_regulator_monthly"}
+               "banking_directed_credit_enforce_cap", "banking_auto_monthly",
+               "banking_regulator_monthly"}
 
     @classmethod
     def setUpClass(cls):
@@ -545,6 +547,8 @@ class Pulse(Script):
         self.effects = {}
         for path in EFFECT_FILES:
             self.effects.update(parsed(path))
+        policy = parsed("common/scripted_triggers/banking_policy_triggers.txt")
+        self.triggers = {**self.triggers, "banking_auto_running": policy["banking_auto_running"]}
         self.static = parsed(MODIFIERS)
         self.law_defs = parsed("common/laws/extra_laws.txt")
         self.stale_has_modifier = stale_has_modifier
@@ -678,8 +682,8 @@ class StalePulseTest(unittest.TestCase):
 
     def test_the_steps_run_are_the_lifting_ones_then_the_chain(self):
         self.assertEqual(Pulse(False).steps, ["banking_cycle_eliq_wind_down", "banking_cycle_cleanup_capital_controls",
-                                              "banking_directed_credit_enforce_cap", "banking_regulator_monthly",
-                                              EFFECT])
+                                              "banking_directed_credit_enforce_cap", "banking_auto_monthly",
+                                              "banking_regulator_monthly", EFFECT])
 
     def test_the_budgets_the_cases_stand_on(self):
         p = Pulse(False)
