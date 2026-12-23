@@ -12655,6 +12655,7 @@
  te_lum_sort_risk:0 "At Risk"
  te_lum_sort_risk_tt:0 "Those closest to leaving come first."
  te_lum_stand_absent:0 "An Absent Champion"
+ te_lum_stand_accept_tt:0 "#P +5#! [concept_acceptance] of [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people in each of our states where they live, fading over the years."
  te_lum_stand_again_tt:0 "Nothing else changes. [SCOPE.sCharacter('te_lum_c').GetLastName] may raise it again in later years."
  te_lum_stand_backed:0 "A Scientist’s Campaign"
  te_lum_stand_denounced:0 "Denounced by the Government"

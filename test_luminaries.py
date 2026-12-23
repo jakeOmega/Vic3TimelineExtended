@@ -140,6 +140,13 @@ class StatedFiguresTest(unittest.TestCase):
 
 
 class StarTest(unittest.TestCase):
+    def test_acceptance_is_added_in_state_scope(self):
+        """add_acceptance is a state's effect: on the country it did nothing."""
+        event = block(self.EVENTS, r"te_lum_stand_events\.7")
+        self.assertEqual(self.EVENTS.count("add_acceptance = {"), 1)
+        self.assertRegex(event, r"every_scope_state = \{[^}]*(?:\{[^}]*\}[^}]*)+add_acceptance = \{")
+        self.assertIn("+5#!", LOC["te_lum_stand_accept_tt"])
+
     def test_the_text_gives_the_figures(self):
         modifiers = block(script("common/static_modifiers/extra_modifiers.txt"), "te_lum_stars")
         self.assertIn("country_mass_migration_attraction_mult = 0.03", modifiers)
