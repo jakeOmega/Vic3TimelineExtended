@@ -6,7 +6,10 @@
 Give every debug.log of the game, the rolled ones too. The mod prints a "TE_LATE_START census" line for each country at
 the start, after a month and each half year until 1948. `real` is the income a person in data/economy/, in 1990 dollars.
 The game's money has no fixed rate against those dollars, so both are shown as a share of the United States' figure:
-`off` is the game's share over the real one, and 1.0 is right."""
+`off` is the game's share over the real one, and 1.0 is right.
+
+After the tables come the markets of six big economies: each good's price above or below its base (75% is a shortage,
+-75% a glut), dearest first, and how full each kind of building is."""
 
 from __future__ import annotations
 
@@ -19,6 +22,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "economy"
 LINE = re.compile(r"TE_LATE_START census ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
+MARKET = re.compile(r"TE_LATE_START (prices|levels|staffed) ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 FIELD = re.compile(r"(\w+)=(-?[\d.]+)")
 
 
@@ -44,6 +48,15 @@ def read(paths: list[str]) -> dict[str, dict[str, dict[str, float]]]:
     return dict(sorted(found.items(), key=lambda entry: datetime.strptime(entry[0], "%B %d, %Y")))
 
 
+def read_markets(paths: list[str]) -> dict[str, dict[str, dict[str, dict[str, float]]]]:
+    """{date: {country: {"prices", "levels" or "staffed": {name: figure}}}}, dates in order."""
+    found: dict[str, dict] = defaultdict(lambda: defaultdict(lambda: defaultdict(dict)))
+    for path in paths:
+        for match in MARKET.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):
+            found[match[2]][match[3]][match[1]].update({k: float(v) for k, v in FIELD.findall(match[4])})
+    return dict(sorted(found.items(), key=lambda entry: datetime.strptime(entry[0], "%B %d, %Y")))
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
@@ -61,6 +74,13 @@ def main() -> int:
             print(f"{tag:4}{c['pop'] / 1e6:7.1f}m{c.get('gdp', 0) / 1e6:8.1f}m{head:8.2f}{real.get(tag, (0, 0))[1]:7.0f}{off:6.2f}"
                   + "".join(f"{c.get(k, 0):{w}.1f}" for k, w in (("wealth", 8), ("sol", 6), ("poor", 6), ("middle", 7), ("rich", 6)))
                   + f"{c.get('idle', 0):6.0%}{c.get('peasants', 0):9.0%}")
+    for date, countries in read_markets(sys.argv[1:]).items():
+        print(f"\nMarkets, {date}")
+        for tag, c in countries.items():
+            prices = sorted(c["prices"].items(), key=lambda entry: -entry[1])
+            print(f"{tag} prices: " + ", ".join(f"{good} {price:+.0%}" for good, price in prices))
+            print(f"{tag} staff: " + ", ".join(f"{kind} {c['staffed'].get(kind, 0) / n:.0%} of {n:.0f}"
+                                              for kind, n in c["levels"].items() if n))
     return 0
 
 

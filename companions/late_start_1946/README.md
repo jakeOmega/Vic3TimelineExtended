@@ -3,8 +3,8 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. The first test game (December 23, 2026) loaded and played all
-of 1946 without a crash. What came after it hasn't been played yet.
+events for the settlements that were still open and for NATO. Four test games (December 23, 2026) played it without a
+crash, the last three to August 1947.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The

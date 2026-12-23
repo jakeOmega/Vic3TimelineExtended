@@ -25,6 +25,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_train_armies = yes
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
+		te_late_start_log_markets = yes
 		te_late_start_wealth_again = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
@@ -160,7 +161,10 @@ te_late_start_census = {
 			game_date >= 1948.1.1
 		}
 	}
-	effect = { te_late_start_log_census = yes }
+	effect = {
+		te_late_start_log_census = yes
+		te_late_start_log_markets = yes
+	}
 }
 
 # Once a game, the month after a partition: is Amritsar India's and Lahore Pakistan's? The populations show how the game

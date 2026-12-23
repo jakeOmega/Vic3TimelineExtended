@@ -1,7 +1,8 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. The first test game (December 23, 2026) loaded and played
-1946 without a crash, with the first five self-checks OK; what its logs showed has been changed since and not yet replayed.
+What only the game can show about `companions/late_start_1946`. Four test games have run on December 23, 2026, none with a
+crash: the first through 1946, the others to August 1947. All seven late start self-checks were OK in the third and fourth.
+Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
 
 ## How to run
 
@@ -26,11 +27,16 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
 
-`TE_LATE_START` lines give each large country's GDP, population, standard of living and budget. Compare them with
-`data/economy/`.
+`TE_LATE_START census` lines give each country's GDP, people, living standards, idle workers and peasants, and the
+`prices`, `levels` and `staffed` lines the markets of six big economies. `tools/read_census.py <every debug.log>` sets them
+beside the real incomes.
 
 ## Look for
 
+- **Growth in the first year.** In the third and fourth games American GDP nearly tripled in 18 months (273M to 760M), living
+  standards sank from the second month, and peasants rose in every big country (3% to 18% in the US). The market lines are
+  new since: gluts would mean too few buyers, shortages a good the building model missed, and half-empty buildings with
+  normal prices too few workers.
 - **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean

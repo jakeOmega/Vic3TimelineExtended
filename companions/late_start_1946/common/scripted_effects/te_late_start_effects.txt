@@ -47,8 +47,9 @@ te_late_start_people = {
 	}
 }
 
-# As the campaign opens: the wealth of te_late_start_people again. Without this Americans began at a wealth of 12.7 in
-# place of 22 in the third test game, factories had few buyers, and output took a year and a half to triple.
+# As the campaign opens: the wealth of te_late_start_people again, for those the game's own reckoning left below it.
+# Without this Americans began at a wealth of 12.7 in place of 22 in the third test game. Pops the game made richer keep
+# what they have: in the fourth, setting China's lower cost it a quarter of its output in a month.
 te_late_start_wealth_again = {
 	every_state = {
 		limit = { has_variable = te_late_start_wealth }
@@ -73,7 +74,7 @@ te_late_start_wealth_again = {
 						}
 						add = -2
 					}
-					min = 3
+					min = wealth
 				}
 			}
 		}
@@ -116,6 +117,27 @@ te_late_start_log_census = {
 	every_country = {
 		limit = { total_population > 0 }
 		debug_log = "TE_LATE_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] pop=[THIS.ScriptValue('te_late_start_census_people')|0] sol=[THIS.ScriptValue('te_late_start_census_sol')|2] wealth=[THIS.ScriptValue('te_late_start_census_wealth')|2] idle=[THIS.ScriptValue('te_late_start_census_idle')|3] peasants=[THIS.ScriptValue('te_late_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_late_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
+	}
+}
+
+# With each census: what stands behind the figures of six big economies. Prices are shares above or below the base price
+# (0.75 is a shortage, -0.75 a glut). `levels` counts buildings by kind, and `staffed` the levels their workers fill.
+te_late_start_log_markets = {
+	every_country = {
+		limit = {
+			OR = {
+				c:USA ?= this
+				c:GBR ?= this
+				c:RUS ?= this
+				c:FRA ?= this
+				c:CHI ?= this
+				c:JAP ?= this
+			}
+		}
+		debug_log = "TE_LATE_START prices [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] grain=[THIS.ScriptValue('te_late_start_price_grain')|2] meat=[THIS.ScriptValue('te_late_start_price_meat')|2] fruit=[THIS.ScriptValue('te_late_start_price_fruit')|2] fish=[THIS.ScriptValue('te_late_start_price_fish')|2] groceries=[THIS.ScriptValue('te_late_start_price_groceries')|2] sugar=[THIS.ScriptValue('te_late_start_price_sugar')|2] liquor=[THIS.ScriptValue('te_late_start_price_liquor')|2] tobacco=[THIS.ScriptValue('te_late_start_price_tobacco')|2] coffee=[THIS.ScriptValue('te_late_start_price_coffee')|2] tea=[THIS.ScriptValue('te_late_start_price_tea')|2] clothes=[THIS.ScriptValue('te_late_start_price_clothes')|2] fabric=[THIS.ScriptValue('te_late_start_price_fabric')|2] furniture=[THIS.ScriptValue('te_late_start_price_furniture')|2] paper=[THIS.ScriptValue('te_late_start_price_paper')|2] services=[THIS.ScriptValue('te_late_start_price_services')|2] transportation=[THIS.ScriptValue('te_late_start_price_transportation')|2] electricity=[THIS.ScriptValue('te_late_start_price_electricity')|2] automobiles=[THIS.ScriptValue('te_late_start_price_automobiles')|2] telephones=[THIS.ScriptValue('te_late_start_price_telephones')|2] radios=[THIS.ScriptValue('te_late_start_price_radios')|2] wood=[THIS.ScriptValue('te_late_start_price_wood')|2] coal=[THIS.ScriptValue('te_late_start_price_coal')|2]"
+		debug_log = "TE_LATE_START prices [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] iron=[THIS.ScriptValue('te_late_start_price_iron')|2] steel=[THIS.ScriptValue('te_late_start_price_steel')|2] copper=[THIS.ScriptValue('te_late_start_price_copper')|2] lead=[THIS.ScriptValue('te_late_start_price_lead')|2] sulfur=[THIS.ScriptValue('te_late_start_price_sulfur')|2] oil=[THIS.ScriptValue('te_late_start_price_oil')|2] rubber=[THIS.ScriptValue('te_late_start_price_rubber')|2] glass=[THIS.ScriptValue('te_late_start_price_glass')|2] tools=[THIS.ScriptValue('te_late_start_price_tools')|2] engines=[THIS.ScriptValue('te_late_start_price_engines')|2] fertilizer=[THIS.ScriptValue('te_late_start_price_fertilizer')|2] explosives=[THIS.ScriptValue('te_late_start_price_explosives')|2] dye=[THIS.ScriptValue('te_late_start_price_dye')|2] porcelain=[THIS.ScriptValue('te_late_start_price_porcelain')|2] merchant_marine=[THIS.ScriptValue('te_late_start_price_merchant_marine')|2] consumer_appliances=[THIS.ScriptValue('te_late_start_price_consumer_appliances')|2] small_arms=[THIS.ScriptValue('te_late_start_price_small_arms')|2] ammunition=[THIS.ScriptValue('te_late_start_price_ammunition')|2] artillery=[THIS.ScriptValue('te_late_start_price_artillery')|2] tanks=[THIS.ScriptValue('te_late_start_price_tanks')|2] aeroplanes=[THIS.ScriptValue('te_late_start_price_aeroplanes')|2] tourism=[THIS.ScriptValue('te_late_start_price_tourism')|2]"
+		debug_log = "TE_LATE_START levels [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] manufacturing=[THIS.ScriptValue('te_late_start_levels_manufacturing')|0] agriculture=[THIS.ScriptValue('te_late_start_levels_agriculture')|0] mining=[THIS.ScriptValue('te_late_start_levels_mining')|0] oil_extraction=[THIS.ScriptValue('te_late_start_levels_oil_extraction')|0] logging=[THIS.ScriptValue('te_late_start_levels_logging')|0] service=[THIS.ScriptValue('te_late_start_levels_service')|0] power=[THIS.ScriptValue('te_late_start_levels_power')|0] government=[THIS.ScriptValue('te_late_start_levels_government')|0] trade=[THIS.ScriptValue('te_late_start_levels_trade')|0] infrastructure=[THIS.ScriptValue('te_late_start_levels_infrastructure')|0] owner_buildings=[THIS.ScriptValue('te_late_start_levels_owner_buildings')|0] construction=[THIS.ScriptValue('te_late_start_levels_construction')|0] army=[THIS.ScriptValue('te_late_start_levels_army')|0] navy=[THIS.ScriptValue('te_late_start_levels_navy')|0]"
+		debug_log = "TE_LATE_START staffed [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] manufacturing=[THIS.ScriptValue('te_late_start_staffed_manufacturing')|0] agriculture=[THIS.ScriptValue('te_late_start_staffed_agriculture')|0] mining=[THIS.ScriptValue('te_late_start_staffed_mining')|0] oil_extraction=[THIS.ScriptValue('te_late_start_staffed_oil_extraction')|0] logging=[THIS.ScriptValue('te_late_start_staffed_logging')|0] service=[THIS.ScriptValue('te_late_start_staffed_service')|0] power=[THIS.ScriptValue('te_late_start_staffed_power')|0] government=[THIS.ScriptValue('te_late_start_staffed_government')|0] trade=[THIS.ScriptValue('te_late_start_staffed_trade')|0] infrastructure=[THIS.ScriptValue('te_late_start_staffed_infrastructure')|0] owner_buildings=[THIS.ScriptValue('te_late_start_staffed_owner_buildings')|0] construction=[THIS.ScriptValue('te_late_start_staffed_construction')|0] army=[THIS.ScriptValue('te_late_start_staffed_army')|0] navy=[THIS.ScriptValue('te_late_start_staffed_navy')|0]"
 	}
 }
 
