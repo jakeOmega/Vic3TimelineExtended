@@ -1,6 +1,37 @@
 tag,name,kind,base,men,mix,ships,raised,commander,sources,note
-USA,United States Army,army,VIRGINIA,850,armor=12;artillery=14;aircraft=30;marines=8,,NEW_YORK=4;PENNSYLVANIA=3;CALIFORNIA=3;ILLINOIS=3;OHIO=3;TEXAS=3;MICHIGAN=2;NORTH_CAROLINA=2;GEORGIA=2;MASSACHUSETTS=2;MISSOURI=2;VIRGINIA=2,Eisenhower,,"Estimate, with the air forces and the marines. The army and its air forces came down to about 1.4 million by late 1946, over the three rows"
+USA,United States Army,army,VIRGINIA,460,armor=15;artillery=20;aircraft=8,,NEW_YORK=4;PENNSYLVANIA=3;CALIFORNIA=2;ILLINOIS=3;OHIO=3;TEXAS=3;MICHIGAN=2;NORTH_CAROLINA=2;GEORGIA=2;MASSACHUSETTS=2;MISSOURI=2;VIRGINIA=2;TENNESSEE=1;KENTUCKY=1,Eisenhower,,"Estimate of the ground army at home. The army and its air forces came down to about 1.4 million by late 1946, over the five army rows, with the marines counted apart"
+USA,Army Air Forces,army,TEXAS,250,aircraft=75,,TEXAS=4;CALIFORNIA=4;NEW_YORK=2;ILLINOIS=2;OHIO=2;FLORIDA=2;PENNSYLVANIA=1;NEW_JERSEY=1,Arnold,,Estimate of the air forces at home; the ground crews count as infantry
+USA,United States Marine Corps,army,NORTH_CAROLINA,100,marines=65;artillery=5;aircraft=10,,NORTH_CAROLINA=2;CALIFORNIA=2;NEW_YORK=1;PENNSYLVANIA=1;TEXAS=1,Vandegrift,,"Estimate; the corps was heading for about 100,000. The divisions in north China are included"
+USA,Caribbean Defense Command,army,PANAMA,40,artillery=25;aircraft=15,,PUERTO_RICO=3;FLORIDA=1;LOUISIANA=1,Crittenberger,,"Estimate of the garrison of the Canal Zone and Puerto Rico, many of them Puerto Ricans"
 USA,Far East Command,army,RYUKYU_ISLANDS,300,armor=6;artillery=14;aircraft=20,,NEW_YORK=2;CALIFORNIA=3;ILLINOIS=2;TEXAS=2;WASHINGTON=1;OHIO=2,MacArthur,,"Estimate of the troops in Japan, Korea and the islands. Based on Okinawa, the American land nearest Japan"
-USA,European Theater,army,NEW_YORK,250,armor=10;artillery=14;aircraft=14,,NEW_YORK=3;PENNSYLVANIA=3;NEW_JERSEY=2;MASSACHUSETTS=2;OHIO=2;MICHIGAN=2,McNarney,,"Estimate of the occupation force in Germany and Austria. Based at home because the United States holds no land in Europe on the map"
-USA,Pacific Fleet,fleet,CALIFORNIA,,,carrier=9;battleship=4;heavy_cruiser=10;light_cruiser=14;destroyer=90;submarine=50;transport=80,CALIFORNIA=3;WASHINGTON=1;HAWAIIAN_ISLANDS=1,Towers,,"Estimate of the ships still in commission at the end of 1946"
-USA,Atlantic Fleet,fleet,VIRGINIA,,,carrier=5;battleship=3;heavy_cruiser=6;light_cruiser=12;destroyer=70;submarine=30;transport=40,VIRGINIA=3;MASSACHUSETTS=1;FLORIDA=1,Nimitz,,"Estimate, as for the Pacific"
+USA,European Theater,army,NEW_YORK,250,armor=10;artillery=14;aircraft=14,,NEW_YORK=3;PENNSYLVANIA=3;NEW_JERSEY=2;MASSACHUSETTS=2;OHIO=2;MICHIGAN=2,McNarney,,Estimate of the occupation force in Germany and Austria. Based at home because the United States holds no land in Europe on the map
+USA,Pacific Fleet,fleet,CALIFORNIA,,,carrier=9;battleship=4;heavy_cruiser=10;light_cruiser=14;destroyer=90;submarine=50;transport=80,CALIFORNIA=3;WASHINGTON=1;HAWAIIAN_ISLANDS=1,Spruance,,Estimate of the ships still in commission at the end of 1946
+USA,Atlantic Fleet,fleet,VIRGINIA,,,carrier=5;battleship=3;heavy_cruiser=6;light_cruiser=12;destroyer=70;submarine=30;transport=40,VIRGINIA=3;MASSACHUSETTS=1;FLORIDA=1,Ingram,,"Estimate, as for the Pacific"
+CAN,Canadian Army,army,ONTARIO,40,armor=10;artillery=14;aircraft=25,,,Foulkes,,"Estimate for the end of 1946, with the air force; the brigade in Germany went home that year"
+CAN,Royal Canadian Navy,fleet,NEW_BRUNSWICK,,,carrier=1;light_cruiser=2;destroyer=10,NEW_BRUNSWICK=2;BRITISH_COLUMBIA=1,Jones,,"Halifax. The carrier Warrior was commissioned on January 24, 1946"
+NEW,Newfoundland Regiment,army,NEWFOUNDLAND,1,,,,,,"A wartime home militia of under 1,000, disbanded in 1946. The bases on the island were American and Canadian"
+MEX,Mexican Army,army,MEXICO,55,artillery=9;aircraft=6,,MEXICO=4;JALISCO=2;RIO_GRANDE=2;BAJIO=1;VERACRUZ=1;SONORA=1,Urquizo,,Estimate. The gunboats are too small to count
+GUA,Guatemalan Army,army,GUATEMALA,8,,,,Arana,,Estimate
+ELS,Salvadoran Army,army,SAN_SALVADOR,5,,,,,,"Estimate, with the National Guard"
+HON,Honduran Army,army,HONDURAS,4,,,,,,Estimate
+NIC,National Guard,army,NICARAGUA,5,,,,Somoza García,,Estimate. Army and police in one
+COS,Costa Rican Army,army,COSTA_RICA,1,,,,,,"Estimate; a few hundred men, abolished in 1948"
+PNM,National Police,army,PANAMA,2,,,,,,"Estimate. Panama had no army, but the police were its only armed force"
+CUB,Cuban Army,army,WESTERN_CUBA,20,artillery=10,,WESTERN_CUBA=2;EASTERN_CUBA=1;CENTRAL_CUBA=1,Pérez Dámera,,"Estimate, with the Rural Guard"
+DOM,National Army,army,SANTO_DOMINGO,10,,,,Trujillo,,Estimate
+HAI,Garde d'Haïti,army,HAITI,5,,,,,,Estimate. Army and police in one
+CLM,Colombian Army,army,CUNDINAMARCA,22,artillery=10;aircraft=5,,CUNDINAMARCA=2;ANTIOQUIA=2;CAUCA=1,,,Estimate
+CLM,Colombian Navy,fleet,ANTIOQUIA,,,destroyer=2,,,,"The destroyers Antioquia and Caldas, at Cartagena"
+VNZ,Venezuelan Army,army,MIRANDA,15,artillery=10,,MIRANDA=1;ZULIA=2,Delgado Chalbaud,,Estimate
+ECU,Ecuadorian Army,army,ECUADOR,12,artillery=8,,,,,Estimate
+PEU,Peruvian Army,army,LIMA,35,armor=3;artillery=12;aircraft=8,,LIMA=2;ICA=2;AREQUIPA=1;CAJAMARCA=1,Odría,,Estimate
+PEU,Peruvian Navy,fleet,LIMA,,,light_cruiser=2;destroyer=3;submarine=4,,,,"The cruisers Almirante Grau and Coronel Bolognesi, at Callao"
+BOL,Bolivian Army,army,LA_PAZ,18,artillery=8,,LA_PAZ=2;POTOSI=1;SANTA_CRUZ=1,,,Estimate
+CHL,Chilean Army,army,SANTIAGO,38,artillery=12;aircraft=8,,SANTIAGO=3;LOS_RIOS=2;ANTOFAGASTA=1,,,"Estimate, with the air force"
+CHL,Chilean Navy,fleet,SANTIAGO,,,battleship=1;heavy_cruiser=1;light_cruiser=1;destroyer=6;submarine=8,,,,"The battleship Almirante Latorre and the old cruisers O'Higgins and Chacabuco, at Valparaíso"
+ARG,Argentine Army,army,BUENOS_AIRES,110,armor=3;artillery=14;aircraft=10,,BUENOS_AIRES=4;SANTA_FE=1;LA_PAMPA=2;TUCUMAN=1;RIO_NEGRO=1;CORRIENTES=1,Farrell,,"Estimate, with the new air force. The largest standing army in Latin America beside Brazil's"
+ARG,Argentine Navy,fleet,BUENOS_AIRES,,,battleship=2;heavy_cruiser=2;light_cruiser=1;coastal=2;destroyer=14;submarine=3;transport=4,,,,The battleships Rivadavia and Moreno
+URU,Uruguayan Army,army,URUGUAY,10,artillery=8,,,,,Estimate
+PRG,Paraguayan Army,army,BAJO_PARAGUAY,15,artillery=8,,,Morínigo,,Estimate. The river gunboats are left out
+BRZ,Brazilian Army,army,RIO_DE_JANEIRO,130,armor=4;artillery=13;aircraft=10,,RIO_DE_JANEIRO=3;RIO_GRANDE_DO_SUL=4;SAO_PAULO=2;MINAS_GERAIS=2;PERNAMBUCO=1;PARANA=1,Góis Monteiro,,"Estimate, with the air force, after the division in Italy came home"
+BRZ,Brazilian Navy,fleet,RIO_DE_JANEIRO,,,battleship=2;light_cruiser=1;destroyer=16;submarine=4,,,,The old battleships Minas Geraes and São Paulo; the cruiser Bahia was lost in July 1945
