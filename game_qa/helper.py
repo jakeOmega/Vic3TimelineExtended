@@ -53,6 +53,25 @@ class Presence:
     helper_cursor: tuple[int, int] | None
 
 
+@dataclass(frozen=True)
+class Desk:
+    """What may keep the game's window from the front: the program in front (its file name), whether a screen saver
+    runs, and the desktop that takes the input (None: it may not be opened, as with the lock screen)."""
+    front: str | None
+    screensaver: bool
+    desktop: str | None
+
+    @property
+    def away(self) -> bool:
+        """No window can come to the front: a screen saver, the lock screen or a prompt has the screen."""
+        return self.screensaver or self.desktop != "Default"
+
+    def __str__(self) -> str:
+        return "in front: %s%s%s" % (self.front or "unknown", ", a screen saver is running" if self.screensaver else "",
+                                     "" if self.desktop == "Default" else ", the screen is on another desktop (%s)"
+                                     % (self.desktop or "locked, or a prompt"))
+
+
 class Helper(Protocol):
     def launch(self, exe: str, args: Sequence[str], cwd: str) -> ProcId: ...
     def adopt(self, proc: ProcId) -> None: ...
@@ -73,6 +92,8 @@ class Helper(Protocol):
     def move(self, pid: int, x: int, y: int) -> None: ...
     # move: the cursor left on (x, y) of the client area, nothing pressed (a hover); aimed and refused as click is.
     def presence(self) -> Presence: ...
+    def desk(self, keep_awake: bool = False) -> Desk: ...
+    # desk: sends nothing. `keep_awake` keeps the display on until the helper ends.
     def cpu(self, pid: int) -> CpuReading: ...
     # cpu: read only; refused not_ours unless this helper launched or adopted the process and it still has that
     # creation time.
@@ -207,6 +228,10 @@ class ProcessHelper:
         mine = r.get("helper_cursor")
         return Presence((int(r["cursor"][0]), int(r["cursor"][1])), int(r["foreground"]),
                         None if mine is None else (int(mine[0]), int(mine[1])))
+
+    def desk(self, keep_awake: bool = False) -> Desk:
+        r = self._call("desk", keep_awake=keep_awake)
+        return Desk(r["front"], bool(r["screensaver"]), r["desktop"])
 
     def screenshot(self, pid: int, path: Path, max_width: int = 1600,
                    box: tuple[int, int, int, int] | None = None) -> Path:

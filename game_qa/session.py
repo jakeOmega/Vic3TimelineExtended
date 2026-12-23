@@ -53,7 +53,7 @@ from typing import Any
 
 from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadlog, loadwatch, overlay, pixels, profiling,
                      rules, script_docs, snapshot)
-from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
+from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, WONT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
                              PROBE_COMMAND, UNRESPONSIVE_S, Console, ConsoleError, Reply)
 from game_qa.dap import Debugger, DebuggerError
 from game_qa.fixture import RunCli
@@ -650,6 +650,7 @@ class Session:
         self._starting = True                   # from `held` on, a stop() is left to this
         try:
             self._refuse_if_held()
+            self._refuse_if_screen_away()
         except BaseException:
             # Nothing was begun, so a stop asked meanwhile has nothing to stop: it is forgotten with the start.
             self._starting = self._abort = False
@@ -768,6 +769,19 @@ class Session:
         result.update(self._load_report())
         self._record("start", outcome="ok", **result)
         return result
+
+    def _refuse_if_screen_away(self) -> None:
+        """Refuse `screen_away` while a screen saver, the lock screen or a prompt has the screen: no window can come to
+        the front there, so the start would fail at its first key. The display is kept on from here until the helper
+        ends. A look that fails is noted and refuses nothing."""
+        try:
+            desk = self._helper.desk(keep_awake=True)
+        except HelperError as e:
+            self._notes.append("the screen could not be looked at before the launch (%s)" % e.code)
+            return
+        if desk.away:
+            raise SessionError("screen_away", "the game's window could not come to the front (%s): end the screen saver "
+                               "or unlock the PC, then start again. Nothing was done" % desk)
 
     def _take_snapshot(self, argv: list[str]) -> str:
         """`snapshot` (`argv`, its arguments included), the run's folder opened under its id; the id. A refusal
@@ -1839,7 +1853,9 @@ class Session:
         """Wait for the console to take commands once the window has first answered: `ensure_open` is tried
         every ENTER_RETRY_S while it refuses game_gone, until LOAD_WAIT_S has passed, once more after a
         no_ack (LOAD_NO_ACK_TRIES), and up to LOAD_LEFT_FRONT_TRIES times while the keys lose the front (LEFT_FRONT,
-        the probe's text cleared from the line first when part of it went out); any other error is raised at once, and `watch` (and a stop asked meanwhile) is looked at
+        the probe's text cleared from the line first when part of it went out). A window that will not come to the front
+        with nobody at the machine (WONT_FRONT) is tried for as long, and what was in the way is recorded and named in
+        the refusal: on a slow laptop the first refusal ended a healthy load (2026-12-23). Any other error is raised at once, and `watch` (and a stop asked meanwhile) is looked at
         before each retry, so a game that ended stops the tries. A save from late in a game keeps the window from responding for
         longer than UNRESPONSIVE_S while it loads (live 2026-11-12: a 47 MB save of 1931 ended the first start
         `game_gone` 75 s after the launch), which one `ensure_open` takes for a game that has gone. Recorded as
@@ -1864,7 +1880,16 @@ class Session:
                     left_fronts += left_front
                     retried = ((e.code in ENTER_RETRIED and no_acks < LOAD_NO_ACK_TRIES)
                                or (left_front and left_fronts < LOAD_LEFT_FRONT_TRIES))
-                    if not retried or self._clock() + ENTER_RETRY_S > deadline:
+                    wont_front = e.code == "not_foreground" and e.detail == WONT_FRONT
+                    if wont_front:
+                        try:
+                            out["in_the_way"] = str(self._helper.desk())
+                        except HelperError as failed:
+                            out["in_the_way"] = "not known (%s)" % failed.code
+                    if not (retried or wont_front) or self._clock() + ENTER_RETRY_S > deadline:
+                        if wont_front:
+                            raise ConsoleError(e.code, "%s (%s)" % (e.detail, out["in_the_way"]),
+                                               entered=e.entered) from e
                         raise
                     out["last_refusal"] = e.code
                 self._sleep(ENTER_RETRY_S)

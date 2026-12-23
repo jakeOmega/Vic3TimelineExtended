@@ -29,7 +29,7 @@ from game_qa.report import read_steps
 from game_qa.client import enabled_mods
 from game_qa.console import LEFT_FRONT, MAX_UNRESPONSIVE_S, UNRESPONSIVE_S, ConsoleError
 from game_qa.gate import ProcId
-from game_qa.helper import HelperError
+from game_qa.helper import Desk, HelperError
 from test_game_qa_overlay import PROFILER_GUI
 
 SNAP = "20261110T150000Z"
@@ -706,6 +706,42 @@ class StartTest(SessionTestCase):
         self.assertLess(self.game.now - started_at, session.LOAD_WAIT_S / 2)
         self.assertEqual(self._console_ready()["tries"], 1)
         self.assertEqual(error.info["stop"]["outcome"], "restored")
+
+    def test_a_window_that_will_not_come_to_the_front_at_first_is_tried_again(self):
+        # Live 2026-12-23, the laptop: one refused focus ended a load that was still going.
+        self.game.foreground, self.game.focus_succeeds = False, False
+        self.game.desk_is = Desk("GameAssist.exe", False, "Default")
+
+        def later(_seconds):
+            self.game.focus_succeeds = self.game.now >= 60
+        self.game.on_sleep = later
+        self.start()
+        self.game.on_sleep = None
+        ready = self._console_ready()
+        self.assertEqual(ready["outcome"], "ok")
+        self.assertGreaterEqual(ready["tries"], 3)
+        self.assertIn("GameAssist.exe", ready["in_the_way"])
+
+    def test_a_window_that_never_comes_to_the_front_ends_the_start_and_names_what_was_there(self):
+        self.game.foreground, self.game.focus_succeeds = False, False
+        self.game.desk_is = Desk("GameAssist.exe", False, "Default")
+        error = self.session_error(self.start)
+        self.assertEqual(error.code, "not_foreground")
+        self.assertIn("GameAssist.exe", error.detail)
+        self.assertLessEqual(self.game.now, session.LOAD_WAIT_S + session.CONSOLE_READY_S)
+        self.assertEqual(error.info["stop"]["outcome"], "restored")
+
+    def test_a_start_under_a_screen_saver_or_a_lock_is_refused_before_anything(self):
+        for desk in (Desk(None, True, "Default"), Desk(None, False, "Screen-saver"), Desk(None, False, None)):
+            with self.subTest(desk=desk):
+                self.game.desk_is = desk
+                error = self.session_error(self.start)
+                self.assertEqual(error.code, "screen_away")
+                self.assertEqual([v for v in self.cli.verbs if v in ("snapshot", "launch")], [])
+                self.assertFalse(self.paths.overlay_dir.exists())
+        self.game.desk_is = Desk(None, False, "Default")
+        self.start()                                    # the refusals left the session as it was
+        self.assertTrue(self.game.awake)
 
     def test_someone_at_the_machine_while_the_save_loads_is_not_retried(self):
         self.game.foreground = False
