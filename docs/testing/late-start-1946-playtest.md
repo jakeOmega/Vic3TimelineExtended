@@ -47,7 +47,7 @@ beside the real incomes.
 - **Fleets.** Run `tools/read_fleets.py` on a save of 1946 and one of 1947. Each country's `#1` designs should have the
   modules of `data/ship_designs.csv`. If they are all medium, the engine doesn't take `default_modifications` from an
   INJECT, and the types need a REPLACE. 174 ships should carry a name from the table. Britain and the USSR should keep
-  their battleships and destroyers through 1947: in the fifth game the AI had scrapped nearly all of them by April 1947.
+  their battleships and destroyers through 1947: in the sixth game the AI had scrapped nearly all of them by April 1947.
 - **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
