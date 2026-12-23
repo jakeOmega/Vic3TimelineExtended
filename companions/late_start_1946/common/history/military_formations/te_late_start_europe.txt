@@ -273,13 +273,18 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_russia
 			name = te_late_start_baltic_and_northern_fleets
-			ship = { type = ship_type:ship_type_super_dreadnought count = 2 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 3 }
-			ship = { type = ship_type:ship_type_destroyer count = 8 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 8 }
 			ship = { type = ship_type:ship_type_submarine count = 20 }
 			ship = { type = ship_type:ship_type_troop_ship count = 4 }
 			save_scope_as = te_late_start_RUS_5
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_RUS_5 name = te_late_start_oktyabrskaya_revolyutsiya save_scope_as = te_late_start_RUS_5_flagship }
+		scope:te_late_start_RUS_5_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_RUS_5 name = te_late_start_arkhangelsk }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_5 name = te_late_start_kirov }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_5 name = te_late_start_maxim_gorky }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_5 name = te_late_start_admiral_makarov }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_5 name = te_late_start_murmansk }
 		create_character = { template = te_late_start_RUS_nikolai_kuznetsov save_scope_as = te_late_start_RUS_5_commander }
 		scope:te_late_start_RUS_5_commander = { transfer_to_formation = scope:te_late_start_RUS_5 }
 	}
@@ -288,13 +293,16 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_eastern_europe
 			name = te_late_start_black_sea_fleet
-			ship = { type = ship_type:ship_type_super_dreadnought count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 4 }
-			ship = { type = ship_type:ship_type_destroyer count = 3 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
 			ship = { type = ship_type:ship_type_submarine count = 10 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_RUS_6
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_RUS_6 name = te_late_start_sevastopol }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_6 name = te_late_start_voroshilov }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_6 name = te_late_start_molotov }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_6 name = te_late_start_krasny_kavkaz }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_6 name = te_late_start_krasny_krym }
 		create_character = { template = te_late_start_RUS_filipp_oktyabrsky save_scope_as = te_late_start_RUS_6_commander }
 		scope:te_late_start_RUS_6_commander = { transfer_to_formation = scope:te_late_start_RUS_6 }
 	}
@@ -303,12 +311,13 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_northeast_asia
 			name = te_late_start_pacific_fleet
-			ship = { type = ship_type:ship_type_light_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_destroyer count = 4 }
-			ship = { type = ship_type:ship_type_submarine count = 18 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 3 }
+			ship = { type = ship_type:ship_type_submarine count = 20 }
 			ship = { type = ship_type:ship_type_troop_ship count = 4 }
 			save_scope_as = te_late_start_RUS_7
 		}
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_7 name = te_late_start_kalinin }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_RUS_7 name = te_late_start_kaganovich }
 		create_character = { template = te_late_start_RUS_ivan_yumashev save_scope_as = te_late_start_RUS_7_commander }
 		scope:te_late_start_RUS_7_commander = { transfer_to_formation = scope:te_late_start_RUS_7 }
 	}
@@ -460,15 +469,30 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_western_europe
 			name = te_late_start_home_fleet
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 4 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 4 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 9 }
-			ship = { type = ship_type:ship_type_destroyer count = 11 }
-			ship = { type = ship_type:ship_type_submarine count = 7 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 9 }
+			ship = { type = ship_type:ship_type_submarine count = 6 }
 			ship = { type = ship_type:ship_type_troop_ship count = 10 }
 			save_scope_as = te_late_start_GBR_12
 		}
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_duke_of_york save_scope_as = te_late_start_GBR_12_flagship }
+		scope:te_late_start_GBR_12_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_vanguard }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_king_george_v }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_howe }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_nelson }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_implacable }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_illustrious }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_victorious }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_vengeance }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_devonshire }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_superb }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_diadem }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_cleopatra }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_dido }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_sirius }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_sheffield }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_kenya }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_12 name = te_late_start_hms_nigeria }
 		create_character = { template = te_late_start_GBR_viscount_cunningham save_scope_as = te_late_start_GBR_12_commander }
 		scope:te_late_start_GBR_12_commander = { transfer_to_formation = scope:te_late_start_GBR_12 }
 	}
@@ -477,30 +501,40 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_southern_europe
 			name = te_late_start_mediterranean_fleet
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 2 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 1 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 7 }
-			ship = { type = ship_type:ship_type_destroyer count = 6 }
-			ship = { type = ship_type:ship_type_submarine count = 2 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 6 }
+			ship = { type = ship_type:ship_type_submarine count = 1 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_GBR_13
 		}
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_ocean }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_triumph }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_liverpool }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_mauritius }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_ajax }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_leander }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_13 name = te_late_start_hms_phoebe }
 	}
 	c:GBR ?= {
 		create_military_formation = {
 			type = fleet
 			hq_region = sr:region_south_china
 			name = te_late_start_british_pacific_fleet
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 2 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 2 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 3 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 7 }
-			ship = { type = ship_type:ship_type_destroyer count = 6 }
-			ship = { type = ship_type:ship_type_submarine count = 2 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 4 }
+			ship = { type = ship_type:ship_type_submarine count = 1 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_GBR_14
 		}
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_glory }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_theseus }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_venerable }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_london }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_sussex }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_norfolk }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_belfast }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_bermuda }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_euryalus }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_glasgow }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_GBR_14 name = te_late_start_hms_jamaica }
 		create_character = { template = te_late_start_GBR_sir_bruce_fraser save_scope_as = te_late_start_GBR_14_commander }
 		scope:te_late_start_GBR_14_commander = { transfer_to_formation = scope:te_late_start_GBR_14 }
 	}
@@ -584,15 +618,24 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_southern_europe
 			name = te_late_start_french_navy
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 1 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 1 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 3 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 6 }
-			ship = { type = ship_type:ship_type_destroyer count = 4 }
-			ship = { type = ship_type:ship_type_submarine count = 4 }
+			ship = { type = ship_type:ship_type_destroyer count = 7 }
+			ship = { type = ship_type:ship_type_submarine count = 5 }
 			ship = { type = ship_type:ship_type_troop_ship count = 3 }
 			save_scope_as = te_late_start_FRA_18
 		}
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_FRA_18 name = te_late_start_richelieu save_scope_as = te_late_start_FRA_18_flagship }
+		scope:te_late_start_FRA_18_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_FRA_18 name = te_late_start_arromanches }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_FRA_18 name = te_late_start_dixmude }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_duquesne }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_tourville }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_suffren }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_gloire }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_montcalm }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_georges_leygues }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_emile_bertin }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_duguay_trouin }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_FRA_18 name = te_late_start_jeanne_d_arc }
 		create_character = { template = te_late_start_FRA_andre_lemonnier save_scope_as = te_late_start_FRA_18_commander }
 		scope:te_late_start_FRA_18_commander = { transfer_to_formation = scope:te_late_start_FRA_18 }
 	}
@@ -756,9 +799,9 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_northern_europe
 			name = te_late_start_finnish_coastal_fleet
-			ship = { type = ship_type:ship_type_coastal_defense_ship count = 1 }
 			save_scope_as = te_late_start_FIN_32
 		}
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_FIN_32 name = te_late_start_vainamoinen }
 	}
 	c:GRE ?= {
 		create_military_formation = {
@@ -782,11 +825,13 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_balkans
 			name = te_late_start_royal_hellenic_navy
-			ship = { type = ship_type:ship_type_destroyer count = 3 }
+			ship = { type = ship_type:ship_type_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
 			ship = { type = ship_type:ship_type_troop_ship count = 1 }
 			save_scope_as = te_late_start_GRE_34
 		}
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_GRE_34 name = te_late_start_georgios_averof save_scope_as = te_late_start_GRE_34_flagship }
+		scope:te_late_start_GRE_34_flagship = { set_as_flagship = yes }
 	}
 	c:HUN ?= {
 		create_military_formation = {
@@ -850,13 +895,24 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_southern_europe
 			name = te_late_start_italian_navy
-			ship = { type = ship_type:ship_type_super_dreadnought count = 3 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 8 }
-			ship = { type = ship_type:ship_type_destroyer count = 5 }
+			ship = { type = ship_type:ship_type_destroyer count = 7 }
 			ship = { type = ship_type:ship_type_submarine count = 4 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_ITA_39
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_ITA_39 name = te_late_start_caio_duilio save_scope_as = te_late_start_ITA_39_flagship }
+		scope:te_late_start_ITA_39_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_ITA_39 name = te_late_start_andrea_doria }
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_ITA_39 name = te_late_start_giulio_cesare }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_luigi_di_savoia_duca_degli_abruzzi }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_giuseppe_garibaldi }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_emanuele_filiberto_duca_d_aosta }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_eugenio_di_savoia }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_raimondo_montecuccoli }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_luigi_cadorna }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_attilio_regolo }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_scipione_africano }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ITA_39 name = te_late_start_pompeo_magno }
 		create_character = { template = te_late_start_ITA_raffaele_de_courten save_scope_as = te_late_start_ITA_39_commander }
 		scope:te_late_start_ITA_39_commander = { transfer_to_formation = scope:te_late_start_ITA_39 }
 	}
@@ -890,13 +946,14 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_western_europe
 			name = te_late_start_royal_netherlands_navy
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_destroyer count = 3 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_NET_42
 		}
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_karel_doorman }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_tromp }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NET_42 name = te_late_start_hnlms_jacob_van_heemskerck }
 		create_character = { template = te_late_start_NET_conrad_helfrich save_scope_as = te_late_start_NET_42_commander }
 		scope:te_late_start_NET_42_commander = { transfer_to_formation = scope:te_late_start_NET_42 }
 	}
@@ -1052,13 +1109,18 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_southern_europe
 			name = te_late_start_spanish_navy
-			ship = { type = ship_type:ship_type_armored_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 5 }
 			ship = { type = ship_type:ship_type_destroyer count = 5 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
 			ship = { type = ship_type:ship_type_troop_ship count = 1 }
 			save_scope_as = te_late_start_SPA_52
 		}
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_canarias save_scope_as = te_late_start_SPA_52_flagship }
+		scope:te_late_start_SPA_52_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_almirante_cervera }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_miguel_de_cervantes }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_galicia }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_navarra }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SPA_52 name = te_late_start_mendez_nunez }
 	}
 	c:SWE ?= {
 		create_military_formation = {
@@ -1084,12 +1146,20 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_northern_europe
 			name = te_late_start_royal_swedish_navy
-			ship = { type = ship_type:ship_type_coastal_defense_ship count = 5 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_destroyer count = 6 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 7 }
 			ship = { type = ship_type:ship_type_submarine count = 6 }
 			save_scope_as = te_late_start_SWE_54
 		}
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_sverige }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_drottning_victoria }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_gustaf_v }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_oscar_ii }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_aran }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_tapperheten }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_manligheten }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_gotland save_scope_as = te_late_start_SWE_54_flagship }
+		scope:te_late_start_SWE_54_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_SWE_54 name = te_late_start_hswms_fylgia }
 	}
 	c:SWI ?= {
 		create_military_formation = {

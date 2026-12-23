@@ -51,9 +51,31 @@ One row for each army or fleet: `tag,name,kind,base,men,mix,ships,raised,command
 5. `mix` is the percentage that is not infantry: `armor`, `artillery`, `aircraft`, `marines`, as `armor=10;artillery=15`.
    The tool gives each the best type the country's technology allows. Without tanks, `armor` is cavalry; without bombers,
    `aircraft` is infantry.
-6. `ships` counts real ships in commission or ready reserve, as `carrier=8;battleship=4;heavy_cruiser=12;light_cruiser=20;
-   destroyer=120;submarine=60;transport=80;coastal=2`. One ship in the game stands for one real one, or for four
-   destroyers, submarines or transports. Leave out patrol craft and mothballed ships. A fleet has no `men` or `mix`.
+6. `ships` counts real ships in commission or training at the end of 1946, as `fleet_carrier=6;battleship=1;
+   heavy_cruiser=7;light_cruiser=13;destroyer=80;escort=15;submarine=50;transport=80`. The kinds are `fleet_carrier`,
+   `light_carrier`, `escort_carrier`, `battleship` (built after 1930), `old_battleship`, `heavy_cruiser`, `light_cruiser`,
+   `coastal`, `destroyer`, `escort` (frigates, sloops, torpedo boats), `submarine` and `transport`. One ship in the game
+   stands for one real one, for four destroyers, submarines, transports or escort carriers, or for six escorts. Leave out
+   corvettes, patrol craft and mothballed ships. A fleet has no `men` or `mix`.
 7. A state can't raise more battalions than its country's army law allows: 5 under `national_militia`, 25 under
    `peasant_levies`, 100 under `professional_army` or `mass_conscription`. Give a country with a real army one of the last two.
 8. `commander` is the last name of a general or admiral in `leaders`.
+
+Naval bases get berths for 1.25 times the men the ships need, which is what the AI wants.
+
+### Ships' names: `data/ship_names.csv`
+
+`tag,fleet,kind,name,flagship`: the ships that carry their real name, prefix included. `fleet` is the row's name in
+`forces`, which must have at least as many ships of that kind. One ship a country can be the `flagship` (`yes`). The game
+names the rest itself. Name battleships, carriers, cruisers and coastal ships only, since one destroyer in the game is
+four real ones.
+
+### Ships' designs: `data/ship_designs.csv`
+
+`type,slot,module,note`: the design a type of ship starts with; a slot left out takes its medium module. The game has no
+effect that makes a design, and `create_ship` always uses the country's first one. So a design can't belong to one
+country, and it can't have a name: the game calls it "Mod. 1946". What differs between countries is which types they
+have. Every country that can build the type must have the module's technology, which the tool checks.
+
+`common/defines/zz_te_late_start_defines.txt` makes the AI slower to scrap obsolete ships, because by the main mod's
+technologies most of the ships of 1946 are obsolete at the start.

@@ -169,7 +169,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 32 region = "STATE_ALASKA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 33 region = "STATE_ALASKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -2419,7 +2419,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 41 region = "STATE_CALIFORNIA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 42 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -5836,7 +5836,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_IDAHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_wheat_farm"
@@ -7076,7 +7076,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_KENTUCKY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -8040,7 +8040,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_LOUISIANA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -8637,7 +8637,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_nitrogen_fixation" "pm_continuous_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -9533,7 +9533,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 12 region = "STATE_MINNESOTA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 11 region = "STATE_MINNESOTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -10028,7 +10028,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_MISSOURI" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -10164,7 +10164,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_MONTANA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_oil_rig"
@@ -10392,7 +10392,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:NEW" levels = 7 region = "STATE_NEWFOUNDLAND" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_rail_transport_building_logging_camp" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_rail_transport_building_logging_camp" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -11137,7 +11137,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:USA" levels = 18 region = "STATE_NEW_YORK" }
+					building = { type = "building_wheat_farm" country = "c:USA" levels = 17 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
@@ -13851,7 +13851,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:BRZ" levels = 5 }
+					country = { country = "c:BRZ" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -16350,7 +16350,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_TENNESSEE" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -16663,7 +16663,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:ARG" levels = 2 region = "STATE_TUCUMAN" }
+					building = { type = "building_manor_house" country = "c:ARG" levels = 3 region = "STATE_TUCUMAN" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_banana_plantation" "default_labour" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -17498,7 +17498,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_VIRGINIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -17683,7 +17683,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 12 region = "STATE_WASHINGTON" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 11 region = "STATE_WASHINGTON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -18366,7 +18366,7 @@ BUILDINGS = {
 					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_WEST_VIRGINIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"

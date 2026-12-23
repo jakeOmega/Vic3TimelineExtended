@@ -903,7 +903,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_fishing_wharf"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:SAF" levels = 4 region = "STATE_EASTERN_CAPE" }
+					building = { type = "building_manor_house" country = "c:SAF" levels = 5 region = "STATE_EASTERN_CAPE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_trawlers" "pm_flash_freezing_building_fishing_wharf" }

@@ -35,12 +35,14 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_near_east
 			name = te_late_start_turkish_fleet
-			ship = { type = ship_type:ship_type_dreadnought count = 1 }
-			ship = { type = ship_type:ship_type_protected_cruiser count = 2 }
 			ship = { type = ship_type:ship_type_destroyer count = 2 }
-			ship = { type = ship_type:ship_type_submarine count = 3 }
+			ship = { type = ship_type:ship_type_submarine count = 2 }
 			save_scope_as = te_late_start_TUR_1
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_TUR_1 name = te_late_start_yavuz save_scope_as = te_late_start_TUR_1_flagship }
+		scope:te_late_start_TUR_1_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_TUR_1 name = te_late_start_hamidiye }
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_TUR_1 name = te_late_start_mecidiye }
 	}
 	c:EGY ?= {
 		create_military_formation = {

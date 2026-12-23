@@ -50,8 +50,10 @@ country released later keeps an old culture that nobody has.
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
-writes the characters, formations and naval bases (battalions bring their own barracks).
+writes the characters, formations and naval bases (battalions bring their own barracks). `data/ship_names.csv` names the
+big ships and flagships, and `data/ship_designs.csv` holds the design each type of ship starts with.
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+`tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
 
 ## Written by hand
 

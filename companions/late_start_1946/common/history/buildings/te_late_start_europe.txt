@@ -7280,7 +7280,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 4 region = "STATE_EAST_ANGLIA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -13610,7 +13610,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 9 region = "STATE_LANCASHIRE" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -15544,7 +15544,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 14 region = "STATE_LOWLANDS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -16464,7 +16464,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 6 region = "STATE_MIDLANDS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -22539,7 +22539,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sulfur_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GSV" levels = 8 region = "STATE_SAXONY" }
+					building = { type = "building_financial_district" country = "c:GSV" levels = 9 region = "STATE_SAXONY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
@@ -29698,7 +29698,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 6 region = "STATE_WEST_COUNTRY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"
@@ -30767,7 +30767,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_aerospace_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:GBR" levels = 9 region = "STATE_HOME_COUNTIES" }
+					building = { type = "building_financial_district" country = "c:GBR" levels = 10 region = "STATE_HOME_COUNTIES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_aeroplane_production" "pm_no_rockets" "pm_manual_production" "pm_maintenance" "pm_carbon_capture_na_aeroplanes" }
@@ -30858,7 +30858,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:GBR" levels = 6 region = "STATE_YORKSHIRE" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
+				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
 			}
 			create_building = {
 				building = "building_motor_industry"

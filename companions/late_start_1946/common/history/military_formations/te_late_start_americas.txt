@@ -190,15 +190,39 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_pacific_coast
 			name = te_late_start_pacific_fleet
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 9 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 4 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 10 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 14 }
-			ship = { type = ship_type:ship_type_destroyer count = 22 }
+			ship = { type = ship_type:ship_type_aircraft_carrier count = 1 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 22 }
 			ship = { type = ship_type:ship_type_submarine count = 12 }
 			ship = { type = ship_type:ship_type_troop_ship count = 20 }
 			save_scope_as = te_late_start_USA_6
 		}
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_boxer }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_antietam }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_shangri_la }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_princeton }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_tarawa }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_6 name = te_late_start_uss_valley_forge }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_USA_6 name = te_late_start_uss_iowa }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_saint_paul }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_columbus }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_helena }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_bremerton }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_fall_river }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_los_angeles }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_chicago }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_pasadena }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_springfield }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_topeka }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_vicksburg }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_duluth }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_astoria }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_oklahoma_city }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_oakland }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_flint }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_tucson }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_amsterdam }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_atlanta }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_6 name = te_late_start_uss_miami }
 		create_character = { template = te_late_start_USA_raymond_a_spruance save_scope_as = te_late_start_USA_6_commander }
 		scope:te_late_start_USA_6_commander = { transfer_to_formation = scope:te_late_start_USA_6 }
 	}
@@ -207,15 +231,40 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_atlantic_coast
 			name = te_late_start_atlantic_fleet
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 5 }
-			ship = { type = ship_type:ship_type_super_dreadnought count = 3 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 6 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 12 }
-			ship = { type = ship_type:ship_type_destroyer count = 18 }
+			ship = { type = ship_type:ship_type_aircraft_carrier count = 1 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 18 }
 			ship = { type = ship_type:ship_type_submarine count = 8 }
 			ship = { type = ship_type:ship_type_troop_ship count = 10 }
 			save_scope_as = te_late_start_USA_7
 		}
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_USA_7 name = te_late_start_uss_missouri save_scope_as = te_late_start_USA_7_flagship }
+		scope:te_late_start_USA_7_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_USA_7 name = te_late_start_uss_wisconsin }
+		create_ship = { type = ship_type:ship_type_super_dreadnought fleet = scope:te_late_start_USA_7 name = te_late_start_uss_new_jersey }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_midway }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_franklin_d_roosevelt }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_leyte }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_kearsarge }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_philippine_sea }
+		create_ship = { type = ship_type:ship_type_fleet_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_randolph }
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_USA_7 name = te_late_start_uss_saipan }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_albany }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_rochester }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_oregon_city }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_macon }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_toledo }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_houston }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_providence }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_manchester }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_little_rock }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_portsmouth }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_wilkes_barre }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_dayton }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_fargo }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_huntington }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_juneau }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_spokane }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_USA_7 name = te_late_start_uss_fresno }
 		create_character = { template = te_late_start_USA_jonas_h_ingram save_scope_as = te_late_start_USA_7_commander }
 		scope:te_late_start_USA_7_commander = { transfer_to_formation = scope:te_late_start_USA_7 }
 	}
@@ -238,11 +287,12 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_atlantic_coast
 			name = te_late_start_royal_canadian_navy
-			ship = { type = ship_type:ship_type_aircraft_carrier count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_asw_destroyer count = 4 }
 			save_scope_as = te_late_start_CAN_9
 		}
+		create_ship = { type = ship_type:ship_type_aircraft_carrier fleet = scope:te_late_start_CAN_9 name = te_late_start_hmcs_warrior }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_CAN_9 name = te_late_start_hmcs_uganda }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_CAN_9 name = te_late_start_hmcs_ontario }
 		create_character = { template = te_late_start_CAN_george_c_jones save_scope_as = te_late_start_CAN_9_commander }
 		scope:te_late_start_CAN_9_commander = { transfer_to_formation = scope:te_late_start_CAN_9 }
 	}
@@ -425,11 +475,13 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_andes
 			name = te_late_start_peruvian_navy
-			ship = { type = ship_type:ship_type_protected_cruiser count = 2 }
 			ship = { type = ship_type:ship_type_torpedo_boat_destroyer count = 1 }
 			ship = { type = ship_type:ship_type_submarine count = 1 }
 			save_scope_as = te_late_start_PEU_26
 		}
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_PEU_26 name = te_late_start_bap_almirante_grau save_scope_as = te_late_start_PEU_26_flagship }
+		scope:te_late_start_PEU_26_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_PEU_26 name = te_late_start_bap_coronel_bolognesi }
 	}
 	c:BOL ?= {
 		create_military_formation = {
@@ -459,13 +511,14 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_la_plata
 			name = te_late_start_chilean_navy
-			ship = { type = ship_type:ship_type_dreadnought count = 1 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_protected_cruiser count = 1 }
 			ship = { type = ship_type:ship_type_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
 			save_scope_as = te_late_start_CHL_29
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_CHL_29 name = te_late_start_almirante_latorre save_scope_as = te_late_start_CHL_29_flagship }
+		scope:te_late_start_CHL_29_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_CHL_29 name = te_late_start_o_higgins }
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_CHL_29 name = te_late_start_chacabuco }
 	}
 	c:ARG ?= {
 		create_military_formation = {
@@ -492,15 +545,19 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_la_plata
 			name = te_late_start_argentine_navy
-			ship = { type = ship_type:ship_type_super_dreadnought count = 2 }
-			ship = { type = ship_type:ship_type_armored_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_coastal_defense_ship count = 2 }
 			ship = { type = ship_type:ship_type_destroyer count = 4 }
 			ship = { type = ship_type:ship_type_submarine count = 1 }
 			ship = { type = ship_type:ship_type_troop_ship count = 1 }
 			save_scope_as = te_late_start_ARG_31
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_rivadavia save_scope_as = te_late_start_ARG_31_flagship }
+		scope:te_late_start_ARG_31_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_moreno }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_almirante_brown }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_veinticinco_de_mayo }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_la_argentina }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_independencia }
+		create_ship = { type = ship_type:ship_type_coastal_defense_ship fleet = scope:te_late_start_ARG_31 name = te_late_start_ara_nueve_de_julio }
 	}
 	c:URU ?= {
 		create_military_formation = {
@@ -547,11 +604,13 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_brazil
 			name = te_late_start_brazilian_navy
-			ship = { type = ship_type:ship_type_dreadnought count = 2 }
-			ship = { type = ship_type:ship_type_protected_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_destroyer count = 4 }
+			ship = { type = ship_type:ship_type_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 1 }
 			save_scope_as = te_late_start_BRZ_35
 		}
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_BRZ_35 name = te_late_start_minas_geraes save_scope_as = te_late_start_BRZ_35_flagship }
+		scope:te_late_start_BRZ_35_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_dreadnought fleet = scope:te_late_start_BRZ_35 name = te_late_start_sao_paulo }
+		create_ship = { type = ship_type:ship_type_protected_cruiser fleet = scope:te_late_start_BRZ_35 name = te_late_start_rio_grande_do_sul }
 	}
 }

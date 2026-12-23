@@ -9,6 +9,7 @@ import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
@@ -335,6 +336,94 @@ class PeopleTest(unittest.TestCase):
                                     ("mix", "cavalry=5", "no kind of unit"), ("kind", "navy", "not army or fleet")):
             found = self.people.force_problems(self.ARMY | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
+
+    def test_mistakes_in_a_fleet(self):
+        fleet = self.ARMY | {"kind": "fleet", "men": "", "mix": "", "raised": "", "ships": "fleet_carrier=1;escort=12"}
+        self.assertEqual([], self.people.force_problems(fleet))
+        self.assertEqual({"ship_type_fleet_carrier": 1, "ship_type_asw_destroyer": 2}, self.people.fleet(fleet))
+        for ships, said in (("carrier=1", "no kind of ship"), ("", "no ships")):
+            self.assertTrue(any(said in line for line in self.people.force_problems(fleet | {"ships": ships})), ships)
+        colombia = fleet | {"tag": "CLM", "base": next(iter(self.people.lands()["CLM"])), "ships": "fleet_carrier=1"}
+        self.assertTrue(any("allows no ship" in line for line in self.people.force_problems(colombia)))
+
+    def test_mistakes_in_ship_names(self):
+        ship = {"tag": "FRA", "fleet": "French Navy", "kind": "battleship", "name": "Richelieu", "flagship": "yes"}
+        other = ship | {"name": "Jean Bart"}
+        for ships, said in (([ship], None), ([ship, other], "are named, but the fleet has 1"), ([ship, other], "2 flagships"),
+                            ([ship, ship], "listed twice"), ([ship | {"fleet": "Navy"}], "no such fleet"),
+                            ([ship | {"kind": "yacht"}], "'yacht' are named"),
+                            ([ship | {"kind": "transport"}], "no type of ship that can be a flagship")):
+            table = {}
+            for row in ships:
+                table.setdefault((row["tag"], row["fleet"]), []).append(row)
+            with mock.patch.object(self.people, "ship_names", return_value=table):
+                found = self.people.ship_name_problems()
+            self.assertTrue(any(said in line for line in found) if said else not found, (said, found))
+
+    def test_mistakes_in_ship_designs(self):
+        for name, slot, module, said in (
+                ("yacht", "guns", "utility_mod_sonar_suite", "no ship type"),
+                ("ship_of_the_line", "armor", "ship_mod_ship_of_the_line_armor_light", "a first design already"),
+                ("asw_destroyer", "guns", "utility_mod_sonar_suite", "takes no"),
+                ("fleet_carrier", "utility_1", "utility_mod_surface_search_radar", "can build fleet_carrier but not")):
+            with mock.patch.object(self.people, "ship_designs", return_value={name: {slot: module}}):
+                self.assertTrue(any(said in line for line in self.people.design_problems()), said)
+
+    def test_every_ship_of_the_table_is_written_once(self):
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "military_formations").glob("*.txt"))
+        written = sum(map(int, re.findall(r"ship = { type = ship_type:\w+ count = (\d+) }", text))) + text.count("create_ship = {")
+        fleets = [row for g in self.people.GROUPS for row in self.people.build_nations.read_rows("forces", g) if row["kind"] == "fleet"]
+        self.assertEqual(sum(sum(self.people.fleet(row).values()) for row in fleets), written)
+        self.assertEqual(sum(map(len, self.people.ship_names().values())), text.count("create_ship = {"))
+
+    def test_a_save_is_read_by_country_and_design(self):
+        save = """
+country_manager={
+\tdatabase={
+7={
+\tdefinition="USA"
+}
+}
+}
+ship_templates_manager={
+\tdatabase={
+0={
+\ttype=ship_type_super_dreadnought
+\tcountry=7
+\tordinal_number=1
+\tversions={ 4 }
+}
+\t}
+\tversions={
+\t\tdatabase={
+4={
+\tinfo={
+\t\tmodifications={ ship_mod_super_dreadnought_armor_medium utility_mod_range_finder }
+\t}
+}
+}
+}
+}
+ship_manager={
+\tdatabase={
+0=none
+1={
+\tname={
+\t\tte_late_start_uss_missouri
+\t}
+\tversion=4
+}
+2={
+\tversion=4
+}
+}
+}
+script_container_manager={
+}
+"""
+        ships, names, designs = load_tool("read_fleets").read_fleets(save)
+        self.assertEqual(({"USA": {"super_dreadnought #1": 2}}, {"USA": {"te_late_start_uss_missouri": 1}}), (ships, names))
+        self.assertIn("utility_mod_range_finder", designs["USA"]["super_dreadnought #1"])
 
     def test_battalions_are_left_to_bring_their_own_barracks(self):
         for path in (MOD / "common" / "history" / "buildings").glob("*.txt"):
