@@ -5,7 +5,10 @@
 # Country scope. An AI country that can queue government construction of a power plant this month: it has the
 # plant's technology, is not in default or paused, and has under a year of government construction queued by the
 # engine's estimate, which holds only a direct game's queue: in a market game it reads far too short (#2152), and
-# the cap on waiting batches is what holds the pass. The owner, 2026-11-28: "waiting for up to a year is
+# the cap on waiting batches and the money for another level hold the pass. The last: it could finish one more plant
+# level within the 36 months a batch is followed (te_ai_power_levels_affordable), read afresh each month, so a
+# country in deficit queues once its budget allows (#2211: half the levels queued in 1836-1935 were not built in that
+# time, most of them in countries too poor for one). The owner, 2026-11-28: "waiting for up to a year is
 # fine ... Government construction is the natural way to do it."
 te_ai_power_pass_may_queue = {
 	is_country_alive = yes
@@ -16,6 +19,7 @@ te_ai_power_pass_may_queue = {
 	is_construction_paused = no
 	construction_queue_government_duration < 52
 	te_ai_power_pending_count < TE_AI_POWER_MAX_PENDING
+	te_ai_power_levels_affordable >= 1
 }
 
 # State scope. The state's urban centers are on no street lighting or gas lights.

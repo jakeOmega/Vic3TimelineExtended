@@ -223,6 +223,49 @@ te_ai_power_levels_wanted = {
 	max = TE_AI_POWER_MAX_BATCH
 }
 
+# The weeks of building a new batch is sized to: the follow's 36 months (TE_AI_POWER_FOLLOW_MONTHS).
+TE_AI_POWER_BUILD_WEEKS = 156
+
+# Country scope. The construction points a week the government can put into building, whatever is in its queue. In a
+# market game, what its budget buys (te_construction_market_ai_affordable_purchase; the engine's queue estimate
+# doesn't see it, #2152). In a direct game, all of the country's points: investors take some of them, but there
+# the pass also asks for under a year queued by the engine's estimate, which holds in that game.
+te_ai_power_weekly_points = {
+	value = 0
+	if = {
+		limit = { te_free_market_construction_off = yes }
+		value = modifier:country_construction_add
+	}
+	else_if = {
+		limit = { has_variable = te_construction_market_price_stabilizer }
+		value = te_construction_market_ai_affordable_purchase
+	}
+}
+
+# Country scope. The plant levels the country could still finish within the follow, at 400 points each
+# (TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS), after the followed batches' unbuilt ones. Its other queued building is
+# left out on purpose. Of the 113 new plant queues of AI countries in the 1836-1935 run that built a level within
+# three years, this rule without that term takes 95, and refuses 84 of the 101 that built none; counting the other
+# queue in full takes only 71, since the queue is worked on side by side and part of it is already paid for. Most of
+# the 18 refused were built by investors or in a later year with money (ai.md § AI Electrification Pass).
+te_ai_power_levels_affordable = {
+	value = te_ai_power_weekly_points
+	multiply = TE_AI_POWER_BUILD_WEEKS
+	divide = TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS
+	every_scope_state = {
+		limit = { has_variable = te_ai_power_pending }
+		subtract = te_ai_power_follow_missing
+	}
+	floor = yes
+	min = 0
+}
+
+# State scope. The levels the pass queues here: what the reach wants, or as many of them as the country can finish.
+te_ai_power_batch_levels = {
+	value = te_ai_power_levels_wanted
+	max = owner.te_ai_power_levels_affordable
+}
+
 # State scope. Which site the pass queues in first: the one holding the most plant levels, built and queued, so a
 # reach's plants stay in one state and a site is finished before a new one starts; then the one most short; then,
 # among a grid's states (which share one shortfall), the largest city. Each part is capped so the sum stays inside a

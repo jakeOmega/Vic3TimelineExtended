@@ -180,10 +180,27 @@ class Gates(unittest.TestCase):
         gate = _norm(_block(_code(TRIGGERS), "te_ai_power_pass_may_queue"))
         for line in ("is_ai = yes", "has_technology_researched = electrical_generation", "in_default = no",
                      "is_construction_paused = no", "construction_queue_government_duration < 52",
-                     "te_ai_power_pending_count < TE_AI_POWER_MAX_PENDING",
+                     "te_ai_power_pending_count < TE_AI_POWER_MAX_PENDING", "te_ai_power_levels_affordable >= 1",
                      "NOT = { is_country_type = decentralized }"):
             with self.subTest(line=line):
                 self.assertIn(line, gate)
+
+    def test_a_batch_is_what_the_country_can_finish(self):
+        # The weeks are the follow's months, a level's points are the plant's, and a batch in progress counts.
+        self.assertEqual(_constant("TE_AI_POWER_BUILD_WEEKS"), _constant("TE_AI_POWER_FOLLOW_MONTHS") * 52 / 12)
+        afford = _norm(_block(_code(VALUES), "te_ai_power_levels_affordable"))
+        self.assertEqual(afford, "value = te_ai_power_weekly_points multiply = TE_AI_POWER_BUILD_WEEKS divide = "
+                                 "TE_CONSTRUCTION_MARKET_QUEUED_LEVEL_POINTS every_scope_state = { limit = { "
+                                 "has_variable = te_ai_power_pending } subtract = te_ai_power_follow_missing } "
+                                 "floor = yes min = 0")
+        batch = _norm(_block(_code(VALUES), "te_ai_power_batch_levels"))
+        self.assertEqual(batch, "value = te_ai_power_levels_wanted max = owner.te_ai_power_levels_affordable")
+        # What the budget buys, not the purchase, which is 0 while the queue is empty; and the price is set first.
+        points = _norm(_block(_code(VALUES), "te_ai_power_weekly_points"))
+        self.assertIn("limit = { has_variable = te_construction_market_price_stabilizer } "
+                      "value = te_construction_market_ai_affordable_purchase", points)
+        self.assertIn("limit = { te_free_market_construction_off = yes } value = modifier:country_construction_add",
+                      points)
 
     def test_short_counts_the_lights_at_a_quarter_while_any_are_unlit(self):
         short = _norm(_block(_code(VALUES), "te_ai_power_reach_short"))
@@ -300,7 +317,7 @@ class Hooks(unittest.TestCase):
     def test_one_state_a_month_plants_first(self):
         effect = _norm(_block(_code(EFFECTS), "te_ai_power_pass_effect"))
         self.assertIn("ordered_scope_state = { limit = { te_ai_power_pass_site = yes } order_by = te_ai_power_site_rank "
-                      "min = 0 max = 1 check_range_bounds = no set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }", effect)
+                      "min = 0 max = 1 check_range_bounds = no set_variable = { name = te_ai_power_want value = te_ai_power_batch_levels }", effect)
         rank = _norm(_block(_code(VALUES), "te_ai_power_site_rank"))
         self.assertTrue(rank.startswith("value = te_ai_power_plants_all max = 200 multiply = 10000"))
         # The output per level is stored before any state reads it.
