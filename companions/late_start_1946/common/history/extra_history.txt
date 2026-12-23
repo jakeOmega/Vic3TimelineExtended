@@ -124,6 +124,11 @@ GLOBAL = {
 	set_global_variable = eastern_crisis_happened
 	set_global_variable = afghan_borders_solidified
 	set_global_variable = india_railway_done
+	set_global_variable = dominican_independence_happened_var
+	set_global_variable = freud_var
+	set_global_variable = built_the_titanic
+	set_global_variable = tunguska_var
+	set_global_variable = flight_discovered
 	set_global_variable = south_pole_reached
 	set_global_variable = central_africa_explored
 	set_global_variable = congo_river_explored
@@ -150,6 +155,10 @@ GLOBAL = {
 		set_variable = corn_laws_abolished
 		set_variable = nihilist_movement_dissolved
 		set_variable = completed_culture_genesis
+		set_variable = opium_wars_start_var
+		set_variable = national_anthem_var
+		set_variable = duels_banned
+		set_variable = oscar_wilde_var
 	}
 	c:RUS ?= {
 		set_variable = russian_revolution_concluded
@@ -160,17 +169,24 @@ GLOBAL = {
 		set_variable = japan_restoration_complete
 		set_variable = elevate_buddhism_decision_taken
 	}
-	c:CHI ?= { set_variable = opium_wars_start_var }
 	c:USA ?= { set_variable = manifested_destiny }
 	c:NET ?= { set_variable = treaty_of_london_initiation_var }
+	c:DEN ?= { set_variable = national_romanticism }
+	c:NOR ?= { set_variable = national_romanticism }
+	c:SWE ?= { set_variable = national_romanticism }
+	c:DEI ?= { set_variable = bic_collapse_var }
 	c:SPA ?= {
+		set_variable = against_iberian_unification
 		set_variable = spanish_africa_2_fired
 		set_variable = spanish_africa_3_fired
 		set_variable = spanish_africa_4_fired
 	}
 	# No kings left to restore: closes the royalist movements
 	c:FRA ?= { set_variable = monarchy_stamped_out_var }
-	c:POR ?= { set_variable = monarchy_stamped_out_var }
+	c:POR ?= {
+		set_variable = monarchy_stamped_out_var
+		set_variable = against_iberian_unification
+	}
 	# Lets India ask for the Koh-i-Noor back, as it first did in 1947
 	c:GBR ?= { set_variable = koh_i_noor }
 	c:GRE ?= {

@@ -368,3 +368,37 @@ te_late_start_settlements = {
 		}
 	}
 }
+
+# Vanilla's pools of dated events: first uses of old inventions, and stories of the 19th century in one country each. Vanilla
+# gives them no trigger of their own, so one added here closes them (docs/vanilla_events_inventory.md)
+tech_monthly_events = {
+	trigger = { always = no }
+}
+
+historical_agitators_yearly_events = {
+	trigger = { always = no }
+}
+
+japan_yearly_events = {
+	trigger = { always = no }
+}
+
+japan_monarchy_yearly_events = {
+	trigger = { always = no }
+}
+
+russia_yearly_events = {
+	trigger = { always = no }
+}
+
+portugal_single_fire_yearly_events = {
+	trigger = { always = no }
+}
+
+spain_single_fire_yearly_events = {
+	trigger = { always = no }
+}
+
+sweden_events = {
+	trigger = { always = no }
+}

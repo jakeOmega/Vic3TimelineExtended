@@ -35,6 +35,11 @@ in, means the table's ruler or law did not hold: look for a death or a reform fi
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
   the building model missed a demand.
+- **Vanilla's old events.** None of the technology firsts (`technology_events`, elevators, dynamite) in the first two years:
+  the companion adds a false trigger to eight of vanilla's pools. None of the replaced events either (`marx_events.1`,
+  `technology_events.40`); `error.log` should have a `Duplicated event ID` line for each of the 20, and the companion's copy
+  should have won.
+- **Canals.** Suez, Panama and Kiel are open to ships from the first day.
 - **Java.** No `demog_runaway` line for it: `te_late_start_add_farmland` gave it land.
 - **Armies.** Whether barracks come out at twice the battalions (Henan 128 for 64 in the first test): the formations may
   bring their own, on top of `history/buildings`.
