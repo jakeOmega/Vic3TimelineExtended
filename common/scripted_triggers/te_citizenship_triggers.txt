@@ -1,0 +1,37 @@
+﻿# The Confessional Citizenship self-check's pops (events/te_debug_citizenship_events.txt):
+# a primary culture's, in the capital, of a faith other than the state religion. The
+# capital, because a culture's young community elsewhere starts 40 points down.
+# In its homeland, so that the homeland lines count for every pop it takes.
+# Pop scope; ROOT is the country.
+te_cit_chk_pop = {
+	state = {
+		is_capital = yes
+		save_temporary_scope_as = te_cit_state
+	}
+	culture = {
+		is_primary_culture_of = ROOT
+		has_homeland = scope:te_cit_state
+	}
+	NOT = { religion = ROOT.religion }
+}
+
+# Country scope: whether it should hold each te_cit_caste_* modifier (te_cit_caste_sync).
+te_cit_caste_wants_service = {
+	has_social_hierarchy = british_indian_caste_system
+	has_law = law_type:law_service_citizenship
+}
+
+te_cit_caste_wants_proprietary = {
+	has_social_hierarchy = british_indian_caste_system
+	has_law = law_type:law_proprietary_citizenship
+}
+
+te_cit_caste_wants_through_service = {
+	has_social_hierarchy = british_indian_caste_system
+	active_law:lawgroup_citizenship ?= { has_amendment = amendment_type:amendment_citizenship_through_service }
+}
+
+te_cit_caste_wants_by_investment = {
+	has_social_hierarchy = british_indian_caste_system
+	active_law:lawgroup_citizenship ?= { has_amendment = amendment_type:amendment_citizenship_by_investment }
+}

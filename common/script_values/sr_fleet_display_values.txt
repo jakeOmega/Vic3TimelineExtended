@@ -154,13 +154,8 @@ sr_disp_sc_upkeep_cost = {
 	if = {
 		limit = { sr_sc_buildings >= 1 }
 		every_scope_state = {
-			every_scope_building = {
-				limit = {
-					is_building_type = building_space_command
-					level >= 1
-				}
-				add = occupancy
-			}
+			limit = { b:building_space_command ?= { level >= 1 } }
+			b:building_space_command = { add = occupancy }
 		}
 		multiply = sr_sc_line_cost
 		multiply = sr_fleet_upkeep_units_value
@@ -234,17 +229,21 @@ sr_disp_fl_alert_weeks = {
 		min = 0
 	}
 }
+sr_disp_battle_count = {
+	value = 0
+	if = { limit = { has_variable = sr_br_count } value = var:sr_br_count }
+}
 sr_disp_battle_lost = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_lost } value = var:sr_battle_lost }
+	if = { limit = { has_variable = sr_br_lost } value = var:sr_br_lost }
 }
 sr_disp_battle_dealt = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_dealt } value = var:sr_battle_dealt }
+	if = { limit = { has_variable = sr_br_dealt } value = var:sr_br_dealt }
 }
 sr_disp_battle_left = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_left } value = var:sr_battle_left }
+	if = { limit = { has_variable = sr_br_left } value = var:sr_br_left }
 }
 
 # 6d: the ground reserve's whole hulls (a hull still being built is not one
@@ -333,10 +332,7 @@ sr_disp_pers_levels = {
 	value = 0
 	every_scope_state = {
 		limit = { has_building = building_space_forces_base }
-		every_scope_building = {
-			limit = { is_building_type = building_space_forces_base }
-			add = level
-		}
+		add = b:building_space_forces_base.level
 	}
 }
 sr_disp_pers_killed_year = {
@@ -363,17 +359,17 @@ sr_disp_pers_marines_first = {
 # The battle report (.101) and the occupation notice (.102): our people killed.
 sr_disp_battle_dead = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_dead } value = var:sr_battle_dead }
+	if = { limit = { has_variable = sr_br_dead } value = var:sr_br_dead }
 }
 # The battle report (.101): colony ships aboard our fleets in the battle, and
 # lost (colony ships design § 3.5).
 sr_disp_battle_cf_aboard = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_cf_aboard } value = var:sr_battle_cf_aboard }
+	if = { limit = { has_variable = sr_br_cf_aboard } value = var:sr_br_cf_aboard }
 }
 sr_disp_battle_cf_lost = {
 	value = 0
-	if = { limit = { has_variable = sr_battle_cf_lost } value = var:sr_battle_cf_lost }
+	if = { limit = { has_variable = sr_br_cf_lost } value = var:sr_br_cf_lost }
 }
 # The diverted notice (.92; colony ships design § 14): the colony ship strength
 # the fleet has left after founding a cheaper site.

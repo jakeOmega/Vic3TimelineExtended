@@ -671,6 +671,18 @@
   "en": "Subjects",
   "es": "Súbditos"
  },
+ "TE_CR_COMMIT": {
+  "en": "Commit to These Doctrines",
+  "es": "Adoptar estas doctrinas"
+ },
+ "TE_CR_COUNCIL": {
+  "en": "Call a Council",
+  "es": "Convocar un concilio"
+ },
+ "TE_CR_RECONCILE": {
+  "en": "Reconcile with the Old Faith",
+  "es": "Reconciliarse con la antigua fe"
+ },
  "TP_GDP_TOOLTIP": {
   "en": "#tooltip_header Trade as a Share of GDP#!\\nYearly trade with this partner, imports plus exports, as a share of this market owner's yearly [concept_gdp].\\n\\nTrade is valued at base prices and [concept_gdp] at market prices.",
   "es": "#tooltip_header El comercio como proporción del PIB#!\\nComercio anual con este socio, importaciones más exportaciones, como proporción del [concept_gdp|l] anual del propietario de este mercado.\\n\\nEl comercio se valora a precios base y el [concept_gdp|l] a precios de mercado."
@@ -927,6 +939,14 @@
   "en": "An alternative service program for conscientious objectors has reduced military manpower but eased social tensions.",
   "es": "Un programa de servicio alternativo para objetores de conciencia ha reducido la mano de obra militar, pero ha rebajado las tensiones sociales."
  },
+ "amendment_adult_education": {
+  "en": "Adult Education",
+  "es": "Educación de adultos"
+ },
+ "amendment_adult_education_desc": {
+  "en": "An [concept_amendment] opening evening classes and broadcast courses to adults. When a state can teach more than its people know, its adults make up another #v 2%#! of the difference each year. People displaced by automation also find other work faster, another #v 2%#! of them each month.",
+  "es": "Una [concept_amendment|l] que abre clases nocturnas y cursos por radiodifusión para adultos. Cuando un estado puede enseñar más de lo que su gente sabe, sus adultos recuperan cada año otro #v 2%#! de la diferencia. Además, las personas desplazadas por la automatización encuentran otro trabajo más rápido: otro #v 2%#! de ellas cada mes."
+ },
  "amendment_birthright_endowment": {
   "en": "Birthright Endowment",
   "es": "Dotación de nacimiento"
@@ -942,6 +962,14 @@
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",
   "es": "Una [concept_amendment|l] que da al banco central independiente un mandato estrecho: responde únicamente de los precios, como hacía el Bundesbank. El banco pasa al $banking_dash_mon_mandate_inflation$ 12 meses después de aprobarse la ley, y los prestamistas acaban confiando en él más que en cualquier otra regla. Con un patrón oro convertible, defiende en cambio la paridad."
+ },
+ "amendment_citizenship_by_investment_desc": {
+  "en": "An [concept_amendment] counting foreigners who own land or a business here as members of the nation.",
+  "es": "Una [concept_amendment|l] que considera miembros de la nación a los extranjeros que poseen tierras o un negocio aquí."
+ },
+ "amendment_citizenship_through_service_desc": {
+  "en": "An [concept_amendment] counting everyone who serves in the armed forces as a member of the nation while they serve, whatever their culture or faith.",
+  "es": "Una [concept_amendment|l] que considera miembro de la nación a todo el que sirve en las fuerzas armadas mientras dure su servicio, sea cual sea su cultura o su fe."
  },
  "amendment_civilian_police_oversight_desc": {
   "en": "An [concept_amendment] creating civilian review boards that hear complaints against police officers and licensed security firms, and can discipline them. Minorities' complaints get a hearing before they turn to radicalism, and order rests more on consent, but the boards cost money and officers now answer to the public as well as to their superiors.",
@@ -1046,6 +1074,14 @@
  "amendment_green_party_dominance_desc": {
   "en": "This country has a single-party political system, dominated by the $party_green$.",
   "es": "Este país tiene un sistema político de partido único, dominado por $party_green$."
+ },
+ "amendment_guaranteed_places": {
+  "en": "Guaranteed Places",
+  "es": "Plazas garantizadas"
+ },
+ "amendment_guaranteed_places_desc": {
+  "en": "An [concept_amendment] promising everyone who finishes secondary school a place at a university, at a college or in a trade. The young start work a year later. The amendment ends when $law_compulsory_secondary_education$ is no longer in force.",
+  "es": "Una [concept_amendment|l] que promete a todo el que termine la educación secundaria una plaza en una universidad, en un colegio universitario o en un oficio. Los jóvenes empiezan a trabajar un año más tarde. La enmienda termina cuando $law_compulsory_secondary_education$ deja de estar en vigor."
  },
  "amendment_habeas_corpus_suspension_desc": {
   "en": "An [concept_amendment] letting the government hold people without trial for the duration of a war. Dissent is cheaper to suppress, and the courts, which can't free a prisoner, earn less [concept_judicial_independence]. Only in wartime, and it lapses when the war ends.",
@@ -1219,6 +1255,10 @@
   "en": "An [concept_amendment] exempting the nation's largest company from antitrust breakup, preserving a 'national champion' capable of competing internationally.",
   "es": "Una [concept_amendment|l] que exime a la mayor empresa de la nación de la disolución por la legislación antimonopolio y preserva un «campeón nacional» capaz de competir internacionalmente."
  },
+ "amendment_naturalization_by_residence_desc": {
+  "en": "An [concept_amendment] granting citizenship to foreigners who have lived in the country for a set number of years, whatever nation they came from.",
+  "es": "Una [concept_amendment|l] que concede la ciudadanía a los extranjeros que hayan vivido en el país un número fijado de años, sea cual sea su nación de origen."
+ },
  "amendment_no_first_strike_desc": {
   "en": "An [concept_amendment] formally committing the nation never to initiate the use of nuclear weapons, enhancing diplomatic standing. While it is in force, our nuclear doctrine is held at #v No First Use#!. If we abandon that doctrine, we repudiate the pledge and this amendment is struck from our laws.",
   "es": "Una [concept_amendment|l] que compromete formalmente a la nación a no iniciar nunca el uso de armas nucleares, lo que mejora su posición diplomática. Mientras esté en vigor, nuestra doctrina nuclear se mantiene en #v No primer uso#!. Si abandonamos esa doctrina, repudiamos el compromiso y esta enmienda se elimina de nuestras leyes."
@@ -1283,6 +1323,10 @@
   "en": "This country has a single-party political system, dominated by the $party_technocratic$.",
   "es": "Este país tiene un sistema político de partido único, dominado por $party_technocratic$."
  },
+ "amendment_tuition_free_higher_education_desc": {
+  "en": "An [concept_amendment] under which the state pays the fees of university students. More people study, so every $building_university$ does more research and trains more people. Some of the young start work later.",
+  "es": "Una [concept_amendment|l] por la que el Estado paga las matrículas de los universitarios. Estudia más gente, así que cada $building_university$ investiga más y forma a más personas. Algunos jóvenes empiezan a trabajar más tarde."
+ },
  "amendment_undivided_farm_succession_desc": {
   "en": "An [concept_amendment] letting one heir take the family farm whole and pay the others out. Under Forced Heirship, peasants no longer have fewer children to keep the plot whole. In farming states, the siblings who do not inherit leave the land, so migration rises. The rise scales with the state's share of Peasants and Farmers, and it is refreshed at each state's yearly update. The amendment also raises the target of the [concept_inheritance_concentration] by #v 10#!.",
   "es": "Una [concept_amendment|l] que permite que un solo heredero se quede con la granja familiar entera y compense a los demás. Con la Legítima forzosa, los campesinos ya no tienen menos hijos para mantener la parcela entera. En los estados agrícolas, los hermanos que no heredan abandonan el campo, así que la migración aumenta. El aumento es proporcional a la parte del estado que forman los campesinos y agricultores, y se renueva en la actualización anual de cada estado. La enmienda también eleva en #v 10#! el objetivo de la [concept_inheritance_concentration|l]."
@@ -1294,6 +1338,10 @@
  "amendment_whistleblower_shield_desc": {
   "en": "An [concept_amendment] protecting government employees who expose malfeasance from prosecution, boosting transparency at the cost of state authority.",
   "es": "Una [concept_amendment|l] que protege de ser procesados a los empleados de la administración pública que denuncian irregularidades, lo que refuerza la transparencia a costa de la autoridad del estado."
+ },
+ "amendment_worker_board_seats_desc": {
+  "en": "An [concept_amendment] letting the workers of every large company elect members of its board. The workers' members see what the company pays for, so no company breaks a strike, and they press it to retrain workers it no longer needs, so displaced workers find other work faster.",
+  "es": "Una [concept_amendment|l] que permite a los trabajadores de toda gran empresa elegir miembros de su consejo. Los representantes de los trabajadores ven en qué gasta la empresa, así que ninguna rompe una huelga, y la presionan para que recicle a los trabajadores que ya no necesita, por lo que los trabajadores desplazados encuentran otro empleo más rápido."
  },
  "anglo_union": {
   "en": "Anglosphere",
@@ -2459,6 +2507,14 @@
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
   "es": "Proyección activa de nuestra cultura en el extranjero patrocinada por el estado (exposiciones itinerantes, centros culturales en el extranjero, traducciones patrocinadas), que atrae atención internacional, migración y prestigio mientras dure."
  },
+ "character_role_te_artist_desc": {
+  "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
+  "es": "Una [concept_te_luminary|l] de las artes. Aumenta el $building_group_bg_arts_throughput_add$ del país en el que vive."
+ },
+ "character_role_te_scientist_desc": {
+  "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
+  "es": "Una [concept_te_luminary|l] de las ciencias. Aumenta la $country_tech_research_speed_mult$ del país en el que vive."
+ },
  "cheaty": {
   "en": "Debug Boost",
   "es": "Impulso de depuración"
@@ -3100,8 +3156,8 @@
   "es": "Instituto cultural"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nIt closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "es": "Un instituto que un país abre en otro, desde las acciones diplomáticas de ese país. Mientras existe, consume 50 de [concept_influence|l] y otorga:\\n• +0,4 de [concept_ch_reach|l] en el anfitrión\\n• 3% al Multiplicador de atractivo de quien lo abre\\n• Mejora lenta de las relaciones\\n• 25% de descuento en los demás actos de [concept_ch_soft_power|l] de quien lo abre allí\\n\\nSe cierra si los dos países entran en guerra, o si el anfitrión promulga Proteccionismo cultural."
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "es": "Un instituto que un país abre en otro, desde las acciones diplomáticas de ese país. Mientras existe, consume 50 de [concept_influence|l] y otorga:\\n• +0,4 de [concept_ch_reach|l] en el anfitrión\\n• 3% al Multiplicador de atractivo de quien lo abre\\n• Mejora lenta de las relaciones\\n• 25% de descuento en los demás actos de [concept_ch_soft_power|l] de quien lo abre allí\\n\\nSolo un país con el [GetLawType('law_ministry_of_culture').GetName] puede abrirlo o mantenerlo. Se cierra si los dos países entran en guerra, o si el anfitrión promulga Proteccionismo cultural."
  },
  "concept_ch_lingua_franca_desc": {
   "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
@@ -3168,8 +3224,8 @@
   "es": "Un país puede renunciar a todas las casillas menos una y hacer de esa [concept_ch_specialty|l] su Sello distintivo. Su escala cuenta entonces como al menos el 5% de la mundial mientras su cuota cultural sea inferior al 2%, y se reduce hasta nada al 10%.\\n\\nUn Sello distintivo viaja por los canales de la potencia líder:\\n• Su parte se reduce a la mitad donde el líder no tiene [concept_ch_reach|l] en el país\\n• El [concept_foreign_cultural_benchmark|l] pega un 25% más fuerte\\n• No puede coexistir con el Proteccionismo cultural"
  },
  "concept_ch_soft_power_desc": {
-  "en": "Soft Power is a stock that a country with the [GetLawType('law_ministry_of_culture').GetName] earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. It pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income, so a full one earns nothing.",
-  "es": "El Poder blando es una reserva que gana cada mes un país con el [GetLawType('law_ministry_of_culture').GetName]. Los ingresos son 2, más su cuota del [concept_cultural_pull|l] mundial en puntos. Paga actos en el exterior y en casa, como una Ofensiva de encanto, Becas o un Renacimiento cultural, y la apertura de un [Concept('concept_ch_institute','Instituto cultural')]. La reserva admite tres años de ingresos, así que una reserva llena no gana nada."
+  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. Without the [GetLawType('law_ministry_of_culture').GetName], the income is halved.\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.",
+  "es": "El Poder blando es una reserva que un país gana cada mes. Los ingresos son 2, más su cuota del [concept_cultural_pull|l] mundial en puntos. Sin el [GetLawType('law_ministry_of_culture').GetName], los ingresos se reducen a la mitad.\\n\\nPaga actos en el exterior y en casa, como una Ofensiva de encanto, Becas o un Renacimiento cultural, y la apertura de un [Concept('concept_ch_institute','Instituto cultural')]. La reserva admite tres años de ingresos a la tasa completa. Una reserva llena no gana nada."
  },
  "concept_ch_sol": {
   "en": "Standard of Living",
@@ -3831,6 +3887,14 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "es": "Un estado nuestro está Separado de la capital cuando no está unido a nuestra capital por tierra. Aquí, los estados de nuestros súbditos directos, de nuestro soberano y de sus otros súbditos directos cuentan como tierra nuestra. Un [concept_strait|l] une dos estados solo cuando ambos son [Concept('concept_homeland', 'tierras natales')] de nuestras culturas principales.\\nDos excepciones unen más estados. Una isla, un estado sin frontera terrestre, se une cuando comparte un nodo marítimo con nuestra tierra unida. Un estado también se une cuando hay estados de otros países entre él y nuestra tierra unida. Hasta dónde llega cada excepción depende de lo cercana que sea su población a la nuestra:\\n• Cercana: el pueblo comparte con el nuestro un rasgo de [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')|l] o de [Concept('concept_language_trait','$concept_language_trait_short|q$')|l]. Una isla se une en cualquier región, y también desde otra isla unida de este modo. Puede haber hasta dos estados de por medio.\\n• Emparentada: el pueblo comparte con el nuestro un [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')|l] de herencia o de idioma. Una isla se une en cualquier región. Puede haber un estado de por medio.\\n• Lejana: el pueblo no comparte con el nuestro ningún rasgo ni grupo de rasgos. Una isla se une solo en la región estratégica de nuestra capital. No puede haber ningún estado de por medio.\\nUn estado cuenta como tan cercano como su cultura menos cercana que supere el #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! de su población. Un estado sin una cultura así cuenta como lejano."
  },
+ "concept_skills": {
+  "en": "Skills",
+  "es": "Habilidades"
+ },
+ "concept_skills_desc": {
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
+  "es": "Las habilidades miden lo que la gente de un estado sabe hacer. El censo registra seis: Letras, Ciencia, Mecánica, Artesanía, Comercio y Mando. Una habilidad de 1 es la que alcanzan las personas aceptadas, alfabetizadas y acomodadas en empleos corrientes.\\n\\nLa alfabetización y la riqueza fijan el nivel hacia el que tiende cada habilidad. Las escuelas y los ministerios lo elevan. Cada año una habilidad se acerca solo un poco a ese nivel, porque la gente aprende sobre todo antes de empezar a trabajar.\\n\\nLas personas cualificadas también se mueven. Quienes se marchan a otro estado o país se llevan consigo sus habilidades.\\n\\nLas habilidades de un estado determinan su [concept_trained_workforce|l] para cada profesión."
+ },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
   "es": "Expectativas adaptativas de nivel de vida"
@@ -4115,6 +4179,18 @@
   "en": "Each week a construction queue can use at most one week's maximum progress for each level it has queued. The government's purchase and the private investors' are each held to their own queue's figure, so buying more than that costs nothing extra, and nothing is bought while construction is paused.",
   "es": "Cada semana, una cola de construcción puede usar como máximo el progreso máximo de una semana por cada nivel que tiene en cola. La compra del gobierno y la de los inversores privados quedan limitadas cada una a la cifra de su propia cola, de modo que comprar más que eso no cuesta nada extra, y no se compra nada mientras la construcción está en pausa."
  },
+ "concept_te_lum_appeal_desc": {
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "es": "El atractivo es cuánto le conviene un país a una [concept_te_luminary|l], de 0 a 100. Empieza en 40.\\n\\nLo aumentan: la fuerza del país en su campo, un [concept_sol|l] medio alto, un idioma compartido y los vínculos con el país en el que vive. La escasa aceptación de su cultura, los límites a la libertad de expresión y la guerra lo reducen.\\n\\nGanar el [concept_te_world_prize] eleva el atractivo que todos los demás países tienen para ella.\\n\\nLas eminencias a veces adoptan una postura pública. Recuerdan durante diez años cómo respondió el país en el que viven.\\n\\nUn país al que no puede entrar por su ley de migración no la tienta."
+ },
+ "concept_te_luminary": {
+  "en": "Luminary",
+  "es": "Eminencia"
+ },
+ "concept_te_luminary_desc": {
+  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "es": "Una eminencia es un científico o un artista que se ha hecho un nombre. Un científico otorga #P +5%#! de $country_tech_research_speed_mult$ al país en el que vive, y un artista, #P +5%#! de $building_group_bg_arts_throughput_add$. Ganar el [concept_te_world_prize] duplica esto.\\n\\nLas eminencias aparecen más a menudo en países con buenas escuelas. Una eminencia se traslada al extranjero cuando el [concept_te_lum_appeal|l] de otro país supera al del suyo durante un año. No empiezan a marcharse en sus primeros dos años en un país. La pestaña Nación de la ventana Timeline Extended muestra las nuestras y qué las retendría."
+ },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
   "es": "El brazo armado de una organización son sus combatientes, con una fuerza de 0 a 100. El brazo se abre en la fase Armada. La milicia de un grupo paramilitar se abre en cambio en la fase Combativa, y desfila a la luz del día.\\n\\nLa fuerza del brazo escala sus actos armados, como el sabotaje o una pelea callejera. Cada acto se escala según la fuerza dividida entre #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, entre #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! y #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nEl techo del brazo sigue estas reglas:\\n• El techo parte de #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• El techo varía con la postura.\\n• El techo sube con la [Concept('concept_te_pa_militancy','combatividad')] de la organización dividida entre #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• El techo baja #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! por cada nivel de vigilancia policial por encima de $law_local_police$.\\n\\nLa condena de los líderes del brazo lo disuelve durante #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! meses."
@@ -4132,8 +4208,8 @@
   "es": "El Control del cártel es qué parte de los niveles de un tipo de edificio en un país tienen sus cárteles, de 0 a 100% y nunca más. El juego divide el recuento de niveles del tipo que tienen los cárteles entre todos los niveles del tipo en el país.\\n\\nEl recuento de los cárteles sigue estas reglas:\\n• Los niveles de ese tipo de cada empresa del cártel cuentan en proporción a la fuerza de su cártel.\\n• Los niveles de una empresa del tipo en otros países no cuentan. Una vez al año, el juego calcula cuántos de sus niveles están en este país.\\n• Un cártel suavizado no cuenta ninguno.\\n\\nLos cárteles reducen el [concept_throughput|l] del tipo en el bonificador de rendimiento de las compañías del país multiplicado por el Control del cártel del tipo."
  },
  "concept_te_pa_cartel_desc": {
-  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
-  "es": "Un cártel es el dominio de una empresa sobre su mercado. Se forma cuando el [concept_te_pa_market_power|l] de la empresa llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! para una empresa $te_pa_posture_restrained$) mientras su objetivo es Un mercado protegido o Dominio. Termina si ese poder baja.\\n\\nCon toda su fuerza, su [concept_te_pa_cartel_control|l] reduce el rendimiento de sus tipos de edificio en todo el país, lo que sube los precios. Los Fondos de la empresa crecen #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! más deprisa.\\n\\nSu techo sigue a su Poder de mercado, y es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más bajo mientras la empresa está $te_pa_posture_restrained$. Donde la ley antimonopolio lo prohíbe, el estado puede demandarlo una vez que tenga pruebas."
+  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance, if it could cut its goods' output by #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_form_cut')|%0]#!. It ends if that power falls, or after a year in which it could cut less than #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_end_cut')|%0]#!.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
+  "es": "Un cártel es el dominio de una empresa sobre su mercado. Se forma cuando el [concept_te_pa_market_power|l] de la empresa llega a #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! para una empresa $te_pa_posture_restrained$) mientras su objetivo es Un mercado protegido o Dominio, si pudiera reducir la producción de sus bienes en #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_form_cut')|%0]#!. Termina si ese poder baja, o tras un año en el que pudiera reducirla en menos de #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_end_cut')|%0]#!.\\n\\nCon toda su fuerza, su [concept_te_pa_cartel_control|l] reduce el rendimiento de sus tipos de edificio en todo el país, lo que sube los precios. Los Fondos de la empresa crecen #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! más deprisa.\\n\\nSu techo sigue a su Poder de mercado, y es #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! más bajo mientras la empresa está $te_pa_posture_restrained$. Donde la ley antimonopolio lo prohíbe, el estado puede demandarlo una vez que tenga pruebas."
  },
  "concept_te_pa_ceiling_desc": {
   "en": "A ceiling is the highest a holding's [Concept('concept_te_pa_strength','strength')] can be kept at. Every ceiling except a cartel's starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n\\nA ceiling moves in these ways:\\n• While the firm is $te_pa_posture_favored$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• While the firm is $te_pa_posture_restrained$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Laws and the holding's own conditions also move it. The ceiling's hover on its card names them.\\n• A rival's pressure lowers a holding's ceiling by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#! for a time.\\n\\nA cartel's ceiling is its firm's [concept_te_pa_market_power]. A holding left above its ceiling by a new law or [concept_te_pa_posture] loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! points a year until it is back at the ceiling.",
@@ -4184,8 +4260,8 @@
   "es": "Una empresa con este objetivo quiere que los bienes que usa cuesten menos. La empresa quiere este objetivo más cuanto más se vende su insumo principal por encima de su [concept_base_price|l] en el [concept_market|l] de origen ([concept_te_pa_reason_input_prices|l]). La empresa también lo quiere más cuanto mayor es el [Concept('concept_tariffs','arancel')] sobre un insumo que ese mercado importa.\\n\\nLa empresa puede emprender estas acciones:\\n• Pide a su gobierno que demande a un cártel que le vende un insumo, que reduzca ese arancel o que apruebe $law_trust_busting$.\\n• Paga para hallar pruebas contra un cártel sin pruebas.\\n• Gasta dinero de campaña.\\n\\nCon Fondos de sobra, la empresa abre una concesión en el exterior donde se produce su insumo."
  },
  "concept_te_pa_goal_labor_desc": {
-  "en": "A firm with this goal wants its workers quiet. The firm wants this goal more for each of these:\\n• [concept_turmoil] and [Concept('concept_radical','radicals')] at its seat ([concept_te_pa_reason_unrest]).\\n• A labor law being enacted that the firm opposes ([concept_te_pa_reason_labor_law]).\\n• A strike ([concept_te_pa_reason_strike]).\\n• Each year that a harsh town of its own stands ([concept_te_pa_reason_harsh_town]).\\n\\n$law_corporatized_unions$ halves this want. An arbitration holds it at 0 for two years.\\n\\nThe firm may take these actions:\\n• It petitions for a labor law.\\n• It sets back a labor law it opposes.\\n• It pays for its workers' welfare.\\n\\nIf its executive is market-liberal or authoritarian, the firm breaks strikes instead.",
-  "es": "Una empresa con este objetivo quiere a sus trabajadores tranquilos. La empresa quiere este objetivo más por cada una de estas cosas:\\n• La [concept_turmoil|l] y los [Concept('concept_radical','radicales')] en su sede ([concept_te_pa_reason_unrest|l]).\\n• Una ley laboral en trámite a la que la empresa se opone ([concept_te_pa_reason_labor_law|l]).\\n• Una huelga ([concept_te_pa_reason_strike|l]).\\n• Cada año que se mantiene un poblado duro propio ([concept_te_pa_reason_harsh_town|l]).\\n\\n$law_corporatized_unions$ reduce este deseo a la mitad. Un arbitraje lo mantiene en 0 durante dos años.\\n\\nLa empresa puede emprender estas acciones:\\n• Pide una ley laboral.\\n• Frena una ley laboral a la que se opone.\\n• Paga por el bienestar de sus trabajadores.\\n\\nSi su directivo es liberal de mercado o autoritario, la empresa rompe huelgas en su lugar."
+  "en": "A firm with this goal wants its workers quiet. The firm wants this goal more for each of these:\\n• [concept_turmoil] and [Concept('concept_radical','radicals')] at its seat ([concept_te_pa_reason_unrest]).\\n• A labor law being enacted that the firm opposes ([concept_te_pa_reason_labor_law]).\\n• A strike ([concept_te_pa_reason_strike]).\\n• Each year that a harsh town of its own stands ([concept_te_pa_reason_harsh_town]).\\n\\n$law_corporatized_unions$ halves this want, and $law_sectoral_bargaining$ cuts it by 25%. An arbitration holds it at 0 for two years.\\n\\nThe firm may take these actions:\\n• It petitions for a labor law.\\n• It sets back a labor law it opposes.\\n• It pays for its workers' welfare.\\n\\nIf its executive is market-liberal or authoritarian, the firm breaks strikes instead.",
+  "es": "Una empresa con este objetivo quiere a sus trabajadores tranquilos. La empresa quiere este objetivo más por cada una de estas cosas:\\n• La [concept_turmoil|l] y los [Concept('concept_radical','radicales')] en su sede ([concept_te_pa_reason_unrest|l]).\\n• Una ley laboral en trámite a la que la empresa se opone ([concept_te_pa_reason_labor_law|l]).\\n• Una huelga ([concept_te_pa_reason_strike|l]).\\n• Cada año que se mantiene un poblado duro propio ([concept_te_pa_reason_harsh_town|l]).\\n\\n$law_corporatized_unions$ reduce este deseo a la mitad, y $law_sectoral_bargaining$ lo reduce un 25%. Un arbitraje lo mantiene en 0 durante dos años.\\n\\nLa empresa puede emprender estas acciones:\\n• Pide una ley laboral.\\n• Frena una ley laboral a la que se opone.\\n• Paga por el bienestar de sus trabajadores.\\n\\nSi su directivo es liberal de mercado o autoritario, la empresa rompe huelgas en su lugar."
  },
  "concept_te_pa_goal_law_desc": {
   "en": "A firm with this goal wants laws that favor its kind of business. The firm wants it more for:\\n• a [concept_law] in force or being enacted that burdens the firm, trade policy included ([concept_te_pa_reason_hostile_law])\\n• one being enacted or within reach that favors it ([concept_te_pa_reason_friendly_law])\\n• no [Concept('concept_tariffs','tariff')] on imports of its output ([concept_te_pa_reason_no_tariff])\\n• a tariff on an input it imports\\nIt spends Connections to set back a law it opposes or push one it favors, petitions for the law likeliest to pay off, and backs its side with campaign money.",
@@ -4472,8 +4548,8 @@
   "es": "Una Restricción es un acuerdo duradero que limita a un agente privado, como un [concept_te_pa_pv_levy|l] a una empresa o la [concept_te_pa_pv_ban|l] de una organización.\\n\\nUna restricción impuesta contra la voluntad del agente suma su peso a la [concept_te_pa_pv_burden|l] del agente, por mucho que dure. En su lugar pueden pactarse la [concept_te_pa_pv_oversight|l], una [concept_te_pa_pv_gold|l] y la [concept_te_pa_pv_ip|l]. Cuando el agente está de acuerdo, el Favor del agente cae #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_neg_favor')|0]#! al año, y la restricción no suma nada a la Carga.\\n\\nLevantar una restricción no cuesta nada. Levantar una prohibición también recupera algo de Favor, una vez cada diez años."
  },
  "concept_te_pa_pv_llc_desc": {
-  "en": "Limited Liability lets a firm's owners risk only what they put in, so the firm takes chances. Limited Liability has these effects:\\n• The firm's [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! higher.\\n• The firm looks for a new concession abroad twice as often.\\n• When the firm fails, it gives up its holdings half as fast.\\n\\nThe charter is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! authority. The charter needs private ownership in force.\\n\\nIt appears in the game as Limited Liability Charter until $corporate_management$, then as Liability Safe Harbor.",
-  "es": "La Responsabilidad limitada permite a los propietarios de una empresa arriesgar solo lo que han aportado, de modo que la empresa se arriesga más. La Responsabilidad limitada tiene estos efectos:\\n• La [concept_te_pa_boldness|l] de la empresa es #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! mayor.\\n• La empresa busca una nueva concesión en el extranjero el doble de a menudo.\\n• Cuando la empresa fracasa, cede sus posiciones a la mitad de velocidad.\\n\\nLa carta es un [concept_te_pa_pv_privilege|l] de peso 1. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! de autoridad. La carta requiere la propiedad privada en vigor.\\n\\nAparece en el juego como Carta de responsabilidad limitada hasta la tecnología $corporate_management$, y después como Puerto seguro de responsabilidad."
+  "en": "Limited Liability lets a firm's owners risk only what they put in, so the firm takes chances. Limited Liability has these effects:\\n• The firm's [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! higher.\\n• The firm looks for a new concession abroad twice as often.\\n• When the firm fails, it gives up its holdings half as fast.\\n\\nThe charter is a [concept_te_pa_pv_privilege] of weight 1 and needs private ownership in force. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! authority.\\n\\nIt is named Limited Liability Charter until $corporate_management$, then Liability Safe Harbor.",
+  "es": "La Responsabilidad limitada permite a los propietarios de una empresa arriesgar solo lo que han aportado, de modo que la empresa se arriesga más. La Responsabilidad limitada tiene estos efectos:\\n• La [concept_te_pa_boldness|l] de la empresa es #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! mayor.\\n• La empresa busca una nueva concesión en el extranjero el doble de a menudo.\\n• Cuando la empresa fracasa, cede sus posiciones a la mitad de velocidad.\\n\\nLa carta es un [concept_te_pa_pv_privilege|l] de peso 1 y requiere la propiedad privada en vigor. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! de autoridad.\\n\\nSe llama Carta de responsabilidad limitada hasta la tecnología $corporate_management$, y después Puerto seguro de responsabilidad."
  },
  "concept_te_pa_pv_lpc_desc": {
   "en": "Local Police Control puts policing in a bloc's states under its own command. Its [concept_te_pa_rb_guard]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_lpc_ceil')|0]#! higher, and the calm it brings its states while the bloc cooperates is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_lpc_calm')|%0]#! stronger.\\n\\nA privilege of weight 1, for a Regional Bloc. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_lpc_up_auth')|0]#! authority.",
@@ -4508,8 +4584,8 @@
   "es": "Una Cláusula de neutralidad política mantiene a una organización fuera de la política. No presenta peticiones por su demanda ni por su reconocimiento y no aporta dinero de campaña. Su [concept_te_pa_standing|l] se asienta #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#! más baja cuando se impone. No puede coexistir con [concept_te_pa_pv_rsv|l].\\n\\nUn pacto es una [concept_te_pa_pv_liability|l] de peso 1, pactada o impuesta. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#! de burocracia para una organización de tamaño medio, y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#! más de autoridad cuando se impone. Aparece en el juego como Cláusula de neutralidad."
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts a private actor under the state's watch:\\n• Over a year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] become up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's oversight covert. Its tile reads Appointed Monitor on a firm, Police Surveillance on an organization.",
-  "es": "La Supervisión especial pone a un agente privado bajo la vigilancia del Estado:\\n• En el transcurso de un año, la probabilidad de descubrir los secretos, las [Concept('concept_te_pa_cells','redes secretas')] o el [Concept('concept_te_pa_armed_wing','brazo armado')] del agente aumenta hasta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!.\\n• El [Concept('concept_te_pa_regulator','regulador cooptado')] de una empresa tiene un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! menor.\\n• Las redes secretas de una organización tienen un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! menor.\\n\\nLa supervisión es una [concept_te_pa_pv_liability|l] de peso 1. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! de burocracia para un agente de tamaño medio y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! de autoridad si se impone. Las leyes de privacidad mantienen encubierta la supervisión de una organización. Su ficha se llama Supervisor designado en una empresa y Vigilancia policial en una organización."
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "es": "La Supervisión especial pone a un agente bajo la vigilancia del Estado:\\n• Cada año, la probabilidad de descubrir los secretos, las [Concept('concept_te_pa_cells','redes secretas')] o el [Concept('concept_te_pa_armed_wing','brazo armado')] del agente aumenta hasta en #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!.\\n• El [Concept('concept_te_pa_regulator','regulador cooptado')] de una empresa tiene un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! menor.\\n• Las redes secretas de una organización tienen un techo #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! menor.\\n\\nLa supervisión es una [concept_te_pa_pv_liability|l] de peso 1. Su mantenimiento es de #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! de burocracia para un agente de tamaño medio y #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! de autoridad si se impone. Las leyes de privacidad mantienen encubierta la de una organización. La ficha de una empresa se llama Supervisor designado; la de una organización, Vigilancia policial."
  },
  "concept_te_pa_pv_pat_desc": {
   "en": "Patronage Appointments give an organization's leaders posts in the state. The organization's [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! lower, and its movement is calmer. Its [Concept('concept_te_pa_open_body','open body')] grows while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.\\n\\nPatronage is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! bureaucracy for an organization of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! authority, and legitimacy under laws that open the state to scrutiny. The governing groups that oppose the organization's demand resent it.",
@@ -4704,8 +4780,8 @@
   "es": "El [concept_banking_cycle|l] está en recesión o en pánico, así que una empresa cuya compañía no es próspera quiere más $te_pa_goal_short_8$: la recesión suma 10 de 100 a la presión de ese objetivo mientras dura. Una compañía próspera no marca nada."
  },
  "concept_te_pa_reason_strike_desc": {
-  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
-  "es": "Hay una huelga en curso en el país de origen de una empresa, la anotación en el diario de Huelga, así que la empresa quiere [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: la huelga suma 30 de 100 a la presión de ese objetivo mientras dure. Bajo $law_corporatized_unions$ la presión del objetivo se reduce a la mitad, y es 0 durante los dos años que dura un arbitraje."
+  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, under $law_sectoral_bargaining$ it is 25% lower, and it is 0 for the two years an arbitration holds.",
+  "es": "Hay una huelga en curso en el país de origen de una empresa, la anotación en el diario de Huelga, así que la empresa quiere [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: la huelga suma 30 de 100 a la presión de ese objetivo mientras dure. Bajo $law_corporatized_unions$ la presión del objetivo se reduce a la mitad, bajo $law_sectoral_bargaining$ es un 25% menor, y es 0 durante los dos años que dura un arbitraje."
  },
  "concept_te_pa_reason_tech_gap_desc": {
   "en": "A firm's home country lacks [concept_technology] its sector uses and could research, so the firm wants $te_pa_goal_short_7$. Each technology missing counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#! of 100 on that goal's pressure, or #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#! while some other country already holds it: four missing that no country holds read 40. The firm may steal the technology from a rival or fund its research. Researching those technologies closes the gap.",
@@ -4716,8 +4792,8 @@
   "es": "Una de las concesiones de una empresa en otro país tiene [Concept('concept_te_pa_trouble','Problemas')]. Por ello, la empresa quiere $te_pa_goal_short_3$.\\n\\nLa concesión con más Problemas fija la presión. Sus Problemas se ponderan por su fuerza: la mitad para una concesión sin fuerza, y completos con 100.\\n\\nLos Problemas van de 0 a 100 y proceden de estas causas:\\n• La agitación y los radicales en el estado de la concesión.\\n• Leyes del anfitrión hostiles a la propiedad extranjera.\\n• Malas relaciones entre los dos gobiernos.\\n• Una concesión rival cercana.\\n\\nLa empresa puede presentar una [Concept('concept_te_pa_petition','petición')] de protección a su gobierno. La sección Exterior de la pestaña $te_pa_system_name$ da los Problemas de cada concesión."
  },
  "concept_te_pa_reason_unrest_desc": {
-  "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
-  "es": "La sede de una empresa es su principal estado de origen. Cuando la sede tiene [concept_turmoil|l] y [concept_radical|l]es, la empresa quiere $te_pa_goal_short_6$.\\n\\nLa media de ambos, multiplicada por 150, fija la presión hacia ese objetivo, hasta un máximo de 60 de 100. Por ejemplo, una media del 20% da 30. Cuántos trabajadores emplea un nivel de los edificios de la empresa pondera la presión, hasta un 25% en cada sentido.\\n\\nBajo $law_corporatized_unions$, la presión del objetivo se reduce a la mitad. La presión es 0 durante los dos años que dura un arbitraje. Una política más tranquila en ese estado alivia la presión."
+  "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. Under $law_sectoral_bargaining$, it is 25% lower. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
+  "es": "La sede de una empresa es su principal estado de origen. Cuando la sede tiene [concept_turmoil|l] y [concept_radical|l]es, la empresa quiere $te_pa_goal_short_6$.\\n\\nLa media de ambos, multiplicada por 150, fija la presión hacia ese objetivo, hasta un máximo de 60 de 100. Por ejemplo, una media del 20% da 30. Cuántos trabajadores emplea un nivel de los edificios de la empresa pondera la presión, hasta un 25% en cada sentido.\\n\\nBajo $law_corporatized_unions$, la presión del objetivo se reduce a la mitad. Bajo $law_sectoral_bargaining$, es un 25% menor. La presión es 0 durante los dos años que dura un arbitraje. Una política más tranquila en ese estado alivia la presión."
  },
  "concept_te_pa_regulator_desc": {
   "en": "The officials who oversee a cartel, captured by its firm under $law_trust_busting$, $law_regulated_utilities$ or $law_dirigisme$. Capture costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#! [concept_te_pa_connections], which also buy and keep its strength. It cuts the yearly chance of finding proof against the unproven cartel by its strength in percent. Its ceiling adds Connections over #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#! under $law_contracted_administration$ or the $amendment_spoils_system$. It is secret until exposed.",
@@ -4754,6 +4830,10 @@
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "es": "La bonificación que obtiene un país cuando su Diversidad regional es inferior a 50, es decir, cuando sus regiones se parecen lo bastante como para que una sola administración las abarque a todas.\\n\\nCon una cifra de 0, bajo una ley que se lleva toda la bonificación:\\n- Burocracia: #v +10%#!\\n- Radicalismo de los movimientos: #v −10%#!\\n\\nLa ley de poder estatal se lleva su parte, toda bajo Estado unitario y la mitad bajo Sistema federal, de modo que unas regiones parecidas premian a un Estado centralizado."
+ },
+ "concept_te_world_prize_desc": {
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
+  "es": "El Premio Mundial se funda cuando muere el anciano directivo de una de las mayores empresas del mundo y le lega su fortuna. El premio toma el nombre del fundador. El país donde tiene su sede gana #P +2%#! de [concept_prestige|l].\\n\\nEl premio se concede cada dos años: primero de Ciencia, luego de las Artes y luego de la Paz. Una [concept_te_luminary|l] se toma en consideración tras cinco años de trabajo. Una larga trayectoria, la fuerza de su país en su campo y las presiones aumentan sus posibilidades. El premio de la Paz es para un gobernante que puso fin a una guerra mediante un acuerdo, renunció a ojivas nucleares o liberó un país.\\n\\nLa bonificación de un ganador se duplica, y su país gana #P +5%#! de [concept_prestige|l] durante cuatro años."
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -4839,6 +4919,14 @@
   "en": "Tradecraft is the experience your intelligence agency has built, from 0 to 100. [concept_covert_operations] past their preparatory phase raise it each month. An exposed operation lowers it, and with nothing running it drifts down. [concept_covert_funding] at Black Budget or Deep State stops the drift. Counterintelligence Support counts for none of this.\\n\\nTradecraft has four tiers: Fledgling at 20, Established at 40, Seasoned at 60 and Veteran at 80. The tiers have these effects:\\n• They add to your [concept_intelligence_capacity].\\n• They speed the growth of your [Concept('concept_agent_network', 'agent networks')].\\n• Established unlocks priority 3.\\n• Seasoned unlocks Regime Change, Nuclear Program Sabotage and Sabotage Colony.\\n• Veteran allows one more operation of each type.\\n\\nFalling below a tier never ends a running operation.",
   "es": "Las Técnicas de espionaje son la experiencia que ha acumulado tu agencia de inteligencia, de 0 a 100. Las [concept_covert_operations|l] que han pasado su fase preparatoria las hacen subir cada mes. Una operación expuesta las baja, y si no hay nada en marcha van decayendo. La [concept_covert_funding|l] en Fondos reservados o Estado profundo detiene ese descenso. El Apoyo de contrainteligencia no cuenta para nada de esto.\\n\\nLas Técnicas de espionaje tienen cuatro niveles: Novato con 20, Consolidado con 40, Curtido con 60 y Veterano con 80. Los niveles tienen estos efectos:\\n• Se suman a tu [concept_intelligence_capacity|l].\\n• Aceleran el crecimiento de tus [Concept('concept_agent_network', 'redes de agentes')].\\n• Consolidado desbloquea la prioridad 3.\\n• Curtido desbloquea Cambio de régimen, Sabotaje del programa nuclear y Sabotear colonia.\\n• Veterano permite una operación más de cada tipo.\\n\\nCaer por debajo de un nivel nunca pone fin a una operación en marcha."
  },
+ "concept_trained_workforce": {
+  "en": "Trained Workforce",
+  "es": "Mano de obra formada"
+ },
+ "concept_trained_workforce_desc": {
+  "en": "The trained workforce of a profession is the share of a state's workforce with the [concept_skills] the profession asks for. One person can be trained for several professions.\\n\\nPeople already working in a profession count among its trained. Trained people per job compares the trained with the jobs filled. At 1.0, nobody is left to hire, and the profession grows only as fast as its skills do.\\n\\nModern work needs more skill than the same work did in 1836. A production method lists this as Skill Needed: the extra skill each job asks for, multiplied by the number of jobs. For example, +500 across 1,000 jobs means that each job needs 50% more skill. A profession's tooltip in the Skills section shows the average rise as a percentage.\\n\\nUnder the Demographics rule's Full setting, the trained who work elsewhere receive the profession's [concept_pop_qualifications] each quarter.",
+  "es": "La mano de obra formada de una profesión es la proporción de la población activa de un estado que tiene las [concept_skills|l] que pide la profesión. Una persona puede estar formada para varias profesiones.\\n\\nQuienes ya trabajan en una profesión cuentan entre sus formados. Las personas formadas por puesto comparan a los formados con los puestos ocupados. Con 1,0 no queda nadie a quien contratar, y la profesión solo crece tan rápido como sus habilidades.\\n\\nEl trabajo moderno requiere más habilidad que el mismo trabajo en 1836. Un método de producción lo indica como Habilidad necesaria: la habilidad adicional que pide cada puesto, multiplicada por el número de puestos. Por ejemplo, +500 en 1 000 puestos significa que cada puesto necesita un 50% más de habilidad. La descripción emergente de una profesión en la sección de Habilidades muestra el aumento medio en porcentaje.\\n\\nCon la regla de Demografía completa, los formados que trabajan en otra cosa reciben cada trimestre las [concept_pop_qualifications|l] de la profesión."
+ },
  "concept_un_arms_embargo_desc": {
   "en": "A binding resolution of the [concept_un_general_assembly] that cuts a country's trade in arms. The proposer may table it against a country whose case strength is 40 or more, if that country is the proposer's rival or at war with a member. The target cannot be the proposer's ally, overlord or subject.\\n\\nFor ten years, an arms embargo has these effects on its target:\\n• The target's [concept_trade_advantage] falls by 30% in every [Concept('concept_military_good', 'military good')]: small arms, ammunition, artillery, tanks, aeroplanes, man-o'-wars and ironclads. Victoria 3 keeps one trade advantage per good, so the penalty bites on imports and exports alike.\\n• The target's military goods cost 5% more.\\n\\nThe UN's [concept_un_enforcement] scales both the trade advantage penalty and the price rise. The target also loses 6 International Standing.\\n\\nIf a [concept_un_permanent_member] vetoes the resolution, a voluntary embargo of half the strength runs for five years instead, at a cost of 3 standing. A target that voted for its own embargo takes the voluntary one too.",
   "es": "Una resolución vinculante de la [concept_un_general_assembly] que recorta el comercio de armas de un país. El proponente puede presentarla contra un país cuya fuerza del caso sea de 40 o más, si ese país es rival del proponente o está en guerra con un miembro. El objetivo no puede ser aliado, soberano ni súbdito del proponente.\\n\\nDurante diez años, un embargo de armas tiene estos efectos sobre su objetivo:\\n• La [concept_trade_advantage|l] del objetivo cae un 30% en cada [Concept('concept_military_good', 'bien militar')]: armas pequeñas, munición, artillería, tanques, aviones, navíos de línea y acorazados. Victoria 3 mantiene una sola ventaja comercial por bien, así que la penalización afecta por igual a las importaciones y a las exportaciones.\\n• Los bienes militares del objetivo cuestan un 5% más.\\n\\nLa [concept_un_enforcement|l] de la ONU escala tanto la penalización de la ventaja comercial como la subida de precios. El objetivo también pierde 6 puntos de Posición internacional.\\n\\nSi un [concept_un_permanent_member|l] veta la resolución, en su lugar se aplica durante cinco años un embargo voluntario de la mitad de intensidad, con un coste de 3 puntos de posición. Un objetivo que votó a favor de su propio embargo también recibe el voluntario."
@@ -4860,8 +4948,8 @@
   "es": "Fuerza del caso"
  },
  "concept_un_case_desc": {
-  "en": "Case strength measures how strong a case the [concept_un_general_assembly] could make against a country, from 0 to 100. The case is built from the country's record. Each of these adds to it:\\n• Every war it begins without a mandate, more against a greater power.\\n• Its [Concept('concept_un_defiance_record', 'defiance record')]: every binding resolution it refuses, every sanctions regime it busts and every ruling of the [concept_un_world_court] it defies.\\n• Every mandate it abuses.\\n• Every severe covert operation of its that is exposed.\\n• Every nuclear strike and every destructive anti-satellite strike.\\n• Its [concept_infamy], up to 50.\\n\\nThe record fades by half every five years. A punitive resolution needs a case of at least this strength:\\n• 30 for a condemnation.\\n• 40 for an arms embargo or a binding ceasefire.\\n• 50 for sanctions or a suspension of credentials.\\n• 60 for a military mandate.\\n\\nA country with a clean record cannot be censured, sanctioned or made the target of a mandate at all.",
-  "es": "La Fuerza del caso mide cuán sólido es el caso que la [concept_un_general_assembly] podría construir contra un país, de 0 a 100. El caso se construye a partir del historial del país. Cada uno de estos elementos suma:\\n• Cada guerra que inicia sin mandato, más si es contra una gran potencia.\\n• Su [Concept('concept_un_defiance_record', 'registro de desacato')]: cada resolución vinculante que rechaza, cada régimen de sanciones que burla y cada fallo del [concept_un_world_court] que desafía.\\n• Cada mandato del que abusa.\\n• Cada operación encubierta grave suya que queda expuesta.\\n• Cada ataque nuclear y cada ataque antisatélite destructivo.\\n• Su [concept_infamy|l], hasta 50.\\n\\nEl historial se reduce a la mitad cada cinco años. Una resolución punitiva necesita un caso de al menos esta fuerza:\\n• 30 para una condena.\\n• 40 para un embargo de armas o un alto el fuego vinculante.\\n• 50 para sanciones o una suspensión de credenciales.\\n• 60 para un mandato militar.\\n\\nUn país con un historial limpio no puede ser censurado, sancionado ni convertido en objetivo de un mandato en absoluto."
+  "en": "Case strength measures how strong a case the [concept_un_general_assembly] could make against a country, from 0 to 100. The case is built from the country's record. Each of these adds to it:\\n• Every war it begins without a mandate, more against a greater power.\\n• Its [Concept('concept_un_defiance_record', 'defiance record')]: every binding resolution it refuses, every sanctions regime it busts and every ruling of the [concept_un_world_court] it defies.\\n• Every mandate it abuses.\\n• Every severe covert operation of its that is exposed, and any other whose target brings the evidence to the United Nations.\\n• Every nuclear strike and every destructive anti-satellite strike.\\n• Its [concept_infamy], up to 50.\\n\\nThe record fades by half every five years. A punitive resolution needs a case of at least this strength:\\n• 30 for a condemnation.\\n• 40 for an arms embargo or a binding ceasefire.\\n• 50 for sanctions or a suspension of credentials.\\n• 60 for a military mandate.\\n\\nA country with a clean record cannot be censured, sanctioned or made the target of a mandate at all.",
+  "es": "La Fuerza del caso mide cuán sólido es el caso que la [concept_un_general_assembly] podría construir contra un país, de 0 a 100. El caso se construye a partir del historial del país. Cada uno de estos elementos suma:\\n• Cada guerra que inicia sin mandato, más si es contra una gran potencia.\\n• Su [Concept('concept_un_defiance_record', 'registro de desacato')]: cada resolución vinculante que rechaza, cada régimen de sanciones que burla y cada fallo del [concept_un_world_court] que desafía.\\n• Cada mandato del que abusa.\\n• Cada operación encubierta grave suya que queda expuesta, y cualquier otra cuyo objetivo lleve las pruebas a las Naciones Unidas.\\n• Cada ataque nuclear y cada ataque antisatélite destructivo.\\n• Su [concept_infamy|l], hasta 50.\\n\\nEl historial se reduce a la mitad cada cinco años. Una resolución punitiva necesita un caso de al menos esta fuerza:\\n• 30 para una condena.\\n• 40 para un embargo de armas o un alto el fuego vinculante.\\n• 50 para sanciones o una suspensión de credenciales.\\n• 60 para un mandato militar.\\n\\nUn país con un historial limpio no puede ser censurado, sancionado ni convertido en objetivo de un mandato en absoluto."
  },
  "concept_un_charter": {
   "en": "UN Charter",
@@ -4948,8 +5036,8 @@
   "es": "Una misión de ayuda es una [concept_un_mission|l] que alimenta y abastece a un estado necesitado. Se abre cuando se aprueba una solicitud de ayuda, o cuando un miembro responde a una hambruna. Se abre en el estado del solicitante que más lo necesita, o en el estado azotado por la hambruna. Los miembros que se comprometen o responden sirven en ella como donantes.\\n\\n#bold Efecto#!\\nCon fuerza 1, la misión da a su estado estos efectos:\\n• #G +1,5#! de nivel de vida.\\n• #G +0,2#! de seguridad alimentaria.\\n• #G -5%#! de mortalidad.\\n\\n#bold Progreso#!\\nEl progreso muestra cuánto ha avanzado el nivel de vida del estado hacia el objetivo de la misión. Cuenta lo que el estado ha recuperado por sí solo, no lo que añade la propia misión. El objetivo es un nivel de vida de 10, o 1 por encima del de partida del estado, lo que sea mayor. El progreso muestra como máximo 99 hasta que la misión termina.\\n\\n#G Cumplida#! cuando han pasado al menos seis meses, el estado no tiene hambruna y el nivel de vida del estado, sin la ayuda de la misión, ha alcanzado el objetivo. Una misión no puede triunfar por su propio modificador, ni en un estado que nunca la necesitó.\\n#R Fracasa#! si el anfitrión es atacado después de que llegue la misión. La misión no fracasa cuando se van sus donantes. Una misión de ayuda sin nadie sirviendo continúa con fuerza reducida.\\n#v Caduca#! si su anfitrión o su estado desaparecen.\\n\\nLa misión no tiene límite de tiempo, así que una misión de ayuda dura todo lo que el estado la necesite. Un miembro paga por cualquier [concept_un_contingent|l] que envía por iniciativa propia. El programa de mantenimiento de la paz no cubre la ayuda."
  },
  "concept_un_mission_desc": {
-  "en": "A United Nations mission works in one state, where the [concept_un_general_assembly]'s decisions meet the ground. There are four kinds:\\n• The [concept_un_mission_peacekeeping].\\n• The [concept_un_mission_aid].\\n• The [concept_un_mission_stabilisation].\\n• The [concept_un_mission_electoral].\\n\\nEach kind has its own way of opening, its own effect on the state and its own test of success. Open the concept of a kind to read them.\\n\\n#bold Strength#!\\nA mission's effect on its state is multiplied by its strength. Strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues], times a factor. The factor is 0.75 plus 0.25 for every member serving in it, counted up to three, so three members give 1.5. While the [concept_un_standing_force] stands, it counts as one serving member in every peacekeeping and stabilization mission. An electoral mission's paid observers count as one. A Moribund UN's missions do nothing.\\n\\n#bold Progress#!\\nEvery mission shows its progress out of 100 and the months it has been in the field. What moves progress depends on the kind. At 100, the mission is accomplished.\\n\\n#bold Serving#!\\nA state holds one mission at a time. Members that pledge to a resolution, or answer a collapse or a famine, serve in it as contributors. Any [concept_major_power] member may also send a [Concept('concept_un_contingent', 'contingent')] of its own accord from the UN tab of the Diplomacy panel. Contributors build intelligence networks in the host faster.\\n\\n#bold How it ends#!\\n#G Accomplished#!: progress reaches 100. The UN's delivery grows, and every member that served gains standing and relations with the host.\\n#R Failed#! if any of these happens:\\n• The host is attacked after the mission arrives.\\n• Every contributor goes home (peacekeeping and stabilization only, and not while the [concept_un_standing_force] stands).\\n• The host sends a stabilization mission away.\\n• An electoral mission's host stops holding elections.\\nWhen a mission fails, the UN's delivery falls.\\n#v Lapsed#! if the mission has nothing left to do, because of any of these:\\n• Its host or state is gone.\\n• Nobody ever joined a force the Assembly voted for.\\n• Electoral observers waited five years for an election.\\nWhen a mission lapses, nothing is gained or lost.\\n\\n#bold No time limit#!\\nA mission that is not done goes on for as long as it keeps contributors and its host is not attacked. A member that keeps paying for its contingent can keep a mission in the field for as long as it likes. Time works on the AI instead. The longer a mission has run, the less willing the AI is to send it a contingent. Contingents already in the field stay.",
-  "es": "Una misión de las Naciones Unidas trabaja en un solo estado, donde las decisiones de la [concept_un_general_assembly] se encuentran con la realidad. Hay cuatro clases:\\n• La [concept_un_mission_peacekeeping].\\n• La [concept_un_mission_aid].\\n• La [concept_un_mission_stabilisation].\\n• La [concept_un_mission_electoral].\\n\\nCada clase tiene su propia forma de abrirse, su propio efecto en el estado y su propia prueba de éxito. Abre el concepto de una clase para leerlos.\\n\\n#bold Fuerza#!\\nEl efecto de una misión en su estado se multiplica por su fuerza. La fuerza es la [concept_un_enforcement|l] de la ONU, menos hasta la mitad de esta a medida que los miembros retienen las [concept_un_dues|l], multiplicada por un factor. El factor es 0,75 más 0,25 por cada miembro que sirve en ella, contando hasta tres, de modo que tres miembros dan 1,5. Mientras exista la [concept_un_standing_force|l], cuenta como un miembro que sirve en toda misión de mantenimiento de la paz y de estabilización. Los observadores pagados de una misión electoral cuentan como uno. Las misiones de una ONU Moribunda no hacen nada.\\n\\n#bold Progreso#!\\nToda misión muestra su progreso sobre 100 y los meses que lleva sobre el terreno. Lo que mueve el progreso depende de la clase. Con 100, la misión se cumple.\\n\\n#bold Servicio#!\\nUn estado tiene una misión a la vez. Los miembros que se comprometen con una resolución, o que responden a un colapso o a una hambruna, sirven en ella como contribuyentes. Cualquier miembro que sea [concept_major_power|l] también puede enviar un [Concept('concept_un_contingent', 'contingente')] por iniciativa propia desde la pestaña ONU del panel Diplomacia. Los contribuyentes construyen redes de inteligencia en el anfitrión más deprisa.\\n\\n#bold Cómo termina#!\\n#G Cumplida#!: el progreso llega a 100. El cumplimiento de la ONU crece, y cada miembro que sirvió gana posición y relaciones con el anfitrión.\\n#R Fracasada#! si ocurre cualquiera de estas cosas:\\n• El anfitrión es atacado después de que llegue la misión.\\n• Todos los contribuyentes se van a casa (solo mantenimiento de la paz y estabilización, y no mientras exista la [concept_un_standing_force|l]).\\n• El anfitrión expulsa a una misión de estabilización.\\n• El anfitrión de una misión electoral deja de celebrar elecciones.\\nCuando una misión fracasa, el cumplimiento de la ONU cae.\\n#v Caducada#! si la misión se queda sin nada que hacer, por cualquiera de estos motivos:\\n• Su anfitrión o su estado han desaparecido.\\n• Nadie se unió nunca a una fuerza que votó la Asamblea.\\n• Los observadores electorales esperaron cinco años una elección.\\nCuando una misión caduca, no se gana ni se pierde nada.\\n\\n#bold Sin límite de tiempo#!\\nUna misión que no ha terminado continúa mientras conserve contribuyentes y su anfitrión no sea atacado. Un miembro que sigue pagando su contingente puede mantener una misión sobre el terreno todo el tiempo que quiera. El tiempo, en cambio, actúa sobre la IA. Cuanto más lleva en marcha una misión, menos dispuesta está la IA a enviarle un contingente. Los contingentes que ya están sobre el terreno se quedan."
+  "en": "A United Nations mission works in one state, where the [concept_un_general_assembly]'s decisions meet the ground. There are four kinds:\\n• The [concept_un_mission_peacekeeping].\\n• The [concept_un_mission_aid].\\n• The [concept_un_mission_stabilisation].\\n• The [concept_un_mission_electoral].\\n\\nEach kind has its own way of opening, its own effect on the state and its own test of success. Open the concept of a kind to read them.\\n\\n#bold Strength#!\\nA mission's effect on its state is multiplied by its strength. Strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues], times a factor. The factor is 0.75 plus 0.25 for every member serving in it, counted up to three, so three members give 1.5. While the [concept_un_standing_force] stands, it counts as one serving member in every peacekeeping and stabilization mission. An electoral mission's paid observers count as one. Donors that pay for a mission under a $te_un_mission_support$ treaty add up to 0.5 more between them. A Moribund UN's missions do nothing.\\n\\n#bold Progress#!\\nEvery mission shows its progress out of 100 and the months it has been in the field. What moves progress depends on the kind. At 100, the mission is accomplished.\\n\\n#bold Serving#!\\nA state holds one mission at a time. Members that pledge to a resolution, or answer a collapse or a famine, serve in it as contributors. Any [concept_major_power] member may also send a [Concept('concept_un_contingent', 'contingent')] of its own accord from the UN tab of the Diplomacy panel. Contributors build intelligence networks in the host faster.\\n\\n#bold How it ends#!\\n#G Accomplished#!: progress reaches 100. The UN's delivery grows, and every member that served gains standing and relations with the host.\\n#R Failed#! if any of these happens:\\n• The host is attacked after the mission arrives.\\n• Every contributor goes home (peacekeeping and stabilization only, and not while the [concept_un_standing_force] stands).\\n• The host sends a stabilization mission away.\\n• An electoral mission's host stops holding elections.\\nWhen a mission fails, the UN's delivery falls.\\n#v Lapsed#! if the mission has nothing left to do, because of any of these:\\n• Its host or state is gone.\\n• Nobody ever joined a force the Assembly voted for.\\n• Electoral observers waited five years for an election.\\nWhen a mission lapses, nothing is gained or lost.\\n\\n#bold No time limit#!\\nA mission that is not done goes on for as long as it keeps contributors and its host is not attacked. A member that keeps paying for its contingent can keep a mission in the field for as long as it likes. Time works on the AI instead. The longer a mission has run, the less willing the AI is to send it a contingent. Contingents already in the field stay.",
+  "es": "Una misión de las Naciones Unidas trabaja en un solo estado, donde las decisiones de la [concept_un_general_assembly] se encuentran con la realidad. Hay cuatro clases:\\n• La [concept_un_mission_peacekeeping].\\n• La [concept_un_mission_aid].\\n• La [concept_un_mission_stabilisation].\\n• La [concept_un_mission_electoral].\\n\\nCada clase tiene su propia forma de abrirse, su propio efecto en el estado y su propia prueba de éxito. Abre el concepto de una clase para leerlos.\\n\\n#bold Fuerza#!\\nEl efecto de una misión en su estado se multiplica por su fuerza. La fuerza es la [concept_un_enforcement|l] de la ONU, menos hasta la mitad de esta a medida que los miembros retienen las [concept_un_dues|l], multiplicada por un factor. El factor es 0,75 más 0,25 por cada miembro que sirve en ella, contando hasta tres, de modo que tres miembros dan 1,5. Mientras exista la [concept_un_standing_force|l], cuenta como un miembro que sirve en toda misión de mantenimiento de la paz y de estabilización. Los observadores pagados de una misión electoral cuentan como uno. Los donantes que pagan una misión en virtud de un tratado de $te_un_mission_support$ suman hasta 0,5 más entre todos. Las misiones de una ONU Moribunda no hacen nada.\\n\\n#bold Progreso#!\\nToda misión muestra su progreso sobre 100 y los meses que lleva sobre el terreno. Lo que mueve el progreso depende de la clase. Con 100, la misión se cumple.\\n\\n#bold Servicio#!\\nUn estado tiene una misión a la vez. Los miembros que se comprometen con una resolución, o que responden a un colapso o a una hambruna, sirven en ella como contribuyentes. Cualquier miembro que sea [concept_major_power|l] también puede enviar un [Concept('concept_un_contingent', 'contingente')] por iniciativa propia desde la pestaña ONU del panel Diplomacia. Los contribuyentes construyen redes de inteligencia en el anfitrión más deprisa.\\n\\n#bold Cómo termina#!\\n#G Cumplida#!: el progreso llega a 100. El cumplimiento de la ONU crece, y cada miembro que sirvió gana posición y relaciones con el anfitrión.\\n#R Fracasada#! si ocurre cualquiera de estas cosas:\\n• El anfitrión es atacado después de que llegue la misión.\\n• Todos los contribuyentes se van a casa (solo mantenimiento de la paz y estabilización, y no mientras exista la [concept_un_standing_force|l]).\\n• El anfitrión expulsa a una misión de estabilización.\\n• El anfitrión de una misión electoral deja de celebrar elecciones.\\nCuando una misión fracasa, el cumplimiento de la ONU cae.\\n#v Caducada#! si la misión se queda sin nada que hacer, por cualquiera de estos motivos:\\n• Su anfitrión o su estado han desaparecido.\\n• Nadie se unió nunca a una fuerza que votó la Asamblea.\\n• Los observadores electorales esperaron cinco años una elección.\\nCuando una misión caduca, no se gana ni se pierde nada.\\n\\n#bold Sin límite de tiempo#!\\nUna misión que no ha terminado continúa mientras conserve contribuyentes y su anfitrión no sea atacado. Un miembro que sigue pagando su contingente puede mantener una misión sobre el terreno todo el tiempo que quiera. El tiempo, en cambio, actúa sobre la IA. Cuanto más lleva en marcha una misión, menos dispuesta está la IA a enviarle un contingente. Los contingentes que ya están sobre el terreno se quedan."
  },
  "concept_un_mission_electoral_desc": {
   "en": "An electoral mission is a [concept_un_mission] that watches an election. It is opened when a member's request for electoral observers is carried. It opens in the requester's capital or, if the capital already holds another mission, in its most populous state without one. The UN's budget pays the observers. The mission has no contributors, members cannot send it contingents, and it never lapses for want of them. Its strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues].\\n\\n#bold Effect#!\\nAt strength 1, the mission has these effects:\\n• #G +5#! [concept_legitimacy] for the host while it is a member.\\n• #G +15#! ideological covert defense for the host while it is a member. This makes Election Interference and the other ideological operations against the host easier to detect.\\n• #G -10%#! turmoil effects in the mission's state.\\n• #G -10%#! radicals from political movements in the mission's state.\\n\\nWhile the mission runs, the cut Election Interference deals to the host's [concept_electoral_confidence] when an election campaign ends is halved. The cut is not halved if the UN is [concept_un_tier_moribund] and the mission has no strength. Election Interference's other harm is not halved.\\n\\n#bold Progress#!\\nProgress is 50 while the host is in an election campaign and 0 otherwise.\\n\\n#G Accomplished#! when an election campaign in the host ends while the mission is there. UN delivery grows, and the host gains standing.\\n#R Fails#! if the host is attacked after the mission arrives, or if the host stops holding elections. A host that stops holding elections also loses standing.\\n#v Lapses#! if the mission goes five years without an election. It also lapses if its host or state is gone or if the host leaves the UN.",
@@ -5971,6 +6059,10 @@
   "en": "Send agents to hunt, inside the target, for the nuclear warheads missing from its arsenal — lost when it, or an arsenal that passed to it, changed hands. Does nothing to the target. Once established, each month it may find one, which is destroyed on the spot: a #v [GetPlayer.MakeScope.ScriptValue('covert_secure_material_base_chance')|0]%#! chance a month, twice that once fully operational, more at a higher priority. Ends by itself when there is nothing left to find.\\n$iw_exposure_tier_mild_note$",
   "es": "Envía agentes a buscar, dentro del objetivo, las ojivas nucleares que faltan en su arsenal (perdidas cuando él, o un arsenal que pasó a sus manos, cambió de dueño). No hace nada al objetivo. Una vez establecida, cada mes puede encontrar una, que se destruye en el acto: una probabilidad mensual del #v [GetPlayer.MakeScope.ScriptValue('covert_secure_material_base_chance')|0]%#!, el doble cuando está plenamente operativa y más con una prioridad mayor. Termina por sí sola cuando no queda nada por encontrar.\\n$iw_exposure_tier_mild_note$"
  },
+ "covert_sources_revealed_modifier_desc": {
+  "en": "We proved a foreign operation before the United Nations, and the proof showed other services how ours works.",
+  "es": "Demostramos ante las Naciones Unidas una operación extranjera, y la prueba mostró a otros servicios cómo trabaja el nuestro."
+ },
  "covert_space_espionage": {
   "en": "Stolen Rocket Plans",
   "es": "Planos de cohetes robados"
@@ -6172,8 +6264,8 @@
   "es": "Un acuerdo mutuo para fomentar el entendimiento cultural, que aumenta la aceptación cultural y el [concept_prestige|l] de ambas naciones participantes."
  },
  "cultural_exchange_program_effects_desc": {
-  "en": "• +1 yearly cultural acceptance in both countries.\\n• +2% [concept_prestige] for both.\\n• +1 [concept_cultural_pull] (soft power) for both.\\n• -1 Ideological covert defense for both (cultural openness creates vulnerability).\\n• Improves relations over time (max +30).",
-  "es": "• +1 de aceptación cultural anual en ambos países.\\n• +2% de [concept_prestige|l] para ambos.\\n• +1 de [concept_cultural_pull|l] (poder blando) para ambos.\\n• -1 de defensa encubierta ideológica para ambos (la apertura cultural crea vulnerabilidad).\\n• Mejora las relaciones con el tiempo (máx. +30)."
+  "en": "• $te_ta_cultural_exchange_tt$\\n• Improves relations over time (at most +30).",
+  "es": "• $te_ta_cultural_exchange_tt$\\n• Mejora las relaciones con el tiempo (máx. +30)."
  },
  "cultural_exchange_retrenchment_modifier_desc": {
   "en": "Concessions to cultural traditionalists have slowed cultural acceptance and weakened our diplomatic standing.",
@@ -6264,8 +6356,8 @@
   "es": "Un [concept_country|l] fija su moneda a la de otro y renuncia a su propio tipo de interés a cambio de la credibilidad del ancla."
  },
  "currency_peg_effects_desc": {
-  "en": "#b Pegging country:#!\\n• Gives up control of its policy rate: follows the anchor’s rate #v +0.5 percentage points#!, adopts its exchange rate and cannot monetize deficits.\\n• #G −0.5 percentage points#! of structural risk premium. The pegging country also imports up to #v 80%#! of the anchor’s monetary credibility.\\n• Keeps its own inflation and business cycle. Overvaluation drains Peg Confidence and can force a currency crisis.\\n#b Anchor:#!\\n• Its credit standing improves by #G 0.1 percentage points#! per #v 5%#! of world GDP anchored to it, normally capped at #v 0.5#! (#v 1.0#! with the tier-5 reserve-currency principle). Where its standing is already on its floor, the part the floor would cancel comes off its risk premium instead. No bailout obligation.\\n#b Ends if:#! the anchor loses its national bank or independent policy rate, or either country declares war on or expels the other’s diplomats.",
-  "es": "#b País que fija la paridad:#!\\n• Renuncia al control de su tipo de interés oficial: sigue el tipo del ancla #v +0,5 puntos porcentuales#!, adopta su tipo de cambio y no puede monetizar el déficit.\\n• #G −0,5 puntos porcentuales#! de prima de riesgo estructural. El país que fija la paridad también importa hasta el #v 80%#! de la credibilidad monetaria del ancla.\\n• Mantiene su propia inflación y su ciclo económico. La sobrevaloración drena la Confianza en la paridad y puede forzar una crisis monetaria.\\n#b Ancla:#!\\n• Su solvencia crediticia mejora #G 0,1 puntos porcentuales#! por cada #v 5%#! del PIB mundial anclado a ella, con un tope normal de #v 0,5#! (#v 1,0#! con el principio de moneda de reserva de nivel 5). Donde su solvencia ya está en su suelo, la parte que el suelo anularía se descuenta en cambio de su prima de riesgo. Sin obligación de rescate.\\n#b Termina si:#! el ancla pierde su banco nacional o su tipo de interés oficial independiente, o si cualquiera de los países declara la guerra al otro o expulsa a sus diplomáticos."
+  "en": "#b Pegging country:#!\\n• Gives up control of its policy rate: follows the anchor’s rate #v +0.5 percentage points#!, adopts its exchange rate and cannot monetize deficits.\\n• #G −0.5 percentage points#! of structural risk premium. The pegging country also imports up to #v 80%#! of the anchor’s monetary credibility.\\n• Keeps its own inflation and business cycle. Overvaluation drains Peg Confidence and can force a currency crisis.\\n#b Anchor:#!\\n• Its credit standing improves by #G 0.1 percentage points#! per #v 5%#! of world GDP anchored to it, normally capped at #v 0.5#! (#v 1.0#! with the tier-5 reserve-currency principle). Where its standing is already on its floor, the part the floor would cancel comes off its risk premium instead. No bailout obligation.\\n• Gains up to #G +10%#! [concept_prestige], by the share of world [concept_gdp] pegged to it: #v 10%#! gives half of this and #v 30%#! gives three quarters.\\n#b Ends if:#! the anchor loses its national bank or independent policy rate, or either country declares war on or expels the other’s diplomats.",
+  "es": "#b País que fija la paridad:#!\\n• Renuncia al control de su tipo de interés oficial: sigue el tipo del ancla #v +0,5 puntos porcentuales#!, adopta su tipo de cambio y no puede monetizar el déficit.\\n• #G −0,5 puntos porcentuales#! de prima de riesgo estructural. El país que fija la paridad también importa hasta el #v 80%#! de la credibilidad monetaria del ancla.\\n• Mantiene su propia inflación y su ciclo económico. La sobrevaloración drena la Confianza en la paridad y puede forzar una crisis monetaria.\\n#b Ancla:#!\\n• Su solvencia crediticia mejora #G 0,1 puntos porcentuales#! por cada #v 5%#! del PIB mundial anclado a ella, con un tope normal de #v 0,5#! (#v 1,0#! con el principio de moneda de reserva de nivel 5). Donde su solvencia ya está en su suelo, la parte que el suelo anularía se descuenta en cambio de su prima de riesgo. Sin obligación de rescate.\\n• Gana hasta #G +10%#! de [concept_prestige|l], según la proporción del [concept_gdp|l] mundial anclado a ella: #v 10%#! da la mitad y #v 30%#! da las tres cuartas partes.\\n#b Termina si:#! el ancla pierde su banco nacional o su tipo de interés oficial independiente, o si cualquiera de los países declara la guerra al otro o expulsa a sus diplomáticos."
  },
  "cyber_defense_strengthened_modifier_desc": {
   "en": "Investment in cyber defense capabilities has improved our resilience against foreign digital threats.",
@@ -6292,12 +6384,20 @@
   "es": "Una comisión extranjera se hace cargo de los ingresos de un [concept_country|l] en suspensión de pagos y paga primero a sus acreedores. La deuda se atiende de forma creíble y endeudarse sale más barato, a cambio de una remesa mensual y de la posición del gobierno."
  },
  "debt_receivership_effects_desc": {
-  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays 0.1% of its GDP every month#! to the receiver, up to #R 0.25%#! for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
-  "es": "#b Deudor:#!\\n• La prima de riesgo por carga de deuda se reduce como bajo una garantía de prestamista de última instancia. El alivio disminuye con sus pasadas llamadas a la garantía.\\n• #R Paga el 0,1% de su PIB cada mes#! al administrador, hasta el #R 0,25%#! si el administrador lidera un $identity_creditors_consortium$ con $principle_group_conditionality$. #R No recibe rescate#! en caso de impago.\\n#b Administrador:#!\\n• Cobra el pago mensual.\\n• Asume una prima de riesgo igual al ahorro del deudor #v × PIB del deudor ÷ PIB del administrador#!.\\n#b Termina cuando:#! el deudor permanece por debajo del #v 25%#! de su límite de crédito y fuera del impago durante #v 12 meses consecutivos#! (hasta #v 36#! con $principle_group_conditionality$), o el administrador incurre en impago."
+  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
+  "es": "#b Deudor:#!\\n• La prima de riesgo por carga de deuda se reduce como bajo una garantía de prestamista de última instancia. El alivio disminuye con sus pasadas llamadas a la garantía.\\n• #R Paga cada mes una parte de su PIB#! al administrador, del #R 0,05% al 0,3%#! según lo acordado (#R 0,1%#! por defecto). La parte es hasta #R 0,15 puntos porcentuales#! mayor si el administrador lidera un $identity_creditors_consortium$ con $principle_group_conditionality$. #R No recibe rescate#! en caso de impago.\\n#b Administrador:#!\\n• Cobra el pago mensual.\\n• Asume una prima de riesgo igual al ahorro del deudor #v × PIB del deudor ÷ PIB del administrador#!.\\n#b Termina cuando:#! el deudor permanece por debajo del #v 25%#! de su límite de crédito y fuera del impago durante #v 12 meses consecutivos#! (hasta #v 36#! con $principle_group_conditionality$), o el administrador incurre en impago."
  },
  "decol_arms_leak_modifier_desc": {
   "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
   "es": "Los fusiles y el dinero que una potencia extranjera volcó en una guerra de independencia no volvieron todos a casa cuando cesaron los combates. Bandidos, contrabandistas y milicias aún los llevan por aquí."
+ },
+ "decol_backstab_appeal_modifier_desc": {
+  "en": "We have asked our overlord's rivals to take our side against it.",
+  "es": "Hemos pedido a los rivales de nuestro soberano que se pongan de nuestra parte contra él."
+ },
+ "decol_backstab_resolve_modifier_desc": {
+  "en": "We have left our overlord's side, and our soldiers now fight for our own country.",
+  "es": "Hemos abandonado el bando de nuestro soberano, y nuestros soldados ahora luchan por nuestro propio país."
  },
  "decol_iw_accords_mandate_modifier_desc": {
   "en": "We ended a war to keep a colony by signing away its independence at the table, under a leader with the mandate to do it.",
@@ -6592,8 +6692,8 @@
   "es": "La ayuda a la educación es una [concept_diplomatic_action|l] que permite a un país prestar asistencia educativa a otro, a costa de [concept_bureaucracy|l], y aumenta el [concept_education_access|l] en el país objetivo."
  },
  "education_aid_effects_desc": {
-  "en": "• Increases [concept_education_access] in the target country.\\n• Source country pays increased school [concept_institution] costs.\\n• Improves relations over time.",
-  "es": "• Aumenta el [concept_education_access|l] en el país objetivo.\\n• El país de origen paga mayores costes de la [concept_institution|l] escolar.\\n• Mejora las relaciones con el tiempo."
+  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "es": "• Aumenta el [concept_education_access|l] en el país objetivo en #v 5%#! por cada nivel de ayuda y #v 5%#! más: #v 10%#! en el nivel 1, #v 30%#! en el nivel 5.\\n• El país de origen paga un #v 10%#! más por su [concept_institution|l] escolar por cada nivel.\\n• El país de origen gana [concept_power_bloc_leverage|l] sobre el país objetivo, sea cual sea el nivel.\\n• Mejora las relaciones con el tiempo."
  },
  "education_breakthrough_modifier": {
   "en": "Education Initiative Success",
@@ -7016,8 +7116,8 @@
   "es": "Un acuerdo que obliga a un país a reducir su capacidad militar mediante recortes salariales y límites al reclutamiento en toda la nación."
  },
  "forced_disarmament_effects_desc": {
-  "en": "• Reduces [Concept('concept_military_wage', 'military wages')] by 25% in the source country.\\n• Halves conscription rates.\\n• Dismantles every arms industry, artillery foundry, munition plant, naval building and military base in the source country.\\n• Source country loses [concept_prestige].",
-  "es": "• Reduce un 25% los [Concept('concept_military_wage', 'salarios de militares')] en el país de origen.\\n• Reduce a la mitad las tasas de reclutamiento.\\n• Desmantela toda industria de armamento, fundición de artillería, fábrica de municiones, edificio naval y base militar del país de origen.\\n• El país de origen pierde [concept_prestige|l]."
+  "en": "• $te_ta_army_limit_tt$\\n• Reduces [Concept('concept_military_wage', 'military wages')] by 25% in the source country.\\n• Halves conscription rates.\\n• Dismantles every arms industry, artillery foundry, munition plant, naval building and military base in the source country.\\n• Source country loses [concept_prestige].",
+  "es": "• $te_ta_army_limit_tt$\\n• Reduce un 25% los [Concept('concept_military_wage', 'salarios de militares')] en el país de origen.\\n• Reduce a la mitad las tasas de reclutamiento.\\n• Desmantela toda industria de armamento, fundición de artillería, fábrica de municiones, edificio naval y base militar del país de origen.\\n• El país de origen pierde [concept_prestige|l]."
  },
  "foreign_emigration": {
   "en": "Foreign Emigration",
@@ -7648,8 +7748,8 @@
   "es": "La ayuda sanitaria es una [concept_diplomatic_action|l] que permite a un país prestar asistencia sanitaria a otro país, a costa de [concept_bureaucracy|l], con lo que se amplía el [concept_health_care_access|l], disminuye la mortalidad y aumenta el [concept_sol|l] en el país objetivo."
  },
  "healthcare_aid_effects_desc": {
-  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Source country pays increased health system costs.\\n• Improves relations over time.",
-  "es": "• Amplía el [concept_health_care_access|l], acelera la difusión de la medicina y mejora el [concept_sol|l] en el país objetivo. Donde el censo no fija los nacimientos y las muertes, la ayuda reduce la mortalidad en su lugar.\\n• El país de origen paga mayores costes del sistema sanitario.\\n• Mejora las relaciones con el tiempo."
+  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "es": "• Amplía el [concept_health_care_access|l], acelera la difusión de la medicina y mejora el [concept_sol|l] en el país objetivo. Donde el censo no fija los nacimientos y las muertes, la ayuda reduce la mortalidad en su lugar.\\n• Cada nivel de ayuda por encima del primero añade el #v 50%#! de lo que da el nivel 1: el nivel 1 da #v +1#! de [concept_sol|l], el nivel 5, #v +3#!.\\n• El país de origen paga un #v 10%#! más por su sistema sanitario por cada nivel.\\n• El país de origen gana [concept_power_bloc_leverage|l] sobre el país objetivo, sea cual sea el nivel.\\n• Mejora las relaciones con el tiempo."
  },
  "heir_ed_ideology_focus_active_desc": {
   "en": "Ideological tutors are guiding the [concept_heir]'s political worldview. This costs [concept_authority] to maintain.",
@@ -8308,8 +8408,8 @@
   "es": "Los ejercicios militares conjuntos se realizan entre dos países para mejorar su cooperación y preparación militar."
  },
  "joint_military_exercises_effects_desc": {
-  "en": "• Increases army experience gain by 25% for both countries.\\n• Increases the benefit [Concept('concept_admiral', '$concept_admirals|q$')] gain from their rank by 25% for both countries.\\n• Slightly increases [Concept('concept_military_good', 'military goods')] costs.\\n• Improves relations over time.",
-  "es": "• Aumenta un 25% la experiencia que gana el ejército de ambos países.\\n• Aumenta un 25% el beneficio que obtienen los [Concept('concept_admiral', '$concept_admirals|q$')|l] por su rango en ambos países.\\n• Aumenta ligeramente los costes de los [Concept('concept_military_good', 'bienes militares')].\\n• Mejora las relaciones con el tiempo."
+  "en": "• $te_ta_joint_exercises_tt$\\n• Improves relations over time (at most +30).",
+  "es": "• $te_ta_joint_exercises_tt$\\n• Mejora las relaciones con el tiempo (máx. +30)."
  },
  "langpol_assimilation_boost": {
   "en": "Cultural Integration Push",
@@ -8568,8 +8668,8 @@
   "es": "Un [concept_country|l] respalda las deudas de otro. El protegido se endeuda mucho más barato mientras está muy endeudado. Si alguna vez incumple, el garante debe pagar o ser conocido por negarse."
  },
  "lender_of_last_resort_effects_desc": {
-  "en": "#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
-  "es": "#b Prestatario protegido:#!\\n• La prima de riesgo por carga de deuda se #G reduce a la mitad#! y los pánicos financieros importados empiezan un #v 20%#! menos graves. El alivio de la prima baja a #v 35% / 20% / 0%#! tras #v 1 / 2 / 3#! activaciones de la garantía. Diez años tranquilos borran una activación.\\n#b Garante:#!\\n• Asume una prima de riesgo igual al ahorro del prestatario #v × PIB del prestatario ÷ PIB del garante#!.\\n• Cuando se activa la garantía, elige entre pagar #v el 5% del PIB del prestatario#!, cifra que sube #v 2,5 puntos porcentuales#! por cada activación previa hasta #v 15%#!, o negarse.\\n• La #R negativa#! pone fin al tratado, añade #R 5#! de [concept_infamy|l], añade #R 0,5 puntos porcentuales#! de prima de riesgo estructural y reduce el [concept_prestige|l] en un #R 10%#! durante #v 5 años#!. También suspende durante #v 5 años#! el alivio de la prima de sus otras garantías y reduce en #R 40#! las relaciones con el prestatario.\\n• Las activaciones repetidas alargan cinco años cada una el periodo de enfriamiento de rescate del prestatario.\\n#b Termina si:#! el garante pierde su banco nacional o incumple, o cualquiera de los países declara la guerra o expulsa a los diplomáticos del otro."
+  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
+  "es": "El tratado fija la cobertura, del #v 25%#! al #v 100%#!. Las cifras de abajo son para la cobertura completa. Una cobertura menor reduce en proporción el alivio, la suavización de los pánicos, la prima de riesgo del garante y el pago cuando se activa la garantía. El precio de una negativa no cambia.\\n#b Prestatario protegido:#!\\n• La prima de riesgo por carga de deuda se #G reduce a la mitad#! y los pánicos financieros importados empiezan un #v 20%#! menos graves. El alivio de la prima baja a #v 35% / 20% / 0%#! tras #v 1 / 2 / 3#! activaciones de la garantía. Diez años tranquilos borran una activación.\\n#b Garante:#!\\n• Asume una prima de riesgo igual al ahorro del prestatario #v × PIB del prestatario ÷ PIB del garante#!.\\n• Cuando se activa la garantía, elige entre pagar #v el 5% del PIB del prestatario#!, cifra que sube #v 2,5 puntos porcentuales#! por cada activación previa hasta #v 15%#!, o negarse.\\n• La #R negativa#! pone fin al tratado, añade #R 5#! de [concept_infamy|l], añade #R 0,5 puntos porcentuales#! de prima de riesgo estructural y reduce el [concept_prestige|l] en un #R 10%#! durante #v 5 años#!. También suspende durante #v 5 años#! el alivio de la prima de sus otras garantías y reduce en #R 40#! las relaciones con el prestatario.\\n• Las activaciones repetidas alargan cinco años cada una el periodo de enfriamiento de rescate del prestatario.\\n#b Termina si:#! el garante pierde su banco nacional o incumple, o cualquiera de los países declara la guerra o expulsa a los diplomáticos del otro."
  },
  "lgbtq_backlash_ig_modifier_desc": {
   "en": "The [concept_interest_group]'s influence has been weakened by their opposition to popular rights.",
@@ -9463,6 +9563,10 @@
   "en": "Nuclear weapons are an instrument of any war we fight.",
   "es": "Las armas nucleares son un instrumento de cualquier guerra que libremos."
  },
+ "nd_exchange_terms_accepted_desc": {
+  "en": "We admitted that our nuclear launch was a mistake, and paid for it.",
+  "es": "Admitimos que nuestro lanzamiento nuclear fue un error, y pagamos por ello."
+ },
  "nd_exercise_cost": {
   "en": "Nuclear Exercises and Alerts",
   "es": "Ejercicios y alertas nucleares"
@@ -9808,8 +9912,8 @@
   "es": "Un acuerdo por el que un país desmantela su [concept_nuclear_program|l] y renuncia a sus armas nucleares."
  },
  "nuclear_disarmament_effects_desc": {
-  "en": "• The disarming country loses its whole [concept_nuclear_stockpile] and all [concept_nuclear_program] progress, and its program funding drops to zero.\\n• While the treaty stands it cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• Can be enforced as a war goal.",
-  "es": "• El país que se desarma pierde todo su [concept_nuclear_stockpile|l] y todo el progreso de su [concept_nuclear_program|l], y su financiación del programa cae a cero.\\n• Mientras el tratado esté vigente no puede llevar un programa nuclear ni lanzar un [concept_nuclear_strike|l].\\n• Se puede imponer como objetivo de guerra."
+  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
+  "es": "• El [concept_nuclear_stockpile|l] del país que se desarma se destruye a lo largo de 12 a 36 meses, más cuanto mayor sea. Mientras tanto no se puede usar ninguna parte de él.\\n• Pierde de inmediato sus misiles, sus submarinos lanzamisiles y todo el progreso de su [concept_nuclear_program|l], y su financiación del programa cae a cero.\\n• Mientras el tratado esté vigente, los inspectores permanecen en el país, que no puede llevar un programa nuclear ni lanzar un [concept_nuclear_strike|l].\\n• Si el tratado termina antes de tiempo, las ojivas aún no destruidas vuelven al servicio activo. Si el país que se desarma lo rompe dentro de su periodo vinculante, le cuesta de 5 a 20 de [concept_infamy|l], más cuanto más tiempo quedara, y suma #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! a su [Concept('concept_un_case', 'fuerza del caso')] en las Naciones Unidas.\\n• Se puede imponer como objetivo de guerra."
  },
  "nuclear_fallout": {
   "en": "Nuclear Fallout",
@@ -9868,8 +9972,8 @@
   "es": "La ayuda al [concept_nuclear_program|l] permite que un país preste asistencia a otro en el desarrollo de su programa nuclear."
  },
  "nuclear_program_aid_effects_desc": {
-  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.",
-  "es": "• Presta asistencia para el [concept_nuclear_program|l] al país objetivo, lo que le permite desarrollar armas nucleares."
+  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
+  "es": "• Presta asistencia para el [concept_nuclear_program|l] al país objetivo, lo que le permite desarrollar armas nucleares.\\n• El programa avanza un #v 100%#! más en el nivel de ayuda 1. Cada nivel por encima del primero añade un #v 25%#!, hasta un #v 200%#! en el nivel 5.\\n• Cada nivel por encima del primero le cuesta al donante #v 50#! de [concept_innovation|l] semanal."
  },
  "nuclear_program_pause": {
   "en": "Nuclear Program Freeze",
@@ -11332,8 +11436,8 @@
   "es": "Ayuda a la seguridad es una [concept_diplomatic_action|l] que permite a un país prestar asistencia en materia de seguridad a otro, a costa de [concept_bureaucracy|l], y reduce el impacto de la [concept_turmoil|l] en el país objetivo."
  },
  "security_aid_effects_desc": {
-  "en": "• Reduces [concept_turmoil] effects and [concept_liberty_desire] in the target country.\\n• Source country pays increased police [concept_institution] costs.\\n• Improves relations over time.",
-  "es": "• Reduce los efectos de la [concept_turmoil|l] y el [concept_liberty_desire|l] en el país objetivo.\\n• El país de origen paga mayores costes de [concept_institution|l] de policía.\\n• Mejora las relaciones con el tiempo."
+  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "es": "• Reduce los efectos de la [concept_turmoil|l] en el país objetivo en un #v 10%#! por cada nivel de ayuda y un #v 10%#! más: #v 20%#! en el nivel 1, #v 60%#! en el nivel 5.\\n• Reduce el [concept_liberty_desire|l] en el país objetivo.\\n• El país de origen paga un #v 10%#! más por su [concept_institution|l] de policía por cada nivel.\\n• El país de origen gana [concept_power_bloc_leverage|l] sobre el país objetivo, sea cual sea el nivel.\\n• Mejora las relaciones con el tiempo."
  },
  "security_dependency_modifier": {
   "en": "Security Dependency",
@@ -13279,6 +13383,22 @@
   "en": "This chart's system is no longer running.",
   "es": "El sistema de este gráfico ya no está en funcionamiento."
  },
+ "te_cit_caste_by_investment_desc": {
+  "en": "Our citizenship law counts property, and Hindu owners are included.",
+  "es": "Nuestra ley de ciudadanía tiene en cuenta la propiedad, y los propietarios hindúes están incluidos."
+ },
+ "te_cit_caste_proprietary_desc": {
+  "en": "Under $law_proprietary_citizenship$, a Hindu's standing depends on what their profession owns.",
+  "es": "Bajo $law_proprietary_citizenship$, la posición de un hindú depende de lo que posee su profesión."
+ },
+ "te_cit_caste_service_desc": {
+  "en": "Under $law_service_citizenship$, a Hindu's standing depends on whether they serve, whatever their caste.",
+  "es": "Bajo $law_service_citizenship$, la posición de un hindú depende de si sirve, sea cual sea su casta."
+ },
+ "te_cit_caste_through_service_desc": {
+  "en": "Our citizenship law counts military service, and Hindu soldiers are included.",
+  "es": "Nuestra ley de ciudadanía tiene en cuenta el servicio militar, y los soldados hindúes están incluidos."
+ },
  "te_clade_parity_group_desc": {
   "en": "Under $law_clade_citizenship$ or $law_prescribed_form$, [concept_acceptance] from a shared heritage trait group is raised to the highest heritage figure in force, so heritage ranks no [concept_pop] above another.",
   "es": "Bajo la $law_clade_citizenship$ o la $law_prescribed_form$, la [concept_acceptance|l] derivada de un grupo de rasgos de herencia compartido se eleva a la cifra de herencia más alta en vigor, de modo que la herencia no sitúa a ningún [concept_pop|l] por encima de otro."
@@ -13314,6 +13434,222 @@
  "te_continuous_vote_desc": {
   "en": "Neural implants let citizens vote the moment a question arises and move their delegations as their trust shifts. The government always knows where the people stand, and can lose them overnight.",
   "es": "Los implantes neuronales permiten a los ciudadanos votar en el momento en que surge una cuestión y mover sus delegaciones a medida que cambia su confianza. El gobierno siempre sabe qué opina el pueblo, y puede perderlo de la noche a la mañana."
+ },
+ "te_cr_cause_anti_war_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_cultural_majority_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_fascist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_labor_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_liberal_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_minority_rights_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_positivist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_radical_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_reactionary_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_religious_majority_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_royalist_absolutist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_socialist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_cause_utilitarian_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "es": "El movimiento comparte una doctrina con la fe que predicamos."
+ },
+ "te_cr_closed_book_desc": {
+  "en": "The ruler has said that the revelation is complete and binds the government too.",
+  "es": "El gobernante ha dicho que la revelación está completa y obliga también al gobierno."
+ },
+ "te_cr_compromise": {
+  "en": "Compromise with the Old Clergy",
+  "es": "Acuerdo con el antiguo clero"
+ },
+ "te_cr_compromise_desc": {
+  "en": "The old faith took up some of the reform, and the reformers went back to it.",
+  "es": "La antigua fe asumió parte de la reforma, y los reformistas volvieron a ella."
+ },
+ "te_cr_defiance": {
+  "en": "Defiance",
+  "es": "Desafío"
+ },
+ "te_cr_defiance_desc": {
+  "en": "We refused the demands of our old faith’s protector.",
+  "es": "Rechazamos las exigencias de la potencia protectora de nuestra antigua fe."
+ },
+ "te_cr_elders_chosen_desc": {
+  "en": "The congregations chose who leads them, and we let them.",
+  "es": "Las congregaciones eligieron quién las dirige, y se lo permitimos."
+ },
+ "te_cr_estates_given_desc": {
+  "en": "The new faith was given the lands and treasures of the old one.",
+  "es": "La nueva fe recibió las tierras y los tesoros de la antigua."
+ },
+ "te_cr_estates_held_desc": {
+  "en": "The state collects the rents of the old faith’s lands, and the landowners were not offered any.",
+  "es": "El Estado cobra las rentas de las tierras de la antigua fe, y a los terratenientes no se les ofreció ninguna."
+ },
+ "te_cr_estates_sold_desc": {
+  "en": "The landowners hold land that belonged to the old faith.",
+  "es": "Los terratenientes poseen tierras que pertenecían a la antigua fe."
+ },
+ "te_cr_ferment": {
+  "en": "Leaderless Congregations",
+  "es": "Congregaciones sin líder"
+ },
+ "te_cr_ferment_desc": {
+  "en": "The new congregations answer to nobody, the government included.",
+  "es": "Las nuevas congregaciones no responden ante nadie, ni siquiera ante el gobierno."
+ },
+ "te_cr_hierarchy_spurned_desc": {
+  "en": "The senior clergy offered us terms and we turned them down.",
+  "es": "El alto clero nos ofreció unas condiciones y las rechazamos."
+ },
+ "te_cr_lecturers_heeded_desc": {
+  "en": "The faith is taught as the society that founded it wrote it.",
+  "es": "La fe se enseña tal como la escribió la sociedad que la fundó."
+ },
+ "te_cr_lecturers_slighted_desc": {
+  "en": "The faith is taught in a short version that its founders dislike.",
+  "es": "La fe se enseña en una versión abreviada que a sus fundadores no les gusta."
+ },
+ "te_cr_many_visions_desc": {
+  "en": "People besides the ruler may say what was revealed to them.",
+  "es": "Otras personas además del gobernante pueden contar lo que se les reveló."
+ },
+ "te_cr_national_church_desc": {
+  "en": "Most of the country has settled into the faith we founded.",
+  "es": "La mayor parte del país se ha asentado en la fe que fundamos."
+ },
+ "te_cr_new_estates_desc": {
+  "en": "The landowners bought the lands of the old faith and the votes and tenants that came with them.",
+  "es": "Los terratenientes compraron las tierras de la antigua fe y los votos y arrendatarios que las acompañaban."
+ },
+ "te_cr_oath_enforced_desc": {
+  "en": "Everyone who holds a post in the faith has sworn to it.",
+  "es": "Todo el que ocupa un cargo en la fe ha jurado cumplirla."
+ },
+ "te_cr_peoples_church_desc": {
+  "en": "The state's faith was built by its own congregations.",
+  "es": "La fe del Estado fue construida por sus propias congregaciones."
+ },
+ "te_cr_plural_settlement_desc": {
+  "en": "We founded a faith and left the old believers to keep theirs.",
+  "es": "Fundamos una fe y dejamos que los fieles de la antigua conservaran la suya."
+ },
+ "te_cr_promise_broken_desc": {
+  "en": "We told the prophet yes and did nothing about it.",
+  "es": "Dijimos que sí al profeta y no hicimos nada al respecto."
+ },
+ "te_cr_promise_kept_desc": {
+  "en": "We gave the prophet what we said we would.",
+  "es": "Dimos al profeta lo que dijimos que le daríamos."
+ },
+ "te_cr_prophet_renown_desc": {
+  "en": "This preacher speaks for a new faith.",
+  "es": "Este predicador habla en nombre de una nueva fe."
+ },
+ "te_cr_prophets_following_desc": {
+  "en": "The prophet's followers fill the meetings of the clergy.",
+  "es": "Los seguidores del profeta llenan las asambleas del clero."
+ },
+ "te_cr_protector_backing_desc": {
+  "en": "The protector of our old faith sends money and printed matter to those who still follow it.",
+  "es": "La potencia protectora de nuestra antigua fe envía dinero y material impreso a quienes aún la siguen."
+ },
+ "te_cr_readiness_bar_desc": {
+  "en": "How prepared the government is, not how many believe",
+  "es": "Lo preparado que está el gobierno, no cuántos creen"
+ },
+ "te_cr_reconciled": {
+  "en": "Return to the Old Faith",
+  "es": "Regreso a la antigua fe"
+ },
+ "te_cr_reconciled_desc": {
+  "en": "The government founded a faith and then gave it up.",
+  "es": "El gobierno fundó una fe y luego la abandonó."
+ },
+ "te_cr_revelation": {
+  "en": "The Ruler’s Revelation",
+  "es": "La revelación del gobernante"
+ },
+ "te_cr_revelation_desc": {
+  "en": "The state's faith began with our ruler's own vision.",
+  "es": "La fe del Estado comenzó con la visión de nuestro propio gobernante."
+ },
+ "te_cr_revelation_doubted_desc": {
+  "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
+  "es": "Nuestro gobernante afirma haber tenido una revelación, y gran parte del país aún no lo cree."
+ },
+ "te_cr_second_vision_desc": {
+  "en": "Many people think this ruler’s second vision came when the government needed one.",
+  "es": "Muchos piensan que la segunda visión de este gobernante llegó cuando el gobierno la necesitaba."
+ },
+ "te_cr_state_teaching_desc": {
+  "en": "Officials spend their time teaching the new faith district by district.",
+  "es": "Los funcionarios dedican su tiempo a enseñar la nueva fe distrito por distrito."
+ },
+ "te_cr_two_rites_desc": {
+  "en": "Some congregations keep their own customs, and our officials have to ask which.",
+  "es": "Algunas congregaciones conservan sus propias costumbres, y nuestros funcionarios tienen que preguntar cuáles."
+ },
+ "te_cr_view_armed_forces_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_industrialists_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_intelligentsia_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_landowners_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_petty_bourgeoisie_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_rural_folk_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
+ },
+ "te_cr_view_trade_unions_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "es": "El grupo ha tomado partido sobre las doctrinas que predicamos."
  },
  "te_cred_dl_receiver_2_desc": {
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
@@ -13576,8 +13912,8 @@
   "es": "Colorea cada estado según los puntos de calor extremo que le ha traído el calentamiento. El daño a las personas y a los cultivos empieza en 0,35, donde arranca la escala. El color es pálido al principio, el 79% del color pleno con 5 puntos y pleno con 10. Esta escala es fija, así que el calentamiento temprano se ve leve. Los puntos se calculan una vez al año. Un estado sin ninguno aparece pálido."
  },
  "te_jmap_pick_family_planning_desc": {
-  "en": "Color each state by its people's means to plan a family in the last census. The measure is the share of the gap between the children families would have and the family size they want that they can close. Traditional methods and the contraception that technology brings both close it, as far as literacy spreads them. The hover adds the older ways of having fewer children: the age women marry at and the share of families that space births by custom.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]",
-  "es": "Colorea cada estado según los medios de su población para planificar la familia en el último censo. La medida es la proporción de la diferencia entre los hijos que tendrían las familias y el tamaño de familia que desean que pueden cerrar. La cierran tanto los métodos tradicionales como la anticoncepción que trae la tecnología, en la medida en que la alfabetización los difunde. Al pasar el cursor se añaden las formas más antiguas de tener menos hijos: la edad a la que se casan las mujeres y la proporción de familias que espacian los nacimientos por costumbre.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]"
+  "en": "Color each state by its people's means to plan a family in the last census. The measure is how much of the gap between the children families would have and the number they want they can close, by contraception or traditional methods. The hover adds the age women marry at and births spaced by custom.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]",
+  "es": "Colorea cada estado según los medios de su población para planificar la familia en el último censo. La medida es qué parte de la diferencia entre los hijos que tendrían las familias y el número que desean pueden cerrar, mediante la anticoncepción o los métodos tradicionales. Al pasar el cursor se añaden la edad a la que se casan las mujeres y los nacimientos espaciados por costumbre.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_farming_change_desc": {
   "en": "Color each state by what the climate's change since 1836 has done to its farm output, in percent. The figure counts the frost the state has lost or gained and the extreme heat warming has brought, with its owner's $gw_climate_dislocation$ cut on top. The midpoint is no change. A gain counts below 0. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_farm_change_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_farm_change_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_farming_change_colors', 'te_jmap_color_in_force_mid' )]",
@@ -13748,8 +14084,8 @@
   "es": "Colorea cada estado según el [concept_sol|l] de su población menos el que esperan ([concept_expected_sol|l]), leído a medida que avanza la partida. Quienes viven por debajo de lo que esperan se vuelven radicales. El punto medio es ninguno. Donde todos los estados están a un lado, el color del punto medio marca el más cercano.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_lo')|+1]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_expected_colors', 'te_jmap_color_in_force_mid' )]"
  },
  "te_jmap_pick_sol_vs_wealth_desc": {
-  "en": "Color each state by its people's [concept_sol] less their [concept_wealth], both at the yearly count. The difference is what the place adds to living standards or takes from them beyond what its people can afford, from pollution, health institutions, laws, rulers, principles and events. The difference is small at the start and grows through the game. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]",
-  "es": "Colorea cada estado según el [concept_sol|l] de su población menos su [concept_wealth|l], ambos en el recuento anual. La diferencia es lo que el lugar añade al nivel de vida o le quita más allá de lo que su gente puede permitirse, por la contaminación, las instituciones sanitarias, las leyes, los gobernantes, los principios y los eventos. La diferencia es pequeña al principio y crece a lo largo de la partida. El punto medio es ninguno. Donde todos los estados están a un lado, el color del punto medio marca el más cercano.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]"
+  "en": "Color each state by its people's [concept_sol] less their [concept_wealth]. The difference is what pollution, health institutions, laws, rulers, principles and events add to living standards or take from them. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]",
+  "es": "Colorea cada estado según el [concept_sol|l] de su población menos su [concept_wealth|l]. La diferencia es lo que la contaminación, las instituciones sanitarias, las leyes, los gobernantes, los principios y los eventos añaden al nivel de vida o le quitan. El punto medio es ninguno. Donde todos los estados están a un lado, el color del punto medio marca el más cercano.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: de #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! a #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]"
  },
  "te_jmap_pick_standard_of_living_desc": {
   "en": "Color each state by its people's [concept_sol], their mean at the yearly count, whatever the Demographics rule. A pop's comes from its [concept_wealth], raised or lowered by where it lives and the laws it lives under.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_standard_of_living_colors', 'te_jmap_color_in_force' )]",
@@ -13919,9 +14255,101 @@
   "en": "Public Confidence Shaken",
   "es": "Confianza pública sacudida"
  },
+ "te_lum_artists": {
+  "en": "Resident Artists",
+  "es": "Artistas residentes"
+ },
+ "te_lum_artists_desc": {
+  "en": "The artists living here fill our theaters, galleries and bookshops.",
+  "es": "Los artistas que viven aquí llenan nuestros teatros, galerías y librerías."
+ },
+ "te_lum_find": {
+  "en": "Find Talent Abroad",
+  "es": "Buscar talento en el extranjero"
+ },
+ "te_lum_header": {
+  "en": "Luminaries: #v [Country.MakeScope.ScriptValue('te_lum_all_kinds')|0]#!",
+  "es": "Eminencias: #v [Country.MakeScope.ScriptValue('te_lum_all_kinds')|0]#!"
+ },
+ "te_lum_keep": {
+  "en": "What Would Keep Them",
+  "es": "Qué las retendría"
+ },
+ "te_lum_none": {
+  "en": "No luminary lives here yet.",
+  "es": "Aquí aún no vive ninguna eminencia."
+ },
+ "te_lum_note": {
+  "en": "They answer within six months, and we pay only if they accept. An offer adds #P +[Country.MakeScope.ScriptValue('te_lum_offer_bonus')|0]#! to our appeal, counted below.",
+  "es": "Responden en un plazo de seis meses, y solo pagamos si aceptan. Una oferta suma #P +[Country.MakeScope.ScriptValue('te_lum_offer_bonus')|0]#! a nuestro atractivo, contado abajo."
+ },
+ "te_lum_open": {
+  "en": "Offers Open: #v [Country.MakeScope.ScriptValue('te_lum_offers_open')|0]#! of #v [Country.MakeScope.ScriptValue('te_lum_offers_max')|0]#!",
+  "es": "Ofertas abiertas: #v [Country.MakeScope.ScriptValue('te_lum_offers_open')|0]#! de #v [Country.MakeScope.ScriptValue('te_lum_offers_max')|0]#!"
+ },
+ "te_lum_ours": {
+  "en": "Living Here",
+  "es": "Viven aquí"
+ },
+ "te_lum_scientists": {
+  "en": "Resident Scientists",
+  "es": "Científicos residentes"
+ },
+ "te_lum_scientists_desc": {
+  "en": "The scientists living here teach, publish and draw students.",
+  "es": "Los científicos que viven aquí enseñan, publican y atraen estudiantes."
+ },
+ "te_lum_stand_backed_desc": {
+  "en": "A famous scientist has the government's backing in asking for the bomb.",
+  "es": "Un científico famoso cuenta con el respaldo del gobierno para pedir la bomba."
+ },
+ "te_lum_stand_denounced_desc": {
+  "en": "The government has publicly condemned the scientist who speaks for this movement.",
+  "es": "El gobierno ha condenado públicamente al científico que habla en nombre de este movimiento."
+ },
+ "te_lum_stand_endorsed_desc": {
+  "en": "A scientist who speaks for this movement holds an official post.",
+  "es": "Un científico que habla en nombre de este movimiento ocupa un cargo oficial."
+ },
+ "te_lum_stand_famous_desc": {
+  "en": "The book that speaks for this movement is banned, copied and widely read.",
+  "es": "El libro que habla en nombre de este movimiento está prohibido, se copia y se lee mucho."
+ },
+ "te_lum_stand_heard_desc": {
+  "en": "The government met the scientists who object to the bomb and agreed to slow the work.",
+  "es": "El gobierno se reunió con los científicos que se oponen a la bomba y accedió a frenar los trabajos."
+ },
+ "te_lum_stand_lifted_desc": {
+  "en": "The censor banned a book and was overruled.",
+  "es": "El censor prohibió un libro y su decisión fue revocada."
+ },
+ "te_lum_stand_post_desc": {
+  "en": "A nationalist with a scientific reputation holds an official post.",
+  "es": "Un nacionalista con reputación científica ocupa un cargo oficial."
+ },
+ "te_lum_stand_respected_desc": {
+  "en": "Someone admired for their work speaks for this movement.",
+  "es": "Alguien admirado por su obra habla en nombre de este movimiento."
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "es": "Los oficiales formados en las academias nacionales constituyen una casta segura de sí misma y muy unida, con voz en la política. Escala con la proporción de tus batallones regulares entrenados con $pm_officer_academies$."
+ },
+ "te_officers_caste": {
+  "en": "Officers",
+  "es": "Oficiales"
+ },
+ "te_officers_caste_desc": {
+  "en": "The Hindu officers of the armed forces, with their households. The caste laws treat them as $kshatriyas$.",
+  "es": "Los oficiales hindúes de las fuerzas armadas, con sus hogares. Las leyes de castas los tratan como $kshatriyas$."
+ },
+ "te_officers_class": {
+  "en": "Officers",
+  "es": "Oficiales"
+ },
+ "te_officers_class_desc": {
+  "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
+  "es": "Los oficiales de las fuerzas armadas, con sus hogares. Una [concept_social_class|l] propia, para que una ley de ciudadanía pueda juzgarlos por su servicio."
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -14347,6 +14775,22 @@
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "es": "La flota de apoyo de la mina está en el puerto mientras una investigación examina la pérdida de uno de sus buques."
  },
+ "te_soldiers_caste": {
+  "en": "Soldiers",
+  "es": "Soldados"
+ },
+ "te_soldiers_caste_desc": {
+  "en": "The Hindu rank and file of the army, with their households. The caste laws treat them as $shudras$.",
+  "es": "La tropa hindú del ejército, con sus hogares. Las leyes de castas los tratan como $shudras$."
+ },
+ "te_soldiers_class": {
+  "en": "Soldiers",
+  "es": "Soldados"
+ },
+ "te_soldiers_class_desc": {
+  "en": "The rank and file of the army, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
+  "es": "La tropa del ejército, con sus hogares. Una [concept_social_class|l] propia, para que una ley de ciudadanía pueda juzgarlos por su servicio."
+ },
  "te_spacers_class": {
   "en": "Space Forces",
   "es": "Fuerzas Espaciales"
@@ -14363,6 +14807,14 @@
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "es": "La gente de las Bases de Fuerzas Espaciales, que dota las flotas y combate como sus infantes de marina."
  },
+ "te_ta_army_over_limit_desc": {
+  "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
+  "es": "Nuestro ejército supera el límite de batallones que aceptamos en un $forced_disarmament$. Cada mes de paz por encima del límite suma [concept_infamy|l]: #v 1#! con un ejército que duplique el límite y como máximo #v 1,5#!, hasta que nuestra infamia llegue a #v 50#!. Además, nuestra infamia se desvanece más despacio. Hay que reducir nuestros cuarteles para cumplirlo."
+ },
+ "te_ta_cultural_exchange_desc": {
+  "en": "Artists, students and scholars come and go under our $cultural_exchange_program$ treaties. The more [concept_prestige] our partners have together, the more we gain.",
+  "es": "Artistas, estudiantes y académicos van y vienen en virtud de nuestros tratados de $cultural_exchange_program$. Cuanto más [concept_prestige|l] sumen nuestros socios, más ganamos."
+ },
  "te_ta_dev_aid_influence_desc": {
   "en": "The influence our Development Assistance costs above its first level: 50 a week for each level above 1.",
   "es": "La influencia que cuesta nuestra Asistencia para el desarrollo por encima de su primer nivel: 50 a la semana por cada nivel por encima de 1."
@@ -14371,13 +14823,61 @@
   "en": "Lower-strata standard of living from the Development Assistance we receive: one more than the aid level, for each donor.",
   "es": "Nivel de vida de los estratos bajos por la Asistencia para el desarrollo que recibimos: uno más que el nivel de ayuda, por cada donante."
  },
+ "te_ta_education_aid_given_desc": {
+  "en": "What our Education Aid costs: 10% more for our own schools for each aid level we give.",
+  "es": "Lo que cuesta nuestra Ayuda educativa: un 10% más para nuestras propias escuelas por cada nivel de ayuda que prestamos."
+ },
+ "te_ta_education_aid_received_desc": {
+  "en": "Education access from the Education Aid we receive. Each aid level adds 5%, and each donor 5% more.",
+  "es": "Acceso a la educación gracias a la Ayuda educativa que recibimos. Cada nivel de ayuda añade un 5%, y cada donante, un 5% más."
+ },
+ "te_ta_healthcare_aid_given_desc": {
+  "en": "What our Healthcare Aid costs: 10% more for our own health system for each aid level we give.",
+  "es": "Lo que cuesta nuestra Ayuda sanitaria: un 10% más para nuestro propio sistema sanitario por cada nivel de ayuda que prestamos."
+ },
+ "te_ta_healthcare_aid_received_desc": {
+  "en": "Medicine, doctors and money for the sick, from the Healthcare Aid we receive. A higher aid level gives more.",
+  "es": "Medicinas, médicos y dinero para los enfermos, gracias a la Ayuda sanitaria que recibimos. Un nivel de ayuda más alto aporta más."
+ },
  "te_ta_innovation_given_desc": {
   "en": "The weekly innovation we give away in Modernization Aid, one point for each point of aid agreed.",
   "es": "La innovación semanal que cedemos en la Ayuda a la modernización, un punto por cada punto de ayuda acordado."
  },
+ "te_ta_intelligence_sharing_desc": {
+  "en": "Reports reach us under our $intelligence_sharing_pact$ treaties. The more [concept_intelligence_capacity] our partners have together, the more we gain.",
+  "es": "Nos llegan informes en virtud de nuestros tratados de $intelligence_sharing_pact$. Cuanta más [concept_intelligence_capacity|l] sumen nuestros socios, más ganamos."
+ },
+ "te_ta_joint_exercises_desc": {
+  "en": "Our forces train with others under our $joint_military_exercises$ treaties. The more battalions our partners have together, the more we gain.",
+  "es": "Nuestras fuerzas se adiestran con otras en virtud de nuestros tratados de $joint_military_exercises$. Cuantos más batallones sumen nuestros socios, más ganamos."
+ },
+ "te_ta_nuclear_aid_given_desc": {
+  "en": "The weekly innovation our Nuclear Program Aid costs above its first level: 50 for each level above 1.",
+  "es": "La innovación semanal que cuesta nuestra Ayuda al programa nuclear por encima de su primer nivel: 50 por cada nivel por encima del 1."
+ },
+ "te_ta_nuclear_aid_received_desc": {
+  "en": "Faster progress for our nuclear program from the Nuclear Program Aid we receive. The first aid level adds 100%, and each further level 25%.",
+  "es": "Progreso más rápido de nuestro programa nuclear gracias a la Ayuda al programa nuclear que recibimos. El primer nivel de ayuda añade un 100%, y cada nivel adicional, un 25%."
+ },
+ "te_ta_reserve_currency_desc": {
+  "en": "Other countries peg their currencies to ours. The larger their economies are together, the more [concept_prestige] we gain.",
+  "es": "Otros países fijan la paridad de sus monedas con la nuestra. Cuanto mayores sean sus economías en conjunto, más [concept_prestige|l] ganamos."
+ },
+ "te_ta_security_aid_given_desc": {
+  "en": "What our Security Aid costs: 10% more for our own police for each aid level we give.",
+  "es": "Lo que cuesta nuestra Ayuda de seguridad: un 10% más para nuestra propia policía por cada nivel de ayuda que prestamos."
+ },
+ "te_ta_security_aid_received_desc": {
+  "en": "Weaker turmoil effects from the Security Aid we receive. Each aid level takes off 10%, and each donor 10% more.",
+  "es": "Efectos de la agitación más débiles gracias a la Ayuda de seguridad que recibimos. Cada nivel de ayuda resta un 10%, y cada donante, un 10% más."
+ },
  "te_ta_tech_spread_received_desc": {
   "en": "Technology spread from the Modernization Aid we receive, one point for each point of aid agreed.",
   "es": "Difusión tecnológica por la Ayuda a la modernización que recibimos, un punto por cada punto de ayuda acordado."
+ },
+ "te_ta_un_support_paid_desc": {
+  "en": "We pay for United Nations missions abroad under our $te_un_mission_support$ treaties.",
+  "es": "Pagamos misiones de las Naciones Unidas en el extranjero en virtud de nuestros tratados de $te_un_mission_support$."
  },
  "te_ui_cancel": {
   "en": "Cancel",
@@ -14386,6 +14886,94 @@
  "te_ui_confirm": {
   "en": "Confirm",
   "es": "Confirmar"
+ },
+ "te_un_mission_support": {
+  "en": "UN Mission Support",
+  "es": "Apoyo a las misiones de la ONU"
+ },
+ "te_un_mission_support_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] will pay for the UN mission in a state of [SOURCE_COUNTRY.GetNameNoFormatting]",
+  "es": "[TARGET_COUNTRY.GetNameNoFormatting] pagará la misión de la ONU en un estado de [SOURCE_COUNTRY.GetNameNoFormatting]"
+ },
+ "te_un_mission_support_desc": {
+  "en": "A UN member pays for a United Nations mission already at work in another country. The host and the donor agree the state and the weekly sum. The agreement supports a mission the UN has sent and cannot open one.",
+  "es": "Un miembro de la ONU paga una misión de las Naciones Unidas que ya actúa en otro país. El anfitrión y el donante acuerdan el estado y la suma semanal. El acuerdo apoya una misión que la ONU ya ha enviado y no puede abrir una."
+ },
+ "te_un_mission_support_effects_desc": {
+  "en": "• The donor pays the agreed sum every week.\\n• $te_un_support_effect_tt$\\n• A donor that leads a [concept_power_bloc] gains a little [concept_power_bloc_leverage] over the host.\\n• Improves relations over time (at most +40).\\n• If the mission is accomplished, a donor that has paid at least #v 25%#! of the mission's cost for a year gains #G +2#! [concept_un_standing] and #G +10#! relations with the host. A donor with its own contingent there gains the contingent's reward instead.\\n• Ends with the mission. A later mission in the same state needs a new agreement.",
+  "es": "• El donante paga cada semana la suma acordada.\\n• $te_un_support_effect_tt$\\n• Un donante que lidera un [concept_power_bloc|l] gana un poco de [concept_power_bloc_leverage|l] sobre el anfitrión.\\n• Mejora las relaciones con el tiempo (máx. +40).\\n• Si la misión se cumple, un donante que haya pagado al menos el #v 25%#! del coste de la misión durante un año gana #G +2#! de [concept_un_standing|l] y #G +10#! en las relaciones con el anfitrión. Un donante con su propio contingente allí obtiene en su lugar la recompensa del contingente.\\n• Termina con la misión. Una misión posterior en el mismo estado requiere un nuevo acuerdo."
+ },
+ "te_visa_waiver": {
+  "en": "Visa Waiver",
+  "es": "Exención de visado"
+ },
+ "te_visa_waiver_article_short_desc": {
+  "en": "Citizens of both countries will visit each other without visas",
+  "es": "Los ciudadanos de ambos países se visitarán sin visado"
+ },
+ "te_visa_waiver_desc": {
+  "en": "A mutual agreement that lets the citizens of two countries visit each other without a visa. It covers visits only. Settling in the other country still takes what its migration laws ask.",
+  "es": "Un acuerdo mutuo que permite a los ciudadanos de dos países visitarse sin visado. Solo cubre las visitas. Para establecerse en el otro país sigue siendo necesario lo que pidan sus leyes de migración."
+ },
+ "te_visa_waiver_effects_desc": {
+  "en": "• $te_visa_waiver_tourism_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war or either enacts $law_closed_borders$.",
+  "es": "• $te_visa_waiver_tourism_tt$\\n• Mejora las relaciones con el tiempo (máx. +40).\\n• Termina si los dos países entran en guerra o si cualquiera de ellos promulga $law_closed_borders$."
+ },
+ "te_we_off": {
+  "en": "This game has no Cultural Hegemony.",
+  "es": "Esta partida no tiene Hegemonía cultural."
+ },
+ "te_we_open": {
+  "en": "Open World Events",
+  "es": "Abrir Eventos mundiales"
+ },
+ "te_we_standing": {
+  "en": "When bids are next called",
+  "es": "Cuando se convoquen las próximas pujas"
+ },
+ "te_we_title": {
+  "en": "World Events",
+  "es": "Eventos mundiales"
+ },
+ "te_wp_embarrassed": {
+  "en": "A Speech from the Podium",
+  "es": "Un discurso desde la tribuna"
+ },
+ "te_wp_embarrassed_desc": {
+  "en": "A laureate of ours told the world what they think of the government.",
+  "es": "Un laureado nuestro contó al mundo lo que piensa del gobierno."
+ },
+ "te_wp_laureate": {
+  "en": "Home of a Laureate",
+  "es": "Patria de un laureado"
+ },
+ "te_wp_laureate_desc": {
+  "en": "One of our luminaries accepted the World Prize.",
+  "es": "Una de nuestras eminencias aceptó el Premio Mundial."
+ },
+ "te_wp_nobody": {
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
+  "es": "Aún no hay nadie en el mundo que reúna los requisitos. Una eminencia se toma en consideración tras cinco años de trabajo."
+ },
+ "te_wp_peace_broken_desc": {
+  "en": "We started a war while our prize for peace was still fresh.",
+  "es": "Empezamos una guerra cuando nuestro premio de la paz aún estaba reciente."
+ },
+ "te_wp_peacemaker": {
+  "en": "Honored for Peace",
+  "es": "Honrados por la paz"
+ },
+ "te_wp_peacemaker_desc": {
+  "en": "Our ruler won the World Prize for Peace.",
+  "es": "Nuestro gobernante ganó el Premio Mundial de la Paz."
+ },
+ "te_wp_running": {
+  "en": "On the short list: #v [GetPlayer.MakeScope.ScriptValue('te_wp_short_n')|0]#!",
+  "es": "En la lista de finalistas: #v [GetPlayer.MakeScope.ScriptValue('te_wp_short_n')|0]#!"
+ },
+ "te_wp_seat_here_desc": {
+  "en": "The World Prize is awarded in our country.",
+  "es": "El Premio Mundial se concede en nuestro país."
  },
  "te_yhist_since": {
   "en": "#lore History available since [Country.MakeScope.Var('te_yhist_since_y').GetValue|0].#!",

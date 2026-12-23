@@ -24,7 +24,7 @@ te_ap_window_open = {
 #
 #  A petition amends the law in force. While another law of the same group
 #  is being enacted, the amendment would leave with the outgoing law, and
-#  the enactment events (extra_law_events.28–34, .87–.90, te_fptp_events.2,
+#  the enactment events (extra_law_events.28–34, .87–.90, .93, te_fptp_events.2,
 #  inheritance_events.10–.13, te_judiciary_events.20–.22) already offer
 #  amendments to the incoming one. Each list names every law in the group,
 #  variants included (law_crownland_diets); a law added to a group later
@@ -42,6 +42,18 @@ te_ap_enacting_in_language_policy = {
 	}
 }
 
+te_ap_enacting_in_labour_associations = {
+	OR = {
+		is_enacting_law = law_type:law_guild_system
+		is_enacting_law = law_type:law_combination_acts
+		is_enacting_law = law_type:law_anti_strike_laws
+		is_enacting_law = law_type:law_right_to_associate
+		is_enacting_law = law_type:law_sectoral_bargaining
+		is_enacting_law = law_type:law_corporatized_unions
+		is_enacting_law = law_type:law_factory_councils
+	}
+}
+
 te_ap_enacting_in_citizenship = {
 	OR = {
 		is_enacting_law = law_type:law_subjecthood
@@ -49,6 +61,9 @@ te_ap_enacting_in_citizenship = {
 		is_enacting_law = law_type:law_ethnostate
 		is_enacting_law = law_type:law_national_supremacy
 		is_enacting_law = law_type:law_racial_segregation
+		is_enacting_law = law_type:law_confessional_citizenship
+		is_enacting_law = law_type:law_service_citizenship
+		is_enacting_law = law_type:law_proprietary_citizenship
 		is_enacting_law = law_type:law_cultural_exclusion
 		is_enacting_law = law_type:law_multicultural
 	}
@@ -205,6 +220,47 @@ te_ap_law_ok_language_naturalization_requirement = {
 	NOT = { te_ap_enacting_in_citizenship = yes }
 }
 
+te_ap_law_ok_naturalization_by_residence = {
+	OR = {
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_multicultural
+		has_law = law_type:law_service_citizenship
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_naturalization_by_residence }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
+te_ap_law_ok_citizenship_through_service = {
+	OR = {
+		has_law = law_type:law_subjecthood
+		has_law = law_type:law_official_nationality
+		has_law = law_type:law_racial_segregation
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_confessional_citizenship
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_citizenship_through_service }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
+te_ap_law_ok_citizenship_by_investment = {
+	OR = {
+		has_law = law_type:law_racial_segregation
+		has_law = law_type:law_national_supremacy
+		has_law = law_type:law_cultural_exclusion
+		has_law = law_type:law_confessional_citizenship
+	}
+	active_law:lawgroup_citizenship ?= {
+		NOT = { has_amendment = amendment_type:amendment_citizenship_by_investment }
+	}
+	NOT = { te_ap_enacting_in_citizenship = yes }
+}
+
 te_ap_law_ok_official_bilingualism = {
 	OR = {
 		has_law = law_type:law_multilingual_federalism
@@ -247,6 +303,17 @@ te_ap_law_ok_mandatory_minimums = {
 		NOT = { has_amendment = amendment_type:amendment_mandatory_minimums }
 	}
 	NOT = { te_ap_enacting_in_criminal_justice = yes }
+}
+
+te_ap_law_ok_worker_board_seats = {
+	OR = {
+		has_law = law_type:law_right_to_associate
+		has_law = law_type:law_sectoral_bargaining
+	}
+	active_law:lawgroup_labour_associations ?= {
+		NOT = { has_amendment = amendment_type:amendment_worker_board_seats }
+	}
+	NOT = { te_ap_enacting_in_labour_associations = yes }
 }
 
 te_ap_law_ok_community_service = {
@@ -534,6 +601,38 @@ te_ap_minority_large_and_restive = {
 		value < 0.8
 	}
 	te_ap_minority_restive = yes
+}
+
+# Newcomers still kept at a distance: somewhere in the country a culture sits
+# more than 10 points below its own acceptance because its community is new.
+te_ap_newcomers_waiting = {
+	any_scope_state = {
+		is_incorporated = yes
+		any_scope_culture = {
+			PREV = { "cultural_acceptance_delta(PREV)" < -10 }
+		}
+	}
+}
+
+# Soldiers of a culture or faith the law holds below provisional acceptance, who would
+# gain by a citizenship earned in the ranks. Country scope.
+te_ap_unaccepted_soldiers = {
+	any_scope_pop = {
+		is_pop_type = soldiers
+		pop_acceptance < acceptance_status_4
+	}
+}
+
+# Owners the law holds below provisional acceptance: foreign capitalists and landlords
+# settled here. Country scope.
+te_ap_unaccepted_owners = {
+	any_scope_pop = {
+		OR = {
+			is_pop_type = capitalists
+			is_pop_type = aristocrats
+		}
+		pop_acceptance < acceptance_status_4
+	}
 }
 
 # Nativist pressure: a cultural majority movement draws real support, or

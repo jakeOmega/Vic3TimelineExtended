@@ -100,8 +100,8 @@
   "zh": "每月[concept_ch_soft_power]"
  },
  "country_ch_soft_power_income_add_desc": {
-  "en": "[concept_ch_soft_power] added to the nation's stock each month, while it has the Ministry of Culture.",
-  "zh": "拥有文化部期间，每月为国家的储备增加[concept_ch_soft_power]。"
+  "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
+  "zh": "每月为国家的储备增加[concept_ch_soft_power]。无需文化部，但没有文化部时国家只能获得一半。"
  },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
@@ -302,6 +302,14 @@
  "country_economic_dependence_leverage_gain_mult_desc": {
   "en": "A multiplier for the [concept_power_bloc_leverage] gained from how much another [concept_country] relies on our [concept_market].",
   "zh": "对因另一个[concept_country]依赖我方[concept_market]而获得的[concept_power_bloc_leverage]的倍数。"
+ },
+ "country_emigrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Emigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移出者技能[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_emigrant_skill_mult_desc": {
+  "en": "How much more skilled the people who leave for other countries are than those who stay. The more they are, the more the country's skills fall when people leave. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "离开本国前往他国的人比留下的人技能高多少。越高，人员外流时本国技能下降越多。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_enactment_speed_law_multicultural_mult": {
   "en": "Enactment Speed for [GetLawType('law_multicultural').GetName]",
@@ -594,6 +602,14 @@
  "country_ideology_resistance_mult_desc": {
   "en": "Resistance to foreign cultural influence from the [concept_cultural_hegemony_system]. Reduces the loss of [concept_legitimacy] from the [concept_foreign_cultural_benchmark].",
   "zh": "对来自[concept_cultural_hegemony_system]的外来文化影响的抵抗力。减少因[concept_foreign_cultural_benchmark]而损失的[concept_legitimacy]。"
+ },
+ "country_immigrant_family_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Immigrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移民中的家庭[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_immigrant_family_add_desc": {
+  "en": "How many of the people who move here from abroad come as families rather than as workers alone. Fewer families means more workers and fewer children. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "从国外迁入的人中，有多少是举家前来而非仅劳动者只身前来。家庭越少，意味着劳动者越多、儿童越少。由人口统计标签页的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_inflation_anchoring_add": {
   "en": "Inflation Anchoring",
@@ -1067,6 +1083,38 @@
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "长寿医疗的市场价格每年下降得快多少，让较贫困的人更早负担得起。供人口统计标签页的普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "country_lower_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $lower_class$ [concept_social_class]",
+  "zh": "$lower_class$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_lower_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $lower_class$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$lower_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_middle_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "zh": "$middle_class$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_middle_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$middle_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_middle_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "zh": "$middle_class$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_middle_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$middle_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_migrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Immigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移入者技能[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_migrant_skill_mult_desc": {
+  "en": "How skilled the people who move here from abroad are, compared with the world's other migrants. When some countries take the best trained, fewer are left for the rest. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "从国外迁入的人与世界其他移民相比技能如何。当一些国家吸纳了受训最好者时，留给其他国家的就更少。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "country_nd_crew_strain_monthly_add": {
   "en": "Crew Strain a Month",
   "zh": "每月乘员压力"
@@ -1227,6 +1275,14 @@
   "en": "With Algorithmic Governance, the system that writes the law also judges it.",
   "zh": "在算法治理下，制定法律的系统同时也在裁判法律。"
  },
+ "country_pa_action_backlash_mult": {
+  "en": "Backlash to Actions Against Firms and Organizations",
+  "zh": "对针对企业和组织行动的反弹"
+ },
+ "country_pa_action_backlash_mult_desc": {
+  "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
+  "zh": "当国家对某家企业或某个组织采取行动时，反弹增加或减少多少：其支持者流失的[concept_approval]以及由此产生的[Concept('concept_radical','激进派')]。调查、审计、诉讼、征费和强加责任都计算在内。"
+ },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
   "zh": "我方加入的[Concept('concept_diplomatic_play', '外交博弈')]每周激化度"
@@ -1378,6 +1434,14 @@
  "country_pv_util_cost_mult_desc": {
   "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
   "zh": "每家被认定为公共事业的企业所占用的行政力和权威力增加或减少多少。"
+ },
+ "country_refugee_intake_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Refugee Intake[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]难民接收[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_refugee_intake_mult_desc": {
+  "en": "How readily this country takes in people who fled their homes, compared with other countries. The more it takes, the more of its immigrants are refugees, of every age and no better trained than the world's other migrants. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "与其他国家相比，本国接纳逃离家园者的意愿。接收越多，移民中难民的比例越高，难民来自各个年龄段，受训程度并不高于世界其他移民。由人口统计标签页的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1995,6 +2059,62 @@
   "en": "Points off a member's risk premium: half a swap line from the leader's central bank, which pays for it in premium of its own. It needs a leader with a national bank that does not run a command economy, and a holdout the leader is pressing to converge loses it.",
   "zh": "成员风险溢价减少的点数：来自领导国央行的半条互换额度，领导国为此自行承担溢价。它要求领导国拥有不实行计划经济的国家银行，而被领导国施压要求趋同的拒不加入者则得不到它。"
  },
+ "country_te_officers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$te_officers_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_te_officers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_officers_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的文化[concept_acceptance]"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的文化[concept_acceptance]增加或减少的百分比"
+ },
+ "country_te_officers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的[concept_education_access]"
+ },
+ "country_te_officers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的[concept_education_access]增加或减少的百分比"
+ },
+ "country_te_officers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的资质增长"
+ },
+ "country_te_officers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "zh": "$te_officers_caste$[concept_social_class]的资质增长增加或减少的百分比"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_officers_caste$ [concept_social_class] for $te_officers_caste$",
+  "zh": "$te_officers_caste$[concept_social_class]以外、面向$te_officers_caste$的资质增长"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "zh": "$te_officers_caste$在其他[Concept('concept_social_class', '$concept_social_classes|q$')]中向[Concept('concept_profession', '$concept_professions|q$')]发展的资质增长增加或减少的百分比"
+ },
+ "country_te_officers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_class$ [concept_social_class]",
+  "zh": "$te_officers_class$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_officers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_class$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_officers_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
  "country_te_pb_principle_slots_add": {
   "en": "Extra [concept_power_bloc_principle] Slots",
   "zh": "额外[concept_power_bloc_principle]栏位"
@@ -2035,13 +2155,109 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "zh": "该国研究公地的成员送来的成果中，加到其每周[concept_innovation]上限上的比例，另有研究公地自身增加的十分之一。"
  },
+ "country_te_soldiers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$te_soldiers_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_te_soldiers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_soldiers_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的文化[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的文化[concept_acceptance]增加或减少的百分比"
+ },
+ "country_te_soldiers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的[concept_education_access]"
+ },
+ "country_te_soldiers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的[concept_education_access]增加或减少的百分比"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的资质增长"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "zh": "$te_soldiers_caste$[concept_social_class]的资质增长增加或减少的百分比"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_soldiers_caste$ [concept_social_class] for $te_soldiers_caste$",
+  "zh": "$te_soldiers_caste$[concept_social_class]以外、面向$te_soldiers_caste$的资质增长"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "zh": "$te_soldiers_caste$在其他[Concept('concept_social_class', '$concept_social_classes|q$')]中向[Concept('concept_profession', '$concept_professions|q$')]发展的资质增长增加或减少的百分比"
+ },
+ "country_te_soldiers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "zh": "$te_soldiers_class$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$te_soldiers_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_te_soldiers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "zh": "$te_soldiers_class$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_soldiers_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_te_spacers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "zh": "$te_spacers_class$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$te_spacers_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_te_spacers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "zh": "$te_spacers_class$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_spacers_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "zh": "$te_spacers_class_caste$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$te_spacers_class_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "zh": "$te_spacers_class_caste$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$te_spacers_class_caste$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
+ },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
   "zh": "联合国权威目标"
  },
  "country_un_authority_target_add_desc": {
-  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Outside the UN, or while undermining it, only a negative total counts: good policies then only offset bad ones. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
-  "zh": "加到[concept_un_authority]趋向的目标上，并乘以该国的[Concept('concept_un_weight','世界事务中的权重')]：其占世界[concept_prestige]的份额相对于典型[concept_great_power]（×1）的比值，最高×5。当该国是未破坏该组织的联合国成员时，无论是正面还是负面，都全额计入。在联合国之外或破坏联合国期间，只有负的总和才会计入：此时良好的政策只能抵消恶劣的政策。对每个国家求和，并将所有来源合计限制在−25至+25之间，作为目标的政策项。"
+  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Otherwise only a negative total counts. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
+  "zh": "加到[concept_un_authority]趋向的目标上，并乘以该国的[Concept('concept_un_weight','世界事务中的权重')]：其占世界[concept_prestige]的份额相对于典型[concept_great_power]（×1）的比值，最高×5。当该国是未破坏该组织的联合国成员时，无论是正面还是负面，都全额计入。否则只有负的总和才会计入。对每个国家求和，并将所有来源合计限制在−25至+25之间，作为目标的政策项。"
  },
  "country_un_lobbying_fund_recipients_mult": {
   "en": "UN Lobbying Effectiveness with Aid Recipients",
@@ -2058,6 +2274,22 @@
  "country_un_lobbying_mult_desc": {
   "en": "How well this country lobbies the [concept_un_general_assembly]. Its campaigns move a member's vote this much faster and further, and a member weighing a vote commitment it asks for counts the same share in its favor: +20 for every 25%.",
   "zh": "该国游说[concept_un_general_assembly]的成效。其游说行动能让成员的投票倾向以此幅度更快、更远地移动，而权衡其所求投票承诺的成员也会将同样比例计入对其有利一方：每25%为+20。"
+ },
+ "country_upper_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "zh": "$upper_class$[concept_social_class]的最高[concept_acceptance]"
+ },
+ "country_upper_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to exceed",
+  "zh": "一个阈值，表示$upper_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能超过的数值"
+ },
+ "country_upper_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "zh": "$upper_class$[concept_social_class]的最低[concept_acceptance]"
+ },
+ "country_upper_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to fall below",
+  "zh": "一个阈值，表示$upper_class$[concept_social_class]中的[Concept('concept_pop', '$concept_pops|q$')]的[concept_acceptance]不能低于的数值"
  },
  "country_wage_pressure_add": {
   "en": "Wage Pressure",
@@ -2895,6 +3127,14 @@
   "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
   "zh": "总部为偿还其企业的建设工程所购建造力而产出的$works_investment$数量"
  },
+ "goods_output_works_investment_mult": {
+  "en": "$works_investment$ Output",
+  "zh": "$works_investment$产出"
+ },
+ "goods_output_works_investment_mult_desc": {
+  "en": "A bonus or penalty to the amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works use",
+  "zh": "总部为偿还其企业建设工程所用建造力而投入的$works_investment$数量的奖励或惩罚"
+ },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",
   "zh": "[GetGoods('aeroplanes').GetName]的[concept_trade_advantage]"
@@ -3070,6 +3310,14 @@
  "power_bloc_technology_embargo_strength_add_desc": {
   "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
   "zh": "$te_rc_technology_embargo$会将其目标的[concept_technology_spread]削减集团占世界每周[concept_innovation]的份额乘以该数值（以百分比计）。削减幅度最高为50%。在数值为100时，占世界创新力33%的集团会将扩散削减33%。"
+ },
+ "state_adult_training_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Adult Learning a Year[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]每年成人学习[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_adult_training_add_desc": {
+  "en": "When a state can teach more than its people know, adults make up part of the difference each year. The usual share is 2%, and this adds to it. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "当某地区能传授的知识超过其人口已掌握的知识时，成年人每年会弥补部分差距。通常比例为2%，此项在其基础上增加。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6391,6 +6639,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
   "zh": "被$movement_environmental_name$吸引的[Concept('concept_pop', '人群')]比例的增减。"
  },
+ "state_pop_support_movement_minority_rights_mult": {
+  "en": "$movement_minority_rights$ [concept_pop] Attraction",
+  "zh": "$movement_minority_rights$[concept_pop]吸引力"
+ },
+ "state_pop_support_movement_minority_rights_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_minority_rights$.",
+  "zh": "被$movement_minority_rights$吸引的[Concept('concept_pop', '人群')]比例的增减。"
+ },
  "state_pop_support_movement_technocratic_mult": {
   "en": "$movement_technocratic_name$ [concept_pop] Attraction",
   "zh": "$movement_technocratic_name$[concept_pop]吸引力"
@@ -6447,6 +6703,14 @@
   "en": "How many people this state's Settlement Authority recruits for it each month, when enough eligible people can be found. Those who die in transit never arrive.",
   "zh": "当能找到足够多符合条件的人时，该地区的安置管理局每月为其招募的人数。死在途中的人永远无法抵达。"
  },
+ "state_school_years_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Years of Compulsory School[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]普查：义务教育年限[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_school_years_add_desc": {
+  "en": "Years after the age of 15 that people stay at school before they start work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "人们在15岁之后、开始工作之前继续在校的年数。由人口统计标签页的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_sex_ratio_at_birth_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生时每百名女孩对应的男孩数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6454,6 +6718,230 @@
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "zh": "重男轻女的偏好使每百名女孩对应的出生男孩数比自然的105高出多少。只有在产前性别鉴定出现后才会计入，这需要$microprocessor$。供人口统计页面的人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Command Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]指挥培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult_desc": {
+  "en": "How much more Command a state's people can be trained to. Command moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的指挥水平额外提高多少。随着年轻劳动者接替年长者，指挥每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Commerce Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]商业培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult_desc": {
+  "en": "How much more Commerce a state's people can be trained to. Commerce moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的商业水平额外提高多少。随着年轻劳动者接替年长者，商业每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Crafts Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]手工艺培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult_desc": {
+  "en": "How much more Crafts a state's people can be trained to. Crafts moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的手工艺水平额外提高多少。随着年轻劳动者接替年长者，手工艺每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Letters Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]人文培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult_desc": {
+  "en": "How much more Letters a state's people can be trained to. Letters moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的人文水平额外提高多少。随着年轻劳动者接替年长者，人文每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('academics').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('academics').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('aristocrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('aristocrats').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('bureaucrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('bureaucrats').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('capitalists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('capitalists').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clergymen').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('clergymen').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clerks').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('clerks').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('engineers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('engineers').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('farmers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('farmers').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('machinists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('machinists').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('officers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('officers').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('shopkeepers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "现代科技要求我们的[GetPopType('shopkeepers').GetName]在每座建筑中掌握这么多额外技能，因此合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Mechanics Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]机械培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult_desc": {
+  "en": "How much more Mechanics a state's people can be trained to. Mechanics moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的机械水平额外提高多少。随着年轻劳动者接替年长者，机械每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add_desc": {
+  "en": "[GetPopType('academics').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('academics').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add_desc": {
+  "en": "[GetPopType('aristocrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('aristocrats').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add_desc": {
+  "en": "[GetPopType('bureaucrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('bureaucrats').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add_desc": {
+  "en": "[GetPopType('capitalists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('capitalists').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add_desc": {
+  "en": "[GetPopType('clergymen').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('clergymen').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add_desc": {
+  "en": "[GetPopType('clerks').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('clerks').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add_desc": {
+  "en": "[GetPopType('engineers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('engineers').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add_desc": {
+  "en": "[GetPopType('farmers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('farmers').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add_desc": {
+  "en": "[GetPopType('machinists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('machinists').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add_desc": {
+  "en": "[GetPopType('officers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('officers').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]所需技能：[GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add_desc": {
+  "en": "[GetPopType('shopkeepers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "[GetPopType('shopkeepers').GetName]从事此项工作所需技能高于1836年，因此该地区合格者更少。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\n参见[concept_trained_workforce]。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Science Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "zh": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]科学培训[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult_desc": {
+  "en": "How much more Science a state's people can be trained to. Science moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "zh": "地区人口可受训达到的科学水平额外提高多少。随着年轻劳动者接替年长者，科学每年会向该水平靠近一点。由人口统计标签页的技能人口普查使用。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_sr_ship_construction_add": {
   "en": "Fleet Strength Built a Month",

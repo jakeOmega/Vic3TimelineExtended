@@ -468,11 +468,13 @@ sr_earth_hostile_present = {
 # launch and module fabrication; only retaking the state lifts it.
 sr_launch_site_lost = {
 	sr_colonies_full_enabled = yes
-	sr_has_space_program = yes
+	# Looked up by state, not by a walk of every building: the panel reads it
+	# each frame (#2080).
+	any_scope_state = { exists = b:building_space_program }
 	NOT = {
-		any_scope_building = {
-			is_building_type = building_space_program
-			state = { sr_state_held_by_owner = yes }
+		any_scope_state = {
+			exists = b:building_space_program
+			sr_state_held_by_owner = yes
 		}
 	}
 }

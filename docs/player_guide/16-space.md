@@ -40,7 +40,9 @@ decision Found a Space Program places it in your capital at once, with no
 construction cost, running Earth Orbit. It is removed if the state stops being
 your capital, for example when you lose it in a war or move your capital. It
 employs 40,000 engineers, academics and clerks and consumes Launch Capacity, the
-good your Aerospace Industry makes. That weekly bill is what the program really
+good your Aerospace Industry makes. The name of your space agency follows your
+laws, and the word for its crews (astronauts, cosmonauts, taikonauts) follows your
+primary cultures. The agency's weekly bill is what the program really
 costs; the Budget panel's Breakdown tab lists it under Program Costs, in the
 Space Race row. The building can't be demolished from its panel: to stop paying,
 take the decision Close the Space Program, which removes it and fails every
@@ -253,7 +255,8 @@ were last on stays chosen while you play:
 
 In the Timeline Extended window's Full Screen the four show at once, with no
 tab buttons: Mission Control and Solar System under the overview, Colonies in
-the middle column, and Fleets in the right-hand column above Space Powers.
+the middle column (folded until you open it), and Fleets in the right-hand
+column above Space Powers.
 
 Colonies (open) has a box for every site you hold, with Colonies Held (out of
 40) at the top. Each box has a small icon for the kind of body it is on (the Moon, Mars,
@@ -472,9 +475,12 @@ method or building the milestone needs does, and its progress is lost.
 
 ## First-to-finish rewards
 
-When a milestone completes, its event plays and every other recognized country
-gets a notice two weeks later, from which it can push every milestone it has
-under way by a month of progress or congratulate you for better relations. The finisher keeps a permanent
+When a milestone completes, its event plays. Two weeks later, other recognized
+countries get an event if it was a world first, or if they are the finisher's
+rival, neighbor or power bloc partner, or are running that milestone themselves.
+From it they can push every milestone they have under way by a month of progress,
+or congratulate the finisher for better relations. All others get only a
+notification. The finisher keeps a permanent
 reward. The first country to finish a milestone gets the larger version; anyone
 who finishes it later gets the smaller one. The milestone's entry lists both
 endings, first and later, each with its reward.
@@ -1949,8 +1955,8 @@ free one, or yours under an enemy's occupation), and only Station and Close in
 can be chosen. A fleet closing in there takes the colony's Defenses' fire, and
 no longer guards your own lunar colonies, which can't be seized or destroyed
 while a fleet of yours or your Orbital Battlestation is stationed at Earth. A
-battle at Earth adds to orbital debris. A battle report comes after each battle,
-at most one a week, and the war support breakdown shows Battles in space.
+battle at Earth adds to orbital debris. A battle report comes after your first
+battle, then at most once a month, adding up what was fought since the last, and the war support breakdown shows Battles in space.
 
 ### Blockade, seizure and destruction
 

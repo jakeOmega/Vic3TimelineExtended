@@ -400,8 +400,12 @@
   "es": "Otros gastos"
  },
  "te_budget_chart_other_expense_tt": {
-  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
-  "es": "Lo que las filas de arriba dejan de los gastos semanales del presupuesto: flujos temporales y conceptos sin categorizar."
+  "en": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+  "es": "Lo que el total semanal del juego incluye además de las filas de arriba: flujos temporales y conceptos sin categorizar. Es negativo cuando el total omite parte de una fila.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+ },
+ "te_budget_chart_other_expense_welfare": {
+  "en": "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here.",
+  "es": "\\n\\nLas prestaciones sociales marcan 0 esta semana. Si el país paga prestaciones, los pagos se contabilizan aquí."
  },
  "te_budget_chart_other_income": {
   "en": "Other Income",

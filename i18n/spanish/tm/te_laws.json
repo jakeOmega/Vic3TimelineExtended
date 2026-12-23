@@ -91,6 +91,14 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "es": "Las personas LGBTQ+ tienen protecciones legales básicas, como la despenalización de las relaciones entre personas del mismo sexo. Sin embargo, las protecciones [concept_lgbtq_rights_movement] pueden tener un alcance limitado y no aplicarse plenamente."
  },
+ "law_border_inspection": {
+  "en": "Border Inspection",
+  "es": "Inspección fronteriza"
+ },
+ "law_border_inspection_desc": {
+  "en": "New arrivals are registered and examined at the port or the frontier post. Most go on their way within the day, but the sick, the destitute and those the inspectors take against are sent back.",
+  "es": "A los recién llegados se les registra y examina en el puerto o en el puesto fronterizo. La mayoría sigue su camino en el día, pero los enfermos, los indigentes y quienes caen mal a los inspectores son devueltos."
+ },
  "law_capture_standard_1": {
   "en": "Capture Standard I",
   "es": "Estándar de captura I"
@@ -178,6 +186,22 @@
  "law_comprehensive_rights_desc": {
   "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
   "es": "Las personas LGBTQ+ tienen derechos legales amparados por la legislación [concept_lgbtq_rights_movement], incluidas leyes contra la [concept_discrimination|l] y protecciones frente a los delitos de odio. Sin embargo, pueden carecer de algunos aspectos de la plena igualdad social, como la igualdad matrimonial o los derechos de adopción."
+ },
+ "law_compulsory_secondary_education": {
+  "en": "Compulsory Secondary Education",
+  "es": "Educación secundaria obligatoria"
+ },
+ "law_compulsory_secondary_education_desc": {
+  "en": "Every child stays at school until the age of 17. Nobody in their class starts work at 15 anymore, whatever their family could use.",
+  "es": "Todos los niños permanecen en la escuela hasta los 17 años. Ninguno de su curso empieza ya a trabajar a los 15, por mucho que a su familia le viniera bien."
+ },
+ "law_confessional_citizenship": {
+  "en": "Confessional Citizenship",
+  "es": "Ciudadanía confesional"
+ },
+ "law_confessional_citizenship_desc": {
+  "en": "Whoever professes the state religion is one of us, whatever their nation, and citizens are entered on the rolls by faith. Those of another faith may live here, but even the native-born among them are not full members of the state.",
+  "es": "Quien profesa la religión del estado es uno de los nuestros, sea cual sea su nación, y los ciudadanos se inscriben en los registros por su fe. Los de otra fe pueden vivir aquí, pero ni siquiera los nacidos en el país son miembros de pleno derecho del estado."
  },
  "law_constitutional_review": {
   "en": "Constitutional Review",
@@ -362,6 +386,14 @@
  "law_gold_standard_desc": {
   "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
   "es": "La moneda está respaldada por una cantidad fija de oro, y el gobierno garantiza el cambio del papel moneda por oro a un tipo fijo."
+ },
+ "law_guest_workers": {
+  "en": "Guest Workers",
+  "es": "Trabajadores invitados"
+ },
+ "law_guest_workers_desc": {
+  "en": "Workers are hired for a fixed term, from the nations we have agreements with, for the mines, fields and factories that cannot find enough hands at home. They are expected to leave their families behind, and to go home when the contract ends.",
+  "es": "Se contrata a trabajadores por un plazo fijo, de las naciones con las que tenemos acuerdos, para las minas, los campos y las fábricas que no encuentran suficiente mano de obra en el país. Se espera que dejen atrás a sus familias y que vuelvan a casa cuando termine el contrato."
  },
  "law_guilds_chartered_monopolies": {
   "en": "Guilds and Chartered Monopolies",
@@ -731,6 +763,14 @@
   "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
   "es": "El Banco Nacional supervisa la política monetaria del país y el [concept_banking_cycle|l], y garantiza la estabilidad económica y la [concept_financial_regulation|l]."
  },
+ "law_national_quotas": {
+  "en": "National Quotas",
+  "es": "Cuotas nacionales"
+ },
+ "law_national_quotas_desc": {
+  "en": "Each nation is given a yearly share of places, reckoned from how many of its people already live among us. Those closest to us have places to spare, and the rest wait years for a number.",
+  "es": "A cada nación se le asigna un cupo anual de plazas, calculado según cuántas de sus gentes viven ya entre nosotros. A las más cercanas a nosotros les sobran plazas, y las demás esperan años para conseguir un número."
+ },
  "law_natural_form": {
   "en": "Natural Form",
   "es": "Forma natural"
@@ -1075,6 +1115,14 @@
   "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
   "es": "Mediante propaganda, incentivos o incluso coacción, esta política fomenta tasas de natalidad más altas."
  },
+ "law_proprietary_citizenship": {
+  "en": "Proprietary Citizenship",
+  "es": "Ciudadanía por propiedad"
+ },
+ "law_proprietary_citizenship_desc": {
+  "en": "The state belongs to those who own a part of it. Owners of land and capital are full citizens wherever they were born, and the middle class has a recognized place. Those who own nothing are only residents, the native-born included.",
+  "es": "El estado pertenece a quienes poseen una parte de él. Los dueños de tierras y capital son ciudadanos de pleno derecho dondequiera que hayan nacido, y la clase media tiene un lugar reconocido. Quienes no poseen nada son meros residentes, incluidos los nacidos en el país."
+ },
  "law_protected_class": {
   "en": "Protected Class",
   "es": "Clase protegida"
@@ -1154,6 +1202,30 @@
  "law_robot_tax_desc": {
   "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
   "es": "Una máquina que hace el trabajo de un obrero contribuye al Estado que el obrero antes sostenía con sus impuestos. Los robots siguen en sus puestos, y sus dueños pagan por el privilegio."
+ },
+ "law_sectoral_bargaining": {
+  "en": "Sectoral Bargaining",
+  "es": "Negociación sectorial"
+ },
+ "law_sectoral_bargaining_desc": {
+  "en": "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union.",
+  "es": "Una vez al año, los sindicatos y la patronal se sientan a firmar un único acuerdo para toda la industria. Su paga y su horario obligan a todas las empresas del oficio, haya o no alguien en ellas afiliado a un sindicato."
+ },
+ "law_selective_immigration": {
+  "en": "Selective Immigration",
+  "es": "Inmigración selectiva"
+ },
+ "law_selective_immigration_desc": {
+  "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
+  "es": "Quienes deseen establecerse deben solicitarlo. Los funcionarios puntúan cada solicitud según estudios, oficio e idioma, y admiten a quienes suman más puntos."
+ },
+ "law_service_citizenship": {
+  "en": "Service Citizenship",
+  "es": "Ciudadanía por servicio"
+ },
+ "law_service_citizenship_desc": {
+  "en": "Whoever serves in the armed forces is a full citizen for as long as they serve, whatever their ancestry. Everyone else, the native-born included, lives under the protection of the law without a citizen's full standing.",
+  "es": "Quien sirve en las fuerzas armadas es ciudadano de pleno derecho mientras sirve, sea cual sea su ascendencia. Todos los demás, incluidos los nacidos en el país, viven bajo la protección de la ley sin la condición plena de ciudadano."
  },
  "law_state_ai_monopoly": {
   "en": "State Monopoly",

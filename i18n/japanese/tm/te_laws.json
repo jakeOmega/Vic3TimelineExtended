@@ -91,6 +91,14 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "ja": "LGBTQ+の人々は、同性間の関係の非犯罪化など、基本的な法的保護を受ける。ただし[concept_lgbtq_rights_movement]の保護は範囲が限られ、十分に執行されない場合がある。"
  },
+ "law_border_inspection": {
+  "en": "Border Inspection",
+  "ja": "国境検査"
+ },
+ "law_border_inspection_desc": {
+  "en": "New arrivals are registered and examined at the port or the frontier post. Most go on their way within the day, but the sick, the destitute and those the inspectors take against are sent back.",
+  "ja": "新たな到着者は、港か国境の検問所で登録と検査を受ける。大半はその日のうちに先へ進むが、病人、困窮者、そして検査官に嫌われた者は送り返される。"
+ },
  "law_capture_standard_1": {
   "en": "Capture Standard I",
   "ja": "炭素回収基準I"
@@ -178,6 +186,22 @@
  "law_comprehensive_rights_desc": {
   "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
   "ja": "LGBTQ+の人々は、[concept_lgbtq_rights_movement]の法律により、[concept_discrimination]禁止法やヘイトクライムからの保護を含む法的権利を持つ。ただし、婚姻の平等や養子縁組の権利など、完全な社会的平等の一部を欠くことがある。"
+ },
+ "law_compulsory_secondary_education": {
+  "en": "Compulsory Secondary Education",
+  "ja": "中等義務教育"
+ },
+ "law_compulsory_secondary_education_desc": {
+  "en": "Every child stays at school until the age of 17. Nobody in their class starts work at 15 anymore, whatever their family could use.",
+  "ja": "すべての子供は17歳まで学校に通う。どれほど家計が必要としていても、同級生の誰ももう15歳で働き始めることはない。"
+ },
+ "law_confessional_citizenship": {
+  "en": "Confessional Citizenship",
+  "ja": "宗派市民権"
+ },
+ "law_confessional_citizenship_desc": {
+  "en": "Whoever professes the state religion is one of us, whatever their nation, and citizens are entered on the rolls by faith. Those of another faith may live here, but even the native-born among them are not full members of the state.",
+  "ja": "国教を信奉する者は、出身の民族を問わず我々の一員であり、市民は信仰ごとに台帳に記される。他の信仰を持つ者もここに住めるが、この地で生まれた者でさえ国家の完全な構成員ではない。"
  },
  "law_constitutional_review": {
   "en": "Constitutional Review",
@@ -362,6 +386,14 @@
  "law_gold_standard_desc": {
   "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
   "ja": "通貨は一定量の金で裏付けられ、政府は紙幣を固定の比率で金と交換することを保証する。"
+ },
+ "law_guest_workers": {
+  "en": "Guest Workers",
+  "ja": "外国人契約労働者"
+ },
+ "law_guest_workers_desc": {
+  "en": "Workers are hired for a fixed term, from the nations we have agreements with, for the mines, fields and factories that cannot find enough hands at home. They are expected to leave their families behind, and to go home when the contract ends.",
+  "ja": "国内の人手では足りない鉱山、農地、工場のために、協定を結んだ国々から期限付きで労働者を雇う。彼らは家族を残して来て、契約が終われば帰国することが求められる。"
  },
  "law_guilds_chartered_monopolies": {
   "en": "Guilds and Chartered Monopolies",
@@ -731,6 +763,14 @@
   "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
   "ja": "国立銀行は、国の金融政策と[concept_banking_cycle]を監督し、経済の安定と[concept_financial_regulation]を確保する。"
  },
+ "law_national_quotas": {
+  "en": "National Quotas",
+  "ja": "国別割当"
+ },
+ "law_national_quotas_desc": {
+  "en": "Each nation is given a yearly share of places, reckoned from how many of its people already live among us. Those closest to us have places to spare, and the rest wait years for a number.",
+  "ja": "各民族には、すでに我々の中に暮らすその民族の数に応じて、年ごとの受け入れ枠が与えられる。我々に近い者には枠の余裕があり、そのほかの者は順番を何年も待つ。"
+ },
  "law_natural_form": {
   "en": "Natural Form",
   "ja": "自然な姿"
@@ -1075,6 +1115,14 @@
   "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
   "ja": "宣伝、インセンティブ、場合によっては強制を通じて、出生率の上昇を促す政策。"
  },
+ "law_proprietary_citizenship": {
+  "en": "Proprietary Citizenship",
+  "ja": "有産市民権"
+ },
+ "law_proprietary_citizenship_desc": {
+  "en": "The state belongs to those who own a part of it. Owners of land and capital are full citizens wherever they were born, and the middle class has a recognized place. Those who own nothing are only residents, the native-born included.",
+  "ja": "国家は、その一部を所有する者のものである。土地と資本の所有者は、どこで生まれようと完全な市民であり、中産階級には認められた地位がある。何も持たない者は、この地の生まれであっても単なる居住者にすぎない。"
+ },
  "law_protected_class": {
   "en": "Protected Class",
   "ja": "保護階級"
@@ -1154,6 +1202,30 @@
  "law_robot_tax_desc": {
   "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
   "ja": "労働者の仕事をこなす機械は、かつて労働者が納めていた分を国家に納めます。ロボットは持ち場にとどまり、所有者がその代価を支払います。"
+ },
+ "law_sectoral_bargaining": {
+  "en": "Sectoral Bargaining",
+  "ja": "産業別交渉"
+ },
+ "law_sectoral_bargaining_desc": {
+  "en": "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union.",
+  "ja": "年に一度、労働組合と使用者団体が席に着き、産業全体で一つの協定に署名する。そこで定められた賃金と労働時間は、組合に加入した者がいようといまいと、その業種のすべての企業を拘束する。"
+ },
+ "law_selective_immigration": {
+  "en": "Selective Immigration",
+  "ja": "選択的移民"
+ },
+ "law_selective_immigration_desc": {
+  "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
+  "ja": "定住を望む者は申請しなければならない。役人は学歴、職能、語学力で各申請を採点し、点数の高い者を受け入れる。"
+ },
+ "law_service_citizenship": {
+  "en": "Service Citizenship",
+  "ja": "兵役市民権"
+ },
+ "law_service_citizenship_desc": {
+  "en": "Whoever serves in the armed forces is a full citizen for as long as they serve, whatever their ancestry. Everyone else, the native-born included, lives under the protection of the law without a citizen's full standing.",
+  "ja": "軍に服務する者は、祖先が何であれ、服務している間は完全な市民である。それ以外の者は、この地の生まれも含め、市民としての完全な地位を持たないまま法の保護の下で暮らす。"
  },
  "law_state_ai_monopoly": {
   "en": "State Monopoly",

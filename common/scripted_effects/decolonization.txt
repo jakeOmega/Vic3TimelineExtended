@@ -294,6 +294,10 @@ decol_save_foreign_owner_above = {
 decol_mark_former_colony = {
 	set_variable = { name = former_overlord value = $OVERLORD$ }
 	decol_mark_freed_from = { OVERLORD = $OVERLORD$ }
+	# The World Prize's jury for Peace counts it (te_world_event_effects.txt).
+	hidden_effect = {
+		$OVERLORD$ = { te_wp_freed_one = yes }
+	}
 	set_variable = { name = recently_decolonized days = 7300 }
 	decol_young_state_reset = yes
 }
@@ -2411,9 +2415,8 @@ decol_offer_clear = {
 }
 
 # What a release the empire chose earns it, for a territory released from its
-# row (.402) or a subject freed (.403). peaceful_decolonization_modifier is
-# added once, not stacked: one per release, a row at a time, would pile up
-# +15% prestige each. The colonial_stability_positive_event copies do stack,
+# row (.402) or a subject freed (.403, the AI's review). One Peaceful
+# Decolonization at a time, renewed (decol_renew_peaceful_modifier). The colonial_stability_positive_event copies do stack,
 # as every release eases the pressure on what is left, and the monthly cap on
 # the bar bounds them. decol_record_chosen_release lets .206 say the empire
 # chose its ending.
@@ -2475,16 +2478,139 @@ decol_home_rule = {
 }
 
 decol_chosen_release_rewards = {
+	decol_renew_peaceful_modifier = { DAYS = $DAYS$ }
+	add_modifier = { name = colonial_stability_positive_event months = $MONTHS$ }
+	decol_record_chosen_release = yes
+}
+
+# Peaceful Decolonization: one at a time for a player and the AI alike, each
+# release restoring it to full strength and length (owner, 2026-12-23). The
+# only place that adds it. A renewal never shortens it: for the first five
+# years after a ten-year grant (decol_peaceful_long, set for the difference
+# between the two lengths) more than five are left, so a release worth five
+# renews the ten. Scope: country (the empire). $DAYS$: normal_modifier_time or
+# long_modifier_time.
+decol_renew_peaceful_modifier = {
+	hidden_effect = {
+		if = {
+			limit = { has_modifier = peaceful_decolonization_modifier }
+			remove_modifier = peaceful_decolonization_modifier
+		}
+	}
 	if = {
-		limit = { NOT = { has_modifier = peaceful_decolonization_modifier } }
+		limit = { has_variable = decol_peaceful_long }
+		add_modifier = {
+			name = peaceful_decolonization_modifier
+			days = long_modifier_time
+			is_decaying = yes
+		}
+	}
+	else = {
 		add_modifier = {
 			name = peaceful_decolonization_modifier
 			days = $DAYS$
 			is_decaying = yes
 		}
 	}
-	add_modifier = { name = colonial_stability_positive_event months = $MONTHS$ }
-	decol_record_chosen_release = yes
+	hidden_effect = {
+		if = {
+			limit = { $DAYS$ >= long_modifier_time }
+			set_variable = { name = decol_peaceful_long value = yes days = normal_modifier_time }
+		}
+	}
+}
+
+# Independence for the colonial subject saved as scope:decol_offer_subject:
+# .403's grant and the AI's review (decol_ai_review_subjects). Needs
+# scope:decol_colonial_power, us, for the subject's notice. Scope: country (the
+# empire), as root.
+decol_free_offered_subject = {
+	scope:decol_offer_subject = {
+		post_notification = colonial_independence_granted_notice
+		decol_clear_subject_pressure = yes
+		decol_mark_former_colony = { OVERLORD = root }
+		make_independent = yes
+	}
+	change_relations = {
+		country = scope:decol_offer_subject
+		value = 30
+	}
+	create_diplomatic_catalyst = { type = catalyst_event_positive target = scope:decol_offer_subject }
+	add_lobby_appeasement_from_diplomacy_unidirectional = {
+		FIRST = root
+		SECOND = scope:decol_offer_subject
+		PRO_AMOUNT = 1
+		ANTI_AMOUNT = -1
+		FACTOR = appeasement_relations_increased
+	}
+	ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_very_negative_modifier DAYS = short_modifier_time }
+	decol_chosen_release_rewards = { DAYS = long_modifier_time MONTHS = 8 }
+}
+
+# Dominion status for the colony saved as scope:decol_offer_subject: .404's
+# grant and the AI's review. Vanilla's da_increase_autonomy_of_subject, line for
+# line. Scope: country (the empire), as root.
+decol_raise_offered_subject = {
+	scope:decol_offer_subject = {
+		decol_clear_subject_pressure = yes
+		increase_autonomy = yes
+		add_liberty_desire = -30
+		hidden_effect = {
+			create_diplomatic_catalyst = { type = catalyst_autonomy_change_imposed target = root }
+		}
+	}
+	create_unidirectional_truce = { country = scope:decol_offer_subject months = 60 }
+}
+
+# The AI's monthly review of its colonial subjects, from the entry's pulse
+# (owner, 2026-12-23). A subject at 75 liberty desire or more is freed; failing
+# one, a government that is neither illiberal nor exploiting its colonies raises
+# a colony at 50 or more to a dominion. One change, then none for six months, or
+# a year while our overlord pays to hold our empire together. Who may:
+# decol_ai_may_devolve. Vanilla's AI raises autonomy too, but only from 75 and
+# for a friendly subject it protects or one nearly as strong. Scope: country
+# (the empire), as root. TE_INFO lines, for reading an AI run's log.
+decol_ai_review_subjects = {
+	if = {
+		limit = {
+			decol_ai_may_devolve = yes
+			any_direct_subject = { decol_ai_subject_to_free = yes }
+		}
+		save_scope_as = decol_colonial_power
+		random_direct_subject = {
+			limit = { decol_ai_subject_to_free = yes }
+			save_scope_as = decol_offer_subject
+		}
+		debug_log = "TE_INFO decol_ai_review freed subject=[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		decol_free_offered_subject = yes
+		decol_ai_review_wait_start = yes
+	}
+	else_if = {
+		limit = {
+			decol_ai_may_devolve = yes
+			decol_ai_illiberal = no
+			NOT = { has_law_or_variant = law_type:law_colonial_exploitation }
+			any_direct_subject = { decol_ai_subject_to_raise = yes }
+		}
+		save_scope_as = decol_colonial_power
+		random_direct_subject = {
+			limit = { decol_ai_subject_to_raise = yes }
+			save_scope_as = decol_offer_subject
+		}
+		debug_log = "TE_INFO decol_ai_review dominion subject=[SCOPE.sCountry('decol_offer_subject').GetNameNoFormatting] empire=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		scope:decol_offer_subject = { post_notification = colonial_dominion_granted_notice }
+		decol_raise_offered_subject = yes
+		decol_ai_review_wait_start = yes
+	}
+}
+decol_ai_review_wait_start = {
+	if = {
+		limit = { decol_support_received = yes }
+		set_variable = { name = decol_ai_review_wait value = yes months = 12 }
+	}
+	else = {
+		set_variable = { name = decol_ai_review_wait value = yes months = 6 }
+	}
 }
 
 # A subject that stops being a colonial subject (freed, or made a dominion)

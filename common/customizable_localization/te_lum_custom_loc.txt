@@ -62,6 +62,30 @@ te_lum_job_word = {
 		localization_key = te_lum_job_filmmaker
 	}
 	text = {
+		trigger = { var:te_lum_job ?= 21 }
+		localization_key = te_lum_job_filmstar
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 22 }
+		localization_key = te_lum_job_singer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 23 }
+		localization_key = te_lum_job_athlete
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 31 }
+		localization_key = te_lum_job_explorer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 32 }
+		localization_key = te_lum_job_aviator
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 33 }
+		localization_key = te_lum_job_astronaut
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = concept_te_luminary
 	}
@@ -72,8 +96,32 @@ te_lum_effect_line = {
 	type = character
 	random_valid = no
 	text = {
+		trigger = { has_role = character_role_te_scientist has_variable = te_wp_won }
+		localization_key = te_lum_effect_sci_won
+	}
+	text = {
+		trigger = { has_role = character_role_te_artist has_variable = te_wp_won }
+		localization_key = te_lum_effect_art_won
+	}
+	text = {
 		trigger = { has_role = character_role_te_scientist }
 		localization_key = te_lum_effect_sci
+	}
+	text = {
+		trigger = { has_role = character_role_te_star }
+		localization_key = te_lum_effect_star
+	}
+	text = {
+		trigger = { AND = { var:te_lum_job ?= 33 has_variable = te_lum_first } }
+		localization_key = te_lum_effect_astro_first
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 33 }
+		localization_key = te_lum_effect_astro
+	}
+	text = {
+		trigger = { has_role = character_role_te_pioneer }
+		localization_key = te_lum_effect_pio
 	}
 	text = {
 		trigger = { always = yes }
@@ -82,6 +130,20 @@ te_lum_effect_line = {
 }
 
 # How settled they are.
+# Where they come from, which a character without a home state cannot say.
+te_lum_kind_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { exists = home_state }
+		localization_key = te_lum_kind_from
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_row_job
+	}
+}
+
 te_lum_status_line = {
 	type = character
 	random_valid = no
@@ -116,6 +178,10 @@ te_lum_why_line = {
 		localization_key = te_lum_why_accept
 	}
 	text = {
+		trigger = { AND = { has_role = character_role_te_star var:te_lum_why ?= 3 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_star_field
+	}
+	text = {
 		trigger = { AND = { var:te_lum_why ?= 3 var:te_lum_why_n > 0 } }
 		localization_key = te_lum_why_field
 	}
@@ -126,6 +192,14 @@ te_lum_why_line = {
 	text = {
 		trigger = { AND = { var:te_lum_why ?= 5 var:te_lum_why_n > 0 } }
 		localization_key = te_lum_why_peace
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 6 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_stand
+	}
+	text = {
+		trigger = { AND = { var:te_lum_why ?= 7 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_tax
 	}
 	text = {
 		trigger = { always = yes }
@@ -158,6 +232,14 @@ te_lum_alert_why = {
 		localization_key = te_lum_al_why_peace
 	}
 	text = {
+		trigger = { var:te_lum_why ?= 6 }
+		localization_key = te_lum_al_why_stand
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 7 }
+		localization_key = te_lum_al_why_tax
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_lum_al_why_free
 	}
@@ -182,6 +264,14 @@ te_lum_alert_enough = {
 	text = {
 		trigger = { AND = { has_variable = te_lum_fx_peace var:te_lum_fx_peace >= te_lum_gap } }
 		localization_key = te_lum_al_enough_peace
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_tax var:te_lum_fx_tax >= te_lum_gap } }
+		localization_key = te_lum_al_enough_tax
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_fit var:te_lum_fx_fit >= te_lum_gap } }
+		localization_key = te_lum_al_enough_fit
 	}
 	text = {
 		trigger = { always = yes }
@@ -253,6 +343,42 @@ te_lum_fix_word_peace = {
 	}
 	text = {
 		trigger = { AND = { has_variable = te_lum_fx_peace var:te_lum_fx_peace >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# Whether the tax change alone would keep one who is leaving.
+te_lum_fix_word_tax = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_tax var:te_lum_fx_tax >= te_lum_gap } }
+		localization_key = te_lum_fix_enough
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_fix_short
+	}
+}
+
+# Whether the fit change alone would keep one who is leaving.
+te_lum_fix_word_fit = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { var:te_lum_state ?= 2 } }
+		localization_key = te_lum_empty
+	}
+	text = {
+		trigger = { AND = { has_variable = te_lum_fx_fit var:te_lum_fx_fit >= te_lum_gap } }
 		localization_key = te_lum_fix_enough
 	}
 	text = {
@@ -385,6 +511,30 @@ te_lum_job_low = {
 		trigger = { var:te_lum_job ?= 17 }
 		localization_key = te_lum_low_filmmaker
 	}
+	text = {
+		trigger = { var:te_lum_job ?= 21 }
+		localization_key = te_lum_low_filmstar
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 22 }
+		localization_key = te_lum_low_singer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 23 }
+		localization_key = te_lum_low_athlete
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 31 }
+		localization_key = te_lum_low_explorer
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 32 }
+		localization_key = te_lum_low_aviator
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 33 }
+		localization_key = te_lum_low_astronaut
+	}
 }
 
 # The alert's description. The top bar can keep an alert after its `valid` turns false, so
@@ -412,5 +562,333 @@ te_lum_alert_hint_text = {
 	}
 	text = {
 		localization_key = te_lum_alert_hint_live
+	}
+}
+
+# What we offer them, on the button.
+te_lum_offer_word = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { has_role = character_role_te_star }
+		localization_key = te_lum_offer_contract
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_offer_chair
+	}
+}
+
+# The same, over its tooltip.
+te_lum_offer_head = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { has_role = character_role_te_star }
+		localization_key = te_lum_offer_head_star
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_offer_head_chair
+	}
+}
+
+# The specialty that a star's field is.
+te_lum_sp_word = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 21 }
+		localization_key = ch_sp_cinema
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 22 }
+		localization_key = ch_sp_music
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = ch_sp_sport
+	}
+}
+
+# What the size of a star's field counts.
+te_lum_counts_word = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 21 }
+		localization_key = te_lum_counts_film
+	}
+	text = {
+		trigger = { var:te_lum_job ?= 22 }
+		localization_key = te_lum_counts_song
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_counts_sport
+	}
+}
+
+# The tax that a star resents.
+te_lum_tax_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_law = law_type:law_graduated_taxation }
+		localization_key = law_graduated_taxation
+	}
+	text = {
+		trigger = { has_law = law_type:law_proportional_taxation }
+		localization_key = law_proportional_taxation
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_tax_code_word
+	}
+}
+
+# The likeliest kind of its next star, with the odds.
+te_lum_star_next_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_technology_researched = film } }
+		localization_key = te_lum_star_next_none
+	}
+	text = {
+		trigger = { te_lum_share_film >= te_lum_share_song te_lum_share_film >= te_lum_share_sport }
+		localization_key = te_lum_star_next_film
+	}
+	text = {
+		trigger = { te_lum_share_song >= te_lum_share_sport }
+		localization_key = te_lum_star_next_song
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_star_next_sport
+	}
+}
+
+# Which event we hold.
+te_lum_stand_host_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_games_mode >= 4 te_we_games_mode <= 5 }
+		localization_key = te_lum_host_games
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_host_cup
+	}
+}
+
+# The deed likeliest to make our next pioneer.
+te_lum_pio_next_word = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_away = yes }
+		localization_key = te_lum_pio_next_away
+	}
+	text = {
+		trigger = { has_variable = sr_active_mars_landing }
+		localization_key = te_lum_pio_next_mars
+	}
+	text = {
+		trigger = { has_variable = sr_active_moon_landing }
+		localization_key = te_lum_pio_next_moon
+	}
+	text = {
+		trigger = { has_variable = sr_active_orbital }
+		localization_key = te_lum_pio_next_orbital
+	}
+	text = {
+		trigger = { te_lum_deed_aviator = yes }
+		localization_key = te_lum_pio_next_aviator
+	}
+	text = {
+		trigger = { te_lum_deed_flight = yes }
+		localization_key = te_lum_pio_next_flight
+	}
+	text = {
+		trigger = { te_lum_deeds > 0 }
+		localization_key = te_lum_pio_next_exped
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_pio_next_none
+	}
+}
+
+# Each deed open now, a line of its own, or nothing.
+te_lum_deed_line_away = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_away = yes }
+		localization_key = te_lum_deed_away_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_antarctica = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_antarctica = yes }
+		localization_key = te_lum_deed_antarctica_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_nile = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_nile = yes }
+		localization_key = te_lum_deed_nile_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_congo = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_congo = yes }
+		localization_key = te_lum_deed_congo_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_niger = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_niger = yes }
+		localization_key = te_lum_deed_niger_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_west = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_west = yes }
+		localization_key = te_lum_deed_west_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_tibet = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_tibet = yes }
+		localization_key = te_lum_deed_tibet_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_flight = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_flight = yes }
+		localization_key = te_lum_deed_flight_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_aviator = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deed_aviator = yes }
+		localization_key = te_lum_deed_aviator_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_orbital = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = sr_active_orbital }
+		localization_key = te_lum_deed_orbital_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_moon = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = sr_active_moon_landing }
+		localization_key = te_lum_deed_moon_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_mars = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_variable = sr_active_mars_landing }
+		localization_key = te_lum_deed_mars_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+te_lum_deed_line_none = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_lum_deeds <= 0 }
+		localization_key = te_lum_deed_none_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
+# What a pioneer gives now, on their card.
+te_lum_effect_now_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { var:te_lum_job ?= 33 }
+		localization_key = te_lum_effect_both_now
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_effect_pio_now
 	}
 }

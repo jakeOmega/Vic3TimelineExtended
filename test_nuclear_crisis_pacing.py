@@ -57,6 +57,23 @@ class TestCrisisTransit(unittest.TestCase):
         self.assertIn("remove_variable = nd_crisis_transit_weeks", block(self.effects, "nd_crisis_clear_vars"))
 
 
+class TestPressing(unittest.TestCase):
+    """An AI target every six weeks, a player at most twice (owner, 2026-12-23)."""
+
+    def test_a_player_is_pressed_again_only_when_it_turns_acute(self):
+        triggers = strip_comments(read(ROOT / "common/scripted_triggers/nuclear_deterrence_triggers.txt"))
+        due = " ".join(block(triggers, "nd_crisis_press_due").split())
+        self.assertIn("scope:nd_target = { is_player = yes } has_variable = nd_crisis_pressed_stage } "
+                      "var:nd_crisis_stage > var:nd_crisis_pressed_stage", due)
+        self.assertIn("trigger_else = { var:nd_crisis_pressure_weeks >= nd_crisis_pressure_interval_weeks }", due)
+        effects = strip_comments(read(CRISIS_EFFECTS))
+        tick = block(effects, "nd_crisis_weekly_tick")
+        self.assertIn("nd_crisis_press_due = yes", tick)
+        self.assertLess(tick.index("name = nd_crisis_pressed_stage value = var:nd_crisis_stage"),
+                        tick.index("EVENT = nuclear_crisis.5"))
+        self.assertIn("remove_variable = nd_crisis_pressed_stage", block(effects, "nd_crisis_clear_vars"))
+
+
 class TestNuclearPowersNotice(unittest.TestCase):
     def test_every_other_armed_country_hears_of_it(self):
         effects = strip_comments(read(CRISIS_EFFECTS))

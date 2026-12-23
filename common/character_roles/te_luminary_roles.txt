@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# LUMINARIES: the two roles (docs/systems/mod_systems/luminaries.md)
+# LUMINARIES: the four roles (docs/systems/mod_systems/luminaries.md)
 # ============================================================================
 # Modelled on the game's character_role_notable (02_unique_roles.txt), which is
 # what it gives a public figure with no office: no archetype and no
@@ -30,6 +30,47 @@ character_role_te_scientist = {
 
 character_role_te_artist = {
 	texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+
+	# Below every role of the game's own but above Notable and Politician, so a
+	# luminary reads as one unless they come to rule, command or run a firm.
+	priority = 5
+
+	auto_assigned = no
+	can_be_interest_group_leader = no
+	spawn_characters_to_pool = no
+
+	character_modifier = {
+		character_prominence_add = 10
+	}
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
+
+character_role_te_star = {
+	texture = "gfx/interface/icons/ch_icons/specialty_cinema.dds"
+
+	# Below every role of the game's own but above Notable and Politician, so a
+	# luminary reads as one unless they come to rule, command or run a firm.
+	priority = 5
+
+	auto_assigned = no
+	can_be_interest_group_leader = no
+	spawn_characters_to_pool = no
+
+	character_modifier = {
+		character_prominence_add = 10
+	}
+
+	character_background = {
+		texture = "gfx/interface/character_panel/backgrounds/char_role_politician.dds"
+	}
+}
+
+# An explorer of the base game's expeditions holds this beside their command.
+character_role_te_pioneer = {
+	texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
 
 	# Below every role of the game's own but above Notable and Politician, so a
 	# luminary reads as one unless they come to rule, command or run a firm.

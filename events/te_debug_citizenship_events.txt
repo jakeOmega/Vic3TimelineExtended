@@ -1,0 +1,72 @@
+﻿namespace = te_debug_citizenship
+
+# ======================================================================
+#  TE_SELF_CHECK confessional_primary (#627), once a game: a primary
+#  culture is accepted by its citizenship law's own figure, 60 under
+#  Confessional Citizenship, and not at 100 whatever the law says. Sent
+#  by the law's on_activate with days = 40, since a modifier sum lags.
+#
+#  It reads the capital's pops of a primary culture outside the state
+#  religion, and only where the capital is a homeland of theirs. Under this
+#  law one stands at 60 plus the homeland line and the best religion line
+#  that fits it. The homeland line sums this law's -10 with what
+#  other laws give (No Colonial Affairs 10, Civic Monolingualism -5): the first
+#  play-test read BROKEN because the bounds left it out. The country's religion lines run from
+#  no_shared_religious_trait (the lowest) to shared_religious_trait (the
+#  highest), so with homeland added to both, a pop below 100 + the lowest is
+#  explained only by the 60, and one above 60 + the highest only by a flat
+#  100 or by the language line added on top of the 60. A pop between proves
+#  nothing, and a country without such pops leaves the check to the next.
+#  Fallback on BROKEN: docs/testing/citizenship-playtest.md.
+# ======================================================================
+te_debug_citizenship.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_sc_confessional_primary }
+				has_law = law_type:law_confessional_citizenship
+			}
+			set_variable = {
+				name = te_cit_chk_low
+				value = {
+					value = 100
+					add = modifier:country_acceptance_no_shared_religious_trait_add
+					add = modifier:country_acceptance_homeland_add
+				}
+			}
+			set_variable = {
+				name = te_cit_chk_high
+				value = {
+					value = 60
+					add = modifier:country_acceptance_shared_religious_trait_add
+					add = modifier:country_acceptance_homeland_add
+				}
+			}
+			if = {
+				limit = {
+					any_scope_pop = {
+						te_cit_chk_pop = yes
+						pop_acceptance < ROOT.var:te_cit_chk_low
+					}
+				}
+				set_global_variable = te_sc_confessional_primary
+				debug_log = "TE_SELF_CHECK OK confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] (a primary-culture pop of another faith is accepted below what a flat 100 allows) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else_if = {
+				limit = {
+					any_scope_pop = {
+						te_cit_chk_pop = yes
+						pop_acceptance > ROOT.var:te_cit_chk_high
+					}
+				}
+				set_global_variable = te_sc_confessional_primary
+				debug_log = "TE_SELF_CHECK BROKEN confessional_primary country=[THIS.GetCountry.GetNameNoFormatting] below=[THIS.Var('te_cit_chk_low').GetValue|0] above=[THIS.Var('te_cit_chk_high').GetValue|0] (a primary-culture pop of another faith is accepted above what the law's 60 allows; see docs/testing/citizenship-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			remove_variable = te_cit_chk_low
+			remove_variable = te_cit_chk_high
+		}
+	}
+}

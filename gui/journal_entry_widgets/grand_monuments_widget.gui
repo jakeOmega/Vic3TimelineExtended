@@ -3375,6 +3375,71 @@ types grand_monuments_widget_types
 		}
 	}
 
+	### Our Monuments' Full rows, a list each: the states' own monuments, and
+	### those that stand beside one, with where they stand (a trophy's
+	### container still, so the trophy row's picture and title serve them,
+	### gui/gm_trophy_widgets.gui). A contested one is Awaiting a Decision's.
+	### The section instances each twice, for the ten grandest and for the
+	### rest, with the list to draw in "rows_datamodel".
+	type gm_monument_rows_full = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		block "rows_datamodel" {}
+
+		item = {
+			gm_monument_row = {
+				datacontext = "[Scope.GetState]"
+				visible = "[And( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_disp_listed'), '(CFixedPoint)1' ), NotEqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_status_code'), '(CFixedPoint)4' ) )]"
+			}
+		}
+	}
+
+	type gm_mon_rows_full = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 10
+		block "rows_datamodel" {}
+
+		item = {
+			gm_mon_row_site = {
+				datacontext = "[Scope.GetScriptContainer]"
+				visible = "[NotEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
+				blockoverride "mon_where" {
+					gm_tr_line = {
+						text = "gm_mon_row_where"
+					}
+				}
+				### Carry It Off and Clear It Away: the player's own
+				### (te_own_country_only), at the row's 480 so they stay
+				### centred. The wrapper round it is shown only while one
+				### of them is, for the player, as a monument row's controls
+				### are (test_grand_monuments_layout.ControlsGateTest).
+				blockoverride "mon_controls" {
+					flowcontainer = {
+						visible = "[And( Country.IsLocalPlayer, Or( And( Not( GetMetaPlayer.IsObserver ), GetScriptedGui('gm_mon_take_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'gm_mon', ScriptContainer.MakeScope ).End ) ), And( ObjectsEqual( ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetOwner, Country.Self ), EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_disp_clearable'), '(CFixedPoint)1' ) ) ) )]"
+						direction = vertical
+						ignoreinvisible = yes
+						minimumsize = { 480 -1 }
+						maximumsize = { 480 -1 }
+
+						flowcontainer = {
+							using = te_own_country_only
+							direction = vertical
+							ignoreinvisible = yes
+							spacing = 2
+							minimumsize = { 480 -1 }
+							maximumsize = { 480 -1 }
+
+							gm_mon_take_button = {}
+							gm_mon_clear_button = {}
+						}
+					}
+				}
+			}
+		}
+	}
+
 	### Our Monuments (open): one row per finished monument that waits on
 	### nothing; construction sites are Awaiting Dedication's and contested
 	### monuments Awaiting a Decision's (GM-3). The entry can outlive its last
@@ -3478,70 +3543,94 @@ types grand_monuments_widget_types
 				text = "gm_je_mon_summary"
 			}
 
-			### Full: unset is Full.
+			### Full: unset is Full. The ten grandest first, the states' own
+			### and those beside one counted together, then the rest under Show
+			### All (owner, 2026-12-22, #2041). A GUI can't sort, and gm_states
+			### holds sites and contested monuments a slice would count, so
+			### script writes both halves, grandest first (gm_ov_list_rows).
 			flowcontainer = {
 				visible = "[Not(GetVariableSystem.Exists('gm_monuments_view'))]"
 				direction = vertical
 				ignoreinvisible = yes
-				spacing = 10
-				margin_top = 8
-				datamodel = "[Country.MakeScope.GetList('gm_states')]"
 
-				item = {
-					gm_monument_row = {
-						datacontext = "[Scope.GetState]"
-						visible = "[And( EqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_state_disp_listed'), '(CFixedPoint)1' ), NotEqualTo_CFixedPoint( State.MakeScope.ScriptValue('gm_status_code'), '(CFixedPoint)4' ) )]"
+				gm_monument_rows_full = {
+					margin_top = 8
+					blockoverride "rows_datamodel" {
+						datamodel = "[Country.MakeScope.GetList('gm_full_states')]"
 					}
 				}
-			}
+				gm_mon_rows_full = {
+					margin_top = 10
+					blockoverride "rows_datamodel" {
+						datamodel = "[Country.MakeScope.GetList('gm_full_held')]"
+					}
+				}
 
-			### The monuments that stand beside a state's primary one
-			### (gm_monuments_held, the monthly pass): a row each, under the
-			### states', with where it stands; a contested one is Awaiting a
-			### Decision's. A trophy's container still, so the trophy row's
-			### picture and title serve it (gui/gm_trophy_widgets.gui).
-			flowcontainer = {
-				visible = "[Not(GetVariableSystem.Exists('gm_monuments_view'))]"
-				direction = vertical
-				ignoreinvisible = yes
-				spacing = 10
-				margin_top = 10
-				datamodel = "[Country.MakeScope.GetList('gm_monuments_held')]"
+				### A save from before the lists, until its first refresh: every
+				### row, unsorted.
+				flowcontainer = {
+					visible = "[And( IsDataModelEmpty( Country.MakeScope.GetList('gm_full_states') ), IsDataModelEmpty( Country.MakeScope.GetList('gm_full_held') ) )]"
+					direction = vertical
+					ignoreinvisible = yes
 
-				item = {
-					gm_mon_row_site = {
-						datacontext = "[Scope.GetScriptContainer]"
-						visible = "[NotEqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_status_code'), '(CFixedPoint)4' )]"
-						blockoverride "mon_where" {
-							gm_tr_line = {
-								text = "gm_mon_row_where"
-							}
+					gm_monument_rows_full = {
+						margin_top = 8
+						blockoverride "rows_datamodel" {
+							datamodel = "[Country.MakeScope.GetList('gm_states')]"
 						}
-						### Carry It Off and Clear It Away: the player's own
-						### (te_own_country_only), at the row's 480 so they stay
-						### centred. The wrapper round it is shown only while one
-						### of them is, for the player, as a monument row's controls
-						### are (test_grand_monuments_layout.ControlsGateTest).
-						blockoverride "mon_controls" {
-							flowcontainer = {
-								visible = "[And( Country.IsLocalPlayer, Or( And( Not( GetMetaPlayer.IsObserver ), GetScriptedGui('gm_mon_take_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'gm_mon', ScriptContainer.MakeScope ).End ) ), And( ObjectsEqual( ScriptContainer.MakeScope.Var('gm_tr_origin').GetState.GetOwner, Country.Self ), EqualTo_CFixedPoint( ScriptContainer.MakeScope.ScriptValue('gm_mon_disp_clearable'), '(CFixedPoint)1' ) ) ) )]"
-								direction = vertical
-								ignoreinvisible = yes
-								minimumsize = { 480 -1 }
-								maximumsize = { 480 -1 }
+					}
+					gm_mon_rows_full = {
+						margin_top = 10
+						blockoverride "rows_datamodel" {
+							datamodel = "[Country.MakeScope.GetList('gm_monuments_held')]"
+						}
+					}
+				}
 
-								flowcontainer = {
-									using = te_own_country_only
-									direction = vertical
-									ignoreinvisible = yes
-									spacing = 2
-									minimumsize = { 480 -1 }
-									maximumsize = { 480 -1 }
+				### Inside the container the flag shows, so while it is closed
+				### none of these rows is built or read.
+				flowcontainer = {
+					visible = "[GetVariableSystem.Exists('gm_monuments_all_open')]"
+					direction = vertical
+					ignoreinvisible = yes
 
-									gm_mon_take_button = {}
-									gm_mon_clear_button = {}
-								}
-							}
+					gm_monument_rows_full = {
+						margin_top = 10
+						blockoverride "rows_datamodel" {
+							datamodel = "[Country.MakeScope.GetList('gm_full_states_rest')]"
+						}
+					}
+					gm_mon_rows_full = {
+						margin_top = 10
+						blockoverride "rows_datamodel" {
+							datamodel = "[Country.MakeScope.GetList('gm_full_held_rest')]"
+						}
+					}
+				}
+
+				### Show All changes only what this panel shows, so another
+				### country's tab has it too.
+				flowcontainer = {
+					visible = "[Not( And( IsDataModelEmpty( Country.MakeScope.GetList('gm_full_states_rest') ), IsDataModelEmpty( Country.MakeScope.GetList('gm_full_held_rest') ) ) )]"
+					direction = vertical
+					ignoreinvisible = yes
+					margin_top = 10
+					minimumsize = { 480 -1 }
+
+					button = {
+						using = default_button_action
+						size = { 240 28 }
+						parentanchor = hcenter
+						onclick = "[GetVariableSystem.Toggle('gm_monuments_all_open')]"
+						tooltip = "gm_je_mon_show_tt"
+
+						textbox = {
+							parentanchor = center
+							align = center|nobaseline
+							autoresize = yes
+							max_width = 230
+							using = gm_fontsize_row
+							text = "[SelectLocalization( Not( GetVariableSystem.Exists('gm_monuments_all_open') ), 'gm_je_mon_show_all', 'gm_je_mon_show_top' )]"
 						}
 					}
 				}

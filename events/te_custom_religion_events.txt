@@ -171,8 +171,10 @@ te_custom_religion.10 = {
 		random_list = {
 			50 = {
 				modifier = {
-					add = 50
-					scope:te_cr_protector_scope = { relations:ROOT < 0 }
+					if = {
+						limit = { scope:te_cr_protector_scope = { relations:ROOT < 0 } }
+						add = 50
+					}
 				}
 				custom_tooltip = {
 					text = TE_CR_BACKED_TT

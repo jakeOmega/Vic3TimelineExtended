@@ -1,0 +1,14 @@
+{
+	"name": "TE QA variant (citizenship classes)",
+	"id": "",
+	"version": "0.0.1",
+	"supported_game_version": "1.15.3",
+	"short_description": "Scratch variant: soldiers and officers in social classes of their own.",
+	"tags": [
+		"Gameplay"
+	],
+	"relationships": [],
+	"game_custom_data": {
+		"multiplayer_synchronized": true
+	}
+}

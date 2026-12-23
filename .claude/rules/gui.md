@@ -7,6 +7,7 @@ paths:
 
 Loaded when you read or edit a file under `gui/`.
 
+- For a new panel or a big redesign, start with the `gui-design` skill: the order of work, an optional mock-up for the owner to comment on, and a checklist.
 - Read `docs/guides/gui_style_guide.md` before designing a panel (who it is for, what stays open, what collapses) and `docs/guides/gui_modding_guide.md` for the how.
 - Before reviewing or tidying an existing panel, read `docs/guides/gui_review_lessons.md`: the review method, the recurring faults and their fixes, and the figures that look wrong in a screenshot but are documented design.
 - **Offline GUI lint** (before a play-test of `.gui` edits): `python3 scripts/analysis/check_gui_lint.py` — no game needed. Errors on unbalanced markup, a missing BOM and loc keys, scripted GUIs or concepts that don't exist; warns on markup no mod `.gui` has used before (unproven in game). Details: `docs/guides/python_tools.md`.

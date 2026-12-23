@@ -170,6 +170,7 @@ minority_protection = {
 						OR = {
 							has_law = law_type:law_ethnostate
 							has_law = law_type:law_national_supremacy
+							has_law = law_type:law_confessional_citizenship
 						}
 					}
 					add = {

@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "ru": "Пакетные частные инвестиции"
  },
+ "rule_te_luminaries_rule": {
+  "en": "Luminaries",
+  "ru": "Светила"
+ },
  "rule_te_principle_slots_rule": {
   "en": "Power Bloc Principle Slots",
   "ru": "Ячейки принципов силового блока"
@@ -120,8 +124,8 @@
   "ru": "Без ограничений"
  },
  "setting_assimilation_cultures_unrestricted_desc": {
-  "en": "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, so the pop's panel does not show it. Hybrid pops from another setting join the majority at the usual rate.",
-  "ru": "[concept_pop] может присоединиться к крупнейшей основной [Concept('concept_culture','культуре')] в своей области, каким бы ни было её наследие, как в базовой игре. Для группы населения другой группы наследия мод делает это раз в год, поэтому панель группы населения этого не показывает. Гибридные группы населения из другой настройки присоединяются к большинству с обычной скоростью."
+  "en": "A [concept_pop] can join the largest primary [concept_culture] in its state whatever its heritage, as in the base game. For a pop of another heritage group the mod does this once a year, shown on the pop's Culture row by an icon of its own. Hybrid pops from another setting join the majority at the usual rate.",
+  "ru": "[concept_pop] может присоединиться к крупнейшей основной [Concept('concept_culture','культуре')] в своей области, каким бы ни было её наследие, как в базовой игре. Для группы населения другой группы наследия мод делает это раз в год, что показано отдельным значком в строке культуры этой группы населения. Гибридные группы населения из другой настройки присоединяются к большинству с обычной скоростью."
  },
  "setting_banking_system_disabled": {
   "en": "Banking System Disabled",
@@ -514,6 +518,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "ru": "Каждый год страна измеряет, сколько приезжих, не похожих на её основные культуры, прибывает и оседает. Это трение повышает поддержку движений культурного большинства и фашистов, а также воинственность их организаций. Радикальное настроение и тяжёлые времена тоже повышают эту поддержку."
+ },
+ "setting_te_luminaries_disabled": {
+  "en": "Luminaries Disabled",
+  "ru": "Светила отключены"
+ },
+ "setting_te_luminaries_disabled_desc": {
+  "en": "No scientist or artist characters appear. Turned off mid-game, those who exist return to private life within a month.",
+  "ru": "Персонажи-учёные и деятели искусства не появляются. При отключении посреди игры уже существующие в течение месяца возвращаются к частной жизни."
+ },
+ "setting_te_luminaries_enabled": {
+  "en": "Luminaries Enabled",
+  "ru": "Светила включены"
+ },
+ "setting_te_luminaries_enabled_desc": {
+  "en": "Named scientists and artists make their names in countries with good schools. They help the country they live in, and move abroad if another suits them better.",
+  "ru": "Именитые учёные и деятели искусства делают себе имя в странах с хорошими школами. Они помогают стране, в которой живут, и уезжают за границу, если другая подходит им больше."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

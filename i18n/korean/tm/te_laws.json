@@ -187,6 +187,22 @@
   "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
   "ko": "LGBTQ+ 개인은 [concept_lgbtq_rights_movement] 입법에 따라 [concept_discrimination] 금지법과 혐오 범죄로부터의 보호를 비롯한 법적 권리를 가집니다. 다만 동성혼이나 입양권처럼 완전한 사회적 평등의 일부가 빠져 있을 수 있습니다."
  },
+ "law_compulsory_secondary_education": {
+  "en": "Compulsory Secondary Education",
+  "ko": "중등 의무 교육"
+ },
+ "law_compulsory_secondary_education_desc": {
+  "en": "Every child stays at school until the age of 17. Nobody in their class starts work at 15 anymore, whatever their family could use.",
+  "ko": "모든 아이는 17세까지 학교에 다닙니다. 그 계층의 누구도 가족의 형편이 어떻든 더 이상 15세에 일을 시작하지 않습니다."
+ },
+ "law_confessional_citizenship": {
+  "en": "Confessional Citizenship",
+  "ko": "신앙 시민권"
+ },
+ "law_confessional_citizenship_desc": {
+  "en": "Whoever professes the state religion is one of us, whatever their nation, and citizens are entered on the rolls by faith. Those of another faith may live here, but even the native-born among them are not full members of the state.",
+  "ko": "민족이 무엇이든 국교를 믿는 사람은 우리 편이며, 시민은 신앙에 따라 명부에 오릅니다. 다른 신앙을 가진 사람도 이 땅에 살 수 있지만, 이곳에서 태어났더라도 국가의 온전한 구성원은 아닙니다."
+ },
  "law_constitutional_review": {
   "en": "Constitutional Review",
   "ko": "위헌 심사"
@@ -1099,6 +1115,14 @@
   "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
   "ko": "선전과 유인책, 때로는 강압까지 동원해 출산율을 높이는 정책입니다."
  },
+ "law_proprietary_citizenship": {
+  "en": "Proprietary Citizenship",
+  "ko": "유산자 시민권"
+ },
+ "law_proprietary_citizenship_desc": {
+  "en": "The state belongs to those who own a part of it. Owners of land and capital are full citizens wherever they were born, and the middle class has a recognized place. Those who own nothing are only residents, the native-born included.",
+  "ko": "국가는 그 일부를 소유한 사람의 것입니다. 토지와 자본의 소유자는 어디에서 태어났든 완전한 시민이며, 중산층은 인정받는 자리를 갖습니다. 아무것도 가지지 못한 사람은 이곳에서 태어났더라도 거주자에 지나지 않습니다."
+ },
  "law_protected_class": {
   "en": "Protected Class",
   "ko": "보호 계층"
@@ -1179,6 +1203,14 @@
   "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
   "ko": "노동자의 일을 하는 기계는 그 노동자가 한때 냈던 몫을 국가에 냅니다. 로봇은 자리를 지키고, 소유주는 그 특권의 값을 치릅니다."
  },
+ "law_sectoral_bargaining": {
+  "en": "Sectoral Bargaining",
+  "ko": "산업별 교섭"
+ },
+ "law_sectoral_bargaining_desc": {
+  "en": "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union.",
+  "ko": "해마다 한 번 노동조합과 고용주 연합이 마주 앉아 산업 전체에 적용되는 협약 하나에 서명합니다. 여기서 정한 임금과 근로 시간은 조합에 가입한 노동자가 있든 없든 그 업종의 모든 회사를 구속합니다."
+ },
  "law_selective_immigration": {
   "en": "Selective Immigration",
   "ko": "선별 이민"
@@ -1186,6 +1218,14 @@
  "law_selective_immigration_desc": {
   "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
   "ko": "정착을 원하는 사람은 신청해야 합니다. 관리는 학력, 직업, 언어로 각 신청서에 점수를 매겨 점수가 가장 높은 사람을 받아들입니다."
+ },
+ "law_service_citizenship": {
+  "en": "Service Citizenship",
+  "ko": "복무 시민권"
+ },
+ "law_service_citizenship_desc": {
+  "en": "Whoever serves in the armed forces is a full citizen for as long as they serve, whatever their ancestry. Everyone else, the native-born included, lives under the protection of the law without a citizen's full standing.",
+  "ko": "군에 복무하는 사람은 혈통과 관계없이 복무하는 동안 완전한 시민입니다. 그 밖의 모든 사람은 이곳에서 태어났더라도 온전한 시민 지위 없이 법의 보호 아래 살아갑니다."
  },
  "law_state_ai_monopoly": {
   "en": "State Monopoly",

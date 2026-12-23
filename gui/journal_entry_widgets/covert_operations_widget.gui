@@ -2071,6 +2071,15 @@ types covert_operations_widget_types
 		covert_panel = {
 			spacing = 10
 
+			### The service's own name (te_covert_agency_name).
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				align = hcenter|nobaseline
+				using = covert_fontsize_heading
+				text = "je_iw_agency_name"
+			}
+
 			### Row 1: standing · funding · Tradecraft · a recent catch. The
 			### covert icons (PR #586), listed in docs/systems/covert_gui_icons.md.
 			### One of each of the first three always shows; the catch comes and

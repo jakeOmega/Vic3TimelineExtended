@@ -269,7 +269,7 @@ arch_events.1 = {
 		gm_system_enabled = yes
 		exists = scope:gm_arch_pick
 		scope:gm_arch_pick = {
-			gm_arch_site_open = yes
+			gm_arch_site_open = { WHO = root }
 			gm_arch_may_dig_ground = { WHO = root }
 		}
 	}

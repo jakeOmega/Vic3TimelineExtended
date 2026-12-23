@@ -76,24 +76,26 @@
 # middle laws add to country_acceptance_no_shared_heritage_trait_add on top of
 # the citizenship law in force (+5, +10). The mod's citizenship laws
 # (common/laws/modified.txt) are not vanilla's: no shared heritage reads -20 to
-# 0, and Civil Rights Movement and Social Justice Movements add +10 each by era
-# 9, so under four of the six citizenship laws a pop sharing no heritage trait
-# already gets +20, against +20 to +25 for one sharing a heritage trait or
-# group, and the bonus lifts it above them. Read in game whether the engine
-# then gives a pop that shares the trait the higher no-shared value
+# 0, and Social Justice Movements adds +5 by era 9, so under four of the six
+# citizenship laws a pop sharing no heritage trait gets +5, against +15 to +20
+# for one sharing a heritage trait or group, and Morphological Freedom's +10
+# brings it to 15, no higher than either. Under Affirmative Action all three
+# read 20 (Cultural, Assimilatory and Universal Citizenship), and the bonus lifts no
+# shared heritage above them. Read in game whether the engine then gives a pop
+# that shares the trait the higher no-shared value
 # (docs/testing/era-13-playtest.md; scripting_best_practices.md, Citizenship
 # Acceptance: Read the Mod's Laws, Not Vanilla's). By era 12 most countries
 # accept or assimilate nearly everyone, so these lines are flavor (owner,
 # 2026-11-24); the laws stand on their other lines.
 #
 # CLADE CITIZENSHIP TAKES HERITAGE OUT OF ACCEPTANCE (spec § 7.3). A static
-# bonus can't do it in this engine. Under the mod's citizenship laws, with Civil
-# Rights Movement and Social Justice Movements, a shared heritage trait, a
-# shared trait group and none read 20 / 20-25 / 20 under four of the six
+# bonus can't do it in this engine. Under the mod's citizenship laws, with
+# Social Justice Movements, a shared heritage trait, a
+# shared trait group and none read 20 / 15-20 / 5 under four of the six
 # (Sovereign Subjecthood; Cultural, Assimilatory and Universal Citizenship),
-# 40 / 30 / 10 under Ancestral and 60 / 60 / 0 under Racialized Citizenship:
-# a flat +20 to no shared heritage would rank those pops 20 points above a
-# shared trait under the first four, and still leave 30 to 60 points of
+# 40 / 25 / -5 under Ancestral and 60 / 55 / -15 under Racialized Citizenship:
+# a flat +20 to no shared heritage would rank those pops 5 points above a
+# shared trait under the first four, and still leave 25 to 55 points of
 # heritage under the other two. So the law carries Morphological Freedom's +10
 # (no pop is worse off than under it), and te_clade_parity_refresh
 # (common/scripted_effects/te_bodily_autonomy_effects.txt, the monthly country

@@ -116,6 +116,7 @@ SECTIONS = {
         "te_demog_um_devout",
         # Custom religion: the founder's authority and the settlement (te_cr_refresh_standing)
         "te_cr_revelation", "te_cr_national_church", "te_cr_plural_settlement", "te_cr_peoples_church",
+        "te_cr_royal_supremacy", "te_cr_hallowed_ground",
         # Living-standard expectations by strata
         "sol_expectations_*",
         # Civil rights strategies
@@ -125,6 +126,8 @@ SECTIONS = {
         # Clade Citizenship's heritage parity, scaled monthly to each heritage
         # figure's gap (te_bodily_autonomy_effects.txt)
         "te_clade_parity_*",
+        # Service and Proprietary Citizenship and their amendments: the Hindu castes' acceptance limits (te_cit_caste_sync)
+        "te_cit_caste_*",
     ),
     "economy": (
         # Agricultural diffusion: arable land and yields a farming technology spreads
@@ -172,8 +175,10 @@ SECTIONS = {
         "sr_resort_room_*",
         # The Mind Upload Nexus's research at its hosted minds (the Demographics rule's uploaded minds, under Full)
         "te_demog_um_research",
-        # The scientists and artists who live here (te_lum_bonus)
-        "te_lum_scientists", "te_lum_artists",
+        # The scientists, artists, stars and pioneers who live here (te_lum_bonus)
+        "te_lum_scientists", "te_lum_artists", "te_lum_stars", "te_lum_pioneers", "te_lum_astronauts",
+        # The seat of the World Prize (te_wp_country_month)
+        "te_wp_seat_here",
     ),
     "international": (
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -514,8 +519,8 @@ SOURCE_GROUPS = {
     # A founded religion's founder and settlement
     "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
-    # The scientists and artists who live here (te_lum_bonus)
-    "luminaries": ("te_lum_*",),
+    # The scientists, artists, stars and pioneers who live here (te_lum_bonus)
+    "luminaries": ("te_lum_*", "te_wp_seat_here"),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
     # text, so a band split across two groups would show under the wrong flag
@@ -524,6 +529,8 @@ SOURCE_GROUPS = {
     # A Creditors' Consortium's Development Lending
     "development_lending": ("te_cred_dl_receiver_*",),
     "resettlement": ("resettlement_*",),
+    # Service and Proprietary Citizenship among the Hindu castes
+    "citizenship": ("te_cit_caste_*",),
     # Uploaded minds and Clade Citizenship's heritage parity
     "transhumanism": ("te_demog_um_*", "te_clade_parity_*"),
     # The Colonial Empire's endings, the two decisions
@@ -589,7 +596,8 @@ TYPE_ROWS = {
             "state_education_access_add",
         ),
         "acceptance": (
-            "country_acceptance_not_homeland_add", "country_acceptance_shared_heritage_trait_add",
+            "country_acceptance_not_homeland_add", "country_acceptance_homeland_add",
+            "country_acceptance_shared_heritage_trait_add",
             "country_acceptance_shared_heritage_trait_group_add", "country_acceptance_no_shared_heritage_trait_add",
         ),
         "unrest": (
@@ -597,7 +605,7 @@ TYPE_ROWS = {
             "state_loyalists_from_political_movements_mult",
         ),
         "population": (
-            "state_migration_pull_mult", "state_pop_qualifications_mult",
+            "state_migration_pull_mult", "country_mass_migration_attraction_mult", "state_pop_qualifications_mult",
         ),
         # Most only under the Demographics rule, whose measures carry them
         "demography": (
@@ -681,6 +689,17 @@ NOT_A_ROW = {
                                            "Full setting, where state mortality shows it",
     "country_colonial_*_effectiveness_add": "the Colonial Empire tab's Colonial Programs rows, each program's term "
                                             "(the Anti-Colonial Policy's hypocrite tax on them)",
+    # The treaty articles that scale with the partners (owner, 2026-12-22)
+    "country_cultural_pull_add": "the Cultural Hegemony breakdown's Other Modifiers",
+    "country_intelligence_capacity_add": "the Covert Warfare journal entry's Intelligence Capacity",
+    "country_institution_*_institution_ministry_of_intelligence_and_security_mult": "Shared Intelligence's own line",
+    "state_yearly_cultural_acceptance_add": "the Cultural Exchange Programs modifier's own line",
+    "unit_army_experience_gain_mult": "Joint Exercises' own line",
+    "country_admiral_rank_impact_mult": "Joint Exercises' own line",
+    "country_military_goods_cost_mult": "Joint Exercises' own line",
+    # A class's acceptance limits (Service and Proprietary Citizenship among the castes): the modifier's own lines
+    "country_*_acceptance_min_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
+    "country_*_acceptance_max_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
     "country_credit_standing_add": "the Banking tab", "country_finance_momentum_monthly_add": "the Banking tab",
     "country_enactment_speed_law_multicultural_mult": "the Civil Rights journal entry (Federal Protection, "

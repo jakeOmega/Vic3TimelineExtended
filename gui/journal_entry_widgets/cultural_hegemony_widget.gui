@@ -22,7 +22,7 @@
 ###                               picker is te_ch_sp_picker_popup
 ###     te_ch_sec_softpower       the Soft Power stock, institutes and acts
 ###     te_ch_sec_programmes      funding stepper and the four programs
-###     te_ch_sec_worldevents     the Fair, the Games and the Cup: status, instruction, boycott
+###     te_ch_sec_worldevents     the Fair, the Games, the Cup and the World Prize in brief, and the window's button
 ###   te_ch_reference_sections
 ###     te_ch_sec_models          political models: today's pie and its legend,
 ###                               then the annual history chart (ch_models_closed)
@@ -2678,7 +2678,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_language"
+					text = "ch_spv_language_row_name"
 				}
 			}
 			widget = {
@@ -2699,7 +2699,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_cuisine"
+					text = "ch_spv_cuisine_row_name"
 				}
 			}
 			widget = {
@@ -2741,7 +2741,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_faith"
+					text = "ch_spv_faith_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -2773,7 +2773,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_science"
+					text = "ch_spv_science_row_name"
 				}
 			}
 			widget = {
@@ -2836,7 +2836,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_fashion"
+					text = "ch_spv_fashion_row_name"
 				}
 			}
 			widget = {
@@ -4111,7 +4111,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_language
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_language"
+						text = "ch_spv_language_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_language_tile_fig"
@@ -4208,7 +4208,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_cuisine
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_cuisine"
+						text = "ch_spv_cuisine_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_cuisine_tile_fig"
@@ -4402,7 +4402,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_faith
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_faith"
+						text = "ch_spv_faith_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_faith_tile_fig"
@@ -4499,7 +4499,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_science
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_science"
+						text = "ch_spv_science_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_science_tile_fig"
@@ -4790,7 +4790,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_fashion
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_fashion"
+						text = "ch_spv_fashion_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_fashion_tile_fig"
@@ -5876,11 +5876,11 @@ types cultural_hegemony_widget_types
 		}
 	}
 
-	### World Events: the World's Fair, the Olympic Games and the World Cup. Each
-	### has a status line (ch_we_<e>_status: waiting, call open, our bid, the
-	### host), the standing instruction for its call with a button that moves it
-	### on (ch_we_standing_sgui, op 1 to 3), and, while another country is
-	### building for it, a Call a Boycott row (ch_we_boycott_sgui).
+	### World Events, in brief: a status line each for the World's Fair, the
+	### Olympic Games, the World Cup (ch_we_<e>_status) and the World Prize
+	### (te_wp_status), and, on our own tab, the button that opens the window
+	### where bids, standing instructions and boycotts are
+	### (gui/te_world_events.gui).
 	type te_ch_sec_worldevents = flowcontainer {
 		direction = vertical
 		ignoreinvisible = yes
@@ -5929,51 +5929,6 @@ types cultural_hegemony_widget_types
 				text = "je_ch_we_fair_row"
 				tooltip = "je_ch_we_fair_row_tt"
 			}
-			ch_programme_row = {
-				blockoverride "programme_label" {
-					text = "je_ch_we_standing_label"
-					tooltip = "je_ch_we_standing_label_tt"
-				}
-				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_fair_standing_text')]" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
-
-						ch_action_button = {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							text = "ch_we_btn_change"
-						}
-					}
-				}
-			}
-			ch_programme_row = {
-				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-				blockoverride "programme_label" {
-					text = "je_ch_we_boycott_label"
-					tooltip = "je_ch_we_boycott_label_tt"
-				}
-				blockoverride "programme_status" { text = "" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
-
-						ch_action_button = {
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
-							text = "ch_we_btn_boycott"
-						}
-					}
-				}
-			}
-
 			textbox = {
 				parentanchor = hcenter
 				autoresize = yes
@@ -5985,51 +5940,6 @@ types cultural_hegemony_widget_types
 				text = "je_ch_we_games_row"
 				tooltip = "je_ch_we_games_row_tt"
 			}
-			ch_programme_row = {
-				blockoverride "programme_label" {
-					text = "je_ch_we_standing_label"
-					tooltip = "je_ch_we_standing_label_tt"
-				}
-				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_games_standing_text')]" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
-
-						ch_action_button = {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-							text = "ch_we_btn_change"
-						}
-					}
-				}
-			}
-			ch_programme_row = {
-				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-				blockoverride "programme_label" {
-					text = "je_ch_we_boycott_label"
-					tooltip = "je_ch_we_boycott_label_tt"
-				}
-				blockoverride "programme_status" { text = "" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
-
-						ch_action_button = {
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
-							text = "ch_we_btn_boycott"
-						}
-					}
-				}
-			}
-
 			textbox = {
 				parentanchor = hcenter
 				autoresize = yes
@@ -6041,47 +5951,35 @@ types cultural_hegemony_widget_types
 				text = "je_ch_we_cup_row"
 				tooltip = "je_ch_we_cup_row_tt"
 			}
-			ch_programme_row = {
-				blockoverride "programme_label" {
-					text = "je_ch_we_standing_label"
-					tooltip = "je_ch_we_standing_label_tt"
-				}
-				blockoverride "programme_status" { text = "[Country.GetCustom('ch_we_cup_standing_text')]" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_standing_sgui')]"
-
-						ch_action_button = {
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-							tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-							text = "ch_we_btn_change"
-						}
-					}
-				}
+			textbox = {
+				parentanchor = hcenter
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 480 -1 }
+				maximumsize = { 480 -1 }
+				align = left|nobaseline
+				using = ch_fontsize_row
+				text = "je_te_wp_row"
+				tooltip = "je_te_wp_row_tt"
 			}
-			ch_programme_row = {
-				visible = "[GetScriptedGui('ch_we_boycott_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-				blockoverride "programme_label" {
-					text = "je_ch_we_boycott_label"
-					tooltip = "je_ch_we_boycott_label_tt"
-				}
-				blockoverride "programme_status" { text = "" }
-				blockoverride "programme_controls" {
-					widget = {
-						size = { 112 28 }
-						parentanchor = vcenter
-						using = te_own_country_only
-						datacontext = "[GetScriptedGui('ch_we_boycott_sgui')]"
+			widget = {
+				using = te_own_country_only
+				size = { 480 42 }
+				parentanchor = hcenter
 
-						ch_action_button = {
-							enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
-							tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
-							text = "ch_we_btn_boycott"
-						}
+				button = {
+					using = default_button_action
+					size = { 240 34 }
+					parentanchor = center
+					tooltip = "te_we_open_tt"
+					onclick = "[GetVariableSystem.Clear('te_we_page')]"
+					onclick = "[GetVariableSystem.Set('te_popup', 'world_events')]"
+
+					textbox = {
+						size = { 100% 100% }
+						align = center|nobaseline
+						using = ch_fontsize_row
+						text = "te_we_open"
 					}
 				}
 			}

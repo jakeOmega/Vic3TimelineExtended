@@ -2,189 +2,19 @@
 
 # ============================================================================
 # CULTURAL HEGEMONY: WORLD EVENTS
-# .1 to .3   the call for bids (the World's Fair, the Olympic Games, the World Cup)
-# .5         the award, to every player
+# .5         the award, to every player who bid (the call is the alert
+#            te_we_bids_open and the World Events window)
 # .10 to .14 a host's build: overruns, a labor dispute, a corruption scandal,
 #            residents displaced, a design the world admires
-# .20        the host's year: a triumph, a scandal, a protest or empty stands
+# .20        the event is held: a triumph, a scandal, a protest or empty stands
+# .30, .31   hidden: a host's bill and a team's prestige, which need the country
+#            as ROOT (ch_we_tick's comment)
+# Each desc of .10 to .14 and .20 opens on a line saying which it is
+# (ch_we_runup_line, ch_we_held_line).
 # All are fired by ch_we_tick (common/scripted_effects/ch_world_event_effects.txt),
 # none by an on_action. var:ch_we_event_code names the event in the text
 # (ch_we_event_name).
 # ============================================================================
-
-ch_world_events.1 = {
-	type = country_event
-	placement = root
-
-	title = ch_world_events.1.t
-	desc = ch_world_events.1.d
-	flavor = ch_world_events.1.f
-
-	event_image = { video = "unspecific_world_fair" }
-	icon = "gfx/interface/icons/event_icons/event_default.dds"
-
-	duration = 3
-
-	# A: no bid
-	option = {
-		name = ch_world_events.call.a
-		default_option = yes
-		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
-		custom_tooltip = ch_we_no_bid_tt
-	}
-
-	# B: a bid of tier 1
-	option = {
-		name = ch_world_events.call.b
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_1
-		}
-		ch_we_place_bid = { E = fair TIER = 1 }
-		custom_tooltip = ch_we_fair_chance_1_tt
-		custom_tooltip = ch_we_win_cost_1_tt
-	}
-
-	# C: a bid of tier 2
-	option = {
-		name = ch_world_events.call.c
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_2
-		}
-		ch_we_place_bid = { E = fair TIER = 2 }
-		custom_tooltip = ch_we_fair_chance_2_tt
-		custom_tooltip = ch_we_win_cost_2_tt
-	}
-
-	# D: a bid of tier 3
-	option = {
-		name = ch_world_events.call.d
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_3
-		}
-		ch_we_place_bid = { E = fair TIER = 3 }
-		custom_tooltip = ch_we_fair_chance_3_tt
-		custom_tooltip = ch_we_win_cost_3_tt
-	}
-}
-
-ch_world_events.2 = {
-	type = country_event
-	placement = root
-
-	title = ch_world_events.2.t
-	desc = ch_world_events.2.d
-	flavor = ch_world_events.2.f
-
-	event_image = { texture = "gfx/event_pictures/stadium_crowd.dds" }
-	icon = "gfx/interface/icons/event_icons/event_default.dds"
-
-	duration = 3
-
-	# A: no bid
-	option = {
-		name = ch_world_events.call.a
-		default_option = yes
-		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
-		custom_tooltip = ch_we_no_bid_tt
-	}
-
-	# B: a bid of tier 1
-	option = {
-		name = ch_world_events.call.b
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_1
-		}
-		ch_we_place_bid = { E = games TIER = 1 }
-		custom_tooltip = ch_we_games_chance_1_tt
-		custom_tooltip = ch_we_win_cost_1_tt
-	}
-
-	# C: a bid of tier 2
-	option = {
-		name = ch_world_events.call.c
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_2
-		}
-		ch_we_place_bid = { E = games TIER = 2 }
-		custom_tooltip = ch_we_games_chance_2_tt
-		custom_tooltip = ch_we_win_cost_2_tt
-	}
-
-	# D: a bid of tier 3
-	option = {
-		name = ch_world_events.call.d
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_3
-		}
-		ch_we_place_bid = { E = games TIER = 3 }
-		custom_tooltip = ch_we_games_chance_3_tt
-		custom_tooltip = ch_we_win_cost_3_tt
-	}
-}
-
-ch_world_events.3 = {
-	type = country_event
-	placement = root
-
-	title = ch_world_events.3.t
-	desc = ch_world_events.3.d
-	flavor = ch_world_events.3.f
-
-	event_image = { texture = "gfx/event_pictures/stadium_crowd.dds" }
-	icon = "gfx/interface/icons/event_icons/event_default.dds"
-
-	duration = 3
-
-	# A: no bid
-	option = {
-		name = ch_world_events.call.a
-		default_option = yes
-		# REVIEWED 2026-12-18 (no_effect_option): the decline; the tooltip says no bid is entered
-		custom_tooltip = ch_we_no_bid_tt
-	}
-
-	# B: a bid of tier 1
-	option = {
-		name = ch_world_events.call.b
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_1
-		}
-		ch_we_place_bid = { E = cup TIER = 1 }
-		custom_tooltip = ch_we_cup_chance_1_tt
-		custom_tooltip = ch_we_win_cost_1_tt
-	}
-
-	# C: a bid of tier 2
-	option = {
-		name = ch_world_events.call.c
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_2
-		}
-		ch_we_place_bid = { E = cup TIER = 2 }
-		custom_tooltip = ch_we_cup_chance_2_tt
-		custom_tooltip = ch_we_win_cost_2_tt
-	}
-
-	# D: a bid of tier 3
-	option = {
-		name = ch_world_events.call.d
-		trigger = {
-			has_variable = ch_soft_power
-			var:ch_soft_power >= ch_we_bid_cost_3
-		}
-		ch_we_place_bid = { E = cup TIER = 3 }
-		custom_tooltip = ch_we_cup_chance_3_tt
-		custom_tooltip = ch_we_win_cost_3_tt
-	}
-}
 
 # The award. scope:ch_we_winner is the host.
 ch_world_events.5 = {
@@ -263,7 +93,11 @@ ch_world_events.10 = {
 	option = {
 		name = ch_world_events.10.a
 		default_option = yes
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = ch_we_runup_tt
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -275,6 +109,7 @@ ch_world_events.10 = {
 
 	option = {
 		name = ch_world_events.10.b
+		custom_tooltip = ch_we_runup_tt
 		ch_we_spike_change = { BY = -4 KEY = m4 }
 		ai_chance = {
 			base = 3
@@ -303,7 +138,11 @@ ch_world_events.11 = {
 	option = {
 		name = ch_world_events.11.a
 		default_option = yes
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = ch_we_runup_tt
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		add_loyalists = { value = very_small_radicals pop_type = laborers }
 		ai_chance = {
 			base = 5
@@ -316,6 +155,7 @@ ch_world_events.11 = {
 
 	option = {
 		name = ch_world_events.11.b
+		custom_tooltip = ch_we_runup_tt
 		ch_we_spike_change = { BY = -2 KEY = m2 }
 		add_radicals = { value = small_radicals pop_type = laborers }
 		ai_chance = {
@@ -345,6 +185,7 @@ ch_world_events.12 = {
 	option = {
 		name = ch_world_events.12.a
 		default_option = yes
+		custom_tooltip = ch_we_runup_tt
 		ch_we_spike_change = { BY = -2 KEY = m2 }
 		add_loyalists = { value = very_small_radicals }
 		ai_chance = {
@@ -358,6 +199,7 @@ ch_world_events.12 = {
 
 	option = {
 		name = ch_world_events.12.b
+		custom_tooltip = ch_we_runup_tt
 		change_infamy = 2
 		add_radicals = { value = very_small_radicals }
 		ai_chance = {
@@ -387,7 +229,11 @@ ch_world_events.13 = {
 	option = {
 		name = ch_world_events.13.a
 		default_option = yes
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = ch_we_runup_tt
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ai_chance = {
 			base = 5
 			modifier = {
@@ -399,6 +245,7 @@ ch_world_events.13 = {
 
 	option = {
 		name = ch_world_events.13.b
+		custom_tooltip = ch_we_runup_tt
 		ch_we_spike_change = { BY = -1 KEY = m1 }
 		add_radicals = { value = small_radicals }
 		ai_chance = {
@@ -428,7 +275,11 @@ ch_world_events.14 = {
 	option = {
 		name = ch_world_events.14.a
 		default_option = yes
-		add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		custom_tooltip = ch_we_runup_tt
+		custom_tooltip = {
+			text = ch_we_incident_cost_tt
+			add_treasury = { value = ch_we_incident_cost multiply = -1 }
+		}
 		ch_we_spike_change = { BY = 5 KEY = p5 }
 		ai_chance = {
 			base = 5
@@ -441,6 +292,7 @@ ch_world_events.14 = {
 
 	option = {
 		name = ch_world_events.14.b
+		custom_tooltip = ch_we_runup_tt
 		ch_we_spike_change = { BY = 2 KEY = p2 }
 		ai_chance = {
 			base = 3
@@ -454,7 +306,25 @@ ch_world_events.20 = {
 	type = country_event
 	placement = root
 
-	title = ch_world_events.20.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = ch_world_events.20.t_scandal
+				trigger = { var:ch_we_host_draw ?= 2 }
+			}
+			triggered_desc = {
+				desc = ch_world_events.20.t_protest
+				trigger = { var:ch_we_host_draw ?= 3 }
+			}
+			triggered_desc = {
+				desc = ch_world_events.20.t_empty
+				trigger = { var:ch_we_host_draw ?= 4 }
+			}
+			triggered_desc = {
+				desc = ch_world_events.20.t_triumph
+			}
+		}
+	}
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -490,12 +360,14 @@ ch_world_events.20 = {
 			NOT = { var:ch_we_host_draw ?= 4 }
 		}
 		default_option = yes
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
 		custom_tooltip = {
 			text = ch_we_pull_by_p3_tt
 			change_variable = { name = ch_we_pull add = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
+		custom_tooltip = ch_we_held_total_p3_tt
+		ch_we_show_hosting = yes
 	}
 
 	# a scandal: own it
@@ -503,12 +375,14 @@ ch_world_events.20 = {
 		name = ch_world_events.20.b
 		trigger = { var:ch_we_host_draw ?= 2 }
 		default_option = yes
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
 		custom_tooltip = {
 			text = ch_we_pull_by_m3_tt
 			change_variable = { name = ch_we_pull subtract = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
+		custom_tooltip = ch_we_held_total_m3_tt
+		ch_we_show_hosting = yes
 		ai_chance = {
 			base = 5
 		}
@@ -518,12 +392,14 @@ ch_world_events.20 = {
 	option = {
 		name = ch_world_events.20.c
 		trigger = { var:ch_we_host_draw ?= 2 }
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
 		custom_tooltip = {
 			text = ch_we_pull_by_m1_tt
 			change_variable = { name = ch_we_pull subtract = 1 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
+		custom_tooltip = ch_we_held_total_m1_tt
+		ch_we_show_hosting = yes
 		change_infamy = 2
 		ai_chance = {
 			base = 3
@@ -535,12 +411,14 @@ ch_world_events.20 = {
 		name = ch_world_events.20.d
 		trigger = { var:ch_we_host_draw ?= 3 }
 		default_option = yes
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
 		custom_tooltip = {
 			text = ch_we_pull_by_p1_tt
 			change_variable = { name = ch_we_pull add = 1 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
+		custom_tooltip = ch_we_held_total_p1_tt
+		ch_we_show_hosting = yes
 		add_radicals = { value = small_radicals }
 		ai_chance = {
 			base = 5
@@ -551,12 +429,14 @@ ch_world_events.20 = {
 	option = {
 		name = ch_world_events.20.e
 		trigger = { var:ch_we_host_draw ?= 3 }
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
 		custom_tooltip = {
 			text = ch_we_pull_by_m3_tt
 			change_variable = { name = ch_we_pull subtract = 3 }
 			clamp_variable = { name = ch_we_pull min = 0 max = 100 }
 		}
+		custom_tooltip = ch_we_held_total_m3_tt
+		ch_we_show_hosting = yes
 		add_loyalists = { value = very_small_radicals }
 		ai_chance = {
 			base = 3
@@ -568,7 +448,31 @@ ch_world_events.20 = {
 		name = ch_world_events.20.g
 		trigger = { var:ch_we_host_draw ?= 4 }
 		default_option = yes
-		custom_tooltip = ch_we_hosting_tt
+		custom_tooltip = ch_we_held_tt
+		custom_tooltip = ch_we_held_total_even_tt
+		ch_we_show_hosting = yes
 		add_loyalists = { value = very_small_radicals }
+	}
+}
+
+# A new host's weekly bill (ch_we_start_bill).
+ch_world_events.30 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		ch_we_start_bill = { E = fair }
+		ch_we_start_bill = { E = games }
+		ch_we_start_bill = { E = cup }
+	}
+}
+
+# A country that sent a team to the Games or the Cup (ch_we_team_home).
+ch_world_events.31 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		ch_we_team_home = yes
 	}
 }

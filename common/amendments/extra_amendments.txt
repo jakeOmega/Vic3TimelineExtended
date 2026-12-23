@@ -128,6 +128,149 @@ amendment_language_naturalization_requirement = {
 	amendment_activism_multiplier = 0.5
 }
 
+# Naturalization by Residence (#627) - years lived here make a citizen. A
+# culture new to a state starts 40 points of acceptance down
+# (CULTURAL_COMMUNITY_ACCEPTANCE_DELTA_ON_SPAWN) and recovers a point a year; one
+# more a year (state_yearly_cultural_acceptance_add_on_action) closes the gap in
+# 20 years instead of 40. Not on the laws that decide membership by blood, race or
+# faith: residence changes none of those. Its parent, Assimilatory Citizenship, is
+# the law whose supporters want newcomers to become citizens.
+amendment_naturalization_by_residence = {
+	parent = law_cultural_exclusion
+
+	allowed_laws = {
+		law_national_supremacy
+		law_cultural_exclusion
+		law_multicultural
+		law_service_citizenship
+	}
+
+	modifier = {
+		state_yearly_cultural_acceptance_add = 1
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_intelligentsia
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_cultural_exclusion
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# Citizenship Through Service (#627) - under a law that judges by birth, race, culture or
+# faith, serving counts too: soldiers, officers and spacers stand at 60 (Provisional
+# Acceptance) or more. Not on Ancestral Citizenship, where blood is the whole rule, nor on
+# Universal, which gives everyone 60. The Hindu castes' side is te_cit_caste_through_service.
+amendment_citizenship_through_service = {
+	parent = law_service_citizenship
+
+	allowed_laws = {
+		law_subjecthood
+		law_official_nationality # 1.15: Subjecthood's Russian variant
+		law_racial_segregation
+		law_national_supremacy
+		law_cultural_exclusion
+		law_confessional_citizenship
+	}
+
+	modifier = {
+		country_te_soldiers_class_acceptance_min_add = 60
+		country_te_officers_class_acceptance_min_add = 60
+		country_te_spacers_class_acceptance_min_add = 60
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_armed_forces
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_service_citizenship
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# Citizenship by Investment (#627) - whoever puts enough money into the country may stand
+# among its citizens: aristocrats and capitalists stand at 60 or more. Not under a crown's
+# subjects, who are admitted by the crown. The Hindu castes' side is
+# te_cit_caste_by_investment.
+amendment_citizenship_by_investment = {
+	parent = law_proprietary_citizenship
+
+	allowed_laws = {
+		law_racial_segregation
+		law_national_supremacy
+		law_cultural_exclusion
+		law_confessional_citizenship
+	}
+
+	modifier = {
+		country_upper_class_acceptance_min_add = 60
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_industrialists
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_proprietary_citizenship
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
 # Official Bilingualism - makes the top minority language a co-official
 # language alongside the national tongue. Expensive but powerful for
 # stability in diverse nations.
@@ -848,6 +991,71 @@ amendment_spoils_system = {
 }
 
 # ======================================================================
+#  LABOR ASSOCIATIONS
+#  Docs: docs/systems/mod_systems/labor_association_laws.md
+# ======================================================================
+
+# Worker Board Seats - the workers of every large company elect members of its
+# board: West Germany's coal and steel codetermination (1951) and its
+# Mitbestimmungsgesetz (1976), and Sweden's board representation (1973). Its
+# parent is Sectoral Bargaining, so interest groups take the same stance on
+# it. Not under state-controlled unions, whose delegates would be the
+# state's, nor under Factory Councils, which already run the works. Script
+# reads it twice: no firm can break a strike (te_pa_sb_barred_law) and
+# displaced workers find work faster (te_ap_disp_drain_labor_value).
+amendment_worker_board_seats = {
+	parent = law_sectoral_bargaining
+
+	allowed_laws = {
+		law_right_to_associate
+		law_sectoral_bargaining
+	}
+
+	modifier = {
+		interest_group_ig_trade_unions_pol_str_mult = 0.05
+		state_radicals_from_political_movements_mult = -0.05
+		# Owners are slower to put money into a board they share.
+		country_company_construction_efficiency_bonus_add = -0.05
+	}
+
+	# Companies with boards to sit on, and private owners.
+	possible = {
+		has_technology_researched = modern_management_techniques
+		NOR = {
+			has_law = law_type:law_command_economy
+			has_law = law_type:law_cooperative_ownership
+			has_law = law_type:law_industry_banned
+		}
+	}
+
+	would_sponsor = {
+		OR = {
+			is_interest_group_type = ig_trade_unions
+			AND = {
+				exists = scope:approval
+				scope:approval > 0
+			}
+		}
+	}
+
+	ai_will_revoke = {
+		any_interest_group = {
+			is_in_government = yes
+			law_stance = {
+				law = law_type:law_sectoral_bargaining
+				value < neutral
+			}
+		}
+	}
+
+	can_repeal = {
+		legitimacy >= legitimacy_to_repeal_amendment
+	}
+
+	amendment_activism_multiplier = 0.5
+}
+
+# ======================================================================
 #  POLICING
 #  Spec: docs/superpowers/archive/specs/2026-10-04-policing-laws-design.md
 # ======================================================================
@@ -1433,6 +1641,25 @@ amendment_langreform_simplification = {
 	amendment_activism_multiplier = 0
 }
 
+# In Simplification's company, for a country that may change its writing
+# (te_langreform_national_script_open).
+amendment_langreform_national_script = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		country_institution_cost_institution_schools_mult = -0.2
+		state_education_access_add = 0.05
+		state_assimilation_mult = 0.05
+		country_primary_culture_fervor_from_laws_add = 10
+		interest_group_ig_devout_approval_add = -2
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
 # --- Event 26: Language Academy (mutually exclusive – pick one) ---
 
 amendment_langreform_powerful_academy = {
@@ -1615,13 +1842,52 @@ amendment_collective_patrician_council = {
 		country_aristocrats_pol_str_mult = 0.15
 		country_capitalists_pol_str_mult = 0.15
 	}
-	possible = { collective_governance_is_patrician = yes }
+	possible = { collective_governance_is_plain_patrician = yes }
 	would_sponsor = { always = no }
 	ai_will_revoke = { always = no }
 	can_repeal = {
 		custom_tooltip = {
 			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
-			NOT = { collective_governance_is_patrician = yes }
+			NOT = { collective_governance_is_plain_patrician = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+# The Patrician Council's two variants (collective_governance_variant_triggers.txt).
+amendment_collective_senatorial_republic = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		country_aristocrats_pol_str_mult = 0.2
+		country_officers_pol_str_mult = 0.1
+		country_prestige_mult = 0.05
+	}
+	possible = { collective_governance_is_senatorial = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_senatorial = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_collective_serene_republic = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		country_capitalists_pol_str_mult = 0.2
+		country_aristocrats_pol_str_mult = 0.05
+		state_trade_advantage_mult = 0.05
+	}
+	possible = { collective_governance_is_serene = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_serene = yes }
 		}
 	}
 	amendment_activism_multiplier = 0

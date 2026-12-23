@@ -182,6 +182,9 @@ te_jud_rank_of_new = {
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_ethnostate } value = 1 }
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_national_supremacy } value = 2 }
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_racial_segregation } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_confessional_citizenship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_proprietary_citizenship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_service_citizenship } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_subjecthood } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_official_nationality } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_new.type = law_type:law_cultural_exclusion } value = 3 }
@@ -244,6 +247,9 @@ te_jud_rank_of_old = {
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_ethnostate } value = 1 }
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_national_supremacy } value = 2 }
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_racial_segregation } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_confessional_citizenship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_proprietary_citizenship } value = 2 }
+		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_service_citizenship } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_subjecthood } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_official_nationality } value = 3 }
 		else_if = { limit = { scope:te_jud_dk_old.type = law_type:law_cultural_exclusion } value = 3 }

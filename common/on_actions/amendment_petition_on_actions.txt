@@ -29,6 +29,9 @@ on_yearly_pulse_country = {
 	on_actions = {
 		te_amendment_petition_minority_script_preservation
 		te_amendment_petition_language_naturalization_requirement
+		te_amendment_petition_naturalization_by_residence
+		te_amendment_petition_citizenship_through_service
+		te_amendment_petition_citizenship_by_investment
 		te_amendment_petition_official_bilingualism
 		te_amendment_petition_national_champion_exemption
 		te_amendment_petition_cooperative_preference
@@ -56,6 +59,7 @@ on_yearly_pulse_country = {
 		te_amendment_petition_peoples_tribunals
 		te_amendment_petition_human_in_the_loop
 		te_amendment_petition_first_past_the_post
+		te_amendment_petition_worker_board_seats
 	}
 }
 
@@ -297,5 +301,40 @@ te_amendment_petition_first_past_the_post = {
 	random_events = {
 		975 = 0
 		25 = amendment_petition_events.28
+	}
+}
+
+# After the Decision: a labor movement or strong Trade Unions come and go
+# over years. 5%.
+te_amendment_petition_worker_board_seats = {
+	random_events = {
+		950 = 0
+		50 = amendment_petition_events.29
+	}
+}
+
+# The Years They Have Lived Here: a young foreign community is a lasting
+# situation in any country that takes migrants. 2.5%.
+te_amendment_petition_naturalization_by_residence = {
+	random_events = {
+		975 = 0
+		25 = amendment_petition_events.30
+	}
+}
+
+# Nineteen of the Sixty: a war with unaccepted soldiers in the ranks. 25%.
+te_amendment_petition_citizenship_through_service = {
+	random_events = {
+		750 = 0
+		250 = amendment_petition_events.31
+	}
+}
+
+# No Box for the Mill: foreign owners settled here are a lasting
+# situation. 2.5%.
+te_amendment_petition_citizenship_by_investment = {
+	random_events = {
+		975 = 0
+		25 = amendment_petition_events.32
 	}
 }

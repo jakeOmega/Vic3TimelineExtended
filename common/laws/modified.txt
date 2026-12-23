@@ -381,12 +381,7 @@ REPLACE:law_national_supremacy = {
 	progressiveness = -25
 
 	on_enact = {
-		if = {
-			limit = {
-				has_law = law_type:law_minority_rights_protection
-			}
-			activate_law = law_type:law_minority_rights_indifference
-		}
+		# No reset of Protection or Affirmative Action: both can be held under this law (owner, 2026-12-22).
 		recalculate_pop_ig_support = yes
 		if = {
 			limit = {

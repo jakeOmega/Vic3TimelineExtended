@@ -143,7 +143,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                    # the laws' other terms (2026-10-17): the childrens'-rights laws' 10-14s at work, the church laws'
                    # weight on Family Limitation, impartible inheritance's Late Marriage (Undivided Farm Succession is
                    # an amendment)
-                   P.CHILD_WORK_TYPE: {"law"}, P.SCHOOL_YEARS_TYPE: {"law"}, P.FL_LITERACY_TYPE: {"law"}, P.LM_FARMS_TYPE: {"law", "amendment"},
+                   P.CHILD_WORK_TYPE: {"law"}, P.SCHOOL_YEARS_TYPE: {"law", "amendment"}, P.FL_LITERACY_TYPE: {"law"},
+                   P.LM_FARMS_TYPE: {"law", "amendment"},
                    # stage 3 (2026-10-19): the migrant profile's transport technologies
                    P.FAMILY_MIGRATION_TYPE: {"technology"}}
         for c in self.carriers:
@@ -192,7 +193,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
                 carried.setdefault(c.type, {})[c.key] = c.value
         self.assertEqual(carried, {
             P.CHILD_WORK_TYPE: {"law_child_labor_allowed": 0.3, "law_restricted_child_labor": 0.1},
-            P.SCHOOL_YEARS_TYPE: {"law_compulsory_secondary_education": 2.0},
+            P.SCHOOL_YEARS_TYPE: {"law_compulsory_secondary_education": 2.0, "amendment_guaranteed_places": 1.0,
+                                  "amendment_tuition_free_higher_education": 0.5},
             P.LM_FARMS_TYPE: {"law_primogeniture": 0.15, "amendment_undivided_farm_succession": 0.15},
             P.FL_LITERACY_TYPE: {"law_state_religion": -0.5, "law_millet_system": -0.5, "law_people_of_the_book": -0.5,
                                  "law_caesaropapism": -0.5, "law_total_separation": 0.5, "law_state_atheism": 0.5}})
@@ -225,7 +227,8 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
         """Spec §4.2's law terms (on the laws since 2026-10-17; not census inputs, so not in P.DEMOG_TYPES). Every
         land-reform law carries its line, a variant at its parent's value, Commercialized Agriculture none."""
         lines = DM.load_carriers(types=P.WC_LAW_TYPES)
-        self.assertTrue(all(c.kind == "law" or (c.kind, c.type) == ("amendment", P.WC_INHERITANCE_TYPE) for c in lines),
+        self.assertTrue(all(c.kind == "law" or (c.kind == "amendment" and c.type in (P.WC_INHERITANCE_TYPE, P.WC_PUBLIC_TYPE))
+                            for c in lines),
                         lines)
         carried = {}
         for c in lines:
@@ -247,6 +250,7 @@ class TestCarriersInTheGameFiles(unittest.TestCase):
         self.assertEqual(carried[P.WC_PUBLIC_TYPE], {
             "law_private_health_insurance": 5.0, "law_public_health_insurance": -5.0,
             "law_private_schools": 5.0, "law_terakoya": 5.0, "law_public_schools": -5.0,
+            "amendment_tuition_free_higher_education": -5.0,
             "law_traditional_ip_protection": 5.0, "law_strict_ip_protection": 10.0})
         # slavery (owner, 2026-10-21): property in people; Slavery Banned carries nothing
         self.assertEqual(carried[P.WC_SLAVERY_TYPE], {

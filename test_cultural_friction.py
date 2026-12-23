@@ -997,7 +997,7 @@ class TestHooks(unittest.TestCase):
         self.assertEqual([k for k, _o, _v in trigger], ["NOR", "any_scope_state", "OR"])
         sentiment = find(trigger, "OR")
         self.assertEqual(sentiment[-1], ("te_fric_high", "=", "yes"))
-        self.assertEqual([k for k, _o, _v in sentiment].count("has_law"), 5)
+        self.assertEqual([k for k, _o, _v in sentiment].count("has_law"), 8)
         self.assertEqual(flat(block_text(TRIGGERS, "te_fric_high")).strip(),
                          f"has_variable = te_fr_xe var:te_fr_xe >= {m.EVENT_MIN}")
 

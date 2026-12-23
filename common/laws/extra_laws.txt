@@ -2313,6 +2313,7 @@ law_minority_rights_violent_hostility = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 	}
 
 	modifier = {
@@ -2430,6 +2431,7 @@ law_minority_rights_ghettoization = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 	}
 
 	modifier = {
@@ -2547,8 +2549,11 @@ law_minority_rights_cultural_assimilation = {
 	unlocking_laws = {
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2666,7 +2671,10 @@ law_minority_rights_discrimination = {
 		law_ethnostate
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2874,10 +2882,15 @@ law_minority_rights_protection = {
 	progressiveness = 45
 
 	unlocking_laws = {
+		law_subjecthood # an imperial minority charter, as Affirmative Action below (owner, 2026-12-22)
+		law_official_nationality # 1.15: Subjecthood's Russian variant
 		law_national_supremacy
 		law_racial_segregation
+		law_confessional_citizenship
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
@@ -2974,14 +2987,27 @@ law_minority_rights_affirmative_action = {
 
 	progressiveness = 60
 
+	# Every citizenship law but Ancestral and Racialized, which exclude by descent and race on purpose (owner,
+	# 2026-12-22). Quotas under a crown have precedent in British India: the princely state of Kolhapur reserved half its
+	# vacant posts for the "backward classes" in 1902, and Madras divided government jobs by community from 1927.
 	unlocking_laws = {
+		law_subjecthood
+		law_official_nationality # 1.15: Subjecthood's Russian variant
+		law_national_supremacy
 		law_cultural_exclusion
 		law_multicultural
+		law_service_citizenship
+		law_proprietary_citizenship
 	}
 
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = 0.2
 		state_min_cultural_acceptance_delta_add = 20
+		# Closes the heritage gap (owner, 2026-12-22): with Social Justice Movements' +5 on both, no shared heritage and
+		# a shared heritage group reach a shared trait's 20 under Cultural, Assimilatory and Universal Citizenship, and at
+		# least 20 under Subjecthood. The shared trait itself gets nothing. test_self_directed_evolution.py holds the sum.
+		country_acceptance_no_shared_heritage_trait_add = 15
+		country_acceptance_shared_heritage_trait_group_add = 5
 		country_assimilation_delta_threshold_add = -100
 		state_migration_pull_mult = 0.3
 
@@ -3942,6 +3968,8 @@ law_state_eugenics_program = {
 # =================================================================
 # Language Policy
 # Governs official status of languages, schooling standardization, and assimilation rights.
+# Homeland acceptance (owner, 2026-12-22): Multilingual Federalism 15, Local Vernacular 0, the other four -5, so that
+# Sovereign Subjecthood's 30 stays the largest single boost (docs/systems/mod_systems/pops_and_migration.md).
 # =================================================================
 
 # Local Vernacular (premodern default)
@@ -3955,7 +3983,7 @@ law_local_vernacular = {
 		state_assimilation_mult = -0.25
 		state_conversion_mult = -0.10
 		state_institution_impact_add = -0.05
-		country_acceptance_homeland_add = 5
+		country_acceptance_homeland_add = 0
 		country_acceptance_not_homeland_add = -5
 		country_support_separatism_resistance_mult = -0.05
 		country_primary_culture_fervor_from_laws_add = -20
@@ -3999,6 +4027,7 @@ law_civic_monolingualism = {
 		country_primary_culture_fervor_from_laws_add = 10
 		country_acceptance_no_shared_language_trait_add = -10
 		country_acceptance_shared_language_trait_add = 5
+		country_acceptance_homeland_add = -5
 		country_support_separatism_resistance_mult = -0.10
 		country_support_separatism_strength_mult = 0.20
 
@@ -4042,7 +4071,7 @@ law_multilingual_federalism = {
 
 	modifier = {
 		country_bureaucracy_investment_cost_factor_mult = 0.05
-		country_acceptance_homeland_add = 20
+		country_acceptance_homeland_add = 15
 		country_support_separatism_strength_mult = -0.1
 		country_support_separatism_resistance_mult = 0.2
 
@@ -4083,6 +4112,7 @@ law_linguistic_purity = {
 		country_radicalism_increases_cultural_erasure_mult = 0.3
 		country_radicalism_increases_open_prejudice_mult = 0.1
 		country_acceptance_no_shared_language_trait_add = -20
+		country_acceptance_homeland_add = -5
 
 		# Homeland system: coercive suppression aggressively reshapes demographics.
 		# One of the three laws that self-enable the system (with ethnostate and violent_hostility);
@@ -4120,6 +4150,7 @@ law_state_led_language_reform = {
 
 	modifier = {
 		country_acceptance_shared_language_trait_add = 5
+		country_acceptance_homeland_add = -5
 	}
 
 	ai_enact_weight_modifier = {
@@ -4148,6 +4179,7 @@ law_ubiquitous_translation = {
 		goods_output_services_mult = 0.25
 		country_influence_mult = 0.25
 		country_cultural_pull_mult = 0.25
+		country_acceptance_homeland_add = -5
 
 		# Homeland system: universal translation reduces pressure on minority homelands
 		state_homeland_creation_threshold_add = 0.05
@@ -5696,6 +5728,14 @@ law_direct_democracy = {
 		else_if = {
 			limit = { collective_governance_is_anarchic = yes }
 			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_ANARCHIC
+		}
+		else_if = {
+			limit = { collective_governance_is_senatorial = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_SENATORIAL
+		}
+		else_if = {
+			limit = { collective_governance_is_serene = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_SERENE
 		}
 		else_if = {
 			limit = { collective_governance_is_patrician = yes }

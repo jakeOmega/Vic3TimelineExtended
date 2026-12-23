@@ -124,7 +124,7 @@ carriers, battle-line ships and troop transports in most eras: from the Fleet
 Carrier and ASW Destroyer of era 6 to the Orbital Support Mothership of era 12
 and the Antimatter Battleship of era 13. [Ship list](20-appendix-reference-lists.md#ship-list)
 gives each ship's class, role and technology, and the technology that makes it
-obsolete.
+obsolete. The larger navies name these ships from their own lists.
 
 The Expeditionary Fast Transport is quick and carries little; the Expeditionary
 Sea Base is slow and carries four times as much. The base game's late ships go

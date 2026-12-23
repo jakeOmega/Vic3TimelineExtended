@@ -143,7 +143,7 @@ National Info has a Delivery cell: its legs, and whether they reach every
 country, every coast or only as far as its bombers. What a program is
 developing stays its own until it fields.
 
-A Nuclear Program Aid article doubles the rate, covert sabotage slows it, United
+A Nuclear Program Aid article doubles the rate or more, covert sabotage slows it, United
 Nations inspections slow it (by a quarter at the UN's middle tier of
 enforcement, more at the higher tiers), and after any nuclear use every funded
 program gets +25%, fading over five years (The Bomb Has Been Used). These apply to a project as well. Events can
@@ -689,8 +689,10 @@ target's are counted as the world can see them on both. A line shows how far
 Precision Guided Munitions multiply a side's exposure, when they do. A part
 with warheads under it shows even at 0, so you can see why it gives nothing.
 
-From Confrontation on, the target is pressed every six weeks unless talks are
-open. Talks are open while a proposal to stand down or to trade awaits an
+From Confrontation on, an AI target is pressed every six weeks unless talks are
+open. You are pressed at most twice: six weeks into the Confrontation, and when the
+crisis turns Acute. You can concede or propose a stand-down from the panel at
+any time. Talks are open while a proposal to stand down or to trade awaits an
 answer, and for six weeks after one side answers The Exercise They Mistook by
 sharing its schedule (the threatening side accepting, if the other shared it).
 Either side can still make a proposal during those six weeks.
@@ -998,22 +1000,25 @@ Crisis danger adds a separate weekly exposure to that base. At High Alert it
 adds 0.5% at danger 25–49, 3.5% at 50–74 and 8.5% at 75–100, before the same
 modifiers. A war with an enemy believed armed adds the same as danger 50–74, or
 as 75–100 when either side holds goals on the other's incorporated states, is
-losing, or has been struck; alongside a crisis the higher applies. Heightened takes six tenths of that addition and Routine one
-quarter. This crisis exposure only ever produces a misreading (a false warning,
-a mistaken exercise or a commander cut off), never a weapons accident, so it
-needs one of those to be possible: none is at Recessed, and at Routine only a
-cut-off commander under delegation or launch on warning is. Meaningful exposure
-is capped at 35% per country per week. The Nuclear Posture section's incident
-exposure reads Extreme in a dangerous crisis. Two High Alert countries at danger 75 or higher, with reliability 60,
-no strain and Existential Deterrence, have about a 28% chance of at least one
-meaningful incident over two weekly checks each.
+losing, or has been struck; alongside a crisis the higher applies. Heightened
+takes six tenths of that addition and Routine one quarter. This crisis exposure
+only ever produces a misreading (a false warning, a mistaken exercise or a
+commander cut off), never a weapons accident, so it needs one of those to be
+possible: none is at Recessed, and at Routine only a cut-off commander under
+delegation or launch on warning is. In a war outside a crisis, a false warning
+that your government had to decide on is followed by ten weeks without another.
+Meaningful exposure is capped at 35% per country per week. The Nuclear Posture
+section's incident exposure reads Extreme in a dangerous crisis. Two High Alert
+countries at danger 75 or higher, with reliability 60, no strain and
+Existential Deterrence, have about a 28% chance of at least one meaningful
+incident over two weekly checks each.
 
 No posture is safe. Over an eight-week Acute crisis between two AI powers at
-High Alert, the chance that one of them launches when nobody attacked runs
-from about 2% (Central Authorization with full safeguards) through about 5%
+High Alert, the chance that one of them launches when nobody attacked runs from
+about 2% (Central Authorization with full safeguards) through about 5%
 (Delegation with full safeguards, or Central with none) to about 27% (Launch on
 Warning with none). A year of war between two AI powers under Central
-Authorization at High Alert carries about 9%, about 19% when the war threatens
+Authorization at High Alert carries about 11%, about 19% when the war threatens
 either side. Under Central Authorization those figures come from the AI
 governments' launch orders; a player's government launches only on its own
 order.
@@ -1064,24 +1069,28 @@ afterwards (see [Nuclear doctrine](#nuclear-doctrine)).
 
 While the exchange is open, a red Nuclear Exchange Under Way alert at the top
 of the screen names the other country, on both sides. After at least seven days
-without another launch, the next weekly review offers both governments "After
-the Exchange". If both stand down, the exchange ends
-without a conventional war and a five-year truce binds the two countries. If
-either refuses, a conventional war starts after both have answered. The
-refusing country initiates it, and either side may still answer the strike
-with nuclear weapons until the war is under way. If no war has begun two weeks
-after the refusal, the exchange ends and both governments are told. Another
-launch cancels earlier votes and starts the quiet period again. An old offer
-cannot settle a renewed exchange. A recalled order is now a fallback for an
-invalid launch context, rather than the automatic result of being at peace.
+without another launch, the next weekly review asks the government that
+launched first what it will offer. Full terms are reparations, launch authority
+returned to Central Authorization and a loss of prestige; the other choices are
+a plain stand-down and war. The struck country then answers the offer. If it
+accepts, the exchange ends without a conventional war, a five-year truce binds
+the two countries, and any terms are carried out. If either refuses, a
+conventional war starts, with the refusing country as initiator, and either
+side may still answer the strike with nuclear weapons until the war is under
+way. If no war has begun two weeks after the refusal, the exchange ends and
+both governments are told. Another launch cancels any offer and starts the
+quiet period again. An old offer cannot settle a renewed exchange. A recalled
+order is now a fallback for an invalid launch context, rather than the
+automatic result of being at peace.
 
-An AI government that launched by mistake usually stands down. One that was
-struck refuses more often: more so if it took the blow without answering,
-for every state of its that was hit, and if its army is half again the
-launcher's and can reach it. An AI whose enemy's army is half again its own,
-and can reach it, leans to standing down. An army can reach a country it has a
-land route to, or one it can ship as much army strength to at once as the
-country has.
+An AI government that launched by mistake usually offers at least a stand-down,
+and is readier to offer full terms after striking several states. One that was
+struck is much likelier to accept full terms. It refuses a plain stand-down
+more often: more so if it took the blow without answering, for every state of
+its that was hit, and if its army is half again the launcher's and can reach
+it. An AI whose enemy's army is half again its own, and can reach it, leans to
+standing down. An army can reach a country it has a land route to, or one it
+can ship as much army strength to at once as the country has.
 
 ### The Monopoly Window
 
@@ -1477,9 +1486,9 @@ upkeep while the treaty is in force.
 
 | Article | Parties | Effect |
 |---|---|---|
-| Nuclear Disarmament | The disarmed country concedes; the demander pays 200 | Stockpile and progress go to zero, fielded missiles and submarines and project progress are removed, Nuclear Power is lost, and no program runs while it lasts |
+| Nuclear Disarmament | The disarmed country concedes; the demander pays 200 | Warheads can no longer be used and are destroyed over 12 to 36 months, more slowly for a larger arsenal; progress, fielded missiles and submarines and Nuclear Power go at once. While it lasts no program runs, and the inspectors cost 5 legitimacy. If it ends early, the warheads left return to active service; breaking it within its binding period costs 5 to 20 infamy and adds 30 to the country's [case strength](10-united-nations.md) |
 | Nuclear Program Freeze | The frozen country concedes; the demander pays 100 | Funding held at zero; warheads and progress kept |
-| Nuclear Program Aid | A nuclear power helps a non-nuclear country and pays 500 | The recipient can run a program at any rank, at double the rate. Refused once the IAEA exists and United Nations authority is 60 or more |
+| Nuclear Program Aid | A nuclear power helps a non-nuclear country and pays 500 | The recipient can run a program at any rank, at two to three times the rate by the aid level of 1 to 5 set in the draft. Each level above 1 costs the donor 50 innovation a week. Refused once the IAEA exists and United Nations authority is 60 or more |
 | Nuclear Basing | A nuclear power stations its weapons in a host and pays 100 | Its reach extends from the host's states, and it covers the host as a ready guarantor; not in your own subject. See [Range and Nuclear Basing](#range-and-nuclear-basing) |
 | Nuclear Guarantee | An armed guarantor pays 100 | Extended deterrence, as for the umbrella: −20 to the pressure on the protected country while the guarantor's forces are ready, −10 while its warheads are in storage, and −15 more once the guarantor has said in public that it stands by it. Not for your own subjects. The guarantor needs more warheads than the world believes the protected country has, and an alliance, a defensive pact, a Guarantee Independence or a shared power bloc with it |
 | Nuclear Security Assistance | An armed country pays 100 to help one holding or missing warheads | Secured custody and a monthly chance to recover missing warheads |

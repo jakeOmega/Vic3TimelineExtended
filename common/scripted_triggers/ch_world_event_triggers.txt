@@ -42,3 +42,9 @@ ch_we_knows_mass_media = {
 		}
 	}
 }
+
+# Greece has taken the base game's decision Revive the Olympic Games.
+ch_we_greece_revived = {
+	exists = c:GRE
+	c:GRE ?= { has_variable = revive_olympics_decision_taken }
+}

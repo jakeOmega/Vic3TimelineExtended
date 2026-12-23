@@ -7198,13 +7198,13 @@ types te_demographics_widgets
 		}
 	}
 
-	### Each skill's icon, 24 square in a profession's row (its cell sets 44). Placeholders: the textures are listed in
+	### Each skill's icon, 24 square in a profession's row (its cell sets 44). Some are placeholders: the textures are listed in
 	### docs/systems/demographics_gui_icons.md, and these six lines are the only ones to change.
 	type te_demog_sk_icon_letters = icon {
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_language.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_letters.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_letters"
 		}
@@ -7213,7 +7213,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_science.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_science"
 		}
@@ -7222,7 +7222,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_mechanics.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_mechanics"
 		}
@@ -7231,7 +7231,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/goods_icons/tools.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_crafts.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_crafts"
 		}
@@ -7240,7 +7240,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_commerce.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_commerce.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_commerce"
 		}

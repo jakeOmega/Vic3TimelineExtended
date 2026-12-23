@@ -255,7 +255,7 @@ te_pb_summit.1 = {
 
 	# Sovereign Empire: Imperial Conference.
 	option = {
-		name = te_pb_summit.1.l
+		name = te_pb_summit.1.l_named
 		trigger = {
 			te_pb_summit_can_pay = yes
 			te_pb_summit_bloc_identity = { IDENTITY = identity_sovereign_empire }

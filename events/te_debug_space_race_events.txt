@@ -113,7 +113,9 @@ te_debug_space_race.1 = { # REVIEWED 2026-09-18: console-only test event (`event
 		name = te_debug_space_race.1.k
 		# The two most prestigious other powers each "complete" Suborbital Flight, down
 		# the real notification path, inside one 14-day window. Every recognized country
-		# (us included) should get TWO popups, each naming its own achiever — the case a
+		# with a stake (sr_milestone_notice_is_popup; rival one of them, or run Suborbital
+		# Flight, to have one) should get TWO popups, each naming its own achiever; every
+		# other gets two notifications — the case a
 		# single shared receiver variable used to get wrong. Touches no milestone state:
 		# only the notification. Scope: country (the player).
 		ordered_country = {

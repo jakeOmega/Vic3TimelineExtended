@@ -59,7 +59,7 @@ The sections below all start open:
 | Specialties | Open | Six slot tiles: each specialty you chose with what it wins, a Choose tile for each free slot, and a dimmed tile with the technology each locked slot waits for. Click a tile to choose. Under them, World Specialties (see [Specialties](#specialties)). |
 | Soft Power | Open | Your Soft Power stock, your Cultural Institutes abroad, the acts running and the acts on yourself (see [Soft Power](#soft-power)). |
 | Cultural Programs | Open | Program Funding with its − and + buttons (hover the level for where its cap comes from), then a row for each program with Running or Idle and its button (International Cultural Outreach's row reads International Outreach). Hover a program's name for what it gives while it runs, and a button for what is missing and what it would do. While you lack Ministry of Culture Established, a line above the rows says so. |
-| World Events | Open | The World's Fair, the Olympic Games and the World Cup: who hosts and when, your standing instruction for each call, and a boycott while another country builds (see [World Events](#world-events)). |
+| World Events | Open | The World's Fair, the Olympic Games, the World Cup and the World Prize in brief, and the button that opens the World Events window (see [World Events](#world-events)). |
 | Political Models | Open | The pie of the world's political models with its legend by short name and each model's share; hover a model for its full name and the laws that put a country in it. Under it, each model's share of world cultural influence, stacked to 100% in one bar per year, over 5, 20 or 100 years; hover a bar for its date and all fifteen model shares. Every country sees the same history. Existing saves begin collecting at the next cultural recount; up to 100 annual snapshots are kept. |
 
 In the Timeline Extended window's Full Screen the sections stand in three
@@ -190,6 +190,8 @@ Socialist, and a monarch who takes absolute power over it is Absolutist
 Monarchist.
 The pie chart shows each model's share of world culture, weighted
 by the cultural pull of the countries running it rather than by their number.
+Some countries' versions have a name of their own, such as the Westminster Model
+for an English-speaking constitutional monarchy. The name has no effect.
 Hover a model in the legend for what qualifies. The tests run in a fixed
 order and a country counts as the first model it fits, so a Council Republic
 under Anarchy is Anarchist, not Communist, a monarchy with
@@ -302,6 +304,21 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
+Five specialties have other forms, with other names and bonuses. You have
+a form from the day you meet its condition, and return to the ordinary one if
+you stop meeting it. Its slot, prize and establishment stay the same.
+
+| Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
+|---|---|---|---|
+| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries |
+| The Classical Revival | Language | Your language reform revived a classical language | +15% assimilation, +1 Soft Power a month |
+| The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
+| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
+| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +10% loyalists from legitimacy, +10% conversion, +15% tourism output |
+| A New Revelation | Faith | You founded your state religion | +50% conversion |
+| Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
+| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
+
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of
 the world's while your cultural share is under 2%, fading to nothing at 10%.
@@ -344,7 +361,8 @@ you have a Cultural Institute.
 | Cultural Accord | Your power bloc | 400 | Your bloc gains a mandate at once, while it holds fewer than 5. You must lead the bloc, and the next Accord waits ten years. |
 
 A **Cultural Institute** is opened in another country and stands until you
-close it. Each takes 50 influence while it stands, adds 3% to your Pull
+close it. Yours may carry a writer's name from your language, such as the Goethe
+Institute. Each takes 50 influence while it stands, adds 3% to your Pull
 Multiplier, slowly improves relations with the host, and raises your Reach
 into it by 0.4. Only a country with the Ministry of Culture can have them: the
 law allows two, and its institution one more at each of levels 3 and 5. The host must not be at war with you, have
@@ -355,31 +373,59 @@ Institutes program.
 
 ### World Events
 
-Three recurring events are awarded by bid: the World's Fair every five
-years, the Olympic Games every four once any country knows Mass Media, and
-the World Cup every four once any country knows Television, two years off
-the Games. When bids are called, an event offers a modest, serious or lavish
-bid for 100, 250 or 500 Soft Power, and shows your chance at each. The host is
+Three recurring events are awarded by bid: the World's Fair every five years
+and the Olympic Games every four once any country knows Mass Media (the Electric
+Telegraph under the early unlock), and the World Cup every four once any country
+knows Television, two years off the Games. A top-bar alert says when bids are open. The World Events window,
+which the alert and the Cultural Hegemony tab open, takes a modest, serious or
+lavish bid for 100, 250 or 500 Soft Power and shows your chance at each. The
+window also has a ten-year calendar and the past hosts and winners. The host is
 drawn among the bidders: a larger bid, a larger cultural share and Fit in the
 event's specialties (Industry, Science and Art for the Fair; Sport and
 Prosperity for the Games; Sport and Music for the Cup) raise your chance, and
 infamy or having hosted that event in the last twenty years lowers it. A loser
 gets half its bid back.
 
+The Olympic Games can start much earlier. If Greece takes the Revive the Olympic
+Games decision, it founds them and hosts the first two years later, at no cost.
+Until bids open, the host is then drawn every four years among countries that
+know Organized Sports, mostly great powers, and pays nothing. If the Games are
+already running when Greece decides, it hosts the next open ones.
+
 The winner pays a share of its GDP at once and a weekly cost for the 45 months
 it builds. About half of builds bring one event, such as overruns or a labor
-dispute, that offers to pay more or accept a smaller result. The year itself
-adds 15 raw Cultural Pull, which fades over about eight years, and for twelve
-months +5% prestige, +25% tourism output and +2 Soft Power a month. Countries
-that send a team to the Games or the Cup gain a little prestige for four
-years.
+dispute, that offers to pay more or accept a smaller result. When the event is
+held, one more event names how it went (a triumph, a scandal, a protest or empty
+seats) and lists what you gained. Hosting adds 15 raw Cultural Pull, which fades
+over about eight years, and for twelve months +5% prestige, +25% tourism output
+and +2 Soft Power a month. Countries that send a team to the Games or the Cup
+gain a little prestige for four years.
 
 A country at war, under a truce or in a rivalry with a host can call a boycott
-from the World Events section of the panel for 10 Soft Power and 20 relations.
+from the event's card in the window for 10 Soft Power and 20 relations.
 Its subjects and bloc members on poor terms with the host follow. Each country
-that stays away takes 1 off the host's 15, down to 5. The same section shows
-each event's status and a standing instruction for its call (Ask Me, Modest
-Bid or Never), so you can stop the prompt for events you do not want.
+that stays away takes 1 off the host's 15, down to 5. Each card also holds a
+standing instruction for the next call (Ask Me, Modest Bid or Never), so you can
+stop the alert for events you do not want.
+
+### The World Prize
+
+Once Mutual Funds is known, the aging head of one of the world's largest
+companies may die and leave the fortune to a prize. It takes their name, and the
+company's home country gains +2% prestige as its seat. The prize is awarded
+every two years: for Science, then the Arts, then Peace.
+
+A [luminary](#luminaries) is considered after five years of work. Long work,
+their country's strength in the field and lobbying raise their chance. Peace goes
+to a ruler who ended a war by agreement, gave up nuclear warheads or set a
+country free. The window shows the favorites, and Lobby the Jury there spends 100
+Soft Power on your best candidate.
+
+A winner's bonus doubles and you gain +5% prestige for four years, though other
+countries will want them more. If the winner is at odds with your government, for
+example under Censorship, their speech also costs 10 legitimacy for four years.
+You can refuse the prize on their behalf to avoid that, which angers the
+Intelligentsia and drives the winner toward the border.
 
 ### Cultural hegemony events
 
@@ -408,9 +454,65 @@ campaigns, and drop protectionism once their share passes 10%. The leading
 cultural power sponsors kindred organizations while its weekly surplus covers
 the cost, and stops once it loses first place or goes into default.
 
+## Luminaries
+
+Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
+your country gives +5% Technology Research Speed, and each artist +5% throughput
+for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
+Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. The Luminaries section of the Nation tab, in the Timeline
+Extended window, lists yours.
+
+A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric
+Chopin and Katsushika Hokusai. Later ones are invented.
+
+Scientists and artists appear more often in a country with many literate people. Universities bring
+scientists; arts academies and free speech bring artists. Each one you already
+have lowers the chance of the next by 25%.
+
+Stars are film stars, singers and athletes. They appear once you know Film
+(singers once you know Mass Media), more often in a large country where people
+live well, and more often still if Cinema, Music or Sport is among your
+specialties. They are counted apart from scientists and artists. An athlete
+retires after ten years, and while one lives with you, your bids for the Olympic
+Games and the World Cup weigh 10% more.
+
+Pioneers are made by great deeds. The leader of an expedition that succeeds
+becomes an explorer. The first country to fly gets an aviator, and more appear in
+countries between Military Aviation and Rocketry. Completing Orbital Flight, the
+Moon Landing or the Mars Landing brings an astronaut, who also gives +3% Space
+Race progress for life; the first country's counts double. The section lists the
+deeds open to you. Pioneers rarely leave, because their ties to home count
+double.
+
+A luminary compares your country's appeal with every other's. Strength in their
+field, high living standards and a shared language draw them. Weak acceptance of
+their culture, limits on free speech and war put them off. They have ties to the
+country they live in, but once another appeals to them more, they leave within a
+year, though never in their first two years with you. A top-bar alert warns you, and the section lists what would keep each one
+and whether it is enough alone. Closed Borders keeps them in, at half the bonus.
+
+A star weighs living standards and their field more, free speech less, and dislikes
+Proportional and Graduated Taxation. Their field is strongest in a country that has
+chosen it as a specialty.
+
+**Find Talent Abroad** lists every luminary elsewhere. Offer a Chair invites one,
+with the chance to accept shown before you ask. You pay only if they come: the
+price of a university level and some relations with their country, or 100 Soft
+Power. You can have two offers open, and one who refuses can't be asked again for
+five years. AI powers make offers too.
+
+Now and then one speaks up in public. Pacifist and humanitarian scientists
+petition against a nuclear program, jingoists press for one, some lend their name
+to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
+front or refuse the draft, and an athlete may refuse to compete when you host the
+Games or the Cup and discriminate against their people. A pioneer whose fame has half faded asks you
+to pay for another attempt, which makes them famous again. How you answer moves
+the program, the movement or the war, and changes how much the luminary wants to stay.
+
 ## The Covert Warfare journal entry
 
-The Covert Warfare journal entry is where you run your intelligence agency.
+The Covert Warfare journal entry is where you run your intelligence agency. Its
+name, at the top of the tab, follows your laws and language.
 Every country holds covert operation slots from the start (one, major powers
 two, great powers three), but the entry becomes active only once you gain a
 slot beyond those: from the era 7 technology Mainframe Computers, or from the
@@ -796,18 +898,19 @@ figures.
 
 A country that catches your operation decides first whether to expose it. If it
 runs a Covert Warfare journal entry of its own, a player gets an event, A
-Foreign Operation Uncovered, with three ways to expose it and "Let it run, and
-watch"; a country without the entry exposes at once, and the AI chooses by
+Foreign Operation Uncovered, with up to four ways to expose it and "Let it
+run, and watch"; a country without the entry exposes at once, and the AI chooses by
 chance (see [How the AI runs covert
 operations](#how-the-ai-runs-covert-operations)).
 
-The three exposures differ in what follows once the exposure is settled:
+The exposures differ in what follows once the exposure is settled:
 
 | Option | What follows |
 |---|---|
 | Expose them and shore up our counterintelligence | Counterintelligence Alert: +6 intelligence capacity and more separatism and coup resistance, fading over five years. A second exposure renews it rather than adding a second. |
-| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. |
+| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. Neither country can improve relations with the other for five years, or sign a new treaty with it for one. |
 | Expose them and turn it against them | A network of up to 25 inside the sponsor's country. Without a Covert Warfare journal entry by then, you shore up instead. |
+| Expose them and bring the evidence to the United Nations | +8 to the sponsor's [case strength](10-united-nations.md). Any network you run inside the sponsor loses 25, and all three of your covert defenses drop by 10, recovering over five years. Offered to United Nations members, for operations that are not severe (a severe one goes on the record by itself) and by a country you are not at war with. |
 
 A notification reports the follow-up once it lands. If you would rather not be
 asked each time, the Counterintelligence section's standing order settles every
@@ -840,7 +943,7 @@ counterintelligence.
 
 A country that exposed your operation without choosing a follow-up (one without
 a Covert Warfare journal entry, or an AI) gets the Foreign Interference Detected
-event, which names you and the operation, and offers the same three follow-ups.
+event, which names you and the operation, and offers the same follow-ups.
 That event fires at most once every two years per country.
 
 When you are the target, the Spy Caught icon and the Last Caught line in the

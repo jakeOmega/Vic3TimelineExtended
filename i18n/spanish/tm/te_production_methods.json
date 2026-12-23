@@ -9483,6 +9483,14 @@
   "en": "Basic Construction Market",
   "es": "Mercado básico de construcción"
  },
+ "pm_te_pa_works": {
+  "en": "Works Purchasing",
+  "es": "Compra de obras"
+ },
+ "pm_te_pa_works_none": {
+  "en": "No Works Purchasing",
+  "es": "Sin compra de obras"
+ },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
   "es": "Comunicaciones por teletipo"
@@ -11986,6 +11994,10 @@
  "pmg_tata_jamshedpur_works": {
   "en": "Tata Jamshedpur Works",
   "es": "Fábricas Tata Jamshedpur"
+ },
+ "pmg_te_pa_works": {
+  "en": "Build Works",
+  "es": "Obras de construcción"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

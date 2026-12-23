@@ -87,6 +87,7 @@ types te_alert_clicks {
 		te_alert_click_ce_tab = {}
 		te_alert_click_seabed_tab = {}
 		te_alert_click_nation_tab = {}
+		te_alert_click_world_events = {}
 		### END MOD ###
 	}
 
@@ -150,7 +151,8 @@ types te_alert_clicks {
 	### full screen, laying the four parts side by side, does not; and
 	### sr_colony_view, the Colonies view switch's (absent for People), which
 	### both read. Each button sets them as those buttons do, opens the section
-	### if it was folded (its header's Toggle, sr_panel_<section>_closed), then
+	### if it was folded (its header's Toggle, sr_panel_<section>_closed, and
+	### full screen's own key for Colonies, sr_full_colonies_open), then
 	### the tab and the window as above. The keys last for the session, as a
 	### click on the frame's own buttons leaves them.
 
@@ -163,6 +165,7 @@ types te_alert_clicks {
 		onclick = "[GetVariableSystem.Set('sr_tab', 'colonies')]"
 		onclick = "[GetVariableSystem.Set('sr_colony_view', 'modules')]"
 		onclick = "[GetVariableSystem.Clear('sr_panel_colonies_closed')]"
+		onclick = "[GetVariableSystem.Set('sr_full_colonies_open', 'yes')]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}
@@ -179,6 +182,7 @@ types te_alert_clicks {
 		onclick = "[GetVariableSystem.Set('sr_tab', 'colonies')]"
 		onclick = "[GetVariableSystem.Set('sr_colony_view', 'autonomy')]"
 		onclick = "[GetVariableSystem.Clear('sr_panel_colonies_closed')]"
+		onclick = "[GetVariableSystem.Set('sr_full_colonies_open', 'yes')]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'space_race' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
 	}
@@ -231,6 +235,13 @@ types te_alert_clicks {
 		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_lum_leaving_name' ) ) )]"
 		onclick = "[GetVariableSystem.Set( 'te_systems_window_tab', 'nation' )]"
 		onclick = "[GetVariableSystem.Set( 'com_open_window', 'te_systems_window' )]"
+	}
+
+	### Bids Open: the World Events window, which takes the bid.
+	type te_alert_click_world_events = te_alert_click {
+		visible = "[And( Not( GetMetaPlayer.IsObserver ), EqualTo_string( Alert.GetName, Localize( 'alert_te_we_bids_open_name' ) ) )]"
+		onclick = "[GetVariableSystem.Clear( 'te_we_page' )]"
+		onclick = "[GetVariableSystem.Set( 'te_popup', 'world_events' )]"
 	}
 
 	### Unused Seabed Claims: the Seabed tab, whose Ocean Basins table gives

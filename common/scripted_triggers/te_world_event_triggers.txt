@@ -1,0 +1,95 @@
+﻿# ============================================================================
+# THE WORLD PRIZE AND THE WORLD EVENTS WINDOW: triggers
+# (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+
+# A winner who would embarrass the government from the podium. The reason is
+# told by te_wp_why_line, which tests the same three in this order.
+# Scope: character
+te_wp_awkward = {
+	OR = {
+		te_wp_awkward_speech = yes
+		te_wp_awkward_people = yes
+		te_wp_awkward_war = yes
+	}
+}
+te_wp_awkward_speech = {
+	owner ?= {
+		OR = {
+			has_law = law_type:law_outlawed_dissent
+			has_law = law_type:law_censorship
+		}
+	}
+}
+te_wp_awkward_people = {
+	owner ?= { save_temporary_scope_as = te_wp_home_t }
+	NOT = { character_acceptance = { target = scope:te_wp_home_t value >= acceptance_status_3 } }
+}
+te_wp_awkward_war = {
+	owner ?= { is_at_war = yes }
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+}
+
+# One of the pool for the next award in Science ($ROLE$ te_scientist) or the
+# Arts ($ROLE$ te_artist). Scope: character
+te_wp_in_pool = {
+	is_character_alive = yes
+	exists = owner
+	has_role = character_role_$ROLE$
+	NOT = { has_variable = te_wp_done }
+	has_variable = te_lum_since
+	var:te_lum_since <= te_wp_ready_since
+}
+
+# What Lobby the Jury needs. Scope: country
+te_wp_can_lobby = {
+	custom_tooltip = {
+		text = te_wp_need_hegemony_tt
+		has_journal_entry = je_cultural_hegemony
+	}
+	custom_tooltip = {
+		text = te_wp_need_candidate_tt
+		te_wp_lobby_mode >= 1
+	}
+	custom_tooltip = {
+		text = te_wp_need_once_tt
+		NOT = { has_variable = te_wp_lobbied }
+	}
+	custom_tooltip = {
+		text = te_wp_need_soft_tt
+		ch_soft_power_value >= te_wp_lobby_cost
+	}
+}
+
+# What a bid of size $TIER$ for $E$ needs. Scope: country
+te_we_can_bid = {
+	custom_tooltip = {
+		text = te_we_need_hegemony_tt
+		has_journal_entry = je_cultural_hegemony
+	}
+	custom_tooltip = {
+		text = te_we_need_open_tt
+		te_we_$E$_stage_now = 1
+	}
+	custom_tooltip = {
+		text = te_we_need_once_tt
+		NOT = { has_variable = ch_we_$E$_bid }
+	}
+	custom_tooltip = {
+		text = te_we_need_soft_$TIER$_tt
+		ch_soft_power_value >= ch_we_bid_cost_$TIER$
+	}
+}
+
+# Bids for $E$ are open, we have placed none, can pay for a modest one, and
+# have not said Never. Scope: country
+te_we_call_waits = {
+	has_journal_entry = je_cultural_hegemony
+	te_we_$E$_stage_now = 1
+	NOT = { has_variable = ch_we_$E$_bid }
+	NOT = { has_variable = ch_we_$E$_standing }
+	ch_soft_power_value >= ch_we_bid_cost_1
+}

@@ -4,19 +4,20 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Purpose and Design
 
-**What it is:** named scientists and artists, as characters. A country with good schools produces them, each gives the
-country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
+**What it is:** named scientists, artists, stars and pioneers, as characters. A country with good schools produces the
+first two, a rich, populous one the third and a great deed the fourth, each gives the country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
 what drives them away, and invites others' with Offer a Chair. Approved by the owner on 2026-12-22 from a proposal and
-a mock-up. The prize, its founding event and the luminaries' public stands are the second step; pioneers and stars the
-third. Neither is built.
+a mock-up. The World Prize is the second step ([`world_events.md`](world_events.md)), the
+public stands the third, stars the fourth and pioneers the fifth (both approved 2026-12-23 from
+[a proposal](https://claude.ai/artifact/L4e3CqCuExRLtxyeiJsnsT)).
 
 **The owner's rulings (2026-12-22):** a country's strength in a luminary's field draws them; the panel uses the game's
 own modifier names; the biggest reason for leaving is named as such; an offer can be paid in money or in Soft Power,
 and the money price is never a share of GDP; no event tells of a departure, only a top-bar alert.
 
 **Files:** `te_lum_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`,
-`scripted_guis`, `customizable_localization`, `messages`), `common/character_roles/te_luminary_roles.txt`, the two
-modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, `gui/te_luminaries.gui`, and
+`scripted_guis`, `customizable_localization`, `messages`), `common/character_roles/te_luminary_roles.txt`, the
+modifiers `te_lum_scientists`, `te_lum_artists`, `te_lum_stars`, `te_lum_pioneers` and `te_lum_astronauts`, the alert `te_lum_leaving`, `gui/te_luminaries.gui`, and
 `test_luminaries.py`. Every variable is listed at the head of `te_lum_effects.txt`.
 
 ## Who Appears
@@ -29,8 +30,50 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
   all. The month's roll is split in two (`te_lum_roll_high`, `te_lum_roll_low`), so no fraction reaches a `chance`.
 - **The person.** Culture, religion and home state come from a random pop of an educated profession, so a people kept
   out of school yields nobody. The interest group is the Intelligentsia. Scientists lean pacifist or humanitarian (10%
-  each); every other ideology stays possible. 15% are women.
-- **The start.** The first month the rule finds nothing rolls eight years of births at once (`te_lum_world_start`).
+  each), 5% are made jingoist and, with Pan-Nationalism, 3% ethno-nationalist; every other ideology stays possible. 15% are women.
+- **The start.** A new 1836 game opens on 25 real people (`te_lum_world_1836`, `common/character_templates/te_lum_templates.txt`), whom the owner approved on 2026-12-23
+  ([the list](https://claude.ai/artifact/4ezhW4MK8jbyBeCf7u1o1u)): their own names, birth dates, professions and home
+  states. None is a character of the base game's own. They live by the same rules as everyone, and generated people
+  take over as they die. A rule switched on later rolls eight years of births at once instead (`te_lum_world_start`).
+
+## Stars
+
+Film stars (job 21), singers (22) and athletes (23), role `character_role_te_star`. Each gives `te_lum_stars`: +3% Mass
+Migration Attraction and +3% Cultural Pull.
+
+- **Counted apart.** A new star makes no scientist or artist less likely: `te_lum_births` is cut by `te_lum_learned`
+  (scientists and artists), `te_lum_stars_born` by the stars.
+- **Weight** (`te_lum_weight_star`), once a country knows Film: population against 30 million, times the average
+  standard of living above 5, times one plus its fit in Cinema, Music and Sport. The world has `te_lum_star_births`
+  (60%) a year, a country at most 25%. The kind is drawn by one part each, plus three for the fit; singers need Mass
+  Media. They come from any pop, 40% are women, 20% are made pacifist, and half are in the Trade Unions.
+- **Their field** is up to 20 for its size here against the world's most, which is what the specialty counts
+  (`ch_sp_cinema_field`, `ch_sp_music_field`, `ch_sp_sport_field`, stored yearly as `te_lum_f_*`), and up to 10 for the
+  country's fit in that specialty; both 25% less for each other star there.
+- **Athletes** retire ten years after they appear (`te_lum_retire`), and while one lives in a country its bids for the
+  Games and the Cup weigh 10% more (`te_lum_athlete`, `te_lum_athlete_bid`).
+- **The World Prize** doesn't consider them.
+
+## Pioneers
+
+Explorers (job 31), aviators (32) and astronauts (33), role `character_role_te_pioneer`. A deed makes one:
+
+- **Explorer:** the leader of a base game expedition that succeeded, who stays a commander. Vanilla keeps the leader
+  alive and has no hook, so `te_lum_pioneer_month` notes the leader (`expedition_leader_var`) and how many expeditions
+  the country had completed (`te_lum_expeditions`) while one is under way, and compares once `on_expedition` is gone.
+  It covers the AI's simulated expeditions too, which store the leader nowhere on the country. A second success makes
+  their fame new again.
+- **Aviator:** the base game's first flight (`first_flight_achievement_check`), then `te_lum_fly_births` (25%) a year
+  in the world, shared by GDP among countries between Military Aviation and Rocketry, at most 10% each.
+- **Astronaut:** `te_lum_astronaut`, called by the Orbital Flight, Moon Landing and Mars Landing entries when complete.
+  The first country's counts double (`te_lum_first`).
+
+**Fame** (`te_lum_fame_now`): +5% Prestige, falling evenly to +1% over ten years from `te_lum_fame`. The country's sum
+is `te_lum_b_pio`, laid as `te_lum_pioneers`, 1% a point. Each astronaut adds +3% Space Race progress for life
+(`te_lum_astronauts`). They have no field term, and ties to home count 40, so only bad treatment loses one.
+
+**The overview** names the deeds open to the country (`te_lum_deed_*`), which repeat the `is_shown` of vanilla's
+expedition decisions: check them when vanilla changes those.
 
 ## Appeal and Leaving
 
@@ -38,20 +81,25 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
 
 | Term | Range |
 |---|---|
-| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 |
+| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 (a star 0 to 30, a pioneer none) |
 | Acceptance of their culture | -30 to 0 |
-| Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10 | -20 to 10 |
-| Average standard of living | 0 to 10 |
+| Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10; half for a star | -20 to 10 |
+| Average standard of living | 0 to 10 (a star 0 to 20) |
+| Taxes, for a star only: Graduated Taxation -10, Proportional Taxation -5; under the full Tax Code, a dividend tax of 20% and 10% | -10 to 0 |
 | A shared language, abroad | 5 |
 | War | -10 |
-| Ties, where they live | 20 |
+| Ties, where they live | 20 (a pioneer 40) |
+| Public stands: +10 or -20 for ten years, in the country that answered one | -20 to 10 |
+| World Prize: a laureate, to every country abroad +10; to the country that refused it for them -20 | -20 to 10 |
 
 Home and the best country abroad are read each month and stored on the luminary, term by term, so the panel reads
 variables. The best country is searched for once a year for each luminary, or when the last one no longer takes them
 (`te_lum_takes`: at peace with home, not decentralized, and its migration law admits them).
 
-Abroad ahead of home makes them **Leaving**, with 12 months to go; within 10, **Tempted**; home under Closed Borders,
-**Kept In**, for half the bonus. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
+Abroad ahead of home makes them **Leaving**, with 12 months to go, but not in their first 24 months in a country
+(`te_lum_stay_months`, `te_lum_here`), nor while they rule, command troops or lead an interest group (`te_lum_in_office`),
+when they are Tempted at most; within 10, **Tempted**; home under Closed Borders,
+**Kept In**, for half the bonus. A World Prize laureate counts for two. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
 the panel says which is enough alone.
 
 ## Offer a Chair
@@ -62,11 +110,36 @@ our construction prices and 10 relations, or 100 Soft Power. An offer we can no 
 lapses with a notice. A refusal bars us for five years. AI major and great powers with reserves in hand make one now
 and then, to someone likelier than not to come.
 
+## Public Stands
+
+`te_lum_stand`, in a country's own month, gives a luminary with cause a 4% chance (`te_lum_stand_chance`) of
+speaking up. One takes at most two stands in a career (`te_lum_st_n`), and a country meets one in six years
+(`te_lum_st_wait`). The AI gets the same events.
+
+| Event | Who, and when | Answers |
+|---|---|---|
+| `te_lum_stand_events.1` | A pacifist or humanitarian scientist, while the nuclear program is funded | Hear them (program 10% slower, taboo +1), dismiss them (radical academics), revoke their clearance (hurt) |
+| `.2` | A jingoist or fascist scientist, with a nuclear program possible | Back them (program 10% faster, taboo -1), decline (they may try again: the stand isn't counted), rebuke them (Armed Forces, hurt) |
+| `.3` | An ethno-nationalist or fascist scientist, with a cultural majority or fascist movement | Ignore the politics (movement grows), denounce them (it shrinks and hardens, hurt), an official post (authority, it grows more) |
+| `.4` | A novelist, poet or playwright under Censorship or Outlawed Dissent, with a movement in `te_lum_book_movement` | Lift the ban (authority), let it stand (movement famous and angrier), exile them (they move abroad, 50 Soft Power) |
+| `.5` | A film star or singer who is no pacifist, at war | Send them on tour (10% less war support lost to casualties until the peace, 5% chance they are killed), keep them home (Armed Forces) |
+| `.6` | A pacifist or humanitarian star, at war | Excuse them (5% more war support lost to casualties until the peace), bring charges (radicals, hurt) |
+| `.7` | An athlete whose culture we discriminate against, while the Games or the Cup are ours | Promise changes (their culture's acceptance +5 in each state it has a community in, fading, Petty Bourgeoisie), let them stay away (-3% prestige), bar them (their people's radicals, hurt) |
+| `.8` | A pioneer whose fame has half faded (five years) | Pay for the next attempt (two university levels: their fame starts again, and an astronaut brings +10% Space Race progress for five years), decline (nothing) |
+
+An answer they take well or badly is stored on them (`te_lum_st_c`, `te_lum_st_v`) and is the appeal term
+`te_lum_t_stand`; the term can be the biggest reason they leave (`te_lum_why` 6). The modifiers last five years, under
+the six between stands, so none meets a copy of itself.
+
 ## Pulses and Traps
 
 - **Two pulses.** The global month and year (`on_monthly_pulse`, `on_yearly_pulse`) update the luminaries and touch no
   modifier, because `add_modifier`'s `multiplier` is read against ROOT and those pulses have none. Each country's own
   month is the one place that lays the two bonuses (`te_lum_bonus`).
+- **The order of the two pulses is not fixed.** In a game's first month the countries' ran first and found no list, so
+  the player's figures and the window's list are written at the end of the world's month (seen in game, 2026-12-22).
+- **`set_home_state` inside `on_created` did not take** on the one character looked at (NULL_STATE). It now runs on the saved character after the creation, and
+  `te_lum_home` checks it.
 - **A revolution's winner** inherits the variables and neither lists nor modifiers; its next month lays them afresh.
 - **A role of the mod's own** has no archetype and no `career_length`, as vanilla's `character_role_notable`. Whether
   the engine keeps such a character is read by the self-check `te_lum_role_kept`, and a move by `te_lum_move`
@@ -75,4 +148,4 @@ and then, to someone likelier than not to come.
 - **Those who died** can't be shown: the panel's list of those who left holds the living only.
 - **Switched off mid-game**, the next global month takes the roles off (`te_lum_world_teardown`) and each country's
   month its state (`te_lum_country_teardown`).
-- **Placeholder icons:** the cells and the alert use Cultural Hegemony's specialty icons and its laurel.
+- **Icons:** its own, listed in [`../luminaries_gui_icons.md`](../luminaries_gui_icons.md).

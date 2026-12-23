@@ -400,8 +400,12 @@
   "zh": "其他支出"
  },
  "te_budget_chart_other_expense_tt": {
-  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
-  "zh": "上述各行未涵盖的预算每周支出：临时流量和未分类项目。"
+  "en": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+  "zh": "游戏的每周总额中超出上述各行的部分：临时流量和未分类项目。当总额遗漏了某一行的一部分时，该值为负。[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+ },
+ "te_budget_chart_other_expense_welfare": {
+  "en": "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here.",
+  "zh": "\\n\\n本周福利支出显示为0。如果本国支付福利，相关款项计入此处。"
  },
  "te_budget_chart_other_income": {
   "en": "Other Income",

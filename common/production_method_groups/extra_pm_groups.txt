@@ -1926,6 +1926,7 @@ pmg_consciousness_network_mode = {
 	production_methods = {
 		pm_consciousness_network_open
 		pm_consciousness_network_social_control
+		pm_consciousness_network_communion
 	}
 }
 

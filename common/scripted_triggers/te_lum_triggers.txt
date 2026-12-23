@@ -61,6 +61,10 @@ te_lum_can_offer = {
 			}
 		}
 		custom_tooltip = {
+			text = te_lum_need_no_office_tt
+			NOT = { te_lum_in_office = yes }
+		}
+		custom_tooltip = {
 			text = te_lum_need_home_open_tt
 			owner = { NOT = { has_law = law_type:law_closed_borders } }
 		}
@@ -98,4 +102,248 @@ te_lum_can_offer = {
 te_lum_pays_soft = {
 	has_journal_entry = je_cultural_hegemony
 	has_variable = te_lum_pay_soft
+}
+
+# ---- public stands (te_lum_stand) -------------------------------------------
+# ROOT is the country, the scope the luminary, in all of these but the last.
+te_lum_would_stand = {
+	is_character_alive = yes
+	owner ?= root
+	OR = {
+		NOT = { has_variable = te_lum_st_n }
+		AND = {
+			has_variable = te_lum_st_n
+			var:te_lum_st_n < te_lum_stand_most
+		}
+	}
+	OR = {
+		te_lum_stand_peace = yes
+		te_lum_stand_hawk = yes
+		te_lum_stand_ugly = yes
+		te_lum_stand_book = yes
+		te_lum_stand_front = yes
+		te_lum_stand_draft = yes
+		te_lum_stand_field = yes
+		te_lum_stand_horizon = yes
+	}
+}
+
+# Against the bomb, while we pay for one.
+te_lum_stand_peace = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= {
+		nuclear_program_has_programme = yes
+		has_variable = nuclear_weapons_program_funding
+		var:nuclear_weapons_program_funding > 0
+	}
+}
+
+# For it, once we could build one.
+te_lum_stand_hawk = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_jingoist_leader
+		has_ideology = ideology:ideology_fascist
+	}
+	owner ?= { nuclear_program_has_programme = yes }
+}
+
+# A nationalism that would shut others out, and a movement to lend their name to.
+te_lum_stand_ugly = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_ethno_nationalist
+		has_ideology = ideology:ideology_fascist
+	}
+	owner ?= {
+		any_political_movement = { te_lum_ugly_movement = yes }
+	}
+}
+
+# A novelist, a poet or a playwright under a censor, and a movement to write for.
+te_lum_stand_book = {
+	OR = {
+		var:te_lum_job ?= 11
+		var:te_lum_job ?= 12
+		var:te_lum_job ?= 16
+	}
+	owner ?= {
+		OR = {
+			has_law = law_type:law_outlawed_dissent
+			has_law = law_type:law_censorship
+		}
+		any_political_movement = { te_lum_book_movement = yes }
+	}
+}
+
+# A film star or a singer, while we are at war.
+te_lum_stand_front = {
+	OR = {
+		var:te_lum_job ?= 21
+		var:te_lum_job ?= 22
+	}
+	NOR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= { is_at_war = yes }
+}
+
+# A star who will not fight in it.
+te_lum_stand_draft = {
+	has_role = character_role_te_star
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= { is_at_war = yes }
+}
+
+# An athlete whose people we discriminate against, while the Games or the Cup
+# are ours to hold.
+te_lum_stand_field = {
+	var:te_lum_job ?= 23
+	owner ?= { save_temporary_scope_as = te_lum_home_t }
+	NOT = { character_acceptance = { target = scope:te_lum_home_t value >= acceptance_status_4 } }
+	owner ?= {
+		OR = {
+			AND = {
+				te_we_games_mode >= 4
+				te_we_games_mode <= 5
+			}
+			AND = {
+				te_we_cup_mode >= 4
+				te_we_cup_mode <= 5
+			}
+		}
+	}
+}
+
+# A pioneer whose fame has half faded.
+te_lum_stand_horizon = {
+	has_role = character_role_te_pioneer
+	has_variable = te_lum_fame
+	var:te_lum_fame <= te_lum_fame_half_since
+	# An astronaut asks for a mission, which needs a Space Race to fly in.
+	trigger_if = {
+		limit = { var:te_lum_job ?= 33 }
+		sr_space_race_on = yes
+	}
+}
+
+# Whoever rules, will rule, leads an interest group or commands troops stays
+# where they serve. Scope: character.
+te_lum_in_office = {
+	OR = {
+		is_ruler_of_own_country = yes
+		is_heir_of_own_country = yes
+		is_interest_group_leader = yes
+		is_commander = yes
+	}
+}
+
+# ---- the deeds open to a country (te_lum_deeds) ------------------------------
+# The expeditions as the base game's own decisions show them. Scope: country.
+te_lum_deed_away = {
+	has_variable = on_expedition
+	has_variable = te_lum_exp_c
+}
+te_lum_deed_antarctica = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = south_pole_reached }
+	has_technology_researched = sea_lane_strategies
+}
+te_lum_deed_nile = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = central_africa_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_congo = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = congo_river_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_niger = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = niger_river_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_west = {
+	NOT = { has_variable = on_expedition }
+	NAND = {
+		has_global_variable = buenaventura_river_disproven
+		has_global_variable = oregon_trail_mapped
+		has_global_variable = great_salt_lake_mapped
+	}
+	has_technology_researched = colonization
+}
+te_lum_deed_tibet = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = tibet_expedition_completed }
+	NOT = { has_modifier = tibetan_fiasco }
+	country_rank >= rank_value:great_power
+	has_technology_researched = civilizing_mission
+	exists = c:TIB  # REVIEWED 2026-12-23: the base game's Tibetan Expedition names this tag
+	c:TIB ?= { NOT = { this = root } }  # REVIEWED 2026-12-23: as above
+}
+te_lum_deed_flight = {
+	NOT = { has_global_variable = flight_discovered }
+	has_technology_researched = combustion_engine
+}
+te_lum_deed_aviator = {
+	has_technology_researched = military_aviation
+	NOT = { has_technology_researched = rocketry }
+}
+
+# An athlete whose years at the top are over.
+te_lum_career_over = {
+	is_character_alive = yes
+	var:te_lum_job ?= 23
+	has_variable = te_lum_since
+	var:te_lum_since <= te_lum_career_since
+}
+
+# Somewhere would take them. Scope: character; scope:te_lum_c the same.
+te_lum_can_be_exiled = {
+	has_variable = te_lum_b_c
+	exists = var:te_lum_b_c
+	var:te_lum_b_c = { te_lum_takes = yes }
+}
+
+# Scope: political movement
+te_lum_ugly_movement = {
+	OR = {
+		is_political_movement_type = movement_cultural_majority
+		is_political_movement_type = movement_fascist
+	}
+}
+te_lum_book_movement = {
+	OR = {
+		is_political_movement_type = movement_anti_slavery
+		is_political_movement_type = movement_labor
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_anarchist
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_liberal
+		is_political_movement_type = movement_radical
+		is_political_movement_type = movement_land_reform
+		is_political_movement_type = movement_feminist
+		is_political_movement_type = movement_minority_rights
+		is_political_movement_type = movement_cultural_minority
+		is_political_movement_type = movement_civil_rights
+		is_political_movement_type = movement_anti_war
+		is_political_movement_type = movement_environmental
+	}
+}
+
+# Character. One of the real people a new game starts with (te_lum_world_1836):
+# they made their name before it began.
+te_lum_from_1836 = {
+	is_character_alive = yes
+	has_variable = te_lum_since
+	var:te_lum_since < 22033
 }

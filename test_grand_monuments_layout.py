@@ -42,7 +42,7 @@ ROOTS = {"widget_je_gm_overview": ("custom_widget_container_1", "te_gm_overview_
 # The composers' gate: the tab's own, on the shown country (the journal entry's
 # roots keep [JournalEntry.IsActive]).
 TAB_GATE = "GetScriptedGui('te_window_grand_monuments_tab_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )"
-FLAGS = {"gm_commission_closed", "gm_decisions_closed", "gm_national_closed", "gm_awaiting_closed",
+FLAGS = {"gm_monuments_all_open", "gm_commission_closed", "gm_decisions_closed", "gm_national_closed", "gm_awaiting_closed",
          "gm_monuments_closed"}
 LIVE_SECTIONS = ["te_gm_overview_panel", "te_gm_sec_commission", "te_gm_sec_decisions", "te_gm_sec_national",
                  "te_gm_sec_awaiting", "te_gm_sec_monuments", "gm_monument_row"]
@@ -199,6 +199,8 @@ class FlagTest(unittest.TestCase):
             bare = len(re.findall(rf"GetVariableSystem\.Exists\('{f}'\)", text)) - negated
             if f.endswith("_closed"):   # shown unless closed: one bare (show-more), the rest negated
                 self.assertEqual((bare, negated), (1, 2), f)
+            elif f.endswith("_all_open"):   # a list's Show All: one bare (the rest), one negated (the label)
+                self.assertEqual((bare, negated), (1, 1), f)
             else:                        # shown only when opened: one negated (show-more)
                 self.assertEqual((negated, bare), (1, 2), f)
 
@@ -1094,7 +1096,7 @@ class StoredOverviewTest(unittest.TestCase):
         self.assertLess(hands.index("save_scope_as = gm_ov_old_owner"), hands.index("gm_remove_state_var = { VAR = gm_tr_offered_to }"))
         tail = ("if = { limit = { exists = scope:gm_ov_old_owner } scope:gm_ov_old_owner = { if = { limit = { "
                 "has_variable_list = gm_states } remove_list_variable = { name = gm_states target = "
-                "scope:gm_ov_moved_state } } gm_ov_store = yes } } owner = { trigger_event = { id = monument_events.20 } }")
+                "scope:gm_ov_moved_state } } gm_ov_store = yes trigger_event = { id = monument_events.20 } } } owner = { trigger_event = { id = monument_events.20 } }")
         self.assertTrue(hands.endswith(tail), hands[-400:])
         # After the monuments beside it have moved to the new owner's list.
         self.assertLess(hands.index("gm_remove_state_var = { VAR = gm_tr_unearthed_for_com }"), hands.index(tail))
@@ -1916,7 +1918,7 @@ class ControlsGateTest(unittest.TestCase):
         self.assertIn("gm_naming_line", names)
 
     def test_our_monuments_beside_rows_controls(self):
-        sec = self.types["te_gm_sec_monuments"].body
+        sec = self.types["gm_mon_rows_full"].body
         m = re.search(r'blockoverride "mon_controls" \{', sec)
         self.assertTrue(m)
         block = _block_at(sec, m.start())
@@ -1998,11 +2000,40 @@ class MonumentsViewTest(unittest.TestCase):
                            r'item = \{ (\w+) = \{ datacontext = "([^"]+)" visible = "([^"]+)"', self.sec)
         full, short = f"[Not(GetVariableSystem.Exists('{self.VIEW}'))]", f"[GetVariableSystem.HasValue('{self.VIEW}', 'short')]"
         self.assertEqual(lists, [
-            (full, "gm_states", "gm_monument_row", "[Scope.GetState]", self.LISTED),
-            (full, "gm_monuments_held", "gm_mon_row_site", "[Scope.GetScriptContainer]", self.BESIDE),
             (short, "gm_states", "gm_monument_row_short", "[Scope.GetState]", self.LISTED),
             (short, "gm_monuments_held", "gm_mon_row_short", "[Scope.GetScriptContainer]", self.BESIDE)])
-        self.assertEqual(self.sec.count("datamodel = "), 4, "Collapsed lists no monument")
+        # Full (#2041): the ten grandest, a save's rows until its first refresh, the rest under Show All.
+        self.assertEqual(re.findall(r"(gm_\w+_rows_full) = \{ margin_top = \d+ blockoverride \"rows_datamodel\" \{ datamodel = "
+                                    r"\"\[Country\.MakeScope\.GetList\('(\w+)'\)\]\" \} \}", self.sec),
+                         [("gm_monument_rows_full", "gm_full_states"), ("gm_mon_rows_full", "gm_full_held"),
+                          ("gm_monument_rows_full", "gm_states"), ("gm_mon_rows_full", "gm_monuments_held"),
+                          ("gm_monument_rows_full", "gm_full_states_rest"), ("gm_mon_rows_full", "gm_full_held_rest")])
+        full_view = self.sec.index(f'flowcontainer = {{ visible = "{full}" direction = vertical ignoreinvisible = yes gm_monument_rows_full')
+        self.assertLess(full_view, self.sec.index("GetList('gm_full_states')"))
+        for name, row, context, test in (("gm_monument_rows_full", "gm_monument_row", "[Scope.GetState]", self.LISTED),
+                                         ("gm_mon_rows_full", "gm_mon_row_site", "[Scope.GetScriptContainer]", self.BESIDE)):
+            self.assertIn(f'block "rows_datamodel" {{}} item = {{ {row} = {{ datacontext = "{context}" visible = "{test}"',
+                          _squash(_strip_comments(_type_body(self.gui, name))))
+        self.assertEqual(self.sec.count("datamodel = "), 8, "Collapsed lists no monument")
+
+    def test_show_all(self):
+        """The rest wait under a flag, and the button shows while either list of them holds a row."""
+        rest = self.sec.index("flowcontainer = { visible = \"[GetVariableSystem.Exists('gm_monuments_all_open')]\"")
+        self.assertLess(rest, self.sec.index("GetList('gm_full_states_rest')"))
+        self.assertIn("visible = \"[Not( And( IsDataModelEmpty( Country.MakeScope.GetList('gm_full_states_rest') ), "
+                      "IsDataModelEmpty( Country.MakeScope.GetList('gm_full_held_rest') ) ) )]\"", self.sec)
+        self.assertIn("onclick = \"[GetVariableSystem.Toggle('gm_monuments_all_open')]\"", self.sec)
+        effects = _read(os.path.join(REPO, "common", "scripted_effects", "gm_effects.txt"))
+        rows = _squash(_strip_comments(_block(effects, "gm_ov_list_rows")))
+        for name in ("gm_full_states", "gm_full_held", "gm_full_states_rest", "gm_full_held_rest"):
+            self.assertEqual(rows.count(f"clear_variable_list = {name} "), 1, name)
+            self.assertEqual(rows.count(f"add_to_variable_list = {{ name = {name} target = scope:gm_full_row }}"), 1, name)
+        # Ten turns, each marking one; every mark goes as the lists are written; the rows are the count's.
+        self.assertIn("while = { count = 10 ", rows)
+        self.assertEqual((rows.count("set_variable = gm_full_top"), rows.count("remove_variable = gm_full_top")), (2, 2))
+        self.assertEqual(rows.count("has_building = building_grand_monument gm_state_is_contested = no"), 2)
+        self.assertEqual(rows.count("gm_mon_is_contested = no"), 2)
+        self.assertTrue(_squash(_strip_comments(_block(effects, "gm_ov_store"))).endswith("gm_ov_list_rows = yes"))
 
     def test_the_summary_shows_but_for_a_full_view_of_one(self):
         self.assertIn("gm_text = { visible = \"[And( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue("

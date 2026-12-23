@@ -1,0 +1,74 @@
+﻿# Replaces the base game file of the same name (1.15.3): soldiers leave the shudras and
+# officers the kshatriyas, as in 00_default.txt, which says why. The caste laws' lines
+# for the two castes are repeated for the new classes in te_citizenship_laws.txt. The
+# Edo hierarchy keeps vanilla's classes, since its laws bar the two that need the split.
+brahmins = {
+	social_hierarchy = british_indian_caste_system
+	strata = upper
+
+	allowed_professions = {
+		academics
+		bureaucrats
+		clergymen
+	}
+}
+
+kshatriyas = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		aristocrats
+		capitalists
+		engineers
+	}
+}
+
+te_officers_caste = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+}
+
+vaishyas = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		clerks
+		farmers
+		shopkeepers
+	}
+}
+
+shudras = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		laborers
+		machinists
+		peasants
+	}
+}
+
+te_soldiers_caste = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		soldiers
+	}
+}
+
+dalit = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		slaves
+	}
+}

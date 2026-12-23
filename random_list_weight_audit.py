@@ -1,4 +1,4 @@
-"""Audit for `trigger = { }` inside a `random_list` branch's weight `modifier`.
+"""Audit for a condition written straight into a `random_list` branch's weight `modifier`.
 
 A `random_list` branch's `modifier = { }` is a script value: it takes `add`,
 `multiply`, `value`, and `if = { limit = { ... } add = N }` for a condition.
@@ -17,7 +17,11 @@ accepted there:
 
 The engine writes `Unexpected token: trigger` to `error.log` at load and the
 weight tilt is lost; nothing offline caught it before this audit
-(`decolonization_events.17`, #1573). The same block under `ai_chance` (an
+(`decolonization_events.17`, #1573). A bare trigger beside the sum
+(`modifier = { add = 10 NOT = { ... } }`) is refused the same way, "Unexpected
+token: NOT", and the sum then applies whatever the condition says: the custom
+religion's draws logged 84 lines so (2026-12-23). So every key that sits directly in the block, or in
+its `if` chain outside a `limit`, must be a script value's own word (`VALUE_KEYS`). The same block under `ai_chance` (an
 option's AI weight) and under `random = { chance = ... }` (where `trigger` is
 required) is valid and is never flagged: only a `modifier` whose parent is a
 branch of a `random_list` is read.
@@ -43,9 +47,18 @@ from audit_common import cli_main
 @dataclass
 class Flag:
     file: str
-    line: int  # line of the `trigger` token
+    line: int  # line of the refused token
     branch: str  # the random_list branch's weight key
     branch_line: int
+    token: str = "trigger"
+
+
+# What a weight's script value may hold. An `if` chain's blocks are read the same way; a `limit` holds triggers.
+VALUE_KEYS = frozenset((
+    "value", "add", "subtract", "multiply", "divide", "modulo", "min", "max", "round", "ceiling", "floor",
+    "if", "else_if", "else", "limit", "desc",
+))
+_CHAIN = ("if", "else_if", "else")
 
 
 @dataclass
@@ -76,28 +89,32 @@ def _tokens(text: str) -> list[tuple[str, int]]:
     return out
 
 
+def _in_weight(stack: list[tuple[str | None, int]]) -> tuple[str | None, int] | None:
+    """The branch whose weight the innermost open block belongs to: its `modifier`, or an `if` chain in it."""
+    at = len(stack) - 1
+    while at >= 0 and stack[at][0] in _CHAIN:
+        at -= 1
+    if at >= 2 and stack[at][0] == "modifier" and stack[at - 2][0] == "random_list":
+        return stack[at - 1]
+    return None
+
+
 def scan_text(text: str, rel_path: str) -> list[Flag]:
-    """Flag every `trigger = {` whose parent block is `modifier` and whose
-    grandparent is a branch of a `random_list`."""
+    """Flag every key in a `random_list` branch's weight `modifier` that a script value can't hold."""
     toks = _tokens(text)
     flags: list[Flag] = []
     stack: list[tuple[str | None, int]] = []  # (block name, line)
     for i, (tok, line_num) in enumerate(toks):
         if tok == "{":
             name = toks[i - 2][0] if i >= 2 and toks[i - 1][0] in ("=", "?=") else None
-            line = toks[i - 2][1] if name is not None else line_num
-            if (
-                name == "trigger"
-                and len(stack) >= 3
-                and stack[-1][0] == "modifier"
-                and stack[-3][0] == "random_list"
-            ):
-                branch, branch_line = stack[-2]
-                flags.append(Flag(rel_path, line, branch or "?", branch_line))
-            stack.append((name, line))
+            stack.append((name, toks[i - 2][1] if name is not None else line_num))
         elif tok == "}":
             if stack:
                 stack.pop()
+        elif i + 1 < len(toks) and toks[i + 1][0][0] in "=<>!?" and tok not in VALUE_KEYS:
+            branch = _in_weight(stack)
+            if branch is not None:
+                flags.append(Flag(rel_path, line_num, branch[0] or "?", branch[1], tok))
     return flags
 
 
@@ -131,15 +148,15 @@ def audit(mod_state=None, mod_path: str | None = None) -> AuditResult:
 
 def render(result: AuditResult) -> str:
     if not result.flags:
-        return (f"random_list_weight_audit: no `trigger` in a random_list weight modifier "
+        return (f"random_list_weight_audit: no condition loose in a random_list weight modifier "
                 f"({result.files_audited} files).")
     lines = [
-        f"random_list_weight_audit: {len(result.flags)} `trigger = {{ }}` in a random_list "
-        "branch's weight `modifier`. The engine rejects it (\"Unexpected token: trigger\") and the "
-        "weight tilt is lost. Write `modifier = { if = { limit = { ... } add = N } }` instead.",
+        f"random_list_weight_audit: {len(result.flags)} condition(s) loose in a random_list "
+        "branch's weight `modifier`. The engine rejects each (\"Unexpected token\") and the sum "
+        "applies without it. Write `modifier = { if = { limit = { ... } add = N } }` instead.",
     ]
     for f in result.flags:
-        lines.append(f"  {f.file}:{f.line}: in branch `{f.branch}` (line {f.branch_line})")
+        lines.append(f"  {f.file}:{f.line}: `{f.token}` in branch `{f.branch}` (line {f.branch_line})")
     return "\n".join(lines)
 
 

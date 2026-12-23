@@ -1,0 +1,28 @@
+﻿# Country scope. The Hindu castes' side of the class limits, te_cit_caste_*
+# (te_citizenship_modifiers.txt): each is held exactly while the country has the caste
+# hierarchy and the law or amendment. Called when either law comes or goes, and monthly for
+# countries with the hierarchy, which catches amendments and a revolution's winner. Adding
+# is guarded, so a call that changes nothing does nothing.
+te_cit_caste_sync = {
+	te_cit_caste_sync_one = { MODIFIER = te_cit_caste_service WANTED = te_cit_caste_wants_service }
+	te_cit_caste_sync_one = { MODIFIER = te_cit_caste_proprietary WANTED = te_cit_caste_wants_proprietary }
+	te_cit_caste_sync_one = { MODIFIER = te_cit_caste_through_service WANTED = te_cit_caste_wants_through_service }
+	te_cit_caste_sync_one = { MODIFIER = te_cit_caste_by_investment WANTED = te_cit_caste_wants_by_investment }
+}
+
+te_cit_caste_sync_one = {
+	if = {
+		limit = {
+			$WANTED$ = yes
+			NOT = { has_modifier = $MODIFIER$ }
+		}
+		add_modifier = { name = $MODIFIER$ }
+	}
+	else_if = {
+		limit = {
+			has_modifier = $MODIFIER$
+			NOT = { $WANTED$ = yes }
+		}
+		remove_modifier = $MODIFIER$
+	}
+}

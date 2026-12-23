@@ -383,6 +383,10 @@
   "en": "Structural Metals",
   "ko": "구조용 금속"
  },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "ko": "국가 통제 노동조합"
+ },
  "law_cultural_exclusion": {
   "en": "Assimilatory Citizenship",
   "ko": "동화주의 시민권"
@@ -402,6 +406,10 @@
  "law_ethnostate_desc": {
   "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
   "ko": "시민권은 '혈통주의'에서 비롯하는 불변의 속성입니다. 핵심 조상 혈통을 이은 사람만이 국민의 법적 구성원으로 인정받습니다."
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "ko": "혁명적 상황 속에서 급진화한 노동자들이 기존 경영 체계를 밀어내고 작업장의 통제권을 장악했습니다. 노동자가 선출한 평의회가 이제 공장을 운영합니다."
  },
  "law_local_police_desc": {
   "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
@@ -438,6 +446,10 @@
  "law_racial_segregation_desc": {
   "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
   "ko": "시민권은 인종이나 혈통이 얼마나 가깝다고 여겨지는지에 따라 층층이 나뉩니다. 문화나 언어를 얼마나 받아들였는지와 상관없이 특정 혈통이 우대받습니다."
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "ko": "노동 결사체의 결성과 활동에 특별한 제한을 두지 않습니다. 결사체가 얻어낸 협약은 서명한 회사에만 구속력이 있습니다."
  },
  "law_subjecthood": {
   "en": "Sovereign Subjecthood",
@@ -546,6 +558,10 @@
  "radios": {
   "en": "Wireless Telecommunication Gear",
   "ko": "무선 통신 장비"
+ },
+ "revive_olympic_games_decision_desc": {
+  "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
+  "ko": "새 시대에 맞춰 고대 올림픽 제전을 부활시킵니다.\\n\\n문화 패권 게임 규칙이 켜져 있으면, 2년 후 첫 근대 올림픽도 비용 없이 개최합니다. 올림픽 경기가 이미 열리고 있다면, 아직 개최국이 정해지지 않은 다음 대회를 개최합니다."
  },
  "second_rate_citizen": {
   "en": "Provisional Acceptance",

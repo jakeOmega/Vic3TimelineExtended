@@ -140,6 +140,7 @@ imperial_federation_act_iron_fist = {
 			has_law = law_type:law_national_supremacy
 			has_law = law_type:law_ethnostate
 			has_law = law_type:law_racial_segregation
+			has_law = law_type:law_confessional_citizenship
 		}
 		# Speech suppression
 		OR = {

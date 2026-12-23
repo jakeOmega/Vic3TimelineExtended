@@ -8887,6 +8887,14 @@
   "en": "Basic Construction Market",
   "zh": "基础建造市场"
  },
+ "pm_te_pa_works": {
+  "en": "Works Purchasing",
+  "zh": "工程采购"
+ },
+ "pm_te_pa_works_none": {
+  "en": "No Works Purchasing",
+  "zh": "无工程采购"
+ },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
   "zh": "电传通信"
@@ -11270,6 +11278,10 @@
  "pmg_tata_jamshedpur_works": {
   "en": "Tata Jamshedpur Works",
   "zh": "塔塔贾姆谢德布尔工厂"
+ },
+ "pmg_te_pa_works": {
+  "en": "Build Works",
+  "zh": "建设工程"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

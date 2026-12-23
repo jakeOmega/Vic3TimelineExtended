@@ -27,7 +27,7 @@ te_lum_offer_sgui = {
 	}
 }
 
-# op: 1 to 4 the order (te_lum_sort), 10 to 12 the filter, 21 pay in money, 22
+# op: 1 to 4 the order (te_lum_sort), 10 to 14 the filter, 21 pay in money, 22
 # in Soft Power, 31 to 33 the panel's own order (te_lum_msort).
 te_lum_view_sgui = {
 	scope = country
@@ -60,7 +60,7 @@ te_lum_view_sgui = {
 			set_variable = { name = te_lum_sort value = scope:op }
 		}
 		else_if = {
-			limit = { scope:op <= 12 }
+			limit = { scope:op <= 14 }
 			set_variable = {
 				name = te_lum_filter
 				value = {
@@ -88,7 +88,7 @@ te_lum_view_sgui = {
 			te_lum_count = yes
 		}
 		if = {
-			limit = { scope:op <= 12 }
+			limit = { scope:op <= 14 }
 			te_lum_rows_write = yes
 		}
 	}

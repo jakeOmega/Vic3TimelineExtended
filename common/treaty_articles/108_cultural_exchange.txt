@@ -30,14 +30,8 @@ cultural_exchange_program = {
 		pan-nationalism
 	}
 
-	mutual_modifier = {
-		state_yearly_cultural_acceptance_add = 1
-		country_prestige_mult = 0.02
-		# Integration with cultural hegemony system — boosts soft power
-		country_cultural_pull_add = 1
-		# Cultural openness creates ideological vulnerability
-		country_covert_defense_ideological_add = -5
-	}
+	# What it gives scales with the prestige of all the country's partners
+	# together (te_ta_cultural_exchange, from te_treaty_amounts.1).
 
 	visible = {
 		always = yes
@@ -76,6 +70,17 @@ cultural_exchange_program = {
 		}
 	}
 
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_ta_cultural_exchange_tt
+		# The bonus a day later, not at the next month's refresh.
+		hidden_effect = {
+			scope:article_options ?= {
+				first_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+				second_country = { trigger_event = { id = te_treaty_amounts.1 days = 1 } }
+			}
+		}
+	}
+
 	ai = {
 		treaty_categories = { other }
 		article_ai_usage = { offer request }
@@ -102,6 +107,12 @@ cultural_exchange_program = {
 			}
 			else = {
 				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			# A partner the world admires has more to exchange.
+			add = {
+				desc = "te_ta_ai_partner_size"
+				value = scope:te_treaty_partner.te_ta_ai_exchange_partner
 			}
 
 			# Ethnostate: hard refusal

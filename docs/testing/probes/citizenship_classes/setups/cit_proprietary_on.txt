@@ -1,0 +1,3 @@
+﻿# Puts the proprietary limits on (and the other set off).
+	c:AUS ?= { if = { limit = { has_modifier = te_qa_cit_service } remove_modifier = te_qa_cit_service } add_modifier = { name = te_qa_cit_proprietary } }
+	c:BIC ?= { if = { limit = { has_modifier = te_qa_cit_service } remove_modifier = te_qa_cit_service } add_modifier = { name = te_qa_cit_proprietary } }

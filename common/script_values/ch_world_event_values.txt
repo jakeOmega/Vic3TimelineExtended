@@ -219,6 +219,11 @@ ch_we_games_quality = {
 		limit = { has_variable = ch_we_games_hosted }
 		multiply = ch_we_repeat_factor
 	}
+	# A star athlete lives here (te_lum_count).
+	if = {
+		limit = { has_variable = te_lum_athlete }
+		multiply = te_lum_athlete_bid
+	}
 }
 
 ch_we_games_wsum = {
@@ -303,6 +308,11 @@ ch_we_cup_quality = {
 		limit = { has_variable = ch_we_cup_hosted }
 		multiply = ch_we_repeat_factor
 	}
+	# A star athlete lives here (te_lum_count).
+	if = {
+		limit = { has_variable = te_lum_athlete }
+		multiply = te_lum_athlete_bid
+	}
 }
 
 ch_we_cup_wsum = {
@@ -375,4 +385,132 @@ ch_we_draw_chance = {
 	value = var:ch_we_draw_pct
 	min = 0
 	max = 100
+}
+
+# ---- what the events tell the host -------------------------------------------
+
+# The raw pull the event a host is building is now set to add. Reads
+# var:ch_we_event_code, so only the build events' text uses it.
+ch_we_spike_now = {
+	value = 0
+	if = {
+		limit = {
+			var:ch_we_event_code ?= 1
+			has_variable = ch_we_fair_spike
+		}
+		add = var:ch_we_fair_spike
+	}
+	else_if = {
+		limit = {
+			var:ch_we_event_code ?= 2
+			has_variable = ch_we_games_spike
+		}
+		add = var:ch_we_games_spike
+	}
+	else_if = {
+		limit = {
+			var:ch_we_event_code ?= 3
+			has_variable = ch_we_cup_spike
+		}
+		add = var:ch_we_cup_spike
+	}
+}
+
+# The raw pull a host's event added when it was held, before what the option adds.
+ch_we_gain_value = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_gain }
+		add = var:ch_we_gain
+	}
+}
+
+# The same with an option's own change, and its part of the world's raw pull at
+# the last census, in percent.
+ch_we_held_total_even = {
+	value = ch_we_gain_value
+}
+
+ch_we_held_part_even = {
+	value = ch_we_held_total_even
+	divide = ch_we_world_raw
+	multiply = 100
+}
+
+ch_we_held_total_p1 = {
+	value = ch_we_gain_value
+	add = 1
+}
+
+ch_we_held_part_p1 = {
+	value = ch_we_held_total_p1
+	divide = ch_we_world_raw
+	multiply = 100
+}
+
+ch_we_held_total_p3 = {
+	value = ch_we_gain_value
+	add = 3
+}
+
+ch_we_held_part_p3 = {
+	value = ch_we_held_total_p3
+	divide = ch_we_world_raw
+	multiply = 100
+}
+
+ch_we_held_total_m1 = {
+	value = ch_we_gain_value
+	subtract = 1
+}
+
+ch_we_held_part_m1 = {
+	value = ch_we_held_total_m1
+	divide = ch_we_world_raw
+	multiply = 100
+}
+
+ch_we_held_total_m3 = {
+	value = ch_we_gain_value
+	subtract = 3
+}
+
+ch_we_held_part_m3 = {
+	value = ch_we_held_total_m3
+	divide = ch_we_world_raw
+	multiply = 100
+}
+
+# The world's raw pull at the last census, never 0.
+ch_we_world_raw = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_cached_global_raw }
+		add = global_var:ch_cached_global_raw
+	}
+	min = 1
+}
+
+# ---- the Games before bidding opens ------------------------------------------
+
+# Months to the Games Greece holds, one more than that for the tick that takes
+# one off at once: two years when it founds them, and the call and the build
+# together when they are running already.
+ch_we_first_games_months = 25
+ch_we_no_call_months = 48
+
+# What a country weighs in the draw for a host while nobody can bid.
+ch_we_no_bid_weight = {
+	value = ch_we_games_quality
+	if = {
+		limit = { country_rank >= rank_value:great_power }
+		multiply = 1
+	}
+	else_if = {
+		limit = { country_rank >= rank_value:major_power }
+		multiply = 0.5
+	}
+	else = {
+		multiply = 0.05
+	}
 }

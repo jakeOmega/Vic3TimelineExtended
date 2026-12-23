@@ -1,4 +1,4 @@
-﻿"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
+"""The hand-set inputs of the Private Actors sector generator: features, the law table and its numbers.
 
 ``gen_private_actors.py`` reads every company type's building types and production methods and writes each
 firm's **sector** as generated script (docs/superpowers/specs/2026-11-28-actors-firms-design.md § 5.1; the
@@ -1180,18 +1180,26 @@ ORG_DEMAND_LAWS: tuple = (
     "law_national_quotas",
     # Compulsory Secondary Education (#629, 2026-12-22): the labor, utilitarian and modernizer movements do.
     "law_compulsory_secondary_education",
+    # Sectoral Bargaining (2026-12-22, issue #632): the labor and state socialist movements strongly approve it.
+    "law_sectoral_bargaining",
+    # Confessional Citizenship (2026-12-22): the Carlist, Miguelist, integralist and absolutist movements want it.
+    "law_confessional_citizenship",
+    # Service Citizenship (2026-12-22): the Cossack movement wants it.
+    "law_service_citizenship",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
 # broadest, a rung each progressiveness value, the laws' own order (vanilla's AI reads it to tell a broader citizenship
 # law: `scope:law.type.progressiveness > active_law:lawgroup_citizenship.type.progressiveness`, common/laws/
-# modified.txt). Subjecthood, Official Nationality and National Supremacy share a rung: none is broader than another.
+# modified.txt). Subjecthood, Official Nationality, National Supremacy and the mod's Confessional and
+# Proprietary Citizenship share a rung, and so do Racialized and Service Citizenship: none is broader than another.
 # test_pa_org_pt.py holds every law of both groups to a rung and the rungs to the laws' progressiveness.
 ORG_DEMAND_LADDERS: dict = {
     "lawgroup_citizenship": (
         ("law_ethnostate",),                                                          # -75
-        ("law_national_supremacy", "law_subjecthood", "law_official_nationality"),    # -25
-        ("law_racial_segregation",),                                                  # 0
+        ("law_national_supremacy", "law_subjecthood", "law_official_nationality",
+         "law_confessional_citizenship", "law_proprietary_citizenship"),               # -25
+        ("law_racial_segregation", "law_service_citizenship"),                        # 0
         ("law_cultural_exclusion",),                                                  # 25
         ("law_multicultural",),                                                       # 75
     ),
@@ -1869,6 +1877,13 @@ LAW_TABLE = {
             labor(-0.5),
             why="Trade Unions +10% political strength, wage pressure +0.002: strikebreaking goes secret (§ 9.2).",
         ),
+        "law_sectoral_bargaining": row(
+            labor(-0.5),
+            why=(
+                "Trade Unions +15% political strength, wage pressure +0.004 and a higher minimum wage, but one rate for "
+                "every rival and Labor Peace at three quarters: no worse for a firm than Right to Associate (§ 9.2)."
+            ),
+        ),
         "law_corporatized_unions": row(
             labor(-0.5),
             why=(
@@ -2122,6 +2137,7 @@ LAW_GROUPS_AFTER_TRADE: tuple = ("lawgroup_colonization",)
 # goes at the end, and the version before it gets a COMPATIBLE_VERSIONS entry.
 LAWS_APPENDED: tuple = (
     "law_compulsory_secondary_education",  # 2026-12-22 (#629)
+    "law_sectoral_bargaining",  # 2026-12-22, the mod's one law in the Labor Associations group (#632)
 )
 
 # ---------------------------------------------------------------------------
@@ -2273,7 +2289,7 @@ CAN_ENACT_MIRROR = {
 # reason 17). test_gen_private_actors.py parses each line and compares it with the law's ai_will_do in the merged data,
 # so a vanilla patch that changes one, adds one or drops one fails until this is brought level. Every ai_will_do of
 # the catalog is a plain trigger (none is a weight; the weights are each law's ai_enact_weight_modifier, left alone).
-# Laws whose stance is never above 0 (Traditionalism, Command Economy, Restricted Child Labor, Corporatized Unions,
+# Laws whose stance is never above 0 (Traditionalism, Command Economy, Restricted Child Labor, State-Controlled Unions,
 # Factory Councils) are never asked for today; their lines cost nothing and keep the rule whole if a term changes.
 AI_WILL_DO_MIRROR = {
     "law_traditionalism": "always = no",
@@ -2352,6 +2368,7 @@ COMPATIBLE_VERSIONS = {
     90111: 62,  # Antimatter appended to the goods on 2026-12-16 (GOODS_APPENDED)
     35226: 62,  # the Antimatter Containment Facility appended to the building types on 2026-12-17 (BUILDINGS_APPENDED)
     39595: 62,  # law 63 (Compulsory Secondary Education) appended on 2026-12-22 (LAWS_APPENDED); 1 to 62 unchanged
+    15311: 63,  # law 64 (Sectoral Bargaining) appended on 2026-12-22 (LAWS_APPENDED); 1 to 63 unchanged
 }
 
 # Goods left out of the numbered goods list, so adding them renumbers nothing a save holds (the generator's version
@@ -2369,7 +2386,7 @@ GOODS_APPENDED = (
 )
 
 # How many of GOODS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
+COMPATIBLE_GOODS_APPENDED: dict[int, int] = {35226: 1, 39595: 1, 15311: 1}
 
 # The sector technologies (the technologies that unlock a sector's buildings' methods) added after the alphabetical
 # numbering was first saved, numbered after every other in this order, as GOODS_APPENDED.
@@ -2378,7 +2395,7 @@ SECTOR_TECHS_APPENDED = (
 )
 
 # How many of SECTOR_TECHS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1, 39595: 1}
+COMPATIBLE_SECTOR_TECHS_APPENDED: dict[int, int] = {35226: 1, 39595: 1, 15311: 1}
 
 # The building types added to a sector after the alphabetical numbering was first saved, numbered after every other
 # in this order, as GOODS_APPENDED (gen_pa_privatize numbers its building types the same way, so a works under way
@@ -2388,7 +2405,7 @@ BUILDINGS_APPENDED = (
 )
 
 # How many of BUILDINGS_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {39595: 1}
+COMPATIBLE_BUILDINGS_APPENDED: dict[int, int] = {39595: 1, 15311: 1}
 
 # The researchable technologies added after the alphabetical numbering was first saved, numbered after every other
 # in this order (research_catalog), so a new technology moves no number a save holds. A new one goes at the end, and
@@ -2398,7 +2415,7 @@ RESEARCH_APPENDED = (
 )
 
 # How many of RESEARCH_APPENDED a COMPATIBLE_VERSIONS entry numbered, where any: an unlisted version numbered none.
-COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1, 39595: 1}
+COMPATIBLE_RESEARCH_APPENDED: dict[int, int] = {90111: 1, 35226: 1, 39595: 1, 15311: 1}
 
 # ---------------------------------------------------------------------------
 # Temperament (§ 5.3): what the executive's personality traits and ideology say about the firm
@@ -2559,18 +2576,18 @@ IDEOLOGY_BUSINESS = {
     "ideology_carlist": (0, "Strongly approves Traditionalism: for the old order, not for or against industry's owners."),
     "ideology_carlist_2": (0, "Strongly approves Agrarianism: for the land, not for or against industry's owners."),
     "ideology_child": (0, "A child leads no interest group."),
-    "ideology_corporatist_leader": (0, "Strongly approves Corporatized Unions: owners and workers bound together "
+    "ideology_corporatist_leader": (0, "Strongly approves State-Controlled Unions: owners and workers bound together "
                                        "under the state, neither side's."),
     "ideology_despotic_utopian": (0, "A dream of a perfect order, with no stance on the economic system."),
     "ideology_environmentalists": (0, "Disapproves Laissez-Faire and strongly disapproves the Extraction Economy: "
                                       "against some industries, not a socialist creed."),
     "ideology_ethno_nationalist": (0, "A creed of the nation, with no stance on the economic system."),
-    "ideology_fascist": (0, "Strongly approves Corporatized Unions and directed credit: the state over both sides."),
+    "ideology_fascist": (0, "Strongly approves State-Controlled Unions and directed credit: the state over both sides."),
     "ideology_feminist": (0, "Women's rights, with no stance on the economic system."),
     "ideology_humanitarian": (0, "Care for the suffering, with no stance on the economic system."),
     "ideology_humanitarian_royalist": (0, "As the humanitarian's, under a crown."),
     "ideology_ilustrado_leader": (0, "An educated reformist elite's nationalism, with no stance on the economic system."),
-    "ideology_integralist": (0, "Strongly approves Corporatized Unions: a Catholic corporatism, neither side's."),
+    "ideology_integralist": (0, "Strongly approves State-Controlled Unions: a Catholic corporatism, neither side's."),
     "ideology_jacksonian_democrat": (0, "A creed of the common man's vote and patronage, with no stance on the "
                                         "economic system."),
     "ideology_jingoist_leader": (0, "A creed of war and glory, with no stance on the economic system."),
@@ -2905,7 +2922,7 @@ PV_GRANTS: tuple = (
             why="Exclusive Representation: the one body the state deals with for its group. Its open body's ceiling "
                 "+20, its dues x1.5, militancy -5; every other organization backing its group has its open body's "
                 "ceiling -15 and can't be recognized. Only for a recognized organization whose group no other "
-                "recognized organization backs; cheaper under Corporatized Unions"),
+                "recognized organization backs; cheaper under State-Controlled Unions"),
     PvGrant("fund", "org", "privilege", "te_pa_pv_fund", 1, upkeep=(("exp", "te_pa_pv_fund_week_value"),),
             revoke=(2, -20, -2), pays_favor=True, resented_by="demand_hostile",
             names=("te_pa_pv_name_fund",) * 3,

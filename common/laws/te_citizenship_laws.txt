@@ -1,0 +1,458 @@
+﻿# The mod's own citizenship laws (#627; owner, 2026-12-22). The seven vanilla ones
+# are in modified.txt. This file loads after 00_citizenship.txt, so Sovereign
+# Subjecthood stays the group's unseeded default. Stances: CITIZENSHIP_STANCES in
+# ideology_modifications.py, and by hand in extra_ideologies.txt.
+
+# Confessional Citizenship: membership by faith, not culture. Romania's 1866
+# constitution let only Christian foreigners naturalize (article 7), and the
+# Maldives' of 2008 bars non-Muslims from citizenship (article 9).
+#
+# The acceptance of a pop under Freedom of Conscience, which adds 20 for the state
+# religion, 15 and 5 for a shared religious trait and trait group, 0 for neither:
+#
+#                          primary culture   any other culture
+#   state religion               100               100
+#   a sister faith                75                55
+#   a more distant one            55                35
+#   an unrelated one              40                20
+#
+# The homeland line cancels what the two laws nearly every country has in 1836 give
+# for living in a homeland: 10 from No Colonial Affairs, and nothing now from Local
+# Vernacular (owner, 2026-12-22). test_citizenship_laws.py holds it to their sum, so
+# change it with them. A flat figure, so a country whose language law takes 5 at home
+# (Prussia, on Civic Monolingualism) or with colonies stands lower than the table.
+#
+# The other Church and State laws move the last rows further down (State Religion:
+# 15 for a primary culture's pop of an unrelated faith), and most Minority Rights
+# laws take 1 to 5 more. Every other citizenship law gives a primary culture 100;
+# whether the game honors less has not been read in play
+# (docs/testing/citizenship-playtest.md).
+law_confessional_citizenship = {
+	group = lawgroup_citizenship
+
+	icon = "gfx/interface/icons/law_icons/law_confessional_citizenship.dds"
+
+	progressiveness = -25
+
+	# Both ways: Total Separation and State Atheism disallow it below.
+	disallowing_laws = {
+		law_total_separation
+		law_state_atheism
+	}
+
+	on_enact = {
+		if = {
+			limit = {
+				has_law = law_type:law_minority_rights_affirmative_action
+			}
+			activate_law = law_type:law_minority_rights_protection
+		}
+		recalculate_pop_ig_support = yes
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			custom_tooltip = fervor_effects_ld_tt
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_polish_organic_statute
+			}
+			remove_modifier = modifier_polish_organic_statute
+		}
+	}
+
+	# TE_SELF_CHECK confessional_primary, once a game.
+	on_activate = {
+		if = {
+			limit = { NOT = { has_global_variable = te_sc_confessional_primary } }
+			trigger_event = { id = te_debug_citizenship.1 days = 40 }
+		}
+	}
+
+	modifier = {
+		country_authority_add = 100
+
+		#If primary culture, only apply this value
+		country_acceptance_primary_culture_add = 60
+
+		#Homeland: birthplace doesn't count (see the header)
+		country_acceptance_homeland_add = -10
+
+		#Heritage: no difference between cultures
+		country_acceptance_shared_heritage_trait_add = 0
+		country_acceptance_shared_heritage_trait_group_add = 0
+		country_acceptance_no_shared_heritage_trait_add = 0
+
+		#Language: the same for every culture
+		country_acceptance_shared_language_trait_add = 40
+		country_acceptance_shared_language_trait_group_add = 40
+		country_acceptance_no_shared_language_trait_add = 40
+
+		#Tradition
+		country_acceptance_shared_tradition_trait_add = 0
+		country_acceptance_no_shared_tradition_trait_add = 0
+
+		#Faith: on top of the Church and State law's own lines
+		country_acceptance_state_religion_add = 40
+		country_acceptance_shared_religious_trait_add = 0
+		country_acceptance_shared_religious_trait_group_add = -10
+		country_acceptance_no_shared_religious_trait_add = -20
+
+		state_conversion_mult = 0.5
+		state_assimilation_mult = -0.25
+
+		# Civil-rights movement: a membership closed to other faiths feeds activism
+		state_pop_support_movement_civil_rights_mult = 0.15
+
+		# Cultural hegemony: it speaks to the faithful abroad and to nobody else.
+		country_cultural_pull_mult = -0.03
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+# Service Citizenship: whoever serves is a full citizen, whatever their ancestry, and
+# nobody else is. Culture counts as under Assimilatory Citizenship, then the class limits
+# hold: soldiers, officers and spacers stand at 80 (Full Acceptance) or more, everyone
+# else at 79 or less, natives included (owner, 2026-12-22). A pop's class follows its
+# profession, so the standing lasts as long as the service, for the soldier's household too.
+# Speculative as a whole; the United States' law of 1862 let honorably discharged soldiers
+# seek naturalization after a year's residence.
+law_service_citizenship = {
+	group = lawgroup_citizenship
+
+	icon = "gfx/interface/icons/law_icons/law_service_citizenship.dds"
+
+	progressiveness = 0
+
+	unlocking_technologies = {
+		general_staff
+	}
+
+	# Both ways: each law listed disallows it below.
+	disallowing_laws = {
+		law_hindu_caste_enforced
+		law_hindu_caste_codified
+		law_strict_edo_system
+		law_intermediate_edo_system
+		law_lax_edo_system
+	}
+
+	# Violent Hostility and Ghettoization bar pops below 60 from the army.
+	on_enact = {
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_minority_rights_violent_hostility
+					has_law = law_type:law_minority_rights_ghettoization
+				}
+			}
+			activate_law = law_type:law_minority_rights_discrimination
+		}
+		recalculate_pop_ig_support = yes
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			custom_tooltip = fervor_effects_ld_tt
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_polish_organic_statute
+			}
+			remove_modifier = modifier_polish_organic_statute
+		}
+	}
+
+	on_activate = {
+		te_cit_caste_sync = yes
+	}
+
+	on_deactivate = {
+		te_cit_caste_sync = yes
+	}
+
+	modifier = {
+		country_authority_add = 100
+		country_soldiers_pol_str_mult = 0.25
+		country_officers_pol_str_mult = 0.25
+		building_soldiers_job_attractiveness_mult = 0.25
+
+		# Culture: Assimilatory Citizenship's lines
+		country_acceptance_primary_culture_add = 100
+		country_acceptance_shared_heritage_trait_add = 20
+		country_acceptance_shared_heritage_trait_group_add = 10
+		country_acceptance_no_shared_heritage_trait_add = 0
+		country_acceptance_shared_language_trait_add = 60
+		country_acceptance_shared_language_trait_group_add = 50
+		country_acceptance_no_shared_language_trait_add = 40
+		country_acceptance_shared_tradition_trait_add = 20
+		country_acceptance_no_shared_tradition_trait_add = 0
+
+		# Class limits. The Hindu castes' are a modifier, te_cit_caste_*, so that the law's
+		# tooltip doesn't list ten castes in every country (te_cit_caste_sync).
+		country_te_soldiers_class_acceptance_min_add = 80
+		country_te_officers_class_acceptance_min_add = 80
+		country_te_spacers_class_acceptance_min_add = 80
+		country_upper_class_acceptance_max_add = 79
+		country_middle_class_acceptance_max_add = 79
+		country_lower_class_acceptance_max_add = 79
+
+
+		state_assimilation_mult = 0.25
+
+		# Civil-rights movement: most of the nation lacks full standing
+		state_pop_support_movement_civil_rights_mult = 0.1
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+# Proprietary Citizenship: the state belongs to those who own a piece of it. Aristocrats
+# and capitalists stand at 80 or more, the middle class at 60 or more, and the lower class
+# at 59 or less, natives included (owner, 2026-12-22). Soldiers, officers and spacers get
+# at least 60, so that the army can be manned under any Minority Rights law. Property means
+# profession: a rich farmer is middle class. Speculative as a whole; Siena in 1311 took dues
+# and a pledge to build a house from new citizens.
+law_proprietary_citizenship = {
+	group = lawgroup_citizenship
+
+	icon = "gfx/interface/icons/law_icons/law_proprietary_citizenship.dds"
+
+	progressiveness = -25
+
+	unlocking_technologies = {
+		corporate_charters
+	}
+
+	# Both ways: each law listed disallows it below.
+	# Colonial Slavery can enslave anyone below 60, and would reach the nation's own workers.
+	disallowing_laws = {
+		law_colonial_slavery
+		law_hindu_caste_enforced
+		law_hindu_caste_codified
+		law_strict_edo_system
+		law_intermediate_edo_system
+		law_lax_edo_system
+	}
+
+	# Violent Hostility and Ghettoization bar pops below 60 from the army.
+	on_enact = {
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_minority_rights_violent_hostility
+					has_law = law_type:law_minority_rights_ghettoization
+				}
+			}
+			activate_law = law_type:law_minority_rights_discrimination
+		}
+		recalculate_pop_ig_support = yes
+		if = {
+			limit = {
+				is_subject = yes
+			}
+			custom_tooltip = fervor_effects_ld_tt
+		}
+		if = {
+			limit = {
+				has_modifier = modifier_polish_organic_statute
+			}
+			remove_modifier = modifier_polish_organic_statute
+		}
+	}
+
+	on_activate = {
+		te_cit_caste_sync = yes
+	}
+
+	on_deactivate = {
+		te_cit_caste_sync = yes
+	}
+
+	modifier = {
+		country_authority_add = 50
+		state_capitalists_investment_pool_efficiency_mult = 0.1
+
+		# Culture: Assimilatory Citizenship's lines
+		country_acceptance_primary_culture_add = 100
+		country_acceptance_shared_heritage_trait_add = 20
+		country_acceptance_shared_heritage_trait_group_add = 10
+		country_acceptance_no_shared_heritage_trait_add = 0
+		country_acceptance_shared_language_trait_add = 60
+		country_acceptance_shared_language_trait_group_add = 50
+		country_acceptance_no_shared_language_trait_add = 40
+		country_acceptance_shared_tradition_trait_add = 20
+		country_acceptance_no_shared_tradition_trait_add = 0
+
+		# Class limits. The Hindu castes' are a modifier, te_cit_caste_*, so that the law's
+		# tooltip doesn't list ten castes in every country (te_cit_caste_sync).
+		country_upper_class_acceptance_min_add = 80
+		country_middle_class_acceptance_min_add = 60
+		country_lower_class_acceptance_max_add = 59
+		country_te_officers_class_acceptance_min_add = 60
+		country_te_soldiers_class_acceptance_min_add = 60
+		country_te_soldiers_class_acceptance_max_add = 79
+		country_te_spacers_class_acceptance_min_add = 60
+		country_te_spacers_class_acceptance_max_add = 79
+
+
+		# Civil-rights movement: natives without property lack standing too
+		state_pop_support_movement_civil_rights_mult = 0.15
+
+		# Cultural hegemony: it speaks to owners abroad and to nobody else.
+		country_cultural_pull_mult = -0.03
+	}
+
+	can_impose = {
+		OR = {
+			AND = {
+				is_in_same_power_bloc = scope:target_country
+				AND = {
+					modifier:country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+					has_law = scope:law
+				}
+			}
+			can_impose_law_default = yes
+		}
+	}
+
+	ai_enact_weight_modifier = { #Petitions
+		value = 0
+
+		if = {
+			limit = { ai_has_enact_weight_modifier_journal_entries = yes }
+			add = 750
+		}
+	}
+}
+
+INJECT:law_total_separation = {
+	disallowing_laws = {
+		law_confessional_citizenship
+	}
+}
+
+INJECT:law_state_atheism = {
+	disallowing_laws = {
+		law_confessional_citizenship
+	}
+}
+
+# The caste laws also carry, for the soldiers and officers split out of the shudras and
+# the kshatriyas (01_british_indian_caste_system.txt), what they say of those two castes:
+# the limits, the acceptance and education shares, and the qualification lines. "Same
+# class" has no line, since each new class is one profession.
+INJECT:law_hindu_caste_enforced = {
+	disallowing_laws = {
+		law_service_citizenship
+		law_proprietary_citizenship
+	}
+
+	modifier = {
+		country_te_soldiers_caste_qualification_growth_other_class_mult = -1
+		country_te_officers_caste_qualification_growth_other_class_mult = -1
+		country_te_soldiers_caste_acceptance_max_add = 59
+		country_te_officers_caste_acceptance_min_add = 20
+		country_te_officers_caste_acceptance_max_add = 79
+	}
+}
+
+INJECT:law_hindu_caste_codified = {
+	disallowing_laws = {
+		law_service_citizenship
+		law_proprietary_citizenship
+	}
+
+	modifier = {
+		country_te_soldiers_caste_qualification_growth_mult = -0.20
+		country_te_officers_caste_qualification_growth_mult = -0.10
+		country_te_soldiers_caste_acceptance_max_add = 59
+		country_te_officers_caste_acceptance_min_add = 20
+		country_te_officers_caste_acceptance_max_add = 79
+	}
+}
+
+INJECT:law_hindu_caste_not_enforced = {
+	modifier = {
+		country_te_soldiers_caste_cultural_acceptance_mult = -0.10
+		country_te_officers_caste_cultural_acceptance_mult = -0.05
+	}
+}
+
+INJECT:law_affirmative_action = {
+	modifier = {
+		country_te_soldiers_caste_education_access_mult = 0.15
+		country_te_officers_caste_education_access_mult = 0.05
+		country_te_soldiers_caste_cultural_acceptance_mult = 0.15
+		country_te_officers_caste_cultural_acceptance_mult = 0.05
+	}
+}
+
+INJECT:law_strict_edo_system = {
+	disallowing_laws = {
+		law_service_citizenship
+		law_proprietary_citizenship
+	}
+}
+
+INJECT:law_intermediate_edo_system = {
+	disallowing_laws = {
+		law_service_citizenship
+		law_proprietary_citizenship
+	}
+}
+
+INJECT:law_lax_edo_system = {
+	disallowing_laws = {
+		law_service_citizenship
+		law_proprietary_citizenship
+	}
+}
+
+INJECT:law_colonial_slavery = {
+	disallowing_laws = {
+		law_proprietary_citizenship
+	}
+}

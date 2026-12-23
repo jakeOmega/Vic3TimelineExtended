@@ -100,8 +100,8 @@
   "es": "Hay un intercambio nuclear abierto entre nosotros y [GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName], aunque estamos en paz, y cualquiera de los dos puede responder con armas nucleares mientras dure. Tras siete días sin lanzamientos, ambos gobiernos deciden si retirarse. Si ambos lo hacen, el intercambio termina con una tregua de cinco años. Si alguno se niega, sigue una guerra convencional."
  },
  "alert_nd_exchange_alert_hint": {
-  "en": "The decision comes in an event at the first weekly review after seven days with no launch. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
-  "es": "La decisión llega en un evento en la primera revisión semanal tras siete días sin lanzamientos. Cualquier lanzamiento, el nuestro incluido, reinicia los siete días. La pestaña $te_military_tab_nuclear$ del panel militar muestra nuestras fuerzas y su preparación."
+  "en": "The offer is made in an event at the first weekly review after seven days with no launch, and the answer follows in another. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
+  "es": "La oferta se hace en un evento en la primera revisión semanal tras siete días sin lanzamientos, y la respuesta llega en otro. Cualquier lanzamiento, el nuestro incluido, reinicia los siete días. La pestaña $te_military_tab_nuclear$ del panel militar muestra nuestras fuerzas y su preparación."
  },
  "alert_nd_exchange_alert_name": {
   "en": "Nuclear Exchange Under Way",
@@ -227,6 +227,14 @@
   "en": "A Rival May Lead the Race",
   "es": "Un rival puede liderar la carrera"
  },
+ "alert_te_lum_leaving_action": {
+  "en": "$te_window_tab_nation$ tab of the $te_systems_window_title$ window",
+  "es": "Pestaña $te_window_tab_nation$ de la ventana de $te_systems_window_title$"
+ },
+ "alert_te_lum_leaving_name": {
+  "en": "Luminary Leaving",
+  "es": "Una eminencia se marcha"
+ },
  "alert_te_pa_move_abroad_action": {
   "en": "$te_pa_system_name$ tab of the Timeline Extended window",
   "es": "Pestaña $te_pa_system_name$ de la ventana de Timeline Extended"
@@ -347,6 +355,18 @@
   "en": "Unused Seabed Claims",
   "es": "Reclamaciones del lecho marino sin usar"
  },
+ "alert_te_we_bids_open_action": {
+  "en": "$te_we_title$ window",
+  "es": "Ventana $te_we_title$"
+ },
+ "alert_te_we_bids_open_hint": {
+  "en": "Choose Never for an event in the window to stop these.",
+  "es": "Elige Nunca para un evento en la ventana para que estos avisos cesen."
+ },
+ "alert_te_we_bids_open_name": {
+  "en": "Bids Open",
+  "es": "Pujas abiertas"
+ },
  "banking_crash_risk_setting_name": {
   "en": "Banking Crash Risk High",
   "es": "Riesgo alto de colapso bancario"
@@ -410,6 +430,46 @@
  "notification_banking_overdraft_lift_notice_name": {
   "en": "Intervention Budget Overdrawn",
   "es": "Presupuesto de intervención en descubierto"
+ },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] ha recuperado los Juegos Olímpicos y acogerá los primeros dentro de dos años. Después se celebrarán cada cuatro años."
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "es": "Los Juegos Olímpicos, recuperados"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] ha recuperado los antiguos Juegos Olímpicos, así que acogerá los próximos. No se convocan pujas."
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "es": "Grecia acogerá los Juegos Olímpicos"
+ },
+ "notification_ch_we_held_cup_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
+  "es": "[SCOPE.sCountry('ch_we_host').GetName] ha celebrado este evento: $ch_we_cup_name$. Todo país que envió un equipo gana un poco de [concept_prestige|l] durante cuatro años."
+ },
+ "notification_ch_we_held_cup_name": {
+  "en": "The $ch_we_cup_name$",
+  "es": "$ch_we_cup_name$"
+ },
+ "notification_ch_we_held_fair_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
+  "es": "[SCOPE.sCountry('ch_we_host').GetName] ha celebrado este evento: $ch_we_fair_name$."
+ },
+ "notification_ch_we_held_fair_name": {
+  "en": "The $ch_we_fair_name$",
+  "es": "$ch_we_fair_name$"
+ },
+ "notification_ch_we_held_games_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_games_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
+  "es": "[SCOPE.sCountry('ch_we_host').GetName] ha celebrado este evento: $ch_we_games_name$. Todo país que envió un equipo gana un poco de [concept_prestige|l] durante cuatro años."
+ },
+ "notification_ch_we_held_games_name": {
+  "en": "The $ch_we_games_name$",
+  "es": "$ch_we_games_name$"
  },
  "notification_colonial_ceasefire_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has agreed a ceasefire with our independence movement and granted us independence. We are free.",
@@ -516,8 +576,8 @@
   "es": "Operación extranjera vigilada"
  },
  "notification_covert_exposure_expelled_notice_desc": {
-  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. Its officers under diplomatic cover have been sent home, and it has expelled ours in turn.",
-  "es": "Hemos hecho públicas las pruebas contra #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Su operación contra nosotros, $covert_exposed_op_link$, ha terminado. Sus oficiales con cobertura diplomática han sido enviados a casa, y ha expulsado a los nuestros a su vez."
+  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. Its officers under diplomatic cover have been sent home, and it has expelled ours in turn. We can't sign a treaty with it for a year.",
+  "es": "Hemos hecho públicas las pruebas contra #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Su operación contra nosotros, $covert_exposed_op_link$, ha terminado. Sus oficiales con cobertura diplomática han sido enviados a casa, y ha expulsado a los nuestros a su vez. No podemos firmar ningún tratado con este país durante un año."
  },
  "notification_covert_exposure_expelled_notice_name": {
   "en": "Operation Exposed, Diplomats Expelled",
@@ -546,6 +606,14 @@
  "notification_covert_exposure_turned_notice_name": {
   "en": "Operation Exposed and Turned",
   "es": "Operación expuesta y revertida"
+ },
+ "notification_covert_exposure_un_notice_desc": {
+  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. The evidence is now part of its record before the United Nations, and so is what it shows of our methods.",
+  "es": "Hemos hecho públicas las pruebas contra #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Su operación contra nosotros, $covert_exposed_op_link$, ha terminado. Las pruebas forman ahora parte de su historial ante las Naciones Unidas, igual que lo que revelan de nuestros métodos."
+ },
+ "notification_covert_exposure_un_notice_name": {
+  "en": "Operation Exposed at the United Nations",
+  "es": "Operación expuesta ante las Naciones Unidas"
  },
  "notification_covert_severe_exposure_notice_desc": {
   "en": "[SCOPE.sCountry('covert_exposure_operator').GetName] has been caught running a covert campaign to bring down the government of [SCOPE.sCountry('detected_by_country').GetName], which we stand behind. Our relations with [SCOPE.sCountry('covert_exposure_operator').GetName] have suffered for it.",
@@ -2475,6 +2543,30 @@
   "en": "Holdings Abroad Nationalized",
   "es": "Propiedades en el extranjero nacionalizadas"
  },
+ "notification_nd_treaty_disarm_done_desc": {
+  "en": "The inspectors have watched the last of our warheads destroyed. We cannot build another while the $nuclear_disarmament$ treaty stands.",
+  "es": "Los inspectores han presenciado la destrucción de nuestra última ojiva. No podremos fabricar otra mientras siga en vigor el tratado de $nuclear_disarmament$."
+ },
+ "notification_nd_treaty_disarm_done_name": {
+  "en": "Our Last Warhead Destroyed",
+  "es": "Nuestra última ojiva, destruida"
+ },
+ "notification_nd_treaty_disarm_stopped_desc": {
+  "en": "The treaty that was destroying our warheads no longer holds. The inspectors have gone, and the #v [GetPlayer.MakeScope.ScriptValue('nd_stockpile')|0]#! they had not reached are ours again.",
+  "es": "El tratado que estaba destruyendo nuestras ojivas ya no rige. Los inspectores se han marchado, y las #v [GetPlayer.MakeScope.ScriptValue('nd_stockpile')|0]#! a las que no habían llegado vuelven a ser nuestras."
+ },
+ "notification_nd_treaty_disarm_stopped_name": {
+  "en": "Warheads Back in Our Hands",
+  "es": "Las ojivas vuelven a nuestras manos"
+ },
+ "notification_nd_treaty_disarm_verified_desc": {
+  "en": "Our inspectors have watched the last warhead of #b [SCOPE.sCountry('nd_treaty_disarmed').GetName]#! destroyed. It cannot build another while the $nuclear_disarmament$ treaty stands.",
+  "es": "Nuestros inspectores han presenciado la destrucción de la última ojiva de #b [SCOPE.sCountry('nd_treaty_disarmed').GetName]#!. No podrá fabricar otra mientras siga en vigor el tratado de $nuclear_disarmament$."
+ },
+ "notification_nd_treaty_disarm_verified_name": {
+  "en": "Disarmament Verified",
+  "es": "Desarme verificado"
+ },
  "notification_rt_coal_retired_notice_desc": {
   "en": "Our retirement program has closed the $building_coal_mine$ in [SCOPE.sState('rt_retire_state').GetName]: #v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_levels').GetValue|0]#! levels, with @money!#v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_cost').GetValue|K]#! paid in compensation from the treasury.",
   "es": "Nuestro programa de retirada ha cerrado las $building_coal_mine$ en [SCOPE.sState('rt_retire_state').GetName]: #v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_levels').GetValue|0]#! niveles, con @money!#v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_cost').GetValue|K]#! pagados en compensación desde el tesoro."
@@ -2810,6 +2902,46 @@
  "notification_te_law_replaced_notice_name": {
   "en": "A Law Replaced",
   "es": "Una ley sustituida"
+ },
+ "notification_te_lum_appeared_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has made their name here. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], se ha hecho un nombre aquí. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')]."
+ },
+ "notification_te_lum_appeared_name": {
+  "en": "A New Luminary",
+  "es": "Una nueva eminencia"
+ },
+ "notification_te_lum_arrived_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has moved here from [SCOPE.sCountry('te_lum_home_c').GetName]. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] se ha mudado aquí desde [SCOPE.sCountry('te_lum_home_c').GetName]. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')]."
+ },
+ "notification_te_lum_arrived_name": {
+  "en": "A Luminary Arrives",
+  "es": "Llega una eminencia"
+ },
+ "notification_te_lum_left_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has left us for [SCOPE.sCountry('te_lum_dest').GetName].",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] nos ha dejado para irse a [SCOPE.sCountry('te_lum_dest').GetName]."
+ },
+ "notification_te_lum_left_name": {
+  "en": "A Luminary Leaves",
+  "es": "Una eminencia se marcha"
+ },
+ "notification_te_lum_offer_lapsed_desc": {
+  "en": "Our offer to [SCOPE.sCharacter('te_lum_c').GetFullName] has lapsed, because we can no longer pay for it or they can no longer come. Nothing was paid.",
+  "es": "Nuestra oferta a [SCOPE.sCharacter('te_lum_c').GetFullName] ha caducado, porque ya no podemos pagarla o ya no puede venir. No se ha pagado nada."
+ },
+ "notification_te_lum_offer_lapsed_name": {
+  "en": "Offer Lapsed",
+  "es": "Oferta caducada"
+ },
+ "notification_te_lum_offer_refused_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] ha rechazado nuestra cátedra. No podremos volver a pedírselo en cinco años."
+ },
+ "notification_te_lum_offer_refused_name": {
+  "en": "Offer Refused",
+  "es": "Oferta rechazada"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
@@ -3415,6 +3547,22 @@
   "en": "A Scramble for the Seabed",
   "es": "Carrera por el lecho marino"
  },
+ "notification_te_we_host_chosen_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] organizará el próximo evento: [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_name": {
+  "en": "Host Chosen",
+  "es": "Anfitrión elegido"
+ },
+ "notification_te_wp_awarded_desc": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [ROOT.GetCountry.GetCustom('te_wp_name')] for [ROOT.GetCountry.GetCustom('te_wp_ev_field')].",
+  "es": "[SCOPE.sCharacter('te_wp_w').GetFullName], de [SCOPE.sCountry('te_wp_w_c').GetName], gana el galardón «[ROOT.GetCountry.GetCustom('te_wp_name')]», categoría: [ROOT.GetCountry.GetCustom('te_wp_ev_field')]."
+ },
+ "notification_te_wp_awarded_name": {
+  "en": "World Prize Awarded",
+  "es": "Premio Mundial concedido"
+ },
  "notification_un_arms_embargo_lifted_notice_desc": {
   "en": "The arms embargo the General Assembly imposed on us has run its course. Our trade in military goods is free again.",
   "es": "El embargo de armas que nos impuso la Asamblea General ha llegado a su fin. Nuestro comercio de bienes militares vuelve a ser libre."
@@ -3843,6 +3991,10 @@
   "en": "Space Race Rival May Lead",
   "es": "Un rival de la carrera espacial puede liderar"
  },
+ "te_lum_leaving_setting_name": {
+  "en": "Luminary Leaving",
+  "es": "Una eminencia se marcha"
+ },
  "te_pa_move_abroad_setting_name": {
   "en": "Move Abroad Declared",
   "es": "Movimiento en el exterior declarado"
@@ -3878,5 +4030,9 @@
  "te_seabed_claims_unused_setting_name": {
   "en": "Unused Seabed Claims",
   "es": "Reclamaciones del lecho marino sin usar"
+ },
+ "te_we_bids_open_setting_name": {
+  "en": "Bids Open",
+  "es": "Pujas abiertas"
  }
 }

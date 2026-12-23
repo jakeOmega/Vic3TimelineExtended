@@ -95,6 +95,12 @@
 ###                      gui/te_luminaries.gui): every luminary abroad, with
 ###                      Offer a Chair. From the Nation tab's Luminaries
 ###                      section. It reads GetPlayer only.
+###   world_events       World Events (te_world_events_popup,
+###                      gui/te_world_events.gui): the calendar, the hosted
+###                      events' cards, the World Prize and the records. From
+###                      the Cultural Hegemony tab, the Nation tab's
+###                      Luminaries section and the alert Bids Open. It reads
+###                      GetPlayer only.
 ### --- Help pages (charts-help-national-info plan, PRs H1 and H2) --------
 ###   help_<key>         a system's Help page, te_<key>_help_popup (a
 ###                      te_ui_help_popup), in the system's widget file: its
@@ -156,6 +162,8 @@ widget = {
 	te_ch_sp_picker_popup = {}
 	### Luminaries of the World (te_luminaries.gui), from the Nation tab.
 	te_lum_world_popup = {}
+	### World Events (te_world_events.gui).
+	te_world_events_popup = {}
 
 	### --- Help pages (charts-help-national-info plan, PRs H1 and H2) ----
 	te_banking_help_popup = {}

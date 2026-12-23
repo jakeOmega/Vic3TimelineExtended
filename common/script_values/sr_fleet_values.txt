@@ -180,13 +180,8 @@ sr_fleet_upkeep_units_value = {
 sr_sc_buildings = {
 	value = 0
 	every_scope_state = {
-		every_scope_building = {
-			limit = {
-				is_building_type = building_space_command
-				level >= 1
-			}
-			add = 1
-		}
+		limit = { b:building_space_command ?= { level >= 1 } }
+		add = 1
 	}
 }
 
@@ -808,9 +803,11 @@ sr_reserve_launch_hulls = {
 # Country scope. The ground reserve that waits for crews: its whole hulls
 # beyond those the room crews (a hull still being built waits for the yards,
 # not for crews). The panel's, and the AI's pause.
+# The hulls less sr_reserve_launch_hulls (the room, floored, up to the hulls),
+# written out so the panel adds the hulls up once a read (#2080).
 sr_pers_reserve_waiting = {
 	value = sr_reserve_hulls
-	subtract = sr_reserve_launch_hulls
+	subtract = { value = sr_pers_room_points floor = yes }
 	min = 0
 }
 

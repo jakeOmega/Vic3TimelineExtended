@@ -1,7 +1,8 @@
 ﻿# Formation rules for the formable countries added by this mod.
 #
-# All major formations: candidates compete via leadership/unification
-# diplomatic plays. AFU/BHA/NUS/EUN/UNA/UNE/ZHO/INM/EAF/DAR.
+# The first ten are major formations: candidates compete via leadership and
+# unification diplomatic plays. AFU/BHA/NUS/EUN/UNA/UNE/ZHO/INM/EAF/DAR. The
+# twenty of 2026-12-23, minor and major, have their own section at the end.
 #
 # The seven pan-region political unions (AFU/EUN/UNA/UNE/INM/EAF/DAR) are
 # `is_major_formation = yes` so they bypass vanilla's downward-only rank
@@ -465,5 +466,457 @@ INJECT:BHT = {
 INJECT:IDN = {
 	potential = {
 		NOT = { has_technology_researched = decolonization }
+	}
+}
+
+# === Historical and regional formables (2026-12-23) ===
+#
+# Minor formations: one country holds the share of states, itself or through
+# subjects. The capital must sit in the region, since formation is otherwise
+# gated on culture alone.
+# Later unions (te_union_* gates) follow the seven above.
+
+# Roman Empire: the shores of the Mediterranean, always with Rome and Constantinople.
+RME = {
+	geographic_region = geographic_region_roman_empire
+
+	required_states_fraction = 0.8
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_roman_empire }
+		NOT = { has_game_rule = plausible_formable_nations }
+	}
+
+	possible = {
+		has_technology_researched = pan-nationalism
+		is_subject = no
+		te_byz_holds_rome = yes
+		te_byz_holds_constantinople = yes
+	}
+}
+
+# Persian Empire: Iran and its lost provinces, with Mesopotamia and the Afghan lands.
+ERN = {
+	geographic_region = geographic_region_persian_empire
+
+	required_states_fraction = 0.8
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_persian_empire }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Suvarnabhumi: the Golden Land, mainland Southeast Asia under one of its own kingdoms.
+SVB = {
+	geographic_region = geographic_region_suvarnabhumi
+
+	required_states_fraction = 0.8
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_suvarnabhumi }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Celtic Union: Ireland, Scotland, Wales and Brittany, never led from London or Paris.
+CLT = {
+	geographic_region = geographic_region_celtic_union
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_celtic_union }
+		NOR = { c:GBR ?= this c:ENG ?= this c:FRA ?= this }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Turan: the Turkic peoples from Thrace to the Tian Shan.
+TNU = {
+	geographic_region = geographic_region_turan
+
+	required_states_fraction = 0.7
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_turan }
+	}
+
+	possible = {
+		has_technology_researched = pan-nationalism
+	}
+}
+
+# Azania: South Africa under its African peoples.
+AZA = {
+	geographic_region = geographic_region_azania
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_azania }
+		NOR = { c:SAF ?= this }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Fulani Empire: the jihad states of the Sahel under one ruler.
+FUL = {
+	geographic_region = geographic_region_fulani_empire
+
+	required_states_fraction = 0.85
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_fulani_empire }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Greater Korea: the peninsula and the Manchurian lands of Goguryeo.
+GKO = {
+	geographic_region = geographic_region_greater_korea
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_greater_korea }
+	}
+
+	possible = {
+		has_technology_researched = pan-nationalism
+	}
+}
+
+# Frankish Empire: the lands of Charlemagne, from the Pyrenees to the Elbe and the Po.
+FRK = {
+	geographic_region = geographic_region_frankish_empire
+
+	required_states_fraction = 0.8
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_frankish_empire }
+		NOT = { has_game_rule = plausible_formable_nations }
+	}
+
+	possible = {
+		has_technology_researched = pan-nationalism
+	}
+}
+
+# Greater Armenia: the highlands from the Caucasus to Cilicia.
+ARE = {
+	geographic_region = geographic_region_greater_armenia
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_greater_armenia }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Kongo Empire: the old kingdom's lands, held again by the Kongo people.
+KGE = {
+	geographic_region = geographic_region_kongo_empire
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_kongo_empire }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Durrani Empire: Ahmad Shah's borders, from Khorasan to Kashmir.
+DUR = {
+	geographic_region = geographic_region_durrani_empire
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_durrani_empire }
+		NOR = { c:PAK ?= this }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Himalayan Federation: Nepal, Bhutan, Tibet and Kashmir as one mountain state.
+HIM = {
+	geographic_region = geographic_region_himalayan_federation
+
+	required_states_fraction = 1
+
+	ai_will_do = { always = yes }
+
+	potential = {
+		capital ?= { is_in_geographic_region = geographic_region_himalayan_federation }
+	}
+
+	possible = {
+		has_technology_researched = nationalism
+	}
+}
+
+# Balkan Federation: the peninsula's Christian and Albanian peoples. Turkish is left out
+# of its cultures on purpose: the Ottomans hold most of these states in 1836.
+BKF = {
+	geographic_region = geographic_region_balkan_federation
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_balkan_federation
+	leadership_play = dp_leadership_balkan_federation
+
+	required_states_fraction = 0.75
+
+	ai_will_do = {
+		has_technology_researched = pan-nationalism
+	}
+
+	possible = {
+		has_technology_researched = pan-nationalism
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		country_rank >= rank_value:minor_power
+		capital = { is_in_geographic_region = geographic_region_balkan_federation }
+	}
+}
+
+# South American Union: the whole continent. The national cultures are those vanilla's
+# South American national identity gives its republics.
+SAM = {
+	geographic_region = geographic_region_south_american_union
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_south_american_union
+	leadership_play = dp_leadership_south_american_union
+
+	required_states_fraction = 0.5
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = south_american_union }
+		te_union_bloc_aligned = { REGION = south_american_union }
+		te_union_no_internal_rivalry = { REGION = south_american_union }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = south_american_union }
+		te_union_bloc_aligned = { REGION = south_american_union }
+		te_union_no_internal_rivalry = { REGION = south_american_union }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = south_american_union }
+	}
+}
+
+# Southeast Asian Union: the mainland and the archipelago together.
+SEU = {
+	geographic_region = geographic_region_southeast_asian_union
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_southeast_asian_union
+	leadership_play = dp_leadership_southeast_asian_union
+
+	required_states_fraction = 0.65
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = southeast_asian_union }
+		te_union_bloc_aligned = { REGION = southeast_asian_union }
+		te_union_no_internal_rivalry = { REGION = southeast_asian_union }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = southeast_asian_union }
+		te_union_bloc_aligned = { REGION = southeast_asian_union }
+		te_union_no_internal_rivalry = { REGION = southeast_asian_union }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = southeast_asian_union }
+	}
+}
+
+# Latin Union: the French, Iberian and Italian homelands of Europe.
+LTU = {
+	geographic_region = geographic_region_latin_union
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_latin_union
+	leadership_play = dp_leadership_latin_union
+
+	required_states_fraction = 0.6
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = latin_union }
+		te_union_bloc_aligned = { REGION = latin_union }
+		te_union_no_internal_rivalry = { REGION = latin_union }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = latin_union }
+		te_union_bloc_aligned = { REGION = latin_union }
+		te_union_no_internal_rivalry = { REGION = latin_union }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = latin_union }
+	}
+}
+
+# West African Federation: from Senegal to Lake Chad.
+WAF = {
+	geographic_region = geographic_region_west_african_federation
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_west_african_federation
+	leadership_play = dp_leadership_west_african_federation
+
+	required_states_fraction = 0.65
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = west_african_federation }
+		te_union_bloc_aligned = { REGION = west_african_federation }
+		te_union_no_internal_rivalry = { REGION = west_african_federation }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = west_african_federation }
+		te_union_bloc_aligned = { REGION = west_african_federation }
+		te_union_no_internal_rivalry = { REGION = west_african_federation }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = west_african_federation }
+	}
+}
+
+# East Asian Union: China, Korea and Japan. The share is set above what China holds
+# alone in 1836, so it takes at least two of the three.
+EAU = {
+	geographic_region = geographic_region_east_asian_union
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_east_asian_union
+	leadership_play = dp_leadership_east_asian_union
+
+	required_states_fraction = 0.8
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = east_asian_union }
+		te_union_bloc_aligned = { REGION = east_asian_union }
+		te_union_no_internal_rivalry = { REGION = east_asian_union }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = east_asian_union }
+		te_union_bloc_aligned = { REGION = east_asian_union }
+		te_union_no_internal_rivalry = { REGION = east_asian_union }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = east_asian_union }
+	}
+}
+
+# Atlantic Union: North America with the sea powers of western Europe (Clarence Streit's
+# Union Now, 1939).
+ATU = {
+	geographic_region = geographic_region_atlantic_union
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_atlantic_union
+	leadership_play = dp_leadership_atlantic_union
+
+	required_states_fraction = 0.7
+
+	ai_will_do = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = atlantic_union }
+		te_union_bloc_aligned = { REGION = atlantic_union }
+		te_union_no_internal_rivalry = { REGION = atlantic_union }
+	}
+
+	possible = {
+		has_technology_researched = decolonization
+		te_union_external_pressure = { REGION = atlantic_union }
+		te_union_bloc_aligned = { REGION = atlantic_union }
+		te_union_no_internal_rivalry = { REGION = atlantic_union }
+	}
+
+	max_num_formation_candidates = 3
+	can_be_formation_candidate = {
+		te_is_major_union_power = { REGION = atlantic_union }
 	}
 }

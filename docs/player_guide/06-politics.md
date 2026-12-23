@@ -1,6 +1,6 @@
 # Government, laws and characters
 
-The mod adds 170 laws, most of them in 39 new law groups, with the institutions,
+The mod adds 174 laws, most of them in 39 new law groups, with the institutions,
 amendments, government types, ideologies, parties and movements that go with
 them. The new law groups exist from 1836: every country starts with a law in
 each, and most of the others unlock with technology. The chapter also covers
@@ -13,7 +13,7 @@ default) and State Collapse, which has no rule.
 
 The new law groups sit beside the base game's in the laws panel. Sixteen of them
 are ministries, covered in [Ministries](#ministries). The other twenty-three are
-grouped here by theme, and nineteen further laws join base-game law groups.
+grouped here by theme, and twenty-four further laws join base-game law groups.
 
 Many laws need another law in force, and some can't stand beside one. Anarchy
 needs Cooperative Ownership, for example, and Cooperative Ownership needs a
@@ -53,23 +53,53 @@ This guide, like the game, uses the new names:
 | Multiculturalism | Universal Citizenship |
 
 Minority Rights pairs with Citizenship: most rungs need a compatible Citizenship
-law. Violent Hostility needs Ancestral, Cultural or Racialized Citizenship, and
-Affirmative Action needs Assimilatory or Universal Citizenship and the Civil
-Rights Movement technology. Violent Hostility turns on violence against
+law. Violent Hostility needs Ancestral, Cultural, Racialized or Confessional
+Citizenship, and Affirmative Action needs any Citizenship law but Ancestral,
+Racialized or Confessional and the Civil Rights Movement technology. Violent Hostility turns on violence against
 minorities, and the harsh end lets primary-culture homelands form more easily
 but wrecks colonial stability. Affirmative Action raises minimum local
 acceptance by 20, pulls migrants and steadies colonies, but institutions cost
-20% more bureaucracy.
+20% more bureaucracy. It also raises acceptance by 15 for pops that share no
+heritage with you and by 5 for those that share only a heritage group. With
+Social Justice Movements (era 9), which adds 5 to both, heritage stops
+mattering to acceptance.
 
 Universal Citizenship needs the Ministry of Refugee Affairs, which in turn rules
 out Closed Borders. Adopting Closed Borders abolishes the ministry at once, and
 Universal Citizenship falls to Assimilatory Citizenship the same day.
 
+Confessional Citizenship, the mod's own addition to the group, asks what a pop
+believes instead of where it comes from. A primary culture starts at 60
+acceptance instead of 100 and every other culture at 40; the state religion adds
+40, and an unrelated faith takes 20. Your Church and State law's figures come on
+top. Foreigners of your faith are full citizens, and your own people of another
+faith aren't, even in their homeland: under State Religion, a primary culture's
+pops of an unrelated faith fall to about 10. It suits a country whose conquered or arriving peoples
+share its religion. The Devout want it most, and liberals and socialists oppose
+it hardest. Total Separation and State Atheism rule it out.
+
+Service and Proprietary Citizenship judge a pop by its profession. Both start
+from Assimilatory Citizenship's acceptance and then hold each class above or
+below a line, your own people included. Under Service Citizenship, soldiers and
+officers of any culture stand at 80 or more and everyone else at 79 or less, one
+short of full acceptance. Under Proprietary Citizenship, aristocrats and
+capitalists stand at 80 or more, the middle class at 60 or more and the lower
+class at 59 or less. How much a worker loses at 59 depends on Minority Rights: a
+good deal under Discrimination, almost nothing under Protection. A pop that
+leaves the army or loses its property loses the standing with it. Neither law
+works with Violent Hostility or Ghettoization, which move to Discrimination when
+you enact one, nor with the enforced or codified caste system or Japan's Edo
+system.
+
 State-Led Language Reform starts a chain of choices. On enactment an event asks
 whether to revive a classical language, build a constructed one or simplify the
 existing tongue. Revival offers the classical language that fits your primary
 culture or state religion (Latin for Romance speakers, Sanskrit for Indo-Aryan
-ones and so on, 18 in all), each with a small bonus of its own. Later events ask
+ones and so on, 18 in all), each with a small bonus of its own. A country with a
+Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten years
+under Civic Monolingualism, can also adopt a national script: cheaper schools,
+better access to education and faster assimilation, resented by the Devout. Later
+events ask
 whether an academy or an advisory panel governs the standard, and whether
 minority languages are protected. Each answer becomes an amendment on the law;
 repeal one and its event can fire again.
@@ -146,7 +176,8 @@ Heritages rule, the group also decides whether pops of another heritage group
 can join your majority culture: never under Natural Form, at half the usual
 rate under Licensed Modification, and at the full rate under Morphological
 Freedom, Clade Citizenship and Prescribed Form, each law's own assimilation
-figure applying on top. Neighboring peoples that share a homeland you hold
+figure applying on top. The New Tongue, a form of the Language cultural
+specialty, adds up to a quarter of the usual rate under any of them. Neighboring peoples that share a homeland you hold
 with one of your primary cultures, such as Greeks under Turkey, need no such
 law. Under Unrestricted, the default, this changes nothing. Ancestral
 Citizenship stops it under every law. See [Assimilation across
@@ -342,8 +373,8 @@ join a pool of displaced workers, as points of your automated share. A switch
 counts in full at 10% unemployment and in proportion below it, so a country
 short of workers barely pays. New buildings and conquered states displace
 nobody. Each month about 6% of the pool finds other work, 8% under Public
-Schools and 7% under the other schools laws, and 2 points more while a
-retraining program runs. A pool of 10 points gives −3 Trade Unions approval
+Schools and 7% under the other schools laws, and 2 points more for each of a
+retraining program, Worker Board Seats and a wage pact. A pool of 10 points gives −3 Trade Unions approval
 and +10% radicals from movements, and a larger pool more, up to three times as
 much. Robot Tax halves what each switch adds, and under the Dividend or the
 quotas a switch adds nothing, while workers already displaced drain away at
@@ -365,15 +396,27 @@ far this year and what moves it.
 | Algorithmic Governance | Distribution of Power | Artificial General Intelligence | Machines hold supreme authority and run the administration too. |
 | Liquid Democracy | Distribution of Power | Liquid Democracy | Everyone votes on every question or lends the vote to someone they trust, and can take it back at any time. A voting law with Universal Suffrage's franchise: ideological incoherence costs less legitimacy and enacted laws stir their opponents less, but laws pass more slowly. With Neural Lace you also gain the Continuous Vote, checked once a year: more enactment success and fewer radicals from movements, but the groups in government draw less support. Women's Suffrage, Elected Bureaucrats, the campaign finance laws and the Tradition of Free Elections work with it as with any voting law; First Past the Post and the voting-age amendments don't. |
 | Neocolonialism | Colonization | Decolonization | See [Colonial empires and decolonization](12-decolonization.md). |
+| Confessional Citizenship | Citizenship | From the start, except under Total Separation or State Atheism | Acceptance follows faith, not culture. +100 authority, +50% religious conversion, −25% assimilation |
+| Service Citizenship | Citizenship | General Staff | Soldiers and officers have at least 80 acceptance, everyone else at most 79. +100 authority, +25% political strength for soldiers and officers, soldiers' jobs 25% more attractive |
+| Proprietary Citizenship | Citizenship | Corporate Charters | Aristocrats and capitalists have at least 80 acceptance, the middle class at least 60, the lower class at most 59. +50 authority, capitalists' investment 10% more efficient. Not with Colonial Slavery |
+| Compulsory Secondary Education | Children's Rights | Public Works Programs, not with No Schools or Terakoya | People start work at 17 instead of 15. Schools can reach three more levels, against two under Compulsory Primary School, and each level trains 8% more Science and a little more Letters and Mechanics, but schools cost 25% more. Lower dependents' income and a slightly lower birth rate; see [Demographics](08-states.md#demographics) |
 | Border Inspection | Migration | From the start | A pop needs 40 acceptance to move in, against 60 under Migration Controls. 10% less mass migration attraction |
 | National Quotas | Migration | Identification Documents | A pop needs 80 acceptance to move in. 50% less mass migration attraction and 20% more resistance to foreign leverage |
 | Guest Workers | Migration | Keynesian Economics | A pop needs 40 acceptance to move in. 25% more mass migration attraction and 10% more migration pull; −25% assimilation. Arrivals are less skilled and few bring families; see [Demographics](08-states.md#demographics) |
 | Selective Immigration | Migration | Civil Rights Movement | A pop needs 50 acceptance to move in. 40% less mass migration attraction and 5% more institution bureaucracy cost. Takes the best trained of the world's migrants; see [Demographics](08-states.md#demographics) |
+| Sectoral Bargaining | Labor Associations | Political Agitation | One agreement on pay binds a whole industry. Trade Unions +15% political strength, 15% fewer radicals from movements and a minimum wage 10% higher, but more wage pressure on prices |
 | Private Policing | Policing | Computer Networks, with Laissez-Faire or Interventionism | Licensed private firms do most police work for whoever pays them; see [Who polices](#who-polices). |
 | Private Military Contractors | Army Model | Guided Missiles | Deniable force: 20% less infamy, faster infamy decay, fewer radicals from conquest and +0.25 war support a month, but casualties cost 30% more war support; −10% authority, 30% less conscription, 20% costlier military goods and −10% unit offense and defense. |
 | Littoral Defense | Navy Model | Naval Convoy Defense | A coastal navy: ships operate only half as far from port, torpedo craft build faster and capital ships slower, navy goods cost 20% less, and Naval Fortifications get two more levels and resist invasion better. Coastal countries only. |
 | Auxiliary Fleet | Navy Model | Predictive Logistics | A navy that carries the army: ships reach 50% farther from port, naval invasions go better, ships carry 30% more marines and supply ships 30% more supply, supply ships build faster and capital ships slower. Coastal countries only. |
 | Legislated Tax Code | Taxation | The Legislated Tax Code game rule (off by default), except under its Light Tax Code setting | Replaces the five taxation laws: every rate is set by a tax bill. See [Taxation (experimental)](05-tax-code.md). |
+
+Under Sectoral Bargaining, inflation of 8% or a banking-cycle panic or downturn
+can bring the employers to you for a wage pact, at most once in ten years. Broker
+it, and for five years wages hold prices down slightly instead of pushing them up,
+the minimum wage loses the law's 10% and displaced workers find other work
+faster, at 2 approval from the Trade Unions. Refuse, and the Industrialists lose 2
+instead.
 
 ### Who staffs the administration
 
@@ -435,9 +478,11 @@ wages are high and costs money where they are low, and a shortage of either good
 cuts the buildings' output.
 
 Algorithmic Governance enacts Automated Bureaucracy, and while it holds you can
-enact no other Bureaucracy law. It dissolves your parties and makes you an
-Algorithmic Directorate, or an Algorithmic Commons under [Collective
-Governance](#collective-governance). Laws pass 50% faster, research runs 10%
+enact no other Bureaucracy law. It dissolves your parties and makes a republic
+an Algorithmic Directorate, or an Algorithmic Commons under [Collective
+Governance](#collective-governance). A theocracy, or a republic that founded the
+Church of the Sacred Machine, becomes a Machine Oracle; a monarchy keeps its own
+government type and succession. Laws pass 50% faster, research runs 10%
 faster, decrees cost a quarter less and you can run two more companies. It has
 no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat and
 the rest comes from results: the Algorithmic Mandate adds legitimacy while
@@ -741,9 +786,12 @@ Interest groups sponsor amendments to the mod's laws as they do for base-game
 laws, and every one of them also comes with an event or another way into the
 game: most are offered by enactment events as the price of passage, and most can
 also be asked for later, on a law already in force (see [Amendment
-petitions](#amendment-petitions)). Four
+petitions](#amendment-petitions)). Eleven
 amendments attach to base-game laws: the Spoils System, Corporate Security
-Powers, Civilian Oversight and First Past the Post. Under the Legislated Tax Code rule's legislated
+Powers, Civilian Oversight, First Past the Post, Worker Board Seats, the three
+on citizenship (Naturalization by Residence, Citizenship Through Service and
+Citizenship by Investment) and the three on schools (Tuition-Free Higher
+Education, Guaranteed Places and Adult Education). Under the Legislated Tax Code rule's legislated
 settings the tax rates are amendments to the Legislated Tax Code law, and only tax
 bills change them (see [Taxation (experimental)](05-tax-code.md)).
 
@@ -751,6 +799,9 @@ bills change them (see [Taxation (experimental)](05-tax-code.md)).
 |---|---|---|
 | Minority Script Preservation | Civic Monolingualism, State-Led Language Reform | Slower assimilation, less separatism |
 | Language Requirement for Naturalization | Cultural, Assimilatory or Universal Citizenship, alongside Civic Monolingualism, State-Led Language Reform or Linguistic Purity | Faster assimilation, tighter migration. The A Test of the Tongue event offers it while one of those citizenship laws is enacted, sponsored by the Petite Bourgeoisie (or the Rural Folk) |
+| Naturalization by Residence | Cultural, Assimilatory, Universal or Service Citizenship | A culture new to a state recovers its lost acceptance in about 20 years instead of 40. The Five Years at the Same Address event offers it while one of those laws is enacted, sponsored by the Intelligentsia (or the Trade Unions) |
+| Citizenship Through Service | Sovereign Subjecthood, Racialized, Cultural, Assimilatory or Confessional Citizenship | Soldiers and officers have at least 60 acceptance. The Third Line of the Oath event offers it while one of those laws is enacted, sponsored by the Armed Forces |
+| Citizenship by Investment | Racialized, Cultural, Assimilatory or Confessional Citizenship | Aristocrats and capitalists have at least 60 acceptance. The A Schedule of Qualifying Property event offers it while one of those laws is enacted, sponsored by the Industrialists |
 | Official Bilingualism | Multilingual Federalism, State-Led Language Reform | Weaker separatism, higher bureaucracy cost |
 | National Champion Exemption | Antitrust Enforcement, Regulated Utilities | Company output up, general output slightly down |
 | Worker Cooperative Preference | Antitrust Enforcement, Regulated Utilities | Trade Unions gain political strength, Industrialists lose it |
@@ -769,6 +820,7 @@ bills change them (see [Taxation (experimental)](05-tax-code.md)).
 | Civilian Oversight | Local or Dedicated Police Force, Private Policing | Ministry of Public Safety costs 10% more bureaucracy; Legislative Override Capacity −0.5; radicalism rises 10% slower for Second-Rate Citizen and Open Prejudice pops; −5% turmoil penalties; the sponsoring group gains 10% political strength. The Intelligentsia sponsor it, and so does any group that approves of Guaranteed Liberties; the Who Watches the Watchmen event offers it |
 | Spoils System | Appointed or Elected Bureaucrats | The sponsoring group gains 15% political strength; tax capacity −10%. Groups in government sponsor it, and so does any group led by a Jacksonian Democrat. The To the Victor Belong the Spoils event offers it while either law is enacted, sponsored by the strongest group in government |
 | First Past the Post | Landed, Wealth or Census Voting, Universal Suffrage, Anarchy | Interest groups join the two largest parties far more readily than any other (see [Two-party politics](#two-party-politics)); 25% less legitimacy lost to disagreement inside the government; −5 legitimacy. Members of the two largest parties sponsor it once those parties hold most of the clout, and on the same condition The Winner Takes All event offers it while a voting law is enacted |
+| Worker Board Seats | Right to Associate, Sectoral Bargaining | Trade Unions +5% political strength; 5% fewer radicals from movements; companies build 5% less efficiently. No firm breaks a strike, and displaced workers find other work faster. From Modern Management Techniques; not under Command Economy, Cooperative Ownership or Industry Banned. Judged as Sectoral Bargaining; the Trade Unions sponsor it, and the A Chair for the Workers event offers it |
 | Estate Duties | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −30; no standing revenue. From Political Agitation; not with the Birthright Endowment. Interest groups judge it as they judge Graduated Taxation; the Death Duties event offers it |
 | Perpetual Dynastic Trusts | Freedom of Testation | Dynastic Wealth target +30; Capitalists invest 10% more. From Globalization. Judged as Laissez-Faire; the Industrialists sponsor it, and The Trust That Never Ends event offers it |
 | Birthright Endowment | Primogeniture & Entail, Customary Inheritance, Forced Heirship, Freedom of Testation | Dynastic Wealth target −20, since its duty pays the stakes; qualifications +10%, education access +5%, Laborers, Farmers and Shopkeepers invest 10% more; institutions cost 5% more bureaucracy. From Universal Basic Income. It levies the estate duty itself, so it replaces Estate Duties. Judged as Old Age Pension; the A Stake at Twenty-One event offers it |
@@ -780,6 +832,9 @@ bills change them (see [Taxation (experimental)](05-tax-code.md)).
 | Military Tribunals for Civilians | Executive Tribunals, Statutory Courts | Suppression 15% cheaper; Armed Forces +10% political strength; ceiling −20%. Judged as Outlawed Dissent; the Armed Forces ask for it in unrest |
 | People's Tribunals | Executive Tribunals under a Single-Party State | Suppression 20% cheaper; movements give 10% more loyalists; half a point on credit standing. It lapses without the Single-Party State. Judged as Single-Party State |
 | Human-in-the-Loop Appeals | Algorithmic Jurisprudence | +5 legitimacy; ceiling +10; local administration costs 5% more; ends the override a captured court gives under Algorithmic Governance. Judged as Strong Privacy Rights; offered while the law is enacted |
+| Tuition-Free Higher Education | Religious Schools, Public Schools | Universities +15% throughput; Wealth Concentration target −5; Schools cost 15% more bureaucracy, and some of the young start work later. From Civil Rights Movement. Judged as Public Schools |
+| Guaranteed Places | Religious, Private or Public Schools, alongside Compulsory Secondary Education | 20% more Letters, Science and Mechanics training; people start work a year later; Schools cost 30% more. From Knowledge Economy, with Demographics on Full. Judged as Compulsory Secondary Education, and it ends with that law |
+| Adult Education | Public Schools | Adults close 4% of each skill's gap a year instead of 2%, and more displaced workers find other work each month; Schools cost 10% more. From Television Broadcasting. Judged as Public Schools |
 
 The mod also changes one base-game amendment. Anarchy holds elections, so the
 Tradition of Free Elections attaches to it as to the voting laws. Keeping
@@ -794,7 +849,10 @@ wartime, the Industrialists the National Champion Exemption in a recession.
 Attaching the amendment pleases the petitioners and angers its opponents, and you
 can't repeal it for five years; refusing angers the petitioners. Each petition
 has a yearly chance of 2.5% to 25% while you qualify, and after any petition no
-other comes for five years. [Amendment petition
+other comes for five years. The three schools amendments don't wait for a roll:
+each is offered once as soon as you have its technology and a law that takes it,
+and again after you change your schools law. If you refuse, it comes back only as
+a petition. [Amendment petition
 list](20-appendix-reference-lists.md#amendment-petition-list) gives each one,
 what brings it on and its chance.
 
@@ -838,6 +896,8 @@ repeal it, and the law's tooltip names it before you enact.
 | Technocracy | Collegial Administration | Institutions change size 50% faster; decrees cost 25% more |
 | Anarchy | Free Federation | −10% enactment success; movements draw 50% more support; passing a law a movement backs turns 50% more of its supporters loyal; bolstering a movement costs half | <!-- style: allow ai-vocab -->
 | Oligarchy or Organic Regulation | Patrician Council | Aristocrats and capitalists gain 15% political strength |
+| The same, holding Lazio with Latin revived by State-Led Language Reform | Senatorial Republic | Aristocrats gain 20% political strength and officers 10%; 5% more prestige |
+| The same, with your capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Serene Republic | Capitalists gain 20% political strength and aristocrats 5%; 5% more trade advantage |
 | Algorithmic Governance | Algorithmic Commons | Wealth brings 25% less political strength; political movements are 10% less active |
 
 Under Direct Democracy and Free Federation, a law needs a political movement
@@ -1066,21 +1126,88 @@ adult character instead, with or without Heir Education.
 ## Custom religion creator
 
 With the Custom Religion Allowed rule, a player country (never the AI) gets the
-Create New Religion journal entry. It walks through four screens with Next and
-Back buttons.
+Create New Religion journal entry. A founding takes about 10 to 20 years, and a
+country can found one faith a game. Choices are free to change until you commit.
 
-| Screen | You choose |
-|---|---|
-| 1 | Three doctrines, at most one per category (economy, society, governance, outlook), such as Divine Wealth, Imperial Cult or Pacifism. |
-| 2 | Three traits for the religion's interest group, one each for the loyal, happy and unhappy approval levels (the group holds one trait per level, so picking one rules out the rest of that level). Only traits matching one of your doctrines can be picked. |
-| 3 | A name, from 32 such as Neohellenism, Religio Romana or Church of the Sacred Machine. |
-| 4 | The religion's heritage: Christian, Muslim, Judaism, Eastern, Animist, Buddhist or Custom. |
+First choose where the faith comes from, then the tradition it belongs to:
+Christian, Muslim, Judaism, Eastern, Animist, Buddhist or Custom.
 
-Create New Religion founds it at once. It becomes your state religion, your
-ruler and heir convert, and a fifth of your capital's population and a tenth of
-every other incorporated state convert with them. The Devout take the religion's
-name, your doctrines as their ideologies and your chosen traits, and every
-current Devout character is exiled, except your ruler, heir, generals and admirals.
+| Origin | Gives | Costs |
+|---|---|---|
+| The Ruler's Revelation | 15% more authority from the break, while this ruler reigns. A popular ruler speeds preaching. | 10 legitimacy until settled. Readiness drops by 25 if the ruler is gone before the break. |
+| A Prophet | A character who speeds preaching, then leads the Devout. | The Devout have 25% more political strength, and the prophet has an ideology of their own. |
+| A Popular Movement | Conversion is 50% faster, and legitimacy is 5 higher once settled. | 10% of authority until settled. |
+| A Reform from Within | No exiles, and half the radicals at the break. | You must keep the old tradition, and the Devout keep one old ideology. |
+| A Learned Society | 2 approval from the Intelligentsia until settled, and half the loss of relations abroad. | Preaching is slower, and conversion is 25% slower. |
+
+A monarch who founds a faith by revelation within the old tradition gets Royal
+Supremacy instead: 8% more authority, which heirs keep while the monarchy lasts,
+but twice the loss of relations with the old faith's protector.
+
+Next commit to three doctrines, at most one per category (economy, society,
+governance, outlook), such as Divine Wealth, Imperial Cult or Pacifism. Until the
+faith is settled, each pleases one interest group, angers another and helps a
+political movement. Each origin favors some doctrines and sits awkwardly with
+others, as the buttons show.
+
+Readiness then grows from 0 to 100. It measures how prepared the government is,
+not how many people believe. It gains 3 a month before adjustments, and always
+between 1 and 8. Freedom of Conscience, doctrines an active movement shares and
+favored doctrines speed it. A state church, State Atheism, unhappy Devout out of
+government, awkward doctrines and leaving the old tradition slow it.
+
+From 50 Readiness you can prepare the break: choose three traits for the Devout,
+one each for the loyal, happy and unhappy approval levels and each matching one of
+your doctrines, and one of 32 names, such as Neohellenism, Religio Romana or
+Church of the Sacred Machine. Create New Religion then makes the faith your state
+religion. Your ruler and heir convert, with a tenth of your capital's population
+and 3% of every other incorporated state's. The Devout take the faith's name,
+doctrines and traits, and their leader and agitators are exiled, except your
+ruler, heir, generals and admirals. Below 100 Readiness, 1% of old believers
+become radicals for every 5 points short.
+
+The last choice before the break is what happens to the old faith's property. The
+money scales with GDP and the old faith's share of the population. It is halved
+under Freedom of Conscience and quartered under Total Separation or State Atheism.
+
+| Property | Gives | Costs |
+|---|---|---|
+| Sell it to the gentry | 3% of GDP at once. For ten years the Landowners have 3 more approval and a fading 25% of political strength. | 10% of old believers become radicals. Reconciling costs double. |
+| Keep it for the state | 1% of GDP at once and 0.25% a year for ten years, with 5% more authority. | 10% of old believers become radicals. The Landowners lose 2 approval. |
+| Give it to the new faith | Conversion is 50% faster, and the Devout have 5 more approval for ten years. | 7% of old believers become radicals. |
+| Leave it alone | Half the loss of relations abroad. | Conversion is 50% slower. 2% of old believers become radicals. |
+
+Countries that share the old faith lose up to 40 relations with you, and those that
+share only its tradition up to 25. Staying within the tradition costs less than
+leaving it, and countries with Freedom of Conscience or a separated church mind
+least. The old faith's protector (the Papal States for Catholics, otherwise its most
+prestigious country with a state church) then asks for an accord. Signing returns
+half the lost relations and halves conversion. Refusing gives 5% prestige for five
+years, but the protector backs your old believers and conversion slows by 25%. A
+member of a Religious power bloc led by the old faith leaves the bloc if it refuses.
+
+Each origin has its own events, one while you preach and usually one after the
+break. A prophet asks for the Devout in government or for a state church law: a
+promise kept within two years speeds the founding, and a broken one costs the
+Devout's approval. The old clergy may offer a reform a compromise that ends the
+founding for a smaller reward, and a learned society's faith converts slowly until
+you pay for schools or officials to spread it.
+
+After the break, about 0.5% of everyone still outside the faith converts each
+month, faster under a state church and slower under laws that separate church and
+state. The founding ends in one of three ways:
+
+- **National faith**, when half the country follows: 10% more prestige and
+authority. On Hallowed Ground it gives 12% more prestige, 5% more authority and
+10% more cultural pull instead, while you hold the land the faith is named for:
+Lazio for Religio Romana, Attica for Neohellenism, Lower Egypt for the Kemetic
+Revival, Fars for the Mazdaist Restoration and Uliastai for the Eternal Blue Sky.
+- **Plural settlement**, your choice from a quarter of the country: 5% more
+prestige and fewer radicals from political movements, and the conversions stop.
+- **Reconciliation**, your choice at any time: the old state religion returns, the
+Devout get their old ideologies and traits back, half the lost relations return,
+you repay what you took from the old faith, and you lose 20 legitimacy for five
+years.
 
 ## State Collapse
 

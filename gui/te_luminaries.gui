@@ -64,13 +64,49 @@ types te_luminaries_types
 				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+				texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 			}
 			icon = {
-				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+				visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' ), LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)20' ) )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+				texture = "gfx/interface/icons/luminaries_icons/artist.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)21' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_cinema.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)22' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_music.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)23' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)31' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)32' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/goods_icons/aeroplanes.dds"
+			}
+			icon = {
+				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
+				size = { 24 24 }
+				position = { 432 0 }
+				texture = "gfx/interface/icons/ch_icons/specialty_space.dds"
 			}
 			textbox = {
 				position = { 94 22 }
@@ -82,6 +118,7 @@ types te_luminaries_types
 				text = "te_lum_kind"
 			}
 			textbox = {
+				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)30' )]"
 				position = { 94 44 }
 				autoresize = yes
 				max_width = 362
@@ -89,6 +126,16 @@ types te_luminaries_types
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_lum_effect"
+			}
+			textbox = {
+				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)30' )]"
+				position = { 94 44 }
+				autoresize = yes
+				max_width = 362
+				elide = right
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_lum_effect_now"
 			}
 			textbox = {
 				position = { 94 66 }
@@ -286,6 +333,54 @@ types te_luminaries_types
 						text = "[Character.GetCustom('te_lum_fix_word_peace')]"
 					}
 				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_tax').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_tax"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_tax')]"
+					}
+					button_icon_goto = {
+						size = { 20 20 }
+						position = { 434 2 }
+						tooltip = "te_lum_goto_law_tt"
+						onclick = "[InformationPanelBar.OpenPanelTab( 'politics', 'default' )]"
+					}
+				}
+				widget = {
+					visible = "[Character.MakeScope.Var('te_lum_fx_fit').IsSet]"
+					size = { 456 24 }
+					textbox = {
+						position = { 0 1 }
+						autoresize = yes
+						max_width = 330
+						elide = right
+						align = left|nobaseline
+						using = te_nation_fontsize_row
+						fontsize_min = 13
+						text = "te_lum_fix_fit"
+					}
+					textbox = {
+						position = { 334 1 }
+						size = { 92 22 }
+						align = right|nobaseline
+						using = te_nation_fontsize_row
+						text = "[Character.GetCustom('te_lum_fix_word_fit')]"
+					}
+				}
 			}
 		}
 	}
@@ -309,7 +404,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_sci_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+						texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -327,7 +422,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_art_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+						texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -344,12 +439,94 @@ types te_luminaries_types
 				}
 			}
 			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_star_shown'), '(CFixedPoint)0' )]"
+				direction = horizontal
+				spacing = 4
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_star_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/ch_icons/specialty_cinema.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_fig"
+					}
+				}
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_star_next_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/luminaries_icons/next.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_next_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_next_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_star_next_fig"
+					}
+				}
+			}
+			flowcontainer = {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_lum_pio_shown'), '(CFixedPoint)0' )]"
+				direction = horizontal
+				spacing = 4
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_pio_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_fig"
+					}
+				}
+				te_nation_ov_cell = {
+					tooltip = "te_lum_ov_pio_next_tt"
+					blockoverride "icon" {
+						texture = "gfx/interface/icons/luminaries_icons/next.dds"
+					}
+					blockoverride "caption" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_next_cap"
+					}
+					blockoverride "word" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_next_word"
+					}
+					blockoverride "fig" {
+						fontsize_min = 11
+						text = "te_lum_ov_pio_next_fig"
+					}
+				}
+			}
+			flowcontainer = {
 				direction = horizontal
 				spacing = 4
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_world_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_tourism.dds"
+						texture = "gfx/interface/icons/luminaries_icons/world.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -367,7 +544,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_next_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/foremost.dds"
+						texture = "gfx/interface/icons/luminaries_icons/next.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -484,8 +661,8 @@ types te_luminaries_types
 
 					button = {
 						using = default_button_action
-						size = { 240 34 }
-						parentanchor = center
+						size = { 234 34 }
+						parentanchor = left|vcenter
 						tooltip = "te_lum_find_tt"
 						onclick = "[GetVariableSystem.Set('te_popup', 'luminaries')]"
 
@@ -494,6 +671,21 @@ types te_luminaries_types
 							align = center|nobaseline
 							using = te_nation_fontsize_row
 							text = "te_lum_find"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 234 34 }
+						parentanchor = right|vcenter
+						tooltip = "te_we_open_tt"
+						onclick = "[GetVariableSystem.Clear('te_we_page')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'world_events')]"
+
+						textbox = {
+							size = { 100% 100% }
+							align = center|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_we_open"
 						}
 					}
 				}
@@ -590,13 +782,49 @@ types te_luminaries_types
 					visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+					texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 				}
 				icon = {
-					visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
+					visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' ), LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)20' ) )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+					texture = "gfx/interface/icons/luminaries_icons/artist.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)21' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_cinema.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)22' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_music.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)23' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)31' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)32' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/goods_icons/aeroplanes.dds"
+				}
+				icon = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
+					size = { 20 20 }
+					position = { 58 32 }
+					texture = "gfx/interface/icons/ch_icons/specialty_space.dds"
 				}
 				textbox = {
 					position = { 82 32 }
@@ -609,14 +837,16 @@ types te_luminaries_types
 				}
 				textbox = {
 					position = { 262 20 }
-					autoresize = yes
-					max_width = 160
+					size = { 164 22 }
 					elide = right
 					align = left|nobaseline
 					using = te_nation_fontsize_row
+					fontsize_min = 12
+					tooltip = "te_lum_row_lives"
 					text = "te_lum_row_lives"
 				}
 				textbox = {
+					visible = "[Not( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)20' ) )]"
 					position = { 430 20 }
 					autoresize = yes
 					max_width = 228
@@ -625,6 +855,61 @@ types te_luminaries_types
 					using = te_nation_fontsize_row
 					fontsize_min = 13
 					text = "te_lum_effect"
+				}
+				textbox = {
+					visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)20' ), LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)30' ) )]"
+					position = { 430 9 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect_star_a"
+				}
+				textbox = {
+					visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)20' ), LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)30' ) )]"
+					position = { 430 31 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect_star_b"
+				}
+				textbox = {
+					visible = "[And( GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)30' ), LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' ) )]"
+					position = { 430 20 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect_pio_now"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
+					position = { 430 9 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect_pio_now"
+				}
+				textbox = {
+					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
+					position = { 430 31 }
+					autoresize = yes
+					max_width = 228
+					elide = right
+					align = left|nobaseline
+					using = te_nation_fontsize_row
+					fontsize_min = 13
+					text = "te_lum_effect_astro_now"
 				}
 				widget = {
 					size = { 214 24 }
@@ -703,7 +988,7 @@ types te_luminaries_types
 					visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_ours_asked'), '(CFixedPoint)0' )]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
-					tooltip = "[Concatenate( Localize('te_lum_offer_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End ) )]"
+					tooltip = "[Concatenate( Localize('te_lum_offer_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End ) ) )]"
 
 					textbox = {
 						size = { 100% 100% }
@@ -805,6 +1090,40 @@ types te_luminaries_types
 							}
 							blockoverride "view_text" {
 								text = "te_lum_art_btn"
+							}
+						}
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 120 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_filter_now'), '(CFixedPoint)3' )]"
+								tooltip = "[Concatenate( Localize('te_lum_filter_star_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)13' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_star_btn"
+							}
+						}
+						te_lum_view_button = {
+							blockoverride "view_size" {
+								size = { 120 28 }
+							}
+							blockoverride "view_datacontext" {
+								datacontext = "[GetScriptedGui('te_lum_view_sgui')]"
+							}
+							blockoverride "view_click" {
+								onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
+								enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
+								down = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_lum_filter_now'), '(CFixedPoint)4' )]"
+								tooltip = "[Concatenate( Localize('te_lum_filter_pio_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)14' ) ).End ) )]"
+							}
+							blockoverride "view_text" {
+								text = "te_lum_pio_btn"
 							}
 						}
 					}

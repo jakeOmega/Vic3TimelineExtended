@@ -415,12 +415,49 @@ une_formation_world_order = {
 # "Proclaim Turtle Island" button is a bare change_tag = TIS. A union formed
 # from a Turtle Island (or holding Métis) qualifies, the tag change deletes the
 # union, and the same country forms the union again: UNA and TIS alternated in
-# play. UNA and UNE are the two unions that can hold a North American capital;
-# the other five bind candidacy to a capital in their own region.
+# play. UNA, UNE and ATU are the unions that can hold a North American capital;
+# the others bind candidacy to a capital in their own region.
 # Consumed by the REPLACE in common/journal_entries/te_vanilla_turtle_island.txt.
 te_is_north_american_capable_union = {
 	OR = {
 		c:UNA ?= this
 		c:UNE ?= this
+		c:ATU ?= this
+	}
+}
+
+# === Later regional unions (SAM, SEU, LTU, WAF, EAU, ATU) =====================
+#
+# The three conditions above, for any region. REGION is the geographic region's
+# short key, so a new union needs no triggers of its own.
+
+te_is_major_union_power = {
+	country_rank >= rank_value:major_power
+	capital = { is_in_geographic_region = geographic_region_$REGION$ }
+}
+
+te_union_external_pressure = {
+	any_country = {
+		global_country_ranking <= 3
+		country_rank >= rank_value:great_power
+		NOT = { te_is_major_union_power = { REGION = $REGION$ } }
+	}
+}
+
+te_union_bloc_aligned = {
+	NOT = {
+		any_country = {
+			te_is_major_union_power = { REGION = $REGION$ }
+			NOT = { is_aligned_with_root = yes }
+		}
+	}
+}
+
+te_union_no_internal_rivalry = {
+	NOT = {
+		any_country = {
+			te_is_major_union_power = { REGION = $REGION$ }
+			is_at_friction_with_root = yes
+		}
 	}
 }

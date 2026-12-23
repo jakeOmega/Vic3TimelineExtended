@@ -1,0 +1,169 @@
+﻿# Counts pops outside the service limits, class by class.
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = upper_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = upper_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS upper_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = middle_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = middle_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS middle_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_class pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS te_cit_officers_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = lower_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = lower_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS lower_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_class pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS te_cit_soldiers_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = brahmins } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = brahmins pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS brahmins pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = kshatriyas } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = kshatriyas pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS kshatriyas pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_caste } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_caste pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS te_cit_officers_caste pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = vaishyas } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = vaishyas pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS vaishyas pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = shudras } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = shudras pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS shudras pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_caste } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_caste pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS te_cit_soldiers_caste pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = dalit } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:AUS ?= { every_scope_pop = { limit = { has_social_class = dalit pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service AUS dalit pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = upper_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = upper_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC upper_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = middle_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = middle_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC middle_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_class pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC te_cit_officers_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = lower_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = lower_class pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC lower_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_class } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_class pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC te_cit_soldiers_class pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = brahmins } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = brahmins pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC brahmins pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = kshatriyas } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = kshatriyas pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC kshatriyas pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_caste } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_officers_caste pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC te_cit_officers_caste pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = vaishyas } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = vaishyas pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC vaishyas pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = shudras } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = shudras pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC shudras pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_caste } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = te_cit_soldiers_caste pop_acceptance < 80 } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC te_cit_soldiers_caste pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_80=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_none=[GetGlobalVariable('qa_cit_hi').GetValue|0]"
+	set_global_variable = { name = qa_cit_n value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = dalit } change_global_variable = { name = qa_cit_n add = 1 } } }
+	set_global_variable = { name = qa_cit_lo value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { always = no } change_global_variable = { name = qa_cit_lo add = 1 } } }
+	set_global_variable = { name = qa_cit_hi value = 0 }
+	c:BIC ?= { every_scope_pop = { limit = { has_social_class = dalit pop_acceptance > 79 } change_global_variable = { name = qa_cit_hi add = 1 } } }
+	debug_log = "TE_QA_CIT service BIC dalit pops=[GetGlobalVariable('qa_cit_n').GetValue|0] below_min_none=[GetGlobalVariable('qa_cit_lo').GetValue|0] above_max_79=[GetGlobalVariable('qa_cit_hi').GetValue|0]"

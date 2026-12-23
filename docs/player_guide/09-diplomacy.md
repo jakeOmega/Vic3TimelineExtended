@@ -103,7 +103,8 @@ The humanitarian and cultural articles move people, faiths and cultures.
 |---|---|---|---|
 | Minority Protection | International Relations | Yes | Halves assimilation and conversion in the chosen state. The conceder loses legitimacy and pays authority; the other side gains prestige. The protecting side must be in a Cultural Commonwealth or Religious Convocation bloc. |
 | Religious Mission Rights | Colonization | Yes | Each year 5% of the chosen state's pops of other faiths convert to the other side's religion. The side sending the missionaries must be in a Religious Convocation bloc. Neither country can have State Atheism, and the treaty freezes if the conceding country adopts it later. |
-| Cultural Exchange Program | Pan-nationalism | No | Mutual: +1 yearly cultural acceptance, +2% prestige and +1 cultural pull for both, better relations, −5 ideological covert defense. |
+| Cultural Exchange Program | Pan-nationalism | No | Mutual: up to +3 yearly cultural acceptance, +10% prestige and +5 cultural pull, and up to −15 ideological covert defense, by [your partners' share](#articles-that-scale-with-your-partners) of world prestige; better relations. |
+| Visa Waiver | International Relations | No | Mutual: better relations (at most +40) and up to +20% [tourism throughput](08-states.md#tourism-throughput) in every state of both. No effect on migration. It ends if the two go to war or either enacts Closed Borders. |
 | Population Transfer | Pan-nationalism | Yes | Moves pops of the receiving country's primary cultures out of the conceding country, once. See [population transfers by treaty](#population-transfers-by-treaty). |
 | Return Cultural Property | The Grand Monuments rule | Yes | The conceding country returns every [Grand Monument trophy](02-timeline.md#monument-trophies) taken from the other's lands, once. Each is rebuilt where it stood. |
 | Surrender a Monument | The Grand Monuments rule | Yes | The conceding country gives up the Grand Monument in the chosen state as a trophy, once: the whole of it, a quarter or a tenth, by its form. Never a Grand Shrine. |
@@ -116,9 +117,9 @@ armed forces.
 | Article | Unlocked by | Enforceable | What it does |
 |---|---|---|---|
 | Demilitarized Zone | International Relations | Yes | No conscription, Barracks, Naval Fortifications or Military Bases in the chosen state; an existing Military Base is dismantled. While it stands the conceding country uses 25 authority and loses 5 prestige. |
-| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. |
-| Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: +3 intelligence capacity, a stronger but costlier intelligence ministry, and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
-| Joint Military Exercises | Combined Arms | No | Mutual: +25% army experience gain and admiral rank impact, military goods 5% costlier for each treaty that carries it. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
+| Forced Disarmament | Intergovernmental Organizations | Yes | Military wages −25%, conscription halved, military industry throughput −25% and −10 prestige. Every Arms Industry, Artillery Foundry, Munition Plant, Naval Administration, Naval Fortification, Naval Logistics Center and Military Base in the conceding country is dismantled. Shipyards and Military Shipyards are spared, but while the article stands the country can build no warships, only supply ships. The draft also sets a battalion limit, from a tenth of its army to all of it. After a year's grace, an army over the limit adds infamy every month of peace, 1 a month at twice the limit and at most 1.5, until infamy reaches 50; downsize barracks to comply. A stricter limit costs more infamy as a war goal. |
+| Intelligence Sharing Pact | Intergovernmental Organizations | No | Mutual, between two major powers or greater that have both established a Ministry of Intelligence and Security: up to +12 intelligence capacity and an intelligence ministry up to 20% stronger and 20% costlier, by [your partners' intelligence capacity](#articles-that-scale-with-your-partners), and a [defense shield](#the-intelligence-sharing-pacts-defense-shield). Costs each side 1 infamy. |
+| Joint Military Exercises | Combined Arms | No | Mutual: up to +75% army experience gain and admiral rank impact, and military goods up to 15% costlier, by [your partners' share](#articles-that-scale-with-your-partners) of the world's battalions. Needs an alliance or defensive pact, already in force or in the same treaty, a subject relation between the two, or a shared Military Treaty bloc. Each country can hold it in at most three treaties. |
 
 The requirements on Minority Protection, Religious Mission Rights and Joint
 Military Exercises apply when a treaty is signed or renegotiated. An article
@@ -154,13 +155,16 @@ can pay 0.5% of your GDP for better relations with the donor, or let it decide.
 | Request Influence | A country outside any bloc, to a bloc leader | The leader gains leverage over you very fast, so it can soon invite you into its bloc. It is the way for a player to join a bloc: an AI leader accepts readily, but an AI country essentially never agrees to be the one asking. |
 | Extend Influence | Bloc leader | The leader gains leverage over the other country. |
 | Crisis Resolution | Bloc leader | The recipient gets +40 minimum legitimacy, lower liberty desire and half the radicalism from enacting unpopular laws. |
-| Education Aid | A more literate member | +10% education access for a recipient with a weak Ministry of Education or none. |
-| Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system: +1 standard of living and, under Demographics' Full setting, 10 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% mortality. |
-| Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% turmoil effects and lower liberty desire for a recipient with weak policing. |
+| Education Aid | A more literate member | +10% to +30% education access, by aid level, for a recipient with a weak Ministry of Education or none. |
+| Healthcare Aid | A member with a Ministry of Health at level 3+ | For a recipient with a weak health system, by aid level: +1 to +3 standard of living and, under Demographics' Full setting, 10 to 30 points of health care access, faster spread of medicine and some treatment of infection even without the technologies; without it, −5% to −15% mortality. |
+| Security Aid | A member with a Ministry of Public Safety at level 3+ | −20% to −60% turmoil effects, by aid level, and lower liberty desire for a recipient with weak policing. |
 | Development Assistance | A member | At an aid level of 1 to 5 set in the draft, +2 to +6 standard of living for the lower strata of a recipient whose primary cultures average below 15. Each level above 1 costs the donor 50 influence a week. |
 | Modernization Aid | A member with more technologies and a Ministry of Science at level 2+ | The donor gives 25 to 100 weekly innovation, set in the draft, and the recipient gains as much technology spread. |
 | Extensive Modernization Aid | A member with a Ministry of Science at level 4+ | The same at 100 to 400. It requires Modernization Aid. |
 | Reduce Subject Liberty | A subject, to its overlord | Lowers the subject's liberty desire. The overlord pays its influence. |
+
+Education, Healthcare and Security Aid take an aid level of 1 to 5, set in the
+draft. Each level costs the donor 10% more for its own ministry of that kind.
 
 The remaining articles belong to systems with chapters of their own.
 
@@ -168,7 +172,7 @@ The remaining articles belong to systems with chapters of their own.
 |---|---|---|
 | Currency Peg, Imposed Currency Peg, Swap Line, Lender of Last Resort, Debt Receivership | Banking System set to Enabled | [Banking and monetary policy](04-banking.md) |
 | Nuclear Disarmament, Nuclear Program Freeze, Nuclear Program Aid, Nuclear Guarantee, Nuclear Security Assistance, Nuclear Arms Limitation | Nuclear Weapons | [Nuclear weapons](14-nuclear.md) |
-| Require UN Membership | United Nations | [The United Nations](10-united-nations.md) |
+| Require UN Membership, UN Mission Support | United Nations | [The United Nations](10-united-nations.md) |
 | Emissions Reduction | Global Warming | [Climate and pollution](15-climate.md) |
 | Lease Pacific, Atlantic, Indian, Arctic and Southern Seabed Claims | Global Commons | [The extended timeline](02-timeline.md#leasing-seabed-claims) |
 | Cede Colony | Space Race set to Simple Colonies or Full Colonies | [The space race](16-space.md#ceding-a-colony) |
@@ -192,6 +196,15 @@ between the partner's goodwill and its own interest groups.
 A treaty containing one of the mod's articles gets a fitting name instead of
 "Treaty of" plus the signing city: a Nationalization Accord for a seized
 company, a Convention on Minority Rights, a Demilitarization Agreement, and so
+### Articles that scale with your partners
+
+Cultural Exchange, Joint Military Exercises and, for its anchor, the Currency Peg
+give more the larger your partners are. All your partners under an article are
+added together: 10% of the world gives half of the most it can give, and 30%
+three quarters. One great power is worth many small partners. The Intelligence
+Sharing Pact measures each partner against the world's best intelligence
+capacity instead, and one partner as good as the best gives half.
+
 on for about half of the new articles and for money transfers. The draft's
 randomize button draws from the names that fit.
 
@@ -536,7 +549,7 @@ has.
 | World Revolution | Communist / Vanguardist | Trade unions' clout, heavy industry throughput, faster construction of each building, fewer radicals from movements. | Bloc leverage. |
 | Cooperative Commonwealth | Socialist / Cooperative, Anarchist | Laborers and machinists invest more of their income, light industry throughput, loyalists from legitimacy, cheaper Social Security and Workplace Safety, safer work, education. | Trade unions' approval, one per tier. |
 | National Rebirth | Fascist / Ethnonationalist, Corporatist | Support for the fascist movement, conscription, armed forces' clout, cheaper military goods, authority. | Faster mobilization and organization. |
-| Rule of Experts | Technocratic | Intelligentsia's clout, bureaucracy, production research, law enactment, Legislative Override Capacity. | Less tax waste, faster institution changes, legitimacy, captured regulators exposed more often. |
+| Rule of Experts | Technocratic | Intelligentsia's clout, bureaucracy, production research, law enactment, Legislative Override Capacity. | Less tax waste, faster institution changes, legitimacy, captured regulators exposed more often, less backlash to moves against firms, slightly cheaper Special Oversight. |
 | Community of the Faithful | Theocratic / Religious | The devout's clout, conversion, acceptance of the state religion's followers, authority. | At tier V, the right to force its state religion on members. |
 | Concert of Crowns | Absolutist or Constitutional Monarchist | Legitimacy, a legitimacy floor, prestige, influence. | Prestige. |
 | Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. | Influence. |
@@ -603,6 +616,8 @@ Each bloc identity adds one initiative of its own. Those marked "members" go to
 every country in the bloc at the time of the summit, you included; a country
 that joins later doesn't get them. When another country leads your bloc, an
 event, The Summit's Communiqué, tells you which of these its summit gave you.
+Some empires call their Imperial Conference by another name, such as the Imperial
+Durbar; the effect is the same.
 
 | Identity | Initiative | What it gives |
 |---|---|---|
@@ -673,9 +688,11 @@ only against larger targets.
 
 ## Formable countries
 
-The mod adds ten formable countries. All need Decolonization and form through
-the base game's leadership and unification plays, with up to three candidates. A
-candidate needs major power rank and, except for United Earth, a capital in the
+The mod adds thirty formable countries. Thirteen form the ordinary way, and are
+under [historical formables](#historical-formables). The other seventeen form
+through the base game's leadership and unification plays, with up to three
+candidates. All of those but the Balkan Federation need Decolonization, and
+a candidate needs major power rank and, except for United Earth, a capital in the
 region. The regional unions also need a world that pushes them together: a
 top-three great power outside the region, every major power of the region allied
 to you, in a defensive pact or customs union with you, in your bloc, or your
@@ -688,11 +705,18 @@ subject, and no rivalry or war with any of them.
 | European Union | 50% | Pan-nationalism |
 | Intermarium | 65% | |
 | North American Union | 65% | |
+| South American Union | 50% | |
+| Southeast Asian Union | 65% | |
+| Latin Union | 60% of the French, Iberian and Italian homelands in Europe | |
+| West African Federation | 65% | |
+| East Asian Union | 80% of China, Korea and Japan | |
+| Atlantic Union | 70% of the United States, Canada and western Europe's Atlantic countries | |
 | Dar-Al-Islam | 50% | Pan-nationalism; a Sunni, Shiite or Ibadi state religion, without Total Separation or State Atheism |
 | United Earth | 75% | Quantum Communications and Space Colonization; the United Nations at the Supranational tier (with the United Nations game rule off, no great power outside your bloc instead); you lead a bloc holding every great power but at most one, which must be aligned with you; no rivalry or war with any great power |
 | India | 65% of its core | |
 | Indonesia | 65% of its core | |
 | China | 65% | |
+| Balkan Federation | 75% | Pan-nationalism instead of Decolonization; candidates need only minor power rank, and none of the unions' world conditions apply. Turkish isn't one of its cultures |
 
 India, Indonesia and China are nations the base game can already form, but
 there one country forms each by holding enough of its states. From
@@ -704,6 +728,32 @@ often. Once Decolonization is researched, the base game's India and Indonesia
 formations leave the list and these replace them. While a base-game India or
 Indonesia exists, the new one can't be unified.
 
+### Historical formables
+
+These form like the base game's smaller formations: one country of the right
+culture, with its capital in the region and a lower tier than the new country's,
+holds enough of the states itself or through subjects. Subjects count except
+tributaries and protectorates.
+
+| Country | Cultures | States needed | Also needs |
+|---|---|---|---|
+| Roman Empire | North or South Italian, Greek | 31 of 38 around the Mediterranean | Pan-nationalism; independence; Rome and Constantinople |
+| Frankish Empire | French, Flemish, Walloon | 28 of 35 from the Pyrenees to the Elbe | Pan-nationalism |
+| Persian Empire | Persian | 22 of 27 in Iran, Mesopotamia, the Caucasus and Afghanistan | Nationalism |
+| Durrani Empire | Pashtun, Tajik | All 13 from Khorasan to Kashmir | Nationalism; not Pakistan |
+| Turan | Turkic peoples from Turkish to Uighur | 21 of 29 from Thrace to the Tian Shan | Pan-nationalism |
+| Suvarnabhumi | Thai, Burmese, Khmer, Vietnamese, Lao, Shan, Mon | 12 of 15 in mainland Southeast Asia | Nationalism |
+| Greater Korea | Korean | Korea and all four Manchurian states | Pan-nationalism |
+| Himalayan Federation | Nepali, Tibetan | All 5: the Himalayas, Tibet and Kashmir | Nationalism |
+| Greater Armenia | Armenian | All 7 from Yerevan to Adana | Nationalism |
+| Celtic Union | Irish, Scottish, Gaelic, Welsh, Breton | All 8 in Ireland, Scotland, Wales and Brittany | Nationalism; not Britain, England or France |
+| Fulani Empire | Fulbe, Hausa | 12 of 13 across the Sahel | Nationalism |
+| Kongo Empire | Bakongo | All 4 Kongo homelands | Nationalism |
+| Azania | Zulu, Xhosa, Sotho, Tswana, Nguni | All 6 in South Africa | Nationalism; not South Africa |
+
+The Roman and Frankish Empires don't appear while the base game's Formable
+Nations rule is set to Historically Plausible.
+
 ### Government-flavored country names
 
 Each formable renames itself with its government. The African Union becomes the
@@ -712,7 +762,8 @@ fascism, the African Empire as a monarchy, and a theocracy or technate
 otherwise. Some names follow the ruler's culture or the country that formed it:
 the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
 Safavid Caliphate, or Pax Americana for a United Earth formed by the United
-States. A Caliphate that is no longer officially Islamic, under Total
+States. A United Earth with a colony beyond the Moon becomes the Solar
+Federation, or a Solar Empire under a monarchy or fascism. A Caliphate that is no longer officially Islamic, under Total
 Separation, State Atheism or another state religion, takes a secular name: the
 Ottoman Commonwealth, the Sublime Union or the Crescent Federation. A
 religious power bloc founded as Dar al-Islam can be renamed the same way by its

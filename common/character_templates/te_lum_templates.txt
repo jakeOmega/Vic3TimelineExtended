@@ -1,0 +1,456 @@
+﻿# ============================================================================
+# LUMINARIES: the 25 real scientists and artists a new 1836 game starts with
+# (docs/systems/mod_systems/luminaries.md). Created by te_lum_world_1836, which
+# also gives each their profession. None carries a usage block, so the game
+# never picks one for an office of its own.
+# ============================================================================
+
+te_lum_gauss = {
+	first_name = te_lum_nf_gauss
+	last_name = te_lum_nl_gauss
+	historical = yes
+	female = no
+	birth_date = 1777.4.30
+	role = character_role_te_scientist
+	culture = cu:north_german # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_HANNOVER
+	traits = {
+		erudite
+		meticulous
+	}
+}
+
+te_lum_humboldt = {
+	first_name = te_lum_nf_humboldt
+	last_name = te_lum_nl_humboldt
+	historical = yes
+	female = no
+	birth_date = 1769.9.14
+	role = character_role_te_scientist
+	culture = cu:north_german # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_humanitarian
+	home_region = STATE_BRANDENBURG
+	traits = {
+		erudite
+		explorer
+	}
+}
+
+te_lum_faraday = {
+	first_name = te_lum_nf_faraday
+	last_name = te_lum_nl_faraday
+	historical = yes
+	female = no
+	birth_date = 1791.9.22
+	role = character_role_te_scientist
+	culture = cu:british # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_pacifist
+	home_region = STATE_HOME_COUNTIES
+	traits = {
+		erudite
+		pious
+	}
+}
+
+te_lum_babbage = {
+	first_name = te_lum_nf_babbage
+	last_name = te_lum_nl_babbage
+	historical = yes
+	female = no
+	birth_date = 1791.12.26
+	role = character_role_te_scientist
+	culture = cu:british # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_HOME_COUNTIES
+	traits = {
+		erudite
+		innovative
+	}
+}
+
+te_lum_arago = {
+	first_name = te_lum_nf_arago
+	last_name = te_lum_nl_arago
+	historical = yes
+	female = no
+	birth_date = 1786.2.26
+	role = character_role_te_scientist
+	culture = cu:french # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_republican_leader
+	home_region = STATE_ILE_DE_FRANCE
+	traits = {
+		erudite
+		charismatic
+	}
+}
+
+te_lum_berzelius = {
+	first_name = te_lum_nf_berzelius
+	last_name = te_lum_nl_berzelius
+	historical = yes
+	female = no
+	birth_date = 1779.8.20
+	role = character_role_te_scientist
+	culture = cu:swedish # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_SVEALAND
+	traits = {
+		erudite
+		meticulous
+	}
+}
+
+te_lum_liebig = {
+	first_name = te_lum_nf_liebig
+	last_name = te_lum_nl_liebig
+	historical = yes
+	female = no
+	birth_date = 1803.5.12
+	role = character_role_te_scientist
+	culture = cu:north_german # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_HESSE
+	traits = {
+		erudite
+		ambitious
+	}
+}
+
+te_lum_orsted = {
+	first_name = te_lum_nf_orsted
+	last_name = te_lum_nl_orsted
+	historical = yes
+	female = no
+	birth_date = 1777.8.14
+	role = character_role_te_scientist
+	culture = cu:danish # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_ZEALAND
+	traits = {
+		erudite
+		innovative
+	}
+}
+
+te_lum_lobachevsky = {
+	first_name = te_lum_nf_lobachevsky
+	last_name = te_lum_nl_lobachevsky
+	historical = yes
+	female = no
+	birth_date = 1792.12.1
+	role = character_role_te_scientist
+	culture = cu:russian # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:orthodox
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_KAZAN
+	traits = {
+		erudite
+		persistent
+	}
+}
+
+te_lum_henry = {
+	first_name = te_lum_nf_henry
+	last_name = te_lum_nl_henry
+	historical = yes
+	female = no
+	birth_date = 1797.12.17
+	role = character_role_te_scientist
+	culture = cu:yankee # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_NEW_JERSEY
+	traits = {
+		erudite
+		reserved
+	}
+}
+
+te_lum_udagawa = {
+	first_name = te_lum_nf_udagawa
+	last_name = te_lum_nl_udagawa
+	historical = yes
+	female = no
+	birth_date = 1798.4.24
+	role = character_role_te_scientist
+	culture = cu:japanese # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:mahayana
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_KANTO
+	traits = {
+		erudite
+		meticulous
+	}
+}
+
+te_lum_luo = {
+	first_name = te_lum_nf_luo
+	last_name = te_lum_nl_luo
+	historical = yes
+	female = no
+	birth_date = 1789.1.1
+	role = character_role_te_scientist
+	culture = cu:han # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:confucian
+	interest_group = ig_intelligentsia
+	ideology = ideology_traditionalist
+	home_region = STATE_JIANGSU
+	traits = {
+		erudite
+		persistent
+	}
+}
+
+te_lum_turner = {
+	first_name = te_lum_nf_turner
+	last_name = te_lum_nl_turner
+	historical = yes
+	female = no
+	birth_date = 1775.4.23
+	role = character_role_te_artist
+	culture = cu:british # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_HOME_COUNTIES
+	traits = {
+		aesthete
+		reserved
+	}
+}
+
+te_lum_delacroix = {
+	first_name = te_lum_nf_delacroix
+	last_name = te_lum_nl_delacroix
+	historical = yes
+	female = no
+	birth_date = 1798.4.26
+	role = character_role_te_artist
+	culture = cu:french # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_ILE_DE_FRANCE
+	traits = {
+		aesthete
+		romantic
+	}
+}
+
+te_lum_sand = {
+	first_name = te_lum_nf_sand
+	last_name = te_lum_nl_sand
+	historical = yes
+	female = yes
+	birth_date = 1804.7.1
+	role = character_role_te_artist
+	culture = cu:french # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_radical
+	home_region = STATE_ILE_DE_FRANCE
+	traits = {
+		literary
+		innovative
+	}
+}
+
+te_lum_chopin = {
+	first_name = te_lum_nf_chopin
+	last_name = te_lum_nl_chopin
+	historical = yes
+	female = no
+	birth_date = 1810.3.1
+	role = character_role_te_artist
+	culture = cu:polish # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_ILE_DE_FRANCE
+	traits = {
+		aesthete
+		sickly
+	}
+}
+
+te_lum_mendelssohn = {
+	first_name = te_lum_nf_mendelssohn
+	last_name = te_lum_nl_mendelssohn
+	historical = yes
+	female = no
+	birth_date = 1809.2.3
+	role = character_role_te_artist
+	culture = cu:north_german # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_SAXONY
+	traits = {
+		aesthete
+		charismatic
+	}
+}
+
+te_lum_donizetti = {
+	first_name = te_lum_nf_donizetti
+	last_name = te_lum_nl_donizetti
+	historical = yes
+	female = no
+	birth_date = 1797.11.29
+	role = character_role_te_artist
+	culture = cu:south_italian # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_CAMPANIA
+	traits = {
+		aesthete
+		romantic
+	}
+}
+
+te_lum_manzoni = {
+	first_name = te_lum_nf_manzoni
+	last_name = te_lum_nl_manzoni
+	historical = yes
+	female = no
+	birth_date = 1785.3.7
+	role = character_role_te_artist
+	culture = cu:north_italian # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_liberal_leader
+	home_region = STATE_LOMBARDY
+	traits = {
+		literary
+		pious
+	}
+}
+
+te_lum_andersen = {
+	first_name = te_lum_nf_andersen
+	last_name = te_lum_nl_andersen
+	historical = yes
+	female = no
+	birth_date = 1805.4.2
+	role = character_role_te_artist
+	culture = cu:danish # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_ZEALAND
+	traits = {
+		literary
+		romantic
+	}
+}
+
+te_lum_lonnrot = {
+	first_name = te_lum_nf_lonnrot
+	last_name = te_lum_nl_lonnrot
+	historical = yes
+	female = no
+	birth_date = 1802.4.9
+	role = character_role_te_artist
+	culture = cu:finnish # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_UUSIMAA
+	traits = {
+		literary
+		persistent
+	}
+}
+
+te_lum_irving = {
+	first_name = te_lum_nf_irving
+	last_name = te_lum_nl_irving
+	historical = yes
+	female = no
+	birth_date = 1783.4.3
+	role = character_role_te_artist
+	culture = cu:yankee # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:protestant
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_NEW_YORK
+	traits = {
+		literary
+		tactful
+	}
+}
+
+te_lum_bello = {
+	first_name = te_lum_nf_bello
+	last_name = te_lum_nl_bello
+	historical = yes
+	female = no
+	birth_date = 1781.11.29
+	role = character_role_te_artist
+	culture = cu:north_andean # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:catholic
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_SANTIAGO
+	traits = {
+		literary
+		erudite
+	}
+}
+
+te_lum_hokusai = {
+	first_name = te_lum_nf_hokusai
+	last_name = te_lum_nl_hokusai
+	historical = yes
+	female = no
+	birth_date = 1760.10.31
+	role = character_role_te_artist
+	culture = cu:japanese # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:mahayana
+	interest_group = ig_intelligentsia
+	ideology = ideology_moderate
+	home_region = STATE_KANTO
+	traits = {
+		aesthete
+		persistent
+	}
+}
+
+te_lum_ghalib = {
+	first_name = te_lum_nf_ghalib
+	last_name = te_lum_nl_ghalib
+	historical = yes
+	female = no
+	birth_date = 1797.12.27
+	role = character_role_te_artist
+	culture = cu:hindustani # REVIEWED 2026-12-23 (culture_merge_ref): created at the 1836 start, before any merge
+	religion = rel:sunni
+	interest_group = ig_intelligentsia
+	ideology = ideology_traditionalist
+	home_region = STATE_DELHI
+	traits = {
+		literary
+		aesthete
+	}
+}

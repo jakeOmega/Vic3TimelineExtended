@@ -90,75 +90,75 @@ sr_battle_loc_name = {
 	random_valid = no
 
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 1 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 1 }
 		localization_key = sr_loc_name_earth
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 18 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 18 }
 		localization_key = sr_loc_name_mercury
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 2 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 2 }
 		localization_key = sr_loc_name_venus
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 3 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 3 }
 		localization_key = sr_loc_name_mars
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 4 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 4 }
 		localization_key = sr_loc_name_ceres
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 10 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 10 }
 		localization_key = sr_loc_name_vesta
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 11 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 11 }
 		localization_key = sr_loc_name_psyche
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 12 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 12 }
 		localization_key = sr_loc_name_pallas
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 13 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 13 }
 		localization_key = sr_loc_name_hygiea
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 5 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 5 }
 		localization_key = sr_loc_name_jupiter
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 6 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 6 }
 		localization_key = sr_loc_name_saturn
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 7 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 7 }
 		localization_key = sr_loc_name_uranus
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 8 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 8 }
 		localization_key = sr_loc_name_neptune
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 9 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 9 }
 		localization_key = sr_loc_name_pluto
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 14 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 14 }
 		localization_key = sr_loc_name_eris
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 15 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 15 }
 		localization_key = sr_loc_name_makemake
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 16 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 16 }
 		localization_key = sr_loc_name_haumea
 	}
 	text = {
-		trigger = { has_variable = sr_battle_loc var:sr_battle_loc = 17 }
+		trigger = { has_variable = sr_br_loc var:sr_br_loc = 17 }
 		localization_key = sr_loc_name_sedna
 	}
 	text = {

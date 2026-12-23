@@ -88,6 +88,9 @@ you qualify.
 |---|---|---|---|
 | Minority Script Preservation (*The Old Letters*) | A separatist movement is growing, or a cultural minority movement has 5% support | 5% | Intelligentsia |
 | Language Requirement for Naturalization (*Spoken Like a Citizen*) | A cultural majority movement has 5% support, or under 70% of your population belongs to your primary cultures | 2.5% | Petite Bourgeoisie, or Rural Folk |
+| Naturalization by Residence (*The Years They Have Lived Here*) | A culture in one of your incorporated states is still more than 10 acceptance short because its community is new | 2.5% | Intelligentsia, or Trade Unions |
+| Citizenship Through Service (*Nineteen of the Sixty*) | You are at war, and some of your soldiers are below 60 acceptance | 25% | Armed Forces |
+| Citizenship by Investment (*No Box for the Mill*) | Some of your aristocrats or capitalists are below 60 acceptance | 2.5% | Industrialists |
 | Official Bilingualism (*A Second Official Tongue*) | Under 80% of your population belongs to your primary cultures, and the minority stirs as for The Old Letters | 5% | Intelligentsia, or Trade Unions |
 | National Champion Exemption (*Too Large to Break*) | You have a company, and a banking-cycle panic or downturn, a fall in power rank or a default, or, with Private Actors on, a firm's cartel | 10% | Industrialists |
 | Worker Cooperative Preference (*The Workers' Own Firms*) | A labor movement has 5% support, and the Trade Unions are powerful or in government | 5% | Trade Unions |
@@ -114,6 +117,10 @@ you qualify.
 | People's Tribunals (*Justice of the Party*) | Executive Tribunals under a Single-Party State, with a governing group led by a vanguardist or fascist | 5% | That group |
 | Human-in-the-Loop Appeals (*A Human Signature*) | Algorithmic Jurisprudence, with legitimacy below 50 or the Intelligentsia or Trade Unions powerful or in government | 5% | Intelligentsia, or Trade Unions |
 | First Past the Post (*Two Parties Are Enough*) | Two parties whose groups hold at least 60% of your clout, on a voting law without it | 2.5% | The strongest group in either party |
+| Tuition-Free Higher Education (*Who Pays the Fees*) | You refused or repealed it under the schools law in force | 2.5% | Intelligentsia, or Trade Unions |
+| Guaranteed Places (*What Comes After School*) | The same, with Compulsory Secondary Education | 2.5% | Intelligentsia, or Trade Unions |
+| Adult Education (*The Evening Class*) | The same | 2.5% | Trade Unions, or Intelligentsia |
+| Worker Board Seats (*After the Decision*) | Right to Associate or Sectoral Bargaining, with a labor movement at 5% support or the Trade Unions powerful or in government; from Modern Management Techniques on | 5% | Trade Unions |
 
 Refusing Order in the Courts or Those Who Speak Up also costs up to 2 legitimacy
 for a few years, and refusing An Exemption for Faith costs the Devout 5 approval
@@ -133,13 +140,16 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 | Collegial Administration | Collective Governance with Technocracy | Coordinator |
 | Free Federation | Collective Governance with Anarchy | Representative |
 | Patrician Council | Collective Governance with Oligarchy or Organic Regulation | Syndic |
+| Senatorial Republic | As Patrician Council, holding Lazio with Latin revived | Consul |
+| Serene Republic | As Patrician Council, with a capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Doge or Dogaressa in Venetia, otherwise First Syndic |
 | Noble Commonwealth | As Patrician Council, with Traditional Vassalage | Marshal |
 | Algorithmic Commons | Collective Governance with Algorithmic Governance | Steward |
 | Collective Governance | Collective Governance under any other combination, until the laws settle | Speaker |
 | Corporate Democracy | Neocameralism with a voting franchise | Director |
 | Corporate Syndicalism | Neocameralism with Single-Party State | Director |
 | Corporate Autocracy | Neocameralism without a voting franchise | Director |
-| Algorithmic Directorate | Algorithmic Governance, except under Collective Governance or Neocameralism | Director |
+| Machine Oracle | Algorithmic Governance in a theocracy, or in a republic that founded the Church of the Sacred Machine | Oracle |
+| Algorithmic Directorate | Algorithmic Governance in a republic or Corporate State | Director |
 
 ## Culture merge list
 

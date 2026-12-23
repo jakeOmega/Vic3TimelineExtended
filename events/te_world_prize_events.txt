@@ -1,0 +1,105 @@
+﻿namespace = te_world_prize_events
+
+# ============================================================================
+# THE WORLD PRIZE (docs/systems/mod_systems/world_events.md)
+# .1  the founding, to every player
+# .2  one of ours wins
+# .3  one of ours wins, and is at odds with the government: accept or refuse
+# .4  our ruler wins the prize for peace
+# All are fired by te_wp_found and te_wp_give
+# (common/scripted_effects/te_world_event_effects.txt). An award to someone
+# else's candidate is a feed message (te_wp_awarded).
+# ============================================================================
+
+# scope:te_wp_late founded it; scope:te_wp_house is the company, scope:te_wp_home its country.
+te_world_prize_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_world_prize_events.1.t
+	desc = te_world_prize_events.1.d
+	flavor = te_world_prize_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_world_prize_events.1.a
+		default_option = yes
+		custom_tooltip = te_wp_founded_tt
+	}
+}
+
+# scope:te_wp_w is the laureate.
+te_world_prize_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_world_prize_events.2.t
+	desc = te_world_prize_events.2.d
+	flavor = te_world_prize_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_world_prize_events.2.a
+		default_option = yes
+		te_wp_accept = yes
+	}
+}
+
+# scope:te_wp_w is the laureate. The text says why they embarrass us.
+te_world_prize_events.3 = {
+	type = country_event
+	placement = root
+
+	title = te_world_prize_events.3.t
+	desc = te_world_prize_events.3.d
+	flavor = te_world_prize_events.3.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_world_prize_events.3.a
+		default_option = yes
+		te_wp_accept = yes
+		custom_tooltip = te_wp_speech_tt
+		te_wp_embarrass = yes
+	}
+
+	option = {
+		name = te_world_prize_events.3.b
+		custom_tooltip = te_wp_silence_tt
+		te_wp_refuse = yes
+	}
+}
+
+# scope:te_wp_w is our ruler.
+te_world_prize_events.4 = {
+	type = country_event
+	placement = root
+
+	title = te_world_prize_events.4.t
+	desc = te_world_prize_events.4.d
+	flavor = te_world_prize_events.4.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_world_prize_events.4.a
+		default_option = yes
+		te_wp_take_peace = yes
+		custom_tooltip = te_wp_peace_broken_tt
+	}
+}

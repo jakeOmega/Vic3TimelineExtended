@@ -8887,6 +8887,14 @@
   "en": "Basic Construction Market",
   "ru": "Базовый рынок строительства"
  },
+ "pm_te_pa_works": {
+  "en": "Works Purchasing",
+  "ru": "Закупки для строительных работ"
+ },
+ "pm_te_pa_works_none": {
+  "en": "No Works Purchasing",
+  "ru": "Без закупок для строительных работ"
+ },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
   "ru": "Телетайпная связь"
@@ -11270,6 +11278,10 @@
  "pmg_tata_jamshedpur_works": {
   "en": "Tata Jamshedpur Works",
   "ru": "Заводы Тата в Джамшедпуре"
+ },
+ "pmg_te_pa_works": {
+  "en": "Build Works",
+  "ru": "Строительные работы"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

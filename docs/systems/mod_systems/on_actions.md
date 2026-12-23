@@ -16,6 +16,7 @@ The mod uses 70 on-action files under `common/on_actions/`; the index below list
 | `law_events_on_actions.txt` | Law enactment checkpoint events (advance/debate/stall) | Immediate |
 | `amendment_on_actions.txt` | Temporary-amendment expiry follow-up events (`on_amendment_timeout`) | Immediate |
 | `amendment_petition_on_actions.txt` | Amendment petitions on laws in force, one yearly roll per petition (§ Amendment Petitions) | Pulse |
+| `te_langreform_script_on_actions.txt` | `on_yearly_pulse_country`: counts years of Civic Monolingualism, up to the ten that open the National Script option of `extra_law_events.25` | Pulse |
 | `langreform_events_on_actions.txt` | Language reform yearly random events | Pulse |
 | `minor_events_on_actions.txt` | Miscellaneous yearly random events | Pulse |
 | `repeatable_events_on_actions.txt` | Generic repeatable yearly events | Pulse |

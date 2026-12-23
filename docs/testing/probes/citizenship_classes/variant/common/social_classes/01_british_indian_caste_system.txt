@@ -1,0 +1,71 @@
+﻿# Replaces the base game file of the same name: soldiers and officers get classes of their own.
+brahmins = {
+	social_hierarchy = british_indian_caste_system
+	strata = upper
+
+	allowed_professions = {
+		academics
+		bureaucrats
+		clergymen
+	}
+}
+
+kshatriyas = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		aristocrats
+		capitalists
+		engineers
+	}
+}
+
+te_cit_officers_caste = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+}
+
+vaishyas = {
+	social_hierarchy = british_indian_caste_system
+	strata = middle
+
+	allowed_professions = {
+		clerks
+		farmers
+		shopkeepers
+	}
+}
+
+shudras = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		laborers
+		machinists
+		peasants
+	}
+}
+
+te_cit_soldiers_caste = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		soldiers
+	}
+}
+
+dalit = {
+	social_hierarchy = british_indian_caste_system
+	strata = lower
+
+	allowed_professions = {
+		slaves
+	}
+}
