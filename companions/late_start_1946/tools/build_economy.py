@@ -802,7 +802,7 @@ def growth(kind: str) -> dict[str, float]:
 
 
 @cache
-def from_group(building: str, key: str) -> float:
+def from_group(building: str, key: str) -> float | str:
     """What a level of a building counts for one key of its building group, which takes it from its parent if silent."""
     import conftest  # noqa: F401
     from load_order_audit import load_state
@@ -812,9 +812,24 @@ def from_group(building: str, key: str) -> float:
     while name:
         block = groups[name]
         if key in block:
-            return float(body(block[key]))
+            found = body(block[key])
+            return found if found in ("yes", "no") else float(found)
         name = str(body(block["parent_group"])) if "parent_group" in block else ""
     return 0.0
+
+
+@cache
+def scales(building: str) -> bool:
+    """Whether a building earns economies of scale."""
+    return from_group(building, "economy_of_scale") == "yes"
+
+
+@cache
+def most_scale(tag: str) -> float:
+    """The levels past the first that count for economies of scale: vanilla's 20 and what technology adds."""
+    nation = build_services.nations()[tag]
+    known = build_nations.nation_techs(nation)
+    return 20 + sum(n for tech, n in growth("building_economy_of_scale_level_cap_add").items() if tech in known)
 
 
 def usage(building: str) -> float:

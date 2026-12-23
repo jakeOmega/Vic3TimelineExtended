@@ -1941,7 +1941,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:HND" levels = 1 region = "STATE_EASTERN_HIMALAYAS" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_simple_forestry" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3125,7 +3125,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:MOR" levels = 1 region = "STATE_MARRAKECH" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_condensing_engine_pump_building_lead_mine" "pm_dynamite_building_lead_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_lead_mine" "pm_dynamite_building_lead_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -6296,7 +6296,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:HND" levels = 6 region = "STATE_PASHTUNISTAN" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_simple_forestry" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_paper_mill"

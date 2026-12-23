@@ -10399,7 +10399,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:USA" levels = 6 region = "STATE_MISSOURI" }
+					building = { type = "building_cotton_plantation" country = "c:USA" levels = 5 region = "STATE_MISSOURI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_cotton_plantation" "default_labour" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -14385,7 +14385,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 4 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 3 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }

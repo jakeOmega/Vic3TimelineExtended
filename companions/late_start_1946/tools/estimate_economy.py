@@ -43,6 +43,7 @@ WORKING = 0.25              # the share of people who work, which the game logs 
 WAGE_SHARE = 0.55           # the part of GDP paid as wages; taxes, owners and land take the rest
 PRICE_RANGE = 0.999         # the main mod's defines: how far a price goes from its base,
 AT_MOST = 4                 # and how many times as much is sold as bought, or bought as sold, when it gets there
+SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 TRADE = 150                 # what a level of a trade center carries a week, as build_economy sizes them
 NOT_TRADED = {"construction", "merchant_marine", "gold"}
 TO_HIRE = 0.15              # the profit over costs below which a building stops hiring (a vanilla define)
@@ -64,7 +65,7 @@ class Group:
     goods: dict[str, float] = field(default_factory=dict)       # a level's, fully staffed
     jobs: float = 0.0
     pay: float = 0.0            # its jobs, each counted by what it earns next to a laborer
-    lost: float = 0.0           # the levels' worth of output that war damage takes
+    bonus: float = 0.0          # the levels' worth of output that economies of scale add and war damage takes
 
 
 @cache
@@ -116,20 +117,22 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     """{country: its buildings}, with the town centers and owners' offices the game adds."""
     found: dict[tuple, Group] = {}
 
-    def add(tag: str, building: str, methods: tuple[str, ...], levels: float, lost: float = 0.0) -> None:
+    def add(tag: str, building: str, methods: tuple[str, ...], levels: float, lost: float) -> None:
         key = (tag, building, methods)
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].lost += levels * lost
+        found[key].bonus += levels * (scale(tag, building, levels) - lost)
 
-    urban: dict[str, float] = defaultdict(float)
+    urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    losses: dict[str, float] = {}
     damage = build_war_damage.devastation()
     for path in sorted((HISTORY / "buildings").glob("*.txt")):
-        tag, lost = "", 0.0
+        tag, state, lost = "", "", 0.0
         for part in re.split(r"(?=s:STATE_\w+ = \{|region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
             if m := re.match(r"s:STATE_(\w+)", part):
-                lost = build_war_damage.THROUGHPUT * damage.get(m[1], 0.0)
+                state = m[1]
+                lost = losses[state] = build_war_damage.THROUGHPUT * damage.get(state, 0.0)
             elif m := re.match(r"region_state:(\w+)", part):
                 tag = m[1]
             elif m := re.match(r'create_building = \{\s*building = "?(\w+)', part):
@@ -140,20 +143,25 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
                 add(tag, building, methods if power else without_power(building, methods), levels, lost)
                 for owner, n in re.findall(r'type = "?(\w+)"? country = "c:\w+" levels = (\d+)', part):
                     if owner in OWNERS:
-                        add(tag, owner, owner_method(owner), int(n))
+                        add(tag, owner, owner_method(owner), int(n), 0.0)
                     elif owner.startswith("company_"):      # its headquarters employs half as many as a financial district
-                        add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2)
-                urban[tag] += levels * model.urbanization(building)
+                        add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2, 0.0)
+                urban[tag][state] += levels * model.urbanization(building)
     text = (HISTORY / "production_methods" / "te_late_start_towns.txt").read_text(encoding="utf-8-sig")
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
         methods = tuple(re.findall(r"building_type = building_urban_center production_method = ([\w-]+)", m[2]))
-        if methods and urban[m[1]]:
-            add(m[1], "building_urban_center", methods, urban[m[1]] / model.URBANIZATION)
+        for state, amount in urban[m[1]].items() if methods else ():
+            add(m[1], "building_urban_center", methods, amount / model.URBANIZATION, losses[state])
     countries: dict[str, list[Group]] = defaultdict(list)
     for g in found.values():
-        g.goods = {good: n * (1 - g.lost / g.levels) for good, n in g.goods.items()} if g.levels else g.goods
+        g.goods = {good: n * (1 + g.bonus / g.levels) for good, n in g.goods.items()} if g.levels else g.goods
         countries[g.tag].append(g)
     return countries
+
+
+def scale(tag: str, building: str, levels: float) -> float:
+    """What economies of scale add to each level's output and inputs, where this many stand in one state."""
+    return SCALE * max(0.0, min(levels - 1, model.most_scale(tag))) if model.scales(building) else 0.0
 
 
 def price_of(good: str, sold: float, bought: float) -> float:
