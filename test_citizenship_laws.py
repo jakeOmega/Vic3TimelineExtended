@@ -185,6 +185,17 @@ class ClassLawTests(unittest.TestCase):
             self.assertGreater(stances.pop(law), max(stances.values()), ideology)
 
 
+class LimitDisplayTests(unittest.TestCase):
+    def test_a_maximum_does_not_read_as_a_bonus(self):
+        """Red as vanilla's caste maximums, and no plus sign: 79 is a level, not an addition."""
+        types = _read("common/modifier_type_definitions/te_social_class_modifier_types.txt")
+        limits = re.findall(r"^country_\w+_acceptance_(max|min)_add = \{\n(.*?)^\}", types, re.S | re.M)
+        self.assertGreater(len(limits), 10)
+        for kind, body in limits:
+            self.assertIn("color = " + {"max": "bad", "min": "good"}[kind], body)
+            self.assertIn("difference_sign = no", body)
+
+
 class AmendmentTests(unittest.TestCase):
     def test_every_way_in_names_the_allowed_laws(self):
         for name, event in (("naturalization_by_residence", 94), ("citizenship_through_service", 95),
