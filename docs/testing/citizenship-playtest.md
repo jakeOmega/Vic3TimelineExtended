@@ -10,5 +10,5 @@ What only the game can show about the mod's citizenship laws (`docs/systems/mod_
 
 ## Checks
 
-1. **How many AI countries hold it.** In an AI-only run, count the countries on Confessional Citizenship at each save. The Devout strongly approve from 1836 and no technology gates it. If most Catholic, Orthodox or Muslim countries take it within a few decades, give it a technology or soften the Devout's stance to approve.
+1. **How many AI countries hold it.** In an AI-only run, count the countries on Confessional Citizenship at each save. It is meant to be rare: about 5 to 15 at a time is the guess (220 of 272 held it in 1866 before the stances changed on 2026-12-23). Well above that, look at who leads the governments that took it and give the law a negative AI weight; if nobody ever takes it, make the Devout neutral.
 2. **Service or Proprietary Citizenship in a country with the caste hierarchy** (British India or a successor, on Caste Not Enforced). A month after the law, the country holds the matching `te_cit_caste_*` modifier and Hindu soldiers stand at 80 (Service) or at least 60 (Proprietary); under Service, Brahmins stand at 79. A month after the law goes, the modifier is gone. Nothing logs it, and few games go there.
