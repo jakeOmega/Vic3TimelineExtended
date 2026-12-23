@@ -484,8 +484,8 @@ types te_luminaries_types
 
 					button = {
 						using = default_button_action
-						size = { 240 34 }
-						parentanchor = center
+						size = { 234 34 }
+						parentanchor = left|vcenter
 						tooltip = "te_lum_find_tt"
 						onclick = "[GetVariableSystem.Set('te_popup', 'luminaries')]"
 
@@ -494,6 +494,21 @@ types te_luminaries_types
 							align = center|nobaseline
 							using = te_nation_fontsize_row
 							text = "te_lum_find"
+						}
+					}
+					button = {
+						using = default_button_action
+						size = { 234 34 }
+						parentanchor = right|vcenter
+						tooltip = "te_we_open_tt"
+						onclick = "[GetVariableSystem.Clear('te_we_page')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'world_events')]"
+
+						textbox = {
+							size = { 100% 100% }
+							align = center|nobaseline
+							using = te_nation_fontsize_row
+							text = "te_we_open"
 						}
 					}
 				}
@@ -609,11 +624,12 @@ types te_luminaries_types
 				}
 				textbox = {
 					position = { 262 20 }
-					autoresize = yes
-					max_width = 160
+					size = { 164 22 }
 					elide = right
 					align = left|nobaseline
 					using = te_nation_fontsize_row
+					fontsize_min = 12
+					tooltip = "te_lum_row_lives"
 					text = "te_lum_row_lives"
 				}
 				textbox = {
@@ -703,7 +719,7 @@ types te_luminaries_types
 					visible = "[EqualTo_CFixedPoint( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).ScriptValue('te_lum_ours_asked'), '(CFixedPoint)0' )]"
 					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End )]"
-					tooltip = "[Concatenate( Localize('te_lum_offer_tt'), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End ) )]"
+					tooltip = "[Concatenate( Localize('te_lum_offer_tt'), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_lum_c', Character.MakeScope ).End ) ) )]"
 
 					textbox = {
 						size = { 100% 100% }

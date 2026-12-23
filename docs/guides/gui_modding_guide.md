@@ -1889,7 +1889,7 @@ my_dangerous_sgui = {
 
 ## This Mod's GUI Files
 
-Currently 74 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 45 additive files (marked below):
+Currently 75 GUI files at the top of `gui/`: 29 full-file replacements of vanilla panels plus 46 additive files (marked below):
 
 | File | Vanilla Panel | Purpose of Override |
 |---|---|---|
@@ -1961,6 +1961,7 @@ Currently 74 GUI files at the top of `gui/`: 29 full-file replacements of vanill
 | `te_systems_window_generated.gui` | (additive, generated templates and types) | The Timeline Extended window's selection templates, strips, tab mounts and the Space Race tab's per-milestone frames, written by `scripts/generators/gen_te_systems_window.py` from its `TABS` registry; never edit it by hand |
 | `te_trade_partner_tooltips.gui` | (additive) | Per-partner goods-breakdown tooltip used by `market_panel.gui` |
 | `te_widget_library.gui` | (additive, type library) | Shared `te_ui_*` types (Space Race UI pass design § 13): `te_ui_popup`, the shell every popup derives from; `te_ui_columns_three` and `te_ui_columns_two`, the full-screen layouts' fixed 520 columns, 30 apart (wide-mode spec § 9.4; the Census Data window's Demographics tab is the first on them). The rest of the panels' shared types move here one system at a time |
+| `te_world_events.gui` | (additive, type library) | World Events (`docs/systems/mod_systems/world_events.md`): the popup `te_world_events_popup`, with the calendar, a card for each recurring event (bids, chances, standing instruction) and the Past Hosts and Winners page |
 | `tooltip.gui` | Tooltip widget | Custom tooltip content |
 | `topbar.gui` | Top bar (the HUD's treasury row) | The Banking cycle's phase as one icon after MONEY: two `### TIMELINE EXTENDED` blocks, the line `te_banking_topbar_readings = {}` and the bar's declared width, 705 widened to 765 so the alerts sit after the phase (gotcha #34). The type is in `banking_dashboard_widget.gui`. Vanilla's copy is kept as `test_fixtures/vanilla_gui/topbar.gui`, and `test_topbar_banking.py` fails on any other change. Top bars are a common target for UI mods, so this is a likely collision (`system_panels_feasibility.md` § 7.4) |
 | `treaty_draft_panel.gui` | Treaty drafting | Vanilla 1.15.1 plus the quantity, company and building-type article inputs (marked TE) |

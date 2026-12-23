@@ -1,0 +1,662 @@
+﻿# ============================================================================
+# THE WORLD PRIZE AND THE WORLD EVENTS WINDOW: words
+# (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+
+# The prize's name: its founder's, their company's if the founder is gone, or none.
+te_wp_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_wp_founder exists = global_var:te_wp_founder }
+		localization_key = te_wp_name_founder
+	}
+	text = {
+		trigger = { has_global_variable = te_wp_co exists = global_var:te_wp_co }
+		localization_key = te_wp_name_co
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_name_plain
+	}
+}
+
+te_wp_founder_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { has_global_variable = te_wp_founder exists = global_var:te_wp_founder }
+		localization_key = te_wp_founder_known
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_founder_gone
+	}
+}
+
+# The field of the next award.
+te_wp_field = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_kind_now = 1 }
+		localization_key = te_wp_field_sci
+	}
+	text = {
+		trigger = { te_wp_kind_now = 2 }
+		localization_key = te_wp_field_art
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_field_peace
+	}
+}
+
+# The field of the award an event or a message tells of (te_wp_give).
+te_wp_ev_field = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_wp_ev_kind ?= 1 }
+		localization_key = te_wp_field_sci
+	}
+	text = {
+		trigger = { var:te_wp_ev_kind ?= 2 }
+		localization_key = te_wp_field_art
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_field_peace
+	}
+}
+
+# The Cultural Hegemony tab's line.
+te_wp_status = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_mode = 0 }
+		localization_key = te_wp_status_off
+	}
+	text = {
+		trigger = { te_wp_mode = 1 }
+		localization_key = te_wp_status_wait
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_status_next
+	}
+}
+
+# Why a winner would embarrass us (te_wp_awkward).
+te_wp_why_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { te_wp_awkward_speech = yes owner = { has_law = law_type:law_outlawed_dissent } }
+		localization_key = te_wp_why_dissent
+	}
+	text = {
+		trigger = { te_wp_awkward_speech = yes }
+		localization_key = te_wp_why_censor
+	}
+	text = {
+		trigger = { te_wp_awkward_people = yes }
+		localization_key = te_wp_why_people
+	}
+	text = {
+		trigger = { te_wp_awkward_war = yes }
+		localization_key = te_wp_why_war
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
+te_wp_ours_tag = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { owner ?= { is_player = yes } has_variable = te_wp_pct }
+		localization_key = te_wp_ours_short
+	}
+	text = {
+		trigger = { owner ?= { is_player = yes } }
+		localization_key = te_wp_ours_out
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_empty
+	}
+}
+
+# What a favorite's hover counts: years of work, or deeds for peace.
+te_wp_cand_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_lum_job } }
+		localization_key = te_wp_cand_peace
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_cand_lum
+	}
+}
+
+te_wp_cand_who = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_lum_job } }
+		localization_key = te_wp_who_ruler
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_who_lum
+	}
+}
+
+te_wp_cand_win = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { NOT = { has_variable = te_lum_job } }
+		localization_key = te_wp_win_peace
+	}
+	text = {
+		trigger = { has_role = character_role_te_scientist }
+		localization_key = te_wp_win_sci
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_win_art
+	}
+}
+
+te_wp_deed_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_wp_pc_why ?= 2 }
+		localization_key = te_wp_deed_2
+	}
+	text = {
+		trigger = { var:te_wp_pc_why ?= 3 }
+		localization_key = te_wp_deed_3
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_deed_1
+	}
+}
+
+te_wp_co_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_co_have > 0 }
+		localization_key = te_wp_co_ours_line
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_co_none_line
+	}
+}
+
+te_wp_lobby_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_lobby_mode = 0 }
+		localization_key = te_wp_lobby_none
+	}
+	text = {
+		trigger = { te_wp_lobby_mode = 2 }
+		localization_key = te_wp_lobby_done
+	}
+	text = {
+		trigger = { te_wp_lobby_to > 0 }
+		localization_key = te_wp_lobby_raise
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_lobby_short
+	}
+}
+
+te_we_fair_chip = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_fair_mode = 0 }
+		localization_key = te_we_chip_none
+	}
+	text = {
+		trigger = { te_we_fair_mode = 2 has_variable = ch_we_fair_bid }
+		localization_key = te_we_chip_bid
+	}
+	text = {
+		trigger = { te_we_fair_mode = 2 }
+		localization_key = te_we_chip_open
+	}
+	text = {
+		trigger = { te_we_fair_mode = 3 }
+		localization_key = te_we_chip_host
+	}
+	text = {
+		trigger = { te_we_fair_mode = 4 }
+		localization_key = te_we_chip_us
+	}
+	text = {
+		trigger = { te_we_fair_mode = 5 }
+		localization_key = te_we_chip_held
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_chip_wait
+	}
+}
+
+te_we_fair_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_fair_mode = 0 }
+		localization_key = te_we_fair_l0
+	}
+	text = {
+		trigger = { te_we_fair_mode = 2 }
+		localization_key = te_we_fair_l2
+	}
+	text = {
+		trigger = { te_we_fair_mode = 3 }
+		localization_key = te_we_fair_l3
+	}
+	text = {
+		trigger = { te_we_fair_mode = 4 }
+		localization_key = te_we_fair_l4
+	}
+	text = {
+		trigger = { te_we_fair_mode = 5 }
+		localization_key = te_we_fair_l5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_fair_l1
+	}
+}
+
+te_we_games_chip = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_games_mode = 0 }
+		localization_key = te_we_chip_none
+	}
+	text = {
+		trigger = { te_we_games_mode = 2 has_variable = ch_we_games_bid }
+		localization_key = te_we_chip_bid
+	}
+	text = {
+		trigger = { te_we_games_mode = 2 }
+		localization_key = te_we_chip_open
+	}
+	text = {
+		trigger = { te_we_games_mode = 3 }
+		localization_key = te_we_chip_host
+	}
+	text = {
+		trigger = { te_we_games_mode = 4 }
+		localization_key = te_we_chip_us
+	}
+	text = {
+		trigger = { te_we_games_mode = 5 }
+		localization_key = te_we_chip_held
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_chip_wait
+	}
+}
+
+te_we_games_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_games_mode = 0 }
+		localization_key = te_we_games_l0
+	}
+	text = {
+		trigger = { te_we_games_mode = 2 }
+		localization_key = te_we_games_l2
+	}
+	text = {
+		trigger = { te_we_games_mode = 3 }
+		localization_key = te_we_games_l3
+	}
+	text = {
+		trigger = { te_we_games_mode = 4 }
+		localization_key = te_we_games_l4
+	}
+	text = {
+		trigger = { te_we_games_mode = 5 }
+		localization_key = te_we_games_l5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_games_l1
+	}
+}
+
+te_we_cup_chip = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_cup_mode = 0 }
+		localization_key = te_we_chip_none
+	}
+	text = {
+		trigger = { te_we_cup_mode = 2 has_variable = ch_we_cup_bid }
+		localization_key = te_we_chip_bid
+	}
+	text = {
+		trigger = { te_we_cup_mode = 2 }
+		localization_key = te_we_chip_open
+	}
+	text = {
+		trigger = { te_we_cup_mode = 3 }
+		localization_key = te_we_chip_host
+	}
+	text = {
+		trigger = { te_we_cup_mode = 4 }
+		localization_key = te_we_chip_us
+	}
+	text = {
+		trigger = { te_we_cup_mode = 5 }
+		localization_key = te_we_chip_held
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_chip_wait
+	}
+}
+
+te_we_cup_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_cup_mode = 0 }
+		localization_key = te_we_cup_l0
+	}
+	text = {
+		trigger = { te_we_cup_mode = 2 }
+		localization_key = te_we_cup_l2
+	}
+	text = {
+		trigger = { te_we_cup_mode = 3 }
+		localization_key = te_we_cup_l3
+	}
+	text = {
+		trigger = { te_we_cup_mode = 4 }
+		localization_key = te_we_cup_l4
+	}
+	text = {
+		trigger = { te_we_cup_mode = 5 }
+		localization_key = te_we_cup_l5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_cup_l1
+	}
+}
+
+# The alert names the first event whose bids wait for us.
+te_we_alert_text = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_we_call_waits = { E = fair } }
+		localization_key = te_we_alert_fair
+	}
+	text = {
+		trigger = { te_we_call_waits = { E = games } }
+		localization_key = te_we_alert_games
+	}
+	text = {
+		trigger = { te_we_call_waits = { E = cup } }
+		localization_key = te_we_alert_cup
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_we_alert_over
+	}
+}
+
+# A record's event, winner, country and what happened.
+te_wr_event = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_wr_ev ?= 1 }
+		localization_key = ch_we_fair_name
+	}
+	text = {
+		trigger = { var:te_wr_ev ?= 2 }
+		localization_key = ch_we_games_name
+	}
+	text = {
+		trigger = { var:te_wr_ev ?= 3 }
+		localization_key = ch_we_cup_name
+	}
+	text = {
+		trigger = { var:te_wr_ev ?= 4 }
+		localization_key = te_wr_ev_sci
+	}
+	text = {
+		trigger = { var:te_wr_ev ?= 5 }
+		localization_key = te_wr_ev_art
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wr_ev_peace
+	}
+}
+
+te_wr_who_line = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_wr_grp < 4 }
+		localization_key = te_wr_who_host
+	}
+	text = {
+		trigger = { var:te_wr_who_ok ?= 1 exists = var:te_wr_who }
+		localization_key = te_wr_who_name
+	}
+	text = {
+		trigger = { var:te_wr_ev = 6 }
+		localization_key = te_wr_who_ruler
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 1 }
+		localization_key = te_lum_job_physicist
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 2 }
+		localization_key = te_lum_job_chemist
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 3 }
+		localization_key = te_lum_job_biologist
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 4 }
+		localization_key = te_lum_job_mathematician
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 5 }
+		localization_key = te_lum_job_physician
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 6 }
+		localization_key = te_lum_job_engineer
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 11 }
+		localization_key = te_lum_job_novelist
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 12 }
+		localization_key = te_lum_job_poet
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 13 }
+		localization_key = te_lum_job_painter
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 14 }
+		localization_key = te_lum_job_sculptor
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 15 }
+		localization_key = te_lum_job_composer
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 16 }
+		localization_key = te_lum_job_playwright
+	}
+	text = {
+		trigger = { var:te_wr_job ?= 17 }
+		localization_key = te_lum_job_filmmaker
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = concept_te_luminary
+	}
+}
+
+te_wr_country = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_wr_c_ok ?= 1 exists = var:te_wr_c }
+		localization_key = te_wr_country_known
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wr_country_gone
+	}
+}
+
+te_wr_result = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_wr_out ?= 2 }
+		localization_key = te_wr_out_2
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 3 }
+		localization_key = te_wr_out_3
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 4 }
+		localization_key = te_wr_out_4
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 11 }
+		localization_key = te_wr_out_11
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 12 }
+		localization_key = te_wr_out_12
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 21 }
+		localization_key = te_wr_out_21
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 22 }
+		localization_key = te_wr_out_22
+	}
+	text = {
+		trigger = { var:te_wr_out ?= 23 }
+		localization_key = te_wr_out_23
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wr_out_1
+	}
+}
+
+te_wr_past = {
+	type = container
+	random_valid = no
+	text = {
+		trigger = { var:te_wr_grp < 4 }
+		localization_key = te_wr_past_host
+	}
+	text = {
+		trigger = { var:te_wr_ev = 4 }
+		localization_key = te_wr_past_sci
+	}
+	text = {
+		trigger = { var:te_wr_ev = 5 }
+		localization_key = te_wr_past_art
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wr_past_peace
+	}
+}
+
+# The prize card's chip and line.
+te_wp_chip = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_mode = 0 }
+		localization_key = te_wp_chip_off
+	}
+	text = {
+		trigger = { te_wp_mode = 1 }
+		localization_key = te_wp_chip_wait
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_chip_next
+	}
+}
+
+te_wp_line = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_wp_mode = 0 }
+		localization_key = te_wp_line_off
+	}
+	text = {
+		trigger = { te_wp_mode = 1 }
+		localization_key = te_wp_line_wait
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_line_next
+	}
+}
+
+# On the short list, or not.
+te_wp_chance_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { has_variable = te_wp_pct }
+		localization_key = te_wp_chance_on
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_wp_chance_off
+	}
+}

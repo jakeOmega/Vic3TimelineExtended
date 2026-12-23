@@ -176,6 +176,8 @@ SECTIONS = {
         "te_demog_um_research",
         # The scientists and artists who live here (te_lum_bonus)
         "te_lum_scientists", "te_lum_artists",
+        # The seat of the World Prize (te_wp_country_month)
+        "te_wp_seat_here",
     ),
     "international": (
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -517,7 +519,7 @@ SOURCE_GROUPS = {
     "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
     # The scientists and artists who live here (te_lum_bonus)
-    "luminaries": ("te_lum_*",),
+    "luminaries": ("te_lum_*", "te_wp_seat_here"),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
     # text, so a band split across two groups would show under the wrong flag

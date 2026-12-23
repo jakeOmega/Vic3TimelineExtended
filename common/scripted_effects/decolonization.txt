@@ -294,6 +294,10 @@ decol_save_foreign_owner_above = {
 decol_mark_former_colony = {
 	set_variable = { name = former_overlord value = $OVERLORD$ }
 	decol_mark_freed_from = { OVERLORD = $OVERLORD$ }
+	# The World Prize's jury for Peace counts it (te_world_event_effects.txt).
+	hidden_effect = {
+		$OVERLORD$ = { te_wp_freed_one = yes }
+	}
 	set_variable = { name = recently_decolonized days = 7300 }
 	decol_young_state_reset = yes
 }

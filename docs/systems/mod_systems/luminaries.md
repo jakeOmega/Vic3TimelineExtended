@@ -7,8 +7,8 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 **What it is:** named scientists and artists, as characters. A country with good schools produces them, each gives the
 country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
 what drives them away, and invites others' with Offer a Chair. Approved by the owner on 2026-12-22 from a proposal and
-a mock-up. The prize, its founding event and the luminaries' public stands are the second step; pioneers and stars the
-third. Neither is built.
+a mock-up. The World Prize is the second step ([`world_events.md`](world_events.md)); the luminaries' public stands and
+pioneers and stars are not built.
 
 **The owner's rulings (2026-12-22):** a country's strength in a luminary's field draws them; the panel uses the game's
 own modifier names; the biggest reason for leaving is named as such; an offer can be paid in money or in Soft Power,
@@ -45,13 +45,15 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
 | A shared language, abroad | 5 |
 | War | -10 |
 | Ties, where they live | 20 |
+| World Prize: a laureate, to every country abroad +10; to the country that refused it for them -20 | -20 to 10 |
 
 Home and the best country abroad are read each month and stored on the luminary, term by term, so the panel reads
 variables. The best country is searched for once a year for each luminary, or when the last one no longer takes them
 (`te_lum_takes`: at peace with home, not decentralized, and its migration law admits them).
 
-Abroad ahead of home makes them **Leaving**, with 12 months to go; within 10, **Tempted**; home under Closed Borders,
-**Kept In**, for half the bonus. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
+Abroad ahead of home makes them **Leaving**, with 12 months to go, but not in their first 24 months in a country
+(`te_lum_stay_months`, `te_lum_here`), when they are Tempted at most; within 10, **Tempted**; home under Closed Borders,
+**Kept In**, for half the bonus. A World Prize laureate counts for two. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
 the panel says which is enough alone.
 
 ## Offer a Chair
@@ -67,6 +69,10 @@ and then, to someone likelier than not to come.
 - **Two pulses.** The global month and year (`on_monthly_pulse`, `on_yearly_pulse`) update the luminaries and touch no
   modifier, because `add_modifier`'s `multiplier` is read against ROOT and those pulses have none. Each country's own
   month is the one place that lays the two bonuses (`te_lum_bonus`).
+- **The order of the two pulses is not fixed.** In a game's first month the countries' ran first and found no list, so
+  the player's figures and the window's list are written at the end of the world's month (seen in game, 2026-12-22).
+- **`set_home_state` inside `on_created` did not take** on the one character looked at (NULL_STATE). It now runs on the saved character after the creation, and
+  `te_lum_home` checks it.
 - **A revolution's winner** inherits the variables and neither lists nor modifiers; its next month lays them afresh.
 - **A role of the mod's own** has no archetype and no `career_length`, as vanilla's `character_role_notable`. Whether
   the engine keeps such a character is read by the self-check `te_lum_role_kept`, and a move by `te_lum_move`

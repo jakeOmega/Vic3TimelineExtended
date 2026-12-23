@@ -840,9 +840,6 @@
 #
 # CH_WORLD_EVENTS
 #
- ch_world_events.1.d:0 "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases."
- ch_world_events.1.f:0 "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail."
- ch_world_events.1.t:0 "The Call for the World's Fair"
  ch_world_events.10.a:0 "Pay what it takes."
  ch_world_events.10.b:0 "Cut the plans to fit the money."
  ch_world_events.10.d:0 "$ch_we_runup_line$\n\nThe works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink."
@@ -868,9 +865,6 @@
  ch_world_events.14.d:0 "$ch_we_runup_line$\n\nThe drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned."
  ch_world_events.14.f:0 "\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\""
  ch_world_events.14.t:0 "A Design the World Admires"
- ch_world_events.2.d:0 "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about."
- ch_world_events.2.f:0 "\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\""
- ch_world_events.2.t:0 "Bids for the Olympic Games"
  ch_world_events.20.a:0 "A triumph."
  ch_world_events.20.b:0 "Admit it and apologize."
  ch_world_events.20.c:0 "Deny everything."
@@ -886,9 +880,6 @@
  ch_world_events.20.t_protest:0 "Protest at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]"
  ch_world_events.20.t_scandal:0 "Scandal at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]"
  ch_world_events.20.t_triumph:0 "A Triumphant [ROOT.GetCountry.GetCustom('ch_we_event_name')]"
- ch_world_events.3.d:0 "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month."
- ch_world_events.3.f:0 "Remarks heard in the week the federations called for bids.\n\n\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\"\n\n\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\"\n\n\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\"\n\n\"The hotels are for it. The treasury has not said anything yet.\""
- ch_world_events.3.t:0 "Bids for the World Cup"
  ch_world_events.5.a:0 "To work."
  ch_world_events.5.b:0 "Next time."
  ch_world_events.5.c:0 "We will send our best."
@@ -7437,6 +7428,27 @@
  te_union.2.t:0 "Out of the Common Currency"
 
 #
+# TE_WORLD_PRIZE_EVENTS
+#
+ te_world_prize_events.1.a:0 "May it go to the deserving."
+ te_world_prize_events.1.d:0 "[SCOPE.sCharacter('te_wp_late').GetFullName], who ran [SCOPE.sCompany('te_wp_house').GetName] in [SCOPE.sCountry('te_wp_home').GetName], has died and left the fortune to found a prize. A committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] will honor work in Science, the Arts and Peace."
+ te_world_prize_events.1.f:0 "The will ran to three pages, and the last of them was in pencil. The lawyer read it aloud twice, because the nephews had asked him to. The house went to the housekeeper. The horses went to a neighbor who had always admired them. Everything else was to be put out at interest, and the interest given away to strangers. One of the nephews asked who would choose the strangers. The lawyer turned the page over and said that a committee was mentioned."
+ te_world_prize_events.1.t:0 "[ROOT.GetCountry.GetCustom('te_wp_name')]"
+ te_world_prize_events.2.a:0 "A triumph for the nation."
+ te_world_prize_events.2.d:0 "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')]."
+ te_world_prize_events.2.f:0 "\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\""
+ te_world_prize_events.2.t:0 "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]"
+ te_world_prize_events.3.a:0 "Let them accept."
+ te_world_prize_events.3.b:0 "Refuse it on their behalf."
+ te_world_prize_events.3.d:0 "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')]. The winner speaks from the podium, and this one would embarrass us: [SCOPE.sCharacter('te_wp_w').GetCustom('te_wp_why_line')].\n\nIf [SCOPE.sCharacter('te_wp_w').GetLastName] accepts, the world will hear it. If we refuse on their behalf, there will be no speech and no honor."
+ te_world_prize_events.3.f:0 "To the minister, from the head of the press office. The committee has asked for the text of the speech by the first of the month, so that it can be translated. We have asked for it too. The laureate's reply was one line long and said that the speech was not finished. A copy of an early draft has reached us from the typist. Two pages thank the teachers. The third is about us, and it gives names. The passport is in your desk, as you asked."
+ te_world_prize_events.3.t:0 "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins, and Will Speak"
+ te_world_prize_events.4.a:0 "We accept it for everyone who worked for peace."
+ te_world_prize_events.4.d:0 "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has given [ROOT.GetCountry.GetCustom('te_wp_name')] for Peace to [SCOPE.sCharacter('te_wp_w').GetFullName]. In its words, the winner [ROOT.GetCountry.GetCustom('te_wp_deed_line')]."
+ te_world_prize_events.4.f:0 "Two men were sweeping the hall in the hour before the ceremony.\n\n\"Who is it this time?\"\n\n\"A head of government. For peace.\"\n\n\"My sister's boy came home because of that. He sits in the kitchen and doesn't say much, but he's in the kitchen.\"\n\n\"Then sweep under the front row as well.\""
+ te_world_prize_events.4.t:0 "The Prize for Peace"
+
+#
 # TREATY_ARTICLE_EVENTS
 #
  treaty_article_events.1.a:0 "Quietly thank our partners"
@@ -8533,16 +8545,12 @@
  banking_event_trust_collapse_desc:0 "The failure of a major trust company has damaged confidence in financial institutions."
  banking_event_venture_boom:0 "Venture Capital Boom"
  banking_event_venture_boom_desc:0 "Venture capital funds are driving innovation and industrial growth."
- ch_world_events.call.a:0 "We will not bid."
- ch_world_events.call.b:0 "Enter a modest bid."
- ch_world_events.call.c:0 "Make a serious bid."
- ch_world_events.call.d:0 "Spare nothing."
  colonial_stability_negative_event:0 "Colonial Crisis"
  colonial_stability_negative_event_desc:0 "Recent events have destabilized our colonial holdings."
  colonial_stability_positive_event:0 "Positive Colonial Development"
  colonial_stability_positive_event_desc:0 "Recent events have improved the stability of our colonial holdings."
  concept_ch_world_event:0 "World Event"
- concept_ch_world_event_desc:0 "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\n\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\n\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years."
+ concept_ch_world_event_desc:0 "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\n\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\n\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years."
  forced_law_through_event:0 "Authority Spent Bypassing Procedure"
  forced_law_through_event_consequences_large:0 "Political Elite Bypassed"
  forced_law_through_event_consequences_large_desc:0 "The regime forced a law through the legislature without the consent of the political class. [concept_legitimacy] has cratered, and opposition movements are radicalizing."
@@ -8561,3 +8569,5 @@
  heir_education_event_cooldown_desc:0 "The [concept_heir]'s education continues without interruption for the time being."
  nuclear_event_prestige:0 "Nuclear Achievement"
  nuclear_event_prestige_desc:0 "This country's nuclear capabilities have affected its standing in the eyes of the world."
+ te_we_col_event:0 "Event"
+ te_wr_event_t:0 "[ScriptContainer.GetCustom('te_wr_event')]"

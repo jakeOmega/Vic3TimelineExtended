@@ -18,10 +18,13 @@ te_lum_world_month_on_action = {
 				te_lum_world_start = yes
 			}
 			te_lum_world_month = yes
+			# The World Prize's month, after the luminaries' (te_world_event_effects.txt).
+			te_wp_world_month = yes
 		}
 		else_if = {
 			limit = { has_global_variable = te_lum_started }
 			te_lum_world_teardown = yes
+			te_wp_world_teardown = yes
 		}
 	}
 }
@@ -37,6 +40,31 @@ te_lum_world_year_on_action = {
 	}
 	effect = {
 		te_lum_world_year = yes
+		# Self-check, once a game: a luminary's home state is set.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_lum_home_done }
+				has_global_variable_list = te_lum_all
+				any_in_global_list = {
+					variable = te_lum_all
+					is_character_alive = yes
+				}
+			}
+			set_global_variable = { name = te_selfcheck_lum_home_done value = yes }
+			if = {
+				limit = {
+					any_in_global_list = {
+						variable = te_lum_all
+						is_character_alive = yes
+						NOT = { exists = home_state }
+					}
+				}
+				debug_log = "TE_SELF_CHECK BROKEN te_lum_home (a luminary has no home state: set_home_state does not take on a character of the mod's own role) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK OK te_lum_home (every luminary has a home state) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		# Self-check, once a game, five years on: a luminary created at the start
 		# is alive and still holds the role, so the game does not cull them.
 		if = {
@@ -84,6 +112,7 @@ te_lum_country_month_on_action = {
 				NOT = { is_country_type = decentralized }
 			}
 			te_lum_country_month = yes
+			te_wp_country_month = yes
 		}
 		else_if = {
 			limit = {
@@ -94,6 +123,7 @@ te_lum_country_month_on_action = {
 				}
 			}
 			te_lum_country_teardown = yes
+			te_wp_country_teardown = yes
 		}
 	}
 }

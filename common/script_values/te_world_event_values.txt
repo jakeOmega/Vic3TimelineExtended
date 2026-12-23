@@ -1,0 +1,813 @@
+﻿# ============================================================================
+# THE WORLD PRIZE AND THE WORLD EVENTS WINDOW: numbers
+# (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+
+# ---- the prize: constants ---------------------------------------------------
+# A founder is at least this old, and runs a company of at least this size
+# (te_wp_co_size). Each month in which one can be found, the chance in percent
+# that they die and leave the fortune to a prize.
+te_wp_founder_age = 60
+te_wp_founder_size = 6
+te_wp_found_chance = 5
+# Months from one award to the next, and the least from the founding to the first.
+te_wp_gap = 24
+te_wp_first_least = 6
+# Months of work before a luminary is considered, and how many make the short list.
+te_wp_work_months = 60
+te_wp_short_max = 5
+# The points for a home that is the prize's seat, and what lobbying adds and costs.
+te_wp_home_points = 5
+te_wp_lobby_points = 20
+te_wp_lobby_cost = 100
+# Points for peace: a war ended by agreement, warheads given up, a country
+# freed; the most a country can hold; and what a month takes off.
+te_wp_deed_war = 10
+te_wp_deed_arms = 30
+te_wp_deed_free = 20
+te_wp_deed_max = 60
+te_wp_deed_decay = 0.25
+# Infamy the prize for peace takes off, and what a refusal costs our appeal.
+te_wp_peace_infamy = -10
+te_wp_won_appeal = 10
+te_wp_refused_appeal = -20
+
+# ---- the founding -----------------------------------------------------------
+# A company's size, in steps: the levels it owns can only be compared, never
+# read (scripting_best_practices.md). Prosperity settles a tie. Scope: company
+te_wp_co_size = {
+	value = 0
+	if = {
+		limit = { company_owned_levels >= 5 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 10 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 15 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 20 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 30 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 40 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 60 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 80 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 120 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 160 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 240 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 320 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 480 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 640 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 960 }
+		add = 1
+	}
+	if = {
+		limit = { company_owned_levels >= 1280 }
+		add = 1
+	}
+}
+te_wp_co_order = {
+	value = te_wp_co_size
+	multiply = 1000
+	add = prosperity
+}
+# Months from now to the first award: the next December that is far enough off.
+te_wp_first_months = {
+	value = te_history_month_index
+	modulo = 12
+	multiply = -1
+	add = 11
+	if = {
+		limit = { te_wp_to_december < te_wp_first_least }
+		add = 12
+	}
+}
+te_wp_to_december = {
+	value = te_history_month_index
+	modulo = 12
+	multiply = -1
+	add = 11
+}
+
+# ---- the candidates (character scope) ---------------------------------------
+te_wp_years = {
+	value = te_history_month_index
+	subtract = var:te_lum_since
+	divide = 12
+	floor = yes
+	min = 0
+	max = 40
+}
+te_wp_ready_since = {
+	value = te_history_month_index
+	subtract = te_wp_work_months
+}
+te_wp_points = {
+	value = 0
+	add = var:te_wp_yrs
+	add = var:te_wp_str
+	add = var:te_wp_hom
+	add = var:te_wp_lob
+	min = 1
+}
+# The draw, one candidate at a time: this one's share of the points not yet
+# passed over (as ch_we_draw_chance).
+te_wp_draw_chance = {
+	value = var:te_wp_draw
+	min = 0
+	max = 100
+}
+# Infamy counts against a ruler: a point for every two. Scope: country
+te_wp_infamy_points = {
+	value = infamy
+	divide = -2
+	round = yes
+	min = -40
+}
+
+# ---- what the window asks of the player's country ---------------------------
+# 0 no prize in this game, 1 waiting to be founded, 2 founded.
+te_wp_mode = {
+	value = 0
+	if = {
+		limit = { te_lum_on = yes }
+		value = 1
+		if = {
+			limit = { has_global_variable = te_wp_founded }
+			value = 2
+		}
+	}
+}
+te_wp_kind_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_wp_next }
+		value = global_var:te_wp_next
+	}
+}
+te_wp_timer_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_wp_timer }
+		value = global_var:te_wp_timer
+		min = 0
+	}
+}
+te_wp_prog = {
+	value = te_wp_gap
+	subtract = te_wp_timer_now
+	divide = te_wp_gap
+	multiply = 100
+	min = 0
+	max = 100
+}
+te_wp_due_y = {
+	value = te_history_month_index
+	add = te_wp_timer_now
+	divide = 12
+	floor = yes
+}
+te_wp_short_n = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_wp_short_count }
+		value = global_var:te_wp_short_count
+	}
+}
+te_wp_total_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_wp_total }
+		value = global_var:te_wp_total
+	}
+}
+# 0 no candidate of ours, 1 one who can be lobbied for, 2 lobbied for already.
+te_wp_lobby_mode = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_wp_best
+			var:te_wp_best ?= { is_character_alive = yes }
+		}
+		value = 1
+		if = {
+			limit = { has_variable = te_wp_lobbied }
+			value = 2
+		}
+	}
+}
+# Our best candidate's chance once lobbied for. Off the short list, they would
+# push out the last on it, or fall short still.
+te_wp_lobby_to = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_wp_best
+			var:te_wp_best ?= { has_variable = te_wp_sum }
+		}
+		value = var:te_wp_best.var:te_wp_sum
+		add = te_wp_lobby_points
+		if = {
+			limit = { var:te_wp_best = { has_variable = te_wp_pct } }
+			divide = {
+				value = te_wp_total_now
+				add = te_wp_lobby_points
+				min = 1
+			}
+			multiply = 100
+		}
+		else_if = {
+			limit = {
+				te_wp_short_n >= te_wp_short_max
+				te_wp_best_lobbied <= global_var:te_wp_last_sum
+			}
+			value = 0
+		}
+		else_if = {
+			limit = { te_wp_short_n >= te_wp_short_max }
+			divide = {
+				value = te_wp_total_now
+				subtract = global_var:te_wp_last_sum
+				add = te_wp_best_lobbied
+				min = 1
+			}
+			multiply = 100
+		}
+		else = {
+			divide = {
+				value = te_wp_total_now
+				add = te_wp_best_lobbied
+				min = 1
+			}
+			multiply = 100
+		}
+		round = yes
+	}
+}
+te_wp_best_lobbied = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_wp_best
+			var:te_wp_best ?= { has_variable = te_wp_sum }
+		}
+		value = var:te_wp_best.var:te_wp_sum
+		add = te_wp_lobby_points
+	}
+}
+# Our largest company, for the card before there is a prize: its place in the
+# world; 0 with no company.
+te_wp_co_have = {
+	value = 0
+	if = {
+		limit = { var:te_wp_co_ours ?= { exists = executive } }
+		value = 1
+	}
+}
+te_wp_co_place = {
+	value = 1
+	if = {
+		limit = { has_variable = te_wp_co_rank }
+		value = var:te_wp_co_rank
+	}
+}
+
+# ---- bids: the terms of ch_we_<event>_quality, as the hover states them ------
+te_we_share_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_total }
+		add = var:ch_total
+		multiply = 10
+	}
+}
+te_we_infamy_pct = {
+	value = ch_we_reputation_factor
+	subtract = 1
+	multiply = 100
+}
+# 1 while the ten-year calendar has been drawn up.
+te_we_ready = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_we_store
+			global_var:te_we_store = { has_variable_list = te_we_years }
+		}
+		value = 1
+	}
+}
+te_we_log_n = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_we_log_count }
+		value = global_var:te_we_log_count
+	}
+}
+te_we_ours_hosted = {
+	value = 0
+	if = {
+		limit = { has_variable = te_we_n_hosted }
+		value = var:te_we_n_hosted
+	}
+}
+te_we_ours_won = {
+	value = 0
+	if = {
+		limit = { has_variable = te_we_n_won }
+		value = var:te_we_n_won
+	}
+}
+# The newest record first, and the oldest first. Scope: container
+te_we_log_order = {
+	value = var:te_wr_n
+}
+te_we_log_oldest = {
+	value = 0
+	subtract = var:te_wr_n
+}
+te_we_log_max = 60
+# 1 for a record of the player's own country. Scope: container
+te_wr_ours = {
+	value = 0
+	if = {
+		limit = { var:te_wr_c ?= { is_player = yes } }
+		value = 1
+	}
+}
+# The calendar marks this year.
+te_we_this_year = {
+	value = year
+}
+
+# ---- fair ---------------------------------------------------------------------
+# What its card shows: 0 not founded, 1 waiting for the call, 2 bids open,
+# 3 another host builds, 4 we build, 5 our year.
+te_we_fair_mode = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_fair_stage }
+		value = 1
+		if = {
+			limit = { global_var:ch_we_fair_stage = 1 }
+			value = 2
+		}
+		else_if = {
+			limit = {
+				global_var:ch_we_fair_stage = 2
+				has_global_variable = ch_we_fair_host
+				exists = global_var:ch_we_fair_host
+			}
+			value = 3
+			if = {
+				limit = { global_var:ch_we_fair_host = this }
+				value = 4
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ch_we_hosting
+				has_global_variable = ch_we_fair_last_host
+				global_var:ch_we_fair_last_host ?= this
+				has_variable = te_we_fair_year
+			}
+			value = 5
+		}
+	}
+}
+te_we_fair_timer = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_fair_timer }
+		value = global_var:ch_we_fair_timer
+		min = 0
+	}
+}
+# Months until it is held.
+te_we_fair_in = {
+	value = te_we_fair_timer
+	if = {
+		limit = { te_we_fair_stage_now < 2 }
+		add = ch_we_build_months
+	}
+	if = {
+		limit = { te_we_fair_stage_now < 1 }
+		add = ch_we_call_months
+	}
+}
+te_we_fair_stage_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_fair_stage }
+		value = global_var:ch_we_fair_stage
+	}
+}
+te_we_fair_held_y = {
+	value = te_history_month_index
+	add = te_we_fair_in
+	divide = 12
+	floor = yes
+}
+# How far the stage in hand has run, in percent.
+te_we_fair_prog = {
+	value = 12
+	if = {
+		limit = { te_we_fair_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_fair_stage_now = 2 }
+		value = ch_we_build_months
+	}
+	subtract = te_we_fair_timer
+	divide = te_we_fair_span
+	multiply = 100
+	min = 0
+	max = 100
+}
+te_we_fair_span = {
+	value = 12
+	if = {
+		limit = { te_we_fair_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_fair_stage_now = 2 }
+		value = ch_we_build_months
+	}
+}
+# The standing instruction: 0 ask, 1 never, 2 a modest bid.
+te_we_fair_standing_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_fair_standing }
+		value = var:ch_we_fair_standing
+	}
+}
+# Our bid: 0 none, else its size (1 to 3).
+te_we_fair_bid_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_fair_bid }
+		value = var:ch_we_fair_bid
+	}
+}
+te_we_fair_away = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_fair_boycotts }
+		value = global_var:ch_we_fair_boycotts
+	}
+}
+# The raw Cultural Pull our year will add as things stand.
+te_we_fair_spike = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_fair_spike }
+		value = var:ch_we_fair_spike
+	}
+}
+te_we_fair_fit_pct = {
+	value = ch_sp_industry_fit_value
+	add = ch_sp_science_fit_value
+	add = ch_sp_art_fit_value
+	multiply = 100
+}
+te_we_fair_w_1 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_1
+}
+te_we_fair_w_2 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_2
+}
+te_we_fair_w_3 = {
+	value = ch_we_fair_quality
+	multiply = ch_we_bid_weight_3
+}
+
+# ---- games ---------------------------------------------------------------------
+# What its card shows: 0 not founded, 1 waiting for the call, 2 bids open,
+# 3 another host builds, 4 we build, 5 our year.
+te_we_games_mode = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_games_stage }
+		value = 1
+		if = {
+			limit = { global_var:ch_we_games_stage = 1 }
+			value = 2
+		}
+		else_if = {
+			limit = {
+				global_var:ch_we_games_stage = 2
+				has_global_variable = ch_we_games_host
+				exists = global_var:ch_we_games_host
+			}
+			value = 3
+			if = {
+				limit = { global_var:ch_we_games_host = this }
+				value = 4
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ch_we_hosting
+				has_global_variable = ch_we_games_last_host
+				global_var:ch_we_games_last_host ?= this
+				has_variable = te_we_games_year
+			}
+			value = 5
+		}
+	}
+}
+te_we_games_timer = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_games_timer }
+		value = global_var:ch_we_games_timer
+		min = 0
+	}
+}
+# Months until it is held.
+te_we_games_in = {
+	value = te_we_games_timer
+	if = {
+		limit = { te_we_games_stage_now < 2 }
+		add = ch_we_build_months
+	}
+	if = {
+		limit = { te_we_games_stage_now < 1 }
+		add = ch_we_call_months
+	}
+}
+te_we_games_stage_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_games_stage }
+		value = global_var:ch_we_games_stage
+	}
+}
+te_we_games_held_y = {
+	value = te_history_month_index
+	add = te_we_games_in
+	divide = 12
+	floor = yes
+}
+# How far the stage in hand has run, in percent.
+te_we_games_prog = {
+	value = 0
+	if = {
+		limit = { te_we_games_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_games_stage_now = 2 }
+		value = ch_we_build_months
+	}
+	subtract = te_we_games_timer
+	divide = te_we_games_span
+	multiply = 100
+	min = 0
+	max = 100
+}
+te_we_games_span = {
+	value = 1
+	if = {
+		limit = { te_we_games_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_games_stage_now = 2 }
+		value = ch_we_build_months
+	}
+}
+# The standing instruction: 0 ask, 1 never, 2 a modest bid.
+te_we_games_standing_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_games_standing }
+		value = var:ch_we_games_standing
+	}
+}
+# Our bid: 0 none, else its size (1 to 3).
+te_we_games_bid_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_games_bid }
+		value = var:ch_we_games_bid
+	}
+}
+te_we_games_away = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_games_boycotts }
+		value = global_var:ch_we_games_boycotts
+	}
+}
+# The raw Cultural Pull our year will add as things stand.
+te_we_games_spike = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_games_spike }
+		value = var:ch_we_games_spike
+	}
+}
+te_we_games_fit_pct = {
+	value = ch_sp_sport_fit_value
+	add = ch_sp_prosperity_fit_value
+	multiply = 100
+}
+te_we_games_w_1 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_1
+}
+te_we_games_w_2 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_2
+}
+te_we_games_w_3 = {
+	value = ch_we_games_quality
+	multiply = ch_we_bid_weight_3
+}
+
+# ---- cup ---------------------------------------------------------------------
+# What its card shows: 0 not founded, 1 waiting for the call, 2 bids open,
+# 3 another host builds, 4 we build, 5 our year.
+te_we_cup_mode = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_cup_stage }
+		value = 1
+		if = {
+			limit = { global_var:ch_we_cup_stage = 1 }
+			value = 2
+		}
+		else_if = {
+			limit = {
+				global_var:ch_we_cup_stage = 2
+				has_global_variable = ch_we_cup_host
+				exists = global_var:ch_we_cup_host
+			}
+			value = 3
+			if = {
+				limit = { global_var:ch_we_cup_host = this }
+				value = 4
+			}
+		}
+		else_if = {
+			limit = {
+				has_modifier = ch_we_hosting
+				has_global_variable = ch_we_cup_last_host
+				global_var:ch_we_cup_last_host ?= this
+				has_variable = te_we_cup_year
+			}
+			value = 5
+		}
+	}
+}
+te_we_cup_timer = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_cup_timer }
+		value = global_var:ch_we_cup_timer
+		min = 0
+	}
+}
+# Months until it is held.
+te_we_cup_in = {
+	value = te_we_cup_timer
+	if = {
+		limit = { te_we_cup_stage_now < 2 }
+		add = ch_we_build_months
+	}
+	if = {
+		limit = { te_we_cup_stage_now < 1 }
+		add = ch_we_call_months
+	}
+}
+te_we_cup_stage_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_cup_stage }
+		value = global_var:ch_we_cup_stage
+	}
+}
+te_we_cup_held_y = {
+	value = te_history_month_index
+	add = te_we_cup_in
+	divide = 12
+	floor = yes
+}
+# How far the stage in hand has run, in percent.
+te_we_cup_prog = {
+	value = 0
+	if = {
+		limit = { te_we_cup_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_cup_stage_now = 2 }
+		value = ch_we_build_months
+	}
+	subtract = te_we_cup_timer
+	divide = te_we_cup_span
+	multiply = 100
+	min = 0
+	max = 100
+}
+te_we_cup_span = {
+	value = 1
+	if = {
+		limit = { te_we_cup_stage_now = 1 }
+		value = ch_we_call_months
+	}
+	else_if = {
+		limit = { te_we_cup_stage_now = 2 }
+		value = ch_we_build_months
+	}
+}
+# The standing instruction: 0 ask, 1 never, 2 a modest bid.
+te_we_cup_standing_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_cup_standing }
+		value = var:ch_we_cup_standing
+	}
+}
+# Our bid: 0 none, else its size (1 to 3).
+te_we_cup_bid_now = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_cup_bid }
+		value = var:ch_we_cup_bid
+	}
+}
+te_we_cup_away = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_we_cup_boycotts }
+		value = global_var:ch_we_cup_boycotts
+	}
+}
+# The raw Cultural Pull our year will add as things stand.
+te_we_cup_spike = {
+	value = 0
+	if = {
+		limit = { has_variable = ch_we_cup_spike }
+		value = var:ch_we_cup_spike
+	}
+}
+te_we_cup_fit_pct = {
+	value = ch_sp_sport_fit_value
+	add = ch_sp_music_fit_value
+	multiply = 100
+}
+te_we_cup_w_1 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_1
+}
+te_we_cup_w_2 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_2
+}
+te_we_cup_w_3 = {
+	value = ch_we_cup_quality
+	multiply = ch_we_bid_weight_3
+}

@@ -34,6 +34,7 @@ ALERTS = {
     "banking_crash_risk": (SYSTEM_ALERTS, "te_banking_cycle_running", "yellow", "budget|te_banking"),
     "te_seabed_claims_unused": (SYSTEM_ALERTS, "te_global_commons_enabled", "green", "construction|default"),
     "te_lum_leaving": (SYSTEM_ALERTS, "te_lum_on", "yellow", "politics|default"),
+    "te_we_bids_open": (SYSTEM_ALERTS, "has_journal_entry", "yellow", "politics|default"),
     "sr_rival_may_lead": (SPACE_ALERTS, "sr_space_race_on", "yellow", "journal"),
     "sr_colony_demand_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "yellow", "journal"),
     "sr_colony_break_ahead": (SPACE_ALERTS, "sr_colonies_contested_enabled", "red", "journal"),

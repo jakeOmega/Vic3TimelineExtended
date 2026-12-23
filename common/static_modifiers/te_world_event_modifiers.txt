@@ -1,0 +1,31 @@
+﻿# ============================================================================
+# THE WORLD PRIZE: modifiers (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+
+# On the country the prize is awarded in, while the seat is there.
+te_wp_seat_here = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+}
+
+# A laureate of ours accepted the prize.
+te_wp_laureate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+
+# And spoke against the government.
+te_wp_embarrassed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+# The prize for peace, and a war begun while it was fresh.
+te_wp_peacemaker = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+te_wp_peace_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+}

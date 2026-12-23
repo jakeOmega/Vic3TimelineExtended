@@ -17,6 +17,8 @@ te_lum_start_years = 8
 # Months between tempted and gone, how near another country must come to tempt,
 # and how many months between looks at the whole world.
 te_lum_leave_months = 12
+# Months in a country before a luminary can start to leave it.
+te_lum_stay_months = 24
 te_lum_tempt_gap = 10
 te_lum_scan_months = 12
 
@@ -387,6 +389,26 @@ te_lum_t_ties = {
 	}
 }
 
+# The World Prize (te_world_event_effects.txt): every other country wants a
+# laureate more, and the one that refused the prize for them is not forgiven.
+te_lum_t_prize = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = { has_variable = te_wp_no }
+			scope:te_lum_c = { var:te_wp_no ?= prev }
+		}
+		value = te_wp_refused_appeal
+	}
+	else_if = {
+		limit = {
+			scope:te_lum_c = { has_variable = te_wp_won }
+			NOT = { scope:te_lum_c.owner = this }
+		}
+		value = te_wp_won_appeal
+	}
+}
+
 te_lum_appeal = {
 	value = 40
 	add = te_lum_t_field
@@ -396,6 +418,7 @@ te_lum_appeal = {
 	add = te_lum_t_lang
 	add = te_lum_t_peace
 	add = te_lum_t_ties
+	add = te_lum_t_prize
 	min = 0
 	max = 100
 }
@@ -553,6 +576,12 @@ te_lum_row_key = {
 		limit = { var:te_lum_sort ?= 4 }
 		value = te_lum_appeal_offer
 	}
+}
+
+# Whoever came after this month is too new to leave.
+te_lum_new_since = {
+	value = te_history_month_index
+	subtract = te_lum_stay_months
 }
 
 # Four years before now, for the self-check te_lum_role_kept.

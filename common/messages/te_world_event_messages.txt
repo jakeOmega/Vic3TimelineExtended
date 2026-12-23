@@ -1,0 +1,19 @@
+﻿# ============================================================================
+# WORLD EVENTS: feed messages (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+
+# The prize went to someone else's; scope:te_wp_w, scope:te_wp_w_c.
+te_wp_awarded = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# A host was chosen for an event we did not bid for; scope:ch_we_winner.
+te_we_host_chosen = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
