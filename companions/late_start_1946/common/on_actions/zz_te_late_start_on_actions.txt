@@ -13,7 +13,14 @@ on_monthly_pulse = {
 		te_late_start_census
 		te_late_start_united_nations
 		te_late_start_nuclear_programs
+		te_late_start_empires_and_spies
 		te_late_start_settlements
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_late_start_expectations
 	}
 }
 
@@ -28,6 +35,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_markets = yes
 		te_late_start_people_again = yes
 		te_late_start_skills_again = yes
+		te_late_start_study_rockets = yes
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
@@ -309,6 +317,51 @@ te_late_start_nuclear_programs = {
 			te_late_start_fund_nuclear_program = { TAG = USA STEPS = 5 }
 			te_late_start_fund_nuclear_program = { TAG = RUS STEPS = 2 }
 			te_late_start_fund_nuclear_program = { TAG = GBR STEPS = 1 }
+		}
+	}
+}
+
+# The colonial empires and the spy networks of 1946. The main mod opens both entries in the first weeks, so each country
+# gets its share once its entry is there. In the third month a self-check looks at all of it.
+te_late_start_empires_and_spies = {
+	trigger = { game_date < 1947.1.1 }
+	effect = {
+		te_late_start_shake_empire = { TAG = GBR STABILITY = 45 }
+		te_late_start_shake_empire = { TAG = FRA STABILITY = 40 }
+		te_late_start_shake_empire = { TAG = NET STABILITY = 30 }
+		te_late_start_open_networks = yes
+		if = {
+			limit = {
+				game_date >= 1946.3.15
+				NOT = { has_global_variable = te_late_start_systems_checked }
+			}
+			set_global_variable = te_late_start_systems_checked
+			te_late_start_selfcheck_systems = yes
+		}
+	}
+}
+
+# Living standards read 0 until February, so expectations are set then, and again in July, when the swings of the opening
+# months are over. A country founded later gets the main mod's own start.
+te_late_start_expectations = {
+	trigger = {
+		game_date >= 1946.2.1
+		game_date < 1946.9.1
+		average_sol > 0
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = te_late_start_expectations_set } }
+			set_variable = te_late_start_expectations_set
+			te_late_start_expect_todays_living = yes
+		}
+		else_if = {
+			limit = {
+				game_date >= 1946.7.1
+				NOT = { has_variable = te_late_start_expectations_settled }
+			}
+			set_variable = te_late_start_expectations_settled
+			te_late_start_expect_todays_living = yes
 		}
 	}
 }

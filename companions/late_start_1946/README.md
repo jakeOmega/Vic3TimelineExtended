@@ -11,10 +11,11 @@ crash, the last three to August 1947.
   Workshop mod Cold War Era (1950) works this way on game 1.15.3.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
-- `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy` and `late_start_power`, and `late_start_punjab` in the month
-  after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
-  If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+- `debug.log` carries thirteen `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
+  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy` and `late_start_power`, in
+  March or April 1946 `late_start_empires`, `late_start_networks`, `late_start_rockets` and `late_start_expectations`, and
+  `late_start_punjab` in the month after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
+  If `late_start_punjab` says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -64,6 +65,9 @@ writes the characters, formations and naval bases (battalions bring their own ba
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+- The colonial empires, spy networks, rocket research and expected living standards of 1946, in
+  `common/scripted_effects/te_late_start_systems.txt`. [docs/systems_method.md](docs/systems_method.md) has the figures
+  and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
