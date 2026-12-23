@@ -13,7 +13,8 @@ crash, the last three to August 1947.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
   `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy` and `late_start_power`, and `late_start_punjab` in the month
-  after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
+  after India is divided. Five more come after a month from the culture tables: `late_start_luminaries`, `late_start_nobel`,
+  `late_start_world_events`, `late_start_specialties` and `late_start_monuments`. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
@@ -53,6 +54,11 @@ country released later keeps an old culture that nobody has.
 writes the characters, formations and naval bases (battalions bring their own barracks).
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
 
+## Culture and famous people
+
+`data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`
+turns them into script. [docs/culture_method.md](docs/culture_method.md) has the rules.
+
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
@@ -69,6 +75,8 @@ writes the characters, formations and naval bases (battalions bring their own ba
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
+- `common/scripted_effects/te_late_start_culture.txt` and `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
+  the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 - The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
   on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from

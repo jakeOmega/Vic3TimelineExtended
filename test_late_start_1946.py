@@ -5,6 +5,8 @@ import importlib.util
 import json
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from collections import Counter
@@ -59,7 +61,9 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
+        outputs = self.build.outputs()
+        for tool in ("build_nations", "build_people", "build_culture"):
+            outputs |= load_tool(tool).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / name for name in BY_HAND}
@@ -345,6 +349,88 @@ class PeopleTest(unittest.TestCase):
         self.assertEqual(100, sum(units.values()))
         self.assertEqual(75, sum(n for (state, _), n in units.items() if state == "OHIO"))
         self.assertEqual(20, sum(n for (_, unit), n in units.items() if "aircraft" in unit))
+
+
+class CultureTest(unittest.TestCase):
+    """The famous people, hosts, specialties and monuments of 1946, and each mistake a row can hold."""
+
+    EINSTEIN = {"tag": "USA", "state": "NEW_JERSEY", "first": "Albert", "last": "Einstein", "job": "physicist", "since": "1905-11",
+                "born": "1879.3.14", "female": "", "culture": "ashkenazi", "religion": "jewish", "ideology": "pacifist",
+                "traits": "erudite;direct", "laureate": "1921", "note": ""}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.culture = load_tool("build_culture")
+        read = {name: re.sub(r"#.*", "", (MOD / "common" / name).read_text(encoding="utf-8-sig")) for name in (
+            "scripted_effects/te_late_start_culture.txt", "scripted_effects/te_late_start_culture_tables.txt",
+            "on_actions/zz_te_late_start_culture_on_actions.txt")}
+        cls.effects, cls.tables, cls.on_actions = read.values()
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.culture.problems())
+
+    def test_mistakes_in_a_luminary(self):
+        self.assertEqual([], self.culture.luminary_problems(self.EINSTEIN))
+        for column, value, said in (("state", "SVEALAND", "holds nothing"), ("job", "economist", "no job"), ("born", "1879", "is not a date"),
+                                    ("since", "1946-01", "not a month before"), ("culture", "swiss", "no culture"),
+                                    ("religion", "deist", "no religion"), ("ideology", "agrarian", "not a person's"),
+                                    ("traits", "genius", "no trait"), ("laureate", "1950", "still to come")):
+            found = self.culture.luminary_problems(self.EINSTEIN | {column: value})
+            self.assertTrue(any(said in line for line in found), (column, found))
+        champion = self.EINSTEIN | {"job": "athlete", "since": "1936-01"}
+        self.assertTrue(any("retires" in line for line in self.culture.luminary_problems(champion)))
+
+    def test_mistakes_in_specialties(self):
+        for tag, chosen, said in (("ARA", "faith;art", "2 specialties in 1 slots"), ("BRZ", "music=0.4", "close music"),
+                                  ("GSV", "faith", "close faith"), ("USA", "chess", "no specialty"), ("USA", "art=2", "not between")):
+            found = self.culture.specialty_problems({"tag": tag, "specialties": chosen})
+            self.assertTrue(any(said in line for line in found), (tag, found))
+
+    def test_every_landmark_of_the_main_mod_is_accounted_for(self):
+        self.assertGreater(len(self.culture.landmarks()), 90)
+        self.assertGreater(len(self.culture.sites()), 45)
+        keys = {row["key"]: row["place"] for row in self.culture.monuments()}
+        self.assertLessEqual(set(self.culture.landmarks()) | set(self.culture.sites()), set(keys))
+        placed = re.findall(r"gm_seed_landmark = \{ KEY = (\w+)", self.tables)
+        self.assertEqual(len(placed), len(set(placed)))
+        self.assertEqual({key for key, place in keys.items() if place == "stands"}, set(placed))
+
+    def test_a_monument_to_a_fallen_order_starts_as_heritage(self):
+        kept = set(re.findall(r"te_late_start_landmark_heritage = \{ KEY = (\w+)", self.tables))
+        self.assertLessEqual({"alexander_column", "temple_of_heaven", "topkapi_palace", "lion_of_saint_mark"}, kept)
+        self.assertFalse({"golestan_palace", "tomb_of_william_the_silent", "washington_monument", "parthenon"} & kept)
+
+    def test_the_main_mods_own_seeding_is_marked_as_done(self):
+        history = (MOD / "common" / "history" / "extra_history.txt").read_text(encoding="utf-8-sig")
+        for mark in ("gm_landmarks_seeded", "gm_landmarks_seeded_2"):
+            self.assertIn(f"\tset_global_variable = {mark}\n", history)
+            self.assertIn(f"remove_global_variable = {mark}\n", self.effects)
+
+    def test_the_culture_effects_called_exist(self):
+        effects = "".join(path.read_text(encoding="utf-8-sig") for folder in (REPO / "common", MOD / "common")
+                          for path in (folder / "scripted_effects").glob("*.txt"))
+        made = set(re.findall(r"(?m)^(\w+) = \{", effects))
+        script = self.effects + self.tables + self.on_actions
+        called = set(re.findall(r"\b((?:te_late_start|te_we|te_lum|gm)_\w+) = (?:yes|\{ (?:TAG|KEY|K|CODE|LANDMARK|MONTH) )", script))
+        self.assertGreater(len(called), 20)
+        self.assertEqual(set(), called - made - {"te_late_start_culture", "gm_system_enabled", "te_lum_on"})
+
+    def test_the_main_mods_effects_we_call_survive_its_deploy(self):
+        """deploy.sh writes an effect with one caller into that caller, so its name is gone in the game."""
+        gone = set(subprocess.run([sys.executable, "scripts/flatten_scripted_effects.py", "--names"], cwd=REPO, check=True,
+                                  capture_output=True, text=True).stdout.split())
+        self.assertGreater(len(gone), 500)
+        for path in [*(MOD / "common").rglob("*.txt"), *(MOD / "events").rglob("*.txt")]:
+            text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+            self.assertEqual(set(), gone & set(re.findall(r"\b(\w+) = (?:yes|\{)", text)), path.name)
+
+    def test_the_next_games_and_cup_fall_when_they_did(self):
+        """A host's timer drops by one each monthly pulse, the first on February 1, 1946."""
+        for event, year, month in (("games", 1948, 8), ("cup", 1950, 7)):
+            timer = int(re.search(rf"E = {event} TIMER = (\d+)", self.effects)[1])
+            self.assertEqual(year * 12 + month, self.culture.START + timer, event)
+        prize = int(re.search(r"te_wp_timer value = (\d+)", self.effects)[1])
+        self.assertEqual(1946 * 12 + 12, self.culture.START + prize)
 
 
 class SettlementsTest(unittest.TestCase):
