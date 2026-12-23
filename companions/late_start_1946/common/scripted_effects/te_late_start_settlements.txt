@@ -86,6 +86,30 @@ te_late_start_partition_india = {
 		}
 		change_relations = { country = c:HND value = -60 }
 	}
+	# Both leave the British market, where they needed no trade centers. In the third test game, without any, India's
+	# output halved within a month.
+	te_late_start_trading_houses = { STATE = STATE_WEST_BENGAL TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_BOMBAY TAG = HND LEVELS = 40 }
+	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = PAK LEVELS = 10 }
+	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = PAK LEVELS = 10 }
+}
+
+# Global scope: gives TAG's part of STATE this many trade centers, unless it has some
+te_late_start_trading_houses = {
+	s:$STATE$.region_state:$TAG$ ?= {
+		if = {
+			limit = { NOT = { has_building = building_trade_center } }
+			create_building = {
+				building = building_trade_center
+				add_ownership = { country = { country = c:$TAG$ levels = $LEVELS$ } }
+				reserves = 1
+			}
+			activate_production_method = {
+				building_type = building_trade_center
+				production_method = pm_trade_center_trade_quantity_very_high
+			}
+		}
+	}
 }
 
 # Country scope (India): a single India disappoints the Muslim League
