@@ -12,7 +12,7 @@ crash, the last three to August 1947.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month` and `late_start_literacy`, and `late_start_punjab` in the month
+  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy` and `late_start_power`, and `late_start_punjab` in the month
   after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
@@ -35,6 +35,7 @@ crash, the last three to August 1947.
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
+`tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
 
 ## Merged cultures
 

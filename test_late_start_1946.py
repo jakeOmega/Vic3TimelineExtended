@@ -235,6 +235,22 @@ class EconomyTest(unittest.TestCase):
                      "pm_high_pressure_hydraulic_pump", "pm_catalytic_cracking"):
             self.assertNotIn(late, text)
 
+    def test_methods_that_need_electricity_come_back(self):
+        """The game turns them off as a campaign opens, so te_late_start_power_on names each one the files use."""
+        power = (MOD / "common" / "scripted_effects" / "te_late_start_power.txt").read_text(encoding="utf-8-sig")
+        methods = self.game.get_data("PMs")
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "buildings").glob("*.txt"))
+        used = set(re.findall(r'"(pm_[\w-]+)"', text))
+        electric = {name for name in used if "required_input_goods" in methods.get(name, ("", {}))[1]}
+        self.assertIn("pm_electric_sewing_machines", electric)
+        self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
+
+    def test_every_state_that_uses_electricity_makes_some(self):
+        methods = self.game.get_data("PMs")
+        for state, owner, text in blocks("buildings"):
+            if any("required_input_goods" in methods.get(name, ("", {}))[1] for name in re.findall(r'"(pm_[\w-]+)"', text)):
+                self.assertIn("building_power_plant", text, f"{owner} in {state}")
+
 
 class MergedCulturesTest(unittest.TestCase):
     """The cultures that had become one by 1946 are one everywhere, and the main mod's culture merges are told so."""

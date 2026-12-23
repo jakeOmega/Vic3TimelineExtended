@@ -47,7 +47,7 @@ TO_HIRE = 0.15              # the profit over costs below which a building stops
 WAGES = {"academics": 4, "bureaucrats": 4, "clergymen": 3, "clerks": 1.5, "engineers": 3, "farmers": 2, "laborers": 1,
          "machinists": 1.5, "officers": 5, "peasants": 0.2, "shopkeepers": 3, "soldiers": 1.5}   # owners live off profit
 PUBLIC = {"building_government_administration", "building_university", "building_construction_sector",
-          "building_barrack", "building_naval_administration", "building_railway", "building_port"}
+          "building_barrack", "building_naval_administration", "building_railway", "building_port", model.GRID}
 OWNERS = {"building_financial_district", "building_manor_house"}
 
 
@@ -243,7 +243,6 @@ def estimate(power: bool = True) -> tuple[dict[str, Country], dict[str, Market]]
                 for good, amount in model.buys(t, supply[market]).items():
                     bought[good] += amount
                 bought["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
-                bought["merchant_marine"] += t.population / 1e6 * 4 * t.gdp / 1000
         flows = carry({market: (sold_in[market], bought_in[market]) for market in members_of}, capacity)
         for market, bought in bought_in.items():
             for good in set(sold_in[market]) | set(bought):

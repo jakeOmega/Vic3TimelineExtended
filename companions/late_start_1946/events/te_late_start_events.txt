@@ -6,6 +6,7 @@
 # 10 to 17 NATO: 10 the United States decides  11 a country is invited  12 Britain is invited while it leads a bloc
 # 16 Britain and France are offered pacts instead  13, 14, 15, 17 hidden steps
 # 18 Newfoundland votes  19 Canada answers it
+# 20 a hidden step: the power comes on
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -1072,4 +1073,12 @@ te_late_start.19 = {
 		}
 		ai_chance = { base = 1 }
 	}
+}
+
+# Ten days in, when the power plants have run: the methods that need electricity, which the game refused on the first day
+te_late_start.20 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_late_start_power_on = yes }
 }
