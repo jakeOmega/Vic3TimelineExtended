@@ -1,0 +1,197 @@
+﻿# ============================================================================
+# THE WORLD EVENTS WINDOW: buttons (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+# scope = the player's country. op is the event's code times ten (1 the World's
+# Fair, 2 the Olympic Games, 3 the World Cup) plus the choice. Every block tests
+# `exists = scope:op` before it reads op (#2735). Call a Boycott is
+# ch_we_boycott_sgui's.
+
+# Place a Bid: the choice is its size, 1 to 3.
+te_we_bid_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		always = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		exists = scope:op
+		trigger_if = {
+			limit = { scope:op = 11 }
+			te_we_can_bid = { E = fair TIER = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 12 }
+			te_we_can_bid = { E = fair TIER = 2 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 13 }
+			te_we_can_bid = { E = fair TIER = 3 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 21 }
+			te_we_can_bid = { E = games TIER = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 22 }
+			te_we_can_bid = { E = games TIER = 2 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 23 }
+			te_we_can_bid = { E = games TIER = 3 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 31 }
+			te_we_can_bid = { E = cup TIER = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 32 }
+			te_we_can_bid = { E = cup TIER = 2 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 33 }
+			te_we_can_bid = { E = cup TIER = 3 }
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:op }
+			if = {
+				limit = { scope:op = 11 }
+				ch_we_place_bid = { E = fair TIER = 1 }
+				te_we_bidders = { E = fair }
+			}
+			else_if = {
+				limit = { scope:op = 12 }
+				ch_we_place_bid = { E = fair TIER = 2 }
+				te_we_bidders = { E = fair }
+			}
+			else_if = {
+				limit = { scope:op = 13 }
+				ch_we_place_bid = { E = fair TIER = 3 }
+				te_we_bidders = { E = fair }
+			}
+			else_if = {
+				limit = { scope:op = 21 }
+				ch_we_place_bid = { E = games TIER = 1 }
+				te_we_bidders = { E = games }
+			}
+			else_if = {
+				limit = { scope:op = 22 }
+				ch_we_place_bid = { E = games TIER = 2 }
+				te_we_bidders = { E = games }
+			}
+			else_if = {
+				limit = { scope:op = 23 }
+				ch_we_place_bid = { E = games TIER = 3 }
+				te_we_bidders = { E = games }
+			}
+			else_if = {
+				limit = { scope:op = 31 }
+				ch_we_place_bid = { E = cup TIER = 1 }
+				te_we_bidders = { E = cup }
+			}
+			else_if = {
+				limit = { scope:op = 32 }
+				ch_we_place_bid = { E = cup TIER = 2 }
+				te_we_bidders = { E = cup }
+			}
+			else_if = {
+				limit = { scope:op = 33 }
+				ch_we_place_bid = { E = cup TIER = 3 }
+				te_we_bidders = { E = cup }
+			}
+		}
+	}
+}
+
+# When bids are next called: 0 ask, 1 never, 2 a modest bid.
+te_we_standing_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_cultural_hegemony
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_we_need_hegemony_tt
+			has_journal_entry = je_cultural_hegemony
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { exists = scope:op }
+			if = {
+				limit = { scope:op = 10 }
+				remove_variable = ch_we_fair_standing
+			}
+			else_if = {
+				limit = { scope:op = 11 }
+				set_variable = { name = ch_we_fair_standing value = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 12 }
+				set_variable = { name = ch_we_fair_standing value = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 20 }
+				remove_variable = ch_we_games_standing
+			}
+			else_if = {
+				limit = { scope:op = 21 }
+				set_variable = { name = ch_we_games_standing value = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 22 }
+				set_variable = { name = ch_we_games_standing value = 2 }
+			}
+			else_if = {
+				limit = { scope:op = 30 }
+				remove_variable = ch_we_cup_standing
+			}
+			else_if = {
+				limit = { scope:op = 31 }
+				set_variable = { name = ch_we_cup_standing value = 1 }
+			}
+			else_if = {
+				limit = { scope:op = 32 }
+				set_variable = { name = ch_we_cup_standing value = 2 }
+			}
+		}
+	}
+}
+
+# Lobby the Jury for our best candidate.
+te_wp_lobby_sgui = {
+	scope = country
+
+	is_shown = {
+		te_lum_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_wp_can_lobby = yes
+	}
+
+	effect = {
+		te_wp_lobby = yes
+		te_wp_shortlist = yes
+	}
+}

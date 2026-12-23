@@ -51,22 +51,15 @@ class TickTests(unittest.TestCase):
                                r"set_global_variable = \{ name = ch_we_tick_lock value = yes days = 25 \}\s*"
                                r"ch_we_monthly = yes")
 
-    def test_each_event_is_ticked_with_its_own_code_and_call(self):
+    def test_each_event_is_ticked_with_its_own_code(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")
-        events = read(EVENTS)
-        for key, code in KEYS.items():
-            with self.subTest(event=key):
-                m = re.search(rf"ch_we_tick = \{{ E = {key} CODE = (\d) CALL = (ch_world_events\.\d+) GAP = (\d+) \}}", monthly)
-                self.assertEqual(int(m.group(1)), code)
-                call = block(events, m.group(2))
-                # the call's bids are for this event
-                self.assertEqual(set(re.findall(r"ch_we_place_bid = \{ E = (\w+) TIER = \d \}", call)), {key})
-                self.assertEqual(re.findall(r"ch_we_place_bid = \{ E = \w+ TIER = (\d) \}", call), ["1", "2", "3"])
+        ticks = re.findall(r"ch_we_tick = \{ E = (\w+) CODE = (\d) GAP = \d+ \}", monthly)
+        self.assertEqual({key: int(code) for key, code in ticks}, KEYS)
 
     def test_the_cycles_are_five_and_four_years(self):
         c = constants(read(VALUES))
         monthly = block(read(EFFECTS), "ch_we_monthly")
-        gaps = {k: int(g) for k, g in re.findall(r"ch_we_tick = \{ E = (\w+) CODE = \d CALL = \S+ GAP = (\d+) \}", monthly)}
+        gaps = {k: int(g) for k, g in re.findall(r"ch_we_tick = \{ E = (\w+) CODE = \d GAP = (\d+) \}", monthly)}
         # call, build, the gap, and the month the waiting stage takes to reach zero
         cycle = {k: c["ch_we_call_months"] + c["ch_we_build_months"] + gap + 1 for k, gap in gaps.items()}
         self.assertEqual(cycle, {"fair": 60, "games": 48, "cup": 48})
@@ -138,18 +131,13 @@ class BidTests(unittest.TestCase):
                     self.assertEqual(chance.count(f"multiply = ch_we_bid_weight_{tier}"), 2)
                     self.assertIn(f"add = ch_we_{key}_wsum", chance)
 
-    def test_a_player_is_asked_unless_a_standing_instruction_answers(self):
+    def test_a_players_standing_instruction_may_answer(self):
+        """2 bids at the call; with none set the alert asks and the World Events window takes the bid (test_world_events)."""
         tick = block(read(EFFECTS), "ch_we_tick")
-        self.assertIn("NOT = { var:ch_we_$E$_standing ?= 1 }", tick)
-        self.assertRegex(tick, r"(?s)limit = \{ var:ch_we_\$E\$_standing \?= 2 \}\s*ch_we_place_bid = \{ E = \$E\$ TIER = 1 \}\s*\}\s*"
-                               r"else = \{\s*trigger_event = \{ id = \$CALL\$ \}")
-        # the AI bids before any player is asked, so the event's chance counts its bids
+        self.assertRegex(tick, r"(?s)var:ch_we_\$E\$_standing \?= 2\s*\}\s*ch_we_place_bid = \{ E = \$E\$ TIER = 1 \}")
+        self.assertNotIn("$CALL$", tick)
+        # the AI bids before any player does, so the chance shown counts its bids
         self.assertLess(tick.index("is_ai = yes"), tick.index("is_ai = no"))
-        sgui = block(read(SGUIS), "ch_we_standing_sgui")
-        for key in KEYS:
-            self.assertIn(f"set_variable = {{ name = ch_we_{key}_standing value = 2 }}", sgui)
-            self.assertIn(f"set_variable = {{ name = ch_we_{key}_standing value = 1 }}", sgui)
-            self.assertIn(f"remove_variable = ch_we_{key}_standing", sgui)
 
 
 class HostingTests(unittest.TestCase):
@@ -305,23 +293,22 @@ class BoycottTests(unittest.TestCase):
 
 
 class PanelTests(unittest.TestCase):
-    def test_each_event_has_a_status_an_instruction_and_a_boycott_row(self):
+    def test_the_section_is_a_line_for_each_event_and_the_windows_button(self):
         widget = read(WIDGET)
         section = widget[widget.index("type te_ch_sec_worldevents = flowcontainer {"):widget.index("type te_ch_sec_breakdown = flowcontainer {")]
         custom = read(CUSTOM_LOC)
         text = loc()
-        for key, code in KEYS.items():
+        for key in KEYS:
             with self.subTest(event=key):
                 self.assertIn(f'text = "je_ch_we_{key}_row"', section)
                 self.assertIn(f"Country.GetCustom('ch_we_{key}_status')", text[f"je_ch_we_{key}_row"])
-                self.assertIn(f"Country.GetCustom('ch_we_{key}_standing_text')", section)
-                for name in (f"ch_we_{key}_status", f"ch_we_{key}_standing_text", f"ch_we_{key}_last_host_text"):
+                for name in (f"ch_we_{key}_status", f"ch_we_{key}_last_host_text"):
                     for loc_key in re.findall(r"localization_key = (\w+)", block(custom, name)):
                         self.assertIn(loc_key, text)
-        op = r"AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d)' \) \)"
-        self.assertEqual(sorted(set(re.findall(rf"GetScriptedGui\('ch_we_boycott_sgui'\)\.IsShown\( GuiScope\.SetRoot\( Country\.MakeScope \)\.{op}", section))),
-                         ["1", "2", "3"])
-        self.assertEqual(section.count("using = te_own_country_only"), 6)
+        self.assertIn('text = "je_te_wp_row"', section)
+        # the window is the player's own, so only our tab opens it
+        self.assertLess(section.index("using = te_own_country_only"), section.index("'te_popup', 'world_events'"))
+        self.assertNotIn(".Execute(", section)
 
     def test_the_panel_text_takes_no_side(self):
         # the section shows on other countries' tabs too

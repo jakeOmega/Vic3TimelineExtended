@@ -125,6 +125,8 @@ SECTIONS = {
         # Clade Citizenship's heritage parity, scaled monthly to each heritage
         # figure's gap (te_bodily_autonomy_effects.txt)
         "te_clade_parity_*",
+        # Service and Proprietary Citizenship and their amendments: the Hindu castes' acceptance limits (te_cit_caste_sync)
+        "te_cit_caste_*",
     ),
     "economy": (
         # Agricultural diffusion: arable land and yields a farming technology spreads
@@ -174,6 +176,8 @@ SECTIONS = {
         "te_demog_um_research",
         # The scientists and artists who live here (te_lum_bonus)
         "te_lum_scientists", "te_lum_artists",
+        # The seat of the World Prize (te_wp_country_month)
+        "te_wp_seat_here",
     ),
     "international": (
         # The sanctions a country enforces (the conventions, the regime terms, embargoes, the sanctions
@@ -515,7 +519,7 @@ SOURCE_GROUPS = {
     "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
     # The scientists and artists who live here (te_lum_bonus)
-    "luminaries": ("te_lum_*",),
+    "luminaries": ("te_lum_*", "te_wp_seat_here"),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
     # text, so a band split across two groups would show under the wrong flag
@@ -524,6 +528,8 @@ SOURCE_GROUPS = {
     # A Creditors' Consortium's Development Lending
     "development_lending": ("te_cred_dl_receiver_*",),
     "resettlement": ("resettlement_*",),
+    # Service and Proprietary Citizenship among the Hindu castes
+    "citizenship": ("te_cit_caste_*",),
     # Uploaded minds and Clade Citizenship's heritage parity
     "transhumanism": ("te_demog_um_*", "te_clade_parity_*"),
     # The Colonial Empire's endings, the two decisions
@@ -689,6 +695,9 @@ NOT_A_ROW = {
     "unit_army_experience_gain_mult": "Joint Exercises' own line",
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
+    # A class's acceptance limits (Service and Proprietary Citizenship among the castes): the modifier's own lines
+    "country_*_acceptance_min_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
+    "country_*_acceptance_max_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
     "country_banking_*": "the Banking tab", "country_bubble_pressure_monthly_add": "the Banking tab",
     "country_credit_standing_add": "the Banking tab", "country_finance_momentum_monthly_add": "the Banking tab",
     "country_enactment_speed_law_multicultural_mult": "the Civil Rights journal entry (Federal Protection, "

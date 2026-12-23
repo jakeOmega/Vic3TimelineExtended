@@ -64,23 +64,6 @@ ch_we_fair_status = {
 	}
 }
 
-ch_we_fair_standing_text = {
-	type = country
-	random_valid = no
-
-	text = {
-		trigger = { var:ch_we_fair_standing ?= 1 }
-		localization_key = ch_we_standing_never
-	}
-	text = {
-		trigger = { var:ch_we_fair_standing ?= 2 }
-		localization_key = ch_we_standing_modest
-	}
-	text = {
-		localization_key = ch_we_standing_ask
-	}
-}
-
 ch_we_fair_last_host_text = {
 	type = country
 	random_valid = no
@@ -138,23 +121,6 @@ ch_we_games_status = {
 	}
 }
 
-ch_we_games_standing_text = {
-	type = country
-	random_valid = no
-
-	text = {
-		trigger = { var:ch_we_games_standing ?= 1 }
-		localization_key = ch_we_standing_never
-	}
-	text = {
-		trigger = { var:ch_we_games_standing ?= 2 }
-		localization_key = ch_we_standing_modest
-	}
-	text = {
-		localization_key = ch_we_standing_ask
-	}
-}
-
 ch_we_games_last_host_text = {
 	type = country
 	random_valid = no
@@ -209,23 +175,6 @@ ch_we_cup_status = {
 	}
 	text = {
 		localization_key = ch_we_cup_status_wait
-	}
-}
-
-ch_we_cup_standing_text = {
-	type = country
-	random_valid = no
-
-	text = {
-		trigger = { var:ch_we_cup_standing ?= 1 }
-		localization_key = ch_we_standing_never
-	}
-	text = {
-		trigger = { var:ch_we_cup_standing ?= 2 }
-		localization_key = ch_we_standing_modest
-	}
-	text = {
-		localization_key = ch_we_standing_ask
 	}
 }
 

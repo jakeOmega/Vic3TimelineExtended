@@ -1,0 +1,61 @@
+﻿# Replaces the base game file of the same name (1.15.3), to take soldiers out of
+# lower_class and officers out of middle_class: a social class is what an acceptance
+# limit names (country_<class>_acceptance_min_add), and Service and Proprietary
+# Citizenship treat the army apart (#627, te_citizenship_laws.txt). Every pop type must
+# stand in exactly one class of each hierarchy; spacers' are in te_spacers_classes.txt.
+# A save made before the split loads, and its soldiers and officers move over at once
+# (seen in game, 2026-12-22: docs/testing/probes/citizenship_classes/README.md).
+upper_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = upper
+
+	allowed_professions = {
+		aristocrats
+		capitalists
+	}
+}
+
+middle_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = middle
+
+	allowed_professions = {
+		academics
+		bureaucrats
+		clergymen
+		engineers
+		farmers
+		shopkeepers
+	}
+}
+
+te_officers_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = middle
+
+	allowed_professions = {
+		officers
+	}
+}
+
+lower_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = lower
+
+	allowed_professions = {
+		clerks
+		laborers
+		machinists
+		peasants
+		slaves
+	}
+}
+
+te_soldiers_class = {
+	social_hierarchy = default_social_hierarchy
+	strata = lower
+
+	allowed_professions = {
+		soldiers
+	}
+}

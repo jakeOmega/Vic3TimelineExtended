@@ -317,6 +317,8 @@ nd_taboo_note_renunciation = {
 		}
 		nd_taboo_ledger_commit = yes
 		set_variable = { name = nd_renounced value = year }
+		# The World Prize's jury for Peace counts it (te_world_event_effects.txt).
+		te_wp_deed = { N = te_wp_deed_arms WHY = 2 }
 		debug_log = "TE_TABOO: an arsenal was given up"
 	}
 }

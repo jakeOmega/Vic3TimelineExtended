@@ -1,0 +1,18 @@
+﻿# The Hindu castes' side of the class limits of Service and Proprietary Citizenship and
+# their amendments (te_cit_caste_sync, te_citizenship_effects.txt).
+
+# Root = Country
+on_monthly_pulse_country = {
+	on_actions = {
+		te_cit_caste_monthly
+	}
+}
+
+te_cit_caste_monthly = {
+	trigger = {
+		has_social_hierarchy = british_indian_caste_system
+	}
+	effect = {
+		te_cit_caste_sync = yes
+	}
+}

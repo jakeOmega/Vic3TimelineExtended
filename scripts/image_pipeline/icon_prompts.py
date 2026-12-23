@@ -1613,8 +1613,11 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_compulsory_secondary_education": {"subject": "a pair of brass drawing compasses and a wooden set square lying on a thick closed geometry textbook", "seed": None},
         # Labor Associations (a vanilla group): borrows Right to Associate's icon until it is painted.
         "law_sectoral_bargaining": {"subject": "two fountain pens crossed over one thick bound agreement with a red ribbon marker", "seed": None},
-        # Citizenship (a vanilla group): borrows State Religion's icon until painted.
+        # Citizenship (a vanilla group): they borrow State Religion's, National Guard's and Wealth Voting's icons
+        # until painted.
         "law_confessional_citizenship": {"subject": "a closed prayer book resting on a folded passport, a string of prayer beads looped around both", "seed": None},
+        "law_service_citizenship": {"subject": "a passport tucked into the open breast pocket of a folded soldier's tunic, a plain brass medal pinned beside it", "seed": None},
+        "law_proprietary_citizenship": {"subject": "a passport lying on a rolled property deed with a red wax seal, a heavy iron house key on top", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll

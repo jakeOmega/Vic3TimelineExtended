@@ -4,13 +4,14 @@
 # STATE, on the luminary (character), all variables, so it moves with them:
 #   te_lum_job         their profession (1 to 6 scientists, 11 to 17 artists)
 #   te_lum_since       the month they made their name (te_history_month_index)
+#   te_lum_here        the month they came to live where they do
 #   te_lum_state       0 Settled, 1 Tempted, 2 Leaving, 3 Kept In (would leave,
 #                      but home has Closed Borders)
 #   te_lum_months      while Leaving, the months left
 #   te_lum_scan        months to the next look at the whole world
 #   te_lum_b_c         the country abroad that appeals to them most
 #   te_lum_h_<term>, te_lum_b_<term>   what home and that country come to on
-#                      field, accept, free, pay, lang, peace, ties, and all
+#                      field, accept, free, pay, lang, peace, ties, prize, and all
 #   te_lum_why         the biggest reason abroad leads (1 free, 2 accept,
 #                      3 field, 4 pay, 5 peace)
 #   te_lum_fx_<fix>    what would keep them, in points: free, accept, field
@@ -19,7 +20,7 @@
 #                      whom, months to the answer, set when paid in Soft Power
 #   te_lum_no (list), te_lum_no_m   who they have refused, and for how long
 # On the country: te_lum_n_sci, te_lum_n_art (how many live here), te_lum_b_sci,
-# te_lum_b_art (what they count for: a Kept In one is half), te_lum_mine (list,
+# te_lum_b_art (what they count for: a Kept In one is half, a laureate two), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
 # te_lum_p, te_lum_sci (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
 # and a player's te_lum_rows (the window's list) with its filter, order and
@@ -118,6 +119,14 @@ te_lum_world_month = {
 		owner = { save_scope_as = te_lum_home_c }
 		te_lum_one_month = yes
 	}
+	# A player with none yet has figures too, and a place.
+	every_country = {
+		limit = {
+			is_player = yes
+			NOT = { has_variable = te_lum_n_sci }
+		}
+		te_lum_count = yes
+	}
 	# Our place: one more than the countries that have more.
 	every_country = {
 		limit = {
@@ -136,6 +145,12 @@ te_lum_world_month = {
 			scope:te_lum_ranked = { change_variable = { name = te_lum_rank add = 1 } }
 		}
 	}
+	# The window's list, here and not in the country's own month, which can run
+	# before this one: the first month's list was empty (seen in game, 2026-12-22).
+	every_country = {
+		limit = { is_player = yes }
+		te_lum_rows_write = yes
+	}
 }
 
 # One luminary's month. Scope: character, saved as scope:te_lum_c; their
@@ -152,6 +167,15 @@ te_lum_one_month = {
 				clear_variable_list = te_lum_no
 			}
 		}
+	}
+	# One created without a home state (a save from before the fix, or a state
+	# that is gone) takes the capital.
+	if = {
+		limit = {
+			NOT = { exists = home_state }
+			owner = { exists = capital }
+		}
+		set_home_state = owner.capital
 	}
 	te_lum_read = { W = h FROM = te_lum_home_c }
 	# The best place abroad: looked for once a year, or when the last one is
@@ -227,6 +251,7 @@ te_lum_read = {
 	set_variable = { name = te_lum_$W$_lang value = scope:$FROM$.te_lum_t_lang }
 	set_variable = { name = te_lum_$W$_peace value = scope:$FROM$.te_lum_t_peace }
 	set_variable = { name = te_lum_$W$_ties value = scope:$FROM$.te_lum_t_ties }
+	set_variable = { name = te_lum_$W$_prize value = scope:$FROM$.te_lum_t_prize }
 	set_variable = { name = te_lum_$W$_all value = scope:$FROM$.te_lum_appeal }
 }
 
@@ -253,6 +278,14 @@ te_lum_weigh = {
 	else_if = {
 		limit = { owner = { has_law = law_type:law_closed_borders } }
 		te_lum_settle = { STATE = 3 }
+	}
+	# Too new here to go: Tempted, however far home trails.
+	else_if = {
+		limit = {
+			has_variable = te_lum_here
+			var:te_lum_here > te_lum_new_since
+		}
+		te_lum_settle = { STATE = 1 }
 	}
 	else_if = {
 		limit = { NOT = { var:te_lum_state ?= 2 } }
@@ -363,6 +396,7 @@ te_lum_move = {
 		post_notification = te_lum_arrived
 	}
 	transfer_character = scope:te_lum_dest
+	set_variable = { name = te_lum_here value = te_history_month_index }
 	te_lum_settle = { STATE = 0 }
 	te_lum_fixes_clear = yes
 	set_variable = { name = te_lum_scan value = 0 }
@@ -614,12 +648,18 @@ te_lum_create = {
 		historical = no
 		save_scope_as = te_lum_new
 		on_created = {
-			set_home_state = scope:te_lum_st
 			set_variable = { name = te_lum_since value = te_history_month_index }
+			set_variable = { name = te_lum_here value = te_history_month_index }
 			set_variable = { name = te_lum_state value = 0 }
 			set_variable = { name = te_lum_scan value = 0 }
 			add_to_global_variable_list = { name = te_lum_all target = this }
 		}
+	}
+	# After the creation: inside on_created it did not take, and the game showed
+	# NULL_STATE (2026-12-22).
+	if = {
+		limit = { exists = scope:te_lum_new }
+		scope:te_lum_new = { set_home_state = scope:te_lum_st }
 	}
 }
 
@@ -684,6 +724,11 @@ te_lum_count_one = {
 		limit = { scope:te_lum_counting = { var:te_lum_state ?= 3 } }
 		change_variable = { name = te_lum_b_$K$ add = 0.5 }
 	}
+	else_if = {
+		# A World Prize laureate counts for two.
+		limit = { scope:te_lum_counting = { has_variable = te_wp_won } }
+		change_variable = { name = te_lum_b_$K$ add = 2 }
+	}
 	else = {
 		change_variable = { name = te_lum_b_$K$ add = 1 }
 	}
@@ -727,11 +772,8 @@ te_lum_country_month = {
 		}
 	}
 	if = {
-		limit = { is_player = yes }
-		te_lum_rows_write = yes
-	}
-	else_if = {
 		limit = {
+			is_player = no
 			country_rank >= rank_value:major_power
 			te_lum_offers_open < 1
 			is_at_war = no

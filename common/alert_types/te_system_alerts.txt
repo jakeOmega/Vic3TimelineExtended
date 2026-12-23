@@ -246,6 +246,27 @@ te_seabed_claims_unused = {
 	color = green
 }
 
+# ---- World Events (world_events.md) -----------------------------------------
+# Bids are open for a World Event and we have said neither yes nor Never: the
+# window takes the bid (docs/systems/mod_systems/world_events.md).
+te_we_bids_open = {
+	script_context = player_country
+	texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+
+	valid = {
+		has_journal_entry = je_cultural_hegemony
+		OR = {
+			te_we_call_waits = { E = fair }
+			te_we_call_waits = { E = games }
+			te_we_call_waits = { E = cup }
+		}
+	}
+
+	open_panel = politics|default
+	type = alert
+	color = yellow
+}
+
 # ---- Luminaries (luminaries.md) ---------------------------------------------
 # A luminary of ours is Leaving: another country appeals to them more. The one
 # who goes soonest (te_lum_alert, chosen by te_lum_count each month), so nothing

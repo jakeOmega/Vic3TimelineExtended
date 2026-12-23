@@ -72,6 +72,14 @@ te_lum_effect_line = {
 	type = character
 	random_valid = no
 	text = {
+		trigger = { has_role = character_role_te_scientist has_variable = te_wp_won }
+		localization_key = te_lum_effect_sci_won
+	}
+	text = {
+		trigger = { has_role = character_role_te_artist has_variable = te_wp_won }
+		localization_key = te_lum_effect_art_won
+	}
+	text = {
 		trigger = { has_role = character_role_te_scientist }
 		localization_key = te_lum_effect_sci
 	}
@@ -82,6 +90,20 @@ te_lum_effect_line = {
 }
 
 # How settled they are.
+# Where they come from, which a character without a home state cannot say.
+te_lum_kind_line = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { exists = home_state }
+		localization_key = te_lum_kind_from
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_lum_row_job
+	}
+}
+
 te_lum_status_line = {
 	type = character
 	random_valid = no

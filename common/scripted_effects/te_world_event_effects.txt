@@ -1,0 +1,1040 @@
+﻿# ============================================================================
+# THE WORLD PRIZE AND THE WORLD EVENTS WINDOW: effects
+# (docs/systems/mod_systems/world_events.md)
+# ============================================================================
+# THE PRIZE. Global: te_wp_founded, te_wp_founder (a character, kept in the
+# void so that the name lasts), te_wp_co (their company), te_wp_seat (a state),
+# te_wp_next (1 Science, 2 the Arts, 3 Peace), te_wp_timer (months to the
+# award), te_wp_short (list, the short
+# list, best first), te_wp_pool (list, every candidate, during a count), te_wp_short_count,
+# te_wp_total (its points), te_wp_last_sum (the last one's).
+# On a candidate (a luminary, or a ruler for Peace): te_wp_yrs, te_wp_str,
+# te_wp_hom, te_wp_lob (the terms), te_wp_sum, te_wp_pct (on the short list
+# only), te_wp_done (has won, or was refused leave to accept: not asked again),
+# te_wp_won (accepted: the bonus doubles), te_wp_no (the country that refused).
+# On a country: te_wp_best (its best candidate), te_wp_lobbied, te_wp_pc and
+# te_wp_pc_why (points for peace, and the last deed), te_wp_rows (a player's
+# list, the window's favorites), te_wp_co_ours, te_wp_co_rank.
+# THE WINDOW. Global: te_we_store, a container that holds te_we_years (ten
+# containers, one a year), te_we_log (every record), te_we_shown (the same,
+# newest first), te_we_past_1 to te_we_past_4 (the last three of the Fair, the
+# Games, the Cup and the prize) and te_we_bid_<event> (who has bid).
+# A record (te_we_rec): te_wr_n, te_wr_y, te_wr_ev (1 to 3 the event's code, 4
+# Science, 5 the Arts, 6 Peace), te_wr_grp (1 to 4, whose list it is on),
+# te_wr_c (the country), te_wr_who (the winner), te_wr_job (what they did),
+# te_wr_out (1 to 4 ch_we_host_draw, 11 accepted, 12 refused, 21 to 23 the deed
+# for peace), te_wr_c_ok and te_wr_who_ok (1 while each still exists).
+# ============================================================================
+
+# ---- the prize's month ------------------------------------------------------
+# After te_lum_world_month. Scope: none.
+te_wp_world_month = {
+	te_wp_companies = yes
+	every_country = {
+		limit = { has_variable = te_wp_pc }
+		change_variable = { name = te_wp_pc subtract = te_wp_deed_decay }
+		if = {
+			limit = { var:te_wp_pc <= 0 }
+			remove_variable = te_wp_pc
+			remove_variable = te_wp_pc_why
+		}
+	}
+	if = {
+		limit = { has_global_variable = te_wp_founded }
+		change_global_variable = { name = te_wp_timer add = -1 }
+		te_wp_shortlist = yes
+		if = {
+			limit = { global_var:te_wp_timer <= 0 }
+			te_wp_award = yes
+			te_wp_shortlist = yes
+		}
+		else_if = {
+			limit = { global_var:te_wp_timer = 6 }
+			te_wp_ai_lobby = yes
+		}
+	}
+	else_if = {
+		limit = {
+			any_country = { has_technology_researched = mutual_funds }
+		}
+		random = {
+			chance = te_wp_found_chance
+			te_wp_found = yes
+		}
+	}
+}
+
+# Each country's largest company and its place in the world, for the card that
+# says how a prize begins; only until there is one.
+te_wp_companies = {
+	if = {
+		limit = { NOT = { has_global_variable = te_wp_founded } }
+		every_country = {
+			limit = { any_company = { always = yes } }
+			save_scope_as = te_wp_co_home
+			ordered_company = {
+				order_by = te_wp_co_order
+				max = 1
+				check_range_bounds = no
+				save_scope_as = te_wp_co_found
+				scope:te_wp_co_home = {
+					set_variable = { name = te_wp_co_ours value = scope:te_wp_co_found }
+				}
+			}
+			set_variable = { name = te_wp_co_n value = scope:te_wp_co_found.te_wp_co_order }
+		}
+		every_country = {
+			limit = {
+				is_player = yes
+				has_variable = te_wp_co_n
+			}
+			save_scope_as = te_wp_co_home
+			set_variable = { name = te_wp_co_rank value = 1 }
+			every_country = {
+				every_company = {
+					limit = { te_wp_co_order > scope:te_wp_co_home.var:te_wp_co_n }
+					scope:te_wp_co_home = { change_variable = { name = te_wp_co_rank add = 1 } }
+				}
+			}
+		}
+	}
+}
+
+# ---- the founding -----------------------------------------------------------
+# The old head of one of the world's largest companies dies and leaves the
+# fortune to a prize. They are not killed: a dead character is deleted, and the
+# prize's name with them. A successor is appointed, and the founder goes to the
+# void for good, immortal, where nothing shows them but GetLastName still reads
+# them. Scope: none.
+te_wp_found = {
+	every_country = {
+		limit = { NOT = { is_country_type = decentralized } }
+		every_company = {
+			limit = {
+				te_wp_co_size >= te_wp_founder_size
+				executive ?= {
+					is_character_alive = yes
+					age >= te_wp_founder_age
+				}
+			}
+			add_to_temporary_list = te_wp_houses
+		}
+	}
+	ordered_in_list = {
+		list = te_wp_houses
+		order_by = te_wp_co_order
+		max = 1
+		check_range_bounds = no
+		save_scope_as = te_wp_house
+	}
+	if = {
+		limit = { exists = scope:te_wp_house }
+		scope:te_wp_house = {
+			owner = { save_scope_as = te_wp_home }
+			executive = { save_scope_as = te_wp_late }
+		}
+		scope:te_wp_late = {
+			culture = { save_scope_as = te_wp_cu }
+			religion = { save_scope_as = te_wp_rel }
+		}
+		set_global_variable = { name = te_wp_founded value = te_history_month_index }
+		set_global_variable = { name = te_wp_founder value = scope:te_wp_late }
+		set_global_variable = { name = te_wp_co value = scope:te_wp_house }
+		set_global_variable = { name = te_wp_seat value = scope:te_wp_home.capital }
+		set_global_variable = { name = te_wp_next value = 1 }
+		set_global_variable = { name = te_wp_timer value = te_wp_first_months }
+		scope:te_wp_home = {
+			create_character = {
+				role = character_role_executive
+				culture = scope:te_wp_cu
+				religion = scope:te_wp_rel
+				historical = no
+				save_scope_as = te_wp_heir
+				on_created = { set_character_as_executive = scope:te_wp_house }
+			}
+		}
+		scope:te_wp_late = {
+			set_character_immortal = yes
+			place_character_in_void = 10000
+		}
+		te_wp_shortlist = yes
+		every_country = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_world_prize_events.1 }
+		}
+	}
+}
+
+# ---- the short list ---------------------------------------------------------
+# Every candidate's points, the best five and their chances, each country's own
+# best, and each player's rows. Scope: none.
+te_wp_shortlist = {
+	if = {
+		limit = { has_global_variable_list = te_wp_short }
+		every_in_global_list = {
+			variable = te_wp_short
+			limit = { is_character_alive = yes }
+			remove_variable = te_wp_pct
+		}
+		clear_global_variable_list = te_wp_short
+	}
+	set_global_variable = { name = te_wp_total value = 0 }
+	set_global_variable = { name = te_wp_short_count value = 0 }
+	set_global_variable = { name = te_wp_last_sum value = 0 }
+	if = {
+		limit = { has_global_variable_list = te_wp_pool }
+		clear_global_variable_list = te_wp_pool
+	}
+	every_country = {
+		limit = { has_variable = te_wp_best }
+		remove_variable = te_wp_best
+	}
+	if = {
+		limit = { global_var:te_wp_next = 1 }
+		te_wp_read_pool = { ROLE = te_scientist }
+	}
+	else_if = {
+		limit = { global_var:te_wp_next = 2 }
+		te_wp_read_pool = { ROLE = te_artist }
+	}
+	else = {
+		every_country = {
+			limit = {
+				has_variable = te_wp_pc
+				is_at_war = no
+				exists = ruler
+				NOT = { is_country_type = decentralized }
+				ruler = { NOT = { has_variable = te_wp_done } }
+			}
+			save_scope_as = te_wp_cc
+			ruler = {
+				set_variable = { name = te_wp_yrs value = scope:te_wp_cc.var:te_wp_pc }
+				set_variable = { name = te_wp_str value = scope:te_wp_cc.te_wp_infamy_points }
+				te_wp_read_rest = yes
+			}
+		}
+	}
+	ordered_in_global_list = {
+		variable = te_wp_pool
+		order_by = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+		min = 0
+		max = 4
+		check_range_bounds = no
+		add_to_global_variable_list = { name = te_wp_short target = this }
+		change_global_variable = { name = te_wp_total add = var:te_wp_sum }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+		change_global_variable = { name = te_wp_short_count add = 1 }
+		set_global_variable = { name = te_wp_last_sum value = var:te_wp_sum }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+	}
+	if = {
+		limit = { has_global_variable_list = te_wp_short }
+		every_in_global_list = {
+			variable = te_wp_short
+			set_variable = {
+				name = te_wp_pct
+				value = {
+					value = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+					divide = {
+						value = global_var:te_wp_total  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+						min = 1
+					}
+					multiply = 100
+				}
+			}
+		}
+	}
+	# Every one in the pool, best first: the first of a country is its best.
+	ordered_in_global_list = {
+		variable = te_wp_pool
+		order_by = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+		min = 0
+		max = 200
+		check_range_bounds = no
+		save_scope_as = te_wp_one
+		owner = {
+			if = {
+				limit = { NOT = { has_variable = te_wp_best } }
+				set_variable = { name = te_wp_best value = scope:te_wp_one }
+			}
+		}
+	}
+	every_country = {
+		limit = { is_player = yes }
+		te_wp_rows_write = yes
+	}
+	if = {
+		limit = { has_global_variable_list = te_wp_pool }
+		clear_global_variable_list = te_wp_pool
+	}
+}
+
+te_wp_read_pool = {
+	if = {
+		limit = { has_global_variable_list = te_lum_all }
+		every_in_global_list = {
+			variable = te_lum_all
+			limit = { te_wp_in_pool = { ROLE = $ROLE$ } }
+			set_variable = { name = te_wp_yrs value = te_wp_years }
+			set_variable = { name = te_wp_str value = 0 }
+			if = {
+				limit = { has_variable = te_lum_h_field }
+				set_variable = { name = te_wp_str value = var:te_lum_h_field }
+			}
+			te_wp_read_rest = yes
+		}
+	}
+}
+
+# The two terms every candidate shares, and the sum. Scope: character
+te_wp_read_rest = {
+	set_variable = { name = te_wp_hom value = 0 }
+	if = {
+		limit = {
+			has_global_variable = te_wp_seat
+			exists = global_var:te_wp_seat
+			owner = global_var:te_wp_seat.owner
+		}
+		set_variable = { name = te_wp_hom value = te_wp_home_points }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_wp_lob } }
+		set_variable = { name = te_wp_lob value = 0 }
+	}
+	set_variable = { name = te_wp_sum value = te_wp_points }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
+	add_to_global_variable_list = { name = te_wp_pool target = this }
+}
+
+# The window's favorites: the best three, and our own best after them when it is
+# not among them. Scope: country
+te_wp_rows_write = {
+	save_scope_as = te_wp_viewer
+	if = {
+		limit = { has_variable_list = te_wp_rows }
+		clear_variable_list = te_wp_rows
+	}
+	if = {
+		limit = { has_global_variable_list = te_wp_short }
+		ordered_in_global_list = {
+			variable = te_wp_short
+			order_by = var:te_wp_sum
+			min = 0
+			max = 2
+			check_range_bounds = no
+			save_scope_as = te_wp_one
+			scope:te_wp_viewer = {
+				add_to_variable_list = { name = te_wp_rows target = scope:te_wp_one }
+			}
+		}
+	}
+	if = {
+		limit = {
+			has_variable = te_wp_best
+			has_variable_list = te_wp_rows
+			NOT = { is_target_in_variable_list = { name = te_wp_rows target = var:te_wp_best } }
+		}
+		add_to_variable_list = { name = te_wp_rows target = var:te_wp_best }
+	}
+}
+
+# ---- lobbying ---------------------------------------------------------------
+# Scope: country (te_wp_can_lobby).
+te_wp_lobby = {
+	change_variable = { name = ch_soft_power subtract = te_wp_lobby_cost }
+	set_variable = { name = te_wp_lobbied value = yes }
+	var:te_wp_best = { change_variable = { name = te_wp_lob add = te_wp_lobby_points } }
+}
+
+# Six months out, an AI with Soft Power to spare speaks for its candidate.
+te_wp_ai_lobby = {
+	every_country = {
+		limit = {
+			is_ai = yes
+			te_wp_can_lobby = yes
+			ch_soft_power_value >= 300
+			te_wp_lobby_to >= 15
+		}
+		random = {
+			chance = 40
+			te_wp_lobby = yes
+		}
+	}
+	te_wp_shortlist = yes
+}
+
+# ---- the award --------------------------------------------------------------
+# A draw among the short list by points. Scope: none.
+te_wp_award = {
+	if = {
+		limit = { global_var:te_wp_short_count > 0 }
+		set_global_variable = { name = te_wp_left value = global_var:te_wp_total }
+		every_in_global_list = {
+			variable = te_wp_short
+			limit = { is_character_alive = yes }
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_wp_pick }
+					global_var:te_wp_left > 0
+				}
+				set_variable = {
+					name = te_wp_draw
+					value = {
+						value = var:te_wp_sum
+						divide = global_var:te_wp_left
+						multiply = 100
+						ceiling = yes
+					}
+				}
+				random = {
+					chance = te_wp_draw_chance
+					set_global_variable = { name = te_wp_pick value = this }
+				}
+				remove_variable = te_wp_draw
+				change_global_variable = { name = te_wp_left subtract = var:te_wp_sum }
+			}
+		}
+		if = {
+			limit = {
+				has_global_variable = te_wp_pick
+				exists = global_var:te_wp_pick
+			}
+			global_var:te_wp_pick = {
+				save_scope_as = te_wp_w
+				set_variable = { name = te_wp_done value = yes }
+				owner = { save_scope_as = te_wp_w_c }
+			}
+			te_wp_give = yes
+		}
+		remove_global_variable = te_wp_pick
+		remove_global_variable = te_wp_left
+	}
+	# The next kind, and a clean slate for lobbying.
+	set_global_variable = { name = te_wp_timer value = te_wp_gap }
+	if = {
+		limit = { global_var:te_wp_next = 3 }
+		set_global_variable = { name = te_wp_next value = 1 }
+	}
+	else = {
+		change_global_variable = { name = te_wp_next add = 1 }
+	}
+	every_country = {
+		if = {
+			limit = { has_variable = te_wp_best }
+			var:te_wp_best ?= { remove_variable = te_wp_lob }
+		}
+		remove_variable = te_wp_lobbied
+	}
+}
+
+# scope:te_wp_w has won; scope:te_wp_w_c is their country. The kind is still
+# te_wp_next.
+te_wp_give = {
+	scope:te_wp_w_c = {
+		save_scope_as = te_we_l_c
+		set_variable = { name = te_wp_ev_kind value = global_var:te_wp_next }
+	}
+	if = {
+		limit = { global_var:te_wp_next = 3 }
+		te_we_log_add = { CODE = 6 GRP = 4 OUT = 21 }
+		scope:te_we_l_new ?= {
+			set_variable = { name = te_wr_who value = scope:te_wp_w }
+			set_variable = { name = te_wr_who_ok value = 1 }
+			if = {
+				limit = { scope:te_wp_w_c = { var:te_wp_pc_why ?= 2 } }
+				set_variable = { name = te_wr_out value = 22 }
+			}
+			else_if = {
+				limit = { scope:te_wp_w_c = { var:te_wp_pc_why ?= 3 } }
+				set_variable = { name = te_wr_out value = 23 }
+			}
+		}
+		scope:te_wp_w_c = {
+			remove_variable = te_wp_pc
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = te_world_prize_events.4 }
+			}
+			else = {
+				te_wp_take_peace = yes
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { global_var:te_wp_next = 1 }
+			te_we_log_add = { CODE = 4 GRP = 4 OUT = 11 }
+		}
+		else = {
+			te_we_log_add = { CODE = 5 GRP = 4 OUT = 11 }
+		}
+		scope:te_we_l_new ?= {
+			set_variable = { name = te_wr_who value = scope:te_wp_w }
+			set_variable = { name = te_wr_who_ok value = 1 }
+			set_variable = { name = te_wr_job value = scope:te_wp_w.var:te_lum_job }
+		}
+		scope:te_wp_w = {
+			if = {
+				limit = { exists = scope:te_we_l_new }
+				set_variable = { name = te_wp_rec value = scope:te_we_l_new }
+			}
+		}
+		scope:te_wp_w_c = {
+			if = {
+				limit = { is_player = yes }
+				if = {
+					limit = { scope:te_wp_w = { te_wp_awkward = yes } }
+					trigger_event = { id = te_world_prize_events.3 }
+				}
+				else = {
+					trigger_event = { id = te_world_prize_events.2 }
+				}
+			}
+			# An AI that forbids dissent refuses more often than not.
+			else_if = {
+				limit = {
+					has_law = law_type:law_outlawed_dissent
+					scope:te_wp_w = { te_wp_awkward = yes }
+				}
+				random_list = {
+					60 = { te_wp_refuse = yes }
+					40 = {
+						te_wp_accept = yes
+						te_wp_embarrass = yes
+					}
+				}
+			}
+			else = {
+				te_wp_accept = yes
+				if = {
+					limit = { scope:te_wp_w = { te_wp_awkward = yes } }
+					te_wp_embarrass = yes
+				}
+			}
+		}
+	}
+	# Whoever else plays hears of it in the feed. This is the one place that
+	# decides who is shown an award.
+	every_country = {
+		limit = {
+			is_player = yes
+			NOT = { this = scope:te_wp_w_c }
+		}
+		set_variable = { name = te_wp_ev_kind value = global_var:te_wp_next }
+		post_notification = te_wp_awarded
+	}
+}
+
+# The winner accepts: their bonus doubles, and the country's name rises.
+# Scope: country; scope:te_wp_w the winner.
+te_wp_accept = {
+	custom_tooltip = {
+		text = te_wp_double_tt
+		scope:te_wp_w ?= { set_variable = { name = te_wp_won value = yes } }
+	}
+	if = {
+		limit = { has_modifier = te_wp_laureate }
+		remove_modifier = te_wp_laureate
+	}
+	add_modifier = { name = te_wp_laureate years = 4 }
+}
+
+# They say from the podium what they think of us.
+te_wp_embarrass = {
+	if = {
+		limit = { has_modifier = te_wp_embarrassed }
+		remove_modifier = te_wp_embarrassed
+	}
+	add_modifier = { name = te_wp_embarrassed years = 4 }
+}
+
+# Refused on their behalf.
+te_wp_refuse = {
+	custom_tooltip = {
+		text = te_wp_refuse_tt
+		scope:te_wp_w ?= {
+			set_variable = { name = te_wp_no value = prev }
+			if = {
+				limit = { exists = var:te_wp_rec }
+				var:te_wp_rec = { set_variable = { name = te_wr_out value = 12 } }
+			}
+		}
+	}
+	ig:ig_intelligentsia ?= {
+		add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+	}
+}
+
+# The prize for peace. Scope: country
+te_wp_take_peace = {
+	change_infamy = te_wp_peace_infamy
+	if = {
+		limit = { has_modifier = te_wp_peacemaker }
+		remove_modifier = te_wp_peacemaker
+	}
+	add_modifier = { name = te_wp_peacemaker years = 5 }
+}
+
+# A deed the jury for Peace counts. $N$ the points (te_wp_deed_*), $WHY$ 1 a war
+# ended by agreement, 2 warheads given up, 3 a country freed. Scope: country
+te_wp_deed = {
+	if = {
+		limit = { te_lum_on = yes }
+		if = {
+			limit = { NOT = { has_variable = te_wp_pc } }
+			set_variable = { name = te_wp_pc value = 0 }
+		}
+		change_variable = { name = te_wp_pc add = $N$ }
+		clamp_variable = { name = te_wp_pc min = 0 max = te_wp_deed_max }
+		set_variable = { name = te_wp_pc_why value = $WHY$ }
+	}
+}
+
+# A country freed: once a month at most, since a release can reach here by both
+# the game's hook and the mod's own.
+te_wp_freed_one = {
+	if = {
+		limit = { NOT = { has_variable = te_wp_freed_lock } }
+		set_variable = { name = te_wp_freed_lock value = yes days = 30 }
+		te_wp_deed = { N = te_wp_deed_free WHY = 3 }
+	}
+}
+
+# The seat's prestige: on the seat's owner and nobody else. ROOT and scope:
+# country, monthly.
+te_wp_country_month = {
+	if = {
+		limit = {
+			has_global_variable = te_wp_seat
+			exists = global_var:te_wp_seat
+			global_var:te_wp_seat.owner = this
+		}
+		if = {
+			limit = { NOT = { has_modifier = te_wp_seat_here } }
+			add_modifier = { name = te_wp_seat_here }
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_wp_seat_here }
+		remove_modifier = te_wp_seat_here
+	}
+}
+
+# The Luminaries rule switched off mid-game: no more awards. What was won stays
+# in the records. Scope: none.
+te_wp_world_teardown = {
+	remove_global_variable = te_wp_founded
+	remove_global_variable = te_wp_seat
+	remove_global_variable = te_wp_next
+	remove_global_variable = te_wp_timer
+	if = {
+		limit = { has_global_variable_list = te_wp_short }
+		clear_global_variable_list = te_wp_short
+	}
+	if = {
+		limit = {
+			has_global_variable = te_wp_founder
+			exists = global_var:te_wp_founder
+		}
+		global_var:te_wp_founder = { free_character_from_void = no }
+	}
+	remove_global_variable = te_wp_founder
+	remove_global_variable = te_wp_co
+}
+te_wp_country_teardown = {
+	if = {
+		limit = { has_modifier = te_wp_seat_here }
+		remove_modifier = te_wp_seat_here
+	}
+	remove_variable = te_wp_best
+	remove_variable = te_wp_lobbied
+	remove_variable = te_wp_pc
+	remove_variable = te_wp_pc_why
+	remove_variable = te_wp_co_ours
+	remove_variable = te_wp_co_rank
+	remove_variable = te_wp_co_n
+	if = {
+		limit = { has_variable_list = te_wp_rows }
+		clear_variable_list = te_wp_rows
+	}
+}
+
+# ---- the window's store -----------------------------------------------------
+te_we_store_make = {
+	if = {
+		limit = { NOT = { has_global_variable = te_we_store } }
+		create_container = {
+			tags = { te_we_store }
+			save_scope_as = te_we_store_new
+		}
+		if = {
+			limit = { exists = scope:te_we_store_new }
+			set_global_variable = { name = te_we_store value = scope:te_we_store_new }
+			te_we_year_make = { K = 0 }
+			te_we_year_make = { K = 1 }
+			te_we_year_make = { K = 2 }
+			te_we_year_make = { K = 3 }
+			te_we_year_make = { K = 4 }
+			te_we_year_make = { K = 5 }
+			te_we_year_make = { K = 6 }
+			te_we_year_make = { K = 7 }
+			te_we_year_make = { K = 8 }
+			te_we_year_make = { K = 9 }
+		}
+	}
+}
+te_we_year_make = {
+	create_container = {
+		tags = { te_we_year }
+		save_scope_as = te_we_year_new
+	}
+	set_global_variable = { name = te_we_year_$K$ value = scope:te_we_year_new }
+	global_var:te_we_store = {
+		add_to_variable_list = { name = te_we_years target = scope:te_we_year_new }
+	}
+}
+
+# The month: the calendar, who has bid, and which names still stand. From
+# te_we_month_on_action. Scope: none.
+te_we_month = {
+	te_we_store_make = yes
+	te_we_year_write = { K = 0 }
+	te_we_year_write = { K = 1 }
+	te_we_year_write = { K = 2 }
+	te_we_year_write = { K = 3 }
+	te_we_year_write = { K = 4 }
+	te_we_year_write = { K = 5 }
+	te_we_year_write = { K = 6 }
+	te_we_year_write = { K = 7 }
+	te_we_year_write = { K = 8 }
+	te_we_year_write = { K = 9 }
+	if = {
+		limit = { has_global_variable = ch_we_fair_stage }
+		set_global_variable = {
+			name = te_we_h
+			value = {
+				value = te_history_month_index
+				add = global_var:ch_we_fair_timer
+				if = {
+					limit = { global_var:ch_we_fair_stage < 2 }
+					add = ch_we_build_months
+				}
+				if = {
+					limit = { global_var:ch_we_fair_stage < 1 }
+					add = ch_we_call_months
+				}
+			}
+		}
+		te_we_mark = { N = 1 K = 0 CYCLE = 60 }
+		te_we_mark = { N = 1 K = 1 CYCLE = 60 }
+		te_we_mark = { N = 1 K = 2 CYCLE = 60 }
+	}
+	if = {
+		limit = { has_global_variable = ch_we_games_stage }
+		set_global_variable = {
+			name = te_we_h
+			value = {
+				value = te_history_month_index
+				add = global_var:ch_we_games_timer
+				if = {
+					limit = { global_var:ch_we_games_stage < 2 }
+					add = ch_we_build_months
+				}
+				if = {
+					limit = { global_var:ch_we_games_stage < 1 }
+					add = ch_we_call_months
+				}
+			}
+		}
+		te_we_mark = { N = 2 K = 0 CYCLE = 48 }
+		te_we_mark = { N = 2 K = 1 CYCLE = 48 }
+		te_we_mark = { N = 2 K = 2 CYCLE = 48 }
+	}
+	if = {
+		limit = { has_global_variable = ch_we_cup_stage }
+		set_global_variable = {
+			name = te_we_h
+			value = {
+				value = te_history_month_index
+				add = global_var:ch_we_cup_timer
+				if = {
+					limit = { global_var:ch_we_cup_stage < 2 }
+					add = ch_we_build_months
+				}
+				if = {
+					limit = { global_var:ch_we_cup_stage < 1 }
+					add = ch_we_call_months
+				}
+			}
+		}
+		te_we_mark = { N = 3 K = 0 CYCLE = 48 }
+		te_we_mark = { N = 3 K = 1 CYCLE = 48 }
+		te_we_mark = { N = 3 K = 2 CYCLE = 48 }
+	}
+	if = {
+		limit = { has_global_variable = te_wp_founded }
+		te_we_mark_prize = { K = 0 }
+		te_we_mark_prize = { K = 1 }
+		te_we_mark_prize = { K = 2 }
+		te_we_mark_prize = { K = 3 }
+		te_we_mark_prize = { K = 4 }
+	}
+	remove_global_variable = te_we_h
+	te_we_bidders = { E = fair }
+	te_we_bidders = { E = games }
+	te_we_bidders = { E = cup }
+	global_var:te_we_store = {
+		if = {
+			limit = { has_variable_list = te_we_log }
+			every_in_list = {
+				variable = te_we_log
+				if = {
+					limit = { NOT = { exists = var:te_wr_c } }
+					set_variable = { name = te_wr_c_ok value = 0 }
+				}
+				if = {
+					limit = {
+						var:te_wr_who_ok = 1
+						OR = {
+							NOT = { exists = var:te_wr_who }
+							var:te_wr_who ?= { is_character_alive = no }
+						}
+					}
+					set_variable = { name = te_wr_who_ok value = 0 }
+				}
+			}
+		}
+	}
+}
+
+te_we_year_write = {
+	global_var:te_we_year_$K$ = {
+		set_variable = {
+			name = te_wy_y
+			value = {
+				value = year
+				add = $K$
+			}
+		}
+		set_variable = { name = te_wy_1 value = 0 }
+		set_variable = { name = te_wy_2 value = 0 }
+		set_variable = { name = te_wy_3 value = 0 }
+		set_variable = { name = te_wy_4 value = 0 }
+		set_variable = { name = te_wy_b1 value = 0 }
+		set_variable = { name = te_wy_b2 value = 0 }
+		set_variable = { name = te_wy_b3 value = 0 }
+	}
+}
+
+# Event $N$'s holding $K$ cycles on from the next (global_var:te_we_h, its
+# month), and the opening of its bids, on the years they fall in. A call that
+# has already closed is not marked.
+te_we_mark = {
+	global_var:te_we_store = {
+		every_in_list = {
+			variable = te_we_years
+			if = {
+				limit = {
+					var:te_wy_y = {
+						value = global_var:te_we_h
+						add = {
+							value = $CYCLE$
+							multiply = $K$
+						}
+						divide = 12
+						floor = yes
+					}
+				}
+				set_variable = { name = te_wy_$N$ value = 1 }
+			}
+			if = {
+				limit = {
+					te_history_month_index <= {
+						value = global_var:te_we_h
+						add = {
+							value = $CYCLE$
+							multiply = $K$
+						}
+						subtract = ch_we_build_months
+					}
+					var:te_wy_y = {
+						value = global_var:te_we_h
+						add = {
+							value = $CYCLE$
+							multiply = $K$
+						}
+						subtract = ch_we_build_months
+						subtract = ch_we_call_months
+						divide = 12
+						floor = yes
+					}
+				}
+				set_variable = { name = te_wy_b$N$ value = 1 }
+			}
+		}
+	}
+}
+
+te_we_mark_prize = {
+	global_var:te_we_store = {
+		every_in_list = {
+			variable = te_we_years
+			limit = {
+				var:te_wy_y = {
+					value = te_wp_gap
+					multiply = $K$
+					add = te_history_month_index
+					add = global_var:te_wp_timer
+					divide = 12
+					floor = yes
+				}
+			}
+			set_variable = {
+				name = te_wy_4
+				value = {
+					value = global_var:te_wp_next
+					subtract = 1
+					add = $K$
+					modulo = 3
+					add = 1
+				}
+			}
+		}
+	}
+}
+
+# Who has bid for $E$, as the card's flags read them.
+te_we_bidders = {
+	if = {
+		limit = { has_global_variable = te_we_store }
+		global_var:te_we_store = {
+			if = {
+				limit = { has_variable_list = te_we_bid_$E$ }
+				clear_variable_list = te_we_bid_$E$
+			}
+		}
+		every_country = {
+			limit = { has_variable = ch_we_$E$_bid }
+			save_scope_as = te_we_bidder
+			global_var:te_we_store = {
+				add_to_variable_list = { name = te_we_bid_$E$ target = scope:te_we_bidder }
+			}
+		}
+	}
+}
+
+# ---- the records ------------------------------------------------------------
+# One more line for Past Hosts and Winners: $CODE$ the event, $GRP$ whose list,
+# $OUT$ how it went, scope:te_we_l_c the country. Leaves scope:te_we_l_new, the
+# record. Scope: any.
+te_we_log_add = {
+	te_we_store_make = yes
+	if = {
+		limit = { NOT = { has_global_variable = te_we_log_count } }
+		set_global_variable = { name = te_we_log_count value = 0 }
+	}
+	change_global_variable = { name = te_we_log_count add = 1 }
+	create_container = {
+		tags = { te_we_rec }
+		save_scope_as = te_we_l_new
+	}
+	if = {
+		limit = { exists = scope:te_we_l_new }
+		scope:te_we_l_new = {
+			set_variable = { name = te_wr_n value = global_var:te_we_log_count }
+			set_variable = { name = te_wr_y value = year }
+			set_variable = { name = te_wr_ev value = $CODE$ }
+			set_variable = { name = te_wr_grp value = $GRP$ }
+			set_variable = { name = te_wr_out value = $OUT$ }
+			set_variable = { name = te_wr_c value = scope:te_we_l_c }
+			set_variable = { name = te_wr_c_ok value = 1 }
+			set_variable = { name = te_wr_who_ok value = 0 }
+			set_variable = { name = te_wr_job value = 0 }
+		}
+		global_var:te_we_store = {
+			add_to_variable_list = { name = te_we_log target = scope:te_we_l_new }
+			# The oldest goes once there are too many.
+			if = {
+				limit = { variable_list_size = { name = te_we_log target > te_we_log_max } }
+				ordered_in_list = {
+					variable = te_we_log
+					order_by = te_we_log_oldest
+					max = 1
+					check_range_bounds = no
+					save_scope_as = te_we_l_old
+				}
+				remove_list_variable = { name = te_we_log target = scope:te_we_l_old }
+			}
+			te_we_shown_write = yes
+			te_we_past_write = { GRP = $GRP$ }
+			if = {
+				limit = { exists = scope:te_we_l_old }
+				scope:te_we_l_old = { destroy_container = yes }
+			}
+		}
+		scope:te_we_l_c = {
+			if = {
+				limit = { scope:te_we_l_new = { var:te_wr_grp < 4 } }
+				te_we_tally = { K = hosted }
+			}
+			else = {
+				te_we_tally = { K = won }
+			}
+		}
+	}
+}
+te_we_tally = {
+	if = {
+		limit = { NOT = { has_variable = te_we_n_$K$ } }
+		set_variable = { name = te_we_n_$K$ value = 0 }
+	}
+	change_variable = { name = te_we_n_$K$ add = 1 }
+}
+
+# The window reads the records newest first. Scope: the store.
+te_we_shown_write = {
+	if = {
+		limit = { has_variable_list = te_we_shown }
+		clear_variable_list = te_we_shown
+	}
+	ordered_in_list = {
+		variable = te_we_log
+		order_by = te_we_log_order
+		min = 0
+		max = 60
+		check_range_bounds = no
+		save_scope_as = te_we_l_one
+		global_var:te_we_store = {
+			add_to_variable_list = { name = te_we_shown target = scope:te_we_l_one }
+		}
+	}
+}
+# And a card its last three.
+te_we_past_write = {
+	if = {
+		limit = { has_variable_list = te_we_past_$GRP$ }
+		clear_variable_list = te_we_past_$GRP$
+	}
+	ordered_in_list = {
+		variable = te_we_log
+		limit = { var:te_wr_grp = $GRP$ }
+		order_by = te_we_log_order
+		min = 0
+		max = 2
+		check_range_bounds = no
+		save_scope_as = te_we_l_one
+		global_var:te_we_store = {
+			add_to_variable_list = { name = te_we_past_$GRP$ target = scope:te_we_l_one }
+		}
+	}
+}
+
+# The record of a year just held, from ch_we_tick: $E$, its code, and
+# scope:ch_we_host, whose var:ch_we_host_draw says how it went.
+te_we_log_host = {
+	scope:ch_we_host = {
+		save_scope_as = te_we_l_c
+		set_variable = { name = te_we_$E$_year value = yes days = 365 }
+	}
+	te_we_log_add = { CODE = $CODE$ GRP = $CODE$ OUT = 1 }
+	scope:te_we_l_new ?= {
+		set_variable = { name = te_wr_out value = scope:ch_we_host.var:ch_we_host_draw }
+	}
+}

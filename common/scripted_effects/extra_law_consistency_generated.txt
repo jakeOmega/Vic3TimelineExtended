@@ -2449,6 +2449,63 @@ te_fix_inconsistent_laws = {
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_colonial_slavery
+					has_law = law_type:law_hindu_caste_enforced
+					has_law = law_type:law_hindu_caste_codified
+					has_law = law_type:law_strict_edo_system
+					has_law = law_type:law_intermediate_edo_system
+					has_law = law_type:law_lax_edo_system
+				}
+				has_technology_researched = corporate_charters
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_proprietary_citizenship
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_national_supremacy
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_service_citizenship  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_service_citizenship
+			OR = {
+				has_law = law_type:law_hindu_caste_enforced
+				has_law = law_type:law_hindu_caste_codified
+				has_law = law_type:law_strict_edo_system
+				has_law = law_type:law_intermediate_edo_system
+				has_law = law_type:law_lax_edo_system
+			}
+		}
+		if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_racial_segregation
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_proprietary_citizenship  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_proprietary_citizenship
+			OR = {
+				has_law = law_type:law_colonial_slavery
+				has_law = law_type:law_hindu_caste_enforced
+				has_law = law_type:law_hindu_caste_codified
+				has_law = law_type:law_strict_edo_system
+				has_law = law_type:law_intermediate_edo_system
+				has_law = law_type:law_lax_edo_system
+			}
+		}
+		if = {
 			limit = { always = yes }
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_national_supremacy
@@ -5349,6 +5406,32 @@ te_fix_inconsistent_laws = {
 	}
 
 	# ---- lawgroup_slavery ----
+	# Active: law_colonial_slavery  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_colonial_slavery
+			OR = {
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_slave_trade
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_legacy_slavery
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_slavery_banned
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
 	# Active: law_debt_slavery  ->  detect violation, cascade replacements
 	if = {
 		limit = {
@@ -5381,9 +5464,19 @@ te_fix_inconsistent_laws = {
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
-			limit = { always = yes }
+			limit = {
+				NOR = {
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_colonial_slavery
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_slavery_banned
 			remove_variable = te_law_sweep_replacing
 		}
 	}
@@ -5420,14 +5513,69 @@ te_fix_inconsistent_laws = {
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
-			limit = { always = yes }
+			limit = {
+				NOR = {
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_colonial_slavery
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_slavery_banned
 			remove_variable = te_law_sweep_replacing
 		}
 	}
 
 	# ---- lawgroup_caste_hegemony ----
+	# Active: law_hindu_caste_enforced  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_hindu_caste_enforced
+			OR = {
+				has_law = law_type:law_service_citizenship
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_hindu_caste_codified
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_hindu_caste_not_enforced
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_hindu_caste_codified  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_hindu_caste_codified
+			OR = {
+				has_law = law_type:law_service_citizenship
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = { always = yes }
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_hindu_caste_not_enforced
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
 	# Active: law_affirmative_action  ->  detect violation, cascade replacements
 	if = {
 		limit = {
@@ -5442,6 +5590,106 @@ te_fix_inconsistent_laws = {
 			limit = { always = yes }
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_hindu_caste_not_enforced
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# ---- lawgroup_edo_social_system ----
+	# Active: law_strict_edo_system  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_strict_edo_system
+			OR = {
+				has_law = law_type:law_service_citizenship
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_intermediate_edo_system
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_lax_edo_system
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_intermediate_edo_system  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_intermediate_edo_system
+			OR = {
+				has_law = law_type:law_service_citizenship
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_lax_edo_system
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_strict_edo_system
+			remove_variable = te_law_sweep_replacing
+		}
+	}
+
+	# Active: law_lax_edo_system  ->  detect violation, cascade replacements
+	if = {
+		limit = {
+			has_law = law_type:law_lax_edo_system
+			OR = {
+				has_law = law_type:law_service_citizenship
+				has_law = law_type:law_proprietary_citizenship
+			}
+		}
+		if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_intermediate_edo_system
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				NOR = {
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_strict_edo_system
 			remove_variable = te_law_sweep_replacing
 		}
 	}
@@ -5486,6 +5734,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_racial_segregation
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 			set_variable = te_law_sweep_replacing
@@ -5500,6 +5750,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 				has_technology_researched = urbanization
 			}
@@ -5553,6 +5805,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_racial_segregation
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 			set_variable = te_law_sweep_replacing
@@ -5567,6 +5821,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 				has_technology_researched = urbanization
 			}
@@ -5593,6 +5849,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 		}
@@ -5606,6 +5864,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_racial_segregation
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 			set_variable = te_law_sweep_replacing
@@ -5633,6 +5893,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_racial_segregation
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 		}
@@ -5644,6 +5906,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 				has_technology_researched = urbanization
 			}
@@ -5672,6 +5936,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 		}
@@ -5694,6 +5960,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_national_supremacy
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 			}
 		}
@@ -5707,6 +5975,8 @@ te_fix_inconsistent_laws = {
 					has_law = law_type:law_confessional_citizenship
 					has_law = law_type:law_cultural_exclusion
 					has_law = law_type:law_multicultural
+					has_law = law_type:law_service_citizenship
+					has_law = law_type:law_proprietary_citizenship
 				}
 				has_technology_researched = human_rights
 			}
