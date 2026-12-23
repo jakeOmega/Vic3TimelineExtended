@@ -595,7 +595,8 @@ TYPE_ROWS = {
             "state_education_access_add",
         ),
         "acceptance": (
-            "country_acceptance_not_homeland_add", "country_acceptance_shared_heritage_trait_add",
+            "country_acceptance_not_homeland_add", "country_acceptance_homeland_add",
+            "country_acceptance_shared_heritage_trait_add",
             "country_acceptance_shared_heritage_trait_group_add", "country_acceptance_no_shared_heritage_trait_add",
         ),
         "unrest": (
