@@ -70,7 +70,7 @@ character_role_te_star = {
 
 # An explorer of the base game's expeditions holds this beside their command.
 character_role_te_pioneer = {
-	texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+	texture = "gfx/interface/icons/luminaries_icons/explorer.dds"
 
 	# Below every role of the game's own but above Notable and Politician, so a
 	# luminary reads as one unless they come to rule, command or run a firm.
