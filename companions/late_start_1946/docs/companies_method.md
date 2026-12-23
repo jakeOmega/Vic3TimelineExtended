@@ -86,7 +86,7 @@ percent either way, because trade in it settles differently after any change. No
 
 `build_companies.py wanted` prints the current list. After 18ed049 the gaps that history argues against, whatever the
 companies need, are: South Africa without gold; Saudi Arabia and Kuwait without oil, and Iran and Iraq with next to none;
-Japan without silk; Bolivia with one mine; Chile and Austria without arms factories. Thirteen more companies are a few
+Japan without silk; Bolivia with one mine; Chile and Austria without arms factories. Fifteen more companies are a few
 levels short of five, in Cuba, Brazil, Sweden, Switzerland, Denmark, the German zones and elsewhere.
 
 ## To check in the game
