@@ -35,6 +35,19 @@ class DetectionTests(unittest.TestCase):
                           "t.txt")
         self.assertEqual(len(flags), 1)
 
+    def test_flags_a_bare_trigger_beside_the_sum(self):
+        flags = scan_text(
+            "random_list = { 0 = { modifier = {\n add = 10\n has_variable = x\n NOT = { has_variable = y }\n"
+            " scope:z = { relations:ROOT < 0 }\n gdp > 5\n } } }", "t.txt")
+        self.assertEqual([(f.line, f.token) for f in flags],
+                         [(3, "has_variable"), (4, "NOT"), (5, "scope:z"), (6, "gdp")])
+
+    def test_flags_a_bare_trigger_in_an_if_chain(self):
+        flags = scan_text(
+            "random_list = { 0 = { modifier = { if = { limit = { a = yes } add = 1 b = yes } "
+            "else = { subtract = { value = gdp divide = 2 } } } } }", "t.txt")
+        self.assertEqual([f.token for f in flags], ["b"])
+
     def test_if_limit_form_is_clean(self):
         self.assertEqual(scan_text(
             "random_list = {\n"
