@@ -20,6 +20,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
+| `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START` lines give each large country's GDP, population, standard of living and budget. Compare them with
 `data/economy/`.
@@ -34,3 +35,6 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
+- **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
+  to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
+  brings Canada in, and declining keeps the Commonwealth bloc.

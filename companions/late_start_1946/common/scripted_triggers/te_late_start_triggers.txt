@@ -1,0 +1,20 @@
+﻿# Any scope. The United States leads a bloc of NATO's kind.
+te_late_start_nato_stands = {
+	c:USA ?= {
+		is_power_bloc_leader = yes
+		power_bloc ?= { has_identity = identity:identity_military_treaty_organization }
+	}
+}
+
+# Country scope
+te_late_start_has_american_pact = {
+	any_scope_treaty = {
+		binds = c:USA
+		any_scope_article = {
+			OR = {
+				has_type = alliance
+				has_type = defensive_pact
+			}
+		}
+	}
+}

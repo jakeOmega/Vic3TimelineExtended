@@ -237,3 +237,76 @@ te_late_start_join_un = {
 		}
 	}
 }
+
+# Country scope: ends the bloc it leads. Script can leave one too, but the next member would then inherit it.
+te_late_start_quit_bloc = {
+	if = {
+		limit = { is_power_bloc_leader = yes }
+		power_bloc = { destroy_power_bloc = yes }
+	}
+	else_if = {
+		limit = {
+			is_in_power_bloc = yes
+			is_subject = no
+		}
+		leave_power_bloc = yes
+	}
+}
+
+# Any scope. A subject is left out because it follows its overlord, and a member of the Soviet bloc because it has chosen.
+te_late_start_invite_to_nato = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { c:RUS ?= { is_in_same_power_bloc = c:$TAG$ } }
+				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+			}
+		}
+		c:$TAG$ = {
+			if = {
+				limit = {
+					c:GBR ?= this
+					is_power_bloc_leader = yes
+				}
+				trigger_event = { id = te_late_start.12 popup = yes }
+			}
+			else = {
+				trigger_event = { id = te_late_start.11 popup = yes }
+			}
+		}
+	}
+}
+
+te_late_start_offer_pact = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				is_subject = no
+				NOT = { te_late_start_has_american_pact = yes }
+				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+			}
+		}
+		c:$TAG$ = { trigger_event = { id = te_late_start.16 popup = yes } }
+	}
+}
+
+# Country scope
+te_late_start_american_pact = {
+	if = {
+		limit = {
+			exists = c:USA
+			NOT = { te_late_start_has_american_pact = yes }
+		}
+		create_treaty = {
+			name = te_late_start_treaty_american_pact
+			first_country = c:USA
+			second_country = ROOT
+			is_draft = no
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+			}
+		}
+	}
+}

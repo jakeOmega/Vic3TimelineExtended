@@ -250,20 +250,21 @@ class SettlementsTest(unittest.TestCase):
         cls.events = read("events/te_late_start_events.txt")
         cls.pulse = read("common/on_actions/zz_te_late_start_on_actions.txt")
         cls.effects = "".join(read(f"common/scripted_effects/{p.name}") for p in (MOD / "common" / "scripted_effects").iterdir())
+        cls.triggers = "".join(read(f"common/scripted_triggers/{p.name}") for p in (MOD / "common" / "scripted_triggers").iterdir())
         cls.loc = (MOD / "localization" / "english" / "te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
 
     def test_every_event_is_sent(self):
         events = set(re.findall(r"^(te_late_start\.\d+) = {", self.events, re.M))
-        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events)))
+        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events + self.effects)))
 
     def test_every_text_exists(self):
-        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events))
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events + self.effects))
         modifiers = {"te_late_start_army_overruled"}
         self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
 
-    def test_every_effect_called_exists(self):
-        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects))
-        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects, re.M)))
+    def test_every_effect_and_trigger_called_exists(self):
+        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects + self.triggers))
+        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects + self.triggers, re.M)))
 
     def test_provinces_moved_by_an_event_are_in_their_state(self):
         owners = load_tool().ownership()

@@ -272,5 +272,17 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_9
 			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
 		}
+		# NATO was signed on April 4, 1949. The offer waits for a Soviet bloc to stand against, and needs the DLC for blocs
+		if = {
+			limit = {
+				game_date >= 1949.3.20
+				NOT = { has_global_variable = te_late_start_sent_10 }
+				has_dlc_feature = power_bloc_features
+				c:USA ?= { is_subject = no }
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			set_global_variable = te_late_start_sent_10
+			c:USA = { trigger_event = { id = te_late_start.10 popup = yes } }
+		}
 	}
 }
