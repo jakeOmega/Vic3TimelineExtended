@@ -1086,13 +1086,16 @@ RME = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Catholic (another faith keeps the tag name)
 		name = dyn_c_rme_holy_roman_see
 		adjective = RME_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				country_has_state_religion = rel:catholic
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1210,13 +1213,21 @@ SVB = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Buddhist (another faith keeps the tag name)
 		name = dyn_c_svb_dhamma_realm_of_suvarnabhumi
 		adjective = SVB_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:mahayana
+					country_has_state_religion = rel:theravada
+					country_has_state_religion = rel:gelugpa
+					country_has_state_religion = rel:custom_religion_buddhist
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1312,13 +1323,22 @@ CLT = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_clt_celtic_church_state
 		adjective = CLT_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1374,13 +1394,21 @@ TNU = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Muslim (another faith keeps the tag name)
 		name = dyn_c_tnu_caliphate_of_turan
 		adjective = TNU_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+					country_has_state_religion = rel:custom_religion_muslim
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1436,13 +1464,22 @@ AZA = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_aza_azanian_church_state
 		adjective = AZA_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1498,13 +1535,21 @@ FUL = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Muslim (another faith keeps the tag name)
 		name = dyn_c_ful_sahelian_caliphate
 		adjective = FUL_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+					country_has_state_religion = rel:custom_religion_muslim
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1622,13 +1667,22 @@ FRK = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_frk_carolingian_church_state
 		adjective = FRK_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1684,13 +1738,16 @@ ARE = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Armenian Church (another faith keeps the tag name)
 		name = dyn_c_are_holy_see_of_armenia
 		adjective = ARE_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				country_has_state_religion = rel:oriental_orthodox
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1746,13 +1803,22 @@ KGE = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_kge_kongo_church_state
 		adjective = KGE_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1808,13 +1874,21 @@ DUR = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Muslim (another faith keeps the tag name)
 		name = dyn_c_dur_greater_afghan_emirate
 		adjective = DUR_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+					country_has_state_religion = rel:custom_religion_muslim
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1870,13 +1944,21 @@ HIM = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Buddhist (another faith keeps the tag name)
 		name = dyn_c_him_himalayan_dharma_realm
 		adjective = HIM_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:mahayana
+					country_has_state_religion = rel:theravada
+					country_has_state_religion = rel:gelugpa
+					country_has_state_religion = rel:custom_religion_buddhist
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -1994,13 +2076,22 @@ SAM = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_sam_south_american_church_state
 		adjective = SAM_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -2118,13 +2209,22 @@ LTU = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_ltu_latin_church_state
 		adjective = LTU_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -2304,13 +2404,22 @@ ATU = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Christian (another faith keeps the tag name)
 		name = dyn_c_atu_atlantic_church_state
 		adjective = ATU_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:custom_religion_christian
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
