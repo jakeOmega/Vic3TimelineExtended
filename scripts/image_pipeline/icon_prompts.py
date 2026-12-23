@@ -1612,7 +1612,8 @@ ICONS: dict[str, dict[str, dict]] = {
         # icon until icon batch 10 (2026-11-06) painted its own.
         "law_prescribed_form": {"subject": "a row of identical plain grey artist's mannequins standing shoulder to shoulder on one long wooden stand", "seed": 1},
         # Migration (a vanilla group).
-        "law_border_inspection": {"subject": "a brass stethoscope coiled on top of a closed dark brown leather suitcase", "seed": 0},
+        # The shadow inside the tube loop stayed in the cut-out: `see_through` clears it, below the brass earpiece.
+        "law_border_inspection": {"subject": "a brass stethoscope coiled on top of a closed dark brown leather suitcase", "seed": 0, "see_through": (0.697, 0.291, 0.775, 0.419)},
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": 3},
         "law_selective_immigration": {"subject": "a small closed passport booklet with a plain band, lying on a thick rolled diploma tied with a wide ribbon", "seed": 2},
         "law_national_quotas": {"subject": "a chunky wooden abacus with a thick dark frame and rows of large round beads", "seed": 2},
@@ -2187,7 +2188,8 @@ ICONS: dict[str, dict[str, dict]] = {
     "religion": {
         "custom_religion_christian": {"subject": "a thick aged gold chalice with a wide bowl, a round loaf of bread leaning against its foot", "seed": 3},
         "custom_religion_muslim": {"subject": "a stout aged brass mosque lantern with dark green glass panes and a domed top", "seed": 2},
-        "custom_religion_jewish": {"subject": "a thick aged gold seven-branched candelabrum with a broad stepped base", "seed": 1},
+        # The base cast a shadow at its left: `foot` keeps the bottom step alone (it is square, so ry is near zero).
+        "custom_religion_jewish": {"subject": "a thick aged gold seven-branched candelabrum with a broad stepped base", "seed": 1, "foot": (0.5088, 0.8838, 0.1919, 0.003, 0.84)},
         "custom_religion_eastern": {"subject": "a thick round green jade disc with a round hole in the middle, covered in rows of raised round dots", "seed": 1},
         "custom_religion_animist": {"subject": "a broad carved wooden spirit mask ringed by large thick feathers in muted red and green", "seed": 2},
         "custom_religion_buddhist": {"subject": "a large open lotus flower carved in stone with dusky pink petals, with a round aged gold seed pod in its centre", "seed": 0},
