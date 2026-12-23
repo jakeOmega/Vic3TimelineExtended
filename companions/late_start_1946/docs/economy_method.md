@@ -15,6 +15,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 3. **Buildings.** A linear program picks how many levels of each building, and which production methods, make every
    market produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
+   What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between markets, and trade centers are sized to that.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
    Government offices, universities, railways, power plants and ports follow population and what the state's buildings
@@ -24,7 +25,6 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 ## What it leaves rough
 
-- Armies, navies and their barracks come in phase 3, and so do the arms factories that supply them.
 - Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
   have their real populations and an estimated industry.
 - War damage is only in the income figures.

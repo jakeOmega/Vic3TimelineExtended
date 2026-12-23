@@ -18,6 +18,14 @@ MOD = REPO / "companions" / "late_start_1946"
 
 # What tools/build_economy.py writes. It needs SciPy, which CI does not have, so EconomyTest reads its files instead.
 ECONOMY = ("pops", "population", "buildings", "production_methods")
+# Written by hand, unlike everything else in the history and localization folders
+BY_HAND = (
+    "common/history/extra_history.txt",
+    "common/history/diplomacy/te_late_start_relations.txt",
+    "common/history/treaties/te_late_start_treaties.txt",
+    "common/history/power_blocs/te_late_start_power_blocs.txt",
+    "localization/english/te_late_start_l_english.yml",
+)
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
     "ai buildings characters conscription countries cultures diplomacy diplomatic_plays global government_setup "
@@ -53,11 +61,18 @@ class MapTablesTest(unittest.TestCase):
         outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
-        written = set(outputs) | {MOD / "common" / "history" / "extra_history.txt"}
+        written = set(outputs) | {MOD / name for name in BY_HAND}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
         for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
+
+    def test_history_written_by_hand_names_countries_on_the_map(self):
+        on_map = {tag.rstrip("*") for owners in self.build.ownership().values() for tag in owners}
+        for name in BY_HAND[:-1]:
+            text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
+            self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
+            self.assertEqual(text.count("{"), text.count("}"), name)
 
     def test_vanilla_history_is_dropped_where_ours_replaces_it(self):
         metadata = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8"))
