@@ -24,6 +24,11 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_month` | The first month passed | The crash log |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
+| `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
+| `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
+| `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
+| `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
+| `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
@@ -39,6 +44,12 @@ beside the real incomes.
   standards sank from the second month, and peasants rose in every big country (3% to 18% in the US). The market lines are
   new since: gluts would mean too few buyers, shortages a good the building model missed, and half-empty buildings with
   normal prices too few workers.
+- **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
+  time from the lobby to the map with an earlier test game's.
+- **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
+  has a notch at the men of the war.
+- **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
+  is headed.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
   India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
   the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
@@ -62,6 +73,11 @@ beside the real incomes.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
+- **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
+  Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
+  high inflation, such as Mexico, Ecuador and Morocco, may break early.
+- **The loan.** As the US, `event te_late_start.21`, then as Britain `te_late_start.22`: Britain's debt falls by about 9% of
+  its GDP and America's gold by the same sum. `event te_late_start.25` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates

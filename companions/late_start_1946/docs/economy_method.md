@@ -29,6 +29,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    and picks what each center makes to fit the buyers.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between countries. Trade centers are sized to what crosses the border
    of a whole market, and sit in its leading country.
+   Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
+   they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
@@ -56,7 +58,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 - Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
   have their real populations and an estimated industry.
 - Railways are sized for infrastructure, so transportation is cheap in rich countries.
-- War damage is only in the income figures.
+- War damage is in the income figures, and the states start devastated too ([war_damage_method.md](war_damage_method.md)).
+  Buildings are not yet sized for that, so the hardest-hit countries start up to 9% below their income.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
 - The game works out wealth and literacy again when a new game starts. Wealth comes out much lower in rich countries, and
   literacy between 20% and 40% everywhere, whatever the tables say: Americans at 29% in place of 96%, Ethiopians at 21% in

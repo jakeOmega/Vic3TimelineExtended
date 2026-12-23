@@ -139,3 +139,10 @@ te_late_start_money_cycle = {
 		add = var:finance_cycle_value
 	}
 }
+
+# State scope: devastation in points, for the war damage self-checks
+
+te_late_start_devastation_points = {
+	value = devastation
+	multiply = 100
+}

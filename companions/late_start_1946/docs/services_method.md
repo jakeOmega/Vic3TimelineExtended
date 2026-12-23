@@ -37,10 +37,9 @@ total beside what its offices make, and **`needed`: the offices that make 1.2 ti
 stops building them. `bureaucracy(tag, owned, one).needed` gives the same to another tool. It leaves out generals and
 admirals the game makes up itself, and offices that lack workers.
 
-Offices follow population alone in `tools/build_economy.py`, and that doesn't fit: the Soviet Union, the United States,
-Yugoslavia, China, Romania and the Philippines come out well short, and Iran, Morocco and Portugal have too many. A
-country that is short wastes taxes from the first day. China would need the most offices of all for a single level of its
-13 services, because each costs it 4,200. Dropping laws it hardly enforced would help more than offices would.
+`tools/build_economy.py` builds that many offices, so rerun it after a change to the table, the laws or the technologies:
+a country that is short wastes taxes from the first day. One service level costs China 4,200, so it starts without the
+laws it had on paper and hardly enforced: factory inspection, wage support, and ministries of commerce and labor.
 
 ## Debt and gold
 

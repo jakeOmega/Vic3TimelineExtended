@@ -158,7 +158,8 @@ def buildings() -> tuple[Counter, Counter, Counter]:
     for path in sorted((HISTORY / "buildings").glob("*.txt")):
         for part in path.read_text(encoding="utf-8-sig").split("create_building = {")[1:]:
             building = re.search(r'building = "?(\w+)', part)[1]
-            for tag, levels in re.findall(r'country = "c:(\w+)" levels = (\d+)', part):
+            # Its investors, landowners and workers own the rest, whose lines name the country too
+            for tag, levels in re.findall(r'country = \{ country = "c:(\w+)" levels = (\d+)', part):
                 (offices if building == OFFICE else owned)[tag] += int(levels)
                 if building == OFFICE:
                     made[tag] += int(levels) * next(n for m, n in OFFICE_METHODS.items() if m in part)
@@ -235,9 +236,10 @@ class Bureaucracy(NamedTuple):
 
 
 @cache
-def bureaucracy(tag: str, owned: int | None = None, one: float | None = None) -> Bureaucracy:
-    """From the written buildings, or for other plans: `owned` levels besides offices, and offices that make `one` each."""
-    have, hundreds = modifiers(tag), people()[tag] / 100000
+def bureaucracy(tag: str, owned: int | None = None, one: float | None = None, inside: float | None = None) -> Bureaucracy:
+    """From the written buildings and people, or for other plans: `owned` levels besides offices, offices that make `one`
+    each, and `inside` people in incorporated states."""
+    have, hundreds = modifiers(tag), (people()[tag] if inside is None else inside) / 100000
     all_owned, offices, made = buildings()
     if owned is None:
         owned = all_owned[tag]

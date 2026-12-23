@@ -11,11 +11,9 @@ crash, the last three to August 1947.
   Workshop mod Cold War Era (1950) works this way on game 1.15.3.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
-- `debug.log` carries these `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy`, `late_start_power`,
-  `late_start_treasuries`, `late_start_services`, `late_start_money` and `late_start_currency_areas`, and `late_start_punjab` in the month
-  after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
-  If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+- `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
+  month, and `late_start_punjab` in the month after India is divided. The playtest list says what each means.
+  `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -51,6 +49,20 @@ since laws decide which services a country has, and after a change to literacy o
 `tools/build_money.py` writes them. [docs/money_method.md](docs/money_method.md) has the rules. Run it after
 `build_nations.py`, since a country needs paper money to have a row.
 
+## Companies
+
+`data/companies.csv` scores the companies of each country and says which ones it starts with.
+`tools/build_companies.py` hands them buildings out of what `build_economy.py` made and founds them, as that tool's last step.
+[docs/companies_method.md](docs/companies_method.md) has the score, the rules and what the companies do to the economy.
+
+## Ages
+
+The main mod's census keeps each state's people by age and sex. `data/ages/` has the UN's figures for 1946 and says which
+country's ages each territory takes, so the Soviet Union opens with two men to three women of working age.
+[docs/ages_method.md](docs/ages_method.md) has the rules. `tools/build_ages.py` writes
+`common/scripted_effects/te_demog_start_ring.txt`, which replaces the main mod's file of that name. Run it after an edit
+to `data/ages/` or to the map; `build_ages.py report` shows what the ages do to each country's workforce.
+
 ## Merged cultures
 
 Americans, Germans, Italians and the French start as one culture each, with the main mod's four culture merges complete.
@@ -60,6 +72,12 @@ old culture's religion where it differs. A new row also needs its line in `commo
 have no starter, so no country gets the notice or reward for finishing one. Country definitions still list the old
 cultures, which formation goes by. The main mod's monthly upkeep swaps them, so with its Culture Merges rule off, a
 country released later keeps an old culture that nobody has.
+
+## War damage
+
+`data/war_damage.csv` says how devastated each state starts, and `tools/build_war_damage.py` writes it.
+[docs/war_damage_method.md](docs/war_damage_method.md) has the scale, what it costs a state and how fast it fades. The aftermath of
+the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_late_start_effects.txt`.
 
 ## Leaders and forces
 
@@ -80,6 +98,8 @@ writes the characters, formations and naval bases (battalions bring their own ba
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+- `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
+  has swapped.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close

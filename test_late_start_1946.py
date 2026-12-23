@@ -5,8 +5,10 @@ import importlib.util
 import json
 import re
 import shutil
+import sys
 import tempfile
 import unittest
+import unittest.mock
 from collections import Counter, defaultdict
 from pathlib import Path
 from unittest import mock
@@ -26,6 +28,7 @@ BY_HAND = (
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
+    "common/character_templates/zz_te_late_start_executives.txt",
     "localization/english/te_late_start_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
@@ -39,6 +42,7 @@ VANILLA_HISTORY = (
 def load_tool(name: str = "build_map"):
     spec = importlib.util.spec_from_file_location(f"late_start_{name}", MOD / "tools" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module      # dataclasses look their module up
     spec.loader.exec_module(module)
     return module
 
@@ -60,13 +64,14 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
-        outputs |= load_tool("build_services").outputs()
-        outputs |= load_tool("build_money").outputs()
+        outputs = self.build.outputs()
+        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_money"):
+            outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / name for name in BY_HAND}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
+        written |= set(load_tool("build_companies").FILES)      # test_late_start_companies.py says whether they are current
         for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
@@ -186,6 +191,11 @@ class ServicesTest(unittest.TestCase):
             made = (100 + have["country_bureaucracy_add"] + 50 * b.needed) * (1 + have["country_bureaucracy_mult"])
             used = b.used - b.offices + b.needed
             self.assertAlmostEqual(self.tool.HEADROOM, made / used, delta=0.02, msg=tag)
+
+    def test_offices_carry_the_services(self):
+        for tag in ("USA", "RUS", "GBR", "FRA", "CHI", "PCN", "JAP", "HND", "ITA", "ROM", "PHI", "PER"):
+            b = self.tool.bureaucracy(tag)
+            self.assertTrue(1.1 < b.made / b.used < 1.5, (tag, b.made / b.used))
 
     def test_only_britain_starts_past_the_debt_that_stops_construction(self):
         deep = {tag for tag, row in self.tool.rows().items() if row["treasury"] and int(row["treasury"]) <= -40}
@@ -355,6 +365,20 @@ class EconomyTest(unittest.TestCase):
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
 
+    def test_oil_is_where_it_was_in_1946(self):
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if "building_oil_rig" in part:
+                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "oil.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
+        self.assertEqual(set(), {k for r in rows.values() for k in self.build.tags(r["sources"])} - keys)
+        self.assertEqual(set(), set(levels) - set(rows))
+        for tag in ("VNZ", "PER", "ARA", "MEX"):
+            self.assertGreater(levels[tag], 0, tag)
+        self.assertGreater(levels["USA"], sum(levels.values()) / 2)
+
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
         built = defaultdict(set)
@@ -369,6 +393,130 @@ class EconomyTest(unittest.TestCase):
         for state, owner, text in blocks("buildings"):
             if any("required_input_goods" in methods.get(name, ("", {}))[1] for name in re.findall(r'"(pm_[\w-]+)"', text)):
                 self.assertIn("building_power_plant", text, f"{owner} in {state}")
+
+
+class WarDamageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_war_damage")
+
+    def with_row(self, row: str) -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            table = Path(folder) / "war_damage.csv"
+            table.write_text(self.tool.TABLE.read_text(encoding="utf-8") + row + "\n", encoding="utf-8")
+            with unittest.mock.patch.object(self.tool, "TABLE", table):
+                return "\n".join(self.tool.problems())
+
+    def test_the_table_has_no_problems_and_its_game_file_is_current(self):
+        self.assertEqual([], self.tool.problems())
+        for path, text in self.tool.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run build_war_damage.py")
+
+    def test_mistakes_are_reported(self):
+        self.assertIn("no such state region", self.with_row("ATLANTIS,20,,Figures from memory"))
+        self.assertIn("RUHR is repeated", self.with_row("RUHR,20,,Figures from memory"))
+        self.assertIn("points is '0.2'", self.with_row("IOWA,0.2,,Figures from memory"))
+        self.assertIn("nowhere is not in sources", self.with_row("IOWA,20,nowhere,Burned"))
+        self.assertIn("doesn't say it is from memory", self.with_row("IOWA,20,,Burned"))
+
+    def test_what_a_devastated_state_loses_is_vanillas(self):
+        block = load_state(str(REPO)).get_data("Modifiers")["state_region_devastation"][1]
+        self.assertEqual(-self.tool.INFRASTRUCTURE, float(block["state_infrastructure_mult"][1]))
+        self.assertEqual(-self.tool.THROUGHPUT, float(block["building_throughput_add"][1]))
+        self.assertEqual(self.tool.FASTER, float(block["state_devastation_decay_mult"][1]))
+
+    def test_heavy_damage_fades_within_three_years(self):
+        self.assertAlmostEqual(0, self.tool.days_until(42, 42))
+        self.assertLess(self.tool.days_until(0, 100), 3.3 * 365)
+        self.assertGreater(self.tool.days_until(0, 42), 365)
+
+    def test_the_start_sets_it_and_the_bombs_aftermath(self):
+        history = (MOD / "common" / "history" / "extra_history.txt").read_text(encoding="utf-8-sig")
+        effects = (MOD / "common" / "scripted_effects" / "te_late_start_effects.txt").read_text(encoding="utf-8-sig")
+        for name in ("te_late_start_war_damage", "te_late_start_atomic_aftermath"):
+            self.assertIn(f"\t{name} = yes", history)
+        self.assertLessEqual({"CHUGOKU", "KYUSHU"}, set(self.tool.devastation()))
+        # The self-checks compare with the table's figure for the Ruhr
+        self.assertEqual(0.42, self.tool.devastation()["RUHR"])
+        self.assertIn("from 42 points", effects)
+
+
+class AgesTest(unittest.TestCase):
+    """The people of each age and sex (tools/build_ages.py), and the main mod's census reading them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.build = load_tool("build_ages")
+        cls.text = cls.build.OUT.read_text(encoding="utf-8-sig")
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.build.problems())
+
+    def test_the_main_mod_has_the_file_this_one_replaces(self):
+        self.assertTrue((REPO / self.build.OUT.relative_to(MOD)).exists())
+
+    def test_the_soviet_union_is_the_one_counted_after_the_war(self):
+        """Russia's statistics office, after Andreev, Darsky and Kharkova: 74.4 million men and 96.2 million women at the
+        start of 1946, 28.5 and 28.7 million of them under 16; 10.2 million more women than men aged 20 to 39."""
+        republics = "RUS UKR BLR MDA LTU LVA EST KAZ UZB TKM TJK KGZ GEO ARM AZE".split()
+        women, men = ([sum(self.build.un()[c][sex][i] for c in republics) / 1000 for i in range(4, 100)] for sex in (0, 1))
+        self.assertAlmostEqual(sum(men), 74.4, delta=1)
+        self.assertAlmostEqual(sum(women), 96.2, delta=1.5)
+        self.assertAlmostEqual(sum(men[:16]), 28.5, delta=0.5)
+        self.assertAlmostEqual(sum(women[:16]), 28.7, delta=0.5)
+        self.assertAlmostEqual(sum(women[20:40]) - sum(men[20:40]), 10.2, delta=0.6)
+
+    def test_going_back_four_years(self):
+        """With nobody dying the people of 1950 are four years younger; with a tenth dying a year, that many more."""
+        people = [float(100 - a) for a in range(101)]
+        born, start = self.build.BORN_SINCE, self.build.back(people, [1.0] * 101)
+        self.assertEqual(people[:self.build.OLDEST + 1 + born], start)
+        dying = self.build.back(people, [0.9 ** a for a in range(101)])
+        self.assertEqual(people[:born], dying[:born])
+        self.assertAlmostEqual(people[24] / 0.9 ** 4, dying[born + 20])
+
+    def test_mistakes_in_a_place(self):
+        rows = [*self.build.places(), {"owner": "FRA", "states": "WALES", "countries": "XYZ", "note": ""}]
+        with unittest.mock.patch.object(self.build, "places", lambda: rows):
+            found = self.build.problems()
+        self.assertEqual(2, len(found), found)
+
+    def seed(self, state: str, owner: str, year: int):
+        """The main mod's own census seed on this file, in a small copy of the engine."""
+        from test_demographics_registry import _engine_for, _raw_blocks
+
+        import demographics_model as model
+
+        text = re.sub(r"owner = \{ c:([A-Z]{3}) \?= this \}", lambda m: f"always = {'yes' if m[1] == owner else 'no'}",
+                      _raw_blocks([self.build.OUT])["te_demog_start_ring"])
+        inputs = model.Inputs(sol=14, literacy=0.8, urban_share=0.4)
+        engine = _engine_for(inputs, year, 1_000_000.0, effects={"te_demog_start_ring": text}, place=(f"STATE_{state}", None))
+        engine.call("te_demog_seed")
+        return engine, inputs, model
+
+    def test_the_census_takes_them(self):
+        for state, owner in (("KIEV", "RUS"), ("OHIO", "USA"), ("ICELAND", "DEN"), ("GUAYANA", "NET"), ("ANHALT", "GSV")):
+            with self.subTest(state=state, owner=owner):
+                engine, inputs, model = self.seed(state, owner, 1946)
+                women, men = self.build.shape(self.build.groups()[self.build.countries_of(owner, state)])
+                scale = 1_000_000 / self.build.TOTAL
+                for age in range(self.build.OLDEST + 1):
+                    slot, i = (1946 - age) % 300, age + self.build.BORN_SINCE
+                    self.assertAlmostEqual(engine.vars[f"te_dg_f{slot}"], women[i] * scale, delta=0.2)
+                    self.assertAlmostEqual(engine.vars[f"te_dg_m{slot}"], men[i] * scale, delta=0.2)
+                kept = [k for k in engine.vars if re.fullmatch(r"te_dg_f\d+", k)]
+                self.assertEqual(self.build.OLDEST + 1, len(kept), "nobody born in the future or past the oldest age")
+
+    def test_a_state_founded_later_and_one_past_the_table(self):
+        engine, inputs, model = self.seed("PUNJAB", "PAK", 1947)
+        women, men = self.build.shape(self.build.groups()[self.build.countries_of("HND", "PUNJAB")])
+        first = self.build.BORN_SINCE - 1      # the children born in 1946 are its youngest
+        ring = model.seed(inputs, 1947, 1_000_000.0, {"f": women[first:], "m": men[first:], "years": 1})
+        for age, f, m in ring.by_age()[:self.build.OLDEST + 2]:
+            self.assertAlmostEqual(engine.vars[f"te_dg_f{(1947 - age) % 300}"], f, delta=0.5, msg=age)
+            self.assertAlmostEqual(engine.vars[f"te_dg_m{(1947 - age) % 300}"], m, delta=0.5, msg=age)
+        engine, _, _ = self.seed("PUNJAB", "PAK", 1951)
+        self.assertEqual(0, engine.locals["te_dg_given"])
 
 
 class MergedCulturesTest(unittest.TestCase):
