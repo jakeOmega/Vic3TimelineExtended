@@ -13,6 +13,19 @@ buraimi,Wikipedia: Buraimi dispute,https://en.wikipedia.org/wiki/Buraimi_dispute
 cfm_sept14_1945,"FRUS 1945 II, document 73: Council of Foreign Ministers on the Italian colonies, September 14, 1945",https://history.state.gov/historicaldocuments/frus1945v02/d73
 cfm_us_colonies_1945,"FRUS 1945 II, document 76: American plan for the Italian colonies, September 14, 1945",https://history.state.gov/historicaldocuments/frus1945v02/d76
 china_constitution_1931,"Provisional Constitution of the Republic of China, 1931, articles 1 and 80",https://mjp.univ-perp.fr/constit/cn1931.htm
+demog_afghanistan,Wikipedia: Demographics of Afghanistan,https://en.wikipedia.org/wiki/Demographics_of_Afghanistan
+demog_bahrain,Wikipedia: Demographics of Bahrain,https://en.wikipedia.org/wiki/Demographics_of_Bahrain
+demog_cyprus,Wikipedia: Demographics of Cyprus,https://en.wikipedia.org/wiki/Demographics_of_Cyprus
+demog_eritrea,Wikipedia: Demographics of Eritrea,https://en.wikipedia.org/wiki/Demographics_of_Eritrea
+demog_kuwait,Wikipedia: Demographics of Kuwait,https://en.wikipedia.org/wiki/Demographics_of_Kuwait
+demog_libya,Wikipedia: Demographics of Libya,https://en.wikipedia.org/wiki/Demographics_of_Libya
+demog_mali,Wikipedia: Demographics of Mali,https://en.wikipedia.org/wiki/Demographics_of_Mali
+demog_mauritania,Wikipedia: Demographics of Mauritania,https://en.wikipedia.org/wiki/Demographics_of_Mauritania
+demog_nepal,Wikipedia: Demographics of Nepal,https://en.wikipedia.org/wiki/Demographics_of_Nepal
+demog_qatar,Wikipedia: Demographics of Qatar,https://en.wikipedia.org/wiki/Demographics_of_Qatar
+demog_saudi,Wikipedia: Demographics of Saudi Arabia,https://en.wikipedia.org/wiki/Demographics_of_Saudi_Arabia
+demog_tunisia,Wikipedia: Demographics of Tunisia,https://en.wikipedia.org/wiki/Demographics_of_Tunisia
+demog_yemen,Wikipedia: Demographics of Yemen,https://en.wikipedia.org/wiki/Demographics_of_Yemen
 election_egypt_1950,Wikipedia: 1950 Egyptian parliamentary election,https://en.wikipedia.org/wiki/1950_Egyptian_parliamentary_election
 election_iran_1947,Wikipedia: 1947 Iranian legislative election,https://en.wikipedia.org/wiki/1947_Iranian_legislative_election
 election_iraq_1947,Wikipedia: 1947 Iraqi parliamentary election,https://en.wikipedia.org/wiki/1947_Iraqi_parliamentary_election
@@ -94,6 +107,8 @@ saudi_uae_border,Wikipedia: Saudi Arabia-United Arab Emirates border,https://en.
 slavery_saudi,Wikipedia: Slavery in Saudi Arabia,https://en.wikipedia.org/wiki/Slavery_in_Saudi_Arabia
 south_military_territory,Wikipedia: Southern Military Territory,https://en.wikipedia.org/wiki/Southern_Military_Territory
 statoids_egypt,"Statoids: governorates of Egypt, 1947 census",https://statoids.com/ueg.html
+statoids_iran,"Statoids: provinces of Iran, 1956 census",https://statoids.com/uir.html
+statoids_iraq,"Statoids: liwas of Iraq, 1947 census",https://statoids.com/uiq.html
 statoids_turkey,"Statoids: provinces of Turkey, 1945 census",https://statoids.com/utr.html
 tangier_agreement_1945,"Anglo-French Agreement on the International Administration of Tangier, August 31, 1945",https://treaties.fcdo.gov.uk/data/Library2/pdf/1946-TS0024.pdf
 tangier_zone,Wikipedia: Tangier International Zone,https://en.wikipedia.org/wiki/Tangier_International_Zone
@@ -108,7 +123,9 @@ un_population_1948,"UN Demographic Yearbook, Historical Supplement: population f
 un_res_289,"UN General Assembly resolution 289 (IV), November 21, 1949: the former Italian colonies",https://www.refworld.org/legal/resolution/unga/1949/en/7706
 un_res_66,"UN General Assembly resolution 66 (I), December 14, 1946: non-self-governing territories",https://documents.un.org/doc/resolution/gen/nr0/033/17/pdf/nr003317.pdf
 usda_sudan,"US Department of Agriculture: Sudan, with the 1955-56 census",https://ageconsearch.umn.edu/record/316326/files/ERSforeign26.pdf
+ussr_1970_yearbook,USSR statistical yearbook 1970: population of the republics from 1940,https://istmat.org/files/uploads/23453/narhoz_sssr_1970_naselenie.pdf
 ussr_constitution,"1936 Constitution of the USSR, articles 13 and 22-29",https://www.departments.bucknell.edu/Russian/const/36cons01.html
+world_jewry_1948,American Jewish Year Book 1948-49: general and Jewish population by country,https://www.bjpa.org/content/upload/bjpa/1948/1948_1949%20world.pdf
 worldstatesmen_yemen,World Statesmen: Yemen,https://worldstatesmen.org/Yemen.html
 yemen_evacuation_1934,"India Office Records: Yemen's withdrawal from the Aden Protectorate, 1934, f. 33r",https://www.qdl.qa/en/archive/81055/vdc_100045328567.0x000044
 yemen_kingdom,Wikipedia: Kingdom of Yemen,https://en.wikipedia.org/wiki/Kingdom_of_Yemen
