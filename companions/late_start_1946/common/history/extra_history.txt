@@ -111,6 +111,8 @@ GLOBAL = {
 	# Russia's in 1917: until a workers' revolution, vanilla lets nobody have a council republic
 	add_to_global_variable_map = { name = first_proletarian_revolution key = s:STATE_INGRIA value = 1917 }
 	set_global_variable = alaska_sold
+	# Only names the parties: without it the Republicans are the Whigs
+	set_global_variable = american_civil_war
 	set_global_variable = schleswig_holstein_question_solved
 	set_global_variable = trans_siberian_done
 	set_global_variable = trans_continental_done
@@ -122,19 +124,59 @@ GLOBAL = {
 	set_global_variable = eastern_crisis_happened
 	set_global_variable = afghan_borders_solidified
 	set_global_variable = india_railway_done
+	set_global_variable = south_pole_reached
+	set_global_variable = central_africa_explored
+	set_global_variable = congo_river_explored
+	set_global_variable = niger_river_explored
+	set_global_variable = tibet_expedition_completed
+	set_global_variable = buenaventura_river_disproven
+	set_global_variable = oregon_trail_mapped
+	set_global_variable = great_salt_lake_mapped
+	set_global_variable = krakatoa_var
+	set_global_variable = indochina_intervention_happened
+	set_global_variable = je_spanish_new_world_dummy_happened_var
+	set_global_variable = budapest_founded_global_var
+	set_global_variable = suez_canal_complete
+	set_global_variable = panama_canal_complete
+	set_global_variable = ch_we_greek_games
+	# The Red Scare waits for this, which only researching the technology in play would set
+	set_global_variable = labour_movement_researched
 	every_country = {
 		set_variable = completed_romanticism_je
 		set_variable = realism_je_done
 		set_variable = camera_je_done
 		set_variable = film_je_done
 		set_variable = liberalism_1_done
-		set_variable = completed_fascism_1_var
 		set_variable = corn_laws_abolished
+		set_variable = nihilist_movement_dissolved
+		set_variable = completed_culture_genesis
 	}
-	c:RUS ?= { set_variable = russian_revolution_concluded }
+	c:RUS ?= {
+		set_variable = russian_revolution_concluded
+		set_variable = rlit_arc_abandoned
+	}
 	c:TUR ?= { set_variable = sick_man_complete }
-	c:JAP ?= { set_variable = japan_restoration_complete }
-	c:GRE ?= { set_variable = je_greek_nationalism_complete }
+	c:JAP ?= {
+		set_variable = japan_restoration_complete
+		set_variable = elevate_buddhism_decision_taken
+	}
+	c:CHI ?= { set_variable = opium_wars_start_var }
+	c:USA ?= { set_variable = manifested_destiny }
+	c:NET ?= { set_variable = treaty_of_london_initiation_var }
+	c:SPA ?= {
+		set_variable = spanish_africa_2_fired
+		set_variable = spanish_africa_3_fired
+		set_variable = spanish_africa_4_fired
+	}
+	# No kings left to restore: closes the royalist movements
+	c:FRA ?= { set_variable = monarchy_stamped_out_var }
+	c:POR ?= { set_variable = monarchy_stamped_out_var }
+	# Lets India ask for the Koh-i-Noor back, as it first did in 1947
+	c:GBR ?= { set_variable = koh_i_noor }
+	c:GRE ?= {
+		set_variable = je_greek_nationalism_complete
+		set_variable = revive_olympics_decision_taken
+	}
 	c:HAI ?= { set_variable = je_la_trinitaria_happened_var }
 	s:STATE_DISTRICT_OF_COLUMBIA = {
 		set_variable = { name = usa_state_flag_block value = yes }

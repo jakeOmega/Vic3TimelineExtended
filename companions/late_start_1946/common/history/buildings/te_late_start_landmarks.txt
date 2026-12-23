@@ -1,0 +1,442 @@
+﻿# Canals and landmarks that stood on January 1, 1946. This mod reads none of vanilla's opening buildings, so without these the
+# canals would be shut and the landmarks waiting to be built. Those of an expansion are placed only for players who have it.
+BUILDINGS = {
+	# Opened in 1869. The company was British and French, but whoever holds Sinai holds the strait
+	s:STATE_SINAI = {
+		region_state:EGY = {
+			create_building = {
+				building = "building_suez_canal"
+				add_ownership = { country = { country = "c:EGY" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+	# Opened in 1914, in the Canal Zone
+	s:STATE_PANAMA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_panama_canal"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+	# Opened in 1895
+	s:STATE_SCHLESWIG_HOLSTEIN = {
+		region_state:GUK = {
+			create_building = {
+				building = "building_kiel_canal"
+				add_ownership = { country = { country = "c:GUK" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_canal" }
+			}
+		}
+	}
+	s:STATE_ILE_DE_FRANCE = {
+		region_state:FRA = {
+			create_building = {
+				building = "building_eiffel_tower"
+				add_ownership = { country = { country = "c:FRA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_eiffel_tower" }
+			}
+		}
+	}
+	# Siam held Siem Reap, but Angkor stayed French
+	s:STATE_CAMBODIA = {
+		region_state:INC = {
+			create_building = {
+				building = "building_angkor_wat"
+				add_ownership = { country = { country = "c:INC" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_angkor_wat" }
+			}
+		}
+	}
+	s:STATE_HOME_COUNTIES = {
+		region_state:GBR = {
+			create_building = {
+				building = "building_big_ben"
+				add_ownership = { country = { country = "c:GBR" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_big_ben" }
+			}
+		}
+	}
+	s:STATE_HOME_COUNTIES = {
+		region_state:GBR = {
+			create_building = {
+				building = "building_observatorygreenwich"
+				add_ownership = { country = { country = "c:GBR" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_BEIJING = {
+		region_state:CHI = {
+			create_building = {
+				building = "building_forbidden_city"
+				add_ownership = { country = { country = "c:CHI" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_forbidden_city" }
+			}
+		}
+	}
+	s:STATE_EASTERN_THRACE = {
+		region_state:TUR = {
+			create_building = {
+				building = "building_hagia_sophia"
+				add_ownership = { country = { country = "c:TUR" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_hagia_sophia" }
+			}
+		}
+	}
+	s:STATE_EASTERN_MALI = {
+		region_state:FRA = {
+			create_building = {
+				building = "building_mosque_of_djenne"
+				add_ownership = { country = { country = "c:FRA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_mosque_of_djenne" }
+			}
+		}
+	}
+	s:STATE_MOSCOW = {
+		region_state:RUS = {
+			create_building = {
+				building = "building_saint_basils_cathedral"
+				add_ownership = { country = { country = "c:RUS" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_saint_basils_cathedral" }
+			}
+		}
+	}
+	s:STATE_MOSCOW = {
+		region_state:RUS = {
+			if = {
+				limit = { has_dlc_feature = ip5_content }
+				create_building = {
+					building = "building_grand_kremlin_palace"
+					add_ownership = { country = { country = "c:RUS" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_dummy" }
+				}
+			}
+		}
+	}
+	s:STATE_INGRIA = {
+		region_state:RUS = {
+			if = {
+				limit = { has_dlc_feature = ip5_content }
+				create_building = {
+					building = "building_winter_palace"
+					add_ownership = { country = { country = "c:RUS" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_dummy" }
+				}
+			}
+		}
+	}
+	s:STATE_INGRIA = {
+		region_state:RUS = {
+			if = {
+				limit = { has_dlc_feature = ip5_content }
+				create_building = {
+					building = "building_saint_isaacs_cathedral"
+					add_ownership = { country = { country = "c:RUS" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_dummy" }
+				}
+			}
+		}
+	}
+	s:STATE_EAST_KARELIA = {
+		region_state:RUS = {
+			if = {
+				limit = { has_dlc_feature = ip5_content }
+				create_building = {
+					building = "building_kizhi_pogost"
+					add_ownership = { country = { country = "c:RUS" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_dummy" }
+				}
+			}
+		}
+	}
+	s:STATE_NEW_YORK = {
+		region_state:USA = {
+			create_building = {
+				building = "building_statue_of_liberty"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_statue_of_liberty" }
+			}
+		}
+	}
+	s:STATE_NEW_YORK = {
+		region_state:USA = {
+			create_building = {
+				building = "building_central_park"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	# Finished in 1931
+	s:STATE_NEW_YORK = {
+		region_state:USA = {
+			create_building = {
+				building = "building_wonder_empire_state_building"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_empire_state_building" }
+			}
+		}
+	}
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_white_house"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_white_house" }
+			}
+		}
+	}
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_capitol_hill"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	# Finished in 1937
+	s:STATE_CALIFORNIA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_wonder_golden_gate_bridge"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_golden_gate_bridge" }
+			}
+		}
+	}
+	# Finished in 1936
+	s:STATE_NEVADA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_wonder_hoover_dam"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_hoover_dam" }
+			}
+		}
+	}
+	# Finished in 1943
+	s:STATE_VIRGINIA = {
+		region_state:USA = {
+			create_building = {
+				building = "building_wonder_pentagon"
+				add_ownership = { country = { country = "c:USA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_pentagon" }
+			}
+		}
+	}
+	s:STATE_RAJPUTANA = {
+		region_state:HND = {
+			create_building = {
+				building = "building_taj_mahal"
+				add_ownership = { country = { country = "c:HND" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_taj_mahal" }
+			}
+		}
+	}
+	s:STATE_BOMBAY = {
+		region_state:HND = {
+			create_building = {
+				building = "building_victoria_terminus"
+				add_ownership = { country = { country = "c:HND" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_victoria_terminus" }
+			}
+		}
+	}
+	s:STATE_LAZIO = {
+		region_state:ITA = {
+			create_building = {
+				building = "building_vatican_city"
+				add_ownership = { country = { country = "c:ITA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_vatican_city" }
+			}
+		}
+	}
+	# Finished in 1931
+	s:STATE_RIO_DE_JANEIRO = {
+		region_state:BRZ = {
+			create_building = {
+				building = "building_cristo_redentor"
+				add_ownership = { country = { country = "c:BRZ" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_default_building_cristo_redentor" }
+			}
+		}
+	}
+	# Finished in 1915
+	s:STATE_WESTERN_CUBA = {
+		region_state:CUB = {
+			if = {
+				limit = { has_dlc_feature = ip4_content }
+				create_building = {
+					building = "building_gran_teatro_de_la_habana"
+					add_ownership = { country = { country = "c:CUB" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_default_building_gran_teatro_de_la_habana" }
+				}
+			}
+		}
+	}
+	# Finished in 1892
+	s:STATE_NEW_CASTILE = {
+		region_state:SPA = {
+			if = {
+				limit = { has_dlc_feature = ip4_content }
+				create_building = {
+					building = "building_estacion_de_madrid_atocha"
+					add_ownership = { country = { country = "c:SPA" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_default_building_estacion_de_madrid_atocha" }
+				}
+			}
+		}
+	}
+	s:STATE_ESTREMADURA = {
+		region_state:POR = {
+			if = {
+				limit = { has_dlc_feature = ip4_content }
+				create_building = {
+					building = "building_pena_palace"
+					add_ownership = { country = { country = "c:POR" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_default_building_pena_palace" }
+				}
+			}
+		}
+	}
+	# Destroyed in February 1945. The ruins open vanilla's entry on rebuilding it, which took until 1958
+	s:STATE_LUZON = {
+		region_state:PHI = {
+			if = {
+				limit = { has_dlc_feature = ip4_content }
+				create_building = {
+					building = "building_manila_cathedral_ruins"
+					add_ownership = { country = { country = "c:PHI" levels = 1 } }
+					reserves = 1
+					activate_production_methods = { "pm_default_building_manila_cathedral_ruins" }
+				}
+			}
+		}
+	}
+	# Finished in 1913
+	s:STATE_HOLLAND = {
+		region_state:NET = {
+			create_building = {
+				building = "building_wonder_peace_palace"
+				add_ownership = { country = { country = "c:NET" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_peace_palace" }
+			}
+		}
+	}
+	# Finished in 1938
+	s:STATE_WEST_SWITZERLAND = {
+		region_state:SWI = {
+			create_building = {
+				building = "building_wonder_palais_des_nations"
+				add_ownership = { country = { country = "c:SWI" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_wonder_palais_des_nations" }
+			}
+		}
+	}
+	s:STATE_LOWER_EGYPT = {
+		region_state:EGY = {
+			create_building = {
+				building = "building_giza_necropolis"
+				add_ownership = { country = { country = "c:EGY" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_TRANSJORDAN = {
+		region_state:EOT = {
+			create_building = {
+				building = "building_petra"
+				add_ownership = { country = { country = "c:EOT" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_YUCATAN = {
+		region_state:MEX = {
+			create_building = {
+				building = "building_chichen_itza"
+				add_ownership = { country = { country = "c:MEX" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_ATTICA = {
+		region_state:GRE = {
+			create_building = {
+				building = "building_temple_of_poseidon"
+				add_ownership = { country = { country = "c:GRE" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_BANGKOK = {
+		region_state:SIA = {
+			create_building = {
+				building = "building_wat_arun"
+				add_ownership = { country = { country = "c:SIA" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_ISFAHAN = {
+		region_state:PER = {
+			create_building = {
+				building = "building_khaju_bridge"
+				add_ownership = { country = { country = "c:PER" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+	s:STATE_KASHMIR = {
+		region_state:HND = {
+			create_building = {
+				building = "building_martandsuntemple"
+				add_ownership = { country = { country = "c:HND" levels = 1 } }
+				reserves = 1
+				activate_production_methods = { "pm_dummy" }
+			}
+		}
+	}
+}

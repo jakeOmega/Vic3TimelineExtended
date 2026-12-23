@@ -3,7 +3,8 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. **It hasn't been loaded in the game**: only the date change has.
+events for the settlements that were still open and for NATO. The first test game (December 23, 2026) loaded and played all
+of 1946 without a crash. What came after it hasn't been played yet.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -11,7 +12,8 @@ events for the settlements that were still open and for NATO. **It hasn't been l
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, and `late_start_punjab` in the month after India is divided.
+  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, and `late_start_punjab` in the month
+  after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
@@ -64,7 +66,8 @@ rules. Run `build_economy.py` after a change to `data/forces/`, because arms fac
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
-  explains the inventory of the rest, which says what is still open and the cheapest way to close it.
+  explains the inventory they follow.
+- `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
 copy of the repository and run `scripts/run_audits.py` there.

@@ -2,8 +2,12 @@
 
 `data/vanilla_content/journal_entries_and_decisions.csv` lists vanilla 1.15.3's 449 journal entries and 62 decisions,
 and the political movements, formable countries, scripts and characters with a historical theme. Each row says whether it
-can happen in the 1946 setup and what to do about it. Vanilla's events have an inventory of their own. Nothing here is
-disabled yet.
+can happen in the 1946 setup and what to do about it. Vanilla's events have an inventory of their own.
+
+Everything marked `disable`, `adjust` or `rework` has since been closed or fixed as its row says (`status` is from before),
+except `je_canada`, which stays until Newfoundland's vote is scripted, and `je_dreyfus_affair`, `je_amazonas` and the
+positivists, which are closed at their events. The royalist movements are closed by `monarchy_stamped_out_var` on France
+and Portugal rather than by replacing them, and Nightingale is left alone.
 
 ## Columns
 

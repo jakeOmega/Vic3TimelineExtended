@@ -23,6 +23,28 @@ te_late_start_selfcheck_start = {
 		te_late_start_add_farmland = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
+		# seat at the United Nations
+		every_country = {
+			limit = {
+				is_country_type = unrecognized
+				OR = {
+					c:AFG ?= this
+					c:ARA ?= this
+					c:CHI ?= this
+					c:EGY ?= this
+					c:ETH ?= this
+					c:IRQ ?= this
+					c:JAP ?= this
+					c:LEB ?= this
+					c:PER ?= this
+					c:SIA ?= this
+					c:SYR ?= this
+					c:YEM ?= this
+				}
+			}
+			set_country_type = recognized
+		}
 		if = {
 			limit = {
 				game_date >= 1946.1.1
