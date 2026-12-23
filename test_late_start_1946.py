@@ -7,6 +7,7 @@ import re
 import shutil
 import tempfile
 import unittest
+import unittest.mock
 from collections import Counter
 from pathlib import Path
 
@@ -59,7 +60,8 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
+        outputs = (self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
+                   | load_tool("build_ages").outputs())
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / name for name in BY_HAND}
@@ -250,6 +252,84 @@ class EconomyTest(unittest.TestCase):
         for state, owner, text in blocks("buildings"):
             if any("required_input_goods" in methods.get(name, ("", {}))[1] for name in re.findall(r'"(pm_[\w-]+)"', text)):
                 self.assertIn("building_power_plant", text, f"{owner} in {state}")
+
+
+class AgesTest(unittest.TestCase):
+    """The people of each age and sex (tools/build_ages.py), and the main mod's census reading them."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.build = load_tool("build_ages")
+        cls.text = cls.build.OUT.read_text(encoding="utf-8-sig")
+
+    def test_tables_have_no_problems(self):
+        self.assertEqual([], self.build.problems())
+
+    def test_the_main_mod_has_the_file_this_one_replaces(self):
+        self.assertTrue((REPO / self.build.OUT.relative_to(MOD)).exists())
+
+    def test_the_soviet_union_is_the_one_counted_after_the_war(self):
+        """Russia's statistics office, after Andreev, Darsky and Kharkova: 74.4 million men and 96.2 million women at the
+        start of 1946, 28.5 and 28.7 million of them under 16; 10.2 million more women than men aged 20 to 39."""
+        republics = "RUS UKR BLR MDA LTU LVA EST KAZ UZB TKM TJK KGZ GEO ARM AZE".split()
+        women, men = ([sum(self.build.un()[c][sex][i] for c in republics) / 1000 for i in range(4, 100)] for sex in (0, 1))
+        self.assertAlmostEqual(sum(men), 74.4, delta=1)
+        self.assertAlmostEqual(sum(women), 96.2, delta=1.5)
+        self.assertAlmostEqual(sum(men[:16]), 28.5, delta=0.5)
+        self.assertAlmostEqual(sum(women[:16]), 28.7, delta=0.5)
+        self.assertAlmostEqual(sum(women[20:40]) - sum(men[20:40]), 10.2, delta=0.6)
+
+    def test_going_back_four_years(self):
+        """With nobody dying the people of 1950 are four years younger; with a tenth dying a year, that many more."""
+        people = [float(100 - a) for a in range(101)]
+        born, start = self.build.BORN_SINCE, self.build.back(people, [1.0] * 101)
+        self.assertEqual(people[:self.build.OLDEST + 1 + born], start)
+        dying = self.build.back(people, [0.9 ** a for a in range(101)])
+        self.assertEqual(people[:born], dying[:born])
+        self.assertAlmostEqual(people[24] / 0.9 ** 4, dying[born + 20])
+
+    def test_mistakes_in_a_place(self):
+        rows = [*self.build.places(), {"owner": "FRA", "states": "WALES", "countries": "XYZ", "note": ""}]
+        with unittest.mock.patch.object(self.build, "places", lambda: rows):
+            found = self.build.problems()
+        self.assertEqual(2, len(found), found)
+
+    def seed(self, state: str, owner: str, year: int):
+        """The main mod's own census seed on this file, in a small copy of the engine."""
+        from test_demographics_registry import _engine_for, _raw_blocks
+
+        import demographics_model as model
+
+        text = re.sub(r"owner = \{ c:([A-Z]{3}) \?= this \}", lambda m: f"always = {'yes' if m[1] == owner else 'no'}",
+                      _raw_blocks([self.build.OUT])["te_demog_start_ring"])
+        inputs = model.Inputs(sol=14, literacy=0.8, urban_share=0.4)
+        engine = _engine_for(inputs, year, 1_000_000.0, effects={"te_demog_start_ring": text}, place=(f"STATE_{state}", None))
+        engine.call("te_demog_seed")
+        return engine, inputs, model
+
+    def test_the_census_takes_them(self):
+        for state, owner in (("KIEV", "RUS"), ("OHIO", "USA"), ("ICELAND", "DEN"), ("GUAYANA", "NET"), ("ANHALT", "GSV")):
+            with self.subTest(state=state, owner=owner):
+                engine, inputs, model = self.seed(state, owner, 1946)
+                women, men = self.build.shape(self.build.groups()[self.build.countries_of(owner, state)])
+                scale = 1_000_000 / self.build.TOTAL
+                for age in range(self.build.OLDEST + 1):
+                    slot, i = (1946 - age) % 300, age + self.build.BORN_SINCE
+                    self.assertAlmostEqual(engine.vars[f"te_dg_f{slot}"], women[i] * scale, delta=0.2)
+                    self.assertAlmostEqual(engine.vars[f"te_dg_m{slot}"], men[i] * scale, delta=0.2)
+                kept = [k for k in engine.vars if re.fullmatch(r"te_dg_f\d+", k)]
+                self.assertEqual(self.build.OLDEST + 1, len(kept), "nobody born in the future or past the oldest age")
+
+    def test_a_state_founded_later_and_one_past_the_table(self):
+        engine, inputs, model = self.seed("PUNJAB", "PAK", 1947)
+        women, men = self.build.shape(self.build.groups()[self.build.countries_of("HND", "PUNJAB")])
+        first = self.build.BORN_SINCE - 1      # the children born in 1946 are its youngest
+        ring = model.seed(inputs, 1947, 1_000_000.0, {"f": women[first:], "m": men[first:], "years": 1})
+        for age, f, m in ring.by_age()[:self.build.OLDEST + 2]:
+            self.assertAlmostEqual(engine.vars[f"te_dg_f{(1947 - age) % 300}"], f, delta=0.5, msg=age)
+            self.assertAlmostEqual(engine.vars[f"te_dg_m{(1947 - age) % 300}"], m, delta=0.5, msg=age)
+        engine, _, _ = self.seed("PUNJAB", "PAK", 1951)
+        self.assertEqual(0, engine.locals["te_dg_given"])
 
 
 class MergedCulturesTest(unittest.TestCase):
