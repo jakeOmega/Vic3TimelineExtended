@@ -1,4 +1,4 @@
-"""Luminaries (docs/systems/mod_systems/luminaries.md): scientist and artist characters, their appeal and their moves.
+"""Luminaries (docs/systems/mod_systems/luminaries.md): scientist, artist and star characters, their appeal and their moves.
 
 Holds the parts to each other where the game would fail without a word: the figures the text states to the script's,
 the terms stored on a luminary to the terms of the sum, the bonuses to the one pulse that has a ROOT to scale them, the
@@ -33,7 +33,7 @@ ON_ACTIONS = script("common/on_actions/te_lum_on_actions.txt")
 GUI = read("gui/te_luminaries.gui")
 LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"(?: *#[^"]*)?$',
                       "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))))
-TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties", "prize", "stand")
+TERMS = ("field", "accept", "free", "pay", "tax", "lang", "peace", "ties", "prize", "stand")
 
 
 def constant(name: str) -> float:
@@ -41,7 +41,7 @@ def constant(name: str) -> float:
 
 
 class AppealTest(unittest.TestCase):
-    def test_the_sum_and_the_stored_terms_are_the_same_nine(self):
+    def test_the_sum_and_the_stored_terms_are_the_same_ten(self):
         self.assertEqual(sorted(re.findall(r"add = te_lum_t_(\w+)", block(VALUES, "te_lum_appeal"))), sorted(TERMS))
         stored = re.findall(r"te_lum_\$W\$_(\w+) value = scope:\$FROM\$\.te_lum_t_(\w+)", block(EFFECTS, "te_lum_read"))
         self.assertEqual(sorted(stored), sorted((t, t) for t in TERMS))
@@ -56,8 +56,8 @@ class AppealTest(unittest.TestCase):
 
     def test_each_reason_has_its_line_in_the_card_and_the_alert(self):
         codes = {"1"} | set(re.findall(r"te_lum_why_try = \{ TERM = \w+ CODE = (\d) \}", EFFECTS))
-        self.assertEqual(codes, set("123456"))
-        for term in ("free", "accept", "field", "pay", "peace", "stand"):
+        self.assertEqual(codes, set("1234567"))
+        for term in ("free", "accept", "field", "pay", "peace", "stand", "tax"):
             with self.subTest(term=term):
                 self.assertIn(f"te_lum_why_{term}", LOC)
                 self.assertIn(f"te_lum_al_why_{term}", LOC)
@@ -139,14 +139,47 @@ class StatedFiguresTest(unittest.TestCase):
             self.assertIn("name = te_lum_here value = te_history_month_index", block(EFFECTS, name))
 
 
+class StarTest(unittest.TestCase):
+    def test_the_text_gives_the_figures(self):
+        modifiers = block(script("common/static_modifiers/extra_modifiers.txt"), "te_lum_stars")
+        self.assertIn("country_mass_migration_attraction_mult = 0.03", modifiers)
+        self.assertIn("country_cultural_pull_mult = 0.03", modifiers)
+        self.assertEqual(LOC["te_lum_effect_star"].count("+3%"), 2)
+        self.assertIn("multiply = 3", block(VALUES, "te_lum_bonus_star"))
+        self.assertEqual(constant("te_lum_athlete_months"), 120)
+        for key in ("te_lum_ov_star_tt", "concept_te_luminary_desc"):
+            self.assertIn("ten years", LOC[key])
+        self.assertEqual(constant("te_lum_athlete_bid"), 1.1)
+        self.assertIn("+10%#! weight", LOC["te_lum_ov_star_tt"])
+        self.assertIn("chance = 5\n", block(PublicStandTest.EVENTS, r"te_lum_stand_events\.5").replace("\t", ""))
+        self.assertIn("#v 5%#!", LOC["te_lum_stand_tour_risk_tt"])
+
+    def test_stars_are_counted_apart_from_the_learned(self):
+        self.assertNotIn("te_lum_all_kinds", block(VALUES, "te_lum_births"))
+        self.assertNotIn("star", block(VALUES, "te_lum_learned"))
+        self.assertIn("te_lum_n_star_value", block(VALUES, "te_lum_stars_born"))
+
+    def test_an_athlete_retires_after_the_list_is_made_without_them(self):
+        month = block(EFFECTS, "te_lum_world_month")
+        self.assertIn("NOT = { te_lum_career_over = yes }", month)
+        self.assertLess(month.index("add_to_global_variable_list"), month.index("te_lum_retire = yes"))
+        self.assertLess(month.index("te_lum_retire = yes"), month.index("te_lum_rows_write = yes"))
+
+    def test_the_wars_modifiers_end_with_it(self):
+        country = block(EFFECTS, "te_lum_country_month")
+        for name in ("te_lum_stand_tour", "te_lum_stand_excused"):
+            self.assertIn(f"remove_modifier = {name}", country)
+
+
 class PublicStandTest(unittest.TestCase):
     EVENTS = script("events/te_lum_stand_events.txt")
 
     def test_every_event_is_fired_and_every_cause_leads_to_one(self):
         stand = block(EFFECTS, "te_lum_stand")
-        self.assertEqual(set(re.findall(r"te_lum_stand_events\.(\d)", stand)), set("1234"))
+        self.assertEqual(set(re.findall(r"te_lum_stand_events\.(\d)", stand)), set("1234567"))
         causes = set(re.findall(r"te_lum_stand_\w+(?= = yes)", block(TRIGGERS, "te_lum_would_stand")))
-        self.assertEqual(causes, {"te_lum_stand_peace", "te_lum_stand_hawk", "te_lum_stand_ugly", "te_lum_stand_book"})
+        self.assertEqual(causes, {"te_lum_stand_peace", "te_lum_stand_hawk", "te_lum_stand_ugly", "te_lum_stand_book",
+                                  "te_lum_stand_front", "te_lum_stand_draft", "te_lum_stand_field"})
 
     def test_a_modifier_ends_before_the_next_stand(self):
         self.assertEqual(set(re.findall(r"name = te_lum_stand_\w+ years = (\d+)", self.EVENTS)), {"5"})
@@ -185,7 +218,8 @@ class PulseTest(unittest.TestCase):
     def test_a_country_teardown_removes_what_the_system_sets(self):
         teardown = block(EFFECTS, "te_lum_country_teardown")
         for name in ("te_lum_n_sci", "te_lum_n_art", "te_lum_b_sci", "te_lum_b_art", "te_lum_alert", "te_lum_ofr_n",
-                     "te_lum_rank", "te_lum_p", "te_lum_sci"):
+                     "te_lum_rank", "te_lum_p", "te_lum_sci", "te_lum_n_star", "te_lum_b_star", "te_lum_athlete", "te_lum_ps",
+                     "te_lum_f_film", "te_lum_f_song", "te_lum_f_sport"):
             with self.subTest(variable=name):
                 self.assertRegex(teardown, rf"remove_variable = {name}\b")
         for name in ("te_lum_mine", "te_lum_gone", "te_lum_rows"):
@@ -205,6 +239,9 @@ class TextTest(unittest.TestCase):
     def test_every_job_has_a_word_and_a_kind(self):
         jobs = {int(n) for n in re.findall(r"name = te_lum_job value = (\d+)", EFFECTS)}
         self.assertEqual(jobs, set(range(1, 7)) | set(range(11, 18)))
+        stars = {int(n) for n in re.findall(r"name = te_lum_roll value = (\d+)", block(EFFECTS, "te_lum_star_birth"))}
+        self.assertEqual(stars, {21, 22, 23})
+        jobs |= stars
         custom = script("common/customizable_localization/te_lum_custom_loc.txt")
         for name in ("te_lum_job_word", "te_lum_job_low"):
             self.assertEqual({int(n) for n in re.findall(r"te_lum_job \?= (\d+)", block(custom, name))}, jobs)
@@ -226,7 +263,7 @@ class TextTest(unittest.TestCase):
 class PanelTest(unittest.TestCase):
     def test_every_op_is_one_the_view_effect_knows(self):
         ops = {int(n) for n in re.findall(r"AddScope\( 'op', MakeScopeValue\( '\(CFixedPoint\)(\d+)'", GUI)}
-        self.assertEqual(ops, {1, 2, 3, 4, 10, 11, 12, 21, 22, 31, 32, 33})
+        self.assertEqual(ops, {1, 2, 3, 4, 10, 11, 12, 13, 21, 22, 31, 32, 33})
 
     def test_the_popup_is_mounted_once_and_opened(self):
         self.assertEqual(read("gui/te_popups.gui").count("te_lum_world_popup = {}"), 1)

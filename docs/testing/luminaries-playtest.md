@@ -21,5 +21,9 @@ None of it gates a merge. Read `debug.log`, and search it for `te_lum`.
 3. A revolution's winner: its luminaries, bonuses and list are right a month after the war.
 4. The window's rows: our appeal and the chance are figures, not blanks (a `GuiScope` with a character as
    `scope:te_lum_c`, proven before only for markets and script containers).
-5. A public stand: `event te_lum_stand_events.4` can't run from the console without its scopes, so wait for one. An exiled
+5. An athlete's retirement (ten years after they appear, so not before the 1900s): the feed message comes, the role is
+   gone from the character, and the count in the section falls by one. A log line naming `te_lum_retire` or `te_lum_job`
+   means it did not end cleanly.
+6. An AI country with a star on tour (`te_lum_stand_tour`) loses the modifier within a month of the peace.
+7. A public stand: `event te_lum_stand_events.4` can't run from the console without its scopes, so wait for one. An exiled
    author lives in the new country the same month, and the movement holds its modifier.

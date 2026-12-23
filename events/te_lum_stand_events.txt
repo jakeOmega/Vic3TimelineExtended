@@ -4,6 +4,8 @@
 # LUMINARIES TAKE A PUBLIC STAND (docs/systems/mod_systems/luminaries.md)
 # .1  a scientist against the bomb       .2  a scientist for it
 # .3  a scientist with an ugly cause     .4  a banned author and a movement
+# .5  a star would tour the front        .6  a star refuses the draft
+# .7  an athlete won't play for the hosts
 # All are fired by te_lum_stand (common/scripted_effects/te_lum_effects.txt) for
 # the country they live in. scope:te_lum_c is the luminary.
 # ============================================================================
@@ -286,6 +288,165 @@ te_lum_stand_events.4 = {
 			modifier = {
 				trigger = { has_law = law_type:law_outlawed_dissent }
 				add = 1
+			}
+		}
+	}
+}
+
+# A film star or a singer offers to perform for the troops.
+te_lum_stand_events.5 = {
+	type = country_event
+	placement = root
+
+	title = te_lum_stand_events.5.t
+	desc = te_lum_stand_events.5.d
+	flavor = te_lum_stand_events.5.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_lum_stand_events.5.a
+		default_option = yes
+		add_modifier = { name = te_lum_stand_tour years = 5 }
+		te_lum_stand_answer = { TT = te_lum_stand_glad_tt POINTS = te_lum_stand_glad }
+		custom_tooltip = {
+			text = te_lum_stand_tour_risk_tt
+			random = {
+				chance = 5
+				scope:te_lum_c ?= {
+					if = {
+						limit = { is_character_alive = yes }
+						kill_character = yes  # REVIEWED 2026-12-23: a luminary of the country's own, guarded by the ?= and is_character_alive
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 3
+		}
+	}
+
+	option = {
+		name = te_lum_stand_events.5.b
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}
+
+# A pacifist or a humanitarian star will not serve.
+te_lum_stand_events.6 = {
+	type = country_event
+	placement = root
+
+	title = te_lum_stand_events.6.t
+	desc = te_lum_stand_events.6.d
+	flavor = te_lum_stand_events.6.f
+
+	event_image = { texture = "gfx/event_pictures/draft_resistance_protest.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_lum_stand_events.6.a
+		default_option = yes
+		add_modifier = { name = te_lum_stand_excused years = 5 }
+		te_lum_stand_answer = { TT = te_lum_stand_glad_tt POINTS = te_lum_stand_glad }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_law = law_type:law_protected_speech }
+				add = 1
+			}
+		}
+	}
+
+	option = {
+		name = te_lum_stand_events.6.b
+		add_radicals = { value = small_radicals }
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		te_lum_stand_answer = { TT = te_lum_stand_hurt_tt POINTS = te_lum_stand_hurt }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_law = law_type:law_outlawed_dissent }
+				add = 2
+			}
+		}
+	}
+}
+
+# An athlete whose people we discriminate against, while the Games or the Cup are ours.
+te_lum_stand_events.7 = {
+	type = country_event
+	placement = root
+
+	title = te_lum_stand_events.7.t
+	desc = te_lum_stand_events.7.d
+	flavor = te_lum_stand_events.7.f
+
+	event_image = { texture = "gfx/event_pictures/stadium_crowd.dds" }
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	option = {
+		name = te_lum_stand_events.7.a
+		default_option = yes
+		scope:te_lum_c ?= {
+			culture = { save_scope_as = te_lum_cu }
+		}
+		if = {
+			limit = { exists = scope:te_lum_cu }
+			add_acceptance = {
+				target = scope:te_lum_cu
+				value = 5
+			}
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		te_lum_stand_answer = { TT = te_lum_stand_glad_tt POINTS = te_lum_stand_glad }
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	option = {
+		name = te_lum_stand_events.7.b
+		add_modifier = { name = te_lum_stand_absent years = 5 }
+		ai_chance = {
+			base = 2
+		}
+	}
+
+	option = {
+		name = te_lum_stand_events.7.c
+		scope:te_lum_c ?= {
+			culture = { save_scope_as = te_lum_cu }
+		}
+		if = {
+			limit = { exists = scope:te_lum_cu }
+			add_radicals = { value = medium_radicals culture = scope:te_lum_cu }
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_positive_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		te_lum_stand_answer = { TT = te_lum_stand_hurt_tt POINTS = te_lum_stand_hurt }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { has_law = law_type:law_ethnostate }
+				add = 2
 			}
 		}
 	}

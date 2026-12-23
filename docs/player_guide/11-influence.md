@@ -438,17 +438,25 @@ the cost, and stops once it loses first place or goes into default.
 
 ## Luminaries
 
-Luminaries are named scientists and artists. Each scientist who lives in your
-country gives +5% Technology Research Speed, and each artist +5% throughput for
-arts buildings. The Luminaries section of the Nation tab, in the Timeline
+Luminaries are named scientists, artists and stars. Each scientist who lives in
+your country gives +5% Technology Research Speed, and each artist +5% throughput
+for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
+Cultural Pull. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
 
 A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric
 Chopin and Katsushika Hokusai. Later ones are invented.
 
-They appear more often in a country with many literate people. Universities bring
+Scientists and artists appear more often in a country with many literate people. Universities bring
 scientists; arts academies and free speech bring artists. Each one you already
 have lowers the chance of the next by 25%.
+
+Stars are film stars, singers and athletes. They appear once you know Film
+(singers once you know Mass Media), more often in a large country where people
+live well, and more often still if Cinema, Music or Sport is among your
+specialties. They are counted apart from scientists and artists. An athlete
+retires after ten years, and while one lives with you, your bids for the Olympic
+Games and the World Cup weigh 10% more.
 
 A luminary compares your country's appeal with every other's. Strength in their
 field, high living standards and a shared language draw them. Weak acceptance of
@@ -456,6 +464,10 @@ their culture, limits on free speech and war put them off. They have ties to the
 country they live in, but once another appeals to them more, they leave within a
 year, though never in their first two years with you. A top-bar alert warns you, and the section lists what would keep each one
 and whether it is enough alone. Closed Borders keeps them in, at half the bonus.
+
+A star weighs living standards and their field more, free speech less, and dislikes
+Proportional and Graduated Taxation. Their field is strongest in a country that has
+chosen it as a specialty.
 
 **Find Talent Abroad** lists every luminary elsewhere. Offer a Chair invites one,
 with the chance to accept shown before you ask. You pay only if they come: the
@@ -465,8 +477,10 @@ five years. AI powers make offers too.
 
 Now and then one speaks up in public. Pacifist and humanitarian scientists
 petition against a nuclear program, jingoists press for one, some lend their name
-to an ugly movement, and a banned writer may be read abroad. How you answer moves
-the program or the movement, and changes how much the luminary wants to stay.
+to an ugly movement, and a banned writer may be read abroad. In wartime a star may offer to tour the
+front or refuse the draft, and an athlete may refuse to compete when you host the
+Games or the Cup and discriminate against their people. How you answer moves
+the program, the movement or the war, and changes how much the luminary wants to stay.
 
 ## The Covert Warfare journal entry
 

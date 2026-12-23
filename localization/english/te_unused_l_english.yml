@@ -149,6 +149,7 @@
  ce_pool_transfer_cooldown_desc:0 "A recent capital transfer between the treasury and [concept_investment_pool] is still being processed."
  character_role_te_artist_title:0 "Artist"
  character_role_te_scientist_title:0 "Scientist"
+ character_role_te_star_title:0 "Star"
  cheap_energy_interest:0 "Cheap energy dependence"
  civil_rights_stagnation_modifier:0 "Civil Rights Stagnation"
  civil_rights_stagnation_modifier_desc:0 "The civil rights question remains unresolved after years of struggle. Our international reputation suffers and social tensions fester."

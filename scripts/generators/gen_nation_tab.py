@@ -174,8 +174,8 @@ SECTIONS = {
         "sr_resort_room_*",
         # The Mind Upload Nexus's research at its hosted minds (the Demographics rule's uploaded minds, under Full)
         "te_demog_um_research",
-        # The scientists and artists who live here (te_lum_bonus)
-        "te_lum_scientists", "te_lum_artists",
+        # The scientists, artists and stars who live here (te_lum_bonus)
+        "te_lum_scientists", "te_lum_artists", "te_lum_stars",
         # The seat of the World Prize (te_wp_country_month)
         "te_wp_seat_here",
     ),
@@ -518,7 +518,7 @@ SOURCE_GROUPS = {
     # A founded religion's founder and settlement
     "custom_religion": ("te_cr_*",),
     "tax_relief": ("te_tax_relief_*",),
-    # The scientists and artists who live here (te_lum_bonus)
+    # The scientists, artists and stars who live here (te_lum_bonus)
     "luminaries": ("te_lum_*", "te_wp_seat_here"),
     # The tax code's interest-group views, all eight groups' in one: each group's
     # four bands read the same ("Opposes the Tax Code"), and a list matches the
@@ -603,7 +603,7 @@ TYPE_ROWS = {
             "state_loyalists_from_political_movements_mult",
         ),
         "population": (
-            "state_migration_pull_mult", "state_pop_qualifications_mult",
+            "state_migration_pull_mult", "country_mass_migration_attraction_mult", "state_pop_qualifications_mult",
         ),
         # Most only under the Demographics rule, whose measures carry them
         "demography": (
