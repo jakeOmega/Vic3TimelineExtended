@@ -58,7 +58,7 @@ section and the top-bar alert Bids Open. It reads `GetPlayer` only.
   calendar. The Fair and the Games are founded once any country knows Mass Media (the Electric Telegraph under the early
   unlock), when Cultural Hegemony can open and someone can bid; until then a card says what it waits for.
 - **A card's state** is a script value: `te_we_<event>_mode` (0 not founded, 1 waiting, 2 bids open, 3 another host
-  builds, 4 we build, 5 our year) and `te_wp_mode` (0 off, 1 waiting to be founded, 2 founded).
+  builds, 4 we build, 5 our year; the Games also 6, a host will be drawn since nobody can bid yet) and `te_wp_mode` (0 off, 1 waiting to be founded, 2 founded).
 - **Bids** are placed here (`te_we_bid_sgui`). The events that used to call for bids are gone: the alert asks, unless
   the standing instruction says Never or Modest Bid. Those who bid hear the result in `ch_world_events.5`; the rest get
   the feed message `te_we_host_chosen`.

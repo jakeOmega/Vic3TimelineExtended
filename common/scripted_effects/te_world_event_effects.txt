@@ -752,6 +752,16 @@ te_we_month = {
 		te_we_mark = { N = 2 K = 0 CYCLE = 48 }
 		te_we_mark = { N = 2 K = 1 CYCLE = 48 }
 		te_we_mark = { N = 2 K = 2 CYCLE = 48 }
+		# no bids to open yet: a host is drawn
+		if = {
+			limit = { NOT = { has_global_variable = ch_we_bids_on } }
+			global_var:te_we_store = {
+				every_in_list = {
+					variable = te_we_years
+					set_variable = { name = te_wy_b2 value = 0 }
+				}
+			}
+		}
 	}
 	if = {
 		limit = {

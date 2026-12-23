@@ -342,7 +342,7 @@ te_we_games_line = {
 	}
 	text = {
 		trigger = { te_we_games_mode = 0 te_cultural_hegemony_early = yes }
-		localization_key = te_we_begin_early
+		localization_key = te_we_games_begin_early
 	}
 	text = {
 		trigger = { te_we_games_mode = 0 }
@@ -363,6 +363,10 @@ te_we_games_line = {
 	text = {
 		trigger = { te_we_games_mode = 5 }
 		localization_key = te_we_games_l5
+	}
+	text = {
+		trigger = { te_we_games_mode = 6 }
+		localization_key = te_we_games_l6
 	}
 	text = {
 		trigger = { always = yes }

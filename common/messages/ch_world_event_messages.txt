@@ -21,3 +21,19 @@ ch_we_held_cup = {
 	notification_type = feed
 	color = neutral
 }
+
+# Greece took Revive the Olympic Games: it founds them, or hosts the next ones.
+# scope:ch_we_winner is Greece.
+ch_we_games_revived = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
+
+ch_we_games_to_athens = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = neutral
+}
