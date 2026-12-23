@@ -31,6 +31,12 @@ POWER_BLOCS = {
 			limit = { has_dlc_feature = power_bloc_features }
 			power_bloc = { add_principle = principle_defensive_cooperation_1 }
 		}
+		# Both came under Communist rule by 1948, so the bloc starts with a hold on them (owner, 2026-12-23). The most
+		# a bloc can have is 1,000. The embassies in history/treaties keep it from draining away.
+		power_bloc ?= {
+			add_leverage = { target = c:CZH value = 300 }
+			add_leverage = { target = c:HUN value = 300 }
+		}
 	}
 	c:USA ?= {
 		if = {

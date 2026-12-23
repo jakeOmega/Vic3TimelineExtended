@@ -83,6 +83,20 @@ TREATIES = {
 		binding_period = { years = 20 }
 		articles_to_create = {
 			{ article = defensive_pact }
+			# A bloc embassy keeps Soviet leverage growing; its bloc starts with some (history/power_blocs).
+			{ article = host_power_bloc_embassy source_country = c:CZH target_country = c:RUS }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_hungarian_control
+		first_country = c:RUS
+		second_country = c:HUN
+		is_draft = no
+		entered_into_force_on = 1945.1.20
+		binding_period = { years = 3 }
+		articles_to_create = {
+			# The Allied Control Commission, which a Soviet marshal chaired, stands in as a bloc embassy.
+			{ article = host_power_bloc_embassy source_country = c:HUN target_country = c:RUS }
 		}
 	}
 	create_treaty = {
