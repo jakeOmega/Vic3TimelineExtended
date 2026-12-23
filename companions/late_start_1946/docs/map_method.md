@@ -12,17 +12,35 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 3. **Land under military occupation** goes to an occupation country where one is on the map (the four German zones, the
    two Koreas, Japan), and otherwise to the occupier, unincorporated, if the occupier governed it, as Britain did
    Tripolitania. Where the towns were run by a government on the map while foreign troops stood there, the land is that
-   government's: Austria, Hungary and Iran stay whole, and Soviet-occupied Manchuria is split between the two Chinas.
+   government's: Austria and Hungary stay whole, and Soviet-occupied Manchuria is split between the two Chinas.
+   A local government that foreign troops shielded still counts under rule 2, such as Tabriz and Mahabad in Iran.
 4. **A province is never cut.** It goes to whoever held its main town, or the larger part if it has none. Leave out
    anything smaller than a province. Berlin is one province, so it's in the Soviet zone, with the four-power status left to
    phase 4 (Jake).
 5. **A colony is a country of its own** when it had its own government and army or budget on a large scale (British India,
    the Dutch East Indies, French Indochina). Other colonies are owned directly and unincorporated. In Africa, only
    Sudan, Morocco, Tunisia and Southern Rhodesia are countries under an overlord (Jake).
+   Two more cases:
+   - **Princely states inside British India** stay part of it, though they ran their own affairs. Name the large ones in
+     the notes. Jake may change this at the end of phase 1.
+   - **A protected state outside a colony**, with its own ruler and administration and its own treaty with the
+     protecting power, is a protectorate if the game has a tag for it and it fills at least a province: the Gulf states,
+     Tonga, Bhutan, the Maldives. One under military administration that day, such as Brunei, is the occupier's land. In
+     Africa the list above stands.
 6. **Incorporated or not:** a state is incorporated where its people had the rights and administration of the homeland, and
    otherwise takes a `*`. League mandates, protectorates run directly, occupied land and colonies are unincorporated.
    French Algeria's three departments are incorporated.
-7. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
+   A homeland's own territory counts as incorporated when national law made it part of the nation and its people full
+   citizens, even without a vote for the legislature: Alaska, Hawaii, Yukon, and the national territories of Argentina,
+   Brazil and Mexico. Canada's Northwest Territories, run from Ottawa by an appointed council, are unincorporated.
+7. **A condominium** goes to the partner that did most of the governing. If they shared it evenly, as in the New Hebrides,
+   pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
+8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
+   government or foreign affairs. Aid, influence or troops nearby don't make one, so Tabriz and Mahabad are independent.
+   Canada, Australia, New Zealand and South Africa are the exception: they ran their own foreign policy, but stay British
+   `dominion`s, their title at the time. The main mod gives a dominion its own UN seat. Jake may change this at the end of
+   phase 1.
+9. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
    phase 3.
 
 ## Who claims it
@@ -116,13 +134,17 @@ Run the tool from the repository root as `python3 companions/late_start_1946/too
 1. Start from the branch `claude/project-thread-a5tyxd`. Change only your group's files in `data/`, and what the tool
    writes from them.
 2. `report <group>` lists the rows with no source. `where <area or state>` lists each province's old owner and center.
-3. Check each owner, split, subject and new country against sources. Then go through the region's open disputes on that
+3. Compare the draft's borders with modern ones first, and explain or fix every difference, because the game's regions
+   often reach across a border. Use `late_start_1946/tools/match_borders.py` in the project's files: it lines up Natural
+   Earth's countries (public domain) with the provinces before comparing. Never move a province on its center alone. The
+   coordinates drift by up to 0.35 degrees, enough to put a province by a border on the wrong side.
+4. Check each owner, split, subject and new country against sources. Then go through the region's open disputes on that
    date and add the claims.
-4. Run the tool with no argument to write the game files. It prints what is wrong in the tables, such as a claim by a
+5. Run the tool with no argument to write the game files. It prints what is wrong in the tables, such as a claim by a
    country that isn't on the map, and writes nothing until that is fixed.
-5. Look at the result: `map provinces.png out.png <area>` draws one area. The picture of the game's provinces is in the
+6. Look at the result: `map provinces.png out.png <area>` draws one area. The picture of the game's provinces is in the
    project's files at `late_start_1946/provinces.png`; it's Paradox's, so never commit it. Drawing needs NumPy and Pillow.
-6. Run `test_late_start_1946.py`, commit, and push to your own branch without a pull request. Tell the planning thread the
+7. Run `test_late_start_1946.py`, commit, and push to your own branch without a pull request. Tell the planning thread the
    branch, the rows you changed, the claims you added, the rows still unsourced, and any call Jake should make.
 
 A dispute that crosses groups goes in the table of the state's own group. If it needs a country from another group, tell
