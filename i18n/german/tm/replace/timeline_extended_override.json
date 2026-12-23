@@ -559,6 +559,10 @@
   "en": "Wireless Telecommunication Gear",
   "de": "Drahtlose Telekommunikationsgeräte"
  },
+ "revive_olympic_games_decision_desc": {
+  "en": "Revive the ancient Olympic Games for a new era.\\n\\nWhen the Cultural Hegemony game rule is on, we also host the first modern Games two years later at no cost. If the Games are already being held, we host the next ones that no country has won yet.",
+  "de": "Die Olympischen Spiele der Antike für eine neue Ära wiederbeleben.\\n\\nIst die Spielregel „Kulturelle Hegemonie“ aktiv, richten wir zwei Jahre später auch die ersten Spiele der Neuzeit aus, ohne Kosten. Werden die Spiele bereits ausgetragen, sind wir Gastgeber der nächsten, für die noch kein Land feststeht."
+ },
  "second_rate_citizen": {
   "en": "Provisional Acceptance",
   "de": "Vorläufige Akzeptanz"

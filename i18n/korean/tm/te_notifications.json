@@ -395,6 +395,22 @@
   "en": "Intervention Budget Overdrawn",
   "ko": "개입 예산 초과 인출"
  },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 올림픽 경기를 부활시켰으며, 2년 후 첫 대회를 개최합니다. 이후 4년마다 열립니다."
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "ko": "올림픽 경기 부활"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 고대 올림픽 제전을 부활시켰으므로 다음 대회를 개최합니다. 유치 신청은 받지 않습니다."
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "ko": "그리스, 올림픽 경기 개최 예정"
+ },
  "notification_ch_we_held_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
   "ko": "[SCOPE.sCountry('ch_we_host').GetName](이)가 $ch_we_cup_name$(을)를 개최했습니다. 팀을 보낸 모든 국가는 4년 동안 약간의 [concept_prestige]을 얻습니다."
