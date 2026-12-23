@@ -84,7 +84,11 @@ te_treaty_ai.1 = {
 				set_variable = { name = te_tw_sc_lines value = te_tw_paid_lines_to_sc_partner }
 				trigger_event = { id = te_treaty_ai.2 days = 1 }
 			}
-			debug_log = "TE_TREATY_AI withdraw: [THIS.GetCountry.GetTagName] leaves a treaty with [SCOPE.sCountry('te_tw_partner').GetTagName] whose paid lines no longer earn their keep, date=[TimeKeeper.GetCurrentDate.GetString]"
+			# The partner goes through a variable: named from the saved scope, it
+			# printed empty (AI-only game, 1836 to 1935).
+			set_variable = { name = te_tw_log_partner value = scope:te_tw_partner }
+			debug_log = "TE_TREATY_AI withdraw: [THIS.GetCountry.GetTagName] leaves a treaty with [THIS.Var('te_tw_log_partner').GetCountry.GetTagName] whose paid lines no longer earn their keep, date=[TimeKeeper.GetCurrentDate.GetString]"
+			remove_variable = te_tw_log_partner
 			scope:te_tw_treaty = {
 				withdraw = { country = root }
 			}
