@@ -1,0 +1,3 @@
+﻿# Puts the service limits on (and the other set off).
+	c:AUS ?= { if = { limit = { has_modifier = te_qa_cit_proprietary } remove_modifier = te_qa_cit_proprietary } add_modifier = { name = te_qa_cit_service } }
+	c:BIC ?= { if = { limit = { has_modifier = te_qa_cit_proprietary } remove_modifier = te_qa_cit_proprietary } add_modifier = { name = te_qa_cit_service } }

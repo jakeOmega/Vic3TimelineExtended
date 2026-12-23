@@ -1,0 +1,33 @@
+﻿te_qa_cit_service = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_upper_class_acceptance_max_add = 79
+	country_middle_class_acceptance_max_add = 79
+	country_te_cit_officers_class_acceptance_min_add = 80
+	country_lower_class_acceptance_max_add = 79
+	country_te_cit_soldiers_class_acceptance_min_add = 80
+	country_brahmins_acceptance_max_add = 79
+	country_kshatriyas_acceptance_max_add = 79
+	country_te_cit_officers_caste_acceptance_min_add = 80
+	country_vaishyas_acceptance_max_add = 79
+	country_shudras_acceptance_max_add = 79
+	country_te_cit_soldiers_caste_acceptance_min_add = 80
+	country_dalit_acceptance_max_add = 79
+}
+
+te_qa_cit_proprietary = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_upper_class_acceptance_min_add = 80
+	country_middle_class_acceptance_min_add = 60
+	country_te_cit_officers_class_acceptance_min_add = 60
+	country_lower_class_acceptance_max_add = 59
+	country_te_cit_soldiers_class_acceptance_min_add = 60
+	country_te_cit_soldiers_class_acceptance_max_add = 79
+	country_brahmins_acceptance_min_add = 60
+	country_kshatriyas_acceptance_min_add = 80
+	country_te_cit_officers_caste_acceptance_min_add = 60
+	country_vaishyas_acceptance_min_add = 60
+	country_shudras_acceptance_max_add = 59
+	country_te_cit_soldiers_caste_acceptance_min_add = 60
+	country_te_cit_soldiers_caste_acceptance_max_add = 79
+	country_dalit_acceptance_max_add = 59
+}

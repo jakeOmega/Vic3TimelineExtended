@@ -1194,6 +1194,54 @@ MIGRATION_STANCES.update({
     "ideology_technocratic": _MIGRATION_NEUTRAL + migration_constructor("0", "+", "0", "0"),
 })
 
+# --- lawgroup_citizenship (common/laws/te_citizenship_laws.txt, #627) ---
+# Confessional Citizenship, for the vanilla ideologies. Those with a view on citizenship add one line to it. The Devout's
+# moralist ideologies and a few others had none: their block names every law, neutral on vanilla's. Faith over blood
+# splits the right: the Devout and the throne-and-altar monarchists want it, the nationalists don't, since it lets in
+# any foreigner of the state religion. Someone must like it best of its group or no country will ever pass it
+# (the migration laws' lesson, above).
+_CITIZENSHIP_NEUTRAL = [(law, "neutral") for law in (
+    "law_subjecthood", "law_ethnostate", "law_national_supremacy", "law_racial_segregation", "law_cultural_exclusion",
+    "law_multicultural")]
+_CONFESSIONAL = {
+    "++": ("ideology_heavenly_kingdom_theocratic", "ideology_integralist", "ideology_integralist_movement",
+           "ideology_carlist", "ideology_carlist_2", "ideology_carlist_movement", "ideology_carlist_movement_2",
+           "ideology_miguelist", "ideology_miguelist_2", "ideology_miguelist_movement", "ideology_miguelist_movement_2"),
+    "+": ("ideology_hierarchic", "ideology_absolutist_movement", "ideology_conservative_praetorian",
+          "ideology_tsarist_movement", "ideology_tsarist_constitutional_movement", "ideology_cossack_movement",
+          "ideology_isolationist"),
+    # Neutral: the Petite Bourgeoisie's Reactionary and its kin already have Cultural Citizenship.
+    "0": ("ideology_reactionary", "ideology_reactionary_movement", "ideology_japan_hierarchic",
+          "ideology_japan_hierarchic_2", "ideology_enclavist", "ideology_anti_communist_movement",
+          "ideology_austrian_hegemony", "ideology_pluralist_movement_1", "ideology_pluralist_movement_2",
+          "ideology_pluralist_movement_3", "ideology_pluralist_movement_4"),
+    "-": ("ideology_reformer", "ideology_jacksonian_democrat", "ideology_humanitarian_royalist",
+          "ideology_sikh_militancy", "ideology_ilustrado", "ideology_ilustrado_leader",
+          "ideology_national_liberal_movement",
+          "ideology_liberal_praetorian", "ideology_sovereignist", "ideology_sovereignist_leader",
+          "ideology_sovereignist_movement", "ideology_slave_revolt_movement", "ideology_fascist",
+          "ideology_fascist_movement", "ideology_ethno_nationalist", "ideology_ethno_nationalist_movement"),
+    "--": ("ideology_liberal", "ideology_liberal_modern", "ideology_liberal_movement",
+           "ideology_liberal_republican_movement", "ideology_universalist", "ideology_universalist_modern",
+           "ideology_internationalist", "ideology_humanitarian", "ideology_despotic_utopian", "ideology_anarchist",
+           "ideology_anarchist_movement"),
+}
+_CONFESSIONAL_NEW_BLOCK = {
+    "++": ("ideology_moralist", "ideology_buddhist_moralist", "ideology_hindu_moralist", "ideology_shinto_moralist",
+           "ideology_papal_moralist", "ideology_montenegrin_moralist", "ideology_ibadi_imamate", "ideology_theocrat"),
+    "+": ("ideology_traditionalist", "ideology_traditionalist_movement"),
+    # The employers' hands come in every faith, and so do the union's members.
+    "-": ("ideology_plutocratic", "ideology_egalitarian", "ideology_egalitarian_modern"),
+    "--": ("ideology_communist_leader", "ideology_vanguardist", "ideology_communist_movement",
+           "ideology_revolutionary_socialist_movement"),
+}
+CITIZENSHIP_STANCES = {
+    **{ideology: [("law_confessional_citizenship", _STANCE_CODES[code])]
+       for code, names in _CONFESSIONAL.items() for ideology in names},
+    **{ideology: _CITIZENSHIP_NEUTRAL + [("law_confessional_citizenship", _STANCE_CODES[code])]
+       for code, names in _CONFESSIONAL_NEW_BLOCK.items() for ideology in names},
+}
+
 # --- lawgroup_labour_associations (common/laws/te_labor_association_laws.txt) ---
 # The mod's one law, Sectoral Bargaining, for every vanilla ideology with a view on the group; the base game's six laws
 # keep vanilla's stances. It is the reformist unions' goal, so whoever backs unions within the existing order rates it
@@ -4679,6 +4727,9 @@ modifications.setdefault("ideology_agrarian", {})["lawgroup_childrens_rights"] =
 for _ideology, _lines in MIGRATION_STANCES.items():
     assert "lawgroup_migration" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_migration"] = _lines
+for _ideology, _lines in CITIZENSHIP_STANCES.items():
+    assert "lawgroup_citizenship" not in modifications.get(_ideology, {}), _ideology
+    modifications.setdefault(_ideology, {})["lawgroup_citizenship"] = _lines
 for _ideology, _code in LABOR_ASSOCIATION_STANCES.items():
     assert "lawgroup_labour_associations" not in modifications.get(_ideology, {}), _ideology
     modifications.setdefault(_ideology, {})["lawgroup_labour_associations"] = [
