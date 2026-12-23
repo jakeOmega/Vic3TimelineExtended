@@ -133,12 +133,26 @@ je_cultural_hegemony = {
 		modifier = ch_sp_language_modifier
 		value = {
 			value = ch_sp_language_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_language_on
+					ch_spv_language > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_cuisine_modifier
 		value = {
 			value = ch_sp_cuisine_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -151,12 +165,26 @@ je_cultural_hegemony = {
 		modifier = ch_sp_faith_modifier
 		value = {
 			value = ch_sp_faith_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_faith_on
+					ch_spv_faith > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
 		modifier = ch_sp_science_modifier
 		value = {
 			value = ch_sp_science_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_science_on
+					ch_spv_science > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -175,6 +203,13 @@ je_cultural_hegemony = {
 		modifier = ch_sp_fashion_modifier
 		value = {
 			value = ch_sp_fashion_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_fashion_on
+					ch_spv_fashion > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -229,6 +264,113 @@ je_cultural_hegemony = {
 		modifier = ch_sp_space_modifier
 		value = {
 			value = ch_sp_space_fit_value
+		}
+	}
+	# Specialty variants (ch_specialty_variant_values.txt): the same fit, in place
+	# of the ordinary modifier above, which reads 0 while a variant holds. The
+	# gate is here and not in ch_sp_<k>_fit_value, which the world events read.
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_classical_revival_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_language_on
+					ch_spv_language = 1
+				}
+				add = ch_sp_language_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_new_tongue_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_language_on
+					ch_spv_language = 2
+				}
+				add = ch_sp_language_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_wine_country_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine = 1
+				}
+				add = ch_sp_cuisine_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_holy_see_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_faith_on
+					ch_spv_faith = 1
+				}
+				add = ch_sp_faith_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_holy_places_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_faith_on
+					ch_spv_faith = 2
+				}
+				add = ch_sp_faith_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_new_revelation_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_faith_on
+					ch_spv_faith = 3
+				}
+				add = ch_sp_faith_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_laureates_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_science_on
+					ch_spv_science = 1
+				}
+				add = ch_sp_science_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_haute_couture_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_fashion_on
+					ch_spv_fashion = 1
+				}
+				add = ch_sp_fashion_fit_value
+			}
 		}
 	}
 	# Programme funding: its pull per step and its weekly cost, one step's cost

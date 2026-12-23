@@ -529,6 +529,18 @@ te_wp_accept = {
 		text = te_wp_double_tt
 		scope:te_wp_w ?= { set_variable = { name = te_wp_won value = yes } }
 	}
+	# How many Science prizes the country has won, for the specialty variant Home
+	# of Laureates (ch_spv_is_laureates).
+	if = {
+		limit = { scope:te_wp_w ?= { has_role = character_role_te_scientist } }
+		if = {
+			limit = { has_variable = te_wp_science_won }
+			change_variable = { name = te_wp_science_won add = 1 }
+		}
+		else = {
+			set_variable = { name = te_wp_science_won value = 1 }
+		}
+	}
 	if = {
 		limit = { has_modifier = te_wp_laureate }
 		remove_modifier = te_wp_laureate

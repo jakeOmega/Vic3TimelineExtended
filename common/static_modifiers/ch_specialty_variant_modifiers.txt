@@ -1,0 +1,58 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SPECIALTY VARIANTS, what each gives at full fit
+# Declared on je_cultural_hegemony at the specialty's fit while the country
+# has the variant (ch_spv_<specialty>), in place of ch_sp_<k>_modifier. Each
+# is worth about what the ordinary one is.
+# ============================================================================
+
+ch_spv_classical_revival_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.15
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_new_tongue_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_assimilation_mult = 0.1
+	country_cross_heritage_assimilation_add = 0.25
+	country_improve_relations_speed_mult = 0.1
+}
+
+ch_spv_wine_country_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.1
+	goods_output_wine_mult = 0.3
+	goods_output_groceries_mult = 0.1
+}
+
+ch_spv_holy_see_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_conversion_mult = 0.1
+	country_influence_mult = 0.05
+	country_improve_relations_speed_mult = 0.25
+}
+
+ch_spv_holy_places_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_loyalists_from_legitimacy_mult = 0.1
+	state_conversion_mult = 0.1
+	goods_output_tourism_mult = 0.15
+}
+
+ch_spv_new_revelation_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_conversion_mult = 0.5
+}
+
+ch_spv_laureates_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_tech_spread_mult = 0.1
+	country_tech_research_speed_mult = 0.05
+	country_ch_soft_power_income_add = 1
+}
+
+ch_spv_haute_couture_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.06
+	goods_output_luxury_clothes_mult = 0.15
+}

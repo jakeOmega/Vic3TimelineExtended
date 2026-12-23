@@ -172,7 +172,8 @@ Heritages rule, the group also decides whether pops of another heritage group
 can join your majority culture: never under Natural Form, at half the usual
 rate under Licensed Modification, and at the full rate under Morphological
 Freedom, Clade Citizenship and Prescribed Form, each law's own assimilation
-figure applying on top. Neighboring peoples that share a homeland you hold
+figure applying on top. The New Tongue, a form of the Language cultural
+specialty, adds up to a quarter of the usual rate under any of them. Neighboring peoples that share a homeland you hold
 with one of your primary cultures, such as Greeks under Turkey, need no such
 law. Under Unrestricted, the default, this changes nothing. Ancestral
 Citizenship stops it under every law. See [Assimilation across
