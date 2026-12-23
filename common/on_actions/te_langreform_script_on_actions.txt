@@ -1,0 +1,25 @@
+﻿# The years a country has kept Civic Monolingualism, up to the ten that open a
+# national script (te_langreform_national_script_open). They add up across spells and
+# are never lost, so repealing the law for the reform itself costs nothing.
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_langreform_count_monolingual_year
+	}
+}
+
+te_langreform_count_monolingual_year = {
+	trigger = {
+		has_law = law_type:law_civic_monolingualism
+	}
+	effect = {
+		if = {
+			limit = { NOT = { has_variable = te_langreform_monolingual_years } }
+			set_variable = { name = te_langreform_monolingual_years value = 0 }
+		}
+		if = {
+			limit = { var:te_langreform_monolingual_years < 10 }
+			change_variable = { name = te_langreform_monolingual_years add = 1 }
+		}
+	}
+}

@@ -1,0 +1,39 @@
+﻿# Collective Governance: the variants of the Patrician Council (an oligarchy under
+# the law), each with an amendment and a government type in place of the ordinary
+# ones. Read by the amendments (extra_amendments.txt), the refresh
+# (te_refresh_collective_governance_amendment), the law's preview and the government
+# types. Country scope; at most one of the three holds. test_collective_governance.py.
+
+# The Senatorial Republic: the oligarchs meet in Rome and speak revived Latin.
+collective_governance_is_senatorial = {
+	collective_governance_is_patrician = yes
+	any_scope_state = { state_region = s:STATE_LAZIO }
+	has_law = law_type:law_state_led_language_reform
+	active_law:lawgroup_language_policy ?= {
+		has_amendment = amendment_type:amendment_langreform_revived_latin
+	}
+}
+
+# The Serene Republic: merchants govern, from Venice or from any port whose Ministry
+# of Commerce has grown to level 5.
+collective_governance_is_serene = {
+	collective_governance_is_patrician = yes
+	collective_governance_is_senatorial = no
+	OR = {
+		collective_governance_seat_in_venice = yes
+		AND = {
+			capital ?= { is_coastal = yes }
+			institution_investment_level = { institution = institution_ministry_of_commerce value >= 5 }
+		}
+	}
+}
+
+collective_governance_seat_in_venice = {
+	capital ?= { state_region = s:STATE_VENETIA }
+}
+
+collective_governance_is_plain_patrician = {
+	collective_governance_is_patrician = yes
+	collective_governance_is_senatorial = no
+	collective_governance_is_serene = no
+}
