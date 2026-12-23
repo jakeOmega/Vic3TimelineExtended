@@ -710,7 +710,7 @@ from what the firm faces:
 | Security of Its Assets Abroad | Trouble at its concessions abroad, the most troubled one's, weighed by its strength |
 | A Friendly Law | A law in force or being enacted that hurts its sector, one being enacted that helps it, a law you could enact that would help it and that someone in your government backs, or your tariffs: none on its output while your market imports it, or one on an input it buys |
 | Dominance | Its Market Power (below: 50 reads 50, 100 the full 100); 20 more while a firm of another country contests one of its concessions; while it holds a cartel, less as the cartel nears its ceiling, and nothing at the ceiling, so a firm whose cartel is full turns to its other goals; nothing under Command Economy or Cooperative Ownership; weighed up where your antitrust law allows its cartel, and down where the law forbids one, more so the lower its Boldness |
-| Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under Corporatized Unions |
+| Labor Peace | Turmoil and radicals in its seat, the state with most of its buildings; a labor law being enacted against it; a strike; a harsh company town of its; half under State-Controlled Unions, three quarters under Sectoral Bargaining |
 | A Technical Lead | Technologies its buildings use that you haven't researched; weighed at half under Minimal IP Protection and State Intellectual Property |
 | Survival | Low or falling prosperity, months of failing, a banking downturn or panic, a law that would end private ownership, or Managed Fossil Phaseout for a coal or oil firm |
 
@@ -993,7 +993,7 @@ history, so its hover says what it does before you grant it.
 | Legal Recognition | An organization | Privilege | Lowers its militancy (see [Organizations and militancy](07-social-movements.md#organizations-and-militancy)) |
 | Patronage Appointments | An organization that isn't banned, except under Anarchy | Privilege | Its militancy falls by 15, its Connections grow 5 a year faster, its open body's ceiling rises by 10 and its cells' and armed wing's fall by 10. Its movement is calmer and its group approves of you a little more. It takes a whole institution level's bureaucracy and 50 authority, less under some laws, and 3 legitimacy under each of five laws that open the state to scrutiny, and the governing groups that oppose its Demand resent it |
 | State Media Access | An organization that isn't banned, once Mass Communication is researched | Privilege | Its movement draws people 10% more, 15% after Mass Media and 20% after Social Media, and its Standing rises by 10. It takes 50 authority, less under the censorship laws, and under Protected Speech, Right of Assembly, Open Government or Net Neutrality more, with 2 legitimacy. It can't stand beside Media Blackout |
-| Exclusive Representation | A recognized organization, when no other organization backing its interest group is recognized | Privilege | It alone speaks for its group: its open body's ceiling rises by 20, its dues by half and its militancy falls by 5. The group's other organizations have their open bodies' ceilings cut by 15 and can't be recognized while it holds. It takes 75 authority, a quarter less under Corporatized Unions, and the governing groups that oppose its Demand resent it. It ends with its recognition |
+| Exclusive Representation | A recognized organization, when no other organization backing its interest group is recognized | Privilege | It alone speaks for its group: its open body's ceiling rises by 20, its dues by half and its militancy falls by 5. The group's other organizations have their open bodies' ceilings cut by 15 and can't be recognized while it holds. It takes 75 authority, a quarter less under State-Controlled Unions, and the governing groups that oppose its Demand resent it. It ends with its recognition |
 | Public Funding | An organization at Moderate or Militant that isn't banned | Privilege | The treasury pays it half its dues again, each week, credited to its Funds each quarter, and its militancy falls by 5. Its upkeep is those payments, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
 | Auxiliary Deputization | An organization at Moderate or Militant that isn't banned, except under Anarchy | Privilege | Its armed wing becomes a lawful auxiliary: open at any stage and never Unlocated, its ceiling 20 higher, and you can't prosecute its leaders. Every other organization's cells and armed wing have their ceilings cut by 10. It takes 75 authority, and the governing groups that oppose its Demand resent it. It ends if the organization is banned or goes underground |
 | Delegated Administration | A recognized organization | Privilege | It runs public services for its members: its open body's ceiling rises by 15, its Connections grow 5 a year faster, its Standing rises by 10 and its militancy falls by 10. It gives back 75% of an institution level's bureaucracy, and the governing groups that oppose its Demand resent it. It ends with its recognition |
@@ -1111,7 +1111,7 @@ wears down 5 a year. The ceiling starts at 40, 20 higher for a Favored firm and
 | Press | 20 higher under Protected Speech, 10 under Right of Assembly, 20 lower under Censorship; higher the more its law at stake weighs on its sector |
 | Foundation | Higher with an executive of a reforming, humanitarian or religious bent, lower with a market-liberal or authoritarian one; 20 higher in a state where fewer than half can read |
 | Laboratory | 20 higher with a Ministry of Science and under Strict IP Protection, 20 lower under Minimal IP Protection or Open Source Innovation |
-| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections or Right to Associate; 10 lower for each of Mass Media, Computer Networks, Globalization, Rapid Deployment Forces and Space Exploration you have researched, up to 30 |
+| Company Town | Up to 20 higher by the firm's share of the building levels in the town's state, the full 20 at half or more; a harsh one no more than 40 under Worker Protections, Right to Associate or Sectoral Bargaining; 10 lower for each of Mass Media, Computer Networks, Globalization, Rapid Deployment Forces and Space Exploration you have researched, up to 30 |
 | Launch Provider | 20 higher while you run a Space Program and 20 higher with Reusable Rocketry; 0 without a Space Program |
 | Security Contractor | 10 higher for each concession its firm holds, up to 20, and 10 higher while you are at war |
 | Lobbying Office | 20 higher with no electoral finance law, 10 under Unregulated Donations, 10 lower under Donation Limits, 20 lower under Publicly Funded Elections |
@@ -1229,7 +1229,10 @@ firm's Investment Reduction. On its card, the Throughput hover gives your bonus
 and the firm's Cartel Control now and at full strength, and the Funds Accrue
 hover how its rents compare with a cartel withholding a fifth. It forms at
 strength 5 and the firm buys its strength up to its Market Power; it ends when Market
-Power falls below 45.
+Power falls below 45. A cartel that could withhold next to nothing isn't worth
+having: where your company throughput bonus times the firm's share of its sector
+is under 3% none forms, and one that spends a year under 2% ends, unless it holds
+a monopoly charter.
 
 Competition matters more here than in vanilla. There, a second company in a
 sector adds only its own bonuses. Here it also splits the sector: the levels it
@@ -1345,10 +1348,11 @@ lacks, and each says on hover what it does and costs.
 
 Moving against a firm costs approval with its executive's interest group, up to
 4 for five years, and radicals in its seat, both more the higher its Standing;
-an Inquiry or an audit costs half. A firm with Standing under 30 is unpopular
-enough that moving against it costs no approval and wins loyalists in its seat.
-So it pays to act while a firm's Standing is low, or after an exposure has cut
-it.
+an Inquiry or an audit costs half. Censorship makes both 15% smaller, Outlawed
+Dissent 25%, and leading a Rule of Experts bloc up to 15%. A firm with Standing
+under 30 is unpopular enough that moving against it costs no approval and wins
+loyalists in its seat. So it pays to act while a firm's Standing is low, or
+after an exposure has cut it.
 
 #### Domestic investigation
 
@@ -1542,7 +1546,7 @@ hold:
 | Stand Down | On the law being enacted, it stalls no more and puts no money against it | 10, or 20 if it is strongly against the law or the law threatens its cartel |
 | Back This Law | Stands down, speeds the law now (unless a firm sped it this year) and puts a full spend of its campaign money behind it; grayed where none of the three would change anything | 15 for a law it is for, up to 60 for one it is strongly against or that threatens its cartel |
 | Back the Groups in Government | Spends its own campaign money for your side: political strength for the largest group in government, or momentum for the governing party during an election campaign. None of it goes to the treasury. Once a year | 15, twice that while the largest group in government is hostile to business |
-| Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under Corporatized Unions or Factory Councils, where no firm breaks strikes | 15, plus half of that if its executive leans against paternalism, plus half where your Labor Associations law lets strikes be broken openly, less a quarter where only in secret or a court bars it |
+| Keep the Peace | Pays a year's welfare at its works now, then for five years breaks no strike, openly or in secret, and builds no harsh company town nor turns its town harsh; a harsh town it holds stands. Grayed under State-Controlled Unions or Factory Councils, where no firm breaks strikes | 15, plus half of that if its executive leans against paternalism, plus half where your Labor Associations law lets strikes be broken openly, less a quarter where only in secret or a court bars it |
 | Invest Here | Asked from a state's own card, where Ask a Firm's Invest button lists your firms that could build there. For ten years the investors weigh its building types in that state as they would where it holds a concession. One state a firm at a time; ends early, with no refund, if the state leaves your country | 20, plus half of that where the state has none of its buildings or the resources they need, plus half under Laissez-Faire, less a quarter under Interventionism or Dirigiste Policy |
 | Mend Fences | The firm lets go of a point of its Grievance, or of what is left below a point. Grayed for a firm with no Grievance. It rests on no money of the firm's, so it works under any economic system | 20 a point, more for an entrenched firm; your laws don't lower it |
 | Share Your Research | For five years its research, its laboratory's included, goes into the technology you are researching before any of its own choosing. Grayed for a firm that does no research, or whose research already goes to yours first (every firm under State Intellectual Property) | 15, plus half of that while its goal is A Technical Lead, plus half under Strict IP Protection |
@@ -1858,8 +1862,10 @@ Your Labor Associations law decides what strikebreaking is:
 |---|---|
 | Guild System, Combination Acts, Anti-Strike Laws | Legal and open, at half cost |
 | Right to Associate | Illegal, so done in secret: "author unknown" until it is exposed, and its harsh town comes only then. Exposed, it costs 10 more Standing, and half the time the courts take the firm to court for a year, a case you win at 50%, less for its Connections, 5 more for each level of a Pro-Labor Ministry of Labor and 5 less for each level of a Pro-Capital one; if you win, it may break no strike for ten years |
-| Corporatized Unions | Not done, and Labor Peace weighs half |
+| Sectoral Bargaining | As under Right to Associate, and Labor Peace weighs three quarters |
+| State-Controlled Unions | Not done, and Labor Peace weighs half |
 | Factory Councils | Not done, and no harsh town can stand |
+| Any law with the Worker Board Seats amendment | Not done |
 
 Bloodshed radicalizes the seat, costs the firm 20 Standing and 20 of its
 foundation's strength, halves a harsh town and exposes a secret strikebreaking.
@@ -1875,8 +1881,8 @@ strength 100, in proportion below:
   a year.
 - **A harsh town** raises the firm's building types' throughput in that state by
   10% and gives it a Connection a year. Its workers grow angrier each year it
-  stands, which raises the firm's Labor Peace. Under Worker Protections or Right
-  to Associate it is held to strength 40.
+  stands, which raises the firm's Labor Peace. Under Worker Protections, Right to
+  Associate or Sectoral Bargaining it is held to strength 40.
 
 Five years of welfare turn a harsh town mild, and one broken strike turns a mild
 town harsh. Each shows under its company's name in the state's modifiers.

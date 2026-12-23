@@ -368,11 +368,12 @@ gets half its bid back.
 
 The winner pays a share of its GDP at once and a weekly cost for the 45 months
 it builds. About half of builds bring one event, such as overruns or a labor
-dispute, that offers to pay more or accept a smaller result. The year itself
-adds 15 raw Cultural Pull, which fades over about eight years, and for twelve
-months +5% prestige, +25% tourism output and +2 Soft Power a month. Countries
-that send a team to the Games or the Cup gain a little prestige for four
-years.
+dispute, that offers to pay more or accept a smaller result. When the event is
+held, one more event names how it went (a triumph, a scandal, a protest or empty
+seats) and lists what you gained. Hosting adds 15 raw Cultural Pull, which fades
+over about eight years, and for twelve months +5% prestige, +25% tourism output
+and +2 Soft Power a month. Countries that send a team to the Games or the Cup
+gain a little prestige for four years.
 
 A country at war, under a truce or in a rivalry with a host can call a boycott
 from the World Events section of the panel for 10 Soft Power and 20 relations.
@@ -407,6 +408,30 @@ countries under the benchmark enact Cultural Protectionism and end media
 campaigns, and drop protectionism once their share passes 10%. The leading
 cultural power sponsors kindred organizations while its weekly surplus covers
 the cost, and stops once it loses first place or goes into default.
+
+## Luminaries
+
+Luminaries are named scientists and artists. Each scientist who lives in your
+country gives +5% Technology Research Speed, and each artist +5% throughput for
+arts buildings. The Luminaries section of the Nation tab, in the Timeline
+Extended window, lists yours.
+
+They appear more often in a country with many literate people. Universities bring
+scientists; arts academies and free speech bring artists. Each one you already
+have lowers the chance of the next by 25%.
+
+A luminary compares your country's appeal with every other's. Strength in their
+field, high living standards and a shared language draw them. Weak acceptance of
+their culture, limits on free speech and war put them off. They have ties to the
+country they live in, but once another appeals to them more, they leave within a
+year. A top-bar alert warns you, and the section lists what would keep each one
+and whether it is enough alone. Closed Borders keeps them in, at half the bonus.
+
+**Find Talent Abroad** lists every luminary elsewhere. Offer a Chair invites one,
+with the chance to accept shown before you ask. You pay only if they come: the
+price of a university level and some relations with their country, or 100 Soft
+Power. You can have two offers open, and one who refuses can't be asked again for
+five years. AI powers make offers too.
 
 ## The Covert Warfare journal entry
 
@@ -796,18 +821,19 @@ figures.
 
 A country that catches your operation decides first whether to expose it. If it
 runs a Covert Warfare journal entry of its own, a player gets an event, A
-Foreign Operation Uncovered, with three ways to expose it and "Let it run, and
-watch"; a country without the entry exposes at once, and the AI chooses by
+Foreign Operation Uncovered, with up to four ways to expose it and "Let it
+run, and watch"; a country without the entry exposes at once, and the AI chooses by
 chance (see [How the AI runs covert
 operations](#how-the-ai-runs-covert-operations)).
 
-The three exposures differ in what follows once the exposure is settled:
+The exposures differ in what follows once the exposure is settled:
 
 | Option | What follows |
 |---|---|
 | Expose them and shore up our counterintelligence | Counterintelligence Alert: +6 intelligence capacity and more separatism and coup resistance, fading over five years. A second exposure renews it rather than adding a second. |
-| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. |
+| Expose them and expel their diplomats | −25 relations; the sponsor's network inside your country loses another 25, and any network you run inside theirs loses 25 when they answer in kind. Neither country can improve relations with the other for five years, or sign a new treaty with it for one. |
 | Expose them and turn it against them | A network of up to 25 inside the sponsor's country. Without a Covert Warfare journal entry by then, you shore up instead. |
+| Expose them and bring the evidence to the United Nations | +8 to the sponsor's [case strength](10-united-nations.md). Any network you run inside the sponsor loses 25, and all three of your covert defenses drop by 10, recovering over five years. Offered to United Nations members, for operations that are not severe (a severe one goes on the record by itself) and by a country you are not at war with. |
 
 A notification reports the follow-up once it lands. If you would rather not be
 asked each time, the Counterintelligence section's standing order settles every
@@ -840,7 +866,7 @@ counterintelligence.
 
 A country that exposed your operation without choosing a follow-up (one without
 a Covert Warfare journal entry, or an AI) gets the Foreign Interference Detected
-event, which names you and the operation, and offers the same three follow-ups.
+event, which names you and the operation, and offers the same follow-ups.
 That event fires at most once every two years per country.
 
 When you are the target, the Spy Caught icon and the Last Caught line in the
