@@ -1,0 +1,25 @@
+﻿# The people of each country's part of the Punjab, for the partition's self-check in zz_te_late_start_on_actions.txt
+
+te_late_start_punjab_india_people = {
+	value = 0
+	s:STATE_PUNJAB = {
+		every_scope_state = {
+			if = {
+				limit = { owner = c:HND }
+				add = state_population
+			}
+		}
+	}
+}
+
+te_late_start_punjab_pakistan_people = {
+	value = 0
+	s:STATE_PUNJAB = {
+		every_scope_state = {
+			if = {
+				limit = { owner = c:PAK }
+				add = state_population
+			}
+		}
+	}
+}

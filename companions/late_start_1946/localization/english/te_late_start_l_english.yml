@@ -44,7 +44,7 @@
  te_late_start.3.a:0 "Neither. Make it a free territory."
  te_late_start.3.b:0 "The city is Italian. Give it to Italy."
  te_late_start.3.c:0 "Yugoslavia fought on our side. Let them have it."
- te_late_start_india_partition:0 "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, the western Punjab and eastern Bengal, and claims Kashmir."
+ te_late_start_india_partition:0 "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India."
  te_late_start_india_dominion:0 "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical." # REVIEWED 2026-12-23 (faith_scene): names the people the event is about, not the reader's faith
  te_late_start_india_wait:0 "India stays under the viceroy, and a large part of the country turns against us."
  te_late_start.4.t:0 "A Date for India"
