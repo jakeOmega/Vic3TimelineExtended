@@ -224,6 +224,14 @@ class PublicStandTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"name = te_lum_stand_\w+ years = (\d+)", self.EVENTS)), {"5"})
         self.assertIn("name = te_lum_st_wait value = yes years = 6", block(EFFECTS, "te_lum_stand"))
 
+    def test_acceptance_is_added_in_state_scope(self):
+        """add_acceptance is a state's effect: on the country it did nothing."""
+        event = block(self.EVENTS, r"te_lum_stand_events\.7")
+        self.assertEqual(self.EVENTS.count("add_acceptance = {"), 1)
+        states = event[event.index("every_scope_state = {"):]
+        self.assertIn("add_acceptance = {", states[:states.index("\n\t\t\t\t}")])
+        self.assertIn("+5#!", LOC["te_lum_stand_accept_tt"])
+
     def test_the_text_gives_the_figures(self):
         self.assertIn(f"+{constant('te_lum_stand_glad'):.0f}#!", LOC["te_lum_stand_glad_tt"])
         self.assertIn(f"{constant('te_lum_stand_hurt'):.0f}#!", LOC["te_lum_stand_hurt_tt"])

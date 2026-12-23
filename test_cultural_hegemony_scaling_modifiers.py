@@ -54,6 +54,10 @@ KEYS.update({modifier: (f"ch_active_{prog}", "1") for prog, (modifier, _, _) in 
 SPECIALTIES = ("art", "language", "cuisine", "tourism", "faith", "science", "finance", "commerce", "fashion", "industry",
                "martial", "ideology", "prosperity", "sport", "cinema", "music", "digital", "space")
 KEYS.update({f"ch_sp_{k}_modifier": None for k in SPECIALTIES})
+# Their variants, at the same fit while the country has one: test_ch_specialty_variants.py pins the values.
+VARIANTS = ("wine_country", "classical_revival", "new_tongue", "holy_see", "holy_places", "new_revelation",
+            "laureates", "haute_couture")
+KEYS.update({f"ch_spv_{v}_modifier": None for v in VARIANTS})
 # Cultural Institutes abroad, once for each standing (test_cultural_hegemony_soft_power.py).
 KEYS["ch_institutes_standing"] = None
 
@@ -118,11 +122,14 @@ class DeclarationTests(unittest.TestCase):
             with self.subTest(modifier=modifier):
                 value = _declarations()[modifier][0]
                 self.assertIsNone(value.value, "an inline value block")
+                if modifier.startswith("ch_spv_"):
+                    continue
                 if spec is None:
                     named = (modifier.replace("_modifier", "_fit_value") if modifier.startswith("ch_sp_")
                              else "ch_institute_count_value" if modifier == "ch_institutes_standing"
                              else "cultural_hegemony_modifier_mult")
-                    self.assertEqual([(c.key, c.value) for c in value.children], [("value", named)])
+                    # a specialty with variants also reads 0 while one holds
+                    self.assertEqual([(c.key, c.value) for c in value.children if c.key != "if"], [("value", named)])
                     continue
                 gate, add = spec
                 self.assertEqual([(c.key, c.value) for c in value.children if c.key != "if"], [("value", "0")])

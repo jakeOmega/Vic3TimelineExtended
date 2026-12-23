@@ -1,0 +1,34 @@
+﻿# Algorithmic Governance in a republic. gov_algorithmic_directorate
+# (timeline_extended_governments.txt) loads after vanilla's types, and vanilla's
+# Presidential and Parliamentary Oligarchy (and, in Russia and Eastern Europe, its
+# soviet types) match any republic without a voting franchise, so the first match
+# never reached it. This file's name sorts ahead of 02_presidential_republics.txt,
+# 03_parliamentary_republics.txt and 05_council_republics.txt.
+#
+# Monarchies and theocracies are left out on purpose: they keep vanilla's type, and
+# with it their own succession. gov_algorithmic_directorate stays the catch-all for
+# what no vanilla type takes.
+
+gov_algorithmic_directorate_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_DIRECTOR"
+	female_ruler = "RULER_TITLE_DIRECTOR"
+
+	possible = {
+		has_law = law_type:law_algorithmic_governance
+		OR = {
+			has_law_or_variant = law_type:law_presidential_republic
+			has_law_or_variant = law_type:law_parliamentary_republic
+			has_law_or_variant = law_type:law_council_republic
+		}
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
