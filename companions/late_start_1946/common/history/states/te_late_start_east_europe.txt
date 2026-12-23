@@ -105,11 +105,15 @@ STATES = {
 	s:STATE_TRANSDANUBIA = {
 		create_state = {
 			country = c:HUN
-			owned_provinces = { xF0E001 x6F8D2A x716180 x27F483 x3C6913 xCF2020 x906A5F x715F5D xCACEBC xC139B7 xCFDFDF x2668FB xB02121 x1CAC04 x30A020 }
+			owned_provinces = { xF0E001 x6F8D2A x716180 x27F483 x3C6913 xCF2020 x906A5F x715F5D xCACEBC xC139B7 xCFDFDF x2668FB xB02121 x1CAC04 }
 		}
 		create_state = {
 			country = c:YUG
 			owned_provinces = { xA709B7 x124D73 }
+		}
+		create_state = {
+			country = c:AUS
+			owned_provinces = { x30A020 }
 		}
 		add_homeland = cu:hungarian
 	}
