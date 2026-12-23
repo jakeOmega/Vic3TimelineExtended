@@ -96,6 +96,9 @@ ch_we_monthly = {
 # Stages (global_var:ch_we_$E$_stage): 0 waiting for the call, 1 the call is
 # open, 2 a host is building. global_var:ch_we_$E$_timer counts the months
 # left in the stage.
+# The month's pulse has no ROOT, and add_modifier's multiplier reads ROOT's
+# values (1 with none), so a modifier with a multiplier goes on in a hidden
+# event of the country's own: ch_world_events.30 and .31.
 ch_we_tick = {
 	if = {
 		limit = { has_global_variable = ch_we_$E$_stage }
@@ -230,18 +233,11 @@ ch_we_tick = {
 						limit = { var:ch_we_$E$_bid = 3 }
 						add_treasury = { value = ch_we_lump_3 multiply = -1 }
 					}
-					if = {
-						limit = { has_modifier = ch_we_$E$_building }
-						remove_modifier = ch_we_$E$_building
-					}
 					# a host drawn without a bid (0) builds for nothing
 					if = {
 						limit = { var:ch_we_$E$_bid >= 1 }
-						add_modifier = {
-							name = ch_we_$E$_building
-							months = 45
-							multiplier = ch_we_weekly_cost
-						}
+						set_variable = ch_we_$E$_bill
+						trigger_event = { id = ch_world_events.30 }
 					}
 				}
 				# A player who bid hears of it in an event, any other in the
@@ -457,15 +453,7 @@ ch_we_tick = {
 							}
 							NOT = { has_variable = ch_we_$E$_boycott }
 						}
-						if = {
-							limit = { has_modifier = ch_we_took_part }
-							remove_modifier = ch_we_took_part
-						}
-						add_modifier = {
-							name = ch_we_took_part
-							years = 4
-							multiplier = ch_we_part_score
-						}
+						trigger_event = { id = ch_world_events.31 }
 					}
 				}
 				every_country = {
@@ -490,6 +478,38 @@ ch_we_tick = {
 			set_global_variable = { name = ch_we_$E$_stage value = 0 }
 			set_global_variable = { name = ch_we_$E$_timer value = 1 }
 		}
+	}
+}
+
+# Country scope, ROOT the same (ch_world_events.30). A new host's weekly bill
+# for the event $E$, if ch_we_tick has just asked for it (var:ch_we_$E$_bill).
+ch_we_start_bill = {
+	if = {
+		limit = { has_variable = ch_we_$E$_bill }
+		remove_variable = ch_we_$E$_bill
+		if = {
+			limit = { has_modifier = ch_we_$E$_building }
+			remove_modifier = ch_we_$E$_building
+		}
+		add_modifier = {
+			name = ch_we_$E$_building
+			months = 45
+			multiplier = ch_we_weekly_cost
+		}
+	}
+}
+
+# Country scope, ROOT the same (ch_world_events.31). It sent a team to the Games
+# or the Cup.
+ch_we_team_home = {
+	if = {
+		limit = { has_modifier = ch_we_took_part }
+		remove_modifier = ch_we_took_part
+	}
+	add_modifier = {
+		name = ch_we_took_part
+		years = 4
+		multiplier = ch_we_part_score
 	}
 }
 
