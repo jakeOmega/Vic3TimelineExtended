@@ -285,6 +285,8 @@ line gives no verdict.
    **Seen 2026-12-22:** the engine does merge and split states: France's part of Constantine went from 2 provinces to 34
    and from 57,345 people to 1,832,734. Since then such a year's people go to `te_dg_land_net`, not net migration: after
    the line, the state's `te_dg_net_migration` reads 0 at the same census and `te_dg_land_net` about the change in people.
+   Since 2026-12-23 that census's births and deaths per 1,000 also stay near the year before's, and so do the next two
+   years' (`te_demog_land_events`); before, Guatemala's went to 0 births and 1,038 deaths per 1,000.
 ## Stronger demographic effects (2026-10-22)
 
 The effects design (`docs/superpowers/specs/2026-10-22-demographic-effects-impact-design.md`): Dynastic Wealth

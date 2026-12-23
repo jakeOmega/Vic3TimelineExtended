@@ -1206,6 +1206,11 @@ def migrant_profile(inp, balance=None, sign=0):
     return {k: v / total for k, v in out.items()}
 
 
+# A year that multiplies or divides a state's people by this much counts its births and deaths at the people now, as one
+# with land does (te_demog_land_events' 2 and 0.5; a Population Transfer treaty moved most of Syria, 1880)
+MOVED_FACTOR = 2.0
+
+
 def migrant_rates(ring, prof, migration):
     """{(class, sex): the share of each cohort of that class and sex the year's migration adds (+) or takes (-)}: the
     profile's share of the migrants over the class's people (its last-year sum), at most MIGRANT_CAP_IN or _OUT of them;
@@ -1677,7 +1682,7 @@ def model_crude_rates(inp, year=1836):
 
 
 def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.0, rates=None,
-         births_scale=0.0, deaths_scale=0.0, known=None, deaths_shares=None):
+         births_scale=0.0, deaths_scale=0.0, known=None, deaths_shares=None, land=False):
     """One yearly step (§2.1), in the script's order: medicine drifts before the rates (te_demog_medicine_drift
     before te_demog_prepare). Returns the year's figures.
 
@@ -1695,6 +1700,9 @@ def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.
     them, so the four add the deaths one scale did; a late-game state, which has no estimate to place them by, keeps one.
     known: Internal Resettlement's known moves (demographics_resettle.Known, 2026-10-19), booked beside the residual by
     their programmes' profiles; its transit dead are among `kills` but leave by the profile, not from every age.
+    land: people came or went with land this year (te_dg_land_net). The births and deaths, counted from the people at the
+    last count, are then scaled to the people now, so the land's people take the state's own rates; and so they are in
+    any year that multiplies or divides the people by MOVED_FACTOR or more (te_demog_land_events).
     """
     assert ring.year is not None and year == ring.year + 1, "one step per year"
     if rates is None:
@@ -1847,10 +1855,24 @@ def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.
         deaths += ring.pool_f * pq_f + ring.pool_m * pq_m
         ring.pool_f *= 1 - pq_f
         ring.pool_m *= 1 - pq_m
+    # the land's people take the state's own rates (te_demog_land_events)
+    land_k = engine_pop / max(ring.total, 1.0) if engine_pop is not None and ring.total > 0 else 1.0
+    moved = engine_pop is not None and ring.total > 0 and (
+        land or land_k >= MOVED_FACTOR or land_k <= 1 / MOVED_FACTOR)
+    if not moved:
+        land_k = 1.0
+    births, deaths, maternal, birth_age = (x * land_k for x in (births, deaths, maternal, birth_age))
+    if lx is not None:
+        lx["b50"] *= land_k
     # the newborns' split: the constants, or the sex ratio at birth with prenatal sexing (phase 2 step 3b)
     girls, boys = newborn_split(inp)
-    ring.f[open_k] = births * girls / 100000.0
-    ring.m[open_k] = births * boys / 100000.0
+    # in such a year the ring's count can be far from the people (at most half of a cohort leaves), so the newborns are the
+    # share of it that the births are of the people (te_dg_born)
+    born = births
+    if moved:
+        born *= (sum(ring.f) + sum(ring.m) + ring.pool_f + ring.pool_m) / max(engine_pop - births, 1.0)
+    ring.f[open_k] = born * girls / 100000.0
+    ring.m[open_k] = born * boys / 100000.0
     ring.year = year
     raw = sum(ring.f) + sum(ring.m) + ring.pool_f + ring.pool_m
     ring.scale = (engine_pop / raw) if (engine_pop is not None and raw > 0) else 1.0
@@ -1877,6 +1899,8 @@ def step(ring, inp, year, engine_pop=None, war_dead=0.0, kills=0.0, migration=0.
             "deaths_model": ((deaths - maternal) / (1 + deaths_scale)
                              + maternal / max(1 + births_scale, P.ON_TOP_FACTOR_MIN)
                              if 1 + deaths_scale >= P.ON_TOP_FACTOR_MIN else None)}
+    if out["causes"] is not None:
+        out["causes"]["fit"] *= land_k
     if lx is not None and lx.get("um") is not None and out["causes"] is not None:
         out["um"] = U.book(lx, out["causes"], inp, qf0, qm0)   # the step's uploads (te_demog_um_step)
     return out
