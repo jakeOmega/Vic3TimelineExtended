@@ -11,7 +11,7 @@ custom_religion_christian = {
 }
 
 custom_religion_muslim = {
-	icon = "gfx/interface/icons/religion_icons/sunni.dds"
+	icon = "gfx/interface/icons/religion_icons/custom_religion_muslim.dds"
 	heritage = heritage_islamic
 	color = { 0.2 0.55 0.35 }
 }
@@ -29,7 +29,7 @@ custom_religion_eastern = {
 }
 
 custom_religion_animist = {
-	icon = "gfx/interface/icons/religion_icons/animist.dds"
+	icon = "gfx/interface/icons/religion_icons/custom_religion_animist.dds"
 	heritage = heritage_indigenous
 	color = { 0.45 0.5 0.25 }
 }
@@ -41,7 +41,7 @@ custom_religion_buddhist = {
 }
 
 custom_religion_custom = {
-	icon = "gfx/interface/icons/religion_icons/atheist.dds"
+	icon = "gfx/interface/icons/religion_icons/custom_religion_custom.dds"
 	heritage = heritage_materialist
 	color = { 0.5 0.5 0.5 }
 }
