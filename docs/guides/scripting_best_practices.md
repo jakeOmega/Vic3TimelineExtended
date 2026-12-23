@@ -4980,6 +4980,8 @@ Always grep `common/laws/` for the actual ID before writing `has_law = law_type:
 
 `add_treasury = <script value>` works (scope is country; note plain `gdp`, not `country_gdp`; the latter is not a script value and silently produces "Badly read script value" errors). The colonial programmes' one-offs use it: `add_treasury = colonial_invest_step_cost`, a negative value of some weeks of the programme's weekly upkeep. Pattern works for any one-off or pulse-driven drain; for a running cost prefer an expense modifier (`country_expenses_add = 1` with a weekly multiplier, § Expense Scaling with GDP), which shows as a budget line.
 
+**The engine's own line garbles a bill in the billions.** A 2043 United States event option taking 0.2% of GDP read "The country loses £-8671242882.21": a double negative, unrounded (seen in game, 2026-12-22). Vanilla's `ADD_TREASURY_EFFECT_NEGATIVE` negates the figure inside the text, which works at vanilla's sizes. Wrap a GDP-scaled bill in `custom_tooltip = { text = X add_treasury = { … } }` and print the script value with `|K` (`ch_we_incident_cost_tt`).
+
 ## Capstone Decisions That Complete a JE
 
 Pattern for "victory condition" decisions that end a JE permanently:

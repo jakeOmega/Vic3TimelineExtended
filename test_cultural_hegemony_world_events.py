@@ -214,6 +214,19 @@ class HostingTests(unittest.TestCase):
         self.assertLess(tick.index("name = ch_we_gain value = var:ch_we_$E$_spike"), tick.index("remove_variable = ch_we_$E$_spike"))
         self.assertIn(f"falls by {constants(values)['ch_we_pull_decay']} at each recount", text["ch_we_held_total_even_tt"])
 
+    def test_a_build_events_bill_prints_a_short_sum(self):
+        """The engine's own line printed "loses £-8671242882.21" for a late game's bill (seen in game, 2026-12-22)."""
+        events, wrapped = read(EVENTS), r"text = ch_we_incident_cost_tt\s*add_treasury = \{ value = ch_we_incident_cost multiply = -1 \}"
+        self.assertEqual(len(re.findall(wrapped, events)), events.count("add_treasury = {"))
+        self.assertIn("ScriptValue('ch_we_incident_cost')|K]", loc()["ch_we_incident_cost_tt"])
+
+    def test_the_text_agrees_with_a_plural_event_name(self):
+        # "Olympic Games" is plural, so no present-tense verb may follow the event's name
+        for key, value in loc().items():
+            if key.startswith(("ch_we_", "ch_world_events.")):
+                with self.subTest(key=key):
+                    self.assertNotRegex(value, r"GetCustom\('ch_we_event_name'\)\] (has|is|was|opens|adds)\b")
+
     def test_other_players_are_told_an_event_was_held(self):
         self.assertIn("post_notification = ch_we_held_$E$", block(read(EFFECTS), "ch_we_tick"))
         messages, text = read(ROOT / "common/messages/ch_world_event_messages.txt"), loc()
