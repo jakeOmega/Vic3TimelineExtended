@@ -445,6 +445,10 @@ te_nation_src_inheritance_count = {
 te_nation_src_custom_religion_count = {
 	value = 0
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
@@ -458,6 +462,10 @@ te_nation_src_custom_religion_count = {
 	}
 	if = {
 		limit = { has_modifier = te_cr_revelation }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_cr_royal_supremacy }
 		add = 1
 	}
 }
@@ -1340,6 +1348,10 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
@@ -1349,6 +1361,10 @@ te_nation_types_governance_count = {
 	}
 	if = {
 		limit = { has_modifier = te_cr_revelation }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_cr_royal_supremacy }
 		add = 1
 	}
 	if = {
@@ -1681,11 +1697,19 @@ te_nation_group_authority_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
 	if = {
 		limit = { has_modifier = te_cr_revelation }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_cr_royal_supremacy }
 		add = 1
 	}
 	if = {
@@ -1771,11 +1795,19 @@ te_nation_type_country_authority_mult_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
 	if = {
 		limit = { has_modifier = te_cr_revelation }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_cr_royal_supremacy }
 		add = 1
 	}
 }
@@ -4981,6 +5013,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
@@ -5190,6 +5226,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
@@ -5380,6 +5420,10 @@ te_nation_type_country_prestige_mult_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_national_church }
 		add = 1
 	}
@@ -5494,6 +5538,10 @@ te_nation_type_country_cultural_pull_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = sr_suborbital }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_cr_hallowed_ground }
 		add = 1
 	}
 	if = {

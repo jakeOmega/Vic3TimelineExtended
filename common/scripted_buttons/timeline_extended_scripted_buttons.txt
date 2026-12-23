@@ -7444,6 +7444,11 @@ create_new_religion = {
 			set_variable = { name = te_cr_months value = 0 }
 		}
 		if = {
+			limit = { te_cr_is_royal_supremacy = yes }
+			show_as_tooltip = { add_modifier = { name = te_cr_royal_supremacy } }
+			hidden_effect = { set_variable = te_cr_supremacy } # kept past the founding
+		}
+		else_if = {
 			limit = { te_cr_origin_is = { N = 1 } }
 			show_as_tooltip = { add_modifier = { name = te_cr_revelation } }
 		}

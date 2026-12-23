@@ -40,7 +40,9 @@ decision Found a Space Program places it in your capital at once, with no
 construction cost, running Earth Orbit. It is removed if the state stops being
 your capital, for example when you lose it in a war or move your capital. It
 employs 40,000 engineers, academics and clerks and consumes Launch Capacity, the
-good your Aerospace Industry makes. That weekly bill is what the program really
+good your Aerospace Industry makes. The name of your space agency follows your
+laws, and the word for its crews (astronauts, cosmonauts, taikonauts) follows your
+primary cultures. The agency's weekly bill is what the program really
 costs; the Budget panel's Breakdown tab lists it under Program Costs, in the
 Space Race row. The building can't be demolished from its panel: to stop paying,
 take the decision Close the Space Program, which removes it and fails every

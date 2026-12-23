@@ -140,12 +140,15 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 | Collegial Administration | Collective Governance with Technocracy | Coordinator |
 | Free Federation | Collective Governance with Anarchy | Representative |
 | Patrician Council | Collective Governance with Oligarchy or Organic Regulation | Syndic |
+| Senatorial Republic | As Patrician Council, holding Lazio with Latin revived | Consul |
+| Serene Republic | As Patrician Council, with a capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Doge or Dogaressa in Venetia, otherwise First Syndic |
 | Noble Commonwealth | As Patrician Council, with Traditional Vassalage | Marshal |
 | Algorithmic Commons | Collective Governance with Algorithmic Governance | Steward |
 | Collective Governance | Collective Governance under any other combination, until the laws settle | Speaker |
 | Corporate Democracy | Neocameralism with a voting franchise | Director |
 | Corporate Syndicalism | Neocameralism with Single-Party State | Director |
 | Corporate Autocracy | Neocameralism without a voting franchise | Director |
+| Machine Oracle | Algorithmic Governance in a theocracy, or in a republic that founded the Church of the Sacred Machine | Oracle |
 | Algorithmic Directorate | Algorithmic Governance in a republic or Corporate State | Director |
 
 ## Culture merge list

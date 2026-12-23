@@ -95,7 +95,11 @@ State-Led Language Reform starts a chain of choices. On enactment an event asks
 whether to revive a classical language, build a constructed one or simplify the
 existing tongue. Revival offers the classical language that fits your primary
 culture or state religion (Latin for Romance speakers, Sanskrit for Indo-Aryan
-ones and so on, 18 in all), each with a small bonus of its own. Later events ask
+ones and so on, 18 in all), each with a small bonus of its own. A country with a
+Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten years
+under Civic Monolingualism, can also adopt a national script: cheaper schools,
+better access to education and faster assimilation, resented by the Devout. Later
+events ask
 whether an academy or an advisory panel governs the standard, and whether
 minority languages are protected. Each answer becomes an amendment on the law;
 repeal one and its event can fire again.
@@ -476,7 +480,8 @@ cuts the buildings' output.
 Algorithmic Governance enacts Automated Bureaucracy, and while it holds you can
 enact no other Bureaucracy law. It dissolves your parties and makes a republic
 an Algorithmic Directorate, or an Algorithmic Commons under [Collective
-Governance](#collective-governance); a monarchy or theocracy keeps its own
+Governance](#collective-governance). A theocracy, or a republic that founded the
+Church of the Sacred Machine, becomes a Machine Oracle; a monarchy keeps its own
 government type and succession. Laws pass 50% faster, research runs 10%
 faster, decrees cost a quarter less and you can run two more companies. It has
 no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat and
@@ -891,6 +896,8 @@ repeal it, and the law's tooltip names it before you enact.
 | Technocracy | Collegial Administration | Institutions change size 50% faster; decrees cost 25% more |
 | Anarchy | Free Federation | −10% enactment success; movements draw 50% more support; passing a law a movement backs turns 50% more of its supporters loyal; bolstering a movement costs half | <!-- style: allow ai-vocab -->
 | Oligarchy or Organic Regulation | Patrician Council | Aristocrats and capitalists gain 15% political strength |
+| The same, holding Lazio with Latin revived by State-Led Language Reform | Senatorial Republic | Aristocrats gain 20% political strength and officers 10%; 5% more prestige |
+| The same, with your capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Serene Republic | Capitalists gain 20% political strength and aristocrats 5%; 5% more trade advantage |
 | Algorithmic Governance | Algorithmic Commons | Wealth brings 25% less political strength; political movements are 10% less active |
 
 Under Direct Democracy and Free Federation, a law needs a political movement
@@ -1133,6 +1140,10 @@ Christian, Muslim, Judaism, Eastern, Animist, Buddhist or Custom.
 | A Reform from Within | No exiles, and half the radicals at the break. | You must keep the old tradition, and the Devout keep one old ideology. |
 | A Learned Society | 2 approval from the Intelligentsia until settled, and half the loss of relations abroad. | Preaching is slower, and conversion is 25% slower. |
 
+A monarch who founds a faith by revelation within the old tradition gets Royal
+Supremacy instead: 8% more authority, which heirs keep while the monarchy lasts,
+but twice the loss of relations with the old faith's protector.
+
 Next commit to three doctrines, at most one per category (economy, society,
 governance, outlook), such as Divine Wealth, Imperial Cult or Pacifism. Until the
 faith is settled, each pleases one interest group, angers another and helps a
@@ -1187,7 +1198,10 @@ month, faster under a state church and slower under laws that separate church an
 state. The founding ends in one of three ways:
 
 - **National faith**, when half the country follows: 10% more prestige and
-authority.
+authority. On Hallowed Ground it gives 12% more prestige, 5% more authority and
+10% more cultural pull instead, while you hold the land the faith is named for:
+Lazio for Religio Romana, Attica for Neohellenism, Lower Egypt for the Kemetic
+Revival, Fars for the Mazdaist Restoration and Uliastai for the Eternal Blue Sky.
 - **Plural settlement**, your choice from a quarter of the country: 5% more
 prestige and fewer radicals from political movements, and the conversions stop.
 - **Reconciliation**, your choice at any time: the old state religion returns, the

@@ -1042,6 +1042,8 @@ te_lum_stand = {
 			}
 			else_if = {
 				limit = { scope:te_lum_c = { te_lum_stand_book = yes } }
+				# te_lum_takes, in the exile option's trigger, reads it.
+				save_scope_as = te_lum_home_c
 				trigger_event = { id = te_lum_stand_events.4 }
 			}
 			else_if = {
