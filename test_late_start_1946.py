@@ -15,6 +15,7 @@ from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
+from paradox_file_parser import ParadoxFileParser
 from scripts.generators import culture_merges_config as cfg
 
 REPO = Path(__file__).resolve().parent
@@ -585,7 +586,7 @@ class SettlementsTest(unittest.TestCase):
         # A variable's name is no text
         script = re.sub(r"\b(?:set|change)_variable = {\s*name = \w+", "", self.events + self.effects)
         wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", script))
-        modifiers = {"te_late_start_army_overruled"}
+        modifiers = {"te_late_start_army_overruled", "te_late_start_empty_farms", "te_late_start_newcomers_unhoused"}
         self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
 
     def test_every_effect_and_trigger_called_exists(self):
@@ -596,6 +597,100 @@ class SettlementsTest(unittest.TestCase):
         owners = load_tool().ownership()
         for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):
             self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
+
+
+class TransfersTest(unittest.TestCase):
+    """The transfers of Germans (common/scripted_effects/te_late_start_transfers.txt), run month by month on the people the
+    start gives each country."""
+
+    @classmethod
+    def setUpClass(cls):
+        folder = MOD / "common" / "scripted_effects"
+        cls.text = (folder / "te_late_start_transfers.txt").read_text(encoding="utf-8-sig")
+        cls.routes = ParadoxFileParser()
+        cls.routes.parse_file(str(folder / "te_late_start_transfers.txt"))
+        cls.routes = cls.routes.data["te_late_start_transfer_month"][1]["if"]
+        cls.germans = Counter()
+        for path in (MOD / "common" / "history" / "pops").iterdir():
+            for owner, pops in re.findall(r"region_state:(\w+) = {(.*?)\n\t\t}", path.read_text(encoding="utf-8-sig"), re.S):
+                cls.germans[owner] += sum(int(n) for n in re.findall(r"culture = cm_german .*?size = (\d+)", pops))
+        values = (MOD / "common" / "script_values" / "te_late_start_transfer_values.txt").read_text(encoding="utf-8-sig")
+        cls.least = int(re.search(r"te_late_start_transfer_least = { value = (\d+) }", values)[1])
+
+    def holds(self, block: dict, date: tuple, extended: dict, any_of: bool = False) -> bool:
+        """extended: the zones whose power lets the trains go on, and the people they may still take"""
+        found = []
+        for key, value in block.items():
+            for operator, x in value if isinstance(value[0], (list, tuple)) else [value]:
+                if key == "game_date":
+                    limit = tuple(int(n) for n in x.split("."))
+                    found.append(date >= limit if operator == ">=" else date < limit)
+                elif key in ("OR", "AND"):
+                    found.append(self.holds(x, date, extended, key == "OR"))
+                else:       # a zone whose trains go on
+                    self.assertEqual({"te_late_start_trains_go_on"}, set(x))
+                    found.append(extended.get(key[2:], 0) > 0 and date < (1947, 11, 15))
+        return any(found) if any_of else all(found)
+
+    def run_months(self, planned=None, share=1):
+        left, moved = Counter(self.germans), Counter()
+        for month in range(2, 36):      # March 1946, after the first decisions, on
+            date = (1946 + month // 12, month % 12 + 1, 1)
+            for _, block in self.routes:
+                route = {k: v[1] for k, v in block["te_late_start_transfer_route"][1].items()}
+                sender, zone = route["FROM"], route["TO"]
+                extended = {z: n - sum(moved[r] for r in moved if r[1] == z) for z, n in (planned or {}).items()}
+                if left[sender] > self.least and self.holds(block["limit"][1], date, extended):
+                    moved[sender, zone] += int(route["PEOPLE"]) * share
+                    left[sender] -= int(route["PEOPLE"]) * share
+        return left, moved
+
+    def test_as_many_move_as_did(self):
+        left, moved = self.run_months()
+        for route, people in {("CZH", "GUS"): 1_300_000, ("CZH", "GSV"): 800_000, ("POL", "GUK"): 1_192_788,
+                              ("POL", "GSV"): 427_822 + 529_661, ("HUN", "GUS"): 170_000, ("HUN", "GSV"): 54_000}.items():
+            self.assertAlmostEqual(people, moved[route], delta=people * 0.02, msg=route)
+        for sender, people in (("CZH", 300_000), ("POL", 150_000), ("HUN", 225_000)):
+            self.assertAlmostEqual(people, left[sender], delta=15_000, msg=sender)
+
+    def test_trains_that_go_on_bring_no_more_than_was_planned(self):
+        left, moved = self.run_months({"GUS": 2_250_000, "GUK": 1_500_000})
+        self.assertGreater(moved["CZH", "GUS"], 1_400_000)
+        self.assertLessEqual(moved["CZH", "GUS"], 1_750_000)
+        self.assertGreater(moved["POL", "GUK"], 1_300_000)
+        self.assertLess(moved["POL", "GUK"], 1_500_000 + 119_000)
+        self.assertGreater(min(left[s] for s in ("CZH", "POL", "HUN")), 0)
+
+    def test_half_leaves_the_other_half(self):
+        left, _ = self.run_months(share=0.5)
+        self.assertGreater(left["CZH"], 1_000_000)
+        self.assertGreater(left["POL"], 1_000_000)
+
+    def test_the_self_checks_figures(self):
+        """te_late_start_check_transfers looks in December 1946, after that month's trains"""
+        left, moved = Counter(self.germans), Counter()
+        for month in range(2, 12):
+            for _, block in self.routes:
+                route = {k: v[1] for k, v in block["te_late_start_transfer_route"][1].items()}
+                if self.holds(block["limit"][1], (1946, month + 1, 1), {}):
+                    moved[route["TO"]] += int(route["PEOPLE"])
+                    left[route["FROM"]] -= int(route["PEOPLE"])
+        self.assertAlmostEqual(300_000, left["CZH"], delta=30_000)
+        self.assertAlmostEqual(1_500_000, moved["GUS"], delta=50_000)
+        self.assertAlmostEqual(1_200_000, moved["GSV"], delta=50_000)
+
+    def test_the_main_mods_mover_takes_what_we_give_it(self):
+        main = (REPO / "common" / "scripted_effects" / "te_demog_refuge_effects.txt").read_text(encoding="utf-8-sig")
+        body = main[main.index("\nte_demog_rf_move = {"):main.index("\n}\n", main.index("\nte_demog_rf_move = {"))]
+        body = re.sub(r"#.*", "", body)
+        values = (REPO / "common" / "script_values" / "te_demog_refuge_values.txt").read_text(encoding="utf-8-sig")
+        part = values[values.index("te_demog_rf_pop_part = {"):].split("\n}")[0]
+        set_there = set(re.findall(r"set_local_variable = { name = (\w+)", body))
+        needed = set(re.findall(r"change_local_variable = { name = (\w+)", body)) | set(re.findall(r"local_var:(\w+)", body + part))
+        ours = set(re.findall(r"set_local_variable = { name = (\w+)", self.text))
+        self.assertLessEqual(needed - set_there, ours)
+        scopes = set(re.findall(r"scope:(\w+)", body))
+        self.assertLessEqual(scopes, set(re.findall(r"save_temporary_scope_as = (\w+)", self.text)))
 
 
 class NationsTest(unittest.TestCase):

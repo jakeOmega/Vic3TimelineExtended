@@ -13,8 +13,8 @@ crash, the last three to August 1947.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries these `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
   `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy`, `late_start_power`,
-  `late_start_ages`, `late_start_treasuries` and `late_start_services`, and `late_start_punjab` in the month
-  after India is divided. `TE_LATE_START` lines say which rulers or laws did not hold.
+  `late_start_ages`, `late_start_treasuries` and `late_start_services`, `late_start_punjab` in the month
+  after India is divided, and `late_start_transfers` in December 1946. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
@@ -88,6 +88,9 @@ writes the characters, formations and naval bases (battalions bring their own ba
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in
   `common/scripted_effects/te_late_start_settlements.txt`.
+- The transfers of Germans out of Czechoslovakia, Poland and Hungary, events 21 to 25 of the same file, with the trains in
+  `common/scripted_effects/te_late_start_transfers.txt`. [docs/transfers_method.md](docs/transfers_method.md) has the
+  numbers, the routes and their sources.
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.

@@ -18,3 +18,20 @@ te_late_start_has_american_pact = {
 		}
 	}
 }
+
+# Country scope: it is sending its Germans away (te_late_start_transfers.txt), and some are still to go
+te_late_start_still_sends = {
+	has_variable = te_late_start_transfer
+	te_late_start_germans_left > te_late_start_transfer_least
+}
+
+# Country scope, a zone: its trains run past the autumn of 1946 (te_late_start.24), up to the number planned in November
+# 1945. The American zone's 2,250,000 is more than there are Germans to send.
+te_late_start_trains_go_on = {
+	has_variable = te_late_start_trains_go_on
+	game_date < 1947.11.15
+	OR = {
+		NOT = { c:GUK ?= this }
+		te_late_start_newcomers < 1500000
+	}
+}
