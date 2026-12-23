@@ -63,3 +63,18 @@ te_late_start_census_idle = {
 	}
 	multiply = 4
 }
+
+# State scope: for te_late_start_log_idle
+te_late_start_state_idle = {
+	value = state_unemployment_rate
+	multiply = 4
+}
+te_late_start_state_people = {
+	value = state_population
+}
+te_late_start_state_land = {
+	value = arable_land
+}
+te_late_start_state_free_land = {
+	value = free_arable_land
+}

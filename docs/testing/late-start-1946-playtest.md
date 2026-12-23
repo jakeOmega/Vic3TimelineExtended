@@ -46,6 +46,11 @@ beside the real incomes.
   has a notch at the men of the war.
 - **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
   is headed.
+- **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
+  India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
+  the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
+- **Idle workers in China.** 17% there in every game, while farms stand partly empty. The `TE_LATE_START idle` lines say in
+  which states, and whether they have free farmland.
 - **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
