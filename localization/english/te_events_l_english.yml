@@ -6960,6 +6960,34 @@
  te_lolr.2.t_refused:0 "Our Guarantor Walks Away"
 
 #
+# TE_LUM_STAND_EVENTS
+#
+ te_lum_stand_events.1.a:0 "Receive the signatories, and slow the work."
+ te_lum_stand_events.1.b:0 "Scientists should keep to science."
+ te_lum_stand_events.1.c:0 "Take away [SCOPE.sCharacter('te_lum_c').GetLastName]'s clearance."
+ te_lum_stand_events.1.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is collecting signatures against our nuclear weapons program. The petition asks the government to slow the work and to say in public what the weapons are for. Several people who have signed it are employed by the program."
+ te_lum_stand_events.1.f:0 "To the head of the government, from the undersigned. We have taught the people who do this work, and some of us have done it ourselves. We know what one of these weapons does to a city, because we have made the calculation. We ask that no new stage of the program begin until the government has set out when such a weapon would be used and who would give the order. Our names and places of work are given below. We have sent this letter to you before showing it to anyone else."
+ te_lum_stand_events.1.t:0 "The Scientists' Petition"
+ te_lum_stand_events.2.a:0 "Give the program what it needs."
+ te_lum_stand_events.2.b:0 "Thank them for the advice."
+ te_lum_stand_events.2.c:0 "This is not the government's policy."
+ te_lum_stand_events.2.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is telling every audience that will listen that the country needs nuclear weapons, and needs them sooner than the government plans. The speeches are popular with officers. Colleagues at the universities have asked the government to say that [SCOPE.sCharacter('te_lum_c').GetLastName] doesn't speak for it."
+ te_lum_stand_events.2.f:0 "\"I have been asked whether I sleep well. I sleep very well. I would sleep badly if I knew how to build this weapon and kept quiet while another country built it first. You in this room have sons and daughters in uniform. Go and ask them whether they want the enemy to have the only one. My colleagues say that knowledge carries a duty. I agree with them, and I am doing mine. Give the laboratories the money, give them the people, and stop asking them to apologize.\""
+ te_lum_stand_events.2.t:0 "An Advocate for the Bomb"
+ te_lum_stand_events.3.a:0 "Honor the work, and leave the politics alone."
+ te_lum_stand_events.3.b:0 "Denounce it by name."
+ te_lum_stand_events.3.c:0 "We could use someone like that in office."
+ te_lum_stand_events.3.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has begun to speak for the [SCOPE.sPoliticalMovement('te_lum_mv').GetName]. The work that made the name is sound, and the movement prints it on every poster. Listeners who would never have come to its meetings now do."
+ te_lum_stand_events.3.f:0 "Heard on the way out of the lecture hall:\n\n\"I came for the science. There were ten minutes of it.\"\n\n\"Somebody that clever must have thought it through.\"\n\n\"My mother wasn't born here. I sat in the second row and looked at the floor.\"\n\n\"They were giving out membership forms at the door. I took two, one for my brother.\""
+ te_lum_stand_events.3.t:0 "A Respected Name"
+ te_lum_stand_events.4.a:0 "Lift the ban. Let people read it."
+ te_lum_stand_events.4.b:0 "The ban stands."
+ te_lum_stand_events.4.c:0 "Put [SCOPE.sCharacter('te_lum_c').GetLastName] on the far side of the border."
+ te_lum_stand_events.4.d:0 "The censor has banned the new book by [SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]. It is now copied by hand and read aloud at meetings of the [SCOPE.sPoliticalMovement('te_lum_mv').GetName], which has made its author the best-known voice it has."
+ te_lum_stand_events.4.f:0 "The copyist worked at the kitchen table after the children were asleep. She had the borrowed book until morning. She wrote small, to save paper, and left out the chapter headings. When her hand cramped she held it under warm water and dried it carefully before she touched the page. At the scene in the courtroom she stopped writing and read to the end of the chapter, then went back and copied it. She wrapped the book in a pillowcase before it was light."
+ te_lum_stand_events.4.t:0 "A Banned Book"
+
+#
 # TE_MANDATE
 #
  te_mandate.1.a:0 "Pass an Inflation Targeting Act"

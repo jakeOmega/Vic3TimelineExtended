@@ -46,11 +46,18 @@ def loc():
 
 
 class TickTests(unittest.TestCase):
-    def test_the_world_ticks_once_a_month_behind_a_lock(self):
-        hook = read(ON_ACTIONS)
-        self.assertRegex(hook, r"(?s)limit = \{ NOT = \{ has_global_variable = ch_we_tick_lock \} \}\s*"
-                               r"set_global_variable = \{ name = ch_we_tick_lock value = yes days = 25 \}\s*"
-                               r"ch_we_monthly = yes")
+    def test_the_world_ticks_on_the_worlds_month(self):
+        """The country pulse falls on a different day per country, so a timed lock behind it lets a tick through every
+        25 days or so."""
+        self.assertNotIn("ch_we_monthly = yes", read(ON_ACTIONS))
+        hook = read(ON_ACTIONS.with_name("te_world_event_on_actions.txt"))
+        self.assertRegex(hook, r"(?s)on_monthly_pulse = \{\s*on_actions = \{ te_we_month_on_action \}")
+        self.assertRegex(block(hook, "te_we_month_on_action"), r"(?s)ch_we_monthly = yes.*te_we_month = yes")
+
+    def test_the_fair_waits_until_someone_can_bid(self):
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertRegex(monthly, r"(?s)NOT = \{ has_global_variable = ch_we_fair_stage \}\s*"
+                                  r"any_country = \{ ch_we_knows_mass_media = yes \}")
 
     def test_each_event_is_ticked_with_its_own_code(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")
@@ -284,7 +291,7 @@ class GreeceTests(unittest.TestCase):
         self.assertNotIn("add_treasury", give)
         # before the Mass Media founding, and before the tick
         monthly = block(read(EFFECTS), "ch_we_monthly")
-        self.assertLess(monthly.index("ch_we_games_greece = yes"), monthly.index("ch_we_knows_mass_media = yes"))
+        self.assertLess(monthly.index("ch_we_games_greece = yes"), monthly.index("name = ch_we_games_stage value = 0"))
         # the tick takes a month off at once
         c = constants(read(VALUES))
         self.assertEqual(c["ch_we_first_games_months"], 2 * 12 + 1)
@@ -299,6 +306,17 @@ class GreeceTests(unittest.TestCase):
         enter = block(read(EFFECTS), "ch_we_games_enter_all")
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
         self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
+
+    def test_the_window_offers_no_bids_while_a_host_is_drawn(self):
+        mode = block(read(ROOT / "common/script_values/te_world_event_values.txt"), "te_we_games_mode")
+        self.assertRegex(mode, r"ch_we_games_stage = 1\s*has_global_variable = ch_we_bids_on\s*\}\s*value = 2")
+        self.assertRegex(mode, r"NOT = \{ has_global_variable = ch_we_bids_on \} \}\s*value = 6")
+        gui = read(ROOT / "gui/te_world_events.gui")
+        self.assertEqual(gui.count("ScriptValue('te_we_games_mode'), '(CFixedPoint)6'"), 1)
+        self.assertIn('text = "te_we_games_draw"', gui)
+        month = block(read(ROOT / "common/scripted_effects/te_world_event_effects.txt"), "te_we_month")
+        self.assertRegex(month, r"(?s)NOT = \{ has_global_variable = ch_we_bids_on \} \}.*?name = te_wy_b2 value = 0")
+        self.assertIn("A host is drawn in", loc()["te_we_games_l6"])
 
 
 class BoycottTests(unittest.TestCase):

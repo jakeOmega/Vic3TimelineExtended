@@ -333,6 +333,47 @@ te_we_ready = {
 		value = 1
 	}
 }
+# Whether each card has past hosts or winners to name.
+te_we_past_any_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_we_store
+			global_var:te_we_store = { has_variable_list = te_we_past_1 }
+		}
+		value = 1
+	}
+}
+te_we_past_any_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_we_store
+			global_var:te_we_store = { has_variable_list = te_we_past_2 }
+		}
+		value = 1
+	}
+}
+te_we_past_any_3 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_we_store
+			global_var:te_we_store = { has_variable_list = te_we_past_3 }
+		}
+		value = 1
+	}
+}
+te_we_past_any_4 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_we_store
+			global_var:te_we_store = { has_variable_list = te_we_past_4 }
+		}
+		value = 1
+	}
+}
 te_we_log_n = {
 	value = 0
 	if = {
@@ -382,7 +423,10 @@ te_we_this_year = {
 te_we_fair_mode = {
 	value = 0
 	if = {
-		limit = { has_global_variable = ch_we_fair_stage }
+		limit = {
+			has_global_variable = ch_we_fair_stage
+			te_cultural_hegemony_on = yes
+		}
 		value = 1
 		if = {
 			limit = { global_var:ch_we_fair_stage = 1 }
@@ -528,10 +572,16 @@ te_we_fair_w_3 = {
 te_we_games_mode = {
 	value = 0
 	if = {
-		limit = { has_global_variable = ch_we_games_stage }
+		limit = {
+			has_global_variable = ch_we_games_stage
+			te_cultural_hegemony_on = yes
+		}
 		value = 1
 		if = {
-			limit = { global_var:ch_we_games_stage = 1 }
+			limit = {
+				global_var:ch_we_games_stage = 1
+				has_global_variable = ch_we_bids_on
+			}
 			value = 2
 		}
 		else_if = {
@@ -555,6 +605,11 @@ te_we_games_mode = {
 			}
 			value = 5
 		}
+		# nobody can bid yet: a host is drawn (ch_we_games_enter_all)
+		else_if = {
+			limit = { NOT = { has_global_variable = ch_we_bids_on } }
+			value = 6
+		}
 	}
 }
 te_we_games_timer = {
@@ -576,6 +631,12 @@ te_we_games_in = {
 		limit = { te_we_games_stage_now < 1 }
 		add = ch_we_call_months
 	}
+}
+# Months until a host is drawn, while nobody can bid.
+te_we_games_draw_in = {
+	value = te_we_games_in
+	subtract = ch_we_build_months
+	min = 0
 }
 te_we_games_stage_now = {
 	value = 0
@@ -673,7 +734,10 @@ te_we_games_w_3 = {
 te_we_cup_mode = {
 	value = 0
 	if = {
-		limit = { has_global_variable = ch_we_cup_stage }
+		limit = {
+			has_global_variable = ch_we_cup_stage
+			te_cultural_hegemony_on = yes
+		}
 		value = 1
 		if = {
 			limit = { global_var:ch_we_cup_stage = 1 }

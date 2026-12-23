@@ -577,6 +577,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_1'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -602,7 +603,8 @@ types te_world_events_types
 		}
 	}
 
-	### The Olympic Games: what it shows goes by te_we_games_mode.
+	### The Olympic Games: what it shows goes by te_we_games_mode (6: a host
+	### is drawn, since nobody can bid yet).
 	type te_we_card_games = te_we_card {
 		widget = {
 			size = { 54 54 }
@@ -709,6 +711,32 @@ types te_world_events_types
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_we_games_about"
+			}
+		}
+		widget = {
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_games_mode'), '(CFixedPoint)6' )]"
+			size = { 536 150 }
+			position = { 12 86 }
+
+			textbox = {
+				position = { 0 0 }
+				size = { 536 22 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				fontsize_min = 13
+				elide = right
+				default_format = "#title"
+				text = "te_we_sec_next"
+			}
+			textbox = {
+				position = { 0 26 }
+				autoresize = yes
+				multiline = yes
+				minimumsize = { 536 -1 }
+				maximumsize = { 536 -1 }
+				align = left|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_we_games_draw"
 			}
 		}
 		widget = {
@@ -1062,6 +1090,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_2'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -1547,6 +1576,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_3'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes
@@ -1744,6 +1774,7 @@ types te_world_events_types
 		}
 		flowcontainer = {
 			position = { 12 284 }
+			visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_we_past_any_4'), '(CFixedPoint)1' )]"
 			direction = horizontal
 			spacing = 12
 			ignoreinvisible = yes

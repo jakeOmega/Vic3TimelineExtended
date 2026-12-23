@@ -150,6 +150,10 @@ te_lum_why_line = {
 		localization_key = te_lum_why_peace
 	}
 	text = {
+		trigger = { AND = { var:te_lum_why ?= 6 var:te_lum_why_n > 0 } }
+		localization_key = te_lum_why_stand
+	}
+	text = {
 		trigger = { always = yes }
 		localization_key = te_lum_why_none
 	}
@@ -178,6 +182,10 @@ te_lum_alert_why = {
 	text = {
 		trigger = { var:te_lum_why ?= 5 }
 		localization_key = te_lum_al_why_peace
+	}
+	text = {
+		trigger = { var:te_lum_why ?= 6 }
+		localization_key = te_lum_al_why_stand
 	}
 	text = {
 		trigger = { always = yes }

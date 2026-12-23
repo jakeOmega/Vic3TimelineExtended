@@ -28,11 +28,12 @@ def block(text: str, name: str) -> str:
 
 VALUES = script("common/script_values/te_lum_values.txt")
 EFFECTS = script("common/scripted_effects/te_lum_effects.txt")
+TRIGGERS = script("common/scripted_triggers/te_lum_triggers.txt")
 ON_ACTIONS = script("common/on_actions/te_lum_on_actions.txt")
 GUI = read("gui/te_luminaries.gui")
 LOC = dict(re.findall(r'(?m)^ ([\w.]+):\d* "(.*)"(?: *#[^"]*)?$',
                       "\n".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))))
-TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties", "prize")
+TERMS = ("field", "accept", "free", "pay", "lang", "peace", "ties", "prize", "stand")
 
 
 def constant(name: str) -> float:
@@ -40,7 +41,7 @@ def constant(name: str) -> float:
 
 
 class AppealTest(unittest.TestCase):
-    def test_the_sum_and_the_stored_terms_are_the_same_eight(self):
+    def test_the_sum_and_the_stored_terms_are_the_same_nine(self):
         self.assertEqual(sorted(re.findall(r"add = te_lum_t_(\w+)", block(VALUES, "te_lum_appeal"))), sorted(TERMS))
         stored = re.findall(r"te_lum_\$W\$_(\w+) value = scope:\$FROM\$\.te_lum_t_(\w+)", block(EFFECTS, "te_lum_read"))
         self.assertEqual(sorted(stored), sorted((t, t) for t in TERMS))
@@ -55,8 +56,8 @@ class AppealTest(unittest.TestCase):
 
     def test_each_reason_has_its_line_in_the_card_and_the_alert(self):
         codes = {"1"} | set(re.findall(r"te_lum_why_try = \{ TERM = \w+ CODE = (\d) \}", EFFECTS))
-        self.assertEqual(codes, set("12345"))
-        for term in ("free", "accept", "field", "pay", "peace"):
+        self.assertEqual(codes, set("123456"))
+        for term in ("free", "accept", "field", "pay", "peace", "stand"):
             with self.subTest(term=term):
                 self.assertIn(f"te_lum_why_{term}", LOC)
                 self.assertIn(f"te_lum_al_why_{term}", LOC)
@@ -105,6 +106,28 @@ class StatedFiguresTest(unittest.TestCase):
         self.assertLess(weigh.index("te_lum_here > te_lum_new_since"), weigh.index("te_lum_state value = 2"))
         for name in ("te_lum_create", "te_lum_move"):
             self.assertIn("name = te_lum_here value = te_history_month_index", block(EFFECTS, name))
+
+
+class PublicStandTest(unittest.TestCase):
+    EVENTS = script("events/te_lum_stand_events.txt")
+
+    def test_every_event_is_fired_and_every_cause_leads_to_one(self):
+        stand = block(EFFECTS, "te_lum_stand")
+        self.assertEqual(set(re.findall(r"te_lum_stand_events\.(\d)", stand)), set("1234"))
+        causes = set(re.findall(r"te_lum_stand_\w+(?= = yes)", block(TRIGGERS, "te_lum_would_stand")))
+        self.assertEqual(causes, {"te_lum_stand_peace", "te_lum_stand_hawk", "te_lum_stand_ugly", "te_lum_stand_book"})
+
+    def test_a_modifier_ends_before_the_next_stand(self):
+        self.assertEqual(set(re.findall(r"name = te_lum_stand_\w+ years = (\d+)", self.EVENTS)), {"5"})
+        self.assertIn("name = te_lum_st_wait value = yes years = 6", block(EFFECTS, "te_lum_stand"))
+
+    def test_the_text_gives_the_figures(self):
+        self.assertIn(f"+{constant('te_lum_stand_glad'):.0f}#!", LOC["te_lum_stand_glad_tt"])
+        self.assertIn(f"{constant('te_lum_stand_hurt'):.0f}#!", LOC["te_lum_stand_hurt_tt"])
+        self.assertIn(f"{constant('te_lum_stand_exile_soft'):.0f}#!", LOC["te_lum_stand_soft_tt"])
+        for key in ("te_lum_stand_glad_tt", "te_lum_stand_hurt_tt"):
+            self.assertIn("ten years", LOC[key])
+        self.assertIn("years = 10", block(EFFECTS, "te_lum_stand_answer"))
 
 
 class PulseTest(unittest.TestCase):
