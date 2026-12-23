@@ -342,7 +342,9 @@ class SettlementsTest(unittest.TestCase):
         self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events + self.effects)))
 
     def test_every_text_exists(self):
-        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events + self.effects))
+        # A variable's name is no text
+        script = re.sub(r"\b(?:set|change)_variable = {\s*name = \w+", "", self.events + self.effects)
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", script))
         modifiers = {"te_late_start_army_overruled"}
         self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
 
