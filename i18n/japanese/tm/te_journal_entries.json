@@ -432,8 +432,8 @@
   "ja": "#title $ch_we_fair_name$#!\\n5年ごとに呼びかけられる[concept_ch_world_event]です。工業、科学、芸術における[concept_ch_fit]が入札を有利にします。\\n[Country.GetCustom('ch_we_fair_last_host_text')]"
  },
  "je_ch_we_games_row_tt": {
-  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], called every 4 years once any country knows Mass Media. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
-  "ja": "#title $ch_we_games_name$#!\\nいずれかの国がマスメディアを知った後、4年ごとに呼びかけられる[concept_ch_world_event]です。スポーツと繁栄における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
+  "en": "#title $ch_we_games_name$#!\\nA [concept_ch_world_event], held every 4 years once Greece revives the Games or any country knows Mass Media. Until bids open, the host is drawn without one. [concept_ch_fit] in Sport and Prosperity strengthens a bid.\\nEvery country that sends a team gains a little [concept_prestige] for four years.\\n[Country.GetCustom('ch_we_games_last_host_text')]",
+  "ja": "#title $ch_we_games_name$#!\\nギリシャが五輪を復活させるか、いずれかの国がマスメディアを知った後、4年ごとに開かれる[concept_ch_world_event]です。入札が始まるまでは、開催国は入札なしの抽選で決まります。スポーツと繁栄における[concept_ch_fit]が入札を有利にします。\\n代表チームを派遣したすべての国は、4年間、わずかな[concept_prestige]を得ます。\\n[Country.GetCustom('ch_we_games_last_host_text')]"
  },
  "je_ch_we_pull_line": {
   "en": "Raw [concept_cultural_pull] from events hosted: #v +[Country.MakeScope.ScriptValue('ch_we_pull_value')|1]#!",

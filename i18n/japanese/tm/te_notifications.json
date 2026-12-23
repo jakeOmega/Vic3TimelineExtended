@@ -427,6 +427,22 @@
   "en": "Intervention Budget Overdrawn",
   "ja": "介入予算の超過"
  },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "ja": "[SCOPE.sCountry('ch_we_winner').GetName]が五輪競技を復活させ、2年後に最初の大会を開催します。その後は4年ごとに開かれます。"
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "ja": "五輪競技の復活"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "ja": "[SCOPE.sCountry('ch_we_winner').GetName]が古代の五輪競技を復活させたため、次の大会を開催します。入札は行われません。"
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "ja": "ギリシャが五輪競技を開催へ"
+ },
  "notification_ch_we_held_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
   "ja": "[SCOPE.sCountry('ch_we_host').GetName]が$ch_we_cup_name$を開催しました。チームを送ったすべての国は、4年間わずかな[concept_prestige]を得ます。"

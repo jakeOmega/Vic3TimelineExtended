@@ -10012,8 +10012,8 @@
   "ru": "#v [GetGlobalVariable('ch_we_games_host').GetCountry.GetName]#! — хозяин, месяцев до начала: #v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!"
  },
  "ch_we_games_status_none": {
-  "en": "waits for a country to learn Mass Media",
-  "ru": "ждёт, пока какая-нибудь страна изучит «Массмедиа»"
+  "en": "waits for Greece to revive them or for a country to learn Mass Media",
+  "ru": "ждёт, пока Греция возродит Игры или какая-нибудь страна изучит «Массмедиа»"
  },
  "ch_we_games_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!",
@@ -42555,6 +42555,206 @@
   "en": "Scientist (#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!)",
   "ru": "Учёный (#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!)"
  },
+ "te_lum_nf_andersen": {
+  "en": "Hans Christian",
+  "ru": "Ханс Кристиан"
+ },
+ "te_lum_nf_arago": {
+  "en": "François",
+  "ru": "Франсуа"
+ },
+ "te_lum_nf_babbage": {
+  "en": "Charles",
+  "ru": "Чарльз"
+ },
+ "te_lum_nf_bello": {
+  "en": "Andrés",
+  "ru": "Андрес"
+ },
+ "te_lum_nf_berzelius": {
+  "en": "Jöns Jacob",
+  "ru": "Йёнс Якоб"
+ },
+ "te_lum_nf_chopin": {
+  "en": "Frédéric",
+  "ru": "Фредерик"
+ },
+ "te_lum_nf_delacroix": {
+  "en": "Eugène",
+  "ru": "Эжен"
+ },
+ "te_lum_nf_donizetti": {
+  "en": "Gaetano",
+  "ru": "Гаэтано"
+ },
+ "te_lum_nf_faraday": {
+  "en": "Michael",
+  "ru": "Майкл"
+ },
+ "te_lum_nf_gauss": {
+  "en": "Carl Friedrich",
+  "ru": "Карл Фридрих"
+ },
+ "te_lum_nf_ghalib": {
+  "en": "Mirza",
+  "ru": "Мирза"
+ },
+ "te_lum_nf_henry": {
+  "en": "Joseph",
+  "ru": "Джозеф"
+ },
+ "te_lum_nf_hokusai": {
+  "en": "Hokusai",
+  "ru": "Хокусай"
+ },
+ "te_lum_nf_humboldt": {
+  "en": "Alexander",
+  "ru": "Александр"
+ },
+ "te_lum_nf_irving": {
+  "en": "Washington",
+  "ru": "Вашингтон"
+ },
+ "te_lum_nf_liebig": {
+  "en": "Justus",
+  "ru": "Юстус"
+ },
+ "te_lum_nf_lobachevsky": {
+  "en": "Nikolai",
+  "ru": "Николай"
+ },
+ "te_lum_nf_lonnrot": {
+  "en": "Elias",
+  "ru": "Элиас"
+ },
+ "te_lum_nf_luo": {
+  "en": "Shilin",
+  "ru": "Шилинь"
+ },
+ "te_lum_nf_manzoni": {
+  "en": "Alessandro",
+  "ru": "Алессандро"
+ },
+ "te_lum_nf_mendelssohn": {
+  "en": "Felix",
+  "ru": "Феликс"
+ },
+ "te_lum_nf_orsted": {
+  "en": "Hans Christian",
+  "ru": "Ханс Кристиан"
+ },
+ "te_lum_nf_sand": {
+  "en": "George",
+  "ru": "Жорж"
+ },
+ "te_lum_nf_turner": {
+  "en": "J. M. W.",
+  "ru": "Дж. М. У."
+ },
+ "te_lum_nf_udagawa": {
+  "en": "Yōan",
+  "ru": "Ёан"
+ },
+ "te_lum_nl_andersen": {
+  "en": "Andersen",
+  "ru": "Андерсен"
+ },
+ "te_lum_nl_arago": {
+  "en": "Arago",
+  "ru": "Араго"
+ },
+ "te_lum_nl_babbage": {
+  "en": "Babbage",
+  "ru": "Бэббидж"
+ },
+ "te_lum_nl_bello": {
+  "en": "Bello",
+  "ru": "Бельо"
+ },
+ "te_lum_nl_berzelius": {
+  "en": "Berzelius",
+  "ru": "Берцелиус"
+ },
+ "te_lum_nl_chopin": {
+  "en": "Chopin",
+  "ru": "Шопен"
+ },
+ "te_lum_nl_delacroix": {
+  "en": "Delacroix",
+  "ru": "Делакруа"
+ },
+ "te_lum_nl_donizetti": {
+  "en": "Donizetti",
+  "ru": "Доницетти"
+ },
+ "te_lum_nl_faraday": {
+  "en": "Faraday",
+  "ru": "Фарадей"
+ },
+ "te_lum_nl_gauss": {
+  "en": "Gauss",
+  "ru": "Гаусс"
+ },
+ "te_lum_nl_ghalib": {
+  "en": "Ghalib",
+  "ru": "Галиб"
+ },
+ "te_lum_nl_henry": {
+  "en": "Henry",
+  "ru": "Генри"
+ },
+ "te_lum_nl_hokusai": {
+  "en": "Katsushika",
+  "ru": "Кацусика"
+ },
+ "te_lum_nl_humboldt": {
+  "en": "von Humboldt",
+  "ru": "фон Гумбольдт"
+ },
+ "te_lum_nl_irving": {
+  "en": "Irving",
+  "ru": "Ирвинг"
+ },
+ "te_lum_nl_liebig": {
+  "en": "von Liebig",
+  "ru": "фон Либих"
+ },
+ "te_lum_nl_lobachevsky": {
+  "en": "Lobachevsky",
+  "ru": "Лобачевский"
+ },
+ "te_lum_nl_lonnrot": {
+  "en": "Lönnrot",
+  "ru": "Лённрот"
+ },
+ "te_lum_nl_luo": {
+  "en": "Luo",
+  "ru": "Ло"
+ },
+ "te_lum_nl_manzoni": {
+  "en": "Manzoni",
+  "ru": "Мандзони"
+ },
+ "te_lum_nl_mendelssohn": {
+  "en": "Mendelssohn",
+  "ru": "Мендельсон"
+ },
+ "te_lum_nl_orsted": {
+  "en": "Ørsted",
+  "ru": "Эрстед"
+ },
+ "te_lum_nl_sand": {
+  "en": "Sand",
+  "ru": "Санд"
+ },
+ "te_lum_nl_turner": {
+  "en": "Turner",
+  "ru": "Тёрнер"
+ },
+ "te_lum_nl_udagawa": {
+  "en": "Udagawa",
+  "ru": "Удагава"
+ },
  "te_lum_no_speech_law": {
   "en": "no free speech law",
   "ru": "нет закона о свободе слова"
@@ -64671,13 +64871,21 @@
   "en": "Staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
   "ru": "Не приедут: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
  },
+ "te_we_games_begin_early": {
+  "en": "Begins once Greece revives the Games or any country knows the Electric Telegraph.",
+  "ru": "Начнутся, когда Греция возродит Игры или хотя бы одна страна освоит электрический телеграф."
+ },
  "te_we_games_building": {
-  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
-  "ru": "Расходы в неделю: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')] в наш год: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nСтран, отказавшихся приехать: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
+  "ru": "Расходы в неделю: #N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')] в наш год: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nСтран, отказавшихся приехать: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+ },
+ "te_we_games_draw": {
+  "en": "The Olympic Games are held every four years. Every country that sends a team gains a little [concept_prestige].\\nNobody can bid yet, so a host is drawn among the countries at peace that know $organized_sports$. It pays nothing. [concept_great_power]s are the likeliest.",
+  "ru": "Олимпийские игры проводятся раз в четыре года. Каждая страна, отправившая команду, получает немного [Concept('concept_prestige','престижа')].\\nСтавки пока не принимаются, поэтому хозяина определяет жребий среди мирных стран, изучивших технологию «$organized_sports$». Хозяин ничего не платит. Вероятнее всего, это будет [Concept('concept_great_power','великая держава')]."
  },
  "te_we_games_l0": {
-  "en": "Begins once any country knows Mass Media.",
-  "ru": "Начнутся, когда хотя бы одна страна освоит массмедиа."
+  "en": "Begins once Greece revives the Games or any country knows Mass Media.",
+  "ru": "Начнутся, когда Греция возродит Игры или хотя бы одна страна освоит массмедиа."
  },
  "te_we_games_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
@@ -64698,6 +64906,10 @@
  "te_we_games_l5": {
   "en": "This is our year as host.",
   "ru": "Это год, когда мы — хозяева."
+ },
+ "te_we_games_l6": {
+  "en": "A host is drawn in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
+  "ru": "Жеребьёвка хозяина — через #v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#! мес. Год проведения: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!."
  },
  "te_we_games_odds_1": {
   "en": "#P [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_1')|0]%#! chance",

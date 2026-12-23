@@ -10032,8 +10032,8 @@
   "es": "#v [GetGlobalVariable('ch_we_games_host').GetCountry.GetName]#! es el anfitrión, meses restantes: #v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!"
  },
  "ch_we_games_status_none": {
-  "en": "waits for a country to learn Mass Media",
-  "es": "espera a que un país conozca los Medios de comunicación de masas"
+  "en": "waits for Greece to revive them or for a country to learn Mass Media",
+  "es": "espera a que Grecia los recupere o a que un país conozca los Medios de comunicación de masas"
  },
  "ch_we_games_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!",
@@ -42599,6 +42599,206 @@
   "en": "Scientist (#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!)",
   "es": "Científico (#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!)"
  },
+ "te_lum_nf_andersen": {
+  "en": "Hans Christian",
+  "es": "Hans Christian"
+ },
+ "te_lum_nf_arago": {
+  "en": "François",
+  "es": "François"
+ },
+ "te_lum_nf_babbage": {
+  "en": "Charles",
+  "es": "Charles"
+ },
+ "te_lum_nf_bello": {
+  "en": "Andrés",
+  "es": "Andrés"
+ },
+ "te_lum_nf_berzelius": {
+  "en": "Jöns Jacob",
+  "es": "Jöns Jacob"
+ },
+ "te_lum_nf_chopin": {
+  "en": "Frédéric",
+  "es": "Frédéric"
+ },
+ "te_lum_nf_delacroix": {
+  "en": "Eugène",
+  "es": "Eugène"
+ },
+ "te_lum_nf_donizetti": {
+  "en": "Gaetano",
+  "es": "Gaetano"
+ },
+ "te_lum_nf_faraday": {
+  "en": "Michael",
+  "es": "Michael"
+ },
+ "te_lum_nf_gauss": {
+  "en": "Carl Friedrich",
+  "es": "Carl Friedrich"
+ },
+ "te_lum_nf_ghalib": {
+  "en": "Mirza",
+  "es": "Mirza"
+ },
+ "te_lum_nf_henry": {
+  "en": "Joseph",
+  "es": "Joseph"
+ },
+ "te_lum_nf_hokusai": {
+  "en": "Hokusai",
+  "es": "Hokusai"
+ },
+ "te_lum_nf_humboldt": {
+  "en": "Alexander",
+  "es": "Alexander"
+ },
+ "te_lum_nf_irving": {
+  "en": "Washington",
+  "es": "Washington"
+ },
+ "te_lum_nf_liebig": {
+  "en": "Justus",
+  "es": "Justus"
+ },
+ "te_lum_nf_lobachevsky": {
+  "en": "Nikolai",
+  "es": "Nikolái"
+ },
+ "te_lum_nf_lonnrot": {
+  "en": "Elias",
+  "es": "Elias"
+ },
+ "te_lum_nf_luo": {
+  "en": "Shilin",
+  "es": "Shilin"
+ },
+ "te_lum_nf_manzoni": {
+  "en": "Alessandro",
+  "es": "Alessandro"
+ },
+ "te_lum_nf_mendelssohn": {
+  "en": "Felix",
+  "es": "Felix"
+ },
+ "te_lum_nf_orsted": {
+  "en": "Hans Christian",
+  "es": "Hans Christian"
+ },
+ "te_lum_nf_sand": {
+  "en": "George",
+  "es": "George"
+ },
+ "te_lum_nf_turner": {
+  "en": "J. M. W.",
+  "es": "J. M. W."
+ },
+ "te_lum_nf_udagawa": {
+  "en": "Yōan",
+  "es": "Yōan"
+ },
+ "te_lum_nl_andersen": {
+  "en": "Andersen",
+  "es": "Andersen"
+ },
+ "te_lum_nl_arago": {
+  "en": "Arago",
+  "es": "Arago"
+ },
+ "te_lum_nl_babbage": {
+  "en": "Babbage",
+  "es": "Babbage"
+ },
+ "te_lum_nl_bello": {
+  "en": "Bello",
+  "es": "Bello"
+ },
+ "te_lum_nl_berzelius": {
+  "en": "Berzelius",
+  "es": "Berzelius"
+ },
+ "te_lum_nl_chopin": {
+  "en": "Chopin",
+  "es": "Chopin"
+ },
+ "te_lum_nl_delacroix": {
+  "en": "Delacroix",
+  "es": "Delacroix"
+ },
+ "te_lum_nl_donizetti": {
+  "en": "Donizetti",
+  "es": "Donizetti"
+ },
+ "te_lum_nl_faraday": {
+  "en": "Faraday",
+  "es": "Faraday"
+ },
+ "te_lum_nl_gauss": {
+  "en": "Gauss",
+  "es": "Gauss"
+ },
+ "te_lum_nl_ghalib": {
+  "en": "Ghalib",
+  "es": "Ghalib"
+ },
+ "te_lum_nl_henry": {
+  "en": "Henry",
+  "es": "Henry"
+ },
+ "te_lum_nl_hokusai": {
+  "en": "Katsushika",
+  "es": "Katsushika"
+ },
+ "te_lum_nl_humboldt": {
+  "en": "von Humboldt",
+  "es": "von Humboldt"
+ },
+ "te_lum_nl_irving": {
+  "en": "Irving",
+  "es": "Irving"
+ },
+ "te_lum_nl_liebig": {
+  "en": "von Liebig",
+  "es": "von Liebig"
+ },
+ "te_lum_nl_lobachevsky": {
+  "en": "Lobachevsky",
+  "es": "Lobachevski"
+ },
+ "te_lum_nl_lonnrot": {
+  "en": "Lönnrot",
+  "es": "Lönnrot"
+ },
+ "te_lum_nl_luo": {
+  "en": "Luo",
+  "es": "Luo"
+ },
+ "te_lum_nl_manzoni": {
+  "en": "Manzoni",
+  "es": "Manzoni"
+ },
+ "te_lum_nl_mendelssohn": {
+  "en": "Mendelssohn",
+  "es": "Mendelssohn"
+ },
+ "te_lum_nl_orsted": {
+  "en": "Ørsted",
+  "es": "Ørsted"
+ },
+ "te_lum_nl_sand": {
+  "en": "Sand",
+  "es": "Sand"
+ },
+ "te_lum_nl_turner": {
+  "en": "Turner",
+  "es": "Turner"
+ },
+ "te_lum_nl_udagawa": {
+  "en": "Udagawa",
+  "es": "Udagawa"
+ },
  "te_lum_no_speech_law": {
   "en": "no free speech law",
   "es": "ninguna ley de libertad de expresión"
@@ -64727,13 +64927,21 @@
   "en": "Staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
   "es": "Ausentes: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
  },
+ "te_we_games_begin_early": {
+  "en": "Begins once Greece revives the Games or any country knows the Electric Telegraph.",
+  "es": "Comienza cuando Grecia recupere los Juegos o algún país conozca el Telégrafo eléctrico."
+ },
  "te_we_games_building": {
-  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
-  "es": "Coste semanal: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n[concept_cultural_pull] bruto en nuestro año: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nPaíses ausentes: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
+  "es": "Coste semanal: #N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\n[concept_cultural_pull] bruto en nuestro año: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nPaíses ausentes: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+ },
+ "te_we_games_draw": {
+  "en": "The Olympic Games are held every four years. Every country that sends a team gains a little [concept_prestige].\\nNobody can bid yet, so a host is drawn among the countries at peace that know $organized_sports$. It pays nothing. [concept_great_power]s are the likeliest.",
+  "es": "Los Juegos Olímpicos se celebran cada cuatro años. Todo país que envía un equipo gana un poco de [concept_prestige|l].\\nNadie puede pujar todavía, así que el anfitrión se sortea entre los países en paz que conocen la tecnología $organized_sports$. No paga nada. Lo más probable es que salga una [concept_great_power|l]."
  },
  "te_we_games_l0": {
-  "en": "Begins once any country knows Mass Media.",
-  "es": "Comienza cuando algún país conozca los Medios de comunicación de masas."
+  "en": "Begins once Greece revives the Games or any country knows Mass Media.",
+  "es": "Comienza cuando Grecia recupere los Juegos o algún país conozca los Medios de comunicación de masas."
  },
  "te_we_games_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
@@ -64754,6 +64962,10 @@
  "te_we_games_l5": {
   "en": "This is our year as host.",
   "es": "Este es nuestro año como anfitriones."
+ },
+ "te_we_games_l6": {
+  "en": "A host is drawn in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
+  "es": "El anfitrión se sortea dentro de #v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#! meses. Se celebrará en #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!."
  },
  "te_we_games_odds_1": {
   "en": "#P [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_1')|0]%#! chance",

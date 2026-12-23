@@ -10008,8 +10008,8 @@
   "ja": "開催国：#v [GetGlobalVariable('ch_we_games_host').GetCountry.GetName]#!、残り月数：#v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!"
  },
  "ch_we_games_status_none": {
-  "en": "waits for a country to learn Mass Media",
-  "ja": "いずれかの国がマスメディアを知るのを待っている"
+  "en": "waits for Greece to revive them or for a country to learn Mass Media",
+  "ja": "ギリシャが復活させるか、いずれかの国がマスメディアを知るのを待っている"
  },
  "ch_we_games_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_games_timer').GetValue|0]#!",
@@ -42467,6 +42467,206 @@
   "en": "Scientist (#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!)",
   "ja": "科学者（#v [Country.MakeScope.ScriptValue('te_lum_share_sci')|0]%#!）"
  },
+ "te_lum_nf_andersen": {
+  "en": "Hans Christian",
+  "ja": "ハンス・クリスチャン"
+ },
+ "te_lum_nf_arago": {
+  "en": "François",
+  "ja": "フランソワ"
+ },
+ "te_lum_nf_babbage": {
+  "en": "Charles",
+  "ja": "チャールズ"
+ },
+ "te_lum_nf_bello": {
+  "en": "Andrés",
+  "ja": "アンドレス"
+ },
+ "te_lum_nf_berzelius": {
+  "en": "Jöns Jacob",
+  "ja": "イェンス・ヤコブ"
+ },
+ "te_lum_nf_chopin": {
+  "en": "Frédéric",
+  "ja": "フレデリック"
+ },
+ "te_lum_nf_delacroix": {
+  "en": "Eugène",
+  "ja": "ウジェーヌ"
+ },
+ "te_lum_nf_donizetti": {
+  "en": "Gaetano",
+  "ja": "ガエターノ"
+ },
+ "te_lum_nf_faraday": {
+  "en": "Michael",
+  "ja": "マイケル"
+ },
+ "te_lum_nf_gauss": {
+  "en": "Carl Friedrich",
+  "ja": "カール・フリードリヒ"
+ },
+ "te_lum_nf_ghalib": {
+  "en": "Mirza",
+  "ja": "ミルザー"
+ },
+ "te_lum_nf_henry": {
+  "en": "Joseph",
+  "ja": "ジョセフ"
+ },
+ "te_lum_nf_hokusai": {
+  "en": "Hokusai",
+  "ja": "北斎"
+ },
+ "te_lum_nf_humboldt": {
+  "en": "Alexander",
+  "ja": "アレクサンダー"
+ },
+ "te_lum_nf_irving": {
+  "en": "Washington",
+  "ja": "ワシントン"
+ },
+ "te_lum_nf_liebig": {
+  "en": "Justus",
+  "ja": "ユストゥス"
+ },
+ "te_lum_nf_lobachevsky": {
+  "en": "Nikolai",
+  "ja": "ニコライ"
+ },
+ "te_lum_nf_lonnrot": {
+  "en": "Elias",
+  "ja": "エリアス"
+ },
+ "te_lum_nf_luo": {
+  "en": "Shilin",
+  "ja": "士琳"
+ },
+ "te_lum_nf_manzoni": {
+  "en": "Alessandro",
+  "ja": "アレッサンドロ"
+ },
+ "te_lum_nf_mendelssohn": {
+  "en": "Felix",
+  "ja": "フェリックス"
+ },
+ "te_lum_nf_orsted": {
+  "en": "Hans Christian",
+  "ja": "ハンス・クリスティアン"
+ },
+ "te_lum_nf_sand": {
+  "en": "George",
+  "ja": "ジョルジュ"
+ },
+ "te_lum_nf_turner": {
+  "en": "J. M. W.",
+  "ja": "J・M・W"
+ },
+ "te_lum_nf_udagawa": {
+  "en": "Yōan",
+  "ja": "榕菴"
+ },
+ "te_lum_nl_andersen": {
+  "en": "Andersen",
+  "ja": "アンデルセン"
+ },
+ "te_lum_nl_arago": {
+  "en": "Arago",
+  "ja": "アラゴ"
+ },
+ "te_lum_nl_babbage": {
+  "en": "Babbage",
+  "ja": "バベッジ"
+ },
+ "te_lum_nl_bello": {
+  "en": "Bello",
+  "ja": "ベーリョ"
+ },
+ "te_lum_nl_berzelius": {
+  "en": "Berzelius",
+  "ja": "ベルセリウス"
+ },
+ "te_lum_nl_chopin": {
+  "en": "Chopin",
+  "ja": "ショパン"
+ },
+ "te_lum_nl_delacroix": {
+  "en": "Delacroix",
+  "ja": "ドラクロワ"
+ },
+ "te_lum_nl_donizetti": {
+  "en": "Donizetti",
+  "ja": "ドニゼッティ"
+ },
+ "te_lum_nl_faraday": {
+  "en": "Faraday",
+  "ja": "ファラデー"
+ },
+ "te_lum_nl_gauss": {
+  "en": "Gauss",
+  "ja": "ガウス"
+ },
+ "te_lum_nl_ghalib": {
+  "en": "Ghalib",
+  "ja": "ガーリブ"
+ },
+ "te_lum_nl_henry": {
+  "en": "Henry",
+  "ja": "ヘンリー"
+ },
+ "te_lum_nl_hokusai": {
+  "en": "Katsushika",
+  "ja": "葛飾"
+ },
+ "te_lum_nl_humboldt": {
+  "en": "von Humboldt",
+  "ja": "フォン・フンボルト"
+ },
+ "te_lum_nl_irving": {
+  "en": "Irving",
+  "ja": "アーヴィング"
+ },
+ "te_lum_nl_liebig": {
+  "en": "von Liebig",
+  "ja": "フォン・リービッヒ"
+ },
+ "te_lum_nl_lobachevsky": {
+  "en": "Lobachevsky",
+  "ja": "ロバチェフスキー"
+ },
+ "te_lum_nl_lonnrot": {
+  "en": "Lönnrot",
+  "ja": "リョンロート"
+ },
+ "te_lum_nl_luo": {
+  "en": "Luo",
+  "ja": "羅"
+ },
+ "te_lum_nl_manzoni": {
+  "en": "Manzoni",
+  "ja": "マンゾーニ"
+ },
+ "te_lum_nl_mendelssohn": {
+  "en": "Mendelssohn",
+  "ja": "メンデルスゾーン"
+ },
+ "te_lum_nl_orsted": {
+  "en": "Ørsted",
+  "ja": "エルステッド"
+ },
+ "te_lum_nl_sand": {
+  "en": "Sand",
+  "ja": "サンド"
+ },
+ "te_lum_nl_turner": {
+  "en": "Turner",
+  "ja": "ターナー"
+ },
+ "te_lum_nl_udagawa": {
+  "en": "Udagawa",
+  "ja": "宇田川"
+ },
  "te_lum_no_speech_law": {
   "en": "no free speech law",
   "ja": "言論の自由の法律なし"
@@ -64439,13 +64639,21 @@
   "en": "Staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
   "ja": "不参加：#v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
  },
+ "te_we_games_begin_early": {
+  "en": "Begins once Greece revives the Games or any country knows the Electric Telegraph.",
+  "ja": "ギリシャが五輪を復活させるか、いずれかの国が電信を知ると始まります。"
+ },
  "te_we_games_building": {
-  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
-  "ja": "週あたりの費用：#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n開催の年の素点の[concept_cultural_pull]：#P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\n不参加の国：#v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+  "en": "Weekly cost: #N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\nRaw [concept_cultural_pull] in our year: #P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\nCountries staying away: #v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!",
+  "ja": "週あたりの費用：#N @money![GetPlayer.MakeScope.ScriptValue('te_we_games_cost')|K]#!\\n開催の年の素点の[concept_cultural_pull]：#P +[GetPlayer.MakeScope.ScriptValue('te_we_games_spike')|0]#!\\n不参加の国：#v [GetPlayer.MakeScope.ScriptValue('te_we_games_away')|0]#!"
+ },
+ "te_we_games_draw": {
+  "en": "The Olympic Games are held every four years. Every country that sends a team gains a little [concept_prestige].\\nNobody can bid yet, so a host is drawn among the countries at peace that know $organized_sports$. It pays nothing. [concept_great_power]s are the likeliest.",
+  "ja": "五輪競技は4年ごとに開かれます。代表チームを派遣したすべての国は、わずかな[concept_prestige]を得ます。\\nまだどの国も入札できないため、開催国は$organized_sports$を知っている平和な国の中から抽選で決まります。費用はかかりません。[concept_great_power]が最も選ばれやすくなります。"
  },
  "te_we_games_l0": {
-  "en": "Begins once any country knows Mass Media.",
-  "ja": "いずれかの国がマスメディアを知ると始まります。"
+  "en": "Begins once Greece revives the Games or any country knows Mass Media.",
+  "ja": "ギリシャが五輪を復活させるか、いずれかの国がマスメディアを知ると始まります。"
  },
  "te_we_games_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
@@ -64466,6 +64674,10 @@
  "te_we_games_l5": {
   "en": "This is our year as host.",
   "ja": "今年は我が国が開催国です。"
+ },
+ "te_we_games_l6": {
+  "en": "A host is drawn in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!.",
+  "ja": "開催国の抽選まで#v [GetPlayer.MakeScope.ScriptValue('te_we_games_draw_in')|0]#!か月。開催は#v [GetPlayer.MakeScope.ScriptValue('te_we_games_held_y')|0]#!年。"
  },
  "te_we_games_odds_1": {
   "en": "#P [GetPlayer.MakeScope.ScriptValue('ch_we_games_chance_1')|0]%#! chance",

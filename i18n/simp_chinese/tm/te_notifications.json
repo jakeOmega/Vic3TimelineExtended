@@ -427,6 +427,22 @@
   "en": "Intervention Budget Overdrawn",
   "zh": "干预预算透支"
  },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]重启了奥林匹克运动会，并将在两年后主办首届。此后每四年举办一次。"
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "zh": "奥林匹克运动会重启"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]重启了古代的奥林匹克运动会，因此将主办下一届。本届不征集出价。"
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "zh": "希腊将主办奥林匹克运动会"
+ },
  "notification_ch_we_held_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
   "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了$ch_we_cup_name$。每个派队参赛的国家在四年内获得少量[concept_prestige]。"

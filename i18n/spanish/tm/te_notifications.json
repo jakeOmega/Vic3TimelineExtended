@@ -431,6 +431,22 @@
   "en": "Intervention Budget Overdrawn",
   "es": "Presupuesto de intervención en descubierto"
  },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] ha recuperado los Juegos Olímpicos y acogerá los primeros dentro de dos años. Después se celebrarán cada cuatro años."
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "es": "Los Juegos Olímpicos, recuperados"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] ha recuperado los antiguos Juegos Olímpicos, así que acogerá los próximos. No se convocan pujas."
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "es": "Grecia acogerá los Juegos Olímpicos"
+ },
  "notification_ch_we_held_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
   "es": "[SCOPE.sCountry('ch_we_host').GetName] ha celebrado este evento: $ch_we_cup_name$. Todo país que envió un equipo gana un poco de [concept_prestige|l] durante cuatro años."

@@ -431,6 +431,22 @@
   "en": "Intervention Budget Overdrawn",
   "de": "Interventionsbudget überzogen"
  },
+ "notification_ch_we_games_revived_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the Olympic Games and will host the first ones in two years. They will be held every four years after that.",
+  "de": "[SCOPE.sCountry('ch_we_winner').GetAltName('NOM')|U] hat die Olympischen Spiele wiederbelebt und ist in zwei Jahren Gastgeber der ersten. Danach finden sie alle vier Jahre statt."
+ },
+ "notification_ch_we_games_revived_name": {
+  "en": "The Olympic Games Revived",
+  "de": "Die Olympischen Spiele wiederbelebt"
+ },
+ "notification_ch_we_games_to_athens_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] has revived the ancient Olympic Games, so it will host the next ones. No bids are called.",
+  "de": "[SCOPE.sCountry('ch_we_winner').GetAltName('NOM')|U] hat die Olympischen Spiele der Antike wiederbelebt und ist deshalb Gastgeber der nächsten. Gebote werden nicht ausgeschrieben."
+ },
+ "notification_ch_we_games_to_athens_name": {
+  "en": "Greece to Host the Olympic Games",
+  "de": "Griechenland wird Gastgeber der Olympischen Spiele"
+ },
  "notification_ch_we_held_cup_desc": {
   "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
   "de": "[SCOPE.sCountry('ch_we_host').GetAltName('NOM')|U] war Gastgeber: $ch_we_cup_name$. Jedes Land, das eine Mannschaft geschickt hat, gewinnt vier Jahre lang etwas [concept_prestige]."
