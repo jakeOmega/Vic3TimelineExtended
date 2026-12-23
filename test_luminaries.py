@@ -98,6 +98,14 @@ class StatedFiguresTest(unittest.TestCase):
         self.assertEqual(constant("te_lum_leave_months"), 12)
         self.assertIn("for 12 months", LOC["te_lum_appeal_tt"])
 
+    def test_nobody_starts_to_leave_in_their_first_two_years(self):
+        self.assertEqual(constant("te_lum_stay_months"), 24)
+        self.assertIn("first two years", LOC["te_lum_appeal_tt"])
+        weigh = block(EFFECTS, "te_lum_weigh")
+        self.assertLess(weigh.index("te_lum_here > te_lum_new_since"), weigh.index("te_lum_state value = 2"))
+        for name in ("te_lum_create", "te_lum_move"):
+            self.assertIn("name = te_lum_here value = te_history_month_index", block(EFFECTS, name))
+
 
 class PulseTest(unittest.TestCase):
     def test_only_the_countrys_own_month_lays_a_modifier(self):
@@ -109,6 +117,16 @@ class PulseTest(unittest.TestCase):
                          ["te_lum_country_month"])
         self.assertEqual(ON_ACTIONS.count("te_lum_country_month = yes"), 1)
         self.assertIn("te_lum_country_month = yes", block(ON_ACTIONS, "te_lum_country_month_on_action"))
+
+    def test_the_players_list_is_written_after_the_worlds_month(self):
+        """The countries' pulse can run before the world's, and found no list in a game's first month."""
+        self.assertNotIn("te_lum_rows_write", block(EFFECTS, "te_lum_country_month"))
+        month = block(EFFECTS, "te_lum_world_month")
+        self.assertLess(month.index("te_lum_one_month = yes"), month.index("te_lum_rows_write = yes"))
+
+    def test_the_home_state_is_set_after_the_creation(self):
+        create = block(EFFECTS, "te_lum_create")
+        self.assertGreater(create.index("set_home_state"), create.index("te_lum_all target = this"))
 
     def test_a_country_teardown_removes_what_the_system_sets(self):
         teardown = block(EFFECTS, "te_lum_country_teardown")

@@ -8,6 +8,7 @@ None of it gates a merge. Read `debug.log`, and search it for `te_lum`.
 | Name | What it checks | If BROKEN |
 |---|---|---|
 | `te_lum_role_kept` | From 1841, a luminary created four years before is alive and holds a role of the mod's own | The engine culls them. Give them vanilla's `character_role_notable` beside ours, or in its place with the kind told by `te_lum_job` |
+| `te_lum_home` | At the second year's start, every luminary has a home state | `set_home_state` does not take on these characters at all. The card already leaves the state out; the game's own tooltip would go on showing NULL_STATE |
 | `te_lum_move` | The first luminary to move lives in the new country and kept the role | `transfer_character` drops the role or fails. Add the role again after the transfer; if the transfer itself fails, create the character afresh in the new country and copy the `te_lum_*` variables |
 
 ## To look at

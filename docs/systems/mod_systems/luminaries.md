@@ -51,7 +51,8 @@ Home and the best country abroad are read each month and stored on the luminary,
 variables. The best country is searched for once a year for each luminary, or when the last one no longer takes them
 (`te_lum_takes`: at peace with home, not decentralized, and its migration law admits them).
 
-Abroad ahead of home makes them **Leaving**, with 12 months to go; within 10, **Tempted**; home under Closed Borders,
+Abroad ahead of home makes them **Leaving**, with 12 months to go, but not in their first 24 months in a country
+(`te_lum_stay_months`, `te_lum_here`), when they are Tempted at most; within 10, **Tempted**; home under Closed Borders,
 **Kept In**, for half the bonus. A World Prize laureate counts for two. Home pulling level ends the countdown. `te_lum_fx_*` store what each fix is worth, and
 the panel says which is enough alone.
 
@@ -68,6 +69,10 @@ and then, to someone likelier than not to come.
 - **Two pulses.** The global month and year (`on_monthly_pulse`, `on_yearly_pulse`) update the luminaries and touch no
   modifier, because `add_modifier`'s `multiplier` is read against ROOT and those pulses have none. Each country's own
   month is the one place that lays the two bonuses (`te_lum_bonus`).
+- **The order of the two pulses is not fixed.** In a game's first month the countries' ran first and found no list, so
+  the player's figures and the window's list are written at the end of the world's month (seen in game, 2026-12-22).
+- **`set_home_state` inside `on_created` did not take** on the one character looked at (NULL_STATE). It now runs on the saved character after the creation, and
+  `te_lum_home` checks it.
 - **A revolution's winner** inherits the variables and neither lists nor modifiers; its next month lays them afresh.
 - **A role of the mod's own** has no archetype and no `career_length`, as vanilla's `character_role_notable`. Whether
   the engine keeps such a character is read by the self-check `te_lum_role_kept`, and a move by `te_lum_move`
