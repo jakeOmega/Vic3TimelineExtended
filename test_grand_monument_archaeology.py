@@ -43,7 +43,7 @@ PERMIT = "common/treaty_articles/121_excavation_permit.txt"
 
 Site = namedtuple("Site", "key tech vector")
 # key, the technology that opens it (as the table writes it), and how it is
-# found: `survey` (open as soon as its owner has the technology) or
+# found: `survey` (turned up some years after its owner has the technology) or
 # `incidental` (turned up by a monthly chance). In LANDMARKS order. Era
 # technologies stand for their dates: the issue's years, mapped to the
 # technology of the period (spec § The sites).
@@ -228,7 +228,7 @@ class SeedTests(unittest.TestCase):
         body = squash(block(self.e, "gm_arch_monthly"))
         self.assertLess(body.index("clear_saved_scope = gm_arch_chk"), body.index("global_var:gm_arch_seed_round <"),
                         "the self-check stays once a game")
-        self.assertEqual(squash(block(read(VALUES), "gm_arch_seed_rounds")), "value = 4",
+        self.assertEqual(squash(block(read(VALUES), "gm_arch_seed_rounds")), "value = 5",
                          "raise it with every row added to ARCH_SITES after a game may have been seeded")
 
     def test_a_site_records_its_year(self):
@@ -305,16 +305,20 @@ class GateTests(unittest.TestCase):
         self.assertEqual(squash(block(t, "gm_arch_owns_ground")),
                          "var:gm_tr_origin_region ?= { any_scope_state = { owner = $WHO$ } }")
         can = squash(block(t, "gm_arch_can_dig"))
-        for part in ("gm_system_enabled = yes", "has_tag = gm_site", "gm_arch_site_open = yes",
+        for part in ("gm_system_enabled = yes", "has_tag = gm_site", "gm_arch_site_open = { WHO = $WHO$ }",
                      "gm_arch_may_dig_ground = { WHO = $WHO$ }", "gm_arch_has_gate_for = { WHO = $WHO$ }"):
             self.assertIn(part, can)
         self.assertEqual(squash(block(t, "gm_arch_may_dig_ground")),
                          "var:gm_tr_origin_region ?= { any_scope_state = { OR = { owner = $WHO$ "
                          "gm_arch_state_open_abroad = { WHO = $WHO$ } } } }")
-        opened = squash(block(t, "gm_arch_site_open"))
-        self.assertIn("var:gm_site_status = 2", opened, "a site turned up")
-        self.assertIn("var:gm_site_status = 1 var:gm_site_vector = flag:survey", opened,
-                      "a survey site is open as soon as it is buried; an incidental one only when found")
+        known = squash(block(t, "gm_arch_site_known"))
+        self.assertIn("var:gm_site_status = 2", known, "a site turned up")
+        self.assertIn("var:gm_site_status = 1 var:gm_site_vector = flag:survey", known,
+                      "an incidental site opens to nobody until it is found")
+        self.assertEqual(squash(block(t, "gm_arch_site_open")),
+                         "gm_arch_site_known = yes OR = { var:gm_site_status = 2 "
+                         "NOT = { gm_arch_owns_ground = { WHO = $WHO$ } } }",
+                         "an owner of the ground waits for a survey site to turn up; a foreign digger does not")
 
     def test_each_method_asks_for_its_technology(self):
         t = read(TRIGGERS)
@@ -392,6 +396,51 @@ class DigTests(unittest.TestCase):
         self.assertIn("gm_arch_has_gate_for = { WHO = scope:gm_arch_cand }", body)
         squash(block(self.e, "gm_arch_monthly"))
         self.assertEqual(squash(block(self.v, "gm_arch_find_chance")), "value = 1")
+
+
+class WaitTests(unittest.TestCase):
+    """A survey site turns up some years after an owner of its ground has the
+    technology, so one technology does not open several at once (owner, 2026-12-23)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.monthly = squash(block(read(EFFECTS), "gm_arch_monthly"))
+
+    def test_the_clock_runs_while_an_owner_has_the_technology(self):
+        self.assertIn("else_if = { limit = { has_variable = gm_site_status var:gm_site_status = 1 "
+                      "var:gm_site_vector = flag:survey gm_arch_owner_has_gate = yes } "
+                      "if = { limit = { NOT = { has_variable = gm_site_wait } } "
+                      "set_variable = { name = gm_site_wait value = 0 } } "
+                      "change_variable = { name = gm_site_wait add = 1 } "
+                      "random = { chance = gm_arch_survey_chance set_variable = { name = gm_site_status value = 2 } "
+                      "remove_variable = gm_site_wait", self.monthly)
+        self.assertLess(self.monthly.index("chance = gm_arch_survey_chance"), self.monthly.index("gm_arch_pass = yes"),
+                        "listed and told the month it turns up")
+
+    def test_the_chance_makes_a_handful_of_years(self):
+        self.assertEqual(squash(block(read(VALUES), "gm_arch_survey_chance")),
+                         "value = 0 if = { limit = { has_variable = gm_site_wait } value = var:gm_site_wait "
+                         "subtract = 1 divide = 12 floor = yes subtract = 1 min = 0 }")
+        buried, after = 1.0, {}
+        for month in range(1, 133):
+            buried *= 1 - max(0, (month - 1) // 12 - 1) / 100
+            after[month] = buried
+        self.assertEqual(after[24], 1.0, "never in the first two years")
+        self.assertLess(after[60], 0.5)
+        self.assertGreater(after[48], 0.5)
+        self.assertLess(after[120], 0.02)
+
+    def test_an_owner_is_listed_only_once_it_has_turned_up(self):
+        body = squash(block(read(EFFECTS), "gm_arch_list_one"))
+        owners, treaty = body.split("save_scope_as = gm_arch_ls_host", 1)
+        self.assertIn("scope:gm_arch_listing = { var:gm_site_status = 2 }", owners)
+        self.assertIn("gm_arch_site_open = { WHO = scope:gm_arch_ls_who }", treaty)
+
+    def test_a_site_open_in_an_older_game_stays_open(self):
+        start = self.monthly.index("global_var:gm_arch_seed_round < 5")
+        self.assertLess(start, self.monthly.index("gm_arch_seed_sites = yes", start))
+        self.assertIn("var:gm_site_vector = flag:survey gm_arch_owner_has_gate = yes } "
+                      "set_variable = { name = gm_site_status value = 2 }", self.monthly[start:])
 
 
 class PlacingTests(unittest.TestCase):

@@ -18,10 +18,10 @@
 # for each technology the table uses, kept in step with it by test_grand_monument_archaeology.py.
 
 # ---- What a site is -----------------------------------------------------------------
-# Container scope. A survey site is open to anyone with its technology as soon
-# as it is buried; an incidental one only once it has been turned up (status 2),
-# which a monthly chance does (gm_arch_site_monthly). Neither while it is dug.
-gm_arch_site_open = {
+# Container scope. Open to somebody: turned up (status 2), or a survey site
+# still buried, which a foreign expedition may go looking for
+# (gm_arch_site_open). Not while it is dug.
+gm_arch_site_known = {
 	has_variable = gm_site_status
 	OR = {
 		var:gm_site_status = 2
@@ -29,6 +29,22 @@ gm_arch_site_open = {
 			var:gm_site_status = 1
 			var:gm_site_vector = flag:survey
 		}
+	}
+}
+
+# Container scope. Open to $WHO$ (a country), its technology aside. A site opens
+# to the owners of its ground once it has turned up (status 2), which takes some
+# years from the technology (gm_arch_monthly: a survey site's clock, an
+# incidental one's chance), so they do not all open at once (owner, 2026-12-23).
+# A survey site still buried is open to a country with no part of the ground:
+# what it may dig there takes a treaty, and the clock runs only on the owners'
+# technology, so waiting on it would shut foreign scholars out of a host that
+# has none.
+gm_arch_site_open = {
+	gm_arch_site_known = yes
+	OR = {
+		var:gm_site_status = 2
+		NOT = { gm_arch_owns_ground = { WHO = $WHO$ } }
 	}
 }
 
@@ -116,16 +132,29 @@ gm_arch_would_dig_abroad_by = {
 gm_arch_can_dig = {
 	gm_system_enabled = yes
 	has_tag = gm_site
-	gm_arch_site_open = yes
+	gm_arch_site_open = { WHO = $WHO$ }
 	gm_arch_may_dig_ground = { WHO = $WHO$ }
 	gm_arch_has_gate_for = { WHO = $WHO$ }
 }
 
-# The same, for a tooltip: each condition on its own line.
+# Container scope. An owner of a part of its ground has the technology that opens
+# it: a buried survey site's clock runs (gm_arch_monthly).
+gm_arch_owner_has_gate = {
+	save_temporary_scope_as = gm_arch_og_site
+	var:gm_tr_origin_region ?= {
+		any_scope_state = {
+			exists = owner
+			owner = { save_temporary_scope_as = gm_arch_cand }
+			scope:gm_arch_og_site = { gm_arch_has_gate_for = { WHO = scope:gm_arch_cand } }
+		}
+	}
+}
+
+# The same as gm_arch_can_dig, for a tooltip: each condition on its own line.
 gm_arch_can_dig_tt = {
 	custom_tooltip = {
 		text = gm_arch_dig_open_tt
-		gm_arch_site_open = yes
+		gm_arch_site_open = { WHO = $WHO$ }
 	}
 	custom_tooltip = {
 		text = gm_arch_dig_ground_tt
@@ -138,15 +167,15 @@ gm_arch_can_dig_tt = {
 }
 
 # ---- What a state offers a foreign sponsor (the articles' inputs) ------------------------------
-# State scope. A site in this state's region is open to $WHO$: a survey site
-# whose technology it has, or an incidental one already turned up. The
+# State scope. A site in this state's region is open to $WHO$, which has its
+# technology: a survey site, or an incidental one already turned up. The
 # articles name only such a state, so none is signed for nothing.
 gm_arch_state_offers_site = {
 	save_temporary_scope_as = gm_arch_os_state
 	has_global_variable_list = gm_arch_sites
 	any_in_global_list = {
 		variable = gm_arch_sites
-		gm_arch_site_open = yes
+		gm_arch_site_open = { WHO = $WHO$ }
 		gm_arch_has_gate_for = { WHO = $WHO$ }
 		var:gm_tr_origin_region ?= {
 			any_scope_state = { this = scope:gm_arch_os_state }
@@ -238,7 +267,7 @@ gm_arch_country_offers_site = {
 	has_global_variable_list = gm_arch_sites
 	any_in_global_list = {
 		variable = gm_arch_sites
-		gm_arch_site_open = yes
+		gm_arch_site_open = { WHO = $WHO$ }
 		gm_arch_has_gate_for = { WHO = $WHO$ }
 		var:gm_tr_origin_region ?= {
 			any_scope_state = { owner = scope:gm_arch_os_host }

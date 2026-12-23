@@ -2741,14 +2741,38 @@ class WideLayoutTest(unittest.TestCase):
                 gate = (f"GetScriptedGui('te_window_space_race_{m}_sgui')"
                         ".IsShown( GuiScope.SetRoot( Country.MakeScope ).End )")
                 # its one visible, on the root: the inner levels gate by template
-                self.assertEqual(re.findall(r'^\s*visible = "(.*)"$', body, re.M), [f"[{gate}]"])
+                # (Colonies' section besides, by its own open/closed key)
+                section = body.find("te_sr_sec_colonies = {")
+                gates = body if section < 0 else body[:section]
+                self.assertEqual(re.findall(r'^\s*visible = "(.*)"$', gates, re.M), [f"[{gate}]"])
                 self.assertIn("minimumsize = { 520 -1 }", body)
                 self.assertRegex(body, re.compile(
                     r"flowcontainer = \{\s*using = te_own_country_only\s*minimumsize = \{ 520 -1 \}\s*direction = vertical"
                     r"\s*ignoreinvisible = yes\s*flowcontainer = \{\s*"
                     rf"datacontext = \"\[GetPlayerJournalEntry\('je_space_race_{m}'\)\]\"", re.S))
-                self.assertEqual(re.findall(r"\b(te_\w+) = \{", body), [f"te_sr_{m}_{part}"])
-                self.assertRegex(body, rf"te_sr_{m}_{part} = \{{\}}")
+                drawn = "te_sr_sec_colonies" if part == "colonies" else f"te_sr_{m}_{part}"
+                self.assertEqual(re.findall(r"\b(te_\w+) = \{", body), [drawn])
+
+    def test_colonies_start_folded_in_full_screen_only(self):
+        """Colonies costs the most frames of any section, so full screen draws
+        it folded, on a key of its own that is set while it is open (#2080);
+        the side panel's stays open until folded."""
+        body = _type_body(self.generated, "te_sr_window_solar_colonization_colonies")
+        opened = "GetVariableSystem.Exists('sr_full_colonies_open')"
+        fills = {"colonies_onclick": "onclick = \"[GetVariableSystem.Toggle('sr_full_colonies_open')]\"",
+                 "colonies_showmore": f'visible = "[Not( {opened} )]"',
+                 "colonies_showless": f'visible = "[{opened}]"',
+                 "colonies_visible": f'visible = "[{opened}]"'}
+        got = dict(re.findall(r'blockoverride "(\w+)" \{\s*(.*?)\s*\}\n', body))
+        self.assertEqual(got, fills)
+        section = _strip_comments(_type_body(_read(GUI), "te_sr_sec_colonies"))
+        self.assertEqual(re.findall(r'\bblock "(colonies_\w+)"', section), list(fills))
+        self.assertNotIn("sr_full_colonies_open", _read(GUI))
+        # the tab's type holds that section alone, under the scripted GUI context the column repeats
+        tab = _type_body(_read(GUI), "te_sr_solar_colonization_colonies")
+        self.assertEqual(re.findall(r"\b(te_\w+) = \{", tab), ["te_sr_sec_colonies"])
+        context = re.search(r"datacontext = .*", tab).group(0)
+        self.assertIn(context, body)
 
     def test_the_colonies_column_closes_up_without_them(self):
         """Column 2 shows only while Colonies would draw: the entry shown for

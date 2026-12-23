@@ -579,10 +579,7 @@ te_debug_monuments.7 = { # REVIEWED 2026-10-14: console-only test event (`event 
 					limit = { has_global_variable_list = gm_arch_sites }
 					every_in_global_list = {
 						variable = gm_arch_sites
-						limit = {
-							var:gm_site_status = 1
-							var:gm_site_vector = flag:incidental
-						}
+						limit = { var:gm_site_status = 1 }
 						set_variable = { name = gm_site_status value = 2 }
 					}
 				}

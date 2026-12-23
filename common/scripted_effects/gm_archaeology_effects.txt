@@ -13,8 +13,9 @@
 # gm_tr_namesake, gm_tr_share, gm_tr_origin_region), so the trophy names and
 # the monument machinery serve it unchanged, and the dig's own:
 #   gm_site_tech, gm_site_vector     what opens it: a technology (a flag, the
-#                                    hyphen an underscore) and `survey` (open as
-#                                    soon as its owner has the technology),
+#                                    hyphen an underscore) and `survey` (turned
+#                                    up some years after its owner has the
+#                                    technology),
 #                                    `incidental` (turned up by a monthly chance)
 #                                    or `excavating` (a dig already under way when
 #                                    it is seeded, gm_arch_seed_dig: Pompeii)
@@ -25,6 +26,8 @@
 #   gm_site_terms                    where the sponsor digs: `own` ground, or
 #                                    abroad by `concession` or `permit` (the
 #                                    two treaty articles; rework spec § 3)
+#   gm_site_wait                     a buried survey site: the months an owner of
+#                                    its ground has had the technology
 #   gm_site_told                     the players told of it (arch_events.1)
 # No timed variable on a container: it would never expire
 # (container_timed_variable_audit).
@@ -93,6 +96,24 @@ gm_arch_monthly = {
 		# in 1.15, #1429).
 		if = {
 			limit = { global_var:gm_arch_seed_round < gm_arch_seed_rounds }
+			# Before round 5 a survey site was open from the day an owner had the
+			# technology: one already open in such a game stays so.
+			if = {
+				limit = {
+					global_var:gm_arch_seed_round < 5
+					has_global_variable_list = gm_arch_sites
+				}
+				every_in_global_list = {
+					variable = gm_arch_sites
+					limit = {
+						has_variable = gm_site_status
+						var:gm_site_status = 1
+						var:gm_site_vector = flag:survey
+						gm_arch_owner_has_gate = yes
+					}
+					set_variable = { name = gm_site_status value = 2 }
+				}
+			}
 			set_global_variable = { name = gm_arch_seed_round value = gm_arch_seed_rounds }
 			gm_arch_seed_sites = yes
 		}
@@ -100,11 +121,35 @@ gm_arch_monthly = {
 			limit = { has_global_variable_list = gm_arch_sites }
 			every_in_global_list = {
 				variable = gm_arch_sites
-				# Container scope, from gm_arch_monthly. A dig goes on a month; an incidental
-				# site that nobody has found may be.
+				# Container scope, from gm_arch_monthly. A dig goes on a month; a site that
+				# nobody has found may be.
 				if = {
 					limit = { gm_arch_site_digging = yes }
 					gm_arch_dig_step = yes
+				}
+				# Container scope. A survey site whose ground belongs to a country with the
+				# technology that gates it: another month on its clock, and a chance that
+				# grows with it (gm_arch_survey_chance) that the scholars place it. The clock
+				# stops, and keeps its months, while no owner has the technology. This month's
+				# gm_arch_pass lists it for whoever may dig it and tells a player.
+				else_if = {
+					limit = {
+						has_variable = gm_site_status
+						var:gm_site_status = 1
+						var:gm_site_vector = flag:survey
+						gm_arch_owner_has_gate = yes
+					}
+					if = {
+						limit = { NOT = { has_variable = gm_site_wait } }
+						set_variable = { name = gm_site_wait value = 0 }
+					}
+					change_variable = { name = gm_site_wait add = 1 }
+					random = {
+						chance = gm_arch_survey_chance
+						set_variable = { name = gm_site_status value = 2 }
+						remove_variable = gm_site_wait
+						debug_log = "TE_MONUMENTS: site turned up (survey)"
+					}
 				}
 				else_if = {
 					limit = {
@@ -1248,12 +1293,13 @@ gm_arch_list_one = {
 		}
 	}
 	else_if = {
-		limit = { gm_arch_site_open = yes }
+		limit = { gm_arch_site_known = yes }
 		var:gm_tr_origin_region ?= {
-			# The owners of its ground, with the technology.
+			# The owners of its ground, with the technology, once it has turned up.
 			every_scope_state = {
 				limit = {
 					exists = owner
+					scope:gm_arch_listing = { var:gm_site_status = 2 }
 					owner = { save_temporary_scope_as = gm_arch_cand }
 					scope:gm_arch_listing = { gm_arch_has_gate_for = { WHO = scope:gm_arch_cand } }
 				}
@@ -1281,7 +1327,10 @@ gm_arch_list_one = {
 							if = {
 								limit = {
 									NOT = { scope:gm_arch_ls_who = scope:gm_arch_ls_host }
-									scope:gm_arch_listing = { gm_arch_has_gate_for = { WHO = scope:gm_arch_ls_who } }
+									scope:gm_arch_listing = {
+										gm_arch_site_open = { WHO = scope:gm_arch_ls_who }
+										gm_arch_has_gate_for = { WHO = scope:gm_arch_ls_who }
+									}
 								}
 								scope:gm_arch_listing = { gm_arch_list_for = yes }
 							}
