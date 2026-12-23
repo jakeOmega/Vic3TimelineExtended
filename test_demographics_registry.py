@@ -361,7 +361,8 @@ class TestStep(unittest.TestCase):
     def test_fold_writes_the_births(self):
         body = _block(_text(EFFECTS), "te_demog_fold_slot")
         self.assertIn("name = te_dg_f$S$", body)
-        self.assertIn("local_var:te_dg_births", body)
+        self.assertIn("local_var:te_dg_born", body)
+        self.assertLess(body.index("te_demog_land_events = yes"), body.index("local_var:te_dg_born"))
 
     def test_empty_ages_stay_empty(self):
         text = _text(EFFECTS)
@@ -1105,8 +1106,8 @@ class TestCohortScript(unittest.TestCase):
                                                         laws=frozenset({"law_women_in_the_fields"})))
     YEAR, POP = 1836, 250000.0
 
-    def close(self, got, want, rel=1e-9, what=""):
-        self.assertLessEqual(abs(got - want), rel * max(abs(want), 1.0), f"{what}: {got} vs {want}")
+    def close(self, got, want, rel=1e-9, what="", floor=0.0):
+        self.assertLessEqual(abs(got - want), max(rel * max(abs(want), 1.0), floor), f"{what}: {got} vs {want}")
 
     # -- the seed -------------------------------------------------------------------------------
 
@@ -1368,12 +1369,17 @@ class TestCohortScript(unittest.TestCase):
         eng.call(entry)
         figures = demographics_model.step(ring, inp, self.YEAR + 1, engine_pop=pop, war_dead=war_dead,
                                           kills=kills, migration=migration, births_scale=bz, deaths_scale=dz,
-                                          deaths_shares=shares)
+                                          deaths_shares=shares,
+                                          land=bool(flows and flows.get("land") and migration))
         return eng, ring, figures, pop
 
-    def check_step(self, eng, ring, figures, pop):
-        self.close(eng.vars["te_dg_births"], figures["births"], what="births")
-        self.close(eng.vars["te_dg_deaths"], figures["deaths"], what="deaths")
+    def check_step(self, eng, ring, figures, pop, rel=1e-9, floor=0.0):
+        """rel, floor: a land step's, whose newborns follow the ring's count (te_demog_land_events)."""
+        def close(got, want, what):
+            self.close(got, want, rel=rel, what=what, floor=floor)
+
+        close(eng.vars["te_dg_births"], figures["births"], what="births")
+        close(eng.vars["te_dg_deaths"], figures["deaths"], what="deaths")
         # the script drops a cohort under half a person; the model keeps it
         kept = demographics_model.Ring(year=ring.year, scale=1.0)
         for k in range(P.RING_YEARS):
@@ -1381,29 +1387,29 @@ class TestCohortScript(unittest.TestCase):
             if f"te_dg_f{k}" not in eng.vars:
                 self.assertTrue(ring.f[k] < 0.5 and ring.m[k] < 0.5, f"age {a} dropped with people in it")
                 continue
-            self.close(eng.vars[f"te_dg_f{k}"], ring.f[k], what=f"women aged {a}")
-            self.close(eng.vars[f"te_dg_m{k}"], ring.m[k], what=f"men aged {a}")
+            close(eng.vars[f"te_dg_f{k}"], ring.f[k], what=f"women aged {a}")
+            close(eng.vars[f"te_dg_m{k}"], ring.m[k], what=f"men aged {a}")
             kept.f[k], kept.m[k] = ring.f[k], ring.m[k]
-        self.close(eng.vars["te_dg_pf"], ring.pool_f, what="pool women")
-        self.close(eng.vars["te_dg_pm"], ring.pool_m, what="pool men")
-        self.close(eng.vars["te_dg_pa"], ring.pool_age, what="pool's mean age")
+        close(eng.vars["te_dg_pf"], ring.pool_f, what="pool women")
+        close(eng.vars["te_dg_pm"], ring.pool_m, what="pool men")
+        close(eng.vars["te_dg_pa"], ring.pool_age, what="pool's mean age")
         kept.pool_f, kept.pool_m = ring.pool_f, ring.pool_m
         raw = sum(kept.f) + sum(kept.m) + kept.pool_f + kept.pool_m
-        self.close(eng.vars["te_dg_raw"], raw, what="raw ring")
+        close(eng.vars["te_dg_raw"], raw, what="raw ring")
         kept.scale = pop / raw
-        self.close(eng.vars["te_dg_scale"], kept.scale, what="scale")
-        self.close(eng.vars["te_dg_people"], pop, what="people")
+        close(eng.vars["te_dg_scale"], kept.scale, what="scale")
+        close(eng.vars["te_dg_people"], pop, what="people")
         self.assertEqual(eng.vars["te_dg_year"], self.YEAR + 1)
         demographics_model._refresh_denominators(kept)
         for c in range(len(P.MIGRANT_CLASSES)):
-            self.close(eng.vars[f"te_dg_cf{c}"], kept.class_f[c], what=f"class {c} women")
-            self.close(eng.vars[f"te_dg_cm{c}"], kept.class_m[c], what=f"class {c} men")
-        self.close(eng.vars["te_dg_faw"], kept.faw, what="the pool's women")
-        self.close(eng.vars["te_dg_fam"], kept.fam, what="the pool's men")
+            close(eng.vars[f"te_dg_cf{c}"], kept.class_f[c], what=f"class {c} women")
+            close(eng.vars[f"te_dg_cm{c}"], kept.class_m[c], what=f"class {c} men")
+        close(eng.vars["te_dg_faw"], kept.faw, what="the pool's women")
+        close(eng.vars["te_dg_fam"], kept.fam, what="the pool's men")
         rows = kept.by_age()
         for b, ages in enumerate(BANDS):
-            self.close(eng.vars[f"te_dg_bf{b}"], sum(f for a, f, _m in rows if a in ages), what=f"band {b} women")
-            self.close(eng.vars[f"te_dg_bm{b}"], sum(m for a, _f, m in rows if a in ages), what=f"band {b} men")
+            close(eng.vars[f"te_dg_bf{b}"], sum(f for a, f, _m in rows if a in ages), what=f"band {b} women")
+            close(eng.vars[f"te_dg_bm{b}"], sum(m for a, _f, m in rows if a in ages), what=f"band {b} men")
 
     def test_step_without_flows(self):
         """The script's own te_demog_flows with nothing to flow: no pending dead, a residual of 0."""
@@ -1546,6 +1552,35 @@ class TestCohortScript(unittest.TestCase):
                 for name in ("te_dg_mig_in", "te_dg_mig_out", "te_dg_pf0", "te_dg_pm2", "te_dg_mig_flat"):
                     self.assertEqual(eng.locals[name], plain.locals[name], name)
 
+    def test_the_lands_people_take_the_states_own_rates(self):
+        """A state that takes in many times its people, or loses most of them, with land: its births, deaths and model rates
+        per 1,000 stay near those of the same state at rest, and its newborns match its people. Guatemala's piece read a
+        fiftieth of them (1930)."""
+        base = dict(eb=2500.0, ed=2100.0, crisis=0.0, fjob_share=0.3, inflow_years=0)
+        rest = self.step_both(flows={**base, "migration": 0.0})[0]
+        for factor in (40.0, 4.0, -0.4, -0.75, -0.9):
+            with self.subTest(factor=factor):
+                people = factor * self.POP
+                eng, ring, figures, pop = self.step_both(flows={**base, "migration": people, "land": 1.0})
+                # the newborns follow the ring's count, which leaves out the cohorts under half a person that the script
+                # drops and the model keeps; and people forty times over carry a cohort's last decimal forty times over
+                self.check_step(eng, ring, figures, pop, rel=2e-5, floor=1e-3)
+                for name in ("te_dg_cbr_model", "te_dg_cdr_model"):
+                    self.assertAlmostEqual(eng.vars[name] / rest.vars[name], 1.0, delta=0.02, msg=name)
+                self.close(eng.vars["te_dg_births"] / pop * 1000, eng.vars["te_dg_cbr_model"], what="births per 1,000")
+                self.assertAlmostEqual(eng.vars["te_dg_dc_fit"] / rest.vars["te_dg_dc_fit"], 1.0, delta=0.02)
+                newborn = (self.YEAR + 1) % P.RING_YEARS
+                self.close((ring.f[newborn] + ring.m[newborn]) * ring.scale, figures["births"], rel=1e-6, what="the newborns")
+                self.close((eng.vars[f"te_dg_f{newborn}"] + eng.vars[f"te_dg_m{newborn}"]) * eng.vars["te_dg_scale"],
+                           eng.vars["te_dg_births"], rel=1e-4, what="the script's newborns")
+                # the same people as migrants, no land: counted as before, unless they double or halve the state
+                plain = self.step_both(flows={**base, "migration": people, "land": 0.0})
+                self.check_step(*plain, rel=2e-5, floor=1e-3)
+                if 0.5 < pop / self.POP < 2:
+                    self.close(plain[0].vars["te_dg_births"], rest.vars["te_dg_births"], what="migrants leave it alone")
+                else:               # a Population Transfer treaty took most of Syria (1880)
+                    self.close(plain[0].vars["te_dg_births"], eng.vars["te_dg_births"], what="a move of most of them")
+
     def test_flows_ignore_a_residual_inside_the_noise_band(self):
         """0.2% of the people is model error: no migrants, and the inflow streak ends."""
         flows = dict(eb=2500.0, ed=2100.0, migration=0.002 * self.POP, crisis=0.0, fjob_share=0.3, inflow_years=4)
@@ -1668,7 +1703,7 @@ class TestCohortScript(unittest.TestCase):
                 eng, ring, figures, pop = self.step_both(flows=flows, entry="te_demog_state_census")
                 self.assertEqual(eng.vars["te_dg_stepped"], 1, "a step, not a seed")
                 self.assertGreater(eng.vars["te_dg_births"], 0.0)
-                self.check_step(eng, ring, figures, pop)
+                self.check_step(eng, ring, figures, pop, rel=2e-5, floor=1e-3)
                 self.close(eng.vars["te_dg_net_migration"], flows["migration"], what="net migration")
 
     # -- phase 2 step 4: the on-top scales (te_demog_on_top_scales) -----------------------------
@@ -1983,7 +2018,7 @@ class TestWorkWalk(unittest.TestCase):
         self.assertLess(seed.index("te_demog_close_accumulators = yes"), seed.index("te_demog_work_finish = yes"))
         self.assertLess(seed.index("te_demog_work_finish = yes"), seed.index("te_demog_normalize_slots = yes"))
         finish = _block(effects, "te_demog_step_finish")
-        self.assertLess(finish.index("change_local_variable = { name = te_dg_raw add = local_var:te_dg_births }"),
+        self.assertLess(finish.index("change_local_variable = { name = te_dg_raw add = local_var:te_dg_born }"),
                         finish.index("te_demog_work_finish = yes"))
 
 

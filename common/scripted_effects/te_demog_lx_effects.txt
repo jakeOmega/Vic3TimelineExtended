@@ -936,7 +936,7 @@ te_demog_lx_finish = {
 	# rich pops die less (late-game §4.3, call 14): the census's wealth slope, which te_demog_rates_refresh applies under Full
 	te_demog_lx_wealth_slope = yes
 	set_local_variable = { name = te_dg_lx_pp value = { value = var:te_dg_pf add = var:te_dg_pm } }
-	change_local_variable = { name = te_dg_lx_mp add = { value = local_var:te_dg_lx_pp add = local_var:te_dg_births } }
+	change_local_variable = { name = te_dg_lx_mp add = { value = local_var:te_dg_lx_pp add = local_var:te_dg_born } }
 	change_local_variable = { name = te_dg_lx_mcal add = { value = local_var:te_dg_lx_pp multiply = var:te_dg_pa } }
 	if = {
 		limit = {
