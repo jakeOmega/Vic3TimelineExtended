@@ -116,6 +116,21 @@ Spec: `docs/superpowers/specs/2026-11-02-te-window-wide-mode-design.md` (§§ 9.
   - **Columns balanced by height, each section whole, a bar no wider than its column.** The side panel's order down the columns where it balances; the owner's columns stand (Grand Monuments, Banking, Demographics, Nuclear Weapons, the Space Race). Nation is overview and Governance / Society and the Economy / the rest; Power Grids one section a column; Global Warming the overview and Top Emitters / Mitigation Policies / the Fossil Transition and History (Top Emitters reads before the policies there). Nation's section headings (`te_nation_header`, vanilla's 554) take their column's 520 through `te_nation_header_size`, filled per section by `te_nation_wide_sections`. `test_te_full_screen_layout.py` holds every composer to the rules: 520 columns 30 apart, one row, each side-panel section drawn once, nothing wider than 520 unless the composer narrows it, and every header given a width of its own.
 - **Adding a tab:** write its body type and its wide layout, add a `Tab` line and its loc (label, tooltip, locked line), run `python3 scripts/generators/gen_te_systems_window.py`, and commit the generated file. A `Tab` takes no default for `wide`, so the registry can't hold a tab without a wide layout. `test_te_systems_window.py` fails while that file is stale, and evaluates the tab selection for each stored value. `test_te_system_tab_bodies.py` checks the frame and the bodies, and that nothing a tab's body or wide layout reaches, through instances and base types, reads a host panel. The system's layout test holds the wide layout to the narrow one with `gui_test_helpers.assert_wide_matches_narrow` (`docs/guides/python_tools.md`).
 
+## National Names
+
+Names with no effect, picked by law, language or faith, each with a neutral default. `common/customizable_localization/te_national_names_custom_loc.txt` holds them, read as `[<country>.GetCustom('<name>')]`; the first match wins.
+
+| Name | Shown |
+|---|---|
+| `te_covert_agency_name` | The top of the Covert tab, `covert_warfare.1` to `.3` |
+| `te_space_agency_name` | The Space Race tab's Program row, Found a Space Program, the station proposal |
+| `te_crew_word`, `te_crew_word_plural` | The space events and modifier descriptions. The Astronaut kind of Luminary keeps its word |
+| `te_cultural_institute_name` | The institute's notifications and the Soft Power section. Every name must follow "a"; the diplomatic action itself stays Cultural Institute |
+| `ch_exported_model_style`, `ch_country_model_style` | The leading power's model tooltip; `cultural_hegemony.17` to `.20`. The fifteen model codes don't change |
+| `te_imperial_summit_name` | `te_pb_summit.1`'s Sovereign Empire option; the modifier stays Imperial Conference |
+
+A static modifier's text has no country of its own, so its crew word reads `GetPlayer`. Ship names are separate: `common/ship_name_definitions/98_te_national_ship_names.txt` gives the mod's 19 ship types vanilla's list for the same navy and class, plus carrier and submarine lists of the mod's own; other navies use the fallbacks in `99_`. `test_national_names.py`.
+
 ## National Info
 
 Spec: `docs/superpowers/specs/2026-11-02-charts-help-national-info-design.md` (§§ 6.2, 7.3); plan PR F1. Vanilla's Census Data window (`gui/pop_browser_panel.gui`, overridden), renamed National Info, shows the country it was opened for: the player's from the Population panel's button, any other's from the foot of its Politics tab.

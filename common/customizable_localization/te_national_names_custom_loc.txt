@@ -1,0 +1,576 @@
+﻿# ============================================================================
+# NATIONAL NAMES
+# ============================================================================
+# Names only, no effects: what a country calls its intelligence service, its
+# space agency and crews, its Cultural Institutes, its version of a political
+# model and the conference of its empire. Picked by law, language or faith, the
+# first match wins, and each has a neutral name for everyone else. Read as
+# [<country>.GetCustom('<name>')]. test_national_names.py.
+# ============================================================================
+
+# The name our intelligence service goes by (Covert Warfare tab and events).
+te_covert_agency_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_law = law_type:law_okhrana
+		}
+		localization_key = te_covert_agency_name_okhrana
+	}
+	text = {
+		trigger = {
+			has_law = law_type:law_third_section
+		}
+		localization_key = te_covert_agency_name_third_section
+	}
+	text = {
+		trigger = {
+			has_law = law_type:law_shinsengumi
+		}
+		localization_key = te_covert_agency_name_shinsengumi
+	}
+	text = {
+		trigger = {
+			has_law = law_type:law_theocracy
+		}
+		localization_key = te_covert_agency_name_faith
+	}
+	text = {
+		trigger = {
+			has_law = law_type:law_council_republic
+		}
+		localization_key = te_covert_agency_name_council
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_law = law_type:law_technocracy
+				has_law = law_type:law_algorithmic_governance
+			}
+		}
+		localization_key = te_covert_agency_name_analysis
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_germanophone }
+			has_law = law_type:law_single_party_state
+		}
+		localization_key = te_covert_agency_name_state_security
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_germanophone }
+		}
+		localization_key = te_covert_agency_name_german
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+		}
+		localization_key = te_covert_agency_name_french
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_anglophone }
+		}
+		localization_key = te_covert_agency_name_english
+	}
+	text = {
+		localization_key = te_covert_agency_name_default
+	}
+}
+
+# The name our space agency goes by (Space Race tab, decisions and events).
+te_space_agency_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_law = law_type:law_command_economy
+		}
+		localization_key = te_space_agency_name_bureau
+	}
+	text = {
+		trigger = {
+			has_law = law_type:law_laissez_faire
+		}
+		localization_key = te_space_agency_name_company
+	}
+	text = {
+		trigger = {
+			is_power_bloc_leader = yes
+		}
+		localization_key = te_space_agency_name_joint
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_monarchy
+				has_law = law_type:law_social_monarchy
+			}
+			country_tier = empire
+		}
+		localization_key = te_space_agency_name_imperial
+	}
+	text = {
+		trigger = {
+			OR = {
+				has_law_or_variant = law_type:law_monarchy
+				has_law = law_type:law_social_monarchy
+			}
+		}
+		localization_key = te_space_agency_name_royal
+	}
+	text = {
+		localization_key = te_space_agency_name_default
+	}
+}
+
+# What we call the people we send to space.
+te_crew_word = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_east_slavic }
+		}
+		localization_key = te_crew_word_cosmonaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+		}
+		localization_key = te_crew_word_taikonaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+		}
+		localization_key = te_crew_word_spationaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait_group = heritage_group_south_asian }
+		}
+		localization_key = te_crew_word_vyomanaut
+	}
+	text = {
+		localization_key = te_crew_word_default
+	}
+}
+
+# The same, for several.
+te_crew_word_plural = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_east_slavic }
+		}
+		localization_key = te_crew_word_plural_cosmonaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+		}
+		localization_key = te_crew_word_plural_taikonaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+		}
+		localization_key = te_crew_word_plural_spationaut
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait_group = heritage_group_south_asian }
+		}
+		localization_key = te_crew_word_plural_vyomanaut
+	}
+	text = {
+		localization_key = te_crew_word_plural_default
+	}
+}
+
+# What we call the Cultural Institutes we open abroad: each language names them for a writer. All follow "a".
+te_cultural_institute_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_anglophone }
+		}
+		localization_key = te_cultural_institute_name_english
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+		}
+		localization_key = te_cultural_institute_name_french
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_germanophone }
+		}
+		localization_key = te_cultural_institute_name_german
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_hispanophone }
+		}
+		localization_key = te_cultural_institute_name_spanish
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_italian }
+		}
+		localization_key = te_cultural_institute_name_italian
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_lusophone }
+		}
+		localization_key = te_cultural_institute_name_portuguese
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+		}
+		localization_key = te_cultural_institute_name_chinese
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_east_slavic }
+		}
+		localization_key = te_cultural_institute_name_russian
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_arabic }
+		}
+		localization_key = te_cultural_institute_name_arabic
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_persian }
+		}
+		localization_key = te_cultural_institute_name_persian
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_oghuz }
+		}
+		localization_key = te_cultural_institute_name_turkish
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_japanese }
+		}
+		localization_key = te_cultural_institute_name_japanese
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_west_slavic }
+		}
+		localization_key = te_cultural_institute_name_west_slavic
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_greek }
+		}
+		localization_key = te_cultural_institute_name_greek
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_dutch }
+		}
+		localization_key = te_cultural_institute_name_dutch
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_scandinavian }
+		}
+		localization_key = te_cultural_institute_name_danish
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_hindustani }
+		}
+		localization_key = te_cultural_institute_name_hindi
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_tamil_tulu }
+		}
+		localization_key = te_cultural_institute_name_tamil
+	}
+	text = {
+		localization_key = te_cultural_institute_name_default
+	}
+}
+
+# The name the leading power's own version of its political model goes by, as a line of its own, or nothing.
+ch_exported_model_style = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 1
+			global_var:ch_rank_1 ?= {
+				has_law = law_type:law_single_party_state
+				any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+			}
+		}
+		localization_key = ch_exported_model_style_mass_line
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 1
+			global_var:ch_rank_1 ?= {
+				has_law = law_type:law_council_republic
+			}
+		}
+		localization_key = ch_exported_model_style_council_communism
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 6
+			global_var:ch_rank_1 ?= {
+				OR = {
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+				}
+			}
+		}
+		localization_key = ch_exported_model_style_orthodoxy
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 6
+			global_var:ch_rank_1 ?= {
+				country_has_state_religion = rel:confucian
+			}
+		}
+		localization_key = ch_exported_model_style_mandate
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 6
+			global_var:ch_rank_1 ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+			}
+		}
+		localization_key = ch_exported_model_style_sultanate
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 7
+			global_var:ch_rank_1 ?= {
+				any_primary_culture = { has_discrimination_trait = language_anglophone }
+			}
+		}
+		localization_key = ch_exported_model_style_westminster
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 8
+			global_var:ch_rank_1 ?= {
+				country_has_state_religion = rel:catholic
+			}
+		}
+		localization_key = ch_exported_model_style_papal
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 8
+			global_var:ch_rank_1 ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+			}
+		}
+		localization_key = ch_exported_model_style_guardianship
+	}
+	text = {
+		trigger = {
+			has_global_variable = ch_rank_1_ideology
+			has_global_variable = ch_rank_1
+			global_var:ch_rank_1_ideology = 14
+			global_var:ch_rank_1 ?= {
+				any_primary_culture = { has_discrimination_trait = language_francophone }
+			}
+		}
+		localization_key = ch_exported_model_style_sister_republic
+	}
+	text = {
+		localization_key = ch_exported_model_style_default
+	}
+}
+
+# The same for the scoped country's own model, as an aside in a sentence.
+ch_country_model_style = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 1
+			has_law = law_type:law_single_party_state
+			any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+		}
+		localization_key = ch_country_model_style_mass_line
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 1
+			has_law = law_type:law_council_republic
+		}
+		localization_key = ch_country_model_style_council_communism
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 6
+			OR = {
+				country_has_state_religion = rel:orthodox
+				country_has_state_religion = rel:oriental_orthodox
+			}
+		}
+		localization_key = ch_country_model_style_orthodoxy
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 6
+			country_has_state_religion = rel:confucian
+		}
+		localization_key = ch_country_model_style_mandate
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 6
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+				country_has_state_religion = rel:ibadi
+			}
+		}
+		localization_key = ch_country_model_style_sultanate
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 7
+			any_primary_culture = { has_discrimination_trait = language_anglophone }
+		}
+		localization_key = ch_country_model_style_westminster
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 8
+			country_has_state_religion = rel:catholic
+		}
+		localization_key = ch_country_model_style_papal
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 8
+			OR = {
+				country_has_state_religion = rel:sunni
+				country_has_state_religion = rel:shiite
+				country_has_state_religion = rel:ibadi
+			}
+		}
+		localization_key = ch_country_model_style_guardianship
+	}
+	text = {
+		trigger = {
+			has_variable = ch_model_census
+			var:ch_model_census = 14
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+		}
+		localization_key = ch_country_model_style_sister_republic
+	}
+	text = {
+		localization_key = ch_country_model_style_default
+	}
+}
+
+# What a Sovereign Empire calls the conference of its subjects (te_pb_summit.1, option l).
+te_imperial_summit_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			any_subject_or_below = {
+				any_primary_culture = { has_discrimination_trait_group = heritage_group_south_asian }
+			}
+		}
+		localization_key = te_imperial_summit_name_durbar
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { OR = { has_discrimination_trait = language_mandarin has_discrimination_trait = language_yue has_discrimination_trait = language_min has_discrimination_trait = language_hakka } }
+		}
+		localization_key = te_imperial_summit_name_tribute
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_francophone }
+			NOT = { has_law_or_variant = law_type:law_monarchy }
+			NOT = { has_law = law_type:law_social_monarchy }
+		}
+		localization_key = te_imperial_summit_name_community
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_anglophone }
+			has_technology_researched = decolonization
+		}
+		localization_key = te_imperial_summit_name_heads
+	}
+	text = {
+		trigger = {
+			any_primary_culture = { has_discrimination_trait = language_anglophone }
+		}
+		localization_key = te_imperial_summit_name_colonial
+	}
+	text = {
+		localization_key = te_imperial_summit_name_default
+	}
+}

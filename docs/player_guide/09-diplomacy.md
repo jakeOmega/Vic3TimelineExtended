@@ -616,6 +616,8 @@ Each bloc identity adds one initiative of its own. Those marked "members" go to
 every country in the bloc at the time of the summit, you included; a country
 that joins later doesn't get them. When another country leads your bloc, an
 event, The Summit's Communiqué, tells you which of these its summit gave you.
+Some empires call their Imperial Conference by another name, such as the Imperial
+Durbar; the effect is the same.
 
 | Identity | Initiative | What it gives |
 |---|---|---|
