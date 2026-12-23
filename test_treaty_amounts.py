@@ -374,5 +374,30 @@ class GuaranteeCoverTests(unittest.TestCase):
         self.assertNotIn("cover", block(MON_VALUES, "te_mon_union_recipient_value = {"))
 
 
+
+TRANSFER = article("population_transfer", read("common/treaty_articles/extra_treaty_articles.txt"))
+
+
+class PopulationTransferShareTests(unittest.TestCase):
+    EXTRA = strip_comments(read("common/script_values/extra_script_values.txt"))
+
+    def test_takes_a_percentage(self):
+        self.assertRegex(TRANSFER, r"required_inputs\s*=\s*\{\s*quantity\s*\}")
+        self.assertIn("te_ta_pop_transfer_pct_min", block(TRANSFER, "quantity_min_value = {"))
+        self.assertIn("value = 100", block(TRANSFER, "quantity_max_value = {"))
+        self.assertIn("value = 100", block(TRANSFER, "quantity_input_value = {"))
+        self.assertNotIn("show_in_lens", TRANSFER, "the engine drops an article with a required input from the lens")
+
+    def test_the_signed_article_and_the_draft_both_give_it(self):
+        pct = block(VALUES, "te_ta_pop_transfer_pct = {")
+        self.assertIn("scope:article_options.input_quantity", pct)
+        self.assertIn("scope:article.input_quantity", pct)
+        self.assertRegex(pct.strip(), r"^value = 100", "an article without one moves everyone")
+
+    def test_the_limit_stays_on_top(self):
+        number = block(self.EXTRA, "population_transfer_number = {")
+        self.assertLess(number.index("multiply = te_ta_pop_transfer_pct"), number.index("max = scope:target_country"))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -373,6 +373,22 @@ te_ta_draft_lolr_cover_share = {
 	}
 }
 
+# The percentage of the people a Population Transfer could move that this one
+# asks for: the article entering into force (scope:article_options) or the
+# draft (scope:article), or all of them. Read by population_transfer_number.
+te_ta_pop_transfer_pct_min = 10
+te_ta_pop_transfer_pct = {
+	value = 100
+	if = {
+		limit = { scope:article_options ?= { exists = input_quantity } }
+		value = scope:article_options.input_quantity
+	}
+	else_if = {
+		limit = { scope:article ?= { exists = input_quantity } }
+		value = scope:article.input_quantity
+	}
+}
+
 # --- Visa Waiver (#546) -------------------------------------------------------
 # The tourism throughput ROOT's waivers give every one of its states: a share
 # of te_visa_tourism_cap that rises with its partners' share of the world's
