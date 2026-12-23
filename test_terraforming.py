@@ -288,7 +288,7 @@ class RoomTest(unittest.TestCase):
                 self.assertIn(f"value = {gss.eff_value(site, 'terra')}", rate)
                 self.assertIn(f"has_global_variable = sr_site_occupier_{k} }} value = 0", rate)
                 self.assertIn(f"sr_site_terra_staffed_{k} = {{ value = sr_site_terra_value_{k} "
-                              f"multiply = sr_site_staffing_{k} }}", VALUES)
+                              f"if = {{ limit = {{ sr_site_terra_value_{k} > 0 }} multiply = sr_site_staffing_{k} }} }}", VALUES)
                 self.assertIn(f"add = sr_site_terra_value_{k}", _squash(_block(VALUES, f"sr_site_levels_{k}")))
         for w in WORLDS:
             sites = gss.world_sites(w)
