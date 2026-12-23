@@ -71,9 +71,9 @@ ORG = "GetPlayer.MakeScope.Var('te_pa_move_org').GetPoliticalMovement"
 TAB_CLICKS = {
     "te_alert_click_pa_tab": ("private_actors", []),
     "te_alert_click_sr_modules": ("space_race", ["Set('sr_tab','colonies')", "Set('sr_colony_view','modules')",
-                                                 "Clear('sr_panel_colonies_closed')"]),
+                                                 "Clear('sr_panel_colonies_closed')", "Set('sr_full_colonies_open','yes')"]),
     "te_alert_click_sr_autonomy": ("space_race", ["Set('sr_tab','colonies')", "Set('sr_colony_view','autonomy')",
-                                                  "Clear('sr_panel_colonies_closed')"]),
+                                                  "Clear('sr_panel_colonies_closed')", "Set('sr_full_colonies_open','yes')"]),
     "te_alert_click_sr_fleets": ("space_race", ["Set('sr_tab','fleets')", "Clear('sr_panel_space_fleets_closed')"]),
     "te_alert_click_sr_command": ("space_race", ["Set('sr_tab','fleets')", "Clear('sr_panel_space_command_closed')"]),
     "te_alert_click_sr_tab": ("space_race", []),
@@ -415,6 +415,12 @@ class ClickTest(unittest.TestCase):
         for click, (_tab, views) in TAB_CLICKS.items():
             for view in views:
                 with self.subTest(click=click, view=view):
+                    if view == "Set('sr_full_colonies_open','yes')":
+                        # full screen's own key for Colonies, which its header toggles (#2080)
+                        self.assertIn(window_gen.SR_FULL_COLONIES, view)
+                        self.assertIn("onclick=\"[GetVariableSystem.Toggle('sr_full_colonies_open')]\"",
+                                      squeeze(_strip_comments(_read(window_gen.GUI_OUT))))
+                        continue
                     if view.startswith("Set("):
                         self.assertIn(f'onclick="[GetVariableSystem.{view}]"', flat)
                         continue

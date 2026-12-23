@@ -378,6 +378,37 @@ SR_FOREIGN = {"solar_colonization": "te_sr_sec_colonies_brief"}
 # of its own, under the frame's gates: Colonies the second, Fleets the third,
 # above Space Powers. The side panel keeps the tabs in the frame.
 SR_OWN_COLUMN = {"solar_colonization": ("colonies", "fleets")}
+# Full screen starts with Colonies folded (owner, 2026-12-22): the section costs
+# the most of any there, about 6 frames a second on a 2043 save (#2080). So it is
+# drawn from its section type, not the tab's (te_sr_solar_colonization_colonies,
+# whose scripted GUI context it repeats), on a key of its own that is set while
+# the section is open; the side panel's sr_panel_colonies_closed is untouched.
+# The colony alerts set it too (gui/00_te_alert_clicks.gui).
+SR_FULL_COLONIES = "sr_full_colonies_open"
+_COLONIES_OPEN = f"GetVariableSystem.Exists('{SR_FULL_COLONIES}')"
+SR_COLONIES_FULL = [
+    "flowcontainer = {",
+    "\tdatacontext = \"[GetScriptedGui('sr_milestone_solar_colonization_sgui')]\"",
+    "\tminimumsize = { 520 -1 }",
+    "\tdirection = vertical",
+    "\tignoreinvisible = yes",
+    "",
+    "\tte_sr_sec_colonies = {",
+    '\t\tblockoverride "colonies_onclick" {',
+    f"\t\t\tonclick = \"[GetVariableSystem.Toggle('{SR_FULL_COLONIES}')]\"",
+    "\t\t}",
+    '\t\tblockoverride "colonies_showmore" {',
+    f'\t\t\tvisible = "[Not( {_COLONIES_OPEN} )]"',
+    "\t\t}",
+    '\t\tblockoverride "colonies_showless" {',
+    f'\t\t\tvisible = "[{_COLONIES_OPEN}]"',
+    "\t\t}",
+    '\t\tblockoverride "colonies_visible" {',
+    f'\t\t\tvisible = "[{_COLONIES_OPEN}]"',
+    "\t\t}",
+    "\t}",
+    "}",
+]
 
 TAX_PROBES = and_(stored("tax_probes"), shown("te_tp_tab_sgui"))
 
@@ -800,7 +831,7 @@ def _sr_own(m: str, inner: list[str], spacing: bool = True) -> list[str]:
              "\t\tignoreinvisible = yes"]
             + (["\t\tspacing = 10"] if spacing else [])
             + [""]
-            + [f"\t\t{ln}" for ln in inner]
+            + [f"\t\t{ln}" if ln else "" for ln in inner]
             + ["\t}", "}"])
 
 
@@ -921,7 +952,8 @@ def _sr_live(m: str, part: str) -> list[str]:
              "\tignoreinvisible = yes",
              "\tminimumsize = { 520 -1 }",
              ""]
-            + [f"\t{ln}" if ln else "" for ln in _sr_own(m, [f"te_sr_{m}_{part} = {{}}"], spacing=False)]
+            + [f"\t{ln}" if ln else "" for ln in _sr_own(
+                m, SR_COLONIES_FULL if part == "colonies" else [f"te_sr_{m}_{part} = {{}}"], spacing=False)]
             + ["}"])
 
 

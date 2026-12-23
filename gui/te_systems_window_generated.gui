@@ -2641,7 +2641,27 @@ types te_systems_window_generated_types
 				direction = vertical
 				ignoreinvisible = yes
 
-				te_sr_solar_colonization_colonies = {}
+				flowcontainer = {
+					datacontext = "[GetScriptedGui('sr_milestone_solar_colonization_sgui')]"
+					minimumsize = { 520 -1 }
+					direction = vertical
+					ignoreinvisible = yes
+
+					te_sr_sec_colonies = {
+						blockoverride "colonies_onclick" {
+							onclick = "[GetVariableSystem.Toggle('sr_full_colonies_open')]"
+						}
+						blockoverride "colonies_showmore" {
+							visible = "[Not( GetVariableSystem.Exists('sr_full_colonies_open') )]"
+						}
+						blockoverride "colonies_showless" {
+							visible = "[GetVariableSystem.Exists('sr_full_colonies_open')]"
+						}
+						blockoverride "colonies_visible" {
+							visible = "[GetVariableSystem.Exists('sr_full_colonies_open')]"
+						}
+					}
+				}
 			}
 		}
 	}
