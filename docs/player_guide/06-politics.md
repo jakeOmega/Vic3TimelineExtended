@@ -75,8 +75,10 @@ acceptance instead of 100 and every other culture at 40; the state religion adds
 top. Foreigners of your faith are full citizens, and your own people of another
 faith aren't, even in their homeland: under State Religion, a primary culture's
 pops of an unrelated faith fall to about 10. It suits a country whose conquered or arriving peoples
-share its religion. The Devout want it most, and liberals and socialists oppose
-it hardest. Total Separation and State Atheism rule it out.
+share its religion. Few want it: theocrat, Carlist, Miguelist and integralist
+leaders and their movements, and the churches of the Papal States, Montenegro
+and Oman. The Devout otherwise disapprove, as do the Landowners, Rural Folk and
+Petite Bourgeoisie, and liberals and socialists oppose it hardest. Total Separation and State Atheism rule it out.
 
 Service and Proprietary Citizenship judge a pop by its profession. Both start
 from Assimilatory Citizenship's acceptance and then hold each class above or

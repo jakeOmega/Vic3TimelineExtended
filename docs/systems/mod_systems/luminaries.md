@@ -138,6 +138,9 @@ the six between stands, so none meets a copy of itself.
   month is the one place that lays the two bonuses (`te_lum_bonus`).
 - **The order of the two pulses is not fixed.** In a game's first month the countries' ran first and found no list, so
   the player's figures and the window's list are written at the end of the world's month (seen in game, 2026-12-22).
+- **A creation is finished inside its `random_list` branch** (`te_lum_star_make`, `te_lum_pioneer_make`, `te_lum_birth_kind`, each ending in
+  `te_lum_appears`): after the list the saved character is gone. Until 2026-12-23 stars and aviators had no job, an aviator's
+  +5% Prestige never faded, and nobody's arrival was announced. `te_lum_job_check` repairs those in a running game.
 - **`set_home_state` inside `on_created` did not take** on the one character looked at (NULL_STATE). It now runs on the saved character after the creation, and
   `te_lum_home` checks it.
 - **A revolution's winner** inherits the variables and neither lists nor modifiers; its next month lays them afresh.
