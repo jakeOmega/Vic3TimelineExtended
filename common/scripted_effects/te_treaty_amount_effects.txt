@@ -4,7 +4,7 @@
 # ============================================================================
 # Called by te_treaty_amounts.1 (events/te_treaty_amounts_events.txt), monthly.
 # Three things keep the AI out of trouble: its wanted army is capped at the
-# limit (zz_te_army_limit_injections.txt), so it builds no barracks past it;
+# limit (zz_te_ai_army_size.txt), so it builds no barracks past it;
 # te_ta_army_ai_cut takes it down to the limit, since it otherwise closes
 # barracks only when short of money; and neither runs in a war or a
 # diplomatic play, when the infamy waits too.
