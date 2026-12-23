@@ -172,10 +172,6 @@ te_late_start_join_western_zones = {
 	c:GUS ?= {
 		annex = c:GUK
 		annex = c:GFR
-		if = {
-			limit = { NOT = { country_has_primary_culture = cu:north_german } }
-			add_primary_culture = cu:north_german
-		}
 	}
 }
 

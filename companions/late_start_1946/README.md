@@ -10,8 +10,8 @@ events for the settlements that were still open and for NATO. **It hasn't been l
   Workshop mod Cold War Era (1950) works this way on game 1.15.3.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
-- `debug.log` carries six `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_buildings`, after a month `late_start_month`, and `late_start_punjab` in the month after India is divided.
+- `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
+  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, and `late_start_punjab` in the month after India is divided.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
@@ -33,6 +33,16 @@ events for the settlements that were still open and for NATO. **It hasn't been l
 
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
+
+## Merged cultures
+
+Americans, Germans, Italians and the French start as one culture each, with the main mod's four culture merges complete.
+`data/merged_cultures.csv` says which cultures went into which, and why the optional ones stayed out. The other tables may
+go on naming the old cultures: `build_map.py`, `build_people.py` and `build_economy.py` write the merged one, and keep the
+old culture's religion where it differs. A new row also needs its line in `common/history/extra_history.txt`. The merges
+have no starter, so no country gets the notice or reward for finishing one. Country definitions still list the old
+cultures, which formation goes by. The main mod's monthly upkeep swaps them, so with its Culture Merges rule off, a
+country released later keeps an old culture that nobody has.
 
 ## Leaders and forces
 

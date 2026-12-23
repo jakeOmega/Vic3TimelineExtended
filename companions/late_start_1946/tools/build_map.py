@@ -73,6 +73,11 @@ def tags(text: str) -> list[str]:
     return [t.strip() for t in text.split(";") if t.strip()]
 
 
+def merged_cultures() -> dict[str, str]:
+    """{culture: the one its people had become by 1946}. The tables may name either."""
+    return {r["culture"]: r["result"] for r in read_table(DATA / "merged_cultures.csv")}
+
+
 def load_centers() -> dict[str, Point]:
     with CENTERS.open(encoding="utf-8", newline="") as f:
         return {r["province"]: (float(r["lon"]), float(r["lat"])) for r in csv.DictReader(f)}
@@ -133,7 +138,7 @@ def ownership(areas: tuple[str, ...] | None = None) -> dict[str, dict[str, list[
 
 
 def render_states(area: str) -> str:
-    vanilla = load_vanilla()
+    vanilla, merged = load_vanilla(), merged_cultures()
     owners = ownership((area,))
     lines = [STAMP, "STATES = {"]
     for row in read_table(DATA / "states" / f"{area}.csv"):
@@ -145,7 +150,9 @@ def render_states(area: str) -> str:
             if tag.endswith("*"):
                 lines.append("\t\t\tstate_type = unincorporated")
             lines.append("\t\t}")
-        lines += [f"\t\tadd_homeland = cu:{c}" for c in vanilla[state]["homelands"]]
+        # As a merge in play does, the merged culture's homeland goes beside the old ones, which countries form by
+        homelands = vanilla[state]["homelands"]
+        lines += [f"\t\tadd_homeland = cu:{c}" for c in dict.fromkeys([*homelands, *(merged.get(c, c) for c in homelands)])]
         lines += [f"\t\tadd_claim = c:{t}" for t in tags(row["claims"])]
         lines.append("\t}")
     return "\n".join([*lines, "}", ""])

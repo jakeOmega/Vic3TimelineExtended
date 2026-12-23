@@ -685,7 +685,8 @@ def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: 
 
 
 def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
-    """{(owner, state): [(culture, religion, share)]}, from each territory's row or vanilla's 1836 mix."""
+    """{(owner, state): [(culture, religion, share)]}, from each territory's row or vanilla's 1836 mix, with the cultures
+    that had merged by 1946 as one."""
     found = {}
     rows = {(g, r["territory"]): r["cultures"] for g in GROUPS for r in build_nations.read_rows("economy", g)}
     for t in territories():
@@ -693,7 +694,10 @@ def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
         for s in t.people:
             mix = [(c, "", float(n)) for c, n in given] or [(c, r, n) for (c, r), n in pops_1836().get(s, {}).items()]
             total = sum(n for _, _, n in mix)
-            found[t.owner, s] = [(c, r, n / total) for c, r, n in mix]
+            joined: dict[tuple[str, str], float] = defaultdict(float)
+            for c, r, n in mix:
+                joined[build_people.people_of(c, r)] += n / total
+            found[t.owner, s] = [(c, r, n) for (c, r), n in joined.items()]
     return found
 
 

@@ -88,9 +88,10 @@ in it once.
   and utilities. Services are what's left.
 - `literacy`: percent of adults who could read.
 - `cultures`: leave it empty where vanilla's mix still holds roughly. Otherwise give the whole mix, as
-  `polish=88;south_german=9;ukrainian=3`, with the game's culture keys. Split a row in two where the mix differs a lot
-  between regions, as in Poland's old and new lands. Must-do cases are the Holocaust, the Americas' immigrants,
-  settlers in Palestine and Algeria, and the peoples deported within the Soviet Union.
+  `polish=88;south_german=9;ukrainian=3`, with the game's culture keys. The tools turn those in
+  `data/merged_cultures.csv` into the merged one. Split a row in two where the mix differs a lot between regions, as in
+  Poland's old and new lands. Must-do cases are the Holocaust, the Americas' immigrants, settlers in Palestine and
+  Algeria, and the peoples deported within the Soviet Union.
 
 An example:
 

@@ -64,6 +64,30 @@ te_late_start_selfcheck_start = {
 		}
 		if = {
 			limit = {
+				global_var:te_cm_switched_dixie ?= cu:cm_american
+				c:USA ?= {
+					country_has_primary_culture = cu:cm_american
+					NOT = { country_has_primary_culture = cu:yankee }
+					NOT = { country_has_primary_culture = cu:dixie }
+					culture_percent_country = { target = cu:cm_american value > 0.5 }
+				}
+				c:AUS ?= {
+					country_has_primary_culture = cu:cm_german
+					NOT = { country_has_primary_culture = cu:south_german }
+				}
+				c:ITA ?= {
+					country_has_primary_culture = cu:cm_italian
+					NOT = { country_has_primary_culture = cu:cm_latin }
+				}
+				c:FRA ?= { culture_percent_country = { target = cu:occitan value <= 0 } }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_cultures"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_cultures (Americans, Germans, Italians and the French should each be one culture, and no country should keep an old or empty primary culture; the February pulse should put the primary cultures right)"
+		}
+		if = {
+			limit = {
 				c:USA ?= {
 					any_scope_state = {
 						count >= 20

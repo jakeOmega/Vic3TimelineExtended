@@ -202,7 +202,7 @@ POPS = {
 			create_pop = { culture = khoisan size = 58800 }
 			create_pop = { culture = griqua size = 17640 }
 			create_pop = { culture = boer size = 20580 }
-			create_pop = { culture = north_german size = 10290 }
+			create_pop = { culture = cm_german size = 10290 }
 			create_pop = { culture = british size = 4410 }
 		}
 	}
@@ -306,7 +306,7 @@ POPS = {
 			create_pop = { culture = khoisan size = 13000 }
 			create_pop = { culture = griqua size = 3900 }
 			create_pop = { culture = boer size = 4550 }
-			create_pop = { culture = north_german size = 2275 }
+			create_pop = { culture = cm_german size = 2275 }
 			create_pop = { culture = british size = 975 }
 		}
 	}

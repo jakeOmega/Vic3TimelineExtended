@@ -60,6 +60,22 @@ te_late_start_first_past_the_post = {
 	}
 }
 
+# Global scope: CULTURE's people had become RESULT by 1946. Leaves the main mod's culture merge MERGE as it stands once
+# CULTURE has switched (te_cm_switch_part), but with no starter: nobody ran it in play, so nobody is told of it or
+# rewarded for it. A country that qualifies can still bring in the cultures left out.
+te_late_start_merged_culture = {
+	cu:$RESULT$ = { save_temporary_scope_as = te_cm_result }
+	set_global_variable = { name = te_cm_state_$MERGE$ value = 2 }
+	set_global_variable = { name = te_cm_joined_$MERGE$_$CULTURE$ value = 1 }
+	set_global_variable = { name = te_cm_switched_$CULTURE$ value = scope:te_cm_result }
+	# The result starts with the highest fervor of its cultures
+	cu:$CULTURE$ = { save_temporary_scope_as = te_cm_fervor_source }
+	if = {
+		limit = { cu:$RESULT$ = { culture_current_fervor < te_cm_fervor_of_source } }
+		cu:$RESULT$ = { te_cmg_set_fervor_from_source = yes }
+	}
+}
+
 # Country scope: one line to debug.log, for tuning the start's economy
 te_late_start_log_balance = {
 	debug_log = "TE_LATE_START country=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.GetCountry.GetGDP|D] population=[THIS.GetCountry.GetTotalPopulation|D] sol=[THIS.GetCountry.GetAverageSoLByPopulation|1]"

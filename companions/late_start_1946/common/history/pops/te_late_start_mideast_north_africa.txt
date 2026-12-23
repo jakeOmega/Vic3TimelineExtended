@@ -133,7 +133,7 @@ POPS = {
 			create_pop = { culture = greek size = 621249 }
 			create_pop = { culture = greek religion = catholic size = 1030 }
 			create_pop = { culture = lacustrine_bantu size = 10129 }
-			create_pop = { culture = north_italian size = 399 }
+			create_pop = { culture = cm_italian size = 399 }
 			create_pop = { culture = sephardic size = 23346 }
 			create_pop = { culture = turkish size = 993229 }
 		}
@@ -247,7 +247,7 @@ POPS = {
 			create_pop = { culture = maghrebi size = 2093000 }
 			create_pop = { culture = berber size = 687700 }
 			create_pop = { culture = french size = 149500 }
-			create_pop = { culture = south_italian size = 29900 }
+			create_pop = { culture = cm_italian size = 29900 }
 			create_pop = { culture = sephardic size = 29900 }
 		}
 	}
@@ -364,7 +364,7 @@ POPS = {
 			create_pop = { culture = tigray size = 731500 }
 			create_pop = { culture = beja size = 76000 }
 			create_pop = { culture = afar size = 66500 }
-			create_pop = { culture = south_italian size = 38000 }
+			create_pop = { culture = cm_italian size = 38000 }
 			create_pop = { culture = nilotic size = 38000 }
 		}
 		region_state:FRA = {
@@ -704,7 +704,7 @@ POPS = {
 		region_state:GBR = {
 			create_pop = { culture = maghrebi size = 11200 }
 			create_pop = { culture = berber size = 1400 }
-			create_pop = { culture = south_italian size = 840 }
+			create_pop = { culture = cm_italian size = 840 }
 			create_pop = { culture = sephardic size = 560 }
 		}
 		region_state:FRA = {
@@ -1032,7 +1032,7 @@ POPS = {
 		region_state:GBR = {
 			create_pop = { culture = maghrebi size = 572800 }
 			create_pop = { culture = berber size = 71600 }
-			create_pop = { culture = south_italian size = 42960 }
+			create_pop = { culture = cm_italian size = 42960 }
 			create_pop = { culture = sephardic size = 28640 }
 		}
 		region_state:FRA = {
@@ -1048,7 +1048,7 @@ POPS = {
 		region_state:TUN = {
 			create_pop = { culture = maghrebi size = 2912000 }
 			create_pop = { culture = french size = 128000 }
-			create_pop = { culture = south_italian size = 96000 }
+			create_pop = { culture = cm_italian size = 96000 }
 			create_pop = { culture = sephardic size = 64000 }
 		}
 	}

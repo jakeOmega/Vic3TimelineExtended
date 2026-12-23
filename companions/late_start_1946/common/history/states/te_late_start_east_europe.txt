@@ -18,6 +18,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:sorb
+		add_homeland = cu:cm_german
 		add_claim = c:CZH
 	}
 	s:STATE_UPPER_SILESIA = {
@@ -27,6 +28,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:polish
+		add_homeland = cu:cm_german
 		add_claim = c:CZH
 	}
 	s:STATE_GREATER_POLAND = {
@@ -50,6 +52,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:polish
+		add_homeland = cu:cm_german
 	}
 	s:STATE_EAST_PRUSSIA = {
 		create_state = {
@@ -63,6 +66,7 @@ STATES = {
 		add_homeland = cu:north_german
 		add_homeland = cu:polish
 		add_homeland = cu:lithuanian
+		add_homeland = cu:cm_german
 	}
 	s:STATE_POSEN = {
 		create_state = {
@@ -71,6 +75,7 @@ STATES = {
 		}
 		add_homeland = cu:north_german
 		add_homeland = cu:polish
+		add_homeland = cu:cm_german
 	}
 	s:STATE_WEST_GALICIA = {
 		create_state = {
