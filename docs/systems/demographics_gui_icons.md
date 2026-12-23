@@ -41,16 +41,16 @@ Once deaths by cause are counted (the cell's ready scripted GUI, `te_demog_dc_re
 
 ## Skill icons
 
-The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profession that uses it, so each must still read at 24. Each texture is set once, in its `te_demog_sk_icon_*` type. Letters, Science and Commerce were painted on 2026-12-22; the other three are placeholders until the next render: Cultural Hegemony's specialty icons, and vanilla's tools for Crafts.
+The Skills section's six skills: 44 px in a skill's cell, 24 px beside a profession that uses it, so each must still read at 24. Each texture is set once, in its `te_demog_sk_icon_*` type. All were painted on 2026-12-22 but Command, a placeholder (Cultural Hegemony's Martial specialty) until the next render.
 
 | Skill | Icon | Final art | File |
 |---|---|---|---|
 | Letters | `gfx/interface/icons/demographics_icons/skill_letters.dds` | a brass inkwell with a red quill beside a closed brown book | `gfx/interface/icons/demographics_icons/skill_letters.dds` |
 | Science | `gfx/interface/icons/demographics_icons/skill_science.dds` | a round flask of bright blue liquid with a cork | `gfx/interface/icons/demographics_icons/skill_science.dds` |
-| Mechanics | `gfx/interface/icons/ch_icons/specialty_industry.dds` | a copper-brown gear wheel with a spanner across it | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` |
-| Crafts | `gfx/interface/icons/goods_icons/tools.dds` | a wooden carpenter's hand plane | `gfx/interface/icons/demographics_icons/skill_crafts.dds` |
+| Mechanics | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` | a copper-brown gear wheel with a spanner across it | `gfx/interface/icons/demographics_icons/skill_mechanics.dds` |
+| Crafts | `gfx/interface/icons/demographics_icons/skill_crafts.dds` | a wooden carpenter's hand plane | `gfx/interface/icons/demographics_icons/skill_crafts.dds` |
 | Commerce | `gfx/interface/icons/demographics_icons/skill_commerce.dds` | a leather coin purse spilling gold coins | `gfx/interface/icons/demographics_icons/skill_commerce.dds` |
-| Command | `gfx/interface/icons/ch_icons/specialty_martial.dds` | a gold officer's epaulette | `gfx/interface/icons/demographics_icons/skill_command.dds` |
+| Command | `gfx/interface/icons/ch_icons/specialty_martial.dds` | an officer's dark red bicorne hat | `gfx/interface/icons/demographics_icons/skill_command.dds` |
 
 ## History pips
 

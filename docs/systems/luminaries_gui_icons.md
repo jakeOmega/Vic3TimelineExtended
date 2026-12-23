@@ -12,10 +12,10 @@ The Nation tab's Luminaries section, the World window (`gui/te_luminaries.gui`) 
 | Next | a gold star in a jewel box | the Next Luminary cell | `gfx/interface/icons/luminaries_icons/next.dds` |
 | Leaving | a suitcase with a rolled blueprint | the alert for a luminary about to leave | `gfx/interface/icons/luminaries_icons/leaving.dds` |
 | Olympic Games | a torch and an olive branch | the Games' card, calendar and record | `gfx/interface/icons/luminaries_icons/games.dds` |
+| World's Fair | a round pavilion with a green copper dome | the Fair's card, calendar and record | `gfx/interface/icons/luminaries_icons/fair.dds` |
+| World Cup | a gold trophy and a leather ball | the Cup's card, calendar and record | `gfx/interface/icons/luminaries_icons/cup.dds` |
 | World Prize | a gold medal on a ribbon | the prize's card | `gfx/interface/icons/luminaries_icons/prize.dds` |
 | Peace | a dove and an olive branch | a peace prize in the calendar and the record | `gfx/interface/icons/luminaries_icons/peace.dds` |
 | Bids open | a sealed envelope and a trophy | the alert for open bids | `gfx/interface/icons/luminaries_icons/bids_open.dds` |
 
 **Stars** draw the matching specialty icon of Cultural Hegemony (`ch_icons/specialty_cinema.dds`, `specialty_music.dds`, `specialty_sport.dds`), and the Stars cell and the role the cinema one.
-
-**Placeholders.** Two wait for the next render, whose subjects are in `icon_prompts.py`: the World's Fair (`gfx/interface/icons/ch_icons/specialty_industry.dds`, to be `fair.dds`) and the World Cup (`gfx/interface/icons/ch_icons/specialty_sport.dds`, to be `cup.dds`).
