@@ -1400,13 +1400,15 @@ keep the innovation, or
 restart it by Systematic Stratigraphy once you have Empiricism to bring it out
 whole; the progress is kept either way.
 
-A site opens when you own a part of its state and have its technology:
+A site can turn up once you own a part of its state and have its technology:
 Romanticism for Nineveh, Empiricism for Troy, Mycenae, Pergamon, Olympia and
 Sidon, and later ones for the finds of the twentieth century, up to E-commerce
-for Göbekli Tepe. Some are known and open at once, and The Scholars Know Where
-to Look tells you when one is. The rest are found by chance: once you have the
-technology, each month there is about a 1% chance that a plow, a railway
-cutting or a hiker turns one up, and Something Under the Spade tells you. Both
+for Göbekli Tepe. Scholars look for most of them, and find each at a random time
+from two to about ten years after you have the technology, five on average; The
+Scholars Know Where to Look tells you when they do. The rest are found by
+chance: once you have the technology, each month there is about a 1% chance that
+a plow, a railway cutting or a hiker turns one up, and Something Has Turned Up
+tells you. Both
 events name the place and the state, say what was found, add a short note on
 how it was found in history, and offer the dig.
 
@@ -1448,8 +1450,9 @@ Forensic.
 #### Digging abroad
 
 Two treaty articles let you dig the buried sites in another country's state.
-Both name a state that has a site open to you: a known site whose technology
-you have, or a chance find already turned up. The country that owns it
+Both name a state that has a site open to you: one scholars look for, whose
+technology you have (you need not wait for its owner to find it), or a chance
+find already turned up. The country that owns it
 concedes, and you pay the influence. While the article stands, the site is
 listed in your Archaeological Expeditions with the terms, and you dig it as you
 would at home, diverting the same innovation.
