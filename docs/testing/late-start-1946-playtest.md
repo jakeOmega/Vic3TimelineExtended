@@ -27,6 +27,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
+| `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
@@ -77,6 +78,8 @@ beside the real incomes.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
+- **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they
+  stand empty? If empty, raise `te_late_start_empty_farms`, or move Poles there by script.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.

@@ -15,6 +15,7 @@ on_monthly_pulse = {
 		te_late_start_nuclear_programs
 		te_late_start_empires_and_spies
 		te_late_start_settlements
+		te_late_start_transfers
 	}
 }
 
@@ -523,6 +524,88 @@ te_late_start_settlements = {
 			set_global_variable = te_late_start_sent_10
 			c:USA = { trigger_event = { id = te_late_start.10 popup = yes } }
 		}
+	}
+}
+
+# The transfers of Germans under the Potsdam agreement (docs/transfers_method.md): the three governments decide in the first
+# months, the trains run by route and month, and the zones and the powers that hold them answer
+te_late_start_transfers = {
+	trigger = { game_date < 1948.6.1 }
+	effect = {
+		if = {
+			limit = {
+				game_date >= 1946.1.20
+				NOT = { has_global_variable = te_late_start_sent_21 }
+				exists = c:CZH
+			}
+			set_global_variable = te_late_start_sent_21
+			c:CZH = { trigger_event = { id = te_late_start.21 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.1.20
+				NOT = { has_global_variable = te_late_start_sent_23 }
+				exists = c:HUN
+			}
+			set_global_variable = te_late_start_sent_23
+			c:HUN = { trigger_event = { id = te_late_start.23 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_sent_22 }
+				exists = c:POL
+			}
+			set_global_variable = te_late_start_sent_22
+			c:POL = { trigger_event = { id = te_late_start.22 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.5.20
+				NOT = { has_global_variable = te_late_start_sent_25_GUS }
+				exists = c:GUS
+			}
+			set_global_variable = te_late_start_sent_25_GUS
+			c:GUS = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.5.20
+				NOT = { has_global_variable = te_late_start_sent_25_GUK }
+				exists = c:GUK
+			}
+			set_global_variable = te_late_start_sent_25_GUK
+			c:GUK = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.9.20
+				NOT = { has_global_variable = te_late_start_sent_25_GSV }
+				exists = c:GSV
+			}
+			set_global_variable = te_late_start_sent_25_GSV
+			c:GSV = { trigger_event = { id = te_late_start.25 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_24_USA }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_24_USA
+			c:USA = { trigger_event = { id = te_late_start.24 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_24_GBR }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_24_GBR
+			c:GBR = { trigger_event = { id = te_late_start.24 popup = yes } }
+		}
+		te_late_start_transfer_month = yes
+		te_late_start_check_transfers = yes
 	}
 }
 

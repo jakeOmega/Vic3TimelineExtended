@@ -7,6 +7,8 @@
 # 16 Britain and France are offered pacts instead  13, 14, 15, 17 hidden steps
 # 18 Newfoundland votes  19 Canada answers it
 # 20 a hidden step: the power comes on
+# 21 to 25 the transfers of Germans under the Potsdam agreement (common/scripted_effects/te_late_start_transfers.txt):
+# 21 Czechoslovakia, 22 Poland and 23 Hungary decide  24 the power that holds a zone, in winter  25 the zone itself
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -1081,4 +1083,292 @@ te_late_start.20 = {
 	hidden = yes
 
 	immediate = { te_late_start_power_on = yes }
+}
+
+te_late_start.21 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.21.t
+	desc = te_late_start.21.d
+	flavor = te_late_start.21.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:CZH ?= this
+		exists = c:GUS
+	}
+
+	option = {
+		name = te_late_start.21.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_late_start_czech_all
+			te_late_start_transfer_begins = { SHARE = 1 }
+		}
+		te_late_start_transfer_empties_farms = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.21.b
+		custom_tooltip = {
+			text = te_late_start_czech_some
+			te_late_start_transfer_begins = { SHARE = 0.5 }
+		}
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_late_start.21.c
+		custom_tooltip = te_late_start_germans_stay
+		add_radicals = { value = 0.08 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.22 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.22.t
+	desc = te_late_start.22.d
+	flavor = te_late_start.22.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:POL ?= this
+		exists = c:GUK
+	}
+
+	option = {
+		name = te_late_start.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_late_start_polish_all
+			te_late_start_transfer_begins = { SHARE = 1 }
+		}
+		te_late_start_transfer_empties_farms = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.22.b
+		custom_tooltip = {
+			text = te_late_start_polish_some
+			te_late_start_transfer_begins = { SHARE = 0.5 }
+		}
+		add_radicals = { value = 0.03 }
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_late_start.22.c
+		custom_tooltip = te_late_start_germans_stay
+		add_radicals = { value = 0.08 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:GUK }
+			change_relations = { country = c:GUK value = 20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.23 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.23.t
+	desc = te_late_start.23.d
+	flavor = te_late_start.23.f
+
+	event_image = { video = "unspecific_trains" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:HUN ?= this
+		exists = c:GUS
+	}
+
+	option = {
+		name = te_late_start.23.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_late_start_hungarian_all
+			te_late_start_transfer_begins = { SHARE = 1 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.23.b
+		custom_tooltip = {
+			text = te_late_start_hungarian_some
+			te_late_start_transfer_begins = { SHARE = 0.5 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -10 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_late_start.23.c
+		custom_tooltip = te_late_start_germans_stay
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -30 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.24 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.24.t
+	desc = te_late_start.24.d
+	flavor = te_late_start.24.f
+
+	event_image = { texture = "gfx/event_pictures/nuclear_diplomacy_talks.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			AND = {
+				c:USA ?= this
+				c:GUS ?= { is_subject_of = ROOT }
+				OR = {
+					c:CZH ?= { te_late_start_still_sends = yes }
+					c:HUN ?= { te_late_start_still_sends = yes }
+				}
+			}
+			AND = {
+				c:GBR ?= this
+				c:GUK ?= { is_subject_of = ROOT }
+				c:POL ?= { te_late_start_still_sends = yes }
+			}
+		}
+	}
+
+	option = {
+		name = te_late_start.24.a
+		default_option = yes
+		custom_tooltip = te_late_start_trains_stop
+		te_late_start_transfer_relations = { VALUE = -10 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.24.b
+		custom_tooltip = {
+			text = te_late_start_trains_continue
+			if = {
+				limit = { c:USA ?= this }
+				c:GUS = { set_variable = te_late_start_trains_go_on }
+			}
+			else = {
+				c:GUK = { set_variable = te_late_start_trains_go_on }
+			}
+		}
+		te_late_start_transfer_relations = { VALUE = 10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.25 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.25.t
+	desc = te_late_start.25.d
+	flavor = te_late_start.25.f
+
+	event_image = { video = "europenorthamerica_rich_and_poor" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		OR = {
+			c:GUS ?= this
+			c:GUK ?= this
+			c:GSV ?= this
+		}
+		te_late_start_newcomers > 100000
+	}
+
+	option = {
+		name = te_late_start.25.a
+		default_option = yes
+		add_radicals = { value = 0.05 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.25.b
+		add_treasury = {
+			value = money_amount_multiplier_very_large
+			multiply = -4
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = te_late_start.25.c
+		add_modifier = { name = te_late_start_newcomers_unhoused years = 3 is_decaying = yes }
+		every_scope_state = {
+			limit = { has_variable = te_late_start_arrived }
+			add_radicals_in_state = { value = 0.03 strata = lower }
+		}
+		ai_chance = { base = 2 }
+	}
 }
