@@ -235,6 +235,57 @@ te_cr_stands_settled = {
 	var:te_cr_result = $RESULT$
 }
 
+# The founded faith carries name N (custom_religion_name_<N>).
+te_cr_faith_is_named = {
+	country_has_any_custom_religion = yes
+	has_variable = te_cr_broke
+	has_variable = custom_religion_name_$N$_selected
+}
+
+# Hallowed Ground: a national faith that holds the land its name points to.
+te_cr_on_hallowed_ground = {
+	OR = {
+		AND = { # Religio Romana
+			te_cr_faith_is_named = { N = v }
+			any_scope_state = { state_region = s:STATE_LAZIO }
+		}
+		AND = { # Neohellenism
+			te_cr_faith_is_named = { N = c }
+			any_scope_state = { state_region = s:STATE_ATTICA }
+		}
+		AND = { # Kemetic Revival
+			te_cr_faith_is_named = { N = w }
+			any_scope_state = { state_region = s:STATE_LOWER_EGYPT }
+		}
+		AND = { # Mazdaist Restoration
+			te_cr_faith_is_named = { N = z }
+			any_scope_state = { state_region = s:STATE_FARS }
+		}
+		AND = { # Eternal Blue Sky
+			te_cr_faith_is_named = { N = aa }
+			any_scope_state = { state_region = s:STATE_ULIASTAI }
+		}
+	}
+}
+
+# Royal Supremacy: the ruler's revelation in a monarchy that kept the old faith's
+# tradition. The crown heads the church, whoever wears it. This one asks at the
+# break, which records it (te_cr_supremacy): the tradition is forgotten when the
+# founding ends.
+te_cr_is_royal_supremacy = {
+	te_cr_origin_is = { N = 1 }
+	has_variable = te_cr_same_tradition
+	country_has_monarchy_law = yes
+}
+
+te_cr_supremacy_stands = {
+	has_game_rule = custom_religions_allowed
+	has_variable = te_cr_supremacy
+	country_has_monarchy_law = yes
+	te_cr_origin_is = { N = 1 }
+	country_has_any_custom_religion = yes
+}
+
 te_cr_property_is = {
 	has_variable = te_cr_property
 	var:te_cr_property = $N$

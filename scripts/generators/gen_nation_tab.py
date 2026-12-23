@@ -116,6 +116,7 @@ SECTIONS = {
         "te_demog_um_devout",
         # Custom religion: the founder's authority and the settlement (te_cr_refresh_standing)
         "te_cr_revelation", "te_cr_national_church", "te_cr_plural_settlement", "te_cr_peoples_church",
+        "te_cr_royal_supremacy", "te_cr_hallowed_ground",
         # Living-standard expectations by strata
         "sol_expectations_*",
         # Civil rights strategies

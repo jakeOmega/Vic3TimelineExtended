@@ -141,6 +141,32 @@ EXPRESSIONS = [
 
 TRIGGERS = _path("common", "scripted_triggers", "collective_governance_triggers.txt")
 
+# An oligarchy's amendments split the Patrician Council's trigger between the
+# ordinary council and its two variants (collective_governance_variant_triggers.txt).
+VARIANT_TRIGGERS = _path("common", "scripted_triggers", "collective_governance_variant_triggers.txt")
+PLAIN_PATRICIAN = "collective_governance_is_plain_patrician"
+VARIANTS = [
+    Expression("collective_governance_is_senatorial", None, "amendment_collective_senatorial_republic",
+               "COLLECTIVE_GOVERNANCE_TT_SENATORIAL"),
+    Expression("collective_governance_is_serene", None, "amendment_collective_serene_republic",
+               "COLLECTIVE_GOVERNANCE_TT_SERENE"),
+]
+# Every amendment, by the trigger that holds it.
+HELD_BY = [e._replace(trigger=PLAIN_PATRICIAN) if e.trigger == "collective_governance_is_patrician" else e
+           for e in EXPRESSIONS] + VARIANTS
+
+
+class VariantTests(unittest.TestCase):
+    def test_exactly_one_patrician_trigger_can_hold(self):
+        text = _read(VARIANT_TRIGGERS)
+        patrician, not_senatorial, not_serene = (
+            "collective_governance_is_patrician = yes", "collective_governance_is_senatorial = no",
+            "collective_governance_is_serene = no")
+        self.assertIn(patrician, _norm(_block(text, "collective_governance_is_senatorial")))
+        self.assertTrue(_norm(_block(text, "collective_governance_is_serene")).startswith(
+            f"{patrician} {not_senatorial}"))
+        self.assertEqual(_norm(_block(text, PLAIN_PATRICIAN)), f"{patrician} {not_senatorial} {not_serene}")
+
 
 class TriggerTests(unittest.TestCase):
     def test_each_trigger_lists_exactly_its_laws(self):
@@ -197,6 +223,16 @@ EXPRESSION_MODIFIERS = {
         "country_aristocrats_pol_str_mult": "0.15",
         "country_capitalists_pol_str_mult": "0.15",
     },
+    "amendment_collective_senatorial_republic": {
+        "country_aristocrats_pol_str_mult": "0.2",
+        "country_officers_pol_str_mult": "0.1",
+        "country_prestige_mult": "0.05",
+    },
+    "amendment_collective_serene_republic": {
+        "country_capitalists_pol_str_mult": "0.2",
+        "country_aristocrats_pol_str_mult": "0.05",
+        "state_trade_advantage_mult": "0.05",
+    },
     "amendment_collective_algorithmic_commons": {
         "state_political_strength_from_wealth_mult": "-0.25",
         "political_movement_radicalism_add": "-0.1",
@@ -209,13 +245,13 @@ class AmendmentTests(unittest.TestCase):
         self.text = _read(AMENDMENTS)
 
     def test_each_amendment_attaches_only_to_the_law(self):
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             with self.subTest(amendment=e.amendment):
                 body = _block(self.text, e.amendment)
                 self.assertEqual(_norm(_inner(body, "allowed_laws")), "law_direct_democracy")
 
     def test_each_amendment_follows_its_trigger(self):
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             with self.subTest(amendment=e.amendment):
                 body = _block(self.text, e.amendment)
                 self.assertEqual(_norm(_inner(body, "possible")), f"{e.trigger} = yes")
@@ -226,7 +262,7 @@ class AmendmentTests(unittest.TestCase):
                 )
 
     def test_each_amendment_is_script_only(self):
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             with self.subTest(amendment=e.amendment):
                 body = _block(self.text, e.amendment)
                 self.assertEqual(_norm(_inner(body, "would_sponsor")), "always = no")
@@ -235,7 +271,7 @@ class AmendmentTests(unittest.TestCase):
                 self.assertNotRegex(body, r"\bparent\s*=")
 
     def test_modifiers(self):
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             with self.subTest(amendment=e.amendment):
                 body = _block(self.text, e.amendment)
                 self.assertEqual(_modifiers(_inner(body, "modifier")), EXPRESSION_MODIFIERS[e.amendment])
@@ -245,18 +281,18 @@ class AmendmentTests(unittest.TestCase):
         # have no movement stance at all; the soft -10% replaced it on purpose.
         law = _block(_read(_path("common", "laws", "extra_laws.txt")), "law_direct_democracy")
         self.assertNotIn("country_must_have_movement_to_enact_laws_bool", law)
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             with self.subTest(amendment=e.amendment):
                 self.assertNotIn("country_must_have_movement_to_enact_laws_bool",
                                  _block(self.text, e.amendment))
 
     def test_no_stale_collective_amendment(self):
         defined = {n for n in _top_level_names(self.text) if n.startswith("amendment_collective_")}
-        self.assertEqual(defined, {e.amendment for e in EXPRESSIONS})
+        self.assertEqual(defined, {e.amendment for e in HELD_BY})
 
     def test_loc(self):
         loc = _loc()
-        for e in EXPRESSIONS:
+        for e in HELD_BY:
             for key in (e.amendment, e.amendment + "_desc"):
                 with self.subTest(key=key):
                     self.assertTrue(key in loc, f"no loc for {key}")
@@ -272,7 +308,7 @@ class RefreshTests(unittest.TestCase):
         body = _block(_read(EFFECTS), "te_refresh_collective_governance_amendment")
         calls = re.findall(
             r"te_cg_sync_amendment\s*=\s*\{\s*AMENDMENT\s*=\s*(\w+)\s+TRIGGER\s*=\s*(\w+)\s*\}", body)
-        self.assertEqual(sorted(calls), sorted((e.amendment, e.trigger) for e in EXPRESSIONS))
+        self.assertEqual(sorted(calls), sorted((e.amendment, e.trigger) for e in HELD_BY))
 
     def test_refresh_only_touches_the_governance_law_of_holders(self):
         body = _norm(_block(_read(EFFECTS), "te_refresh_collective_governance_amendment"))
@@ -347,7 +383,7 @@ class LawTests(unittest.TestCase):
 
     def test_preview_names_each_expression(self):
         body = _norm(_inner(self.body, "on_enact"))
-        for e in EXPRESSIONS:
+        for e in EXPRESSIONS + VARIANTS:
             with self.subTest(trigger=e.trigger):
                 self.assertIn(f"limit = {{ {e.trigger} = yes }} custom_tooltip = {e.tooltip}", body)
         self.assertTrue(body.endswith("custom_tooltip = COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP"))
@@ -366,7 +402,7 @@ class LawTests(unittest.TestCase):
         loc = _loc()
         self.assertEqual(loc["law_direct_democracy"], "Collective Governance")
         self.assertNotIn("participate directly", loc["law_direct_democracy_desc"])
-        for key in [e.tooltip for e in EXPRESSIONS] + ["COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP"]:
+        for key in [e.tooltip for e in EXPRESSIONS + VARIANTS] + ["COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP"]:
             with self.subTest(key=key):
                 self.assertTrue(key in loc, f"no loc for {key}")
 
@@ -389,6 +425,12 @@ Gov = namedtuple("Gov", "key trigger extra_law name male female transfer")
 # Resolution order: the engine takes the first government type whose possible
 # holds, so the more specific come first and the catch-all is last (spec §4).
 GOV_TYPES = [
+    Gov("gov_collective_senatorial_republic", "collective_governance_is_senatorial", None,
+        "Senatorial Republic", "RULER_TITLE_TE_CONSUL", "RULER_TITLE_TE_CONSUL", "parliamentary_elective"),
+    Gov("gov_collective_serene_republic_venice", "collective_governance_is_serene", None,
+        "Serene Republic", "RULER_TITLE_TE_DOGE", "RULER_TITLE_TE_DOGARESSA", "parliamentary_elective"),
+    Gov("gov_collective_serene_republic", "collective_governance_is_serene", None,
+        "Serene Republic", "RULER_TITLE_TE_FIRST_SYNDIC", "RULER_TITLE_TE_FIRST_SYNDIC", "parliamentary_elective"),
     Gov("gov_collective_noble_commonwealth", "collective_governance_is_patrician", "law_feudal_contracts",
         "Noble Commonwealth", "RULER_TITLE_MARSHAL", "RULER_TITLE_MARSHAL", "parliamentary_elective"),
     Gov("gov_collective_patrician_council", "collective_governance_is_patrician", None,
@@ -425,10 +467,13 @@ class GovernmentTypeTests(unittest.TestCase):
                     expected.append(f"{g.trigger} = yes")
                 if g.extra_law:
                     expected.append(f"has_law = law_type:{g.extra_law}")
+                if g.key.endswith("_venice"):
+                    expected.append("collective_governance_seat_in_venice = yes")
                 self.assertEqual(_norm(_inner(_block(self.text, g.key), "possible")), " ".join(expected))
 
     def test_every_expression_has_a_government(self):
-        self.assertEqual({g.trigger for g in GOV_TYPES if g.trigger}, {e.trigger for e in EXPRESSIONS})
+        self.assertEqual({g.trigger for g in GOV_TYPES if g.trigger},
+                         {e.trigger for e in EXPRESSIONS + VARIANTS})
 
     def test_rulers_and_succession(self):
         for g in GOV_TYPES:
@@ -453,7 +498,9 @@ class GovernmentTypeTests(unittest.TestCase):
             with self.subTest(gov=g.key):
                 self.assertEqual(loc.get(g.key), g.name)
                 self.assertTrue(g.key + "_desc" in loc, f"no loc for {g.key}_desc")
-        for title in ("RULER_TITLE_MARSHAL", "RULER_TITLE_SYNDIC", "RULER_TITLE_COORDINATOR", "RULER_TITLE_STEWARD"):
+        for title in ("RULER_TITLE_MARSHAL", "RULER_TITLE_SYNDIC", "RULER_TITLE_COORDINATOR", "RULER_TITLE_STEWARD",
+                      "RULER_TITLE_TE_CONSUL", "RULER_TITLE_TE_DOGE", "RULER_TITLE_TE_DOGARESSA",
+                      "RULER_TITLE_TE_FIRST_SYNDIC"):
             self.assertTrue(title in loc, f"no loc for {title}")
 
 

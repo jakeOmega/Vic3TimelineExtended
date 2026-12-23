@@ -23,6 +23,7 @@ def _block(text, name):
 
 
 EFFECTS = _read("scripted_effects", "te_custom_religion_effects.txt")
+TRIGGERS = _read("scripted_triggers", "te_custom_religion_triggers.txt")
 VALUES = _read("script_values", "te_custom_religion_values.txt")
 MODIFIERS = _read("static_modifiers", "te_custom_religion_modifiers.txt")
 PICKS = _read("scripted_buttons", "timeline_extended_scripted_buttons.txt")
@@ -202,12 +203,28 @@ class StandingTests(unittest.TestCase):
     def test_the_lasting_modifiers_have_one_refresh_site(self):
         refresh = _block(EFFECTS, "te_cr_refresh_standing")
         for name in ("te_cr_revelation", "te_cr_national_church",
-                     "te_cr_plural_settlement", "te_cr_peoples_church"):
+                     "te_cr_plural_settlement", "te_cr_peoples_church",
+                     "te_cr_royal_supremacy", "te_cr_hallowed_ground"):
             with self.subTest(modifier=name):
                 self.assertEqual(refresh.count(f"add_modifier = {{ name = {name} }}"), 1)
                 self.assertEqual(refresh.count(f"remove_modifier = {name}\n"), 1)
                 elsewhere = EFFECTS.replace(refresh, "")
                 self.assertNotIn(f"name = {name} }}", elsewhere)
+
+    def test_a_variant_and_what_it_replaces_never_stand_together(self):
+        refresh = " ".join(_block(EFFECTS, "te_cr_refresh_standing").split())
+        for standing, variant in (("te_cr_founder_reigns = yes", "te_cr_supremacy_stands"),
+                                  ("te_cr_stands_settled = { RESULT = 1 }", "te_cr_on_hallowed_ground")):
+            with self.subTest(variant=variant):
+                self.assertIn(f"limit = {{ {standing} {variant} = no }}", refresh)
+                self.assertRegex(refresh, rf"{variant} = yes }}")
+
+    def test_what_the_supremacy_reads_outlives_the_founding(self):
+        stands = _block(TRIGGERS, "te_cr_supremacy_stands")
+        self.assertIn("has_variable = te_cr_supremacy", stands)
+        clear = _block(EFFECTS, "te_cr_clear_commitment")
+        for var in ("te_cr_origin", "te_cr_supremacy", "te_cr_broke"):
+            self.assertNotIn(f"remove_variable = {var}\n", clear)
 
     def test_a_civil_wars_winner_gets_them_back(self):
         won = _read("on_actions", "te_civil_war_on_actions.txt")
