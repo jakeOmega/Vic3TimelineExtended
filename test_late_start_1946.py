@@ -8,7 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import conftest  # noqa: F401  (stands in for the game's paths)
@@ -248,6 +248,15 @@ class EconomyTest(unittest.TestCase):
         electric = {name for name in used if "required_input_goods" in methods.get(name, ("", {}))[1]}
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
+
+    def test_every_big_country_has_the_basic_industries(self):
+        """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
+        built = defaultdict(set)
+        for _, owner, text in blocks("buildings"):
+            built[owner] |= set(re.findall(r'building = "building_(\w+)"', text))
+        for tag in ("USA", "RUS", "GBR", "FRA", "CHI", "JAP", "HND", "ITA", "CAN", "AST", "GUK", "GUS"):
+            basic = {"construction_sector", "coal_mine", "steel_mill", "tooling_workshop", "textile_mill", "food_industry"}
+            self.assertEqual(set(), basic - built[tag], tag)
 
     def test_every_state_that_uses_electricity_makes_some(self):
         methods = self.game.get_data("PMs")

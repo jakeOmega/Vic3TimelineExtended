@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Work out prices, GDP and each building's profit on the first day from the building files, without the game.
 
-    .venv/bin/python companions/late_start_1946/tools/estimate_economy.py [TAG]... [--no-power] [--game <debug.log>...]
+    .venv/bin/python companions/late_start_1946/tools/estimate_economy.py [TAG]... [--no-power] [--apart] [--game <debug.log>...]
 
 It reads common/history/buildings and common/history/production_methods as the game would, so it checks what
 build_economy.py wrote rather than what it meant. For each market:
@@ -17,7 +17,8 @@ build_economy.py wrote rather than what it meant. For each market:
    game. A building that can't pay it with something left stops hiring.
 
 With --no-power it takes the methods that need electricity out of use, as the game did on the first day of the fifth test
-game. With TAGs it lists their goods and buildings. With --game it sets the prices, the GDP and the staffing beside those a test
+game. With --apart the subjects in LEAVING have left their overlord's market, with the trade centers
+te_late_start_settlements gives them then. With TAGs it lists their goods and buildings. With --game it sets the prices, the GDP and the staffing beside those a test
 game logged on its first day. It leaves out throughput bonuses, qualifications and
 monopolies."""
 
@@ -48,6 +49,7 @@ WAGES = {"academics": 4, "bureaucrats": 4, "clergymen": 3, "clerks": 1.5, "engin
          "machinists": 1.5, "officers": 5, "peasants": 0.2, "shopkeepers": 3, "soldiers": 1.5}   # owners live off profit
 PUBLIC = {"building_government_administration", "building_university", "building_construction_sector",
           "building_barrack", "building_naval_administration", "building_railway", "building_port", model.GRID}
+LEAVING = frozenset({"HND"})      # the subjects a scripted event soon frees
 OWNERS = {"building_financial_district", "building_manor_house"}
 
 
@@ -209,16 +211,18 @@ def carry(books: dict[str, tuple[dict, dict]], capacity: dict[str, float]) -> di
     return flows
 
 
-def estimate(power: bool = True) -> tuple[dict[str, Country], dict[str, Market]]:
+def estimate(power: bool = True, apart: bool = False) -> tuple[dict[str, Country], dict[str, Market]]:
     places = model.zones()
     built, armies = read_buildings(power), model.arms()
     countries: dict[str, Country] = {}
     sold_in, used_in, capacity = {}, {}, {}
-    members_of = model.markets(places)
+    members_of = model.markets(places, LEAVING if apart else frozenset())
+    settled = (model.ROOT / "common" / "scripted_effects" / "te_late_start_settlements.txt").read_text(encoding="utf-8-sig")
     for market, members in members_of.items():
         sold: dict[str, float] = defaultdict(float)
         used: dict[str, float] = defaultdict(float)
-        capacity[market] = 0.0
+        given = re.findall(rf"te_late_start_trading_houses = {{ STATE = \w+ TAG = {market} LEVELS = (\d+) }}", settled)
+        capacity[market] = TRADE * sum(map(float, given)) if apart else 0.0
         for tag in sorted({t.owner for t in members}):
             own = [t for t in members if t.owner == tag]
             c = countries[tag] = Country(tag, market, sum(t.population for t in own), built.get(tag, []))
@@ -315,8 +319,8 @@ def logged(paths: list[str]) -> tuple[dict[str, dict[str, float]], dict[str, dic
     return read_census.read(paths).get(first, {}), {tag: dict(m["prices"]) for tag, m in markets.items()}
 
 
-def report(tags: list[str], logs: list[str], power: bool) -> None:
-    countries, found = estimate(power)
+def report(tags: list[str], logs: list[str], power: bool, apart: bool) -> None:
+    countries, found = estimate(power, apart)
     census, game_prices = logged(logs)
     real = {tag: income for tag, (_, income) in read_census.real_income().items()}
     first = countries["USA"].gdp / countries["USA"].people / real["USA"]
@@ -348,12 +352,13 @@ def report(tags: list[str], logs: list[str], power: bool) -> None:
 
 def main(argv: list[str]) -> int:
     power = "--no-power" not in argv
-    argv = [a for a in argv if a != "--no-power"]
+    apart = "--apart" in argv
+    argv = [a for a in argv if a not in ("--no-power", "--apart")]
     at = argv.index("--game") if "--game" in argv else len(argv)
     if any(a.startswith("-") for a in argv[:at]):
         print(__doc__)
         return 2
-    report(argv[:at], argv[at + 1:], power)
+    report(argv[:at], argv[at + 1:], power, apart)
     return 0
 
 
