@@ -99,6 +99,37 @@ class StatedFiguresTest(unittest.TestCase):
         self.assertEqual(constant("te_lum_leave_months"), 12)
         self.assertIn("for 12 months", LOC["te_lum_appeal_tt"])
 
+    def test_the_real_people_of_1836_are_complete(self):
+        """Each names a home that country holds in 1836, and names, traits and views that exist."""
+        import json
+        parsed = ROOT / "vanilla_parsed"
+        states = json.loads((parsed / "history/states.json").read_text(encoding="utf-8"))["00_states.txt"]
+        known = {kind: json.loads((parsed / f"common/{kind}.json").read_text(encoding="utf-8"))
+                 for kind in ("cultures", "religions", "character_traits", "ideologies")}
+        people = script("common/character_templates/te_lum_templates.txt")
+        calls = [dict(re.findall(r"(\w+) = ([\w.]+)", line))
+                 for line in re.findall(r"te_lum_real = \{ (.*) \}", block(EFFECTS, "te_lum_world_1836"))]
+        self.assertEqual(len(calls), 25)
+        self.assertEqual({c["WHO"] for c in calls}, set(re.findall(r"(?m)^(te_lum_\w+) = \{", people)))
+        for c in calls:
+            with self.subTest(who=c["WHO"]):
+                who = block(people, c["WHO"])
+                field = dict(re.findall(r"(\w+) = ([\w:.]+)", who))
+                self.assertIn(c["TAG"], {part["country"] for part in states[c["STATE"]]["parts"]})
+                self.assertEqual(field["home_region"], c["STATE"])
+                self.assertIn(field["culture"].removeprefix("cu:"), known["cultures"])
+                self.assertIn(field["religion"].removeprefix("rel:"), known["religions"])
+                self.assertIn(field["ideology"], known["ideologies"])
+                traits = re.search(r"traits = \{([^}]*)\}", who).group(1).split()
+                self.assertLessEqual(set(traits), set(known["character_traits"]))
+                self.assertLessEqual({field["first_name"], field["last_name"]}, set(LOC))
+                self.assertEqual(int(c["JOB"]) < 10, field["role"] == "character_role_te_scientist")
+                born = int(field["birth_date"].split(".")[0])
+                self.assertTrue(born + 18 <= int(c["SINCE"]) // 12 < 1836)
+        # only a new game starts with them
+        self.assertRegex(block(EFFECTS, "te_lum_world_start"),
+                         r"limit = \{ game_date < 1836\.3\.1 \}\s*te_lum_world_1836 = yes")
+
     def test_nobody_starts_to_leave_in_their_first_two_years(self):
         self.assertEqual(constant("te_lum_stay_months"), 24)
         self.assertIn("first two years", LOC["te_lum_appeal_tt"])

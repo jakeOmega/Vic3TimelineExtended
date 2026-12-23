@@ -65,6 +65,39 @@ te_lum_world_year_on_action = {
 				debug_log = "TE_SELF_CHECK OK te_lum_home (every luminary has a home state) date=[TimeKeeper.GetCurrentDate.GetString]"
 			}
 		}
+		# Self-check, once a game: the real people of 1836 came with their own
+		# years of birth. Nine of the 25 are 52 or older by now; five
+		# of them leaves room for deaths.
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_lum_1836_done }
+				game_date < 1838.1.1
+				any_in_global_list = {
+					variable = te_lum_all
+					te_lum_from_1836 = yes
+				}
+			}
+			set_global_variable = { name = te_selfcheck_lum_1836_done value = yes }
+			if = {
+				limit = {
+					any_in_global_list = {
+						variable = te_lum_all
+						count >= 20
+						te_lum_from_1836 = yes
+					}
+					any_in_global_list = {
+						variable = te_lum_all
+						count >= 5
+						te_lum_from_1836 = yes
+						age >= 52
+					}
+				}
+				debug_log = "TE_SELF_CHECK OK te_lum_1836 (the real luminaries of 1836 are here, at their own ages) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN te_lum_1836 (some of the 25 real luminaries were not created, or not at their own ages: docs/testing/luminaries-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+			}
+		}
 		# Self-check, once a game, five years on: a luminary created at the start
 		# is alive and still holds the role, so the game does not cull them.
 		if = {

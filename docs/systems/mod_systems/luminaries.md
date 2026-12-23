@@ -30,7 +30,10 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
 - **The person.** Culture, religion and home state come from a random pop of an educated profession, so a people kept
   out of school yields nobody. The interest group is the Intelligentsia. Scientists lean pacifist or humanitarian (10%
   each), 5% are made jingoist and, with Pan-Nationalism, 3% ethno-nationalist; every other ideology stays possible. 15% are women.
-- **The start.** The first month the rule finds nothing rolls eight years of births at once (`te_lum_world_start`).
+- **The start.** A new 1836 game opens on 25 real people (`te_lum_world_1836`, `common/character_templates/te_lum_templates.txt`), whom the owner approved on 2026-12-23
+  ([the list](https://claude.ai/artifact/4ezhW4MK8jbyBeCf7u1o1u)): their own names, birth dates, professions and home
+  states. None is a character of the base game's own. They live by the same rules as everyone, and generated people
+  take over as they die. A rule switched on later rolls eight years of births at once instead (`te_lum_world_start`).
 
 ## Appeal and Leaving
 
