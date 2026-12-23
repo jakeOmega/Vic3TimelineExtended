@@ -7222,7 +7222,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_mechanics.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_mechanics"
 		}
@@ -7231,7 +7231,7 @@ types te_demographics_widgets
 		block "size" {
 			size = { 24 24 }
 		}
-		texture = "gfx/interface/icons/goods_icons/tools.dds"
+		texture = "gfx/interface/icons/demographics_icons/skill_crafts.dds"
 		block "tooltip" {
 			tooltip = "te_demog_sk_area_crafts"
 		}

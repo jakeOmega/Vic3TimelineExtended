@@ -16,7 +16,7 @@
 # is not one it lists, so a later mission there never inherits it.
 # =================================================================
 te_un_mission_support = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/join_united_nations.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_un_mission_support.dds"
 	kind = directed
 	cost = 50
 	relations_progress_per_day = 0.5

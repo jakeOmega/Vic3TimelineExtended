@@ -129,7 +129,7 @@ types te_world_events_types
 			icon = {
 				size = { 46 46 }
 				parentanchor = center
-				texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+				texture = "gfx/interface/icons/luminaries_icons/fair.dds"
 			}
 		}
 		textbox = {
@@ -1128,7 +1128,7 @@ types te_world_events_types
 			icon = {
 				size = { 46 46 }
 				parentanchor = center
-				texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+				texture = "gfx/interface/icons/luminaries_icons/cup.dds"
 			}
 		}
 		textbox = {
@@ -1828,7 +1828,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_1'), '(CFixedPoint)1' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+				texture = "gfx/interface/icons/luminaries_icons/fair.dds"
 				tooltip = "ch_we_fair_name"
 			}
 			icon = {
@@ -1840,7 +1840,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_3'), '(CFixedPoint)1' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+				texture = "gfx/interface/icons/luminaries_icons/cup.dds"
 				tooltip = "ch_we_cup_name"
 			}
 			icon = {
@@ -1872,7 +1872,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_b1'), '(CFixedPoint)1' )]"
 				size = { 20 20 }
-				texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+				texture = "gfx/interface/icons/luminaries_icons/fair.dds"
 				tooltip = "te_we_cal_bid_fair"
 			}
 			icon = {
@@ -1884,7 +1884,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_b3'), '(CFixedPoint)1' )]"
 				size = { 20 20 }
-				texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+				texture = "gfx/interface/icons/luminaries_icons/cup.dds"
 				tooltip = "te_we_cal_bid_cup"
 			}
 		}
@@ -1954,7 +1954,7 @@ types te_world_events_types
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)1' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+			texture = "gfx/interface/icons/luminaries_icons/fair.dds"
 		}
 		icon = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)2' )]"
@@ -1966,7 +1966,7 @@ types te_world_events_types
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)3' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/ch_icons/specialty_sport.dds"
+			texture = "gfx/interface/icons/luminaries_icons/cup.dds"
 		}
 		icon = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)4' )]"
