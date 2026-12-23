@@ -3,7 +3,7 @@
 Phase 3's two tables in `data/`: who led each country on January 1, 1946, and what it had under arms. `tools/build_people.py`
 checks them and writes the characters, formations, barracks and naval bases; `report` shows what each country has.
 The United States rows in `americas.csv` are the worked example. Treaties, power blocs and relations are written
-centrally, so leave them out.
+by hand in `common/history/`, so leave them out.
 
 Write from your own knowledge first and add sources where they are easy to find, governments before armies. Cite keys
 from `data/sources/<group>.csv`, and say in the note what is an estimate.
