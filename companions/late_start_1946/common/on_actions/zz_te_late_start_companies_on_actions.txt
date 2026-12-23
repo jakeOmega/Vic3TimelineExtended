@@ -347,6 +347,20 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_companies (the companies named in the TE_LATE_START lines above were not founded, or the game closed them for owning too little) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		if = {
+			limit = {
+				c:VNZ ?= {
+					any_scope_state = {
+						state_region = s:STATE_MIRANDA
+						any_scope_building = { is_building_type = building_power_plant levels_owned_by_country = { target = c:VNZ value >= 1 } }
+					}
+				}
+			}
+			debug_log = "TE_LATE_START company at home: VNZ owns the power_plant of MIRANDA"
+		}
+		else = {
+			debug_log = "TE_LATE_START company at home: VNZ owns NO power_plant of MIRANDA"
+		}
+		if = {
 			limit = { c:IRQ ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:GBR value >= 1 } } } }
 			debug_log = "TE_LATE_START company abroad: GBR owns oil_rig of IRQ"
 		}
@@ -408,7 +422,7 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_SELF_CHECK OK late_start_companies_abroad date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN late_start_companies_abroad (a company of one country owns nothing in another that is not its subject: see the TE_LATE_START lines above. If those marked subject say NO too, the check is wrong; if not, set ABROAD = False in build_companies.py and run build_economy.py) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN late_start_companies_abroad (a company of one country owns nothing in another that is not its subject: see the TE_LATE_START lines above. If the one about a company at home says NO too, the check is wrong; if not, set ABROAD = False in build_companies.py and run build_economy.py) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

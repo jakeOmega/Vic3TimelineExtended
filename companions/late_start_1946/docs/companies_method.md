@@ -91,7 +91,8 @@ levels short of five, in Cuba, Brazil, Sweden, Switzerland, Denmark, the German 
 
 1. `TE_SELF_CHECK OK late_start_companies` in the first month and in January 1947.
 2. `TE_SELF_CHECK OK late_start_companies_abroad` at the same times. `TE_LATE_START company abroad` lists each country's
-   holdings in another; the ones marked `(subject)` are what vanilla does too, so if they say NO, the check is wrong.
+   holdings in another. `company at home` asks the same about a building that only a company owns in its own country, so
+   if that says NO as well, the check is wrong.
 3. A few headquarters stand in the right states, with the levels that `report` gives: US Steel (Pennsylvania), Azneft
    (Azerbaijan), Royal Dutch Shell (Holland, once the East Indies have oil) and Bayer (North Rhine).
 4. The Soviet headquarters runs as "government run", and its levels no longer count as the state's.

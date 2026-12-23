@@ -64,6 +64,7 @@ class CompaniesTest(unittest.TestCase):
         self.assertLessEqual({("GBR", "PER"), ("GBR", "IRQ"), ("USA", "VNZ"), ("NET", "VNZ")}, found)
         self.assertIn("c:PER ?= { any_scope_building = { is_building_type = building_oil_rig levels_owned_by_country = { target = c:GBR", checks)
         self.assertIn("late_start_companies_abroad", checks)
+        self.assertIn("company at home", checks)
         tool = load_tool("build_companies")
         tool.ABROAD = False
         found, checks = abroad(tool)

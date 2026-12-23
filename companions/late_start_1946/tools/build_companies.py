@@ -248,15 +248,16 @@ def hand_over(files: dict[Path, str]) -> dict[Path, str]:
     """The files with the companies as owners in the building files among them, and the files that found the companies."""
     found = dict(files)
     built = {path: places_in(text) for path, text in files.items() if path.parent == BUILDINGS}
-    seated = share_out([p for ps in built.values() for p in ps])
+    share_out([p for ps in built.values() for p in ps])
     for path, places in built.items():
         turn = iter(places)
         found[path] = BLOCK.sub(lambda m: m[1] + next(turn).lines() + m[4], files[path])
-    return found | founding(list(seated.values()))
+    return found | founding({path: found[path] for path in built})
 
 
-def founding(seated: list[Company]) -> dict[Path, str]:
-    """The files that found the companies, name them and check on them."""
+def founding(files: dict[Path, str]) -> dict[Path, str]:
+    """The files that found the companies in these building files, name them and check on them."""
+    seated, alone = owners_in(files)
     of = defaultdict(list)
     for c in sorted(seated, key=lambda c: (c.country, c.type)):
         of[c.country].append(c)
@@ -271,12 +272,30 @@ def founding(seated: list[Company]) -> dict[Path, str]:
             if c.name:
                 names.append(f' company_{c.type}: "{c.name}"')
         lines.append("\t}")
-    return {COUNTRIES: "\n".join([*lines, "}", ""]), CHECKS: checks(of, seated), NAMES: "\n".join([*names, ""])}
+    return {COUNTRIES: "\n".join([*lines, "}", ""]), CHECKS: checks(of, seated, alone), NAMES: "\n".join([*names, ""])}
 
 
-def checks(of: dict[str, list[Company]], seated: list[Company]) -> str:
+def owners_in(files: dict[Path, str]) -> tuple[list[Company], list[tuple[str, str, str]]]:
+    """The companies that own buildings in these files, with their levels, and each (country, state, building) at home that
+    companies own whole."""
+    seated, alone, picked = {}, [], {(c.country, c.type): c for c in picks()}
+    for text in files.values():
+        state = land = ""
+        for m in re.finditer(rf"^\ts:STATE_(\w+) = |region_state:(\w+) = |{BLOCK.pattern}", text, re.M | re.S):
+            state, land = m[1] or state, m[2] or land
+            owners = COMPANY.findall(m[5] or "")
+            for name, tag, n in owners:
+                if c := picked.get((tag, name)):
+                    seated[tag, name] = c
+                    c.levels[land, m[4]] += int(n)
+            if owners and len(owners) == m[5].count("levels") and {tag for _, tag, _ in owners} == {land}:
+                alone.append((land, state, m[4]))
+    return list(seated.values()), sorted(alone)
+
+
+def checks(of: dict[str, list[Company]], seated: list[Company], alone: list[tuple[str, str, str]]) -> str:
     """The self-checks that every company is still there after the first month and after a year, and that companies own
-    their buildings in other countries. Those in subjects, as in vanilla, show whether that check itself works."""
+    their buildings in other countries. A building at home that only a company owns shows whether that check itself works."""
     def held(tag: str, listed: list[Company]) -> str:
         return f"c:{tag} ?= {{ " + " ".join(f"has_company = company_type:company_{c.type}" for c in listed) + " }"
     gone = [f"""\t\tif = {{
@@ -286,6 +305,20 @@ def checks(of: dict[str, list[Company]], seated: list[Company]) -> str:
     abroad = sorted({(c.country, tag, b) for c in seated for tag, b in c.levels if tag != c.country})
     owns = {(home, tag, b): f"c:{tag} ?= {{ any_scope_building = {{ is_building_type = building_{b} "
             f"levels_owned_by_country = {{ target = c:{home} value >= 1 }} }} }}" for home, tag, b in abroad}
+    control = [f"""\t\tif = {{
+\t\t\tlimit = {{
+\t\t\t\tc:{home} ?= {{
+\t\t\t\t\tany_scope_state = {{
+\t\t\t\t\t\tstate_region = s:STATE_{state}
+\t\t\t\t\t\tany_scope_building = {{ is_building_type = building_{b} levels_owned_by_country = {{ target = c:{home} value >= 1 }} }}
+\t\t\t\t\t}}
+\t\t\t\t}}
+\t\t\t}}
+\t\t\tdebug_log = "TE_LATE_START company at home: {home} owns the {b} of {state}"
+\t\t}}
+\t\telse = {{
+\t\t\tdebug_log = "TE_LATE_START company at home: {home} owns NO {b} of {state}"
+\t\t}}""" for home, state, b in alone[-1:]]
     lands = [f"""\t\tif = {{
 \t\t\tlimit = {{ {test} }}
 \t\t\tdebug_log = "TE_LATE_START company abroad: {home} owns {b} of {tag}{'' if foreign(home, tag) else ' (subject)'}"
@@ -299,8 +332,8 @@ def checks(of: dict[str, list[Company]], seated: list[Company]) -> str:
         '\t\t\tdebug_log = "TE_SELF_CHECK OK late_start_companies_abroad date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}",
         "\t\telse = {",
         '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN late_start_companies_abroad (a company of one country owns nothing in another '
-        'that is not its subject: see the TE_LATE_START lines above. If those marked subject say NO too, the check is wrong; if '
-        'not, set ABROAD = False in build_companies.py and run build_economy.py) date=[TimeKeeper.GetCurrentDate.GetString]"',
+        'that is not its subject: see the TE_LATE_START lines above. If the one about a company at home says NO too, the check is wrong; '
+        'if not, set ABROAD = False in build_companies.py and run build_economy.py) date=[TimeKeeper.GetCurrentDate.GetString]"',
         "\t\t}"] if tests else []
     return "\n".join([
         STAMP, "on_monthly_pulse = {", "\ton_actions = {", "\t\tte_late_start_selfcheck_companies", "\t}", "}", "",
@@ -311,7 +344,7 @@ def checks(of: dict[str, list[Company]], seated: list[Company]) -> str:
         "\t\telse = {",
         '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN late_start_companies (the companies named in the TE_LATE_START lines above were '
         'not founded, or the game closed them for owning too little) date=[TimeKeeper.GetCurrentDate.GetString]"',
-        "\t\t}", *lands, *verdict, "\t}", "}", ""])
+        "\t\t}", *control, *lands, *verdict, "\t}", "}", ""])
 
 
 def written() -> dict[Path, str]:
@@ -335,15 +368,7 @@ def file_problems() -> list[str]:
     found = [f"{tag} {name} has {n} levels, under {LEAST}" for (tag, name), n in has.items() if n < LEAST]
     if not has:
         return found + [f"{p.relative_to(REPO)} is there and no building has a company" for p in FILES if p.exists()]
-    seated = {(c.country, c.type): c for c in picks() if (c.country, c.type) in has}
-    for text in written().values():
-        land = ""
-        for m in re.finditer(rf"region_state:(\w+) = |{BLOCK.pattern}", text, re.S):
-            land = m[1] or land
-            for name, tag, n in COMPANY.findall(m[4] or ""):
-                if (tag, name) in seated:
-                    seated[tag, name].levels[land, m[3]] += int(n)
-    want = founding(list(seated.values()))
+    want = founding(written())
     gone = set(has) - {(c.country, c.type) for c in picks()}
     found += [f"{tag} {name} owns buildings and is not picked" for tag, name in sorted(gone)]
     return found + [f"out of date: {p.relative_to(REPO)} (run build_economy.py)" for p, text in want.items()
