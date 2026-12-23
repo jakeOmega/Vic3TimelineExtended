@@ -124,6 +124,11 @@ class Recipe:
 @cache
 def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
     """The ways a country can run a building: its best base method, with each kind of product it can add."""
+    return [r for r in ways(building, techs, laws, gdp) if any(v > 0 for v in r.goods.values())][:16]
+
+
+@cache
+def ways(building: str, techs: frozenset[str], laws: frozenset[str], gdp: float) -> list[Recipe]:
     block = game()["Buildings"][building]
     if not set(plain(block, "unlocking_technologies")) <= techs:
         return []
@@ -159,10 +164,9 @@ def recipes(building: str, techs: frozenset[str], laws: frozenset[str], gdp: flo
                 for good, amount in method(name).goods.items():
                     goods[good] += amount
             jobs = max(100.0, sum(method(n).jobs for n in chosen))
-            if any(v > 0 for v in goods.values()):
-                found.append(Recipe(building, chosen, {g: v for g, v in goods.items() if v}, jobs,
-                                    sum(method(n).infrastructure for n in chosen)))
-    return found[:16]
+            found.append(Recipe(building, chosen, {g: v for g, v in goods.items() if v}, jobs,
+                                sum(method(n).infrastructure for n in chosen)))
+    return found
 
 
 @cache
@@ -214,6 +218,9 @@ class Territory:
     literacy: float
     people: dict[str, float]            # {state: people}
     share: dict[str, float]             # {state: part of the state region it holds}
+    parts: list["Territory"] = field(default_factory=list)
+    techs: frozenset[str] = frozenset()
+    laws: frozenset[str] = frozenset()
     recipes: list[Recipe] = field(default_factory=list)
     levels: np.ndarray | None = None
     living: float = 1.0                 # what it can afford, against what its income suggests
@@ -235,6 +242,10 @@ class Territory:
     def wealth(self) -> float:
         return min(26.0, max(5.0, 5 + 17 * math.log(max(self.gdp, 400) / 400) / math.log(9200 / 400)))
 
+    @property
+    def income(self) -> float:
+        return 500 * max(1, round(self.gdp / 500))
+
     def cap(self, building: str) -> float:
         """The most levels its land allows."""
         if building in FARMS:
@@ -255,7 +266,7 @@ def merge(rows: list[Territory]) -> Territory:
     first = rows[0]
     return Territory(" + ".join(t.name for t in rows), first.owner, first.group, mean("gdp"), mean("farm"),
                      mean("industry"), mean("literacy"), {s: n for t in rows for s, n in t.people.items()},
-                     {s: n for t in rows for s, n in t.share.items()})
+                     {s: n for t in rows for s, n in t.share.items()}, rows)
 
 
 @cache
@@ -293,11 +304,11 @@ def zones() -> list[Territory]:
     found = []
     for (tag, _), rows in alike.items():
         zone = merge(rows)
-        techs = frozenset(build_nations.nation_techs(nations[tag]))
-        laws = frozenset(build_nations.nation_laws(nations[tag]).values())
+        zone.techs = frozenset(build_nations.nation_techs(nations[tag]))
+        zone.laws = frozenset(build_nations.nation_laws(nations[tag]).values())
         for building in SECTORS:
             if zone.cap(building) >= 1:
-                zone.recipes += recipes(building, techs, laws, 500 * max(1, round(zone.gdp / 500)))
+                zone.recipes += recipes(building, zone.techs, zone.laws, zone.income)
         found.append(zone)
     return found
 
@@ -485,7 +496,7 @@ def spread(total: float, weights: dict[str, float], caps: dict[str, float]) -> d
         shares = {s: left * w / pot for s, w in open_.items()}
         given = 0
         for s, amount in shares.items():
-            add = min(int(amount), int(caps[s] - levels[s]))
+            add = int(min(amount, caps[s] - levels[s]))
             levels[s] += add
             given += add
         left -= given
@@ -498,6 +509,212 @@ def spread(total: float, weights: dict[str, float], caps: dict[str, float]) -> d
             if not given:
                 break
     return levels
+
+
+@cache
+def growth(kind: str) -> dict[str, float]:
+    """{technology: how much of one state modifier it gives}."""
+    import vanilla_parsed
+    from paradox_file_parser import ParadoxFileParser
+    sources = [vanilla_parsed.parsed_entities(("Technologies",))["Technologies"]]
+    for path in sorted((REPO / "common" / "technology" / "technologies").glob("*.txt")):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(path))
+        sources.append(parser.data)
+    found = {}
+    for source in sources:
+        for name, entry in source.items():
+            block = body(entry)
+            if isinstance(block, dict) and "modifier" in block and kind in body(block["modifier"]):
+                found[name.split(":")[-1]] = float(body(body(block["modifier"])[kind]))
+    return found
+
+
+@cache
+def usage(building: str) -> float:
+    """The infrastructure one level uses, which a building group takes from its parent if it doesn't say."""
+    import conftest  # noqa: F401
+    from load_order_audit import load_state
+    groups = game().get("Building Groups") or {k: body(v) for k, v in load_state(str(REPO)).get_data("Building Groups").items()}
+    game()["Building Groups"] = groups
+    name = str(body(game()["Buildings"][building]["building_group"]))
+    while name:
+        block = groups[name]
+        if "infrastructure_usage_per_level" in block:
+            return float(body(block["infrastructure_usage_per_level"]))
+        name = str(body(block["parent_group"])) if "parent_group" in block else ""
+    return 0.0
+
+
+@dataclass
+class Site:
+    """One building in one state."""
+    building: str
+    levels: int
+    methods: tuple[str, ...]
+
+
+def settle(zone: Territory) -> dict[str, list[Site]]:
+    """{state: its buildings}, from a balanced zone's levels."""
+    land, states = regions(), zone.people
+    part_of = {s: t for t in zone.parts for s in t.people}
+    found: dict[str, list[Site]] = {s: [] for s in states}
+    wanted: dict[str, list[tuple[Recipe, float]]] = defaultdict(list)
+    for r, x in zip(zone.recipes, zone.levels):
+        if x > 0.01:
+            wanted[r.building].append((r, x))
+    power: dict[str, dict[str, float]] = {s: defaultdict(float) for s in states}
+    for s, n in states.items():
+        for good, amount in wants(zone, {}).items():
+            if good in LOCAL:
+                power[s][good] += amount * zone.living * n / zone.population
+    late = ("building_power_plant", "building_railway")
+    left = dict.fromkeys(states, 0.0)               # arable land in use
+    for building, options in sorted(wanted.items()):
+        if building in late:
+            continue
+        weights, caps = {}, {}
+        for s, n in states.items():
+            share, t = zone.share[s], part_of[s]
+            if building in FARMS:
+                weights[s] = land[s]["arable"] * share * (building in land[s]["grows"])
+                caps[s] = max(0.0, land[s]["arable"] * share - left[s]) if weights[s] else 0
+            elif building in WILD | MINES:
+                weights[s] = caps[s] = land[s]["caps"].get(building, 0) * share
+            else:
+                weights[s] = n * (t.industry if building in FACTORIES else max(0.05, 1 - t.farm))
+                caps[s] = math.inf
+                if building in ("building_port", "building_shipyard") and not land[s]["port"]:
+                    weights[s] = caps[s] = 0
+        levels = spread(sum(x for _, x in options), weights, caps)
+        remaining, by_methods = {r.methods: x for r, x in options}, {r.methods: r for r, _ in options}
+        for s in sorted(levels, key=lambda s: -levels[s]):
+            if not levels[s]:
+                continue
+            best = max(remaining, key=remaining.__getitem__)
+            remaining[best] -= levels[s]
+            best = by_methods[best]
+            if building in FARMS:
+                left[s] += levels[s]
+            for good, amount in best.goods.items():
+                if good in LOCAL and amount < 0:
+                    power[s][good] -= amount * levels[s]
+            if building != "building_urban_center":     # the game sizes these itself
+                found[s].append(Site(building, levels[s], best.methods))
+    for s, n in states.items():
+        served = part_of[s]
+        for building, per_million in (("building_government_administration", 3.0 * min(1.4, 0.6 + zone.gdp / 5000)),
+                                      ("building_university", min(1.5, served.gdp / 4000))):
+            options = ways(building, zone.techs, zone.laws, zone.income)
+            if options and (levels := round(n / 1e6 * per_million)):
+                found[s].append(Site(building, levels, options[-1].methods))
+        rail = recipes("building_railway", zone.techs, zone.laws, zone.income)
+        plant = recipes("building_power_plant", zone.techs, zone.laws, zone.income)
+        need = sum(usage(b.building) * b.levels for b in found[s])
+        base = 3 + min(sum(v for t, v in growth("state_infrastructure_from_population_max_add").items() if t in zone.techs),
+                       sum(v for t, v in growth("state_infrastructure_from_population_add").items() if t in zone.techs) * n / 1e5)
+        base += sum(growth("state_infrastructure_add").get(t, 0) for t in zone.techs)
+        if rail:
+            levels = max((need - base) / max(1, rail[-1].infrastructure), power[s]["transportation"] / rail[-1].goods["transportation"])
+            if round(levels) > 0:
+                found[s].append(Site("building_railway", round(levels), rail[-1].methods))
+                power[s]["electricity"] -= min(0, rail[-1].goods.get("electricity", 0)) * round(levels)
+        if plant and (levels := round(power[s]["electricity"] / plant[-1].goods["electricity"])):
+            found[s].append(Site("building_power_plant", levels, plant[-1].methods))
+    return found
+
+
+def owner_lines(site: Site, tag: str, state: str, laws: frozenset[str], center: str) -> list[str]:
+    """Who owns a building: the state, its own workers, landowners or investors."""
+    public = {"building_government_administration", "building_university", "building_railway", "building_port",
+              "building_construction_sector"}
+    farm = site.building in FARMS | WILD
+    if site.building in public or ("law_command_economy" in laws and not farm):
+        return [f"country = {{ country = c:{tag} levels = {site.levels} }}"]
+    if farm and laws & {"law_collectivized_agriculture", "law_peasant_proprietorship", "law_homesteading"}:
+        kind, place = site.building, state
+    elif farm:
+        kind, place = "building_manor_house", state
+    else:
+        kind, place = "building_financial_district", center
+    return [f"building = {{ type = {kind} country = c:{tag} levels = {site.levels} region = STATE_{place} }}"]
+
+
+def cultures() -> dict[tuple[str, str], list[tuple[str, str, float]]]:
+    """{(owner, state): [(culture, religion, share)]}, from each territory's row or vanilla's 1836 mix."""
+    found = {}
+    rows = {(g, r["territory"]): r["cultures"] for g in GROUPS for r in build_nations.read_rows("economy", g)}
+    for t in territories():
+        given = [c.split("=") for c in build_map.tags(rows[t.group, t.name])]
+        for s in t.people:
+            mix = [(c, "", float(n)) for c, n in given] or [(c, r, n) for (c, r), n in pops_1836().get(s, {}).items()]
+            total = sum(n for _, _, n in mix)
+            found[t.owner, s] = [(c, r, n / total) for c, r, n in mix]
+    return found
+
+
+def outputs() -> dict[Path, str]:
+    """The game files, one of each kind for a group."""
+    places, _, books, flows = world()
+    area = {s: g for g, areas in GROUPS.items() for s in build_map.ownership(areas)}
+    center: dict[str, str] = {}
+    for zone in places:
+        for s, n in zone.people.items():
+            if n > (center.get(zone.owner + "=") or 0):
+                center[zone.owner], center[zone.owner + "="] = s, n
+    traders: dict[str, int] = {tag: round(sum(map(abs, flow.values())) / 40) for tag, flow in flows.items()}
+    people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    wealth: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    built: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    towns = []
+    mixes = cultures()
+    for zone in places:
+        tag = zone.owner
+        sites = settle(zone)
+        part_of = {s: t for t in zone.parts for s in t.people}
+        for s, n in zone.people.items():
+            head = f"\t\tregion_state:{tag} = {{"
+            people[area[s]][s] += [head]
+            for culture, religion, share in mixes[tag, s]:
+                if size := round(n * share):
+                    faith = f" religion = {religion}" if religion else ""
+                    people[area[s]][s].append(f"\t\t\tcreate_pop = {{ culture = {culture}{faith} size = {size} }}")
+            people[area[s]][s].append("\t\t}")
+            read = part_of[s].literacy
+            wealth[area[s]][s].append(f"{head} te_late_start_people = {{ WEALTH = {part_of[s].wealth:.0f} LITERACY = {read:.2f} }} }}")
+            if tag in traders and s == center[tag] and traders[tag]:
+                kinds = ways("building_trade_center", zone.techs, zone.laws, zone.income)
+                sites[s].append(Site("building_trade_center", traders[tag], kinds[-1].methods))
+            if not sites[s]:
+                continue
+            lines = [head]
+            lines += [f"\t\t\tforce_resource_discovery = {b.building}" for b in sites[s]
+                      if b.building in regions()[s]["hidden"] for _ in range(4)]
+            for b in sites[s]:
+                lines += ["\t\t\tcreate_building = {", f"\t\t\t\tbuilding = {b.building}", "\t\t\t\tadd_ownership = {"]
+                lines += [f"\t\t\t\t\t{line}" for line in owner_lines(b, tag, s, zone.laws, center[tag])]
+                lines += ["\t\t\t\t}", "\t\t\t\treserves = 1",
+                          f"\t\t\t\tactivate_production_methods = {{ {' '.join(b.methods)} }}", "\t\t\t}"]
+            built[area[s]][s] += [*lines, "\t\t}"]
+    seen = set()
+    for zone in sorted(places, key=lambda z: -z.population):
+        if zone.owner in seen:
+            continue
+        seen.add(zone.owner)
+        towns.append(f"\tc:{zone.owner} ?= {{")
+        for name in recipes("building_urban_center", zone.techs, zone.laws, zone.income)[-1].methods:
+            towns.append(f"\t\tactivate_production_method = {{ building_type = building_urban_center production_method = {name} }}")
+        towns.append("\t}")
+    found = {}
+    history = ROOT / "common" / "history"
+    for folder, word, made in (("pops", "POPS", people), ("population", "POPULATION", wealth), ("buildings", "BUILDINGS", built)):
+        for group in GROUPS:
+            lines = [STAMP, f"{word} = {{"]
+            for s, inner in sorted(made[group].items()):
+                lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
+            found[history / folder / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
+    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+    return found
 
 
 def main_report() -> None:
@@ -518,5 +735,23 @@ def main_report() -> None:
                   f"services {work['service'] / 1e3:.0f}/{t.workforce * (1 - t.farm - t.industry) / 1e3:.0f}k")
 
 
+def main(argv: list[str]) -> int:
+    if argv == ["report"]:
+        main_report()
+        return 0
+    if argv not in ([], ["--check"]):
+        print(__doc__)
+        return 2
+    found = []
+    for path, text in outputs().items():
+        if not argv:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8-sig", newline="\n")
+        elif not (path.exists() and path.read_text(encoding="utf-8-sig") == text):
+            found.append(f"out of date: {path.relative_to(REPO)} (run build_economy.py)")
+    print("\n".join(found) or "ok")
+    return int(bool(found))
+
+
 if __name__ == "__main__":
-    main_report()
+    sys.exit(main(sys.argv[1:]))

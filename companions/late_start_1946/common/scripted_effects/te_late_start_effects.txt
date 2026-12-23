@@ -1,0 +1,52 @@
+﻿# Effects the 1946 start's history files call.
+
+# State scope: sets the standard of living and literacy its people begin with. WEALTH is the level of a machinist or
+# farmer, LITERACY the share of adults who can read. The game works wealth out again as it sets a new game up, so this
+# is only where it begins.
+te_late_start_people = {
+	every_scope_pop = {
+		set_pop_wealth = {
+			wealth_distribution = {
+				value = $WEALTH$
+				if = {
+					limit = { strata = upper }
+					add = 15
+				}
+				else_if = {
+					limit = { strata = middle }
+					add = 5
+				}
+				else_if = {
+					limit = {
+						OR = {
+							is_pop_type = laborers
+							is_pop_type = peasants
+						}
+					}
+					add = -2
+				}
+				min = 3
+			}
+		}
+		set_pop_literacy = {
+			literacy_rate = {
+				value = $LITERACY$
+				if = {
+					limit = {
+						OR = {
+							strata = upper
+							strata = middle
+						}
+					}
+					add = 0.3
+				}
+				max = 0.99
+			}
+		}
+	}
+}
+
+# Country scope: one line to debug.log, for tuning the start's economy
+te_late_start_log_balance = {
+	debug_log = "TE_LATE_START [THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.GetCountry.GetGDP] population=[THIS.GetCountry.GetTotalPopulation]"
+}
