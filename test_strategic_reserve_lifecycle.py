@@ -162,9 +162,33 @@ class CaptureTests(unittest.TestCase):
         effect = _block(_block(ON_ACTIONS, "st_res_on_state_owner_change"), "effect", top_level=False)
         kept = _block(effect, "else", top_level=False)
         self.assertRegex(kept, r"NOT\s*=\s*\{\s*has_journal_entry\s*=\s*je_strategic_reserve\s*\}")
-        self.assertIn("st_res_idle_good_flow_modifiers_effect = { GOOD = grain }", kept)
+        self.assertIn("st_res_idle_hub_flow_modifiers_effect = yes", kept)
         idle = _block(EFFECTS, "st_res_idle_good_flow_modifiers_effect")
         self.assertEqual(len(re.findall(r"multiplier\s*=\s*-1\b", idle)), 2)
+
+
+class NewHubStartsIdleTests(unittest.TestCase):
+    """A hub with no flow modifiers makes 1 of every reserve good: an AI Greece led the world in antimatter in 1845."""
+
+    def test_idling_a_hub_covers_every_good_its_method_makes(self):
+        method = _block(_read("common", "production_methods", "strategic_reserve_pms.txt"), "pm_st_res_hub_reserve")
+        made = set(re.findall(r"goods_output_(\w+)_add", method))
+        self.assertIn("antimatter", made)
+        idle = _block(EFFECTS, "st_res_idle_hub_flow_modifiers_effect")
+        self.assertEqual(set(re.findall(r"GOOD\s*=\s*(\w+)", idle)), made)
+
+    def test_a_new_hub_is_idled_unless_the_pulse_sets_its_flow(self):
+        self.assertIn("st_res_on_building_built", _block(ON_ACTIONS, "on_building_built"))
+        effect = _block(_block(ON_ACTIONS, "st_res_on_building_built"), "effect", top_level=False)
+        self.assertIn("st_res_idle_hub_flow_modifiers_effect = yes", effect)
+        self.assertRegex(effect, r"NOT\s*=\s*\{\s*owner\s*\?=\s*\{\s*has_variable\s*=\s*st_res_hub_flow_by_pulse")
+
+    def test_the_relocating_pulse_marks_only_its_own_build(self):
+        weekly = _block(EFFECTS, "st_res_weekly_update_effect")
+        raised = weekly.index("name = st_res_hub_flow_by_pulse")
+        built = weekly.index("create_building")
+        lowered = weekly.index("remove_variable = st_res_hub_flow_by_pulse")
+        self.assertTrue(raised < built < lowered)
 
 
 if __name__ == "__main__":

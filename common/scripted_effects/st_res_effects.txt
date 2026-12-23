@@ -298,13 +298,28 @@ st_res_rebuild_good_flow_modifiers_effect = {
 # flow: the rebels of a revolution, who keep the nation's hub
 # (st_res_on_state_owner_change) but start no reserve. Without it the hub
 # would keep buying or selling on the loser's last settings, with nothing
-# booked on either side, for the whole war.
+# booked on either side, for the whole war. And for a hub just built
+# (st_res_on_building_built): with no flow modifiers it trades the method's
+# base unit of every good.
 # --------------------------------------------------------------------------
 st_res_idle_good_flow_modifiers_effect = {
 	if = { limit = { has_modifier = st_res_$GOOD$_store_flow } remove_modifier = st_res_$GOOD$_store_flow }
 	if = { limit = { has_modifier = st_res_$GOOD$_withdraw_flow } remove_modifier = st_res_$GOOD$_withdraw_flow }
 	add_modifier = { name = st_res_$GOOD$_store_flow multiplier = -1 }
 	add_modifier = { name = st_res_$GOOD$_withdraw_flow multiplier = -1 }
+}
+
+st_res_idle_hub_flow_modifiers_effect = {
+	st_res_idle_good_flow_modifiers_effect = { GOOD = grain }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = ammunition }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = oil }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = small_arms }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = artillery }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = aeroplanes }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = tanks }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = fertilizer }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = copper }
+	st_res_idle_good_flow_modifiers_effect = { GOOD = antimatter }
 }
 
 # --------------------------------------------------------------------------
@@ -579,12 +594,16 @@ st_res_weekly_update_effect = {
 			}
 		}
 		set_variable = { name = st_res_hub_relocating value = 1 }
+		# This pulse sets the new hub's flow itself, further down, so the
+		# on-built hook must not (st_res_on_building_built says why).
+		set_variable = { name = st_res_hub_flow_by_pulse value = 1 }
 		capital = {
 			create_building = {
 				building = building_strategic_reserve_hub
 				level = 1
 			}
 		}
+		remove_variable = st_res_hub_flow_by_pulse
 		remove_variable = st_res_hub_relocating
 		debug_log = "TE_ST_RES: creating a Strategic Reserve Hub in the capital to replace one outside it"
 	}

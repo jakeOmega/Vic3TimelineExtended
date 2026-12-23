@@ -81,17 +81,40 @@ st_res_on_state_owner_change = {
 				}
 				every_scope_building = {
 					limit = { is_building_type = building_strategic_reserve_hub }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = grain }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = ammunition }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = oil }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = small_arms }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = artillery }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = aeroplanes }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = tanks }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = fertilizer }
-					st_res_idle_good_flow_modifiers_effect = { GOOD = copper }
+					st_res_idle_hub_flow_modifiers_effect = yes
 				}
 			}
+		}
+	}
+}
+
+# A new hub starts with every good's flow at nothing. Its method makes and uses
+# 1 of each reserve good, the base the flow modifiers scale, and those came only
+# with the journal entry's first pulse: until then a hub made a little of
+# everything, and in July 1845 an AI Greece was the world's #1 producer of
+# antimatter, tanks and aeroplanes, for +72 prestige.
+#
+# Not for a hub the weekly pulse raises in a new capital
+# (st_res_hub_flow_by_pulse): that pulse sets its flow later in the same effect,
+# where these modifiers would not show yet and would stack with its own.
+on_building_built = {
+	on_actions = {
+		st_res_on_building_built
+	}
+}
+
+# Root = the building.
+st_res_on_building_built = {
+	trigger = {
+		is_building_type = building_strategic_reserve_hub
+	}
+	effect = {
+		if = {
+			limit = {
+				NOT = { owner ?= { has_variable = st_res_hub_flow_by_pulse } }
+			}
+			st_res_idle_hub_flow_modifiers_effect = yes
+			debug_log = "TE_ST_RES: a new Strategic Reserve Hub starts with every flow at nothing"
 		}
 	}
 }
