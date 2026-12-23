@@ -355,6 +355,12 @@ supply ships in progress are fewer (the rescale of
 `docs/superpowers/plans/2026-11-24-supply-ship-scale.md` would cut the walk
 tenfold).
 
+**The used figure is back, a week old at most (2026-12-23, owner's request; not timed).** A 1x1 widget in the
+launcher's root (`gui/te_systems_window.gui`) passes `GetShipConstructionUsage` to
+`te_ship_construction_used_refresh_sgui` when the last copy is seven days old, and the box reads the copy. By the
+measurement above that is one evaluation a week, about 0.15 s on the 2050 save against 7 s live, and only the played
+country has a copy. The tooltip and the Ships tab stay live.
+
 ## Changes made on this branch
 
 | Change | Files | Measured |

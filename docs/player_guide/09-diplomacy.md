@@ -688,9 +688,11 @@ only against larger targets.
 
 ## Formable countries
 
-The mod adds ten formable countries. All need Decolonization and form through
-the base game's leadership and unification plays, with up to three candidates. A
-candidate needs major power rank and, except for United Earth, a capital in the
+The mod adds thirty formable countries. Thirteen form the ordinary way, and are
+under [historical formables](#historical-formables). The other seventeen form
+through the base game's leadership and unification plays, with up to three
+candidates. All of those but the Balkan Federation need Decolonization, and
+a candidate needs major power rank and, except for United Earth, a capital in the
 region. The regional unions also need a world that pushes them together: a
 top-three great power outside the region, every major power of the region allied
 to you, in a defensive pact or customs union with you, in your bloc, or your
@@ -703,11 +705,18 @@ subject, and no rivalry or war with any of them.
 | European Union | 50% | Pan-nationalism |
 | Intermarium | 65% | |
 | North American Union | 65% | |
+| South American Union | 50% | |
+| Southeast Asian Union | 65% | |
+| Latin Union | 60% of the French, Iberian and Italian homelands in Europe | |
+| West African Federation | 65% | |
+| East Asian Union | 80% of China, Korea and Japan | |
+| Atlantic Union | 70% of the United States, Canada and western Europe's Atlantic countries | |
 | Dar-Al-Islam | 50% | Pan-nationalism; a Sunni, Shiite or Ibadi state religion, without Total Separation or State Atheism |
 | United Earth | 75% | Quantum Communications and Space Colonization; the United Nations at the Supranational tier (with the United Nations game rule off, no great power outside your bloc instead); you lead a bloc holding every great power but at most one, which must be aligned with you; no rivalry or war with any great power |
 | India | 65% of its core | |
 | Indonesia | 65% of its core | |
 | China | 65% | |
+| Balkan Federation | 75% | Pan-nationalism instead of Decolonization; candidates need only minor power rank, and none of the unions' world conditions apply. Turkish isn't one of its cultures |
 
 India, Indonesia and China are nations the base game can already form, but
 there one country forms each by holding enough of its states. From
@@ -719,6 +728,32 @@ often. Once Decolonization is researched, the base game's India and Indonesia
 formations leave the list and these replace them. While a base-game India or
 Indonesia exists, the new one can't be unified.
 
+### Historical formables
+
+These form like the base game's smaller formations: one country of the right
+culture, with its capital in the region and a lower tier than the new country's,
+holds enough of the states itself or through subjects. Subjects count except
+tributaries and protectorates.
+
+| Country | Cultures | States needed | Also needs |
+|---|---|---|---|
+| Roman Empire | North or South Italian, Greek | 31 of 38 around the Mediterranean | Pan-nationalism; independence; Rome and Constantinople |
+| Frankish Empire | French, Flemish, Walloon | 28 of 35 from the Pyrenees to the Elbe | Pan-nationalism |
+| Persian Empire | Persian | 22 of 27 in Iran, Mesopotamia, the Caucasus and Afghanistan | Nationalism |
+| Durrani Empire | Pashtun, Tajik | All 13 from Khorasan to Kashmir | Nationalism; not Pakistan |
+| Turan | Turkic peoples from Turkish to Uighur | 21 of 29 from Thrace to the Tian Shan | Pan-nationalism |
+| Suvarnabhumi | Thai, Burmese, Khmer, Vietnamese, Lao, Shan, Mon | 12 of 15 in mainland Southeast Asia | Nationalism |
+| Greater Korea | Korean | Korea and all four Manchurian states | Pan-nationalism |
+| Himalayan Federation | Nepali, Tibetan | All 5: the Himalayas, Tibet and Kashmir | Nationalism |
+| Greater Armenia | Armenian | All 7 from Yerevan to Adana | Nationalism |
+| Celtic Union | Irish, Scottish, Gaelic, Welsh, Breton | All 8 in Ireland, Scotland, Wales and Brittany | Nationalism; not Britain, England or France |
+| Fulani Empire | Fulbe, Hausa | 12 of 13 across the Sahel | Nationalism |
+| Kongo Empire | Bakongo | All 4 Kongo homelands | Nationalism |
+| Azania | Zulu, Xhosa, Sotho, Tswana, Nguni | All 6 in South Africa | Nationalism; not South Africa |
+
+The Roman and Frankish Empires don't appear while the base game's Formable
+Nations rule is set to Historically Plausible.
+
 ### Government-flavored country names
 
 Each formable renames itself with its government. The African Union becomes the
@@ -727,7 +762,8 @@ fascism, the African Empire as a monarchy, and a theocracy or technate
 otherwise. Some names follow the ruler's culture or the country that formed it:
 the Empire of the Great Qing for a China with a Manchu monarch, the Ottoman or
 Safavid Caliphate, or Pax Americana for a United Earth formed by the United
-States. A Caliphate that is no longer officially Islamic, under Total
+States. A United Earth with a colony beyond the Moon becomes the Solar
+Federation, or a Solar Empire under a monarchy or fascism. A Caliphate that is no longer officially Islamic, under Total
 Separation, State Atheism or another state religion, takes a secular name: the
 Ottoman Commonwealth, the Sublime Union or the Crescent Federation. A
 religious power bloc founded as Dar al-Islam can be renamed the same way by its

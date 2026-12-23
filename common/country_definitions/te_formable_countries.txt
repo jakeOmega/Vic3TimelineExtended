@@ -551,3 +551,430 @@ DAR = {
 	}
 	capital = STATE_HEDJAZ
 }
+
+RME = {
+	color = { 120 20 34 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		north_italian
+		south_italian
+		greek
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_italian
+		cm_latin
+	}
+	capital = STATE_LAZIO
+}
+
+ERN = {
+	color = { 22 110 104 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		persian
+		# Merged cultures (culture merges): see AFU
+		cm_middle_eastern
+	}
+	capital = STATE_FARS
+}
+
+SVB = {
+	color = { 196 148 38 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		thai
+		burmese
+		khmer
+		vietnamese
+		lao
+		shan
+		mon
+		# Merged cultures (culture merges): see AFU
+		cm_pan_asian
+		cm_southeast_asian
+		cm_east_asian
+	}
+	capital = STATE_BANGKOK
+}
+
+CLT = {
+	color = { 38 128 72 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		irish
+		scottish
+		scottish_gaelic
+		welsh
+		breton
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_anglophone
+		cm_pan_american
+	}
+	capital = STATE_LEINSTER
+}
+
+TNU = {
+	color = { 44 152 168 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		turkish
+		azerbaijani
+		uzbek
+		turkmen
+		kazak
+		kirgiz
+		tatar
+		uighur
+		# Merged cultures (culture merges): see AFU
+		cm_middle_eastern
+		cm_oghuz_turkic
+		cm_pan_turkic
+	}
+	capital = STATE_ANKARA
+}
+
+AZA = {
+	color = { 30 92 48 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		zulu
+		xhosa
+		sotho
+		tswana
+		nguni
+		# Merged cultures (culture merges): see AFU
+		cm_nguni
+		cm_pan_bantu
+		cm_south_african
+	}
+	capital = STATE_TRANSVAAL
+}
+
+FUL = {
+	color = { 74 140 58 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		fulbe
+		hausa
+		# Merged cultures (culture merges): see AFU
+		cm_west_african
+	}
+	capital = STATE_HAUSALAND
+}
+
+GKO = {
+	color = { 86 70 150 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		korean
+		# Merged cultures (culture merges): see AFU
+		cm_east_asian
+		cm_pan_asian
+	}
+	capital = STATE_SEOUL
+}
+
+FRK = {
+	color = { 52 62 142 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		french
+		flemish
+		wallonian
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_latin
+		cm_belgian
+	}
+	capital = STATE_ILE_DE_FRANCE
+}
+
+ARE = {
+	color = { 200 104 44 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		armenian
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_middle_eastern
+	}
+	capital = STATE_ARMENIA
+}
+
+KGE = {
+	color = { 150 60 90 }
+
+	country_type = recognized
+
+	tier = kingdom
+
+	cultures = {
+		bakongo
+		# Merged cultures (culture merges): see AFU
+		cm_pan_bantu
+	}
+	capital = STATE_NORTH_ANGOLA
+}
+
+DUR = {
+	color = { 60 74 60 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		pashtun
+		tajik
+		# Merged cultures (culture merges): see AFU
+		cm_middle_eastern
+	}
+	capital = STATE_KANDAHAR
+}
+
+HIM = {
+	color = { 150 176 206 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		nepali
+		tibetan
+		# Merged cultures (culture merges): see AFU
+		cm_indian
+		cm_indic
+	}
+	capital = STATE_HIMALAYAS
+}
+
+BKF = {
+	color = { 112 76 128 }
+
+	country_type = recognized
+
+	tier = empire
+
+	cultures = {
+		greek
+		serb
+		croat
+		bosniak
+		bulgarian
+		albanian
+		romanian
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_pan_slavic
+		cm_yugoslav
+		cm_latin
+	}
+	capital = STATE_EASTERN_SERBIA
+}
+
+SAM = {
+	color = { 60 150 90 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		brazilian
+		platinean
+		north_andean
+		south_andean
+		argentine
+		uruguayan
+		paraguayan
+		chilean
+		peruvian
+		bolivian
+		ecuadorian
+		colombian
+		venezuelan
+		# Merged cultures (culture merges): see AFU
+		cm_latin_american
+		cm_pan_american
+		cm_platine
+		cm_andean
+		cm_gran_colombian
+	}
+	capital = STATE_RIO_DE_JANEIRO
+}
+
+SEU = {
+	color = { 40 86 158 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		vietnamese
+		thai
+		burmese
+		khmer
+		lao
+		malay
+		javan
+		sumatran
+		bornean
+		moluccan
+		filipino_mestizo
+		tagalog
+		ilocano
+		visayan
+		# Merged cultures (culture merges): see AFU
+		cm_east_asian
+		cm_pan_asian
+		cm_southeast_asian
+		cm_indonesian
+		cm_pan_malay
+	}
+	capital = STATE_MALAYA
+}
+
+LTU = {
+	color = { 176 120 40 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		french
+		spanish
+		portuguese
+		north_italian
+		south_italian
+		catalan
+		# Merged cultures (culture merges): see AFU
+		cm_european
+		cm_latin
+		cm_italian
+	}
+	capital = STATE_PROVENCE
+}
+
+WAF = {
+	color = { 170 110 30 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		hausa
+		fulbe
+		yoruba
+		ibo
+		akan
+		mande
+		wolof
+		bambara
+		mossi
+		ewe
+		kanuri
+		songhai
+		# Merged cultures (culture merges): see AFU
+		cm_west_african
+	}
+	capital = STATE_GOLD_COAST
+}
+
+EAU = {
+	color = { 190 60 60 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		han
+		manchu
+		korean
+		japanese
+		# Merged cultures (culture merges): see AFU
+		cm_east_asian
+		cm_pan_asian
+	}
+	capital = STATE_JIANGSU
+}
+
+ATU = {
+	color = { 36 70 120 }
+
+	country_type = recognized
+
+	tier = hegemony
+
+	cultures = {
+		yankee
+		dixie
+		british
+		scottish
+		irish
+		anglo_canadian
+		franco_canadian
+		french
+		dutch
+		flemish
+		wallonian
+		danish
+		norwegian
+		portuguese
+		# Merged cultures (culture merges): see AFU
+		cm_american
+		cm_anglophone
+		cm_european
+		cm_pan_american
+		cm_canadian
+		cm_latin
+		cm_belgian
+		cm_scandinavian
+	}
+	capital = STATE_DISTRICT_OF_COLUMBIA
+}
