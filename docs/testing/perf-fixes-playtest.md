@@ -76,3 +76,12 @@ In `debug.log`, each after a `TE_SELF_CHECK START` line of the same name. The fa
 | Who pays | The investment pool's weekly spending is about what it was, and the treasury's construction spending did not rise | The treasury pays for the batches: switch the rule off and report |
 | The rule, off | Switched to Batched Investment Disabled from the change-country screen: the next weekly pass takes 22 s again, and no `TE_BI` line follows the next month start | Batches go on: `has_game_rule` reads a save's old setting until reload; say which |
 | A long AI run | An observer run to 2050 with the rule on against one with it off: the twenty largest economies' GDP growth by year about the same | The giants grow slower with it on: batches overshoot (read which buildings stand under-staffed), or the lost investment abroad mattered; lower `te_bi_share` or raise the reserve |
+
+## The ship construction in use, copied once a week (2026-12-23)
+
+The box under the date shows used/total again, the used figure from a copy taken once a week
+(`te_ship_construction_sguis.txt`; `docs/audits/late_game_performance_2050.md`, finding 5).
+
+| Check | Expect | If it fails |
+|---|---|---|
+| A late save with thousands of supply ships in progress, a few weeks at full speed, against the box reading the total alone | A week takes about as long either way (one evaluation, about 0.15 s), and the used figure changes about once a week, not daily | Slower by seconds a week: the widget's `on_finish` is worked out before it fires, or the state fires over and over. Put the total alone back |
