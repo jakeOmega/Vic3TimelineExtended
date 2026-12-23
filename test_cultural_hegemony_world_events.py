@@ -328,6 +328,17 @@ class GreeceTests(unittest.TestCase):
         self.assertIn("set_variable = { name = ch_we_games_bid value = 0 }", enter)
         self.assertIn("ScriptValue('te_we_games_cost')", loc()["te_we_games_building"])
 
+    def test_small_countries_are_rare_hosts_of_a_drawn_games(self):
+        weight = block(read(VALUES), "ch_we_no_bid_weight")
+        ranks = re.findall(r"rank_value:(\w+) \}\s*multiply = ([\d.]+)", weight)
+        self.assertEqual([r for r, _ in ranks], ["great_power", "major_power", "minor_power"])
+        rest = float(re.search(r"else = \{\s*multiply = ([\d.]+)", weight).group(1))
+        steps = [float(w) for _, w in ranks] + [rest]
+        self.assertEqual(steps, sorted(steps, reverse=True))
+        # a hundred of them together weigh less than one great power
+        self.assertLess(100 * rest, 1)
+        self.assertGreater(rest, 0)
+
     def test_the_window_offers_no_bids_while_a_host_is_drawn(self):
         mode = block(read(ROOT / "common/script_values/te_world_event_values.txt"), "te_we_games_mode")
         self.assertRegex(mode, r"ch_we_games_stage = 1\s*has_global_variable = ch_we_bids_on\s*\}\s*value = 2")
