@@ -19,6 +19,14 @@ te_lum_start_years = 8
 te_lum_leave_months = 12
 # Months in a country before a luminary can start to leave it.
 te_lum_stay_months = 24
+# Public stands: the monthly chance, in percent, while one of ours has cause; how many
+# in a career; and what our answer is worth to them, in points of appeal.
+te_lum_stand_chance = 4
+te_lum_stand_most = 2
+te_lum_stand_glad = 10
+te_lum_stand_hurt = -20
+# Soft Power an exiled author costs.
+te_lum_stand_exile_soft = 50
 te_lum_tempt_gap = 10
 te_lum_scan_months = 12
 
@@ -409,6 +417,21 @@ te_lum_t_prize = {
 	}
 }
 
+# How this country answered them when they took a public stand (te_lum_stand_answer).
+te_lum_t_stand = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = {
+				has_variable = te_lum_st_c
+				has_variable = te_lum_st_v
+			}
+			scope:te_lum_c = { var:te_lum_st_c ?= prev }
+		}
+		value = scope:te_lum_c.var:te_lum_st_v
+	}
+}
+
 te_lum_appeal = {
 	value = 40
 	add = te_lum_t_field
@@ -419,6 +442,7 @@ te_lum_appeal = {
 	add = te_lum_t_peace
 	add = te_lum_t_ties
 	add = te_lum_t_prize
+	add = te_lum_t_stand
 	min = 0
 	max = 100
 }
@@ -487,6 +511,10 @@ te_lum_d_field = {
 te_lum_d_pay = {
 	value = var:te_lum_b_pay
 	subtract = var:te_lum_h_pay
+}
+te_lum_d_stand = {
+	value = var:te_lum_b_stand
+	subtract = var:te_lum_h_stand
 }
 te_lum_d_peace = {
 	value = var:te_lum_b_peace
