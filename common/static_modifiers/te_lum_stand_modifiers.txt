@@ -52,3 +52,21 @@ te_lum_stand_famous = {
 	political_movement_radicalism_add = 0.05
 	political_movement_pop_attraction_mult = 0.2
 }
+
+# A star tours the front. It comes off at the peace (te_lum_country_month).
+te_lum_stand_tour = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_war_support_casualties_mult = -0.1
+}
+
+# A star is excused from the draft, and others ask why. Off at the peace, too.
+te_lum_stand_excused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_war_support_casualties_mult = 0.05
+}
+
+# Hosts whose best athlete stayed at home.
+te_lum_stand_absent = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}

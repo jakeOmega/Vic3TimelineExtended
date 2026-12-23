@@ -710,6 +710,16 @@ te_we_games_spike = {
 		value = var:ch_we_games_spike
 	}
 }
+# What a star athlete adds to our bids for the Games and the Cup.
+te_we_athlete_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_athlete }
+		value = te_lum_athlete_bid
+		subtract = 1
+		multiply = 100
+	}
+}
 te_we_games_fit_pct = {
 	value = ch_sp_sport_fit_value
 	add = ch_sp_prosperity_fit_value

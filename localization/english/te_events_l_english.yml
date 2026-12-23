@@ -6988,6 +6988,22 @@
  te_lum_stand_events.4.d:0 "The censor has banned the new book by [SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]. It is now copied by hand and read aloud at meetings of the [SCOPE.sPoliticalMovement('te_lum_mv').GetName], which has made its author the best-known voice it has."
  te_lum_stand_events.4.f:0 "The copyist worked at the kitchen table after the children were asleep. She had the borrowed book until morning. She wrote small, to save paper, and left out the chapter headings. When her hand cramped she held it under warm water and dried it carefully before she touched the page. At the scene in the courtroom she stopped writing and read to the end of the chapter, then went back and copied it. She wrapped the book in a pillowcase before it was light."
  te_lum_stand_events.4.t:0 "A Banned Book"
+ te_lum_stand_events.5.a:0 "Send them, with an escort."
+ te_lum_stand_events.5.b:0 "[SCOPE.sCharacter('te_lum_c').GetLastName] is worth more to us at home."
+ te_lum_stand_events.5.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has asked to tour the front and perform for the troops, and will take no fee. The general staff wants the tour, because letters home have grown gloomy. It can't promise that every stop will be out of range of the guns."
+ te_lum_stand_events.5.f:0 "The stage was two trucks parked back to back. The men sat on the ground in their coats, and those at the rear stood on ammunition boxes. The generator failed during the second number, so somebody turned the headlights of an ambulance on the stage. It lasted an hour and ten minutes. Afterward there was a line for autographs. Most of the men had no paper, and held out their pay books."
+ te_lum_stand_events.5.t:0 "A Star for the Front"
+ te_lum_stand_events.6.a:0 "Excuse [SCOPE.sCharacter('te_lum_c').GetLastName] from service."
+ te_lum_stand_events.6.b:0 "The law is the same for everyone. Bring charges."
+ te_lum_stand_events.6.d:0 "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has refused in public to serve in the war, and has sent the draft papers back. The newspapers printed the letter that went with them. The army says that recruits at two depots have asked whether they may refuse as well."
+ te_lum_stand_events.6.f:0 "\"I am returning your papers unsigned. I don't doubt that the people who sent them believe in this war. I have thought about it for a long time, and I don't believe in killing anyone, and I would be lying if I put on the uniform and hoped to be posted to an office. I know that I am able to say this because people know my name, and that others who feel the same will have a harder time. I will be at my home address all month if you want to send somebody.\""
+ te_lum_stand_events.6.t:0 "Papers Returned"
+ te_lum_stand_events.7.a:0 "Meet the [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] delegation, and promise changes."
+ te_lum_stand_events.7.b:0 "Nobody can be made to compete."
+ te_lum_stand_events.7.c:0 "Bar [SCOPE.sCharacter('te_lum_c').GetLastName] from the team for good."
+ te_lum_stand_events.7.d:0 "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead."
+ te_lum_stand_events.7.f:0 "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\n\n\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\"\n\nThere were questions. The card went back into the pocket, and nobody got an answer."
+ te_lum_stand_events.7.t:0 "The Athlete Who Won't Play"
 
 #
 # TE_MANDATE

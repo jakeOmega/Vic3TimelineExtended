@@ -11,6 +11,17 @@
 # percent (160 = 1.6), and the most any one country's chance can be.
 te_lum_world_births = 160
 te_lum_birth_max = 40
+# The same for stars, who are counted apart: a new star makes no scientist less likely.
+te_lum_star_births = 60
+te_lum_star_max = 25
+# Months an athlete stays at the top.
+te_lum_athlete_months = 120
+# What a star's field is worth: up to this for the size of it, and this for the
+# country's fit in the matching specialty of Cultural Hegemony.
+te_lum_star_field = 20
+te_lum_star_fit = 10
+# A star athlete's weight on the country's bids for the Games and the Cup.
+te_lum_athlete_bid = 1.1
 # How many the world starts with, as years of births rolled at once.
 te_lum_start_years = 8
 
@@ -125,31 +136,31 @@ te_lum_births_base = {
 te_lum_births = {
 	value = te_lum_births_base
 	if = {
-		limit = { te_lum_all_kinds >= 1 }
+		limit = { te_lum_learned >= 1 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 2 }
+		limit = { te_lum_learned >= 2 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 3 }
+		limit = { te_lum_learned >= 3 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 4 }
+		limit = { te_lum_learned >= 4 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 5 }
+		limit = { te_lum_learned >= 5 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 6 }
+		limit = { te_lum_learned >= 6 }
 		multiply = 0.75
 	}
 	if = {
-		limit = { te_lum_all_kinds >= 7 }
+		limit = { te_lum_learned >= 7 }
 		multiply = 0.75
 	}
 }
@@ -169,6 +180,143 @@ te_lum_share_art = {
 	value = 100
 	subtract = te_lum_share_sci
 }
+
+# ---- the stars --------------------------------------------------------------
+# Each country's weight: people against 30 million, times how far the average
+# standard of living is above 5, once it knows Film; and up to four times that
+# for its fit in Cinema, Music and Sport.
+te_lum_weight_star = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = film }
+		add = total_population
+		divide = {
+			value = total_population
+			add = 30000000
+		}
+		multiply = {
+			value = average_sol
+			subtract = 5
+			divide = 10
+			min = 0
+			max = 2
+		}
+		multiply = {
+			value = 1
+			add = ch_sp_cinema_fit_value
+			add = ch_sp_music_fit_value
+			add = ch_sp_sport_fit_value
+		}
+	}
+}
+te_lum_stars_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_ps }
+		add = var:te_lum_ps
+	}
+}
+te_lum_stars_born = {
+	value = te_lum_stars_base
+	if = {
+		limit = { te_lum_n_star_value >= 1 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 2 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 3 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 4 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 5 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 6 }
+		multiply = 0.75
+	}
+	if = {
+		limit = { te_lum_n_star_value >= 7 }
+		multiply = 0.75
+	}
+}
+te_lum_stars_cut = {
+	value = te_lum_stars_born
+	subtract = te_lum_stars_base
+}
+# The odds of each kind, in percent: one part each, and three more for the fit
+# in its specialty. A singer needs Mass Media.
+te_lum_part_film = {
+	value = ch_sp_cinema_fit_value
+	multiply = 3
+	add = 1
+}
+te_lum_part_song = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = mass_media }
+		add = ch_sp_music_fit_value
+		multiply = 3
+		add = 1
+	}
+}
+te_lum_part_sport = {
+	value = ch_sp_sport_fit_value
+	multiply = 3
+	add = 1
+}
+te_lum_parts = {
+	value = te_lum_part_film
+	add = te_lum_part_song
+	add = te_lum_part_sport
+}
+te_lum_share_film = {
+	value = te_lum_part_film
+	multiply = 100
+	divide = te_lum_parts
+	round = yes
+}
+te_lum_share_song = {
+	value = te_lum_part_song
+	multiply = 100
+	divide = te_lum_parts
+	round = yes
+}
+te_lum_share_sport = {
+	value = 100
+	subtract = te_lum_share_film
+	subtract = te_lum_share_song
+}
+# A singer's among those who are no film star.
+te_lum_roll_song = {
+	value = te_lum_part_song
+	multiply = 100
+	divide = {
+		value = te_lum_part_song
+		add = te_lum_part_sport
+	}
+	round = yes
+}
+te_lum_roll_star_high = {
+	value = te_lum_stars_born
+	divide = 1.2
+	round = yes
+	max = 100
+}
+te_lum_roll_star_low = {
+	value = te_lum_stars_born
+	divide = 0.12
+	round = yes
+	max = 100
+}
+
 # The month's roll in two halves, so that no fraction reaches a chance
 # (scripting_best_practices.md, "A Per-Mille Chance"): behind a 10% roll from
 # 12% a year, behind a 1% roll below it.
@@ -206,9 +354,21 @@ te_lum_n_art_value = {
 		add = var:te_lum_n_art
 	}
 }
-te_lum_all_kinds = {
+te_lum_n_star_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_n_star }
+		add = var:te_lum_n_star
+	}
+}
+# Scientists and artists, whose number makes the next of them less likely.
+te_lum_learned = {
 	value = te_lum_n_sci_value
 	add = te_lum_n_art_value
+}
+te_lum_all_kinds = {
+	value = te_lum_learned
+	add = te_lum_n_star_value
 }
 # The world's, and our place among the countries that have any.
 te_lum_world_n = {
@@ -242,6 +402,28 @@ te_lum_bonus_art = {
 	}
 	multiply = 5
 }
+# Each of a star's two bonuses.
+te_lum_bonus_star = {
+	value = 0
+	if = {
+		limit = { has_variable = te_lum_b_star }
+		add = var:te_lum_b_star
+	}
+	multiply = 3
+}
+# 1 once stars can appear here, or one lives here: the overview's row of them.
+te_lum_star_shown = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				has_technology_researched = film
+				te_lum_n_star_value > 0
+			}
+		}
+		value = 1
+	}
+}
 
 # ---- how much a country appeals to scope:te_lum_c ---------------------------
 
@@ -253,6 +435,10 @@ te_lum_same_kind = {
 		value = te_lum_n_sci_value
 	}
 	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_star } }
+		value = te_lum_n_star_value
+	}
+	if = {
 		limit = { scope:te_lum_c.owner = this }
 		subtract = 1
 	}
@@ -260,7 +446,8 @@ te_lum_same_kind = {
 }
 
 # The pull of the field: up to 20 for the world's most university or arts
-# academy levels, 25% less for each of their kind already here.
+# academy levels, 25% less for each of their kind already here. A star's is
+# te_lum_star_scale and the fit instead, up to 30.
 te_lum_t_field = {
 	value = 0
 	if = {
@@ -290,6 +477,22 @@ te_lum_t_field = {
 	max = 1
 	multiply = 20
 	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_star } }
+		value = te_lum_star_scale
+		multiply = te_lum_star_field
+		add = {
+			value = te_lum_star_fit_here
+			multiply = te_lum_star_fit
+		}
+	}
+	multiply = te_lum_crowd
+	round = yes
+}
+
+# What is left of a field's pull with others of their kind here: 25% less each.
+te_lum_crowd = {
+	value = 1
+	if = {
 		limit = { te_lum_same_kind >= 1 }
 		multiply = 0.75
 	}
@@ -317,7 +520,65 @@ te_lum_t_field = {
 		limit = { te_lum_same_kind >= 7 }
 		multiply = 0.75
 	}
-	round = yes
+}
+
+# The size of scope:te_lum_c's field here against the world's most: what the
+# specialty of the same name counts (te_lum_world_year). From 0 to 1.
+te_lum_star_scale = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = { var:te_lum_job ?= 21 }
+			has_variable = te_lum_f_film
+			has_global_variable = te_lum_f_film_max
+		}
+		add = var:te_lum_f_film
+		divide = {
+			value = global_var:te_lum_f_film_max
+			min = 1
+		}
+	}
+	else_if = {
+		limit = {
+			scope:te_lum_c = { var:te_lum_job ?= 22 }
+			has_variable = te_lum_f_song
+			has_global_variable = te_lum_f_song_max
+		}
+		add = var:te_lum_f_song
+		divide = {
+			value = global_var:te_lum_f_song_max
+			min = 1
+		}
+	}
+	else_if = {
+		limit = {
+			scope:te_lum_c = { var:te_lum_job ?= 23 }
+			has_variable = te_lum_f_sport
+			has_global_variable = te_lum_f_sport_max
+		}
+		add = var:te_lum_f_sport
+		divide = {
+			value = global_var:te_lum_f_sport_max
+			min = 1
+		}
+	}
+	max = 1
+}
+# This country's fit in the specialty of scope:te_lum_c's field, from 0 to 1.
+te_lum_star_fit_here = {
+	value = 0
+	if = {
+		limit = { scope:te_lum_c = { var:te_lum_job ?= 21 } }
+		value = ch_sp_cinema_fit_value
+	}
+	else_if = {
+		limit = { scope:te_lum_c = { var:te_lum_job ?= 22 } }
+		value = ch_sp_music_fit_value
+	}
+	else_if = {
+		limit = { scope:te_lum_c = { var:te_lum_job ?= 23 } }
+		value = ch_sp_sport_fit_value
+	}
 }
 
 # How far the country accepts them.
@@ -341,7 +602,7 @@ te_lum_t_accept = {
 	}
 }
 
-# What may be said and printed.
+# What may be said and printed. It counts half for a star.
 te_lum_t_free = {
 	value = 0
 	if = {
@@ -356,17 +617,61 @@ te_lum_t_free = {
 		limit = { has_law = law_type:law_protected_speech }
 		value = 10
 	}
+	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_star } }
+		divide = 2
+		round = yes
+	}
 }
 
 # How well people live there: 1 for every 2 points of average standard of
-# living above 8, at most 10.
+# living above 8, at most 10. It counts double for a star.
 te_lum_t_pay = {
 	value = average_sol
 	subtract = 8
 	divide = 2
 	min = 0
 	max = 10
+	if = {
+		limit = { scope:te_lum_c = { has_role = character_role_te_star } }
+		multiply = 2
+	}
 	round = yes
+}
+
+# What the state takes of a star's fortune, by the law; under the full Tax Code,
+# which has one law for all, by the tax on dividends that each law levies at a
+# medium level (10% and 20%, in the code's steps).
+te_lum_t_tax = {
+	value = 0
+	if = {
+		limit = {
+			scope:te_lum_c = { has_role = character_role_te_star }
+			OR = {
+				has_law = law_type:law_graduated_taxation
+				AND = {
+					has_law = law_type:law_te_tax_code
+					has_variable = te_tax_en_div
+					var:te_tax_en_div >= 8
+				}
+			}
+		}
+		value = -10
+	}
+	else_if = {
+		limit = {
+			scope:te_lum_c = { has_role = character_role_te_star }
+			OR = {
+				has_law = law_type:law_proportional_taxation
+				AND = {
+					has_law = law_type:law_te_tax_code
+					has_variable = te_tax_en_div
+					var:te_tax_en_div >= 4
+				}
+			}
+		}
+		value = -5
+	}
 }
 
 # A tongue they can work in, away from home.
@@ -438,6 +743,7 @@ te_lum_appeal = {
 	add = te_lum_t_accept
 	add = te_lum_t_free
 	add = te_lum_t_pay
+	add = te_lum_t_tax
 	add = te_lum_t_lang
 	add = te_lum_t_peace
 	add = te_lum_t_ties
@@ -495,7 +801,7 @@ te_lum_gap = {
 	}
 }
 
-# The four differences a reason is picked from: how far home trails on each.
+# The differences a reason is picked from: how far home trails on each.
 te_lum_d_free = {
 	value = var:te_lum_b_free
 	subtract = var:te_lum_h_free
@@ -511,6 +817,10 @@ te_lum_d_field = {
 te_lum_d_pay = {
 	value = var:te_lum_b_pay
 	subtract = var:te_lum_h_pay
+}
+te_lum_d_tax = {
+	value = var:te_lum_b_tax
+	subtract = var:te_lum_h_tax
 }
 te_lum_d_stand = {
 	value = var:te_lum_b_stand
@@ -528,12 +838,17 @@ te_lum_fix_levels = {
 	add = 1
 	min = 5
 	divide = 20
+	divide = owner.te_lum_crowd
 	multiply = te_lum_fix_max
 	ceiling = yes
 	max = te_lum_fix_room
 }
 te_lum_fix_max = {
 	value = global_var:te_lum_arts_max
+	if = {
+		limit = { has_role = character_role_te_star }
+		value = global_var:te_lum_f_film_max
+	}
 	if = {
 		limit = { has_role = character_role_te_scientist }
 		value = global_var:te_lum_uni_max
@@ -556,13 +871,48 @@ te_lum_fix_room = {
 		}
 		subtract = owner.var:te_lum_arts
 	}
+	else_if = {
+		limit = {
+			var:te_lum_job ?= 21
+			owner = { has_variable = te_lum_f_film }
+		}
+		subtract = owner.var:te_lum_f_film
+	}
+	else_if = {
+		# No building makes a singer's field or an athlete's.
+		limit = { has_role = character_role_te_star }
+		value = 0
+	}
 	min = 0
 }
 te_lum_fix_points = {
 	value = te_lum_fix_levels
 	divide = te_lum_fix_max
 	multiply = 20
+	multiply = owner.te_lum_crowd
 	round = yes
+}
+# What Protected Speech gives them.
+te_lum_free_most = {
+	value = 10
+	if = {
+		limit = { has_role = character_role_te_star }
+		value = 5
+	}
+}
+# What the rest of a full fit in their specialty would add for a star at home.
+te_lum_fix_fit = {
+	value = 1
+	subtract = owner.te_lum_star_fit_here
+	multiply = te_lum_star_fit
+	multiply = owner.te_lum_crowd
+	round = yes
+	min = 0
+}
+# Whoever made their name this month or before has had an athlete's career.
+te_lum_career_since = {
+	value = te_history_month_index
+	subtract = te_lum_athlete_months
 }
 
 # The orders of the country's own list: 1 At Risk, 2 Kind, 3 Newest.

@@ -4,11 +4,12 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 ## Purpose and Design
 
-**What it is:** named scientists and artists, as characters. A country with good schools produces them, each gives the
-country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
+**What it is:** named scientists, artists and stars, as characters. A country with good schools produces the first two
+and a rich, populous one the third, each gives the country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
 what drives them away, and invites others' with Offer a Chair. Approved by the owner on 2026-12-22 from a proposal and
 a mock-up. The World Prize is the second step ([`world_events.md`](world_events.md)), the
-public stands the third; pioneers and stars are not built.
+public stands the third, stars the fourth (approved 2026-12-23 from [a proposal](https://claude.ai/artifact/L4e3CqCuExRLtxyeiJsnsT)); its other half, pioneers,
+is not built.
 
 **The owner's rulings (2026-12-22):** a country's strength in a luminary's field draws them; the panel uses the game's
 own modifier names; the biggest reason for leaving is named as such; an offer can be paid in money or in Soft Power,
@@ -16,7 +17,7 @@ and the money price is never a share of GDP; no event tells of a departure, only
 
 **Files:** `te_lum_*` in `common/` (`script_values`, `scripted_triggers`, `scripted_effects`, `on_actions`,
 `scripted_guis`, `customizable_localization`, `messages`), `common/character_roles/te_luminary_roles.txt`, the two
-modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, `gui/te_luminaries.gui`, and
+modifiers `te_lum_scientists` and `te_lum_artists` (`te_lum_stars` for the third kind), the alert `te_lum_leaving`, `gui/te_luminaries.gui`, and
 `test_luminaries.py`. Every variable is listed at the head of `te_lum_effects.txt`.
 
 ## Who Appears
@@ -35,16 +36,35 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
   states. None is a character of the base game's own. They live by the same rules as everyone, and generated people
   take over as they die. A rule switched on later rolls eight years of births at once instead (`te_lum_world_start`).
 
+## Stars
+
+Film stars (job 21), singers (22) and athletes (23), role `character_role_te_star`. Each gives `te_lum_stars`: +3% Mass
+Migration Attraction and +3% Cultural Pull.
+
+- **Counted apart.** A new star makes no scientist or artist less likely: `te_lum_births` is cut by `te_lum_learned`
+  (scientists and artists), `te_lum_stars_born` by the stars.
+- **Weight** (`te_lum_weight_star`), once a country knows Film: population against 30 million, times the average
+  standard of living above 5, times one plus its fit in Cinema, Music and Sport. The world has `te_lum_star_births`
+  (60%) a year, a country at most 25%. The kind is drawn by one part each, plus three for the fit; singers need Mass
+  Media. They come from any pop, 40% are women, 20% are made pacifist, and half are in the Trade Unions.
+- **Their field** is up to 20 for its size here against the world's most, which is what the specialty counts
+  (`ch_sp_cinema_field`, `ch_sp_music_field`, `ch_sp_sport_field`, stored yearly as `te_lum_f_*`), and up to 10 for the
+  country's fit in that specialty; both 25% less for each other star there.
+- **Athletes** retire ten years after they appear (`te_lum_retire`), and while one lives in a country its bids for the
+  Games and the Cup weigh 10% more (`te_lum_athlete`, `te_lum_athlete_bid`).
+- **The World Prize** doesn't consider them.
+
 ## Appeal and Leaving
 
 `te_lum_appeal` is a country-scope value that reads `scope:te_lum_c`: 40, plus
 
 | Term | Range |
 |---|---|
-| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 |
+| Strength in their field: levels against the world's most, 25% less for each other luminary of the kind there | 0 to 20 (a star 0 to 30) |
 | Acceptance of their culture | -30 to 0 |
-| Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10 | -20 to 10 |
-| Average standard of living | 0 to 10 |
+| Free speech: Outlawed Dissent -20, Censorship -15, Right of Assembly 0, Protected Speech +10; half for a star | -20 to 10 |
+| Average standard of living | 0 to 10 (a star 0 to 20) |
+| Taxes, for a star only: Graduated Taxation -10, Proportional Taxation -5; under the full Tax Code, a dividend tax of 20% and 10% | -10 to 0 |
 | A shared language, abroad | 5 |
 | War | -10 |
 | Ties, where they live | 20 |
@@ -80,6 +100,9 @@ speaking up. One takes at most two stands in a career (`te_lum_st_n`), and a cou
 | `.2` | A jingoist or fascist scientist, with a nuclear program possible | Back them (program 10% faster, taboo -1), decline (they may try again: the stand isn't counted), rebuke them (Armed Forces, hurt) |
 | `.3` | An ethno-nationalist or fascist scientist, with a cultural majority or fascist movement | Ignore the politics (movement grows), denounce them (it shrinks and hardens, hurt), an official post (authority, it grows more) |
 | `.4` | A novelist, poet or playwright under Censorship or Outlawed Dissent, with a movement in `te_lum_book_movement` | Lift the ban (authority), let it stand (movement famous and angrier), exile them (they move abroad, 50 Soft Power) |
+| `.5` | A film star or singer who is no pacifist, at war | Send them on tour (10% less war support lost to casualties until the peace, 5% chance they are killed), keep them home (Armed Forces) |
+| `.6` | A pacifist or humanitarian star, at war | Excuse them (5% more war support lost to casualties until the peace), bring charges (radicals, hurt) |
+| `.7` | An athlete whose culture we discriminate against, while the Games or the Cup are ours | Promise changes (their culture's acceptance +5, Petty Bourgeoisie), let them stay away (-3% prestige), bar them (their people's radicals, hurt) |
 
 An answer they take well or badly is stored on them (`te_lum_st_c`, `te_lum_st_v`) and is the appeal term
 `te_lum_t_stand`; the term can be the biggest reason they leave (`te_lum_why` 6). The modifiers last five years, under

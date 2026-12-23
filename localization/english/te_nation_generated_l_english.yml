@@ -78,6 +78,8 @@
  te_nation_type_country_liberty_desire_add_tt:0 "$country_liberty_desire_add_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_liberty_desire_add')]"
  te_nation_type_country_loan_interest_rate_add:0 "$country_loan_interest_rate_add$: #v [Country.GetModifier.GetFormattedValueFor('country_loan_interest_rate_add')]#!"
  te_nation_type_country_loan_interest_rate_add_tt:0 "$country_loan_interest_rate_add_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_loan_interest_rate_add')]"
+ te_nation_type_country_mass_migration_attraction_mult:0 "$country_mass_migration_attraction_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_mass_migration_attraction_mult')]#!"
+ te_nation_type_country_mass_migration_attraction_mult_tt:0 "$country_mass_migration_attraction_mult_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_mass_migration_attraction_mult')]"
  te_nation_type_country_minting_add:0 "$country_minting_add$: #v [Country.GetModifier.GetFormattedValueFor('country_minting_add')]#!"
  te_nation_type_country_minting_add_tt:0 "$country_minting_add_desc$\n$TOOLTIP_DELIMITER$\n[Country.GetModifier.GetTooltipFor('country_minting_add')]"
  te_nation_type_country_minting_mult:0 "$country_minting_mult$: #v [Country.GetModifier.GetFormattedValueFor('country_minting_mult')]#!"

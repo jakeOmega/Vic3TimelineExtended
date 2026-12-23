@@ -219,6 +219,11 @@ ch_we_games_quality = {
 		limit = { has_variable = ch_we_games_hosted }
 		multiply = ch_we_repeat_factor
 	}
+	# A star athlete lives here (te_lum_count).
+	if = {
+		limit = { has_variable = te_lum_athlete }
+		multiply = te_lum_athlete_bid
+	}
 }
 
 ch_we_games_wsum = {
@@ -302,6 +307,11 @@ ch_we_cup_quality = {
 	if = {
 		limit = { has_variable = ch_we_cup_hosted }
 		multiply = ch_we_repeat_factor
+	}
+	# A star athlete lives here (te_lum_count).
+	if = {
+		limit = { has_variable = te_lum_athlete }
+		multiply = te_lum_athlete_bid
 	}
 }
 

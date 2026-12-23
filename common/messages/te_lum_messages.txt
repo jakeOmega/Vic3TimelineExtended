@@ -39,3 +39,10 @@ te_lum_offer_lapsed = {
 	notification_type = feed
 	color = neutral
 }
+
+te_lum_retired = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
