@@ -138,6 +138,21 @@ class WindowTest(unittest.TestCase):
                 if mode != "2":
                     self.assertIn(f"ScriptValue('te_we_{key}_mode'), '(CFixedPoint){mode}'", WINDOW)
 
+    def test_the_calendar_compares_years_as_numbers(self):
+        """`var:x = { value = ... }` in a limit opens a scope and is true for every year (seen in game 2026-12-23)."""
+        for name in ("te_we_mark", "te_we_mark_prize"):
+            self.assertNotRegex(block(EFFECTS, name), r"var:te_wy_y = \{")
+            self.assertRegex(block(EFFECTS, name), r"(?s)var:te_wy_y >= (\S+)\s*var:te_wy_y <= \1")
+
+    def test_nothing_is_said_before_there_is_something_to_say(self):
+        self.assertLess(block(CUSTOM, "te_wp_founder_line").index("te_wp_founder_none"),
+                        block(CUSTOM, "te_wp_founder_line").index("te_wp_founder_gone"))
+        for n in (1, 2, 3, 4):
+            shown = WINDOW.index(f"ScriptValue('te_we_past_any_{n}')")
+            self.assertLess(shown, WINDOW.index(f"GetList('te_we_past_{n}')"))
+        for key in CODES:
+            self.assertIn("te_cultural_hegemony_on = yes", block(VALUES, f"te_we_{key}_mode"))
+
     def test_every_custom_loc_line_exists(self):
         for key in re.findall(r"localization_key = ([\w.]+)", CUSTOM):
             with self.subTest(key=key):

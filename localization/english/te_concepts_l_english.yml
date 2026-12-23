@@ -3876,6 +3876,7 @@
  te_visa_waiver_article_short_desc:0 "Citizens of both countries will visit each other without visas"
  te_visa_waiver_desc:0 "A mutual agreement that lets the citizens of two countries visit each other without a visa. It covers visits only. Settling in the other country still takes what its migration laws ask."
  te_visa_waiver_effects_desc:0 "• $te_visa_waiver_tourism_tt$\n• Improves relations over time (at most +40).\n• Ends if the two countries go to war or either enacts $law_closed_borders$."
+ te_we_off:0 "This game has no Cultural Hegemony."
  te_we_open:0 "Open World Events"
  te_we_standing:0 "When bids are next called"
  te_we_title:0 "World Events"

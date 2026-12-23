@@ -45,11 +45,18 @@ def loc():
 
 
 class TickTests(unittest.TestCase):
-    def test_the_world_ticks_once_a_month_behind_a_lock(self):
-        hook = read(ON_ACTIONS)
-        self.assertRegex(hook, r"(?s)limit = \{ NOT = \{ has_global_variable = ch_we_tick_lock \} \}\s*"
-                               r"set_global_variable = \{ name = ch_we_tick_lock value = yes days = 25 \}\s*"
-                               r"ch_we_monthly = yes")
+    def test_the_world_ticks_on_the_worlds_month(self):
+        """The country pulse falls on a different day per country, so a timed lock behind it lets a tick through every
+        25 days or so."""
+        self.assertNotIn("ch_we_monthly = yes", read(ON_ACTIONS))
+        hook = read(ON_ACTIONS.with_name("te_world_event_on_actions.txt"))
+        self.assertRegex(hook, r"(?s)on_monthly_pulse = \{\s*on_actions = \{ te_we_month_on_action \}")
+        self.assertRegex(block(hook, "te_we_month_on_action"), r"(?s)ch_we_monthly = yes.*te_we_month = yes")
+
+    def test_the_fair_waits_until_someone_can_bid(self):
+        monthly = block(read(EFFECTS), "ch_we_monthly")
+        self.assertRegex(monthly, r"(?s)NOT = \{ has_global_variable = ch_we_fair_stage \}\s*"
+                                  r"any_country = \{ ch_we_knows_mass_media = yes \}")
 
     def test_each_event_is_ticked_with_its_own_code(self):
         monthly = block(read(EFFECTS), "ch_we_monthly")

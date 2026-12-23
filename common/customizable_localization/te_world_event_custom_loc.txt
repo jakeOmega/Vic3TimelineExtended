@@ -25,6 +25,10 @@ te_wp_founder_line = {
 	type = country
 	random_valid = no
 	text = {
+		trigger = { NOT = { has_global_variable = te_wp_founded } }
+		localization_key = te_wp_founder_none
+	}
+	text = {
 		trigger = { has_global_variable = te_wp_founder exists = global_var:te_wp_founder }
 		localization_key = te_wp_founder_known
 	}
@@ -263,6 +267,14 @@ te_we_fair_line = {
 	type = country
 	random_valid = no
 	text = {
+		trigger = { NOT = { te_cultural_hegemony_on = yes } }
+		localization_key = te_we_off
+	}
+	text = {
+		trigger = { te_we_fair_mode = 0 te_cultural_hegemony_early = yes }
+		localization_key = te_we_begin_early
+	}
+	text = {
 		trigger = { te_we_fair_mode = 0 }
 		localization_key = te_we_fair_l0
 	}
@@ -325,6 +337,14 @@ te_we_games_line = {
 	type = country
 	random_valid = no
 	text = {
+		trigger = { NOT = { te_cultural_hegemony_on = yes } }
+		localization_key = te_we_off
+	}
+	text = {
+		trigger = { te_we_games_mode = 0 te_cultural_hegemony_early = yes }
+		localization_key = te_we_begin_early
+	}
+	text = {
 		trigger = { te_we_games_mode = 0 }
 		localization_key = te_we_games_l0
 	}
@@ -386,6 +406,10 @@ te_we_cup_chip = {
 te_we_cup_line = {
 	type = country
 	random_valid = no
+	text = {
+		trigger = { NOT = { te_cultural_hegemony_on = yes } }
+		localization_key = te_we_off
+	}
 	text = {
 		trigger = { te_we_cup_mode = 0 }
 		localization_key = te_we_cup_l0

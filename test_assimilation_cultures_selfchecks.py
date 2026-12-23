@@ -1,11 +1,9 @@
 """Assimilation cultures: the TEMPORARY self-checks and the play-test list.
 
-Four engine facts the system rests on that nobody has read in a game
-(docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the third and fourth from Workshop
+Three engine facts the system rests on that nobody has read in a game
+(docs/superpowers/archive/specs/2026-11-25-assimilation-cultures-design.md, "Unverified"; the second and third from Workshop
 reports, 2026-12-04 and 2026-12-10):
 
-* ``hc_define_blocks``: the define ALLOW_ASSIMILATION_REQUIRE_HERITAGE_GROUP stops the engine assimilating
-  a pop into a culture of another heritage group.
 * ``hc_rate_inputs``: from pop scope, the state's assimilation sum includes its country's lines, and the
   per-status assimilation switches read as the Minority Rights laws set them.
 * ``hc_community_lift``: ``add_acceptance`` by the negative of ``cultural_acceptance_delta`` lifts a new
@@ -34,8 +32,6 @@ PLAYTEST = ROOT / "docs/testing/assimilation-cultures-playtest.md"
 
 # name -> (effect, latch, the guard that keeps a degenerate input from giving a verdict)
 CHECKS_BY_NAME = {
-    "hc_define_blocks": ("te_hc_chk_define", "te_hc_chk_define_blocks_done",
-                         r"local_var:te_hc_chk_same > 0 local_var:te_hc_chk_candidates > 0"),
     "hc_rate_inputs": ("te_hc_chk_rate_inputs", "te_hc_chk_rate_inputs_done",
                        r"owner = \{ NOT = \{ modifier:state_assimilation_mult = 0 \} \}"),
     "hc_community_lift": ("te_hc_chk_lift", "te_hc_chk_community_lift_done",
@@ -100,17 +96,6 @@ class VerdictTest(unittest.TestCase):
                 for end in sets:
                     self.assertRegex(text[end:end + 60], rf'^ debug_log = "TE_SELF_CHECK (OK|BROKEN|NOT_JUDGED) {name} ')
 
-    def test_ok_needs_something_to_have_been_blocked(self):
-        # Review, 2026-11-25: "no pop of another group is assimilating" is true by default where there is none
-        # to stop. The OK branch needs candidates, counted by the pass's own test.
-        text = body("te_hc_chk_define")
-        self.assertIn("if = { limit = { te_hc_pop_taken = yes } change_local_variable = { name = te_hc_chk_candidates add = 1 } }", text)
-        ok = text.index('debug_log = "TE_SELF_CHECK OK hc_define_blocks')
-        self.assertIn("local_var:te_hc_chk_same > 0 local_var:te_hc_chk_candidates > 0", text[ok - 260:ok])
-        # The pass's test reads these two scopes, so the walk saves them under the pass's names.
-        self.assertIn("every_country = { save_temporary_scope_as = te_hc_owner", text)
-        self.assertIn("save_temporary_scope_as = te_hc_state", text)
-
     def test_the_rate_check_judges_only_a_state_with_no_line_of_its_own(self):
         # Review, 2026-11-25: a state's own decree or obstinance makes its read non-zero whether or not the
         # country's line reached it. OK is the state's read equal to the country's.
@@ -125,16 +110,6 @@ class VerdictTest(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertRegex(body(effect), guard)
 
-    def test_the_define_check_stops_walking_the_world(self):
-        # No same-group pop assimilating: three tries, then a NOT_JUDGED line and the latch.
-        text = body("te_hc_chk_define")
-        self.assertIn("global_var:te_hc_chk_define_armed >= 3", text)
-        self.assertEqual(len(re.findall(r'debug_log = "TE_SELF_CHECK NOT_JUDGED hc_define_blocks ', text)), 1)
-
-    def test_the_define_check_waits_thirty_days(self):
-        text = body("te_hc_chk_define")
-        self.assertIn("set_global_variable = { name = te_hc_chk_define_wait value = yes days = 30 }", text)
-
     def test_the_printed_globals_are_removed(self):
         text = words(code(CHECKS))
         printed = set(re.findall(r"GetGlobalVariable\('(te_hc_chk_\w+)'\)", text))
@@ -142,13 +117,6 @@ class VerdictTest(unittest.TestCase):
         for name in printed:
             with self.subTest(name=name):
                 self.assertIn(f"remove_global_variable = {name}", text)
-
-    def test_a_global_is_read_only_after_it_is_known_to_exist(self):
-        # te_hc_chk_define_armed is the one global read in a limit that an earlier pulse set.
-        text = body("te_hc_chk_define")
-        read_at = text.index("global_var:te_hc_chk_define_armed >= 3")
-        guard_at = text.index("has_global_variable = te_hc_chk_define_armed NOT = { has_global_variable = te_hc_chk_define_wait }")
-        self.assertLess(guard_at, read_at)
 
 
 class LiftCheckTest(unittest.TestCase):
@@ -209,12 +177,10 @@ class RedirectCheckTest(unittest.TestCase):
 
 
 class HookTest(unittest.TestCase):
-    def test_the_define_and_lift_checks_ride_the_global_monthly_pulse(self):
+    def test_the_lift_check_rides_the_global_monthly_pulse(self):
         text = code(ON_ACTIONS)
         pulse = words(braced(text, r"^on_monthly_pulse\s*=\s*\{"))
-        self.assertEqual(pulse, "on_actions = { te_hc_chk_define_on_action te_hc_chk_lift_on_action }")
-        action = words(braced(text, r"^te_hc_chk_define_on_action\s*=\s*\{"))
-        self.assertEqual(action, "effect = { te_hc_chk_define = yes }")
+        self.assertEqual(pulse, "on_actions = { te_hc_chk_lift_on_action }")
         action = words(braced(text, r"^te_hc_chk_lift_on_action\s*=\s*\{"))
         self.assertEqual(action, "effect = { te_hc_chk_lift = yes }")
 
@@ -246,7 +212,6 @@ class PlaytestListTest(unittest.TestCase):
     def test_the_list_names_the_files_to_delete(self):
         text = read(PLAYTEST)
         self.assertIn(CHECKS.name, text)
-        self.assertIn("te_hc_chk_define_on_action", text)
         self.assertIn("te_hc_chk_lift_on_action", text)
         self.assertIn("te_hc_redirect", text)
 

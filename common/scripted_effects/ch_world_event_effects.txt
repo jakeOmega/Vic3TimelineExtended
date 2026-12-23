@@ -4,14 +4,30 @@
 # awarded by bid. docs/systems/mod_systems/cultural_hegemony.md § World Events.
 # ============================================================================
 
-# Once a month for the world, from the monthly country on-action behind the
-# lock ch_we_tick_lock. Founds each event when its condition first holds, then
-# moves each one on a month.
+# Once a month for the world, from te_we_month_on_action (on_monthly_pulse, no
+# scope). It ran from the monthly country pulse behind a 25-day lock, but that
+# pulse falls on a different day per country, so the world's month came round
+# every 25 days or so. Founds each event when its condition first holds, then
+# moves each one on a month. The Fair and the Games begin once the journal
+# entry can open, since nobody can bid before.
 ch_we_monthly = {
 	if = {
-		limit = { NOT = { has_global_variable = ch_we_fair_stage } }
+		limit = {
+			NOT = { has_global_variable = ch_we_fair_stage }
+			any_country = { ch_we_knows_mass_media = yes }
+		}
 		set_global_variable = { name = ch_we_fair_stage value = 0 }
 		set_global_variable = { name = ch_we_fair_timer value = 6 }
+	}
+	# A save from when the Fair was called from the first month.
+	else_if = {
+		limit = {
+			has_global_variable = ch_we_fair_stage
+			global_var:ch_we_fair_stage < 2
+			NOT = { any_country = { ch_we_knows_mass_media = yes } }
+		}
+		remove_global_variable = ch_we_fair_stage
+		remove_global_variable = ch_we_fair_timer
 	}
 	if = {
 		limit = {
@@ -19,7 +35,8 @@ ch_we_monthly = {
 			any_country = { ch_we_knows_mass_media = yes }
 		}
 		set_global_variable = { name = ch_we_games_stage value = 0 }
-		set_global_variable = { name = ch_we_games_timer value = 6 }
+		# a year behind the Fair's
+		set_global_variable = { name = ch_we_games_timer value = 18 }
 	}
 	if = {
 		limit = {
