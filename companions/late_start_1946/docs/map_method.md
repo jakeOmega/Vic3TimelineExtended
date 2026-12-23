@@ -30,10 +30,16 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 6. **Incorporated or not:** a state is incorporated where its people had the rights and administration of the homeland, and
    otherwise takes a `*`. League mandates, protectorates run directly, occupied land and colonies are unincorporated.
    French Algeria's three departments are incorporated.
+   A homeland's own territory counts as incorporated when national law made it part of the nation and its people full
+   citizens, even without a vote for the legislature: Alaska, Hawaii, Yukon, and the national territories of Argentina,
+   Brazil and Mexico. Canada's Northwest Territories, run from Ottawa by an appointed council, are unincorporated.
 7. **A condominium** goes to the partner that did most of the governing. If they shared it evenly, as in the New Hebrides,
    pick one. The other partner gets a claim, whether or not it disputed anything, and the note says it was ruled jointly.
 8. **Subject or independent:** a country is a subject when a treaty or an occupation gave the overlord formal control of its
    government or foreign affairs. Aid, influence or troops nearby don't make one, so Tabriz and Mahabad are independent.
+   Canada, Australia, New Zealand and South Africa are the exception: they ran their own foreign policy, but stay British
+   `dominion`s, their title at the time. The main mod gives a dominion its own UN seat. Jake may change this at the end of
+   phase 1.
 9. A country holds at most one part of a state region, and it can't be half incorporated. Homelands stay vanilla's until
    phase 3.
 
@@ -128,8 +134,10 @@ Run the tool from the repository root as `python3 companions/late_start_1946/too
 1. Start from the branch `claude/project-thread-a5tyxd`. Change only your group's files in `data/`, and what the tool
    writes from them.
 2. `report <group>` lists the rows with no source. `where <area or state>` lists each province's old owner and center.
-3. Compare the draft's borders with modern ones first: test each province's center against Natural Earth's countries
-   (public domain), and explain or fix every difference. The game's regions often reach across a border.
+3. Compare the draft's borders with modern ones first, and explain or fix every difference, because the game's regions
+   often reach across a border. Use `late_start_1946/tools/match_borders.py` in the project's files: it lines up Natural
+   Earth's countries (public domain) with the provinces before comparing. Never move a province on its center alone. The
+   coordinates drift by up to 0.35 degrees, enough to put a province by a border on the wrong side.
 4. Check each owner, split, subject and new country against sources. Then go through the region's open disputes on that
    date and add the claims.
 5. Run the tool with no argument to write the game files. It prints what is wrong in the tables, such as a claim by a
