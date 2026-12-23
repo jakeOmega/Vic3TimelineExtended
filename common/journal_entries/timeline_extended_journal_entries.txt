@@ -664,7 +664,12 @@ je_create_new_religion = {
 		effect = {
 			hidden_effect = { set_variable = { name = te_cr_result value = 1 } }
 			show_as_tooltip = {
-				add_modifier = { name = te_cr_national_church }
+				if = {
+					limit = { te_cr_on_hallowed_ground = yes }
+					custom_tooltip = TE_CR_HALLOWED_GROUND_TT
+					add_modifier = { name = te_cr_hallowed_ground }
+				}
+				else = { add_modifier = { name = te_cr_national_church } }
 				if = {
 					limit = { te_cr_origin_is = { N = 3 } }
 					add_modifier = { name = te_cr_peoples_church }

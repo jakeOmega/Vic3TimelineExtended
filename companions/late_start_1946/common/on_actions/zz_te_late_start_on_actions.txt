@@ -9,6 +9,8 @@ on_game_started_after_lobby = {
 on_monthly_pulse = {
 	on_actions = {
 		te_late_start_selfcheck_month
+		te_late_start_united_nations
+		te_late_start_settlements
 	}
 }
 
@@ -89,6 +91,170 @@ te_late_start_selfcheck_month = {
 			c:CHI ?= { te_late_start_log_balance = yes }
 			c:HND ?= { te_late_start_log_balance = yes }
 			c:JAP ?= { te_late_start_log_balance = yes }
+		}
+	}
+}
+
+# The United Nations stood from October 24, 1945. The main mod gives a country its entry in the first months, so the
+# founding waits for America's entry, and each founding member joins once it has its own. The invitations of a founding
+# in play (un_charter_invitations) are left out. A colony such as British India was a member too, but the mod only seats
+# countries with a foreign policy of their own.
+te_late_start_united_nations = {
+	effect = {
+		if = {
+			limit = {
+				game_date < 1947.1.1
+				NOT = { has_global_variable = un_founded }
+				c:USA ?= { has_journal_entry = je_united_nations }
+			}
+			c:USA = { un_found_organisation = { AUTHORITY = un_founding_authority } }
+			set_global_variable = te_late_start_un_founded
+		}
+		if = {
+			limit = {
+				game_date < 1947.1.1
+				has_global_variable = te_late_start_un_founded
+				has_global_variable = un_founded
+			}
+			te_late_start_join_un = { TAG = GBR SEAT = yes }
+			te_late_start_join_un = { TAG = FRA SEAT = yes }
+			te_late_start_join_un = { TAG = RUS SEAT = yes }
+			te_late_start_join_un = { TAG = CHI SEAT = yes }
+			te_late_start_join_un = { TAG = ARG SEAT = no }
+			te_late_start_join_un = { TAG = BEL SEAT = no }
+			te_late_start_join_un = { TAG = BOL SEAT = no }
+			te_late_start_join_un = { TAG = BRZ SEAT = no }
+			te_late_start_join_un = { TAG = CAN SEAT = no }
+			te_late_start_join_un = { TAG = CHL SEAT = no }
+			te_late_start_join_un = { TAG = CLM SEAT = no }
+			te_late_start_join_un = { TAG = COS SEAT = no }
+			te_late_start_join_un = { TAG = CUB SEAT = no }
+			te_late_start_join_un = { TAG = CZH SEAT = no }
+			te_late_start_join_un = { TAG = DEN SEAT = no }
+			te_late_start_join_un = { TAG = DOM SEAT = no }
+			te_late_start_join_un = { TAG = ECU SEAT = no }
+			te_late_start_join_un = { TAG = EGY SEAT = no }
+			te_late_start_join_un = { TAG = ELS SEAT = no }
+			te_late_start_join_un = { TAG = ETH SEAT = no }
+			te_late_start_join_un = { TAG = GRE SEAT = no }
+			te_late_start_join_un = { TAG = GUA SEAT = no }
+			te_late_start_join_un = { TAG = HAI SEAT = no }
+			te_late_start_join_un = { TAG = HON SEAT = no }
+			te_late_start_join_un = { TAG = HND SEAT = no }
+			te_late_start_join_un = { TAG = IRQ SEAT = no }
+			te_late_start_join_un = { TAG = PER SEAT = no }
+			te_late_start_join_un = { TAG = LEB SEAT = no }
+			te_late_start_join_un = { TAG = LIB SEAT = no }
+			te_late_start_join_un = { TAG = LUX SEAT = no }
+			te_late_start_join_un = { TAG = MEX SEAT = no }
+			te_late_start_join_un = { TAG = NET SEAT = no }
+			te_late_start_join_un = { TAG = NZL SEAT = no }
+			te_late_start_join_un = { TAG = AST SEAT = no }
+			te_late_start_join_un = { TAG = NIC SEAT = no }
+			te_late_start_join_un = { TAG = NOR SEAT = no }
+			te_late_start_join_un = { TAG = PNM SEAT = no }
+			te_late_start_join_un = { TAG = PRG SEAT = no }
+			te_late_start_join_un = { TAG = PEU SEAT = no }
+			te_late_start_join_un = { TAG = PHI SEAT = no }
+			te_late_start_join_un = { TAG = POL SEAT = no }
+			te_late_start_join_un = { TAG = SAF SEAT = no }
+			te_late_start_join_un = { TAG = SYR SEAT = no }
+			te_late_start_join_un = { TAG = ARA SEAT = no }
+			te_late_start_join_un = { TAG = TUR SEAT = no }
+			te_late_start_join_un = { TAG = URU SEAT = no }
+			te_late_start_join_un = { TAG = VNZ SEAT = no }
+			te_late_start_join_un = { TAG = YUG SEAT = no }
+		}
+	}
+}
+
+# The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose
+# countries are gone by then does nothing.
+te_late_start_settlements = {
+	effect = {
+		# Britain left Iran by the treaty's date, March 2, 1946
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_britain_left_iran }
+				exists = c:GBR
+				exists = c:PER
+			}
+			set_global_variable = te_late_start_britain_left_iran
+			c:GBR = { te_late_start_leave_iran = yes }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.2.20
+				NOT = { has_global_variable = te_late_start_sent_1 }
+				exists = c:RUS
+			}
+			set_global_variable = te_late_start_sent_1
+			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.10.20
+				NOT = { has_global_variable = te_late_start_sent_8 }
+				exists = c:NET
+			}
+			set_global_variable = te_late_start_sent_8
+			c:NET = { trigger_event = { id = te_late_start.8 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1946.11.20
+				NOT = { has_global_variable = te_late_start_sent_2 }
+				exists = c:PER
+				has_global_variable = te_late_start_iran_evacuated
+			}
+			set_global_variable = te_late_start_sent_2
+			c:PER = { trigger_event = { id = te_late_start.2 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.1.20
+				NOT = { has_global_variable = te_late_start_sent_3 }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_3
+			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.5.20
+				NOT = { has_global_variable = te_late_start_sent_4 }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_4
+			c:GBR = { trigger_event = { id = te_late_start.4 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1947.10.20
+				NOT = { has_global_variable = te_late_start_sent_5 }
+				exists = c:GBR
+			}
+			set_global_variable = te_late_start_sent_5
+			c:GBR = { trigger_event = { id = te_late_start.5 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1949.4.20
+				NOT = { has_global_variable = te_late_start_sent_6 }
+				exists = c:USA
+			}
+			set_global_variable = te_late_start_sent_6
+			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
+		}
+		if = {
+			limit = {
+				game_date >= 1949.10.20
+				NOT = { has_global_variable = te_late_start_sent_9 }
+				exists = c:NET
+			}
+			set_global_variable = te_late_start_sent_9
+			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
 		}
 	}
 }

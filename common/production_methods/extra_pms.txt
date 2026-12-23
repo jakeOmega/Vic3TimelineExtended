@@ -25966,6 +25966,33 @@ pm_consciousness_network_social_control = {
 	}
 }
 
+# Communion mode: a state's faith joins the minds instead of its police or its public.
+pm_consciousness_network_communion = {
+	texture = "gfx/interface/icons/production_method_icons/pm_consciousness_network_open.dds"
+
+	unlocking_laws = {
+		law_state_religion
+		# State Religion's variants, named one by one (a list matches exact keys)
+		law_caesaropapism
+		law_millet_system
+		law_people_of_the_book
+	}
+
+	state_modifiers = {
+		workforce_scaled = {
+			state_standard_of_living_add = 1
+		}
+	}
+
+	country_modifiers = {
+		workforce_scaled = {
+			country_authority_add = 50
+			state_conversion_mult = 0.5
+			interest_group_ig_devout_pol_str_mult = 0.15
+		}
+	}
+}
+
 ############ MILITARY BASE
 
 pm_military_base = {

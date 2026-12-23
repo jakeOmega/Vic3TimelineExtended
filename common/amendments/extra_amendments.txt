@@ -1641,6 +1641,25 @@ amendment_langreform_simplification = {
 	amendment_activism_multiplier = 0
 }
 
+# In Simplification's company, for a country that may change its writing
+# (te_langreform_national_script_open).
+amendment_langreform_national_script = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		country_institution_cost_institution_schools_mult = -0.2
+		state_education_access_add = 0.05
+		state_assimilation_mult = 0.05
+		country_primary_culture_fervor_from_laws_add = 10
+		interest_group_ig_devout_approval_add = -2
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
 # --- Event 26: Language Academy (mutually exclusive – pick one) ---
 
 amendment_langreform_powerful_academy = {
@@ -1823,13 +1842,52 @@ amendment_collective_patrician_council = {
 		country_aristocrats_pol_str_mult = 0.15
 		country_capitalists_pol_str_mult = 0.15
 	}
-	possible = { collective_governance_is_patrician = yes }
+	possible = { collective_governance_is_plain_patrician = yes }
 	would_sponsor = { always = no }
 	ai_will_revoke = { always = no }
 	can_repeal = {
 		custom_tooltip = {
 			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
-			NOT = { collective_governance_is_patrician = yes }
+			NOT = { collective_governance_is_plain_patrician = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+# The Patrician Council's two variants (collective_governance_variant_triggers.txt).
+amendment_collective_senatorial_republic = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		country_aristocrats_pol_str_mult = 0.2
+		country_officers_pol_str_mult = 0.1
+		country_prestige_mult = 0.05
+	}
+	possible = { collective_governance_is_senatorial = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_senatorial = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_collective_serene_republic = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		country_capitalists_pol_str_mult = 0.2
+		country_aristocrats_pol_str_mult = 0.05
+		state_trade_advantage_mult = 0.05
+	}
+	possible = { collective_governance_is_serene = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_serene = yes }
 		}
 	}
 	amendment_activism_multiplier = 0

@@ -18,6 +18,14 @@ MOD = REPO / "companions" / "late_start_1946"
 
 # What tools/build_economy.py writes. It needs SciPy, which CI does not have, so EconomyTest reads its files instead.
 ECONOMY = ("pops", "population", "buildings", "production_methods")
+# Written by hand, unlike everything else in the history and localization folders
+BY_HAND = (
+    "common/history/extra_history.txt",
+    "common/history/diplomacy/te_late_start_relations.txt",
+    "common/history/treaties/te_late_start_treaties.txt",
+    "common/history/power_blocs/te_late_start_power_blocs.txt",
+    "localization/english/te_late_start_l_english.yml",
+)
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
     "ai buildings characters conscription countries cultures diplomacy diplomatic_plays global government_setup "
@@ -53,11 +61,18 @@ class MapTablesTest(unittest.TestCase):
         outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
-        written = set(outputs) | {MOD / "common" / "history" / "extra_history.txt"}
+        written = set(outputs) | {MOD / name for name in BY_HAND}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
         for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
+
+    def test_history_written_by_hand_names_countries_on_the_map(self):
+        on_map = {tag.rstrip("*") for owners in self.build.ownership().values() for tag in owners}
+        for name in BY_HAND[:-1]:
+            text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
+            self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
+            self.assertEqual(text.count("{"), text.count("}"), name)
 
     def test_vanilla_history_is_dropped_where_ours_replaces_it(self):
         metadata = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8"))
@@ -223,6 +238,37 @@ class PeopleTest(unittest.TestCase):
         self.assertEqual(100, sum(units.values()))
         self.assertEqual(75, sum(n for (state, _), n in units.items() if state == "OHIO"))
         self.assertEqual(20, sum(n for (_, unit), n in units.items() if "aircraft" in unit))
+
+
+class SettlementsTest(unittest.TestCase):
+    """The events for the settlements left open in 1946 are sent, have their text and call effects that exist."""
+
+    @classmethod
+    def setUpClass(cls):
+        def read(path):
+            return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+        cls.events = read("events/te_late_start_events.txt")
+        cls.pulse = read("common/on_actions/zz_te_late_start_on_actions.txt")
+        cls.effects = "".join(read(f"common/scripted_effects/{p.name}") for p in (MOD / "common" / "scripted_effects").iterdir())
+        cls.loc = (MOD / "localization" / "english" / "te_late_start_l_english.yml").read_text(encoding="utf-8-sig")
+
+    def test_every_event_is_sent(self):
+        events = set(re.findall(r"^(te_late_start\.\d+) = {", self.events, re.M))
+        self.assertEqual(events, set(re.findall(r"\bid = (te_late_start\.\d+)", self.pulse + self.events)))
+
+    def test_every_text_exists(self):
+        wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", self.events))
+        modifiers = {"te_late_start_army_overruled"}
+        self.assertEqual(set(), {k for k in wanted | modifiers if f" {k}:" not in self.loc})
+
+    def test_every_effect_called_exists(self):
+        called = set(re.findall(r"\b(te_late_start_\w+) = (?:yes|{ TAG)", self.events + self.pulse + self.effects))
+        self.assertEqual(set(), called - set(re.findall(r"^(te_late_start_\w+) = {", self.effects, re.M)))
+
+    def test_provinces_moved_by_an_event_are_in_their_state(self):
+        owners = load_tool().ownership()
+        for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):
+            self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
 
 
 class NationsTest(unittest.TestCase):

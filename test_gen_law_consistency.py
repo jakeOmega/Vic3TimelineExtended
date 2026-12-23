@@ -367,7 +367,7 @@ class StartDateGateTest(unittest.TestCase):
         m = re.search(r"^te_fix_inconsistent_laws_from_law_scope = \{\n(.*?)^\}", text, re.M | re.S)
         self.assertIsNotNone(m)
         body = re.sub(r"#[^\n]*", "", m.group(1))
-        gate = body.find("game_date > 1836.1.1")
+        gate = body.find("te_past_start_date = yes")
         self.assertGreater(gate, -1, "the sweep must not run during history setup")
         self.assertLess(gate, body.find("te_fix_inconsistent_laws = yes"))
 
@@ -421,7 +421,7 @@ class ReplacementNoticeTest(unittest.TestCase):
         self.assertEqual(hooks[hooks.index("{", 3) + 1], "te_law_sweep_notice_from_law_scope")
         hook = text[text.index("\nte_law_sweep_notice_from_law_scope = {"):]
         hook = hook[:hook.index("\n}\n")]
-        self.assertIn("game_date > 1836.3.1", hook)
+        self.assertIn("te_past_start_months = yes", hook)
         self.assertIn("post_notification = te_law_replaced_notice", hook)
 
 
@@ -454,7 +454,7 @@ class UnbuiltCountrySelfCheckTest(unittest.TestCase):
                                          "te_law_sweep_notice_from_law_scope").split())
 
     def test_run_from_the_notice_after_the_opening_months(self):
-        gated = self.hook[self.hook.index("limit = { game_date > 1836.3.1 }"):]
+        gated = self.hook[self.hook.index("limit = { te_past_start_months = yes }"):]
         gated = gated[:gated.index("owner = { remove_variable = te_law_sweep_replacing }")]
         self.assertIn("owner = { te_law_sweep_unbuilt_selfcheck = yes }", gated)
         self.assertLess(gated.index("save_scope_as = te_law_sweep_new_law"),

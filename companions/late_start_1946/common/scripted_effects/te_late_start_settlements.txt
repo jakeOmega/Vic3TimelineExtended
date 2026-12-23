@@ -1,0 +1,239 @@
+﻿# The settlements of te_late_start_events.txt. Provinces are named in data/province_centers.csv.
+
+# Country scope: ends the wartime treaties that kept foreign troops in Iran
+te_late_start_leave_iran = {
+	every_scope_treaty = {
+		limit = {
+			binds = c:PER
+			any_scope_article = { has_type = military_access }
+		}
+		withdraw = { country = PREV }
+	}
+}
+
+# Country scope (Iran), after it takes the north back
+te_late_start_unrest_in_the_north = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_TABRIZ
+				state_region = s:STATE_URMIA
+			}
+		}
+		add_radicals_in_state = { value = 0.25 }
+	}
+}
+
+# Any scope: British India becomes India and Pakistan
+te_late_start_partition_india = {
+	c:HND ?= {
+		create_country = {
+			tag = PAK
+			origin = c:HND
+			state = s:STATE_SINDH.region_state:HND
+			state = s:STATE_PUNJAB.region_state:HND
+			state = s:STATE_PASHTUNISTAN.region_state:HND
+			state = s:STATE_EAST_BENGAL.region_state:HND
+			on_created = {
+				set_country_type = recognized
+				every_scope_state = { add_radicals_in_state = { value = 0.15 } }
+			}
+		}
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		set_country_type = recognized
+		every_scope_state = {
+			limit = {
+				OR = {
+					state_region = s:STATE_HILL_PUNJAB
+					state_region = s:STATE_WEST_BENGAL
+					state_region = s:STATE_DELHI
+				}
+			}
+			add_radicals_in_state = { value = 0.15 }
+		}
+	}
+	c:PAK ?= {
+		s:STATE_KASHMIR = { add_claim = PREV }
+		if = {
+			limit = { c:PAK = { is_subject = yes } }
+			make_independent = yes
+		}
+		change_relations = { country = c:HND value = -60 }
+	}
+}
+
+# Country scope (India): a single India disappoints the Muslim League
+te_late_start_league_betrayed = {
+	every_scope_state = {
+		limit = {
+			OR = {
+				state_region = s:STATE_SINDH
+				state_region = s:STATE_PUNJAB
+				state_region = s:STATE_PASHTUNISTAN
+				state_region = s:STATE_EAST_BENGAL
+			}
+		}
+		add_radicals_in_state = { value = 0.3 }
+	}
+}
+
+# Root is the mandatory power. The two provinces are the hill country around Nablus and Hebron.
+te_late_start_partition_palestine = {
+	create_country = {
+		tag = ISR
+		origin = ROOT
+		state = s:STATE_PALESTINE.region_state:GBR
+		on_created = { set_country_type = recognized }
+	}
+	c:ISR ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+	}
+	if = {
+		limit = { exists = c:EOT }
+		s:STATE_PALESTINE = {
+			set_owner_of_provinces = {
+				country = c:EOT
+				provinces = { xC9CBC0 xE05060 }
+			}
+			add_claim = c:EOT
+		}
+	}
+	te_late_start_hostile_to_israel = { TAG = EGY }
+	te_late_start_hostile_to_israel = { TAG = SYR }
+	te_late_start_hostile_to_israel = { TAG = LEB }
+	te_late_start_hostile_to_israel = { TAG = EOT }
+	te_late_start_hostile_to_israel = { TAG = IRQ }
+	te_late_start_hostile_to_israel = { TAG = ARA }
+}
+
+te_late_start_hostile_to_israel = {
+	if = {
+		limit = {
+			exists = c:$TAG$
+			exists = c:ISR
+		}
+		c:$TAG$ = { change_relations = { country = c:ISR value = -80 } }
+	}
+}
+
+# Root is the mandatory power
+te_late_start_one_palestine = {
+	create_country = {
+		tag = PAL
+		origin = ROOT
+		state = s:STATE_PALESTINE.region_state:GBR
+		on_created = {
+			set_country_type = recognized
+			every_scope_state = {
+				add_radicals_in_state = { culture = cu:ashkenazi value = 0.6 }
+				add_radicals_in_state = { culture = cu:sephardic value = 0.4 }
+			}
+		}
+	}
+	c:PAL ?= {
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+	}
+}
+
+# Any scope: the American zone takes in the British and French ones
+te_late_start_join_western_zones = {
+	c:GUS ?= {
+		annex = c:GUK
+		annex = c:GFR
+		if = {
+			limit = { NOT = { country_has_primary_culture = cu:north_german } }
+			add_primary_culture = cu:north_german
+		}
+	}
+}
+
+te_late_start_two_germanies = {
+	te_late_start_join_western_zones = yes
+	c:GUS ?= {
+		set_variable = te_late_start_divided_germany
+		if = {
+			limit = { is_subject = yes }
+			change_subject_type = subject_type_protectorate
+		}
+		change_relations = { country = c:GSV value = -60 }
+	}
+	c:GSV ?= { set_variable = te_late_start_divided_germany }
+}
+
+te_late_start_one_germany = {
+	te_late_start_join_western_zones = yes
+	c:GUS ?= {
+		annex = c:GSV
+		if = {
+			limit = { is_subject = yes }
+			make_independent = yes
+		}
+		change_tag = GER
+	}
+}
+
+# Any scope: the British occupation of Surabaya ends
+te_late_start_british_leave_java = {
+	s:STATE_EAST_JAVA = {
+		random_scope_state = {
+			limit = { owner = c:GBR }
+			set_state_owner = c:DEI
+		}
+	}
+}
+
+# Country scope (the Netherlands)
+te_late_start_claim_the_indies = {
+	s:STATE_WEST_JAVA = { add_claim = PREV }
+	s:STATE_CENTRAL_JAVA = { add_claim = PREV }
+	s:STATE_EAST_JAVA = { add_claim = PREV }
+	s:STATE_NORTH_SUMATRA = { add_claim = PREV }
+	s:STATE_SOUTH_SUMATRA = { add_claim = PREV }
+}
+
+# Any scope
+te_late_start_hand_over_the_indies = {
+	c:DEI ?= {
+		every_scope_state = {
+			limit = { NOT = { state_region = s:STATE_WESTERN_NEW_GUINEA } }
+			set_state_owner = c:IDN
+		}
+	}
+	s:STATE_WESTERN_NEW_GUINEA = { add_claim = c:IDN }
+}
+
+# Any scope: TAG joins the United Nations as a founding member, once. SEAT is yes for the permanent members.
+te_late_start_join_un = {
+	if = {
+		limit = {
+			c:$TAG$ ?= {
+				has_journal_entry = je_united_nations
+				un_membership_eligible = yes
+				NOT = { has_variable = te_late_start_un_member }
+			}
+		}
+		c:$TAG$ = {
+			set_variable = te_late_start_un_member
+			if = {
+				limit = { NOT = { je:je_united_nations ?= { has_modifier = un_member_modifier } } }
+				un_join_organisation = yes
+				un_state_on = { MODIFIER = un_founding_member_modifier }
+			}
+			if = {
+				limit = { always = $SEAT$ }
+				un_state_on = { MODIFIER = un_security_council_modifier }
+				un_state_on = { MODIFIER = un_permanent_member_modifier }
+				un_p5_display_refresh = yes
+			}
+		}
+	}
+}

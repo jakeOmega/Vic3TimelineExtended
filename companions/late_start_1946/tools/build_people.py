@@ -59,7 +59,7 @@ def entries(kind: str, folder: str) -> dict[str, dict]:
     found = {name: entry[1] for name, entry in vanilla_parsed.parsed_entities((kind,))[kind].items()}
     for path in sorted((REPO / "common" / folder).glob("*.txt")):
         parser = ParadoxFileParser()
-        parser.parse_file(str(path))
+        parser.parse_file(str(path), apply_directives=False)        # so that an INJECT keeps vanilla's lines
         for name, (_, block) in parser.data.items():
             if isinstance(block, dict):
                 plain = name.split(":")[-1]
@@ -123,7 +123,8 @@ def battalions(row: dict[str, str]) -> dict[tuple[str, str], int]:
     homes = split(total, amounts(row["raised"]) or {row["base"]: 1})
     found: dict[tuple[str, str], int] = defaultdict(int)
     line = [unit for kind, n in kinds.items()
-            for unit in [best("unit", "combat_unit_type_", UNITS[kind], techs) or "combat_unit_type_irregular_infantry"] * n]
+            for unit in [best("unit", "combat_unit_type_", UNITS[kind], techs)
+                         or best("unit", "combat_unit_type_", UNITS["infantry"], techs)] * n]
     slots = [state for state, n in homes.items() for _ in range(n)]
     # Deal the units out evenly, so that every home state raises some of each kind
     step = next(k for k in range(max(1, int(total * 0.618)), total + 2) if _coprime(k, total))
@@ -215,6 +216,8 @@ def problems() -> list[str]:
                 found += [f"{where}: no source {k!r}" for k in build_map.tags(row["sources"]) if k not in sources]
                 if row.get("commander") and (row["tag"], row["commander"]) not in commanders:
                     found.append(f"{where}: no general or admiral {row['commander']!r} in leaders/{group}")
+        chiefs = [(r["tag"], r["last"]) for r in leaders if {"general", "admiral"} & set(build_map.tags(r["roles"]))]
+        found += [f"leaders/{group}: {t} has two commanders called {n}" for t, n in sorted({c for c in chiefs if chiefs.count(c) > 1})]
         for role in ("ruler", "heir"):
             who = [r["tag"] for r in leaders if role in build_map.tags(r["roles"])]
             found += [f"leaders/{group}: {t} has two rows with the role {role}" for t in sorted({t for t in who if who.count(t) > 1})]
@@ -247,7 +250,9 @@ def outputs() -> dict[Path, str]:
         for row in leaders:
             tag, roles = row["tag"], build_map.tags(row["roles"])
             template = f"te_late_start_{tag}_{key(row['first'] + ' ' + row['last'])}"
-            made[tag, row["last"]] = template
+            leads = (tag, row["last"]) if {"general", "admiral"} & set(roles) else None
+            if leads:
+                made[leads] = template
             lines = [f"{template} = {{"]
             if row["first"]:
                 lines.append(f"\tfirst_name = {name(row['first'])}")
@@ -258,9 +263,9 @@ def outputs() -> dict[Path, str]:
                 lines.append("\tnoble = yes")
             lines += [f"\t{flag} = yes" for role, flag in zip(ROLES, ("ruler", "heir", "ig_leader", "is_general", "is_admiral"))
                       if role in roles]
-            if {"general", "admiral"} & set(roles):
-                home = bases.get((tag, row["last"])) or build_nations.capitals()[tag]
-                lines += [f"\tcommander_rank = commander_rank_{ranks.get((tag, row['last']), 2)}", f"\thq = {regions()[home]}"]
+            if leads:
+                home = bases.get(leads) or build_nations.capitals()[tag]
+                lines += [f"\tcommander_rank = commander_rank_{ranks.get(leads, 2)}", f"\thq = {regions()[home]}"]
             lines.append(f"\tculture = cu:{row['culture']}")
             if row["religion"]:
                 lines.append(f"\treligion = rel:{row['religion']}")
@@ -270,7 +275,7 @@ def outputs() -> dict[Path, str]:
             if row["traits"]:
                 lines.append(f"\ttraits = {{ {' '.join(build_map.tags(row['traits']))} }}")
             templates += [*lines, "}"]
-            if (tag, row["last"]) not in bases:
+            if leads not in bases:
                 characters[tag].append(f"\t\tcreate_character = {{ template = {template} }}")
         if leaders:
             found[common / "character_templates" / f"te_late_start_{group}.txt"] = "\n".join([*templates, ""])

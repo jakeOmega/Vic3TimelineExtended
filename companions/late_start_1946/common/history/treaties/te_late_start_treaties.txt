@@ -1,0 +1,332 @@
+﻿# Treaties in force on January 1, 1946. Written by hand. The Anglo-Soviet, Franco-Soviet and Sino-Soviet alliances are
+# left out: they bound against Germany and Japan, but a pact in the game binds against everyone.
+TREATIES = {
+	create_treaty = {
+		name = te_late_start_treaty_anglo_portuguese
+		first_country = c:GBR
+		second_country = c:POR
+		is_draft = no
+		entered_into_force_on = 1373.6.16
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_anglo_egyptian
+			first_country = c:GBR
+			second_country = c:EGY
+			is_draft = no
+			entered_into_force_on = 1936.12.22
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:EGY target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_anglo_iraqi
+			first_country = c:GBR
+			second_country = c:IRQ
+			is_draft = no
+			entered_into_force_on = 1932.10.3
+			binding_period = { years = 25 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:IRQ target_country = c:GBR }
+			}
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_anglo_turkish
+		first_country = c:GBR
+		second_country = c:TUR
+		is_draft = no
+		entered_into_force_on = 1939.10.19
+		binding_period = { years = 15 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_iberian
+		first_country = c:SPA
+		second_country = c:POR
+		is_draft = no
+		entered_into_force_on = 1939.3.31
+		binding_period = { years = 10 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_soviet_czechoslovak
+		first_country = c:RUS
+		second_country = c:CZH
+		is_draft = no
+		entered_into_force_on = 1943.12.12
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = te_late_start_treaty_soviet_yugoslav
+		first_country = c:RUS
+		second_country = c:YUG
+		is_draft = no
+		entered_into_force_on = 1945.4.11
+		binding_period = { years = 20 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_soviet_polish
+			first_country = c:RUS
+			second_country = c:POL
+			is_draft = no
+			entered_into_force_on = 1945.4.21
+			binding_period = { years = 20 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:POL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_soviet_mongolian
+			first_country = c:RUS
+			second_country = c:MGL
+			is_draft = no
+			entered_into_force_on = 1936.3.12
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = defensive_pact }
+				{ article = military_access source_country = c:MGL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_finnish_armistice
+			first_country = c:RUS
+			second_country = c:FIN
+			is_draft = no
+			entered_into_force_on = 1944.9.19
+			binding_period = { years = 50 }
+			articles_to_create = {
+				{ article = military_access source_country = c:FIN target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_romanian_armistice
+			first_country = c:RUS
+			second_country = c:ROM
+			is_draft = no
+			entered_into_force_on = 1944.9.12
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ROM target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_bulgarian_armistice
+			first_country = c:RUS
+			second_country = c:BUL
+			is_draft = no
+			entered_into_force_on = 1944.10.28
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:BUL target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_hungarian_armistice
+			first_country = c:RUS
+			second_country = c:HUN
+			is_draft = no
+			entered_into_force_on = 1945.1.20
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:HUN target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_italian_armistice
+			first_country = c:GBR
+			second_country = c:ITA
+			is_draft = no
+			entered_into_force_on = 1943.9.3
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ITA target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_iran_soviet
+			first_country = c:RUS
+			second_country = c:PER
+			is_draft = no
+			entered_into_force_on = 1942.1.29
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = military_access source_country = c:PER target_country = c:RUS }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_iran_british
+			first_country = c:GBR
+			second_country = c:PER
+			is_draft = no
+			entered_into_force_on = 1942.1.29
+			binding_period = { years = 5 }
+			articles_to_create = {
+				{ article = military_access source_country = c:PER target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_china_theater
+			first_country = c:USA
+			second_country = c:CHI
+			is_draft = no
+			entered_into_force_on = 1942.6.2
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_assistance source_country = c:USA target_country = c:CHI }
+				{ article = military_access source_country = c:CHI target_country = c:USA }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_greek_aid
+			first_country = c:GBR
+			second_country = c:GRE
+			is_draft = no
+			entered_into_force_on = 1944.9.26
+			binding_period = { years = 3 }
+			articles_to_create = {
+				{ article = military_assistance source_country = c:GBR target_country = c:GRE }
+				{ article = military_access source_country = c:GRE target_country = c:GBR }
+			}
+		}
+	}
+	if = {
+		limit = {
+			OR = {
+				has_dlc_feature = foreign_investment
+				has_dlc_feature = mp1_treaties
+			}
+		}
+		create_treaty = {
+			name = te_late_start_treaty_reykjavik
+			first_country = c:USA
+			second_country = c:ICL
+			is_draft = no
+			entered_into_force_on = 1941.7.1
+			binding_period = { years = 10 }
+			articles_to_create = {
+				{ article = military_access source_country = c:ICL target_country = c:USA }
+				{ article = guarantee_independence source_country = c:USA target_country = c:ICL }
+			}
+		}
+	}
+}

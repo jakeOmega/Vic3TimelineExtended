@@ -1,12 +1,85 @@
 tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note
 USA,Harry S.,Truman,ruler;ig_leader,1884.5.8,,dixie,,trade_unions,reformer,direct;experienced_political_operator,MISSOURI,,"President since April 12, 1945"
-USA,Robert A.,Taft,ig_leader,1889.9.8,,yankee,,industrialists,market_liberal,meticulous;experienced_political_operator,OHIO,,"Leader of the conservative Republicans in the Senate"
-USA,Henry A.,Wallace,ig_leader,1888.10.7,,yankee,,intelligentsia,humanitarian,innovative;tactful,IOWA,,"Secretary of commerce until September 1946"
+USA,Robert A.,Taft,ig_leader,1889.9.8,,yankee,,industrialists,market_liberal,meticulous;experienced_political_operator,OHIO,,Leader of the conservative Republicans in the Senate
+USA,Henry A.,Wallace,ig_leader,1888.10.7,,yankee,,intelligentsia,humanitarian,innovative;tactful,IOWA,,Secretary of commerce until September 1946
 USA,Thomas E.,Dewey,ig_leader,1902.3.24,,yankee,,petty_bourgeoisie,liberal_leader,ambitious;experienced_political_operator,NEW_YORK,,"Governor of New York, and the Republican candidate in 1944"
-USA,Richard,"Russell Jr.",ig_leader,1897.11.2,,dixie,,landowners,ethno_nationalist,bigoted;experienced_political_operator,GEORGIA,,"Leader of the southern Democrats in the Senate"
-USA,Clinton,Anderson,ig_leader,1895.10.23,,yankee,,rural_folk,moderate,tactful;basic_political_operator,NEW_MEXICO,,"Secretary of agriculture"
-USA,Dwight D.,Eisenhower,ig_leader;general,1890.10.14,,yankee,,armed_forces,moderate,tactful;expert_offensive_planner,KANSAS,,"Army chief of staff since November 1945"
-USA,Douglas,MacArthur,general,1880.1.26,,yankee,,armed_forces,jingoist_leader,arrogant;experienced_offensive_planner,ARKANSAS,,"Supreme commander in Japan. The state he was born in"
-USA,Joseph T.,McNarney,general,1893.8.28,,yankee,,armed_forces,moderate,meticulous;basic_defensive_strategist,PENNSYLVANIA,,"Commander in Europe since November 1945"
+USA,Richard,Russell Jr.,ig_leader,1897.11.2,,dixie,,landowners,ethno_nationalist,bigoted;experienced_political_operator,GEORGIA,,Leader of the southern Democrats in the Senate
+USA,Clinton,Anderson,ig_leader,1895.10.23,,yankee,,rural_folk,moderate,tactful;basic_political_operator,NEW_MEXICO,,Secretary of agriculture
+USA,Dwight D.,Eisenhower,ig_leader;general,1890.10.14,,yankee,,armed_forces,moderate,tactful;expert_offensive_planner,KANSAS,,Army chief of staff since November 1945
+USA,Douglas,MacArthur,general,1880.1.26,,yankee,,armed_forces,jingoist_leader,arrogant;experienced_offensive_planner,ARKANSAS,,Supreme commander in Japan. The state he was born in
+USA,Joseph T.,McNarney,general,1893.8.28,,yankee,,armed_forces,moderate,meticulous;basic_defensive_strategist,PENNSYLVANIA,,Commander in Europe since November 1945
 USA,Chester W.,Nimitz,admiral,1885.2.24,,dixie,,armed_forces,moderate,tactful;expert_naval_commander,TEXAS,,"Chief of naval operations since December 15, 1945"
-USA,John H.,Towers,admiral,1885.1.30,,dixie,,armed_forces,moderate,innovative;experienced_naval_commander,GEORGIA,,"Took over the Pacific Fleet early in 1946"
+USA,John H.,Towers,admiral,1885.1.30,,dixie,,armed_forces,moderate,innovative;experienced_naval_commander,GEORGIA,,Took over the Pacific Fleet early in 1946
+USA,Francis,Spellman,ig_leader,1889.5.4,,yankee,catholic,devout,traditionalist,pious;experienced_political_operator,MASSACHUSETTS,,Archbishop of New York and head of the Catholic military chaplains
+USA,Henry H.,Arnold,general,1886.6.25,,yankee,,armed_forces,moderate,innovative;expert_offensive_planner,PENNSYLVANIA,,Commander of the Army Air Forces until February 1946
+USA,Alexander,Vandegrift,general,1887.3.13,,dixie,,armed_forces,moderate,persistent;experienced_defensive_strategist,VIRGINIA,,Commandant of the Marine Corps
+USA,Willis D.,Crittenberger,general,1890.12.2,,yankee,,armed_forces,moderate,meticulous;basic_offensive_planner,MARYLAND,wiki_crittenberger,"Caribbean Defense Command, in the Canal Zone"
+USA,Jacob L.,Devers,general,1887.9.8,,yankee,,armed_forces,moderate,direct;experienced_offensive_planner,PENNSYLVANIA,,Army Ground Forces
+USA,Mark W.,Clark,general,1896.5.1,,yankee,,armed_forces,moderate,ambitious;experienced_offensive_planner,NEW_YORK,,High commissioner in Austria
+USA,Lucius D.,Clay,general,1898.4.23,,dixie,,armed_forces,moderate,meticulous;resupply_commander,GEORGIA,,Deputy military governor in Germany
+USA,John R.,Hodge,general,1893.6.12,,yankee,,armed_forces,moderate,direct;basic_offensive_planner,ILLINOIS,,Commander in southern Korea
+USA,Robert L.,Eichelberger,general,1886.3.9,,yankee,,armed_forces,moderate,persistent;experienced_offensive_planner,OHIO,,"Eighth Army, in Japan"
+USA,Raymond A.,Spruance,admiral,1886.7.3,,yankee,,armed_forces,moderate,reserved;expert_naval_commander,MARYLAND,,"Commander of the Pacific Fleet from November 24, 1945 to February 1, 1946"
+USA,Jonas H.,Ingram,admiral,1886.10.15,,yankee,,armed_forces,moderate,direct;experienced_naval_commander,INDIANA,,Commander of the Atlantic Fleet
+CAN,Alexander,Cambridge,ruler,1874.4.14,,british,,landowners,moderate,honorable;basic_diplomat,,,"Earl of Athlone, governor-general until April 1946. The prime minister leads the intelligentsia"
+CAN,William Lyon Mackenzie,King,ig_leader,1874.12.17,,anglo_canadian,,intelligentsia,liberal_leader,reserved;expert_political_operator,ONTARIO,,Prime minister
+CAN,John,Bracken,ig_leader,1883.6.22,,anglo_canadian,,rural_folk,moderate,meticulous;experienced_political_operator,ONTARIO,,"Progressive Conservative leader, a farmers' premier of Manitoba before"
+CAN,M. J.,Coldwell,ig_leader,1888.12.2,,british,,trade_unions,reformer,persistent;inspirational_orator,,,"Leader of the socialist CCF, born in England"
+CAN,Charles,Foulkes,general,1903.1.3,,british,,armed_forces,moderate,meticulous;basic_offensive_planner,,wiki_foulkes,Chief of the general staff
+CAN,George C.,Jones,admiral,1895.10.24,,anglo_canadian,,armed_forces,moderate,meticulous;basic_naval_commander,NEW_BRUNSWICK,,Chief of the naval staff until his death in February 1946
+NEW,Sir Humphrey,Walwyn,ruler,1879.1.25,,british,,armed_forces,moderate,direct;basic_colonial_administrator,,wiki_walwyn,"Governor until mid January 1946, and chairman of the Commission of Government"
+NEW,Peter,Cashin,ig_leader,1890.3.8,,anglo_canadian,,petty_bourgeoisie,republican_leader,wrathful;inspirational_orator,NEWFOUNDLAND,,Former finance minister and the loudest voice for self-government. Republican here stands for ending rule from London
+MEX,Manuel,Ávila Camacho,ruler,1897.4.24,,mexican,,petty_bourgeoisie,moderate,tactful;experienced_political_operator,MEXICO,,President since 1940
+MEX,Miguel,Alemán,ig_leader,1900.9.29,,mexican,,petty_bourgeoisie,modernizer_leader,ambitious;experienced_political_operator,VERACRUZ,,The ruling party's candidate for 1946
+MEX,Fidel,Velázquez,ig_leader,1900.5.12,,mexican,,trade_unions,corporatist_leader,persistent;expert_political_operator,MEXICO,,Head of the CTM unions
+MEX,Lázaro,Cárdenas,ig_leader;general,1895.5.21,,mexican,,rural_folk,land_reformer,honorable;popular_commander,JALISCO,,President from 1934 to 1940 and minister of defense until 1945
+MEX,Francisco Luis,Urquizo,general,1891.6.21,,mexican,,armed_forces,moderate,literary;basic_offensive_planner,RIO_GRANDE,,Minister of defense
+GUA,Juan José,Arévalo,ruler;ig_leader,1904.9.10,,central_american,,intelligentsia,reformer,charismatic;erudite,GUATEMALA,,President since March 1945
+GUA,Francisco Javier,Arana,ig_leader;general,1905.12.3,,central_american,,armed_forces,moderate,ambitious;basic_offensive_planner,GUATEMALA,,Chief of the armed forces
+GUA,Jacobo,Árbenz,general,1913.9.14,,central_american,,armed_forces,land_reformer,reserved;basic_defensive_strategist,GUATEMALA,,Minister of defense
+ELS,Salvador,Castaneda Castro,ruler;ig_leader,1888.8.6,,central_american,,armed_forces,authoritarian,ambitious;basic_political_operator,SAN_SALVADOR,castaneda_castro,President since March 1945
+HON,Tiburcio,Carías Andino,ruler;ig_leader,1876.3.15,,central_american,,landowners,authoritarian,imperious;experienced_political_operator,HONDURAS,wiki_carias,President since 1933. Sources differ on whether he was born on March 5 or 15
+HON,Juan Manuel,Gálvez,ig_leader,1887.6.10,,central_american,,armed_forces,moderate,tactful;basic_political_operator,HONDURAS,,"Minister of war, a lawyer for the fruit companies"
+NIC,Anastasio,Somoza García,ruler;ig_leader;general,1896.2.1,,central_american,,armed_forces,authoritarian,ruthless;expert_political_operator,NICARAGUA,,President since 1937 and head of the National Guard
+COS,Teodoro,Picado,ruler,1900.1.10,,central_american,,trade_unions,reformer,compliant;erudite,COSTA_RICA,,President since 1944
+COS,Manuel,Mora Valverde,ig_leader,1909.8.27,,central_american,,trade_unions,communist_leader,charismatic;inspirational_orator,COSTA_RICA,,Leader of the communist Popular Vanguard
+COS,Rafael Ángel,Calderón Guardia,ig_leader,1900.3.10,,central_american,,devout,humanitarian,charismatic;experienced_political_operator,COSTA_RICA,,President from 1940 to 1944 and the power in the ruling party
+PNM,Enrique Adolfo,Jiménez,ruler;ig_leader,1888.2.8,,central_american,,petty_bourgeoisie,liberal_leader,tactful;basic_political_operator,PANAMA,wiki_jimenez,President since June 1945
+CUB,Ramón,Grau San Martín,ruler;ig_leader,1881.9.13,,caribeno,,intelligentsia,reformer,charismatic;experienced_political_operator,WESTERN_CUBA,wiki_grau,President since October 1944
+CUB,Lázaro,Peña,ig_leader,1911.5.29,,afro_caribeno,,trade_unions,communist_leader,persistent;inspirational_orator,WESTERN_CUBA,,Head of the CTC union federation
+CUB,Eduardo,Chibás,ig_leader,1907.8.15,,caribeno,,petty_bourgeoisie,radical,wrathful;inspirational_orator,EASTERN_CUBA,,Auténtico senator and radio crusader against corruption
+CUB,Genovevo,Pérez Dámera,general,1910.7.1,,caribeno,,armed_forces,moderate,ambitious;political_appointee,,,"Army chief of staff. Only the year of birth is known, and that uncertainly"
+DOM,Rafael Leónidas,Trujillo,ruler;ig_leader;general,1891.10.24,,caribeno,,armed_forces,authoritarian,cruel;expert_political_operator,SANTO_DOMINGO,,Ruler since 1930
+HAI,Élie,Lescot,ruler;ig_leader,1883.12.9,,afro_antillean,,landowners,authoritarian,arrogant;experienced_diplomat,HAITI,,"President since 1941, forced out on January 11, 1946"
+CLM,Alberto,Lleras Camargo,ruler;ig_leader,1906.7.3,,north_andean,,intelligentsia,liberal_leader,tactful;experienced_diplomat,CUNDINAMARCA,,Acting president since August 1945
+CLM,Jorge Eliécer,Gaitán,ig_leader,1903.1.23,,north_andean,,trade_unions,radical,charismatic;demagogue,CUNDINAMARCA,,Dissident Liberal candidate for 1946
+CLM,Laureano,Gómez,ig_leader,1889.2.20,,north_andean,,devout,traditionalist,wrathful;experienced_political_operator,CUNDINAMARCA,,Conservative leader
+VNZ,Rómulo,Betancourt,ruler;ig_leader,1908.2.22,,north_andean,,intelligentsia,reformer,persistent;experienced_political_operator,MIRANDA,,Head of the junta since October 1945
+VNZ,Carlos,Delgado Chalbaud,ig_leader;general,1909.1.20,,north_andean,,armed_forces,moderate,reserved;engineer,MIRANDA,,Minister of defense in the junta
+VNZ,Rafael,Caldera,ig_leader,1916.1.24,,north_andean,,devout,moderate,ambitious;erudite,ZULIA,,"Attorney general, who founded the Christian democratic COPEI two weeks later"
+VNZ,Marcos,Pérez Jiménez,general,1914.4.25,,north_andean,,armed_forces,authoritarian,ambitious;basic_offensive_planner,ZULIA,,Army chief of staff
+ECU,José María,Velasco Ibarra,ruler;ig_leader,1893.3.19,,north_andean,,petty_bourgeoisie,moderate,imperious;demagogue,ECUADOR,,President since May 1944
+PEU,José Luis,Bustamante y Rivero,ruler;ig_leader,1894.1.15,,south_andean,,intelligentsia,reformer,honorable;erudite,AREQUIPA,,President since July 1945
+PEU,Víctor Raúl,Haya de la Torre,ig_leader,1895.2.22,,south_andean,,trade_unions,anti_colonialist_leader,charismatic;inspirational_orator,CAJAMARCA,,Founder and leader of APRA
+PEU,Pedro,Beltrán,ig_leader,1897.2.17,,south_andean,,landowners,market_liberal,ambitious;experienced_entrepreneur,LIMA,,"Cotton planter, and the exporters' spokesman"
+PEU,Manuel A.,Odría,general,1896.11.26,,south_andean,,armed_forces,authoritarian,ambitious;basic_offensive_planner,LIMA,wiki_odria,Army chief of staff around then
+BOL,Gualberto,Villarroel,ruler;ig_leader,1908.12.15,,south_andean,,armed_forces,reformer,direct;basic_political_operator,LA_PAZ,,President since December 1943
+BOL,Víctor,Paz Estenssoro,ig_leader,1907.10.2,,south_andean,,petty_bourgeoisie,corporatist_leader,persistent;experienced_political_operator,SANTA_CRUZ,,Minister of finance and leader of the MNR
+CHL,Juan Antonio,Ríos,ruler;ig_leader,1888.11.10,,south_andean,,petty_bourgeoisie,moderate,persistent;experienced_political_operator,LOS_RIOS,,President since 1942. He was already dying and handed over his duties on January 17
+CHL,Gabriel,González Videla,ig_leader,1898.11.22,,south_andean,,intelligentsia,reformer,ambitious;experienced_political_operator,SANTIAGO,wiki_gonzalez_videla,"Radical senator, and president from November 1946"
+CHL,Carlos,Contreras Labarca,ig_leader,1899.11.30,,south_andean,,trade_unions,communist_leader,persistent;basic_political_operator,LOS_RIOS,,Secretary general of the communists
+CHL,Eduardo,Cruz-Coke,ig_leader,1899.4.22,,south_andean,,devout,humanitarian,tactful;erudite,SANTIAGO,,Conservative senator and doctor
+ARG,Edelmiro Julián,Farrell,ruler;ig_leader;general,1887.2.12,,platinean,,armed_forces,authoritarian,compliant;mountain_commander,BUENOS_AIRES,wiki_farrell,President since February 1944
+ARG,Juan Domingo,Perón,ig_leader,1895.10.8,,platinean,,trade_unions,corporatist_leader,charismatic;expert_political_operator,BUENOS_AIRES,,Out of office since October 1945 and running for president
+ARG,José,Tamborini,ig_leader,1886.2.22,,platinean,,intelligentsia,liberal_leader,honorable;basic_political_operator,BUENOS_AIRES,wiki_tamborini,Candidate of the Democratic Union against Perón
+ARG,Juan,Pistarini,general,1882.12.23,,platinean,,armed_forces,modernizer_leader,innovative;engineer,RIO_NEGRO,,Vice president and minister of public works
+URU,Juan José de,Amézaga,ruler;ig_leader,1881.1.28,,platinean,,intelligentsia,liberal_leader,honorable;erudite,URUGUAY,,President since 1943
+URU,Luis,Batlle Berres,ig_leader,1897.11.26,,platinean,,trade_unions,reformer,charismatic;experienced_political_operator,URUGUAY,,Colorado deputy and radio owner
+URU,Luis Alberto de,Herrera,ig_leader,1873.7.22,,platinean,,rural_folk,traditionalist,persistent;experienced_political_operator,URUGUAY,,Leader of the Blancos
+PRG,Higinio,Morínigo,ruler;ig_leader;general,1897.1.11,,platinean,,armed_forces,authoritarian,ruthless;basic_political_operator,BAJO_PARAGUAY,,President since 1940
+BRZ,José,Linhares,ruler,1886.1.28,,brazilian,,intelligentsia,liberal_leader,honorable;inexperienced,CEARA,,"Chief justice, acting president until January 31, 1946"
+BRZ,Eurico Gaspar,Dutra,ig_leader;general,1883.5.18,,brazilian,,armed_forces,moderate,reserved;basic_offensive_planner,MATO_GROSSO,,President-elect
+BRZ,Getúlio,Vargas,ig_leader,1882.4.19,,sulista,,trade_unions,corporatist_leader,charismatic;expert_political_operator,RIO_GRANDE_DO_SUL,,"Deposed on October 29, 1945, and elected senator in December"
+BRZ,Eduardo,Gomes,ig_leader,1896.9.20,,brazilian,,petty_bourgeoisie,liberal_leader,honorable;celebrity_commander,RIO_DE_JANEIRO,,Air force brigadier and the UDN candidate who lost to Dutra
+BRZ,Luís Carlos,Prestes,ig_leader,1898.1.3,,sulista,,intelligentsia,vanguardist,persistent;popular_commander,RIO_GRANDE_DO_SUL,,"Communist leader and senator-elect. The unions follow Vargas, so he leads the intelligentsia"
+BRZ,Pedro Aurélio de,Góis Monteiro,general,1889.12.12,,nordestino,,armed_forces,authoritarian,ambitious;experienced_offensive_planner,PERNAMBUCO,,Minister of war

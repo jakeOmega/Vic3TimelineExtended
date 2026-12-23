@@ -61,6 +61,27 @@ has_any_langreform_reform_amendment = {
 			has_amendment = amendment_type:amendment_langreform_revived_aramaic
 			has_amendment = amendment_type:amendment_langreform_constructed
 			has_amendment = amendment_type:amendment_langreform_simplification
+			has_amendment = amendment_type:amendment_langreform_national_script
+		}
+	}
+}
+
+# extra_law_events.25 offers a national script: to a country whose language is one
+# that changed its writing, or one that taught a single language for ten years
+# (te_langreform_script_on_actions.txt counts them). Country scope.
+te_langreform_national_script_open = {
+	OR = {
+		any_primary_culture = {
+			OR = {
+				has_discrimination_trait_group = language_group_turkic
+				has_discrimination_trait_group = language_group_sinitic
+				has_discrimination_trait = language_korean
+				has_discrimination_trait = language_vietic
+			}
+		}
+		AND = {
+			has_variable = te_langreform_monolingual_years
+			var:te_langreform_monolingual_years >= 10
 		}
 	}
 }

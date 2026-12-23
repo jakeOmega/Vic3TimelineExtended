@@ -6,6 +6,67 @@
 # replaces it). The two gov_direct_democracy* keys are kept for saves.
 # Spec: docs/superpowers/archive/specs/2026-09-26-collective-governance-design.md
 
+gov_collective_senatorial_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_CONSUL"
+	female_ruler = "RULER_TITLE_TE_CONSUL"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_senatorial = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_collective_serene_republic_venice = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_DOGE"
+	female_ruler = "RULER_TITLE_TE_DOGARESSA"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_serene = yes
+		collective_governance_seat_in_venice = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_collective_serene_republic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_FIRST_SYNDIC"
+	female_ruler = "RULER_TITLE_TE_FIRST_SYNDIC"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_serene = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
 gov_collective_noble_commonwealth = {
 	transfer_of_power = parliamentary_elective
 	new_leader_on_reform_government = yes

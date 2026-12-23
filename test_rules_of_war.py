@@ -393,7 +393,7 @@ class InfamyStandingTests(unittest.TestCase):
         # date and on a recorded standing; the standing is set outside it.
         body = re.sub(r"\s+", " ", self.effect)
         gate = (
-            "if = { limit = { game_date > 1836.1.1 has_variable = te_row_infamy_standing } "
+            "if = { limit = { te_past_start_date = yes has_variable = te_row_infamy_standing } "
             "if = { limit = { te_row_charged_standing < $STANDING$ }"
         )
         self.assertIn(gate, body)
@@ -444,7 +444,7 @@ class InfamyStandingTests(unittest.TestCase):
             r"\s+", " ", _block(_strip_comments(_read(ROW_EFFECTS)), "te_row_backfill_standing")
         )
         self.assertIn(
-            "game_date > 1836.1.1 NOT = { has_variable = te_row_infamy_standing }", backfill
+            "te_past_start_date = yes NOT = { has_variable = te_row_infamy_standing }", backfill
         )
         self.assertIn(
             "set_variable = { name = te_row_infamy_standing value = te_row_law_standing }", backfill

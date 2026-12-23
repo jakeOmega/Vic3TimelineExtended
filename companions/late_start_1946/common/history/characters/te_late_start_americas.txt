@@ -7,5 +7,101 @@ CHARACTERS = {
 		create_character = { template = te_late_start_USA_thomas_e_dewey }
 		create_character = { template = te_late_start_USA_richard_russell_jr }
 		create_character = { template = te_late_start_USA_clinton_anderson }
+		create_character = { template = te_late_start_USA_chester_w_nimitz }
+		create_character = { template = te_late_start_USA_john_h_towers }
+		create_character = { template = te_late_start_USA_francis_spellman }
+		create_character = { template = te_late_start_USA_jacob_l_devers }
+		create_character = { template = te_late_start_USA_mark_w_clark }
+		create_character = { template = te_late_start_USA_lucius_d_clay }
+		create_character = { template = te_late_start_USA_john_r_hodge }
+		create_character = { template = te_late_start_USA_robert_l_eichelberger }
+	}
+	c:CAN ?= {
+		create_character = { template = te_late_start_CAN_alexander_cambridge }
+		create_character = { template = te_late_start_CAN_william_lyon_mackenzie_king }
+		create_character = { template = te_late_start_CAN_john_bracken }
+		create_character = { template = te_late_start_CAN_m_j_coldwell }
+	}
+	c:NEW ?= {
+		create_character = { template = te_late_start_NEW_sir_humphrey_walwyn }
+		create_character = { template = te_late_start_NEW_peter_cashin }
+	}
+	c:MEX ?= {
+		create_character = { template = te_late_start_MEX_manuel_avila_camacho }
+		create_character = { template = te_late_start_MEX_miguel_aleman }
+		create_character = { template = te_late_start_MEX_fidel_velazquez }
+		create_character = { template = te_late_start_MEX_lazaro_cardenas }
+	}
+	c:GUA ?= {
+		create_character = { template = te_late_start_GUA_juan_jose_arevalo }
+		create_character = { template = te_late_start_GUA_jacobo_arbenz }
+	}
+	c:ELS ?= {
+		create_character = { template = te_late_start_ELS_salvador_castaneda_castro }
+	}
+	c:HON ?= {
+		create_character = { template = te_late_start_HON_tiburcio_carias_andino }
+		create_character = { template = te_late_start_HON_juan_manuel_galvez }
+	}
+	c:COS ?= {
+		create_character = { template = te_late_start_COS_teodoro_picado }
+		create_character = { template = te_late_start_COS_manuel_mora_valverde }
+		create_character = { template = te_late_start_COS_rafael_angel_calderon_guardia }
+	}
+	c:PNM ?= {
+		create_character = { template = te_late_start_PNM_enrique_adolfo_jimenez }
+	}
+	c:CUB ?= {
+		create_character = { template = te_late_start_CUB_ramon_grau_san_martin }
+		create_character = { template = te_late_start_CUB_lazaro_pena }
+		create_character = { template = te_late_start_CUB_eduardo_chibas }
+	}
+	c:HAI ?= {
+		create_character = { template = te_late_start_HAI_elie_lescot }
+	}
+	c:CLM ?= {
+		create_character = { template = te_late_start_CLM_alberto_lleras_camargo }
+		create_character = { template = te_late_start_CLM_jorge_eliecer_gaitan }
+		create_character = { template = te_late_start_CLM_laureano_gomez }
+	}
+	c:VNZ ?= {
+		create_character = { template = te_late_start_VNZ_romulo_betancourt }
+		create_character = { template = te_late_start_VNZ_rafael_caldera }
+		create_character = { template = te_late_start_VNZ_marcos_perez_jimenez }
+	}
+	c:ECU ?= {
+		create_character = { template = te_late_start_ECU_jose_maria_velasco_ibarra }
+	}
+	c:PEU ?= {
+		create_character = { template = te_late_start_PEU_jose_luis_bustamante_y_rivero }
+		create_character = { template = te_late_start_PEU_victor_raul_haya_de_la_torre }
+		create_character = { template = te_late_start_PEU_pedro_beltran }
+	}
+	c:BOL ?= {
+		create_character = { template = te_late_start_BOL_gualberto_villarroel }
+		create_character = { template = te_late_start_BOL_victor_paz_estenssoro }
+	}
+	c:CHL ?= {
+		create_character = { template = te_late_start_CHL_juan_antonio_rios }
+		create_character = { template = te_late_start_CHL_gabriel_gonzalez_videla }
+		create_character = { template = te_late_start_CHL_carlos_contreras_labarca }
+		create_character = { template = te_late_start_CHL_eduardo_cruz_coke }
+	}
+	c:ARG ?= {
+		create_character = { template = te_late_start_ARG_juan_domingo_peron }
+		create_character = { template = te_late_start_ARG_jose_tamborini }
+		create_character = { template = te_late_start_ARG_juan_pistarini }
+	}
+	c:URU ?= {
+		create_character = { template = te_late_start_URU_juan_jose_de_amezaga }
+		create_character = { template = te_late_start_URU_luis_batlle_berres }
+		create_character = { template = te_late_start_URU_luis_alberto_de_herrera }
+	}
+	c:BRZ ?= {
+		create_character = { template = te_late_start_BRZ_jose_linhares }
+		create_character = { template = te_late_start_BRZ_eurico_gaspar_dutra }
+		create_character = { template = te_late_start_BRZ_getulio_vargas }
+		create_character = { template = te_late_start_BRZ_eduardo_gomes }
+		create_character = { template = te_late_start_BRZ_luis_carlos_prestes }
 	}
 }

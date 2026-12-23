@@ -44,7 +44,7 @@
 te_row_charge_infamy = {
 	if = {
 		limit = {
-			game_date > 1836.1.1
+			te_past_start_date = yes
 			has_variable = te_row_infamy_standing
 		}
 		# A looser law: the full difference.
@@ -78,7 +78,7 @@ te_row_charge_infamy = {
 		# other (a release, decolonization's create_dynamic_country).
 		if = {
 			limit = {
-				game_date > 1836.1.1
+				te_past_start_date = yes
 				NOT = { has_variable = te_row_infamy_standing }
 				is_revolutionary = yes
 				NOT = { has_global_variable = te_row_creation_logged_revolution }
@@ -88,7 +88,7 @@ te_row_charge_infamy = {
 		}
 		else_if = {
 			limit = {
-				game_date > 1836.1.1
+				te_past_start_date = yes
 				NOT = { has_variable = te_row_infamy_standing }
 				is_revolutionary = no
 				NOT = { has_global_variable = te_row_creation_logged_other }
@@ -111,7 +111,7 @@ te_row_charge_infamy = {
 te_row_backfill_standing = {
 	if = {
 		limit = {
-			game_date > 1836.1.1
+			te_past_start_date = yes
 			NOT = { has_variable = te_row_infamy_standing }
 		}
 		set_variable = { name = te_row_infamy_standing value = te_row_law_standing }

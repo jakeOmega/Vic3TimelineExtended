@@ -137,8 +137,8 @@ AUDITS: tuple[Audit, ...] = (
     ),
     Audit(
         "random_list_weight_audit",
-        "A `trigger = { }` in a `random_list` branch's weight `modifier`: the engine rejects the token "
-        "and the tilt is lost. Use `if = { limit = { ... } add = N }`; the `ai_chance` form is valid.",
+        "A condition (`trigger = { }` or a bare trigger) loose in a `random_list` branch's weight `modifier`: "
+        "the engine rejects the token and applies the sum without it. Use `if = { limit = { ... } add = N }`; the `ai_chance` form is valid.",
         post_load=False,
         report=None,
     ),

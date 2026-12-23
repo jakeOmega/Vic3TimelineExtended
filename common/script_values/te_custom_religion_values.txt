@@ -441,6 +441,17 @@ te_cr_offense = {
 		limit = { ROOT = { te_cr_property_is = { N = 4 } } }
 		multiply = 0.5
 	}
+	# A crown that takes the church for itself offends its protector most.
+	if = {
+		limit = {
+			ROOT = {
+				te_cr_is_royal_supremacy = yes
+				has_variable = te_cr_protector
+			}
+			ROOT.var:te_cr_protector ?= this
+		}
+		multiply = 2
+	}
 }
 
 te_cr_relations_returned = {

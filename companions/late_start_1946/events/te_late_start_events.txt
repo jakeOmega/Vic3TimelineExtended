@@ -1,0 +1,613 @@
+﻿namespace = te_late_start
+
+# The settlements left open on January 1, 1946. common/on_actions/zz_te_late_start_on_actions.txt sends each on about the
+# date it came up. The first option is what happened, and the AI nearly always takes it; the player is free.
+# 1 Iran evacuated  2 Tabriz  3 Trieste  4 India  5 Palestine  6, 7 Germany  8, 9 Indonesia
+
+te_late_start.1 = {
+	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.1.t
+	desc = te_late_start.1.d
+	flavor = te_late_start.1.f
+
+	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:RUS ?= this
+		exists = c:PER
+		exists = c:AZB
+	}
+
+	option = {
+		name = te_late_start.1.a
+		default_option = yes
+		set_global_variable = te_late_start_iran_evacuated
+		te_late_start_leave_iran = yes
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = { exists = c:AZB }
+			change_relations = { country = c:AZB value = -20 }
+		}
+		if = {
+			limit = { exists = c:KUR }
+			change_relations = { country = c:KUR value = -20 }
+		}
+		custom_tooltip = te_late_start_iran_leave
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.1.b
+		custom_tooltip = te_late_start_iran_stay
+		change_infamy = 15
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -40 }
+		}
+		create_diplomatic_pact = { country = c:AZB type = protectorate }
+		if = {
+			limit = { exists = c:KUR }
+			create_diplomatic_pact = { country = c:KUR type = protectorate }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+te_late_start.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.2.t
+	desc = te_late_start.2.d
+	flavor = te_late_start.2.f
+
+	event_image = { texture = "gfx/event_pictures/border_skirmish_troops.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:PER ?= this
+		exists = c:AZB
+		c:AZB = { is_subject = no }
+	}
+
+	option = {
+		name = te_late_start.2.a
+		default_option = yes
+		custom_tooltip = te_late_start_tabriz_army
+		annex = c:AZB
+		if = {
+			limit = { exists = c:KUR c:KUR = { is_subject = no } }
+			annex = c:KUR
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		te_late_start_unrest_in_the_north = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.2.b
+		custom_tooltip = te_late_start_tabriz_autonomy
+		create_diplomatic_pact = { country = c:AZB type = protectorate }
+		if = {
+			limit = { exists = c:KUR c:KUR = { is_subject = no } }
+			create_diplomatic_pact = { country = c:KUR type = protectorate }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 20 }
+		}
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		ai_chance = { base = 3 }
+	}
+}
+
+te_late_start.3 = {
+	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.3.t
+	desc = te_late_start.3.d
+	flavor = te_late_start.3.f
+
+	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= this
+		exists = c:TRE
+		c:TRE = { is_subject_of = ROOT }
+		exists = c:ITA
+		exists = c:YUG
+	}
+
+	option = {
+		name = te_late_start.3.a
+		default_option = yes
+		custom_tooltip = te_late_start_trieste_free
+		c:TRE = { make_independent = yes }
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = -10 }
+		}
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -10 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.3.b
+		c:ITA = { annex = c:TRE }
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = 40 }
+		}
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = -40 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		ai_chance = { base = 4 }
+	}
+
+	option = {
+		name = te_late_start.3.c
+		c:YUG = { annex = c:TRE }
+		if = {
+			limit = { exists = c:YUG }
+			change_relations = { country = c:YUG value = 40 }
+		}
+		if = {
+			limit = { exists = c:ITA }
+			change_relations = { country = c:ITA value = -50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.4.t
+	desc = te_late_start.4.d
+	flavor = te_late_start.4.f
+
+	event_image = { texture = "gfx/event_pictures/post_colonial_nation_building.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= this
+		exists = c:HND
+		c:HND = { is_subject_of = ROOT }
+	}
+
+	option = {
+		name = te_late_start.4.a
+		default_option = yes
+		custom_tooltip = te_late_start_india_partition
+		te_late_start_partition_india = yes
+		if = {
+			limit = { exists = c:HND }
+			change_relations = { country = c:HND value = 30 }
+		}
+		if = {
+			limit = { exists = c:PAK }
+			change_relations = { country = c:PAK value = 30 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.4.b
+		custom_tooltip = te_late_start_india_dominion
+		c:HND = {
+			change_subject_type = subject_type_dominion
+			te_late_start_league_betrayed = yes
+		}
+		if = {
+			limit = { exists = c:HND }
+			change_relations = { country = c:HND value = 20 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_late_start.4.c
+		custom_tooltip = te_late_start_india_wait
+		c:HND = { add_radicals = { value = 0.3 } }
+		change_infamy = 10
+		if = {
+			limit = { exists = c:HND }
+			change_relations = { country = c:HND value = -60 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.5 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.5.t
+	desc = te_late_start.5.d
+	flavor = te_late_start.5.f
+
+	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:GBR ?= this
+		s:STATE_PALESTINE = { any_scope_state = { owner = ROOT } }
+		NOT = { exists = c:ISR }
+	}
+
+	option = {
+		name = te_late_start.5.a
+		default_option = yes
+		custom_tooltip = te_late_start_palestine_partition
+		te_late_start_partition_palestine = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.5.b
+		custom_tooltip = te_late_start_palestine_one_state
+		te_late_start_one_palestine = yes
+		if = {
+			limit = { exists = c:EGY }
+			change_relations = { country = c:EGY value = 30 }
+		}
+		if = {
+			limit = { exists = c:IRQ }
+			change_relations = { country = c:IRQ value = 30 }
+		}
+		if = {
+			limit = { exists = c:SYR }
+			change_relations = { country = c:SYR value = 30 }
+		}
+		if = {
+			limit = { exists = c:ARA }
+			change_relations = { country = c:ARA value = 30 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -30 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_late_start.5.c
+		custom_tooltip = te_late_start_palestine_stay
+		s:STATE_PALESTINE = {
+			random_scope_state = {
+				limit = { owner = ROOT }
+				add_radicals_in_state = { value = 0.5 }
+			}
+		}
+		change_infamy = 5
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:EGY }
+			change_relations = { country = c:EGY value = -20 }
+		}
+		if = {
+			limit = { exists = c:IRQ }
+			change_relations = { country = c:IRQ value = -20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.6 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.6.t
+	desc = te_late_start.6.d
+	flavor = te_late_start.6.f
+
+	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:USA ?= this
+		exists = c:GUS
+		exists = c:GUK
+		exists = c:GFR
+		c:GUS = { is_subject_of = ROOT }
+	}
+
+	option = {
+		name = te_late_start.6.a
+		default_option = yes
+		custom_tooltip = te_late_start_germany_west
+		te_late_start_two_germanies = yes
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.6.b
+		trigger = {
+			exists = c:RUS
+			exists = c:GSV
+			c:GSV = { is_subject_of = c:RUS }
+		}
+		custom_tooltip = te_late_start_germany_offer
+		c:RUS ?= { trigger_event = { id = te_late_start.7 days = 7 } }
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -10 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = te_late_start.6.c
+		custom_tooltip = te_late_start_germany_wait
+		c:GUS = { add_radicals = { value = 0.2 } }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.7 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.7.t
+	desc = te_late_start.7.d
+	flavor = te_late_start.7.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.6 and its second option need the same four zones; cancels if one is gone within the seven days
+		c:RUS ?= this
+		exists = c:GSV
+		c:GSV = { is_subject_of = ROOT }
+		exists = c:GUS
+		exists = c:GUK
+		exists = c:GFR
+	}
+
+	option = {
+		name = te_late_start.7.a
+		default_option = yes
+		custom_tooltip = te_late_start_germany_refused
+		te_late_start_two_germanies = yes
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.7.b
+		custom_tooltip = te_late_start_germany_whole
+		te_late_start_one_germany = yes
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = 40 }
+		}
+		if = {
+			limit = { exists = c:POL }
+			change_relations = { country = c:POL value = -20 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+te_late_start.8 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.8.t
+	desc = te_late_start.8.d
+	flavor = te_late_start.8.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_resistance_fighters.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:NET ?= this
+		exists = c:IDN
+		c:IDN = { is_subject = no }
+		exists = c:DEI
+	}
+
+	option = {
+		name = te_late_start.8.a
+		default_option = yes
+		custom_tooltip = te_late_start_indies_sign
+		te_late_start_british_leave_java = yes
+		create_bidirectional_truce = { country = c:IDN months = 24 }
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = 30 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.8.b
+		custom_tooltip = te_late_start_indies_refuse
+		te_late_start_british_leave_java = yes
+		te_late_start_claim_the_indies = yes
+		change_infamy = 5
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:HND }
+			change_relations = { country = c:HND value = -20 }
+		}
+		if = {
+			limit = { exists = c:AST }
+			change_relations = { country = c:AST value = -20 }
+		}
+		ai_chance = { base = 4 }
+	}
+}
+
+te_late_start.9 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.9.t
+	desc = te_late_start.9.d
+	flavor = te_late_start.9.f
+
+	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+
+	duration = 3
+
+	trigger = {
+		c:NET ?= this
+		exists = c:IDN
+		c:IDN = { is_subject = no }
+		exists = c:DEI
+		c:DEI = { is_subject_of = ROOT }
+	}
+
+	option = {
+		name = te_late_start.9.a
+		default_option = yes
+		custom_tooltip = te_late_start_indies_transfer
+		te_late_start_hand_over_the_indies = yes
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = 20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.9.b
+		c:IDN = { annex = c:DEI }
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = 50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 20 }
+		}
+		ig:ig_armed_forces ?= { add_modifier = { name = te_late_start_army_overruled months = 60 } }
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_late_start.9.c
+		custom_tooltip = te_late_start_indies_hold
+		c:DEI = { add_radicals = { value = 0.4 } }
+		change_infamy = 10
+		if = {
+			limit = { exists = c:IDN }
+			change_relations = { country = c:IDN value = -50 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		ai_chance = { base = 2 }
+	}
+}

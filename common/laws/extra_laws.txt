@@ -5730,6 +5730,14 @@ law_direct_democracy = {
 			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_ANARCHIC
 		}
 		else_if = {
+			limit = { collective_governance_is_senatorial = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_SENATORIAL
+		}
+		else_if = {
+			limit = { collective_governance_is_serene = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_SERENE
+		}
+		else_if = {
 			limit = { collective_governance_is_patrician = yes }
 			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_PATRICIAN
 		}
@@ -6183,7 +6191,7 @@ law_liquid_democracy = {
 	on_activate = {
 		if = {
 			limit = {
-				game_date > 1836.1.1
+				te_past_start_date = yes
 				country_has_voting_franchise = yes
 			}
 			initialize_electoral_confidence = yes
