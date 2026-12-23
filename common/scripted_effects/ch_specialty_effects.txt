@@ -1324,6 +1324,7 @@ ch_sp_row_write = {
 			set_variable = { name = ch_spr_code value = $CODE$ }
 			set_variable = { name = ch_spr_state value = scope:ch_sp_viewer.ch_sp_$K$_state }
 			set_variable = { name = ch_spr_est value = scope:ch_sp_viewer.ch_sp_$K$_est_pct }
+			set_variable = { name = ch_spr_variant value = scope:ch_sp_viewer.ch_spv_$K$ }
 			set_variable = { name = ch_spr_open value = 0 }
 			if = {
 				limit = {

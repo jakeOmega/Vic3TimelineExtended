@@ -1,0 +1,110 @@
+﻿# ============================================================================
+# CULTURAL HEGEMONY: SPECIALTY VARIANTS, which one a country has
+# 0 for the ordinary form, else the variant's place in its specialty's list.
+# Read live by je_cultural_hegemony's declarations, by the panel, and by
+# ch_sp_row_write for the picker, so every specialty has one.
+# ============================================================================
+
+ch_spv_art = {
+	value = 0
+}
+
+ch_spv_language = {
+	value = 0
+	if = {
+		limit = { ch_spv_is_classical_revival = yes }
+		add = 1
+	}
+	else_if = {
+		limit = { ch_spv_is_new_tongue = yes }
+		add = 2
+	}
+}
+
+ch_spv_cuisine = {
+	value = 0
+	if = {
+		limit = { ch_spv_is_wine_country = yes }
+		add = 1
+	}
+}
+
+ch_spv_tourism = {
+	value = 0
+}
+
+ch_spv_faith = {
+	value = 0
+	if = {
+		limit = { ch_spv_is_holy_see = yes }
+		add = 1
+	}
+	else_if = {
+		limit = { ch_spv_is_holy_places = yes }
+		add = 2
+	}
+	else_if = {
+		limit = { ch_spv_is_new_revelation = yes }
+		add = 3
+	}
+}
+
+ch_spv_science = {
+	value = 0
+	if = {
+		limit = { ch_spv_is_laureates = yes }
+		add = 1
+	}
+}
+
+ch_spv_finance = {
+	value = 0
+}
+
+ch_spv_commerce = {
+	value = 0
+}
+
+ch_spv_fashion = {
+	value = 0
+	if = {
+		limit = { ch_spv_is_haute_couture = yes }
+		add = 1
+	}
+}
+
+ch_spv_industry = {
+	value = 0
+}
+
+ch_spv_martial = {
+	value = 0
+}
+
+ch_spv_ideology = {
+	value = 0
+}
+
+ch_spv_prosperity = {
+	value = 0
+}
+
+ch_spv_sport = {
+	value = 0
+}
+
+ch_spv_cinema = {
+	value = 0
+}
+
+ch_spv_music = {
+	value = 0
+}
+
+ch_spv_digital = {
+	value = 0
+}
+
+ch_spv_space = {
+	value = 0
+}

@@ -17,7 +17,7 @@ heir_education_events.1 = {
 	duration = 3
 
 	trigger = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_total
 		var:heir_ed_total >= 2
@@ -113,7 +113,7 @@ heir_education_events.2 = {
 	duration = 3
 
 	trigger = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_total
 		var:heir_ed_total >= 1
@@ -225,7 +225,7 @@ heir_education_events.3 = {
 	duration = 3
 
 	trigger = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_total
 		var:heir_ed_total >= 3

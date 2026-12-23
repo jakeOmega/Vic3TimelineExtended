@@ -2678,7 +2678,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_language"
+					text = "ch_spv_language_row_name"
 				}
 			}
 			widget = {
@@ -2699,7 +2699,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_cuisine"
+					text = "ch_spv_cuisine_row_name"
 				}
 			}
 			widget = {
@@ -2741,7 +2741,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_faith"
+					text = "ch_spv_faith_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -2773,7 +2773,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_science"
+					text = "ch_spv_science_row_name"
 				}
 			}
 			widget = {
@@ -2836,7 +2836,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_fashion"
+					text = "ch_spv_fashion_row_name"
 				}
 			}
 			widget = {
@@ -4111,7 +4111,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_language
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_language"
+						text = "ch_spv_language_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_language_tile_fig"
@@ -4208,7 +4208,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_cuisine
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_cuisine"
+						text = "ch_spv_cuisine_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_cuisine_tile_fig"
@@ -4402,7 +4402,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_faith
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_faith"
+						text = "ch_spv_faith_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_faith_tile_fig"
@@ -4499,7 +4499,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_science
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_science"
+						text = "ch_spv_science_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_science_tile_fig"
@@ -4790,7 +4790,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_fashion
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_fashion"
+						text = "ch_spv_fashion_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_fashion_tile_fig"

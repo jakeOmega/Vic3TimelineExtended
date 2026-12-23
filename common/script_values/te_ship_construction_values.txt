@@ -1,0 +1,10 @@
+﻿# The ship construction in use, as the box under the date shows it (SHIP_CONSTRUCTION_VALUE_WITHOUT_ICON): the copy the
+# player's interface stores once a week (te_ship_construction_used_refresh_sgui). -1 with no copy, and the box then shows
+# the total alone. Script has no trigger that reads the figure itself, and an AI country never has a copy.
+te_ship_construction_used_weekly = {
+	value = -1
+	if = {
+		limit = { has_variable = te_ship_construction_used }
+		value = var:te_ship_construction_used
+	}
+}

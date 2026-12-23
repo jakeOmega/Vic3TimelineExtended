@@ -412,7 +412,8 @@ None.
 
 Joining your majority culture across a heritage group, the step after the
 language under Hybrid Cultures and the only step under None, needs a Bodily
-Autonomy law. It never happens under Natural Form. Under Licensed Modification
+Autonomy law or [The New Tongue](11-influence.md#specialties), which
+gives up to a quarter of the usual rate. Without that form, it never happens under Natural Form. Under Licensed Modification
 it runs at half the usual rate, and under Morphological Freedom, Clade
 Citizenship and Prescribed Form at the full rate. Each law's own assimilation
 figure applies on top, so Prescribed Form is the fastest way across and Clade

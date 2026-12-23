@@ -349,6 +349,19 @@ widget = {
 		}
 	}
 
+	### Not the launcher's own: the weekly copy of the ship construction in use, for the box under the date
+	### (te_ship_construction_sguis.txt has why). Here because this root is up whenever a country is played.
+	### GetShipConstructionUsage is dear, so it is read only in on_finish, never in trigger_when, and the
+	### half second leaves the command time to land before the state could fire again.
+	widget = {
+		size = { 1 1 }
+		state = {
+			trigger_when = "[GetScriptedGui('te_ship_construction_used_refresh_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			duration = 0.5
+			on_finish = "[GetScriptedGui('te_ship_construction_used_refresh_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_ship_used', MakeScopeValue( GetPlayer.GetShipConstructionUsage ) ).End )]"
+		}
+	}
+
 	### Hidden on the pause and game-over screens, as the sidebar is.
 	widget = {
 		size = { 100% 100% }

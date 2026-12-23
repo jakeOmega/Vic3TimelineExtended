@@ -7,7 +7,7 @@ The rules for the owner, claim, country and subject tables in `data/`. Jake appr
 
 1. **The map shows January 1, 1946.** Later changes, however soon, belong to play.
 2. **The owner is whoever controlled the land that day** (Jake), not who had the better title. A government counts when it
-   ran the towns, taxes and police of the area, so Communist China, North Vietnam and the Indonesian Republic exist from
+   ran the towns, taxes and police of the area, so Communist China, Vietnam and the Indonesian Republic exist from
    the start.
 3. **Land under military occupation** goes to an occupation country where one is on the map (the four German zones, the
    two Koreas, Japan), and otherwise to the occupier, unincorporated, if the occupier governed it, as Britain did
@@ -145,6 +145,11 @@ entries or events, and Jake approves that list first. Nothing in it changes the 
 - `outcome` and `date`: what happened in history, and when. Leave out a change that nobody had raised by January 1, 1946,
   however soon it came.
 - `sources`: as in the other tables. `note`: other ways it could plausibly have gone, which are the player's choices.
+
+A demand counts when a government made it. One from a party, a movement or local leaders counts only if the government in
+control had it on the table that day, in talks, a promised settlement or an official vote. So Pakistan is listed. A Karen
+state, Moroccan, Tunisian and Algerian independence, South Schleswig and Sicily are not. The main mod's decolonization
+system covers independence movements in play.
 
 Cover transfers, independence, unions, partitions, plebiscites, and occupations due to end. Leave out anything smaller
 than a province unless it was a quarrel between governments, and say so in the note. A dispute across two groups

@@ -147,14 +147,17 @@ class LawTest(unittest.TestCase):
         self.assertNotRegex(natural, r"(?m)^\s*modifier\s*=")
         self.assertNotIn(SHARE, natural)
 
-    def test_no_other_law_opens_the_crossing(self):
-        # Four carriers. A fifth source is a design decision: add it here with its reason.
+    def test_no_other_source_opens_the_crossing(self):
+        # Five carriers. A sixth source is a design decision: add it here with its reason.
+        # The fifth, The New Tongue (owner, 2026-12-23, flavor variants): a constructed
+        # language that belongs to nobody lets a pop cross at a quarter of the usual rate,
+        # below every law, and only for a country that made it its Language specialty.
         carriers = []
         for path in sorted((ROOT / "common").rglob("*.txt")):
             if path == TYPES:
                 continue
             carriers += [path.name] * len(re.findall(rf"(?<!modifier:)\b{SHARE}\s*=", code(path)))  # a line that grants it, not a read
-        self.assertEqual(carriers, [BODILY.name] * 4)
+        self.assertEqual(carriers, [BODILY.name] * 4 + ["ch_specialty_variant_modifiers.txt"])
 
     def test_ancestral_citizenship_blocks_the_crossing(self):
         law = braced(code(CITIZENSHIP), r"^REPLACE:law_ethnostate\s*=\s*\{")

@@ -16,4 +16,11 @@ carries three `TE_SELF_CHECK` lines: `late_start_date`, `late_start_setup` and, 
 [docs/map_method.md](docs/map_method.md) has the rules and the format. After an edit, run
 `python3 companions/late_start_1946/tools/build_map.py` to rewrite the game files, then `test_late_start_1946.py`.
 
-Populations, buildings and governments are still vanilla's 1836 ones, so **this mod isn't playable yet**.
+## Countries
+
+`data/nations/` gives each country's laws, technology and government, starting from a profile in `data/law_profiles.csv`.
+`data/economy/` gives each territory's people and work. [docs/nations_method.md](docs/nations_method.md) has the rules.
+`tools/build_nations.py` checks both and writes the laws and technology.
+
+Phase 2 is under way: the tables are being filled, and nothing writes populations or buildings yet, so **this mod isn't
+playable**.
