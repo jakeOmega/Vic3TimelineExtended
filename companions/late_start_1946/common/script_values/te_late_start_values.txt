@@ -63,3 +63,10 @@ te_late_start_census_idle = {
 	}
 	multiply = 4
 }
+
+# State scope: devastation in points, for the war damage self-checks
+
+te_late_start_devastation_points = {
+	value = devastation
+	multiply = 100
+}

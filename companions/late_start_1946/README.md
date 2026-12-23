@@ -47,6 +47,12 @@ have no starter, so no country gets the notice or reward for finishing one. Coun
 cultures, which formation goes by. The main mod's monthly upkeep swaps them, so with its Culture Merges rule off, a
 country released later keeps an old culture that nobody has.
 
+## War damage
+
+`data/war_damage.csv` says how devastated each state starts, and `tools/build_war_damage.py` writes it.
+[docs/war_damage_method.md](docs/war_damage_method.md) has the scale, what it costs a state and how fast it fades. The aftermath of
+the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_late_start_effects.txt`.
+
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`

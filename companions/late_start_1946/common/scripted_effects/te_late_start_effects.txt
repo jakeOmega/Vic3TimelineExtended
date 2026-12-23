@@ -218,3 +218,72 @@ te_late_start_train_armies = {
 		}
 	}
 }
+
+# Hiroshima and Nagasaki, August 6 and 9, 1945: the aftermath a nuclear strike leaves in this mod, which fades over two
+# and a half years. 148 and 145 days of the 913 are gone. It is given at three tenths of its strength. One city was hit in
+# each state, with one person in twenty or fewer, the works on Hiroshima's edge that made three quarters of its goods were
+# hardly touched, and a tenth of the strength has faded since. The dead are already missing from the population, and the
+# ruins are in data/war_damage.csv. Both states name their striker, so that the strike doesn't count as one on a country
+# the United States covers, which would lift its own law against nuclear strikes (nd_covered_country_struck).
+# Safe to run twice.
+te_late_start_atomic_aftermath = {
+	te_late_start_atomic_city = { STATE = STATE_CHUGOKU }
+	te_late_start_atomic_city = { STATE = STATE_KYUSHU }
+}
+
+te_late_start_atomic_city = {
+	s:$STATE$.region_state:JAP ?= {
+		if = {
+			limit = { NOT = { has_modifier = nuclear_strike_aftermath } }
+			add_modifier = {
+				name = nuclear_strike_aftermath
+				days = 766
+				multiplier = 0.3
+				is_decaying = yes
+			}
+			if = {
+				limit = { exists = c:USA }
+				set_variable = { name = nd_struck_by value = c:USA days = 766 }
+			}
+		}
+	}
+}
+
+# As the campaign opens: did the war damage set in history hold? The game replaces literacy, wealth and some production
+# methods at this point. Put back if it is gone. The Ruhr opens at 42 points.
+te_late_start_check_war_damage = {
+	if = {
+		limit = {
+			s:STATE_RUHR.region_state:GUK ?= { devastation > 0.4 }
+			s:STATE_CHUGOKU.region_state:JAP ?= {
+				devastation > 0.26
+				has_modifier = nuclear_strike_aftermath
+			}
+			s:STATE_KYUSHU.region_state:JAP ?= { has_modifier = nuclear_strike_aftermath }
+		}
+		s:STATE_RUHR.region_state:GUK ?= {
+			debug_log = "TE_SELF_CHECK OK late_start_war_damage ruhr=[THIS.ScriptValue('te_late_start_devastation_points')|1]"
+		}
+	}
+	else = {
+		debug_log = "TE_SELF_CHECK BROKEN late_start_war_damage (devastation or the aftermath of the atomic bombs, set in extra_history.txt, was gone as the campaign opened; set again now)"
+		te_late_start_war_damage = yes
+		te_late_start_atomic_aftermath = yes
+	}
+}
+
+# A month in: it should fade by about a tenth of a point a day in the Ruhr, and be gone from there in under two years
+te_late_start_check_war_damage_fades = {
+	s:STATE_RUHR.region_state:GUK ?= {
+		if = {
+			limit = {
+				devastation > 0.3
+				devastation < 0.415
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_war_damage_fades ruhr=[THIS.ScriptValue('te_late_start_devastation_points')|1]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_war_damage_fades (the Ruhr should have fallen from 42 points to about 39) ruhr=[THIS.ScriptValue('te_late_start_devastation_points')|1]"
+		}
+	}
+}

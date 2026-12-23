@@ -28,6 +28,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_log_markets = yes
 		te_late_start_people_again = yes
 		te_late_start_skills_again = yes
+		te_late_start_check_war_damage = yes
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
@@ -146,6 +147,7 @@ te_late_start_selfcheck_month = {
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
 			te_late_start_log_barracks = { WHEN = month }
+			te_late_start_check_war_damage_fades = yes
 			if = {
 				limit = {
 					c:USA ?= { literacy_rate > 0.85 }

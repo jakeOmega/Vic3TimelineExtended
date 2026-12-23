@@ -216,6 +216,9 @@ GLOBAL = {
 		te_cmg_monthly_country = yes
 		te_cmg_strip_untouched_results = yes
 	}
+	# What the war had destroyed (data/war_damage.csv), and what the two atomic bombs left
+	te_late_start_war_damage = yes
+	te_late_start_atomic_aftermath = yes
 	# Grand Monuments: founding years, and every country standing at the start marked
 	gm_com_seed = yes
 	# Demographics: the countries where most couples already limited their families
