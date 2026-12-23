@@ -510,7 +510,13 @@ ch_we_no_bid_weight = {
 		limit = { country_rank >= rank_value:major_power }
 		multiply = 0.5
 	}
+	else_if = {
+		limit = { country_rank >= rank_value:minor_power }
+		multiply = 0.1
+	}
+	# There are so many small countries that at the 0.05 first given to all
+	# below major power they held many of the Games (long run, 2026-12-23).
 	else = {
-		multiply = 0.05
+		multiply = 0.005
 	}
 }

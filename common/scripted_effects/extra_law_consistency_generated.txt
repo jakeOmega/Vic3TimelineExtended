@@ -2369,17 +2369,6 @@ te_fix_inconsistent_laws = {
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
-			limit = {
-				NOR = {
-					has_law = law_type:law_total_separation
-					has_law = law_type:law_state_atheism
-				}
-			}
-			set_variable = te_law_sweep_replacing
-			activate_law = law_type:law_confessional_citizenship
-			remove_variable = te_law_sweep_replacing
-		}
-		else_if = {
 			limit = { always = yes }
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_national_supremacy
@@ -2437,19 +2426,6 @@ te_fix_inconsistent_laws = {
 		}
 		if = {
 			limit = {
-				OR = {
-					has_law = law_type:law_monarchy
-					has_law = law_type:law_theocracy
-					has_law = law_type:law_chiefdom
-					has_law = law_type:law_colonial_administration
-				}
-			}
-			set_variable = te_law_sweep_replacing
-			activate_law = law_type:law_subjecthood
-			remove_variable = te_law_sweep_replacing
-		}
-		else_if = {
-			limit = {
 				NOR = {
 					has_law = law_type:law_colonial_slavery
 					has_law = law_type:law_hindu_caste_enforced
@@ -2462,6 +2438,19 @@ te_fix_inconsistent_laws = {
 			}
 			set_variable = te_law_sweep_replacing
 			activate_law = law_type:law_proprietary_citizenship
+			remove_variable = te_law_sweep_replacing
+		}
+		else_if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_monarchy
+					has_law = law_type:law_theocracy
+					has_law = law_type:law_chiefdom
+					has_law = law_type:law_colonial_administration
+				}
+			}
+			set_variable = te_law_sweep_replacing
+			activate_law = law_type:law_subjecthood
 			remove_variable = te_law_sweep_replacing
 		}
 		else_if = {
