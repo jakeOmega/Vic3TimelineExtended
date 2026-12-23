@@ -7,7 +7,7 @@ HEDJAZ,ARA,"near:35.76,29.36>EOT; near:36.39,29.45>EOT",ARA,ibs_jordan_saudi;yem
 HAIL,ARA,"near:37.78,33.04>SYR; near:38.14,33.55>SYR; near:38.55,34.16>SYR; near:38.87,33.55>SYR; near:39.20,34.14>SYR; near:39.49,33.72>SYR; near:39.92,34.19>SYR; box:36.8,37.6,30.0,31.0>EOT; near:37.19,31.74>EOT; near:37.56,32.33>EOT; near:37.87,31.81>EOT; near:38.20,32.45>EOT; near:38.57,31.95>EOT; near:38.59,32.89>EOT; near:38.87,32.37>EOT; lon>39&lat>32>IRQ; lon>41&lat>31.2>IRQ; near:40.43,31.92>IRQ; near:42.82,31.08>IRQ; near:42.19,31.16>IRQ; lon>43.1&lat>29.9>IRQ; near:44.50,29.45>IRQ; near:45.09,29.34>IRQ; near:45.75,29.30>IRQ; near:46.24,29.23>IRQ",,ibs_iraq_saudi;ibs_jordan_saudi;ibs_iraq_jordan;ibs_iraq_syria,"The game's region runs north over the deserts of Jordan, Syria and Iraq, split off along the 1922, 1925 and 1932 lines; the shared Iraqi-Saudi neutral zone is smaller than a province"
 CYPRUS,GBR*,,,un_res_66,Crown colony
 TRANSJORDAN,EOT,,ARA,ibs_jordan_saudi;transjordan_emirate,"British mandate with its own government until March 1946. Saudi Arabia claimed Ma'an and Aqaba. Abdullah's Greater Syria plan was a union scheme, not a claim to land"
-PALESTINE,GBR*,,,,British mandate
+PALESTINE,GBR*,,,mandate_palestine,British mandate
 LEBANON,LEB,,,ibs_israel_lebanon;frus_levant_1946,"Independent, with French and British troops still there. The province by the border also covers northern Galilee"
 SYRIA,SYR,,,ibs_jordan_syria;ibs_iraq_syria;frus_levant_1946,"Independent, with French and British troops still there"
 ALEPPO,SYR,"near:36.44,36.43>TUR",SYR,ibs_syria_turkey;zamir_alexandretta,Hatay (Alexandretta) split off: France ceded it to Turkey in 1939. Syria was asking for its return in December 1945
