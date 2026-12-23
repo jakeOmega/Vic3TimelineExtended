@@ -400,8 +400,12 @@
   "ja": "その他の支出"
  },
  "te_budget_chart_other_expense_tt": {
-  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
-  "ja": "上の行を除いた、予算の週あたり支出の残り。一時的な流れや未分類の項目です。"
+  "en": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+  "ja": "ゲームの週あたり合計のうち、上の行を超える部分です。一時的な流れや未分類の項目にあたります。合計に行の一部が含まれていない場合は、負の値になります。[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+ },
+ "te_budget_chart_other_expense_welfare": {
+  "en": "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here.",
+  "ja": "\\n\\n今週の福祉給付は0と表示されています。国が福祉給付を支払っている場合、その支払いはここに計上されます。"
  },
  "te_budget_chart_other_income": {
   "en": "Other Income",

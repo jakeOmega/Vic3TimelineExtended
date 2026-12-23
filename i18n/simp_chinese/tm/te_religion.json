@@ -687,9 +687,37 @@
   "en": "A secularization trend reflecting the declining social influence of religious institutions. Tied to the Ministry of Religion [concept_institution]. May be partially countered by [concept_religious_revival] events. The secularization campaign decision can accelerate the process.",
   "zh": "反映宗教机构社会影响力下降的世俗化趋势。与宗教部[concept_institution]挂钩。可被[concept_religious_revival]事件部分抵消。世俗化运动决议可以加速这一进程。"
  },
+ "custom_religion_fallback": {
+  "en": "Custom Religion",
+  "zh": "自定义宗教"
+ },
  "custom_religion_name_a": {
   "en": "Celestial Brotherhood",
   "zh": "天国兄弟会"
+ },
+ "custom_religion_name_aa": {
+  "en": "Eternal Blue Sky",
+  "zh": "长生天"
+ },
+ "custom_religion_name_ab": {
+  "en": "The Feathered Serpent",
+  "zh": "羽蛇神"
+ },
+ "custom_religion_name_ac": {
+  "en": "Children of Inti",
+  "zh": "印蒂之子"
+ },
+ "custom_religion_name_ad": {
+  "en": "Religion of Humanity",
+  "zh": "人道教"
+ },
+ "custom_religion_name_ae": {
+  "en": "Spiritualist Communion",
+  "zh": "通灵共融会"
+ },
+ "custom_religion_name_af": {
+  "en": "Gaian Covenant",
+  "zh": "盖亚盟约"
  },
  "custom_religion_name_b": {
   "en": "The Path of Divine Liberation",
@@ -766,6 +794,30 @@
  "custom_religion_name_t": {
   "en": "Brotherhood of the Soul",
   "zh": "灵魂兄弟会"
+ },
+ "custom_religion_name_u": {
+  "en": "Cult of the Aesir",
+  "zh": "阿萨神族崇拜"
+ },
+ "custom_religion_name_v": {
+  "en": "Religio Romana",
+  "zh": "罗马古教"
+ },
+ "custom_religion_name_w": {
+  "en": "Kemetic Revival",
+  "zh": "凯迈特复兴"
+ },
+ "custom_religion_name_x": {
+  "en": "Druidic Revival",
+  "zh": "德鲁伊复兴"
+ },
+ "custom_religion_name_y": {
+  "en": "Slavic Native Faith",
+  "zh": "斯拉夫原生信仰"
+ },
+ "custom_religion_name_z": {
+  "en": "Mazdaist Restoration",
+  "zh": "马兹达教复兴"
  },
  "ig_trait_custom_religion_imperial_cult_happy": {
   "en": "Imperial Glory",

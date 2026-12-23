@@ -8887,6 +8887,14 @@
   "en": "Basic Construction Market",
   "ja": "基本の建設市場"
  },
+ "pm_te_pa_works": {
+  "en": "Works Purchasing",
+  "ja": "建設事業の調達"
+ },
+ "pm_te_pa_works_none": {
+  "en": "No Works Purchasing",
+  "ja": "建設事業の調達なし"
+ },
  "pm_teletype_communications": {
   "en": "Teletype Communications",
   "ja": "テレタイプ通信"
@@ -11270,6 +11278,10 @@
  "pmg_tata_jamshedpur_works": {
   "en": "Tata Jamshedpur Works",
   "ja": "タタ・ジャムシェドプル製鉄所"
+ },
+ "pmg_te_pa_works": {
+  "en": "Build Works",
+  "ja": "建設事業"
  },
  "pmg_tencent_seafront_towers": {
   "en": "Tencent Seafront Towers",

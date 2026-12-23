@@ -100,8 +100,8 @@
   "ja": "月ごとの[concept_ch_soft_power]"
  },
  "country_ch_soft_power_income_add_desc": {
-  "en": "[concept_ch_soft_power] added to the nation's stock each month, while it has the Ministry of Culture.",
-  "ja": "文化省がある間、毎月、国のストックに[concept_ch_soft_power]が加算される。"
+  "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
+  "ja": "毎月、国のストックに[concept_ch_soft_power]が加算される。文化省は必須ではないが、ない場合は国の獲得量が半分になる。"
  },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
@@ -302,6 +302,14 @@
  "country_economic_dependence_leverage_gain_mult_desc": {
   "en": "A multiplier for the [concept_power_bloc_leverage] gained from how much another [concept_country] relies on our [concept_market].",
   "ja": "他の[concept_country]が我々の[concept_market]に依存している度合いから得られる[concept_power_bloc_leverage]に対する乗数。"
+ },
+ "country_emigrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Emigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移出者の技能[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_emigrant_skill_mult_desc": {
+  "en": "How much more skilled the people who leave for other countries are than those who stay. The more they are, the more the country's skills fall when people leave. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "他国へ去る人々が、残る人々よりどれだけ技能が高いか。高いほど、人々が去る際の国の技能の低下が大きくなる。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_enactment_speed_law_multicultural_mult": {
   "en": "Enactment Speed for [GetLawType('law_multicultural').GetName]",
@@ -594,6 +602,14 @@
  "country_ideology_resistance_mult_desc": {
   "en": "Resistance to foreign cultural influence from the [concept_cultural_hegemony_system]. Reduces the loss of [concept_legitimacy] from the [concept_foreign_cultural_benchmark].",
   "ja": "[concept_cultural_hegemony_system]による外国文化の影響への抵抗。[concept_foreign_cultural_benchmark]による[concept_legitimacy]の損失を減らす。"
+ },
+ "country_immigrant_family_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Immigrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移入者に占める家族[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_immigrant_family_add_desc": {
+  "en": "How many of the people who move here from abroad come as families rather than as workers alone. Fewer families means more workers and fewer children. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "国外から移り住む人々のうち、労働者単身ではなく家族として来る割合。家族が少ないほど、労働者が増え子どもが減る。人口統計タブの国勢調査で使用される。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_inflation_anchoring_add": {
   "en": "Inflation Anchoring",
@@ -1067,6 +1083,38 @@
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ja": "長寿医療の市場価格が毎年どれだけ速く下がるか。より貧しい人々にも早く手が届くようになる。「人口動態」タブの国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "country_lower_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $lower_class$ [concept_social_class]",
+  "ja": "$lower_class$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_lower_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $lower_class$ [concept_social_class] won't be able to exceed",
+  "ja": "$lower_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_middle_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "ja": "$middle_class$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_middle_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to exceed",
+  "ja": "$middle_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_middle_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "ja": "$middle_class$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_middle_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to fall below",
+  "ja": "$middle_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_migrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Immigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]移入者の技能[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_migrant_skill_mult_desc": {
+  "en": "How skilled the people who move here from abroad are, compared with the world's other migrants. When some countries take the best trained, fewer are left for the rest. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "国外から移り住む人々の技能が、世界のほかの移住者と比べてどれだけ高いか。一部の国が最も訓練された人材を得ると、残りの国に回る人材は減る。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "country_nd_crew_strain_monthly_add": {
   "en": "Crew Strain a Month",
   "ja": "月間の乗員の消耗"
@@ -1227,6 +1275,14 @@
   "en": "With Algorithmic Governance, the system that writes the law also judges it.",
   "ja": "アルゴリズム統治の下では、法を書くシステムが法を裁きもする。"
  },
+ "country_pa_action_backlash_mult": {
+  "en": "Backlash to Actions Against Firms and Organizations",
+  "ja": "会社や組織への措置に対する反発"
+ },
+ "country_pa_action_backlash_mult_desc": {
+  "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
+  "ja": "国家が会社や組織に対して措置を取る際の反発の増減。支持者からの[concept_approval]の低下と、生まれる[Concept('concept_radical','急進派')]に影響する。調査、監査、訴訟、課徴金、責任の賦課はすべて対象となる。"
+ },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
   "ja": "参加した[Concept('concept_diplomatic_play', '外交戦')]での週間深刻度"
@@ -1378,6 +1434,14 @@
  "country_pv_util_cost_mult_desc": {
   "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
   "ja": "公益事業に指定された各会社が必要とする行政力と権力の増減。"
+ },
+ "country_refugee_intake_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Refugee Intake[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]難民の受け入れ[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_refugee_intake_mult_desc": {
+  "en": "How readily this country takes in people who fled their homes, compared with other countries. The more it takes, the more of its immigrants are refugees, of every age and no better trained than the world's other migrants. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "この国が、他国と比べて故郷を逃れた人々をどれだけ積極的に受け入れるか。受け入れが多いほど移入者に占める難民が増え、難民はあらゆる年齢層で、世界のほかの移住者より訓練が高くない。人口統計タブの国勢調査で使用される。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1995,6 +2059,62 @@
   "en": "Points off a member's risk premium: half a swap line from the leader's central bank, which pays for it in premium of its own. It needs a leader with a national bank that does not run a command economy, and a holdout the leader is pressing to converge loses it.",
   "ja": "加盟国のリスクプレミアムから差し引くポイント：指導国の中央銀行からのスワップラインの半分で、指導国はこれに対して自らのプレミアムを支払う。指令経済を運営していない国立銀行を持つ指導国が必要で、指導国が収斂を迫っている抵抗国は、これを失う。"
  },
+ "country_te_officers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to exceed",
+  "ja": "$te_officers_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_officers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_officers_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の文化的[concept_acceptance]"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の文化的[concept_acceptance]の割合の増減"
+ },
+ "country_te_officers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の[concept_education_access]"
+ },
+ "country_te_officers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の[concept_education_access]の割合の増減"
+ },
+ "country_te_officers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の資格取得の伸び"
+ },
+ "country_te_officers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "ja": "$te_officers_caste$の[concept_social_class]の資格取得の伸びの割合の増減"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_officers_caste$ [concept_social_class] for $te_officers_caste$",
+  "ja": "$te_officers_caste$の[concept_social_class]以外での$te_officers_caste$の資格取得の伸び"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "ja": "ほかの[Concept('concept_social_class', '$concept_social_classes|q$')]の[Concept('concept_profession', '$concept_professions|q$')]に対する$te_officers_caste$の資格取得の伸びの割合の増減"
+ },
+ "country_te_officers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_class$ [concept_social_class]",
+  "ja": "$te_officers_class$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_officers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_class$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_officers_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
  "country_te_pb_principle_slots_add": {
   "en": "Extra [concept_power_bloc_principle] Slots",
   "ja": "追加の[concept_power_bloc_principle]枠"
@@ -2035,13 +2155,109 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "ja": "この国の研究コモンズの加盟国が送る分のうち、コモンズ自身が加える10分の1に加えて、この国の週ごとの[concept_innovation]上限に加算される割合。"
  },
+ "country_te_soldiers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to exceed",
+  "ja": "$te_soldiers_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_soldiers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_soldiers_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の文化的[concept_acceptance]"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の文化的[concept_acceptance]の割合の増減"
+ },
+ "country_te_soldiers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の[concept_education_access]"
+ },
+ "country_te_soldiers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の[concept_education_access]の割合の増減"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の資格取得の伸び"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "ja": "$te_soldiers_caste$の[concept_social_class]の資格取得の伸びの割合の増減"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_soldiers_caste$ [concept_social_class] for $te_soldiers_caste$",
+  "ja": "$te_soldiers_caste$の[concept_social_class]以外での$te_soldiers_caste$の資格取得の伸び"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "ja": "ほかの[Concept('concept_social_class', '$concept_social_classes|q$')]の[Concept('concept_profession', '$concept_professions|q$')]に対する$te_soldiers_caste$の資格取得の伸びの割合の増減"
+ },
+ "country_te_soldiers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "ja": "$te_soldiers_class$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to exceed",
+  "ja": "$te_soldiers_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_soldiers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "ja": "$te_soldiers_class$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_soldiers_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_spacers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "ja": "$te_spacers_class$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to exceed",
+  "ja": "$te_spacers_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_spacers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "ja": "$te_spacers_class$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_spacers_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "ja": "$te_spacers_class_caste$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to exceed",
+  "ja": "$te_spacers_class_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "ja": "$te_spacers_class_caste$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
+  "ja": "$te_spacers_class_caste$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
+ },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
   "ja": "国連の権威の目標値"
  },
  "country_un_authority_target_add_desc": {
-  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Outside the UN, or while undermining it, only a negative total counts: good policies then only offset bad ones. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
-  "ja": "[concept_un_authority]が向かう目標に加算される値で、この国の[Concept('concept_un_weight','世界情勢における比重')]を掛ける：世界の[concept_prestige]に占める割合を、典型的な[concept_great_power]（×1）と比べたもので、最大×5。この国が国連の加盟国で、組織を弱体化させていない間は、プラスでもマイナスでも満額で数えられる。国連の外にいるか、弱体化させている間は、合計がマイナスのときだけ数えられ、良い政策は悪い政策を相殺するだけになる。すべての国で合算され、すべての要因を合わせて−25から+25に抑えられ、目標の政策の行となる。"
+  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Otherwise only a negative total counts. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
+  "ja": "[concept_un_authority]が向かう目標に加算される値で、この国の[Concept('concept_un_weight','世界情勢における比重')]を掛ける：世界の[concept_prestige]に占める割合を、典型的な[concept_great_power]（×1）と比べたもので、最大×5。この国が国連の加盟国で、組織を弱体化させていない間は、プラスでもマイナスでも満額で数えられる。それ以外の場合は、合計がマイナスのときだけ数えられる。すべての国で合算され、すべての要因を合わせて−25から+25に抑えられ、目標の政策の行となる。"
  },
  "country_un_lobbying_fund_recipients_mult": {
   "en": "UN Lobbying Effectiveness with Aid Recipients",
@@ -2058,6 +2274,22 @@
  "country_un_lobbying_mult_desc": {
   "en": "How well this country lobbies the [concept_un_general_assembly]. Its campaigns move a member's vote this much faster and further, and a member weighing a vote commitment it asks for counts the same share in its favor: +20 for every 25%.",
   "ja": "この国が[concept_un_general_assembly]にどれだけうまくロビー活動を行うか。その運動は、加盟国の票を、この分だけ速く、遠くへ動かす。また、加盟国が、この国が求める票の確約を検討する際には、同じ割合が有利に数えられる：25%ごとに+20。"
+ },
+ "country_upper_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "ja": "$upper_class$の[concept_social_class]の最大[concept_acceptance]"
+ },
+ "country_upper_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to exceed",
+  "ja": "$upper_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が超えられない[concept_acceptance]の値を示す閾値"
+ },
+ "country_upper_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "ja": "$upper_class$の[concept_social_class]の最小[concept_acceptance]"
+ },
+ "country_upper_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to fall below",
+  "ja": "$upper_class$の[concept_social_class]に属する[Concept('concept_pop', '$concept_pops|q$')]が下回れない[concept_acceptance]の値を示す閾値"
  },
  "country_wage_pressure_add": {
   "en": "Wage Pressure",
@@ -2895,6 +3127,14 @@
   "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
   "ja": "本社が、自社の建設工事が購入する建設の費用を返済するために生み出す$works_investment$の量"
  },
+ "goods_output_works_investment_mult": {
+  "en": "$works_investment$ Output",
+  "ja": "$works_investment$産出"
+ },
+ "goods_output_works_investment_mult_desc": {
+  "en": "A bonus or penalty to the amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works use",
+  "ja": "本社が、自社の建設事業が使う建設の費用を返済するために生み出す$works_investment$の量へのボーナスまたはペナルティ"
+ },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",
   "ja": "[GetGoods('aeroplanes').GetName]の[concept_trade_advantage]"
@@ -3070,6 +3310,14 @@
  "power_bloc_technology_embargo_strength_add_desc": {
   "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
   "ja": "$te_rc_technology_embargo$は、標的の[concept_technology_spread]を、世界の週ごとの[concept_innovation]に占めるブロックの割合にこの数値を掛けたパーセントだけ削減する。削減は最大50%。100では、世界の革新の33%を持つブロックが、普及を33%削減する。"
+ },
+ "state_adult_training_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Adult Learning a Year[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]年間の成人学習[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_adult_training_add_desc": {
+  "en": "When a state can teach more than its people know, adults make up part of the difference each year. The usual share is 2%, and this adds to it. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州が住民の現在の知識以上のことを教えられる場合、成人が毎年その差の一部を埋める。通常の割合は2%で、これはそれに加算される。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6391,6 +6639,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
   "ja": "$movement_environmental_name$に引き付けられる[Concept('concept_pop', 'POP')]の割合の増減。"
  },
+ "state_pop_support_movement_minority_rights_mult": {
+  "en": "$movement_minority_rights$ [concept_pop] Attraction",
+  "ja": "$movement_minority_rights$の[concept_pop]の引き付け"
+ },
+ "state_pop_support_movement_minority_rights_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_minority_rights$.",
+  "ja": "$movement_minority_rights$に引き付けられる[Concept('concept_pop', 'POP')]の割合の増減。"
+ },
  "state_pop_support_movement_technocratic_mult": {
   "en": "$movement_technocratic_name$ [concept_pop] Attraction",
   "ja": "$movement_technocratic_name$の[concept_pop]の引き付け"
@@ -6447,6 +6703,14 @@
   "en": "How many people this state's Settlement Authority recruits for it each month, when enough eligible people can be found. Those who die in transit never arrive.",
   "ja": "適格な人々が十分に見つかる場合に、この州の入植局が毎月この州のために募集する人数。移動中に死亡した人々は到着しない。"
  },
+ "state_school_years_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Years of Compulsory School[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]国勢調査：義務教育の年数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_school_years_add_desc": {
+  "en": "Years after the age of 15 that people stay at school before they start work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "15歳を過ぎて、働き始める前に学校に通う年数。人口統計タブの国勢調査で使用される。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_sex_ratio_at_birth_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]出生時の女児100人あたりの男児数[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6454,6 +6718,230 @@
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ja": "息子を好む傾向が、女児100人あたりの出生男児を、自然の105人からどれだけ押し上げるか。出生前の性別判定が$microprocessor$で可能になって初めて数えられる。「人口動態」タブの国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Command Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]指揮の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult_desc": {
+  "en": "How much more Command a state's people can be trained to. Command moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い指揮の水準まで訓練できるかを示す。指揮は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Commerce Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]商業の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult_desc": {
+  "en": "How much more Commerce a state's people can be trained to. Commerce moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い商業の水準まで訓練できるかを示す。商業は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Crafts Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]手工芸の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult_desc": {
+  "en": "How much more Crafts a state's people can be trained to. Crafts moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い手工芸の水準まで訓練できるかを示す。手工芸は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Letters Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]人文の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult_desc": {
+  "en": "How much more Letters a state's people can be trained to. Letters moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い人文の水準まで訓練できるかを示す。人文は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('academics').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('academics').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('aristocrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('aristocrats').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('bureaucrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('bureaucrats').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('capitalists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('capitalists').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clergymen').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('clergymen').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clerks').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('clerks').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('engineers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('engineers').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('farmers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('farmers').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('machinists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('machinists').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('officers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('officers').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('shopkeepers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "現代の技術は、あらゆる施設の[GetPopType('shopkeepers').GetName]にこれだけ高い技能を求めるため、資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Mechanics Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]機械の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult_desc": {
+  "en": "How much more Mechanics a state's people can be trained to. Mechanics moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い機械の水準まで訓練できるかを示す。機械は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add_desc": {
+  "en": "[GetPopType('academics').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('academics').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add_desc": {
+  "en": "[GetPopType('aristocrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('aristocrats').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add_desc": {
+  "en": "[GetPopType('bureaucrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('bureaucrats').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add_desc": {
+  "en": "[GetPopType('capitalists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('capitalists').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add_desc": {
+  "en": "[GetPopType('clergymen').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('clergymen').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add_desc": {
+  "en": "[GetPopType('clerks').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('clerks').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add_desc": {
+  "en": "[GetPopType('engineers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('engineers').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add_desc": {
+  "en": "[GetPopType('farmers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('farmers').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add_desc": {
+  "en": "[GetPopType('machinists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('machinists').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add_desc": {
+  "en": "[GetPopType('officers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('officers').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]必要技能：[GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add_desc": {
+  "en": "[GetPopType('shopkeepers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "[GetPopType('shopkeepers').GetName]は、この仕事に1836年より高い技能を必要とするため、州内で資格を満たす人が減る。[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce]を参照。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Science Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ja": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]科学の訓練[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult_desc": {
+  "en": "How much more Science a state's people can be trained to. Science moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ja": "州の住民をどれだけ高い科学の水準まで訓練できるかを示す。科学は、若い労働者が年配の労働者と入れ替わるにつれ、毎年少しずつその水準に近づく。人口統計タブの技能で国勢調査が使用する。[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_sr_ship_construction_add": {
   "en": "Fleet Strength Built a Month",

@@ -687,9 +687,37 @@
   "en": "A secularization trend reflecting the declining social influence of religious institutions. Tied to the Ministry of Religion [concept_institution]. May be partially countered by [concept_religious_revival] events. The secularization campaign decision can accelerate the process.",
   "es": "Una tendencia a la secularización que refleja la influencia social cada vez menor de las instituciones religiosas. Está vinculada a la [concept_institution|l] del Ministerio de Religión. Puede contrarrestarse en parte con eventos de [concept_religious_revival|l]. La decisión de la campaña de secularización puede acelerar el proceso."
  },
+ "custom_religion_fallback": {
+  "en": "Custom Religion",
+  "es": "Religión personalizada"
+ },
  "custom_religion_name_a": {
   "en": "Celestial Brotherhood",
   "es": "Hermandad celestial"
+ },
+ "custom_religion_name_aa": {
+  "en": "Eternal Blue Sky",
+  "es": "Cielo Azul Eterno"
+ },
+ "custom_religion_name_ab": {
+  "en": "The Feathered Serpent",
+  "es": "La Serpiente Emplumada"
+ },
+ "custom_religion_name_ac": {
+  "en": "Children of Inti",
+  "es": "Hijos de Inti"
+ },
+ "custom_religion_name_ad": {
+  "en": "Religion of Humanity",
+  "es": "Religión de la Humanidad"
+ },
+ "custom_religion_name_ae": {
+  "en": "Spiritualist Communion",
+  "es": "Comunión espiritualista"
+ },
+ "custom_religion_name_af": {
+  "en": "Gaian Covenant",
+  "es": "Alianza de Gaia"
  },
  "custom_religion_name_b": {
   "en": "The Path of Divine Liberation",
@@ -766,6 +794,30 @@
  "custom_religion_name_t": {
   "en": "Brotherhood of the Soul",
   "es": "Hermandad del alma"
+ },
+ "custom_religion_name_u": {
+  "en": "Cult of the Aesir",
+  "es": "Culto a los Æsir"
+ },
+ "custom_religion_name_v": {
+  "en": "Religio Romana",
+  "es": "Religio Romana"
+ },
+ "custom_religion_name_w": {
+  "en": "Kemetic Revival",
+  "es": "Renacimiento kemético"
+ },
+ "custom_religion_name_x": {
+  "en": "Druidic Revival",
+  "es": "Renacimiento druídico"
+ },
+ "custom_religion_name_y": {
+  "en": "Slavic Native Faith",
+  "es": "Fe nativa eslava"
+ },
+ "custom_religion_name_z": {
+  "en": "Mazdaist Restoration",
+  "es": "Restauración mazdeísta"
  },
  "ig_trait_custom_religion_imperial_cult_happy": {
   "en": "Imperial Glory",

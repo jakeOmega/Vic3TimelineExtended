@@ -312,8 +312,8 @@
   "ko": "두 국가가 정보를 공유하는 협정입니다."
  },
  "intelligence_sharing_pact_effects_desc": {
-  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
-  "ko": "• 양국의 정보 [concept_institution] 효율 +5%.\\n• 양국의 [concept_intelligence_capacity] +3.\\n• 연 1회, 방첩이 더 약한 쪽이 더 강한 협력국의 정보로 보호받아, 두 나라의 격차에 따라 경제, 군사, 이념 방첩이 강화됩니다.\\n• 양국의 정보 기관 비용 +10%.\\n• 양국의 [concept_treaty] 위상 생성 +300.\\n• 체결 시 양국이 [concept_infamy] 1을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다(최대 +60)."
+  "en": "• $te_ta_intelligence_sharing_tt$\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (at most +60).",
+  "ko": "• $te_ta_intelligence_sharing_tt$\\n• 연 1회, 방첩이 더 약한 쪽이 더 강한 협력국의 정보로 보호받아, 두 나라의 격차에 따라 경제, 군사, 이념 방첩이 강화됩니다.\\n• 양국의 [concept_treaty] 위상 생성 +300.\\n• 체결 시 양국이 [concept_infamy] 1을 얻습니다.\\n• 시간이 지나며 관계가 개선됩니다(최대 +60)."
  },
  "iw_target_not_our_subject_tt": {
   "en": "Cannot target our own subjects",
@@ -546,6 +546,34 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ko": "해당 국가가 여전히 우리의 직속 종속국임"
+ },
+ "te_wage_pact_drain_tt": {
+  "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
+  "ko": "협약이 유지되는 동안 실직 노동자가 다른 일자리를 더 빨리 찾습니다: 매달 #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! 더 많이 재취업"
+ },
+ "te_wage_pact_modifier": {
+  "en": "Wage Pact",
+  "ko": "임금 협약"
+ },
+ "te_wage_pact_modifier_desc": {
+  "en": "The unions and the employers have agreed to five years of small raises, and employers find new posts for the workers whose jobs they cut.",
+  "ko": "노동조합과 고용주가 5년간의 소폭 인상에 합의했으며, 고용주는 일자리를 없앤 노동자에게 새 자리를 찾아 줍니다."
+ },
+ "te_wage_pact_resented": {
+  "en": "Resents the Wage Decision",
+  "ko": "임금 결정에 반발"
+ },
+ "te_wage_pact_resented_desc": {
+  "en": "The government took the other side when the employers asked for a wage pact.",
+  "ko": "고용주가 임금 협약을 요청했을 때 정부가 상대편을 들었습니다."
+ },
+ "te_wage_pact_welcomed": {
+  "en": "Pleased with the Wage Decision",
+  "ko": "임금 결정에 만족"
+ },
+ "te_wage_pact_welcomed_desc": {
+  "en": "The government took this group's side when the employers asked for a wage pact.",
+  "ko": "고용주가 임금 협약을 요청했을 때 정부가 이 집단의 편을 들었습니다."
  },
  "trade_diplomacy_modifier": {
   "en": "Trade Diplomacy",

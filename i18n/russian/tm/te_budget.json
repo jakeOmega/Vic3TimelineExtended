@@ -400,8 +400,12 @@
   "ru": "Прочие расходы"
  },
  "te_budget_chart_other_expense_tt": {
-  "en": "What the rows above leave of the budget's weekly expenses: temporary flows and uncategorized items.",
-  "ru": "То, что строки выше оставляют от недельных расходов бюджета: временные потоки и некатегоризированные позиции."
+  "en": "What the game's weekly total holds beyond the rows above: temporary flows and uncategorized items. It is negative when the total leaves out part of a row.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]",
+  "ru": "То, что содержит недельный итог игры сверх строк выше: временные потоки и некатегоризированные позиции. Значение отрицательно, когда итог не учитывает часть какой-либо строки.[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.GetWelfarePaymentsExpenses, '(CFixedPoint)0' ), 'te_budget_chart_other_expense_welfare', 'te_pa_empty' )]"
+ },
+ "te_budget_chart_other_expense_welfare": {
+  "en": "\\n\\nWelfare Payments read 0 this week. If the country pays welfare, the payments are counted here.",
+  "ru": "\\n\\nНа этой неделе социальные выплаты показывают 0. Если страна платит пособия, эти выплаты учтены здесь."
  },
  "te_budget_chart_other_income": {
   "en": "Other Income",

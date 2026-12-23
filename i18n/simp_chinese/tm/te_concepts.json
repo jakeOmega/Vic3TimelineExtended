@@ -671,6 +671,18 @@
   "en": "Subjects",
   "zh": "附属国"
  },
+ "TE_CR_COMMIT": {
+  "en": "Commit to These Doctrines",
+  "zh": "奉行这些教义"
+ },
+ "TE_CR_COUNCIL": {
+  "en": "Call a Council",
+  "zh": "召开宗教会议"
+ },
+ "TE_CR_RECONCILE": {
+  "en": "Reconcile with the Old Faith",
+  "zh": "与旧信仰和解"
+ },
  "TP_GDP_TOOLTIP": {
   "en": "#tooltip_header Trade as a Share of GDP#!\\nYearly trade with this partner, imports plus exports, as a share of this market owner's yearly [concept_gdp].\\n\\nTrade is valued at base prices and [concept_gdp] at market prices.",
   "zh": "#tooltip_header 贸易占GDP比重#!\\n与该贸易伙伴的年度贸易额（进口加出口）占该市场所有者年度[concept_gdp]的比重。\\n\\n贸易按基础价格估值，[concept_gdp]按市场价格估值。"
@@ -927,6 +939,14 @@
   "en": "An alternative service program for conscientious objectors has reduced military manpower but eased social tensions.",
   "zh": "为良心拒服兵役者设立的替代役计划减少了军事人力，但缓和了社会紧张。"
  },
+ "amendment_adult_education": {
+  "en": "Adult Education",
+  "zh": "成人教育"
+ },
+ "amendment_adult_education_desc": {
+  "en": "An [concept_amendment] opening evening classes and broadcast courses to adults. When a state can teach more than its people know, its adults make up another #v 2%#! of the difference each year. People displaced by automation also find other work faster, another #v 2%#! of them each month.",
+  "zh": "一项[concept_amendment]，为成年人开办夜校和广播课程。当一个地区能教授的内容超过其人民现有所知时，当地成年人每年再弥补差距的#v 2%#!。因自动化而失业的人找到其他工作也更快，每月再多#v 2%#!。"
+ },
  "amendment_birthright_endowment": {
   "en": "Birthright Endowment",
   "zh": "出生权益基金"
@@ -942,6 +962,14 @@
  "amendment_cb_inflation_targeting_desc": {
   "en": "An [concept_amendment] giving the independent central bank a narrow mandate: it answers for prices alone, as the Bundesbank did. The bank moves to $banking_dash_mon_mandate_inflation$ 12 months after the act passes, and lenders come to believe it more than any other rule. On a convertible gold standard it defends the peg instead.",
   "zh": "一项[concept_amendment]：赋予独立央行狭窄的授权，只对物价负责，正如德国联邦银行那样。法案通过12个月后，央行转为$banking_dash_mon_mandate_inflation$，放贷者对它的信任超过其他任何规则。在可兑换的金本位下，它转而捍卫挂钩。"
+ },
+ "amendment_citizenship_by_investment_desc": {
+  "en": "An [concept_amendment] counting foreigners who own land or a business here as members of the nation.",
+  "zh": "一项[concept_amendment]，将在本国拥有土地或企业的外国人视为本国国民。"
+ },
+ "amendment_citizenship_through_service_desc": {
+  "en": "An [concept_amendment] counting everyone who serves in the armed forces as a member of the nation while they serve, whatever their culture or faith.",
+  "zh": "一项[concept_amendment]，将所有在军队服役的人在服役期间视为本国国民，无论其文化或信仰如何。"
  },
  "amendment_civilian_police_oversight_desc": {
   "en": "An [concept_amendment] creating civilian review boards that hear complaints against police officers and licensed security firms, and can discipline them. Minorities' complaints get a hearing before they turn to radicalism, and order rests more on consent, but the boards cost money and officers now answer to the public as well as to their superiors.",
@@ -1046,6 +1074,14 @@
  "amendment_green_party_dominance_desc": {
   "en": "This country has a single-party political system, dominated by the $party_green$.",
   "zh": "这个国家实行一党制政治体系，由$party_green$主导。"
+ },
+ "amendment_guaranteed_places": {
+  "en": "Guaranteed Places",
+  "zh": "名额保障"
+ },
+ "amendment_guaranteed_places_desc": {
+  "en": "An [concept_amendment] promising everyone who finishes secondary school a place at a university, at a college or in a trade. The young start work a year later. The amendment ends when $law_compulsory_secondary_education$ is no longer in force.",
+  "zh": "一项[concept_amendment]，承诺每个中学毕业生都能进入大学、学院或行业学习。年轻人开始工作的时间推迟一年。当$law_compulsory_secondary_education$不再生效时，该修正案终止。"
  },
  "amendment_habeas_corpus_suspension_desc": {
   "en": "An [concept_amendment] letting the government hold people without trial for the duration of a war. Dissent is cheaper to suppress, and the courts, which can't free a prisoner, earn less [concept_judicial_independence]. Only in wartime, and it lapses when the war ends.",
@@ -1219,6 +1255,10 @@
   "en": "An [concept_amendment] exempting the nation's largest company from antitrust breakup, preserving a 'national champion' capable of competing internationally.",
   "zh": "一项[concept_amendment]：使国内最大的公司免于被反垄断拆分，保留一家能够参与国际竞争的“国家冠军企业”。"
  },
+ "amendment_naturalization_by_residence_desc": {
+  "en": "An [concept_amendment] granting citizenship to foreigners who have lived in the country for a set number of years, whatever nation they came from.",
+  "zh": "一项[concept_amendment]，向在本国居住达到规定年数的外国人授予公民权，无论其来自哪个国家。"
+ },
  "amendment_no_first_strike_desc": {
   "en": "An [concept_amendment] formally committing the nation never to initiate the use of nuclear weapons, enhancing diplomatic standing. While it is in force, our nuclear doctrine is held at #v No First Use#!. If we abandon that doctrine, we repudiate the pledge and this amendment is struck from our laws.",
   "zh": "一项[concept_amendment]：正式承诺国家绝不率先使用核武器，提升外交地位。它生效期间，我们的核战略保持在#v 不首先使用#!。若我们放弃该战略，就是背弃承诺，这项修正案将从我们的法律中删除。"
@@ -1283,6 +1323,10 @@
   "en": "This country has a single-party political system, dominated by the $party_technocratic$.",
   "zh": "这个国家实行一党制政治体系，由$party_technocratic$主导。"
  },
+ "amendment_tuition_free_higher_education_desc": {
+  "en": "An [concept_amendment] under which the state pays the fees of university students. More people study, so every $building_university$ does more research and trains more people. Some of the young start work later.",
+  "zh": "一项[concept_amendment]，由国家支付大学生的学费。更多人接受学习，因此每所$building_university$都进行更多研究、培养更多人才。部分年轻人开始工作的时间推迟。"
+ },
  "amendment_undivided_farm_succession_desc": {
   "en": "An [concept_amendment] letting one heir take the family farm whole and pay the others out. Under Forced Heirship, peasants no longer have fewer children to keep the plot whole. In farming states, the siblings who do not inherit leave the land, so migration rises. The rise scales with the state's share of Peasants and Farmers, and it is refreshed at each state's yearly update. The amendment also raises the target of the [concept_inheritance_concentration] by #v 10#!.",
   "zh": "一项[concept_amendment]：允许由一名继承人整体继承家庭农场，并向其他人补偿。在强制继承制下，自给农不再为保住地块完整而少生孩子。在农业地区，不继承的兄弟姐妹会离开土地，因此迁出增加。增幅与该地区自给农和农民的占比成比例，并在每个地区的年度更新时刷新。该修正案还使[concept_inheritance_concentration]的目标提高#v 10#!。"
@@ -1294,6 +1338,10 @@
  "amendment_whistleblower_shield_desc": {
   "en": "An [concept_amendment] protecting government employees who expose malfeasance from prosecution, boosting transparency at the cost of state authority.",
   "zh": "一项[concept_amendment]：保护揭发渎职行为的政府雇员免受起诉，提高透明度，代价是国家权威。"
+ },
+ "amendment_worker_board_seats_desc": {
+  "en": "An [concept_amendment] letting the workers of every large company elect members of its board. The workers' members see what the company pays for, so no company breaks a strike, and they press it to retrain workers it no longer needs, so displaced workers find other work faster.",
+  "zh": "一项[concept_amendment]，让每家大公司的工人选举董事会成员。工人董事能看到公司的钱花在何处，因此没有公司会破坏罢工，他们还敦促公司对不再需要的工人进行再培训，使失业工人更快找到其他工作。"
  },
  "anglo_union": {
   "en": "Anglosphere",
@@ -2459,6 +2507,14 @@
   "en": "Active state-sponsored projection of our culture abroad — touring exhibitions, foreign cultural centers, sponsored translations — drawing international attention, migration, and prestige while it runs.",
   "zh": "国家积极向海外推介我们的文化——巡回展览、海外文化中心、赞助翻译——吸引国际关注、移民和威望，直至项目结束。"
  },
+ "character_role_te_artist_desc": {
+  "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
+  "zh": "艺术领域的[concept_te_luminary]。他们提高所居住国家的$building_group_bg_arts_throughput_add$。"
+ },
+ "character_role_te_scientist_desc": {
+  "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
+  "zh": "科学领域的[concept_te_luminary]。他们提高所居住国家的$country_tech_research_speed_mult$。"
+ },
  "cheaty": {
   "en": "Debug Boost",
   "zh": "调试增益"
@@ -3096,8 +3152,8 @@
   "zh": "文化机构"
  },
  "concept_ch_institute_desc": {
-  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nIt closes if the two go to war, or if the host enacts Cultural Protectionism.",
-  "zh": "一个国家通过其外交行动在另一国开设的机构。存续期间，它占用50点[concept_influence]，并提供：\\n• 对东道国的[concept_ch_reach] +0.4\\n• 开设国的吸引力倍率 +3%\\n• 缓慢改善关系\\n• 开设国在当地的其他[concept_ch_soft_power]行动减价25%\\n\\n若两国开战，或东道国颁行文化保护主义，该机构即告关闭。"
+  "en": "An institute a country opens in another country, from that country's diplomatic actions. While it stands it takes 50 [concept_influence] and gives:\\n• +0.4 [concept_ch_reach] into the host\\n• 3% on the opener's Pull Multiplier\\n• Slowly improving relations\\n• 25% off the opener's other [concept_ch_soft_power] acts there\\n\\nOnly a country with the [GetLawType('law_ministry_of_culture').GetName] can open or keep one. It closes if the two go to war, or if the host enacts Cultural Protectionism.",
+  "zh": "一个国家通过其外交行动在另一国开设的机构。存续期间，它占用50点[concept_influence]，并提供：\\n• 对东道国的[concept_ch_reach] +0.4\\n• 开设国的吸引力倍率 +3%\\n• 缓慢改善关系\\n• 开设国在当地的其他[concept_ch_soft_power]行动减价25%\\n\\n只有设有[GetLawType('law_ministry_of_culture').GetName]的国家才能开设或维持该机构。若两国开战，或东道国颁行文化保护主义，该机构即告关闭。"
  },
  "concept_ch_lingua_franca_desc": {
   "en": "The Lingua Franca is the language the world has learned from its leading cultural power. It adds to the [concept_ch_reach] of every power that speaks it, in every country.\\n\\nIts strength rises by 1 point each year while the leading cultural power speaks it, up to 30 points. Each point adds 0.01 Reach. While a power of another language leads, the strength falls by 0.5 points each year. At zero, the new leader's language takes its place.",
@@ -3164,8 +3220,8 @@
   "zh": "一个国家可以放弃除一个之外的所有栏位，并使那项[concept_ch_specialty]成为其标志。当其文化份额低于2%时，其规模至少按世界的5%计算，到10%时逐渐降为零。\\n\\n标志借助领先强国的渠道传播：\\n• 在领先强国对该国没有[concept_ch_reach]的地方，其份额减半\\n• [concept_foreign_cultural_benchmark]的冲击加重25%\\n• 它无法与文化保护主义并行"
  },
  "concept_ch_soft_power_desc": {
-  "en": "Soft Power is a stock that a country with the [GetLawType('law_ministry_of_culture').GetName] earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. It pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income, so a full one earns nothing.",
-  "zh": "软实力是一种存量，设有[GetLawType('law_ministry_of_culture').GetName]的国家每月都会获得。收入为2点，加上其占世界[concept_cultural_pull]的份额所折合的点数。它用于支付国内外的行动，例如魅力攻势、奖学金或文化复兴，也用于开设[Concept('concept_ch_institute','文化机构')]。存量上限为三年的收入，因此存满之后不再增加。"
+  "en": "Soft Power is a stock that a country earns each month. The income is 2, plus its share of world [concept_cultural_pull] in points. Without the [GetLawType('law_ministry_of_culture').GetName], the income is halved.\\n\\nIt pays for acts abroad and at home, such as a Charm Offensive, Scholarships or a Cultural Renaissance, and for opening a [Concept('concept_ch_institute','Cultural Institute')]. The stock holds three years of income at the full rate. A full stock earns nothing.",
+  "zh": "软实力是一种存量，各国每月都会获得。收入为2点，加上其占世界[concept_cultural_pull]的份额所折合的点数。若未设有[GetLawType('law_ministry_of_culture').GetName]，收入减半。\\n\\n它用于支付国内外的行动，例如魅力攻势、奖学金或文化复兴，也用于开设[Concept('concept_ch_institute','文化机构')]。存量上限为按全额收入计算的三年收入。存满之后不再增加。"
  },
  "concept_ch_sol": {
   "en": "Standard of Living",
@@ -3827,6 +3883,14 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "zh": "当我们的一个地区没有通过陆地与首都相连时，它就与首都分隔。我们直属附属国、我们的宗主国及其其他直属附属国的地区，在此都算作我们的陆地。只有当两个地区都是我国主流文化的[concept_homeland]时，[concept_strait]才会把它们连起来。\\n有两项宽限可连接更多地区。岛屿，即没有陆地边界的地区，在与我们已连接的陆地共享一个海洋节点时相连。当其他国家的地区位于该地区与我们已连接的陆地之间时，该地区也算相连。每项宽限能延伸多远，取决于该地区人民与我们有多接近：\\n• 接近：该民族与我们共有一项[Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')]或[Concept('concept_language_trait','$concept_language_trait_short|q$')]特质。岛屿在任何区域都相连，也可通过这种方式从另一座相连的岛屿相连。其间最多可隔两个地区。\\n• 相关：该民族与我们共有一个传承或语言[Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')]。岛屿在任何区域都相连。其间可隔一个地区。\\n• 疏远：该民族与我们没有共同特质，也没有共同特质组。岛屿只在我国首都所在的战略区域内相连。其间不能隔任何地区。\\n一个地区按其人口超过#v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#!的最不接近的文化来算接近程度。没有这样文化的地区算作疏远。"
  },
+ "concept_skills": {
+  "en": "Skills",
+  "zh": "技能"
+ },
+ "concept_skills_desc": {
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
+  "zh": "技能衡量一个地区的人民会做什么。人口普查记录六项技能：人文、科学、机械、手工艺、商业和指挥。技能值为1，是从事普通工作、被接纳、识字且生活宽裕的人所达到的水平。\\n\\n识字率和财富决定每项技能趋向的水平。学校和政府部门能提高它。每项技能每年只向该水平移动一点，因为人们大多在开始工作之前学习。\\n\\n掌握技能的人也会迁移。前往其他地区或国家的人会把技能一并带走。\\n\\n一个地区的技能决定其各职业的[concept_trained_workforce]。"
+ },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
   "zh": "适应性生活水平预期"
@@ -4111,6 +4175,18 @@
   "en": "Each week a construction queue can use at most one week's maximum progress for each level it has queued. The government's purchase and the private investors' are each held to their own queue's figure, so buying more than that costs nothing extra, and nothing is bought while construction is paused.",
   "zh": "每周，建造队列对其已排队的每一级，最多可使用一周的最大进度。政府的购买和私人投资者的购买各自受其所在队列的数值限制，因此购买超过该数值不会有额外花费，建造暂停时则什么都不会购买。"
  },
+ "concept_te_lum_appeal_desc": {
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "zh": "吸引力是一个国家对某位[concept_te_luminary]的合适程度，范围为0到100。起始值为40。\\n\\n以下因素会提高它：该国在其领域的实力、较高的平均[concept_sol]、共同的语言，以及与其现居国的联系。对其文化接纳度低、言论自由受限和战争会降低它。\\n\\n赢得[concept_te_world_prize]会提高其他所有国家对其的吸引力。\\n\\n名家有时会公开表态。他们十年内都记得现居国的回应。\\n\\n按移民法无法入境的国家对他们没有吸引力。"
+ },
+ "concept_te_luminary": {
+  "en": "Luminary",
+  "zh": "名家"
+ },
+ "concept_te_luminary_desc": {
+  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "zh": "名家是成名的科学家或艺术家。科学家为其现居国提供#P +5%#! $country_tech_research_speed_mult$，艺术家提供#P +5%#! $building_group_bg_arts_throughput_add$。赢得[concept_te_world_prize]使该加成翻倍。\\n\\n学校完善的国家更常出现名家。当另一国的[concept_te_lum_appeal]连续一年高于本国时，名家便移居国外。他们在一个国家的头两年内不会开始离开。时间线扩展窗口的“国家”标签页列出我国的名家，以及什么能留住他们。"
+ },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
   "zh": "组织的武装派别是其战斗人员，实力从0到100。武装派别在“武装”阶段出现。准军事组织的民兵则在“激进”阶段出现，并公开游行。\\n\\n武装派别的实力决定其武装行动的规模，例如破坏或街头斗殴。每次行动按实力除以#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!缩放，并限制在#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#!到#v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!之间。\\n\\n武装派别的上限遵循以下规则：\\n• 上限起始为#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!。\\n• 上限随立场变动。\\n• 上限随组织的[Concept('concept_te_pa_militancy','激进程度')]除以#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!而上升。\\n• 警务水平每高于$law_local_police$一级，上限就下降#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#!。\\n\\n武装派别的领导人被定罪，会使该派别解散#v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#!个月。"
@@ -4128,8 +4204,8 @@
   "zh": "卡特尔控制是某一建筑类型在一国的级数中被其卡特尔掌握的份额，从0到100%，不会更多。游戏用卡特尔所掌握的该类型级数除以该国该类型的全部级数。\\n\\n卡特尔的计数遵循以下规则：\\n• 每家卡特尔企业的该类型级数，按其卡特尔的强度比例计入。\\n• 企业在其他国家的该类型级数不计入。游戏每年估算一次其有多少级位于本国。\\n• 已缓和的卡特尔不计入。\\n\\n卡特尔使该类型的[concept_throughput]下降，幅度为该国的公司吞吐量增益乘以该类型的卡特尔控制。"
  },
  "concept_te_pa_cartel_desc": {
-  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance. It ends if that power falls.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
-  "zh": "卡特尔是企业对其市场的掌控。当企业的[concept_te_pa_market_power]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!（$te_pa_posture_restrained$的企业为#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#!），且其目标为“受保护的市场”或“主导地位”时形成。若该势力下降则终止。\\n\\n在满强度下，其[concept_te_pa_cartel_control]会压低其建筑类型在全国范围的吞吐量，推高价格。企业的资金增长加快#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!。\\n\\n其上限随其市场势力变化，企业处于$te_pa_posture_restrained$时则低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!。反垄断法禁止它的地方，国家一旦掌握证据即可起诉。"
+  "en": "A cartel is a firm's grip on its market. It forms once the firm's [concept_te_pa_market_power] reaches #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#! (#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#! for a $te_pa_posture_restrained$ firm) while its goal is A Protected Market or Dominance, if it could cut its goods' output by #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_form_cut')|%0]#!. It ends if that power falls, or after a year in which it could cut less than #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_end_cut')|%0]#!.\\n\\nAt full strength, its [concept_te_pa_cartel_control] cuts its building types' throughput nationwide, raising prices. The firm's Funds grow #v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#! faster.\\n\\nIts ceiling follows its Market Power, and is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower while the firm is $te_pa_posture_restrained$. Where antitrust law forbids it, the state can sue once it has proof.",
+  "zh": "卡特尔是企业对其市场的掌控。当企业的[concept_te_pa_market_power]达到#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_power_points')|0]#!（$te_pa_posture_restrained$的企业为#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_restrained_points')|0]#!），其目标为“受保护的市场”或“市场支配”，且它能将其商品的产出削减#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_form_cut')|%0]#!时形成。若该势力下降，或连续一年它能削减的幅度低于#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_end_cut')|%0]#!，则终止。\\n\\n在满强度下，其[concept_te_pa_cartel_control]会压低其建筑类型在全国范围的吞吐量，推高价格。企业的资金增长加快#v [GetPlayer.MakeScope.ScriptValue('te_pa_cartel_funds_extra')|%0]#!。\\n\\n其上限随其市场势力变化，企业处于$te_pa_posture_restrained$时则低#v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#!。反垄断法禁止它的地方，国家一旦掌握证据即可起诉。"
  },
  "concept_te_pa_ceiling_desc": {
   "en": "A ceiling is the highest a holding's [Concept('concept_te_pa_strength','strength')] can be kept at. Every ceiling except a cartel's starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_base')|0]#!.\\n\\nA ceiling moves in these ways:\\n• While the firm is $te_pa_posture_favored$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! higher.\\n• While the firm is $te_pa_posture_restrained$, the ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_posture')|0]#! lower.\\n• Laws and the holding's own conditions also move it. The ceiling's hover on its card names them.\\n• A rival's pressure lowers a holding's ceiling by up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_rv_cap')|0]#! for a time.\\n\\nA cartel's ceiling is its firm's [concept_te_pa_market_power]. A holding left above its ceiling by a new law or [concept_te_pa_posture] loses #v [GetPlayer.MakeScope.ScriptValue('te_pa_over_ceiling_year')|0]#! points a year until it is back at the ceiling.",
@@ -4180,8 +4256,8 @@
   "zh": "拥有这一目标的企业希望其所用的商品更便宜。其主要投入品在本国[concept_market]中的售价比[concept_base_price]高得越多，企业越想要这一目标（[concept_te_pa_reason_input_prices]）。该市场进口的某种投入品上的[Concept('concept_tariffs','关税')]越高，企业也越想要它。\\n\\n企业可能采取以下行动：\\n• 它向其政府请愿，要求起诉向其出售投入品的卡特尔，要求降低该关税，或要求$law_trust_busting$。\\n• 它出钱为尚无证据的卡特尔寻找证据。\\n• 它花掉竞选资金。\\n\\n资金有富余时，企业会在其投入品的产地所在的海外开设一项特许权。"
  },
  "concept_te_pa_goal_labor_desc": {
-  "en": "A firm with this goal wants its workers quiet. The firm wants this goal more for each of these:\\n• [concept_turmoil] and [Concept('concept_radical','radicals')] at its seat ([concept_te_pa_reason_unrest]).\\n• A labor law being enacted that the firm opposes ([concept_te_pa_reason_labor_law]).\\n• A strike ([concept_te_pa_reason_strike]).\\n• Each year that a harsh town of its own stands ([concept_te_pa_reason_harsh_town]).\\n\\n$law_corporatized_unions$ halves this want. An arbitration holds it at 0 for two years.\\n\\nThe firm may take these actions:\\n• It petitions for a labor law.\\n• It sets back a labor law it opposes.\\n• It pays for its workers' welfare.\\n\\nIf its executive is market-liberal or authoritarian, the firm breaks strikes instead.",
-  "zh": "拥有这一目标的企业希望其员工安分。出现以下每一项，企业都更想要这一目标：\\n• 其总部的[concept_turmoil]和[Concept('concept_radical','激进派')]（[concept_te_pa_reason_unrest]）。\\n• 正在制定企业反对的劳动法（[concept_te_pa_reason_labor_law]）。\\n• 罢工（[concept_te_pa_reason_strike]）。\\n• 其自有的严苛城镇每存在一年（[concept_te_pa_reason_harsh_town]）。\\n\\n$law_corporatized_unions$使这一意愿减半。仲裁会使其在两年内保持为0。\\n\\n企业可能采取以下行动：\\n• 它请愿要求颁布一项劳动法。\\n• 它推迟它所反对的劳动法。\\n• 它出钱改善员工福利。\\n\\n如果其高管是市场自由派或威权派，企业则改为破坏罢工。"
+  "en": "A firm with this goal wants its workers quiet. The firm wants this goal more for each of these:\\n• [concept_turmoil] and [Concept('concept_radical','radicals')] at its seat ([concept_te_pa_reason_unrest]).\\n• A labor law being enacted that the firm opposes ([concept_te_pa_reason_labor_law]).\\n• A strike ([concept_te_pa_reason_strike]).\\n• Each year that a harsh town of its own stands ([concept_te_pa_reason_harsh_town]).\\n\\n$law_corporatized_unions$ halves this want, and $law_sectoral_bargaining$ cuts it by 25%. An arbitration holds it at 0 for two years.\\n\\nThe firm may take these actions:\\n• It petitions for a labor law.\\n• It sets back a labor law it opposes.\\n• It pays for its workers' welfare.\\n\\nIf its executive is market-liberal or authoritarian, the firm breaks strikes instead.",
+  "zh": "拥有这一目标的企业希望其员工安分。出现以下每一项，企业都更想要这一目标：\\n• 其总部的[concept_turmoil]和[Concept('concept_radical','激进派')]（[concept_te_pa_reason_unrest]）。\\n• 正在制定企业反对的劳动法（[concept_te_pa_reason_labor_law]）。\\n• 罢工（[concept_te_pa_reason_strike]）。\\n• 其自有的严苛城镇每存在一年（[concept_te_pa_reason_harsh_town]）。\\n\\n$law_corporatized_unions$使这一意愿减半，$law_sectoral_bargaining$使其降低25%。仲裁会使其在两年内保持为0。\\n\\n企业可能采取以下行动：\\n• 它请愿要求颁布一项劳动法。\\n• 它推迟它所反对的劳动法。\\n• 它出钱改善员工福利。\\n\\n如果其高管是市场自由派或威权派，企业则改为破坏罢工。"
  },
  "concept_te_pa_goal_law_desc": {
   "en": "A firm with this goal wants laws that favor its kind of business. The firm wants it more for:\\n• a [concept_law] in force or being enacted that burdens the firm, trade policy included ([concept_te_pa_reason_hostile_law])\\n• one being enacted or within reach that favors it ([concept_te_pa_reason_friendly_law])\\n• no [Concept('concept_tariffs','tariff')] on imports of its output ([concept_te_pa_reason_no_tariff])\\n• a tariff on an input it imports\\nIt spends Connections to set back a law it opposes or push one it favors, petitions for the law likeliest to pay off, and backs its side with campaign money.",
@@ -4468,8 +4544,8 @@
   "zh": "责任是约束某个民间行为者的常设安排，例如对企业的[concept_te_pa_pv_levy]，或对组织的[concept_te_pa_pv_ban]。\\n\\n违背行为者意愿而强加的责任，无论持续多久，都会把其权重计入该行为者的[concept_te_pa_pv_burden]。[concept_te_pa_pv_oversight]、[concept_te_pa_pv_gold]和[concept_te_pa_pv_ip]也可以改为经协商同意。行为者同意后，其好感每年下降#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_neg_favor')|0]#!，且该责任不再给负担增加任何数值。\\n\\n解除责任无需代价。解除取缔还能挽回一些好感，每十年一次。"
  },
  "concept_te_pa_pv_llc_desc": {
-  "en": "Limited Liability lets a firm's owners risk only what they put in, so the firm takes chances. Limited Liability has these effects:\\n• The firm's [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! higher.\\n• The firm looks for a new concession abroad twice as often.\\n• When the firm fails, it gives up its holdings half as fast.\\n\\nThe charter is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! authority. The charter needs private ownership in force.\\n\\nIt appears in the game as Limited Liability Charter until $corporate_management$, then as Liability Safe Harbor.",
-  "zh": "有限责任让企业的所有者只承担其投入的风险，因此企业敢于冒险。有限责任有以下效果：\\n• 企业的[concept_te_pa_boldness]提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#!。\\n• 企业寻找海外新特许权的频率翻倍。\\n• 企业失败时，放弃其持有物的速度减半。\\n\\n该特许是权重为1的[concept_te_pa_pv_privilege]。其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#!权威力。该特许需要私有制生效。\\n\\n在$corporate_management$之前，它在游戏中显示为有限责任特许，之后显示为责任安全港。"
+  "en": "Limited Liability lets a firm's owners risk only what they put in, so the firm takes chances. Limited Liability has these effects:\\n• The firm's [concept_te_pa_boldness] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#! higher.\\n• The firm looks for a new concession abroad twice as often.\\n• When the firm fails, it gives up its holdings half as fast.\\n\\nThe charter is a [concept_te_pa_pv_privilege] of weight 1 and needs private ownership in force. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#! authority.\\n\\nIt is named Limited Liability Charter until $corporate_management$, then Liability Safe Harbor.",
+  "zh": "有限责任让企业的所有者只承担其投入的风险，因此企业敢于冒险。有限责任有以下效果：\\n• 企业的[concept_te_pa_boldness]提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_bd_llc_points')|0]#!。\\n• 企业寻找海外新特许权的频率翻倍。\\n• 企业失败时，放弃其持有物的速度减半。\\n\\n该特许是权重为1的[concept_te_pa_pv_privilege]，需要私有制生效。其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_llc_up_auth')|0]#!权威力。\\n\\n在$corporate_management$之前，它名为有限责任特许状，之后名为责任安全港。"
  },
  "concept_te_pa_pv_lpc_desc": {
   "en": "Local Police Control puts policing in a bloc's states under its own command. Its [concept_te_pa_rb_guard]'s ceiling is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_lpc_ceil')|0]#! higher, and the calm it brings its states while the bloc cooperates is #v [GetPlayer.MakeScope.ScriptValue('te_rb_pv_lpc_calm')|%0]#! stronger.\\n\\nA privilege of weight 1, for a Regional Bloc. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_lpc_up_auth')|0]#! authority.",
@@ -4504,8 +4580,8 @@
   "zh": "政治中立条款让组织远离政治。它不就其诉求或承认提出请愿，也不提供竞选资金。强加时，其[concept_te_pa_standing]的稳定水平降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_neu_stand')|0]#!。它不能与[concept_te_pa_pv_rsv]并存。\\n\\n契约是权重为1的[concept_te_pa_pv_liability]，可经同意或强加。对于规模中等的组织，其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_bur')|0]#!行政力，强加时另需多付#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_neu_up_auth')|0]#!权威力。它在游戏中显示为中立条款。"
  },
  "concept_te_pa_pv_oversight_desc": {
-  "en": "Special Oversight puts a private actor under the state's watch:\\n• Over a year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] become up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's oversight covert. Its tile reads Appointed Monitor on a firm, Police Surveillance on an organization.",
-  "zh": "特别监督使民间势力受到国家的监视：\\n• 一年之内，该势力的秘密、[Concept('concept_te_pa_cells','秘密网络')]或[Concept('concept_te_pa_armed_wing','武装派别')]被查出的可能性最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!。\\n• 企业的[Concept('concept_te_pa_regulator','被俘获的监管机构')]的上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!。\\n• 组织的秘密网络上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!。\\n\\n监督是权重为1的[concept_te_pa_pv_liability]。对于规模中等的势力，其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!行政力，国家强加时另加#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!权威力。隐私法律会使对组织的监督保持隐秘。其标签在企业身上显示为受任监督员，在组织身上显示为警方监视。"
+  "en": "Special Oversight puts an actor under the state's watch:\\n• Each year, the actor's secrets, [Concept('concept_te_pa_cells','cells')] or [Concept('concept_te_pa_armed_wing','armed wing')] are up to #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#! likelier to be found.\\n• A firm's [Concept('concept_te_pa_regulator','captured regulator')] has a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#! lower.\\n• An organization's cells have a ceiling #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#! lower.\\n\\nOversight is a [concept_te_pa_pv_liability] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#! bureaucracy for an actor of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#! authority if imposed. Privacy laws keep an organization's covert. A firm's tile reads Appointed Monitor, an organization's Police Surveillance.",
+  "zh": "特别监督使民间势力受到国家的监视：\\n• 每年，该势力的秘密、[Concept('concept_te_pa_cells','秘密网络')]或[Concept('concept_te_pa_armed_wing','武装派别')]被查出的可能性最多提高#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_expose')|0]#!。\\n• 企业的[Concept('concept_te_pa_regulator','被俘获的监管机构')]的上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovs_reg_ceiling')|0]#!。\\n• 组织的秘密网络上限降低#v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_ovo_cell_ceiling')|0]#!。\\n\\n监督是权重为1的[concept_te_pa_pv_liability]。对于规模中等的势力，其维持费用为#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_bur')|0]#!行政力，国家强加时另加#v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_ovs_up_auth')|0]#!权威力。隐私法律会使对组织的监督保持隐秘。其标签在企业身上显示为受任监督员，在组织身上显示为警方监视。"
  },
  "concept_te_pa_pv_pat_desc": {
   "en": "Patronage Appointments give an organization's leaders posts in the state. The organization's [Concept('concept_te_pa_militancy','militancy')] is #v [GetPlayer.MakeScope.ScriptValue('te_pa_pv_pat_mil')|0]#! lower, and its movement is calmer. Its [Concept('concept_te_pa_open_body','open body')] grows while its [Concept('concept_te_pa_cells','cells')] and [Concept('concept_te_pa_armed_wing','armed wing')] shrink.\\n\\nPatronage is a [concept_te_pa_pv_privilege] of weight 1. Its upkeep is #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_bur')|0]#! bureaucracy for an organization of middling size and #v [GetPlayer.MakeScope.ScriptValue('te_pa_gen_pv_pat_up_auth')|0]#! authority, and legitimacy under laws that open the state to scrutiny. The governing groups that oppose the organization's demand resent it.",
@@ -4700,8 +4776,8 @@
   "zh": "[concept_banking_cycle]处于衰退或恐慌阶段，因此所属公司不景气的企业更想要$te_pa_goal_short_8$：衰退持续期间，该目标的压力增加10（满分100）。繁荣的公司则不受影响。"
  },
  "concept_te_pa_reason_strike_desc": {
-  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, and it is 0 for the two years an arbitration holds.",
-  "zh": "企业母国正在发生罢工，即罢工日志条目，因此企业想要[Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]：罢工持续多久，该目标的压力就增加30（满分100）。在$law_corporatized_unions$下，该目标的压力减半，仲裁生效的两年内为0。"
+  "en": "A strike is under way in a firm's home country, the Strike journal entry, so the firm wants [Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]: the strike adds 30 of 100 to that goal's pressure for as long as it lasts. Under $law_corporatized_unions$ the goal's pressure is halved, under $law_sectoral_bargaining$ it is 25% lower, and it is 0 for the two years an arbitration holds.",
+  "zh": "企业母国正在发生罢工，即罢工日志条目，因此企业想要[Concept('concept_te_pa_goal_labor','$te_pa_goal_short_6|q$')]：罢工持续多久，该目标的压力就增加30（满分100）。在$law_corporatized_unions$下，该目标的压力减半，在$law_sectoral_bargaining$下降低25%，仲裁生效的两年内为0。"
  },
  "concept_te_pa_reason_tech_gap_desc": {
   "en": "A firm's home country lacks [concept_technology] its sector uses and could research, so the firm wants $te_pa_goal_short_7$. Each technology missing counts #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per')|0]#! of 100 on that goal's pressure, or #v [GetPlayer.MakeScope.ScriptValue('te_pa_p_tech_per_held')|0]#! while some other country already holds it: four missing that no country holds read 40. The firm may steal the technology from a rival or fund its research. Researching those technologies closes the gap.",
@@ -4712,8 +4788,8 @@
   "zh": "企业在另一国的某项特许权陷入[Concept('concept_te_pa_trouble','麻烦')]。因此，企业想要$te_pa_goal_short_3$。\\n\\n压力由麻烦最大的特许权决定。其麻烦按其强度加权：强度为零的特许权计一半，强度满100时全额计入。\\n\\n麻烦范围为0到100，由以下原因造成：\\n• 特许权所在地区的动乱和激进派。\\n• 东道国对外国财产不友好的法律。\\n• 两国政府之间的较差关系。\\n• 附近的竞争特许权。\\n\\n企业可以向政府[Concept('concept_te_pa_petition','请愿')]寻求保护。$te_pa_system_name$标签页的海外部分列出了每项特许权的麻烦。"
  },
  "concept_te_pa_reason_unrest_desc": {
-  "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
-  "zh": "企业的驻地是其主要的本土地区。当驻地出现[concept_turmoil]和[concept_radical]时，企业想要$te_pa_goal_short_6$。\\n\\n两者的均值乘以150，决定趋向该目标的压力，最高为60（满分100）。例如，均值为20%时为30。企业建筑每级雇用的工人数量会使压力上下浮动，幅度最多25%。\\n\\n在$law_corporatized_unions$下，该目标的压力减半。仲裁生效的两年内压力为0。该地区政局趋稳会缓解压力。"
+  "en": "A firm's seat is its main home state. When the seat has [concept_turmoil] and [concept_radical]s, the firm wants $te_pa_goal_short_6$.\\n\\nThe mean of the two, times 150, sets the pressure toward that goal, at most 60 of 100. For example, a mean of 20% gives 30. How many workers a level of the firm's buildings employs weighs the pressure, by up to 25% either way.\\n\\nUnder $law_corporatized_unions$, the goal's pressure is halved. Under $law_sectoral_bargaining$, it is 25% lower. The pressure is 0 for the two years an arbitration holds. Calmer politics in that state ease the pressure.",
+  "zh": "企业的驻地是其主要的本土地区。当驻地出现[concept_turmoil]和[concept_radical]时，企业想要$te_pa_goal_short_6$。\\n\\n两者的均值乘以150，决定趋向该目标的压力，最高为60（满分100）。例如，均值为20%时为30。企业建筑每级雇用的工人数量会使压力上下浮动，幅度最多25%。\\n\\n在$law_corporatized_unions$下，该目标的压力减半。在$law_sectoral_bargaining$下，压力降低25%。仲裁生效的两年内压力为0。该地区政局趋稳会缓解压力。"
  },
  "concept_te_pa_regulator_desc": {
   "en": "The officials who oversee a cartel, captured by its firm under $law_trust_busting$, $law_regulated_utilities$ or $law_dirigisme$. Capture costs #v [GetPlayer.MakeScope.ScriptValue('te_pa_reg_capture_conn')|0]#! [concept_te_pa_connections], which also buy and keep its strength. It cuts the yearly chance of finding proof against the unproven cartel by its strength in percent. Its ceiling adds Connections over #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_conn_div')|0]#!, and #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_reg_admin')|0]#! under $law_contracted_administration$ or the $amendment_spoils_system$. It is secret until exposed.",
@@ -4750,6 +4826,10 @@
  "concept_te_rb_cohesion_desc": {
   "en": "The bonus a country gains when its Regional Diversity is under 50, its regions alike enough for one administration to fit them all.\\n\\nAt a figure of 0, under a law that takes all of it:\\n- Bureaucracy: #v +10%#!\\n- Movement radicalism: #v −10%#!\\n\\nThe state-power law takes its share, all of it under Unitary State and half under Federal System, so regions alike reward a centralized state.",
   "zh": "当一国的地区差异低于50，即各地区相似到一套行政体系足以涵盖时，该国获得的加成。\\n\\n数值为0时，在完全采纳它的法律下：\\n- 行政力：#v +10%#!\\n- 运动激进程度：#v −10%#!\\n\\n国家权力法律会取走其中一部分，在单一制国家下取走全部，在联邦制下取走一半，因此地区相似会奖励中央集权的国家。"
+ },
+ "concept_te_world_prize_desc": {
+  "en": "The World Prize is founded when the aged executive of one of the world's largest companies dies and leaves the fortune to it. The prize takes the founder's name. The country that holds its seat gains #P +2%#! [concept_prestige].\\n\\nThe prize is awarded every two years, for Science, then the Arts, then Peace. A [concept_te_luminary] is considered after five years of work. Long work, the strength of their country in their field and lobbying raise their chance. The prize for Peace goes to a ruler who ended a war by agreement, gave up nuclear warheads or set a country free.\\n\\nA winner's bonus doubles, and their country gains #P +5%#! [concept_prestige] for four years.",
+  "zh": "当全球最大公司之一的年迈高管去世并将遗产捐赠给它时，世界奖就此设立。该奖以创立者的名字命名。设有该奖总部的国家获得#P +2%#! [concept_prestige]。\\n\\n该奖每两年颁发一次，依次授予科学、艺术、和平。[concept_te_luminary]工作满五年后方可被考虑。长期的工作、本国在其领域的实力和游说会提高其机会。和平奖授予通过协议结束战争、放弃核弹头或使一国获得自由的统治者。\\n\\n获奖者的加成翻倍，其国家在四年内获得#P +5%#! [concept_prestige]。"
  },
  "concept_temperature_anomaly": {
   "en": "Temperature Anomaly",
@@ -4835,6 +4915,14 @@
   "en": "Tradecraft is the experience your intelligence agency has built, from 0 to 100. [concept_covert_operations] past their preparatory phase raise it each month. An exposed operation lowers it, and with nothing running it drifts down. [concept_covert_funding] at Black Budget or Deep State stops the drift. Counterintelligence Support counts for none of this.\\n\\nTradecraft has four tiers: Fledgling at 20, Established at 40, Seasoned at 60 and Veteran at 80. The tiers have these effects:\\n• They add to your [concept_intelligence_capacity].\\n• They speed the growth of your [Concept('concept_agent_network', 'agent networks')].\\n• Established unlocks priority 3.\\n• Seasoned unlocks Regime Change, Nuclear Program Sabotage and Sabotage Colony.\\n• Veteran allows one more operation of each type.\\n\\nFalling below a tier never ends a running operation.",
   "zh": "谍报技巧是你的情报机构积累的经验，范围为0到100。度过筹备阶段的[concept_covert_operations]每月都会使其上升。行动败露会使其下降，没有行动进行时它会逐渐下滑。处于黑色预算或深层国家的[concept_covert_funding]会阻止下滑。反间谍支持对这一切都不起作用。\\n\\n谍报技巧分为四个层级：20为初出茅庐，40为稳固，60为训练有素，80为老练。各层级有以下效果：\\n• 增加你的[concept_intelligence_capacity]。\\n• 加快你的[Concept('concept_agent_network', '特工网络')]的增长。\\n• 稳固解锁优先级3。\\n• 训练有素解锁政权更迭、核计划破坏和破坏殖民地。\\n• 老练使每种类型多允许一项行动。\\n\\n跌破某一层级绝不会终止正在进行的行动。"
  },
+ "concept_trained_workforce": {
+  "en": "Trained Workforce",
+  "zh": "受训劳动力"
+ },
+ "concept_trained_workforce_desc": {
+  "en": "The trained workforce of a profession is the share of a state's workforce with the [concept_skills] the profession asks for. One person can be trained for several professions.\\n\\nPeople already working in a profession count among its trained. Trained people per job compares the trained with the jobs filled. At 1.0, nobody is left to hire, and the profession grows only as fast as its skills do.\\n\\nModern work needs more skill than the same work did in 1836. A production method lists this as Skill Needed: the extra skill each job asks for, multiplied by the number of jobs. For example, +500 across 1,000 jobs means that each job needs 50% more skill. A profession's tooltip in the Skills section shows the average rise as a percentage.\\n\\nUnder the Demographics rule's Full setting, the trained who work elsewhere receive the profession's [concept_pop_qualifications] each quarter.",
+  "zh": "某一职业的受训劳动力，是一个地区劳动力中具备该职业所要求的[concept_skills]者所占的比例。一个人可以受训从事多种职业。\\n\\n已在某职业工作的人计入该职业的受训人员。每个岗位的受训人数是受训者与已填补岗位之比。当比值为1.0时，已无人可雇，该职业只能随技能增长而增长。\\n\\n现代工作比1836年的同类工作需要更多技能。生产方式将其列为所需技能：每个岗位额外要求的技能乘以岗位数。例如，1,000个岗位上+500意味着每个岗位需要多50%的技能。技能部分中职业的提示框以百分比显示平均增幅。\\n\\n在人口统计规则的“完整”设置下，在别处工作的受训者每季度获得该职业的[concept_pop_qualifications]。"
+ },
  "concept_un_arms_embargo_desc": {
   "en": "A binding resolution of the [concept_un_general_assembly] that cuts a country's trade in arms. The proposer may table it against a country whose case strength is 40 or more, if that country is the proposer's rival or at war with a member. The target cannot be the proposer's ally, overlord or subject.\\n\\nFor ten years, an arms embargo has these effects on its target:\\n• The target's [concept_trade_advantage] falls by 30% in every [Concept('concept_military_good', 'military good')]: small arms, ammunition, artillery, tanks, aeroplanes, man-o'-wars and ironclads. Victoria 3 keeps one trade advantage per good, so the penalty bites on imports and exports alike.\\n• The target's military goods cost 5% more.\\n\\nThe UN's [concept_un_enforcement] scales both the trade advantage penalty and the price rise. The target also loses 6 International Standing.\\n\\nIf a [concept_un_permanent_member] vetoes the resolution, a voluntary embargo of half the strength runs for five years instead, at a cost of 3 standing. A target that voted for its own embargo takes the voluntary one too.",
   "zh": "[concept_un_general_assembly]的一项约束性决议，用以切断一国的军火贸易。若目标国是提案国的对手或正与某成员国交战，提案国可以针对案件强度为40或以上的国家提出该决议。目标不能是提案国的盟友、宗主国或附属国。\\n\\n军火禁运持续十年，对其目标有以下效果：\\n• 目标在每种[Concept('concept_military_good', '军用商品')]上的[concept_trade_advantage]下降30%：轻武器、弹药、火炮、坦克、飞机、战舰和铁甲舰。维多利亚3每种商品只有一个贸易优势，因此该惩罚对进口和出口同样有效。\\n• 目标的军用商品花费增加5%。\\n\\n联合国的[concept_un_enforcement]会同时放大贸易优势惩罚和价格上涨。目标还会损失6点国际声誉。\\n\\n若[concept_un_permanent_member]否决该决议，则改为实行强度减半的自愿禁运，持续五年，代价为3点国际声誉。投票赞成对自己禁运的目标也适用自愿禁运。"
@@ -4856,8 +4944,8 @@
   "zh": "案件强度"
  },
  "concept_un_case_desc": {
-  "en": "Case strength measures how strong a case the [concept_un_general_assembly] could make against a country, from 0 to 100. The case is built from the country's record. Each of these adds to it:\\n• Every war it begins without a mandate, more against a greater power.\\n• Its [Concept('concept_un_defiance_record', 'defiance record')]: every binding resolution it refuses, every sanctions regime it busts and every ruling of the [concept_un_world_court] it defies.\\n• Every mandate it abuses.\\n• Every severe covert operation of its that is exposed.\\n• Every nuclear strike and every destructive anti-satellite strike.\\n• Its [concept_infamy], up to 50.\\n\\nThe record fades by half every five years. A punitive resolution needs a case of at least this strength:\\n• 30 for a condemnation.\\n• 40 for an arms embargo or a binding ceasefire.\\n• 50 for sanctions or a suspension of credentials.\\n• 60 for a military mandate.\\n\\nA country with a clean record cannot be censured, sanctioned or made the target of a mandate at all.",
-  "zh": "案件强度衡量[concept_un_general_assembly]可以对一国提出多有力的指控，范围为0到100。该指控由该国的记录构成。以下各项都会增加它：\\n• 它在没有授权的情况下发动的每场战争，针对更强的列强时更多。\\n• 它的[Concept('concept_un_defiance_record', '抗命记录')]：它拒绝的每项约束性决议、它破坏的每个制裁制度，以及它无视的[concept_un_world_court]的每项裁决。\\n• 它滥用的每项授权。\\n• 它被曝光的每次严重秘密行动。\\n• 每次核打击和每次破坏性反卫星打击。\\n• 它的[concept_infamy]，最多50。\\n\\n记录每五年衰减一半。惩罚性决议需要案件至少达到这一强度：\\n• 谴责需要30。\\n• 军火禁运或约束性停火需要40。\\n• 制裁或中止资格需要50。\\n• 军事授权需要60。\\n\\n记录清白的国家根本无法被谴责、制裁，也不会成为授权的目标。"
+  "en": "Case strength measures how strong a case the [concept_un_general_assembly] could make against a country, from 0 to 100. The case is built from the country's record. Each of these adds to it:\\n• Every war it begins without a mandate, more against a greater power.\\n• Its [Concept('concept_un_defiance_record', 'defiance record')]: every binding resolution it refuses, every sanctions regime it busts and every ruling of the [concept_un_world_court] it defies.\\n• Every mandate it abuses.\\n• Every severe covert operation of its that is exposed, and any other whose target brings the evidence to the United Nations.\\n• Every nuclear strike and every destructive anti-satellite strike.\\n• Its [concept_infamy], up to 50.\\n\\nThe record fades by half every five years. A punitive resolution needs a case of at least this strength:\\n• 30 for a condemnation.\\n• 40 for an arms embargo or a binding ceasefire.\\n• 50 for sanctions or a suspension of credentials.\\n• 60 for a military mandate.\\n\\nA country with a clean record cannot be censured, sanctioned or made the target of a mandate at all.",
+  "zh": "案件强度衡量[concept_un_general_assembly]可以对一国提出多有力的指控，范围为0到100。该指控由该国的记录构成。以下各项都会增加它：\\n• 它在没有授权的情况下发动的每场战争，针对更强的列强时更多。\\n• 它的[Concept('concept_un_defiance_record', '抗命记录')]：它拒绝的每项约束性决议、它破坏的每个制裁制度，以及它无视的[concept_un_world_court]的每项裁决。\\n• 它滥用的每项授权。\\n• 它被曝光的每次严重秘密行动，以及目标国将证据提交联合国的其他任何行动。\\n• 每次核打击和每次破坏性反卫星打击。\\n• 它的[concept_infamy]，最多50。\\n\\n记录每五年衰减一半。惩罚性决议需要案件至少达到这一强度：\\n• 谴责需要30。\\n• 军火禁运或约束性停火需要40。\\n• 制裁或中止资格需要50。\\n• 军事授权需要60。\\n\\n记录清白的国家根本无法被谴责、制裁，也不会成为授权的目标。"
  },
  "concept_un_charter": {
   "en": "UN Charter",
@@ -4944,8 +5032,8 @@
   "zh": "援助特派团是向陷入匮乏的地区提供食物和物资的[concept_un_mission]。援助请求获得通过，或成员国应对饥荒时开启。它开设在请求国最需要援助的地区，或遭受饥荒的地区。认捐或响应的成员国作为捐助方参与。\\n\\n#bold 效果#!\\n强度为1时，特派团为所在地区带来以下效果：\\n• #G +1.5#!生活水平。\\n• #G +0.2#!粮食安全。\\n• #G -5%#!死亡率。\\n\\n#bold 进度#!\\n进度显示该地区的生活水平向特派团目标推进了多少。它只计算该地区自身恢复的部分，不含特派团自身带来的提升。目标是生活水平达到10，或比该地区起初高出1，取较高者。在特派团完成前，进度最多显示99。\\n\\n#G 完成#!的条件：至少过去六个月，该地区没有饥荒，且不计特派团帮助的生活水平已达到目标。特派团不能靠自身的修正完成，也不能在从未需要它的地区完成。\\n#R 失败#!的条件：特派团抵达后，东道国遭到攻击。捐助方离开不会使特派团失败。无人参与的援助特派团将以较低强度继续。\\n#v 失效#!的条件：东道国或该地区不复存在。\\n\\n特派团没有时间限制，因此援助特派团会持续到该地区不再需要为止。成员国要为自行派出的任何[concept_un_contingent]付费。维和计划不涵盖援助。"
  },
  "concept_un_mission_desc": {
-  "en": "A United Nations mission works in one state, where the [concept_un_general_assembly]'s decisions meet the ground. There are four kinds:\\n• The [concept_un_mission_peacekeeping].\\n• The [concept_un_mission_aid].\\n• The [concept_un_mission_stabilisation].\\n• The [concept_un_mission_electoral].\\n\\nEach kind has its own way of opening, its own effect on the state and its own test of success. Open the concept of a kind to read them.\\n\\n#bold Strength#!\\nA mission's effect on its state is multiplied by its strength. Strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues], times a factor. The factor is 0.75 plus 0.25 for every member serving in it, counted up to three, so three members give 1.5. While the [concept_un_standing_force] stands, it counts as one serving member in every peacekeeping and stabilization mission. An electoral mission's paid observers count as one. A Moribund UN's missions do nothing.\\n\\n#bold Progress#!\\nEvery mission shows its progress out of 100 and the months it has been in the field. What moves progress depends on the kind. At 100, the mission is accomplished.\\n\\n#bold Serving#!\\nA state holds one mission at a time. Members that pledge to a resolution, or answer a collapse or a famine, serve in it as contributors. Any [concept_major_power] member may also send a [Concept('concept_un_contingent', 'contingent')] of its own accord from the UN tab of the Diplomacy panel. Contributors build intelligence networks in the host faster.\\n\\n#bold How it ends#!\\n#G Accomplished#!: progress reaches 100. The UN's delivery grows, and every member that served gains standing and relations with the host.\\n#R Failed#! if any of these happens:\\n• The host is attacked after the mission arrives.\\n• Every contributor goes home (peacekeeping and stabilization only, and not while the [concept_un_standing_force] stands).\\n• The host sends a stabilization mission away.\\n• An electoral mission's host stops holding elections.\\nWhen a mission fails, the UN's delivery falls.\\n#v Lapsed#! if the mission has nothing left to do, because of any of these:\\n• Its host or state is gone.\\n• Nobody ever joined a force the Assembly voted for.\\n• Electoral observers waited five years for an election.\\nWhen a mission lapses, nothing is gained or lost.\\n\\n#bold No time limit#!\\nA mission that is not done goes on for as long as it keeps contributors and its host is not attacked. A member that keeps paying for its contingent can keep a mission in the field for as long as it likes. Time works on the AI instead. The longer a mission has run, the less willing the AI is to send it a contingent. Contingents already in the field stay.",
-  "zh": "联合国特派团在一个地区开展工作，[concept_un_general_assembly]的决定在那里落到实处。特派团分为四类：\\n• [concept_un_mission_peacekeeping]。\\n• [concept_un_mission_aid]。\\n• [concept_un_mission_stabilisation]。\\n• [concept_un_mission_electoral]。\\n\\n每一类都有自己的开启方式、对地区的效果和成功条件。打开某一类的概念即可查看。\\n\\n#bold 强度#!\\n特派团对其所在地区的效果要乘以其强度。强度等于联合国的[concept_un_enforcement]，减去因成员国拒缴[concept_un_dues]而损失的部分（最多一半），再乘以一个系数。该系数为0.75，每有一个成员国参与就加0.25，最多计三个，因此三个成员国使系数达到1.5。[concept_un_standing_force]存续期间，它在每个维和与稳定特派团中算作一个参与的成员国。选举特派团的受薪观察员算作一个。垂死的联合国的特派团不起作用。\\n\\n#bold 进度#!\\n每个特派团都显示满分100的进度以及已在外勤的月数。推动进度的因素取决于特派团类别。达到100时，特派团完成。\\n\\n#bold 参与#!\\n一个地区同时只有一个特派团。向决议认捐、或应对崩溃或饥荒的成员国，作为出资方参与其中。任何[concept_major_power]成员国也可以从外交面板的联合国标签页自行派出[Concept('concept_un_contingent', '分队')]。出资方在东道国建立情报网络的速度更快。\\n\\n#bold 如何结束#!\\n#G 完成#!：进度达到100。联合国的履职成效提升，每个参与的成员国都会提升国际声誉，并改善与东道国的关系。\\n#R 失败#!的情形，满足以下任一：\\n• 特派团抵达后，东道国遭到攻击。\\n• 所有出资方都撤回（仅限维和与稳定特派团，且[concept_un_standing_force]存续时除外）。\\n• 东道国将稳定特派团遣走。\\n• 选举特派团的东道国不再举行选举。\\n特派团失败时，联合国的履职成效下降。\\n#v 失效#!的情形，即特派团因以下任一原因无事可做：\\n• 东道国或该地区不复存在。\\n• 大会投票通过的部队始终无人加入。\\n• 选举观察员等了五年也没有选举。\\n特派团失效时，不得也不失任何东西。\\n\\n#bold 无时间限制#!\\n未完成的特派团只要还有出资方、东道国也未遭攻击，就会一直持续。持续为分队付费的成员国，可以让特派团无限期留在外勤。时间对AI起作用：特派团运行得越久，AI越不愿意向它派出分队。已在外勤的分队会留下。"
+  "en": "A United Nations mission works in one state, where the [concept_un_general_assembly]'s decisions meet the ground. There are four kinds:\\n• The [concept_un_mission_peacekeeping].\\n• The [concept_un_mission_aid].\\n• The [concept_un_mission_stabilisation].\\n• The [concept_un_mission_electoral].\\n\\nEach kind has its own way of opening, its own effect on the state and its own test of success. Open the concept of a kind to read them.\\n\\n#bold Strength#!\\nA mission's effect on its state is multiplied by its strength. Strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues], times a factor. The factor is 0.75 plus 0.25 for every member serving in it, counted up to three, so three members give 1.5. While the [concept_un_standing_force] stands, it counts as one serving member in every peacekeeping and stabilization mission. An electoral mission's paid observers count as one. Donors that pay for a mission under a $te_un_mission_support$ treaty add up to 0.5 more between them. A Moribund UN's missions do nothing.\\n\\n#bold Progress#!\\nEvery mission shows its progress out of 100 and the months it has been in the field. What moves progress depends on the kind. At 100, the mission is accomplished.\\n\\n#bold Serving#!\\nA state holds one mission at a time. Members that pledge to a resolution, or answer a collapse or a famine, serve in it as contributors. Any [concept_major_power] member may also send a [Concept('concept_un_contingent', 'contingent')] of its own accord from the UN tab of the Diplomacy panel. Contributors build intelligence networks in the host faster.\\n\\n#bold How it ends#!\\n#G Accomplished#!: progress reaches 100. The UN's delivery grows, and every member that served gains standing and relations with the host.\\n#R Failed#! if any of these happens:\\n• The host is attacked after the mission arrives.\\n• Every contributor goes home (peacekeeping and stabilization only, and not while the [concept_un_standing_force] stands).\\n• The host sends a stabilization mission away.\\n• An electoral mission's host stops holding elections.\\nWhen a mission fails, the UN's delivery falls.\\n#v Lapsed#! if the mission has nothing left to do, because of any of these:\\n• Its host or state is gone.\\n• Nobody ever joined a force the Assembly voted for.\\n• Electoral observers waited five years for an election.\\nWhen a mission lapses, nothing is gained or lost.\\n\\n#bold No time limit#!\\nA mission that is not done goes on for as long as it keeps contributors and its host is not attacked. A member that keeps paying for its contingent can keep a mission in the field for as long as it likes. Time works on the AI instead. The longer a mission has run, the less willing the AI is to send it a contingent. Contingents already in the field stay.",
+  "zh": "联合国特派团在一个地区开展工作，[concept_un_general_assembly]的决定在那里落到实处。特派团分为四类：\\n• [concept_un_mission_peacekeeping]。\\n• [concept_un_mission_aid]。\\n• [concept_un_mission_stabilisation]。\\n• [concept_un_mission_electoral]。\\n\\n每一类都有自己的开启方式、对地区的效果和成功条件。打开某一类的概念即可查看。\\n\\n#bold 强度#!\\n特派团对其所在地区的效果要乘以其强度。强度等于联合国的[concept_un_enforcement]，减去因成员国拒缴[concept_un_dues]而损失的部分（最多一半），再乘以一个系数。该系数为0.75，每有一个成员国参与就加0.25，最多计三个，因此三个成员国使系数达到1.5。[concept_un_standing_force]存续期间，它在每个维和与稳定特派团中算作一个参与的成员国。选举特派团的受薪观察员算作一个。依据$te_un_mission_support$条约为特派团出资的捐助国合计最多再增加0.5。垂死的联合国的特派团不起作用。\\n\\n#bold 进度#!\\n每个特派团都显示满分100的进度以及已在外勤的月数。推动进度的因素取决于特派团类别。达到100时，特派团完成。\\n\\n#bold 参与#!\\n一个地区同时只有一个特派团。向决议认捐、或应对崩溃或饥荒的成员国，作为出资方参与其中。任何[concept_major_power]成员国也可以从外交面板的联合国标签页自行派出[Concept('concept_un_contingent', '分队')]。出资方在东道国建立情报网络的速度更快。\\n\\n#bold 如何结束#!\\n#G 完成#!：进度达到100。联合国的履职成效提升，每个参与的成员国都会提升国际声誉，并改善与东道国的关系。\\n#R 失败#!的情形，满足以下任一：\\n• 特派团抵达后，东道国遭到攻击。\\n• 所有出资方都撤回（仅限维和与稳定特派团，且[concept_un_standing_force]存续时除外）。\\n• 东道国将稳定特派团遣走。\\n• 选举特派团的东道国不再举行选举。\\n特派团失败时，联合国的履职成效下降。\\n#v 失效#!的情形，即特派团因以下任一原因无事可做：\\n• 东道国或该地区不复存在。\\n• 大会投票通过的部队始终无人加入。\\n• 选举观察员等了五年也没有选举。\\n特派团失效时，不得也不失任何东西。\\n\\n#bold 无时间限制#!\\n未完成的特派团只要还有出资方、东道国也未遭攻击，就会一直持续。持续为分队付费的成员国，可以让特派团无限期留在外勤。时间对AI起作用：特派团运行得越久，AI越不愿意向它派出分队。已在外勤的分队会留下。"
  },
  "concept_un_mission_electoral_desc": {
   "en": "An electoral mission is a [concept_un_mission] that watches an election. It is opened when a member's request for electoral observers is carried. It opens in the requester's capital or, if the capital already holds another mission, in its most populous state without one. The UN's budget pays the observers. The mission has no contributors, members cannot send it contingents, and it never lapses for want of them. Its strength is the UN's [concept_un_enforcement], less up to half of it as members withhold [concept_un_dues].\\n\\n#bold Effect#!\\nAt strength 1, the mission has these effects:\\n• #G +5#! [concept_legitimacy] for the host while it is a member.\\n• #G +15#! ideological covert defense for the host while it is a member. This makes Election Interference and the other ideological operations against the host easier to detect.\\n• #G -10%#! turmoil effects in the mission's state.\\n• #G -10%#! radicals from political movements in the mission's state.\\n\\nWhile the mission runs, the cut Election Interference deals to the host's [concept_electoral_confidence] when an election campaign ends is halved. The cut is not halved if the UN is [concept_un_tier_moribund] and the mission has no strength. Election Interference's other harm is not halved.\\n\\n#bold Progress#!\\nProgress is 50 while the host is in an election campaign and 0 otherwise.\\n\\n#G Accomplished#! when an election campaign in the host ends while the mission is there. UN delivery grows, and the host gains standing.\\n#R Fails#! if the host is attacked after the mission arrives, or if the host stops holding elections. A host that stops holding elections also loses standing.\\n#v Lapses#! if the mission goes five years without an election. It also lapses if its host or state is gone or if the host leaves the UN.",
@@ -5967,6 +6055,10 @@
   "en": "Send agents to hunt, inside the target, for the nuclear warheads missing from its arsenal — lost when it, or an arsenal that passed to it, changed hands. Does nothing to the target. Once established, each month it may find one, which is destroyed on the spot: a #v [GetPlayer.MakeScope.ScriptValue('covert_secure_material_base_chance')|0]%#! chance a month, twice that once fully operational, more at a higher priority. Ends by itself when there is nothing left to find.\\n$iw_exposure_tier_mild_note$",
   "zh": "派遣特工在目标境内搜寻其武库中失踪的核弹头——这些弹头是在目标国或移交给它的武库易手时丢失的。对目标本身没有任何影响。行动就绪后，每月都有可能找到一枚，并就地销毁：每月#v [GetPlayer.MakeScope.ScriptValue('covert_secure_material_base_chance')|0]%#!的几率，完全就绪后翻倍，优先级越高几率越大。没有可找的弹头时会自行结束。\\n$iw_exposure_tier_mild_note$"
  },
+ "covert_sources_revealed_modifier_desc": {
+  "en": "We proved a foreign operation before the United Nations, and the proof showed other services how ours works.",
+  "zh": "我们在联合国面前证实了一项外国行动，而这份证据让其他情报机构看到了我们的工作方式。"
+ },
  "covert_space_espionage": {
   "en": "Stolen Rocket Plans",
   "zh": "被盗的火箭图纸"
@@ -6168,8 +6260,8 @@
   "zh": "一项促进文化理解的双边协议，为双方参与国提升文化接受度和[concept_prestige]。"
  },
  "cultural_exchange_program_effects_desc": {
-  "en": "• +1 yearly cultural acceptance in both countries.\\n• +2% [concept_prestige] for both.\\n• +1 [concept_cultural_pull] (soft power) for both.\\n• -1 Ideological covert defense for both (cultural openness creates vulnerability).\\n• Improves relations over time (max +30).",
-  "zh": "• 两国每年文化接受度各+1。\\n• 两国[concept_prestige]各+2%。\\n• 两国[concept_cultural_pull]（软实力）各+1。\\n• 两国意识形态秘密防御各-1（文化开放会带来脆弱性）。\\n• 随时间推移改善关系（至多+30）。"
+  "en": "• $te_ta_cultural_exchange_tt$\\n• Improves relations over time (at most +30).",
+  "zh": "• $te_ta_cultural_exchange_tt$\\n• 随时间推移改善关系（至多+30）。"
  },
  "cultural_exchange_retrenchment_modifier_desc": {
   "en": "Concessions to cultural traditionalists have slowed cultural acceptance and weakened our diplomatic standing.",
@@ -6260,8 +6352,8 @@
   "zh": "一个[concept_country]将本国货币与另一国挂钩，放弃自己的利率，换取锚定国的信誉。"
  },
  "currency_peg_effects_desc": {
-  "en": "#b Pegging country:#!\\n• Gives up control of its policy rate: follows the anchor’s rate #v +0.5 percentage points#!, adopts its exchange rate and cannot monetize deficits.\\n• #G −0.5 percentage points#! of structural risk premium. The pegging country also imports up to #v 80%#! of the anchor’s monetary credibility.\\n• Keeps its own inflation and business cycle. Overvaluation drains Peg Confidence and can force a currency crisis.\\n#b Anchor:#!\\n• Its credit standing improves by #G 0.1 percentage points#! per #v 5%#! of world GDP anchored to it, normally capped at #v 0.5#! (#v 1.0#! with the tier-5 reserve-currency principle). Where its standing is already on its floor, the part the floor would cancel comes off its risk premium instead. No bailout obligation.\\n#b Ends if:#! the anchor loses its national bank or independent policy rate, or either country declares war on or expels the other’s diplomats.",
-  "zh": "#b 挂钩国：#!\\n• 放弃对政策利率的控制：跟随锚定国利率#v +0.5个百分点#!，采用其汇率，且不能通过货币化弥补赤字。\\n• 结构性风险溢价降低#G 0.5个百分点#!。挂钩国还可借用锚定国最多#v 80%#!的货币信誉。\\n• 保留自身的通货膨胀和商业周期。币值高估会消耗挂钩信心，并可能引发货币危机。\\n#b 锚定国：#!\\n• 每有#v 5%#!的世界GDP锚定于它，其信用地位提升#G 0.1个百分点#!，通常上限为#v 0.5#!（拥有第5级储备货币原则时为#v 1.0#!）。若其信用地位已处于下限，下限所抵消的部分改为从其风险溢价中扣除。没有救助义务。\\n#b 终止条件：#!锚定国失去国家银行或独立的政策利率，或任一国对另一国宣战或驱逐其外交官。"
+  "en": "#b Pegging country:#!\\n• Gives up control of its policy rate: follows the anchor’s rate #v +0.5 percentage points#!, adopts its exchange rate and cannot monetize deficits.\\n• #G −0.5 percentage points#! of structural risk premium. The pegging country also imports up to #v 80%#! of the anchor’s monetary credibility.\\n• Keeps its own inflation and business cycle. Overvaluation drains Peg Confidence and can force a currency crisis.\\n#b Anchor:#!\\n• Its credit standing improves by #G 0.1 percentage points#! per #v 5%#! of world GDP anchored to it, normally capped at #v 0.5#! (#v 1.0#! with the tier-5 reserve-currency principle). Where its standing is already on its floor, the part the floor would cancel comes off its risk premium instead. No bailout obligation.\\n• Gains up to #G +10%#! [concept_prestige], by the share of world [concept_gdp] pegged to it: #v 10%#! gives half of this and #v 30%#! gives three quarters.\\n#b Ends if:#! the anchor loses its national bank or independent policy rate, or either country declares war on or expels the other’s diplomats.",
+  "zh": "#b 挂钩国：#!\\n• 放弃对政策利率的控制：跟随锚定国利率#v +0.5个百分点#!，采用其汇率，且不能通过货币化弥补赤字。\\n• 结构性风险溢价降低#G 0.5个百分点#!。挂钩国还可借用锚定国最多#v 80%#!的货币信誉。\\n• 保留自身的通货膨胀和商业周期。币值高估会消耗挂钩信心，并可能引发货币危机。\\n#b 锚定国：#!\\n• 每有#v 5%#!的世界GDP锚定于它，其信用地位提升#G 0.1个百分点#!，通常上限为#v 0.5#!（拥有第5级储备货币原则时为#v 1.0#!）。若其信用地位已处于下限，下限所抵消的部分改为从其风险溢价中扣除。没有救助义务。\\n• 按与其挂钩的世界[concept_gdp]份额，最多获得#G +10%#! [concept_prestige]：#v 10%#!可获得其中一半，#v 30%#!可获得四分之三。\\n#b 终止条件：#!锚定国失去国家银行或独立的政策利率，或任一国对另一国宣战或驱逐其外交官。"
  },
  "cyber_defense_strengthened_modifier_desc": {
   "en": "Investment in cyber defense capabilities has improved our resilience against foreign digital threats.",
@@ -6288,12 +6380,20 @@
   "zh": "一个外国委员会接管违约的[concept_country]的收入，并优先偿付其债权人。债务得以可信地偿还，借款也更便宜——代价是每月的汇款和政府的地位。"
  },
  "debt_receivership_effects_desc": {
-  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays 0.1% of its GDP every month#! to the receiver, up to #R 0.25%#! for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
-  "zh": "#b 债务国：#!\\n• 债务负担风险溢价降低，效果与最后贷款人担保相同。减免幅度会随其过往的担保兑付次数而缩小。\\n• 每月向托管方#R 支付其GDP的0.1%#!，若托管方领导着采用$principle_group_conditionality$的$identity_creditors_consortium$，则最高#R 0.25%#!。违约时#R 得不到救助#!。\\n#b 托管方：#!\\n• 收取每月的付款。\\n• 承担的风险溢价等于债务国的节省额#v ×债务国GDP÷托管方GDP#!。\\n#b 终止条件：#!债务国连续#v 12个月#!信贷使用量低于信贷上限的#v 25%#!且未处于违约状态（采用$principle_group_conditionality$时最长#v 36个月#!），或托管方违约。"
+  "en": "#b Debtor:#!\\n• Debt-load risk premium is reduced as under a lender-of-last-resort guarantee. The relief shrinks with its past guarantee calls.\\n• #R Pays a share of its GDP every month#! to the receiver, #R 0.05% to 0.3%#! as agreed (#R 0.1%#! by default). The share is up to #R 0.15 percentage points#! higher for a receiver leading a $identity_creditors_consortium$ with $principle_group_conditionality$. Receives #R no bailout#! on default.\\n#b Receiver:#!\\n• Collects the monthly payment.\\n• Takes on risk premium equal to the debtor’s saving #v × debtor GDP ÷ receiver GDP#!.\\n#b Ends when:#! the debtor stays below #v 25%#! of its credit limit and out of default for #v 12 consecutive months#! (up to #v 36#! under $principle_group_conditionality$), or the receiver defaults.",
+  "zh": "#b 债务国：#!\\n• 债务负担风险溢价降低，效果与最后贷款人担保相同。减免幅度会随其过往的担保兑付次数而缩小。\\n• 每月向托管方#R 支付其GDP的一定份额#!，按约定为#R 0.05%至0.3%#!（默认#R 0.1%#!）。若托管方领导着采用$principle_group_conditionality$的$identity_creditors_consortium$，该份额最多再高#R 0.15个百分点#!。违约时#R 得不到救助#!。\\n#b 托管方：#!\\n• 收取每月的付款。\\n• 承担的风险溢价等于债务国的节省额#v ×债务国GDP÷托管方GDP#!。\\n#b 终止条件：#!债务国连续#v 12个月#!信贷使用量低于信贷上限的#v 25%#!且未处于违约状态（采用$principle_group_conditionality$时最长#v 36个月#!），或托管方违约。"
  },
  "decol_arms_leak_modifier_desc": {
   "en": "The rifles and money a foreign power poured into a war of independence did not all go home when the fighting stopped. Bandits, smugglers and militias still carry them here.",
   "zh": "外国势力投入独立战争的步枪和金钱，并非在战斗结束后全都回了老家。土匪、走私者和民兵仍在使用它们。"
+ },
+ "decol_backstab_appeal_modifier_desc": {
+  "en": "We have asked our overlord's rivals to take our side against it.",
+  "zh": "我们已请求宗主国的对手站在我们一边对抗它。"
+ },
+ "decol_backstab_resolve_modifier_desc": {
+  "en": "We have left our overlord's side, and our soldiers now fight for our own country.",
+  "zh": "我们已脱离宗主国一方，我们的士兵如今为自己的国家而战。"
  },
  "decol_iw_accords_mandate_modifier_desc": {
   "en": "We ended a war to keep a colony by signing away its independence at the table, under a leader with the mandate to do it.",
@@ -6588,8 +6688,8 @@
   "zh": "教育援助是一种[concept_diplomatic_action]，允许一国向另一国提供教育援助，代价是[concept_bureaucracy]，可提高目标国的[concept_education_access]。"
  },
  "education_aid_effects_desc": {
-  "en": "• Increases [concept_education_access] in the target country.\\n• Source country pays increased school [concept_institution] costs.\\n• Improves relations over time.",
-  "zh": "• 提高目标国的[concept_education_access]。\\n• 来源国承担更高的学校[concept_institution]成本。\\n• 随时间推移改善关系。"
+  "en": "• Increases [concept_education_access] in the target country by #v 5%#! for each aid level and #v 5%#! more: #v 10%#! at level 1, #v 30%#! at level 5.\\n• Source country pays #v 10%#! more for its school [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 每级援助使目标国的[concept_education_access]提高#v 5%#!，另加#v 5%#!：1级为#v 10%#!，5级为#v 30%#!。\\n• 来源国每级援助的学校[concept_institution]支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "education_breakthrough_modifier": {
   "en": "Education Initiative Success",
@@ -7012,8 +7112,8 @@
   "zh": "一项协议，迫使一国通过削减工资和在全国范围内限制征兵来削减其军事能力。"
  },
  "forced_disarmament_effects_desc": {
-  "en": "• Reduces [Concept('concept_military_wage', 'military wages')] by 25% in the source country.\\n• Halves conscription rates.\\n• Dismantles every arms industry, artillery foundry, munition plant, naval building and military base in the source country.\\n• Source country loses [concept_prestige].",
-  "zh": "• 来源国的[Concept('concept_military_wage', '军队工资')]降低25%。\\n• 征兵率减半。\\n• 拆除来源国所有的军火工业、火炮铸造厂、弹药厂、海军建筑和军事基地。\\n• 来源国失去[concept_prestige]。"
+  "en": "• $te_ta_army_limit_tt$\\n• Reduces [Concept('concept_military_wage', 'military wages')] by 25% in the source country.\\n• Halves conscription rates.\\n• Dismantles every arms industry, artillery foundry, munition plant, naval building and military base in the source country.\\n• Source country loses [concept_prestige].",
+  "zh": "• $te_ta_army_limit_tt$\\n• 来源国的[Concept('concept_military_wage', '军队工资')]降低25%。\\n• 征兵率减半。\\n• 拆除来源国所有的军火工业、火炮铸造厂、弹药厂、海军建筑和军事基地。\\n• 来源国失去[concept_prestige]。"
  },
  "foreign_emigration": {
   "en": "Foreign Emigration",
@@ -7644,8 +7744,8 @@
   "zh": "医疗援助是一种[concept_diplomatic_action]，允许一国向另一国提供医疗援助，代价是[concept_bureaucracy]，可扩大[concept_health_care_access]，降低死亡率，并提高目标国的[concept_sol]。"
  },
  "healthcare_aid_effects_desc": {
-  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Source country pays increased health system costs.\\n• Improves relations over time.",
-  "zh": "• 扩大目标国的[concept_health_care_access]，加快医学的传播，并改善[concept_sol]。若人口普查未设定出生与死亡，援助改为降低死亡率。\\n• 来源国承担更高的卫生系统成本。\\n• 随时间推移改善关系。"
+  "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 扩大目标国的[concept_health_care_access]，加快医学的传播，并改善[concept_sol]。若人口普查未设定出生与死亡，援助改为降低死亡率。\\n• 1级以上的每个援助等级增加1级效果的#v 50%#!：1级提供#v +1#! [concept_sol]，5级提供#v +3#!。\\n• 来源国每级援助的卫生系统支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "heir_ed_ideology_focus_active_desc": {
   "en": "Ideological tutors are guiding the [concept_heir]'s political worldview. This costs [concept_authority] to maintain.",
@@ -8304,8 +8404,8 @@
   "zh": "两国之间开展联合军事演习，以改善军事合作和战备状态。"
  },
  "joint_military_exercises_effects_desc": {
-  "en": "• Increases army experience gain by 25% for both countries.\\n• Increases the benefit [Concept('concept_admiral', '$concept_admirals|q$')] gain from their rank by 25% for both countries.\\n• Slightly increases [Concept('concept_military_good', 'military goods')] costs.\\n• Improves relations over time.",
-  "zh": "• 两国的陆军经验获取提高25%。\\n• 两国[Concept('concept_admiral', '$concept_admirals|q$')]从其等级中获得的收益提高25%。\\n• 略微提高[Concept('concept_military_good', '军用商品')]成本。\\n• 随时间推移改善关系。"
+  "en": "• $te_ta_joint_exercises_tt$\\n• Improves relations over time (at most +30).",
+  "zh": "• $te_ta_joint_exercises_tt$\\n• 随时间推移改善关系（至多+30）。"
  },
  "langpol_assimilation_boost": {
   "en": "Cultural Integration Push",
@@ -8564,8 +8664,8 @@
   "zh": "一个[concept_country]为另一国的债务担保。受保方在债务沉重时借款便宜得多。若受保方违约，担保方必须出钱，否则就要背上拒绝兑付的名声。"
  },
  "lender_of_last_resort_effects_desc": {
-  "en": "#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
-  "zh": "#b 受保借款方：#!\\n• 债务负担风险溢价#G 减半#!，输入型金融恐慌的严重程度降低#v 20%#!。在#v 1 / 2 / 3#!次担保兑付后，溢价减免降至#v 35% / 20% / 0%#!。十年平安无事可抹去一次兑付记录。\\n#b 担保方：#!\\n• 承担的风险溢价等于借款方的节省额#v ×借款方GDP÷担保方GDP#!。\\n• 在发生担保兑付时，选择支付#v 借款方GDP的5%#!（此前每多一次兑付便提高#v 2.5个百分点#!，最高#v 15%#!），或拒绝。\\n• #R 拒绝#!会终止条约，增加#R 5#!点[concept_infamy]，增加#R 0.5个百分点#!的结构性风险溢价，并使[concept_prestige]降低#R 10%#!，持续#v 5年#!。同时中止其其他担保的溢价减免#v 5年#!，并使与借款方的关系下降#R 40#!。\\n• 重复兑付会使借款方的救助冷却期每次延长五年。\\n#b 终止条件：#!担保方失去国家银行或违约，或任一国对另一国宣战或驱逐其外交官。"
+  "en": "The treaty sets the cover, from #v 25%#! to #v 100%#!. The figures below are for full cover. A smaller cover reduces the relief, the softer panics, the guarantor's risk premium and the payment on a call in proportion. The price of a refusal stays the same.\\n#b Protected borrower:#!\\n• Debt-load risk premium is #G halved#! and imported financial panics start #v 20%#! less severe. Premium relief falls to #v 35% / 20% / 0%#! after #v 1 / 2 / 3#! guarantee calls. Ten quiet years erase one call.\\n#b Guarantor:#!\\n• Takes on risk premium equal to the borrower’s saving #v × borrower GDP ÷ guarantor GDP#!.\\n• On a guarantee call, chooses to pay #v 5% of the borrower’s GDP#!, rising by #v 2.5 percentage points#! per previous call to #v 15%#!, or refuse.\\n• #R Refusal#! ends the treaty, adds #R 5#! [concept_infamy], adds #R 0.5 percentage points#! of structural risk premium and reduces [concept_prestige] by #R 10%#! for #v 5 years#!. Also suspends its other guarantees’ premium relief for #v 5 years#! and costs #R 40#! relations with the borrower.\\n• Repeat calls lengthen the borrower’s bailout cooldown by five years each.\\n#b Ends if:#! the guarantor loses its national bank or defaults, or either country declares war on or expels the other’s diplomats.",
+  "zh": "担保范围由条约设定，从#v 25%#!到#v 100%#!。下列数字为全额担保时的数值。较小的担保范围会按比例减少减免、恐慌缓和程度、担保方的风险溢价和兑付时的支付额。拒绝兑付的代价不变。\\n#b 受保借款方：#!\\n• 债务负担风险溢价#G 减半#!，输入型金融恐慌的严重程度降低#v 20%#!。在#v 1 / 2 / 3#!次担保兑付后，溢价减免降至#v 35% / 20% / 0%#!。十年平安无事可抹去一次兑付记录。\\n#b 担保方：#!\\n• 承担的风险溢价等于借款方的节省额#v ×借款方GDP÷担保方GDP#!。\\n• 在发生担保兑付时，选择支付#v 借款方GDP的5%#!（此前每多一次兑付便提高#v 2.5个百分点#!，最高#v 15%#!），或拒绝。\\n• #R 拒绝#!会终止条约，增加#R 5#!点[concept_infamy]，增加#R 0.5个百分点#!的结构性风险溢价，并使[concept_prestige]降低#R 10%#!，持续#v 5年#!。同时中止其其他担保的溢价减免#v 5年#!，并使与借款方的关系下降#R 40#!。\\n• 重复兑付会使借款方的救助冷却期每次延长五年。\\n#b 终止条件：#!担保方失去国家银行或违约，或任一国对另一国宣战或驱逐其外交官。"
  },
  "lgbtq_backlash_ig_modifier_desc": {
   "en": "The [concept_interest_group]'s influence has been weakened by their opposition to popular rights.",
@@ -9459,6 +9559,10 @@
   "en": "Nuclear weapons are an instrument of any war we fight.",
   "zh": "核武器是我们所打的任何战争中的工具。"
  },
+ "nd_exchange_terms_accepted_desc": {
+  "en": "We admitted that our nuclear launch was a mistake, and paid for it.",
+  "zh": "我们承认我们的核发射是一个错误，并为此付出了代价。"
+ },
  "nd_exercise_cost": {
   "en": "Nuclear Exercises and Alerts",
   "zh": "核演习与戒备"
@@ -9804,8 +9908,8 @@
   "zh": "一国据以拆解其[concept_nuclear_program]并放弃核武器的协议。"
  },
  "nuclear_disarmament_effects_desc": {
-  "en": "• The disarming country loses its whole [concept_nuclear_stockpile] and all [concept_nuclear_program] progress, and its program funding drops to zero.\\n• While the treaty stands it cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• Can be enforced as a war goal.",
-  "zh": "• 裁军国失去全部[concept_nuclear_stockpile]和所有[concept_nuclear_program]进度，其计划经费降为零。\\n• 条约有效期间，该国不能推行核计划，也不能发动[concept_nuclear_strike]。\\n• 可作为战争目标强制执行。"
+  "en": "• The disarming country's [concept_nuclear_stockpile] is destroyed over 12 to 36 months, longer for a larger one. None of it can be used meanwhile.\\n• It loses its missiles, its missile submarines and all [concept_nuclear_program] progress at once, and its program funding drops to zero.\\n• While the treaty stands inspectors stay in the country, which cannot run a nuclear program or launch a [concept_nuclear_strike].\\n• If the treaty ends early, the warheads not yet destroyed return to active service. If the disarming country breaks it within its binding period, that costs 5 to 20 [concept_infamy], more the longer the period had left, and adds #R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#! to its [Concept('concept_un_case', 'case strength')] at the United Nations.\\n• Can be enforced as a war goal.",
+  "zh": "• 裁军国的[concept_nuclear_stockpile]在12到36个月内销毁，储备越大耗时越长。期间任何核弹头都不能使用。\\n• 该国立即失去其导弹、导弹潜艇和所有[concept_nuclear_program]进度，计划经费降为零。\\n• 条约有效期间，核查人员驻留该国，该国不能推行核计划，也不能发动[concept_nuclear_strike]。\\n• 若条约提前终止，尚未销毁的核弹头重新服役。若裁军国在约束期内违约，将付出5到20点[concept_infamy]的代价（剩余期限越长代价越高），并使其在联合国的[Concept('concept_un_case', '案件强度')]增加#R [GetPlayer.MakeScope.ScriptValue('un_dos_points_npt_breach')|0]#!。\\n• 可作为战争目标强制执行。"
  },
  "nuclear_fallout": {
   "en": "Nuclear Fallout",
@@ -9864,8 +9968,8 @@
   "zh": "[concept_nuclear_program]援助允许一国向另一国提供协助，帮助其发展核计划。"
  },
  "nuclear_program_aid_effects_desc": {
-  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.",
-  "zh": "• 向目标国提供[concept_nuclear_program]协助，使其能够研制核武器。"
+  "en": "• Provides [concept_nuclear_program] assistance to the target country, enabling them to develop nuclear weapons.\\n• The program makes #v 100%#! more progress at aid level 1. Each level above the first adds #v 25%#!, up to #v 200%#! at level 5.\\n• Each level above the first costs the donor #v 50#! weekly [concept_innovation].",
+  "zh": "• 向目标国提供[concept_nuclear_program]协助，使其能够研制核武器。\\n• 1级援助时，该计划的进展加快#v 100%#!。1级以上的每个等级再增加#v 25%#!，5级时最高#v 200%#!。\\n• 1级以上的每个等级使援助国每周花费#v 50#![concept_innovation]。"
  },
  "nuclear_program_pause": {
   "en": "Nuclear Program Freeze",
@@ -11328,8 +11432,8 @@
   "zh": "安全援助是一项[concept_diplomatic_action]，允许一国以[concept_bureaucracy]为代价向另一国提供安全援助，降低[concept_turmoil]在目标国的影响。"
  },
  "security_aid_effects_desc": {
-  "en": "• Reduces [concept_turmoil] effects and [concept_liberty_desire] in the target country.\\n• Source country pays increased police [concept_institution] costs.\\n• Improves relations over time.",
-  "zh": "• 降低目标国的[concept_turmoil]效果和[concept_liberty_desire]。\\n• 来源国支付更高的警察[concept_institution]成本。\\n• 随时间推移改善关系。"
+  "en": "• Reduces [concept_turmoil] effects in the target country by #v 10%#! for each aid level and #v 10%#! more: #v 20%#! at level 1, #v 60%#! at level 5.\\n• Reduces [concept_liberty_desire] in the target country.\\n• Source country pays #v 10%#! more for its police [concept_institution] for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
+  "zh": "• 每级援助使目标国的[concept_turmoil]效果降低#v 10%#!，另加#v 10%#!：1级为#v 20%#!，5级为#v 60%#!。\\n• 降低目标国的[concept_liberty_desire]。\\n• 来源国每级援助的警察[concept_institution]支出增加#v 10%#!。\\n• 无论等级高低，来源国都对目标国获得[concept_power_bloc_leverage]。\\n• 随时间推移改善关系。"
  },
  "security_dependency_modifier": {
   "en": "Security Dependency",
@@ -13275,6 +13379,22 @@
   "en": "This chart's system is no longer running.",
   "zh": "该图表所属的系统已不再运行。"
  },
+ "te_cit_caste_by_investment_desc": {
+  "en": "Our citizenship law counts property, and Hindu owners are included.",
+  "zh": "我国的公民权法律计入财产，印度教业主也包括在内。"
+ },
+ "te_cit_caste_proprietary_desc": {
+  "en": "Under $law_proprietary_citizenship$, a Hindu's standing depends on what their profession owns.",
+  "zh": "在$law_proprietary_citizenship$下，印度教徒的身份取决于其职业拥有什么。"
+ },
+ "te_cit_caste_service_desc": {
+  "en": "Under $law_service_citizenship$, a Hindu's standing depends on whether they serve, whatever their caste.",
+  "zh": "在$law_service_citizenship$下，印度教徒的身份取决于是否服役，无论其种姓。"
+ },
+ "te_cit_caste_through_service_desc": {
+  "en": "Our citizenship law counts military service, and Hindu soldiers are included.",
+  "zh": "我国的公民权法律计入兵役，印度教士兵也包括在内。"
+ },
  "te_clade_parity_group_desc": {
   "en": "Under $law_clade_citizenship$ or $law_prescribed_form$, [concept_acceptance] from a shared heritage trait group is raised to the highest heritage figure in force, so heritage ranks no [concept_pop] above another.",
   "zh": "在$law_clade_citizenship$或$law_prescribed_form$下，来自同一传承特质组的[concept_acceptance]会被提升至当前生效的最高传承数值，因此传承不会让任何[concept_pop]高人一等。"
@@ -13310,6 +13430,222 @@
  "te_continuous_vote_desc": {
   "en": "Neural implants let citizens vote the moment a question arises and move their delegations as their trust shifts. The government always knows where the people stand, and can lose them overnight.",
   "zh": "神经植入物让公民在问题出现的当下就能投票，并随信任的变化转移其代表。政府时刻知道民意所在，也可能一夜之间失去民心。"
+ },
+ "te_cr_cause_anti_war_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_cultural_majority_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_fascist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_labor_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_liberal_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_minority_rights_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_positivist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_radical_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_reactionary_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_religious_majority_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_royalist_absolutist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_socialist_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_cause_utilitarian_desc": {
+  "en": "The movement shares a doctrine with the faith we preach.",
+  "zh": "该运动与我们宣扬的信仰有一项共同的教义。"
+ },
+ "te_cr_closed_book_desc": {
+  "en": "The ruler has said that the revelation is complete and binds the government too.",
+  "zh": "统治者已宣布启示已经完备，对政府同样具有约束力。"
+ },
+ "te_cr_compromise": {
+  "en": "Compromise with the Old Clergy",
+  "zh": "与旧教士阶层妥协"
+ },
+ "te_cr_compromise_desc": {
+  "en": "The old faith took up some of the reform, and the reformers went back to it.",
+  "zh": "旧信仰吸收了部分改革，改革者回到了它的怀抱。"
+ },
+ "te_cr_defiance": {
+  "en": "Defiance",
+  "zh": "抗拒"
+ },
+ "te_cr_defiance_desc": {
+  "en": "We refused the demands of our old faith’s protector.",
+  "zh": "我们拒绝了旧信仰保护国的要求。"
+ },
+ "te_cr_elders_chosen_desc": {
+  "en": "The congregations chose who leads them, and we let them.",
+  "zh": "会众选出了自己的领导人，我们听之任之。"
+ },
+ "te_cr_estates_given_desc": {
+  "en": "The new faith was given the lands and treasures of the old one.",
+  "zh": "新信仰获得了旧信仰的土地和财宝。"
+ },
+ "te_cr_estates_held_desc": {
+  "en": "The state collects the rents of the old faith’s lands, and the landowners were not offered any.",
+  "zh": "国家收取旧信仰土地的地租，土地所有者分毫未得。"
+ },
+ "te_cr_estates_sold_desc": {
+  "en": "The landowners hold land that belonged to the old faith.",
+  "zh": "土地所有者持有原属旧信仰的土地。"
+ },
+ "te_cr_ferment": {
+  "en": "Leaderless Congregations",
+  "zh": "无人领导的会众"
+ },
+ "te_cr_ferment_desc": {
+  "en": "The new congregations answer to nobody, the government included.",
+  "zh": "新的会众不听命于任何人，包括政府。"
+ },
+ "te_cr_hierarchy_spurned_desc": {
+  "en": "The senior clergy offered us terms and we turned them down.",
+  "zh": "高级教士向我们提出条件，被我们拒绝了。"
+ },
+ "te_cr_lecturers_heeded_desc": {
+  "en": "The faith is taught as the society that founded it wrote it.",
+  "zh": "这一信仰按创立它的团体所写的原样传授。"
+ },
+ "te_cr_lecturers_slighted_desc": {
+  "en": "The faith is taught in a short version that its founders dislike.",
+  "zh": "这一信仰以其创立者不满的简化版本传授。"
+ },
+ "te_cr_many_visions_desc": {
+  "en": "People besides the ruler may say what was revealed to them.",
+  "zh": "除统治者以外的人也可以述说他们所得的启示。"
+ },
+ "te_cr_national_church_desc": {
+  "en": "Most of the country has settled into the faith we founded.",
+  "zh": "国内大多数人已皈依我们创立的信仰。"
+ },
+ "te_cr_new_estates_desc": {
+  "en": "The landowners bought the lands of the old faith and the votes and tenants that came with them.",
+  "zh": "土地所有者买下了旧信仰的土地，连同随之而来的选票和佃户。"
+ },
+ "te_cr_oath_enforced_desc": {
+  "en": "Everyone who holds a post in the faith has sworn to it.",
+  "zh": "所有在该信仰中任职的人都已向它宣誓。"
+ },
+ "te_cr_peoples_church_desc": {
+  "en": "The state's faith was built by its own congregations.",
+  "zh": "国家的信仰由它自己的会众建立起来。"
+ },
+ "te_cr_plural_settlement_desc": {
+  "en": "We founded a faith and left the old believers to keep theirs.",
+  "zh": "我们创立了一种信仰，让旧信仰信徒保留他们自己的。"
+ },
+ "te_cr_promise_broken_desc": {
+  "en": "We told the prophet yes and did nothing about it.",
+  "zh": "我们答应了先知，却毫无作为。"
+ },
+ "te_cr_promise_kept_desc": {
+  "en": "We gave the prophet what we said we would.",
+  "zh": "我们给了先知所承诺的东西。"
+ },
+ "te_cr_prophet_renown_desc": {
+  "en": "This preacher speaks for a new faith.",
+  "zh": "这位传道者代表着一种新信仰。"
+ },
+ "te_cr_prophets_following_desc": {
+  "en": "The prophet's followers fill the meetings of the clergy.",
+  "zh": "先知的追随者挤满了教士们的集会。"
+ },
+ "te_cr_protector_backing_desc": {
+  "en": "The protector of our old faith sends money and printed matter to those who still follow it.",
+  "zh": "旧信仰的保护国向仍追随旧信仰的人寄送金钱和印刷品。"
+ },
+ "te_cr_readiness_bar_desc": {
+  "en": "How prepared the government is, not how many believe",
+  "zh": "衡量政府准备得如何，而非有多少人信仰"
+ },
+ "te_cr_reconciled": {
+  "en": "Return to the Old Faith",
+  "zh": "回归旧信仰"
+ },
+ "te_cr_reconciled_desc": {
+  "en": "The government founded a faith and then gave it up.",
+  "zh": "政府创立了一种信仰，随后又放弃了它。"
+ },
+ "te_cr_revelation": {
+  "en": "The Ruler’s Revelation",
+  "zh": "统治者的启示"
+ },
+ "te_cr_revelation_desc": {
+  "en": "The state's faith began with our ruler's own vision.",
+  "zh": "国家的信仰始于我们统治者本人所见的异象。"
+ },
+ "te_cr_revelation_doubted_desc": {
+  "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
+  "zh": "我们的统治者声称得到启示，而国内许多人还不相信。"
+ },
+ "te_cr_second_vision_desc": {
+  "en": "Many people think this ruler’s second vision came when the government needed one.",
+  "zh": "许多人认为，这位统治者的第二次异象是在政府需要时出现的。"
+ },
+ "te_cr_state_teaching_desc": {
+  "en": "Officials spend their time teaching the new faith district by district.",
+  "zh": "官员们花时间逐区传授新信仰。"
+ },
+ "te_cr_two_rites_desc": {
+  "en": "Some congregations keep their own customs, and our officials have to ask which.",
+  "zh": "有些会众保留自己的习俗，我们的官员不得不询问究竟是哪一种。"
+ },
+ "te_cr_view_armed_forces_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_industrialists_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_intelligentsia_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_landowners_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_petty_bourgeoisie_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_rural_folk_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
+ },
+ "te_cr_view_trade_unions_desc": {
+  "en": "The group has taken a side on the doctrines we preach.",
+  "zh": "该团体对我们宣扬的教义已经表明了立场。"
  },
  "te_cred_dl_receiver_2_desc": {
   "en": "Our [concept_power_bloc]'s richer members lend to us, and we build faster for it.",
@@ -13572,8 +13908,8 @@
   "zh": "按变暖给各地区带来的极端高温点数着色。对人和作物的伤害自0.35起，那也是色阶的起点。起点处颜色很淡，5点时为全色的79%，10点时为全色。此色阶固定，因此早期的变暖看起来较轻微。点数每年计算一次。没有点数的地区为淡色。"
  },
  "te_jmap_pick_family_planning_desc": {
-  "en": "Color each state by its people's means to plan a family in the last census. The measure is the share of the gap between the children families would have and the family size they want that they can close. Traditional methods and the contraception that technology brings both close it, as far as literacy spreads them. The hover adds the older ways of having fewer children: the age women marry at and the share of families that space births by custom.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]",
-  "zh": "按各地区人民在最近一次人口普查中的计划生育手段着色。该指标是家庭能够弥合的差距占比，差距指家庭自然会有的子女数与其想要的家庭规模之间的差。传统方法和科技带来的避孕措施都能缩小这一差距，程度取决于识字率对它们的传播。悬停提示补充了较早的少生孩子的办法：妇女的结婚年龄，以及按习俗间隔生育的家庭比例。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]"
+  "en": "Color each state by its people's means to plan a family in the last census. The measure is how much of the gap between the children families would have and the number they want they can close, by contraception or traditional methods. The hover adds the age women marry at and births spaced by custom.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]",
+  "zh": "按各地区人民在最近一次人口普查中的计划生育手段着色。该指标是家庭通过避孕措施或传统方法，能在多大程度上弥合自然会有的子女数与想要的子女数之间的差距。悬停提示补充了妇女的结婚年龄和按习俗间隔生育的情况。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_lo')|%0]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_means_hi')|%0]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_family_planning_colors', 'te_jmap_color_in_force' )]"
  },
  "te_jmap_pick_farming_change_desc": {
   "en": "Color each state by what the climate's change since 1836 has done to its farm output, in percent. The figure counts the frost the state has lost or gained and the extreme heat warming has brought, with its owner's $gw_climate_dislocation$ cut on top. The midpoint is no change. A gain counts below 0. Worked out once a year.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_farm_change_lo')|0]%#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_farm_change_hi')|0]%#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_farming_change_colors', 'te_jmap_color_in_force_mid' )]",
@@ -13744,8 +14080,8 @@
   "zh": "按各地区人民的[concept_sol]减去其预期水平（[concept_expected_sol]）的差着色，随游戏运行实时读取。生活水平低于预期的人群会变得激进。中点为零。如果所有地区都在其同一侧，则中点的颜色标示最接近的那个。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_lo')|+1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_expected_hi')|+1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_expected_colors', 'te_jmap_color_in_force_mid' )]"
  },
  "te_jmap_pick_sol_vs_wealth_desc": {
-  "en": "Color each state by its people's [concept_sol] less their [concept_wealth], both at the yearly count. The difference is what the place adds to living standards or takes from them beyond what its people can afford, from pollution, health institutions, laws, rulers, principles and events. The difference is small at the start and grows through the game. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]",
-  "zh": "按各地区人民的[concept_sol]减去其[concept_wealth]的差着色，均取自年度统计。该差值是地区在人民负担能力之外为生活水平增添或扣除的部分，来自污染、卫生机构、法律、统治者、原则和事件。差值在开局时很小，随游戏推进而增大。中点为零。如果所有地区都在其同一侧，则中点的颜色标示最接近的那个。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]"
+  "en": "Color each state by its people's [concept_sol] less their [concept_wealth]. The difference is what pollution, health institutions, laws, rulers, principles and events add to living standards or take from them. The midpoint is none. Where every state is on one side of it, the midpoint's color marks the one nearest.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]",
+  "zh": "按各地区人民的[concept_sol]减去其[concept_wealth]的差着色。该差值是污染、卫生机构、法律、统治者、原则和事件为生活水平增添或扣除的部分。中点为零。如果所有地区都在其同一侧，则中点的颜色标示最接近的那个。\\n$te_jmap_scaled_lead$$te_jmap_measured_area$：#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_lo')|+1]#!至#v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_wealth_hi')|+1]#!。$te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_mid', 'te_jmap_scale_in_force_mid' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_sol_vs_wealth_colors', 'te_jmap_color_in_force_mid' )]"
  },
  "te_jmap_pick_standard_of_living_desc": {
   "en": "Color each state by its people's [concept_sol], their mean at the yearly count, whatever the Demographics rule. A pop's comes from its [concept_wealth], raised or lowered by where it lives and the laws it lives under.\\n$te_jmap_scaled_lead$ $te_jmap_measured_area$: #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_lo')|1]#! to #v [GetPlayer.MakeScope.ScriptValue('te_jmap_sol_hi')|1]#!. $te_jmap_measured_trim$\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_scale'), '(CFixedPoint)0' ), 'te_jmap_curve_straight', 'te_jmap_scale_in_force' )]\\n[SelectLocalization( EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_jmap_color'), '(CFixedPoint)0' ), 'te_jmap_pick_standard_of_living_colors', 'te_jmap_color_in_force' )]",
@@ -13915,9 +14251,101 @@
   "en": "Public Confidence Shaken",
   "zh": "公众信心受到动摇"
  },
+ "te_lum_artists": {
+  "en": "Resident Artists",
+  "zh": "常驻艺术家"
+ },
+ "te_lum_artists_desc": {
+  "en": "The artists living here fill our theaters, galleries and bookshops.",
+  "zh": "居住在这里的艺术家让我们的剧院、画廊和书店熠熠生辉。"
+ },
+ "te_lum_find": {
+  "en": "Find Talent Abroad",
+  "zh": "到海外物色人才"
+ },
+ "te_lum_header": {
+  "en": "Luminaries: #v [Country.MakeScope.ScriptValue('te_lum_all_kinds')|0]#!",
+  "zh": "名家：#v [Country.MakeScope.ScriptValue('te_lum_all_kinds')|0]#!"
+ },
+ "te_lum_keep": {
+  "en": "What Would Keep Them",
+  "zh": "什么能留住他们"
+ },
+ "te_lum_none": {
+  "en": "No luminary lives here yet.",
+  "zh": "这里还没有名家居住。"
+ },
+ "te_lum_note": {
+  "en": "They answer within six months, and we pay only if they accept. An offer adds #P +[Country.MakeScope.ScriptValue('te_lum_offer_bonus')|0]#! to our appeal, counted below.",
+  "zh": "他们会在六个月内答复，只有接受后我们才支付费用。一份邀约使我国的吸引力增加#P +[Country.MakeScope.ScriptValue('te_lum_offer_bonus')|0]#!，已计入下方。"
+ },
+ "te_lum_open": {
+  "en": "Offers Open: #v [Country.MakeScope.ScriptValue('te_lum_offers_open')|0]#! of #v [Country.MakeScope.ScriptValue('te_lum_offers_max')|0]#!",
+  "zh": "待答复邀约：#v [Country.MakeScope.ScriptValue('te_lum_offers_open')|0]#!，上限#v [Country.MakeScope.ScriptValue('te_lum_offers_max')|0]#!"
+ },
+ "te_lum_ours": {
+  "en": "Living Here",
+  "zh": "居住在本国"
+ },
+ "te_lum_scientists": {
+  "en": "Resident Scientists",
+  "zh": "常驻科学家"
+ },
+ "te_lum_scientists_desc": {
+  "en": "The scientists living here teach, publish and draw students.",
+  "zh": "居住在这里的科学家授课、发表著述并吸引学生。"
+ },
+ "te_lum_stand_backed_desc": {
+  "en": "A famous scientist has the government's backing in asking for the bomb.",
+  "zh": "一位著名科学家在呼吁研制原子弹时得到了政府的支持。"
+ },
+ "te_lum_stand_denounced_desc": {
+  "en": "The government has publicly condemned the scientist who speaks for this movement.",
+  "zh": "政府公开谴责了为这一运动发声的科学家。"
+ },
+ "te_lum_stand_endorsed_desc": {
+  "en": "A scientist who speaks for this movement holds an official post.",
+  "zh": "一位为这一运动发声的科学家担任官方职务。"
+ },
+ "te_lum_stand_famous_desc": {
+  "en": "The book that speaks for this movement is banned, copied and widely read.",
+  "zh": "为这一运动发声的书遭到查禁，却被传抄并广为阅读。"
+ },
+ "te_lum_stand_heard_desc": {
+  "en": "The government met the scientists who object to the bomb and agreed to slow the work.",
+  "zh": "政府会见了反对原子弹的科学家，并同意放慢研制工作。"
+ },
+ "te_lum_stand_lifted_desc": {
+  "en": "The censor banned a book and was overruled.",
+  "zh": "审查官查禁了一本书，其决定被推翻。"
+ },
+ "te_lum_stand_post_desc": {
+  "en": "A nationalist with a scientific reputation holds an official post.",
+  "zh": "一位享有科学声望的民族主义者担任官方职务。"
+ },
+ "te_lum_stand_respected_desc": {
+  "en": "Someone admired for their work speaks for this movement.",
+  "zh": "一位因其成就而受人敬仰的人为这一运动发声。"
+ },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",
   "zh": "在国家学院受训的军官形成了自信而紧密的团体，在政治上有发言权。随你的常备营队中在$pm_officer_academies$下受训者的比例而变化。"
+ },
+ "te_officers_caste": {
+  "en": "Officers",
+  "zh": "军官"
+ },
+ "te_officers_caste_desc": {
+  "en": "The Hindu officers of the armed forces, with their households. The caste laws treat them as $kshatriyas$.",
+  "zh": "军队中的印度教军官及其家属。种姓法将他们视为$kshatriyas$。"
+ },
+ "te_officers_class": {
+  "en": "Officers",
+  "zh": "军官"
+ },
+ "te_officers_class_desc": {
+  "en": "The officers of the armed forces, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
+  "zh": "军队中的军官及其家属。他们自成一个[concept_social_class]，使公民权法律可以按其服役情况来评判他们。"
  },
  "te_orbital_debris": {
   "en": "Orbital Debris",
@@ -14343,6 +14771,22 @@
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "zh": "矿场的支援船队停在港内，等待一场针对其一艘船只损失的调查。"
  },
+ "te_soldiers_caste": {
+  "en": "Soldiers",
+  "zh": "士兵"
+ },
+ "te_soldiers_caste_desc": {
+  "en": "The Hindu rank and file of the army, with their households. The caste laws treat them as $shudras$.",
+  "zh": "陆军中的印度教士兵及其家属。种姓法将他们视为$shudras$。"
+ },
+ "te_soldiers_class": {
+  "en": "Soldiers",
+  "zh": "士兵"
+ },
+ "te_soldiers_class_desc": {
+  "en": "The rank and file of the army, with their households. A [concept_social_class] of their own, so that a citizenship law can judge them by their service.",
+  "zh": "陆军中的士兵及其家属。他们自成一个[concept_social_class]，使公民权法律可以按其服役情况来评判他们。"
+ },
  "te_spacers_class": {
   "en": "Space Forces",
   "zh": "太空部队"
@@ -14359,6 +14803,14 @@
   "en": "The people of the Space Forces Bases, who crew the fleets and fight as their marines.",
   "zh": "太空部队基地的人员，他们操作舰队，并作为舰队的陆战队作战。"
  },
+ "te_ta_army_over_limit_desc": {
+  "en": "Our army is larger than the battalion limit we accepted in a $forced_disarmament$. Each month of peace above the limit adds [concept_infamy]: #v 1#! for an army twice the limit and at most #v 1.5#!, until our infamy reaches #v 50#!. Our infamy also fades more slowly. Downsize our barracks to comply.",
+  "zh": "我国陆军超过了我们在$forced_disarmament$中接受的营数上限。和平时期超出上限的每个月都会增加[concept_infamy]：军队达到上限两倍时为#v 1#!，最多#v 1.5#!，直到我国恶名达到#v 50#!。我国恶名的消退也更慢。缩减兵营即可遵守条约。"
+ },
+ "te_ta_cultural_exchange_desc": {
+  "en": "Artists, students and scholars come and go under our $cultural_exchange_program$ treaties. The more [concept_prestige] our partners have together, the more we gain.",
+  "zh": "艺术家、学生和学者依据我国的$cultural_exchange_program$条约往来。我们的伙伴合计[concept_prestige]越高，我们获益越多。"
+ },
  "te_ta_dev_aid_influence_desc": {
   "en": "The influence our Development Assistance costs above its first level: 50 a week for each level above 1.",
   "zh": "我方发展援助在第一级之上所花费的影响力：第1级以上的每一级每周50点。"
@@ -14367,13 +14819,61 @@
   "en": "Lower-strata standard of living from the Development Assistance we receive: one more than the aid level, for each donor.",
   "zh": "来自我方所接受的发展援助的下等阶层生活水平：每个捐助国比援助等级多一点。"
  },
+ "te_ta_education_aid_given_desc": {
+  "en": "What our Education Aid costs: 10% more for our own schools for each aid level we give.",
+  "zh": "我国教育援助的代价：每给出一级援助，本国学校支出增加10%。"
+ },
+ "te_ta_education_aid_received_desc": {
+  "en": "Education access from the Education Aid we receive. Each aid level adds 5%, and each donor 5% more.",
+  "zh": "来自我国所获教育援助的受教育机会。每级援助增加5%，每个捐助国另加5%。"
+ },
+ "te_ta_healthcare_aid_given_desc": {
+  "en": "What our Healthcare Aid costs: 10% more for our own health system for each aid level we give.",
+  "zh": "我国医疗援助的代价：每给出一级援助，本国卫生系统支出增加10%。"
+ },
+ "te_ta_healthcare_aid_received_desc": {
+  "en": "Medicine, doctors and money for the sick, from the Healthcare Aid we receive. A higher aid level gives more.",
+  "zh": "来自我国所获医疗援助的药品、医生和救治病人的资金。援助等级越高，给予越多。"
+ },
  "te_ta_innovation_given_desc": {
   "en": "The weekly innovation we give away in Modernization Aid, one point for each point of aid agreed.",
   "zh": "我们在现代化援助中让出的每周创新力，每商定一点援助让出一点。"
  },
+ "te_ta_intelligence_sharing_desc": {
+  "en": "Reports reach us under our $intelligence_sharing_pact$ treaties. The more [concept_intelligence_capacity] our partners have together, the more we gain.",
+  "zh": "依据我国的$intelligence_sharing_pact$条约，情报送达我们手中。我们的伙伴合计[concept_intelligence_capacity]越高，我们获益越多。"
+ },
+ "te_ta_joint_exercises_desc": {
+  "en": "Our forces train with others under our $joint_military_exercises$ treaties. The more battalions our partners have together, the more we gain.",
+  "zh": "我国军队依据$joint_military_exercises$条约与他国军队共同训练。我们的伙伴合计营数越多，我们获益越多。"
+ },
+ "te_ta_nuclear_aid_given_desc": {
+  "en": "The weekly innovation our Nuclear Program Aid costs above its first level: 50 for each level above 1.",
+  "zh": "我国核计划援助在1级以上每周花费的创新力：1级以上每级50。"
+ },
+ "te_ta_nuclear_aid_received_desc": {
+  "en": "Faster progress for our nuclear program from the Nuclear Program Aid we receive. The first aid level adds 100%, and each further level 25%.",
+  "zh": "来自我国所获核计划援助的核计划进展加速。第一级援助增加100%，此后每级增加25%。"
+ },
+ "te_ta_reserve_currency_desc": {
+  "en": "Other countries peg their currencies to ours. The larger their economies are together, the more [concept_prestige] we gain.",
+  "zh": "其他国家将其货币与我国货币挂钩。他们的经济总量越大，我们获得的[concept_prestige]越多。"
+ },
+ "te_ta_security_aid_given_desc": {
+  "en": "What our Security Aid costs: 10% more for our own police for each aid level we give.",
+  "zh": "我国安全援助的代价：每给出一级援助，本国警察支出增加10%。"
+ },
+ "te_ta_security_aid_received_desc": {
+  "en": "Weaker turmoil effects from the Security Aid we receive. Each aid level takes off 10%, and each donor 10% more.",
+  "zh": "来自我国所获安全援助的动乱效果减弱。每级援助减少10%，每个捐助国另减10%。"
+ },
  "te_ta_tech_spread_received_desc": {
   "en": "Technology spread from the Modernization Aid we receive, one point for each point of aid agreed.",
   "zh": "来自我方所接受的现代化援助的科技扩散，每商定一点援助获得一点。"
+ },
+ "te_ta_un_support_paid_desc": {
+  "en": "We pay for United Nations missions abroad under our $te_un_mission_support$ treaties.",
+  "zh": "我们依据$te_un_mission_support$条约为海外的联合国特派团出资。"
  },
  "te_ui_cancel": {
   "en": "Cancel",
@@ -14382,6 +14882,90 @@
  "te_ui_confirm": {
   "en": "Confirm",
   "zh": "确认"
+ },
+ "te_un_mission_support": {
+  "en": "UN Mission Support",
+  "zh": "联合国特派团支援"
+ },
+ "te_un_mission_support_article_short_desc": {
+  "en": "[TARGET_COUNTRY.GetNameNoFormatting] will pay for the UN mission in a state of [SOURCE_COUNTRY.GetNameNoFormatting]",
+  "zh": "[TARGET_COUNTRY.GetNameNoFormatting]将为[SOURCE_COUNTRY.GetNameNoFormatting]某地区的联合国特派团出资"
+ },
+ "te_un_mission_support_desc": {
+  "en": "A UN member pays for a United Nations mission already at work in another country. The host and the donor agree the state and the weekly sum. The agreement supports a mission the UN has sent and cannot open one.",
+  "zh": "一个联合国成员国为已在另一国开展工作的联合国特派团出资。东道国与捐助国商定地区和每周金额。该协议支持联合国已派出的特派团，不能开设特派团。"
+ },
+ "te_un_mission_support_effects_desc": {
+  "en": "• The donor pays the agreed sum every week.\\n• $te_un_support_effect_tt$\\n• A donor that leads a [concept_power_bloc] gains a little [concept_power_bloc_leverage] over the host.\\n• Improves relations over time (at most +40).\\n• If the mission is accomplished, a donor that has paid at least #v 25%#! of the mission's cost for a year gains #G +2#! [concept_un_standing] and #G +10#! relations with the host. A donor with its own contingent there gains the contingent's reward instead.\\n• Ends with the mission. A later mission in the same state needs a new agreement.",
+  "zh": "• 捐助国每周支付商定金额。\\n• $te_un_support_effect_tt$\\n• 领导[concept_power_bloc]的捐助国对东道国获得少量[concept_power_bloc_leverage]。\\n• 随时间推移改善关系（至多+40）。\\n• 若特派团完成，已持续一年支付特派团费用至少#v 25%#!的捐助国获得#G +2#! [concept_un_standing]，并与东道国的关系提升#G +10#!。在当地派有自己分队的捐助国则改为获得分队的奖励。\\n• 随特派团结束而终止。同一地区的后续特派团需要新的协议。"
+ },
+ "te_visa_waiver": {
+  "en": "Visa Waiver",
+  "zh": "免签协定"
+ },
+ "te_visa_waiver_article_short_desc": {
+  "en": "Citizens of both countries will visit each other without visas",
+  "zh": "两国公民将免签互访"
+ },
+ "te_visa_waiver_desc": {
+  "en": "A mutual agreement that lets the citizens of two countries visit each other without a visa. It covers visits only. Settling in the other country still takes what its migration laws ask.",
+  "zh": "一项让两国公民免签互访的相互协定。它只涵盖访问。在另一国定居仍须满足其移民法的要求。"
+ },
+ "te_visa_waiver_effects_desc": {
+  "en": "• $te_visa_waiver_tourism_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war or either enacts $law_closed_borders$.",
+  "zh": "• $te_visa_waiver_tourism_tt$\\n• 随时间推移改善关系（至多+40）。\\n• 若两国开战或任一国颁行$law_closed_borders$，则终止。"
+ },
+ "te_we_open": {
+  "en": "Open World Events",
+  "zh": "打开世界事件"
+ },
+ "te_we_standing": {
+  "en": "When bids are next called",
+  "zh": "下次开放出价时"
+ },
+ "te_we_title": {
+  "en": "World Events",
+  "zh": "世界事件"
+ },
+ "te_wp_embarrassed": {
+  "en": "A Speech from the Podium",
+  "zh": "领奖台上的演说"
+ },
+ "te_wp_embarrassed_desc": {
+  "en": "A laureate of ours told the world what they think of the government.",
+  "zh": "我国一位获奖者向全世界说出了他对政府的看法。"
+ },
+ "te_wp_laureate": {
+  "en": "Home of a Laureate",
+  "zh": "获奖者之乡"
+ },
+ "te_wp_laureate_desc": {
+  "en": "One of our luminaries accepted the World Prize.",
+  "zh": "我国一位名家接受了世界奖。"
+ },
+ "te_wp_nobody": {
+  "en": "Nobody in the world qualifies yet. A luminary is considered after five years of work.",
+  "zh": "世界上还没有人符合条件。名家工作满五年后方可被考虑。"
+ },
+ "te_wp_peace_broken_desc": {
+  "en": "We started a war while our prize for peace was still fresh.",
+  "zh": "我们刚获和平奖不久，就发动了战争。"
+ },
+ "te_wp_peacemaker": {
+  "en": "Honored for Peace",
+  "zh": "因和平受表彰"
+ },
+ "te_wp_peacemaker_desc": {
+  "en": "Our ruler won the World Prize for Peace.",
+  "zh": "我们的统治者赢得了世界奖中的和平奖。"
+ },
+ "te_wp_running": {
+  "en": "On the short list: #v [GetPlayer.MakeScope.ScriptValue('te_wp_short_n')|0]#!",
+  "zh": "入围候选名单：#v [GetPlayer.MakeScope.ScriptValue('te_wp_short_n')|0]#!"
+ },
+ "te_wp_seat_here_desc": {
+  "en": "The World Prize is awarded in our country.",
+  "zh": "世界奖在我国颁发。"
  },
  "te_yhist_since": {
   "en": "#lore History available since [Country.MakeScope.Var('te_yhist_since_y').GetValue|0].#!",

@@ -312,8 +312,8 @@
   "ru": "Соглашение между двумя странами об обмене разведывательной информацией."
  },
  "intelligence_sharing_pact_effects_desc": {
-  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
-  "ru": "• +5% к эффективности разведывательного [Concept('concept_institution','института')] для обеих стран.\\n• +3 к [Concept('concept_intelligence_capacity','разведывательному потенциалу')] для обеих.\\n• Раз в год партнёр с более слабой скрытой защитой получает прикрытие от разведки более сильного партнёра, что повышает его экономическую, военную и идеологическую скрытую защиту в зависимости от разрыва между ними.\\n• +10% к стоимости разведывательных институтов для обеих.\\n• +300 к генерации рычагов влияния по [Concept('concept_treaty','договору')] для обеих.\\n• Обе страны получают 1 ед. [Concept('concept_infamy','дурной славы')] при подписании.\\n• Отношения улучшаются со временем (максимум +60)."
+  "en": "• $te_ta_intelligence_sharing_tt$\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (at most +60).",
+  "ru": "• $te_ta_intelligence_sharing_tt$\\n• Раз в год партнёр с более слабой скрытой защитой получает прикрытие от разведки более сильного партнёра, что повышает его экономическую, военную и идеологическую скрытую защиту в зависимости от разрыва между ними.\\n• +300 к генерации рычагов влияния по [Concept('concept_treaty','договору')] для обеих.\\n• Обе страны получают 1 ед. [Concept('concept_infamy','дурной славы')] при подписании.\\n• Отношения улучшаются со временем (не более +60)."
  },
  "iw_target_not_our_subject_tt": {
   "en": "Cannot target our own subjects",
@@ -519,6 +519,10 @@
   "en": "Diplomatic Friction",
   "ru": "Дипломатическое трение"
  },
+ "te_expelled_diplomats_treaty_tt": {
+  "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
+  "ru": "Ни одна из стран не высылала дипломатов другой из-за [Concept('concept_covert_operations', 'тайной операции')] за последний год"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: область рядом с вашим зависимым государством #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
@@ -542,6 +546,34 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ru": "Страна всё ещё является нашим прямым зависимым государством"
+ },
+ "te_wage_pact_drain_tt": {
+  "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
+  "ru": "Пока действует пакт, вытесненные работники быстрее находят другую работу: на #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! больше из них в месяц"
+ },
+ "te_wage_pact_modifier": {
+  "en": "Wage Pact",
+  "ru": "Пакт о зарплате"
+ },
+ "te_wage_pact_modifier_desc": {
+  "en": "The unions and the employers have agreed to five years of small raises, and employers find new posts for the workers whose jobs they cut.",
+  "ru": "Профсоюзы и работодатели договорились о пяти годах небольших прибавок, а работодатели находят новые места для работников, чьи должности они сокращают."
+ },
+ "te_wage_pact_resented": {
+  "en": "Resents the Wage Decision",
+  "ru": "Возмущены решением о зарплатах"
+ },
+ "te_wage_pact_resented_desc": {
+  "en": "The government took the other side when the employers asked for a wage pact.",
+  "ru": "Правительство встало на другую сторону, когда работодатели просили о пакте о зарплате."
+ },
+ "te_wage_pact_welcomed": {
+  "en": "Pleased with the Wage Decision",
+  "ru": "Довольны решением о зарплатах"
+ },
+ "te_wage_pact_welcomed_desc": {
+  "en": "The government took this group's side when the employers asked for a wage pact.",
+  "ru": "Правительство встало на сторону этой группы, когда работодатели просили о пакте о зарплате."
  },
  "trade_diplomacy_modifier": {
   "en": "Trade Diplomacy",

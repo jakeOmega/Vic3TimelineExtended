@@ -100,8 +100,8 @@
   "de": "Monatlicher [concept_ch_soft_power]"
  },
  "country_ch_soft_power_income_add_desc": {
-  "en": "[concept_ch_soft_power] added to the nation's stock each month, while it has the Ministry of Culture.",
-  "de": "Dem Vorrat der Nation wird jeden Monat [concept_ch_soft_power] hinzugefügt, solange sie das Kulturministerium hat."
+  "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
+  "de": "Dem Vorrat der Nation wird jeden Monat [concept_ch_soft_power] hinzugefügt. Das Kulturministerium ist nicht nötig, aber ohne es erhält die Nation nur die Hälfte."
  },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
@@ -302,6 +302,14 @@
  "country_economic_dependence_leverage_gain_mult_desc": {
   "en": "A multiplier for the [concept_power_bloc_leverage] gained from how much another [concept_country] relies on our [concept_market].",
   "de": "Ein Multiplikator für den [concept_power_bloc_leverage], der daraus entsteht, wie stark ein anderes [concept_country] von unserem [concept_market] abhängt."
+ },
+ "country_emigrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Emigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertigkeiten der Auswanderer[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_emigrant_skill_mult_desc": {
+  "en": "How much more skilled the people who leave for other countries are than those who stay. The more they are, the more the country's skills fall when people leave. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel besser ausgebildet die Menschen, die in andere Länder gehen, im Vergleich zu denen sind, die bleiben. Je größer der Abstand, desto stärker sinken die Fertigkeiten des Landes, wenn Menschen gehen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_enactment_speed_law_multicultural_mult": {
   "en": "Enactment Speed for [GetLawType('law_multicultural').GetName]",
@@ -594,6 +602,14 @@
  "country_ideology_resistance_mult_desc": {
   "en": "Resistance to foreign cultural influence from the [concept_cultural_hegemony_system]. Reduces the loss of [concept_legitimacy] from the [concept_foreign_cultural_benchmark].",
   "de": "Widerstand gegen fremden kulturellen Einfluss durch die [concept_cultural_hegemony_system]. Verringert den Verlust an [concept_legitimacy] durch den [concept_foreign_cultural_benchmark]."
+ },
+ "country_immigrant_family_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Families Among Immigrants[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Familien unter den Einwanderern[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_immigrant_family_add_desc": {
+  "en": "How many of the people who move here from abroad come as families rather than as workers alone. Fewer families means more workers and fewer children. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viele der Menschen, die aus dem Ausland herziehen, als Familien statt allein als Arbeitskräfte kommen. Weniger Familien bedeuten mehr Arbeitskräfte und weniger Kinder. Wird von der Volkszählung auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_inflation_anchoring_add": {
   "en": "Inflation Anchoring",
@@ -1067,6 +1083,38 @@
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "de": "Um wie viel schneller der Marktpreis der Langlebigkeitsmedizin jedes Jahr fällt, sodass sie früher für ärmere Menschen erschwinglich wird. Wird von der Volkszählung auf dem Reiter „Demografie“ verwendet.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "country_lower_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $lower_class$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $lower_class$"
+ },
+ "country_lower_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $lower_class$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $lower_class$ nicht überschreiten können"
+ },
+ "country_middle_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $middle_class$"
+ },
+ "country_middle_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $middle_class$ nicht überschreiten können"
+ },
+ "country_middle_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $middle_class$"
+ },
+ "country_middle_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $middle_class$ nicht unterschreiten können"
+ },
+ "country_migrant_skill_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Immigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Fertigkeiten der Einwanderer[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_migrant_skill_mult_desc": {
+  "en": "How skilled the people who move here from abroad are, compared with the world's other migrants. When some countries take the best trained, fewer are left for the rest. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie gut ausgebildet die Menschen, die aus dem Ausland herziehen, im Vergleich zu den anderen Migranten der Welt sind. Nehmen sich manche Länder die am besten Ausgebildeten, bleiben für die übrigen weniger. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "country_nd_crew_strain_monthly_add": {
   "en": "Crew Strain a Month",
   "de": "Besatzungsbelastung pro Monat"
@@ -1227,6 +1275,14 @@
   "en": "With Algorithmic Governance, the system that writes the law also judges it.",
   "de": "Bei Algorithmischer Regierungsführung beurteilt das System, das das Gesetz schreibt, es auch."
  },
+ "country_pa_action_backlash_mult": {
+  "en": "Backlash to Actions Against Firms and Organizations",
+  "de": "Gegenreaktion auf Maßnahmen gegen Unternehmen und Organisationen"
+ },
+ "country_pa_action_backlash_mult_desc": {
+  "en": "How much more or less backlash there is when the state moves against a firm or an organization: the [concept_approval] it loses with their backers and the [Concept('concept_radical','radicals')] it makes. An inquiry, an audit, a suit, a levy and an imposed liability all count.",
+  "de": "Wie viel mehr oder weniger Gegenreaktion es gibt, wenn der Staat gegen ein Unternehmen oder eine Organisation vorgeht: die [concept_approval], die er bei ihren Unterstützern verliert, und die [Concept('concept_radical','Radikalen')], die dabei entstehen. Eine Untersuchung, eine Prüfung, eine Klage, eine Abgabe und eine auferlegte Auflage zählen alle."
+ },
  "country_participant_diplomatic_play_escalation_weekly_add": {
   "en": "Weekly Escalation in [Concept('concept_diplomatic_play', 'Diplomatic Plays')] You Joined",
   "de": "Wöchentliche Eskalation in [Concept('concept_diplomatic_play', 'Diplomatiespielen')], denen Sie beigetreten sind"
@@ -1378,6 +1434,14 @@
  "country_pv_util_cost_mult_desc": {
   "en": "How much more or less bureaucracy and authority each firm designated a public utility takes.",
   "de": "Wie viel mehr oder weniger Bürokratie und Autorität jedes als Öffentlicher Versorger eingestufte Unternehmen beansprucht."
+ },
+ "country_refugee_intake_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Refugee Intake[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aufnahme von Flüchtlingen[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "country_refugee_intake_mult_desc": {
+  "en": "How readily this country takes in people who fled their homes, compared with other countries. The more it takes, the more of its immigrants are refugees, of every age and no better trained than the world's other migrants. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie bereitwillig dieses Land im Vergleich zu anderen Menschen aufnimmt, die aus ihrer Heimat geflohen sind. Je mehr es aufnimmt, desto mehr seiner Einwanderer sind Flüchtlinge, jeden Alters und nicht besser ausgebildet als die anderen Migranten der Welt. Wird von der Volkszählung auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "country_rights_law_enactment_success_add": {
   "en": "Enactment Success of Rights Laws",
@@ -1995,6 +2059,62 @@
   "en": "Points off a member's risk premium: half a swap line from the leader's central bank, which pays for it in premium of its own. It needs a leader with a national bank that does not run a command economy, and a holdout the leader is pressing to converge loses it.",
   "de": "Punkte Abzug von der Risikoprämie eines Mitglieds: eine halbe Swap-Linie von der Zentralbank des Anführers, die dafür mit eigener Prämie bezahlt. Voraussetzung ist ein Anführer mit einer Nationalbank, der keine Planwirtschaft betreibt, und ein Nachzügler, den der Anführer zur Angleichung drängt, verliert sie."
  },
+ "country_te_officers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_officers_caste$ nicht überschreiten können"
+ },
+ "country_te_officers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_officers_caste$ nicht unterschreiten können"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "de": "Kulturelle [concept_acceptance] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung der kulturellen [concept_acceptance] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "de": "[concept_education_access] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung beim [concept_education_access] für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "de": "Qualifikationswachstum für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung des Qualifikationswachstums für die [concept_social_class] $te_officers_caste$"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_officers_caste$ [concept_social_class] for $te_officers_caste$",
+  "de": "Qualifikationswachstum außerhalb der [concept_social_class] $te_officers_caste$ für $te_officers_caste$"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "de": "Eine prozentuale Erhöhung oder Senkung des Qualifikationswachstums für $te_officers_caste$ in Richtung [Concept('concept_profession', '$concept_professions|q$')] in anderen [Concept('concept_social_class', '$concept_social_classes|q$')]"
+ },
+ "country_te_officers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_class$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_officers_class$"
+ },
+ "country_te_officers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_class$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_officers_class$ nicht unterschreiten können"
+ },
  "country_te_pb_principle_slots_add": {
   "en": "Extra [concept_power_bloc_principle] Slots",
   "de": "Zusätzliche Plätze für [Concept('concept_power_bloc_principle', 'Prinzipien')]"
@@ -2035,13 +2155,109 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "de": "Der Anteil dessen, was die Mitglieder des Forschungsverbunds dieses Landes ihm schicken, der zu seiner wöchentlichen Obergrenze für [concept_innovation] hinzukommt, zusätzlich zu dem Zehntel, das der Verbund selbst beisteuert."
  },
+ "country_te_soldiers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_soldiers_caste$ nicht überschreiten können"
+ },
+ "country_te_soldiers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_soldiers_caste$ nicht unterschreiten können"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Kulturelle [concept_acceptance] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung der kulturellen [concept_acceptance] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "[concept_education_access] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung beim [concept_education_access] für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Qualifikationswachstum für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "de": "Eine prozentuale Erhöhung oder Senkung des Qualifikationswachstums für die [concept_social_class] $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_soldiers_caste$ [concept_social_class] for $te_soldiers_caste$",
+  "de": "Qualifikationswachstum außerhalb der [concept_social_class] $te_soldiers_caste$ für $te_soldiers_caste$"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "de": "Eine prozentuale Erhöhung oder Senkung des Qualifikationswachstums für $te_soldiers_caste$ in Richtung [Concept('concept_profession', '$concept_professions|q$')] in anderen [Concept('concept_social_class', '$concept_social_classes|q$')]"
+ },
+ "country_te_soldiers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $te_soldiers_class$"
+ },
+ "country_te_soldiers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_soldiers_class$ nicht überschreiten können"
+ },
+ "country_te_soldiers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_soldiers_class$"
+ },
+ "country_te_soldiers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_soldiers_class$ nicht unterschreiten können"
+ },
+ "country_te_spacers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $te_spacers_class$"
+ },
+ "country_te_spacers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_spacers_class$ nicht überschreiten können"
+ },
+ "country_te_spacers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_spacers_class$"
+ },
+ "country_te_spacers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_spacers_class$ nicht unterschreiten können"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $te_spacers_class_caste$"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_spacers_class_caste$ nicht überschreiten können"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $te_spacers_class_caste$"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $te_spacers_class_caste$ nicht unterschreiten können"
+ },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
   "de": "Ziel der UN-Autorität"
  },
  "country_un_authority_target_add_desc": {
-  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Outside the UN, or while undermining it, only a negative total counts: good policies then only offset bad ones. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
-  "de": "Wird zu dem Ziel addiert, auf das sich die [concept_un_authority] zubewegt, multipliziert mit dem [Concept('concept_un_weight','Gewicht in den Weltangelegenheiten')] dieses Landes: sein Anteil am weltweiten [concept_prestige] im Vergleich zu dem einer typischen [concept_great_power] (×1), bis zu ×5. Es zählt in vollem Umfang, dafür oder dagegen, solange dieses Land ein UN-Mitglied ist, das die Organisation nicht untergräbt. Außerhalb der UN oder solange es sie untergräbt, zählt nur eine negative Summe: Gute Politik gleicht dann nur die schlechte aus. Über alle Länder summiert und über alle Quellen zusammen auf −25 bis +25 begrenzt, als Zeile „Politik“ des Ziels."
+  "en": "Added to the target that [concept_un_authority] moves toward, multiplied by this country's [Concept('concept_un_weight','weight in world affairs')]: its share of world [concept_prestige] against a typical [concept_great_power]'s (×1), up to ×5. It counts in full, for or against, while this country is a UN member that is not undermining the organization. Otherwise only a negative total counts. Summed over every country and held to −25 to +25 from all sources together, as the Policy line of the target.",
+  "de": "Wird zu dem Ziel addiert, auf das sich die [concept_un_authority] zubewegt, multipliziert mit dem [Concept('concept_un_weight','Gewicht in den Weltangelegenheiten')] dieses Landes: sein Anteil am weltweiten [concept_prestige] im Vergleich zu dem einer typischen [concept_great_power] (×1), bis zu ×5. Es zählt in vollem Umfang, dafür oder dagegen, solange dieses Land ein UN-Mitglied ist, das die Organisation nicht untergräbt. Andernfalls zählt nur eine negative Summe. Über alle Länder summiert und über alle Quellen zusammen auf −25 bis +25 begrenzt, als Zeile „Politik“ des Ziels."
  },
  "country_un_lobbying_fund_recipients_mult": {
   "en": "UN Lobbying Effectiveness with Aid Recipients",
@@ -2058,6 +2274,22 @@
  "country_un_lobbying_mult_desc": {
   "en": "How well this country lobbies the [concept_un_general_assembly]. Its campaigns move a member's vote this much faster and further, and a member weighing a vote commitment it asks for counts the same share in its favor: +20 for every 25%.",
   "de": "Wie gut dieses Land bei der [concept_un_general_assembly] lobbyiert. Seine Kampagnen bewegen die Stimme eines Mitglieds um so viel schneller und weiter, und ein Mitglied, das eine von ihm erbetene Stimmzusage abwägt, rechnet denselben Anteil zu seinen Gunsten: +20 für je 25%."
+ },
+ "country_upper_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "de": "Maximale [concept_acceptance] für die [concept_social_class] $upper_class$"
+ },
+ "country_upper_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to exceed",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $upper_class$ nicht überschreiten können"
+ },
+ "country_upper_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "de": "Minimale [concept_acceptance] für die [concept_social_class] $upper_class$"
+ },
+ "country_upper_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to fall below",
+  "de": "Ein Schwellenwert für die [concept_acceptance], den [Concept('concept_pop', '$concept_pops|q$')] in der [concept_social_class] $upper_class$ nicht unterschreiten können"
  },
  "country_wage_pressure_add": {
   "en": "Wage Pressure",
@@ -2895,6 +3127,14 @@
   "en": "The amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works buy",
   "de": "Die Menge an $works_investment$, die ein Hauptsitz erzeugt, um den Bau zurückzuzahlen, den die Bauvorhaben seines Unternehmens einkaufen"
  },
+ "goods_output_works_investment_mult": {
+  "en": "$works_investment$ Output",
+  "de": "$works_investment$-Output"
+ },
+ "goods_output_works_investment_mult_desc": {
+  "en": "A bonus or penalty to the amount of $works_investment$ a headquarters makes to pay back the construction its firm's Build Works use",
+  "de": "Ein Bonus oder Malus auf die Menge an $works_investment$, die ein Hauptsitz herstellt, um den Bau zurückzuzahlen, den die Bauvorhaben seines Unternehmens nutzen"
+ },
  "goods_trade_advantage_aeroplanes_mult": {
   "en": "[concept_trade_advantage] for [GetGoods('aeroplanes').GetName]",
   "de": "[concept_trade_advantage] für [GetGoods('aeroplanes').GetName]"
@@ -3070,6 +3310,14 @@
  "power_bloc_technology_embargo_strength_add_desc": {
   "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
   "de": "Ein $te_rc_technology_embargo$ senkt die [concept_technology_spread] seines Ziels um den Anteil des Blocks an der wöchentlichen [concept_innovation] der Welt mal diesen Wert, in Prozent. Die Senkung beträgt höchstens 50%. Bei 100 senkt ein Block mit 33% der Innovation der Welt die Verbreitung um 33%."
+ },
+ "state_adult_training_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Adult Learning a Year[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Erwachsenenlernen pro Jahr[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_adult_training_add_desc": {
+  "en": "When a state can teach more than its people know, adults make up part of the difference each year. The usual share is 2%, and this adds to it. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Kann ein Staat mehr lehren, als seine Menschen wissen, holen Erwachsene jedes Jahr einen Teil des Unterschieds auf. Der übliche Anteil ist 2%, und dies kommt hinzu. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6391,6 +6639,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
   "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_environmental_name$ angezogen fühlen."
  },
+ "state_pop_support_movement_minority_rights_mult": {
+  "en": "$movement_minority_rights$ [concept_pop] Attraction",
+  "de": "Anziehungskraft von $movement_minority_rights$ auf [concept_pop]"
+ },
+ "state_pop_support_movement_minority_rights_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_minority_rights$.",
+  "de": "Eine Erhöhung oder Verringerung des Anteils der [Concept('concept_pop', 'Bevölkerungsgruppen')], die sich von $movement_minority_rights$ angezogen fühlen."
+ },
  "state_pop_support_movement_technocratic_mult": {
   "en": "$movement_technocratic_name$ [concept_pop] Attraction",
   "de": "Anziehungskraft von $movement_technocratic_name$ auf [concept_pop]"
@@ -6447,6 +6703,14 @@
   "en": "How many people this state's Settlement Authority recruits for it each month, when enough eligible people can be found. Those who die in transit never arrive.",
   "de": "Wie viele Menschen die Siedlungsbehörde dieses Staates jeden Monat für ihn anwirbt, sofern genügend geeignete Personen gefunden werden können. Wer unterwegs stirbt, kommt nie an."
  },
+ "state_school_years_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Years of Compulsory School[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Volkszählung: Jahre der Schulpflicht[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_school_years_add_desc": {
+  "en": "Years after the age of 15 that people stay at school before they start work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Jahre nach dem 15. Lebensjahr, die die Menschen in der Schule bleiben, bevor sie zu arbeiten beginnen. Wird von der Volkszählung auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_sex_ratio_at_birth_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Jungen pro 100 Mädchen bei der Geburt[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6454,6 +6718,230 @@
  "state_sex_ratio_at_birth_add_desc": {
   "en": "How far a preference for sons raises the boys born per 100 girls above the natural 105. It counts only once prenatal sexing exists, with $microprocessor$. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "de": "Wie weit eine Vorliebe für Söhne die Zahl der geborenen Jungen pro 100 Mädchen über die natürlichen 105 hebt. Sie zählt erst, sobald es pränatale Geschlechtsbestimmung gibt, mit dem $microprocessor$. Wird von der Volkszählung auf dem Reiter „Demografie“ verwendet.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Command Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Führung[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_command_training_mult_desc": {
+  "en": "How much more Command a state's people can be trained to. Command moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Führung den Menschen eines Staates beigebracht werden kann. Führung bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Commerce Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Handel[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_commerce_training_mult_desc": {
+  "en": "How much more Commerce a state's people can be trained to. Commerce moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Handel den Menschen eines Staates beigebracht werden kann. Handel bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Crafts Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Handwerk[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_crafts_training_mult_desc": {
+  "en": "How much more Crafts a state's people can be trained to. Crafts moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Handwerk den Menschen eines Staates beigebracht werden kann. Handwerk bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Letters Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Schriftkunde[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_letters_training_mult_desc": {
+  "en": "How much more Letters a state's people can be trained to. Letters moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Schriftkunde den Menschen eines Staates beigebracht werden kann. Schriftkunde bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_academics_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('academics').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('academics').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_aristocrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('aristocrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('aristocrats').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_bureaucrats_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('bureaucrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('bureaucrats').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_capitalists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('capitalists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('capitalists').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clergymen_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clergymen').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('clergymen').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_clerks_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('clerks').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('clerks').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_engineers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('engineers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('engineers').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_farmers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('farmers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('farmers').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_machinists_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('machinists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('machinists').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_officers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('officers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('officers').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_level_shopkeepers_mult_desc": {
+  "en": "Modern technology asks this much more skill of our [GetPopType('shopkeepers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Moderne Technologie verlangt von unseren [GetPopType('shopkeepers').GetName] in jedem Gebäude so viel mehr Fertigkeit, dass weniger Menschen qualifiziert sind.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Mechanics Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Mechanik[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_mechanics_training_mult_desc": {
+  "en": "How much more Mechanics a state's people can be trained to. Mechanics moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Mechanik den Menschen eines Staates beigebracht werden kann. Mechanik bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_academics_add_desc": {
+  "en": "[GetPopType('academics').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('academics').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_aristocrats_add_desc": {
+  "en": "[GetPopType('aristocrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('aristocrats').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_bureaucrats_add_desc": {
+  "en": "[GetPopType('bureaucrats').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('bureaucrats').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_capitalists_add_desc": {
+  "en": "[GetPopType('capitalists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('capitalists').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clergymen_add_desc": {
+  "en": "[GetPopType('clergymen').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('clergymen').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_clerks_add_desc": {
+  "en": "[GetPopType('clerks').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('clerks').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_engineers_add_desc": {
+  "en": "[GetPopType('engineers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('engineers').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_farmers_add_desc": {
+  "en": "[GetPopType('farmers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('farmers').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_machinists_add_desc": {
+  "en": "[GetPopType('machinists').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('machinists').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_officers_add_desc": {
+  "en": "[GetPopType('officers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('officers').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Benötigte Fertigkeit: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_need_shopkeepers_add_desc": {
+  "en": "[GetPopType('shopkeepers').GetName] need more skill for this work than they did in 1836, so fewer people in the state qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "[GetPopType('shopkeepers').GetName] brauchen für diese Arbeit mehr Fertigkeit als 1836, daher sind im Staat weniger Menschen qualifiziert.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSiehe [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Science Training[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "de": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Ausbildung: Wissenschaft[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_skill_science_training_mult_desc": {
+  "en": "How much more Science a state's people can be trained to. Science moves toward that a little each year, as young workers replace old ones. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "de": "Wie viel mehr Wissenschaft den Menschen eines Staates beigebracht werden kann. Wissenschaft bewegt sich jedes Jahr ein wenig darauf zu, während junge Arbeitskräfte die alten ersetzen. Wird von der Volkszählung für die Fertigkeiten auf dem Reiter „Demografie“ genutzt.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_sr_ship_construction_add": {
   "en": "Fleet Strength Built a Month",

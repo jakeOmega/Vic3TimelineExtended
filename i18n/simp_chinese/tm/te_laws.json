@@ -91,6 +91,14 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "zh": "LGBTQ+人士享有基本的法律保护，例如同性关系不再入罪。然而，对[concept_lgbtq_rights_movement]的保护范围可能有限，也未必得到充分执行。"
  },
+ "law_border_inspection": {
+  "en": "Border Inspection",
+  "zh": "边境检查"
+ },
+ "law_border_inspection_desc": {
+  "en": "New arrivals are registered and examined at the port or the frontier post. Most go on their way within the day, but the sick, the destitute and those the inspectors take against are sent back.",
+  "zh": "新来者在港口或边境哨所登记并接受检查。多数人当天就能继续上路，但病人、赤贫者和检查员看不顺眼的人会被遣返。"
+ },
  "law_capture_standard_1": {
   "en": "Capture Standard I",
   "zh": "碳捕集标准一级"
@@ -178,6 +186,22 @@
  "law_comprehensive_rights_desc": {
   "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
   "zh": "LGBTQ+人士依据[concept_lgbtq_rights_movement]立法享有法律权利，包括反[concept_discrimination]法和仇恨犯罪保护。然而，他们可能仍缺乏完全社会平等的某些方面，例如婚姻平权或收养权。"
+ },
+ "law_compulsory_secondary_education": {
+  "en": "Compulsory Secondary Education",
+  "zh": "中等义务教育"
+ },
+ "law_compulsory_secondary_education_desc": {
+  "en": "Every child stays at school until the age of 17. Nobody in their class starts work at 15 anymore, whatever their family could use.",
+  "zh": "每个孩子都要上学到17岁。无论家里多需要帮手，同龄人中再没有谁15岁就开始干活。"
+ },
+ "law_confessional_citizenship": {
+  "en": "Confessional Citizenship",
+  "zh": "教派公民权"
+ },
+ "law_confessional_citizenship_desc": {
+  "en": "Whoever professes the state religion is one of us, whatever their nation, and citizens are entered on the rolls by faith. Those of another faith may live here, but even the native-born among them are not full members of the state.",
+  "zh": "无论属于哪个民族，信奉国教者即是我们的一员，公民按信仰登记造册。其他信仰的人可以在此生活，但即便是本地出生者，也不是国家的正式成员。"
  },
  "law_constitutional_review": {
   "en": "Constitutional Review",
@@ -362,6 +386,14 @@
  "law_gold_standard_desc": {
   "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
   "zh": "货币由固定数量的黄金支撑，政府保证按固定汇率将纸币兑换为黄金。"
+ },
+ "law_guest_workers": {
+  "en": "Guest Workers",
+  "zh": "客籍劳工"
+ },
+ "law_guest_workers_desc": {
+  "en": "Workers are hired for a fixed term, from the nations we have agreements with, for the mines, fields and factories that cannot find enough hands at home. They are expected to leave their families behind, and to go home when the contract ends.",
+  "zh": "从与我们订有协议的国家，按固定期限雇用工人，去国内招不满人手的矿山、田地和工厂。他们被要求把家人留在原籍，合同期满就回国。"
  },
  "law_guilds_chartered_monopolies": {
   "en": "Guilds and Chartered Monopolies",
@@ -731,6 +763,14 @@
   "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
   "zh": "国家银行负责监管国家的货币政策和[concept_banking_cycle]，确保经济稳定和[concept_financial_regulation]。"
  },
+ "law_national_quotas": {
+  "en": "National Quotas",
+  "zh": "国别配额"
+ },
+ "law_national_quotas_desc": {
+  "en": "Each nation is given a yearly share of places, reckoned from how many of its people already live among us. Those closest to us have places to spare, and the rest wait years for a number.",
+  "zh": "每个民族每年按其已在我国居住的人数分得一份名额。与我们最亲近的民族名额用不完，其余的人则要排队等上好几年。"
+ },
  "law_natural_form": {
   "en": "Natural Form",
   "zh": "自然形态"
@@ -1075,6 +1115,14 @@
   "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
   "zh": "通过宣传、激励甚至强制，这一政策鼓励更高的出生率。"
  },
+ "law_proprietary_citizenship": {
+  "en": "Proprietary Citizenship",
+  "zh": "有产公民权"
+ },
+ "law_proprietary_citizenship_desc": {
+  "en": "The state belongs to those who own a part of it. Owners of land and capital are full citizens wherever they were born, and the middle class has a recognized place. Those who own nothing are only residents, the native-born included.",
+  "zh": "国家属于拥有它一部分的人。土地和资本的所有者无论生于何处都是完整公民，中产阶级也有公认的一席之地。一无所有者只是居民，本地出生者也不例外。"
+ },
  "law_protected_class": {
   "en": "Protected Class",
   "zh": "受保护群体"
@@ -1154,6 +1202,30 @@
  "law_robot_tax_desc": {
   "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
   "zh": "做着工人工作的机器，要向工人曾经缴税的国家付费。机器人留在岗位上，其所有者为这一特权买单。"
+ },
+ "law_sectoral_bargaining": {
+  "en": "Sectoral Bargaining",
+  "zh": "行业集体谈判"
+ },
+ "law_sectoral_bargaining_desc": {
+  "en": "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union.",
+  "zh": "工会与雇主联合会每年坐下来，为整个行业签订一份协议。其中的工资和工时约束该行业每一家企业，无论那里是否有人加入工会。"
+ },
+ "law_selective_immigration": {
+  "en": "Selective Immigration",
+  "zh": "选择性移民"
+ },
+ "law_selective_immigration_desc": {
+  "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
+  "zh": "希望定居者必须提出申请。官员按学历、手艺和语言给每份申请打分，录取得分最高者。"
+ },
+ "law_service_citizenship": {
+  "en": "Service Citizenship",
+  "zh": "服役公民权"
+ },
+ "law_service_citizenship_desc": {
+  "en": "Whoever serves in the armed forces is a full citizen for as long as they serve, whatever their ancestry. Everyone else, the native-born included, lives under the protection of the law without a citizen's full standing.",
+  "zh": "在军队服役者，无论血统如何，服役期间即为完整公民。其余所有人，包括本地出生者，受法律保护，却没有公民的完整地位。"
  },
  "law_state_ai_monopoly": {
   "en": "State Monopoly",

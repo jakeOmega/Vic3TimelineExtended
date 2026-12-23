@@ -599,6 +599,26 @@
   "en": "Two Parties Are Enough",
   "ru": "Двух партий достаточно"
  },
+ "amendment_petition_events.29.a": {
+  "en": "Give the workers their seats on the board.",
+  "ru": "Дать рабочим их места в правлении."
+ },
+ "amendment_petition_events.29.b": {
+  "en": "Whoever owns the company runs it.",
+  "ru": "Кто владеет компанией, тот ею и управляет."
+ },
+ "amendment_petition_events.29.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] complain that unions bargain over pay only after the companies have decided what to build and which works to close. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would let the workers of every large company elect members of its board. The companies say investors will take their money elsewhere.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] жалуется, что профсоюзы торгуются о зарплате лишь после того, как компании уже решили, что строить и какие предприятия закрыть. Она требует внести в закон «[SCOPE.sLaw('petition_law').GetName]» [Concept('concept_amendment','поправку')], позволяющую рабочим каждой крупной компании избирать членов её правления. Компании говорят, что инвесторы унесут деньги в другое место."
+ },
+ "amendment_petition_events.29.f": {
+  "en": "A company secretary's list, for the directors, of what the amendment would change in the boardroom:\\n\\nThe workers' members would receive the accounts on the same day as the rest of the board, so the reasons for a loss should be written into them.\\nThey would vote on closing a works, so any such plan will need its figures ready earlier.\\nThey would vote on the choice of managers, and two of the present managers have asked to meet them first.\\nThey would be bound to keep the company's secrets like any director, and our lawyers are drafting the undertaking.\\nThe table seats twelve, so a larger one has been ordered.",
+  "ru": "Список секретаря компании для директоров: что поправка изменит в зале заседаний.\\n\\nПредставители рабочих будут получать отчётность в один день с остальными членами правления, так что причины убытков следует вписывать в неё.\\nОни будут голосовать о закрытии предприятия, поэтому цифры для любого такого плана понадобятся раньше.\\nОни будут голосовать о назначении управляющих, и двое нынешних уже попросили встретиться с ними заранее.\\nОни будут обязаны хранить тайны компании, как любой директор, и наши юристы составляют обязательство.\\nЗа столом помещаются двенадцать человек, так что заказан стол побольше."
+ },
+ "amendment_petition_events.29.t": {
+  "en": "After the Decision",
+  "ru": "После решения"
+ },
  "amendment_petition_events.3.a": {
   "en": "Print the laws in both tongues.",
   "ru": "Печатать законы на обоих языках."
@@ -618,6 +638,66 @@
  "amendment_petition_events.3.t": {
   "en": "A Second Official Tongue",
   "ru": "Второй официальный язык"
+ },
+ "amendment_petition_events.30.a": {
+  "en": "Count the years, and let them in.",
+  "ru": "Отсчитать годы и впустить их."
+ },
+ "amendment_petition_events.30.b": {
+  "en": "The citizenship law is not reopened.",
+  "ru": "Закон о гражданстве пересматривать не будем."
+ },
+ "amendment_petition_events.30.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] on behalf of the foreigners who have settled among us: after a set number of years in the country, they should be entitled to citizenship. The petitioners say that these people work and raise children here, and are still treated as visitors. Shopkeepers' associations have written against it, asking what a citizen would then have that a lodger does not.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] подала петицию о [Concept('concept_amendment','поправке')] к закону «[SCOPE.sLaw('petition_law').GetName]» в интересах поселившихся у нас иностранцев: после установленного числа лет в стране они должны получать право на гражданство. Просители говорят, что эти люди здесь работают и растят детей, а с ними всё ещё обращаются как с гостями. Объединения лавочников выступили против, спрашивая, что же тогда есть у гражданина, чего нет у постояльца."
+ },
+ "amendment_petition_events.30.f": {
+  "en": "The petition was laid out on a table in the back of a grocer's shop, and people signed it between buying salt and flour. The grocer's daughter kept the place with a ruler.\\n\\n\\\"Name, trade, and how long you've been here,\\\" she told each of them.\\n\\nA mason wrote eleven years. The woman after him counted on her fingers, starting from the birth of her second child, and wrote nine. A boy asked whether he should sign, since he had been born on the next street.\\n\\n\\\"Ask your mother to sign,\\\" said the girl, and turned the sheet over to begin the other side.",
+  "ru": "Петицию разложили на столе в подсобке бакалейной лавки, и люди подписывали её между покупкой соли и муки. Дочь бакалейщика придерживала место линейкой.\\n\\n«Имя, ремесло и сколько вы здесь живёте», — говорила она каждому.\\n\\nКаменщик написал: одиннадцать лет. Женщина после него посчитала на пальцах, начиная с рождения второго ребёнка, и написала девять. Мальчик спросил, надо ли подписывать ему, раз он родился на соседней улице.\\n\\n«Попроси подписать маму», — сказала девочка и перевернула лист, чтобы начать другую сторону."
+ },
+ "amendment_petition_events.30.t": {
+  "en": "The Years They Have Lived Here",
+  "ru": "Годы, прожитые здесь"
+ },
+ "amendment_petition_events.31.a": {
+  "en": "Whoever wears the uniform belongs to the nation.",
+  "ru": "Кто носит мундир, тот принадлежит нации."
+ },
+ "amendment_petition_events.31.b": {
+  "en": "We won't rewrite the law in the middle of a war.",
+  "ru": "Мы не будем переписывать закон посреди войны."
+ },
+ "amendment_petition_events.31.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName]. Some of the soldiers in this war belong to peoples whom the law does not treat as full members of the nation, and the petitioners want everyone in uniform to have that standing for as long as they serve. They have attached letters from company commanders. Opponents say that once the army has its exception, others will ask for theirs.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] подала петицию о [Concept('concept_amendment','поправке')] к закону «[SCOPE.sLaw('petition_law').GetName]». Некоторые солдаты этой войны принадлежат к народам, которых закон не считает полноправными членами нации, и просители хотят, чтобы каждый в мундире имел это положение, пока служит. К петиции приложены письма ротных командиров. Противники говорят, что, стоит сделать исключение для армии, как другие потребуют своих."
+ },
+ "amendment_petition_events.31.f": {
+  "en": "\\\"Nineteen of the sixty in my company would not be served in some of the shops in the town where we trained. I did not know this until we were quartered there, and the company began sending the same two people to buy for everyone.\\n\\nThe nineteen have stood their watches and carried the wounded like the rest. I have been asked whether I have any trouble with them, and I have none to report.\\n\\nI am told that the government is considering their position. I ask that it be settled while they are still under my command.\\\"",
+  "ru": "«Девятнадцать из шестидесяти в моей роте не стали бы обслуживать в некоторых лавках города, где мы проходили подготовку. Я не знал этого, пока нас там не расквартировали и рота не начала посылать за покупками для всех одних и тех же двоих.\\n\\nЭти девятнадцать несли караулы и выносили раненых, как и остальные. Меня спрашивали, есть ли у меня с ними какие-то трудности, и мне не о чем доложить.\\n\\nМне сообщают, что правительство рассматривает их положение. Прошу решить этот вопрос, пока они ещё под моим командованием»."
+ },
+ "amendment_petition_events.31.t": {
+  "en": "Nineteen of the Sixty",
+  "ru": "Девятнадцать из шестидесяти"
+ },
+ "amendment_petition_events.32.a": {
+  "en": "Those who invest in us belong with us.",
+  "ru": "Кто вкладывает в нашу страну, тому место среди нас."
+ },
+ "amendment_petition_events.32.b": {
+  "en": "Citizenship is not for sale.",
+  "ru": "Гражданство не продаётся."
+ },
+ "amendment_petition_events.32.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] on behalf of owners who are not counted as full members of the nation: people of other cultures who hold land and businesses here. The petitioners want them to have that standing for as long as they own what they own. Critics of the petition ask why it says nothing about the workers those owners employ.",
+  "ru": "Группа интересов [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] подала петицию о [Concept('concept_amendment','поправке')] к закону «[SCOPE.sLaw('petition_law').GetName]» в интересах собственников, не считающихся полноправными членами нации: людей других культур, владеющих здесь землёй и предприятиями. Просители хотят, чтобы они имели это положение, пока владеют тем, чем владеют. Критики петиции спрашивают, почему в ней ничего не сказано о рабочих, которых нанимают эти собственники."
+ },
+ "amendment_petition_events.32.f": {
+  "en": "To the office that prints the citizenship forms. I own a mill in this country. Your clerk took my application last week, with the deeds and the list of the people employed there. The form asks where I was born, where my father was born, and what language was spoken at home. It has no box for the mill.\\n\\nThe clerk was courteous, and wrote \\\"owner\\\" in the margin. Another clerk has since returned the form, because nothing may be written in the margin.\\n\\nPlease tell me where on the form a mill should be entered, or whom I should ask to have the form changed. I enclose the deeds again.",
+  "ru": "В контору, где печатают бланки на гражданство. Я владею фабрикой в этой стране. На прошлой неделе ваш служащий принял мою заявку вместе с купчими и списком занятых там людей. В бланке спрашивают, где родился я, где родился мой отец и на каком языке говорили дома. Графы для фабрики в нём нет.\\n\\nСлужащий был любезен и приписал на полях «собственник». Другой служащий с тех пор вернул бланк, потому что на полях писать ничего нельзя.\\n\\nПрошу сообщить, где в бланке следует указать фабрику или к кому обратиться, чтобы бланк изменили. Купчие прилагаю снова."
+ },
+ "amendment_petition_events.32.t": {
+  "en": "No Box for the Mill",
+  "ru": "Нет графы для фабрики"
  },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
@@ -1231,9 +1311,17 @@
   "en": "Back the bureau. The plan's figures must hold.",
   "ru": "Поддержать бюро. Цифры плана должны быть незыблемы."
  },
+ "banking_cycle_events.116.a.cred_tt": {
+  "en": "Trading partners and works directors will remember this: the plan's figures count for more for years, and inflation expectations hold closer to its target.",
+  "ru": "Торговые партнёры и директора предприятий это запомнят: цифрам плана будут больше доверять годами, а инфляционные ожидания будут держаться ближе к цели."
+ },
  "banking_cycle_events.116.b": {
   "en": "Side with the secretariat. The plan serves the people.",
   "ru": "Встать на сторону секретариата. План служит народу."
+ },
+ "banking_cycle_events.116.b.cred_tt": {
+  "en": "Trading partners and works directors will remember this: the plan's figures count for less for years, and inflation expectations drift further from its target.",
+  "ru": "Торговые партнёры и директора предприятий это запомнят: цифрам плана будут меньше доверять годами, а инфляционные ожидания будут дальше уходить от цели."
  },
  "banking_cycle_events.116.c": {
   "en": "Put the bureau and the secretariat on one review committee.",
@@ -1543,9 +1631,17 @@
   "en": "Back the old slate: members' votes and open books.",
   "ru": "Поддержать старый список: голоса членов и открытые книги."
  },
+ "banking_cycle_events.166.a.cred_tt": {
+  "en": "Lenders will remember this: the federation bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "ru": "Кредиторы это запомнят: слову банка федерации будут больше доверять годами, а инфляционные ожидания будут держаться ближе к цели."
+ },
  "banking_cycle_events.166.b": {
   "en": "Let the reformers take the council.",
   "ru": "Позволить реформаторам занять совет."
+ },
+ "banking_cycle_events.166.b.cred_tt": {
+  "en": "Lenders will remember this: the federation bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "ru": "Кредиторы это запомнят: слову банка федерации будут меньше доверять годами, а инфляционные ожидания будут дальше уходить от цели."
  },
  "banking_cycle_events.166.c": {
   "en": "Seat both slates together on a mixed council.",
@@ -3647,18 +3743,6 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "ru": "Фонды венчурного капитала стимулируют инновации и промышленный рост."
  },
- "ch_world_events.1.d": {
-  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
-  "ru": "Комитет по подготовке следующей Всемирной выставки просит правительства мира назвать свои города. У победителя будет четыре года, чтобы возвести павильоны, разбить территорию и заполнить её лучшим, что могут создать его мастерские и студии. Столицы-соперницы уже готовят свои доводы."
- },
- "ch_world_events.1.f": {
-  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
-  "ru": "Правительству от комитета, созданного для рассмотрения вопроса о Всемирной выставке. Организаторы просят каждую страну назвать город, площадку и сумму, которую она обязуется внести до голосования. Мы обошли три площадки и нашли одну, до которой уже доходят железные дороги. Союз промышленников за свой счёт заполнит два павильона, если правительство их построит. Художники и мастера, делающие инструменты, попросили третий. Прилагаем план землемера и первые расчёты строителей, которые, как мы полагаем, не будут последними. Просим решения до отплытия делегатов."
- },
- "ch_world_events.1.t": {
-  "en": "The Call for the World's Fair",
-  "ru": "Призыв на Всемирную выставку"
- },
  "ch_world_events.10.a": {
   "en": "Pay what it takes.",
   "ru": "Заплатить столько, сколько нужно."
@@ -3668,8 +3752,8 @@
   "ru": "Урезать планы по деньгам."
  },
  "ch_world_events.10.d": {
-  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
-  "ru": "Работы для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» вышли за все сметы. Фундаменты пришлось копать дважды, сталь пришла поздно и дороже, а подрядчики теперь говорят, что без новых денег территория не откроется вовремя. Казна может найти их, или планы можно сократить."
+  "en": "$ch_we_runup_line$\\n\\nThe works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "ru": "$ch_we_runup_line$\\n\\nРаботы для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» вышли за все сметы. Фундаменты пришлось копать дважды, сталь пришла поздно и дороже, а подрядчики теперь говорят, что без новых денег территория не откроется вовремя. Казна может найти их, или планы можно сократить."
  },
  "ch_world_events.10.f": {
   "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
@@ -3688,8 +3772,8 @@
   "ru": "Привести новые бригады и продолжить."
  },
  "ch_world_events.11.d": {
-  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
-  "ru": "Бригады, строящие для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]», прекратили работу. Они хотят более коротких смен и лучшей оплаты и знают дату открытия так же хорошо, как министры. Каждая простаивающая неделя приближает эту дату."
+  "en": "$ch_we_runup_line$\\n\\nThe crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "ru": "$ch_we_runup_line$\\n\\nБригады, строящие для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]», прекратили работу. Они хотят более коротких смен и лучшей оплаты и знают дату открытия так же хорошо, как министры. Каждая простаивающая неделя приближает эту дату."
  },
  "ch_world_events.11.f": {
   "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
@@ -3708,8 +3792,8 @@
   "ru": "Отрицать и продолжать."
  },
  "ch_world_events.12.d": {
-  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
-  "ru": "Газета напечатала имена чиновников, которые направляли контракты на подготовку мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» своим друзьям, с суммами. Иностранные газеты подхватили историю. Открытое расследование задержит работы и поставит правительство в неловкое положение. Молчание обойдётся нам репутацией за рубежом."
+  "en": "$ch_we_runup_line$\\n\\nA newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "ru": "$ch_we_runup_line$\\n\\nГазета напечатала имена чиновников, которые направляли контракты на подготовку мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» своим друзьям, с суммами. Иностранные газеты подхватили историю. Открытое расследование задержит работы и поставит правительство в неловкое положение. Молчание обойдётся нам репутацией за рубежом."
  },
  "ch_world_events.12.f": {
   "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
@@ -3728,8 +3812,8 @@
   "ru": "Расчистить квартал."
  },
  "ch_world_events.13.d": {
-  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
-  "ru": "Территория для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» должна встать там, где живут несколько тысяч человек. Им предложили мало за отъезд, и они отказались. Их дело уже в иностранной прессе рядом с чертежами павильонов, которые заменят их улицы."
+  "en": "$ch_we_runup_line$\\n\\nThe grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "ru": "$ch_we_runup_line$\\n\\nТерритория для мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» должна встать там, где живут несколько тысяч человек. Им предложили мало за отъезд, и они отказались. Их дело уже в иностранной прессе рядом с чертежами павильонов, которые заменят их улицы."
  },
  "ch_world_events.13.f": {
   "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
@@ -3748,8 +3832,8 @@
   "ru": "Сохранить контур и урезать остальное."
  },
  "ch_world_events.14.d": {
-  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
-  "ru": "Чертежи главного сооружения мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» опубликованы за рубежом, и архитекторы с трёх континентов написали, чтобы их похвалить. Построенное по чертежам, оно стало бы тем, что запомнят посетители. Оно также обошлось бы заметно дороже простого павильона, запланированного первоначально."
+  "en": "$ch_we_runup_line$\\n\\nThe drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "ru": "$ch_we_runup_line$\\n\\nЧертежи главного сооружения мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» опубликованы за рубежом, и архитекторы с трёх континентов написали, чтобы их похвалить. Построенное по чертежам, оно стало бы тем, что запомнят посетители. Оно также обошлось бы заметно дороже простого павильона, запланированного первоначально."
  },
  "ch_world_events.14.f": {
   "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
@@ -3758,18 +3842,6 @@
  "ch_world_events.14.t": {
   "en": "A Design the World Admires",
   "ru": "Проект, которым восхищается мир"
- },
- "ch_world_events.2.d": {
-  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
-  "ru": "Организаторы Олимпийских игр открыли конкурс на право принять следующие. Принимающая сторона должна пообещать стадион, жильё для спортсменов каждой нации и порядок на улицах на две недели. Взамен её столица станет единственным местом, о котором пишут все газеты."
- },
- "ch_world_events.2.f": {
-  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
-  "ru": "«Я бежал за эту страну на прошлых Играх, господин министр, и вы спросили, что я там увидел, поэтому скажу. Я увидел город, который год подметали и красили. Каждая вывеска была на четырёх языках. Мальчишки, носившие наши сумки, знали имена наших бегунов. Я проиграл свой забег, и всё же об этих двух неделях я рассказываю чаще, чем о любом забеге, который выиграл. Люди, никогда не слышавшие об этом городе, теперь найдут его на карте. Если хотите знать, чего стоит стадион, спросите любого, кто стоял на чужом.»"
- },
- "ch_world_events.2.t": {
-  "en": "Bids for the Olympic Games",
-  "ru": "Заявки на Олимпийские игры"
  },
  "ch_world_events.20.a": {
   "en": "A triumph.",
@@ -3788,20 +3860,20 @@
   "ru": "Пусть маршируют."
  },
  "ch_world_events.20.d_empty": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
-  "ru": "Мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» открылось перед рядами пустых мест. Страны, которые не приехали, увезли с собой свои толпы и корреспондентов, а приехавшие не смогли восполнить пробел. Церемонии прошли, как планировалось."
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "ru": "$ch_we_held_line$\\n\\nМероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» открылось перед рядами пустых мест. Страны, которые не приехали, увезли с собой свои толпы и корреспондентов, а приехавшие не смогли восполнить пробел. Церемонии прошли, как планировалось."
  },
  "ch_world_events.20.d_protest": {
-  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
-  "ru": "Корреспонденты со всего мира приехали на мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» и нашли марш. Тысячи людей заполнили проспект у территории со своими претензиями к правительству, зная, что на этот раз их нельзя будет игнорировать."
+  "en": "$ch_we_held_line$\\n\\nThe world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "ru": "$ch_we_held_line$\\n\\nКорреспонденты со всего мира приехали на мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» и нашли марш. Тысячи людей заполнили проспект у территории со своими претензиями к правительству, зная, что на этот раз их нельзя будет игнорировать."
  },
  "ch_world_events.20.d_scandal": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
-  "ru": "О мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» запомнят по неправильной причине. Результат был куплен, и доказательства попали в газеты до церемонии закрытия. Наши гости спрашивают, знали ли хозяева."
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "ru": "$ch_we_held_line$\\n\\nО мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» запомнят по неправильной причине. Результат был куплен, и доказательства попали в газеты до церемонии закрытия. Наши гости спрашивают, знали ли хозяева."
  },
  "ch_world_events.20.d_triumph": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
-  "ru": "Мероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» прошло лучше, чем смели надеяться его организаторы. Толпы пришли, поезда ходили, а иностранные корреспонденты исчерпали жалобы. Целый сезон наша столица была центром мира, и мир это заметил."
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] went better than the planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "ru": "$ch_we_held_line$\\n\\nМероприятие «[ROOT.GetCountry.GetCustom('ch_we_event_name')]» прошло лучше, чем смели надеяться его организаторы. Толпы пришли, поезда ходили, а иностранные корреспонденты исчерпали жалобы. Целый сезон наша столица была центром мира, и мир это заметил."
  },
  "ch_world_events.20.e": {
   "en": "Clear the avenue.",
@@ -3815,21 +3887,21 @@
   "en": "The show goes on.",
   "ru": "Представление продолжается."
  },
- "ch_world_events.20.t": {
-  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
-  "ru": "Год «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
+ "ch_world_events.20.t_empty": {
+  "en": "Empty Seats at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Пустые места на мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
  },
- "ch_world_events.3.d": {
-  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
-  "ru": "Футбольные федерации объявили приём заявок на проведение следующего чемпионата мира. Турниру нужны площадки в нескольких городах и камеры в каждом из них, поскольку большая часть зрителей будет смотреть с другого континента. Имя принимающей стороны будет звучать на всех языках целый месяц."
+ "ch_world_events.20.t_protest": {
+  "en": "Protest at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Протест на мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
  },
- "ch_world_events.3.f": {
-  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
-  "ru": "Замечания, услышанные в неделю, когда федерации объявили приём заявок.\\n\\n«У нас четыре площадки, которые подойдут, и две, которым понадобятся новые трибуны. Дороги между ними — отдельный вопрос.»\\n\\n«Телекомпании хотят знать, в какие часы будут играться матчи. Они спрашивали уже дважды.»\\n\\n«Брат говорит, что возьмёт отпуск в тот месяц, где бы это ни проходило, так что пусть уж здесь.»\\n\\n«Гостиницы за. Казначейство пока ничего не сказало.»"
+ "ch_world_events.20.t_scandal": {
+  "en": "Scandal at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Скандал на мероприятии «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
  },
- "ch_world_events.3.t": {
-  "en": "Bids for the World Cup",
-  "ru": "Заявки на чемпионат мира"
+ "ch_world_events.20.t_triumph": {
+  "en": "A Triumphant [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "ru": "Триумф мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
  },
  "ch_world_events.5.a": {
   "en": "To work.",
@@ -3863,22 +3935,6 @@
   "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
   "ru": "Хозяин мероприятия «[ROOT.GetCountry.GetCustom('ch_we_event_name')]»"
  },
- "ch_world_events.call.a": {
-  "en": "We will not bid.",
-  "ru": "Мы не будем делать ставку."
- },
- "ch_world_events.call.b": {
-  "en": "Enter a modest bid.",
-  "ru": "Сделать скромную ставку."
- },
- "ch_world_events.call.c": {
-  "en": "Make a serious bid.",
-  "ru": "Сделать серьёзную ставку."
- },
- "ch_world_events.call.d": {
-  "en": "Spare nothing.",
-  "ru": "Не жалеть ничего."
- },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "ru": "Колониальный кризис"
@@ -3900,8 +3956,8 @@
   "ru": "Мировое событие"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
-  "ru": "Мировые события — это Всемирная выставка, Олимпийские игры и чемпионат мира. Каждое присуждается жребием среди стран, поставивших на него [Concept('concept_ch_soft_power','мягкую силу')], и проводится примерно через четыре года.\\n\\nШансы претендента повышают более крупная ставка, более высокая доля мирового [Concept('concept_cultural_pull','культурного притяжения')] и [concept_ch_fit|l] в профилях события. Дурная слава их снижает, как и проведение этого события в последние двадцать лет. Проигравший получает назад половину ставки.\\n\\nПобедитель сразу платит сумму, а пока строит — еженедельные расходы. Его год добавляет 15 ед. исходного культурного притяжения, меньше после бойкотов и неудач, и это затухает примерно за восемь лет."
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "ru": "Мировые события — это Всемирная выставка, Олимпийские игры и чемпионат мира. Каждое присуждается жребием среди стран, поставивших на него [Concept('concept_ch_soft_power','мягкую силу')], и проводится примерно через четыре года. Окно «Мировые события» показывает, когда ожидается каждое, и принимает наши ставки.\\n\\nШансы претендента повышают более крупная ставка, более высокая доля мирового [Concept('concept_cultural_pull','культурного притяжения')] и [concept_ch_fit|l] в профилях события. Дурная слава их снижает, как и проведение этого события в последние двадцать лет. Проигравший получает назад половину ставки.\\n\\nПобедитель сразу платит сумму, а пока строит — еженедельные расходы. Его год добавляет 15 ед. исходного культурного притяжения, меньше после бойкотов и неудач, и это затухает примерно за восемь лет."
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -3952,8 +4008,8 @@
   "ru": "Выслать их дипломатов"
  },
  "covert_warfare.2.c_tt": {
-  "en": "The officers [SCOPE.sCountry('iw_exposed_by').GetName] runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses the same, which also makes their operations against us harder to catch.",
-  "ru": "Офицеры, которых страна [SCOPE.sCountry('iw_exposed_by').GetName] держит под дипломатическим прикрытием, отправляются домой: её сеть внутри нашей страны теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы сверх того, что ей стоило разоблачение. Они в ответ вышлют наших, и любая сеть, которую мы держим в стране [SCOPE.sCountry('iw_exposed_by').GetName], теряет столько же, что также затрудняет поимку их операций против нас."
+  "en": "The officers [SCOPE.sCountry('iw_exposed_by').GetName] runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses the same, which also makes their operations against us harder to catch. Neither country can improve [concept_relations] with the other for #b 5 years#!, or sign a new [concept_treaty] with it for #b 1 year#!.",
+  "ru": "Офицеры, которых страна [SCOPE.sCountry('iw_exposed_by').GetName] держит под дипломатическим прикрытием, отправляются домой: её сеть внутри нашей страны теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы сверх того, что ей стоило разоблачение. Они в ответ вышлют наших, и любая сеть, которую мы держим в стране [SCOPE.sCountry('iw_exposed_by').GetName], теряет столько же, что также затрудняет поимку их операций против нас. Ни одна из стран не сможет улучшать [concept_relations|l] с другой #b 5 лет#! и подписывать с ней новый [concept_treaty|l] #b 1 год#!."
  },
  "covert_warfare.2.d": {
   "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of a foreign power. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
@@ -3999,6 +4055,14 @@
   "en": "Foreign Interference Detected",
   "ru": "Обнаружено иностранное вмешательство"
  },
+ "covert_warfare.2.un": {
+  "en": "Bring the evidence to the United Nations",
+  "ru": "Передать доказательства в Организацию Объединённых Наций"
+ },
+ "covert_warfare.2.un_tt": {
+  "en": "We lay the evidence against [SCOPE.sCountry('iw_exposed_by').GetName] before the United Nations: its [Concept('concept_un_case', 'case strength')] before the [concept_un_general_assembly] rises by #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!, fading over the years. Proving it shows how we knew: any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength, and our covert defenses weaken for five years.",
+  "ru": "Мы представляем Организации Объединённых Наций доказательства против страны [SCOPE.sCountry('iw_exposed_by').GetName]: [Concept('concept_un_case', 'весомость её дела')] перед [Concept('concept_un_general_assembly','Генеральной Ассамблеей')] растёт на #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#! и с годами угасает. Доказывая это, мы показываем, откуда узнали: любая сеть, которую мы держим в стране [SCOPE.sCountry('iw_exposed_by').GetName], теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы, а наша скрытая защита ослабевает на пять лет."
+ },
  "covert_warfare.3.a": {
   "en": "Expose them and shore up our counterintelligence",
   "ru": "Разоблачить их и укрепить нашу контрразведку"
@@ -4036,8 +4100,8 @@
   "ru": "Разоблачить их и выслать их дипломатов"
  },
  "covert_warfare.3.expel_tt": {
-  "en": "Once the exposure is settled, the officers #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses the same, which also makes their operations against us harder to catch.",
-  "ru": "Как только разоблачение будет урегулировано, офицеры, которых страна #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! держит под дипломатическим прикрытием, отправляются домой: её сеть внутри нашей страны теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы сверх того, что ей стоило разоблачение. Они в ответ вышлют наших, и любая сеть, которую мы держим в стране #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!, теряет столько же, что также затрудняет поимку их операций против нас."
+  "en": "Once the exposure is settled, the officers #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses the same, which also makes their operations against us harder to catch. Neither country can improve [concept_relations] with the other for #b 5 years#!, or sign a new [concept_treaty] with it for #b 1 year#!.",
+  "ru": "Как только разоблачение будет урегулировано, офицеры, которых страна #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! держит под дипломатическим прикрытием, отправляются домой: её сеть внутри нашей страны теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы сверх того, что ей стоило разоблачение. Они в ответ вышлют наших, и любая сеть, которую мы держим в стране #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!, теряет столько же, что также затрудняет поимку их операций против нас. Ни одна из стран не сможет улучшать [concept_relations|l] с другой #b 5 лет#! и подписывать с ней новый [concept_treaty|l] #b 1 год#!."
  },
  "covert_warfare.3.f": {
   "en": "\\\"Your officers have them in sight. Do we arrest them?\\\"\\n\\n\\\"Not yet. A courier who does not know he is followed leads us to his handler, and the handler to the officer who runs them both. In a year we will know their service as well as they do.\\\"\\n\\n\\\"And in that year they go on doing what they came here to do.\\\"\\n\\n\\\"Yes. That is the cost of watching, and it is a real one. If the government would rather stop the harm now, we can make the arrests this week and give up what we would have learned.\\\"",
@@ -4058,6 +4122,14 @@
  "covert_warfare.3.turn_tt": {
   "en": "Once the exposure is settled, our service turns what it gave us (their agents, their couriers, their channels) into a foothold inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!: our network there grows by up to #G [GetPlayer.MakeScope.ScriptValue('covert_net_retaliation_seed')|0]#! strength. [concept_covert_operations] we launch against them start further along and are harder to detect, and theirs against us are easier to catch, for as long as the network lasts. Left unused, it decays. If our service has closed by then, our counterintelligence goes on alert instead.",
   "ru": "Как только разоблачение будет урегулировано, наша служба обращает то, что оно ей дало (их агентов, курьеров, каналы), в плацдарм внутри страны #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!: наша сеть там вырастет до #G [GetPlayer.MakeScope.ScriptValue('covert_net_retaliation_seed')|0]#! ед. силы. [concept_covert_operations], которые мы запускаем против них, начинаются с более продвинутой стадии и труднее поддаются обнаружению, а их операции против нас легче поймать, пока существует сеть. Если не использовать, она угасает. Если к тому времени наша служба закроется, наша контрразведка вместо этого переходит в состояние тревоги."
+ },
+ "covert_warfare.3.un": {
+  "en": "Expose them and bring the evidence to the United Nations",
+  "ru": "Разоблачить их и передать доказательства в Организацию Объединённых Наций"
+ },
+ "covert_warfare.3.un_tt": {
+  "en": "Once the exposure is settled, we lay the evidence against #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! before the United Nations: its [Concept('concept_un_case', 'case strength')] before the [concept_un_general_assembly] rises by #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!, fading over the years. Proving it shows how we knew: any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength, and our covert defenses weaken for five years. If we have left the United Nations or are at war with them by then, our counterintelligence goes on alert instead.",
+  "ru": "Как только разоблачение будет урегулировано, мы представляем Организации Объединённых Наций доказательства против страны #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!: [Concept('concept_un_case', 'весомость её дела')] перед [Concept('concept_un_general_assembly','Генеральной Ассамблеей')] растёт на #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#! и с годами угасает. Доказывая это, мы показываем, откуда узнали: любая сеть, которую мы держим в стране #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!, теряет #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! ед. силы, а наша скрытая защита ослабевает на пять лет. Если к тому времени мы покинули Организацию Объединённых Наций или воюем с ними, вместо этого наша контрразведка переходит в режим тревоги."
  },
  "cultural_hegemony.1.a": {
   "en": "Patronize the arts and academia",
@@ -5958,6 +6030,50 @@
  "decolonization_events.9.t": {
   "en": "Trouble in [SCOPE.sState('unrest_colony').GetName]",
   "ru": "Беспокойство в области [SCOPE.sState('unrest_colony').GetName]"
+ },
+ "decolonization_events.90.a": {
+  "en": "Our soldiers will fight for us now, and for nobody else.",
+  "ru": "Теперь наши солдаты будут сражаться за нас и больше ни за кого."
+ },
+ "decolonization_events.90.b": {
+  "en": "Tell our overlord's rivals what we have done, and ask for their help.",
+  "ru": "Сообщить соперникам нашего сюзерена о том, что мы сделали, и просить их о помощи."
+ },
+ "decolonization_events.90.c": {
+  "en": "Write to them. We can still come to terms.",
+  "ru": "Написать им. Мы ещё можем договориться."
+ },
+ "decolonization_events.90.d": {
+  "en": "We were on [SCOPE.sCountry('decol_backstab_overlord').GetName]'s side in its quarrel with another power. We have left it, and turned on our [concept_overlord] while its attention is elsewhere. Our own officials have woken to a government with a different enemy from the day before, and they are asking what we want: to fight on alone, to look for friends, or to settle.",
+  "ru": "Мы были на стороне страны [SCOPE.sCountry('decol_backstab_overlord').GetName] в её ссоре с другой державой. Мы покинули эту сторону и повернули против нашего [Concept('concept_overlord','сюзерена')], пока его внимание отвлечено. Наши собственные чиновники проснулись при правительстве, у которого враг уже не тот, что накануне, и спрашивают, чего мы хотим: сражаться в одиночку, искать друзей или договориться."
+ },
+ "decolonization_events.90.f": {
+  "en": "\\\"The order reached us after the evening meal. We were to stop taking instructions from their liaison officers and escort them to the edge of the camp. They were polite about it. One of them had eaten with us since the spring, and he shook hands with everyone at the table before he went. Then the captain took down the map that showed their positions as ours, and asked for a pencil, and we went over it again from the beginning.\\\"",
+  "ru": "«Приказ дошёл до нас после ужина. Нам велели больше не принимать указаний от их офицеров связи и проводить их до края лагеря. Они вели себя вежливо. Один из них ел с нами с самой весны, и перед уходом он пожал руку всем за столом. Затем капитан снял карту, на которой их позиции значились как наши, попросил карандаш, и мы прошли всё заново с самого начала»."
+ },
+ "decolonization_events.90.t": {
+  "en": "The Other Side of the Map",
+  "ru": "Другая сторона карты"
+ },
+ "decolonization_events.91.a": {
+  "en": "Find out what they want, and offer them most of it.",
+  "ru": "Выяснить, чего они хотят, и предложить им большую часть."
+ },
+ "decolonization_events.91.b": {
+  "en": "Make an example of them. The others are watching.",
+  "ru": "Наказать их в назидание. Остальные наблюдают."
+ },
+ "decolonization_events.91.d": {
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
+  "ru": "Страна [SCOPE.sCountry('decol_backstab_subject').GetName] стояла рядом с нами в нашей ссоре с другой державой. Она покинула нашу сторону и повернула против нас. Её народ уже спрашивал, почему он должен сражаться за своего [Concept('concept_overlord','сюзерена')], а наши другие зависимые государства заметят, как мы ответим."
+ },
+ "decolonization_events.91.f": {
+  "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
+  "ru": "Офицеры связи вернулись пешком, с бумагами и одним чемоданом на всех. Штабной офицер, принимавший их доклад, записал то, что они видели: в лагере спокойно, приказы уже напечатаны, карты перерисованы в тот же вечер. Когда спросили, когда это было решено, старший из троих сказал, что им никто не говорил, но приглашения на обед прекратились ещё месяц назад. Штабной офицер добавил это в доклад и попросил даты."
+ },
+ "decolonization_events.91.t": {
+  "en": "An Ally Walks Out",
+  "ru": "Союзник уходит"
  },
  "drugs_shortage.1.a": {
   "en": "Buy abroad at any price",
@@ -8590,6 +8706,86 @@
  "extra_law_events.90.t": {
   "en": "Who Watches the Watchmen",
   "ru": "Кто следит за стражами"
+ },
+ "extra_law_events.93.a": {
+  "en": "Those who do the work should have a vote on it.",
+  "ru": "Те, кто делает работу, должны иметь в ней голос."
+ },
+ "extra_law_events.93.b": {
+  "en": "Let them bargain over pay. The board is the owners' business.",
+  "ru": "Пусть торгуются о зарплате. Правление — дело владельцев."
+ },
+ "extra_law_events.93.d": {
+  "en": "As the labor law is considered, the [SCOPE.gsInterestGroup('unions_ig').GetName] have asked for an [concept_amendment] that would let the workers of every large company elect members of its board. They say workers who read the accounts themselves strike less often. The owners answer that nobody will put money into a company whose board they must share.",
+  "ru": "Пока рассматривается трудовой закон, группа интересов [SCOPE.gsInterestGroup('unions_ig').GetName] просит [Concept('concept_amendment','поправку')], позволяющую рабочим каждой крупной компании избирать членов её правления. Она говорит, что рабочие, сами читающие отчётность, бастуют реже. Владельцы отвечают, что никто не станет вкладывать деньги в компанию, правление которой придётся делить."
+ },
+ "extra_law_events.93.f": {
+  "en": "Remarks heard at the gate of a large works, at the change of shift.\\n\\n\\\"If one of us sits on the board, we will hear about a closure before the notice goes up.\\\"\\n\\n\\\"I would rather have the money than the chair.\\\"\\n\\n\\\"I know who they would pick, and he has never read a balance sheet in his life.\\\"\\n\\n\\\"My cousin owns shares. She says she will sell them if this goes through.\\\"\\n\\n\\\"They want names of people willing to stand. I have put mine down.\\\"",
+  "ru": "Реплики, услышанные у ворот большого завода при смене бригад.\\n\\n«Если кто-то из наших сядет в правление, мы узнаем о закрытии раньше, чем повесят объявление».\\n\\n«Мне бы лучше деньги, чем кресло».\\n\\n«Я знаю, кого они выберут, а он в жизни не читал ни одного баланса».\\n\\n«У моей двоюродной сестры есть акции. Она говорит, что продаст их, если это пройдёт».\\n\\n«Им нужны имена желающих. Своё я уже записал»."
+ },
+ "extra_law_events.93.t": {
+  "en": "A Chair for the Workers",
+  "ru": "Кресло для рабочих"
+ },
+ "extra_law_events.94.a": {
+  "en": "Whoever has made a home here may stay as a citizen.",
+  "ru": "Кто обрёл здесь дом, может остаться гражданином."
+ },
+ "extra_law_events.94.b": {
+  "en": "Leave the term out of the law.",
+  "ru": "Не вписывать срок в закон."
+ },
+ "extra_law_events.94.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('residence_ig').GetName] propose an [concept_amendment]: a foreigner who has lived here for a set number of years, and can prove it, should be entitled to citizenship. A fixed term, they argue, is a rule any clerk can apply without judging anyone's origins. Opponents answer that a person can live in a country for years and still belong to another.",
+  "ru": "Пока рассматривается закон о гражданстве, группа интересов [SCOPE.gsInterestGroup('residence_ig').GetName] предлагает [Concept('concept_amendment','поправку')]: иностранец, проживший здесь установленное число лет и способный это доказать, должен получать право на гражданство. Твёрдый срок, утверждает она, — это правило, которое может применить любой служащий, не судя о чьём-либо происхождении. Противники отвечают, что человек может годами жить в стране и всё же принадлежать другой."
+ },
+ "extra_law_events.94.f": {
+  "en": "\\\"Under the draft, an applicant proves residence with any three of the following: rent receipts, a letter from an employer, a tax receipt, or the sworn word of two citizens who have known them for the whole term.\\n\\nWe advise keeping the last of these. Many applicants lodge with relatives and have never signed for a room, and those who work by the day have no employer to write for them. We also advise that a season's absence for work should not start the count again.\\n\\nThe term itself is left blank for the government to fill in. We suggest five years.\\\"",
+  "ru": "«По проекту заявитель доказывает проживание любыми тремя из следующего: квитанциями об аренде, письмом от работодателя, налоговой квитанцией или показаниями под присягой двух граждан, знающих его весь этот срок.\\n\\nМы советуем сохранить последнее. Многие заявители живут у родственников и никогда не расписывались за комнату, а у тех, кто работает подённо, нет работодателя, который мог бы за них написать. Мы также советуем, чтобы отлучка на сезонную работу не начинала отсчёт заново.\\n\\nСам срок оставлен пустым для заполнения правительством. Мы предлагаем пять лет»."
+ },
+ "extra_law_events.94.t": {
+  "en": "Five Years at the Same Address",
+  "ru": "Пять лет по одному адресу"
+ },
+ "extra_law_events.95.a": {
+  "en": "Whoever serves with us is one of us.",
+  "ru": "Кто служит с нами, тот один из нас."
+ },
+ "extra_law_events.95.b": {
+  "en": "They are paid for their service. Leave it at that.",
+  "ru": "Им платят за службу. На этом и остановимся."
+ },
+ "extra_law_events.95.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('service_ig').GetName] propose an [concept_amendment]: anyone who serves in our armed forces, whatever their origin, should count as a member of the nation for as long as they serve. The officers say that they cannot ask people to risk their lives for a country that does not count them as its own. Opponents answer that soldiers are paid for their service, and that citizenship is not part of the pay.",
+  "ru": "Пока рассматривается закон о гражданстве, группа интересов [SCOPE.gsInterestGroup('service_ig').GetName] предлагает [Concept('concept_amendment','поправку')]: всякий, кто служит в наших вооружённых силах, какого бы он ни был происхождения, должен считаться членом нации, пока служит. Офицеры говорят, что не могут просить людей рисковать жизнью за страну, которая не считает их своими. Противники отвечают, что солдатам платят за службу, а гражданство в плату не входит."
+ },
+ "extra_law_events.95.f": {
+  "en": "The sergeant read the oath one line at a time, and the recruits repeated it. At the third line one of them stopped.\\n\\n\\\"It says 'my country',\\\" the recruit said. \\\"Is it?\\\"\\n\\nThe sergeant looked at the card, and then at the lieutenant. The lieutenant said that the card had been printed before anyone raised the question, and that the words meant the country they were swearing to serve.\\n\\nThe recruit repeated the line, and the sergeant went on to the fourth.",
+  "ru": "Сержант читал присягу по строчке, а новобранцы повторяли. На третьей строчке один из них остановился.\\n\\n«Здесь сказано „моя страна“, — сказал новобранец. — Так ли это?»\\n\\nСержант посмотрел на карточку, потом на лейтенанта. Лейтенант сказал, что карточку напечатали раньше, чем кто-либо поднял этот вопрос, и что эти слова означают страну, которой они присягают служить.\\n\\nНовобранец повторил строчку, и сержант перешёл к четвёртой."
+ },
+ "extra_law_events.95.t": {
+  "en": "The Third Line of the Oath",
+  "ru": "Третья строчка присяги"
+ },
+ "extra_law_events.96.a": {
+  "en": "Whoever owns a part of the country has a part in it.",
+  "ru": "Кто владеет частью страны, имеет в ней свою долю."
+ },
+ "extra_law_events.96.b": {
+  "en": "We don't sell citizenship.",
+  "ru": "Мы не продаём гражданство."
+ },
+ "extra_law_events.96.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('investment_ig').GetName] propose an [concept_amendment]: a foreigner who owns a substantial business or estate here should count as a member of the nation. They say that such people have tied their fortunes to ours, and will invest more once their standing is secure. Opponents answer that this puts a price on citizenship, which most people who live here could never pay.",
+  "ru": "Пока рассматривается закон о гражданстве, группа интересов [SCOPE.gsInterestGroup('investment_ig').GetName] предлагает [Concept('concept_amendment','поправку')]: иностранец, владеющий здесь крупным предприятием или имением, должен считаться членом нации. Она говорит, что такие люди связали свою судьбу с нашей и будут вкладывать больше, когда их положение станет прочным. Противники отвечают, что это назначает гражданству цену, которую большинство живущих здесь никогда не сможет заплатить."
+ },
+ "extra_law_events.96.f": {
+  "en": "\\\"Schedule of qualifying property, second draft.\\n\\nA factory or workshop, if the applicant owns more than half of it. Land, if it is worked. A house, if the applicant lives in it. An empty house does not count, and we have struck out the words 'or intends to'.\\n\\nMoney on deposit is not property for this purpose, since it can be withdrawn the day after the certificate is issued.\\n\\nOne member asked how often an owner should have to prove the claim. We suggest every year, by a signed declaration.\\\"",
+  "ru": "«Перечень имущества, дающего право, второй проект.\\n\\nФабрика или мастерская, если заявителю принадлежит более половины. Земля, если она обрабатывается. Дом, если заявитель в нём живёт. Пустующий дом не считается, и мы вычеркнули слова „или намерен жить“.\\n\\nДеньги на вкладе для этой цели имуществом не являются, поскольку их можно снять на следующий день после выдачи свидетельства.\\n\\nОдин из членов спросил, как часто собственник должен подтверждать своё право. Мы предлагаем каждый год, подписанным заявлением»."
+ },
+ "extra_law_events.96.t": {
+  "en": "A Schedule of Qualifying Property",
+  "ru": "Перечень имущества, дающего право"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -15596,16 +15792,44 @@
   "ru": "После этого мира быть не может."
  },
  "nuclear_incident.70.d": {
-  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Both governments are being asked to stand down. If both accept, the nuclear exchange ends without a conventional war, under a five-year truce. If either refuses, war follows. Another launch would withdraw this offer.",
-  "ru": "Между нами и страной [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] не запускалось ни одного ядерного изделия по меньшей мере неделю. Обоим правительствам предлагают свернуть боевые действия. Если оба согласятся, ядерный обмен закончится без обычной войны, с пятилетним перемирием. Если откажется любое, последует война. Новый пуск отзовёт это предложение."
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Its government now offers to stand down if we will do the same, and offers nothing else. If we accept, the nuclear exchange ends without a conventional war, under a five-year truce. If we refuse, war follows. Another launch would withdraw this offer.",
+  "ru": "Уже по меньшей мере неделю между нами и страной [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] не запускалось ни одного ядерного изделия. Её правительство предлагает свернуть боевые действия, если мы сделаем то же, и больше не предлагает ничего. Если мы согласимся, ядерный обмен закончится без обычной войны, с пятилетним перемирием. Если откажемся, последует война. Новый пуск отзовёт это предложение."
+ },
+ "nuclear_incident.70.d_terms": {
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Its government says the first launch should never have happened, and offers terms: reparations for what it struck, its launch authority returned to its capital, and a stand-down on both sides. If we accept, the nuclear exchange ends without a conventional war, under a five-year truce. If we refuse, war follows. Another launch would withdraw this offer.",
+  "ru": "Уже по меньшей мере неделю между нами и страной [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] не запускалось ни одного ядерного изделия. Её правительство говорит, что первого пуска никогда не должно было быть, и предлагает условия: репарации за то, что оно поразило, возвращение права на запуск в свою столицу и прекращение боевых действий с обеих сторон. Если мы согласимся, ядерный обмен закончится без обычной войны, с пятилетним перемирием. Если откажемся, последует война. Новый пуск отзовёт это предложение."
  },
  "nuclear_incident.70.f": {
-  "en": "In the room the government had kept open since the first launch, the duty officer for the night read through the reports that had come in since morning. There was no new launch report. The last was a week old, pinned to the board beside the others. The reports on what the weapons had done were still arriving, and the officer entered each one in the ledger with the time it came. On the desk lay the message received that evening, asking both governments whether they would stand down. The officer had it copied twice, once for the head of government and once for the general staff, and sent both before the next report arrived.",
-  "ru": "В зале, который правительство держало открытым с первого пуска, ночной дежурный офицер читал донесения, поступившие с утра. Нового донесения о пуске не было. Последнее было недельной давности, пришпиленное к доске рядом с остальными. Донесения о том, что сделало оружие, всё ещё приходили, и офицер вносил каждое в журнал со временем получения. На столе лежало сообщение, полученное этим вечером, с вопросом к обоим правительствам, готовы ли они свернуться. Офицер велел скопировать его дважды, для главы правительства и для генерального штаба, и отправил оба экземпляра до прихода следующего донесения."
+  "en": "In the room the government had kept open since the first launch, the duty officer for the night read through the reports that had come in since morning. There was no new launch report. The last was a week old, pinned to the board beside the others. The reports on what the weapons had done were still arriving, and the officer entered each one in the ledger with the time it came. On the desk lay the message received that evening, setting out what the other government was offering. The officer had it copied twice, once for the head of government and once for the general staff, and sent both before the next report arrived.",
+  "ru": "В зале, который правительство держало открытым с первого пуска, ночной дежурный офицер читал донесения, поступившие с утра. Нового донесения о пуске не было. Последнее было недельной давности, пришпиленное к доске рядом с остальными. Донесения о том, что сделало оружие, всё ещё приходили, и офицер вносил каждое в журнал со временем получения. На столе лежало сообщение, полученное этим вечером, с изложением того, что предлагает правительство другой стороны. Офицер велел скопировать его дважды, для главы правительства и для генерального штаба, и отправил оба экземпляра до прихода следующего донесения."
  },
  "nuclear_incident.70.t": {
   "en": "After the Exchange",
   "ru": "После обмена"
+ },
+ "nuclear_incident.71.a": {
+  "en": "Offer them everything we can. The first launch was ours.",
+  "ru": "Предложить им всё, что можем. Первый пуск был нашим."
+ },
+ "nuclear_incident.71.b": {
+  "en": "We will stand down if they do. That is the offer.",
+  "ru": "Мы свернём действия, если свернут они. Это и есть предложение."
+ },
+ "nuclear_incident.71.c": {
+  "en": "There will be no offer. Prepare for war.",
+  "ru": "Никакого предложения не будет. Готовиться к войне."
+ },
+ "nuclear_incident.71.d": {
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. The first launch was ours, and it was a mistake, so the first word now has to come from us. We can offer terms, offer only to stand down, or offer nothing and go to war. [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] will answer whatever we send. Another launch would withdraw the offer.",
+  "ru": "Уже по меньшей мере неделю между нами и страной [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] не запускалось ни одного ядерного изделия. Первый пуск был нашим, и это была ошибка, так что первое слово теперь за нами. Мы можем предложить условия, предложить только прекратить боевые действия или не предлагать ничего и начать войну. Страна [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] ответит на всё, что мы отправим. Новый пуск отзовёт предложение."
+ },
+ "nuclear_incident.71.f": {
+  "en": "Three drafts of the message had come up from the foreign service by midnight. The longest ran to four pages and named a sum, and the shortest was two sentences. The other was a declaration of war with the date left blank. The head of government read them standing, then asked the officer who had written the longest one how the sum had been reached.\\n\\n\\\"From the list of what we hit,\\\" the officer said. \\\"It is still being added to.\\\"\\n\\nThe head of government sat down and asked to see the list.",
+  "ru": "К полуночи из дипломатической службы поступили три проекта послания. Самый длинный занимал четыре страницы и называл сумму, а самый короткий состоял из двух предложений. Третий был объявлением войны с пустым местом для даты. Глава правительства прочёл их стоя, а потом спросил офицера, написавшего самый длинный, как получена сумма.\\n\\n«Из списка того, что мы поразили, — сказал офицер. — Он всё ещё пополняется».\\n\\nГлава правительства сел и попросил показать список."
+ },
+ "nuclear_incident.71.t": {
+  "en": "What We Can Offer",
+  "ru": "Что мы можем предложить"
  },
  "nuclear_loose.2.a": {
   "en": "Find out where the weapon came from.",
@@ -23527,6 +23751,362 @@
   "en": "The [SCOPE.sCulture('te_cm_ev_result').GetName] Merge Is Complete",
   "ru": "Слияние в культуру [SCOPE.sCulture('te_cm_ev_result').GetName] завершено"
  },
+ "te_custom_religion.1.a": {
+  "en": "The vision was true. I will carry it on.",
+  "ru": "Видение было истинным. Я продолжу это дело."
+ },
+ "te_custom_religion.1.a.tt": {
+  "en": "Readiness falls by #R 25#!. The new ruler takes up the faith as its founder.",
+  "ru": "Готовность падает на #R 25#!. Новый правитель принимает веру как её основатель."
+ },
+ "te_custom_religion.1.b": {
+  "en": "Let it be buried with the one who saw it.",
+  "ru": "Пусть она будет похоронена вместе с тем, кто видел это."
+ },
+ "te_custom_religion.1.d": {
+  "en": "The faith we are preaching began with a vision, and the ruler who had it no longer rules. The preachers want to know whether [ROOT.GetCountry.GetRuler.GetFullName] will put their own name to it. The clergy of the old faith have sent word that they would forget the matter if we did.",
+  "ru": "Вера, которую мы проповедуем, началась с видения, а правитель, которому оно явилось, больше не правит. Проповедники хотят знать, подтвердит ли [ROOT.GetCountry.GetRuler.GetFullName] эту веру своим именем. Духовенство старой веры передало, что забудет о случившемся, если мы откажемся от неё."
+ },
+ "te_custom_religion.1.f": {
+  "en": "To the government, from the preachers of the new faith.\\n\\nWe were taught that the vision was given to one person. We have been asked in every town since the news whether it can be given to a second, and we have told people that the answer will come from the capital. Some of us think the vision was true whoever holds the seal. Others joined because they trusted the one who told it. Attendance has fallen since the news came. We have kept the meetings open and the collections separate, and we ask for instructions.",
+  "ru": "Правительству от проповедников новой веры.\\n\\nНас учили, что видение было дано одному человеку. С тех пор как пришла весть, в каждом городе нас спрашивают, может ли оно быть дано второму, и мы говорим людям, что ответ придёт из столицы. Некоторые из нас считают, что видение истинно, кто бы ни держал печать. Другие присоединились, потому что доверяли тому, кто о нём рассказал. После вести посещаемость упала. Мы оставили собрания открытыми, а сборы раздельными и ждём указаний."
+ },
+ "te_custom_religion.1.t": {
+  "en": "Without the Visionary",
+  "ru": "Без духовидца"
+ },
+ "te_custom_religion.10.a": {
+  "en": "We can live with four articles. Bring a pen.",
+  "ru": "С четырьмя статьями мы можем жить. Принесите перо."
+ },
+ "te_custom_religion.10.b": {
+  "en": "What our people believe is not a matter for foreign envoys.",
+  "ru": "Во что верит наш народ — не дело иностранных посланников."
+ },
+ "te_custom_religion.10.c": {
+  "en": "Put the letter with the others.",
+  "ru": "Положить письмо к остальным."
+ },
+ "te_custom_religion.10.c.tt": {
+  "en": "The protector does nothing more",
+  "ru": "Держава-покровительница больше ничего не предпринимает"
+ },
+ "te_custom_religion.10.d": {
+  "en": "[SCOPE.sCountry('te_cr_protector_scope').GetName] has written to us as protector of the faith we left. Its envoy asks for a signed accord: old believers may worship openly, and whatever property the old faith still holds stays with it. The letter says that if we refuse, those who follow the old faith in our country will not be left without friends.",
+  "ru": "Страна [SCOPE.sCountry('te_cr_protector_scope').GetName] написала нам как покровительница веры, которую мы оставили. Её посланник просит подписать соглашение: приверженцы старой веры могут открыто молиться, а всё имущество, которое старая вера ещё держит, остаётся за ней. В письме говорится, что, если мы откажемся, следующие старой вере в нашей стране не останутся без друзей."
+ },
+ "te_custom_religion.10.f": {
+  "en": "\\\"You are the official who will carry my answer, so I will say this plainly. My government does not ask you to come back. We are not foolish. We ask that a family who prays as their grandparents did can do it with the door open, and that the hall they do it in is still theirs next year. You have a page with four articles. The first two cost you nothing. The third costs you some rent. The fourth says that somebody of ours may visit twice a year and write down what they see. I am staying until the end of the month, and I would like to take something home.\\\"",
+  "ru": "«Вы тот чиновник, который передаст мой ответ, поэтому скажу прямо. Моё правительство не просит вас вернуться. Мы не глупцы. Мы просим, чтобы семья, молящаяся так, как молились деды, могла делать это с открытой дверью и чтобы дом, где она это делает, в следующем году всё ещё был её. У вас есть лист с четырьмя статьями. Первые две ничего вам не стоят. Третья стоит вам части ренты. Четвёртая говорит, что кто-то из наших может приезжать дважды в год и записывать увиденное. Я остаюсь до конца месяца и хотел бы увезти что-нибудь домой»."
+ },
+ "te_custom_religion.10.t": {
+  "en": "A Letter from the Protector",
+  "ru": "Письмо от покровительницы"
+ },
+ "te_custom_religion.2.a": {
+  "en": "Then let the whole country mourn a martyr.",
+  "ru": "Тогда пусть вся страна оплакивает мученика."
+ },
+ "te_custom_religion.2.a.tt": {
+  "en": "Readiness rises by #G 20#!",
+  "ru": "Готовность растёт на #G 20#!"
+ },
+ "te_custom_religion.2.b": {
+  "en": "No processions. The faith is larger than one preacher.",
+  "ru": "Никаких шествий. Вера больше одного проповедника."
+ },
+ "te_custom_religion.2.b.tt": {
+  "en": "Readiness stays as it is",
+  "ru": "Готовность не меняется"
+ },
+ "te_custom_religion.2.d": {
+  "en": "The prophet of the new faith is gone from the country, and the followers will not be back at work this week. They are asking the government to name the prophet a martyr. The preachers say that a public mourning would settle the undecided. The police expect trouble at every gathering.",
+  "ru": "Пророка новой веры больше нет в стране, и последователи не вернутся к работе на этой неделе. Они просят правительство объявить пророка мучеником. Проповедники говорят, что всенародный траур убедил бы колеблющихся. Полиция ждёт беспорядков на каждом собрании."
+ },
+ "te_custom_religion.2.f": {
+  "en": "The followers had been told to go home and had not. They sat on the floor of the hall where the prophet used to speak, in rows, facing the front. Someone had left the lamp burning beside the chair. A woman near the door was teaching a child the words, a line at a time, and the child kept getting the third line wrong. More people came in, saw where the others were looking, and sat down.",
+  "ru": "Последователям велели идти домой, а они не пошли. Они сидели на полу зала, где прежде говорил пророк, рядами, лицом вперёд. Кто-то оставил гореть лампу у кресла. Женщина у двери учила ребёнка словам, по строчке, а ребёнок всё путал третью. Входили новые люди, видели, куда смотрят остальные, и садились."
+ },
+ "te_custom_religion.2.t": {
+  "en": "The Empty Place",
+  "ru": "Пустое место"
+ },
+ "te_custom_religion.3.a": {
+  "en": "Tell them the day is close.",
+  "ru": "Скажите им, что день близок."
+ },
+ "te_custom_religion.3.a.tt": {
+  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "ru": "Теперь мы можем провозгласить веру, не превращая приверженцев старой веры в [Concept('concept_radical', 'радикалов')], с помощью #b «Подготовить разрыв»#! в записи журнала #b «$je_create_new_religion$»#!"
+ },
+ "te_custom_religion.3.d": {
+  "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
+  "ru": "Каждое учреждение правительства получило указания на день, когда новая вера станет государственной. Присяги переписаны, а проповедникам назначены округа. Чиновники, не желающие служить новой вере, заявили об этом и были заменены. Все ждут провозглашения."
+ },
+ "te_custom_religion.3.f": {
+  "en": "Notes for officials, to be opened on the day of the proclamation:\\n\\nThe old form of the oath is no longer valid. Use the enclosed one.\\nRegisters of births, marriages and deaths stay where they are until you are told otherwise.\\nNobody is to be asked which faith they hold when they come to an office on ordinary business.\\nA preacher who asks for the keys to a building must show a letter from the capital.\\nReport any disturbance the same day.",
+  "ru": "Указания чиновникам, вскрыть в день провозглашения:\\n\\nПрежняя форма присяги больше не действует. Используйте приложенную.\\nМетрические книги о рождениях, браках и смертях остаются на месте, пока вам не укажут иное.\\nНикого не следует спрашивать, какой он веры, когда он приходит в учреждение по обычному делу.\\nПроповедник, просящий ключи от здания, должен предъявить письмо из столицы.\\nО любых беспорядках сообщать в тот же день."
+ },
+ "te_custom_religion.3.t": {
+  "en": "Ready for the Break",
+  "ru": "Готовы к разрыву"
+ },
+ "te_custom_religion_origins.10.a": {
+  "en": "Then there will be a second vision.",
+  "ru": "Тогда будет второе видение."
+ },
+ "te_custom_religion_origins.10.b": {
+  "en": "What was revealed is complete, and it binds us too.",
+  "ru": "То, что открыто, завершено и связывает и нас."
+ },
+ "te_custom_religion_origins.10.d": {
+  "en": "The preachers have a list of questions that the first vision does not answer. Who may marry whom, what is owed to the poor, whether an oath sworn under the old faith still holds. They have asked [ROOT.GetCountry.GetRuler.GetFullName] for another. The court has drafted answers and would like them to arrive as a revelation. Some of the preachers have asked whether the questions could be settled another way.",
+  "ru": "У проповедников есть список вопросов, на которые первое видение не отвечает. Кто на ком может жениться, что причитается бедным, действует ли ещё клятва, данная при старой вере. Ещё одного видения они просят у нашего правителя: [ROOT.GetCountry.GetRuler.GetFullName]. Двор составил ответы и хотел бы, чтобы они пришли как откровение. Некоторые проповедники спрашивают, нельзя ли решить эти вопросы иначе."
+ },
+ "te_custom_religion_origins.10.f": {
+  "en": "Seventeen questions, copied in a clear hand on one sheet, with space left under each for the answer. Someone at court had penciled answers into eleven of the spaces. Against the ninth, on oaths, the pencil had written \\\"ask the treasury first\\\". The sheet came back to the preachers with the pencil rubbed out, and it could still be read by holding the paper to a window.",
+  "ru": "Семнадцать вопросов, переписанных разборчивым почерком на один лист, с местом под каждым для ответа. Кто-то при дворе карандашом вписал ответы в одиннадцать из них. Против девятого, о клятвах, карандаш написал «сначала спросить казну». Лист вернулся к проповедникам со стёртым карандашом, но написанное всё ещё можно было прочесть, поднеся бумагу к окну."
+ },
+ "te_custom_religion_origins.10.t": {
+  "en": "The Second Vision",
+  "ru": "Второе видение"
+ },
+ "te_custom_religion_origins.11.a": {
+  "en": "There has been one revelation. Send them home.",
+  "ru": "Откровение было одно. Отправьте их по домам."
+ },
+ "te_custom_religion_origins.11.b": {
+  "en": "Let them speak, and let people judge.",
+  "ru": "Пусть говорят, а люди пусть судят."
+ },
+ "te_custom_religion_origins.11.d": {
+  "en": "[ROOT.GetCountry.GetRuler.GetFullName] is no longer the only person to whom the faith has been revealed. A weaver, two soldiers and a landlord’s daughter have each described a vision, and people have begun to walk to their houses. What they say agrees with the faith in most things and with each other in few. The preachers want to know if any of it counts.",
+  "ru": "[ROOT.GetCountry.GetRuler.GetFullName] — уже не единственный человек, кому открылась вера. Ткач, двое солдат и дочь землевладельца рассказали каждый о своём видении, и люди стали ходить к их домам. То, что они говорят, согласуется с верой почти во всём, а друг с другом — мало в чём. Проповедники хотят знать, считается ли что-нибудь из этого."
+ },
+ "te_custom_religion_origins.11.f": {
+  "en": "\\\"I did not ask for it. I was closing the shutters. I have told it the same way to everyone who came, and I have taken no money, you can ask them. A preacher came and wrote it down and asked me if I was sure about the part with the river. I said I was there and they were not. Then they asked whether I would say it again in front of an official, and I said I would say it in front of anybody.\\\"",
+  "ru": "«Я об этом не просила. Я закрывала ставни. Всем, кто приходил, я рассказывала одинаково и денег не брала, можете их спросить. Пришёл проповедник, всё записал и спросил, уверена ли я в той части про реку. Я сказала, что я там была, а они нет. Тогда они спросили, повторю ли я это перед чиновником, а я сказала, что повторю перед кем угодно»."
+ },
+ "te_custom_religion_origins.11.t": {
+  "en": "Other People’s Visions",
+  "ru": "Чужие видения"
+ },
+ "te_custom_religion_origins.20.a": {
+  "en": "Say yes, and mean to do it.",
+  "ru": "Сказать «да» и намереваться это выполнить."
+ },
+ "te_custom_religion_origins.20.b": {
+  "en": "The government is not the prophet’s to arrange.",
+  "ru": "Не пророку решать, каким быть правительству."
+ },
+ "te_custom_religion_origins.20.c": {
+  "en": "Put the prophet across the border.",
+  "ru": "Выслать пророка за границу."
+ },
+ "te_custom_religion_origins.20.d.law": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] has filled halls for the new faith and has now named a price. The prophet wants $law_state_religion$ or $law_theocracy$ made law, so that no later government can treat the new faith as a private matter. The prophet has not made a threat. Officials note how many people were waiting outside.",
+  "ru": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] собирает полные залы во имя новой веры и теперь называет цену. Пророк хочет, чтобы законом был сделан $law_state_religion$ или $law_theocracy$, чтобы ни одно будущее правительство не могло считать новую веру частным делом. Угроз пророк не высказывал. Чиновники отмечают, сколько людей ждало снаружи."
+ },
+ "te_custom_religion_origins.20.d.seat": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] has filled halls for the new faith and has now named a price. The prophet wants [GetInterestGroupVariant('ig_devout',GetPlayer).GetName] in the government, so that the people who will lead the faith have a say in the state that adopts it. The prophet has not made a threat. Officials note how many people were waiting outside.",
+  "ru": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] собирает полные залы во имя новой веры и теперь называет цену. Пророк хочет видеть в правительстве группу интересов [GetInterestGroupVariant('ig_devout',GetPlayer).GetName], чтобы те, кто возглавит веру, имели голос в государстве, которое её принимает. Угроз пророк не высказывал. Чиновники отмечают, сколько людей ждало снаружи."
+ },
+ "te_custom_religion_origins.20.f": {
+  "en": "The meeting had been set for an hour and took the whole afternoon. The prophet drank water, thanked the servant who brought it by name, and came back to the same point each time the talk moved off it. Twice an official offered something smaller. The prophet listened to the end of the offer, said that it was kind, and repeated the first request in the same words.",
+  "ru": "Встречу назначили на час, а заняла она весь день. Пророк пил воду, благодарил по имени слугу, который её приносил, и каждый раз, когда разговор уходил в сторону, возвращался к одному и тому же. Дважды чиновник предлагал что-то поменьше. Пророк выслушивал предложение до конца, говорил, что это любезно, и повторял первую просьбу теми же словами."
+ },
+ "te_custom_religion_origins.20.t": {
+  "en": "The Price of a Following",
+  "ru": "Цена последователей"
+ },
+ "te_custom_religion_origins.21.a": {
+  "en": "We said that we would.",
+  "ru": "Мы сказали, что сделаем это."
+ },
+ "te_custom_religion_origins.21.d": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] asked something of us, we agreed to it, and it has been done. The prophet has said so at every meeting since. The Devout, who had been told not to expect much from a promise made by a government, have changed their advice to their followers.",
+  "ru": "Просьбу пророка по имени [SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] мы приняли, и она выполнена. С тех пор пророк говорит об этом на каждом собрании. Духовенство, которому советовали не ждать многого от обещания правительства, изменило свои наставления последователям."
+ },
+ "te_custom_religion_origins.21.f": {
+  "en": "To be read at all meetings.\\n\\nYou will remember what we asked for, and that some of us said we would not see it. It has been given. Those who wagered against it know who they are and may put the stake in the collection. We ask you to pray for the government this week by name, and to answer its officials civilly when they come about the registers.",
+  "ru": "Прочесть на всех собраниях.\\n\\nВы помните, о чём мы просили и что некоторые из нас говорили, что мы этого не увидим. Это дано. Те, кто ставил против, знают себя и могут внести свою ставку в сбор. Просим вас на этой неделе молиться за правительство поимённо и вежливо отвечать его чиновникам, когда они придут по поводу метрических книг."
+ },
+ "te_custom_religion_origins.21.t": {
+  "en": "Paid in Full",
+  "ru": "Уплачено сполна"
+ },
+ "te_custom_religion_origins.22.a": {
+  "en": "Let the prophet talk. We have reasons, and we will give them.",
+  "ru": "Пусть пророк говорит. У нас есть причины, и мы их назовём."
+ },
+ "te_custom_religion_origins.22.b": {
+  "en": "Nobody shames the government in public. Exile.",
+  "ru": "Никто не смеет позорить правительство прилюдно. Изгнать."
+ },
+ "te_custom_religion_origins.22.d": {
+  "en": "Two years ago we made [SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] a promise, and nothing has come of it. The prophet has stopped asking us and started telling the followers. At the last meeting the promise was read out word for word, with the date, and the crowd was asked to repeat it.",
+  "ru": "Два года назад мы дали обещание пророку по имени [SCOPE.sCharacter('te_cr_prophet_scope').GetFullName], и из него ничего не вышло. Пророк перестал просить нас и начал говорить с последователями. На последнем собрании обещание зачитали слово в слово, с датой, и толпу попросили повторить его."
+ },
+ "te_custom_religion_origins.22.f": {
+  "en": "They had it by heart by the third time through. The prophet read a line and the hall gave it back, and then the prophet stopped reading and the hall went on without help, down to the date and the name of the official who had signed. The police agent at the back wrote that the words spoken were the government’s own and that no other statement had been made.",
+  "ru": "К третьему разу они знали его наизусть. Пророк читал строчку, и зал возвращал её, а потом пророк перестал читать, и зал продолжал без помощи, вплоть до даты и имени подписавшего чиновника. Полицейский агент в задних рядах написал, что произнесённые слова были словами самого правительства и что никаких других заявлений не делалось."
+ },
+ "te_custom_religion_origins.22.t": {
+  "en": "Two Years of Waiting",
+  "ru": "Два года ожидания"
+ },
+ "te_custom_religion_origins.23.a": {
+  "en": "The secretary has the notes. Appoint the secretary.",
+  "ru": "Записи у секретаря. Назначить секретаря."
+ },
+ "te_custom_religion_origins.23.b": {
+  "en": "Let the elders choose among themselves.",
+  "ru": "Пусть старейшины выберут из своей среды."
+ },
+ "te_custom_religion_origins.23.d": {
+  "en": "The prophet no longer leads the faith, and nobody was named to follow. The secretary who took down every speech says that the prophet’s last instructions were given to them alone. The oldest congregations say there were no instructions and want to choose a council of elders. Both have written to us, and each letter asks us not to recognize the other.",
+  "ru": "Пророк больше не возглавляет веру, а преемника никто не назвал. Секретарь, записывавший каждую речь, говорит, что последние наставления пророка были даны одному лишь секретарю. Старейшие общины говорят, что никаких наставлений не было, и хотят избрать совет старейшин. Обе стороны написали нам, и каждое письмо просит не признавать другую."
+ },
+ "te_custom_religion_origins.23.f": {
+  "en": "The secretary’s letter:\\n\\nI was in the room. I have the notes, and the notes are dated.\\n\\nThe elders’ letter:\\n\\nWe have read the notes. The last page is on different paper from the rest. We make no accusation. We ask that nobody be appointed over us on the strength of a page.",
+  "ru": "Письмо секретаря:\\n\\nЯ был в той комнате. У меня есть записи, и записи датированы.\\n\\nПисьмо старейшин:\\n\\nМы прочли записи. Последняя страница на другой бумаге, чем остальные. Мы никого не обвиняем. Мы просим, чтобы никого не назначали над нами на основании одной страницы."
+ },
+ "te_custom_religion_origins.23.t": {
+  "en": "Two Letters",
+  "ru": "Два письма"
+ },
+ "te_custom_religion_origins.30.a": {
+  "en": "The doctrine means what it says.",
+  "ru": "Учение означает то, что в нём сказано."
+ },
+ "te_custom_religion_origins.30.b": {
+  "en": "A rule nobody can keep is a bad rule. Change it.",
+  "ru": "Правило, которое никто не может соблюсти, — плохое правило. Изменить его."
+ },
+ "te_custom_religion_origins.30.c": {
+  "en": "There is room in one faith for both.",
+  "ru": "В одной вере найдётся место и тем, и другим."
+ },
+ "te_custom_religion_origins.30.d": {
+  "en": "The congregations of the new faith have no leader, and they have begun to disagree. One party holds that a doctrine we have committed to must be kept to the letter. The other keeps it on the days when it is convenient. In several districts the two no longer meet together, and they have asked the government which of them is right.",
+  "ru": "У общин новой веры нет предводителя, и между ними начались разногласия. Одна сторона считает, что учение, которому мы себя посвятили, следует соблюдать буква в букву. Другая соблюдает его в те дни, когда это удобно. В нескольких округах они уже не собираются вместе и просят правительство рассудить, кто из них прав."
+ },
+ "te_custom_religion_origins.30.f": {
+  "en": "Hours for the use of the hall, as agreed by both parties:\\n\\nMornings, those who keep the rule.\\nAfternoons, those who keep the rule as they are able.\\nThe stove is to be left lit between.\\nThe benches are to be left as they were found.\\nWords written on the wall by one party are not to be painted over by the other.",
+  "ru": "Часы пользования залом, согласованные обеими сторонами:\\n\\nПо утрам — те, кто соблюдает правило.\\nПосле полудня — те, кто соблюдает правило по мере сил.\\nВ промежутке печь не гасить.\\nСкамьи оставлять так, как они стояли.\\nСлова, написанные на стене одной стороной, другой стороне не закрашивать."
+ },
+ "te_custom_religion_origins.30.t": {
+  "en": "Two Meetings in One Hall",
+  "ru": "Два собрания в одном зале"
+ },
+ "te_custom_religion_origins.31.a": {
+  "en": "Write them all down.",
+  "ru": "Записать их всех."
+ },
+ "te_custom_religion_origins.31.b": {
+  "en": "They were told. Close the barns.",
+  "ru": "Их предупреждали. Закрыть амбары."
+ },
+ "te_custom_religion_origins.31.d": {
+  "en": "Before the break we took one side in the quarrel among the congregations. The side we ruled against did not dissolve. Its people meet in barns and back rooms, call themselves the true followers of the new faith, and refuse our preachers at the door. They have now asked to be let back in, on condition that nobody makes them say they were wrong.",
+  "ru": "До разрыва мы приняли одну из сторон в споре между общинами. Сторона, против которой мы вынесли решение, не распалась. Её люди собираются в амбарах и задних комнатах, называют себя истинными последователями новой веры и не пускают наших проповедников на порог. Теперь они просят принять их обратно — при условии, что никто не заставит их признать свою неправоту."
+ },
+ "te_custom_religion_origins.31.f": {
+  "en": "\\\"My sister is on the other side of it. We eat together, we don’t talk about it. Her boy was named by their preacher, and ours won’t write him in the book, so as far as the book goes he hasn’t been born yet. He’s got two teeth. I’m not asking you to say who was right. I’m asking you to write the boy down.\\\"",
+  "ru": "«Моя сестра — по ту сторону. Мы едим за одним столом и об этом не говорим. Имя её мальчику дал их проповедник, а наш отказывается вписать его в книгу, так что по книге он ещё не родился. У него уже два зуба. Я не прошу вас сказать, кто был прав. Я прошу вас записать мальчика»."
+ },
+ "te_custom_religion_origins.31.t": {
+  "en": "The Ones We Ruled Against",
+  "ru": "Те, против кого мы решили"
+ },
+ "te_custom_religion_origins.40.a": {
+  "en": "This is most of what we wanted. Accept.",
+  "ru": "Это почти всё, чего мы хотели. Согласиться."
+ },
+ "te_custom_religion_origins.40.b": {
+  "en": "They had their chance to reform. We go on.",
+  "ru": "У них был шанс на реформу. Мы идём дальше."
+ },
+ "te_custom_religion_origins.40.c": {
+  "en": "No deal, but take the best of their people and their advice.",
+  "ru": "Никакой сделки, но взять лучших из их людей и их лучшие советы."
+ },
+ "te_custom_religion_origins.40.d": {
+  "en": "The senior clergy of the old faith have asked for a private meeting. They will adopt part of the reform: services in plain language, open accounts and an end to the sale of offices. In return the reformers stop short of founding a faith of their own. They add that this offer is made once, and that they have had trouble agreeing to it themselves.",
+  "ru": "Высшее духовенство старой веры попросило о частной встрече. Они готовы принять часть реформы: службы на простом языке, открытые счета и конец торговле должностями. Взамен реформаторы не станут основывать собственную веру. Они добавляют, что это предложение делается лишь однажды и что им самим нелегко было прийти к согласию о нём."
+ },
+ "te_custom_religion_origins.40.f": {
+  "en": "Three drafts of the offer were found in the folder. The earliest \\\"notes the concerns raised\\\". Somebody struck that out and wrote that the clergy \\\"regret certain abuses\\\". The draft that was delivered says that offices were sold and will not be sold again. Each draft has more signatures than the one before.",
+  "ru": "В папке нашлись три черновика предложения. В самом раннем духовенство «принимает к сведению высказанные замечания». Кто-то это вычеркнул и написал, что духовенство «сожалеет о некоторых злоупотреблениях». В черновике, который был вручён, говорится, что должности продавались и больше продаваться не будут. Под каждым следующим черновиком подписей больше, чем под предыдущим."
+ },
+ "te_custom_religion_origins.40.t": {
+  "en": "Terms from the Old Clergy",
+  "ru": "Условия от старого духовенства"
+ },
+ "te_custom_religion_origins.41.a": {
+  "en": "Pension them, and let them keep the houses.",
+  "ru": "Назначить им пенсии и оставить им дома."
+ },
+ "te_custom_religion_origins.41.b": {
+  "en": "An oath is an oath. Turn them out.",
+  "ru": "Клятва есть клятва. Выселить их."
+ },
+ "te_custom_religion_origins.41.d": {
+  "en": "Most of the old clergy came over with the reform. Some did not. They will not swear to the new faith, they will not leave the houses that go with their posts, and they still hold the old services for anyone who comes. Our own clergy want them gone. The old ones say they are too old to learn it again.",
+  "ru": "Большая часть старого духовенства перешла на сторону реформы. Но не все. Они не желают присягать новой вере, не покидают домов, положенных им по должности, и по-прежнему служат по-старому для всех, кто приходит. Наше духовенство хочет, чтобы их убрали. Старики говорят, что им слишком много лет, чтобы переучиваться."
+ },
+ "te_custom_religion_origins.41.f": {
+  "en": "An official went from house to house with the form and a pen. The fourth door was opened by a man in his eighties, who read the form through, handed it back, and asked whether the official would mind reaching something down from a high shelf. It was a box of candles. He said that he had been managing with the short ones.",
+  "ru": "Чиновник ходил из дома в дом с бланком и пером. Четвёртую дверь открыл человек лет восьмидесяти с лишним, дочитал бланк до конца, вернул его и спросил, не затруднит ли чиновника достать кое-что с высокой полки. Это была коробка свечей. Старик сказал, что пока обходился огарками."
+ },
+ "te_custom_religion_origins.41.t": {
+  "en": "The Clergy Who Did Not Sign",
+  "ru": "Духовенство, не поставившее подписей"
+ },
+ "te_custom_religion_origins.50.a": {
+  "en": "Put it in the schools.",
+  "ru": "Ввести это в школах."
+ },
+ "te_custom_religion_origins.50.b": {
+  "en": "Send officials to preach it, district by district.",
+  "ru": "Отправить чиновников проповедовать по округам."
+ },
+ "te_custom_religion_origins.50.c": {
+  "en": "Ideas take their own time. Leave the society to its work.",
+  "ru": "Идеям нужно своё время. Пусть общество делает своё дело."
+ },
+ "te_custom_religion_origins.50.d": {
+  "en": "The new faith is admired by people who read. Its lectures are full, its essays are argued over, and almost nobody who works with their hands has heard of it. The society that founded it does not think this is a problem. The officials who must prepare the country for it do.",
+  "ru": "Новой верой восхищаются те, кто читает. На её лекциях полные залы, о её очерках спорят, а из тех, кто трудится руками, о ней почти никто не слышал. Основавшее её общество не видит в этом беды. Чиновники, которым предстоит готовить к ней страну, видят."
+ },
+ "te_custom_religion_origins.50.f": {
+  "en": "From a report on a public lecture, \\\"On the Rational Basis of Reverence\\\":\\n\\nThe hall was full. The speaker took questions for an hour. I counted eleven people I had seen at the last lecture and nine who had spoken at it. On leaving I asked the doorkeeper what they made of it. The doorkeeper said that they had been on the door and could not hear, and nobody had ever asked them in.",
+  "ru": "Из отчёта о публичной лекции «О разумных основаниях благоговения»:\\n\\nЗал был полон. Лектор час отвечал на вопросы. Я насчитал одиннадцать человек, которых видел на прошлой лекции, и девятерых, которые на ней выступали. Уходя, я спросил у привратника, что он обо всём этом думает. Привратник ответил, что стоял у дверей и ничего не слышал, а внутрь его никто ни разу не позвал."
+ },
+ "te_custom_religion_origins.50.t": {
+  "en": "Well Reviewed and Little Attended",
+  "ru": "Хорошие отзывы и малая посещаемость"
+ },
+ "te_custom_religion_origins.51.a": {
+  "en": "Keep the rules, and keep the song.",
+  "ru": "Оставить правила и оставить песню."
+ },
+ "te_custom_religion_origins.51.b": {
+  "en": "Teach what the founders wrote.",
+  "ru": "Учить тому, что написали основатели."
+ },
+ "te_custom_religion_origins.51.d": {
+  "en": "The faith is now taught to people who never attended a lecture, and it has changed on the way. Teachers have cut the founders’ three hundred pages to a dozen rules and a song. The society has read the dozen rules and says that four of them are wrong and the song is worse. The teachers say that children know the song.",
+  "ru": "Теперь веру преподают людям, не бывавшим ни на одной лекции, и по пути она изменилась. Учителя сократили триста страниц основателей до дюжины правил и песни. Общество прочло эту дюжину и заявляет, что четыре правила неверны, а песня ещё хуже. Учителя отвечают, что дети песню знают."
+ },
+ "te_custom_religion_origins.51.f": {
+  "en": "Extract from the society’s letter of complaint:\\n\\nRule six states that \\\"goodness is its own reason\\\". Chapter six states that goodness has reasons, and gives forty pages of them. We do not see how the one was got from the other. We enclose the chapter again. We ask that it be read before the next printing, and that the verse about the lamb be removed, since no lamb appears anywhere in the work.",
+  "ru": "Выдержка из письма общества с жалобой:\\n\\nШестое правило гласит, что «добро само себе основание». Шестая глава гласит, что у добра есть основания, и излагает их на сорока страницах. Нам неясно, как из второго получилось первое. Прилагаем главу ещё раз. Просим прочесть её до следующего тиража и убрать куплет о ягнёнке, поскольку никакой ягнёнок нигде в труде не появляется."
+ },
+ "te_custom_religion_origins.51.t": {
+  "en": "The Short Version",
+  "ru": "Краткая версия"
+ },
  "te_debug_cc.1.a": {
   "en": "Close.",
   "ru": "Закрыть."
@@ -25052,12 +25632,12 @@
   "ru": "Отладка: трофеи"
  },
  "te_debug_monuments.7.a": {
-  "en": "Seed the buried sites and turn up every incidental one",
-  "ru": "Заложить погребённые объекты и открыть все случайные"
+  "en": "Seed the buried sites and turn up every one",
+  "ru": "Заложить погребённые объекты и открыть их все"
  },
  "te_debug_monuments.7.a.tt": {
-  "en": "Seeds the sites (never twice) and marks every incidental site known",
-  "ru": "Закладывает объекты (не дважды) и отмечает все случайные объекты как известные"
+  "en": "Seeds the sites (never twice) and marks every buried site known",
+  "ru": "Закладывает объекты (не дважды) и отмечает все погребённые объекты как известные"
  },
  "te_debug_monuments.7.b": {
   "en": "Dig the grandest open site by the best method",
@@ -26531,6 +27111,30 @@
   "en": "Lawyers in the Streets",
   "ru": "Юристы на улицах"
  },
+ "te_labor_events.1.a": {
+  "en": "Small raises for everyone, and work for those who lose theirs.",
+  "ru": "Всем небольшие прибавки, а тем, кто потеряет работу, — новые места."
+ },
+ "te_labor_events.1.b": {
+  "en": "The unions signed for those raises, and they shall have them.",
+  "ru": "Профсоюзы подписались под этими прибавками — и они их получат."
+ },
+ "te_labor_events.1.d_inflation": {
+  "en": "Prices are climbing, and the unions in every industry have asked for raises to match. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say their members' pay already buys less than it did.",
+  "ru": "Цены растут, и профсоюзы всех отраслей потребовали соразмерных прибавок. [SCOPE.gsInterestGroup('industrialists_ig').GetName] хотят, чтобы правительство выступило посредником при заключении пакта: пять лет небольших прибавок во всех профессиях, а взамен работодатели найдут новые места для тех, чьи должности они сократили. [SCOPE.gsInterestGroup('unions_ig').GetName] говорят, что на зарплату их членов уже сейчас можно купить меньше, чем прежде."
+ },
+ "te_labor_events.1.d_slump": {
+  "en": "Credit is short, orders are falling, and employers say they cannot pay the raises they agreed to. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say an agreement that has been signed should be kept.",
+  "ru": "Кредит дорог и скуден, заказы падают, и работодатели говорят, что не в состоянии выплатить обещанные прибавки. [SCOPE.gsInterestGroup('industrialists_ig').GetName] хотят, чтобы правительство выступило посредником при заключении пакта: пять лет небольших прибавок во всех профессиях, а взамен работодатели найдут новые места для тех, чьи должности они сократили. [SCOPE.gsInterestGroup('unions_ig').GetName] говорят, что подписанное соглашение следует соблюдать."
+ },
+ "te_labor_events.1.f": {
+  "en": "The two delegations had been at it since the morning before. The employers sat along the window side of the table with their figures stacked in front of them. The union delegates sat opposite with the agreement now in force, its margins full of pencil marks. Each time a number changed, a clerk wrote the new one on the board by the door and wiped out the old. Nine trades were listed there. By daylight six of them had a figure that neither side had crossed out, and the clerk brought in more coffee and a clean cloth.",
+  "ru": "Обе делегации сидели над этим с позавчерашнего утра. Работодатели расположились вдоль стола со стороны окон, сложив перед собой стопки расчётов. Напротив сидели профсоюзные делегаты с действующим соглашением, поля которого были сплошь исчерканы карандашом. Всякий раз, когда цифра менялась, писарь выводил новую на доске у двери и стирал старую. Там значились девять профессий. К рассвету у шести из них стояли цифры, которые не зачеркнула ни одна сторона, и писарь принёс ещё кофе и чистую тряпку."
+ },
+ "te_labor_events.1.t": {
+  "en": "Pay and Prices",
+  "ru": "Зарплата и цены"
+ },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
   "ru": "Мы дали слово. Платим."
@@ -26590,6 +27194,102 @@
  "te_lolr.2.t_refused": {
   "en": "Our Guarantor Walks Away",
   "ru": "Наш гарант отворачивается"
+ },
+ "te_lum_stand_events.1.a": {
+  "en": "Receive the signatories, and slow the work.",
+  "ru": "Принять подписавшихся и замедлить работы."
+ },
+ "te_lum_stand_events.1.b": {
+  "en": "Scientists should keep to science.",
+  "ru": "Учёным следует заниматься наукой."
+ },
+ "te_lum_stand_events.1.c": {
+  "en": "Take away [SCOPE.sCharacter('te_lum_c').GetLastName]'s clearance.",
+  "ru": "Лишить допуска: [SCOPE.sCharacter('te_lum_c').GetLastName]."
+ },
+ "te_lum_stand_events.1.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is collecting signatures against our nuclear weapons program. The petition asks the government to slow the work and to say in public what the weapons are for. Several people who have signed it are employed by the program.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], собирает подписи против нашей программы создания ядерного оружия. В петиции правительство просят замедлить работы и публично заявить, для чего это оружие нужно. Несколько подписавших работают в самой программе."
+ },
+ "te_lum_stand_events.1.f": {
+  "en": "To the head of the government, from the undersigned. We have taught the people who do this work, and some of us have done it ourselves. We know what one of these weapons does to a city, because we have made the calculation. We ask that no new stage of the program begin until the government has set out when such a weapon would be used and who would give the order. Our names and places of work are given below. We have sent this letter to you before showing it to anyone else.",
+  "ru": "Главе правительства от нижеподписавшихся. Мы учили тех, кто выполняет эту работу, а некоторые из нас делали её сами. Мы знаем, что делает с городом одна такая бомба, потому что сами это рассчитали. Просим не начинать ни одного нового этапа программы, пока правительство не определит, когда такое оружие будет применено и кто отдаст приказ. Наши имена и места работы указаны ниже. Это письмо мы направили вам прежде, чем показать его кому-либо ещё."
+ },
+ "te_lum_stand_events.1.t": {
+  "en": "The Scientists' Petition",
+  "ru": "Петиция учёных"
+ },
+ "te_lum_stand_events.2.a": {
+  "en": "Give the program what it needs.",
+  "ru": "Дать программе всё необходимое."
+ },
+ "te_lum_stand_events.2.b": {
+  "en": "Thank them for the advice.",
+  "ru": "Поблагодарить за совет."
+ },
+ "te_lum_stand_events.2.c": {
+  "en": "This is not the government's policy.",
+  "ru": "Это не политика правительства."
+ },
+ "te_lum_stand_events.2.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is telling every audience that will listen that the country needs nuclear weapons, and needs them sooner than the government plans. The speeches are popular with officers. Colleagues at the universities have asked the government to say that [SCOPE.sCharacter('te_lum_c').GetLastName] doesn't speak for it.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], твердит всякому, кто готов слушать, что стране нужно ядерное оружие — и раньше, чем планирует правительство. Эти речи популярны среди офицеров. Коллеги из университетов просят правительство заявить, что [SCOPE.sCharacter('te_lum_c').GetLastName] не выражает его позицию."
+ },
+ "te_lum_stand_events.2.f": {
+  "en": "\\\"I have been asked whether I sleep well. I sleep very well. I would sleep badly if I knew how to build this weapon and kept quiet while another country built it first. You in this room have sons and daughters in uniform. Go and ask them whether they want the enemy to have the only one. My colleagues say that knowledge carries a duty. I agree with them, and I am doing mine. Give the laboratories the money, give them the people, and stop asking them to apologize.\\\"",
+  "ru": "«Меня спрашивают, хорошо ли я сплю. Я сплю прекрасно. Мне спалось бы плохо, если бы я знал, как создать это оружие, и молчал, пока другая страна делает его первой. У вас, сидящих в этом зале, есть сыновья и дочери в мундирах. Подите и спросите их, хотят ли они, чтобы единственная такая бомба была у врага. Мои коллеги говорят, что знание налагает долг. Я с ними согласен и свой долг исполняю. Дайте лабораториям деньги, дайте им людей и перестаньте требовать от них извинений»."
+ },
+ "te_lum_stand_events.2.t": {
+  "en": "An Advocate for the Bomb",
+  "ru": "Сторонник бомбы"
+ },
+ "te_lum_stand_events.3.a": {
+  "en": "Honor the work, and leave the politics alone.",
+  "ru": "Почтить труд, а политику не трогать."
+ },
+ "te_lum_stand_events.3.b": {
+  "en": "Denounce it by name.",
+  "ru": "Осудить поимённо."
+ },
+ "te_lum_stand_events.3.c": {
+  "en": "We could use someone like that in office.",
+  "ru": "Такой человек пригодился бы нам на государственном посту."
+ },
+ "te_lum_stand_events.3.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has begun to speak for the [SCOPE.sPoliticalMovement('te_lum_mv').GetName]. The work that made the name is sound, and the movement prints it on every poster. Listeners who would never have come to its meetings now do.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], начинает выступать от имени движения [SCOPE.sPoliticalMovement('te_lum_mv').GetName]. Труды, создавшие это имя, безупречны, и движение печатает его на каждом плакате. Теперь на его собрания приходят слушатели, которые иначе никогда бы там не появились."
+ },
+ "te_lum_stand_events.3.f": {
+  "en": "Heard on the way out of the lecture hall:\\n\\n\\\"I came for the science. There were ten minutes of it.\\\"\\n\\n\\\"Somebody that clever must have thought it through.\\\"\\n\\n\\\"My mother wasn't born here. I sat in the second row and looked at the floor.\\\"\\n\\n\\\"They were giving out membership forms at the door. I took two, one for my brother.\\\"",
+  "ru": "Услышано на выходе из лекционного зала:\\n\\n«Я шёл ради науки. Её там было десять минут».\\n\\n«Такой умный человек наверняка всё продумал».\\n\\n«Моя мать родилась не здесь. Я сидела во втором ряду и смотрела в пол».\\n\\n«У дверей раздавали бланки о вступлении. Я взял два, один для брата»."
+ },
+ "te_lum_stand_events.3.t": {
+  "en": "A Respected Name",
+  "ru": "Уважаемое имя"
+ },
+ "te_lum_stand_events.4.a": {
+  "en": "Lift the ban. Let people read it.",
+  "ru": "Снять запрет. Пусть люди читают."
+ },
+ "te_lum_stand_events.4.b": {
+  "en": "The ban stands.",
+  "ru": "Запрет остаётся в силе."
+ },
+ "te_lum_stand_events.4.c": {
+  "en": "Put [SCOPE.sCharacter('te_lum_c').GetLastName] on the far side of the border.",
+  "ru": "Выдворить за границу: [SCOPE.sCharacter('te_lum_c').GetLastName]."
+ },
+ "te_lum_stand_events.4.d": {
+  "en": "The censor has banned the new book by [SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]. It is now copied by hand and read aloud at meetings of the [SCOPE.sPoliticalMovement('te_lum_mv').GetName], which has made its author the best-known voice it has.",
+  "ru": "Цензор запретил новую книгу, автор которой — [SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]. Теперь её переписывают от руки и читают вслух на собраниях движения [SCOPE.sPoliticalMovement('te_lum_mv').GetName], для которого автор стал самым известным голосом."
+ },
+ "te_lum_stand_events.4.f": {
+  "en": "The copyist worked at the kitchen table after the children were asleep. She had the borrowed book until morning. She wrote small, to save paper, and left out the chapter headings. When her hand cramped she held it under warm water and dried it carefully before she touched the page. At the scene in the courtroom she stopped writing and read to the end of the chapter, then went back and copied it. She wrapped the book in a pillowcase before it was light.",
+  "ru": "Переписчица работала за кухонным столом, когда дети уже спали. Чужая книга была у неё до утра. Писала она мелко, чтобы экономить бумагу, и пропускала названия глав. Когда руку сводило судорогой, она держала её под тёплой водой и тщательно вытирала, прежде чем снова коснуться страницы. На сцене в суде она бросила писать и дочитала главу до конца, а потом вернулась и переписала её. Ещё затемно она завернула книгу в наволочку."
+ },
+ "te_lum_stand_events.4.t": {
+  "en": "A Banned Book",
+  "ru": "Запрещённая книга"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",
@@ -27919,6 +28619,66 @@
   "en": "The Suspension Lapses",
   "ru": "Приостановка истекает"
  },
+ "te_schooling_events.1.a": {
+  "en": "The state will pay for those who can do the work.",
+  "ru": "Государство заплатит за тех, кто способен справиться."
+ },
+ "te_schooling_events.1.b": {
+  "en": "Whoever wants a degree can pay for it.",
+  "ru": "Кто хочет диплом, пусть сам за него и платит."
+ },
+ "te_schooling_events.1.d": {
+  "en": "Students pay fees to study at a university, and most families cannot afford them. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] under which the state pays the fees instead. More of the young would go on to a university, and fewer would start work straight from school. The owners of the great estates say that they would be taxed for the schooling of other people's children.",
+  "ru": "За учёбу в университете студенты платят, и большинству семей это не по карману. [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] просят принять [Concept('concept_amendment','поправку')] к закону [SCOPE.sLaw('schools_law').GetName], по которой плату вносило бы государство. Тогда больше молодых людей шло бы в университет и меньше — на работу прямо со школьной скамьи. Владельцы крупных поместий говорят, что их обложат налогом ради обучения чужих детей."
+ },
+ "te_schooling_events.1.f": {
+  "en": "\\\"I teach the oldest class at my school, so I am the one the pupils come to when they have to decide. This year I told four of them that they should go on to a university. One has parents who can pay, and she is going. The second has an uncle who will lend him the money for one year, and he hopes to find the rest while he studies. The other two thanked me and said they had already asked at home. They are both good at mathematics, better than I was at their age. I have been asked to speak to the government for the teachers of this district, and I would like to talk about those two.\\\"",
+  "ru": "«Я веду старший класс в своей школе, так что именно ко мне ученики приходят, когда пора решать. В этом году четверым я посоветовал идти в университет. У одной родители могут платить, и она поступает. Второму дядя одолжит денег на первый год, а на остальное он надеется заработать во время учёбы. Двое других поблагодарили меня и сказали, что уже спрашивали дома. Оба они сильны в математике, сильнее, чем я в их возрасте. Учителя нашего округа поручили мне обратиться к правительству, и я хотел бы поговорить об этих двоих»."
+ },
+ "te_schooling_events.1.t": {
+  "en": "Who Pays the Fees",
+  "ru": "Кто платит за учёбу"
+ },
+ "te_schooling_events.2.a": {
+  "en": "Everyone who finishes will have somewhere to go.",
+  "ru": "Каждому выпускнику найдётся, куда пойти."
+ },
+ "te_schooling_events.2.b": {
+  "en": "Seventeen is old enough to find a job.",
+  "ru": "В семнадцать лет уже пора искать работу."
+ },
+ "te_schooling_events.2.d": {
+  "en": "The law keeps everyone at school until 17, and many leave with no course or training to go on to. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] promising a place to everyone who finishes: at a university, at a college or in a trade. The young would start work a year later. Employers say they need them now.",
+  "ru": "Закон держит всех в школе до 17 лет, а многим после выпуска некуда пойти учиться или осваивать ремесло. [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] просят принять [Concept('concept_amendment','поправку')] к закону [SCOPE.sLaw('schools_law').GetName], обещающую место каждому выпускнику: в университете, колледже или на обучении ремеслу. Молодые люди выходили бы на работу на год позже. Работодатели говорят, что они нужны им уже сейчас."
+ },
+ "te_schooling_events.2.f": {
+  "en": "Report of the secondary school heads on what their leavers do next. In the last week of the school year we asked everyone who was leaving where they were going. A third had a place at a university or a college. A third had found work. The rest wrote that they were waiting to hear, or left the line empty. We went back to those who left it empty. Several had applied to a course that was already full. Others had wanted to learn a trade and had found no one in it who would take them on. We think that a pupil who has finished school should be told, before the last day, where there is a place for them. The figures for each school are enclosed.",
+  "ru": "Отчёт директоров средних школ о том, чем занимаются выпускники. В последнюю неделю учебного года мы спросили всех выпускников, куда они идут. У трети было место в университете или колледже. Треть нашла работу. Остальные написали, что ждут ответа, или оставили строку пустой. Мы вернулись к тем, кто оставил её пустой. Несколько человек подавали заявления на курсы, где уже не было мест. Другие хотели освоить ремесло, но не нашли в нём никого, кто бы их взял. Мы считаем, что выпускнику следует ещё до последнего дня сообщать, где для него есть место. Данные по каждой школе прилагаются."
+ },
+ "te_schooling_events.2.t": {
+  "en": "What Comes After School",
+  "ru": "Что после школы"
+ },
+ "te_schooling_events.3.a": {
+  "en": "Keep the schools open in the evening.",
+  "ru": "Пусть школы будут открыты по вечерам."
+ },
+ "te_schooling_events.3.b": {
+  "en": "They had their schooling when they were young.",
+  "ru": "Своё они отучились в молодости."
+ },
+ "te_schooling_events.3.d": {
+  "en": "Most working people left school long ago and have been taught little since. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] opening evening classes for adults and broadcasting courses that people can follow at home. Shopkeepers and small employers say they will be the ones asked to spare their staff for it.",
+  "ru": "Большинство трудящихся давно окончили школу, и с тех пор их мало чему учили. [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] просят принять [Concept('concept_amendment','поправку')] к закону [SCOPE.sLaw('schools_law').GetName], открывающую вечерние классы для взрослых и вводящую передачи-курсы, за которыми можно следить дома. Лавочники и мелкие работодатели говорят, что именно их попросят отпускать ради этого работников."
+ },
+ "te_schooling_events.3.f": {
+  "en": "The desks had been made for children, and the men and women who came in from work sat at them sideways. The teacher had written a sum on the board and was going from row to row. A woman in the second row had taken off her coat and then put it on again, because the heating went off when the children went home. She had filled a page and crossed most of it out. The man beside her turned his own page toward her and pointed to the line where he had carried the figure over. She read it through twice and started the sum again underneath.",
+  "ru": "Парты были сделаны для детей, и мужчины и женщины, пришедшие с работы, сидели за ними боком. Учитель написал на доске пример и ходил по рядам. Женщина во втором ряду сняла пальто, а потом снова надела: когда дети уходили домой, отопление выключали. Она исписала страницу и почти всё зачеркнула. Сосед повернул к ней свой листок и показал строчку, где перенёс цифру в следующий разряд. Она дважды перечитала и принялась решать пример заново, чуть ниже."
+ },
+ "te_schooling_events.3.t": {
+  "en": "The Evening Class",
+  "ru": "Вечерний класс"
+ },
  "te_seabed.10.a": {
   "en": "Close the rest of the field as a reserve.",
   "ru": "Закрыть остальную часть поля как заповедный участок."
@@ -28226,6 +28986,74 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "ru": "Выход из общей валюты"
+ },
+ "te_we_col_event": {
+  "en": "Event",
+  "ru": "Событие"
+ },
+ "te_world_prize_events.1.a": {
+  "en": "May it go to the deserving.",
+  "ru": "Пусть достанется достойным."
+ },
+ "te_world_prize_events.1.d": {
+  "en": "[SCOPE.sCharacter('te_wp_late').GetFullName], who ran [SCOPE.sCompany('te_wp_house').GetName] in [SCOPE.sCountry('te_wp_home').GetName], has died and left the fortune to found a prize. A committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] will honor work in Science, the Arts and Peace.",
+  "ru": "[SCOPE.sCharacter('te_wp_late').GetFullName] — глава компании [SCOPE.sCompany('te_wp_house').GetName] в стране [SCOPE.sCountry('te_wp_home').GetName] — завершает свой жизненный путь и оставляет состояние на учреждение премии. Комитет в городе [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] будет отмечать труды в областях науки, искусства и мира."
+ },
+ "te_world_prize_events.1.f": {
+  "en": "The will ran to three pages, and the last of them was in pencil. The lawyer read it aloud twice, because the nephews had asked him to. The house went to the housekeeper. The horses went to a neighbor who had always admired them. Everything else was to be put out at interest, and the interest given away to strangers. One of the nephews asked who would choose the strangers. The lawyer turned the page over and said that a committee was mentioned.",
+  "ru": "Завещание занимало три страницы, и последняя была написана карандашом. Адвокат дважды зачитал его вслух, потому что об этом попросили племянники. Дом отходил экономке. Лошади — соседу, который всегда ими восхищался. Всё прочее предписывалось отдать в рост, а проценты раздавать посторонним людям. Один из племянников спросил, кто будет выбирать посторонних. Адвокат перевернул страницу и сказал, что там упоминается комитет."
+ },
+ "te_world_prize_events.2.a": {
+  "en": "A triumph for the nation.",
+  "ru": "Триумф нации."
+ },
+ "te_world_prize_events.2.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')].",
+  "ru": "Комитет в городе [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] делает выбор: [ROOT.GetCountry.GetCustom('te_wp_name')] достаётся нашему соотечественнику. Лауреат — [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')]."
+ },
+ "te_world_prize_events.2.f": {
+  "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
+  "ru": "«Телеграмма пришла за завтраком. Я прочитал её, а потом прочитал кухарке, и та спросила, полагаются ли к ней деньги. Я сказал, что полагаются. Она спросила, не понадобится ли мне новый фрак к ужину. Об ужине я и не думал. К десяти часам в гостиной было одиннадцать человек, и кто-то выпустил собаку. Прошу занести в протокол, что в тот день мне ещё нужно было закончить работу и что я её не закончил»."
+ },
+ "te_world_prize_events.2.t": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
+  "ru": "[SCOPE.sCharacter('te_wp_w').GetFullName]: премия, номинация — [ROOT.GetCountry.GetCustom('te_wp_ev_field')]"
+ },
+ "te_world_prize_events.3.a": {
+  "en": "Let them accept.",
+  "ru": "Пусть принимают."
+ },
+ "te_world_prize_events.3.b": {
+  "en": "Refuse it on their behalf.",
+  "ru": "Отказаться от имени лауреата."
+ },
+ "te_world_prize_events.3.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')]. The winner speaks from the podium, and this one would embarrass us: [SCOPE.sCharacter('te_wp_w').GetCustom('te_wp_why_line')].\\n\\nIf [SCOPE.sCharacter('te_wp_w').GetLastName] accepts, the world will hear it. If we refuse on their behalf, there will be no speech and no honor.",
+  "ru": "Комитет в городе [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] делает выбор: [ROOT.GetCountry.GetCustom('te_wp_name')] достаётся нашему соотечественнику. Лауреат — [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')]. Лауреат произносит речь с трибуны, и эта речь поставила бы нас в неловкое положение: [SCOPE.sCharacter('te_wp_w').GetCustom('te_wp_why_line')].\\n\\nЕсли [SCOPE.sCharacter('te_wp_w').GetLastName] принимает премию, мир это услышит. Если мы откажемся от имени лауреата, не будет ни речи, ни почестей."
+ },
+ "te_world_prize_events.3.f": {
+  "en": "To the minister, from the head of the press office. The committee has asked for the text of the speech by the first of the month, so that it can be translated. We have asked for it too. The laureate's reply was one line long and said that the speech was not finished. A copy of an early draft has reached us from the typist. Two pages thank the teachers. The third is about us, and it gives names. The passport is in your desk, as you asked.",
+  "ru": "Министру от главы пресс-службы. Комитет запросил текст речи к первому числу, чтобы успеть его перевести. Мы его тоже запросили. Ответ лауреата уместился в одну строку: речь не закончена. От машинистки к нам попала копия раннего черновика. Две страницы благодарят учителей. Третья — о нас, и в ней названы имена. Паспорт, как вы просили, лежит в вашем столе."
+ },
+ "te_world_prize_events.3.t": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins, and Will Speak",
+  "ru": "[SCOPE.sCharacter('te_wp_w').GetFullName]: награда и предстоящая речь"
+ },
+ "te_world_prize_events.4.a": {
+  "en": "We accept it for everyone who worked for peace.",
+  "ru": "Мы принимаем её за всех, кто трудился ради мира."
+ },
+ "te_world_prize_events.4.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has given [ROOT.GetCountry.GetCustom('te_wp_name')] for Peace to [SCOPE.sCharacter('te_wp_w').GetFullName]. In its words, the winner [ROOT.GetCountry.GetCustom('te_wp_deed_line')].",
+  "ru": "Комитет в городе [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] присуждает награду за мир: [ROOT.GetCountry.GetCustom('te_wp_name')]. Лауреат — [SCOPE.sCharacter('te_wp_w').GetFullName]. Заслуга, по словам комитета: [ROOT.GetCountry.GetCustom('te_wp_deed_line')]."
+ },
+ "te_world_prize_events.4.f": {
+  "en": "Two men were sweeping the hall in the hour before the ceremony.\\n\\n\\\"Who is it this time?\\\"\\n\\n\\\"A head of government. For peace.\\\"\\n\\n\\\"My sister's boy came home because of that. He sits in the kitchen and doesn't say much, but he's in the kitchen.\\\"\\n\\n\\\"Then sweep under the front row as well.\\\"",
+  "ru": "За час до церемонии двое мужчин подметали зал.\\n\\n«Кому на этот раз?»\\n\\n«Главе правительства. За мир».\\n\\n«Мой племянник из-за этого мира вернулся домой. Сидит на кухне и всё больше молчит, но сидит-то на кухне».\\n\\n«Тогда подмети и под первым рядом»."
+ },
+ "te_world_prize_events.4.t": {
+  "en": "The Prize for Peace",
+  "ru": "Премия мира"
  },
  "treaty_article_events.1.a": {
   "en": "Quietly thank our partners",

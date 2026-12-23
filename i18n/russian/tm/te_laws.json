@@ -91,6 +91,14 @@
   "en": "LGBTQ+ individuals have basic legal protections, such as decriminalization of same-sex relationships. However, [concept_lgbtq_rights_movement] protections may be limited in scope and not fully enforced.",
   "ru": "Лица ЛГБТК+ имеют базовую правовую защиту, например декриминализацию однополых отношений. Однако защита [Concept('concept_lgbtq_rights_movement','ЛГБТК+')] может быть ограничена по объёму и соблюдаться не полностью."
  },
+ "law_border_inspection": {
+  "en": "Border Inspection",
+  "ru": "Пограничный досмотр"
+ },
+ "law_border_inspection_desc": {
+  "en": "New arrivals are registered and examined at the port or the frontier post. Most go on their way within the day, but the sick, the destitute and those the inspectors take against are sent back.",
+  "ru": "Вновь прибывших регистрируют и осматривают в порту или на пограничном посту. Большинство в тот же день идёт своей дорогой, но больных, неимущих и тех, кто не приглянулся инспекторам, отправляют обратно."
+ },
  "law_capture_standard_1": {
   "en": "Capture Standard I",
   "ru": "Норматив улавливания I"
@@ -178,6 +186,22 @@
  "law_comprehensive_rights_desc": {
   "en": "LGBTQ+ individuals have legal rights under [concept_lgbtq_rights_movement] legislation, including anti-[concept_discrimination] laws and protections from hate crimes. However, they may lack some aspects of full social equality, such as marriage equality or adoption rights.",
   "ru": "Лица ЛГБТК+ имеют юридические права по законодательству о [Concept('concept_lgbtq_rights_movement','ЛГБТК+')], включая законы против [Concept('concept_discrimination','дискриминации')] и защиту от преступлений на почве ненависти. Однако им могут быть недоступны некоторые стороны полного социального равенства, например равенство браков или право на усыновление."
+ },
+ "law_compulsory_secondary_education": {
+  "en": "Compulsory Secondary Education",
+  "ru": "Обязательное среднее образование"
+ },
+ "law_compulsory_secondary_education_desc": {
+  "en": "Every child stays at school until the age of 17. Nobody in their class starts work at 15 anymore, whatever their family could use.",
+  "ru": "Каждый ребёнок остаётся в школе до 17 лет. Никто из его класса больше не идёт работать в 15, как бы ни пригодились семье лишние руки."
+ },
+ "law_confessional_citizenship": {
+  "en": "Confessional Citizenship",
+  "ru": "Конфессиональное гражданство"
+ },
+ "law_confessional_citizenship_desc": {
+  "en": "Whoever professes the state religion is one of us, whatever their nation, and citizens are entered on the rolls by faith. Those of another faith may live here, but even the native-born among them are not full members of the state.",
+  "ru": "Кто исповедует государственную религию, тот наш, из какого бы народа он ни был, и граждане записаны в списки по вере. Иноверцы могут здесь жить, но даже уроженцы этой земли среди них не являются полноправными членами государства."
  },
  "law_constitutional_review": {
   "en": "Constitutional Review",
@@ -362,6 +386,14 @@
  "law_gold_standard_desc": {
   "en": "The currency is backed by a fixed amount of gold, and the government guarantees to exchange paper money for gold at a fixed rate.",
   "ru": "Валюта обеспечена фиксированным количеством золота, и правительство гарантирует обмен бумажных денег на золото по фиксированному курсу."
+ },
+ "law_guest_workers": {
+  "en": "Guest Workers",
+  "ru": "Гастарбайтеры"
+ },
+ "law_guest_workers_desc": {
+  "en": "Workers are hired for a fixed term, from the nations we have agreements with, for the mines, fields and factories that cannot find enough hands at home. They are expected to leave their families behind, and to go home when the contract ends.",
+  "ru": "Рабочих нанимают на определённый срок из стран, с которыми у нас есть соглашения, для шахт, полей и фабрик, где не хватает местных рук. Предполагается, что семьи они оставят дома, а по окончании договора вернутся на родину."
  },
  "law_guilds_chartered_monopolies": {
   "en": "Guilds and Chartered Monopolies",
@@ -731,6 +763,14 @@
   "en": "The National Bank oversees the country's monetary policy and the [concept_banking_cycle], ensuring economic stability and [concept_financial_regulation].",
   "ru": "Национальный банк ведает денежной политикой страны и [Concept('concept_banking_cycle','банковским циклом')], обеспечивая экономическую стабильность и [Concept('concept_financial_regulation','финансовое регулирование')]."
  },
+ "law_national_quotas": {
+  "en": "National Quotas",
+  "ru": "Национальные квоты"
+ },
+ "law_national_quotas_desc": {
+  "en": "Each nation is given a yearly share of places, reckoned from how many of its people already live among us. Those closest to us have places to spare, and the rest wait years for a number.",
+  "ru": "Каждой нации отводится годовая доля мест, рассчитанная по тому, сколько её людей уже живёт среди нас. У самых близких нам остаются свободные места, а остальные годами ждут своей очереди."
+ },
  "law_natural_form": {
   "en": "Natural Form",
   "ru": "Естественная форма"
@@ -1075,6 +1115,14 @@
   "en": "Through propaganda, incentives, or even coercion, this policy encourages higher birthrates.",
   "ru": "Эта политика с помощью пропаганды, стимулов или даже принуждения поощряет более высокую рождаемость."
  },
+ "law_proprietary_citizenship": {
+  "en": "Proprietary Citizenship",
+  "ru": "Имущественное гражданство"
+ },
+ "law_proprietary_citizenship_desc": {
+  "en": "The state belongs to those who own a part of it. Owners of land and capital are full citizens wherever they were born, and the middle class has a recognized place. Those who own nothing are only residents, the native-born included.",
+  "ru": "Государство принадлежит тем, кто владеет его частью. Собственники земли и капитала — полноправные граждане, где бы они ни родились, а средний класс имеет признанное место. Те, у кого ничего нет, — всего лишь жители, и уроженцы страны не исключение."
+ },
  "law_protected_class": {
   "en": "Protected Class",
   "ru": "Защищённый класс"
@@ -1154,6 +1202,30 @@
  "law_robot_tax_desc": {
   "en": "A machine that does a worker's job pays toward the state the worker once paid for. The robots stay at their posts, and their owners pay for the privilege.",
   "ru": "Машина, выполняющая работу работника, платит в пользу государства, которое прежде содержал работник. Роботы остаются на своих постах, а их владельцы платят за эту привилегию."
+ },
+ "law_sectoral_bargaining": {
+  "en": "Sectoral Bargaining",
+  "ru": "Отраслевые переговоры"
+ },
+ "law_sectoral_bargaining_desc": {
+  "en": "Once a year the unions and the employers' federation sit down and sign one agreement for the whole industry. Its pay and hours bind every firm in the trade, whether or not anyone there has joined a union.",
+  "ru": "Раз в год профсоюзы и союз работодателей садятся за стол и подписывают одно соглашение на всю отрасль. Оно определяет зарплату и часы для каждой фирмы отрасли, вступил ли там кто-нибудь в профсоюз или нет."
+ },
+ "law_selective_immigration": {
+  "en": "Selective Immigration",
+  "ru": "Избирательная иммиграция"
+ },
+ "law_selective_immigration_desc": {
+  "en": "Those who wish to settle must apply. Officials score each application on schooling, trade and language, and admit those with the most points.",
+  "ru": "Желающие поселиться должны подать заявление. Чиновники оценивают каждое по образованию, ремеслу и языку и принимают тех, кто набрал больше всего баллов."
+ },
+ "law_service_citizenship": {
+  "en": "Service Citizenship",
+  "ru": "Служилое гражданство"
+ },
+ "law_service_citizenship_desc": {
+  "en": "Whoever serves in the armed forces is a full citizen for as long as they serve, whatever their ancestry. Everyone else, the native-born included, lives under the protection of the law without a citizen's full standing.",
+  "ru": "Кто служит в вооружённых силах, тот полноправный гражданин, пока служит, каким бы ни было его происхождение. Все прочие, включая уроженцев страны, живут под защитой закона без полных прав гражданина."
  },
  "law_state_ai_monopoly": {
   "en": "State Monopoly",

@@ -383,6 +383,10 @@
   "en": "Structural Metals",
   "zh": "结构金属"
  },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "zh": "国家控制工会"
+ },
  "law_cultural_exclusion": {
   "en": "Assimilatory Citizenship",
   "zh": "同化型公民权"
@@ -402,6 +406,10 @@
  "law_ethnostate_desc": {
   "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
   "zh": "公民权是源自“血统权”的不可改变的特征。只有核心祖先血脉的后裔才被承认为国家的合法成员。"
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "zh": "工人在革命形势下变得激进，夺取了工作场所的控制权，取代了原有的管理架构。如今由他们选出的委员会经营工厂。"
  },
  "law_local_police_desc": {
   "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
@@ -438,6 +446,10 @@
  "law_racial_segregation_desc": {
   "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
   "zh": "公民权按照所认定的种族或祖先亲疏分出等级。无论文化或语言上是否同化，特定血脉都享有优待。"
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "zh": "对劳工组织的组建和活动不作特别限制。它们争取到的协议仅对签署协议的企业具有约束力。"
  },
  "law_subjecthood": {
   "en": "Sovereign Subjecthood",

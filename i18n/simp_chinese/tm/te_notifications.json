@@ -100,8 +100,8 @@
   "zh": "我们与[GetPlayer.MakeScope.Var('nd_exchange_opponent').GetCountry.GetName]之间的核交火已经展开，尽管我们处于和平状态，在此期间任何一方都可能以核武器回应。七天内无人发射后，双方政府将决定是否停止行动。若双方都同意，交火将以五年停战告终；若任一方拒绝，则将爆发常规战争。"
  },
  "alert_nd_exchange_alert_hint": {
-  "en": "The decision comes in an event at the first weekly review after seven days with no launch. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
-  "zh": "该决定将在七天内无人发射后的第一次每周评估时，以事件形式出现。任何发射（包括我们的）都会使七天重新计算。军事面板的$te_military_tab_nuclear$页面显示我们的部队及其战备状态。"
+  "en": "The offer is made in an event at the first weekly review after seven days with no launch, and the answer follows in another. Any launch, ours included, starts the seven days again. The $te_military_tab_nuclear$ tab of the Military panel shows our forces and their readiness.",
+  "zh": "在七天内无人发射后的第一次每周评估时，会以事件形式提出该提议，对方的答复会在另一事件中送达。任何发射（包括我们的）都会使七天重新计算。军事面板的$te_military_tab_nuclear$页面显示我们的部队及其战备状态。"
  },
  "alert_nd_exchange_alert_name": {
   "en": "Nuclear Exchange Under Way",
@@ -223,6 +223,14 @@
   "en": "A Rival May Lead the Race",
   "zh": "对手可能领先竞赛"
  },
+ "alert_te_lum_leaving_action": {
+  "en": "$te_window_tab_nation$ tab of the $te_systems_window_title$ window",
+  "zh": "$te_systems_window_title$窗口的$te_window_tab_nation$页面"
+ },
+ "alert_te_lum_leaving_name": {
+  "en": "Luminary Leaving",
+  "zh": "名家将离去"
+ },
  "alert_te_pa_move_abroad_action": {
   "en": "$te_pa_system_name$ tab of the Timeline Extended window",
   "zh": "Timeline Extended窗口的$te_pa_system_name$页面"
@@ -343,6 +351,18 @@
   "en": "Unused Seabed Claims",
   "zh": "未使用的海床主张"
  },
+ "alert_te_we_bids_open_action": {
+  "en": "$te_we_title$ window",
+  "zh": "$te_we_title$窗口"
+ },
+ "alert_te_we_bids_open_hint": {
+  "en": "Choose Never for an event in the window to stop these.",
+  "zh": "在窗口中将某活动设为“从不”即可停止这些提示。"
+ },
+ "alert_te_we_bids_open_name": {
+  "en": "Bids Open",
+  "zh": "出价开放"
+ },
  "banking_crash_risk_setting_name": {
   "en": "Banking Crash Risk High",
   "zh": "银行业崩溃风险高"
@@ -406,6 +426,30 @@
  "notification_banking_overdraft_lift_notice_name": {
   "en": "Intervention Budget Overdrawn",
   "zh": "干预预算透支"
+ },
+ "notification_ch_we_held_cup_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
+  "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了$ch_we_cup_name$。每个派队参赛的国家在四年内获得少量[concept_prestige]。"
+ },
+ "notification_ch_we_held_cup_name": {
+  "en": "The $ch_we_cup_name$",
+  "zh": "$ch_we_cup_name$"
+ },
+ "notification_ch_we_held_fair_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
+  "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了$ch_we_fair_name$。"
+ },
+ "notification_ch_we_held_fair_name": {
+  "en": "The $ch_we_fair_name$",
+  "zh": "$ch_we_fair_name$"
+ },
+ "notification_ch_we_held_games_desc": {
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_games_name$. Every country that sent a team gains a little [concept_prestige] for four years.",
+  "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了$ch_we_games_name$。每个派队参赛的国家在四年内获得少量[concept_prestige]。"
+ },
+ "notification_ch_we_held_games_name": {
+  "en": "The $ch_we_games_name$",
+  "zh": "$ch_we_games_name$"
  },
  "notification_colonial_ceasefire_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has agreed a ceasefire with our independence movement and granted us independence. We are free.",
@@ -512,8 +556,8 @@
   "zh": "外国行动受到监视"
  },
  "notification_covert_exposure_expelled_notice_desc": {
-  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. Its officers under diplomatic cover have been sent home, and it has expelled ours in turn.",
-  "zh": "我们已公开针对#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的证据。它针对我们的行动$covert_exposed_op_link$已告终结。其以外交身份作掩护的官员已被遣返，而它也反过来驱逐了我们的官员。"
+  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. Its officers under diplomatic cover have been sent home, and it has expelled ours in turn. We can't sign a treaty with it for a year.",
+  "zh": "我们已公开针对#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的证据。它针对我们的行动$covert_exposed_op_link$已告终结。其以外交身份作掩护的官员已被遣返，而它也反过来驱逐了我们的官员。一年内我们无法与它签署条约。"
  },
  "notification_covert_exposure_expelled_notice_name": {
   "en": "Operation Exposed, Diplomats Expelled",
@@ -542,6 +586,14 @@
  "notification_covert_exposure_turned_notice_name": {
   "en": "Operation Exposed and Turned",
   "zh": "行动曝光并被策反"
+ },
+ "notification_covert_exposure_un_notice_desc": {
+  "en": "We have made public the evidence against #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Its operation against us, $covert_exposed_op_link$, is over. The evidence is now part of its record before the United Nations, and so is what it shows of our methods.",
+  "zh": "我们已公开针对#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的证据。它针对我们的行动$covert_exposed_op_link$已告终结。这些证据现已记入它在联合国的记录，其中暴露出的我方手段同样如此。"
+ },
+ "notification_covert_exposure_un_notice_name": {
+  "en": "Operation Exposed at the United Nations",
+  "zh": "行动在联合国曝光"
  },
  "notification_covert_severe_exposure_notice_desc": {
   "en": "[SCOPE.sCountry('covert_exposure_operator').GetName] has been caught running a covert campaign to bring down the government of [SCOPE.sCountry('detected_by_country').GetName], which we stand behind. Our relations with [SCOPE.sCountry('covert_exposure_operator').GetName] have suffered for it.",
@@ -2471,6 +2523,30 @@
   "en": "Holdings Abroad Nationalized",
   "zh": "海外资产被国有化"
  },
+ "notification_nd_treaty_disarm_done_desc": {
+  "en": "The inspectors have watched the last of our warheads destroyed. We cannot build another while the $nuclear_disarmament$ treaty stands.",
+  "zh": "视察员已目睹我们最后一批弹头被销毁。只要$nuclear_disarmament$条约仍然有效，我们就不能再制造。"
+ },
+ "notification_nd_treaty_disarm_done_name": {
+  "en": "Our Last Warhead Destroyed",
+  "zh": "我们最后一枚弹头已销毁"
+ },
+ "notification_nd_treaty_disarm_stopped_desc": {
+  "en": "The treaty that was destroying our warheads no longer holds. The inspectors have gone, and the #v [GetPlayer.MakeScope.ScriptValue('nd_stockpile')|0]#! they had not reached are ours again.",
+  "zh": "销毁我们弹头的条约不再有效。视察员已经离开，他们尚未处理的#v [GetPlayer.MakeScope.ScriptValue('nd_stockpile')|0]#!枚弹头重归我们所有。"
+ },
+ "notification_nd_treaty_disarm_stopped_name": {
+  "en": "Warheads Back in Our Hands",
+  "zh": "弹头重归我手"
+ },
+ "notification_nd_treaty_disarm_verified_desc": {
+  "en": "Our inspectors have watched the last warhead of #b [SCOPE.sCountry('nd_treaty_disarmed').GetName]#! destroyed. It cannot build another while the $nuclear_disarmament$ treaty stands.",
+  "zh": "我方视察员已目睹#b [SCOPE.sCountry('nd_treaty_disarmed').GetName]#!的最后一枚弹头被销毁。只要$nuclear_disarmament$条约仍然有效，它就不能再制造。"
+ },
+ "notification_nd_treaty_disarm_verified_name": {
+  "en": "Disarmament Verified",
+  "zh": "裁军已核实"
+ },
  "notification_rt_coal_retired_notice_desc": {
   "en": "Our retirement program has closed the $building_coal_mine$ in [SCOPE.sState('rt_retire_state').GetName]: #v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_levels').GetValue|0]#! levels, with @money!#v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_cost').GetValue|K]#! paid in compensation from the treasury.",
   "zh": "我们的退役计划已关闭[SCOPE.sState('rt_retire_state').GetName]的$building_coal_mine$：共#v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_levels').GetValue|0]#!级，并已从国库支付@money!#v [SCOPE.sState('rt_retire_state').MakeScope.Var('rt_retired_cost').GetValue|K]#!作为补偿。"
@@ -2806,6 +2882,46 @@
  "notification_te_law_replaced_notice_name": {
   "en": "A Law Replaced",
   "zh": "一项法律被取代"
+ },
+ "notification_te_lum_appeared_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has made their name here. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')].",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]，[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]，在本国声名鹊起。[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')]。"
+ },
+ "notification_te_lum_appeared_name": {
+  "en": "A New Luminary",
+  "zh": "新的名家"
+ },
+ "notification_te_lum_arrived_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has moved here from [SCOPE.sCountry('te_lum_home_c').GetName]. [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')].",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]已从[SCOPE.sCountry('te_lum_home_c').GetName]迁来本国。[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_effect_line')]。"
+ },
+ "notification_te_lum_arrived_name": {
+  "en": "A Luminary Arrives",
+  "zh": "名家到来"
+ },
+ "notification_te_lum_left_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has left us for [SCOPE.sCountry('te_lum_dest').GetName].",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]已离开我们前往[SCOPE.sCountry('te_lum_dest').GetName]。"
+ },
+ "notification_te_lum_left_name": {
+  "en": "A Luminary Leaves",
+  "zh": "名家离去"
+ },
+ "notification_te_lum_offer_lapsed_desc": {
+  "en": "Our offer to [SCOPE.sCharacter('te_lum_c').GetFullName] has lapsed, because we can no longer pay for it or they can no longer come. Nothing was paid.",
+  "zh": "我们向[SCOPE.sCharacter('te_lum_c').GetFullName]发出的聘约已失效，因为我们已无力支付，或其已无法前来。未支付任何费用。"
+ },
+ "notification_te_lum_offer_lapsed_name": {
+  "en": "Offer Lapsed",
+  "zh": "聘约失效"
+ },
+ "notification_te_lum_offer_refused_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]拒绝了我们的教席。五年内我们不能再次邀请。"
+ },
+ "notification_te_lum_offer_refused_name": {
+  "en": "Offer Refused",
+  "zh": "提议遭拒"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
@@ -3411,6 +3527,22 @@
   "en": "A Scramble for the Seabed",
   "zh": "海床争夺战"
  },
+ "notification_te_we_host_chosen_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]将主办下一届[ROOT.GetCountry.GetCustom('ch_we_event_name')]。$ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_name": {
+  "en": "Host Chosen",
+  "zh": "主办国已定"
+ },
+ "notification_te_wp_awarded_desc": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [ROOT.GetCountry.GetCustom('te_wp_name')] for [ROOT.GetCountry.GetCustom('te_wp_ev_field')].",
+  "zh": "[SCOPE.sCountry('te_wp_w_c').GetName]的[SCOPE.sCharacter('te_wp_w').GetFullName]荣获[ROOT.GetCountry.GetCustom('te_wp_name')][ROOT.GetCountry.GetCustom('te_wp_ev_field')]奖。"
+ },
+ "notification_te_wp_awarded_name": {
+  "en": "World Prize Awarded",
+  "zh": "世界奖颁发"
+ },
  "notification_un_arms_embargo_lifted_notice_desc": {
   "en": "The arms embargo the General Assembly imposed on us has run its course. Our trade in military goods is free again.",
   "zh": "联合国大会对我们实施的武器禁运已经期满。我们的军用商品贸易重新恢复自由。"
@@ -3839,6 +3971,10 @@
   "en": "Space Race Rival May Lead",
   "zh": "太空竞赛对手可能领先"
  },
+ "te_lum_leaving_setting_name": {
+  "en": "Luminary Leaving",
+  "zh": "名家将离去"
+ },
  "te_pa_move_abroad_setting_name": {
   "en": "Move Abroad Declared",
   "zh": "已宣布迁往海外"
@@ -3874,5 +4010,9 @@
  "te_seabed_claims_unused_setting_name": {
   "en": "Unused Seabed Claims",
   "zh": "未使用的海床主张"
+ },
+ "te_we_bids_open_setting_name": {
+  "en": "Bids Open",
+  "zh": "出价开放"
  }
 }

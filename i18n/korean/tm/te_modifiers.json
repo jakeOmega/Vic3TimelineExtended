@@ -1083,6 +1083,30 @@
   "en": "How much faster the market price of longevity care falls each year, bringing it within reach of poorer people sooner. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "장수 의료의 시장 가격이 매년 얼마나 더 빨리 떨어져 더 가난한 사람들이 더 일찍 이용할 수 있게 되는지를 나타냅니다. 인구통계 탭의 인구조사에 사용됩니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
+ "country_lower_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $lower_class$ [concept_social_class]",
+  "ko": "$lower_class$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_lower_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $lower_class$ [concept_social_class] won't be able to exceed",
+  "ko": "$lower_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_middle_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "ko": "$middle_class$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_middle_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to exceed",
+  "ko": "$middle_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_middle_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $middle_class$ [concept_social_class]",
+  "ko": "$middle_class$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_middle_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $middle_class$ [concept_social_class] won't be able to fall below",
+  "ko": "$middle_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
  "country_migrant_skill_mult": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Immigrants’ Skills[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]이민자의 숙련 기능[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -2035,6 +2059,62 @@
   "en": "Points off a member's risk premium: half a swap line from the leader's central bank, which pays for it in premium of its own. It needs a leader with a national bank that does not run a command economy, and a holdout the leader is pressing to converge loses it.",
   "ko": "회원국의 위험 가산금리에서 차감하는 포인트입니다: 발행국 중앙은행이 주는 통화 스와프의 절반이며, 발행국은 그 대가를 자신의 가산금리로 치릅니다. 국립은행이 있고 통제경제를 운영하지 않는 발행국이 필요하며, 발행국이 수렴을 압박하는 비참여국은 이를 잃습니다."
  },
+ "country_te_officers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to exceed",
+  "ko": "$te_officers_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_officers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_officers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_caste$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_officers_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 문화 [concept_acceptance]"
+ },
+ "country_te_officers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 문화 [concept_acceptance]에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_officers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 [concept_education_access]"
+ },
+ "country_te_officers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 [concept_education_access]에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_officers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 자격 증가"
+ },
+ "country_te_officers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ [concept_social_class]",
+  "ko": "$te_officers_caste$ [concept_social_class]의 자격 증가에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_officers_caste$ [concept_social_class] for $te_officers_caste$",
+  "ko": "$te_officers_caste$의 $te_officers_caste$ [concept_social_class] 외 자격 증가"
+ },
+ "country_te_officers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_officers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "ko": "$te_officers_caste$의 다른 [Concept('concept_social_class', '$concept_social_classes|q$')] [Concept('concept_profession', '$concept_professions|q$')]에 대한 자격 증가의 백분율 증가 또는 감소입니다"
+ },
+ "country_te_officers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_officers_class$ [concept_social_class]",
+  "ko": "$te_officers_class$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_officers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_officers_class$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_officers_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
  "country_te_pb_principle_slots_add": {
   "en": "Extra [concept_power_bloc_principle] Slots",
   "ko": "추가 [concept_power_bloc_principle] 칸"
@@ -2075,6 +2155,102 @@
   "en": "The share of what the members of this country's Research Commons send it that is added to its weekly [concept_innovation] cap, beside the tenth the Commons adds itself.",
   "ko": "이 국가의 연구 공유재 회원국이 보내는 양 중, 공유재가 스스로 더하는 10분의 1 외에 주간 [concept_innovation] 상한에 더해지는 비율입니다."
  },
+ "country_te_soldiers_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to exceed",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_soldiers_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_soldiers_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_caste$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult": {
+  "en": "Cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 문화 [concept_acceptance]"
+ },
+ "country_te_soldiers_caste_cultural_acceptance_mult_desc": {
+  "en": "A percentage increase or decrease to cultural [concept_acceptance] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 문화 [concept_acceptance]에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_soldiers_caste_education_access_mult": {
+  "en": "[concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 [concept_education_access]"
+ },
+ "country_te_soldiers_caste_education_access_mult_desc": {
+  "en": "A percentage increase or decrease to [concept_education_access] for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 [concept_education_access]에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult": {
+  "en": "Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 자격 증가"
+ },
+ "country_te_soldiers_caste_qualification_growth_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ [concept_social_class]",
+  "ko": "$te_soldiers_caste$ [concept_social_class]의 자격 증가에 대한 백분율 증가 또는 감소입니다"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult": {
+  "en": "Qualification Growth outside the $te_soldiers_caste$ [concept_social_class] for $te_soldiers_caste$",
+  "ko": "$te_soldiers_caste$의 $te_soldiers_caste$ [concept_social_class] 외 자격 증가"
+ },
+ "country_te_soldiers_caste_qualification_growth_other_class_mult_desc": {
+  "en": "A percentage increase or decrease to Qualification Growth for the $te_soldiers_caste$ towards [Concept('concept_profession', '$concept_professions|q$')] in other [Concept('concept_social_class', '$concept_social_classes|q$')]",
+  "ko": "$te_soldiers_caste$의 다른 [Concept('concept_social_class', '$concept_social_classes|q$')] [Concept('concept_profession', '$concept_professions|q$')]에 대한 자격 증가의 백분율 증가 또는 감소입니다"
+ },
+ "country_te_soldiers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "ko": "$te_soldiers_class$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to exceed",
+  "ko": "$te_soldiers_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_soldiers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_soldiers_class$ [concept_social_class]",
+  "ko": "$te_soldiers_class$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_soldiers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_soldiers_class$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_soldiers_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_spacers_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "ko": "$te_spacers_class$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to exceed",
+  "ko": "$te_spacers_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_spacers_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class$ [concept_social_class]",
+  "ko": "$te_spacers_class$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_spacers_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_spacers_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "ko": "$te_spacers_class_caste$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to exceed",
+  "ko": "$te_spacers_class_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $te_spacers_class_caste$ [concept_social_class]",
+  "ko": "$te_spacers_class_caste$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_te_spacers_class_caste_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $te_spacers_class_caste$ [concept_social_class] won't be able to fall below",
+  "ko": "$te_spacers_class_caste$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
  "country_un_authority_target_add": {
   "en": "UN Authority Target",
   "ko": "유엔 권위 목표치"
@@ -2098,6 +2274,22 @@
  "country_un_lobbying_mult_desc": {
   "en": "How well this country lobbies the [concept_un_general_assembly]. Its campaigns move a member's vote this much faster and further, and a member weighing a vote commitment it asks for counts the same share in its favor: +20 for every 25%.",
   "ko": "이 국가가 [concept_un_general_assembly]에 로비를 얼마나 잘하는지를 나타냅니다. 이 국가의 캠페인은 회원국의 표를 이만큼 더 빠르고 크게 움직이며, 이 국가가 요청한 투표 공약을 저울질하는 회원국은 같은 비율만큼 유리하게 계산합니다. 25%마다 +20입니다."
+ },
+ "country_upper_class_acceptance_max_add": {
+  "en": "Maximum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "ko": "$upper_class$ [concept_social_class]의 최대 [concept_acceptance]"
+ },
+ "country_upper_class_acceptance_max_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to exceed",
+  "ko": "$upper_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 넘을 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
+ },
+ "country_upper_class_acceptance_min_add": {
+  "en": "Minimum [concept_acceptance] for the $upper_class$ [concept_social_class]",
+  "ko": "$upper_class$ [concept_social_class]의 최소 [concept_acceptance]"
+ },
+ "country_upper_class_acceptance_min_add_desc": {
+  "en": "A threshold describing the [concept_acceptance] value that [Concept('concept_pop', '$concept_pops|q$')] in the $upper_class$ [concept_social_class] won't be able to fall below",
+  "ko": "$upper_class$ [concept_social_class]의 [Concept('concept_pop', '$concept_pops|q$')]이 그 아래로 떨어질 수 없는 [concept_acceptance] 값을 나타내는 기준입니다"
  },
  "country_wage_pressure_add": {
   "en": "Wage Pressure",
@@ -3118,6 +3310,14 @@
  "power_bloc_technology_embargo_strength_add_desc": {
   "en": "A $te_rc_technology_embargo$ cuts its target's [concept_technology_spread] by the bloc's share of the world's weekly [concept_innovation] times this figure, in percent. The cut is at most 50%. At 100, a bloc with 33% of the world's innovation cuts the spread by 33%.",
   "ko": "$te_rc_technology_embargo$는 대상국의 [concept_technology_spread]를 블록이 세계 주간 [concept_innovation]에서 차지하는 비율에 이 수치를 곱한 만큼(퍼센트) 줄입니다. 감소는 최대 50%입니다. 수치가 100이면 세계 혁신의 33%를 가진 블록은 기술 전파를 33% 줄입니다."
+ },
+ "state_adult_training_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Adult Learning a Year[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]연간 성인 학습[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_adult_training_add_desc": {
+  "en": "When a state can teach more than its people know, adults make up part of the difference each year. The usual share is 2%, and this adds to it. Used by the census for Skills on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ko": "주가 주민이 아는 것보다 더 많이 가르칠 수 있으면, 성인이 해마다 그 차이의 일부를 메웁니다. 기본 비율은 2%이며, 이 수치가 거기에 더해집니다. 인구 통계 탭의 숙련 기능 인구조사에 쓰입니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_ageing_rate_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Aging in Longevity Care[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
@@ -6439,6 +6639,14 @@
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_environmental_name$.",
   "ko": "$movement_environmental_name$에 이끌리는 [Concept('concept_pop', '인구층')]의 비율 증감입니다."
  },
+ "state_pop_support_movement_minority_rights_mult": {
+  "en": "$movement_minority_rights$ [concept_pop] Attraction",
+  "ko": "$movement_minority_rights$의 [concept_pop] 유인"
+ },
+ "state_pop_support_movement_minority_rights_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_minority_rights$.",
+  "ko": "$movement_minority_rights$에 이끌리는 [Concept('concept_pop', '인구층')]의 비율 증감입니다."
+ },
  "state_pop_support_movement_technocratic_mult": {
   "en": "$movement_technocratic_name$ [concept_pop] Attraction",
   "ko": "$movement_technocratic_name$의 [concept_pop] 유인"
@@ -6495,6 +6703,14 @@
   "en": "How many people this state's Settlement Authority recruits for it each month, when enough eligible people can be found. Those who die in transit never arrive.",
   "ko": "대상이 되는 사람을 충분히 찾을 수 있을 때, 이 주의 정착 관리청이 주를 위해 매달 모집하는 인원입니다. 이동 중 사망한 사람은 도착하지 못합니다."
  },
+ "state_school_years_add": {
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Census: Years of Compulsory School[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]인구조사: 의무 교육 연수[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+ },
+ "state_school_years_add_desc": {
+  "en": "Years after the age of 15 that people stay at school before they start work. Used by the census on the Demographics tab.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
+  "ko": "15세 이후 일을 시작하기 전까지 학교에 머무는 햇수입니다. 인구 통계 탭의 인구조사에 쓰입니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
+ },
  "state_sex_ratio_at_birth_add": {
   "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Boys per 100 Girls at Birth[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
   "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]출생 시 여아 100명당 남아[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
@@ -6536,88 +6752,88 @@
   "ko": "주의 주민이 인문을 얼마나 더 높은 수준까지 훈련받을 수 있는지를 나타냅니다. 인문은 젊은 노동자가 나이 든 노동자를 대신하면서 매년 조금씩 그 수준에 다가갑니다. 인구통계 탭의 숙련 기능을 계산하는 인구조사에 쓰입니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_academics_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('academics').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_academics_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('academics').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('academics').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_academics_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_aristocrats_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('aristocrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_aristocrats_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('aristocrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('aristocrats').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_aristocrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_bureaucrats_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('bureaucrats').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_bureaucrats_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('bureaucrats').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('bureaucrats').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_bureaucrats_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_capitalists_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('capitalists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_capitalists_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('capitalists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('capitalists').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_capitalists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_clergymen_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('clergymen').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_clergymen_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('clergymen').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('clergymen').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clergymen_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_clerks_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('clerks').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_clerks_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('clerks').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('clerks').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_clerks_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_engineers_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('engineers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_engineers_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('engineers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('engineers').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_engineers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_farmers_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('farmers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_farmers_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('farmers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('farmers').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_farmers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_machinists_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('machinists').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_machinists_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('machinists').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('machinists').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_machinists_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_officers_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('officers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_officers_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('officers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
   "ko": "현대 기술은 모든 건물에서 우리 [GetPopType('officers').GetName]에게 이만큼 더 많은 숙련을 요구하므로, 자격을 갖춘 사람이 적어집니다.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_officers_ingame','te_demog_census_off_none')]\\n[concept_trained_workforce] 참조.[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_shopkeepers_mult": {
-  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Level: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
-  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]숙련 수준: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
+  "en": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]Skill Needed: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]",
+  "ko": "[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_open_ingame','te_demog_census_off_none')]필요 숙련: [GetPopType('shopkeepers').GetName][SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_name_ingame','te_demog_census_off_none')]"
  },
  "state_skill_level_shopkeepers_mult_desc": {
   "en": "Modern technology asks this much more skill of our [GetPopType('shopkeepers').GetName] in every building, so fewer people qualify.[SelectLocalization(GetPlayer.IsValid,'te_demog_sk_rise_shopkeepers_ingame','te_demog_census_off_none')]\\nSee [concept_trained_workforce].[SelectLocalization(GetPlayer.IsValid,'te_demog_census_off_desc_ingame','te_demog_census_off_none')]",
