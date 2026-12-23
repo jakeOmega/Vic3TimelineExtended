@@ -12,6 +12,7 @@ import sys
 import unicodedata
 from collections import defaultdict
 from functools import cache
+from math import ceil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,17 +39,23 @@ UNITS = {
     "aircraft": ("bomber_aircraft",),
     "marines": ("combined_arms_marines", "high_tier_marines", "mid_tier_marines", "low_tier_marines"),
 }
-# Ship: (the game's types, best first; how many real ships one of them stands for; crew)
+ESCORTS = ("asw_destroyer", "destroyer", "torpedo_boat_destroyer", "torpedo_boat")
+# Ship: (the game's types, best first; how many real ships one of them stands for)
 SHIPS = {
-    "carrier": (("aircraft_carrier",), 1, 600),
-    "battleship": (("super_dreadnought", "dreadnought", "pre_dreadnought"), 1, 1200),
-    "heavy_cruiser": (("armored_cruiser", "protected_cruiser"), 1, 700),
-    "light_cruiser": (("light_cruiser", "protected_cruiser"), 1, 500),
-    "coastal": (("coastal_defense_ship", "monitor"), 1, 300),
-    "destroyer": (("destroyer", "torpedo_boat_destroyer", "torpedo_boat"), 4, 200),
-    "submarine": (("submarine",), 4, 200),
-    "transport": (("troop_ship", "early_troop_ship"), 4, 200),
+    "fleet_carrier": (("fleet_carrier", "aircraft_carrier"), 1),
+    "light_carrier": (("aircraft_carrier",), 1),
+    "escort_carrier": (("aircraft_carrier",), 4),
+    "battleship": (("super_dreadnought", "dreadnought", "pre_dreadnought"), 1),
+    "old_battleship": (("dreadnought", "pre_dreadnought"), 1),
+    "heavy_cruiser": (("armored_cruiser", "protected_cruiser"), 1),
+    "light_cruiser": (("light_cruiser", "protected_cruiser"), 1),
+    "coastal": (("coastal_defense_ship", "monitor"), 1),
+    "destroyer": (ESCORTS, 4),
+    "escort": (ESCORTS, 6),
+    "submarine": (("submarine",), 4),
+    "transport": (("troop_ship", "early_troop_ship"), 4),
 }
+SAILORS = 1.25          # berths for each man the ships need: what the AI wants (MONEY_SPENDING_NAVY_MIN_NEEDED_SAILORS_FACTOR)
 
 
 @cache
@@ -137,15 +144,94 @@ def _coprime(a: int, b: int) -> bool:
     return a == 1
 
 
+def ship_type(row: dict[str, str], kind: str) -> str | None:
+    return best("ship", "ship_type_", SHIPS[kind][0], nations()[row["tag"]][1])
+
+
+def ship_count(row: dict[str, str], kind: str) -> int:
+    """How many ships of the game stand for the row's real ones of this kind."""
+    n = amounts(row["ships"]).get(kind, 0)
+    return max(1, round(n / SHIPS[kind][1])) if n else 0
+
+
 def fleet(row: dict[str, str]) -> dict[str, int]:
     """{ship type: ships} of a fleet row."""
-    _, techs, _ = nations()[row["tag"]]
     found: dict[str, int] = defaultdict(int)
-    for kind, n in amounts(row["ships"]).items():
-        options, real, _ = SHIPS[kind]
-        if ship := best("ship", "ship_type_", options, techs):
-            found[ship] += max(1, round(n / real))
+    for kind in amounts(row["ships"]):
+        if ship := ship_type(row, kind):
+            found[ship] += ship_count(row, kind)
     return dict(found)
+
+
+def crew(row: dict[str, str]) -> int:
+    known = entries("Ship Types", "ship_types")
+    return sum(n * int(known[ship]["modifier"][1]["ship_crew_max_add"][1]) for ship, n in fleet(row).items())
+
+
+@cache
+def ship_names() -> dict[tuple[str, str], list[dict[str, str]]]:
+    """{(country, fleet): its rows of data/ship_names.csv}"""
+    found: dict[tuple[str, str], list[dict[str, str]]] = defaultdict(list)
+    for row in build_map.read_table(build_map.DATA / "ship_names.csv"):
+        found[row["tag"], row["fleet"]].append(row)
+    return found
+
+
+def ship_name_problems() -> list[str]:
+    fleets = {(row["tag"], row["name"]): row for group in GROUPS for row in build_nations.read_rows("forces", group)
+              if row["kind"] == "fleet"}
+    found, seen, flagships = [], set(), defaultdict(int)
+    for (tag, name), ships in ship_names().items():
+        where = f"ship_names: {tag} {name}"
+        if (tag, name) not in fleets:
+            found.append(f"{where}: no such fleet in forces")
+            continue
+        row, used = fleets[tag, name], defaultdict(int)
+        for ship in ships:
+            used[ship["kind"]] += 1
+            flagships[tag] += ship["flagship"] == "yes"
+            if (tag, ship["name"]) in seen:
+                found.append(f"{where}: {ship['name']} is listed twice")
+            seen.add((tag, ship["name"]))
+            if ship["flagship"] == "yes" and ship["kind"] in SHIPS and (kind := ship_type(row, ship["kind"])) and \
+                    entries("Ship Types", "ship_types")[kind].get("can_be_flagship", ("=", "no"))[1] != "yes":
+                found.append(f"{where}: {ship['name']} is no type of ship that can be a flagship")
+        found += [f"{where}: {n} ships of kind {kind!r} are named, but the fleet has {ship_count(row, kind) if kind in SHIPS else 0}"
+                  for kind, n in used.items() if kind not in SHIPS or n > ship_count(row, kind)]
+    return found + [f"ship_names: {tag} has {n} flagships" for tag, n in flagships.items() if n > 1]
+
+
+@cache
+def ship_designs() -> dict[str, dict[str, str]]:
+    """{ship type: {slot: module}} of data/ship_designs.csv"""
+    found: dict[str, dict[str, str]] = defaultdict(dict)
+    for row in build_map.read_table(build_map.DATA / "ship_designs.csv"):
+        found[row["type"]][row["slot"]] = row["module"]
+    return found
+
+
+def design_problems() -> list[str]:
+    """A type's first design is every country's, so each of its modules must be open to every country that has the type."""
+    found = []
+    types, modules = entries("Ship Types", "ship_types"), entries("Ship Modifications", "ship_modifications")
+    for name, slots in ship_designs().items():
+        block = types.get(f"ship_type_{name}")
+        if block is None:
+            found.append(f"ship_designs: no ship type {name!r}")
+            continue
+        if "default_modifications" in block:
+            found.append(f"ship_designs: {name} has a first design already, which an INJECT can't change")
+        needed = set(block["unlocking_technologies"][1])
+        for slot, module in slots.items():
+            fits = block["modifications"][1].get(f"ship_mod_slot_{slot}", ("=", []))[1]
+            if module not in fits:
+                found.append(f"ship_designs: {name} takes no {module} in slot {slot!r}")
+                continue
+            wanted = set(modules[module].get("unlocking_technologies", ("", []))[1])
+            lack = [tag for tag, (_, techs, _) in sorted(nations().items()) if needed <= techs and not wanted <= techs]
+            if lack:
+                found.append(f"ship_designs: {' '.join(lack)} can build {name} but not {module}")
+    return found
 
 
 def people_of(culture: str, religion: str) -> tuple[str, str]:
@@ -249,8 +335,10 @@ def force_problems(row: dict[str, str]) -> list[str]:
             found.append("name the states an army of over 150,000 was raised in")
     elif row["kind"] == "fleet":
         found += [f"no kind of ship {k!r}" for k in amounts(row["ships"]) if k not in SHIPS]
-        if not found and not fleet(row):
-            found.append("no ships its technology allows")
+        if not found:
+            found += [f"its technology allows no ship of kind {k!r}" for k in amounts(row["ships"]) if not ship_type(row, k)]
+        if not row["ships"]:
+            found.append("no ships")
     else:
         found.append(f"kind {row['kind']!r} is not army or fleet")
     return found
@@ -279,7 +367,7 @@ def problems() -> list[str]:
         chiefs = [(r["tag"], r["interest_group"]) for r in leaders if "ig_leader" in build_map.tags(r["roles"])]
         found += [f"leaders/{group}: two leaders for {t}'s {i}" for t, i in sorted({c for c in chiefs if chiefs.count(c) > 1})]
         found += [f"leaders/{group}: {p}" for p in ruler_problems(leaders)]
-    return found or barracks_problems()
+    return found or [*barracks_problems(), *ship_name_problems(), *design_problems()]
 
 
 def early_laws() -> list[tuple[str, str]]:
@@ -402,13 +490,19 @@ def outputs() -> dict[Path, str]:
                 for (state, unit), n in battalions(row).items():
                     lines.append(f"\t\t\tcombat_unit = {{ type = unit_type:{unit} state_region = s:STATE_{state} count = {n} }}")
             else:
-                crew = 0
-                for ship, n in fleet(row).items():
-                    lines.append(f"\t\t\tship = {{ type = ship_type:{ship} count = {n} }}")
-                    crew += n * next(c for options, _, c in SHIPS.values() if ship.removeprefix("ship_type_") in options)
-                for state, n in split(max(1, round(crew / 1000)), amounts(row["raised"]) or {row["base"]: 1}).items():
+                left = fleet(row)
+                for ship in ship_names().get((tag, row["name"]), []):
+                    left[ship_type(row, ship["kind"])] -= 1
+                lines += [f"\t\t\tship = {{ type = ship_type:{ship} count = {n} }}" for ship, n in left.items() if n]
+                for state, n in split(ceil(crew(row) * SAILORS / 1000), amounts(row["raised"]) or {row["base"]: 1}).items():
                     harbors[state, tag] += n
             lines += [f"\t\t\tsave_scope_as = {scope}", "\t\t}"]
+            for ship in ship_names().get((tag, row["name"]), []) if row["kind"] == "fleet" else []:
+                flagship = f"{scope}_flagship" if ship["flagship"] else ""
+                lines.append(f"\t\tcreate_ship = {{ type = ship_type:{ship_type(row, ship['kind'])} fleet = scope:{scope} "
+                             f"name = {name(ship['name'])}{f' save_scope_as = {flagship}' if flagship else ''} }}")
+                if flagship:
+                    lines.append(f"\t\tscope:{flagship} = {{ set_as_flagship = yes }}")
             if row["commander"]:
                 lines += [f"\t\tcreate_character = {{ template = {made[tag, row['commander']]} save_scope_as = {scope}_commander }}",
                           f"\t\tscope:{scope}_commander = {{ transfer_to_formation = scope:{scope} }}"]
@@ -423,6 +517,12 @@ def outputs() -> dict[Path, str]:
                       "\t\t\t\treserves = 1", '\t\t\t\tactivate_production_methods = { "pm_simple_sailor_recruitment" }',
                       "\t\t\t}", "\t\t}", "\t}"]
         found[common / "history" / "buildings" / f"te_late_start_{group}_forces.txt"] = "\n".join([*lines, "}", ""])
+    lines = [STAMP, "# The design each country starts with for these types. The game has no effect that makes a design for one country",
+             "# A slot left out takes its medium module. The names of the designs are the game's own"]
+    for ship, slots in ship_designs().items():
+        lines += ["", f"INJECT:ship_type_{ship} = {{", "\tdefault_modifications = {",
+                  *(f"\t\tship_mod_slot_{slot} = {module}" for slot, module in slots.items()), "\t}", "}"]
+    found[common / "ship_types" / "zz_te_late_start_designs.txt"] = "\n".join([*lines, ""])
     if rulers:
         found[common / "scripted_effects" / "te_late_start_checks.txt"] = checks(rulers)
     if names:

@@ -12,8 +12,9 @@ crash, the last three to August 1947.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
-  month, and `late_start_punjab` in the month after India is divided. The playtest list says what each means.
-  `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+  month, a few in March or April 1946, and `late_start_punjab` in the month after India is divided. The playtest list says
+  what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take
+  the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -82,8 +83,15 @@ the atomic bombs in Japan is written by hand, in `common/scripted_effects/te_lat
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
-writes the characters, formations and naval bases (battalions bring their own barracks).
+writes the characters, formations and naval bases (battalions bring their own barracks). `data/ship_names.csv` names the
+big ships and flagships, and `data/ship_designs.csv` holds the design each type of ship starts with.
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+`tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
+
+## Culture and famous people
+
+`data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`
+turns them into script. [docs/culture_method.md](docs/culture_method.md) has the rules.
 
 ## Written by hand
 
@@ -100,11 +108,16 @@ writes the characters, formations and naval bases (battalions bring their own ba
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
+- The colonial empires, spy networks, rocket research and expected living standards of 1946, in
+  `common/scripted_effects/te_late_start_systems.txt`. [docs/systems_method.md](docs/systems_method.md) has the figures
+  and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
+- `common/scripted_effects/te_late_start_culture.txt` and `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
+  the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 - The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
   on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from

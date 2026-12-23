@@ -24,7 +24,7 @@ BUILDINGS = {
 		region_state:ARG = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:ARG" levels = 6 } }
+				add_ownership = { country = { country = "c:ARG" levels = 8 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -34,7 +34,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 21 } }
+				add_ownership = { country = { country = "c:USA" levels = 23 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -44,7 +44,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 5 } }
+				add_ownership = { country = { country = "c:USA" levels = 7 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -54,7 +54,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 7 } }
+				add_ownership = { country = { country = "c:USA" levels = 8 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -64,7 +64,7 @@ BUILDINGS = {
 		region_state:PEU = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:PEU" levels = 2 } }
+				add_ownership = { country = { country = "c:PEU" levels = 3 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -74,7 +74,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 5 } }
+				add_ownership = { country = { country = "c:USA" levels = 7 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -84,7 +84,7 @@ BUILDINGS = {
 		region_state:CAN = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:CAN" levels = 1 } }
+				add_ownership = { country = { country = "c:CAN" levels = 2 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -94,7 +94,7 @@ BUILDINGS = {
 		region_state:BRZ = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:BRZ" levels = 4 } }
+				add_ownership = { country = { country = "c:BRZ" levels = 5 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -104,7 +104,7 @@ BUILDINGS = {
 		region_state:CHL = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:CHL" levels = 3 } }
+				add_ownership = { country = { country = "c:CHL" levels = 5 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -114,7 +114,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 14 } }
+				add_ownership = { country = { country = "c:USA" levels = 22 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}
@@ -124,7 +124,7 @@ BUILDINGS = {
 		region_state:USA = {
 			create_building = {
 				building = "building_naval_administration"
-				add_ownership = { country = { country = "c:USA" levels = 7 } }
+				add_ownership = { country = { country = "c:USA" levels = 8 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
 			}

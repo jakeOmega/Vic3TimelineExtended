@@ -19,6 +19,50 @@ te_late_start_has_american_pact = {
 	}
 }
 
+# Any scope: TAG's Colonial Empire entry is open and below the main mod's own start of 50
+te_late_start_empire_is_shaken = {
+	c:$TAG$ ?= {
+		has_journal_entry = je_colonial_empire
+		NOT = { colonial_stability_bar_at_least = { N = 50 } }
+	}
+}
+
+# Any scope: TAG has a network of at least STRENGTH in TARGET
+te_late_start_network_reaches = {
+	c:$TAG$ ?= {
+		has_variable_list = iw_nets
+		any_in_list = {
+			variable = iw_nets
+			var:iw_target ?= c:$TARGET$
+			var:iw_net_strength >= $STRENGTH$
+		}
+	}
+}
+
+# Country scope: at least PROGRESS points made on Inertial Navigation Systems, or SHARE of its cost, or all of it. Nobody has
+# read in the game which of the two has_technology_progress compares with. Points past 2 are no share
+te_late_start_knows_guidance = {
+	OR = {
+		has_technology_researched = inertial_navigation_systems
+		has_technology_progress = {
+			technology = inertial_navigation_systems
+			progress >= $PROGRESS$
+		}
+		AND = {
+			has_technology_progress = {
+				technology = inertial_navigation_systems
+				progress >= $SHARE$
+			}
+			NOT = {
+				has_technology_progress = {
+					technology = inertial_navigation_systems
+					progress >= 2
+				}
+			}
+		}
+	}
+}
+
 # Country scope: do price and credit controls hold, here or in the country our money follows?
 te_late_start_under_controls = {
 	OR = {

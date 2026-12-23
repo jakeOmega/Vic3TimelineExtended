@@ -1,6 +1,6 @@
 tag,name,kind,base,men,mix,ships,raised,commander,sources,note
 TUR,Turkish Army,army,ANKARA,485,armor=2;artillery=14;aircraft=6,,ANKARA=4;KONYA=2;HUDAVENDIGAR=2;AYDIN=2;TRABZON=2;DIYARBAKIR=1;ERZURUM=1;KASTAMONU=1;ADANA=1;EASTERN_THRACE=1,Orbay,frus_1947_turkey,"485,000 men in 1947, with Britain and the United States urging a cut to 330,000. The mix is an estimate"
-TUR,Turkish Fleet,fleet,HUDAVENDIGAR,,,battleship=1;light_cruiser=2;destroyer=8;submarine=11,,,,"Estimate: the battlecruiser Yavuz, two old cruisers, eight destroyers and about eleven submarines"
+TUR,Turkish Fleet,fleet,HUDAVENDIGAR,,,old_battleship=1;light_cruiser=2;destroyer=8;submarine=10,,,turkey_submarines;turkey_navy,"The battlecruiser Yavuz, two old cruisers, eight destroyers and ten submarines, three of them recovered from British service"
 EGY,Royal Egyptian Army,army,LOWER_EGYPT,40,armor=5;artillery=12;aircraft=10,,LOWER_EGYPT=3;MIDDLE_EGYPT=1;UPPER_EGYPT=1,al-Mwawi,,Estimate. Britain's troops in Egypt are not in it
 IRQ,Royal Iraqi Army,army,BAGHDAD,30,armor=3;artillery=12;aircraft=8,,BAGHDAD=3;MOSUL=2;BASRA=1,al-Jubouri,,Estimate
 SYR,Syrian Army,army,SYRIA,9,artillery=10,,SYRIA=2;ALEPPO=2,Atfeh,,Estimate; built from the Special Troops that France handed over in 1945. French and British troops were still in the country

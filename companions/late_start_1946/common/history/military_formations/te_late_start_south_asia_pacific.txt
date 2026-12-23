@@ -22,12 +22,14 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_oceania
 			name = te_late_start_royal_australian_navy
-			ship = { type = ship_type:ship_type_armored_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_destroyer count = 3 }
 			ship = { type = ship_type:ship_type_troop_ship count = 1 }
 			save_scope_as = te_late_start_AST_1
 		}
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_AST_1 name = te_late_start_hmas_australia save_scope_as = te_late_start_AST_1_flagship }
+		scope:te_late_start_AST_1_flagship = { set_as_flagship = yes }
+		create_ship = { type = ship_type:ship_type_armored_cruiser fleet = scope:te_late_start_AST_1 name = te_late_start_hmas_shropshire }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_AST_1 name = te_late_start_hmas_hobart }
 		create_character = { template = te_late_start_AST_sir_louis_hamilton save_scope_as = te_late_start_AST_1_commander }
 		scope:te_late_start_AST_1_commander = { transfer_to_formation = scope:te_late_start_AST_1 }
 	}
@@ -48,10 +50,11 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_oceania
 			name = te_late_start_royal_new_zealand_navy
-			ship = { type = ship_type:ship_type_light_cruiser count = 2 }
 			ship = { type = ship_type:ship_type_troop_ship count = 1 }
 			save_scope_as = te_late_start_NZL_3
 		}
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NZL_3 name = te_late_start_hmnzs_bellona }
+		create_ship = { type = ship_type:ship_type_light_cruiser fleet = scope:te_late_start_NZL_3 name = te_late_start_hmnzs_black_prince }
 	}
 	c:HND ?= {
 		create_military_formation = {
@@ -119,7 +122,7 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_south_india
 			name = te_late_start_royal_indian_navy
-			ship = { type = ship_type:ship_type_destroyer count = 2 }
+			ship = { type = ship_type:ship_type_destroyer count = 1 }
 			ship = { type = ship_type:ship_type_troop_ship count = 2 }
 			save_scope_as = te_late_start_HND_7
 		}

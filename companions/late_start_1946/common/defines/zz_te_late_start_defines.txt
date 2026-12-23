@@ -3,3 +3,11 @@
 NGame = {
 	START_DATE = "1946.1.1"
 }
+
+# In 1946 most warships count as obsolete: cruisers and destroyers once a country has sonar, battleships once it has
+# bombers. In a test game the AI had scrapped all of Britain's battleships by April 1947. These two let it run them down
+# over about five years instead, as navies did. It can still sell them
+NAI = {
+	OBSOLETE_SHIP_DISBAND_GRACE_DAYS = 1825		# vanilla 100
+	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 1.2		# vanilla 0.8: above this share of its sailors needed, the AI scraps at once
+}

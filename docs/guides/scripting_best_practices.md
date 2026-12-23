@@ -1132,6 +1132,15 @@ The engine hires sailors to a ship in units of 100, so a ship type whose `ship_c
 - 1.15 adds `ai_ship_category_submarines` and moves vanilla's submarine into it from `torpedo_craft`. A navy wants the category only under Jeune École or Merchant Navy (weight 20 once `submarine` is researched), and its ships sail in the new `submarine_raiding_fleet` composition. The mod's three submarines take it, so the role map above reads raider → `submarines`.
 - 1.15 moved ship construction goods from the hull into the modules: hulls about −39%, core modules about 20×, utilities 21–26×. With medium modules hull and modules weigh about the same, and a class's medium total rose about 20%. The mod's ships follow their analogue (the `extra_ship_modifications.txt` header has the rule). Size a new ship's or module's goods the same way, or its heavy modules cost next to nothing.
 
+## No script makes a ship design; a type's `default_modifications` is every country's first one, and the AI scraps obsolete ships within months
+
+Read on 2026-12-23 for the 1946 start, from the 1.15.3 effect docs, the executable's strings and two saves of test games.
+
+- **`create_ship` takes `type`, `fleet`, `name`, `graphics` and `save_scope_as`, and no design.** Designs (`create_ship_template`, `edit_ship_template`) exist only as interface commands. A new ship goes on the country's base design for its type, which the game names "Mod. <year>" (`SHIP_TEMPLATE_AUTOMATIC_NAME`).
+- **The base design is medium in every core slot and empty in every utility slot, unless the type has `default_modifications = { ship_mod_slot_guns = <module> }`**, which vanilla puts on four types. It is one design for all countries, so use only modules that every holder of the type can build. The companion mod INJECTs it on ten types; that the engine takes it from an INJECT is not yet seen in game.
+- **A script can give a ship its name and make it the flagship**: `create_ship = { ... name = <loc key> save_scope_as = X }`, then `scope:X = { set_as_flagship = yes }`. A type needs `can_be_flagship = yes`.
+- **The AI puts obsolete ships up for sale and scraps them after 100 days** (`NAI|OBSOLETE_SHIP_DISBAND_GRACE_DAYS`), or at once when its ships need over 0.8 of its sailors (`DISBAND_OBSOLETE_SHIP_CREW_RATIO`). It wants berths for 1.25 times its crews (`MONEY_SPENDING_NAVY_MIN_NEEDED_SAILORS_FACTOR`). In the 1946 start, with bases for exactly the crews, Britain went from 7 battleships and 18 destroyers in July 1946 to none in April 1947. So a late start needs spare berths, a longer grace period, or ship types that aren't obsolete yet.
+
 ## Supply Ships Are One Ship Type Built by Type, Charged for the Type's Own `construction_goods` and Not for Its Modules, and Shipyards Buy the Goods as Inputs
 
 Read on 2026-11-14 from the base game's files, from saves and from one probe in the running game, for a Workshop report that late navies still build supply ships from hardwood and fabric. Nothing was changed. The owner's direction (2026-11-14) is to build supply ships from Merchant Marine once ports are rebalanced, which is deferred to #1813; these are the facts that build starts from.
