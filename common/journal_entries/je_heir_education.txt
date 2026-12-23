@@ -19,12 +19,12 @@ je_heir_education = {
 		NOT = { has_game_rule = heir_education_enabled }
 	}
 	is_shown_when_inactive = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		has_game_rule = heir_education_enabled
 	}
 
 	possible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		heir ?= {
 			NOT = { has_variable = received_education }
@@ -105,7 +105,7 @@ je_heir_education = {
 		conclusion_desc = je_heir_education_invalid_conclusion_desc
 		trigger = {
 			OR = {
-				NOT = { has_law = law_type:law_monarchy }
+				NOT = { country_has_monarchy_law = yes }
 				# The rule switched off mid-game, from the screen that changes country.
 				NOT = { has_game_rule = heir_education_enabled }
 			}
