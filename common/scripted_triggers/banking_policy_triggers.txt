@@ -787,6 +787,15 @@ banking_ai_core_cb_bail_in_regime = {
 # button carries its gate.
 # ----------------------------------------------------------------------------
 
+# Interventions set to Automatic by a player (banking_auto_sgui): the monthly pulse presses the
+# AI's buttons for them (banking_auto_monthly, gen_banking_auto.py) and the regulator stands
+# aside. Not for an AI country, which presses its own: one a player left with it on would press twice.
+banking_auto_running = {
+	has_variable = banking_auto_on
+	is_ai = no
+	te_banking_cycle_running = yes
+}
+
 # The leaning tools with a toggle cost (buffer, reserve requirements, margin
 # requirements), bought against heat: expansion and above, or momentum at +3 or
 # more outside a recession. Kept through stable while momentum is positive.

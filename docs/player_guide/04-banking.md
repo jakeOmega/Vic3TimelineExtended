@@ -349,6 +349,22 @@ Because momentum loses a tenth of itself each month, a steady push settles at
 about ten times its monthly figure. A tool worth −0.05 momentum a month ends up
 taking about half a point a month off the cycle value.
 
+### Automatic interventions
+
+The Interventions row at the top of Available Interventions is set to **Manual**
+or **Automatic**. On Automatic your officials choose the tools for you by the
+same rules an AI country follows, in any economic system. Each month they may
+switch one tool on or off, depending on the phase, momentum, bubble pressure,
+your laws and your free points. The sections below say when the AI uses each
+tool.
+
+Automatic saves attention, not money. Each tool costs what its own button costs,
+with no yearly limit, and in a deep slump that can include Asset Relief at 2.5%
+of GDP. Your officials may also lift a tool you switched on yourself. The
+[regulator](#the-regulator) stands aside while Automatic is on. Monetary policy
+and the choices in banking events stay yours. Switching back to Manual leaves
+the tools that are on running.
+
 ### Leaning against a boom
 
 The four leaning tools in Prudential Regulation drain bubble pressure and slow

@@ -859,6 +859,9 @@
 				banking_cycle_cleanup_capital_controls = yes
 				banking_directed_credit_enforce_cap = yes
 				banking_cycle_update_ce_pool_balance = yes
+				# The AI's own choice of tools, if the player set Interventions to Automatic
+				# (gen_banking_auto.py). Like the regulator, it marks the pulse where it lifts.
+				banking_auto_monthly = yes
 				# The delegated regulator, if the player set a posture (banking_regulator_effects.txt).
 				# Before the chain: a lift here marks the pulse, as the steps above do.
 				banking_regulator_monthly = yes
