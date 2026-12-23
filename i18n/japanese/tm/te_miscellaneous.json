@@ -9972,8 +9972,8 @@
   "ja": "開催国：#v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#!、残り月数：#v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "ja": "まだ呼びかけられていない"
+  "en": "waits for a country to learn Mass Media",
+  "ja": "いずれかの国がマスメディアを知るのを待っている"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -64159,6 +64159,10 @@
   "en": "No bids are waiting for us any more.",
   "ja": "我々を待つ入札はもうありません。"
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "ja": "いずれかの国が電信を知ると始まります。"
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "ja": "#header 控えめな入札をする#!\\n落札の確率：#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\n入札の規模：#v 20#!\\n世界の文化に占める我が国の割合：#v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\nスポーツと音楽の[concept_ch_fit]：#v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]：#v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\n我が国の入札の比重：#v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\n他の入札の比重：#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\n過去20年にこのイベントを開催した国の比重は、通常の25%になります。\\n\\n今すぐ#v 100#!の[concept_ch_soft_power]を消費します。落選した場合は#v 50#!が戻ります。\\n当選した場合は、ただちに#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#!を支払い、建設中は週あたり#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!を支払います。\\n他国がまだ入札する可能性があり、その場合は確率が下がります。"
@@ -64368,8 +64372,8 @@
   "ja": "週あたりの費用：#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n開催の年の素点の[concept_cultural_pull]：#P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\n不参加の国：#v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "ja": "まだ呼びかけられていません。"
+  "en": "Begins once any country knows Mass Media.",
+  "ja": "いずれかの国がマスメディアを知ると始まります。"
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -64838,6 +64842,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "ja": "その名は、財産を投じて賞を創設した[GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName]にちなみます。"
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "ja": "創設の元となる財産を遺した人物の名が付けられます。"
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",

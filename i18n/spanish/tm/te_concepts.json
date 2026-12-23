@@ -14919,6 +14919,10 @@
   "en": "• $te_visa_waiver_tourism_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war or either enacts $law_closed_borders$.",
   "es": "• $te_visa_waiver_tourism_tt$\\n• Mejora las relaciones con el tiempo (máx. +40).\\n• Termina si los dos países entran en guerra o si cualquiera de ellos promulga $law_closed_borders$."
  },
+ "te_we_off": {
+  "en": "This game has no Cultural Hegemony.",
+  "es": "Esta partida no tiene Hegemonía cultural."
+ },
  "te_we_open": {
   "en": "Open World Events",
   "es": "Abrir Eventos mundiales"

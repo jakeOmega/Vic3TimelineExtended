@@ -9996,8 +9996,8 @@
   "es": "#v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#! es el anfitrión, meses restantes: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "es": "aún sin convocar"
+  "en": "waits for a country to learn Mass Media",
+  "es": "espera a que un país conozca los Medios de comunicación de masas"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -64447,6 +64447,10 @@
   "en": "No bids are waiting for us any more.",
   "es": "Ya no nos espera ninguna puja."
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "es": "Comienza cuando algún país conozca el Telégrafo eléctrico."
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "es": "#header Hacer una puja modesta#!\\nProbabilidad de ganar: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nCuantía de la puja: #v 20#!\\nNuestra cuota de la cultura mundial: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] en Deporte y Música: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nPeso de nuestra puja: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nPeso de las demás pujas: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nUn país que haya sido anfitrión de este evento en los últimos 20 años tiene el 25% de su peso habitual.\\n\\nGastamos #v 100#! de [concept_ch_soft_power|l] ahora. Si perdemos, se recuperan #v 50#!.\\nSi ganamos, pagamos #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! de golpe y #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a la semana mientras construimos.\\nOtros países aún pueden pujar, lo que reduce nuestra probabilidad."
@@ -64656,8 +64660,8 @@
   "es": "Coste semanal: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n[concept_cultural_pull] bruto en nuestro año: #P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\nPaíses ausentes: #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "es": "Aún sin convocar."
+  "en": "Begins once any country knows Mass Media.",
+  "es": "Comienza cuando algún país conozca los Medios de comunicación de masas."
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -65126,6 +65130,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "es": "Lleva el nombre de [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], cuya fortuna lo fundó."
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "es": "Llevará el nombre de quien deje la fortuna con la que se funde."
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",

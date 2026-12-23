@@ -9976,8 +9976,8 @@
   "ru": "#v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#! — хозяин, месяцев до начала: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "ru": "ещё не объявлена"
+  "en": "waits for a country to learn Mass Media",
+  "ru": "ждёт, пока какая-нибудь страна изучит «Массмедиа»"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -64391,6 +64391,10 @@
   "en": "No bids are waiting for us any more.",
   "ru": "Ставок, ожидающих нас, больше нет."
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "ru": "Начнутся, когда хотя бы одна страна освоит электрический телеграф."
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "ru": "#header Сделать скромную ставку#!\\nШанс на победу: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nРазмер ставки: #v 20#!\\nНаша доля в мировой культуре: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] в спорте и музыке: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nВес нашей ставки: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nВес остальных ставок: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nСтрана, принимавшая это событие за последние 20 лет, получает 25% обычного веса.\\n\\nМы тратим #v 100#! ед. [Concept('concept_ch_soft_power','мягкой силы')] сейчас. Если проиграем, #v 50#! вернётся.\\nЕсли победим, мы сразу заплатим #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! и будем платить #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! в неделю, пока идёт стройка.\\nДругие страны ещё могут сделать ставки, что снизит наш шанс."
@@ -64600,8 +64604,8 @@
   "ru": "Расходы в неделю: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nЧистое [Concept('concept_cultural_pull','культурное притяжение')] в наш год: #P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\nСтран, отказавшихся приехать: #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "ru": "Ещё не объявлена."
+  "en": "Begins once any country knows Mass Media.",
+  "ru": "Начнётся, когда хотя бы одна страна освоит массмедиа."
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -65070,6 +65074,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "ru": "Она названа в честь человека, чьё состояние её основало: [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName]."
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "ru": "Премия получит имя того, кто оставит состояние на её учреждение."
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",

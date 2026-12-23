@@ -9972,8 +9972,8 @@
   "ko": "개최국: #v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#!, 남은 개월: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "ko": "아직 공고되지 않음"
+  "en": "waits for a country to learn Mass Media",
+  "ko": "어느 국가가 대중 매체 기술을 익히기를 기다리는 중"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -63943,6 +63943,10 @@
   "en": "No bids are waiting for us any more.",
   "ko": "이제 우리를 기다리는 유치 신청은 없습니다."
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "ko": "어느 국가든 전보 기술을 익히면 시작됩니다."
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "ko": "#header 소규모 유치 신청#!\\n당첨 확률: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\n신청 규모: #v 20#!\\n세계 문화에서 우리의 비중: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n스포츠와 음악 [concept_ch_fit]: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\n우리 신청의 가중치: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\n다른 신청의 가중치: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\n최근 20년 안에 이 행사를 개최한 국가는 평소 가중치의 25%만 받습니다.\\n\\n지금 [concept_ch_soft_power] #v 100#!을 사용합니다. 탈락하면 #v 50#!이 돌아옵니다.\\n당첨되면 일시금 #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#!을 지불하고, 준비하는 동안 매주 #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!을 지불합니다.\\n다른 국가도 신청할 수 있으며, 그러면 확률이 낮아집니다."
@@ -64152,8 +64156,8 @@
   "ko": "주간 비용: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n우리 해의 원래 [concept_cultural_pull]: #P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\n불참 국가: #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "ko": "아직 공고되지 않았습니다."
+  "en": "Begins once any country knows Mass Media.",
+  "ko": "어느 국가든 대중 매체 기술을 익히면 시작됩니다."
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -64622,6 +64626,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "ko": "전 재산으로 상을 만든 [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName]의 이름을 따랐습니다."
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "ko": "창설 기금이 될 재산을 남기는 사람의 이름이 붙습니다."
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",

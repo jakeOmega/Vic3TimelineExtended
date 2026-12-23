@@ -9972,8 +9972,8 @@
   "zh": "#v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#!为主办国，距举办还有#v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!个月"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "zh": "尚未召集"
+  "en": "waits for a country to learn Mass Media",
+  "zh": "等待有国家掌握大众传媒"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -64183,6 +64183,10 @@
   "en": "No bids are waiting for us any more.",
   "zh": "已没有等待我们的出价。"
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "zh": "任一国家掌握电报后开始。"
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "zh": "#header 适度出价#!\\n中标几率：#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\n出价规模：#v 20#!\\n我方在世界文化中的份额：#v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n体育与音乐方面的[concept_ch_fit]：#v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]：#v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\n我方出价的权重：#v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\n其他出价的权重：#v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\n过去20年内主办过该活动的国家，权重为通常的25%。\\n\\n我们现在花费#v 100#![concept_ch_soft_power]。若落败，返还#v 50#!。\\n若中标，立即支付#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#!，建设期间每周支付#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!。\\n其他国家仍可能出价，从而降低我们的几率。"
@@ -64392,8 +64396,8 @@
   "zh": "每周开支：#N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\n主办年原始[concept_cultural_pull]：#P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\n缺席国家：#v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "zh": "尚未征集。"
+  "en": "Begins once any country knows Mass Media.",
+  "zh": "任一国家掌握大众传媒后开始。"
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -64862,6 +64866,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "zh": "它以[GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName]命名，其财富促成了该奖的设立。"
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "zh": "它将以留下创立资金的遗赠者命名。"
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",

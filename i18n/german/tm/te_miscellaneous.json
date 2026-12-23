@@ -10088,8 +10088,8 @@
   "de": "Ausrichter: #v [GetGlobalVariable('ch_we_fair_host').GetCountry.GetName]#!, Monate bis dahin: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!"
  },
  "ch_we_fair_status_none": {
-  "en": "not yet called",
-  "de": "noch nicht ausgerufen"
+  "en": "waits for a country to learn Mass Media",
+  "de": "wartet darauf, dass ein Land die Massenmedien erforscht"
  },
  "ch_we_fair_status_open": {
   "en": "bids are open, months left: #v [GetGlobalVariable('ch_we_fair_timer').GetValue|0]#!",
@@ -64627,6 +64627,10 @@
   "en": "No bids are waiting for us any more.",
   "de": "Keine Gebote warten mehr auf uns."
  },
+ "te_we_begin_early": {
+  "en": "Begins once any country knows the Electric Telegraph.",
+  "de": "Beginnt, sobald ein Land „Elektrischer Telegraf“ kennt."
+ },
  "te_we_bid_cup_1_tt": {
   "en": "#header Place a Modest Bid#!\\nChance to win: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nSize of the Bid: #v 20#!\\nOur Share of World Culture: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport and Music: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nWeight of Our Bid: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nWeight of the Other Bids: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nA country that hosted this event in the last 20 years has 25% of its usual weight.\\n\\nWe spend #v 100#! [concept_ch_soft_power] now. If we lose, #v 50#! comes back.\\nIf we win, we pay #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! at once and #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! a week while we build.\\nOther countries may still bid, which lowers our chance.",
   "de": "#header Bescheidenes Gebot abgeben#!\\nSiegchance: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_chance_1')|0]%#!\\n\\nHöhe des Gebots: #v 20#!\\nUnser Anteil an der Weltkultur: #v [GetPlayer.MakeScope.ScriptValue('te_we_share_pct')|+0]%#!\\n[concept_ch_fit] in Sport und Musik: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_fit_pct')|+0]%#!\\n[concept_infamy]: #v [GetPlayer.MakeScope.ScriptValue('te_we_infamy_pct')|+0]%#!\\nGewicht unseres Gebots: #v [GetPlayer.MakeScope.ScriptValue('te_we_cup_w_1')|0]#!\\nGewicht der anderen Gebote: #v [GetPlayer.MakeScope.ScriptValue('ch_we_cup_wsum')|0]#!\\nEin Land, das dieses Ereignis in den letzten 20 Jahren ausgerichtet hat, hat nur 25% seines üblichen Gewichts.\\n\\nWir geben jetzt #v 100#! [concept_ch_soft_power] aus. Verlieren wir, kommen #v 50#! zurück.\\nGewinnen wir, zahlen wir sofort #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_lump_1')|K]#! und während des Baus #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#! pro Woche.\\nAndere Länder können noch bieten, was unsere Chance senkt."
@@ -64836,8 +64840,8 @@
   "de": "Wöchentliche Kosten: #N @money![GetPlayer.MakeScope.ScriptValue('ch_we_weekly_cost')|K]#!\\nRohe [concept_cultural_pull] in unserem Jahr: #P +[GetPlayer.MakeScope.ScriptValue('te_we_fair_spike')|0]#!\\nFernbleibende Länder: #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_away')|0]#!"
  },
  "te_we_fair_l0": {
-  "en": "Not called yet.",
-  "de": "Noch nicht ausgeschrieben."
+  "en": "Begins once any country knows Mass Media.",
+  "de": "Beginnt, sobald ein Land „Massenmedien“ kennt."
  },
  "te_we_fair_l1": {
   "en": "Bids are called for in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_timer')|0]#! months. Held in #v [GetPlayer.MakeScope.ScriptValue('te_we_fair_held_y')|0]#!.",
@@ -65306,6 +65310,10 @@
  "te_wp_founder_known": {
   "en": "It is named after [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName], whose fortune founded it.",
   "de": "Er ist nach [GetGlobalVariable('te_wp_founder').GetCharacter.GetFullName] benannt, dessen Vermögen ihn stiftete."
+ },
+ "te_wp_founder_none": {
+  "en": "It will carry the name of whoever leaves the fortune that founds it.",
+  "de": "Er wird den Namen der Person tragen, die das Vermögen für seine Stiftung hinterlässt."
  },
  "te_wp_line_next": {
   "en": "Awarded in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] in #v [GetPlayer.MakeScope.ScriptValue('te_wp_due_y')|0]#!, in #v [GetPlayer.MakeScope.ScriptValue('te_wp_timer_now')|0]#! months.",
