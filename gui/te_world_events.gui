@@ -616,7 +616,7 @@ types te_world_events_types
 			icon = {
 				size = { 46 46 }
 				parentanchor = center
-				texture = "gfx/interface/icons/ch_icons/specialty_ideology.dds"
+				texture = "gfx/interface/icons/luminaries_icons/games.dds"
 			}
 		}
 		textbox = {
@@ -1614,7 +1614,7 @@ types te_world_events_types
 			icon = {
 				size = { 46 46 }
 				parentanchor = center
-				texture = "gfx/interface/icons/ch_icons/foremost.dds"
+				texture = "gfx/interface/icons/luminaries_icons/prize.dds"
 			}
 		}
 		textbox = {
@@ -1834,7 +1834,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_2'), '(CFixedPoint)1' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/ch_icons/specialty_ideology.dds"
+				texture = "gfx/interface/icons/luminaries_icons/games.dds"
 				tooltip = "ch_we_games_name"
 			}
 			icon = {
@@ -1846,19 +1846,19 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_4'), '(CFixedPoint)1' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+				texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 				tooltip = "te_we_cal_sci"
 			}
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_4'), '(CFixedPoint)2' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+				texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 				tooltip = "te_we_cal_art"
 			}
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_4'), '(CFixedPoint)3' )]"
 				size = { 28 28 }
-				texture = "gfx/interface/icons/un_icons/topic_peacekeepers.dds"
+				texture = "gfx/interface/icons/luminaries_icons/peace.dds"
 				tooltip = "te_we_cal_peace"
 			}
 		}
@@ -1878,7 +1878,7 @@ types te_world_events_types
 			icon = {
 				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wy_b2'), '(CFixedPoint)1' )]"
 				size = { 20 20 }
-				texture = "gfx/interface/icons/ch_icons/specialty_ideology.dds"
+				texture = "gfx/interface/icons/luminaries_icons/games.dds"
 				tooltip = "te_we_cal_bid_games"
 			}
 			icon = {
@@ -1960,7 +1960,7 @@ types te_world_events_types
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)2' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/ch_icons/specialty_ideology.dds"
+			texture = "gfx/interface/icons/luminaries_icons/games.dds"
 		}
 		icon = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)3' )]"
@@ -1972,19 +1972,19 @@ types te_world_events_types
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)4' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+			texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 		}
 		icon = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)5' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+			texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 		}
 		icon = {
 			visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('te_wr_ev'), '(CFixedPoint)6' )]"
 			size = { 26 26 }
 			position = { 78 8 }
-			texture = "gfx/interface/icons/un_icons/topic_peacekeepers.dds"
+			texture = "gfx/interface/icons/luminaries_icons/peace.dds"
 		}
 		textbox = {
 			position = { 112 10 }

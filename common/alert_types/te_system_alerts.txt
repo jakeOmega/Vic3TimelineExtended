@@ -251,7 +251,7 @@ te_seabed_claims_unused = {
 # window takes the bid (docs/systems/mod_systems/world_events.md).
 te_we_bids_open = {
 	script_context = player_country
-	texture = "gfx/interface/icons/ch_icons/specialty_industry.dds"
+	texture = "gfx/interface/icons/luminaries_icons/bids_open.dds"
 
 	valid = {
 		has_journal_entry = je_cultural_hegemony
@@ -273,7 +273,7 @@ te_we_bids_open = {
 # here walks a list. No event tells of it (the owner, 2026-12-22).
 te_lum_leaving = {
 	script_context = player_country
-	texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+	texture = "gfx/interface/icons/luminaries_icons/leaving.dds"
 
 	valid = {
 		te_lum_on = yes
