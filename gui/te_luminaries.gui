@@ -64,13 +64,13 @@ types te_luminaries_types
 				visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+				texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 			}
 			icon = {
 				visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+				texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 			}
 			textbox = {
 				position = { 94 22 }
@@ -309,7 +309,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_sci_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+						texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -327,7 +327,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_art_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+						texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -349,7 +349,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_world_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/specialty_tourism.dds"
+						texture = "gfx/interface/icons/luminaries_icons/world.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -367,7 +367,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_next_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/ch_icons/foremost.dds"
+						texture = "gfx/interface/icons/luminaries_icons/next.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -605,13 +605,13 @@ types te_luminaries_types
 					visible = "[LessThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/ch_icons/specialty_science.dds"
+					texture = "gfx/interface/icons/luminaries_icons/scientist.dds"
 				}
 				icon = {
 					visible = "[GreaterThan_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)10' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/ch_icons/specialty_art.dds"
+					texture = "gfx/interface/icons/luminaries_icons/artist.dds"
 				}
 				textbox = {
 					position = { 82 32 }

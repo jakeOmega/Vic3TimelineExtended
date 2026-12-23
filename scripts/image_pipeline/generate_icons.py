@@ -365,9 +365,8 @@ def restyle_jobs(cat: str, items: list[tuple[str, dict, str]]) -> list[tuple]:
 
 # ── stages ───────────────────────────────────────────────────────────────
 
-def stage_render(cat: str, only: set[str], work: Path, seeds: int, offload: str) -> None:
-    from icon_render import embed, render
-
+def render_plan(cat: str, only: set[str], seeds: int) -> tuple[dict[str, str], list[tuple], list[tuple]]:
+    """What a category needs rendered: {name: prompt}, the render jobs, and its restyle entries."""
     jobs, prompts, restyles = [], {}, []
     for key, e in generated(cat, only).items():
         prompt = entry_prompt(cat, e)
@@ -382,13 +381,29 @@ def stage_render(cat: str, only: set[str], work: Path, seeds: int, offload: str)
         prompts[name(cat, BACKDROP)] = backdrop_prompt(cat)
         for seed in ([bd["seed"]] if picked(bd["seed"]) else range(bd["seeds"])):
             jobs.append((name(cat, BACKDROP), backdrop_prompt(cat), seed))
+    return prompts, jobs, restyles
+
+
+def stage_render(cats: str | list[str], only: set[str], work: Path, seeds: int, offload: str) -> None:
+    """Render one category or several. Several share one load of the text encoders and one of the
+    transformer per render size: a load takes minutes, a picture about 20 seconds."""
+    from icon_render import embed, render
+
+    prompts, by_size, restyles = {}, {}, []
+    for cat in [cats] if isinstance(cats, str) else cats:
+        cat_prompts, jobs, cat_restyles = render_plan(cat, only, seeds)
+        prompts.update(cat_prompts)
+        if jobs or not cat_restyles:
+            by_size.setdefault(CATEGORIES[cat].get("gen_size"), []).extend(jobs)
+        if cat_restyles:
+            restyles.append((cat, cat_restyles))
     embed(prompts, work / "embeds")
-    kw = {"size": CATEGORIES[cat]["gen_size"]} if "gen_size" in CATEGORIES[cat] else {}
-    if jobs or not restyles:
-        render(jobs, work / "embeds", work / "raw", offload, **kw)
+    for size, jobs in by_size.items():
+        render(jobs, work / "embeds", work / "raw", offload, **({"size": size} if size else {}))
     if restyles:
         from icon_render import restyle
-        restyle(restyle_jobs(cat, restyles), work / "embeds", work / "raw", offload)
+        restyle([job for cat, items in restyles for job in restyle_jobs(cat, items)],
+                work / "embeds", work / "raw", offload)
 
 
 # Per-entry settings that change how an entry's render is composed. An embossed
@@ -844,10 +859,12 @@ def main() -> None:
         ap.error("--stage or --validate is required")
     os.environ.setdefault("HF_HUB_OFFLINE", "1")
     only = set(args.only)
-    for cat in args.category or sorted(ICONS):
-        if args.stage == "render":
-            stage_render(cat, only, args.work, args.seeds, args.offload)
-        elif args.stage == "compose":
+    cats = args.category or sorted(ICONS)
+    if args.stage == "render":
+        stage_render(cats, only, args.work, args.seeds, args.offload)
+        return
+    for cat in cats:
+        if args.stage == "compose":
             stage_compose(cat, only, args.work)
         elif args.stage == "sheet":
             stage_sheet(cat, only, args.work, args.all)

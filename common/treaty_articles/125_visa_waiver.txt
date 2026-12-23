@@ -11,7 +11,7 @@
 # not residence. It ends in war and when either side closes its borders.
 # =================================================================
 te_visa_waiver = {
-	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/cultural_exchange_program.dds"
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/te_visa_waiver.dds"
 	kind = mutual
 	cost = 50
 

@@ -102,4 +102,4 @@ the six between stands, so none meets a copy of itself.
 - **Those who died** can't be shown: the panel's list of those who left holds the living only.
 - **Switched off mid-game**, the next global month takes the roles off (`te_lum_world_teardown`) and each country's
   month its state (`te_lum_country_teardown`).
-- **Placeholder icons:** the cells and the alert use Cultural Hegemony's specialty icons and its laurel.
+- **Icons:** its own, listed in [`../luminaries_gui_icons.md`](../luminaries_gui_icons.md).

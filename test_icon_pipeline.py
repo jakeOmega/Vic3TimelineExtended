@@ -1348,6 +1348,27 @@ class RestyleTests(unittest.TestCase):
                                            ("building__building_old", 2, 0.5)])
 
 
+    @unittest.skipIf(icon_dds is None, "Pillow is not installed")
+    def test_categories_rendered_together_share_one_model_load(self):
+        import icon_render
+        saved = (ip.ICONS, icon_render.embed, icon_render.render)
+        embeds, renders = [], []
+        try:
+            ip.ICONS = gi.ICONS = {
+                "law": {"law_a": {"subject": "a ledger", "seed": None}},
+                "religion": {"faith_a": {"subject": "a lantern", "seed": None}},
+                "institution_strip": {"strip_a": {"subject": "clerks", "seed": None}},
+            }
+            icon_render.embed = lambda prompts, emb_dir: embeds.append(sorted(prompts))
+            icon_render.render = lambda jobs, *a, **k: renders.append(([n for n, _, _ in jobs], k.get("size")))
+            gi.stage_render(["law", "religion", "institution_strip"], set(), Path("/w"), 1, "sequential")
+        finally:
+            ip.ICONS, icon_render.embed, icon_render.render = saved
+            gi.ICONS = ip.ICONS
+        self.assertEqual(embeds, [["institution_strip__strip_a", "law__law_a", "religion__faith_a"]])
+        self.assertEqual(renders, [(["law__law_a", "religion__faith_a"], None),
+                                   (["institution_strip__strip_a"], ip.CATEGORIES["institution_strip"]["gen_size"])])
+
 
 class StyleOverrideTests(unittest.TestCase):
     """An entry's own "style" replaces its category's in the prompt it renders and is written from."""
