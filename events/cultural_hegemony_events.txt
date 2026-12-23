@@ -1723,7 +1723,10 @@ cultural_hegemony.16 = {
 		save_scope_as = ch_target
 		global_var:ch_rank_1 = {
 			save_scope_as = ch_hegemon
-			# Weighted law group selection — high-profile rights issues most likely
+			# Weighted law group selection — high-profile rights issues most likely.
+			# The list draws the tier and the law is picked below it: a scope saved
+			# inside a random_list is gone after it, so the event named no law and
+			# its first option never showed (2026-12-23).
 			random_list = {
 				# Tier 1: Core rights & values (highest weight)
 				50 = {
@@ -1746,29 +1749,7 @@ cultural_hegemony.16 = {
 							}
 						}
 					}
-					random_active_law = {
-						limit = {
-							law_type = {
-								OR = {
-									is_same_law_group_as = law_type:law_censorship
-									is_same_law_group_as = law_type:law_no_womens_rights
-									is_same_law_group_as = law_type:law_slavery_banned
-									is_same_law_group_as = law_type:law_autocracy
-									is_same_law_group_as = law_type:law_state_religion
-									is_same_law_group_as = law_type:law_child_labor_allowed
-									is_same_law_group_as = law_type:law_active_persecution
-									is_same_law_group_as = law_type:law_minority_rights_violent_hostility
-								}
-							}
-							scope:ch_target = {
-								NOT = { has_law = PREV.law_type }
-							}
-						}
-						save_scope_as = ch_pressure_law
-						law_type = {
-							save_scope_as = ch_pressure_law_type
-						}
-					}
+					set_variable = { name = ch_pressure_tier value = 1 }
 				}
 				# Tier 2: Significant economic & social policy
 				35 = {
@@ -1796,34 +1777,7 @@ cultural_hegemony.16 = {
 							}
 						}
 					}
-					random_active_law = {
-						limit = {
-							law_type = {
-								OR = {
-									is_same_law_group_as = law_type:law_laissez_faire
-									is_same_law_group_as = law_type:law_free_trade
-									is_same_law_group_as = law_type:law_worker_protections
-									is_same_law_group_as = law_type:law_subjecthood
-									is_same_law_group_as = law_type:law_no_social_security
-									is_same_law_group_as = law_type:law_no_schools
-									is_same_law_group_as = law_type:law_no_health_system
-									is_same_law_group_as = law_type:law_punishment_focused_criminal_justice
-									is_same_law_group_as = law_type:law_guild_system
-								}
-							}
-							# Never press a country into Penal Labor Camps: activate_law skips the
-							# law's gate, and the consistency sweep would bounce an ungated target
-							# to Punishment-Focused.
-							NOT = { law_type = law_type:law_penal_labor_camps }
-							scope:ch_target = {
-								NOT = { has_law = PREV.law_type }
-							}
-						}
-						save_scope_as = ch_pressure_law
-						law_type = {
-							save_scope_as = ch_pressure_law_type
-						}
-					}
+					set_variable = { name = ch_pressure_tier value = 2 }
 				}
 				# Tier 3: Supplementary law groups
 				15 = {
@@ -1853,37 +1807,102 @@ cultural_hegemony.16 = {
 							}
 						}
 					}
-					random_active_law = {
-						limit = {
-							law_type = {
-								OR = {
-									is_same_law_group_as = law_type:law_no_police
-									is_same_law_group_as = law_type:law_no_migration_controls
-									is_same_law_group_as = law_type:law_serfdom
-									# Under the legislated tax code (te_tax_code_full) taxation is legislated, never pressed:
-									# activate_law would replace the code's carrier law.
-									AND = {
-										is_same_law_group_as = law_type:law_consumption_based_taxation
-										NOT = { te_tax_code_full = yes }
-									}
-									is_same_law_group_as = law_type:law_intrusive_surveillance
-									is_same_law_group_as = law_type:law_primogeniture
-									is_same_law_group_as = law_type:law_total_war
-									is_same_law_group_as = law_type:law_traditional_family_structure
-									is_same_law_group_as = law_type:law_local_vernacular
-									is_same_law_group_as = law_type:law_hindu_caste_enforced
-								}
-							}
-							scope:ch_target = {
-								NOT = { has_law = PREV.law_type }
+					set_variable = { name = ch_pressure_tier value = 3 }
+				}
+			}
+			if = {
+				limit = { var:ch_pressure_tier ?= 1 }
+				random_active_law = {
+					limit = {
+						law_type = {
+							OR = {
+								is_same_law_group_as = law_type:law_censorship
+								is_same_law_group_as = law_type:law_no_womens_rights
+								is_same_law_group_as = law_type:law_slavery_banned
+								is_same_law_group_as = law_type:law_autocracy
+								is_same_law_group_as = law_type:law_state_religion
+								is_same_law_group_as = law_type:law_child_labor_allowed
+								is_same_law_group_as = law_type:law_active_persecution
+								is_same_law_group_as = law_type:law_minority_rights_violent_hostility
 							}
 						}
-						save_scope_as = ch_pressure_law
-						law_type = {
-							save_scope_as = ch_pressure_law_type
+						scope:ch_target = {
+							NOT = { has_law = PREV.law_type }
 						}
 					}
+					save_scope_as = ch_pressure_law
+					law_type = {
+						save_scope_as = ch_pressure_law_type
+					}
 				}
+			}
+			else_if = {
+				limit = { var:ch_pressure_tier ?= 2 }
+				random_active_law = {
+					limit = {
+						law_type = {
+							OR = {
+								is_same_law_group_as = law_type:law_laissez_faire
+								is_same_law_group_as = law_type:law_free_trade
+								is_same_law_group_as = law_type:law_worker_protections
+								is_same_law_group_as = law_type:law_subjecthood
+								is_same_law_group_as = law_type:law_no_social_security
+								is_same_law_group_as = law_type:law_no_schools
+								is_same_law_group_as = law_type:law_no_health_system
+								is_same_law_group_as = law_type:law_punishment_focused_criminal_justice
+								is_same_law_group_as = law_type:law_guild_system
+							}
+						}
+						# Never press a country into Penal Labor Camps: activate_law skips the
+						# law's gate, and the consistency sweep would bounce an ungated target
+						# to Punishment-Focused.
+						NOT = { law_type = law_type:law_penal_labor_camps }
+						scope:ch_target = {
+							NOT = { has_law = PREV.law_type }
+						}
+					}
+					save_scope_as = ch_pressure_law
+					law_type = {
+						save_scope_as = ch_pressure_law_type
+					}
+				}
+			}
+			else_if = {
+				limit = { var:ch_pressure_tier ?= 3 }
+				random_active_law = {
+					limit = {
+						law_type = {
+							OR = {
+								is_same_law_group_as = law_type:law_no_police
+								is_same_law_group_as = law_type:law_no_migration_controls
+								is_same_law_group_as = law_type:law_serfdom
+								# Under the legislated tax code (te_tax_code_full) taxation is legislated, never pressed:
+								# activate_law would replace the code's carrier law.
+								AND = {
+									is_same_law_group_as = law_type:law_consumption_based_taxation
+									NOT = { te_tax_code_full = yes }
+								}
+								is_same_law_group_as = law_type:law_intrusive_surveillance
+								is_same_law_group_as = law_type:law_primogeniture
+								is_same_law_group_as = law_type:law_total_war
+								is_same_law_group_as = law_type:law_traditional_family_structure
+								is_same_law_group_as = law_type:law_local_vernacular
+								is_same_law_group_as = law_type:law_hindu_caste_enforced
+							}
+						}
+						scope:ch_target = {
+							NOT = { has_law = PREV.law_type }
+						}
+					}
+					save_scope_as = ch_pressure_law
+					law_type = {
+						save_scope_as = ch_pressure_law_type
+					}
+				}
+			}
+			if = {
+				limit = { has_variable = ch_pressure_tier }
+				remove_variable = ch_pressure_tier
 			}
 		}
 	}

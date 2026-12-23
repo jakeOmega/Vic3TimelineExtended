@@ -820,19 +820,24 @@ modern_election_events.9 = {
 		}
 		# Randomly determine which side gaffes. Saved scopes, not local variables:
 		# saved scopes persist into the options and the loc, so the options render
-		# their momentum natively and the description names the party.
+		# their momentum natively and the description names the party. Saved after
+		# the draw: a scope saved inside a random_list is gone after it.
 		random_list = {
-			50 = {
-				scope:govt_party = { save_scope_as = gaffe_party }
-				scope:opp_party = { save_scope_as = rival_party }
-				# Marks the blunder as our own side's, for the option names.
-				scope:govt_party = { save_scope_as = own_gaffe_party }
-			}
-			50 = {
-				scope:opp_party = { save_scope_as = gaffe_party }
-				scope:govt_party = { save_scope_as = rival_party }
-			}
+			50 = { set_variable = { name = me_own_gaffe value = 1 } }
+			50 = { set_variable = { name = me_own_gaffe value = 0 } }
 		}
+		if = {
+			limit = { var:me_own_gaffe = 1 }
+			scope:govt_party = { save_scope_as = gaffe_party }
+			scope:opp_party = { save_scope_as = rival_party }
+			# Marks the blunder as our own side's, for the option names.
+			scope:govt_party = { save_scope_as = own_gaffe_party }
+		}
+		else = {
+			scope:opp_party = { save_scope_as = gaffe_party }
+			scope:govt_party = { save_scope_as = rival_party }
+		}
+		remove_variable = me_own_gaffe
 	}
 
 	cancellation_trigger = { in_election_campaign = no }
