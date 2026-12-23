@@ -43,3 +43,4 @@ hansard_transfer_1939,"Hansard, House of Commons, March 28, 1939: High Commissio
 hansard_transfer_1945,"Hansard, House of Commons, August 23, 1945: South Africa, territories (transfer)",https://api.parliament.uk/historic-hansard/written_answers/1945/aug/23/south-africa-territories-transfer
 hansard_transfer_1954,"Hansard, House of Lords, April 13, 1954: The High Commission Territories",https://api.parliament.uk/historic-hansard/lords/1954/apr/13/the-high-commission-territories
 high_commission_territories,Wikipedia: High Commission Territories,https://en.wikipedia.org/wiki/High_Commission_Territories
+gapminder_population,"Our World in Data: Population by country, 1800 to 2100 (Gapminder and UN), the figures for 1946",https://github.com/owid/owid-datasets/tree/master/datasets/Population%20by%20country%2C%201800%20to%202100%20(Gapminder%20%26%20UN)
