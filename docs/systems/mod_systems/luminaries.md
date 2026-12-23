@@ -7,8 +7,8 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 **What it is:** named scientists and artists, as characters. A country with good schools produces them, each gives the
 country it lives in a small bonus, and each leaves for a country that suits it better. The player keeps ours by fixing
 what drives them away, and invites others' with Offer a Chair. Approved by the owner on 2026-12-22 from a proposal and
-a mock-up. The World Prize is the second step ([`world_events.md`](world_events.md)); the luminaries' public stands and
-pioneers and stars are not built.
+a mock-up. The World Prize is the second step ([`world_events.md`](world_events.md)), the
+public stands the third; pioneers and stars are not built.
 
 **The owner's rulings (2026-12-22):** a country's strength in a luminary's field draws them; the panel uses the game's
 own modifier names; the biggest reason for leaving is named as such; an offer can be paid in money or in Soft Power,
@@ -29,7 +29,7 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
   all. The month's roll is split in two (`te_lum_roll_high`, `te_lum_roll_low`), so no fraction reaches a `chance`.
 - **The person.** Culture, religion and home state come from a random pop of an educated profession, so a people kept
   out of school yields nobody. The interest group is the Intelligentsia. Scientists lean pacifist or humanitarian (10%
-  each); every other ideology stays possible. 15% are women.
+  each), 5% are made jingoist and, with Pan-Nationalism, 3% ethno-nationalist; every other ideology stays possible. 15% are women.
 - **The start.** The first month the rule finds nothing rolls eight years of births at once (`te_lum_world_start`).
 
 ## Appeal and Leaving
@@ -45,6 +45,7 @@ modifiers `te_lum_scientists` and `te_lum_artists`, the alert `te_lum_leaving`, 
 | A shared language, abroad | 5 |
 | War | -10 |
 | Ties, where they live | 20 |
+| Public stands: +10 or -20 for ten years, in the country that answered one | -20 to 10 |
 | World Prize: a laureate, to every country abroad +10; to the country that refused it for them -20 | -20 to 10 |
 
 Home and the best country abroad are read each month and stored on the luminary, term by term, so the panel reads
@@ -63,6 +64,23 @@ At most two offers open. The chance is 50%, plus 2% for each point our appeal, w
 our construction prices and 10 relations, or 100 Soft Power. An offer we can no longer pay, or they can no longer take,
 lapses with a notice. A refusal bars us for five years. AI major and great powers with reserves in hand make one now
 and then, to someone likelier than not to come.
+
+## Public Stands
+
+`te_lum_stand`, in a country's own month, gives a luminary with cause a 4% chance (`te_lum_stand_chance`) of
+speaking up. One takes at most two stands in a career (`te_lum_st_n`), and a country meets one in six years
+(`te_lum_st_wait`). The AI gets the same events.
+
+| Event | Who, and when | Answers |
+|---|---|---|
+| `te_lum_stand_events.1` | A pacifist or humanitarian scientist, while the nuclear program is funded | Hear them (program 10% slower, taboo +1), dismiss them (radical academics), revoke their clearance (hurt) |
+| `.2` | A jingoist or fascist scientist, with a nuclear program possible | Back them (program 10% faster, taboo -1), decline (they may try again: the stand isn't counted), rebuke them (Armed Forces, hurt) |
+| `.3` | An ethno-nationalist or fascist scientist, with a cultural majority or fascist movement | Ignore the politics (movement grows), denounce them (it shrinks and hardens, hurt), an official post (authority, it grows more) |
+| `.4` | A novelist, poet or playwright under Censorship or Outlawed Dissent, with a movement in `te_lum_book_movement` | Lift the ban (authority), let it stand (movement famous and angrier), exile them (they move abroad, 50 Soft Power) |
+
+An answer they take well or badly is stored on them (`te_lum_st_c`, `te_lum_st_v`) and is the appeal term
+`te_lum_t_stand`; the term can be the biggest reason they leave (`te_lum_why` 6). The modifiers last five years, under
+the six between stands, so none meets a copy of itself.
 
 ## Pulses and Traps
 

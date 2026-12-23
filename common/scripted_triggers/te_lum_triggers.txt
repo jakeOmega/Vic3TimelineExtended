@@ -99,3 +99,108 @@ te_lum_pays_soft = {
 	has_journal_entry = je_cultural_hegemony
 	has_variable = te_lum_pay_soft
 }
+
+# ---- public stands (te_lum_stand) -------------------------------------------
+# ROOT is the country, the scope the luminary, in all of these but the last.
+te_lum_would_stand = {
+	is_character_alive = yes
+	owner ?= root
+	OR = {
+		NOT = { has_variable = te_lum_st_n }
+		AND = {
+			has_variable = te_lum_st_n
+			var:te_lum_st_n < te_lum_stand_most
+		}
+	}
+	OR = {
+		te_lum_stand_peace = yes
+		te_lum_stand_hawk = yes
+		te_lum_stand_ugly = yes
+		te_lum_stand_book = yes
+	}
+}
+
+# Against the bomb, while we pay for one.
+te_lum_stand_peace = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= {
+		nuclear_program_has_programme = yes
+		has_variable = nuclear_weapons_program_funding
+		var:nuclear_weapons_program_funding > 0
+	}
+}
+
+# For it, once we could build one.
+te_lum_stand_hawk = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_jingoist_leader
+		has_ideology = ideology:ideology_fascist
+	}
+	owner ?= { nuclear_program_has_programme = yes }
+}
+
+# A nationalism that would shut others out, and a movement to lend their name to.
+te_lum_stand_ugly = {
+	has_role = character_role_te_scientist
+	OR = {
+		has_ideology = ideology:ideology_ethno_nationalist
+		has_ideology = ideology:ideology_fascist
+	}
+	owner ?= {
+		any_political_movement = { te_lum_ugly_movement = yes }
+	}
+}
+
+# A novelist, a poet or a playwright under a censor, and a movement to write for.
+te_lum_stand_book = {
+	OR = {
+		var:te_lum_job ?= 11
+		var:te_lum_job ?= 12
+		var:te_lum_job ?= 16
+	}
+	owner ?= {
+		OR = {
+			has_law = law_type:law_outlawed_dissent
+			has_law = law_type:law_censorship
+		}
+		any_political_movement = { te_lum_book_movement = yes }
+	}
+}
+
+# Somewhere would take them. Scope: character; scope:te_lum_c the same.
+te_lum_can_be_exiled = {
+	has_variable = te_lum_b_c
+	exists = var:te_lum_b_c
+	var:te_lum_b_c = { te_lum_takes = yes }
+}
+
+# Scope: political movement
+te_lum_ugly_movement = {
+	OR = {
+		is_political_movement_type = movement_cultural_majority
+		is_political_movement_type = movement_fascist
+	}
+}
+te_lum_book_movement = {
+	OR = {
+		is_political_movement_type = movement_anti_slavery
+		is_political_movement_type = movement_labor
+		is_political_movement_type = movement_socialist
+		is_political_movement_type = movement_anarchist
+		is_political_movement_type = movement_communist
+		is_political_movement_type = movement_liberal
+		is_political_movement_type = movement_radical
+		is_political_movement_type = movement_land_reform
+		is_political_movement_type = movement_feminist
+		is_political_movement_type = movement_minority_rights
+		is_political_movement_type = movement_cultural_minority
+		is_political_movement_type = movement_civil_rights
+		is_political_movement_type = movement_anti_war
+		is_political_movement_type = movement_environmental
+	}
+}

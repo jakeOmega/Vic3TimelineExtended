@@ -20,3 +20,5 @@ None of it gates a merge. Read `debug.log`, and search it for `te_lum`.
 3. A revolution's winner: its luminaries, bonuses and list are right a month after the war.
 4. The window's rows: our appeal and the chance are figures, not blanks (a `GuiScope` with a character as
    `scope:te_lum_c`, proven before only for markets and script containers).
+5. A public stand: `event te_lum_stand_events.4` can't run from the console without its scopes, so wait for one. An exiled
+   author lives in the new country the same month, and the movement holds its modifier.

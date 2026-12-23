@@ -1,0 +1,54 @@
+﻿# ============================================================================
+# LUMINARIES: the public stands' modifiers (te_lum_stand_events), five years each,
+# under the six years between two stands in a country, so none meets a copy of itself.
+# ============================================================================
+
+# Hearing a petition against the bomb out.
+te_lum_stand_heard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_nuclear_program_progress_mult = -0.1
+}
+
+# Backing a scientist who wants it.
+te_lum_stand_backed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_nuclear_program_progress_mult = 0.1
+}
+
+# An official post for a nationalist scientist.
+te_lum_stand_post = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_authority_mult = 0.05
+}
+
+# A ban lifted for one author.
+te_lum_stand_lifted = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_mult = -0.05
+}
+
+# On a political movement: a name that people respect.
+te_lum_stand_respected = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.1
+}
+
+# On a movement: a scientist denounced for it.
+te_lum_stand_denounced = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	political_movement_radicalism_add = 0.05
+	political_movement_pop_attraction_mult = -0.1
+}
+
+# On a movement: its scientist holds an office.
+te_lum_stand_endorsed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_pop_attraction_mult = 0.2
+}
+
+# On a movement: its author is banned and famous.
+te_lum_stand_famous = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	political_movement_radicalism_add = 0.05
+	political_movement_pop_attraction_mult = 0.2
+}

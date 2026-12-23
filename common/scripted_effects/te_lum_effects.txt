@@ -11,20 +11,23 @@
 #   te_lum_scan        months to the next look at the whole world
 #   te_lum_b_c         the country abroad that appeals to them most
 #   te_lum_h_<term>, te_lum_b_<term>   what home and that country come to on
-#                      field, accept, free, pay, lang, peace, ties, prize, and all
+#                      field, accept, free, pay, lang, peace, ties, prize, stand, and all
 #   te_lum_why         the biggest reason abroad leads (1 free, 2 accept,
-#                      3 field, 4 pay, 5 peace)
+#                      3 field, 4 pay, 5 peace, 6 stand)
 #   te_lum_fx_<fix>    what would keep them, in points: free, accept, field
 #                      (te_lum_fx_levels of buildings), peace; unset when none
 #   te_lum_ofr_by, te_lum_ofr_m, te_lum_ofr_soft   an open Offer a Chair: from
 #                      whom, months to the answer, set when paid in Soft Power
 #   te_lum_no (list), te_lum_no_m   who they have refused, and for how long
+#   te_lum_st_n        public stands taken (te_lum_stand)
+#   te_lum_st_c, te_lum_st_v   the country whose answer to one they remember,
+#                      and what it comes to in points; for ten years
 # On the country: te_lum_n_sci, te_lum_n_art (how many live here), te_lum_b_sci,
 # te_lum_b_art (what they count for: a Kept In one is half, a laureate two), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
 # te_lum_p, te_lum_sci (yearly), te_lum_alert (who leaves soonest), te_lum_ofr_n,
 # and a player's te_lum_rows (the window's list) with its filter, order and
-# way of paying.
+# way of paying; te_lum_st_wait while its next public stand is some years off.
 # Global: te_lum_all (list, every luminary alive), te_lum_world (how many).
 #
 # ORDER. The world's month (te_lum_world_month) runs from the global pulse and
@@ -252,6 +255,7 @@ te_lum_read = {
 	set_variable = { name = te_lum_$W$_peace value = scope:$FROM$.te_lum_t_peace }
 	set_variable = { name = te_lum_$W$_ties value = scope:$FROM$.te_lum_t_ties }
 	set_variable = { name = te_lum_$W$_prize value = scope:$FROM$.te_lum_t_prize }
+	set_variable = { name = te_lum_$W$_stand value = scope:$FROM$.te_lum_t_stand }
 	set_variable = { name = te_lum_$W$_all value = scope:$FROM$.te_lum_appeal }
 }
 
@@ -265,6 +269,7 @@ te_lum_weigh = {
 	te_lum_why_try = { TERM = field CODE = 3 }
 	te_lum_why_try = { TERM = pay CODE = 4 }
 	te_lum_why_try = { TERM = peace CODE = 5 }
+	te_lum_why_try = { TERM = stand CODE = 6 }
 	if = {
 		limit = { te_lum_gap <= 0 }
 		if = {
@@ -604,10 +609,18 @@ te_lum_birth_kind = {
 				}
 				# Scientists lean humanitarian and pacifist; every other view
 				# stays as likely as the game makes it.
+				# A few want their country strong first, or theirs alone.
 				random_list = {
-					80 = { }
+					72 = { }
 					10 = { set_ideology = ideology:ideology_pacifist }
 					10 = { set_ideology = ideology:ideology_humanitarian }
+					5 = { set_ideology = ideology:ideology_jingoist_leader }
+					3 = {
+						if = {
+							limit = { owner = { has_technology_researched = pan-nationalism } }
+							set_ideology = ideology:ideology_ethno_nationalist
+						}
+					}
 				}
 			}
 		}
@@ -660,6 +673,101 @@ te_lum_create = {
 	if = {
 		limit = { exists = scope:te_lum_new }
 		scope:te_lum_new = { set_home_state = scope:te_lum_st }
+	}
+}
+
+# ---- public stands ----------------------------------------------------------
+# One of ours may speak up (te_lum_stand_events): at most te_lum_stand_most times
+# in a career, and once in te_lum_stand_gap_years for the country. Scope: country,
+# ROOT the same.
+te_lum_stand = {
+	if = {
+		limit = {
+			NOT = { has_variable = te_lum_st_wait }
+			any_in_global_list = {
+				variable = te_lum_all
+				te_lum_would_stand = yes
+			}
+		}
+		random = {
+			chance = te_lum_stand_chance
+			random_in_global_list = {
+				variable = te_lum_all
+				limit = { te_lum_would_stand = yes }
+				save_scope_as = te_lum_c
+				if = {
+					limit = { NOT = { has_variable = te_lum_st_n } }
+					set_variable = { name = te_lum_st_n value = 0 }
+				}
+				change_variable = { name = te_lum_st_n add = 1 }
+			}
+			# A literal: a duration takes no computed value.
+			set_variable = { name = te_lum_st_wait value = yes years = 6 }
+			if = {
+				limit = { scope:te_lum_c = { te_lum_stand_peace = yes } }
+				trigger_event = { id = te_lum_stand_events.1 }
+			}
+			else_if = {
+				limit = { scope:te_lum_c = { te_lum_stand_book = yes } }
+				trigger_event = { id = te_lum_stand_events.4 }
+			}
+			else_if = {
+				limit = {
+					scope:te_lum_c = {
+						te_lum_stand_hawk = yes
+						te_lum_stand_ugly = yes
+					}
+				}
+				random_list = {
+					1 = { trigger_event = { id = te_lum_stand_events.2 } }
+					1 = { trigger_event = { id = te_lum_stand_events.3 } }
+				}
+			}
+			else_if = {
+				limit = { scope:te_lum_c = { te_lum_stand_hawk = yes } }
+				trigger_event = { id = te_lum_stand_events.2 }
+			}
+			else = {
+				trigger_event = { id = te_lum_stand_events.3 }
+			}
+		}
+	}
+}
+
+# How scope:te_lum_c takes our answer: POINTS on their appeal of this country, for
+# ten years. TT says so, since a variable shows nothing. Scope: country
+te_lum_stand_answer = {
+	custom_tooltip = {
+		text = $TT$
+		save_scope_as = te_lum_answers
+		scope:te_lum_c ?= {
+			if = {
+				limit = { is_character_alive = yes }
+				set_variable = { name = te_lum_st_c value = scope:te_lum_answers years = 10 }
+				set_variable = { name = te_lum_st_v value = $POINTS$ years = 10 }
+			}
+		}
+	}
+}
+
+# Sent out of the country, to wherever appeals to them most. Scope: country
+te_lum_stand_exile = {
+	custom_tooltip = {
+		text = te_lum_stand_exile_tt
+		save_scope_as = te_lum_home_c
+		scope:te_lum_c ?= {
+			if = {
+				limit = {
+					is_character_alive = yes
+					owner ?= scope:te_lum_home_c
+					te_lum_can_be_exiled = yes
+				}
+				set_variable = { name = te_lum_st_c value = scope:te_lum_home_c years = 10 }
+				set_variable = { name = te_lum_st_v value = te_lum_stand_hurt years = 10 }
+				var:te_lum_b_c = { save_scope_as = te_lum_dest }
+				te_lum_move = yes
+			}
+		}
 	}
 }
 
@@ -750,6 +858,7 @@ te_lum_country_month = {
 		te_lum_count = yes
 		te_lum_bonus = { K = sci MOD = te_lum_scientists }
 		te_lum_bonus = { K = art MOD = te_lum_artists }
+		te_lum_stand = yes
 	}
 	if = {
 		limit = { te_lum_births >= 12 }
@@ -953,6 +1062,7 @@ te_lum_country_teardown = {
 	remove_variable = te_lum_alert
 	remove_variable = te_lum_ofr_n
 	remove_variable = te_lum_rank
+	remove_variable = te_lum_st_wait
 	remove_variable = te_lum_p
 	remove_variable = te_lum_sci
 	if = {
