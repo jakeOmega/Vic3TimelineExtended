@@ -22,6 +22,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / "data" / "economy"
 LINE = re.compile(r"TE_LATE_START census ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
+IDLE = re.compile(r"TE_LATE_START idle ([^|]+?) \| ([A-Z0-9]{3}) (.*?) in (.+)")
 MARKET = re.compile(r"TE_LATE_START (prices|levels|staffed) ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 FIELD = re.compile(r"(\w+)=(-?[\d.]+)")
 
@@ -81,6 +82,10 @@ def main() -> int:
             print(f"{tag} prices: " + ", ".join(f"{good} {price:+.0%}" for good, price in prices))
             print(f"{tag} staff: " + ", ".join(f"{kind} {c['staffed'].get(kind, 0) / n:.0%} of {n:.0f}"
                                               for kind, n in c["levels"].items() if n))
+    print("\nStates with idle workers: the date, the share without work, people, farmland and what is free of it")
+    for path in sys.argv[1:]:
+        for m in IDLE.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):
+            print(f"{m[1]:18} {m[2]} {m[4].strip():24} {m[3]}")
     return 0
 
 

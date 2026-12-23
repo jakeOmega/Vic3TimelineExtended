@@ -10,10 +10,12 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 1. **People.** Each state gets its row's population, split by `state_pops` where known, otherwise in proportion to
    vanilla's 1836 populations. Cultures come from the row, or else from vanilla's 1836 mix. The game sorts people into
    jobs itself.
-2. **Markets.** A subject trades in its overlord's market. Territories of one owner with similar incomes are balanced
-   together and shared out by state afterwards.
+2. **Countries.** Each country is balanced by itself, subjects too, though in the game a subject trades in its overlord's
+   market. Balanced as one market, an empire got each industry wholly in one of its parts: all of Britain's builders went
+   to India and Japan had no coal mines, and when India left in the sixth test game its GDP halved within weeks.
+   Territories of one owner with similar incomes are balanced together and shared out by state afterwards.
 3. **Buildings.** A linear program picks how many levels of each building, and which production methods, make every
-   market produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
+   country produce what its people and factories use, while farm, industry and service jobs come out as the tables say.
    Each country only uses methods its technology and laws allow; poor ones use older methods than their technology does.
    Methods from the newest technology era are left out but for a few (`IN_USE`), and so are oil-fired power and
    electric arc steel (`NOT_YET`), because factories had not changed over by 1946. The game's AI and players switch to them from there.
@@ -25,7 +27,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence
    farms apart (matched against the logs of the test games, within 5% for the big countries). The program holds to that,
    and picks what each center makes to fit the buyers.
-4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between markets, and trade centers are sized to that.
+4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between countries. Trade centers are sized to what crosses the border
+   of a whole market, and sit in its leading country.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
@@ -69,7 +72,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 country's GDP, and what each building earns over its costs at a wage tied to GDP per person. Run it after a change and
 before a test game: prices should sit near base, and few buildings should lose money. With `--no-power --game <every
 debug.log>` it sets itself beside the fifth test game's first day: half of 246 prices came within 8 points, the American
-GDP within 10%, those of China and Britain at half and two thirds, because the poor there buy more services in the game.
+GDP within 10%, those of China and Britain at half and two thirds, because the poor there buy more services in the game. `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
@@ -79,7 +82,8 @@ at all. A big difference is a warning, not a mistake in itself.
 
 `debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month and each half year until
 1948: GDP, wealth, standard of living, idle workers. The six biggest economies also log their prices and how full their
-buildings are, which shows whether output is held back by buyers, workers or a missing good. `tools/read_census.py <every debug.log>` sets them beside the real
+buildings are, which shows whether output is held back by buyers, workers or a missing good. `idle` lines name the states
+where more than an eighth of the workers have no work, and the farmland still free there. `tools/read_census.py <every debug.log>` sets them beside the real
 incomes in the tables. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too
 rich, change its `gdp` in the table first.
 

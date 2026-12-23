@@ -385,14 +385,14 @@ def zones() -> list[Territory]:
     return found
 
 
-def markets(places: list[Territory]) -> dict[str, list[Territory]]:
-    """A subject trades in its overlord's market."""
+def markets(places: list[Territory], leaving: frozenset[str] = frozenset()) -> dict[str, list[Territory]]:
+    """A subject trades in its overlord's market, but for those in `leaving`."""
     over = {r["subject"]: r["overlord"] for g in GROUPS for r in build_map.read_table(DATA / "subjects" / f"{g}.csv")
             if r["type"] != "tributary"}
     found: dict[str, list[Territory]] = defaultdict(list)
     for t in places:
         tag = t.owner
-        while tag in over:
+        while tag in over and tag not in leaving:
             tag = over[tag]
         found[tag].append(t)
     return found
@@ -606,6 +606,15 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
     return flows
 
 
+def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
+    """{overlord or independent country: the trade centers that carry what its whole market buys and sells abroad}."""
+    net: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
+    for tag, flow in flows.items():
+        for good, amount in flow.items():
+            net[within[tag]][good] += amount
+    return {tag: sum(map(abs, flow.values())) / FREIGHT for tag, flow in net.items()}
+
+
 def arms() -> dict[str, dict[str, float]]:
     """{country: the goods its armies and fleets use a week}, from data/forces."""
     found: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
@@ -645,7 +654,12 @@ def solved(job: tuple[list[Territory], dict[str, float]]) -> tuple[dict, list]:
 @cache
 def world() -> tuple[list[Territory], dict, dict, dict]:
     places = zones()
-    found = markets(places)
+    # Each country is balanced by itself, subjects too. Balanced with its overlord, each industry went wholly to one of them
+    # (all of Britain's builders to India), and every part of an empire fell short the day it left
+    found: dict[str, list[Territory]] = defaultdict(list)
+    for t in places:
+        found[t.owner].append(t)
+    within = {t.owner: tag for tag, members in markets(places).items() for t in members}
     people: dict[str, float] = defaultdict(float)
     for t in places:
         people[t.owner] += t.population
@@ -656,11 +670,11 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
                 for tag, members in found.items()}
 
     def balance(flows: dict[str, dict[str, float]]) -> dict[str, dict[str, tuple[float, float]]]:
-        """Every market with what it trades, and the ships its trade centers fill."""
+        """Every country with what it trades, and the ships its trade centers fill."""
         jobs = []
         for tag, members in found.items():
             flow, need = flows.get(tag, {}), dict(needs_of[tag])
-            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * sum(map(abs, flow.values())) / FREIGHT
+            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * traders(flows, within).get(tag, 0)
             jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()}))
         books = {}
         for (tag, members), (book, answers) in zip(found.items(), pool.map(solved, jobs)):
@@ -938,7 +952,7 @@ def outputs() -> dict[Path, str]:
         for s, n in zone.people.items():
             if n > (center.get(zone.owner + "=") or 0):
                 center[zone.owner], center[zone.owner + "="] = s, n
-    traders: dict[str, int] = {tag: round(sum(map(abs, flow.values())) / FREIGHT) for tag, flow in flows.items()}
+    houses = {tag: round(n) for tag, n in traders(flows, {t.owner: tag for tag, members in markets(places).items() for t in members}).items()}
     people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     wealth: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     built: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
@@ -959,9 +973,9 @@ def outputs() -> dict[Path, str]:
             people[area[s]][s].append("\t\t}")
             read = part_of[s].literacy
             wealth[area[s]][s].append(f"{head} te_late_start_people = {{ WEALTH = {part_of[s].wealth:.0f} LITERACY = {read:.2f} }} }}")
-            if tag in traders and s == center[tag] and traders[tag]:
+            if houses.get(tag) and s == center[tag]:
                 kinds = ways("building_trade_center", zone.techs, zone.laws, zone.income)
-                sites[s].append(Site("building_trade_center", traders[tag], kinds[-1].methods))
+                sites[s].append(Site("building_trade_center", houses[tag], kinds[-1].methods))
             if not sites[s]:
                 continue
             everything[tag, s] = sites[s]

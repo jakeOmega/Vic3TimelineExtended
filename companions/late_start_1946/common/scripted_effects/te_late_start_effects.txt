@@ -178,6 +178,18 @@ te_late_start_log_markets = {
 	}
 }
 
+# With each census: the states where more than an eighth of the workers have no work, though land may lie free. The
+# engine's rate is over all people, a quarter of whom work.
+te_late_start_log_idle = {
+	every_state = {
+		limit = {
+			state_unemployment_rate > 0.03
+			state_population > 1000000
+		}
+		debug_log = "TE_LATE_START idle [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetState.GetOwner.GetTagName] idle=[THIS.ScriptValue('te_late_start_state_idle')|3] people=[THIS.ScriptValue('te_late_start_state_people')|0] land=[THIS.ScriptValue('te_late_start_state_land')|0] free=[THIS.ScriptValue('te_late_start_state_free_land')|0] in [THIS.GetState.GetNameNoFormatting]"
+	}
+}
+
 # Any scope: TAG's nuclear program starts with STEPS of funding, once, as soon as it has the entry.
 te_late_start_fund_nuclear_program = {
 	if = {

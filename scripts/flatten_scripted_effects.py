@@ -12,7 +12,7 @@ What is flattened: an effect whose name appears exactly once in the mod's script
 call (`name = yes`, or `name = { K = v ... }` with only plain `K = v` pairs that pass every `$PARAM$` the body uses).
 What is kept: a name vanilla also defines, one a name built from a parameter could spell (`te_x_$KEY$ = yes`), one
 passed by name as a value, a recursive one, one whose body has `[[PARAM]` blocks or any `$` that is not a plain
-`$PARAM$` or `$PARAM|default$`, and the names in `KEEP` (the QA harness and the console call them by name).
+`$PARAM$` or `$PARAM|default$`, and the names in `KEEP` (the QA harness, the console or a companion mod uses them by name).
 
 Line numbers are kept: the body goes on the line of the call, comments dropped and whitespace folded, followed by as
 many blank lines as the call spanned, and a definition is replaced by as many blank lines as it had. So a line the
@@ -44,8 +44,9 @@ SCRIPT_DIRS = ("common", "events")
 EFFECTS_DIR = Path("common") / "scripted_effects"
 OUT_DIR = REPO_ROOT / "build" / "flat"
 
-# Names a session outside the mod's own script calls: the QA harness's setups and the console. Kept as effects.
-KEEP: frozenset[str] = frozenset()
+# Names a session outside the mod's own script calls (the QA harness's setups and the console), and names a companion mod
+# replaces by a file of the same path (companions/late_start_1946). Kept as effects.
+KEEP: frozenset[str] = frozenset({"te_demog_start_ring"})
 
 _IDENT = re.compile(r"(?<![\w$.:@])[A-Za-z_][A-Za-z0-9_]*(?![\w$])")
 _PARAM = re.compile(r"\$([A-Za-z0-9_]+)(?:\|([^$]*))?\$")

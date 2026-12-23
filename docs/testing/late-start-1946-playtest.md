@@ -26,6 +26,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
+| `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
@@ -41,6 +42,17 @@ beside the real incomes.
   standards sank from the second month, and peasants rose in every big country (3% to 18% in the US). The market lines are
   new since: gluts would mean too few buyers, shortages a good the building model missed, and half-empty buildings with
   normal prices too few workers.
+- **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
+  time from the lobby to the map with an earlier test game's.
+- **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
+  has a notch at the men of the war.
+- **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
+  is headed.
+- **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
+  India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
+  the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
+- **Idle workers in China.** 17% there in every game, while farms stand partly empty. The `TE_LATE_START idle` lines say in
+  which states, and whether they have free farmland.
 - **Laws after a month.** A country's laws still match `data/nations/`. The main mod's consistency sweep runs monthly and
   may replace a pair it doesn't allow.
 - **Unemployment and prices in the first year.** Goods at the price cap in the US, Soviet, Chinese or Indian market mean
