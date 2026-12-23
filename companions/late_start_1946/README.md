@@ -10,3 +10,13 @@ carries three `TE_SELF_CHECK` lines: `late_start_date`, `late_start_setup` and, 
 - The full history will list the `common/history/*` folders it rewrites under `replace_paths` in
   `.metadata/metadata.json`, which drops vanilla's files there. The Workshop mod Cold War Era (1950) works this
   way on game 1.15.3; use it as a reference for the method only, not its files.
+
+## The political map
+
+`data/state_owners.csv` says who owns each state on January 1, 1946, with the reason where it isn't obvious. Edit a
+row, then run `python3 companions/late_start_1946/tools/build_states.py` to rewrite `common/history/states/`. The
+script's header explains the `splits` column. A split by longitude and latitude in a state that had none also needs
+`build_states.py centers <the game's map_data/provinces.png>`, and `build_states.py map` draws the result.
+`test_late_start_1946.py` checks that every province has one owner and that the history file is current.
+
+Populations, buildings, countries and treaties are still vanilla's 1836 ones, so **this branch isn't playable yet**.
