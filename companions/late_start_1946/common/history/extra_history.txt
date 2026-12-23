@@ -1,0 +1,127 @@
+﻿# The 1946 start's version of Vic3TimelineExtended's file of the same name, which it replaces: that one gives every
+# country the laws of 1836. Here the laws come from history/countries, so this keeps only what the main mod's systems
+# need set up in any new game, and the interest groups' ideologies that vanilla's history/global fits to the laws.
+GLOBAL = {
+	every_country = {
+		set_variable = {
+			name = nuclear_weapon_stockpile
+			value = 0
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law = law_type:law_statutory_courts
+					has_law = law_type:law_constitutional_review
+				}
+				country_has_voting_franchise = yes
+			}
+			set_variable = { name = te_judicial_independence value = 50 }
+		}
+		# Fitting ideologies to laws, as vanilla does
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_slavery_banned } }
+			ig:ig_landowners ?= { add_ideology = ideology_pro_slavery }
+		}
+		if = {
+			limit = {
+				country_has_monarchy_law = no
+				ig:ig_landowners ?= { has_ideology = ideology:ideology_paternalistic }
+			}
+			ig:ig_landowners ?= {
+				remove_ideology = ideology_paternalistic
+				add_ideology = ideology_republican_paternalistic
+			}
+		}
+		if = {
+			limit = { country_has_monarchy_law = no }
+			ig:ig_intelligentsia ?= {
+				remove_ideology = ideology_constitutionalist
+				add_ideology = ideology_republican
+			}
+		}
+		if = {
+			limit = {
+				OR = {
+					has_law_or_variant = law_type:law_traditionalism
+					has_law_or_variant = law_type:law_isolationism
+				}
+			}
+			ig:ig_petty_bourgeoisie ?= { add_ideology = ideology_mercantile }
+		}
+		if = {
+			limit = {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+				}
+			}
+			ig:ig_devout ?= { add_ideology = ideology_islamic_inheritance }
+		}
+	}
+	# Two bombs could be made ready at the end of 1945, going by the Natural Resources Defense Council's estimates
+	c:USA ?= {
+		set_variable = {
+			name = nuclear_weapon_stockpile
+			value = 2
+		}
+	}
+	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
+	# pulse ranks each country's parties.
+	te_late_start_first_past_the_post = { TAG = USA }
+	te_late_start_first_past_the_post = { TAG = GBR }
+	te_late_start_first_past_the_post = { TAG = CAN }
+	te_late_start_first_past_the_post = { TAG = NZL }
+	te_late_start_first_past_the_post = { TAG = SAF }
+	c:USA ?= {
+		set_variable = te_fptp_two_majors
+		set_variable = te_fptp_major_conservative_party
+		set_variable = te_fptp_major_liberal_party
+	}
+	# Variables vanilla's history/global sets in every new game
+	every_country = {
+		limit = {
+			has_law = law_type:law_monarchy
+			has_law_or_variant = law_type:law_autocracy
+		}
+		set_variable = king_in_parliament_possible
+	}
+	set_global_variable = { name = num_coups value = 0 }
+	set_global_variable = { name = failed_coups value = 0 }
+	set_global_variable = { name = successful_coups value = 0 }
+	set_global_variable = { name = number_of_mega_earthquakes value = 0 }
+	set_global_variable = { name = number_of_mega_floods value = 0 }
+	set_global_variable = { name = number_of_mega_eruptions value = 0 }
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+		set_variable = { name = district_of_columbia value = yes }
+	}
+	s:STATE_WEST_VIRGINIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+	}
+	# Grand Monuments: founding years, and every country standing at the start marked
+	gm_com_seed = yes
+	# Demographics: the countries where most couples already limited their families
+	c:FRA ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GBR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:USA ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:CAN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:AST ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NZL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:SWE ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NOR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:DEN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:FIN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:ICL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:BEL ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:NET ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:LUX ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:SWI ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:AUS ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GFR ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GUK ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GUS ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:GSV ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:CZH ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:HUN ?= { add_modifier = { name = te_demog_family_limitation } }
+	c:ITA ?= { add_modifier = { name = te_demog_family_limitation } }
+}

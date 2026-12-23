@@ -211,9 +211,18 @@ def economy_problems(group: str) -> list[str]:
     return found
 
 
+def capitals() -> dict[str, str]:
+    """{country: the state its capital is in}. Some definitions give none, and others the capital of 1836."""
+    return {r["tag"]: r["state"] for r in build_map.read_table(DATA / "capitals.csv")}
+
+
 def problems() -> list[str]:
     found, seen = [], []
     homes = home_groups()
+    held = build_map.ownership()
+    found += [f"capitals: {tag} does not hold {state}" for tag, state in capitals().items()
+              if tag not in {t.rstrip("*") for t in held.get(state, ())}]
+    found += [f"capitals: no row for {tag}" for tag in sorted(homes.keys() - capitals().keys())]
     for group in GROUPS:
         keys = {s["key"] for s in build_map.read_table(DATA / "sources" / f"{group}.csv")}
         for row in read_rows("nations", group):
@@ -239,6 +248,8 @@ def render(group: str) -> str:
         lines.append(f"\tc:{row['tag']} ?= {{")
         if row["tag"] in types:
             lines.append(f"\t\tset_country_type = {types[row['tag']]}")
+        if row["tag"] in capitals():
+            lines.append(f"\t\tset_capital = STATE_{capitals()[row['tag']]}")
         known = nation_techs(row)
         eras = [e for e in range(1, 7) if {t for t, (era, _, _) in technologies().items() if era == e} <= known]
         lines += [f"\t\tadd_era_researched = era_{e}" for e in eras]
