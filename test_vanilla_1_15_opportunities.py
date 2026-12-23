@@ -302,7 +302,7 @@ class FormalNamesTest(unittest.TestCase):
     def test_every_tag_has_a_def_key(self):
         defs = _text("common/country_definitions/te_formable_countries.txt")
         tags = re.findall(r"(?m)^([A-Z][A-Z0-9]{2}) = \{", defs)
-        self.assertEqual(len(tags), 10)
+        self.assertEqual(len(tags), 30)
         loc = _all_loc()
         for tag in tags:
             with self.subTest(tag=tag):
