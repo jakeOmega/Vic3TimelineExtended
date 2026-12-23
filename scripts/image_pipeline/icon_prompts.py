@@ -1618,13 +1618,13 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_selective_immigration": {"subject": "a small closed passport booklet with a plain band, lying on a thick rolled diploma tied with a wide ribbon", "seed": 2},
         "law_national_quotas": {"subject": "a chunky wooden abacus with a thick dark frame and rows of large round beads", "seed": 2},
         # Children's Rights (a vanilla group).
-        "law_compulsory_secondary_education": {"subject": "a pair of thick brass drawing compasses and a wooden set square lying on a thick plain closed leather book", "seed": 1},
+        "law_compulsory_secondary_education": {"subject": "a stack of three thick plain closed leather books with a large wooden set square leaning against it", "seed": None},
         # Labor Associations (a vanilla group).
         "law_sectoral_bargaining": {"subject": "two thick fountain pens crossed over one thick closed leather-bound agreement with a wide ribbon marker", "seed": 3},
         # Citizenship (a vanilla group).
         "law_confessional_citizenship": {"subject": "a thick closed leather book with a brass clasp resting on a small closed passport booklet, a string of large wooden prayer beads looped around both", "seed": 2},
         "law_service_citizenship": {"subject": "a neatly folded dark olive soldier's tunic with brass buttons, a plain round brass medal on a wide ribbon lying on top", "seed": 3},
-        "law_proprietary_citizenship": {"subject": "a large heavy iron house key lying across a thick rolled tan deed closed with a plain round wax seal", "seed": 3},
+        "law_proprietary_citizenship": {"subject": "a small brown brick house with a large heavy iron key leaning against its front", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll
@@ -3365,6 +3365,7 @@ ICONS: dict[str, dict[str, dict]] = {
         "pm_nanobot_assemblers": {"subject": "a swarm of tiny nanobots assembling a big wrench", "seed": 3},
         "pm_nanorobots": {"subject": "a cloud of tiny glowing nanorobots forming the shape of a hand", "seed": 0},
         "pm_consciousness_network_open": {"subject": "a ring of human heads in profile linked by glowing lines, an open hand at the centre", "seed": 3, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
+        "pm_consciousness_network_communion": {"subject": "a ring of human heads in profile linked by glowing lines, one big lit candle at the centre", "seed": None, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_consciousness_network_social_control": {"subject": "one big open eye above a ring of human heads linked by glowing lines", "seed": 1, "color": (260, 208, 252), "color_bottom": (198, 93, 215)},
         "pm_programmable_fibers": {"subject": "a spool of thread whose loose end dissolves into a cloud of small cubes", "seed": 3},
         "pm_programmable_food_synthesis": {"subject": "a dinner plate with a meal half dissolved into a cloud of small cubes", "seed": 1},
@@ -3889,6 +3890,13 @@ ICONS: dict[str, dict[str, dict]] = {
                       "now": f"{_GI}/ch_icons/specialty_science.dds"},
         "artist": {"subject": "a round brown clay jar holding three thick paintbrushes with red, blue and yellow tips", "seed": 2,
                    "now": f"{_GI}/ch_icons/specialty_art.dds"},
+        # The pioneers (docs/systems/luminaries_gui_icons.md). No compass for the explorer: it letters its dial.
+        "explorer": {"subject": "an empty tan pith helmet with a wide brown leather band, resting on a thick coiled rope", "seed": None,
+                     "now": f"{_GI}/character_trait_icons/explorer.dds"},
+        "aviator": {"subject": "an empty brown leather flying cap with a pair of large round brass goggles on its brow", "seed": None,
+                    "now": f"{_GI}/goods_icons/aeroplanes.dds"},
+        "astronaut": {"subject": "an empty round silver-grey space helmet with a large gold visor and a thick orange collar ring", "seed": None,
+                      "now": f"{_GI}/ch_icons/specialty_space.dds"},
         "world": {"subject": "a small globe showing the Earth's green continents and blue oceans, on a brass stand, with one thick gold laurel branch curving around its foot", "seed": 2,
                   "now": f"{_GI}/ch_icons/specialty_tourism.dds"},
         "next": {"subject": "a thick five-pointed gold star resting in an open dark blue velvet jewel box", "seed": 3,
