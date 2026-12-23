@@ -11,7 +11,7 @@ he_enable_admin_focus = {
 	desc = "HE_ENABLE_ADMIN_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_admin }
 	}
@@ -71,7 +71,7 @@ he_disable_admin_focus = {
 	desc = "HE_DISABLE_ADMIN_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_admin
 	}
@@ -100,7 +100,7 @@ he_enable_diplo_focus = {
 	desc = "HE_ENABLE_DIPLO_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_diplo }
 	}
@@ -164,7 +164,7 @@ he_disable_diplo_focus = {
 	desc = "HE_DISABLE_DIPLO_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_diplo
 	}
@@ -193,7 +193,7 @@ he_enable_military_focus = {
 	desc = "HE_ENABLE_MILITARY_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_military }
 	}
@@ -257,7 +257,7 @@ he_disable_military_focus = {
 	desc = "HE_DISABLE_MILITARY_FOCUS_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_military
 	}
@@ -286,7 +286,7 @@ he_enable_progressive = {
 	desc = "HE_ENABLE_PROGRESSIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_progressive }
 	}
@@ -342,7 +342,7 @@ he_disable_progressive = {
 	desc = "HE_DISABLE_PROGRESSIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_progressive
 	}
@@ -371,7 +371,7 @@ he_enable_conservative = {
 	desc = "HE_ENABLE_CONSERVATIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_conservative }
 	}
@@ -427,7 +427,7 @@ he_disable_conservative = {
 	desc = "HE_DISABLE_CONSERVATIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_conservative
 	}
@@ -456,7 +456,7 @@ he_enable_radical = {
 	desc = "HE_ENABLE_RADICAL_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_radical }
 	}
@@ -517,7 +517,7 @@ he_disable_radical = {
 	desc = "HE_DISABLE_RADICAL_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_radical
 	}
@@ -546,7 +546,7 @@ he_enable_moderate = {
 	desc = "HE_ENABLE_MODERATE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_moderate }
 	}
@@ -607,7 +607,7 @@ he_disable_moderate = {
 	desc = "HE_DISABLE_MODERATE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_moderate
 	}
@@ -636,7 +636,7 @@ he_enable_regressive = {
 	desc = "HE_ENABLE_REGRESSIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		NOT = { has_variable = heir_ed_focus_regressive }
 	}
@@ -693,7 +693,7 @@ he_disable_regressive = {
 	desc = "HE_DISABLE_REGRESSIVE_DESC"
 
 	visible = {
-		has_law = law_type:law_monarchy
+		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_regressive
 	}

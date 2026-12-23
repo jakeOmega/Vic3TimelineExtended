@@ -3,10 +3,8 @@
 # =============================================================================
 # Vanilla's 99_ship_name_definitions_fallbacks.txt only lists vanilla
 # ship_type_* values in its allowed_ship_types blocks, so mod-added ships
-# (asw_destroyer, nuclear_submarine, guided_missile_ship, nuclear_supercarrier,
-# arsenal_ship, expeditionary_sea_base, hypersonic_missile_platform,
-# pulsed_laser_escort, swarm_coordination_vessel) match no fallback and ship
-# unnamed.
+# match no fallback and ship unnamed. Every ship type the mod adds must be in one
+# of the groups below, by its ship_group (test_ship_name_fallbacks.py).
 #
 # These entries reuse vanilla loc keys (shipname_default_format,
 # shipname_fallback_ordinal_generic, shipname_fallback_submarine) and the
@@ -29,6 +27,8 @@ shipname_fallback_ordinal_te_capital_ships = {
 	allowed_ship_types = {
 		ship_type_arsenal_ship
 		ship_type_hypersonic_missile_platform
+		ship_type_stealth_battlecruiser
+		ship_type_antimatter_battleship
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -55,6 +55,12 @@ shipname_fallback_ordinal_te_cruisers = {
 		ship_type_expeditionary_sea_base
 		ship_type_pulsed_laser_escort
 		ship_type_swarm_coordination_vessel
+		ship_type_fleet_carrier
+		ship_type_amphibious_assault_ship
+		ship_type_marine_assault_ship
+		ship_type_expeditionary_fast_transport
+		ship_type_networked_air_defense_cruiser
+		ship_type_orbital_support_amphibious_mothership
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -102,6 +108,8 @@ shipname_fallback_ordinal_te_submarine = { # S-1
 
 	allowed_ship_types = {
 		ship_type_nuclear_submarine
+		ship_type_stealth_attack_submarine
+		ship_type_autonomous_swarm_submarine
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -126,6 +134,8 @@ shipname_fallback_te_capital_ships_high = {
 	allowed_ship_types = {
 		ship_type_arsenal_ship
 		ship_type_hypersonic_missile_platform
+		ship_type_stealth_battlecruiser
+		ship_type_antimatter_battleship
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -146,6 +156,8 @@ shipname_fallback_te_capital_ships_medium = {
 	allowed_ship_types = {
 		ship_type_arsenal_ship
 		ship_type_hypersonic_missile_platform
+		ship_type_stealth_battlecruiser
+		ship_type_antimatter_battleship
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -166,6 +178,8 @@ shipname_fallback_te_capital_ships_low = {
 	allowed_ship_types = {
 		ship_type_arsenal_ship
 		ship_type_hypersonic_missile_platform
+		ship_type_stealth_battlecruiser
+		ship_type_antimatter_battleship
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -189,6 +203,12 @@ shipname_fallback_te_cruisers_high = {
 		ship_type_expeditionary_sea_base
 		ship_type_pulsed_laser_escort
 		ship_type_swarm_coordination_vessel
+		ship_type_fleet_carrier
+		ship_type_amphibious_assault_ship
+		ship_type_marine_assault_ship
+		ship_type_expeditionary_fast_transport
+		ship_type_networked_air_defense_cruiser
+		ship_type_orbital_support_amphibious_mothership
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -211,6 +231,12 @@ shipname_fallback_te_cruisers_medium = {
 		ship_type_expeditionary_sea_base
 		ship_type_pulsed_laser_escort
 		ship_type_swarm_coordination_vessel
+		ship_type_fleet_carrier
+		ship_type_amphibious_assault_ship
+		ship_type_marine_assault_ship
+		ship_type_expeditionary_fast_transport
+		ship_type_networked_air_defense_cruiser
+		ship_type_orbital_support_amphibious_mothership
 	}
 
 	clone_properties = shipname_prefixes_clone_template
@@ -233,6 +259,12 @@ shipname_fallback_te_cruisers_low = {
 		ship_type_expeditionary_sea_base
 		ship_type_pulsed_laser_escort
 		ship_type_swarm_coordination_vessel
+		ship_type_fleet_carrier
+		ship_type_amphibious_assault_ship
+		ship_type_marine_assault_ship
+		ship_type_expeditionary_fast_transport
+		ship_type_networked_air_defense_cruiser
+		ship_type_orbital_support_amphibious_mothership
 	}
 
 	clone_properties = shipname_prefixes_clone_template
