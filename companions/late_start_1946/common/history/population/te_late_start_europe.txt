@@ -203,7 +203,7 @@ POPULATION = {
 		region_state:RUS = { te_late_start_people = { WEALTH = 11 LITERACY = 0.93 } }
 	}
 	s:STATE_EAST_SWITZERLAND = {
-		region_state:SWI = { te_late_start_people = { WEALTH = 21 LITERACY = 0.99 } }
+		region_state:SWI = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
 	}
 	s:STATE_ELBE = {
 		region_state:GUK = { te_late_start_people = { WEALTH = 14 LITERACY = 0.99 } }
@@ -249,16 +249,16 @@ POPULATION = {
 		region_state:NET = { te_late_start_people = { WEALTH = 18 LITERACY = 0.98 } }
 	}
 	s:STATE_GOTALAND = {
-		region_state:SWE = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
+		region_state:SWE = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
 	}
 	s:STATE_GOTLAND = {
-		region_state:SWE = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
+		region_state:SWE = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
 	}
 	s:STATE_GREATER_POLAND = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_GREENLAND = {
-		region_state:DEN = { te_late_start_people = { WEALTH = 11 LITERACY = 0.85 } }
+		region_state:DEN = { te_late_start_people = { WEALTH = 11 LITERACY = 0.95 } }
 	}
 	s:STATE_GUYENNE = {
 		region_state:FRA = { te_late_start_people = { WEALTH = 17 LITERACY = 0.97 } }
@@ -361,7 +361,7 @@ POPULATION = {
 		region_state:SPA = { te_late_start_people = { WEALTH = 14 LITERACY = 0.81 } }
 	}
 	s:STATE_LESSER_POLAND = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_LITHUANIA = {
 		region_state:RUS = { te_late_start_people = { WEALTH = 12 LITERACY = 0.88 } }
@@ -395,7 +395,7 @@ POPULATION = {
 		region_state:GBR = { te_late_start_people = { WEALTH = 12 LITERACY = 0.58 } }
 	}
 	s:STATE_MAZOVIA = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_MECKLENBURG = {
 		region_state:GSV = { te_late_start_people = { WEALTH = 14 LITERACY = 0.99 } }
@@ -443,7 +443,7 @@ POPULATION = {
 		region_state:FRA = { te_late_start_people = { WEALTH = 17 LITERACY = 0.97 } }
 	}
 	s:STATE_NORRLAND = {
-		region_state:SWE = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
+		region_state:SWE = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
 	}
 	s:STATE_NORTHERN_NORWAY = {
 		region_state:NOR = { te_late_start_people = { WEALTH = 18 LITERACY = 0.99 } }
@@ -507,7 +507,7 @@ POPULATION = {
 		region_state:POL = { te_late_start_people = { WEALTH = 12 LITERACY = 0.92 } }
 	}
 	s:STATE_POSEN = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_PROVENCE = {
 		region_state:FRA = { te_late_start_people = { WEALTH = 17 LITERACY = 0.97 } }
@@ -550,7 +550,7 @@ POPULATION = {
 		region_state:GSV = { te_late_start_people = { WEALTH = 14 LITERACY = 0.99 } }
 	}
 	s:STATE_SCANIA = {
-		region_state:SWE = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
+		region_state:SWE = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
 	}
 	s:STATE_SCHLESWIG_HOLSTEIN = {
 		region_state:DEN = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
@@ -593,7 +593,7 @@ POPULATION = {
 		region_state:RUS = { te_late_start_people = { WEALTH = 14 LITERACY = 0.83 } }
 	}
 	s:STATE_SVEALAND = {
-		region_state:SWE = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
+		region_state:SWE = { te_late_start_people = { WEALTH = 19 LITERACY = 0.99 } }
 	}
 	s:STATE_SYRDARYA = {
 		region_state:RUS = { te_late_start_people = { WEALTH = 13 LITERACY = 0.75 } }
@@ -653,7 +653,7 @@ POPULATION = {
 		region_state:ITA = { te_late_start_people = { WEALTH = 16 LITERACY = 0.94 } }
 	}
 	s:STATE_UPPER_ANDALUSIA = {
-		region_state:GBR = { te_late_start_people = { WEALTH = 17 LITERACY = 0.85 } }
+		region_state:GBR = { te_late_start_people = { WEALTH = 17 LITERACY = 0.68 } }
 		region_state:SPA = { te_late_start_people = { WEALTH = 14 LITERACY = 0.81 } }
 	}
 	s:STATE_UPPER_SILESIA = {
@@ -721,17 +721,17 @@ POPULATION = {
 		region_state:GBR = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
 	}
 	s:STATE_WEST_GALICIA = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_WEST_KARELIA = {
 		region_state:FIN = { te_late_start_people = { WEALTH = 17 LITERACY = 0.98 } }
 		region_state:RUS = { te_late_start_people = { WEALTH = 14 LITERACY = 0.86 } }
 	}
 	s:STATE_WEST_PRUSSIA = {
-		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.78 } }
+		region_state:POL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.83 } }
 	}
 	s:STATE_WEST_SWITZERLAND = {
-		region_state:SWI = { te_late_start_people = { WEALTH = 21 LITERACY = 0.99 } }
+		region_state:SWI = { te_late_start_people = { WEALTH = 20 LITERACY = 0.99 } }
 	}
 	s:STATE_WURTTEMBERG = {
 		region_state:GFR = { te_late_start_people = { WEALTH = 14 LITERACY = 0.99 } }

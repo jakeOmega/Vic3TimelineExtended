@@ -166,8 +166,8 @@ POPS = {
 	}
 	s:STATE_BANAT = {
 		region_state:ROM = {
-			create_pop = { culture = romanian size = 617500 }
-			create_pop = { culture = hungarian size = 161500 }
+			create_pop = { culture = romanian size = 627000 }
+			create_pop = { culture = hungarian size = 152000 }
 			create_pop = { culture = szekely size = 76000 }
 			create_pop = { culture = south_german size = 57000 }
 			create_pop = { culture = ashkenazi size = 19000 }
@@ -197,8 +197,8 @@ POPS = {
 	}
 	s:STATE_BEKES = {
 		region_state:ROM = {
-			create_pop = { culture = romanian size = 422500 }
-			create_pop = { culture = hungarian size = 110500 }
+			create_pop = { culture = romanian size = 429000 }
+			create_pop = { culture = hungarian size = 104000 }
 			create_pop = { culture = szekely size = 52000 }
 			create_pop = { culture = south_german size = 39000 }
 			create_pop = { culture = ashkenazi size = 13000 }
@@ -238,8 +238,8 @@ POPS = {
 			create_pop = { culture = polish size = 49760 }
 		}
 		region_state:POL = {
-			create_pop = { culture = north_german size = 191160 }
-			create_pop = { culture = polish size = 159300 }
+			create_pop = { culture = north_german size = 177000 }
+			create_pop = { culture = polish size = 173460 }
 			create_pop = { culture = ukrainian size = 3540 }
 		}
 	}
@@ -531,8 +531,8 @@ POPS = {
 	}
 	s:STATE_EAST_PRUSSIA = {
 		region_state:POL = {
-			create_pop = { culture = north_german size = 218700 }
-			create_pop = { culture = polish size = 182250 }
+			create_pop = { culture = north_german size = 202500 }
+			create_pop = { culture = polish size = 198450 }
 			create_pop = { culture = ukrainian size = 4050 }
 		}
 		region_state:RUS = {
@@ -667,8 +667,8 @@ POPS = {
 	}
 	s:STATE_GREATER_POLAND = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 2493750 }
-			create_pop = { culture = north_german size = 52500 }
+			create_pop = { culture = polish size = 2509500 }
+			create_pop = { culture = north_german size = 36750 }
 			create_pop = { culture = ukrainian size = 52500 }
 			create_pop = { culture = ashkenazi size = 26250 }
 		}
@@ -864,10 +864,10 @@ POPS = {
 	}
 	s:STATE_KOSOVO = {
 		region_state:YUG = {
-			create_pop = { culture = bulgarian size = 297560 }
+			create_pop = { culture = bulgarian size = 304480 }
 			create_pop = { culture = albanian size = 262960 }
 			create_pop = { culture = serb size = 83040 }
-			create_pop = { culture = turkish size = 48440 }
+			create_pop = { culture = turkish size = 41520 }
 		}
 	}
 	s:STATE_KOSTROMA = {
@@ -946,8 +946,8 @@ POPS = {
 	}
 	s:STATE_LESSER_POLAND = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 3325000 }
-			create_pop = { culture = north_german size = 70000 }
+			create_pop = { culture = polish size = 3346000 }
+			create_pop = { culture = north_german size = 49000 }
 			create_pop = { culture = ukrainian size = 70000 }
 			create_pop = { culture = ashkenazi size = 35000 }
 		}
@@ -985,8 +985,8 @@ POPS = {
 			create_pop = { culture = polish size = 3280 }
 		}
 		region_state:POL = {
-			create_pop = { culture = north_german size = 1067580 }
-			create_pop = { culture = polish size = 889650 }
+			create_pop = { culture = north_german size = 988500 }
+			create_pop = { culture = polish size = 968730 }
 			create_pop = { culture = ukrainian size = 19770 }
 		}
 	}
@@ -1027,8 +1027,8 @@ POPS = {
 	}
 	s:STATE_MAZOVIA = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 3422850 }
-			create_pop = { culture = north_german size = 72060 }
+			create_pop = { culture = polish size = 3444468 }
+			create_pop = { culture = north_german size = 50442 }
 			create_pop = { culture = ukrainian size = 72060 }
 			create_pop = { culture = ashkenazi size = 36030 }
 		}
@@ -1176,8 +1176,8 @@ POPS = {
 	}
 	s:STATE_NORTHERN_TRANSYLVANIA = {
 		region_state:ROM = {
-			create_pop = { culture = romanian size = 1657500 }
-			create_pop = { culture = hungarian size = 433500 }
+			create_pop = { culture = romanian size = 1683000 }
+			create_pop = { culture = hungarian size = 408000 }
 			create_pop = { culture = szekely size = 204000 }
 			create_pop = { culture = south_german size = 153000 }
 			create_pop = { culture = ashkenazi size = 51000 }
@@ -1322,15 +1322,15 @@ POPS = {
 			create_pop = { culture = polish size = 4690 }
 		}
 		region_state:POL = {
-			create_pop = { culture = north_german size = 492480 }
-			create_pop = { culture = polish size = 410400 }
+			create_pop = { culture = north_german size = 456000 }
+			create_pop = { culture = polish size = 446880 }
 			create_pop = { culture = ukrainian size = 9120 }
 		}
 	}
 	s:STATE_POSEN = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 2102350 }
-			create_pop = { culture = north_german size = 44260 }
+			create_pop = { culture = polish size = 2115628 }
+			create_pop = { culture = north_german size = 30982 }
 			create_pop = { culture = ukrainian size = 44260 }
 			create_pop = { culture = ashkenazi size = 22130 }
 		}
@@ -1472,10 +1472,10 @@ POPS = {
 	}
 	s:STATE_SKOPIA = {
 		region_state:YUG = {
-			create_pop = { culture = bulgarian size = 476010 }
+			create_pop = { culture = bulgarian size = 487080 }
 			create_pop = { culture = albanian size = 420660 }
 			create_pop = { culture = serb size = 132840 }
-			create_pop = { culture = turkish size = 77490 }
+			create_pop = { culture = turkish size = 66420 }
 		}
 	}
 	s:STATE_SLAVONIA = {
@@ -1514,8 +1514,8 @@ POPS = {
 	}
 	s:STATE_SOUTHERN_TRANSYLVANIA = {
 		region_state:ROM = {
-			create_pop = { culture = romanian size = 1527500 }
-			create_pop = { culture = hungarian size = 399500 }
+			create_pop = { culture = romanian size = 1551000 }
+			create_pop = { culture = hungarian size = 376000 }
 			create_pop = { culture = szekely size = 188000 }
 			create_pop = { culture = south_german size = 141000 }
 			create_pop = { culture = ashkenazi size = 47000 }
@@ -1742,8 +1742,8 @@ POPS = {
 	}
 	s:STATE_UPPER_SILESIA = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 2453400 }
-			create_pop = { culture = north_german size = 366600 }
+			create_pop = { culture = polish size = 2594400 }
+			create_pop = { culture = north_german size = 225600 }
 		}
 	}
 	s:STATE_UPPER_YENISEYSK = {
@@ -1915,8 +1915,8 @@ POPS = {
 	}
 	s:STATE_WEST_GALICIA = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 3325000 }
-			create_pop = { culture = north_german size = 70000 }
+			create_pop = { culture = polish size = 3346000 }
+			create_pop = { culture = north_german size = 49000 }
 			create_pop = { culture = ukrainian size = 70000 }
 			create_pop = { culture = ashkenazi size = 35000 }
 		}
@@ -1936,8 +1936,8 @@ POPS = {
 	}
 	s:STATE_WEST_PRUSSIA = {
 		region_state:POL = {
-			create_pop = { culture = polish size = 1906650 }
-			create_pop = { culture = north_german size = 40140 }
+			create_pop = { culture = polish size = 1918692 }
+			create_pop = { culture = north_german size = 28098 }
 			create_pop = { culture = ukrainian size = 40140 }
 			create_pop = { culture = ashkenazi size = 20070 }
 		}

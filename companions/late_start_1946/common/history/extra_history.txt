@@ -65,6 +65,39 @@ GLOBAL = {
 			value = 2
 		}
 	}
+	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
+	# pulse ranks each country's parties.
+	te_late_start_first_past_the_post = { TAG = USA }
+	te_late_start_first_past_the_post = { TAG = GBR }
+	te_late_start_first_past_the_post = { TAG = CAN }
+	te_late_start_first_past_the_post = { TAG = NZL }
+	te_late_start_first_past_the_post = { TAG = SAF }
+	c:USA ?= {
+		set_variable = te_fptp_two_majors
+		set_variable = te_fptp_major_conservative_party
+		set_variable = te_fptp_major_liberal_party
+	}
+	# Variables vanilla's history/global sets in every new game
+	every_country = {
+		limit = {
+			has_law = law_type:law_monarchy
+			has_law_or_variant = law_type:law_autocracy
+		}
+		set_variable = king_in_parliament_possible
+	}
+	set_global_variable = { name = num_coups value = 0 }
+	set_global_variable = { name = failed_coups value = 0 }
+	set_global_variable = { name = successful_coups value = 0 }
+	set_global_variable = { name = number_of_mega_earthquakes value = 0 }
+	set_global_variable = { name = number_of_mega_floods value = 0 }
+	set_global_variable = { name = number_of_mega_eruptions value = 0 }
+	s:STATE_DISTRICT_OF_COLUMBIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+		set_variable = { name = district_of_columbia value = yes }
+	}
+	s:STATE_WEST_VIRGINIA = {
+		set_variable = { name = usa_state_flag_block value = yes }
+	}
 	# Grand Monuments: founding years, and every country standing at the start marked
 	gm_com_seed = yes
 	# Demographics: the countries where most couples already limited their families

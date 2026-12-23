@@ -49,7 +49,7 @@ te_late_start_selfcheck_start = {
 				}
 				c:HND ?= { total_population > 300000000 }
 			}
-			debug_log = "TE_SELF_CHECK OK late_start_people usa=[GetCountry('USA').GetTotalPopulation]"
+			debug_log = "TE_SELF_CHECK OK late_start_people"
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_people (the United States should have about 140 million people and British India about 400)"

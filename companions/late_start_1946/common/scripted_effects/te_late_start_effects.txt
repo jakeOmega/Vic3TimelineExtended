@@ -46,7 +46,21 @@ te_late_start_people = {
 	}
 }
 
+# Global scope: gives TAG the first past the post amendment and what te_fptp_effects.txt expects beside it
+te_late_start_first_past_the_post = {
+	c:$TAG$ ?= {
+		active_law:lawgroup_distribution_of_power ?= {
+			add_amendment = {
+				type = amendment_first_past_the_post
+				sponsor = PREV.ig:ig_landowners
+			}
+		}
+		set_variable = te_fptp_var
+		set_variable = te_fptp_seed_checked
+	}
+}
+
 # Country scope: one line to debug.log, for tuning the start's economy
 te_late_start_log_balance = {
-	debug_log = "TE_LATE_START [THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.GetCountry.GetGDP] population=[THIS.GetCountry.GetTotalPopulation]"
+	debug_log = "TE_LATE_START country=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.GetCountry.GetGDP|D] population=[THIS.GetCountry.GetTotalPopulation|D] sol=[THIS.GetCountry.GetAverageSoLByPopulation|1]"
 }

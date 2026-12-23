@@ -2,6 +2,7 @@
 COUNTRIES = {
 	c:AST ?= {
 		set_country_type = colonial
+		set_capital = STATE_NEW_SOUTH_WALES
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -94,6 +95,7 @@ COUNTRIES = {
 	}
 	c:NZL ?= {
 		set_country_type = colonial
+		set_capital = STATE_NORTH_ISLAND
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -179,6 +181,7 @@ COUNTRIES = {
 	}
 	c:HND ?= {
 		set_country_type = colonial
+		set_capital = STATE_DELHI
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -262,6 +265,7 @@ COUNTRIES = {
 	}
 	c:BUR ?= {
 		set_country_type = colonial
+		set_capital = STATE_PEGU
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -346,6 +350,7 @@ COUNTRIES = {
 	}
 	c:CEY ?= {
 		set_country_type = colonial
+		set_capital = STATE_CEYLON
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -444,6 +449,7 @@ COUNTRIES = {
 	}
 	c:MLD ?= {
 		set_country_type = unrecognized
+		set_capital = STATE_CEYLON
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_technology_researched = improved_fertilizer
@@ -522,6 +528,7 @@ COUNTRIES = {
 	}
 	c:DEI ?= {
 		set_country_type = colonial
+		set_capital = STATE_WEST_JAVA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -620,6 +627,7 @@ COUNTRIES = {
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 	}
 	c:IDN ?= {
+		set_capital = STATE_WEST_JAVA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -707,6 +715,7 @@ COUNTRIES = {
 	}
 	c:PHI ?= {
 		set_country_type = colonial
+		set_capital = STATE_LUZON
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -816,6 +825,7 @@ COUNTRIES = {
 	}
 	c:TNG ?= {
 		set_country_type = unrecognized
+		set_capital = STATE_TONGA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_technology_researched = improved_fertilizer

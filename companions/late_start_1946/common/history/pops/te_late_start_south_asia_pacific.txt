@@ -190,8 +190,8 @@ POPS = {
 			create_pop = { culture = tamil size = 171 }
 		}
 		region_state:CEY = {
-			create_pop = { culture = sinhala size = 4634000 }
-			create_pop = { culture = tamil size = 1919800 }
+			create_pop = { culture = sinhala size = 4567800 }
+			create_pop = { culture = tamil size = 1986000 }
 			create_pop = { culture = british size = 66200 }
 		}
 		region_state:MLD = {

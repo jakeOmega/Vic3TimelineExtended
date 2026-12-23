@@ -361,6 +361,8 @@ def wants(t: Territory, supply: dict[str, float]) -> dict[str, float]:
     # New building beyond repairs, and the paper and telephones of offices
     found["construction"] += t.population / 1e6 * 1.2 * t.gdp / 1000
     found["paper"] += t.population / 1e6 * 40 * min(2, t.gdp / 1500)
+    # Shipping, which the game needs between a market's coasts
+    found["merchant_marine"] += t.population / 1e6 * 4 * t.gdp / 1000
     return found
 
 
@@ -608,6 +610,10 @@ def settle(zone: Territory) -> dict[str, list[Site]]:
             options = ways(building, zone.techs, zone.laws, zone.income)
             if options and (levels := round(n / 1e6 * per_million)):
                 found[s].append(Site(building, levels, options[-1].methods))
+        # Without a port, a state overseas is cut off from its market
+        docks = recipes("building_port", zone.techs, zone.laws, zone.income)
+        if docks and land[s]["port"] and not any(b.building == "building_port" for b in found[s]):
+            found[s].append(Site("building_port", 1, docks[-1].methods))
         rail = recipes("building_railway", zone.techs, zone.laws, zone.income)
         plant = recipes("building_power_plant", zone.techs, zone.laws, zone.income)
         need = sum(usage(b.building) * b.levels for b in found[s])
@@ -662,7 +668,7 @@ def outputs() -> dict[Path, str]:
         for s, n in zone.people.items():
             if n > (center.get(zone.owner + "=") or 0):
                 center[zone.owner], center[zone.owner + "="] = s, n
-    traders: dict[str, int] = {tag: round(sum(map(abs, flow.values())) / 40) for tag, flow in flows.items()}
+    traders: dict[str, int] = {tag: round(sum(map(abs, flow.values())) / 150) for tag, flow in flows.items()}
     people: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     wealth: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     built: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
