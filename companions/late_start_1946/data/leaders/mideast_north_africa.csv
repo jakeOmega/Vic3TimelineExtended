@@ -29,18 +29,18 @@ LEB,Fouad,Chehab,general,1902.3.19,,mashriqi,catholic,armed_forces,moderate,hono
 EOT,Emir Abdullah,of Transjordan,ruler,1882.2.2,,mashriqi,,landowners,royalist,ambitious;experienced_diplomat,HEDJAZ,,Emir since 1921; king from May 1946. Sources differ on the day of birth
 EOT,Prince Talal,of Transjordan,heir,1909.2.26,,mashriqi,,landowners,reformer,psychological_affliction,HEDJAZ,,
 EOT,Ibrahim,Hashem,ig_leader,1886.7.1,,mashriqi,,landowners,moderate,meticulous;basic_political_operator,PALESTINE,,Prime minister. Only the birth year is known
-EOT,John Bagot,Glubb,ig_leader;general,1897.4.16,,british,,armed_forces,moderate,tactful;experienced_defensive_strategist,LANCASHIRE,,Commander of the Arab Legion since 1939
+EOT,John Bagot,Glubb,ig_leader;general,1897.4.16,,british,,armed_forces,moderate,tactful;experienced_defensive_strategist,LANCASHIRE,arab_legion,Commander of the Arab Legion since 1939
 PER,Shah Mohammad Reza,Pahlavi,ruler,1919.10.26,,persian,,landowners,royalist,cautious;ambitious,IRAKAJEMI,,Shah since 1941
 PER,Prince Ali Reza,Pahlavi,heir,1922.4.1,,persian,,armed_forces,royalist,brave,IRAKAJEMI,,"The shah's full brother, treated as heir while he had no son"
 PER,Ahmad,Qavam,ig_leader,1873.7.1,,persian,,landowners,moderate,tactful;expert_political_operator,IRAKAJEMI,,"Prime minister from January 26, 1946. On this day it was the elderly Ebrahim Hakimi. Only the birth year is known"
 PER,Mohammad,Mosaddegh,ig_leader,1882.6.16,,persian,,intelligentsia,anti_colonialist_leader,honorable;inspirational_orator,IRAKAJEMI,,Member of parliament who opposed oil concessions to foreigners
 PER,Hossein,Borujerdi,ig_leader,1875.7.1,,luri,,devout,traditionalist,pious;erudite,LURISTAN,,Leading ayatollah in Qom. Only the birth year is known
 PER,Iraj,Eskandari,ig_leader,1907.7.1,,persian,,trade_unions,communist_leader,erudite;basic_political_operator,IRAKAJEMI,,A leader of the Tudeh Party. Sources differ on the birth year. Only the birth year is known
-PER,Hassan,Arfa,general,1895.7.1,,persian,,armed_forces,royalist,direct;basic_offensive_planner,IRAKAJEMI,,Chief of staff until February 1946. Only the birth year is known
+PER,Hassan,Arfa,general,1895.5.9,,persian,,armed_forces,royalist,direct;basic_offensive_planner,IRAKAJEMI,hasan_arfa,"Chief of staff until February 16, 1946"
 PER,Haj Ali,Razmara,general,1901.3.30,,persian,,armed_forces,authoritarian,ambitious;experienced_offensive_planner,IRAKAJEMI,,Chief of staff from July 1946; out of favour on this day
 AZB,Jafar,Pishevari,ruler;ig_leader,1893.7.1,,azerbaijani,,intelligentsia,communist_leader,persistent;literary,TABRIZ,,Head of the Azerbaijan People's Government since December 1945. Sources differ on the birth year. Only the birth year is known
 AZB,Jafar,Kaviani,general,1895.7.1,,azerbaijani,,armed_forces,communist_leader,direct;basic_defensive_strategist,TABRIZ,,Minister of the people's army. Only the birth year is known
-AZB,Gholam Yahya,Daneshian,general,1906.7.1,,azerbaijani,,armed_forces,vanguardist,ruthless;basic_offensive_planner,TABRIZ,,Commander of the fedayeen. Only the birth year is known
+AZB,Gholam Yahya,Daneshian,general,1906.7.1,,azerbaijani,,armed_forces,vanguardist,ruthless;basic_offensive_planner,TABRIZ,daneshian,Commander of the People's Army and deputy minister of war. Only the birth year is known
 KUR,Qazi,Muhammad,ruler;ig_leader,1893.5.1,,kurdish,,landowners,anti_colonialist_leader,honorable;pious,URMIA,qazi_muhammad,"Leader in Mahabad; president once the republic was declared on January 22, 1946"
 KUR,Mustafa,Barzani,general,1903.3.14,,kurdish,,armed_forces,ethno_nationalist,brave;mountain_commander;experienced_offensive_planner,MOSUL,qazi_muhammad,Crossed from Iraq in October 1945 with his fighters
 ARA,King Abdulaziz,Al Saud,ruler;ig_leader,1875.1.15,,bedouin,,landowners,royalist,charismatic;experienced_political_operator,NEJD,,"King, known abroad as Ibn Saud. Sources give 1875 to 1880 for his birth"
@@ -72,7 +72,7 @@ NEP,Mohan Shumsher,Jang Bahadur Rana,ig_leader;general,1885.12.23,,nepali,,armed
 BHU,King Jigme,Wangchuck,ruler;ig_leader,1905.7.1,,tibetan,,landowners,traditionalist,meticulous,EASTERN_HIMALAYAS,bhutan_treaty,King since 1926. Only the birth year is known
 BHU,Prince Jigme Dorji,Wangchuck,heir,1929.5.2,,tibetan,,landowners,reformer,tactful,EASTERN_HIMALAYAS,,
 TIB,"Tenzin Gyatso,",the 14th Dalai Lama,ruler,1935.7.6,,tibetan,,devout,child,trait_child,LHASA,,Aged ten; the Taktra Rinpoche was regent
-TIB,Ngawang Sungrab,Taktra,ig_leader,1874.7.1,,tibetan,,devout,theocrat,pious;persistent,LHASA,,Regent since 1941. Only the birth year is known
+TIB,Ngawang Sungrab,Taktra,ig_leader,1874.7.1,,tibetan,,devout,theocrat,pious;persistent,LHASA,taktra,Regent since 1941. Only the birth year is known
 TIB,Wangchen Gelek,Surkhang,ig_leader,1910.7.1,,tibetan,,landowners,moderate,tactful;basic_political_operator,LHASA,,Cabinet minister. Only the birth year is known
 SUD,Sir Hubert,Huddleston,ruler,1880.1.20,,british,,armed_forces,moderate,tactful;experienced_colonial_administrator,,,Governor-general since 1940
 SUD,Sayyid Abd al-Rahman,al-Mahdi,ig_leader,1885.6.15,,sudanese,,landowners,anti_colonialist_leader,charismatic;experienced_political_operator,BLUE_NILE,,"The Mahdi's son and patron of the Umma Party, for independence"

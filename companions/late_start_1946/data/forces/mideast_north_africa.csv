@@ -1,13 +1,13 @@
 tag,name,kind,base,men,mix,ships,raised,commander,sources,note
-TUR,Turkish Army,army,ANKARA,400,armor=2;artillery=14;aircraft=6,,ANKARA=4;KONYA=2;HUDAVENDIGAR=2;AYDIN=2;TRABZON=2;DIYARBAKIR=1;ERZURUM=1;KASTAMONU=1;ADANA=1;EASTERN_THRACE=1,Orbay,,Estimate; Turkey was not at war but kept a large army facing the Soviet Union
+TUR,Turkish Army,army,ANKARA,485,armor=2;artillery=14;aircraft=6,,ANKARA=4;KONYA=2;HUDAVENDIGAR=2;AYDIN=2;TRABZON=2;DIYARBAKIR=1;ERZURUM=1;KASTAMONU=1;ADANA=1;EASTERN_THRACE=1,Orbay,frus_1947_turkey,"485,000 men in 1947, with Britain and the United States urging a cut to 330,000. The mix is an estimate"
 TUR,Turkish Fleet,fleet,HUDAVENDIGAR,,,battleship=1;light_cruiser=2;destroyer=8;submarine=11,,,,"Estimate: the battlecruiser Yavuz, two old cruisers, eight destroyers and about eleven submarines"
 EGY,Royal Egyptian Army,army,LOWER_EGYPT,40,armor=5;artillery=12;aircraft=10,,LOWER_EGYPT=3;MIDDLE_EGYPT=1;UPPER_EGYPT=1,al-Mwawi,,Estimate. Britain's troops in Egypt are not in it
 IRQ,Royal Iraqi Army,army,BAGHDAD,30,armor=3;artillery=12;aircraft=8,,BAGHDAD=3;MOSUL=2;BASRA=1,al-Jubouri,,Estimate
 SYR,Syrian Army,army,SYRIA,9,artillery=10,,SYRIA=2;ALEPPO=2,Atfeh,,Estimate; built from the Special Troops that France handed over in 1945. French and British troops were still in the country
 LEB,Lebanese Army,army,LEBANON,4,,,,Chehab,,Estimate
-EOT,Arab Legion,army,TRANSJORDAN,7,armor=10,,,Glubb,,"Estimate, after its wartime garrison companies were cut"
+EOT,Arab Legion,army,TRANSJORDAN,6,armor=10,,,Glubb,arab_legion,"Just over 6,000 men in 1948; taken as the same in 1946"
 PER,Imperial Iranian Army,army,IRAKAJEMI,100,armor=2;artillery=10;aircraft=4,,IRAKAJEMI=3;KHORASAN=2;ISFAHAN=1;FARS=1;MAZANDARAN=2;KHUZESTAN=1;PERSIAN_KURDISTAN=1,Arfa,,"Estimate, without the gendarmerie"
-AZB,People's Army and Fedayeen,army,TABRIZ,15,artillery=5,,TABRIZ=5;URMIA=1,Daneshian,,Estimate; the militia was much bigger than the regular army
+AZB,People's Army and Fedayeen,army,TABRIZ,15,artillery=5,,TABRIZ=5;URMIA=1,Daneshian,,Size is an estimate; the militia was much bigger than the regular army
 KUR,Barzani and Tribal Fighters,army,URMIA,5,,,,Barzani,qazi_muhammad,Estimate
 ARA,Saudi Army and Ikhwan Levies,army,NEJD,15,artillery=5,,NEJD=2;HEDJAZ=1;HAIL=1,bin Abdulaziz,,Estimate; the regular army was small and the rest were tribal levies
 YEM,Imam's Army,army,YEMEN,20,artillery=5,,,,,"Estimate, without the tribes that could be called up"
