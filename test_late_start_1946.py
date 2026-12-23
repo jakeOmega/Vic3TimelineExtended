@@ -5,6 +5,7 @@ import importlib.util
 import json
 import re
 import shutil
+import sys
 import tempfile
 import unittest
 from collections import Counter, defaultdict
@@ -26,6 +27,7 @@ BY_HAND = (
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
+    "common/character_templates/zz_te_late_start_executives.txt",
     "localization/english/te_late_start_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
@@ -39,6 +41,7 @@ VANILLA_HISTORY = (
 def load_tool(name: str = "build_map"):
     spec = importlib.util.spec_from_file_location(f"late_start_{name}", MOD / "tools" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module      # dataclasses look their module up
     spec.loader.exec_module(module)
     return module
 
@@ -66,6 +69,7 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / name for name in BY_HAND}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
+        written |= set(load_tool("build_companies").FILES)      # test_late_start_companies.py says whether they are current
         for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
@@ -309,6 +313,20 @@ class EconomyTest(unittest.TestCase):
         electric = {name for name in used if "required_input_goods" in methods.get(name, ("", {}))[1]}
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
+
+    def test_oil_is_where_it_was_in_1946(self):
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if "building_oil_rig" in part:
+                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "oil.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
+        self.assertEqual(set(), {k for r in rows.values() for k in self.build.tags(r["sources"])} - keys)
+        self.assertEqual(set(), set(levels) - set(rows))
+        for tag in ("VNZ", "PER", "ARA", "MEX"):
+            self.assertGreater(levels[tag], 0, tag)
+        self.assertGreater(levels["USA"], sum(levels.values()) / 2)
 
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""

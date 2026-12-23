@@ -45,6 +45,12 @@ crash, the last three to August 1947.
 country needs for them. [docs/services_method.md](docs/services_method.md) has the rules. Run it after `build_nations.py`,
 since laws decide which services a country has, and after a change to literacy or income in `data/economy/`.
 
+## Companies
+
+`data/companies.csv` scores the companies of each country and says which ones it starts with.
+`tools/build_companies.py` hands them buildings out of what `build_economy.py` made and founds them, as that tool's last step.
+[docs/companies_method.md](docs/companies_method.md) has the score, the rules and what the companies do to the economy.
+
 ## Merged cultures
 
 Americans, Germans, Italians and the French start as one culture each, with the main mod's four culture merges complete.
@@ -72,6 +78,8 @@ writes the characters, formations and naval bases (battalions bring their own ba
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
+- `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
+  has swapped.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close

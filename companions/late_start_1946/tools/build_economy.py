@@ -29,6 +29,7 @@ REPO = ROOT.parents[1]
 DATA = ROOT / "data"
 sys.path[:0] = [str(REPO), str(Path(__file__).resolve().parent)]
 
+import build_companies  # noqa: E402
 import build_map  # noqa: E402
 import build_nations  # noqa: E402
 import build_people  # noqa: E402
@@ -76,6 +77,9 @@ GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a
 URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
+
+
+BARREL = 9.5                # the oil that stands for a thousand barrels a day, so that America's wells about cover its use
 
 
 def body(entry):
@@ -544,6 +548,11 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
             added[j, i] = sum(amount * price(good) for good, amount in r.goods.items())
+    rigs = lil_matrix((1, n))
+    for j, t in enumerate(members):
+        for i, r in enumerate(t.recipes, starts[j]):
+            if r.building == "building_oil_rig":
+                rigs[0, i] = r.goods["oil"]
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
@@ -575,10 +584,12 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
             hstack([staff, csr_matrix((m, m + 3 * rows + 6 * m))]),
             hstack([added, csr_matrix((m, m + 3 * rows + 6 * m))]),
             hstack([towns, csr_matrix((2 * m, m + 3 * rows + 6 * m))]),
+            hstack([rigs, csr_matrix((1, m + 3 * rows + 6 * m))]),
         ])
         most = 1.1 * targets + 500
         most[2::3] = 1e9            # town centers come with the rest, whatever the table says
-        ceilings = np.concatenate([-targets, most, caps, acres, workers, [t.output for t in members], offices_towns])
+        ceilings = np.concatenate([-targets, most, caps, acres, workers, [t.output for t in members], offices_towns,
+                                   [wells()[members[0].owner]]])
         bounds = [(0, v) for v in top] + [(0.65, 1.1)] * m + [(0, v) for v in bearable] \
             + [(0, None)] * (2 * rows) + [(0, 0.4 * v) for v in targets] + [(0, None)] * (3 * m)
         answer = linprog(cost, below.tocsr(), ceilings, equal.tocsr(), -imports, bounds, method="highs")
@@ -593,6 +604,12 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     for j, t in enumerate(members):
         t.levels, t.living = x[starts[j]:starts[j + 1]], float(living[j])
     return {good: (float(made[i]), float(used[i])) for good, i in at.items()}
+
+
+@cache
+def wells() -> dict[str, float]:
+    """{country: the oil it pumped in 1946}, from data/oil.csv. One not in it pumped none."""
+    return defaultdict(float, {r["tag"]: BARREL * float(r["kbd"]) for r in build_map.read_table(DATA / "oil.csv")})
 
 
 def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[float, float]]]) -> dict[str, dict[str, float]]:
@@ -614,7 +631,9 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
                         best[key] = max(best.get(key, 0), r.goods[good] * t.cap(r.building))
             workers = sum(t.workforce for t in members)
             spare[tag] = min(max(0.0, sum(best.values()) - made) * 0.5, workers * 0.04)
-        moved = min(sum(short.values()) * 0.6, sum(spare.values()))
+            if good == "oil":       # known by country, and few hands and little money of their own drew it
+                spare[tag] = max(0.0, wells()[tag] - wish - use)
+        moved = min(sum(short.values()) * (1 if good == "oil" else 0.6), sum(spare.values()))
         if moved <= 0:
             continue
         for tag in found:
@@ -1029,7 +1048,7 @@ def outputs() -> dict[Path, str]:
              *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in farmland().items()), "}", ""]
     found[ROOT / "common" / "scripted_effects" / "te_late_start_farmland.txt"] = "\n".join(lines)
     found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
-    return found
+    return build_companies.hand_over(found)
 
 
 def main_report() -> None:

@@ -29,6 +29,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    and picks what each center makes to fit the buyers.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between countries. Trade centers are sized to what crosses the border
    of a whole market, and sit in its leading country.
+   Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
+   they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
 5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
