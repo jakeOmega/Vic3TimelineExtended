@@ -6848,6 +6848,37 @@ class LoadHangTest(SessionTestCase):
         self.assertEqual(error.info["stop"]["outcome"], "restored")
         self.assertNotIn("launch", self.cli.verbs[self.cli.verbs.index("restore"):])
 
+    def test_slow_load_stretches_the_hang_limit_of_a_fresh_save_run(self):
+        self.a_fresh_save_run()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        error = self.session_error(lambda: self.start(slow_load=3))
+        self.assertEqual(error.code, "load_hung", error.detail)
+        self.assertGreaterEqual(error.info["silent_s"], 360)
+        self.assertLess(self.game.now, 3 * 200)
+
+    def test_slow_load_stretches_the_hang_limit_and_the_wait_of_a_sessions_load(self):
+        # Silent for 300 s and frozen for 700: past both limits, and inside them stretched three times over.
+        self.a_real_snapshot()
+        self.on_launch(lambda: self.write(HANG_LINE))
+        logged = []
+
+        def slow(_seconds):
+            self.game.responding = self.game.now >= 700
+            if self.game.now >= 300 and not logged:
+                logged.append(self.game.now)
+                self.write("[x][flag.cpp:1]: Flag 'te_x' is set but is never used\n")
+        self.game.on_sleep = slow
+        reply = self.start(slow_load=3)
+        self.game.on_sleep = None
+        self.assertEqual(reply["slow_load"], 3.0)
+        self.assertEqual(self.game.killed, [])
+
+    def test_a_slow_load_out_of_range_or_not_a_number_is_refused_before_anything(self):
+        for value in (0.5, session.MAX_SLOW_LOAD + 1, float("nan"), float("inf"), 10 ** 400, "2", True):
+            with self.subTest(value=value):
+                self.assertEqual(self.session_error(lambda: self.start(slow_load=value)).code, "bad_argument")
+                self.assertEqual(self.cli.calls, [])
+
     def test_a_fresh_save_run_that_logs_past_the_hang_point_slowly_is_not_ended(self):
         self.a_fresh_save_run()
         self.on_launch(lambda: self.write(HANG_LINE))

@@ -84,7 +84,7 @@ RETRYABLE = ("refused", "game_left_up", "in_progress")     # a stop that ended s
 MAX_BODY = 1 << 20                      # a request's JSON: setup scripts are the largest part
 START_ARGS = ("permission", "as_tag", "setups", "save", "playset", "owner_confirmed_busy", "switch_rules",
               "game_args", "add_mods", "fixture_date", "unresponsive_s", "capture", "gui_from",
-              "tick_settle_s")
+              "tick_settle_s", "slow_load")
 FIXTURE_ARGS = ("permission", "until", "playset", "owner_confirmed_busy", "max_hours")
 SCRIPT_DOCS_ARGS = ("permission", "version", "out", "force", "owner_confirmed_busy")
 

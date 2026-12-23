@@ -65,7 +65,7 @@ class FakeSession:
 
     def start(self, permission, as_tag=None, setups=None, save=None, playset="mod_only", owner_confirmed_busy=False,
               switch_rules=None, game_args=None, add_mods=None, fixture_date=None, unresponsive_s=None, gui_from=None,
-              tick_settle_s=None):
+              tick_settle_s=None, slow_load=None):
         self._call("start", permission, as_tag, setups, save, playset, owner_confirmed_busy)
         self.gui_from = gui_from
         self.switch_rules = switch_rules
@@ -73,6 +73,7 @@ class FakeSession:
         self.fixture_date = fixture_date
         self.unresponsive_s = unresponsive_s
         self.tick_settle_s = tick_settle_s
+        self.slow_load = slow_load
         return {"snapshot": SNAP, "pid": 7, "country": as_tag, "run_dir": "/backups/runs/" + SNAP}
 
     def make_fixture(self, permission, until, playset="mod_only", owner_confirmed_busy=False, max_hours=None):
@@ -1158,6 +1159,13 @@ class FixtureVerbTest(ServerTestCase):
                 self.assertEqual(code, 0, reply)
                 self.assertEqual(fake.unresponsive_s, expected)
                 self.assertEqual(self.run_cli("stop")[1], 0)
+
+    def test_start_passes_the_slow_load_on_and_waits_longer_for_it(self):
+        for argv, expected, extra in (((), None, 0), (("--slow-load", "3"), 3.0, 2 * client.SLOW_LOAD_EXTRA_S)):
+            with self.subTest(argv=argv), mock.patch.object(client, "start_session", return_value=({}, 0)) as start:
+                self.assertEqual(self.run_cli("start", "--permission", PERMISSION, *argv)[1], 0)
+                self.assertEqual(start.call_args.args[1].get("slow_load"), expected)
+                self.assertEqual(start.call_args.kwargs["timeout"], client.START_TIMEOUT_S + extra)
 
     def test_start_passes_the_gui_checkout_on_as_an_absolute_path(self):
         for argv, expected in (((), None), (("--gui-from", "."), os.path.abspath("."))):
