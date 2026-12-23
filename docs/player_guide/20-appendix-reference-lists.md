@@ -146,7 +146,7 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 | Corporate Democracy | Neocameralism with a voting franchise | Director |
 | Corporate Syndicalism | Neocameralism with Single-Party State | Director |
 | Corporate Autocracy | Neocameralism without a voting franchise | Director |
-| Algorithmic Directorate | Algorithmic Governance, except under Collective Governance or Neocameralism | Director |
+| Algorithmic Directorate | Algorithmic Governance in a republic or Corporate State | Director |
 
 ## Culture merge list
 

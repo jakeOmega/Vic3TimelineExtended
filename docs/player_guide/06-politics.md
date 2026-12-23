@@ -473,9 +473,10 @@ wages are high and costs money where they are low, and a shortage of either good
 cuts the buildings' output.
 
 Algorithmic Governance enacts Automated Bureaucracy, and while it holds you can
-enact no other Bureaucracy law. It dissolves your parties and makes you an
-Algorithmic Directorate, or an Algorithmic Commons under [Collective
-Governance](#collective-governance). Laws pass 50% faster, research runs 10%
+enact no other Bureaucracy law. It dissolves your parties and makes a republic
+an Algorithmic Directorate, or an Algorithmic Commons under [Collective
+Governance](#collective-governance); a monarchy or theocracy keeps its own
+government type and succession. Laws pass 50% faster, research runs 10%
 faster, decrees cost a quarter less and you can run two more companies. It has
 no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat and
 the rest comes from results: the Algorithmic Mandate adds legitimacy while

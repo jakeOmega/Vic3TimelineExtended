@@ -149,13 +149,16 @@ INM = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Catholic (another faith keeps the tag name)
 		name = dyn_c_catholic_federation_of_three_seas
 		adjective = dyn_c_three_seas_adj
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				country_has_state_religion = rel:catholic
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
@@ -229,13 +232,21 @@ EAF = {
 			coa_def_monarchy_flag_trigger = yes
 		}
 	}
-	dynamic_country_name = { # Theocracy
+	dynamic_country_name = { # Theocracy — Muslim (another faith keeps the tag name)
 		name = dyn_c_imamate_of_east_africa
 		adjective = EAF_ADJ
 		is_main_tag_only = yes
 		priority = 0
 		trigger = {
 			coa_def_theocracy_flag_trigger = yes
+			scope:actor ?= {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+					country_has_state_religion = rel:custom_religion_muslim
+				}
+			}
 		}
 	}
 	dynamic_country_name = { # Technocracy
