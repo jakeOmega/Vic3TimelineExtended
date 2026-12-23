@@ -128,6 +128,28 @@ A finished row, from `central_america` (Guatemala's region includes British Hond
 GUATEMALA,GUA,old:GBR>GBR*,GUA,belize_country_study,British Honduras; the 1945 constitution claimed it for Guatemala
 ```
 
+## Changes already in motion
+
+Jake asked on 2026-12-23 for a list of territorial changes that were plausibly under way on January 1, 1946, as vanilla's
+Conference of London settles the Dutch-Belgian border. It's a catalog for now. Phase 4 decides which become journal
+entries or events, and Jake approves that list first. Nothing in it changes the map or adds a claim.
+
+**`data/pending_changes/<group>.csv`**, one row per question to be settled, in the group that holds the land:
+
+- `key`: lower case with underscores. `title`: a few plain words, such as "Trieste settlement".
+- `stage`: `scheduled` (a law, treaty or public promise set it, like Philippine independence), `negotiating` (talks or a
+  conference had it on the table), or `demanded` (a government had asked for it and got no answer).
+- `states`: the state regions, separated by `;`. `from` and `to`: who would lose and gain, as tags where one exists and in
+  words where none does yet.
+- `basis`: what was under way that day, with dates.
+- `outcome` and `date`: what happened in history, and when. Leave out a change that nobody had raised by January 1, 1946,
+  however soon it came.
+- `sources`: as in the other tables. `note`: other ways it could plausibly have gone, which are the player's choices.
+
+Cover transfers, independence, unions, partitions, plebiscites, and occupations due to end. Leave out anything smaller
+than a province unless it was a quarrel between governments, and say so in the note. A dispute across two groups
+goes once, with the group that holds most of the land.
+
 ## Doing a group
 
 Run the tool from the repository root as `python3 companions/late_start_1946/tools/build_map.py`.

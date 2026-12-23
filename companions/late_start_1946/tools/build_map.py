@@ -44,6 +44,9 @@ SUBJECT_COUNTRY_TYPES = {
     "colony": {"colonial"},
 }
 
+# How far a change in pending_changes/ had come by January 1, 1946
+STAGES = ("scheduled", "negotiating", "demanded")
+
 LON = (-179.544923, 0.0438607025)
 LAT = (71.891551, -15.67781722, -13.24899357, 2.12256734)
 
@@ -200,12 +203,19 @@ def problems() -> list[str]:
     for group, areas in GROUPS.items():
         keys = [s["key"] for s in read_table(DATA / "sources" / f"{group}.csv")]
         found += [f"sources/{group}: key {k} is used twice" for k in sorted({k for k in keys if keys.count(k) > 1})]
-        for kind, names in (("states", areas), ("countries", (group,)), ("subjects", (group,))):
+        for kind, names in (("states", areas), *((kind, (group,)) for kind in ("countries", "subjects", "pending_changes"))):
             for name in names:
                 for row in read_table(DATA / kind / f"{name}.csv"):
                     missing = [k for k in tags(row["sources"]) if k not in keys]
                     if missing:
                         found.append(f"{kind}/{name}: {next(iter(row.values()))} cites {missing}, not in sources/{group}")
+        for row in read_table(DATA / "pending_changes" / f"{group}.csv"):
+            where = f"pending_changes/{group}: {row['key']}"
+            found += [f"{where}: no state region {s}" for s in tags(row["states"]) if s not in vanilla]
+            if row["stage"] not in STAGES:
+                found.append(f"{where}: stage is {row['stage']!r}, not one of {', '.join(STAGES)}")
+            if not row["basis"]:
+                found.append(f"{where} doesn't say what was under way")
         for area in areas:
             for row in read_table(DATA / "states" / f"{area}.csv"):
                 state = row["state"]
@@ -256,7 +266,7 @@ def problems() -> list[str]:
 def report(only: str | None = None) -> None:
     for group, areas in GROUPS.items():
         if only in (None, group):
-            for kind, names in (("states", areas), ("countries", (group,)), ("subjects", (group,))):
+            for kind, names in (("states", areas), *((kind, (group,)) for kind in ("countries", "subjects", "pending_changes"))):
                 for name in names:
                     rows = read_table(DATA / kind / f"{name}.csv")
                     bare = [next(iter(r.values())) for r in rows if not r["sources"]]

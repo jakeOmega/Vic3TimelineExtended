@@ -95,6 +95,14 @@ class ProblemsTest(unittest.TestCase):
     def test_subject_type_the_country_type_cannot_have(self):
         self.assert_reported(self.edit("subjects/americas", "CAN", country_type="recognized"), "can't be a dominion")
 
+    def test_pending_change_with_mistakes(self):
+        path = self.build.DATA / "pending_changes" / "americas.csv"
+        header = path.read_text(encoding="utf-8").splitlines()[0]
+        path.write_text(f"{header}\nx,X,soon,NOWHERE,GBR,GUA,,,,,\n", encoding="utf-8")
+        found = self.build.problems()
+        for text in ("x: no state region NOWHERE", "x: stage is 'soon'", "x doesn't say what was under way"):
+            self.assert_reported(found, text)
+
     def test_missing_state(self):
         self.assert_reported(self.edit("states/central_america", "JAMAICA", state="CUB"), "JAMAICA is missing")
 
