@@ -1,0 +1,62 @@
+﻿# Unifications the AI would go for as the campaign opens in 1946. In the second test game British India was Bharat by
+# January 2, before it could be divided, and Scandinavia had swallowed Sweden, Norway and Finland by January 27.
+# Each is vanilla's entry (game 1.15.3) with the changes the comments name.
+
+REPLACE:BHT = {
+	states = {
+		STATE_ASSAM STATE_AWADH STATE_BALUCHISTAN STATE_BIHAR STATE_BOMBAY STATE_MALWA STATE_CEYLON
+		STATE_CIRCARS STATE_DELHI STATE_GUJARAT STATE_HYDERABAD STATE_KASHMIR STATE_MADRAS STATE_MYSORE
+		STATE_CENTRAL_PROVINCES STATE_WEST_BENGAL STATE_ORISSA STATE_PASHTUNISTAN STATE_PUNJAB STATE_RAJPUTANA STATE_SINDH
+		STATE_EAST_BENGAL STATE_TRAVANCORE STATE_KURNOOL STATE_BUNDELKHAND STATE_AGRA STATE_HILL_PUNJAB STATE_QUETTA
+	}
+
+	required_states_fraction = 0.75
+
+	# Vanilla: always yes
+	ai_will_do = { always = no }
+
+	# From the main mod
+	potential = {
+		NOT = { has_technology_researched = decolonization }
+	}
+
+	# Vanilla has no rule on independence
+	possible = {
+		has_technology_researched = pan-nationalism
+		is_subject = no
+	}
+}
+
+REPLACE:SCA = {
+	geographic_region = geographic_region_scandinavia
+
+	is_major_formation = yes
+
+	unification_play = dp_unify_scandinavia
+	leadership_play = dp_leadership_scandinavia
+
+	required_states_fraction = 0.7
+
+	# Vanilla: always yes
+	ai_will_do = { always = no }
+
+	possible = {
+		is_in_geographic_region = geographic_region_scandinavia
+		OR = {
+			country_has_primary_culture = cu:swedish
+			country_has_primary_culture = cu:danish
+			country_has_primary_culture = cu:norwegian
+			country_has_primary_culture = cu:icelandic
+		}
+	}
+
+	max_num_formation_candidates = 3
+
+	can_be_formation_candidate = {
+		country_rank >= rank_value:minor_power
+		any_country_in_scandinavia = {
+			has_technology_researched = pan-nationalism
+			percent = 1
+		}
+	}
+}

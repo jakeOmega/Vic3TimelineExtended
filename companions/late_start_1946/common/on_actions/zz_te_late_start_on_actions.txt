@@ -10,6 +10,7 @@ on_monthly_pulse = {
 	on_actions = {
 		te_late_start_selfcheck_month
 		te_late_start_selfcheck_punjab
+		te_late_start_census
 		te_late_start_united_nations
 		te_late_start_nuclear_programs
 		te_late_start_settlements
@@ -22,6 +23,8 @@ te_late_start_selfcheck_start = {
 		te_late_start_restore_rulers = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
+		te_late_start_log_barracks = { WHEN = start }
+		te_late_start_log_census = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
@@ -138,17 +141,25 @@ te_late_start_selfcheck_month = {
 			debug_log = "TE_SELF_CHECK OK late_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
-			te_late_start_log_barracks = yes
-			# Balance, for tuning tools/build_economy.py: money, people, standard of living
-			c:USA ?= { te_late_start_log_balance = yes }
-			c:GBR ?= { te_late_start_log_balance = yes }
-			c:RUS ?= { te_late_start_log_balance = yes }
-			c:FRA ?= { te_late_start_log_balance = yes }
-			c:CHI ?= { te_late_start_log_balance = yes }
-			c:HND ?= { te_late_start_log_balance = yes }
-			c:JAP ?= { te_late_start_log_balance = yes }
+			te_late_start_log_barracks = { WHEN = month }
 		}
 	}
+}
+
+# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, and
+# each half year until the end of 1947. tools/read_census.py turns the lines into a table.
+te_late_start_census = {
+	trigger = {
+		game_date < 1948.2.1
+		OR = {
+			game_date < 1946.2.15
+			AND = { game_date >= 1946.7.1 game_date < 1946.8.1 }
+			AND = { game_date >= 1947.1.1 game_date < 1947.2.1 }
+			AND = { game_date >= 1947.7.1 game_date < 1947.8.1 }
+			game_date >= 1948.1.1
+		}
+	}
+	effect = { te_late_start_log_census = yes }
 }
 
 # Once a game, the month after a partition: is Amritsar India's and Lahore Pakistan's? The populations show how the game

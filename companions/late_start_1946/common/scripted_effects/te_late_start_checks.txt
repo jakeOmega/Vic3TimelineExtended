@@ -1348,619 +1348,1031 @@ te_late_start_log_rulers = {
 	c:ABU ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ABU_sheikh_shakhbut_al_nahyan } } }
-			debug_log = "TE_LATE_START ruler lost ABU"
+			debug_log = "TE_LATE_START ruler lost ABU now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ABU_sheikh_shakhbut_al_nahyan } }
+				debug_log = "TE_LATE_START ruler still alive ABU"
+			}
 		}
 	}
 	c:AFG ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_AFG_king_mohammed_zahir_shah } } }
-			debug_log = "TE_LATE_START ruler lost AFG"
+			debug_log = "TE_LATE_START ruler lost AFG now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_AFG_king_mohammed_zahir_shah } }
+				debug_log = "TE_LATE_START ruler still alive AFG"
+			}
 		}
 	}
 	c:ALB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ALB_enver_hoxha } } }
-			debug_log = "TE_LATE_START ruler lost ALB"
+			debug_log = "TE_LATE_START ruler lost ALB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ALB_enver_hoxha } }
+				debug_log = "TE_LATE_START ruler still alive ALB"
+			}
 		}
 	}
 	c:ARA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ARA_king_abdulaziz_al_saud } } }
-			debug_log = "TE_LATE_START ruler lost ARA"
+			debug_log = "TE_LATE_START ruler lost ARA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ARA_king_abdulaziz_al_saud } }
+				debug_log = "TE_LATE_START ruler still alive ARA"
+			}
 		}
 	}
 	c:ARG ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ARG_edelmiro_julian_farrell } } }
-			debug_log = "TE_LATE_START ruler lost ARG"
+			debug_log = "TE_LATE_START ruler lost ARG now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ARG_edelmiro_julian_farrell } }
+				debug_log = "TE_LATE_START ruler still alive ARG"
+			}
 		}
 	}
 	c:AST ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_AST_prince_henry_of_gloucester } } }
-			debug_log = "TE_LATE_START ruler lost AST"
+			debug_log = "TE_LATE_START ruler lost AST now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_AST_prince_henry_of_gloucester } }
+				debug_log = "TE_LATE_START ruler still alive AST"
+			}
 		}
 	}
 	c:AUS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_AUS_leopold_figl } } }
-			debug_log = "TE_LATE_START ruler lost AUS"
+			debug_log = "TE_LATE_START ruler lost AUS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_AUS_leopold_figl } }
+				debug_log = "TE_LATE_START ruler still alive AUS"
+			}
 		}
 	}
 	c:AZB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_AZB_jafar_pishevari } } }
-			debug_log = "TE_LATE_START ruler lost AZB"
+			debug_log = "TE_LATE_START ruler lost AZB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_AZB_jafar_pishevari } }
+				debug_log = "TE_LATE_START ruler still alive AZB"
+			}
 		}
 	}
 	c:BEL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BEL_prince_charles } } }
-			debug_log = "TE_LATE_START ruler lost BEL"
+			debug_log = "TE_LATE_START ruler lost BEL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BEL_prince_charles } }
+				debug_log = "TE_LATE_START ruler still alive BEL"
+			}
 		}
 	}
 	c:BHN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BHN_sheikh_salman_al_khalifa } } }
-			debug_log = "TE_LATE_START ruler lost BHN"
+			debug_log = "TE_LATE_START ruler lost BHN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BHN_sheikh_salman_al_khalifa } }
+				debug_log = "TE_LATE_START ruler still alive BHN"
+			}
 		}
 	}
 	c:BHU ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BHU_king_jigme_wangchuck } } }
-			debug_log = "TE_LATE_START ruler lost BHU"
+			debug_log = "TE_LATE_START ruler lost BHU now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BHU_king_jigme_wangchuck } }
+				debug_log = "TE_LATE_START ruler still alive BHU"
+			}
 		}
 	}
 	c:BOL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BOL_gualberto_villarroel } } }
-			debug_log = "TE_LATE_START ruler lost BOL"
+			debug_log = "TE_LATE_START ruler lost BOL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BOL_gualberto_villarroel } }
+				debug_log = "TE_LATE_START ruler still alive BOL"
+			}
 		}
 	}
 	c:BRZ ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BRZ_jose_linhares } } }
-			debug_log = "TE_LATE_START ruler lost BRZ"
+			debug_log = "TE_LATE_START ruler lost BRZ now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BRZ_jose_linhares } }
+				debug_log = "TE_LATE_START ruler still alive BRZ"
+			}
 		}
 	}
 	c:BUL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BUL_tsar_simeon_ii } } }
-			debug_log = "TE_LATE_START ruler lost BUL"
+			debug_log = "TE_LATE_START ruler lost BUL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BUL_tsar_simeon_ii } }
+				debug_log = "TE_LATE_START ruler still alive BUL"
+			}
 		}
 	}
 	c:BUR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_BUR_sir_reginald_dorman_smith } } }
-			debug_log = "TE_LATE_START ruler lost BUR"
+			debug_log = "TE_LATE_START ruler lost BUR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_BUR_sir_reginald_dorman_smith } }
+				debug_log = "TE_LATE_START ruler still alive BUR"
+			}
 		}
 	}
 	c:CAN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CAN_alexander_cambridge } } }
-			debug_log = "TE_LATE_START ruler lost CAN"
+			debug_log = "TE_LATE_START ruler lost CAN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CAN_alexander_cambridge } }
+				debug_log = "TE_LATE_START ruler still alive CAN"
+			}
 		}
 	}
 	c:CEY ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CEY_sir_henry_monck_mason_moore } } }
-			debug_log = "TE_LATE_START ruler lost CEY"
+			debug_log = "TE_LATE_START ruler lost CEY now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CEY_sir_henry_monck_mason_moore } }
+				debug_log = "TE_LATE_START ruler still alive CEY"
+			}
 		}
 	}
 	c:CHI ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CHI_kai_shek_chiang } } }
-			debug_log = "TE_LATE_START ruler lost CHI"
+			debug_log = "TE_LATE_START ruler lost CHI now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CHI_kai_shek_chiang } }
+				debug_log = "TE_LATE_START ruler still alive CHI"
+			}
 		}
 	}
 	c:CHL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CHL_juan_antonio_rios } } }
-			debug_log = "TE_LATE_START ruler lost CHL"
+			debug_log = "TE_LATE_START ruler lost CHL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CHL_juan_antonio_rios } }
+				debug_log = "TE_LATE_START ruler still alive CHL"
+			}
 		}
 	}
 	c:CLM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CLM_alberto_lleras_camargo } } }
-			debug_log = "TE_LATE_START ruler lost CLM"
+			debug_log = "TE_LATE_START ruler lost CLM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CLM_alberto_lleras_camargo } }
+				debug_log = "TE_LATE_START ruler still alive CLM"
+			}
 		}
 	}
 	c:COS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_COS_teodoro_picado } } }
-			debug_log = "TE_LATE_START ruler lost COS"
+			debug_log = "TE_LATE_START ruler lost COS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_COS_teodoro_picado } }
+				debug_log = "TE_LATE_START ruler still alive COS"
+			}
 		}
 	}
 	c:CUB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CUB_ramon_grau_san_martin } } }
-			debug_log = "TE_LATE_START ruler lost CUB"
+			debug_log = "TE_LATE_START ruler lost CUB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CUB_ramon_grau_san_martin } }
+				debug_log = "TE_LATE_START ruler still alive CUB"
+			}
 		}
 	}
 	c:CZH ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_CZH_edvard_benes } } }
-			debug_log = "TE_LATE_START ruler lost CZH"
+			debug_log = "TE_LATE_START ruler lost CZH now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_CZH_edvard_benes } }
+				debug_log = "TE_LATE_START ruler still alive CZH"
+			}
 		}
 	}
 	c:DEI ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_DEI_hubertus_van_mook } } }
-			debug_log = "TE_LATE_START ruler lost DEI"
+			debug_log = "TE_LATE_START ruler lost DEI now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_DEI_hubertus_van_mook } }
+				debug_log = "TE_LATE_START ruler still alive DEI"
+			}
 		}
 	}
 	c:DEN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_DEN_king_christian_x } } }
-			debug_log = "TE_LATE_START ruler lost DEN"
+			debug_log = "TE_LATE_START ruler lost DEN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_DEN_king_christian_x } }
+				debug_log = "TE_LATE_START ruler still alive DEN"
+			}
 		}
 	}
 	c:DOM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_DOM_rafael_leonidas_trujillo } } }
-			debug_log = "TE_LATE_START ruler lost DOM"
+			debug_log = "TE_LATE_START ruler lost DOM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_DOM_rafael_leonidas_trujillo } }
+				debug_log = "TE_LATE_START ruler still alive DOM"
+			}
 		}
 	}
 	c:ECU ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ECU_jose_maria_velasco_ibarra } } }
-			debug_log = "TE_LATE_START ruler lost ECU"
+			debug_log = "TE_LATE_START ruler lost ECU now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ECU_jose_maria_velasco_ibarra } }
+				debug_log = "TE_LATE_START ruler still alive ECU"
+			}
 		}
 	}
 	c:EGY ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_EGY_king_farouk_of_egypt } } }
-			debug_log = "TE_LATE_START ruler lost EGY"
+			debug_log = "TE_LATE_START ruler lost EGY now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_EGY_king_farouk_of_egypt } }
+				debug_log = "TE_LATE_START ruler still alive EGY"
+			}
 		}
 	}
 	c:ELS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ELS_salvador_castaneda_castro } } }
-			debug_log = "TE_LATE_START ruler lost ELS"
+			debug_log = "TE_LATE_START ruler lost ELS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ELS_salvador_castaneda_castro } }
+				debug_log = "TE_LATE_START ruler still alive ELS"
+			}
 		}
 	}
 	c:EOT ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan } } }
-			debug_log = "TE_LATE_START ruler lost EOT"
+			debug_log = "TE_LATE_START ruler lost EOT now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_EOT_emir_abdullah_of_transjordan } }
+				debug_log = "TE_LATE_START ruler still alive EOT"
+			}
 		}
 	}
 	c:ETH ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ETH_haile_selassie } } }
-			debug_log = "TE_LATE_START ruler lost ETH"
+			debug_log = "TE_LATE_START ruler lost ETH now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ETH_haile_selassie } }
+				debug_log = "TE_LATE_START ruler still alive ETH"
+			}
 		}
 	}
 	c:FIN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_FIN_gustaf_mannerheim } } }
-			debug_log = "TE_LATE_START ruler lost FIN"
+			debug_log = "TE_LATE_START ruler lost FIN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_FIN_gustaf_mannerheim } }
+				debug_log = "TE_LATE_START ruler still alive FIN"
+			}
 		}
 	}
 	c:FRA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } } }
-			debug_log = "TE_LATE_START ruler lost FRA"
+			debug_log = "TE_LATE_START ruler lost FRA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle } }
+				debug_log = "TE_LATE_START ruler still alive FRA"
+			}
 		}
 	}
 	c:GBR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GBR_king_george_vi } } }
-			debug_log = "TE_LATE_START ruler lost GBR"
+			debug_log = "TE_LATE_START ruler lost GBR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GBR_king_george_vi } }
+				debug_log = "TE_LATE_START ruler still alive GBR"
+			}
 		}
 	}
 	c:GFR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GFR_marie_pierre_koenig } } }
-			debug_log = "TE_LATE_START ruler lost GFR"
+			debug_log = "TE_LATE_START ruler lost GFR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GFR_marie_pierre_koenig } }
+				debug_log = "TE_LATE_START ruler still alive GFR"
+			}
 		}
 	}
 	c:GRE ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GRE_archbishop_damaskinos } } }
-			debug_log = "TE_LATE_START ruler lost GRE"
+			debug_log = "TE_LATE_START ruler lost GRE now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GRE_archbishop_damaskinos } }
+				debug_log = "TE_LATE_START ruler still alive GRE"
+			}
 		}
 	}
 	c:GSV ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GSV_vasily_sokolovsky } } }
-			debug_log = "TE_LATE_START ruler lost GSV"
+			debug_log = "TE_LATE_START ruler lost GSV now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GSV_vasily_sokolovsky } }
+				debug_log = "TE_LATE_START ruler still alive GSV"
+			}
 		}
 	}
 	c:GUA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GUA_juan_jose_arevalo } } }
-			debug_log = "TE_LATE_START ruler lost GUA"
+			debug_log = "TE_LATE_START ruler lost GUA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GUA_juan_jose_arevalo } }
+				debug_log = "TE_LATE_START ruler still alive GUA"
+			}
 		}
 	}
 	c:GUK ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GUK_sir_brian_robertson } } }
-			debug_log = "TE_LATE_START ruler lost GUK"
+			debug_log = "TE_LATE_START ruler lost GUK now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GUK_sir_brian_robertson } }
+				debug_log = "TE_LATE_START ruler still alive GUK"
+			}
 		}
 	}
 	c:GUS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_GUS_lucius_d_clay } } }
-			debug_log = "TE_LATE_START ruler lost GUS"
+			debug_log = "TE_LATE_START ruler lost GUS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_GUS_lucius_d_clay } }
+				debug_log = "TE_LATE_START ruler still alive GUS"
+			}
 		}
 	}
 	c:HAI ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_HAI_elie_lescot } } }
-			debug_log = "TE_LATE_START ruler lost HAI"
+			debug_log = "TE_LATE_START ruler lost HAI now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_HAI_elie_lescot } }
+				debug_log = "TE_LATE_START ruler still alive HAI"
+			}
 		}
 	}
 	c:HND ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_HND_archibald_wavell } } }
-			debug_log = "TE_LATE_START ruler lost HND"
+			debug_log = "TE_LATE_START ruler lost HND now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_HND_archibald_wavell } }
+				debug_log = "TE_LATE_START ruler still alive HND"
+			}
 		}
 	}
 	c:HON ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_HON_tiburcio_carias_andino } } }
-			debug_log = "TE_LATE_START ruler lost HON"
+			debug_log = "TE_LATE_START ruler lost HON now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_HON_tiburcio_carias_andino } }
+				debug_log = "TE_LATE_START ruler still alive HON"
+			}
 		}
 	}
 	c:HUN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_HUN_zoltan_tildy } } }
-			debug_log = "TE_LATE_START ruler lost HUN"
+			debug_log = "TE_LATE_START ruler lost HUN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_HUN_zoltan_tildy } }
+				debug_log = "TE_LATE_START ruler still alive HUN"
+			}
 		}
 	}
 	c:ICL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ICL_olafur_thors } } }
-			debug_log = "TE_LATE_START ruler lost ICL"
+			debug_log = "TE_LATE_START ruler lost ICL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ICL_olafur_thors } }
+				debug_log = "TE_LATE_START ruler still alive ICL"
+			}
 		}
 	}
 	c:IDN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_IDN_sukarno } } }
-			debug_log = "TE_LATE_START ruler lost IDN"
+			debug_log = "TE_LATE_START ruler lost IDN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_IDN_sukarno } }
+				debug_log = "TE_LATE_START ruler still alive IDN"
+			}
 		}
 	}
 	c:IMO ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_IMO_imam_muhammad_al_khalili } } }
-			debug_log = "TE_LATE_START ruler lost IMO"
+			debug_log = "TE_LATE_START ruler lost IMO now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_IMO_imam_muhammad_al_khalili } }
+				debug_log = "TE_LATE_START ruler still alive IMO"
+			}
 		}
 	}
 	c:INC ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_INC_georges_thierry_d_argenlieu } } }
-			debug_log = "TE_LATE_START ruler lost INC"
+			debug_log = "TE_LATE_START ruler lost INC now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_INC_georges_thierry_d_argenlieu } }
+				debug_log = "TE_LATE_START ruler still alive INC"
+			}
 		}
 	}
 	c:IRE ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_IRE_eamon_de_valera } } }
-			debug_log = "TE_LATE_START ruler lost IRE"
+			debug_log = "TE_LATE_START ruler lost IRE now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_IRE_eamon_de_valera } }
+				debug_log = "TE_LATE_START ruler still alive IRE"
+			}
 		}
 	}
 	c:IRQ ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_IRQ_king_faisal_ii_of_iraq } } }
-			debug_log = "TE_LATE_START ruler lost IRQ"
+			debug_log = "TE_LATE_START ruler lost IRQ now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_IRQ_king_faisal_ii_of_iraq } }
+				debug_log = "TE_LATE_START ruler still alive IRQ"
+			}
 		}
 	}
 	c:ITA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ITA_prince_umberto } } }
-			debug_log = "TE_LATE_START ruler lost ITA"
+			debug_log = "TE_LATE_START ruler lost ITA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ITA_prince_umberto } }
+				debug_log = "TE_LATE_START ruler still alive ITA"
+			}
 		}
 	}
 	c:JAP ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_JAP_hirohito_emperor } } }
-			debug_log = "TE_LATE_START ruler lost JAP"
+			debug_log = "TE_LATE_START ruler lost JAP now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_JAP_hirohito_emperor } }
+				debug_log = "TE_LATE_START ruler still alive JAP"
+			}
 		}
 	}
 	c:KUR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_KUR_qazi_muhammad } } }
-			debug_log = "TE_LATE_START ruler lost KUR"
+			debug_log = "TE_LATE_START ruler lost KUR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_KUR_qazi_muhammad } }
+				debug_log = "TE_LATE_START ruler still alive KUR"
+			}
 		}
 	}
 	c:KUW ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_KUW_sheikh_ahmad_al_jaber_al_sabah } } }
-			debug_log = "TE_LATE_START ruler lost KUW"
+			debug_log = "TE_LATE_START ruler lost KUW now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_KUW_sheikh_ahmad_al_jaber_al_sabah } }
+				debug_log = "TE_LATE_START ruler still alive KUW"
+			}
 		}
 	}
 	c:LAO ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_LAO_prince_phetsarath } } }
-			debug_log = "TE_LATE_START ruler lost LAO"
+			debug_log = "TE_LATE_START ruler lost LAO now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_LAO_prince_phetsarath } }
+				debug_log = "TE_LATE_START ruler still alive LAO"
+			}
 		}
 	}
 	c:LEB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_LEB_bechara_el_khoury } } }
-			debug_log = "TE_LATE_START ruler lost LEB"
+			debug_log = "TE_LATE_START ruler lost LEB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_LEB_bechara_el_khoury } }
+				debug_log = "TE_LATE_START ruler still alive LEB"
+			}
 		}
 	}
 	c:LIB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_LIB_william_v_s_tubman } } }
-			debug_log = "TE_LATE_START ruler lost LIB"
+			debug_log = "TE_LATE_START ruler lost LIB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_LIB_william_v_s_tubman } }
+				debug_log = "TE_LATE_START ruler still alive LIB"
+			}
 		}
 	}
 	c:LUX ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_LUX_grand_duchess_charlotte } } }
-			debug_log = "TE_LATE_START ruler lost LUX"
+			debug_log = "TE_LATE_START ruler lost LUX now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_LUX_grand_duchess_charlotte } }
+				debug_log = "TE_LATE_START ruler still alive LUX"
+			}
 		}
 	}
 	c:MEX ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_MEX_manuel_avila_camacho } } }
-			debug_log = "TE_LATE_START ruler lost MEX"
+			debug_log = "TE_LATE_START ruler lost MEX now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_MEX_manuel_avila_camacho } }
+				debug_log = "TE_LATE_START ruler still alive MEX"
+			}
 		}
 	}
 	c:MGL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_MGL_choibalsan_khorloogiin } } }
-			debug_log = "TE_LATE_START ruler lost MGL"
+			debug_log = "TE_LATE_START ruler lost MGL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_MGL_choibalsan_khorloogiin } }
+				debug_log = "TE_LATE_START ruler still alive MGL"
+			}
 		}
 	}
 	c:MLD ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_MLD_sultan_abdul_majeed_didi } } }
-			debug_log = "TE_LATE_START ruler lost MLD"
+			debug_log = "TE_LATE_START ruler lost MLD now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_MLD_sultan_abdul_majeed_didi } }
+				debug_log = "TE_LATE_START ruler still alive MLD"
+			}
 		}
 	}
 	c:MOR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco } } }
-			debug_log = "TE_LATE_START ruler lost MOR"
+			debug_log = "TE_LATE_START ruler lost MOR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_MOR_sultan_mohammed_v_of_morocco } }
+				debug_log = "TE_LATE_START ruler still alive MOR"
+			}
 		}
 	}
 	c:NEP ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NEP_king_tribhuvan_shah } } }
-			debug_log = "TE_LATE_START ruler lost NEP"
+			debug_log = "TE_LATE_START ruler lost NEP now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NEP_king_tribhuvan_shah } }
+				debug_log = "TE_LATE_START ruler still alive NEP"
+			}
 		}
 	}
 	c:NET ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NET_queen_wilhelmina } } }
-			debug_log = "TE_LATE_START ruler lost NET"
+			debug_log = "TE_LATE_START ruler lost NET now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NET_queen_wilhelmina } }
+				debug_log = "TE_LATE_START ruler still alive NET"
+			}
 		}
 	}
 	c:NEW ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NEW_sir_humphrey_walwyn } } }
-			debug_log = "TE_LATE_START ruler lost NEW"
+			debug_log = "TE_LATE_START ruler lost NEW now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NEW_sir_humphrey_walwyn } }
+				debug_log = "TE_LATE_START ruler still alive NEW"
+			}
 		}
 	}
 	c:NIC ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NIC_anastasio_somoza_garcia } } }
-			debug_log = "TE_LATE_START ruler lost NIC"
+			debug_log = "TE_LATE_START ruler lost NIC now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NIC_anastasio_somoza_garcia } }
+				debug_log = "TE_LATE_START ruler still alive NIC"
+			}
 		}
 	}
 	c:NKO ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NKO_ivan_chistyakov } } }
-			debug_log = "TE_LATE_START ruler lost NKO"
+			debug_log = "TE_LATE_START ruler lost NKO now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NKO_ivan_chistyakov } }
+				debug_log = "TE_LATE_START ruler still alive NKO"
+			}
 		}
 	}
 	c:NOR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NOR_king_haakon_vii } } }
-			debug_log = "TE_LATE_START ruler lost NOR"
+			debug_log = "TE_LATE_START ruler lost NOR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NOR_king_haakon_vii } }
+				debug_log = "TE_LATE_START ruler still alive NOR"
+			}
 		}
 	}
 	c:NZL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_NZL_sir_cyril_newall } } }
-			debug_log = "TE_LATE_START ruler lost NZL"
+			debug_log = "TE_LATE_START ruler lost NZL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_NZL_sir_cyril_newall } }
+				debug_log = "TE_LATE_START ruler still alive NZL"
+			}
 		}
 	}
 	c:OMA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_OMA_sultan_said_bin_taimur } } }
-			debug_log = "TE_LATE_START ruler lost OMA"
+			debug_log = "TE_LATE_START ruler lost OMA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_OMA_sultan_said_bin_taimur } }
+				debug_log = "TE_LATE_START ruler still alive OMA"
+			}
 		}
 	}
 	c:PCN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PCN_zedong_mao } } }
-			debug_log = "TE_LATE_START ruler lost PCN"
+			debug_log = "TE_LATE_START ruler lost PCN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PCN_zedong_mao } }
+				debug_log = "TE_LATE_START ruler still alive PCN"
+			}
 		}
 	}
 	c:PER ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PER_shah_mohammad_reza_pahlavi } } }
-			debug_log = "TE_LATE_START ruler lost PER"
+			debug_log = "TE_LATE_START ruler lost PER now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PER_shah_mohammad_reza_pahlavi } }
+				debug_log = "TE_LATE_START ruler still alive PER"
+			}
 		}
 	}
 	c:PEU ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PEU_jose_luis_bustamante_y_rivero } } }
-			debug_log = "TE_LATE_START ruler lost PEU"
+			debug_log = "TE_LATE_START ruler lost PEU now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PEU_jose_luis_bustamante_y_rivero } }
+				debug_log = "TE_LATE_START ruler still alive PEU"
+			}
 		}
 	}
 	c:PHI ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PHI_sergio_osmena } } }
-			debug_log = "TE_LATE_START ruler lost PHI"
+			debug_log = "TE_LATE_START ruler lost PHI now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PHI_sergio_osmena } }
+				debug_log = "TE_LATE_START ruler still alive PHI"
+			}
 		}
 	}
 	c:PNM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PNM_enrique_adolfo_jimenez } } }
-			debug_log = "TE_LATE_START ruler lost PNM"
+			debug_log = "TE_LATE_START ruler lost PNM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PNM_enrique_adolfo_jimenez } }
+				debug_log = "TE_LATE_START ruler still alive PNM"
+			}
 		}
 	}
 	c:POL ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_POL_bolesaw_bierut } } }
-			debug_log = "TE_LATE_START ruler lost POL"
+			debug_log = "TE_LATE_START ruler lost POL now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_POL_bolesaw_bierut } }
+				debug_log = "TE_LATE_START ruler still alive POL"
+			}
 		}
 	}
 	c:POR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_POR_antonio_de_oliveira_salazar } } }
-			debug_log = "TE_LATE_START ruler lost POR"
+			debug_log = "TE_LATE_START ruler lost POR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_POR_antonio_de_oliveira_salazar } }
+				debug_log = "TE_LATE_START ruler still alive POR"
+			}
 		}
 	}
 	c:PRG ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_PRG_higinio_morinigo } } }
-			debug_log = "TE_LATE_START ruler lost PRG"
+			debug_log = "TE_LATE_START ruler lost PRG now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_PRG_higinio_morinigo } }
+				debug_log = "TE_LATE_START ruler still alive PRG"
+			}
 		}
 	}
 	c:QTR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_QTR_sheikh_abdullah_al_thani } } }
-			debug_log = "TE_LATE_START ruler lost QTR"
+			debug_log = "TE_LATE_START ruler lost QTR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_QTR_sheikh_abdullah_al_thani } }
+				debug_log = "TE_LATE_START ruler still alive QTR"
+			}
 		}
 	}
 	c:RHS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_RHS_sir_campbell_tait } } }
-			debug_log = "TE_LATE_START ruler lost RHS"
+			debug_log = "TE_LATE_START ruler lost RHS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_RHS_sir_campbell_tait } }
+				debug_log = "TE_LATE_START ruler still alive RHS"
+			}
 		}
 	}
 	c:ROM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_ROM_king_michael } } }
-			debug_log = "TE_LATE_START ruler lost ROM"
+			debug_log = "TE_LATE_START ruler lost ROM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_ROM_king_michael } }
+				debug_log = "TE_LATE_START ruler still alive ROM"
+			}
 		}
 	}
 	c:RUS ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_RUS_joseph_stalin } } }
-			debug_log = "TE_LATE_START ruler lost RUS"
+			debug_log = "TE_LATE_START ruler lost RUS now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_RUS_joseph_stalin } }
+				debug_log = "TE_LATE_START ruler still alive RUS"
+			}
 		}
 	}
 	c:SAF ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SAF_gideon_brand_van_zyl } } }
-			debug_log = "TE_LATE_START ruler lost SAF"
+			debug_log = "TE_LATE_START ruler lost SAF now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SAF_gideon_brand_van_zyl } }
+				debug_log = "TE_LATE_START ruler still alive SAF"
+			}
 		}
 	}
 	c:SIA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SIA_king_ananda_mahidol } } }
-			debug_log = "TE_LATE_START ruler lost SIA"
+			debug_log = "TE_LATE_START ruler lost SIA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SIA_king_ananda_mahidol } }
+				debug_log = "TE_LATE_START ruler still alive SIA"
+			}
 		}
 	}
 	c:SKO ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SKO_john_r_hodge } } }
-			debug_log = "TE_LATE_START ruler lost SKO"
+			debug_log = "TE_LATE_START ruler lost SKO now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SKO_john_r_hodge } }
+				debug_log = "TE_LATE_START ruler still alive SKO"
+			}
 		}
 	}
 	c:SPA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SPA_francisco_franco } } }
-			debug_log = "TE_LATE_START ruler lost SPA"
+			debug_log = "TE_LATE_START ruler lost SPA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SPA_francisco_franco } }
+				debug_log = "TE_LATE_START ruler still alive SPA"
+			}
 		}
 	}
 	c:SUD ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SUD_sir_hubert_huddleston } } }
-			debug_log = "TE_LATE_START ruler lost SUD"
+			debug_log = "TE_LATE_START ruler lost SUD now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SUD_sir_hubert_huddleston } }
+				debug_log = "TE_LATE_START ruler still alive SUD"
+			}
 		}
 	}
 	c:SWE ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SWE_king_gustaf_v } } }
-			debug_log = "TE_LATE_START ruler lost SWE"
+			debug_log = "TE_LATE_START ruler lost SWE now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SWE_king_gustaf_v } }
+				debug_log = "TE_LATE_START ruler still alive SWE"
+			}
 		}
 	}
 	c:SWI ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SWI_karl_kobelt } } }
-			debug_log = "TE_LATE_START ruler lost SWI"
+			debug_log = "TE_LATE_START ruler lost SWI now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SWI_karl_kobelt } }
+				debug_log = "TE_LATE_START ruler still alive SWI"
+			}
 		}
 	}
 	c:SYR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_SYR_shukri_al_quwatli } } }
-			debug_log = "TE_LATE_START ruler lost SYR"
+			debug_log = "TE_LATE_START ruler lost SYR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_SYR_shukri_al_quwatli } }
+				debug_log = "TE_LATE_START ruler still alive SYR"
+			}
 		}
 	}
 	c:TAN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TAN_luis_magalhaes_correia } } }
-			debug_log = "TE_LATE_START ruler lost TAN"
+			debug_log = "TE_LATE_START ruler lost TAN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TAN_luis_magalhaes_correia } }
+				debug_log = "TE_LATE_START ruler still alive TAN"
+			}
 		}
 	}
 	c:TIB ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TIB_tenzin_gyatso_the_14th_dalai_lama } } }
-			debug_log = "TE_LATE_START ruler lost TIB"
+			debug_log = "TE_LATE_START ruler lost TIB now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TIB_tenzin_gyatso_the_14th_dalai_lama } }
+				debug_log = "TE_LATE_START ruler still alive TIB"
+			}
 		}
 	}
 	c:TNG ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TNG_queen_salote_tupou_iii } } }
-			debug_log = "TE_LATE_START ruler lost TNG"
+			debug_log = "TE_LATE_START ruler lost TNG now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TNG_queen_salote_tupou_iii } }
+				debug_log = "TE_LATE_START ruler still alive TNG"
+			}
 		}
 	}
 	c:TRE ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TRE_john_harding } } }
-			debug_log = "TE_LATE_START ruler lost TRE"
+			debug_log = "TE_LATE_START ruler lost TRE now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TRE_john_harding } }
+				debug_log = "TE_LATE_START ruler still alive TRE"
+			}
 		}
 	}
 	c:TUN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TUN_bey_muhammad_viii_al_amin } } }
-			debug_log = "TE_LATE_START ruler lost TUN"
+			debug_log = "TE_LATE_START ruler lost TUN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TUN_bey_muhammad_viii_al_amin } }
+				debug_log = "TE_LATE_START ruler still alive TUN"
+			}
 		}
 	}
 	c:TUR ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_TUR_ismet_inonu } } }
-			debug_log = "TE_LATE_START ruler lost TUR"
+			debug_log = "TE_LATE_START ruler lost TUR now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_TUR_ismet_inonu } }
+				debug_log = "TE_LATE_START ruler still alive TUR"
+			}
 		}
 	}
 	c:URU ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_URU_juan_jose_de_amezaga } } }
-			debug_log = "TE_LATE_START ruler lost URU"
+			debug_log = "TE_LATE_START ruler lost URU now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_URU_juan_jose_de_amezaga } }
+				debug_log = "TE_LATE_START ruler still alive URU"
+			}
 		}
 	}
 	c:USA ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_USA_harry_s_truman } } }
-			debug_log = "TE_LATE_START ruler lost USA"
+			debug_log = "TE_LATE_START ruler lost USA now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_USA_harry_s_truman } }
+				debug_log = "TE_LATE_START ruler still alive USA"
+			}
 		}
 	}
 	c:VNM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_VNM_chi_minh_ho } } }
-			debug_log = "TE_LATE_START ruler lost VNM"
+			debug_log = "TE_LATE_START ruler lost VNM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_VNM_chi_minh_ho } }
+				debug_log = "TE_LATE_START ruler still alive VNM"
+			}
 		}
 	}
 	c:VNZ ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_VNZ_romulo_betancourt } } }
-			debug_log = "TE_LATE_START ruler lost VNZ"
+			debug_log = "TE_LATE_START ruler lost VNZ now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_VNZ_romulo_betancourt } }
+				debug_log = "TE_LATE_START ruler still alive VNZ"
+			}
 		}
 	}
 	c:XIN ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_XIN_elihan_tore } } }
-			debug_log = "TE_LATE_START ruler lost XIN"
+			debug_log = "TE_LATE_START ruler lost XIN now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_XIN_elihan_tore } }
+				debug_log = "TE_LATE_START ruler still alive XIN"
+			}
 		}
 	}
 	c:YEM ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_YEM_imam_yahya_hamid_ed_din } } }
-			debug_log = "TE_LATE_START ruler lost YEM"
+			debug_log = "TE_LATE_START ruler lost YEM now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_YEM_imam_yahya_hamid_ed_din } }
+				debug_log = "TE_LATE_START ruler still alive YEM"
+			}
 		}
 	}
 	c:YUG ?= {
 		if = {
 			limit = { NOT = { ruler ?= { has_template = te_late_start_YUG_josip_broz_tito } } }
-			debug_log = "TE_LATE_START ruler lost YUG"
+			debug_log = "TE_LATE_START ruler lost YUG now=[THIS.GetCountry.GetRuler.GetFullName]"
+			if = {
+				limit = { any_scope_character = { has_template = te_late_start_YUG_josip_broz_tito } }
+				debug_log = "TE_LATE_START ruler still alive YUG"
+			}
 		}
 	}
 }
@@ -3033,136 +3445,136 @@ te_late_start_log_laws = {
 	}
 }
 
-# A month in: whether the largest garrisons have a level of barracks for each battalion, no more and no fewer
+# At the start and a month in: whether the largest garrisons have a level of barracks for each battalion
 te_late_start_log_barracks = {
 	s:STATE_HENAN.region_state:CHI ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 64 }
-			debug_log = "TE_LATE_START barracks OK CHI HENAN 64"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI HENAN 64"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 64 }
-			debug_log = "TE_LATE_START barracks over CHI HENAN 64"
+			debug_log = "TE_LATE_START barracks $WHEN$ over CHI HENAN 64"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under CHI HENAN 64"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CHI HENAN 64"
 		}
 	}
 	s:STATE_SHANDONG.region_state:PCN ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 56 }
-			debug_log = "TE_LATE_START barracks OK PCN SHANDONG 56"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK PCN SHANDONG 56"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 56 }
-			debug_log = "TE_LATE_START barracks over PCN SHANDONG 56"
+			debug_log = "TE_LATE_START barracks $WHEN$ over PCN SHANDONG 56"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under PCN SHANDONG 56"
+			debug_log = "TE_LATE_START barracks $WHEN$ under PCN SHANDONG 56"
 		}
 	}
 	s:STATE_HOME_COUNTIES.region_state:GBR ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 54 }
-			debug_log = "TE_LATE_START barracks OK GBR HOME_COUNTIES 54"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK GBR HOME_COUNTIES 54"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 54 }
-			debug_log = "TE_LATE_START barracks over GBR HOME_COUNTIES 54"
+			debug_log = "TE_LATE_START barracks $WHEN$ over GBR HOME_COUNTIES 54"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under GBR HOME_COUNTIES 54"
+			debug_log = "TE_LATE_START barracks $WHEN$ under GBR HOME_COUNTIES 54"
 		}
 	}
 	s:STATE_ZHILI.region_state:PCN ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 45 }
-			debug_log = "TE_LATE_START barracks OK PCN ZHILI 45"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK PCN ZHILI 45"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 45 }
-			debug_log = "TE_LATE_START barracks over PCN ZHILI 45"
+			debug_log = "TE_LATE_START barracks $WHEN$ over PCN ZHILI 45"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under PCN ZHILI 45"
+			debug_log = "TE_LATE_START barracks $WHEN$ under PCN ZHILI 45"
 		}
 	}
 	s:STATE_CHONGQING.region_state:CHI ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 43 }
-			debug_log = "TE_LATE_START barracks OK CHI CHONGQING 43"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI CHONGQING 43"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 43 }
-			debug_log = "TE_LATE_START barracks over CHI CHONGQING 43"
+			debug_log = "TE_LATE_START barracks $WHEN$ over CHI CHONGQING 43"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under CHI CHONGQING 43"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CHI CHONGQING 43"
 		}
 	}
 	s:STATE_NEW_YORK.region_state:USA ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 41 }
-			debug_log = "TE_LATE_START barracks OK USA NEW_YORK 41"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK USA NEW_YORK 41"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 41 }
-			debug_log = "TE_LATE_START barracks over USA NEW_YORK 41"
+			debug_log = "TE_LATE_START barracks $WHEN$ over USA NEW_YORK 41"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under USA NEW_YORK 41"
+			debug_log = "TE_LATE_START barracks $WHEN$ under USA NEW_YORK 41"
 		}
 	}
 	s:STATE_HUNAN.region_state:CHI ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 39 }
-			debug_log = "TE_LATE_START barracks OK CHI HUNAN 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI HUNAN 39"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 39 }
-			debug_log = "TE_LATE_START barracks over CHI HUNAN 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ over CHI HUNAN 39"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under CHI HUNAN 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CHI HUNAN 39"
 		}
 	}
 	s:STATE_SHANXI.region_state:CHI ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 39 }
-			debug_log = "TE_LATE_START barracks OK CHI SHANXI 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI SHANXI 39"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 39 }
-			debug_log = "TE_LATE_START barracks over CHI SHANXI 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ over CHI SHANXI 39"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under CHI SHANXI 39"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CHI SHANXI 39"
 		}
 	}
 	s:STATE_CALIFORNIA.region_state:USA ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 37 }
-			debug_log = "TE_LATE_START barracks OK USA CALIFORNIA 37"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK USA CALIFORNIA 37"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 37 }
-			debug_log = "TE_LATE_START barracks over USA CALIFORNIA 37"
+			debug_log = "TE_LATE_START barracks $WHEN$ over USA CALIFORNIA 37"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under USA CALIFORNIA 37"
+			debug_log = "TE_LATE_START barracks $WHEN$ under USA CALIFORNIA 37"
 		}
 	}
 	s:STATE_JIANGSU.region_state:PCN ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 36 }
-			debug_log = "TE_LATE_START barracks OK PCN JIANGSU 36"
+			debug_log = "TE_LATE_START barracks $WHEN$ OK PCN JIANGSU 36"
 		}
 		else_if = {
 			limit = { has_building = building_barrack b:building_barrack.level > 36 }
-			debug_log = "TE_LATE_START barracks over PCN JIANGSU 36"
+			debug_log = "TE_LATE_START barracks $WHEN$ over PCN JIANGSU 36"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks under PCN JIANGSU 36"
+			debug_log = "TE_LATE_START barracks $WHEN$ under PCN JIANGSU 36"
 		}
 	}
 }

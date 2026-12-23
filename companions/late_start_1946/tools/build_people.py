@@ -304,7 +304,9 @@ def checks(rulers: dict[str, str]) -> str:
     for tag, template in sorted(rulers.items()):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
                   f"\t\t\tlimit = {{ NOT = {{ ruler ?= {{ has_template = {template} }} }} }}",
-                  f'\t\t\tdebug_log = "TE_LATE_START ruler lost {tag}"', "\t\t}", "\t}"]
+                  f'\t\t\tdebug_log = "TE_LATE_START ruler lost {tag} now=[THIS.GetCountry.GetRuler.GetFullName]"',
+                  "\t\t\tif = {", f"\t\t\t\tlimit = {{ any_scope_character = {{ has_template = {template} }} }}",
+                  f'\t\t\t\tdebug_log = "TE_LATE_START ruler still alive {tag}"', "\t\t\t}", "\t\t}", "\t}"]
     lines += ["}", "", "# A month in: the laws given before their technology, which the game warns of and should keep",
               "te_late_start_log_laws = {"]
     early: dict[str, list[str]] = defaultdict(list)
@@ -316,15 +318,15 @@ def checks(rulers: dict[str, str]) -> str:
             lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
-    lines += ["}", "", "# A month in: whether the largest garrisons have a level of barracks for each battalion, no more and no fewer",
+    lines += ["}", "", "# At the start and a month in: whether the largest garrisons have a level of barracks for each battalion",
               "te_late_start_log_barracks = {"]
     for (tag, state), n in sorted(wanted_barracks().items(), key=lambda entry: (-entry[1], entry[0]))[:10]:
         lines += [f"\ts:STATE_{state}.region_state:{tag} ?= {{", "\t\tif = {",
                   f"\t\t\tlimit = {{ has_building = building_barrack b:building_barrack.level = {n} }}",
-                  f'\t\t\tdebug_log = "TE_LATE_START barracks OK {tag} {state} {n}"', "\t\t}", "\t\telse_if = {",
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks $WHEN$ OK {tag} {state} {n}"', "\t\t}", "\t\telse_if = {",
                   f"\t\t\tlimit = {{ has_building = building_barrack b:building_barrack.level > {n} }}",
-                  f'\t\t\tdebug_log = "TE_LATE_START barracks over {tag} {state} {n}"', "\t\t}", "\t\telse = {",
-                  f'\t\t\tdebug_log = "TE_LATE_START barracks under {tag} {state} {n}"', "\t\t}", "\t}"]
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks $WHEN$ over {tag} {state} {n}"', "\t\t}", "\t\telse = {",
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks $WHEN$ under {tag} {state} {n}"', "\t\t}", "\t}"]
     return "\n".join([*lines, "}", ""])
 
 

@@ -76,9 +76,12 @@ te_late_start_merged_culture = {
 	}
 }
 
-# Country scope: one line to debug.log, for tuning the start's economy
-te_late_start_log_balance = {
-	debug_log = "TE_LATE_START country=[THIS.GetCountry.GetNameNoFormatting] gdp=[THIS.GetCountry.GetGDP|D] population=[THIS.GetCountry.GetTotalPopulation|D] sol=[THIS.GetCountry.GetAverageSoLByPopulation|1]"
+# Any scope: one line a country to debug.log, for tuning the start's economy
+te_late_start_log_census = {
+	every_country = {
+		limit = { total_population > 0 }
+		debug_log = "TE_LATE_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_late_start_census_gdp')|0] pop=[THIS.ScriptValue('te_late_start_census_people')|0] sol=[THIS.ScriptValue('te_late_start_census_sol')|2] wealth=[THIS.ScriptValue('te_late_start_census_wealth')|2] idle=[THIS.ScriptValue('te_late_start_census_idle')|3] peasants=[THIS.ScriptValue('te_late_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_late_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
+	}
 }
 
 # Any scope: TAG's nuclear program starts with STEPS of funding, once, as soon as it has the entry.

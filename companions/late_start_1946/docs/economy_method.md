@@ -39,6 +39,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 ## Tuning after a test
 
-A month into a game, `debug.log` has a `TE_LATE_START` line for each of seven large countries with GDP, population and
-standard of living. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too rich,
-change its `gdp` in the table first.
+`debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month and each half year until
+1948: GDP, wealth, standard of living, idle workers. `tools/read_census.py <every debug.log>` sets them beside the real
+incomes in the tables. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too
+rich, change its `gdp` in the table first.

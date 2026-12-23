@@ -23,3 +23,43 @@ te_late_start_punjab_pakistan_people = {
 		}
 	}
 }
+
+# Country scope: what te_late_start_log_census prints
+
+te_late_start_census_gdp = { value = gdp }
+te_late_start_census_people = { value = total_population }
+te_late_start_census_sol = { value = average_sol }
+te_late_start_census_peasants = { value = "pop_type_percent_country(pop_type:peasants)" }
+te_late_start_census_literacy = { value = literacy_rate }
+
+# The average person's wealth level
+te_late_start_census_wealth = {
+	value = 0
+	every_scope_pop = {
+		add = {
+			value = wealth
+			multiply = total_size
+		}
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+}
+
+# About the share of workers with no workplace: the engine's rate is over all people, a quarter of whom work
+# (te_unemployment_values.txt in the main mod)
+te_late_start_census_idle = {
+	value = 0
+	every_scope_state = {
+		add = {
+			value = state_unemployment_rate
+			multiply = state_population
+		}
+	}
+	divide = {
+		value = total_population
+		min = 1
+	}
+	multiply = 4
+}

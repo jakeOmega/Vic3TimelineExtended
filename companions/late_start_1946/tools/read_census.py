@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Compare the 1946 start's money and living standards in a game with the history the tables hold.
+
+    python3 companions/late_start_1946/tools/read_census.py <debug.log>...
+
+Give every debug.log of the game, the rolled ones too. The mod prints a "TE_LATE_START census" line for each country at
+the start, after a month and each half year until 1948. `real` is the income a person in data/economy/, in 1990 dollars.
+The game's money has no fixed rate against those dollars, so both are shown as a share of the United States' figure:
+`off` is the game's share over the real one, and 1.0 is right."""
+
+from __future__ import annotations
+
+import csv
+import re
+import sys
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "economy"
+LINE = re.compile(r"TE_LATE_START census ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
+FIELD = re.compile(r"(\w+)=(-?[\d.]+)")
+
+
+def real_income() -> dict[str, tuple[float, float]]:
+    """{country: (people, income a person)} from the tables."""
+    people: dict[str, float] = defaultdict(float)
+    income: dict[str, float] = defaultdict(float)
+    for path in sorted(DATA.glob("*.csv")):
+        with path.open(encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                n = float(row["population"]) * 1000
+                people[row["owner"]] += n
+                income[row["owner"]] += n * float(row["gdp"])
+    return {tag: (n, income[tag] / n) for tag, n in people.items() if n}
+
+
+def read(paths: list[str]) -> dict[str, dict[str, dict[str, float]]]:
+    """{date: {country: {field: figure}}}, dates in order."""
+    found: dict[str, dict[str, dict[str, float]]] = defaultdict(dict)
+    for path in paths:
+        for match in LINE.finditer(Path(path).read_text(encoding="utf-8", errors="replace")):
+            found[match[1]][match[2]] = {k: float(v) for k, v in FIELD.findall(match[3])}
+    return dict(sorted(found.items(), key=lambda entry: datetime.strptime(entry[0], "%B %d, %Y")))
+
+
+def main() -> int:
+    if len(sys.argv) < 2:
+        print(__doc__)
+        return 2
+    real = real_income()
+    for date, countries in read(sys.argv[1:]).items():
+        print(f"\n{date}\n{'':4}{'people':>8}{'gdp':>9}{'a head':>8}{'real':>7}{'off':>6}{'wealth':>8}{'sol':>6}"
+              f"{'poor':>6}{'middle':>7}{'rich':>6}{'idle':>6}{'peasants':>9}")
+        us, us_real = countries.get("USA"), real["USA"][1]
+        for tag, c in sorted(countries.items(), key=lambda entry: -entry[1].get("gdp", 0)):
+            if not c.get("pop"):
+                continue
+            head = c.get("gdp", 0) / c["pop"]
+            off = (head / (us["gdp"] / us["pop"])) / (real[tag][1] / us_real) if us and us.get("gdp") and tag in real else 0
+            print(f"{tag:4}{c['pop'] / 1e6:7.1f}m{c.get('gdp', 0) / 1e6:8.1f}m{head:8.2f}{real.get(tag, (0, 0))[1]:7.0f}{off:6.2f}"
+                  + "".join(f"{c.get(k, 0):{w}.1f}" for k, w in (("wealth", 8), ("sol", 6), ("poor", 6), ("middle", 7), ("rich", 6)))
+                  + f"{c.get('idle', 0):6.0%}{c.get('peasants', 0):9.0%}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
