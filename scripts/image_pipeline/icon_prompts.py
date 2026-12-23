@@ -1610,18 +1610,18 @@ ICONS: dict[str, dict[str, dict]] = {
         # Prescribed Form (owner, 2026-11-04) borrowed Mandatory Augmentation's
         # icon until icon batch 10 (2026-11-06) painted its own.
         "law_prescribed_form": {"subject": "a row of identical plain grey artist's mannequins standing shoulder to shoulder on one long wooden stand", "seed": 1},
-        # Migration (a vanilla group): the first three borrow Migration Controls' icon until these are painted, the
-        # last Closed Borders'.
+        # Migration (a vanilla group): Border Inspection borrows Migration Controls' icon and National Quotas Closed
+        # Borders' until painted.
         "law_border_inspection": {"subject": "a brass stethoscope coiled on top of a closed dark brown leather suitcase", "seed": None},
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": 3},
         "law_selective_immigration": {"subject": "a small closed passport booklet with a plain band, lying on a thick rolled diploma tied with a wide ribbon", "seed": 2},
         "law_national_quotas": {"subject": "a chunky wooden abacus with a thick dark frame and rows of large round beads", "seed": None},
-        # Children's Rights (a vanilla group): borrows Compulsory Primary School's icon until this is painted.
+        # Children's Rights (a vanilla group).
         "law_compulsory_secondary_education": {"subject": "a pair of thick brass drawing compasses and a wooden set square lying on a thick plain closed leather book", "seed": 1},
-        # Labor Associations (a vanilla group): borrows Right to Associate's icon until it is painted.
+        # Labor Associations (a vanilla group).
         "law_sectoral_bargaining": {"subject": "two thick fountain pens crossed over one thick closed leather-bound agreement with a wide ribbon marker", "seed": 3},
-        # Citizenship (a vanilla group): they borrow State Religion's, National Guard's and Wealth Voting's icons
-        # until painted.
+        # Citizenship (a vanilla group): Service borrows National Guard's icon and Proprietary Wealth Voting's until
+        # painted.
         "law_confessional_citizenship": {"subject": "a thick closed leather book with a brass clasp resting on a small closed passport booklet, a string of large wooden prayer beads looped around both", "seed": 2},
         "law_service_citizenship": {"subject": "a neatly folded dark olive soldier's tunic with brass buttons, a plain round brass medal on a wide ribbon lying on top", "seed": None},
         "law_proprietary_citizenship": {"subject": "a large heavy iron house key lying across a thick rolled tan deed closed with a plain round wax seal", "seed": None},
