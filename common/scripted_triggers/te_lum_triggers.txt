@@ -61,6 +61,10 @@ te_lum_can_offer = {
 			}
 		}
 		custom_tooltip = {
+			text = te_lum_need_no_office_tt
+			NOT = { te_lum_in_office = yes }
+		}
+		custom_tooltip = {
 			text = te_lum_need_home_open_tt
 			owner = { NOT = { has_law = law_type:law_closed_borders } }
 		}
@@ -120,6 +124,7 @@ te_lum_would_stand = {
 		te_lum_stand_front = yes
 		te_lum_stand_draft = yes
 		te_lum_stand_field = yes
+		te_lum_stand_horizon = yes
 	}
 }
 
@@ -216,6 +221,82 @@ te_lum_stand_field = {
 			}
 		}
 	}
+}
+
+# A pioneer whose fame has half faded.
+te_lum_stand_horizon = {
+	has_role = character_role_te_pioneer
+	has_variable = te_lum_fame
+	var:te_lum_fame <= te_lum_fame_half_since
+	# An astronaut asks for a mission, which needs a Space Race to fly in.
+	trigger_if = {
+		limit = { var:te_lum_job ?= 33 }
+		sr_space_race_on = yes
+	}
+}
+
+# Whoever rules, will rule, leads an interest group or commands troops stays
+# where they serve. Scope: character.
+te_lum_in_office = {
+	OR = {
+		is_ruler_of_own_country = yes
+		is_heir_of_own_country = yes
+		is_interest_group_leader = yes
+		is_commander = yes
+	}
+}
+
+# ---- the deeds open to a country (te_lum_deeds) ------------------------------
+# The expeditions as the base game's own decisions show them. Scope: country.
+te_lum_deed_away = {
+	has_variable = on_expedition
+	has_variable = te_lum_exp_c
+}
+te_lum_deed_antarctica = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = south_pole_reached }
+	has_technology_researched = sea_lane_strategies
+}
+te_lum_deed_nile = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = central_africa_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_congo = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = congo_river_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_niger = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = niger_river_explored }
+	has_technology_researched = colonization
+}
+te_lum_deed_west = {
+	NOT = { has_variable = on_expedition }
+	NAND = {
+		has_global_variable = buenaventura_river_disproven
+		has_global_variable = oregon_trail_mapped
+		has_global_variable = great_salt_lake_mapped
+	}
+	has_technology_researched = colonization
+}
+te_lum_deed_tibet = {
+	NOT = { has_variable = on_expedition }
+	NOT = { has_global_variable = tibet_expedition_completed }
+	NOT = { has_modifier = tibetan_fiasco }
+	country_rank >= rank_value:great_power
+	has_technology_researched = civilizing_mission
+	exists = c:TIB  # REVIEWED 2026-12-23: the base game's Tibetan Expedition names this tag
+	c:TIB ?= { NOT = { this = root } }  # REVIEWED 2026-12-23: as above
+}
+te_lum_deed_flight = {
+	NOT = { has_global_variable = flight_discovered }
+	has_technology_researched = combustion_engine
+}
+te_lum_deed_aviator = {
+	has_technology_researched = military_aviation
+	NOT = { has_technology_researched = rocketry }
 }
 
 # An athlete whose years at the top are over.
