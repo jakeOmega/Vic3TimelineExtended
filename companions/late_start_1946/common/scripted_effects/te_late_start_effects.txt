@@ -2,8 +2,9 @@
 
 # State scope: sets the standard of living and literacy its people begin with. WEALTH is the level of a machinist or
 # farmer, LITERACY the share of adults who can read. The game works wealth out again as it sets a new game up, so this
-# is only where it begins.
+# is only where it begins, and te_late_start_wealth_again puts it back.
 te_late_start_people = {
+	set_variable = { name = te_late_start_wealth value = $WEALTH$ }
 	every_scope_pop = {
 		set_pop_wealth = {
 			wealth_distribution = {
@@ -43,6 +44,40 @@ te_late_start_people = {
 				max = 0.99
 			}
 		}
+	}
+}
+
+# As the campaign opens: the wealth of te_late_start_people again. Without this Americans began at a wealth of 12.7 in
+# place of 22 in the third test game, factories had few buyers, and output took a year and a half to triple.
+te_late_start_wealth_again = {
+	every_state = {
+		limit = { has_variable = te_late_start_wealth }
+		every_scope_pop = {
+			set_pop_wealth = {
+				wealth_distribution = {
+					value = state.var:te_late_start_wealth
+					if = {
+						limit = { strata = upper }
+						add = 15
+					}
+					else_if = {
+						limit = { strata = middle }
+						add = 5
+					}
+					else_if = {
+						limit = {
+							OR = {
+								is_pop_type = laborers
+								is_pop_type = peasants
+							}
+						}
+						add = -2
+					}
+					min = 3
+				}
+			}
+		}
+		remove_variable = te_late_start_wealth
 	}
 }
 

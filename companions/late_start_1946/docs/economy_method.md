@@ -38,7 +38,9 @@ files, in about a minute; `--check` says whether they are current; `report` prin
   have their real populations and an estimated industry.
 - War damage is only in the income figures.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
-- The game works out wealth again when a new game starts. `te_late_start_people` only sets where that begins.
+- The game works out wealth again when a new game starts, and comes out much lower in rich countries.
+  `te_late_start_wealth_again` puts the tables' wealth back right after that, so that factories have buyers. The census
+  of the first day is logged before it.
 
 ## Tuning after a test
 

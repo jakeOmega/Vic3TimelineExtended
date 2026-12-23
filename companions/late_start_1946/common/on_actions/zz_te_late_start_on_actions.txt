@@ -25,6 +25,7 @@ te_late_start_selfcheck_start = {
 		te_late_start_train_armies = yes
 		te_late_start_log_barracks = { WHEN = start }
 		te_late_start_log_census = yes
+		te_late_start_wealth_again = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
