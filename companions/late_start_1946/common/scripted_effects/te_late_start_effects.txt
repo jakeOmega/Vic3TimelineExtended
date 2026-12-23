@@ -157,6 +157,28 @@ te_late_start_log_census = {
 	}
 }
 
+# As the campaign opens: TAG's treasury becomes SHARE of its LIMIT, `credit` for a debt (SHARE is negative) or
+# `gold_reserves_limit` for gold. Both limits follow GDP, which history files can't read yet. A share, because the limit
+# is only about half of GDP and Britain's real debt of 268% would bankrupt it at once. data/services.csv has the shares.
+te_late_start_treasury = {
+	c:$TAG$ ?= {
+		add_treasury = {
+			value = $LIMIT$
+			multiply = $SHARE$
+			add = principal
+			subtract = gold_reserves
+		}
+	}
+}
+
+# With each census: every country's treasury, debt, budget and bureaucracy, for `tools/build_services.py game`
+te_late_start_log_budgets = {
+	every_country = {
+		limit = { total_population > 0 }
+		debug_log = "TE_LATE_START budget [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gold=[THIS.ScriptValue('te_late_start_budget_gold')|0] gold_limit=[THIS.ScriptValue('te_late_start_budget_gold_limit')|0] debt=[THIS.ScriptValue('te_late_start_budget_debt')|0] credit=[THIS.ScriptValue('te_late_start_budget_credit')|0] income=[THIS.ScriptValue('te_late_start_budget_income')|0] expenses=[THIS.ScriptValue('te_late_start_budget_expenses')|0] made=[THIS.ScriptValue('te_late_start_budget_made')|0] used=[THIS.ScriptValue('te_late_start_budget_used')|0]"
+	}
+}
+
 # With each census: what stands behind the figures of six big economies. Prices are shares above or below the base price
 # (0.75 is a shortage, -0.75 a glut). `levels` counts buildings by kind, and `staffed` the levels their workers fill.
 te_late_start_log_markets = {
@@ -175,6 +197,18 @@ te_late_start_log_markets = {
 		debug_log = "TE_LATE_START prices [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] iron=[THIS.ScriptValue('te_late_start_price_iron')|2] steel=[THIS.ScriptValue('te_late_start_price_steel')|2] copper=[THIS.ScriptValue('te_late_start_price_copper')|2] lead=[THIS.ScriptValue('te_late_start_price_lead')|2] sulfur=[THIS.ScriptValue('te_late_start_price_sulfur')|2] oil=[THIS.ScriptValue('te_late_start_price_oil')|2] rubber=[THIS.ScriptValue('te_late_start_price_rubber')|2] glass=[THIS.ScriptValue('te_late_start_price_glass')|2] tools=[THIS.ScriptValue('te_late_start_price_tools')|2] engines=[THIS.ScriptValue('te_late_start_price_engines')|2] fertilizer=[THIS.ScriptValue('te_late_start_price_fertilizer')|2] explosives=[THIS.ScriptValue('te_late_start_price_explosives')|2] dye=[THIS.ScriptValue('te_late_start_price_dye')|2] porcelain=[THIS.ScriptValue('te_late_start_price_porcelain')|2] merchant_marine=[THIS.ScriptValue('te_late_start_price_merchant_marine')|2] consumer_appliances=[THIS.ScriptValue('te_late_start_price_consumer_appliances')|2] small_arms=[THIS.ScriptValue('te_late_start_price_small_arms')|2] ammunition=[THIS.ScriptValue('te_late_start_price_ammunition')|2] artillery=[THIS.ScriptValue('te_late_start_price_artillery')|2] tanks=[THIS.ScriptValue('te_late_start_price_tanks')|2] aeroplanes=[THIS.ScriptValue('te_late_start_price_aeroplanes')|2] tourism=[THIS.ScriptValue('te_late_start_price_tourism')|2]"
 		debug_log = "TE_LATE_START levels [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] manufacturing=[THIS.ScriptValue('te_late_start_levels_manufacturing')|0] agriculture=[THIS.ScriptValue('te_late_start_levels_agriculture')|0] mining=[THIS.ScriptValue('te_late_start_levels_mining')|0] oil_extraction=[THIS.ScriptValue('te_late_start_levels_oil_extraction')|0] logging=[THIS.ScriptValue('te_late_start_levels_logging')|0] service=[THIS.ScriptValue('te_late_start_levels_service')|0] power=[THIS.ScriptValue('te_late_start_levels_power')|0] government=[THIS.ScriptValue('te_late_start_levels_government')|0] trade=[THIS.ScriptValue('te_late_start_levels_trade')|0] infrastructure=[THIS.ScriptValue('te_late_start_levels_infrastructure')|0] owner_buildings=[THIS.ScriptValue('te_late_start_levels_owner_buildings')|0] construction=[THIS.ScriptValue('te_late_start_levels_construction')|0] army=[THIS.ScriptValue('te_late_start_levels_army')|0] navy=[THIS.ScriptValue('te_late_start_levels_navy')|0]"
 		debug_log = "TE_LATE_START staffed [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] manufacturing=[THIS.ScriptValue('te_late_start_staffed_manufacturing')|0] agriculture=[THIS.ScriptValue('te_late_start_staffed_agriculture')|0] mining=[THIS.ScriptValue('te_late_start_staffed_mining')|0] oil_extraction=[THIS.ScriptValue('te_late_start_staffed_oil_extraction')|0] logging=[THIS.ScriptValue('te_late_start_staffed_logging')|0] service=[THIS.ScriptValue('te_late_start_staffed_service')|0] power=[THIS.ScriptValue('te_late_start_staffed_power')|0] government=[THIS.ScriptValue('te_late_start_staffed_government')|0] trade=[THIS.ScriptValue('te_late_start_staffed_trade')|0] infrastructure=[THIS.ScriptValue('te_late_start_staffed_infrastructure')|0] owner_buildings=[THIS.ScriptValue('te_late_start_staffed_owner_buildings')|0] construction=[THIS.ScriptValue('te_late_start_staffed_construction')|0] army=[THIS.ScriptValue('te_late_start_staffed_army')|0] navy=[THIS.ScriptValue('te_late_start_staffed_navy')|0]"
+	}
+}
+
+# With each census: the states where more than an eighth of the workers have no work, though land may lie free. The
+# engine's rate is over all people, a quarter of whom work.
+te_late_start_log_idle = {
+	every_state = {
+		limit = {
+			state_unemployment_rate > 0.03
+			state_population > 1000000
+		}
+		debug_log = "TE_LATE_START idle [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetState.GetOwner.GetTagName] idle=[THIS.ScriptValue('te_late_start_state_idle')|3] people=[THIS.ScriptValue('te_late_start_state_people')|0] land=[THIS.ScriptValue('te_late_start_state_land')|0] free=[THIS.ScriptValue('te_late_start_state_free_land')|0] in [THIS.GetState.GetNameNoFormatting]"
 	}
 }
 

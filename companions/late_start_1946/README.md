@@ -11,10 +11,11 @@ crash, the last three to August 1947.
   Workshop mod Cold War Era (1950) works this way on game 1.15.3.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
-- `debug.log` carries seven `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
-  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy` and `late_start_power`, and `late_start_punjab` in the month
-  after India is divided. Five more come after a month from the culture tables: `late_start_luminaries`, `late_start_nobel`,
-  `late_start_world_events`, `late_start_specialties` and `late_start_monuments`. `TE_LATE_START` lines say which rulers or laws did not hold.
+- `debug.log` carries these `TE_SELF_CHECK` lines: `late_start_date`, `late_start_map`, `late_start_people`,
+  `late_start_cultures`, `late_start_buildings`, after a month `late_start_month`, `late_start_literacy`, `late_start_power`,
+  `late_start_treasuries` and `late_start_services`, and `late_start_punjab` in the month
+  after India is divided. Five more come after a month from the culture tables: `late_start_luminaries`,
+  `late_start_nobel`, `late_start_world_events`, `late_start_specialties` and `late_start_monuments`. `TE_LATE_START` lines say which rulers or laws did not hold.
   If that one says BROKEN, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
@@ -37,6 +38,13 @@ crash, the last three to August 1947.
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
+
+## Public services, debt and gold
+
+`data/services.csv` gives each country's schools, hospitals, police, pensions and ministries, and its debt or gold.
+`tools/build_services.py` writes them, and `build_services.py report` prints the bureaucracy they use and the offices a
+country needs for them. [docs/services_method.md](docs/services_method.md) has the rules. Run it after `build_nations.py`,
+since laws decide which services a country has, and after a change to literacy or income in `data/economy/`.
 
 ## Merged cultures
 
