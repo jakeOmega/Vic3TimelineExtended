@@ -157,23 +157,23 @@ POPS = {
 	}
 	s:STATE_CENTRAL_PROVINCES = {
 		region_state:HND = {
-			create_pop = { culture = bageli size = 1059420 }
-			create_pop = { culture = british size = 265 }
-			create_pop = { culture = bundeli size = 777383 }
-			create_pop = { culture = chhattisgarhi size = 110922 }
-			create_pop = { culture = chhattisgarhi religion = hindu size = 2928327 }
-			create_pop = { culture = deccani religion = sunni size = 1608859 }
-			create_pop = { culture = gondi size = 1295445 }
-			create_pop = { culture = gondi religion = animist size = 1909925 }
-			create_pop = { culture = gondi religion = hindu size = 608248 }
-			create_pop = { culture = gondi religion = sunni size = 51292 }
-			create_pop = { culture = hindustani religion = sunni size = 407394 }
-			create_pop = { culture = marathi size = 4415804 }
-			create_pop = { culture = marathi religion = hindu size = 2078659 }
-			create_pop = { culture = marathi religion = sunni size = 412592 }
-			create_pop = { culture = oriya religion = hindu size = 555776 }
-			create_pop = { culture = telegu size = 773308 }
-			create_pop = { culture = telegu religion = sunni size = 66382 }
+			create_pop = { culture = bageli size = 1022179 }
+			create_pop = { culture = british size = 256 }
+			create_pop = { culture = bundeli size = 750056 }
+			create_pop = { culture = chhattisgarhi size = 107023 }
+			create_pop = { culture = chhattisgarhi religion = hindu size = 2825390 }
+			create_pop = { culture = deccani religion = sunni size = 1552304 }
+			create_pop = { culture = gondi size = 1249907 }
+			create_pop = { culture = gondi religion = animist size = 1842787 }
+			create_pop = { culture = gondi religion = hindu size = 586867 }
+			create_pop = { culture = gondi religion = sunni size = 49489 }
+			create_pop = { culture = hindustani religion = sunni size = 393073 }
+			create_pop = { culture = marathi size = 4260579 }
+			create_pop = { culture = marathi religion = hindu size = 2005589 }
+			create_pop = { culture = marathi religion = sunni size = 398088 }
+			create_pop = { culture = oriya religion = hindu size = 536239 }
+			create_pop = { culture = telegu size = 746124 }
+			create_pop = { culture = telegu religion = sunni size = 64049 }
 		}
 	}
 	s:STATE_CEYLON = {
@@ -360,17 +360,17 @@ POPS = {
 	}
 	s:STATE_INDIAN_OCEAN_TERRITORY = {
 		region_state:GBR = {
-			create_pop = { culture = bihari size = 223200 }
-			create_pop = { culture = tamil size = 41850 }
-			create_pop = { culture = afro_antillean size = 167400 }
-			create_pop = { culture = hakka size = 13950 }
-			create_pop = { culture = french size = 18600 }
+			create_pop = { culture = bihari size = 225600 }
+			create_pop = { culture = tamil size = 42300 }
+			create_pop = { culture = afro_antillean size = 169200 }
+			create_pop = { culture = hakka size = 14100 }
+			create_pop = { culture = french size = 18800 }
 		}
 		region_state:FRA = {
-			create_pop = { culture = afro_antillean size = 142200 }
-			create_pop = { culture = french size = 59250 }
-			create_pop = { culture = tamil size = 30810 }
-			create_pop = { culture = hakka size = 4740 }
+			create_pop = { culture = afro_antillean size = 144000 }
+			create_pop = { culture = french size = 60000 }
+			create_pop = { culture = tamil size = 31200 }
+			create_pop = { culture = hakka size = 4800 }
 		}
 	}
 	s:STATE_KACHIN = {
@@ -529,20 +529,20 @@ POPS = {
 	}
 	s:STATE_NAURU = {
 		region_state:AST = {
-			create_pop = { culture = micronesian size = 1950 }
-			create_pop = { culture = min size = 600 }
-			create_pop = { culture = polynesian size = 300 }
-			create_pop = { culture = australian size = 150 }
+			create_pop = { culture = micronesian size = 1440 }
+			create_pop = { culture = yue size = 1260 }
+			create_pop = { culture = polynesian size = 120 }
+			create_pop = { culture = australian size = 180 }
 		}
 	}
 	s:STATE_NEW_SOUTH_WALES = {
 		region_state:AST = {
-			create_pop = { culture = australian size = 2634400 }
-			create_pop = { culture = british size = 207200 }
-			create_pop = { culture = irish size = 29600 }
-			create_pop = { culture = aborigine size = 29600 }
-			create_pop = { culture = north_italian size = 29600 }
-			create_pop = { culture = south_german size = 29600 }
+			create_pop = { culture = australian size = 2621050 }
+			create_pop = { culture = british size = 206150 }
+			create_pop = { culture = irish size = 29450 }
+			create_pop = { culture = aborigine size = 29450 }
+			create_pop = { culture = north_italian size = 29450 }
+			create_pop = { culture = south_german size = 29450 }
 		}
 	}
 	s:STATE_NORTHERN_TERRITORY = {
@@ -590,10 +590,10 @@ POPS = {
 	}
 	s:STATE_ORISSA = {
 		region_state:HND = {
-			create_pop = { culture = chhattisgarhi size = 858221 }
-			create_pop = { culture = chhattisgarhi religion = sunni size = 16874 }
-			create_pop = { culture = oriya size = 9357651 }
-			create_pop = { culture = oriya religion = animist size = 207254 }
+			create_pop = { culture = chhattisgarhi size = 993037 }
+			create_pop = { culture = chhattisgarhi religion = sunni size = 19525 }
+			create_pop = { culture = oriya size = 10827627 }
+			create_pop = { culture = oriya religion = animist size = 239811 }
 		}
 	}
 	s:STATE_PEGU = {
@@ -752,12 +752,12 @@ POPS = {
 	}
 	s:STATE_TASMANIA = {
 		region_state:AST = {
-			create_pop = { culture = australian size = 218050 }
-			create_pop = { culture = british size = 17150 }
-			create_pop = { culture = irish size = 2450 }
-			create_pop = { culture = aborigine size = 2450 }
-			create_pop = { culture = north_italian size = 2450 }
-			create_pop = { culture = south_german size = 2450 }
+			create_pop = { culture = australian size = 225170 }
+			create_pop = { culture = british size = 17710 }
+			create_pop = { culture = irish size = 2530 }
+			create_pop = { culture = aborigine size = 2530 }
+			create_pop = { culture = north_italian size = 2530 }
+			create_pop = { culture = south_german size = 2530 }
 		}
 	}
 	s:STATE_TENASSERIM = {
@@ -816,12 +816,12 @@ POPS = {
 	}
 	s:STATE_VICTORIA = {
 		region_state:AST = {
-			create_pop = { culture = australian size = 1802250 }
-			create_pop = { culture = british size = 141750 }
-			create_pop = { culture = irish size = 20250 }
-			create_pop = { culture = aborigine size = 20250 }
-			create_pop = { culture = north_italian size = 20250 }
-			create_pop = { culture = south_german size = 20250 }
+			create_pop = { culture = australian size = 1793350 }
+			create_pop = { culture = british size = 141050 }
+			create_pop = { culture = irish size = 20150 }
+			create_pop = { culture = aborigine size = 20150 }
+			create_pop = { culture = north_italian size = 20150 }
+			create_pop = { culture = south_german size = 20150 }
 		}
 	}
 	s:STATE_VISAYAS = {
@@ -835,12 +835,12 @@ POPS = {
 	}
 	s:STATE_WESTERN_AUSTRALIA = {
 		region_state:AST = {
-			create_pop = { culture = australian size = 449450 }
-			create_pop = { culture = british size = 35350 }
-			create_pop = { culture = irish size = 5050 }
-			create_pop = { culture = aborigine size = 5050 }
-			create_pop = { culture = north_italian size = 5050 }
-			create_pop = { culture = south_german size = 5050 }
+			create_pop = { culture = australian size = 455680 }
+			create_pop = { culture = british size = 35840 }
+			create_pop = { culture = irish size = 5120 }
+			create_pop = { culture = aborigine size = 5120 }
+			create_pop = { culture = north_italian size = 5120 }
+			create_pop = { culture = south_german size = 5120 }
 		}
 	}
 	s:STATE_WESTERN_NEW_GUINEA = {

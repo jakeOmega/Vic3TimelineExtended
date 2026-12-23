@@ -530,7 +530,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -657,6 +657,14 @@ BUILDINGS = {
 	s:STATE_BUSAN = {
 		region_state:SKO = {
 			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:SKO" levels = 6 region = "STATE_YANGHO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+			}
+			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 3 region = "STATE_YANGHO" }
@@ -665,12 +673,12 @@ BUILDINGS = {
 				activate_production_methods = { "pm_sweeteners" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
-				building = "building_lead_mine"
+				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 8 region = "STATE_YANGHO" }
+					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -681,9 +689,17 @@ BUILDINGS = {
 				activate_production_methods = { "pm_slaughterhouses" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
 			}
 			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:SKO" levels = 111 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 6 region = "STATE_YANGHO" }
+					building = { type = "building_financial_district" country = "c:SKO" levels = 7 region = "STATE_YANGHO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
@@ -703,14 +719,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:SKO" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -1057,7 +1065,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_production" "pm_manual_batch_processing" "pm_maintenance" }
@@ -1160,7 +1168,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 7 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -1181,7 +1189,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 5 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -1192,7 +1200,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 16 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -1205,7 +1213,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 38 region = "STATE_CHUGOKU" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 37 region = "STATE_CHUGOKU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -1221,7 +1229,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 21 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 20 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -1233,14 +1241,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 3 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tea_plantation"
@@ -1285,7 +1285,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 35 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 34 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -1533,6 +1533,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_repeaters" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_firearms_manufacturing" "pm_carbon_capture_na_automation_building_arms_industry" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_CHONGQING" }
@@ -1579,14 +1587,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_metal_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_no_carbon_capture_base_building_shipyard" }
-			}
-			create_building = {
-				building = "building_synthetics_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -1869,7 +1869,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -2046,14 +2046,6 @@ BUILDINGS = {
 	}
 	s:STATE_GUANGXI = {
 		region_state:CHI = {
-			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
-			}
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
@@ -2489,7 +2481,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_production" "pm_manual_batch_processing" "pm_maintenance" }
@@ -2728,7 +2720,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 5 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -2760,7 +2752,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -2789,10 +2781,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 12 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 11 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 10 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -2801,14 +2801,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2837,7 +2829,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 5 }
+					country = { country = "c:JAP" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -2845,7 +2837,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 40 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 43 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -2888,7 +2880,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 15 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -2901,7 +2893,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 39 region = "STATE_HOKUSHINETSU" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 38 region = "STATE_HOKUSHINETSU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -2925,10 +2917,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 24 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 23 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -2937,14 +2937,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -2973,7 +2965,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 9 }
+					country = { country = "c:JAP" levels = 10 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -3330,7 +3322,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 1 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -3642,7 +3634,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 5 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -3679,7 +3671,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 35 region = "STATE_KANSAI" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 34 region = "STATE_KANSAI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -3687,7 +3679,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 60 region = "STATE_KANSAI" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 61 region = "STATE_KANSAI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -3703,7 +3695,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 25 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 24 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -3715,14 +3707,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -3759,7 +3743,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 32 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 31 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3787,17 +3771,9 @@ BUILDINGS = {
 				activate_production_methods = { "pm_recoiled_barrels" "pm_rotary_valve_engine_building_arms_industry" "pm_maintenance" "pm_no_carbon_capture_foundries" "pm_no_carbon_capture_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 4 }
+					country = { country = "c:JAP" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -3808,7 +3784,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 9 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -3829,7 +3805,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 13 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 15 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -3840,7 +3816,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -3853,7 +3829,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 40 region = "STATE_KANTO" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 39 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -3869,10 +3845,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 53 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 48 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 9 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -3883,17 +3867,9 @@ BUILDINGS = {
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 9 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
 				building = "building_tea_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 35 region = "STATE_KANTO" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 36 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tea_plantation" "default_labour" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -3925,7 +3901,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 8 }
+					country = { country = "c:JAP" levels = 7 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -3933,7 +3909,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 59 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 58 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -3972,7 +3948,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 3 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -3997,14 +3973,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tea_plantation"
@@ -4067,14 +4035,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_recoiled_barrels" "pm_rotary_valve_engine_building_arms_industry" "pm_maintenance" "pm_no_carbon_capture_foundries" "pm_no_carbon_capture_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 52 region = "STATE_KANTO" }
@@ -4085,7 +4045,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 2 }
+					country = { country = "c:JAP" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -4096,7 +4056,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -4117,7 +4077,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 9 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 8 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -4128,7 +4088,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 6 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -4141,7 +4101,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 38 region = "STATE_KYUSHU" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 37 region = "STATE_KYUSHU" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -4149,7 +4109,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_shipyard"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 3 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welding_shipbuilding" "pm_focus_naval_production" "pm_maintenance" "pm_carbon_capture_na_base_building_shipyard" }
@@ -4157,10 +4117,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 36 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 34 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 15 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -4169,14 +4137,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 7 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tea_plantation"
@@ -4221,7 +4181,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 63 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 67 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -4489,6 +4449,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_sugar_plantation" "centrifugal_machine_sugar" "default_labour" "pm_road_carts" "pm_hand_harvesting" "pm_no_carbon_capture_refinement_building_sugar_plantation" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:SIA" levels = 1 region = "STATE_NAKHON_RATCHASIMA" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_steel" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -4811,14 +4779,6 @@ BUILDINGS = {
 	s:STATE_NORTHERN_ANHUI = {
 		region_state:CHI = {
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 10 region = "STATE_CHONGQING" }
@@ -5053,10 +5013,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:PCN" levels = 4 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:PCN" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -5367,12 +5327,20 @@ BUILDINGS = {
 	s:STATE_PYONGYANG = {
 		region_state:SKO = {
 			create_building = {
-				building = "building_lead_mine"
+				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+			}
+			create_building = {
+				building = "building_iron_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -5391,20 +5359,20 @@ BUILDINGS = {
 				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }
 			}
 			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:SKO" levels = 5 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
 				building = "building_government_administration"
 				add_ownership = {
 					country = { country = "c:SKO" levels = 1 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_vertical_filing_cabinets" "pm_military_bureaucrats" "pm_secular_bureaucrats" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:SKO" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 		}
 		region_state:NKO = {
@@ -5729,6 +5697,14 @@ BUILDINGS = {
 	s:STATE_SEOUL = {
 		region_state:SKO = {
 			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:SKO" levels = 8 region = "STATE_YANGHO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+			}
+			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 2 region = "STATE_YANGHO" }
@@ -5737,12 +5713,12 @@ BUILDINGS = {
 				activate_production_methods = { "pm_sweeteners" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
-				building = "building_lead_mine"
+				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 12 region = "STATE_YANGHO" }
+					building = { type = "building_financial_district" country = "c:SKO" levels = 5 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -5753,9 +5729,17 @@ BUILDINGS = {
 				activate_production_methods = { "pm_slaughterhouses" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
 			}
 			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:SKO" levels = 87 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 5 region = "STATE_YANGHO" }
+					building = { type = "building_financial_district" country = "c:SKO" levels = 4 region = "STATE_YANGHO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
@@ -5775,14 +5759,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:SKO" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -6711,7 +6687,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 33 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 34 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6923,6 +6899,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_breech_loaders" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_foundries" "pm_carbon_capture_na_automation_building_arms_industry" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:CHI" levels = 21 region = "STATE_CHONGQING" }
@@ -6941,7 +6925,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 22 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 20 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
@@ -6985,14 +6969,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_silk_plantation" "pm_road_carts" "pm_hand_harvesting" }
-			}
-			create_building = {
-				building = "building_synthetics_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_dye_production" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -7266,7 +7242,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 8 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -7298,7 +7274,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 4 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -7327,7 +7303,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 13 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 12 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -7339,14 +7315,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 2 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tea_plantation"
@@ -7411,7 +7379,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -7777,6 +7745,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_repeaters" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_firearms_manufacturing" "pm_carbon_capture_na_automation_building_arms_industry" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
 					building = { type = "building_manor_house" country = "c:CHI" levels = 3 region = "STATE_SOUTHERN_MANCHURIA" }
@@ -8041,7 +8017,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 3 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -8317,14 +8293,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_recoiled_barrels" "pm_rotary_valve_engine_building_arms_industry" "pm_maintenance" "pm_no_carbon_capture_foundries" "pm_no_carbon_capture_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
-			}
-			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 6 region = "STATE_KANTO" }
@@ -8333,20 +8301,12 @@ BUILDINGS = {
 				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
 			}
 			create_building = {
-				building = "building_construction_sector"
-				add_ownership = {
-					country = { country = "c:JAP" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
-			}
-			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 7 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_dynamite_building_copper_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
 			}
 			create_building = {
 				building = "building_electrics_industry_radio"
@@ -8378,7 +8338,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 53 region = "STATE_KANTO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_iron_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -8415,10 +8375,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 29 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 27 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 26 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -8427,14 +8395,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 6 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_government_administration"
@@ -8463,7 +8423,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:JAP" levels = 10 }
+					country = { country = "c:JAP" levels = 11 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -8471,7 +8431,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 63 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 71 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -8493,22 +8453,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_recoiled_barrels" "pm_rotary_valve_engine_building_arms_industry" "pm_maintenance" "pm_no_carbon_capture_foundries" "pm_no_carbon_capture_automation_building_arms_industry" }
 			}
 			create_building = {
-				building = "building_chemical_plant"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 1 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_catalytic_cracking" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
-			}
-			create_building = {
-				building = "building_construction_sector"
-				add_ownership = {
-					country = { country = "c:JAP" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
-			}
-			create_building = {
 				building = "building_electrics_industry_radio"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:JAP" levels = 8 region = "STATE_KANTO" }
@@ -8527,7 +8471,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 8 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 7 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -8567,10 +8511,18 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 31 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 30 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_arc_process" "pm_watertube_boiler_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
+			}
+			create_building = {
+				building = "building_sulfur_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:JAP" levels = 5 region = "STATE_KANTO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_high_pressure_hydraulic_pump_building_sulfur_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_carbon_capture_na_steam_automation_building_sulfur_mine" }
 			}
 			create_building = {
 				building = "building_synthetics_plant_rubber"
@@ -8581,17 +8533,9 @@ BUILDINGS = {
 				activate_production_methods = { "pm_polyisoprene_rubber" "pm_manual_batch_processing" "pm_maintenance" }
 			}
 			create_building = {
-				building = "building_synthetics_plant_silk"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 6 region = "STATE_KANTO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_nylon" "pm_manual_batch_processing" "pm_maintenance" }
-			}
-			create_building = {
 				building = "building_tea_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 35 region = "STATE_TOKAI" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 36 region = "STATE_TOKAI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tea_plantation" "default_labour" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -8631,7 +8575,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 47 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 48 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_manual_operation" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -9303,20 +9247,20 @@ BUILDINGS = {
 	s:STATE_YANGHO = {
 		region_state:SKO = {
 			create_building = {
+				building = "building_coal_mine"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:SKO" levels = 5 region = "STATE_YANGHO" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
+			}
+			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 4 region = "STATE_YANGHO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_sweeteners" "pm_disabled_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
-			}
-			create_building = {
-				building = "building_lead_mine"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 6 region = "STATE_YANGHO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_lead_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_lead_mine" "pm_carbon_capture_na_steam_automation_building_lead_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -9327,9 +9271,17 @@ BUILDINGS = {
 				activate_production_methods = { "pm_slaughterhouses" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
 			}
 			create_building = {
+				building = "building_port"
+				add_ownership = {
+					country = { country = "c:SKO" levels = 147 }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
+			}
+			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SKO" levels = 9 region = "STATE_YANGHO" }
+					building = { type = "building_financial_district" country = "c:SKO" levels = 8 region = "STATE_YANGHO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_automation_disabled" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_carbon_capture_na_automation_building_steel_mill" }
@@ -9349,14 +9301,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_philosophy_department" "pm_secular_academia" "pm_freedom_of_movement_no_effect" "pm_education_no_effect" "pm_advanced_research_no_effect" }
-			}
-			create_building = {
-				building = "building_port"
-				add_ownership = {
-					country = { country = "c:SKO" levels = 1 }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
 			}
 			create_building = {
 				building = "building_railway"
@@ -9569,7 +9513,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 8 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 6 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -9681,7 +9625,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_synthetics_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_dye_production" "pm_manual_batch_processing" "pm_maintenance" }
@@ -9773,7 +9717,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 2 region = "STATE_CHONGQING" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 1 region = "STATE_CHONGQING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_improved_fertilizer" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_carbon_capture_na_fertilizer_production" }
@@ -9978,7 +9922,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PCN" levels = 3 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
+				activate_production_methods = { "pm_sweeteners" "pm_vacuum_canning" "pm_patent_stills" "pm_manual_dough_processing" "pm_maintenance" "pm_no_carbon_capture_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
