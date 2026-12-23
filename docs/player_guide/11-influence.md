@@ -302,6 +302,21 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
+Five specialties have other forms, with other names and bonuses. You have
+a form from the day you meet its condition, and return to the ordinary one if
+you stop meeting it. Its slot, prize and establishment stay the same.
+
+| Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
+|---|---|---|---|
+| The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries |
+| The Classical Revival | Language | Your language reform revived a classical language | +15% assimilation, +1 Soft Power a month |
+| The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
+| The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
+| Keeper of the Holy Places | Faith | A Muslim state religion, and you hold Hedjaz | +10% loyalists from legitimacy, +10% conversion, +15% tourism output |
+| A New Revelation | Faith | You founded your state religion | +50% conversion |
+| Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
+| Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
+
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of
 the world's while your cultural share is under 2%, fading to nothing at 10%.
