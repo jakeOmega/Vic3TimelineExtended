@@ -1,32 +1,9 @@
 ﻿# Vanilla events of another century that no flag closes: the same ids again, with a trigger that is never true. The game
-# keeps the first copy it reads. In every log so far it had read events/te_formation_overrides.txt before vanilla's
-# events/misc_unifications.txt: either mods come first, or names run backward from z. This file's name suits both. It logs
-# a "Duplicated event ID" line for each, which should give this file as the "Previous Location".
-# The list and the reasons are in data/vanilla_events.csv and docs/vanilla_events_inventory.md.
-
-namespace = amazonas
-
-# Taming Amazonia
-amazonas.1 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
-namespace = anarchism_events
-
-# Propaganda by the Deed
-anarchism_events.4 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
+# keeps the first copy it reads, and it reads the folders inside events/ before the files beside them. So a stub sits in
+# the folder of the vanilla event it replaces: in the test game of December 23, 2026, the twelve in events/ itself won
+# there, and eight that had their vanilla copy in a folder lost. Each logs a "Duplicated event ID" line, which gives the
+# winner as the "Previous Location". The list and the reasons are in data/vanilla_events.csv and
+# docs/vanilla_events_inventory.md.
 
 namespace = crime_events
 
@@ -52,18 +29,6 @@ dreadnought_hoax.1 = {
 	}
 }
 
-namespace = dreyfus
-
-# ... Convicted of Treason
-dreyfus.1 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
 namespace = emu_war
 
 # The Emu War
@@ -76,68 +41,10 @@ emu_war.1 = {
 	}
 }
 
-namespace = hungary_events
-
-# The Crown of St. Stephen
-hungary_events.13 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
-namespace = japan_politics
-
-# The Great Houses
-japan_politics.2 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
-# The Common Citizen
-japan_politics.3 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
-namespace = japan_religion
-
-# Yōshoku
-japan_religion.10 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
 namespace = marx_events
 
 # The Communist Manifesto
 marx_events.1 = {
-	type = country_event
-	hidden = yes
-
-	trigger = {
-		always = no
-	}
-}
-
-namespace = positivism
-
-# To Venerate Mankind
-positivism.1 = {
 	type = country_event
 	hidden = yes
 

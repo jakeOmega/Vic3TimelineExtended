@@ -37,8 +37,9 @@ in, means the table's ruler or law did not hold: look for a death or a reform fi
   the building model missed a demand.
 - **Vanilla's old events.** None of the technology firsts (`technology_events`, elevators, dynamite) in the first two years:
   the companion adds a false trigger to eight of vanilla's pools. None of the replaced events either (`marx_events.1`,
-  `technology_events.40`); the logs should have a `Duplicated event ID` line for each of the 20, with the companion's
-  `zz_te_late_start_retired_events.txt` as the previous location. The other way round, vanilla's copy won.
+  `technology_events.40`); the logs should have a `Duplicated event ID` line for each of the 20, with a
+  `zz_te_late_start_retired_events.txt` as the previous location. The other way round, vanilla's copy won, as 8 did in
+  the second test, before their stubs moved into vanilla's folders.
 - **Canals.** Suez, Panama and Kiel are open to ships from the first day.
 - **Java.** No `demog_runaway` line for it: `te_late_start_add_farmland` gave it land.
 - **Armies.** `TE_LATE_START barracks OK` for the ten largest garrisons. In the first test they came out double (Henan 128

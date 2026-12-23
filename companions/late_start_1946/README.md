@@ -69,8 +69,9 @@ writes the characters, formations and naval bases (battalions bring their own ba
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
-- `events/zz_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do the
-  same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
+- The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
+  on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from
+  [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
 copy of the repository and run `scripts/run_audits.py` there.
