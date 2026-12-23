@@ -117,6 +117,9 @@ te_lum_would_stand = {
 		te_lum_stand_hawk = yes
 		te_lum_stand_ugly = yes
 		te_lum_stand_book = yes
+		te_lum_stand_front = yes
+		te_lum_stand_draft = yes
+		te_lum_stand_field = yes
 	}
 }
 
@@ -170,6 +173,57 @@ te_lum_stand_book = {
 		}
 		any_political_movement = { te_lum_book_movement = yes }
 	}
+}
+
+# A film star or a singer, while we are at war.
+te_lum_stand_front = {
+	OR = {
+		var:te_lum_job ?= 21
+		var:te_lum_job ?= 22
+	}
+	NOR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= { is_at_war = yes }
+}
+
+# A star who will not fight in it.
+te_lum_stand_draft = {
+	has_role = character_role_te_star
+	OR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+	}
+	owner ?= { is_at_war = yes }
+}
+
+# An athlete whose people we discriminate against, while the Games or the Cup
+# are ours to hold.
+te_lum_stand_field = {
+	var:te_lum_job ?= 23
+	owner ?= { save_temporary_scope_as = te_lum_home_t }
+	NOT = { character_acceptance = { target = scope:te_lum_home_t value >= acceptance_status_4 } }
+	owner ?= {
+		OR = {
+			AND = {
+				te_we_games_mode >= 4
+				te_we_games_mode <= 5
+			}
+			AND = {
+				te_we_cup_mode >= 4
+				te_we_cup_mode <= 5
+			}
+		}
+	}
+}
+
+# An athlete whose years at the top are over.
+te_lum_career_over = {
+	is_character_alive = yes
+	var:te_lum_job ?= 23
+	has_variable = te_lum_since
+	var:te_lum_since <= te_lum_career_since
 }
 
 # Somewhere would take them. Scope: character; scope:te_lum_c the same.

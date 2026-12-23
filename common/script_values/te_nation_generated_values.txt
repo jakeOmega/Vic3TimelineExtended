@@ -495,6 +495,10 @@ te_nation_src_luminaries_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_stars }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_wp_seat_here }
 		add = 1
 	}
@@ -2973,6 +2977,10 @@ te_nation_types_society_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_stars }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_real_wage_dividend }
 		add = 1
 	}
@@ -3391,6 +3399,10 @@ te_nation_group_population_count = {
 		limit = { has_modifier = quiet_assimilation_path_modifier }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_lum_stars }
+		add = 1
+	}
 }
 
 # Used by: the state_migration_pull_mult row
@@ -3398,6 +3410,15 @@ te_nation_type_state_migration_pull_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = imperial_federation_modifier }
+		add = 1
+	}
+}
+
+# Used by: the country_mass_migration_attraction_mult row
+te_nation_type_country_mass_migration_attraction_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_lum_stars }
 		add = 1
 	}
 }
@@ -4935,6 +4956,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_lum_stars }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_board_wrong_stance }
 		add = 1
 	}
@@ -5133,6 +5158,10 @@ te_nation_group_standing_count = {
 	}
 	if = {
 		limit = { has_modifier = te_debris_removal_method_prestige }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_stars }
 		add = 1
 	}
 	if = {
@@ -5412,6 +5441,10 @@ te_nation_type_country_cultural_pull_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = sr_suborbital }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_stars }
 		add = 1
 	}
 }

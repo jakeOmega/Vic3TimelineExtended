@@ -16,4 +16,6 @@ The Nation tab's Luminaries section, the World window (`gui/te_luminaries.gui`) 
 | Peace | a dove and an olive branch | a peace prize in the calendar and the record | `gfx/interface/icons/luminaries_icons/peace.dds` |
 | Bids open | a sealed envelope and a trophy | the alert for open bids | `gfx/interface/icons/luminaries_icons/bids_open.dds` |
 
+**Stars** draw the matching specialty icon of Cultural Hegemony (`ch_icons/specialty_cinema.dds`, `specialty_music.dds`, `specialty_sport.dds`), and the Stars cell and the role the cinema one.
+
 **Placeholders.** Two wait for the next render, whose subjects are in `icon_prompts.py`: the World's Fair (`gfx/interface/icons/ch_icons/specialty_industry.dds`, to be `fair.dds`) and the World Cup (`gfx/interface/icons/ch_icons/specialty_sport.dds`, to be `cup.dds`).

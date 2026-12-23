@@ -9203,3 +9203,9 @@ te_lum_artists = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	building_group_bg_arts_throughput_add = 0.05
 }
+
+te_lum_stars = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_mass_migration_attraction_mult = 0.03
+	country_cultural_pull_mult = 0.03
+}
