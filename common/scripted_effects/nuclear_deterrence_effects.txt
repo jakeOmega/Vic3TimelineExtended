@@ -4421,7 +4421,9 @@ nd_accident_site_home = {
 # scope:nd_accident_guest. nd_accident_abroad is set only once a host is
 # saved, and with none the accident happens at home: on 2026-11-07 a French
 # accident was marked abroad with no host saved, though .30's own check had
-# found one, and its host branch read the unset scope (cause not found).
+# found one, and its host branch read the unset scope: .30 called this from
+# inside a random_list, and a scope saved there is gone after it (found
+# 2026-12-23; .30 now only draws in the list).
 nd_accident_site_abroad = {
 	random_country = {
 		limit = {

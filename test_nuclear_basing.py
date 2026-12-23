@@ -121,14 +121,16 @@ class TestHostAccidents(unittest.TestCase):
         self.effects = strip_comments(read(EFFECTS))
 
     def test_only_sited_kinds_go_abroad_a_third_of_the_time(self):
-        i = self.immediate.index("nd_accident_site_abroad = yes")
+        i = self.immediate.index("set_variable = nd_accident_drawn_abroad")
         branch = self.immediate[self.immediate.rindex("if = { limit = {", 0, i):i]
         for needle in ("var:nd_accident_kind = 1", "var:nd_accident_kind = 2",
                        "nd_hosts_weapons_of = { GUEST = scope:nd_accident_guest }"):
             self.assertIn(needle, branch)
         self.assertNotIn("var:nd_accident_kind = 4", branch)
-        self.assertIn("random_list = { 1 = { nd_accident_site_abroad = yes } 2 = { nd_accident_site_home = yes } }"
-                      " } else = { nd_accident_site_home = yes }", self.immediate)
+        self.assertIn("random_list = { 1 = { set_variable = nd_accident_drawn_abroad } 2 = { } }"
+                      " } if = { limit = { has_variable = nd_accident_drawn_abroad }"
+                      " remove_variable = nd_accident_drawn_abroad nd_accident_site_abroad = yes }"
+                      " else = { nd_accident_site_home = yes }", self.immediate)
         # The site comes before the damage, and a lost warhead is the guest's.
         self.assertLess(self.immediate.index("nd_accident_site_home = yes"),
                         self.immediate.index("name = nd_weapons_accident_contamination"))
@@ -242,7 +244,7 @@ class TestArticleFigures(unittest.TestCase):
         self.assertIn(f"#R {penalty}#! less survivability", text)
         # One sited accident in three abroad (nuclear_incident.30's draw).
         events = strip_comments(read(INCIDENT_EVENTS))
-        self.assertIn("random_list = { 1 = { nd_accident_site_abroad = yes } 2 = { nd_accident_site_home = yes } }",
+        self.assertIn("random_list = { 1 = { set_variable = nd_accident_drawn_abroad } 2 = { } }",
                       squash(block(block(events, "nuclear_incident.30"), "immediate")))
         self.assertIn("one in three", text)
         # Ending it costs nothing of its own: its break hooks only rebuild reach.
