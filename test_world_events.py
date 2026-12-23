@@ -167,6 +167,21 @@ class WindowTest(unittest.TestCase):
                 self.assertIn(f"var:te_wr_out ?= {code} ", result)
         self.assertTrue(all(f"te_wr_out_{code}" in LOC for code in codes))
 
+    def test_the_oldest_record_goes_past_the_cap(self):
+        body = block(EFFECTS, "te_we_log_add")
+        cap = int(re.search(r"(?m)^te_we_log_max = (\d+)", VALUES).group(1))
+        self.assertIn(f"variable = te_we_log count >= {cap + 1} ", body)
+        # A card may still list the record: all four are written before it is destroyed.
+        for group in (1, 2, 3, 4):
+            self.assertLess(body.index(f"te_we_past_write = {{ GRP = {group} }}"), body.index("destroy_container"))
+
+    def test_no_script_uses_variable_list_size(self):
+        """Its `target` key fails to load, and the limit around it then never passes."""
+        for folder in ("common", "events"):
+            for path in sorted((ROOT / folder).rglob("*.txt")):
+                text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
+                self.assertNotRegex(text, r"\bvariable_list_size\b|_variable_list_size\b", str(path))
+
     def test_the_lists_wait_for_the_store(self):
         """A read of te_we_store before the first month would log an error every frame."""
         self.assertIn("has_global_variable = te_we_store", block(VALUES, "te_we_ready"))

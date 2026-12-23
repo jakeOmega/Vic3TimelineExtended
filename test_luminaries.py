@@ -242,6 +242,12 @@ class PublicStandTest(unittest.TestCase):
 
 
 class PulseTest(unittest.TestCase):
+    def test_the_exile_options_trigger_has_its_home_country(self):
+        """te_lum_takes reads scope:te_lum_home_c, and the option's trigger runs before its effects."""
+        body = block(EFFECTS, "te_lum_stand")
+        event = body.index("te_lum_stand_events.4 ")
+        self.assertIn("save_scope_as = te_lum_home_c", body[body.index("te_lum_stand_book = yes"):event])
+
     def test_only_the_countrys_own_month_lays_a_modifier(self):
         """A multiplier is read against ROOT, and the global pulses have none."""
         names = re.findall(r"(?m)^(\w+) = \{", EFFECTS)
