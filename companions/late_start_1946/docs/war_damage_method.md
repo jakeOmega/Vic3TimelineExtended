@@ -31,9 +31,8 @@ heavy (`state_devastation_decay_mult` in the same modifier). Alone, 50 points ar
 
 ## Not twice
 
-The incomes in `data/economy/` are those of 1946, so they already include the damage. `build_economy.py` has to size
-buildings to make that income in spite of it, or the hardest-hit countries start 6 to 9% below the table. `devastation()` gives
-it the table. As the damage fades, output rises above the 1946 figure, as it did.
+The incomes in `data/economy/` are those of 1946, so they already include the damage. `build_economy.py` reads
+`devastation()` and gives a damaged country more buildings for the same output (`Territory.throughput`). As the damage fades, output rises above the 1946 figure, as it did.
 
 ## Hiroshima and Nagasaki
 

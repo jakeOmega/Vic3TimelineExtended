@@ -5,11 +5,13 @@ import importlib.util
 import json
 import re
 import shutil
+import sys
 import tempfile
 import unittest
 import unittest.mock
 from collections import Counter, defaultdict
 from pathlib import Path
+from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
 from load_order_audit import load_state
@@ -26,6 +28,7 @@ BY_HAND = (
     "common/history/diplomacy/te_late_start_relations.txt",
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
+    "common/character_templates/zz_te_late_start_executives.txt",
     "localization/english/te_late_start_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
@@ -39,6 +42,7 @@ VANILLA_HISTORY = (
 def load_tool(name: str = "build_map"):
     spec = importlib.util.spec_from_file_location(f"late_start_{name}", MOD / "tools" / f"{name}.py")
     module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module      # dataclasses look their module up
     spec.loader.exec_module(module)
     return module
 
@@ -60,12 +64,13 @@ class MapTablesTest(unittest.TestCase):
             self.assertEqual(want, have, state)
 
     def test_game_files_are_current(self):
-        outputs = (self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
-                   | load_tool("build_ages").outputs())
+        outputs = self.build.outputs() | load_tool("build_nations").outputs() | load_tool("build_people").outputs()
+        outputs |= load_tool("build_services").outputs() | load_tool("build_ages").outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
         written = set(outputs) | {MOD / name for name in BY_HAND}
         written |= {path for folder in ECONOMY for path in (MOD / "common" / "history" / folder).iterdir()}
+        written |= set(load_tool("build_companies").FILES)      # test_late_start_companies.py says whether they are current
         for folder in ("common/history", "common/country_definitions", "common/character_templates", "localization"):
             for path in (MOD / folder).rglob("*.*"):
                 self.assertIn(path, written, "nothing writes this file")
@@ -143,6 +148,69 @@ class ProblemsTest(unittest.TestCase):
 
     def test_missing_state(self):
         self.assert_reported(self.edit("states/central_america", "JAMAICA", state="CUB"), "JAMAICA is missing")
+
+
+class ServicesTest(unittest.TestCase):
+    """Public services, debts and gold: data/services.csv and what tools/build_services.py makes of it."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_services")
+
+    def broken(self, tag: str, **values: str) -> str:
+        """What the tool reports with one row changed."""
+        rows = {t: dict(row) for t, row in self.tool.rows().items()}
+        rows[tag].update(values)
+        with mock.patch.object(self.tool, "rows", lambda: rows):
+            return "\n".join(self.tool.problems())
+
+    def test_table_has_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+
+    def test_mistakes_are_reported(self):
+        self.assertIn("USA: health '6' should be from 1 to 5", self.broken("USA", health="6"))
+        self.assertIn("USA has no law that brings propaganda", self.broken("USA", propaganda="1"))
+        self.assertIn("treasury '-95'", self.broken("GBR", treasury="-95"))
+        self.assertIn("cites ['nope']", self.broken("GBR", sources="nope"))
+
+    def test_every_service_a_country_has_starts_within_its_laws_and_technologies(self):
+        for tag in self.tool.nations():
+            self.assertEqual(set(self.tool.held(tag)), set(self.tool.levels(tag)), f"{tag} has a service with no column")
+            for institution, level in self.tool.levels(tag).items():
+                self.assertTrue(1 <= level <= self.tool.most(tag, institution), (tag, institution, level))
+
+    def test_schools_follow_literacy(self):
+        schools = {tag: self.tool.levels(tag)["institution_schools"] for tag in ("USA", "GBR", "MEX", "HND", "ETH")}
+        self.assertEqual({"USA": 6, "GBR": 6, "MEX": 2, "HND": 1, "ETH": 1}, schools)
+
+    def test_offices_needed_make_a_fifth_more_than_is_used(self):
+        for tag in ("USA", "RUS", "JAP", "BEL"):
+            b = self.tool.bureaucracy(tag, 100, 50)
+            have = self.tool.modifiers(tag)
+            made = (100 + have["country_bureaucracy_add"] + 50 * b.needed) * (1 + have["country_bureaucracy_mult"])
+            used = b.used - b.offices + b.needed
+            self.assertAlmostEqual(self.tool.HEADROOM, made / used, delta=0.02, msg=tag)
+
+    def test_offices_carry_the_services(self):
+        for tag in ("USA", "RUS", "GBR", "FRA", "CHI", "PCN", "JAP", "HND", "ITA", "ROM", "PHI", "PER"):
+            b = self.tool.bureaucracy(tag)
+            self.assertTrue(1.1 < b.made / b.used < 1.5, (tag, b.made / b.used))
+
+    def test_only_britain_starts_past_the_debt_that_stops_construction(self):
+        deep = {tag for tag, row in self.tool.rows().items() if row["treasury"] and int(row["treasury"]) <= -40}
+        self.assertEqual({"GBR"}, deep)
+
+    def test_reads_a_game_log(self):
+        line = "x TE_LATE_START budget January 1, 1946 | GBR gold=0 gold_limit=9 debt=70 credit=100 income=5 expenses=6 made=3 used=2"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "debug.log"
+            path.write_text(line, encoding="utf-8")
+            date, figures = self.tool.read_logs([str(path)])["GBR"][0]
+        self.assertEqual("January 1, 1946", date)
+        self.assertEqual((70, 100, 2), (figures["debt"], figures["credit"], figures["used"]))
+        effects = (MOD / "common/scripted_effects/te_late_start_effects.txt").read_text(encoding="utf-8-sig")
+        for field in figures:
+            self.assertIn(f"{field}=[THIS.ScriptValue('te_late_start_budget_{field}')", effects)
 
 
 def blocks(folder: str):
@@ -246,6 +314,20 @@ class EconomyTest(unittest.TestCase):
         electric = {name for name in used if "required_input_goods" in methods.get(name, ("", {}))[1]}
         self.assertIn("pm_electric_sewing_machines", electric)
         self.assertEqual(set(), electric - set(re.findall(r"PM = ([\w-]+)", power)))
+
+    def test_oil_is_where_it_was_in_1946(self):
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                if "building_oil_rig" in part:
+                    levels[owner] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "oil.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "oil.csv")}
+        self.assertEqual(set(), {k for r in rows.values() for k in self.build.tags(r["sources"])} - keys)
+        self.assertEqual(set(), set(levels) - set(rows))
+        for tag in ("VNZ", "PER", "ARA", "MEX"):
+            self.assertGreater(levels[tag], 0, tag)
+        self.assertGreater(levels["USA"], sum(levels.values()) / 2)
 
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""

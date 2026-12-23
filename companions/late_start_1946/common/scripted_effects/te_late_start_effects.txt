@@ -157,6 +157,28 @@ te_late_start_log_census = {
 	}
 }
 
+# As the campaign opens: TAG's treasury becomes SHARE of its LIMIT, `credit` for a debt (SHARE is negative) or
+# `gold_reserves_limit` for gold. Both limits follow GDP, which history files can't read yet. A share, because the limit
+# is only about half of GDP and Britain's real debt of 268% would bankrupt it at once. data/services.csv has the shares.
+te_late_start_treasury = {
+	c:$TAG$ ?= {
+		add_treasury = {
+			value = $LIMIT$
+			multiply = $SHARE$
+			add = principal
+			subtract = gold_reserves
+		}
+	}
+}
+
+# With each census: every country's treasury, debt, budget and bureaucracy, for `tools/build_services.py game`
+te_late_start_log_budgets = {
+	every_country = {
+		limit = { total_population > 0 }
+		debug_log = "TE_LATE_START budget [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gold=[THIS.ScriptValue('te_late_start_budget_gold')|0] gold_limit=[THIS.ScriptValue('te_late_start_budget_gold_limit')|0] debt=[THIS.ScriptValue('te_late_start_budget_debt')|0] credit=[THIS.ScriptValue('te_late_start_budget_credit')|0] income=[THIS.ScriptValue('te_late_start_budget_income')|0] expenses=[THIS.ScriptValue('te_late_start_budget_expenses')|0] made=[THIS.ScriptValue('te_late_start_budget_made')|0] used=[THIS.ScriptValue('te_late_start_budget_used')|0]"
+	}
+}
+
 # With each census: what stands behind the figures of six big economies. Prices are shares above or below the base price
 # (0.75 is a shortage, -0.75 a glut). `levels` counts buildings by kind, and `staffed` the levels their workers fill.
 te_late_start_log_markets = {

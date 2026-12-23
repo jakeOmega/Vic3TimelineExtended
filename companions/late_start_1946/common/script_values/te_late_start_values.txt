@@ -32,6 +32,16 @@ te_late_start_census_sol = { value = average_sol }
 te_late_start_census_peasants = { value = "pop_type_percent_country(pop_type:peasants)" }
 te_late_start_census_literacy = { value = literacy_rate }
 
+# Country scope: what te_late_start_log_budgets prints. Income and expenses are a week's
+te_late_start_budget_gold = { value = gold_reserves }
+te_late_start_budget_gold_limit = { value = gold_reserves_limit }
+te_late_start_budget_debt = { value = principal }
+te_late_start_budget_credit = { value = credit }
+te_late_start_budget_income = { value = income }
+te_late_start_budget_expenses = { value = total_expenses }
+te_late_start_budget_made = { value = produced_bureaucracy }
+te_late_start_budget_used = { value = bureaucracy_usage }
+
 # The average person's wealth level
 te_late_start_census_wealth = {
 	value = 0
@@ -64,13 +74,6 @@ te_late_start_census_idle = {
 	multiply = 4
 }
 
-# State scope: devastation in points, for the war damage self-checks
-
-te_late_start_devastation_points = {
-	value = devastation
-	multiply = 100
-}
-
 # State scope: for te_late_start_log_idle
 te_late_start_state_idle = {
 	value = state_unemployment_rate
@@ -84,4 +87,11 @@ te_late_start_state_land = {
 }
 te_late_start_state_free_land = {
 	value = free_arable_land
+}
+
+# State scope: devastation in points, for the war damage self-checks
+
+te_late_start_devastation_points = {
+	value = devastation
+	multiply = 100
 }

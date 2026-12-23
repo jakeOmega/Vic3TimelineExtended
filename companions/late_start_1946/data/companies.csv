@@ -1,0 +1,138 @@
+country,type,name,headquarters,founded,size,strategy,fit,politics,status,holdings,sources,basis
+USA,standard_oil,Standard Oil (New Jersey),NEW_YORK,1882.8.5,5,5,4,4,pick,oil_rig=15;VNZ:oil_rig=50;IRQ:oil_rig=25;ARA:oil_rig=100,ftc_big_ten;us_assets,"Largest manufacturer in America by assets in 1948 (3.5 billion dollars). Oil ran the war economy. The trust was broken up in 1911 and the New Jersey company was its main heir. Owned most of Venezuela's oil through Creole and a share of Iraq's. The Saudi concession was held by two other heirs of the trust (California and Texas), and New Jersey bought in later; the wells go to this one for want of theirs"
+USA,us_steel,,PENNSYLVANIA,1901.2.25,5,5,5,4,pick,steel_mill=33;iron_mine=30;coal_mine=5,ftc_big_ten;us_assets,"Third by assets in 1948 (2.5 billion dollars), about a third of American steel, and the company every steel strike was settled with"
+USA,general_electric,,NEW_YORK,1892.4.15,5,4,5,3,pick,electrics_industry=25;electrics_industry_radio=15,ftc_big_ten;us_assets,"Ninth by assets in 1948 (1.2 billion dollars). Turbines, radar and jet engines"
+USA,dupont,,DELAWARE,1802.7.19,5,4,5,3,pick,chemical_plant=20;synthetics_plant_rubber=10;explosives_factory=35,ftc_big_ten;us_assets,"Eighth by assets in 1948 (1.2 billion dollars). Nylon, explosives and the Hanford plutonium works"
+USA,ford_motor,,MICHIGAN,1903.6.16,5,3,5,3,pick,automotive_industry=22;motor_industry=5,ftc_big_ten;us_assets,"Tenth by assets in 1948 (1.1 billion dollars). General Motors was over twice its size, but neither the game nor the mod has a General Motors"
+USA,boeing,,WASHINGTON,1916.7.15,2,5,5,3,pick,aerospace_industry=20,boeing_jobs,"Shrank from 69,884 workers to 8,917 during 1945, so small on size. Picked for the B-29, the only plane that had dropped an atomic bomb"
+USA,united_fruit,,LOUISIANA,1899.3.30,2,2,3,5,no,banana_plantation=60;sugar_plantation=10,united_fruit,"The largest employer in Central America and very powerful there, but its land lay abroad and little of it can be shown inside the United States"
+USA,lockheed_martin,,MARYLAND,,3,5,2,2,no,,,Lockheed and Martin merged only in 1995
+USA,pfizer,,NEW_YORK,1849.1.1,2,3,4,1,no,chemical_plant=3,,"Made most of the penicillin of 1944 and 1945, but still a small company"
+USA,disney,,CALIFORNIA,1923.10.16,1,1,4,1,no,,,Small and in debt in 1946
+USA,william_cramp,,PENNSYLVANIA,1830.1.1,1,3,4,1,no,shipyard=5,,The wartime yard was closing
+CAN,massey_harris,,ONTARIO,1891.7.22,4,3,5,2,pick,tooling_workshop=25;motor_industry=20,,"The Empire's largest maker of farm machinery, with 1945's harvest brigade of combines behind it"
+CAN,hbc,,MANITOBA,1670.5.2,3,1,4,2,pick,logging_camp=3;fishing_wharf=5,,"Furs, northern trading posts and department stores. Canadian headquarters in Winnipeg, though the governor still sat in London"
+MEX,el_aguila,Pemex,VERACRUZ,1938.6.7,5,5,4,5,pick,oil_rig=100,,The state oil company that took over El Águila and the other foreign companies in 1938. The proudest symbol of the ruling party
+MEX,fundidora_monterrey,,RIO_GRANDE,1900.5.5,4,4,5,2,pick,steel_mill=60;coal_mine=20,,Mexico's main integrated steelworks
+CUB,bacardi,,EASTERN_CUBA,1862.2.4,3,1,5,3,pick,food_industry=30,,"Rum. The sugar mills mattered more, but most were American"
+BRZ,vale,Companhia Vale do Rio Doce,MINAS_GERAIS,1942.6.1,4,5,5,4,pick,iron_mine=40,,State iron ore company set up under the 1942 agreements with Washington and London
+BRZ,kablin,,SAO_PAULO,1899.1.1,3,2,5,2,pick,paper_mill=30;logging_camp=5,,"Largest paper maker, with the new Monte Alegre mill, built with state credit"
+BRZ,estaleiro_maua,,RIO_DE_JANEIRO,1846.8.11,2,3,5,1,pick,shipyard=40,,The oldest large shipyard
+BRZ,sao_paulo_railway,,SAO_PAULO,1856.4.26,3,4,3,3,blocked,,,British coffee line whose concession ended in October 1946. The start gives railways to the state
+ARG,bunge_born,,BUENOS_AIRES,1884.1.1,5,4,5,5,pick,wheat_farm=5;maize_farm=5;food_industry=30,,The greatest of the grain houses. Perón's state grain trade of 1946 was aimed at it
+ARG,compania_sansinena_de_carnes_congeladas,,BUENOS_AIRES,1885.1.1,3,3,5,2,pick,livestock_ranch=10;food_industry=15,,Meat packing for Britain. The American packers were larger
+CHL,famae,,SANTIAGO,1811.10.8,2,4,5,2,pick,arms_industry=100;artillery_foundry=100;munition_plant=100,,The army arsenal
+CHL,sudamericana_de_vapores,,SANTIAGO,1872.10.9,3,3,3,2,pick,shipyard=60,,"The national shipping line, which the game shows as shipyards"
+CHL,csfa,,ANTOFAGASTA,1872.11.18,2,3,2,2,no,,,Nitrates had long passed to larger groups. The copper of Anaconda and Kennecott was foreign and has no company here
+PEU,eea,,LIMA,1906.1.1,3,3,5,2,pick,power_plant=60,,Lima's power and tramways
+BOL,estanifera_llallagua,Patiño Mines,POTOSI,1924.7.5,5,5,5,5,pick,lead_mine=50;copper_mine=50,patino,"Owned the Llallagua mine and, by itself, a large part of an economy that lived on tin. Governments rose and fell by it until 1952. The game has no tin, so lead and copper stand for it"
+VNZ,electricidad_de_caracas,,MIRANDA,1895.11.27,3,3,5,1,pick,power_plant=50,,Caracas's power company
+VNZ,caribbean_petroleum,,ZULIA,1912.1.1,5,5,4,4,abroad,,,"Shell's Venezuelan company, so Royal Dutch Shell owns its wells. Standard Oil (New Jersey) has the larger share"
+GBR,armstrong_whitworth,Vickers-Armstrongs,YORKSHIRE,1927.10.31,5,5,4,3,pick,shipyard=30;motor_industry=10;munition_plant=30,uk_employers_1935;uk_employers_1955,"Armstrong Whitworth merged into it in 1927. 44,000 workers in 1935 and 70,000 in 1955. Warships, tanks, guns and aircraft"
+GBR,bp,Anglo-Iranian Oil Company,HOME_COUNTIES,1909.4.14,4,5,5,5,pick,oil_rig=60;PER:oil_rig=100;IRQ:oil_rig=25;KUW:oil_rig=50,abadan,"Half owned by the government, and owner of the Abadan refinery and every well in Iran, with a share of Iraq's and half of Kuwait's"
+GBR,rolls_royce,,MIDLANDS,1906.3.15,3,5,5,3,pick,aerospace_industry=30;motor_industry=5,uk_employers_1955,"Merlin and jet engines. 37,500 workers by 1955"
+GBR,bolckow_vaughan,Dorman Long,YORKSHIRE,1889.1.1,4,4,4,3,pick,steel_mill=15;iron_mine=10;coal_mine=3,uk_employers_1935;uk_employers_1955,"Bolckow Vaughan merged into it in 1929. 27,000 workers in 1935. Labour had promised to nationalize steel"
+GBR,j_p_coats,,LOWLANDS,1830.1.1,4,2,5,1,pick,textile_mill=12,,Thread. Among the largest British firms by value before the war
+GBR,john_brown,,LOWLANDS,1864.1.1,2,4,5,2,no,shipyard=10;steel_mill=3,,Built the Queen Mary. Its shipyards overlap with Vickers
+GBR,ferranti_ltd,,LANCASHIRE,1885.1.1,2,3,5,1,no,electrics_industry=8;electrics_industry_radio=5;power_plant=0,,Transformers and radar
+GBR,gwr,,HOME_COUNTIES,1835.8.31,4,4,3,5,blocked,,uk_employers_1935,"One of the Big Four railways nationalized in 1948, with 95,729 workers in 1935. The start gives railways to the state"
+GBR,white_star_line,Cunard White Star,LANCASHIRE,1934.5.10,3,3,4,2,blocked,,uk_employers_1935,The start gives ports to the state
+GBR,imperial_tobacco,,HOME_COUNTIES,1901.12.10,5,1,1,2,no,,uk_employers_1935,"30,000 workers in 1935, but the game only lets it own tobacco plantations, which Britain lacks"
+GBR,jardine_matheson,,GUANGDONG,1832.7.1,2,2,4,2,no,,,Hong Kong and the China coast. Ports and trade centers belong to the state or investors
+IRE,guinness,,LEINSTER,1759.12.31,5,1,5,2,pick,food_industry=40,,Ireland's largest company and exporter
+FRA,mines_anzin,Houillères du Nord et du Pas-de-Calais,FRENCH_LOW_COUNTRIES,1944.12.13,5,5,4,5,pick,coal_mine=55,,Anzin and the other northern pits were made one state company in December 1944. The battle for coal decided the winter of 1945
+FRA,renault,Régie nationale des usines Renault,ILE_DE_FRANCE,1945.1.16,4,4,5,5,pick,automotive_industry=35;motor_industry=10,,"Confiscated and nationalized in January 1945. The showpiece of state industry, with a strong Communist union"
+FRA,schneider_creusot,,BURGUNDY,1836.10.21,4,5,5,3,pick,steel_mill=12;artillery_foundry=50;motor_industry=20,,"Steel, guns and locomotives"
+FRA,michelin,,RHONE,1889.5.28,3,3,5,2,pick,synthetics_plant_rubber=50;rubber_plantation=15,,"Tires, and rubber estates in Indochina, which stay out while that is a country of its own"
+FRA,saint_etienne,,RHONE,1764.1.1,2,4,5,2,pick,arms_industry=60;artillery_foundry=20;munition_plant=20,,"The state small arms factory, rearming the French forces"
+FRA,fcm,,PROVENCE,1856.1.1,2,3,5,2,no,shipyard=30,,Shipyards at La Seyne
+FRA,societe_mokta_el_hadid,,CONSTANTINE,1865.1.1,2,2,4,2,no,iron_mine=10,,Algerian iron
+FRA,dmc,,BURGUNDY,1746.1.1,2,1,5,1,no,textile_mill=5,,Cotton thread
+FRA,dassault_aviation,,ILE_DE_FRANCE,1929.1.1,1,3,4,2,no,,,Marcel Bloch came back from Buchenwald in 1945 and took the name Dassault in 1947
+NET,shell,Royal Dutch Shell,HOLLAND,1907.4.23,5,5,5,4,pick,oil_rig=70;DEI:oil_rig=60;chemical_plant=15;synthetics_plant_rubber=20;VNZ:oil_rig=35;IRQ:oil_rig=25,,"Forty percent British. Its Dutch head office came home from Curaçao after the war. Second in Venezuela, with a share of Iraq's oil"
+NET,philips,,GELRE,1891.5.15,4,4,5,2,pick,electrics_industry=60;electrics_industry_radio=60,,The largest Dutch manufacturer
+NET,nhm,,HOLLAND,1824.3.29,3,3,5,3,pick,DEI:coffee_plantation=20;DEI:sugar_plantation=30;DEI:dye_plantation=20,,"Bank and owner of Java estates, which the Indonesian revolution put at risk"
+NET,van_vlissingen_en_dudok_van_heel,Werkspoor,HOLLAND,1827.1.1,2,3,4,1,pick,motor_industry=40;tooling_workshop=10,,"The name the firm took. Engines, trains and bridges"
+BEL,john_cockerill,,WALLONIA,1817.1.1,4,4,5,2,pick,steel_mill=25;tooling_workshop=10;motor_industry=20,,"Steel and machines at Seraing. Union Minière in the Congo mattered more, but no company here can stand for it"
+BEL,franco_belge,,WALLONIA,1859.1.1,2,2,5,1,no,motor_industry=20,,Locomotives
+SWE,lkab,,NORRLAND,1890.12.18,3,5,5,2,pick,iron_mine=80,,The ore that had fed the Ruhr. Half owned by the state
+SWE,ericsson,,SVEALAND,1876.4.1,4,3,5,1,pick,electrics_industry=60,,Telephones
+SWE,gotaverken,,GOTALAND,1841.1.1,3,3,5,1,pick,shipyard=50;motor_industry=20;tooling_workshop=10,,One of the largest shipyards in Europe that the war left whole
+SWE,ikea,,GOTALAND,1943.7.28,0,0,5,0,no,,,A teenager selling pens by mail
+SWI,roche,,EAST_SWITZERLAND,1896.10.1,3,3,4,1,pick,chemical_plant=50,,Vitamins and medicine
+SWI,maschinenfabrik_oerlikon,,EAST_SWITZERLAND,1876.1.1,2,3,5,1,pick,motor_industry=40;tooling_workshop=15,,Electric locomotives
+DEN,ap_moller,,ZEALAND,1904.4.16,3,2,4,1,pick,shipyard=80,,Shipping and the Odense yard. Møller ran it until 1965
+NOR,norsk_hydro,,WESTERN_NORWAY,1905.12.2,5,5,5,3,pick,chemical_plant=80;power_plant=20,,"Fertilizer, power and the heavy water of Vemork. The state took over the Germans' shares"
+NOR,aker_mek,,EASTERN_NORWAY,1841.1.1,2,3,5,1,pick,shipyard=60;motor_industry=20,,"Shipyard, rebuilding the merchant fleet"
+FIN,fiskars,,UUSIMAA,1649.1.1,2,3,5,1,pick,tooling_workshop=30;motor_industry=20;iron_mine=10,,Metal goods for the Soviet reparations took much of Finland's engineering
+FIN,nokia,,UUSIMAA,1865.5.12,2,2,5,1,no,paper_mill=10,,Still a modest paper and power company
+ITA,fiat,,PIEDMONT,1899.7.11,5,4,5,4,pick,automotive_industry=80;motor_industry=25,,"The largest private manufacturer, under a committee that had purged Valletta"
+ITA,ilva,,PIEDMONT,1905.2.1,4,5,5,3,pick,steel_mill=35;iron_mine=30,,The state holding IRI's steelworks
+ITA,ansaldo,,PIEDMONT,1853.1.1,4,4,5,3,pick,artillery_foundry=60;steel_mill=8;tooling_workshop=8,,State-owned engineering and shipbuilding
+ITA,pirelli,,LOMBARDY,1872.1.28,4,3,5,2,pick,synthetics_plant_rubber=60,,Tires and cables
+AUS,oesterreichisch_alpine_montangesellschaft,,STYRIA,1881.7.19,5,5,5,4,pick,steel_mill=50;iron_mine=80,,"The iron of the Erzberg. German-owned from 1938, nationalized in July 1946"
+AUS,oevg,Steyr-Daimler-Puch,AUSTRIA,1934.10.12,4,4,4,2,pick,arms_industry=80;artillery_foundry=50,,The name of the Steyr arms works after its merger. Trucks and tractors by 1946
+AUS,getzner_mutter,,TYROL,1818.1.1,1,1,5,0,no,,,Local textiles
+SPA,altos_hornos_de_vizcaya,,BASQUE_COUNTRY,1902.4.29,5,5,5,3,pick,steel_mill=45;iron_mine=15,altos_hornos,Largest company in Spain for much of the century
+SPA,secn,,GALICIA,1908.8.18,4,4,5,3,pick,shipyard=60;steel_mill=5,,The navy's builder
+SPA,duro_y_compania,Duro Felguera,ASTURIAS,1858.4.22,3,4,5,2,pick,coal_mine=15;steel_mill=10,,Asturian coal and iron. Took the name in 1900
+SPA,hispano_suiza,,CATALONIA,1904.6.14,3,3,4,3,no,automotive_industry=30,,The state took its truck works for ENASA in 1946
+SPA,espana_industrial,,CATALONIA,1847.1.28,2,2,5,1,no,textile_mill=10,,Cotton mill
+POR,uniao_fabril,,ESTREMADURA,1865.1.1,5,4,5,4,pick,chemical_plant=80;wheat_farm=3;tobacco_plantation=60,cuf,The largest employer and exporter in Portugal for many years
+POR,ramirez,,ALENTEJO,1853.1.1,1,2,5,1,no,food_industry=15,,Sardines
+POR,mozambique_company,,ZAMBEZIA,1891.2.11,2,2,2,2,no,,,Its charter to govern ended in 1942
+GUK,bayer,,NORTH_RHINE,1863.8.1,4,3,4,2,pick,chemical_plant=30;synthetics_plant=30;synthetics_plant_silk=30,ig_farben,"The Leverkusen works of IG Farben, seized and run under British officers. Legally a company again only in 1951"
+GUK,volkswagen,,HANNOVER,1937.5.28,3,3,5,3,pick,automotive_industry=60,volkswagen,"Held in trust by the British, who had ordered 20,000 cars. Series production began on December 27, 1945"
+GUK,thyssen,Vereinigte Stahlwerke,RUHR,1926.1.14,5,5,4,5,blocked,steel_mill=40;iron_mine=30,thyssen,"The Ruhr's steel trust, held for breaking up. Left out so that the Ruhr starts without its old masters"
+GUK,krupp,,RUHR,1811.11.20,4,5,5,5,blocked,,krupp,"Works bombed, seized and marked for dismantling, with Alfried Krupp under arrest"
+GUS,siemens_and_halske,,BAVARIA,1847.10.12,4,4,3,2,pick,electrics_industry=60,,"The Berlin works were stripped, so managers worked from Munich and Erlangen, which became the head offices in 1949"
+GUS,ig_farben,,HESSE,1925.12.2,5,5,3,5,blocked,,ig_farben,Seized by the Americans in July 1945 and by all four powers on November 30. Its head office housed the American command
+GFR,basf,,BADEN,1865.4.6,5,4,4,3,pick,synthetics_plant=70;chemical_plant=70,ig_farben,"The Ludwigshafen works of IG Farben, run under French control. Legally a company again only in 1952"
+GSV,konigliche_porzellan_manufaktur_meissen,,SAXONY,1710.1.23,1,0,5,1,no,,,"Porcelain. The zone's big plants were being dismantled or turned into Soviet companies, and no company here can stand for those"
+CZH,skoda,,BOHEMIA,1869.6.12,5,5,5,4,pick,steel_mill=15;motor_industry=50;artillery_foundry=80,skoda,"Nationalized in October 1945. Bombed in April 1945, with 40,000 to 55,000 workers in the years before"
+CZH,witkowitzer_bergbau_und_huttengewerkschaft,Vítkovice Ironworks,MORAVIA,1828.12.9,4,5,5,3,pick,coal_mine=20;iron_mine=40,,"Ostrava coal and iron, nationalized in October 1945"
+CZH,erste_brunner,První brněnská strojírna,MORAVIA,1872.1.1,2,3,5,1,pick,motor_industry=20;tooling_workshop=10,,"Turbines and boilers, under its Czech name"
+POL,ursus,,MAZOVIA,1893.1.1,2,3,5,3,pick,motor_industry=60,ursus,"The works that would build the first Polish tractors, under the nationalization law of January 3, 1946"
+POL,poznanski_cotton_products,,GREATER_POLAND,1872.1.1,3,2,4,2,pick,textile_mill=25,,Largest of the Łódź cotton mills. The family was gone and the state ran it
+POL,lilpop,,MAZOVIA,1818.1.1,1,2,2,1,no,,,Stripped by the Germans in 1944 and never rebuilt
+HUN,manfred_weiss,,CENTRAL_HUNGARY,1882.1.1,5,5,5,5,pick,steel_mill=50;munition_plant=80;automotive_industry=60,manfred_weiss,"The Csepel works: over 40,000 workers at the start of the war. Bombed, and rebuilding to pay Soviet reparations"
+HUN,mav,,CENTRAL_HUNGARY,1870.8.1,4,4,5,3,pick,motor_industry=70;tooling_workshop=30,,State locomotive and machine works
+ROM,resita_works,,BANAT,1771.7.3,5,5,5,4,pick,steel_mill=60;iron_mine=60;tooling_workshop=25,,The country's main steelworks
+ROM,romanian_star,,WALLACHIA,1895.1.1,4,5,5,4,pick,oil_rig=25,,"Oil at Câmpina, working off Soviet reparations"
+ROM,malaxa,,WALLACHIA,1921.8.3,4,4,5,4,pick,motor_industry=60;steel_mill=10,,Locomotives and steel tubes. Malaxa traded with every regime in turn
+YUG,zastava,,WESTERN_SERBIA,1853.10.27,3,4,5,3,pick,arms_industry=80,zastava,"The Kragujevac arsenal, repaired within months of the liberation"
+TUR,ottoman_tobacco_regie,Tekel,EASTERN_THRACE,1925.3.1,4,2,4,3,pick,tobacco_plantation=60,,The state monopoly that replaced the foreign tobacco company in 1925
+EGY,misr,,LOWER_EGYPT,1927.1.1,5,4,5,4,pick,textile_mill=60;cotton_plantation=15,misr,"The Mahalla mills, Egypt's largest factory and the pride of its nationalists"
+EGY,suez_company,,SINAI,1858.12.15,4,5,5,5,pick,trade_center=30,,"An Egyptian company in law, French-run from Paris, with the British government its largest shareholder"
+MOR,office_cherifien_des_phosphates,,MARRAKECH,1920.8.7,5,5,5,4,pick,sulfur_mine=80;chemical_plant=60,ocp,The protectorate's state phosphate company
+SAF,de_beers,,CAPE_COLONY,1888.3.13,5,4,4,4,pick,gold_mine=30,,"Diamonds, and through Anglo American much of the gold"
+ETH,imperial_ethiopian_railways,,OROMIA,1908.1.1,4,4,3,4,blocked,,,"The French line from Djibouti, still under British military control. The start gives railways to the state"
+PER,anglo_persian_oil,,KHUZESTAN,1909.4.14,5,5,3,5,abroad,,abadan,"The same firm as Anglo-Iranian, which owns its wells from London"
+IRQ,turkish_petroleum,Iraq Petroleum Company,MOSUL,1912.1.1,5,5,4,5,abroad,,,"Owned in equal shares by British, Dutch, American and French companies. The first three own its wells; the game has no French one"
+ARA,saudi_aramco,Arabian American Oil Company,NEJD,1933.11.8,5,5,4,4,abroad,,,"American-owned. Took the name in 1944. In the United States it would score just under Boeing, with no slot left, so Standard Oil owns its wells"
+AFG,da_afghan_nassaji_sherkat,,BALKH,1937.1.1,4,2,5,2,pick,textile_mill=80,,"Cotton mills of the north, backed by the national bank"
+HND,tata,,BOMBAY,1868.1.1,5,5,5,4,pick,steel_mill=70;textile_mill=3,tata_steel,Jamshedpur was the largest steel plant in the British Empire in 1939
+HND,bengal_coal_company,,WEST_BENGAL,1843.1.1,3,4,5,1,pick,coal_mine=8,,Coal of the Raniganj field
+HND,madura_mills,,MADRAS,1892.1.1,3,2,5,1,pick,textile_mill=6,,Among the largest cotton spinners
+HND,calcutta_electric,,WEST_BENGAL,1897.1.15,2,3,5,1,no,power_plant=15,,Calcutta's power
+HND,bombay_dyeing_company,,BOMBAY,1879.8.23,2,2,5,1,no,textile_mill=3,,Cotton mills
+HND,assam_company,,ASSAM,1839.2.12,2,2,5,1,no,tea_plantation=8,,Tea
+BUR,steel_brothers,,PEGU,1870.1.1,4,4,4,3,pick,oil_rig=30;rice_farm=8,,"Rice mills, timber and the Indo-Burma Petroleum Company, coming back after the Japanese"
+PHI,san_miguel,,LUZON,1890.9.29,5,1,5,2,pick,food_industry=40,,Brewery and the country's best-known company
+SIA,siam_electrical_company_limited,,BANGKOK,1898.1.1,3,3,5,2,pick,power_plant=80,,"Bangkok's power and trams, foreign-owned on a concession to 1950"
+AST,bhp_group,Broken Hill Proprietary,VICTORIA,1885.8.13,5,5,5,4,pick,iron_mine=80;coal_mine=25,,"All of Australian steel after 1935, with its own ore, coal and ships. Vanilla has a second Broken Hill company limited to gold and copper, which is not used"
+CHI,kaiping_mining,Kailan Mining Administration,ZHILI,1912.6.1,4,4,5,4,pick,coal_mine=12,kaiping,British and Chinese partners ran the largest coal mines of north China
+CHI,basic_textiles,,SUZHOU,1945.12.4,5,3,3,4,pick,textile_mill=38,,"Stands for the China Textile Industries Corporation, the state company that took over the Japanese mills. An ordinary company type, because no named one fits"
+CHI,hanyang_arsenal,,CHONGQING,1891.1.1,2,3,1,2,no,,,Moved to the west in 1938 and merged into other arsenals
+CHI,mantetsu,,SHENGJING,1906.11.26,5,5,1,5,no,,mantetsu,Dissolved in 1945. Its lines were run by the Soviets
+JAP,mitsubishi,,KANTO,1870.1.1,5,5,5,5,pick,shipyard=30;iron_mine=15;paper_mill=10,scapin_244;zaibatsu,"Shipyards, aircraft and mines. Approved for dissolution on November 6, 1945, but still whole in January"
+JAP,sumitomo,,KANSAI,1615.1.1,5,4,5,4,pick,copper_mine=40;steel_mill=10;chemical_plant=25,scapin_244;zaibatsu,"Copper, steel, chemicals and wire. As above"
+JAP,mitsui,,KANTO,1876.7.1,5,3,4,5,pick,textile_mill=10;silk_plantation=15;dye_plantation=20,scapin_244;zaibatsu,"The largest group: trade, coal, rayon and chemicals. As above"
+JAP,yasuda,,KANTO,1880.1.1,4,2,3,4,pick,sulfur_mine=60,scapin_244;zaibatsu,The banking group. The first to give itself up. The game gives it sulfur mines and ports
+JAP,toyota,,TOKAI,1937.8.28,2,3,5,1,no,automotive_industry=35,,Building trucks by permission. Best founded after the old groups are broken up
+SKO,hanseong_jeongi_hoesa,,SEOUL,1898.1.26,2,3,3,1,no,,,"Power company, by then under another name. Japanese property in Korea was in American hands, and nothing large was Korean-owned"
+RUS,branobel,Azneft,AZERBAIJAN,1920.5.28,5,5,5,3,pick,oil_rig=60,,"The nationalized Baku fields, still most of Soviet oil"
+RUS,putilov_company,Kirov Plant,INGRIA,1934.12.17,4,5,4,3,pick,motor_industry=12;artillery_foundry=20;shipyard=10,,"The Putilov works under its Soviet name, back from the siege to tractors and turbines"
+RUS,izhevsk_arms_plant,,PERM,1807.6.10,3,5,5,2,pick,arms_industry=60;munition_plant=30,,Made millions of rifles in the war
+RUS,john_hughes,Stalino Metallurgical Works,KHARKOV,1870.1.1,3,5,4,2,pick,steel_mill=10;coal_mine=15;iron_mine=5,,"John Hughes's Yuzovka works under its Soviet name, rising from the ruins of the Donbas"
+RUS,tashkent_railroad,,FERGANA,1906.1.1,2,3,2,1,blocked,,,The start gives railways to the state

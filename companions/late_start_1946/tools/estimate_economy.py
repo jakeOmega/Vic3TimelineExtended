@@ -35,6 +35,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import build_economy as model  # noqa: E402
+import build_war_damage  # noqa: E402
 import read_census  # noqa: E402
 
 HISTORY = model.ROOT / "common" / "history"
@@ -63,6 +64,7 @@ class Group:
     goods: dict[str, float] = field(default_factory=dict)       # a level's, fully staffed
     jobs: float = 0.0
     pay: float = 0.0            # its jobs, each counted by what it earns next to a laborer
+    lost: float = 0.0           # the levels' worth of output that war damage takes
 
 
 @cache
@@ -70,7 +72,9 @@ def workers(name: str) -> dict[str, float]:
     """The jobs of a production method by profession."""
     found: dict[str, float] = defaultdict(float)
     block = model.game()["PMs"][name]
-    for part in (model.body(block["building_modifiers"]) if "building_modifiers" in block else {}).values():
+    for scale, part in (model.body(block["building_modifiers"]) if "building_modifiers" in block else {}).items():
+        if scale == "unscaled":     # a few hundred for the whole building, however many levels it has
+            continue
         for key, value in model.body(part).items():
             if m := re.fullmatch(r"building_employment_(\w+)_add", key):
                 found[m[1]] += float(model.body(value))
@@ -112,27 +116,33 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     """{country: its buildings}, with the town centers and owners' offices the game adds."""
     found: dict[tuple, Group] = {}
 
-    def add(tag: str, building: str, methods: tuple[str, ...], levels: float) -> None:
+    def add(tag: str, building: str, methods: tuple[str, ...], levels: float, lost: float = 0.0) -> None:
         key = (tag, building, methods)
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
+        found[key].lost += levels * lost
 
     urban: dict[str, float] = defaultdict(float)
+    damage = build_war_damage.devastation()
     for path in sorted((HISTORY / "buildings").glob("*.txt")):
-        tag = ""
-        for part in re.split(r"(?=region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
-            if m := re.match(r"region_state:(\w+)", part):
+        tag, lost = "", 0.0
+        for part in re.split(r"(?=s:STATE_\w+ = \{|region_state:\w+ = \{|create_building = \{)", path.read_text(encoding="utf-8-sig")):
+            if m := re.match(r"s:STATE_(\w+)", part):
+                lost = build_war_damage.THROUGHPUT * damage.get(m[1], 0.0)
+            elif m := re.match(r"region_state:(\w+)", part):
                 tag = m[1]
             elif m := re.match(r'create_building = \{\s*building = "?(\w+)', part):
                 building = m[1]
                 levels = sum(int(n) for n in re.findall(r"levels = (\d+)", part))
                 chosen = re.search(r"activate_production_methods = \{([^}]*)\}", part)
                 methods = tuple(re.findall(r'"(\w[\w-]*)"', chosen[1] if chosen else ""))
-                add(tag, building, methods if power else without_power(building, methods), levels)
-                owner = re.search(r'type = "?(\w+)', part)
-                if owner and owner[1] in OWNERS:
-                    add(tag, owner[1], owner_method(owner[1]), levels)
+                add(tag, building, methods if power else without_power(building, methods), levels, lost)
+                for owner, n in re.findall(r'type = "?(\w+)"? country = "c:\w+" levels = (\d+)', part):
+                    if owner in OWNERS:
+                        add(tag, owner, owner_method(owner), int(n))
+                    elif owner.startswith("company_"):      # its headquarters employs half as many as a financial district
+                        add(tag, "building_financial_district", owner_method("building_financial_district"), int(n) / 2)
                 urban[tag] += levels * model.urbanization(building)
     text = (HISTORY / "production_methods" / "te_late_start_towns.txt").read_text(encoding="utf-8-sig")
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
@@ -141,6 +151,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
             add(m[1], "building_urban_center", methods, urban[m[1]] / model.URBANIZATION)
     countries: dict[str, list[Group]] = defaultdict(list)
     for g in found.values():
+        g.goods = {good: n * (1 - g.lost / g.levels) for good, n in g.goods.items()} if g.levels else g.goods
         countries[g.tag].append(g)
     return countries
 
