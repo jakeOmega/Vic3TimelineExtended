@@ -2153,7 +2153,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:FRA" levels = 22 region = "STATE_AUVERGNE_LIMOUSIN" }
+					building = { type = "building_wheat_farm" country = "c:FRA" levels = 23 region = "STATE_AUVERGNE_LIMOUSIN" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_tractors" "pm_no_precision_environmental_management" }
@@ -9913,7 +9913,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:NET" levels = 6 }
+					country = { country = "c:NET" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_prefabricated_building_components" "pm_construction_no_effect" "pm_maintenance" }
@@ -11091,7 +11091,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:NET" levels = 13 }
+					country = { country = "c:NET" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_prefabricated_building_components" "pm_construction_no_effect" "pm_maintenance" }
@@ -11107,7 +11107,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_explosives_factory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:NET" levels = 3 region = "STATE_HOLLAND" }
+					building = { type = "building_financial_district" country = "c:NET" levels = 4 region = "STATE_HOLLAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_brine_electrolysis" "pm_continuous_processing" "pm_maintenance" "pm_carbon_capture_na_explosives_building_chemical_plant" }
@@ -11179,7 +11179,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:NET" levels = 7 }
+					country = { country = "c:NET" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_port" "pm_steam_paddleboats" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -11267,7 +11267,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:NET" levels = 10 }
+					country = { country = "c:NET" levels = 9 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_centralized_traffic_control" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -11275,7 +11275,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:NET" levels = 31 region = "STATE_HOLLAND" }
+					building = { type = "building_financial_district" country = "c:NET" levels = 32 region = "STATE_HOLLAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_centralized_control_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -11575,6 +11575,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_modern_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
+				building = "building_chemical_plant"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_catalytic_cracking" "pm_continuous_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
+			}
+			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
 					country = { country = "c:FRA" levels = 16 }
@@ -11721,7 +11729,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_power_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:FRA" levels = 34 region = "STATE_ILE_DE_FRANCE" }
+					building = { type = "building_financial_district" country = "c:FRA" levels = 35 region = "STATE_ILE_DE_FRANCE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_oil-fired_plant" "pm_power_centralized_control_systems" "pm_no_emissions_control" "pm_maintenance_graded_light" "pm_no_carbon_capture_base_building_power_plant" }
@@ -21665,7 +21673,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:FRA" levels = 27 region = "STATE_RHONE" }
+					building = { type = "building_cotton_plantation" country = "c:FRA" levels = 26 region = "STATE_RHONE" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_cotton_plantation" "default_labour" "pm_steam_rail_transport" "pm_hand_harvesting" }

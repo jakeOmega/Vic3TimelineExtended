@@ -443,12 +443,12 @@ POPS = {
 			create_pop = { culture = han size = 580 }
 		}
 		region_state:NET = {
-			create_pop = { culture = afro_caribbean size = 91200 }
-			create_pop = { culture = bihari size = 57000 }
-			create_pop = { culture = javan size = 34200 }
-			create_pop = { culture = amazonian size = 3800 }
-			create_pop = { culture = han size = 1900 }
-			create_pop = { culture = dutch size = 1900 }
+			create_pop = { culture = afro_caribbean size = 88800 }
+			create_pop = { culture = bihari size = 55500 }
+			create_pop = { culture = javan size = 33300 }
+			create_pop = { culture = amazonian size = 3700 }
+			create_pop = { culture = han size = 1850 }
+			create_pop = { culture = dutch size = 1850 }
 		}
 	}
 	s:STATE_GUERRERO = {
@@ -1349,9 +1349,9 @@ POPS = {
 			create_pop = { culture = han size = 11050 }
 		}
 		region_state:FRA = {
-			create_pop = { culture = afro_antillean size = 414000 }
-			create_pop = { culture = bihari size = 18000 }
-			create_pop = { culture = french size = 18000 }
+			create_pop = { culture = afro_antillean size = 386400 }
+			create_pop = { culture = bihari size = 16800 }
+			create_pop = { culture = french size = 16800 }
 		}
 		region_state:USA = {
 			create_pop = { culture = afro_caribbean size = 21320 }
