@@ -251,7 +251,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_canada
 			name = te_late_start_newfoundland_regiment
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEWFOUNDLAND count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_NEWFOUNDLAND count = 1 }
 			save_scope_as = te_late_start_NEW_10
 		}
 	}
@@ -260,13 +260,13 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_mexican_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAJIO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_JALISCO count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MEXICO count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_RIO_GRANDE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BAJIO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_JALISCO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MEXICO count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_RIO_GRANDE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SONORA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_VERACRUZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_RIO_GRANDE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SONORA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_VERACRUZ count = 1 }
 			save_scope_as = te_late_start_MEX_11
 		}
 		create_character = { template = te_late_start_MEX_francisco_luis_urquizo save_scope_as = te_late_start_MEX_11_commander }
@@ -277,7 +277,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_guatemalan_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GUATEMALA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_GUATEMALA count = 2 }
 			save_scope_as = te_late_start_GUA_12
 		}
 		create_character = { template = te_late_start_GUA_francisco_javier_arana save_scope_as = te_late_start_GUA_12_commander }
@@ -288,7 +288,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_salvadoran_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAN_SALVADOR count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SAN_SALVADOR count = 1 }
 			save_scope_as = te_late_start_ELS_13
 		}
 	}
@@ -297,7 +297,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_honduran_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HONDURAS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HONDURAS count = 1 }
 			save_scope_as = te_late_start_HON_14
 		}
 	}
@@ -306,7 +306,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_national_guard
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NICARAGUA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_NICARAGUA count = 1 }
 			save_scope_as = te_late_start_NIC_15
 		}
 		create_character = { template = te_late_start_NIC_anastasio_somoza_garcia save_scope_as = te_late_start_NIC_15_commander }
@@ -317,7 +317,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_costa_rican_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_COSTA_RICA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_COSTA_RICA count = 1 }
 			save_scope_as = te_late_start_COS_16
 		}
 	}
@@ -326,7 +326,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_national_police
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PANAMA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_PANAMA count = 1 }
 			save_scope_as = te_late_start_PNM_17
 		}
 	}
@@ -335,9 +335,9 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_cuban_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CENTRAL_CUBA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_EASTERN_CUBA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_WESTERN_CUBA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CENTRAL_CUBA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_EASTERN_CUBA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_WESTERN_CUBA count = 2 }
 			save_scope_as = te_late_start_CUB_18
 		}
 		create_character = { template = te_late_start_CUB_genovevo_perez_damera save_scope_as = te_late_start_CUB_18_commander }
@@ -348,7 +348,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_national_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTO_DOMINGO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SANTO_DOMINGO count = 2 }
 			save_scope_as = te_late_start_DOM_19
 		}
 		create_character = { template = te_late_start_DOM_rafael_leonidas_trujillo save_scope_as = te_late_start_DOM_19_commander }
@@ -359,7 +359,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_central_america
 			name = te_late_start_garde_d_haiti
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_HAITI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HAITI count = 1 }
 			save_scope_as = te_late_start_HAI_20
 		}
 	}
@@ -368,10 +368,10 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_gran_colombia
 			name = te_late_start_colombian_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ANTIOQUIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CAUCA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CUNDINAMARCA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ANTIOQUIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CAUCA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_CUNDINAMARCA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CUNDINAMARCA count = 1 }
 			save_scope_as = te_late_start_CLM_21
 		}
 	}
@@ -380,7 +380,7 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_gran_colombia
 			name = te_late_start_colombian_navy
-			ship = { type = ship_type:ship_type_destroyer count = 1 }
+			ship = { type = ship_type:ship_type_torpedo_boat_destroyer count = 1 }
 			save_scope_as = te_late_start_CLM_22
 		}
 	}
@@ -389,8 +389,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_gran_colombia
 			name = te_late_start_venezuelan_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MIRANDA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ZULIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MIRANDA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ZULIA count = 2 }
 			save_scope_as = te_late_start_VNZ_23
 		}
 		create_character = { template = te_late_start_VNZ_carlos_delgado_chalbaud save_scope_as = te_late_start_VNZ_23_commander }
@@ -401,7 +401,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_andes
 			name = te_late_start_ecuadorian_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ECUADOR count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ECUADOR count = 2 }
 			save_scope_as = te_late_start_ECU_24
 		}
 	}
@@ -410,11 +410,11 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_andes
 			name = te_late_start_peruvian_army
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_AREQUIPA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CAJAMARCA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ICA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_AREQUIPA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CAJAMARCA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_ICA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LIMA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ICA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LIMA count = 3 }
 			save_scope_as = te_late_start_PEU_25
 		}
 		create_character = { template = te_late_start_PEU_manuel_a_odria save_scope_as = te_late_start_PEU_25_commander }
@@ -425,8 +425,8 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_andes
 			name = te_late_start_peruvian_navy
-			ship = { type = ship_type:ship_type_light_cruiser count = 2 }
-			ship = { type = ship_type:ship_type_destroyer count = 1 }
+			ship = { type = ship_type:ship_type_protected_cruiser count = 2 }
+			ship = { type = ship_type:ship_type_torpedo_boat_destroyer count = 1 }
 			ship = { type = ship_type:ship_type_submarine count = 1 }
 			save_scope_as = te_late_start_PEU_26
 		}
@@ -436,9 +436,9 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_andes
 			name = te_late_start_bolivian_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LA_PAZ count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_POTOSI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTA_CRUZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LA_PAZ count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_POTOSI count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SANTA_CRUZ count = 1 }
 			save_scope_as = te_late_start_BOL_27
 		}
 	}
@@ -447,11 +447,10 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_la_plata
 			name = te_late_start_chilean_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ANTOFAGASTA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LOS_RIOS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_ANTOFAGASTA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_LOS_RIOS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_SANTIAGO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTIAGO count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_LOS_RIOS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SANTIAGO count = 4 }
 			save_scope_as = te_late_start_CHL_28
 		}
 	}
@@ -460,9 +459,9 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_la_plata
 			name = te_late_start_chilean_navy
-			ship = { type = ship_type:ship_type_super_dreadnought count = 1 }
+			ship = { type = ship_type:ship_type_dreadnought count = 1 }
 			ship = { type = ship_type:ship_type_armored_cruiser count = 1 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 1 }
+			ship = { type = ship_type:ship_type_protected_cruiser count = 1 }
 			ship = { type = ship_type:ship_type_destroyer count = 2 }
 			ship = { type = ship_type:ship_type_submarine count = 2 }
 			save_scope_as = te_late_start_CHL_29
@@ -473,18 +472,16 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_la_plata
 			name = te_late_start_argentine_army
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_BUENOS_AIRES count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_BUENOS_AIRES count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BUENOS_AIRES count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_BUENOS_AIRES count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_BUENOS_AIRES count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CORRIENTES count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_BUENOS_AIRES count = 7 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_CORRIENTES count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_LA_PAMPA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_CORRIENTES count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_LA_PAMPA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_RIO_NEGRO count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_SANTA_FE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SANTA_FE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TUCUMAN count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_LA_PAMPA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_NEGRO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SANTA_FE count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_TUCUMAN count = 2 }
 			save_scope_as = te_late_start_ARG_30
 		}
 		create_character = { template = te_late_start_ARG_edelmiro_julian_farrell save_scope_as = te_late_start_ARG_30_commander }
@@ -510,7 +507,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_brazil
 			name = te_late_start_uruguayan_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_URUGUAY count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_URUGUAY count = 2 }
 			save_scope_as = te_late_start_URU_32
 		}
 	}
@@ -519,7 +516,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_la_plata
 			name = te_late_start_paraguayan_army
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_BAJO_PARAGUAY count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BAJO_PARAGUAY count = 3 }
 			save_scope_as = te_late_start_PRG_33
 		}
 		create_character = { template = te_late_start_PRG_higinio_morinigo save_scope_as = te_late_start_PRG_33_commander }
@@ -530,18 +527,16 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_brazil
 			name = te_late_start_brazilian_army
-			combat_unit = { type = unit_type:combat_unit_type_light_tanks state_region = s:STATE_MINAS_GERAIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MINAS_GERAIS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_MINAS_GERAIS count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_MINAS_GERAIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PARANA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PERNAMBUCO count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_RIO_DE_JANEIRO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_RIO_DE_JANEIRO count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_irregular_infantry state_region = s:STATE_RIO_GRANDE_DO_SUL count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_RIO_GRANDE_DO_SUL count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_MINAS_GERAIS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PARANA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PERNAMBUCO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_DE_JANEIRO count = 6 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_RIO_GRANDE_DO_SUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_SAO_PAULO count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_GRANDE_DO_SUL count = 7 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SAO_PAULO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SAO_PAULO count = 3 }
 			save_scope_as = te_late_start_BRZ_34
 		}
 		create_character = { template = te_late_start_BRZ_pedro_aurelio_de_gois_monteiro save_scope_as = te_late_start_BRZ_34_commander }
@@ -552,8 +547,8 @@ MILITARY_FORMATIONS = {
 			type = fleet
 			hq_region = sr:region_brazil
 			name = te_late_start_brazilian_navy
-			ship = { type = ship_type:ship_type_super_dreadnought count = 2 }
-			ship = { type = ship_type:ship_type_light_cruiser count = 1 }
+			ship = { type = ship_type:ship_type_dreadnought count = 2 }
+			ship = { type = ship_type:ship_type_protected_cruiser count = 1 }
 			ship = { type = ship_type:ship_type_destroyer count = 4 }
 			ship = { type = ship_type:ship_type_submarine count = 1 }
 			save_scope_as = te_late_start_BRZ_35
