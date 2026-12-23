@@ -312,8 +312,8 @@
   "es": "Un acuerdo entre dos países para compartir información de inteligencia."
  },
  "intelligence_sharing_pact_effects_desc": {
-  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
-  "es": "• +5% de eficacia de la [concept_institution|l] de inteligencia para ambos países.\\n• +3 de [concept_intelligence_capacity|l] para ambos.\\n• Una vez al año, el socio con la defensa encubierta más débil queda protegido por la inteligencia del socio más fuerte, lo que eleva su defensa encubierta económica, militar e ideológica según la diferencia entre ambos.\\n• +10% de coste de la institución de inteligencia para ambos.\\n• +300 de generación de potestad del [concept_treaty|l] para ambos.\\n• Ambos países ganan 1 de [concept_infamy|l] al firmar.\\n• Mejora las relaciones con el tiempo (máx. +60)."
+  "en": "• $te_ta_intelligence_sharing_tt$\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (at most +60).",
+  "es": "• $te_ta_intelligence_sharing_tt$\\n• Una vez al año, el socio con la defensa encubierta más débil queda protegido por la inteligencia del socio más fuerte, lo que eleva su defensa encubierta económica, militar e ideológica según la diferencia entre ambos.\\n• +300 de generación de potestad del [concept_treaty|l] para ambos.\\n• Ambos países ganan 1 de [concept_infamy|l] al firmar.\\n• Mejora las relaciones con el tiempo (máx. +60)."
  },
  "iw_target_not_our_subject_tt": {
   "en": "Cannot target our own subjects",
@@ -519,6 +519,10 @@
   "en": "Diplomatic Friction",
   "es": "Fricción diplomática"
  },
+ "te_expelled_diplomats_treaty_tt": {
+  "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
+  "es": "Ninguno de los dos países ha expulsado a los diplomáticos del otro por una [Concept('concept_covert_operations', 'operación encubierta')] en el último año"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "es": "#b [THIS.GetState.GetName]#!\\nA alcance de tus bombarderos: está junto a tu súbdito #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!."
@@ -542,6 +546,34 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "es": "El país sigue siendo nuestro súbdito directo"
+ },
+ "te_wage_pact_drain_tt": {
+  "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
+  "es": "Los trabajadores desplazados encuentran otro empleo más rápido mientras el pacto se mantiene: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! más de ellos al mes"
+ },
+ "te_wage_pact_modifier": {
+  "en": "Wage Pact",
+  "es": "Pacto salarial"
+ },
+ "te_wage_pact_modifier_desc": {
+  "en": "The unions and the employers have agreed to five years of small raises, and employers find new posts for the workers whose jobs they cut.",
+  "es": "Los sindicatos y los empresarios han acordado cinco años de pequeñas subidas, y los empresarios buscan nuevos puestos a los trabajadores cuyos empleos suprimen."
+ },
+ "te_wage_pact_resented": {
+  "en": "Resents the Wage Decision",
+  "es": "Resentidos por la decisión salarial"
+ },
+ "te_wage_pact_resented_desc": {
+  "en": "The government took the other side when the employers asked for a wage pact.",
+  "es": "El gobierno tomó partido por la otra parte cuando los empresarios pidieron un pacto salarial."
+ },
+ "te_wage_pact_welcomed": {
+  "en": "Pleased with the Wage Decision",
+  "es": "Satisfechos con la decisión salarial"
+ },
+ "te_wage_pact_welcomed_desc": {
+  "en": "The government took this group's side when the employers asked for a wage pact.",
+  "es": "El gobierno tomó partido por este grupo cuando los empresarios pidieron un pacto salarial."
  },
  "trade_diplomacy_modifier": {
   "en": "Trade Diplomacy",

@@ -312,8 +312,8 @@
   "ja": "情報を共有するための二国間の協定です。"
  },
  "intelligence_sharing_pact_effects_desc": {
-  "en": "• +5% intelligence [concept_institution] effectiveness for both countries.\\n• +3 [concept_intelligence_capacity] for both.\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +10% intelligence institution costs for both.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (max +60).",
-  "ja": "• 両国の情報[concept_institution]の効果+5%。\\n• 両国の[concept_intelligence_capacity]+3。\\n• 年に1回、防諜が弱い側の国は、強い側の国の情報活動によって保護され、両者の差に応じて経済・軍事・イデオロギーの防諜が上昇する。\\n• 両国の情報制度のコスト+10%。\\n• 両国の[concept_treaty]影響力の蓄積+300。\\n• 両国とも署名時に[concept_infamy]を1獲得する。\\n• 時間とともに関係が改善する（最大+60）。"
+  "en": "• $te_ta_intelligence_sharing_tt$\\n• Once a year, the partner with the weaker covert defense is shielded by the stronger partner's intelligence, raising its Economic, Military and Ideological covert defense according to the gap between them.\\n• +300 [concept_treaty] leverage generation for both.\\n• Both countries gain 1 [concept_infamy] upon signing.\\n• Improves relations over time (at most +60).",
+  "ja": "• $te_ta_intelligence_sharing_tt$\\n• 年に1回、防諜が弱い側の国は、強い側の国の情報活動によって保護され、両者の差に応じて経済・軍事・イデオロギーの防諜が上昇する。\\n• 両国の[concept_treaty]影響力の蓄積+300。\\n• 両国とも署名時に[concept_infamy]を1獲得する。\\n• 時間とともに関係が改善する（最大+60）。"
  },
  "iw_target_not_our_subject_tt": {
   "en": "Cannot target our own subjects",
@@ -519,6 +519,10 @@
   "en": "Diplomatic Friction",
   "ja": "外交的摩擦"
  },
+ "te_expelled_diplomats_treaty_tt": {
+  "en": "Neither country has expelled the other's diplomats over a [Concept('concept_covert_operations', 'covert operation')] within the last year",
+  "ja": "過去1年以内に、どちらの国も[Concept('concept_covert_operations', '秘密工作')]を理由に相手国の外交官を追放していない"
+ },
  "te_jmap_tt_reach_bombers_subject_next": {
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: it is next to your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!.",
   "ja": "#b [THIS.GetState.GetName]#!\\nあなたの爆撃機の射程内：従属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!に隣接しています。"
@@ -542,6 +546,34 @@
  "te_seabed_administer_subject_tt": {
   "en": "The country is still our direct subject",
   "ja": "その国が引き続き我が国の直接の従属国であること"
+ },
+ "te_wage_pact_drain_tt": {
+  "en": "Displaced workers find other work faster while the pact holds: #v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#! more of them a month",
+  "ja": "協定が続く間、職を失った労働者は別の仕事をより早く見つける：毎月、その#v [GetPlayer.MakeScope.ScriptValue('te_ap_disp_drain_wage_pact_display')|%0]#!分多くが移る"
+ },
+ "te_wage_pact_modifier": {
+  "en": "Wage Pact",
+  "ja": "賃金協定"
+ },
+ "te_wage_pact_modifier_desc": {
+  "en": "The unions and the employers have agreed to five years of small raises, and employers find new posts for the workers whose jobs they cut.",
+  "ja": "労働組合と雇用主は5年間の小幅な賃上げに合意し、雇用主は職を削減した労働者に新たな持ち場を見つけています。"
+ },
+ "te_wage_pact_resented": {
+  "en": "Resents the Wage Decision",
+  "ja": "賃金裁定への不満"
+ },
+ "te_wage_pact_resented_desc": {
+  "en": "The government took the other side when the employers asked for a wage pact.",
+  "ja": "雇用主が賃金協定を求めた際、政府は反対側につきました。"
+ },
+ "te_wage_pact_welcomed": {
+  "en": "Pleased with the Wage Decision",
+  "ja": "賃金裁定への満足"
+ },
+ "te_wage_pact_welcomed_desc": {
+  "en": "The government took this group's side when the employers asked for a wage pact.",
+  "ja": "雇用主が賃金協定を求めた際、政府はこの集団の側につきました。"
  },
  "trade_diplomacy_modifier": {
   "en": "Trade Diplomacy",

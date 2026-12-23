@@ -383,6 +383,10 @@
   "en": "Structural Metals",
   "es": "Metales estructurales"
  },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "es": "Sindicatos controlados por el Estado"
+ },
  "law_cultural_exclusion": {
   "en": "Assimilatory Citizenship",
   "es": "Ciudadanía asimilacionista"
@@ -402,6 +406,10 @@
  "law_ethnostate_desc": {
   "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
   "es": "La ciudadanía es un rasgo inmutable derivado del «derecho de sangre». Solo quienes pertenecen al linaje ancestral central son reconocidos como miembros legales de la nación."
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "es": "Los trabajadores, radicalizados por las condiciones revolucionarias, han tomado el control de sus centros de trabajo y han suplantado las anteriores estructuras de dirección. Ahora los consejos que eligen dirigen las fábricas."
  },
  "law_local_police_desc": {
   "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
@@ -438,6 +446,10 @@
  "law_racial_segregation_desc": {
   "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
   "es": "La ciudadanía se estratifica según la proximidad racial o ancestral percibida. Se da preferencia a determinados linajes con independencia de que hayan adoptado la cultura o la lengua."
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "es": "No se imponen restricciones especiales a la formación y actividad de las asociaciones laborales. Un acuerdo que consigan solo obliga a las empresas que lo firmen."
  },
  "law_subjecthood": {
   "en": "Sovereign Subjecthood",

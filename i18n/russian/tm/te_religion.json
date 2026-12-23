@@ -687,9 +687,37 @@
   "en": "A secularization trend reflecting the declining social influence of religious institutions. Tied to the Ministry of Religion [concept_institution]. May be partially countered by [concept_religious_revival] events. The secularization campaign decision can accelerate the process.",
   "ru": "Тенденция к секуляризации, отражающая снижение общественного влияния религиозных институтов. Связана с [Concept('concept_institution', 'институтом')] Министерства по делам религий. Может быть частично сдержана событиями [Concept('concept_religious_revival', 'религиозного возрождения')]. Решение о кампании секуляризации способно ускорить этот процесс."
  },
+ "custom_religion_fallback": {
+  "en": "Custom Religion",
+  "ru": "Собственная религия"
+ },
  "custom_religion_name_a": {
   "en": "Celestial Brotherhood",
   "ru": "Небесное братство"
+ },
+ "custom_religion_name_aa": {
+  "en": "Eternal Blue Sky",
+  "ru": "Вечное синее небо"
+ },
+ "custom_religion_name_ab": {
+  "en": "The Feathered Serpent",
+  "ru": "Пернатый змей"
+ },
+ "custom_religion_name_ac": {
+  "en": "Children of Inti",
+  "ru": "Дети Инти"
+ },
+ "custom_religion_name_ad": {
+  "en": "Religion of Humanity",
+  "ru": "Религия человечества"
+ },
+ "custom_religion_name_ae": {
+  "en": "Spiritualist Communion",
+  "ru": "Спиритуалистическая община"
+ },
+ "custom_religion_name_af": {
+  "en": "Gaian Covenant",
+  "ru": "Завет Геи"
  },
  "custom_religion_name_b": {
   "en": "The Path of Divine Liberation",
@@ -766,6 +794,30 @@
  "custom_religion_name_t": {
   "en": "Brotherhood of the Soul",
   "ru": "Братство души"
+ },
+ "custom_religion_name_u": {
+  "en": "Cult of the Aesir",
+  "ru": "Культ асов"
+ },
+ "custom_religion_name_v": {
+  "en": "Religio Romana",
+  "ru": "Римская религия"
+ },
+ "custom_religion_name_w": {
+  "en": "Kemetic Revival",
+  "ru": "Кеметическое возрождение"
+ },
+ "custom_religion_name_x": {
+  "en": "Druidic Revival",
+  "ru": "Друидическое возрождение"
+ },
+ "custom_religion_name_y": {
+  "en": "Slavic Native Faith",
+  "ru": "Славянская родная вера"
+ },
+ "custom_religion_name_z": {
+  "en": "Mazdaist Restoration",
+  "ru": "Маздеистская реставрация"
  },
  "ig_trait_custom_religion_imperial_cult_happy": {
   "en": "Imperial Glory",

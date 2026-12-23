@@ -687,9 +687,37 @@
   "en": "A secularization trend reflecting the declining social influence of religious institutions. Tied to the Ministry of Religion [concept_institution]. May be partially countered by [concept_religious_revival] events. The secularization campaign decision can accelerate the process.",
   "ja": "宗教制度の社会的影響力の低下を反映する世俗化の潮流。宗教省[concept_institution]と結びついている。[concept_religious_revival]イベントによって部分的に食い止められることがある。世俗化キャンペーン布告で、この流れを加速させることができる。"
  },
+ "custom_religion_fallback": {
+  "en": "Custom Religion",
+  "ja": "独自宗教"
+ },
  "custom_religion_name_a": {
   "en": "Celestial Brotherhood",
   "ja": "天上の兄弟団"
+ },
+ "custom_religion_name_aa": {
+  "en": "Eternal Blue Sky",
+  "ja": "永遠の蒼天"
+ },
+ "custom_religion_name_ab": {
+  "en": "The Feathered Serpent",
+  "ja": "羽毛の蛇"
+ },
+ "custom_religion_name_ac": {
+  "en": "Children of Inti",
+  "ja": "インティの子ら"
+ },
+ "custom_religion_name_ad": {
+  "en": "Religion of Humanity",
+  "ja": "人類教"
+ },
+ "custom_religion_name_ae": {
+  "en": "Spiritualist Communion",
+  "ja": "心霊主義の交わり"
+ },
+ "custom_religion_name_af": {
+  "en": "Gaian Covenant",
+  "ja": "ガイアの盟約"
  },
  "custom_religion_name_b": {
   "en": "The Path of Divine Liberation",
@@ -766,6 +794,30 @@
  "custom_religion_name_t": {
   "en": "Brotherhood of the Soul",
   "ja": "魂の兄弟団"
+ },
+ "custom_religion_name_u": {
+  "en": "Cult of the Aesir",
+  "ja": "アース神族の教団"
+ },
+ "custom_religion_name_v": {
+  "en": "Religio Romana",
+  "ja": "ローマの宗教"
+ },
+ "custom_religion_name_w": {
+  "en": "Kemetic Revival",
+  "ja": "ケメトの復興"
+ },
+ "custom_religion_name_x": {
+  "en": "Druidic Revival",
+  "ja": "ドルイドの復興"
+ },
+ "custom_religion_name_y": {
+  "en": "Slavic Native Faith",
+  "ja": "スラヴ原始信仰"
+ },
+ "custom_religion_name_z": {
+  "en": "Mazdaist Restoration",
+  "ja": "ゾロアスター教の復古"
  },
  "ig_trait_custom_religion_imperial_cult_happy": {
   "en": "Imperial Glory",

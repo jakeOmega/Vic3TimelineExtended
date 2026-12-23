@@ -383,6 +383,10 @@
   "en": "Structural Metals",
   "ja": "構造用金属"
  },
+ "law_corporatized_unions": {
+  "en": "State-Controlled Unions",
+  "ja": "国家統制労働組合"
+ },
  "law_cultural_exclusion": {
   "en": "Assimilatory Citizenship",
   "ja": "同化型市民権"
@@ -402,6 +406,10 @@
  "law_ethnostate_desc": {
   "en": "Citizenship is an immutable trait derived from the 'Right of Blood.' Only those of the core ancestral lineage are recognized as legal members of the nation.",
   "ja": "市民権は、「血統の権利」に由来する不変の特性である。祖先の中核的な血統に属する者だけが、国民の法的な構成員と認められる。"
+ },
+ "law_factory_councils_desc": {
+  "en": "Workers have been radicalized by revolutionary conditions, seizing control of their workplaces and supplanting previous management structures. The councils they elect now run the works.",
+  "ja": "革命的な状況によって急進化した労働者は、職場の支配権を握り、従来の経営機構に取って代わった。今や彼らが選んだ評議会が工場を運営している。"
  },
  "law_local_police_desc": {
   "en": "Towns and counties raise their own constables and watchmen, paid from local rates and overseen by magistrates and local notables. The force is public, but local elites decide what it does.",
@@ -438,6 +446,10 @@
  "law_racial_segregation_desc": {
   "en": "Citizenship is stratified based on perceived racial or ancestral proximity. Preference is given to specific lineages regardless of their cultural or linguistic adoption.",
   "ja": "市民権は、人種や祖先との近さと見なされるものに基づいて階層化される。文化や言語への適応にかかわらず、特定の血統が優遇される。"
+ },
+ "law_right_to_associate_desc": {
+  "en": "No special restrictions are placed upon the formation and activity of labor associations. An agreement they win binds only the firms that sign it.",
+  "ja": "労働組合の結成と活動に特別な制限は課されない。組合が勝ち取った協定は、署名した会社だけを拘束する。"
  },
  "law_subjecthood": {
   "en": "Sovereign Subjecthood",

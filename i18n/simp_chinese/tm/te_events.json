@@ -599,6 +599,26 @@
   "en": "Two Parties Are Enough",
   "zh": "两党足矣"
  },
+ "amendment_petition_events.29.a": {
+  "en": "Give the workers their seats on the board.",
+  "zh": "让工人进入董事会。"
+ },
+ "amendment_petition_events.29.b": {
+  "en": "Whoever owns the company runs it.",
+  "zh": "谁拥有公司，谁经营公司。"
+ },
+ "amendment_petition_events.29.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] complain that unions bargain over pay only after the companies have decided what to build and which works to close. They ask for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] that would let the workers of every large company elect members of its board. The companies say investors will take their money elsewhere.",
+  "zh": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]抱怨说，工会只能在公司决定生产什么、关闭哪些工厂之后才就工资进行谈判。他们要求在[SCOPE.sLaw('petition_law').GetName]中增加一项[concept_amendment]，让每家大公司的工人选举董事会成员。各公司则说，投资者会把资金带往别处。"
+ },
+ "amendment_petition_events.29.f": {
+  "en": "A company secretary's list, for the directors, of what the amendment would change in the boardroom:\\n\\nThe workers' members would receive the accounts on the same day as the rest of the board, so the reasons for a loss should be written into them.\\nThey would vote on closing a works, so any such plan will need its figures ready earlier.\\nThey would vote on the choice of managers, and two of the present managers have asked to meet them first.\\nThey would be bound to keep the company's secrets like any director, and our lawyers are drafting the undertaking.\\nThe table seats twelve, so a larger one has been ordered.",
+  "zh": "公司秘书为董事们开列的清单，说明修正案将给董事会带来哪些变化：\\n\\n工人董事将与董事会其他成员在同一天收到账目，因此亏损的原因应写在其中。\\n他们将就工厂关闭进行表决，因此任何此类计划都需要更早备好数据。\\n他们将就经理人选进行表决，现任经理中已有两人要求先与他们会面。\\n他们须像任何董事一样保守公司秘密，我们的律师正在起草保证书。\\n会议桌只坐得下十二人，因此已订购一张更大的。"
+ },
+ "amendment_petition_events.29.t": {
+  "en": "After the Decision",
+  "zh": "决定之后"
+ },
  "amendment_petition_events.3.a": {
   "en": "Print the laws in both tongues.",
   "zh": "法律用两种语言印发。"
@@ -618,6 +638,66 @@
  "amendment_petition_events.3.t": {
   "en": "A Second Official Tongue",
   "zh": "第二官方语言"
+ },
+ "amendment_petition_events.30.a": {
+  "en": "Count the years, and let them in.",
+  "zh": "数清年数，让他们加入。"
+ },
+ "amendment_petition_events.30.b": {
+  "en": "The citizenship law is not reopened.",
+  "zh": "公民权法律不再重议。"
+ },
+ "amendment_petition_events.30.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] on behalf of the foreigners who have settled among us: after a set number of years in the country, they should be entitled to citizenship. The petitioners say that these people work and raise children here, and are still treated as visitors. Shopkeepers' associations have written against it, asking what a citizen would then have that a lodger does not.",
+  "zh": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]代表定居在我国的外国人请愿，要求在[SCOPE.sLaw('petition_law').GetName]中增加一项[concept_amendment]：在本国住满规定年数后，他们应有权获得公民权。请愿者说，这些人在此工作、养育子女，却仍被当作过客。店主协会已来信反对，质问公民还能有什么是房客没有的。"
+ },
+ "amendment_petition_events.30.f": {
+  "en": "The petition was laid out on a table in the back of a grocer's shop, and people signed it between buying salt and flour. The grocer's daughter kept the place with a ruler.\\n\\n\\\"Name, trade, and how long you've been here,\\\" she told each of them.\\n\\nA mason wrote eleven years. The woman after him counted on her fingers, starting from the birth of her second child, and wrote nine. A boy asked whether he should sign, since he had been born on the next street.\\n\\n\\\"Ask your mother to sign,\\\" said the girl, and turned the sheet over to begin the other side.",
+  "zh": "请愿书摊在一家杂货店后屋的桌上，人们在买盐和面粉的间隙签名。杂货店主的女儿用一把尺子指着签到哪一行。\\n\\n“姓名、行当，还有你在这儿住了多久，”她对每个人说。\\n\\n一个泥瓦匠写了十一年。他后面的女人掰着手指从第二个孩子出生时算起，写了九年。一个男孩问自己该不该签，因为他就出生在隔壁街上。\\n\\n“让你妈妈来签，”女孩说着，把纸翻过来开始写背面。"
+ },
+ "amendment_petition_events.30.t": {
+  "en": "The Years They Have Lived Here",
+  "zh": "他们在此度过的岁月"
+ },
+ "amendment_petition_events.31.a": {
+  "en": "Whoever wears the uniform belongs to the nation.",
+  "zh": "穿上军装的人就属于这个国家。"
+ },
+ "amendment_petition_events.31.b": {
+  "en": "We won't rewrite the law in the middle of a war.",
+  "zh": "我们不会在战时改写法律。"
+ },
+ "amendment_petition_events.31.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName]. Some of the soldiers in this war belong to peoples whom the law does not treat as full members of the nation, and the petitioners want everyone in uniform to have that standing for as long as they serve. They have attached letters from company commanders. Opponents say that once the army has its exception, others will ask for theirs.",
+  "zh": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]请愿要求在[SCOPE.sLaw('petition_law').GetName]中增加一项[concept_amendment]。这场战争中的一些士兵所属的民族，在法律上并不被视为完全的国民，请愿者希望所有穿军装的人在服役期间都享有这一身份。他们附上了连长们的来信。反对者说，一旦军队有了例外，别人也会要求他们的例外。"
+ },
+ "amendment_petition_events.31.f": {
+  "en": "\\\"Nineteen of the sixty in my company would not be served in some of the shops in the town where we trained. I did not know this until we were quartered there, and the company began sending the same two people to buy for everyone.\\n\\nThe nineteen have stood their watches and carried the wounded like the rest. I have been asked whether I have any trouble with them, and I have none to report.\\n\\nI am told that the government is considering their position. I ask that it be settled while they are still under my command.\\\"",
+  "zh": "“我连里六十人中的十九人，在我们受训的那个镇子上有些商店不肯接待。直到驻扎到那里，连队开始总派同样两个人替大家买东西，我才知道这事。\\n\\n这十九人和其他人一样站过岗、抬过伤员。有人问我和他们相处有没有麻烦，我没有任何麻烦可报告。\\n\\n听说政府正在考虑他们的处境。我请求趁他们还在我麾下时就解决这件事。”"
+ },
+ "amendment_petition_events.31.t": {
+  "en": "Nineteen of the Sixty",
+  "zh": "六十人中的十九人"
+ },
+ "amendment_petition_events.32.a": {
+  "en": "Those who invest in us belong with us.",
+  "zh": "投资于我们的人就属于我们。"
+ },
+ "amendment_petition_events.32.b": {
+  "en": "Citizenship is not for sale.",
+  "zh": "公民权不出售。"
+ },
+ "amendment_petition_events.32.d": {
+  "en": "The [SCOPE.gsInterestGroup('petition_sponsor_ig').GetName] have petitioned for an [concept_amendment] to [SCOPE.sLaw('petition_law').GetName] on behalf of owners who are not counted as full members of the nation: people of other cultures who hold land and businesses here. The petitioners want them to have that standing for as long as they own what they own. Critics of the petition ask why it says nothing about the workers those owners employ.",
+  "zh": "[SCOPE.gsInterestGroup('petition_sponsor_ig').GetName]代表未被视为完全国民的业主请愿，要求在[SCOPE.sLaw('petition_law').GetName]中增加一项[concept_amendment]：他们是在本国持有土地和企业的其他文化人士。请愿者希望他们只要持有这些产业，就享有完全国民身份。请愿的批评者问，为何它只字不提这些业主雇用的工人。"
+ },
+ "amendment_petition_events.32.f": {
+  "en": "To the office that prints the citizenship forms. I own a mill in this country. Your clerk took my application last week, with the deeds and the list of the people employed there. The form asks where I was born, where my father was born, and what language was spoken at home. It has no box for the mill.\\n\\nThe clerk was courteous, and wrote \\\"owner\\\" in the margin. Another clerk has since returned the form, because nothing may be written in the margin.\\n\\nPlease tell me where on the form a mill should be entered, or whom I should ask to have the form changed. I enclose the deeds again.",
+  "zh": "致印制公民权表格的部门。我在本国拥有一座工厂。上周贵处办事员收下了我的申请，连同地契和在厂雇员名单。表格问我生在何处、父亲生在何处、家中讲什么语言。却没有填工厂的那一栏。\\n\\n那位办事员很客气，在页边写下“业主”。此后另一位办事员把表格退了回来，因为页边不得书写。\\n\\n请告知我表格上工厂应填在何处，或者我该向谁请求修改表格。随信再次附上地契。"
+ },
+ "amendment_petition_events.32.t": {
+  "en": "No Box for the Mill",
+  "zh": "没有填工厂的那一栏"
  },
  "amendment_petition_events.4.a": {
   "en": "In hard times, the nation needs its champions whole.",
@@ -1231,9 +1311,17 @@
   "en": "Back the bureau. The plan's figures must hold.",
   "zh": "支持计划局。计划的数字必须守住。"
  },
+ "banking_cycle_events.116.a.cred_tt": {
+  "en": "Trading partners and works directors will remember this: the plan's figures count for more for years, and inflation expectations hold closer to its target.",
+  "zh": "贸易伙伴和工厂主管会记住此事：计划的数字在多年内更有分量，通胀预期更贴近目标。"
+ },
  "banking_cycle_events.116.b": {
   "en": "Side with the secretariat. The plan serves the people.",
   "zh": "站在秘书处一边。计划为人民服务。"
+ },
+ "banking_cycle_events.116.b.cred_tt": {
+  "en": "Trading partners and works directors will remember this: the plan's figures count for less for years, and inflation expectations drift further from its target.",
+  "zh": "贸易伙伴和工厂主管会记住此事：计划的数字在多年内分量减轻，通胀预期更加偏离目标。"
  },
  "banking_cycle_events.116.c": {
   "en": "Put the bureau and the secretariat on one review committee.",
@@ -1543,9 +1631,17 @@
   "en": "Back the old slate: members' votes and open books.",
   "zh": "支持旧名单：成员投票，账目公开。"
  },
+ "banking_cycle_events.166.a.cred_tt": {
+  "en": "Lenders will remember this: the federation bank's word counts for more for years, and inflation expectations hold closer to its target.",
+  "zh": "放贷方会记住此事：联邦银行的话在多年内更有分量，通胀预期更贴近目标。"
+ },
  "banking_cycle_events.166.b": {
   "en": "Let the reformers take the council.",
   "zh": "让改革派接管理事会。"
+ },
+ "banking_cycle_events.166.b.cred_tt": {
+  "en": "Lenders will remember this: the federation bank's word counts for less for years, and inflation expectations drift further from its target.",
+  "zh": "放贷方会记住此事：联邦银行的话在多年内分量减轻，通胀预期更加偏离目标。"
  },
  "banking_cycle_events.166.c": {
   "en": "Seat both slates together on a mixed council.",
@@ -3647,18 +3743,6 @@
   "en": "Venture capital funds are driving innovation and industrial growth.",
   "zh": "风险投资基金正在推动创新和工业增长。"
  },
- "ch_world_events.1.d": {
-  "en": "The committee for the next World's Fair has asked the governments of the world to name their cities. The winner will have four years to raise halls, lay out grounds and fill them with the best that its workshops and studios can make. Rival capitals are already preparing their cases.",
-  "zh": "下一届世界博览会的委员会已请各国政府提名自己的城市。获胜者将有四年时间建造展厅、布置场地，并以其作坊和工作室所能制造的最佳作品填满它们。竞争的各国首都已经在准备申办材料。"
- },
- "ch_world_events.1.f": {
-  "en": "To the government, from the committee formed to consider the World's Fair. The organizers ask each country to name a city, a site and the sum it will pledge before the vote. We have walked three sites and found one that the railways already reach. The manufacturers' association will fill two halls at its own expense if the government builds them. The painters and the instrument makers have asked for a third. We attach the surveyor's plan and the builders' first figures, which we do not expect to be the last. We ask for a decision before the delegates sail.",
-  "zh": "致政府，来自为审议世界博览会而成立的委员会。主办方要求各国在投票前提名一座城市、一处场地，并说明愿意承诺的金额。我们勘察了三处场地，找到一处铁路已经通达的。如果政府建造展厅，制造商协会愿意自费填满其中两座。画家和乐器制造商也要求第三座。我们附上测量员的图纸和承建商的初步数字，我们并不指望这是最后的数字。我们请求在代表们启程之前作出决定。"
- },
- "ch_world_events.1.t": {
-  "en": "The Call for the World's Fair",
-  "zh": "世界博览会的征召"
- },
  "ch_world_events.10.a": {
   "en": "Pay what it takes.",
   "zh": "不惜代价。"
@@ -3668,8 +3752,8 @@
   "zh": "削减计划以适应资金。"
  },
  "ch_world_events.10.d": {
-  "en": "The works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的工程已远远超出所有预算。地基不得不挖了两遍，钢材到得晚而且价格更高，承包商现在说，没有更多资金，场地无法按时开放。国库可以拿出这笔钱，或者缩减计划。"
+  "en": "$ch_we_runup_line$\\n\\nThe works for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have run past every estimate. Foundations had to be dug twice, steel arrived late and at a higher price, and the contractors now say the grounds cannot open on time without more money. The treasury can find it, or the plans can shrink.",
+  "zh": "$ch_we_runup_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]的工程已远远超出所有预算。地基不得不挖了两遍，钢材到得晚而且价格更高，承包商现在说，没有更多资金，场地无法按时开放。国库可以拿出这笔钱，或者缩减计划。"
  },
  "ch_world_events.10.f": {
   "en": "From the works office, the items added to the estimate this quarter:\\n\\nThe ground on the east side proved soft, and the foundations there were dug a second time.\\nThe steel came six weeks late and at a higher price, because the first mill could not roll the long spans.\\nThe night shift now draws extra pay, since without it the roofs will not be closed before the rains.\\nThe drains were laid for the crowds first planned for and must be doubled for the crowds now expected.\\nThe contractors have been told that no further items will be accepted without a minister's signature.",
@@ -3688,8 +3772,8 @@
   "zh": "招来新的工班，继续推进。"
  },
  "ch_world_events.11.d": {
-  "en": "The crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
-  "zh": "为[ROOT.GetCountry.GetCustom('ch_we_event_name')]施工的工班已经停工。他们要求缩短班次、提高工资，而且他们和部长们一样清楚开幕日期。每多闲置一周，那一天就更近一步。"
+  "en": "$ch_we_runup_line$\\n\\nThe crews building for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have stopped work. They want shorter shifts and better pay, and they know the opening date as well as the ministers do. Every idle week brings that date closer.",
+  "zh": "$ch_we_runup_line$\\n\\n为[ROOT.GetCountry.GetCustom('ch_we_event_name')]施工的工班已经停工。他们要求缩短班次、提高工资，而且他们和部长们一样清楚开幕日期。每多闲置一周，那一天就更近一步。"
  },
  "ch_world_events.11.f": {
   "en": "\\\"I speak for the crews on the main site, and I am saying this to the works committee because nobody else will come to the gate. We have poured that concrete in twelve-hour shifts since the spring. Three men have gone off the scaffolds. The wage was set before the price of bread went up, and it has not moved. We are not against the thing we are building. Most of us want to bring our children to see it. Give us ten hours and the rate the dockers get, and the cranes will be turning on Monday.\\\"",
@@ -3708,8 +3792,8 @@
   "zh": "否认并继续推进。"
  },
  "ch_world_events.12.d": {
-  "en": "A newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
-  "zh": "一家报纸刊出了官员们把[ROOT.GetCountry.GetCustom('ch_we_event_name')]的合同导向其朋友的名单，并附上了金额。外国报纸也跟进了这个故事。公开调查会拖延工程并使政府难堪。沉默则会损害我们在海外的声誉。"
+  "en": "$ch_we_runup_line$\\n\\nA newspaper has printed the names of officials who steered contracts for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] to their friends, with the sums. Foreign papers have picked the story up. An open inquiry would delay the works and embarrass the government. Silence would cost our name abroad.",
+  "zh": "$ch_we_runup_line$\\n\\n一家报纸刊出了官员们把[ROOT.GetCountry.GetCustom('ch_we_event_name')]的合同导向其朋友的名单，并附上了金额。外国报纸也跟进了这个故事。公开调查会拖延工程并使政府难堪。沉默则会损害我们在海外的声誉。"
  },
  "ch_world_events.12.f": {
   "en": "To the minister, from the auditor attached to the works. I have compared the tenders received with the contracts signed. In eleven cases the contract went to a bidder who was neither the cheapest nor the best equipped. In seven of those the winning firm is owned by a relative of an official on the awarding board. The sums paid above the lowest tender are set out on the second sheet. A newspaper has some of these figures already, and I do not know from whom. I hold the ledgers under seal and await your instructions.",
@@ -3728,8 +3812,8 @@
   "zh": "清空街区。"
  },
  "ch_world_events.13.d": {
-  "en": "The grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的场地将建在数千人居住的地方。他们得到的搬迁补偿少得可怜，并且拒绝了。他们的遭遇现已见诸外国报端，旁边还配有将取代他们街道的展厅图纸。"
+  "en": "$ch_we_runup_line$\\n\\nThe grounds for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] are to stand where several thousand people live. They have been offered little to leave and have refused it. Their case is now in the foreign press, alongside drawings of the halls that will replace their streets.",
+  "zh": "$ch_we_runup_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]的场地将建在数千人居住的地方。他们得到的搬迁补偿少得可怜，并且拒绝了。他们的遭遇现已见诸外国报端，旁边还配有将取代他们街道的展厅图纸。"
  },
  "ch_world_events.13.f": {
   "en": "Remarks heard in the quarter that is to be cleared.\\n\\n\\\"The notice gives us sixty days. My mother has lived in this house for sixty years.\\\"\\n\\n\\\"They offered me the price of the bricks. I sell from this doorway. Where is the doorway in their offer?\\\"\\n\\n\\\"A foreign gentleman came with a camera and asked us to stand by the well. He was very polite about it.\\\"\\n\\n\\\"I would go tomorrow for a fair sum and a room near the tram line. Nobody has asked me what a fair sum would be.\\\"",
@@ -3748,8 +3832,8 @@
   "zh": "保留轮廓，削减其余部分。"
  },
  "ch_world_events.14.d": {
-  "en": "The drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]主体建筑的图纸已在海外发表，来自三大洲的建筑师来信赞美。若按图建成，它将成为游客记住的东西。它的造价也将比最初计划的朴素展厅高出许多。"
+  "en": "$ch_we_runup_line$\\n\\nThe drawings for the centerpiece of the [ROOT.GetCountry.GetCustom('ch_we_event_name')] have been published abroad, and architects from three continents have written to praise them. Built as drawn, it would be the thing visitors remember. It would also cost a good deal more than the plain hall first planned.",
+  "zh": "$ch_we_runup_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]主体建筑的图纸已在海外发表，来自三大洲的建筑师来信赞美。若按图建成，它将成为游客记住的东西。它的造价也将比最初计划的朴素展厅高出许多。"
  },
  "ch_world_events.14.f": {
   "en": "\\\"I drew the building, minister, so let me explain what the journals abroad are praising and what it would cost you. The great hall stands on four feet and nothing else. There is not a column inside it, and a visitor at one end can see the whole of the other. That span needs steel of a quality we would have to order specially, and riggers who have done such work before. I can draw you a smaller hall with columns for a good deal less money. It would keep the rain off just as well, and the journals would not print it.\\\"",
@@ -3758,18 +3842,6 @@
  "ch_world_events.14.t": {
   "en": "A Design the World Admires",
   "zh": "举世赞叹的设计"
- },
- "ch_world_events.2.d": {
-  "en": "The organizers of the Olympic Games have opened the contest to host the next ones. A host must promise a stadium, lodging for the athletes of every nation and order in its streets for a fortnight. In return its capital will be the one place every newspaper writes about.",
-  "zh": "奥林匹克运动会的组织者已开放下一届的主办权竞争。主办方必须承诺提供一座体育场、容纳各国运动员的住宿，以及两周内街头的秩序。作为回报，其首都将成为每家报纸都写到的唯一地方。"
- },
- "ch_world_events.2.f": {
-  "en": "\\\"I ran for this country at the last Games, minister, and you asked what I saw there, so I will tell you. I saw a city that had been swept and painted for a year. Every signboard was in four languages. The boys who carried our bags knew the names of our runners. I lost my race, and I still talk about that fortnight more than about any race I won. People who had never heard of that city can now find it on a map. If you want to know what a stadium is worth, ask anyone who has stood in one that was not their own.\\\"",
-  "zh": "“部长，上一届运动会我代表我国参赛，您问我在那里看到了什么，我就告诉您。我看到一座为此打扫粉刷了一年的城市。每块招牌都是四种语言。替我们提行李的男孩们知道我们运动员的名字。我输了比赛，可我谈起那两个星期，比谈起我赢过的任何一场比赛都多。从没听说过那座城市的人，现在能在地图上找到它。如果您想知道一座体育场值多少钱，去问问任何一个站在别国体育场里的人。”"
- },
- "ch_world_events.2.t": {
-  "en": "Bids for the Olympic Games",
-  "zh": "奥林匹克运动会申办"
  },
  "ch_world_events.20.a": {
   "en": "A triumph.",
@@ -3788,20 +3860,20 @@
   "zh": "让他们游行。"
  },
  "ch_world_events.20.d_empty": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]在一排排空座位前开幕。缺席的国家带走了它们的观众和记者，而到场的人填不满这个缺口。典礼仍按计划进行。"
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] opened to rows of empty seats. The countries that stayed away took their crowds and their correspondents with them, and those who came could not fill the gap. The ceremonies went ahead as planned.",
+  "zh": "$ch_we_held_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]在一排排空座位前开幕。缺席的国家带走了它们的观众和记者，而到场的人填不满这个缺口。典礼仍按计划进行。"
  },
  "ch_world_events.20.d_protest": {
-  "en": "The world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
-  "zh": "世界各地的记者为[ROOT.GetCountry.GetCustom('ch_we_event_name')]而来，却遇上了一场游行。数千人挤满场地外的大道，向政府倾诉他们的不满，因为他们知道这一次他们不会被忽视。"
+  "en": "$ch_we_held_line$\\n\\nThe world's correspondents came for the [ROOT.GetCountry.GetCustom('ch_we_event_name')] and found a march. Thousands have filled the avenue outside the grounds with their grievances against the government, knowing that for once they cannot be ignored.",
+  "zh": "$ch_we_held_line$\\n\\n世界各地的记者为[ROOT.GetCountry.GetCustom('ch_we_event_name')]而来，却遇上了一场游行。数千人挤满场地外的大道，向政府倾诉他们的不满，因为他们知道这一次他们不会被忽视。"
  },
  "ch_world_events.20.d_scandal": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]将因错误的原因而被人记住。一项比赛结果被收买，证据在闭幕式之前就送到了报社。我们的客人在问，主办方是否知情。"
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] will be remembered for the wrong reason. A result was bought, and the proof reached the papers before the closing ceremony. Our guests are asking whether the hosts knew.",
+  "zh": "$ch_we_held_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]将因错误的原因而被人记住。一项比赛结果被收买，证据在闭幕式之前就送到了报社。我们的客人在问，主办方是否知情。"
  },
  "ch_world_events.20.d_triumph": {
-  "en": "The [ROOT.GetCountry.GetCustom('ch_we_event_name')] has gone better than its planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]进行得比策划者们敢于希望的还要好。观众来了，列车准点，外国记者也找不出可抱怨的了。一个季节里，我们的首都成了世界的中心，而世界也注意到了。"
+  "en": "$ch_we_held_line$\\n\\nThe [ROOT.GetCountry.GetCustom('ch_we_event_name')] went better than the planners dared to hope. The crowds came, the trains ran and the foreign correspondents ran out of complaints. For a season our capital has been the center of the world, and the world has noticed.",
+  "zh": "$ch_we_held_line$\\n\\n[ROOT.GetCountry.GetCustom('ch_we_event_name')]进行得比策划者们敢于希望的还要好。观众来了，列车准点，外国记者也找不出可抱怨的了。一个季节里，我们的首都成了世界的中心，而世界也注意到了。"
  },
  "ch_world_events.20.e": {
   "en": "Clear the avenue.",
@@ -3815,21 +3887,21 @@
   "en": "The show goes on.",
   "zh": "演出继续。"
  },
- "ch_world_events.20.t": {
-  "en": "The Year of the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
-  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]之年"
+ "ch_world_events.20.t_empty": {
+  "en": "Empty Seats at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]上的空座位"
  },
- "ch_world_events.3.d": {
-  "en": "The football federations have called for bids to stage the next World Cup. The tournament needs grounds in several cities and cameras in every one of them, since most of its audience will watch from another continent. The host's name will be spoken in every language for a month.",
-  "zh": "足球联合会已发出下一届世界杯主办权的征召。赛事需要在多个城市设有场地，每处都要有摄像机，因为大多数观众将在另一个大洲收看。主办国的名字将在一个月里以各种语言被人提起。"
+ "ch_world_events.20.t_protest": {
+  "en": "Protest at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]上的抗议"
  },
- "ch_world_events.3.f": {
-  "en": "Remarks heard in the week the federations called for bids.\\n\\n\\\"We have four grounds that would do and two that would need new stands. The roads between them are another matter.\\\"\\n\\n\\\"The broadcasters want to know which hours the matches would be played. They have asked twice now.\\\"\\n\\n\\\"My brother says he will take his leave that month whoever hosts it, so it may as well be here.\\\"\\n\\n\\\"The hotels are for it. The treasury has not said anything yet.\\\"",
-  "zh": "在联合会发出征召的那一周听到的话。\\n\\n“我们有四座场地够用，另有两座需要新建看台。场地之间的道路则是另一回事了。”\\n\\n“转播商想知道比赛会安排在哪几个钟点。他们已经问了两遍。”\\n\\n“我哥哥说，无论谁主办，那个月他都要休假，所以不如就在这里。”\\n\\n“旅馆都赞成。国库还没表态。”"
+ "ch_world_events.20.t_scandal": {
+  "en": "Scandal at the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]上的丑闻"
  },
- "ch_world_events.3.t": {
-  "en": "Bids for the World Cup",
-  "zh": "世界杯申办"
+ "ch_world_events.20.t_triumph": {
+  "en": "A Triumphant [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
+  "zh": "大获成功的[ROOT.GetCountry.GetCustom('ch_we_event_name')]"
  },
  "ch_world_events.5.a": {
   "en": "To work.",
@@ -3863,22 +3935,6 @@
   "en": "A Host for the [ROOT.GetCountry.GetCustom('ch_we_event_name')]",
   "zh": "[ROOT.GetCountry.GetCustom('ch_we_event_name')]的主办国"
  },
- "ch_world_events.call.a": {
-  "en": "We will not bid.",
-  "zh": "我们不参与竞标。"
- },
- "ch_world_events.call.b": {
-  "en": "Enter a modest bid.",
-  "zh": "出一份适度的标价。"
- },
- "ch_world_events.call.c": {
-  "en": "Make a serious bid.",
-  "zh": "出一份认真的标价。"
- },
- "ch_world_events.call.d": {
-  "en": "Spare nothing.",
-  "zh": "不惜一切代价。"
- },
  "colonial_stability_negative_event": {
   "en": "Colonial Crisis",
   "zh": "殖民危机"
@@ -3900,8 +3956,8 @@
   "zh": "世界事件"
  },
  "concept_ch_world_event_desc": {
-  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
-  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约八年内逐渐消退。"
+  "en": "The World Events are the World's Fair, the Olympic Games and the World Cup. Each is awarded by a draw among the countries that bid [concept_ch_soft_power] for it, and held about four years later. The World Events window shows when each is due and takes our bids.\\n\\nA larger bid, a larger share of world [concept_cultural_pull] and [concept_ch_fit] in the event's specialties raise a bidder's chance. Infamy lowers it, and so does having hosted the event in the last twenty years. A loser gets half its bid back.\\n\\nThe winner pays a sum at once and a weekly cost while it builds. Its year adds 15 raw Cultural Pull, less after boycotts and setbacks, and that fades over about eight years.",
+  "zh": "世界事件包括世界博览会、奥林匹克运动会和世界杯。每项都由为其投入[concept_ch_soft_power]竞标的国家抽签产生主办国，并在约四年后举行。世界事件窗口显示每项事件的预定时间，并接受我们的出价。\\n\\n更大的出价、更高的世界[concept_cultural_pull]份额，以及在该事件专长领域的[concept_ch_fit]，都会提高竞标者的中选几率。恶名会降低几率，过去二十年内主办过该事件同样如此。落选者可取回一半出价。\\n\\n中选者须立即支付一笔款项，筹备期间每周还要支付费用。其举办之年会增加15点原始文化吸引力，抵制和挫折会使其减少，并在约八年内逐渐消退。"
  },
  "covert_warfare.1.a": {
   "en": "Recall our operatives and apologize through back-channels",
@@ -3952,8 +4008,8 @@
   "zh": "驱逐他们的外交官"
  },
  "covert_warfare.2.c_tt": {
-  "en": "The officers [SCOPE.sCountry('iw_exposed_by').GetName] runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses the same, which also makes their operations against us harder to catch.",
-  "zh": "[SCOPE.sCountry('iw_exposed_by').GetName]以外交身份掩护的军官将被遣返：除暴露造成的损失外，其在我国境内的网络强度还将下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!。他们也会反过来驱逐我们的人，我们在[SCOPE.sCountry('iw_exposed_by').GetName]境内经营的任何网络将遭受同样的损失，不过这也会使他们针对我们的行动更难被抓获。"
+  "en": "The officers [SCOPE.sCountry('iw_exposed_by').GetName] runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses the same, which also makes their operations against us harder to catch. Neither country can improve [concept_relations] with the other for #b 5 years#!, or sign a new [concept_treaty] with it for #b 1 year#!.",
+  "zh": "[SCOPE.sCountry('iw_exposed_by').GetName]以外交身份掩护的军官将被遣返：除暴露造成的损失外，其在我国境内的网络强度还将下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!。他们也会反过来驱逐我们的人，我们在[SCOPE.sCountry('iw_exposed_by').GetName]境内经营的任何网络将遭受同样的损失，不过这也会使他们针对我们的行动更难被抓获。两国在#b 5年#!内都无法改善与对方的[concept_relations]，#b 1年#!内也无法与对方签署新的[concept_treaty]。"
  },
  "covert_warfare.2.d": {
   "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of a foreign power. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
@@ -3999,6 +4055,14 @@
   "en": "Foreign Interference Detected",
   "zh": "发现外国干涉"
  },
+ "covert_warfare.2.un": {
+  "en": "Bring the evidence to the United Nations",
+  "zh": "将证据提交联合国"
+ },
+ "covert_warfare.2.un_tt": {
+  "en": "We lay the evidence against [SCOPE.sCountry('iw_exposed_by').GetName] before the United Nations: its [Concept('concept_un_case', 'case strength')] before the [concept_un_general_assembly] rises by #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!, fading over the years. Proving it shows how we knew: any network we run inside [SCOPE.sCountry('iw_exposed_by').GetName] loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength, and our covert defenses weaken for five years.",
+  "zh": "我们向联合国提交指控[SCOPE.sCountry('iw_exposed_by').GetName]的证据：其在[concept_un_general_assembly]面前的[Concept('concept_un_case', '案件强度')]增加#G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!，并随年月衰减。举证会暴露我们是如何得知的：我们在[SCOPE.sCountry('iw_exposed_by').GetName]境内经营的任何网络强度下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!，我国的隐蔽防御将在五年内削弱。"
+ },
  "covert_warfare.3.a": {
   "en": "Expose them and shore up our counterintelligence",
   "zh": "揭露他们，并加强我们的反间谍工作"
@@ -4036,8 +4100,8 @@
   "zh": "揭露他们，并驱逐其外交官"
  },
  "covert_warfare.3.expel_tt": {
-  "en": "Once the exposure is settled, the officers #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses the same, which also makes their operations against us harder to catch.",
-  "zh": "暴露事件处理完毕后，#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!以外交身份掩护的军官将被遣返：除暴露造成的损失外，其在我国境内的网络强度还将下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!。他们也会反过来驱逐我们的人，我们在#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!境内经营的任何网络将遭受同样的损失，不过这也会使他们针对我们的行动更难被抓获。"
+  "en": "Once the exposure is settled, the officers #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! runs under diplomatic cover are sent home: its network inside our country loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength on top of what the exposure cost it. They will expel ours in turn, and any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses the same, which also makes their operations against us harder to catch. Neither country can improve [concept_relations] with the other for #b 5 years#!, or sign a new [concept_treaty] with it for #b 1 year#!.",
+  "zh": "暴露事件处理完毕后，#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!以外交身份掩护的军官将被遣返：除暴露造成的损失外，其在我国境内的网络强度还将下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!。他们也会反过来驱逐我们的人，我们在#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!境内经营的任何网络将遭受同样的损失，不过这也会使他们针对我们的行动更难被抓获。两国在#b 5年#!内都无法改善与对方的[concept_relations]，#b 1年#!内也无法与对方签署新的[concept_treaty]。"
  },
  "covert_warfare.3.f": {
   "en": "\\\"Your officers have them in sight. Do we arrest them?\\\"\\n\\n\\\"Not yet. A courier who does not know he is followed leads us to his handler, and the handler to the officer who runs them both. In a year we will know their service as well as they do.\\\"\\n\\n\\\"And in that year they go on doing what they came here to do.\\\"\\n\\n\\\"Yes. That is the cost of watching, and it is a real one. If the government would rather stop the harm now, we can make the arrests this week and give up what we would have learned.\\\"",
@@ -4058,6 +4122,14 @@
  "covert_warfare.3.turn_tt": {
   "en": "Once the exposure is settled, our service turns what it gave us (their agents, their couriers, their channels) into a foothold inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!: our network there grows by up to #G [GetPlayer.MakeScope.ScriptValue('covert_net_retaliation_seed')|0]#! strength. [concept_covert_operations] we launch against them start further along and are harder to detect, and theirs against us are easier to catch, for as long as the network lasts. Left unused, it decays. If our service has closed by then, our counterintelligence goes on alert instead.",
   "zh": "暴露事件处理完毕后，我国情报机构将这次暴露所得（他们的特工、信使和渠道）转化为在#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!境内的立足点：我们在该国的网络强度最多增加#G [GetPlayer.MakeScope.ScriptValue('covert_net_retaliation_seed')|0]#!。只要该网络存续，我们对其发起的[concept_covert_operations]起点更高、更难被发现，而他们对我们发起的则更容易被抓获。若不加利用，网络将逐渐衰退。若届时我国情报机构已关闭，我们的反间谍工作将转而进入戒备状态。"
+ },
+ "covert_warfare.3.un": {
+  "en": "Expose them and bring the evidence to the United Nations",
+  "zh": "揭露他们并将证据提交联合国"
+ },
+ "covert_warfare.3.un_tt": {
+  "en": "Once the exposure is settled, we lay the evidence against #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! before the United Nations: its [Concept('concept_un_case', 'case strength')] before the [concept_un_general_assembly] rises by #G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!, fading over the years. Proving it shows how we knew: any network we run inside #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! loses #R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#! strength, and our covert defenses weaken for five years. If we have left the United Nations or are at war with them by then, our counterintelligence goes on alert instead.",
+  "zh": "暴露事件处理完毕后，我们向联合国提交指控#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!的证据：其在[concept_un_general_assembly]面前的[Concept('concept_un_case', '案件强度')]增加#G [GetPlayer.MakeScope.ScriptValue('un_dos_points_covert_brought')|0]#!，并随年月衰减。举证会暴露我们是如何得知的：我们在#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!境内经营的任何网络强度下降#R [GetPlayer.MakeScope.ScriptValue('covert_net_expulsion_loss')|0]#!，我国的隐蔽防御将在五年内削弱。若届时我们已退出联合国或正与他们交战，则改为我国反情报部门进入戒备。"
  },
  "cultural_hegemony.1.a": {
   "en": "Patronize the arts and academia",
@@ -5958,6 +6030,50 @@
  "decolonization_events.9.t": {
   "en": "Trouble in [SCOPE.sState('unrest_colony').GetName]",
   "zh": "[SCOPE.sState('unrest_colony').GetName]的麻烦"
+ },
+ "decolonization_events.90.a": {
+  "en": "Our soldiers will fight for us now, and for nobody else.",
+  "zh": "从现在起，我们的士兵只为我们而战。"
+ },
+ "decolonization_events.90.b": {
+  "en": "Tell our overlord's rivals what we have done, and ask for their help.",
+  "zh": "把我们所做的告诉宗主国的对手，并请求他们援助。"
+ },
+ "decolonization_events.90.c": {
+  "en": "Write to them. We can still come to terms.",
+  "zh": "给他们写信。我们仍可以达成协议。"
+ },
+ "decolonization_events.90.d": {
+  "en": "We were on [SCOPE.sCountry('decol_backstab_overlord').GetName]'s side in its quarrel with another power. We have left it, and turned on our [concept_overlord] while its attention is elsewhere. Our own officials have woken to a government with a different enemy from the day before, and they are asking what we want: to fight on alone, to look for friends, or to settle.",
+  "zh": "在[SCOPE.sCountry('decol_backstab_overlord').GetName]与另一强国的争端中，我们曾站在其一边。如今我们已脱离它，趁其注意力在别处时反戈对付我们的[concept_overlord]。我们自己的官员一觉醒来，发现政府的敌人与前一天不同，他们在问我们想要什么：独力作战、寻求朋友，还是和解。"
+ },
+ "decolonization_events.90.f": {
+  "en": "\\\"The order reached us after the evening meal. We were to stop taking instructions from their liaison officers and escort them to the edge of the camp. They were polite about it. One of them had eaten with us since the spring, and he shook hands with everyone at the table before he went. Then the captain took down the map that showed their positions as ours, and asked for a pencil, and we went over it again from the beginning.\\\"",
+  "zh": "“命令在晚饭后传到我们手里。我们要停止接受他们联络官的指示，把他们护送到营地边缘。他们对此很有礼貌。其中一人从春天起就和我们一起吃饭，临走时和桌上每个人握了手。然后上尉取下那张把他们的阵地标作我方阵地的地图，要了一支铅笔，我们从头把它重新过了一遍。”"
+ },
+ "decolonization_events.90.t": {
+  "en": "The Other Side of the Map",
+  "zh": "地图的另一面"
+ },
+ "decolonization_events.91.a": {
+  "en": "Find out what they want, and offer them most of it.",
+  "zh": "弄清他们想要什么，把大部分给他们。"
+ },
+ "decolonization_events.91.b": {
+  "en": "Make an example of them. The others are watching.",
+  "zh": "拿他们杀一儆百。其他人正看着呢。"
+ },
+ "decolonization_events.91.d": {
+  "en": "[SCOPE.sCountry('decol_backstab_subject').GetName] stood beside us in our quarrel with another power. It has left our side and turned on us instead. Its people were already asking why they should fight for their [concept_overlord], and our other subjects will take note of how we answer.",
+  "zh": "[SCOPE.sCountry('decol_backstab_subject').GetName]曾在我国与另一强国的争端中与我们并肩而立。它已离开我方，反过来对付我们。其人民早已在问，为什么要为他们的[concept_overlord]而战，我国的其他附属国也会留意我们如何应对。"
+ },
+ "decolonization_events.91.f": {
+  "en": "The liaison officers came back on foot, with their papers and one suitcase between them. The staff officer who took their report wrote down what they had seen: the camp calm, the orders already printed, the maps redrawn the same evening. Asked when it had been decided, the senior of the three said that nobody had told them, but that the invitations to dinner had stopped a month before. The staff officer added that to the report and asked for the dates.",
+  "zh": "联络官们步行归来，带着各自的文件和共用的一个手提箱。接收报告的参谋记下了他们的见闻：营地平静，命令早已印好，地图当晚就重新绘过。问及这是何时决定的，三人中资历最深者说没人告诉过他们，但晚餐邀请在一个月前就停了。参谋把这一点添进报告，并询问了具体日期。"
+ },
+ "decolonization_events.91.t": {
+  "en": "An Ally Walks Out",
+  "zh": "盟友离去"
  },
  "drugs_shortage.1.a": {
   "en": "Buy abroad at any price",
@@ -8590,6 +8706,86 @@
  "extra_law_events.90.t": {
   "en": "Who Watches the Watchmen",
   "zh": "谁来监督监督者"
+ },
+ "extra_law_events.93.a": {
+  "en": "Those who do the work should have a vote on it.",
+  "zh": "干活的人应当有表决权。"
+ },
+ "extra_law_events.93.b": {
+  "en": "Let them bargain over pay. The board is the owners' business.",
+  "zh": "让他们就工资讨价还价。董事会是业主的事。"
+ },
+ "extra_law_events.93.d": {
+  "en": "As the labor law is considered, the [SCOPE.gsInterestGroup('unions_ig').GetName] have asked for an [concept_amendment] that would let the workers of every large company elect members of its board. They say workers who read the accounts themselves strike less often. The owners answer that nobody will put money into a company whose board they must share.",
+  "zh": "在审议劳动法之际，[SCOPE.gsInterestGroup('unions_ig').GetName]要求增加一项[concept_amendment]，让每家大公司的工人选举董事会成员。他们说，亲自看账的工人罢工更少。业主们回应说，没人会把钱投给一家必须与人分享董事会的公司。"
+ },
+ "extra_law_events.93.f": {
+  "en": "Remarks heard at the gate of a large works, at the change of shift.\\n\\n\\\"If one of us sits on the board, we will hear about a closure before the notice goes up.\\\"\\n\\n\\\"I would rather have the money than the chair.\\\"\\n\\n\\\"I know who they would pick, and he has never read a balance sheet in his life.\\\"\\n\\n\\\"My cousin owns shares. She says she will sell them if this goes through.\\\"\\n\\n\\\"They want names of people willing to stand. I have put mine down.\\\"",
+  "zh": "换班时在一家大工厂门口听到的议论。\\n\\n“要是我们有人进了董事会，关厂的通知贴出来之前我们就能听到风声。”\\n\\n“我宁可要钱，不要那把椅子。”\\n\\n“我知道他们会选谁，那家伙一辈子没看过一张资产负债表。”\\n\\n“我表姐有股份。她说这事要是通过了就把股份卖掉。”\\n\\n“他们在征集愿意参选的人名。我已经报了名。”"
+ },
+ "extra_law_events.93.t": {
+  "en": "A Chair for the Workers",
+  "zh": "给工人的一席之位"
+ },
+ "extra_law_events.94.a": {
+  "en": "Whoever has made a home here may stay as a citizen.",
+  "zh": "在这里安家的人都可以作为公民留下来。"
+ },
+ "extra_law_events.94.b": {
+  "en": "Leave the term out of the law.",
+  "zh": "法律里不写这一条款。"
+ },
+ "extra_law_events.94.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('residence_ig').GetName] propose an [concept_amendment]: a foreigner who has lived here for a set number of years, and can prove it, should be entitled to citizenship. A fixed term, they argue, is a rule any clerk can apply without judging anyone's origins. Opponents answer that a person can live in a country for years and still belong to another.",
+  "zh": "在审议公民权法律之际，[SCOPE.gsInterestGroup('residence_ig').GetName]提议增加一项[concept_amendment]：在本国住满规定年数并能证明的外国人应有权获得公民权。他们主张，固定期限是任何办事员都能适用的规则，无需评判任何人的出身。反对者回应说，一个人可以在一国住上多年，却仍属于另一国。"
+ },
+ "extra_law_events.94.f": {
+  "en": "\\\"Under the draft, an applicant proves residence with any three of the following: rent receipts, a letter from an employer, a tax receipt, or the sworn word of two citizens who have known them for the whole term.\\n\\nWe advise keeping the last of these. Many applicants lodge with relatives and have never signed for a room, and those who work by the day have no employer to write for them. We also advise that a season's absence for work should not start the count again.\\n\\nThe term itself is left blank for the government to fill in. We suggest five years.\\\"",
+  "zh": "“按草案规定，申请人可用下列任意三项证明居住：房租收据、雇主来信、纳税收据，或两位在整个期限内认识他的公民的宣誓证词。\\n\\n我们建议保留最后一项。许多申请人寄住在亲戚家，从未签收过房租收据，而打短工的人没有雇主为其写信。我们还建议，因工作而缺席一季不应使年限重新计算。\\n\\n期限本身留空，由政府填写。我们建议五年。”"
+ },
+ "extra_law_events.94.t": {
+  "en": "Five Years at the Same Address",
+  "zh": "同一地址住满五年"
+ },
+ "extra_law_events.95.a": {
+  "en": "Whoever serves with us is one of us.",
+  "zh": "与我们一同服役的人就是我们的一员。"
+ },
+ "extra_law_events.95.b": {
+  "en": "They are paid for their service. Leave it at that.",
+  "zh": "他们服役已经领了薪饷。到此为止。"
+ },
+ "extra_law_events.95.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('service_ig').GetName] propose an [concept_amendment]: anyone who serves in our armed forces, whatever their origin, should count as a member of the nation for as long as they serve. The officers say that they cannot ask people to risk their lives for a country that does not count them as its own. Opponents answer that soldiers are paid for their service, and that citizenship is not part of the pay.",
+  "zh": "在审议公民权法律之际，[SCOPE.gsInterestGroup('service_ig').GetName]提议增加一项[concept_amendment]：任何在我国军队服役的人，无论出身，在服役期间都应算作国民。军官们说，他们无法要求人们为一个不把他们视为自己人的国家冒生命危险。反对者回应说，士兵服役已领薪饷，公民权不在薪饷之内。"
+ },
+ "extra_law_events.95.f": {
+  "en": "The sergeant read the oath one line at a time, and the recruits repeated it. At the third line one of them stopped.\\n\\n\\\"It says 'my country',\\\" the recruit said. \\\"Is it?\\\"\\n\\nThe sergeant looked at the card, and then at the lieutenant. The lieutenant said that the card had been printed before anyone raised the question, and that the words meant the country they were swearing to serve.\\n\\nThe recruit repeated the line, and the sergeant went on to the fourth.",
+  "zh": "中士逐行宣读誓词，新兵们跟着复述。念到第三行时，其中一人停住了。\\n\\n“上面写着‘我的祖国’，”这名新兵说。“它是吗？”\\n\\n中士看看卡片，又看看中尉。中尉说，卡片是在有人提出这个问题之前印的，这几个字指的是他们宣誓效力的国家。\\n\\n新兵复述了那一行，中士接着念第四行。"
+ },
+ "extra_law_events.95.t": {
+  "en": "The Third Line of the Oath",
+  "zh": "誓词第三行"
+ },
+ "extra_law_events.96.a": {
+  "en": "Whoever owns a part of the country has a part in it.",
+  "zh": "拥有这个国家一部分的人，在这个国家里就有一份。"
+ },
+ "extra_law_events.96.b": {
+  "en": "We don't sell citizenship.",
+  "zh": "我们不出售公民权。"
+ },
+ "extra_law_events.96.d": {
+  "en": "With the citizenship law under consideration, the [SCOPE.gsInterestGroup('investment_ig').GetName] propose an [concept_amendment]: a foreigner who owns a substantial business or estate here should count as a member of the nation. They say that such people have tied their fortunes to ours, and will invest more once their standing is secure. Opponents answer that this puts a price on citizenship, which most people who live here could never pay.",
+  "zh": "在审议公民权法律之际，[SCOPE.gsInterestGroup('investment_ig').GetName]提议增加一项[concept_amendment]：在本国拥有规模可观的企业或地产的外国人应算作国民。他们说，这类人已把自己的命运与我国绑在一起，身份稳固后会投资更多。反对者回应说，这是给公民权标价，而居住在这里的大多数人永远付不起。"
+ },
+ "extra_law_events.96.f": {
+  "en": "\\\"Schedule of qualifying property, second draft.\\n\\nA factory or workshop, if the applicant owns more than half of it. Land, if it is worked. A house, if the applicant lives in it. An empty house does not count, and we have struck out the words 'or intends to'.\\n\\nMoney on deposit is not property for this purpose, since it can be withdrawn the day after the certificate is issued.\\n\\nOne member asked how often an owner should have to prove the claim. We suggest every year, by a signed declaration.\\\"",
+  "zh": "“合格财产清单，第二稿。\\n\\n工厂或作坊，条件是申请人拥有过半份额。土地，条件是有人耕作。房屋，条件是申请人在其中居住。空置房屋不算，我们已删去‘或打算居住’字样。\\n\\n存款不算作此处的财产，因为证书发出次日即可提走。\\n\\n一位委员问业主应多久证明一次资格。我们建议每年一次，以签署声明的方式。”"
+ },
+ "extra_law_events.96.t": {
+  "en": "A Schedule of Qualifying Property",
+  "zh": "合格财产清单"
  },
  "forced_law_through_event": {
   "en": "Authority Spent Bypassing Procedure",
@@ -15596,16 +15792,44 @@
   "zh": "经此一事，不可能有和平。"
  },
  "nuclear_incident.70.d": {
-  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Both governments are being asked to stand down. If both accept, the nuclear exchange ends without a conventional war, under a five-year truce. If either refuses, war follows. Another launch would withdraw this offer.",
-  "zh": "我国与[SCOPE.sCountry('nd_exchange_offer_enemy').GetName]之间已至少一周没有发射任何核武器。双方政府都被要求停止行动。如果双方都接受，核交火将在没有常规战争的情况下结束，并订立为期五年的停战协议。如果任何一方拒绝，战争将随之而来。任何新的发射都将撤销这一提议。"
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Its government now offers to stand down if we will do the same, and offers nothing else. If we accept, the nuclear exchange ends without a conventional war, under a five-year truce. If we refuse, war follows. Another launch would withdraw this offer.",
+  "zh": "我国与[SCOPE.sCountry('nd_exchange_offer_enemy').GetName]之间已至少一周没有发射任何核武器。其政府现在提出，只要我们同样停手，他们就停止行动，除此之外别无条件。如果我们接受，核交火将在没有常规战争的情况下结束，并订立为期五年的停战协议。如果我们拒绝，战争将随之而来。任何新的发射都将撤销这一提议。"
+ },
+ "nuclear_incident.70.d_terms": {
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. Its government says the first launch should never have happened, and offers terms: reparations for what it struck, its launch authority returned to its capital, and a stand-down on both sides. If we accept, the nuclear exchange ends without a conventional war, under a five-year truce. If we refuse, war follows. Another launch would withdraw this offer.",
+  "zh": "我国与[SCOPE.sCountry('nd_exchange_offer_enemy').GetName]之间已至少一周没有发射任何核武器。其政府表示第一次发射本不该发生，并提出条件：赔偿其打击造成的损失、将发射权限收回其首都，以及双方停止行动。如果我们接受，核交火将在没有常规战争的情况下结束，并订立为期五年的停战协议。如果我们拒绝，战争将随之而来。任何新的发射都将撤销这一提议。"
  },
  "nuclear_incident.70.f": {
-  "en": "In the room the government had kept open since the first launch, the duty officer for the night read through the reports that had come in since morning. There was no new launch report. The last was a week old, pinned to the board beside the others. The reports on what the weapons had done were still arriving, and the officer entered each one in the ledger with the time it came. On the desk lay the message received that evening, asking both governments whether they would stand down. The officer had it copied twice, once for the head of government and once for the general staff, and sent both before the next report arrived.",
-  "zh": "在政府自首次发射以来一直保持开放的房间里，当晚的值班军官读完了自早晨以来收到的报告。没有新的发射报告。最后一份已是一周前的，与其他报告一起钉在板上。关于武器造成了什么后果的报告仍在陆续到达，军官把每一份都连同到达的时间记入台账。桌上放着当晚收到的消息，询问双方政府是否愿意停止行动。军官让人抄了两份，一份给政府首脑，一份给总参谋部，并在下一份报告到达之前把两份都送了出去。"
+  "en": "In the room the government had kept open since the first launch, the duty officer for the night read through the reports that had come in since morning. There was no new launch report. The last was a week old, pinned to the board beside the others. The reports on what the weapons had done were still arriving, and the officer entered each one in the ledger with the time it came. On the desk lay the message received that evening, setting out what the other government was offering. The officer had it copied twice, once for the head of government and once for the general staff, and sent both before the next report arrived.",
+  "zh": "在政府自首次发射以来一直保持开放的房间里，当晚的值班军官读完了自早晨以来收到的报告。没有新的发射报告。最后一份已是一周前的，与其他报告一起钉在板上。关于武器造成了什么后果的报告仍在陆续到达，军官把每一份都连同到达的时间记入台账。桌上放着当晚收到的消息，列明了对方政府提出的条件。军官让人抄了两份，一份给政府首脑，一份给总参谋部，并在下一份报告到达之前把两份都送了出去。"
  },
  "nuclear_incident.70.t": {
   "en": "After the Exchange",
   "zh": "交火之后"
+ },
+ "nuclear_incident.71.a": {
+  "en": "Offer them everything we can. The first launch was ours.",
+  "zh": "尽我们所能提出条件。第一次发射是我们的。"
+ },
+ "nuclear_incident.71.b": {
+  "en": "We will stand down if they do. That is the offer.",
+  "zh": "他们停手，我们就停手。这就是条件。"
+ },
+ "nuclear_incident.71.c": {
+  "en": "There will be no offer. Prepare for war.",
+  "zh": "不会有任何提议。准备战争。"
+ },
+ "nuclear_incident.71.d": {
+  "en": "No nuclear weapon has been launched between us and [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] for at least a week. The first launch was ours, and it was a mistake, so the first word now has to come from us. We can offer terms, offer only to stand down, or offer nothing and go to war. [SCOPE.sCountry('nd_exchange_offer_enemy').GetName] will answer whatever we send. Another launch would withdraw the offer.",
+  "zh": "我国与[SCOPE.sCountry('nd_exchange_offer_enemy').GetName]之间已至少一周没有发射任何核武器。第一次发射是我们的，而且是一个错误，所以现在必须由我们先开口。我们可以提出条件、只提议停止行动，或什么都不提并开战。无论我们送出什么，[SCOPE.sCountry('nd_exchange_offer_enemy').GetName]都会答复。任何新的发射都将撤销这一提议。"
+ },
+ "nuclear_incident.71.f": {
+  "en": "Three drafts of the message had come up from the foreign service by midnight. The longest ran to four pages and named a sum, and the shortest was two sentences. The other was a declaration of war with the date left blank. The head of government read them standing, then asked the officer who had written the longest one how the sum had been reached.\\n\\n\\\"From the list of what we hit,\\\" the officer said. \\\"It is still being added to.\\\"\\n\\nThe head of government sat down and asked to see the list.",
+  "zh": "到午夜时，外交系统已呈上三份电文草稿。最长的一份有四页，写明了金额，最短的只有两句话。另一份是日期空着的宣战书。政府首脑站着读完，然后问写最长那份的官员金额是怎么得出的。\\n\\n“根据我们打击目标的清单，”那名官员说。“清单还在增加。”\\n\\n政府首脑坐下，要求看那份清单。"
+ },
+ "nuclear_incident.71.t": {
+  "en": "What We Can Offer",
+  "zh": "我们能给出什么"
  },
  "nuclear_loose.2.a": {
   "en": "Find out where the weapon came from.",
@@ -23527,6 +23751,362 @@
   "en": "The [SCOPE.sCulture('te_cm_ev_result').GetName] Merge Is Complete",
   "zh": "[SCOPE.sCulture('te_cm_ev_result').GetName]融合完成"
  },
+ "te_custom_religion.1.a": {
+  "en": "The vision was true. I will carry it on.",
+  "zh": "异象是真的。我会将它传下去。"
+ },
+ "te_custom_religion.1.a.tt": {
+  "en": "Readiness falls by #R 25#!. The new ruler takes up the faith as its founder.",
+  "zh": "准备度下降#R 25#!。新统治者以创立者的身份接过该信仰。"
+ },
+ "te_custom_religion.1.b": {
+  "en": "Let it be buried with the one who saw it.",
+  "zh": "让它与看见它的人一同下葬吧。"
+ },
+ "te_custom_religion.1.d": {
+  "en": "The faith we are preaching began with a vision, and the ruler who had it no longer rules. The preachers want to know whether [ROOT.GetCountry.GetRuler.GetFullName] will put their own name to it. The clergy of the old faith have sent word that they would forget the matter if we did.",
+  "zh": "我们正在宣扬的信仰始于一次异象，而见到异象的统治者已不再执政。传道者想知道，[ROOT.GetCountry.GetRuler.GetFullName]是否愿意以自己的名义认可它。旧信仰的教士传话说，只要我们不再提此事，他们也就不再追究。"
+ },
+ "te_custom_religion.1.f": {
+  "en": "To the government, from the preachers of the new faith.\\n\\nWe were taught that the vision was given to one person. We have been asked in every town since the news whether it can be given to a second, and we have told people that the answer will come from the capital. Some of us think the vision was true whoever holds the seal. Others joined because they trusted the one who told it. Attendance has fallen since the news came. We have kept the meetings open and the collections separate, and we ask for instructions.",
+  "zh": "新信仰传道者致政府。\\n\\n我们受的教导是，异象赐给了一个人。消息传开后，每到一个城镇都有人问我们，它能否赐给第二个人，我们告诉人们答案将来自首都。我们中有些人认为，无论谁掌印，异象都是真的。另一些人加入是因为信任讲述它的人。消息传来后，到场人数减少了。我们让集会照常开放，募款分开存放，敬请指示。"
+ },
+ "te_custom_religion.1.t": {
+  "en": "Without the Visionary",
+  "zh": "失去了见异象者"
+ },
+ "te_custom_religion.10.a": {
+  "en": "We can live with four articles. Bring a pen.",
+  "zh": "四条条款我们可以接受。拿笔来。"
+ },
+ "te_custom_religion.10.b": {
+  "en": "What our people believe is not a matter for foreign envoys.",
+  "zh": "我国人民信什么，轮不到外国使节过问。"
+ },
+ "te_custom_religion.10.c": {
+  "en": "Put the letter with the others.",
+  "zh": "把这封信和其他信放在一起。"
+ },
+ "te_custom_religion.10.c.tt": {
+  "en": "The protector does nothing more",
+  "zh": "保护国不再采取行动"
+ },
+ "te_custom_religion.10.d": {
+  "en": "[SCOPE.sCountry('te_cr_protector_scope').GetName] has written to us as protector of the faith we left. Its envoy asks for a signed accord: old believers may worship openly, and whatever property the old faith still holds stays with it. The letter says that if we refuse, those who follow the old faith in our country will not be left without friends.",
+  "zh": "[SCOPE.sCountry('te_cr_protector_scope').GetName]以我们所离弃的信仰的护教国身份来信。其使节要求签署一项协定：旧信仰信徒可以公开礼拜，旧信仰仍持有的任何财产归其所有。信中说，如果我们拒绝，我国境内旧信仰的追随者不会没有朋友。"
+ },
+ "te_custom_religion.10.f": {
+  "en": "\\\"You are the official who will carry my answer, so I will say this plainly. My government does not ask you to come back. We are not foolish. We ask that a family who prays as their grandparents did can do it with the door open, and that the hall they do it in is still theirs next year. You have a page with four articles. The first two cost you nothing. The third costs you some rent. The fourth says that somebody of ours may visit twice a year and write down what they see. I am staying until the end of the month, and I would like to take something home.\\\"",
+  "zh": "“你是要把我的答复带回去的官员，所以我直说了。我国政府并不要求你们回头。我们不傻。我们只要求，像祖父母那样祈祷的家庭可以开着门祈祷，明年他们用来祈祷的会堂仍归他们所有。你手里是一页四条。前两条不花你们一分钱。第三条要你们损失一些租金。第四条说，我方人员每年可来访两次，记下所见。我会待到月底，希望能带点什么回去。”"
+ },
+ "te_custom_religion.10.t": {
+  "en": "A Letter from the Protector",
+  "zh": "保护国来信"
+ },
+ "te_custom_religion.2.a": {
+  "en": "Then let the whole country mourn a martyr.",
+  "zh": "那就让全国为一位殉道者哀悼。"
+ },
+ "te_custom_religion.2.a.tt": {
+  "en": "Readiness rises by #G 20#!",
+  "zh": "准备度上升#G 20#!"
+ },
+ "te_custom_religion.2.b": {
+  "en": "No processions. The faith is larger than one preacher.",
+  "zh": "不许游行。信仰大于任何一位传道者。"
+ },
+ "te_custom_religion.2.b.tt": {
+  "en": "Readiness stays as it is",
+  "zh": "准备度保持不变"
+ },
+ "te_custom_religion.2.d": {
+  "en": "The prophet of the new faith is gone from the country, and the followers will not be back at work this week. They are asking the government to name the prophet a martyr. The preachers say that a public mourning would settle the undecided. The police expect trouble at every gathering.",
+  "zh": "新信仰的先知已离开本国，追随者这一周不会回去上工。他们要求政府宣布先知为殉道者。传道者说，公开哀悼能让举棋不定的人拿定主意。警方预计每次集会都会有麻烦。"
+ },
+ "te_custom_religion.2.f": {
+  "en": "The followers had been told to go home and had not. They sat on the floor of the hall where the prophet used to speak, in rows, facing the front. Someone had left the lamp burning beside the chair. A woman near the door was teaching a child the words, a line at a time, and the child kept getting the third line wrong. More people came in, saw where the others were looking, and sat down.",
+  "zh": "追随者们被吩咐回家，却没有走。他们面朝前方，成排坐在先知过去讲道的会堂地板上。有人让椅子旁的灯一直亮着。门边一个女人正在一行一行地教孩子那些话，孩子总在第三行念错。更多人走进来，看到别人望着的地方，也坐了下来。"
+ },
+ "te_custom_religion.2.t": {
+  "en": "The Empty Place",
+  "zh": "空着的位置"
+ },
+ "te_custom_religion.3.a": {
+  "en": "Tell them the day is close.",
+  "zh": "告诉他们，那一天近了。"
+ },
+ "te_custom_religion.3.a.tt": {
+  "en": "We can now proclaim the faith without making [Concept('concept_radical', 'radicals')] of old believers, through #b Prepare the Break#! in the #b $je_create_new_religion$#! journal entry",
+  "zh": "现在我们可以通过#b $je_create_new_religion$#!日志条目中的#b 筹备决裂#!宣告信仰，而不会使旧信仰信徒变为[Concept('concept_radical', '激进派')]"
+ },
+ "te_custom_religion.3.d": {
+  "en": "Every office of the government now has its instructions for the day the new faith becomes the state's. The oaths have been rewritten and the preachers have been given their districts. Officials who will not serve the new faith have said so and been replaced. They are waiting for the proclamation.",
+  "zh": "政府各部门现在都已接到新信仰成为国教那天的指示。誓词已经改写，传道者已分派了辖区。不愿为新信仰效力的官员已表明态度并被撤换。众人正等待宣告。"
+ },
+ "te_custom_religion.3.f": {
+  "en": "Notes for officials, to be opened on the day of the proclamation:\\n\\nThe old form of the oath is no longer valid. Use the enclosed one.\\nRegisters of births, marriages and deaths stay where they are until you are told otherwise.\\nNobody is to be asked which faith they hold when they come to an office on ordinary business.\\nA preacher who asks for the keys to a building must show a letter from the capital.\\nReport any disturbance the same day.",
+  "zh": "官员须知，宣告之日启封：\\n\\n旧版誓词不再有效。请使用所附版本。\\n出生、婚姻和死亡登记簿留在原处，另有通知前不得移动。\\n办理日常事务者，一律不得询问其信仰。\\n传道者索要房屋钥匙时，须出示首都来信。\\n任何骚乱当日上报。"
+ },
+ "te_custom_religion.3.t": {
+  "en": "Ready for the Break",
+  "zh": "决裂在即"
+ },
+ "te_custom_religion_origins.10.a": {
+  "en": "Then there will be a second vision.",
+  "zh": "那就会有第二次异象。"
+ },
+ "te_custom_religion_origins.10.b": {
+  "en": "What was revealed is complete, and it binds us too.",
+  "zh": "启示已经完备，对我们同样具有约束力。"
+ },
+ "te_custom_religion_origins.10.d": {
+  "en": "The preachers have a list of questions that the first vision does not answer. Who may marry whom, what is owed to the poor, whether an oath sworn under the old faith still holds. They have asked [ROOT.GetCountry.GetRuler.GetFullName] for another. The court has drafted answers and would like them to arrive as a revelation. Some of the preachers have asked whether the questions could be settled another way.",
+  "zh": "传道者有一份第一次异象未作回答的问题清单。谁可以与谁成婚，应给穷人什么，在旧信仰下所立的誓言是否仍然有效。他们请求[ROOT.GetCountry.GetRuler.GetFullName]再得一次异象。宫廷已拟好答案，希望它们以启示的形式降下。一些传道者问，这些问题能否用别的办法解决。"
+ },
+ "te_custom_religion_origins.10.f": {
+  "en": "Seventeen questions, copied in a clear hand on one sheet, with space left under each for the answer. Someone at court had penciled answers into eleven of the spaces. Against the ninth, on oaths, the pencil had written \\\"ask the treasury first\\\". The sheet came back to the preachers with the pencil rubbed out, and it could still be read by holding the paper to a window.",
+  "zh": "十七个问题，用清晰的字迹抄在一张纸上，每题下方留有作答的空白。宫里有人用铅笔在十一处空白填了答案。在关于誓言的第九题旁，铅笔写着“先问国库”。这张纸还给传道者时，铅笔字已被擦掉，但把纸对着窗户仍能辨认出来。"
+ },
+ "te_custom_religion_origins.10.t": {
+  "en": "The Second Vision",
+  "zh": "第二次异象"
+ },
+ "te_custom_religion_origins.11.a": {
+  "en": "There has been one revelation. Send them home.",
+  "zh": "启示只有一次。让他们回家去。"
+ },
+ "te_custom_religion_origins.11.b": {
+  "en": "Let them speak, and let people judge.",
+  "zh": "让他们说，让人们自己判断。"
+ },
+ "te_custom_religion_origins.11.d": {
+  "en": "[ROOT.GetCountry.GetRuler.GetFullName] is no longer the only person to whom the faith has been revealed. A weaver, two soldiers and a landlord’s daughter have each described a vision, and people have begun to walk to their houses. What they say agrees with the faith in most things and with each other in few. The preachers want to know if any of it counts.",
+  "zh": "[ROOT.GetCountry.GetRuler.GetFullName]不再是唯一得到启示的人。一个织工、两个士兵和一位地主的女儿都各自讲述了异象，人们开始走访他们的住处。他们所说的大多与信仰相合，彼此之间相合的却很少。传道者想知道其中是否有哪些算数。"
+ },
+ "te_custom_religion_origins.11.f": {
+  "en": "\\\"I did not ask for it. I was closing the shutters. I have told it the same way to everyone who came, and I have taken no money, you can ask them. A preacher came and wrote it down and asked me if I was sure about the part with the river. I said I was there and they were not. Then they asked whether I would say it again in front of an official, and I said I would say it in front of anybody.\\\"",
+  "zh": "“我没求过这个。我当时正在关百叶窗。我对每个来的人都是一样的说法，没收过一分钱，你可以问他们。一位传道者来记下了这事，问我河那一段有没有把握。我说我在场，他们不在。后来他们问我愿不愿意当着官员的面再说一遍，我说当着谁的面我都敢说。”"
+ },
+ "te_custom_religion_origins.11.t": {
+  "en": "Other People’s Visions",
+  "zh": "他人的异象"
+ },
+ "te_custom_religion_origins.20.a": {
+  "en": "Say yes, and mean to do it.",
+  "zh": "答应下来，并且说到做到。"
+ },
+ "te_custom_religion_origins.20.b": {
+  "en": "The government is not the prophet’s to arrange.",
+  "zh": "政府轮不到先知来安排。"
+ },
+ "te_custom_religion_origins.20.c": {
+  "en": "Put the prophet across the border.",
+  "zh": "把先知赶出国境。"
+ },
+ "te_custom_religion_origins.20.d.law": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] has filled halls for the new faith and has now named a price. The prophet wants $law_state_religion$ or $law_theocracy$ made law, so that no later government can treat the new faith as a private matter. The prophet has not made a threat. Officials note how many people were waiting outside.",
+  "zh": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName]为新信仰聚起了满堂听众，如今开出了价码。先知要求将$law_state_religion$或$law_theocracy$定为法律，使后来的政府无法把新信仰当作私事。先知没有发出威胁。官员们注意到外面有多少人在等候。"
+ },
+ "te_custom_religion_origins.20.d.seat": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] has filled halls for the new faith and has now named a price. The prophet wants [GetInterestGroupVariant('ig_devout',GetPlayer).GetName] in the government, so that the people who will lead the faith have a say in the state that adopts it. The prophet has not made a threat. Officials note how many people were waiting outside.",
+  "zh": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName]为新信仰聚起了满堂听众，如今开出了价码。先知要求让[GetInterestGroupVariant('ig_devout',GetPlayer).GetName]进入政府，使将领导该信仰的人在奉行它的国家里有发言权。先知没有发出威胁。官员们注意到外面有多少人在等候。"
+ },
+ "te_custom_religion_origins.20.f": {
+  "en": "The meeting had been set for an hour and took the whole afternoon. The prophet drank water, thanked the servant who brought it by name, and came back to the same point each time the talk moved off it. Twice an official offered something smaller. The prophet listened to the end of the offer, said that it was kind, and repeated the first request in the same words.",
+  "zh": "会面原定一个小时，结果花了整个下午。先知喝着水，叫着名字向端水的仆人道谢，每当话题偏离，总是回到同一点上。有位官员两次提出打个折扣。先知听完提议，说这很好心，然后用同样的话重复了最初的要求。"
+ },
+ "te_custom_religion_origins.20.t": {
+  "en": "The Price of a Following",
+  "zh": "追随者的价码"
+ },
+ "te_custom_religion_origins.21.a": {
+  "en": "We said that we would.",
+  "zh": "我们说过会做到。"
+ },
+ "te_custom_religion_origins.21.d": {
+  "en": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] asked something of us, we agreed to it, and it has been done. The prophet has said so at every meeting since. The Devout, who had been told not to expect much from a promise made by a government, have changed their advice to their followers.",
+  "zh": "[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName]向我们提出要求，我们答应了，事情也办到了。此后每次集会先知都这么说。那些曾被告诫别对政府的许诺抱太大期望的虔信者，也改变了对其追随者的劝告。"
+ },
+ "te_custom_religion_origins.21.f": {
+  "en": "To be read at all meetings.\\n\\nYou will remember what we asked for, and that some of us said we would not see it. It has been given. Those who wagered against it know who they are and may put the stake in the collection. We ask you to pray for the government this week by name, and to answer its officials civilly when they come about the registers.",
+  "zh": "须在所有集会上宣读。\\n\\n你们记得我们所要求的事，也记得我们中有人说见不到它实现。如今它已给予我们。打赌说不会的人自己心里清楚，可把赌注投进募捐箱。我们请求你们本周指名为政府祈祷，并在官员为登记簿前来时以礼相答。"
+ },
+ "te_custom_religion_origins.21.t": {
+  "en": "Paid in Full",
+  "zh": "如数兑现"
+ },
+ "te_custom_religion_origins.22.a": {
+  "en": "Let the prophet talk. We have reasons, and we will give them.",
+  "zh": "让先知说去吧。我们有理由，也会说出来。"
+ },
+ "te_custom_religion_origins.22.b": {
+  "en": "Nobody shames the government in public. Exile.",
+  "zh": "谁也不能当众羞辱政府。流放。"
+ },
+ "te_custom_religion_origins.22.d": {
+  "en": "Two years ago we made [SCOPE.sCharacter('te_cr_prophet_scope').GetFullName] a promise, and nothing has come of it. The prophet has stopped asking us and started telling the followers. At the last meeting the promise was read out word for word, with the date, and the crowd was asked to repeat it.",
+  "zh": "两年前，我们向[SCOPE.sCharacter('te_cr_prophet_scope').GetFullName]许下一个诺言，至今毫无结果。先知不再来问我们，而是开始告诉追随者。上次集会上，诺言连同日期被逐字宣读，人群被要求跟着复述。"
+ },
+ "te_custom_religion_origins.22.f": {
+  "en": "They had it by heart by the third time through. The prophet read a line and the hall gave it back, and then the prophet stopped reading and the hall went on without help, down to the date and the name of the official who had signed. The police agent at the back wrote that the words spoken were the government’s own and that no other statement had been made.",
+  "zh": "到第三遍时他们已背得滚瓜烂熟。先知念一行，全场应一行，后来先知停下不念，会堂无需提示便继续背下去，一直背到日期和签字官员的名字。后排的警方密探写道：所说的话都是政府自己的话，此外并无其他言论。"
+ },
+ "te_custom_religion_origins.22.t": {
+  "en": "Two Years of Waiting",
+  "zh": "两年的等待"
+ },
+ "te_custom_religion_origins.23.a": {
+  "en": "The secretary has the notes. Appoint the secretary.",
+  "zh": "书记有笔记。任命书记。"
+ },
+ "te_custom_religion_origins.23.b": {
+  "en": "Let the elders choose among themselves.",
+  "zh": "让长老们自己推选。"
+ },
+ "te_custom_religion_origins.23.d": {
+  "en": "The prophet no longer leads the faith, and nobody was named to follow. The secretary who took down every speech says that the prophet’s last instructions were given to them alone. The oldest congregations say there were no instructions and want to choose a council of elders. Both have written to us, and each letter asks us not to recognize the other.",
+  "zh": "先知不再领导该信仰，也没有指定继任者。记下每次讲道的书记说，先知的最后指示只交给了自己一人。最老的几个会众说根本没有什么指示，想推选一个长老会议。双方都给我们来信，每封信都请求我们不要承认对方。"
+ },
+ "te_custom_religion_origins.23.f": {
+  "en": "The secretary’s letter:\\n\\nI was in the room. I have the notes, and the notes are dated.\\n\\nThe elders’ letter:\\n\\nWe have read the notes. The last page is on different paper from the rest. We make no accusation. We ask that nobody be appointed over us on the strength of a page.",
+  "zh": "书记的信：\\n\\n我当时在屋里。我有笔记，笔记注明了日期。\\n\\n长老们的信：\\n\\n我们读过那些笔记。最后一页用的纸与其余各页不同。我们不作任何指控。我们只请求不要凭一页纸就派人来管我们。"
+ },
+ "te_custom_religion_origins.23.t": {
+  "en": "Two Letters",
+  "zh": "两封信"
+ },
+ "te_custom_religion_origins.30.a": {
+  "en": "The doctrine means what it says.",
+  "zh": "教义怎么说，就怎么做。"
+ },
+ "te_custom_religion_origins.30.b": {
+  "en": "A rule nobody can keep is a bad rule. Change it.",
+  "zh": "没人守得住的戒律就是坏戒律。改掉它。"
+ },
+ "te_custom_religion_origins.30.c": {
+  "en": "There is room in one faith for both.",
+  "zh": "同一个信仰容得下两种做法。"
+ },
+ "te_custom_religion_origins.30.d": {
+  "en": "The congregations of the new faith have no leader, and they have begun to disagree. One party holds that a doctrine we have committed to must be kept to the letter. The other keeps it on the days when it is convenient. In several districts the two no longer meet together, and they have asked the government which of them is right.",
+  "zh": "新信仰的会众没有领袖，他们之间开始出现分歧。一派认为，我们既已确认的教义，就必须一字不差地遵守。另一派只在方便的日子遵守。在几个地区，两派已不再一起聚会，并向政府请求裁定谁对谁错。"
+ },
+ "te_custom_religion_origins.30.f": {
+  "en": "Hours for the use of the hall, as agreed by both parties:\\n\\nMornings, those who keep the rule.\\nAfternoons, those who keep the rule as they are able.\\nThe stove is to be left lit between.\\nThe benches are to be left as they were found.\\nWords written on the wall by one party are not to be painted over by the other.",
+  "zh": "经双方同意的会堂使用时间：\\n\\n上午归守戒者。\\n下午归尽力守戒者。\\n两段之间炉火不熄。\\n长凳用后按原样摆放。\\n一方写在墙上的话，另一方不得涂掉。"
+ },
+ "te_custom_religion_origins.30.t": {
+  "en": "Two Meetings in One Hall",
+  "zh": "一座会堂，两场聚会"
+ },
+ "te_custom_religion_origins.31.a": {
+  "en": "Write them all down.",
+  "zh": "把他们全都登记下来。"
+ },
+ "te_custom_religion_origins.31.b": {
+  "en": "They were told. Close the barns.",
+  "zh": "话早就说在前头了。封掉那些谷仓。"
+ },
+ "te_custom_religion_origins.31.d": {
+  "en": "Before the break we took one side in the quarrel among the congregations. The side we ruled against did not dissolve. Its people meet in barns and back rooms, call themselves the true followers of the new faith, and refuse our preachers at the door. They have now asked to be let back in, on condition that nobody makes them say they were wrong.",
+  "zh": "决裂之前，我们在会众的争论中站到了一边。被我们否决的那一派并没有散去。他们在谷仓和里屋聚会，自称是新信仰的真正追随者，把我们的传道人拒之门外。如今他们请求重新接纳他们，条件是没有人逼他们承认自己错了。"
+ },
+ "te_custom_religion_origins.31.f": {
+  "en": "\\\"My sister is on the other side of it. We eat together, we don’t talk about it. Her boy was named by their preacher, and ours won’t write him in the book, so as far as the book goes he hasn’t been born yet. He’s got two teeth. I’m not asking you to say who was right. I’m asking you to write the boy down.\\\"",
+  "zh": "“我姐姐在另一边。我们一起吃饭，不谈这事。她儿子是他们的传道人给起的名，我们的传道人不肯把他写进名册，所以照名册看，他还没出生呢。他都长两颗牙了。我不是要你说谁对谁错。我只求你把孩子写上去。”"
+ },
+ "te_custom_religion_origins.31.t": {
+  "en": "The Ones We Ruled Against",
+  "zh": "被我们否决的人"
+ },
+ "te_custom_religion_origins.40.a": {
+  "en": "This is most of what we wanted. Accept.",
+  "zh": "这基本就是我们想要的。接受。"
+ },
+ "te_custom_religion_origins.40.b": {
+  "en": "They had their chance to reform. We go on.",
+  "zh": "他们有过改革的机会。我们继续走自己的路。"
+ },
+ "te_custom_religion_origins.40.c": {
+  "en": "No deal, but take the best of their people and their advice.",
+  "zh": "不达成协议，但把他们最优秀的人和建议吸收过来。"
+ },
+ "te_custom_religion_origins.40.d": {
+  "en": "The senior clergy of the old faith have asked for a private meeting. They will adopt part of the reform: services in plain language, open accounts and an end to the sale of offices. In return the reformers stop short of founding a faith of their own. They add that this offer is made once, and that they have had trouble agreeing to it themselves.",
+  "zh": "旧信仰的高级神职人员请求私下会面。他们愿意采纳部分改革：用通俗语言举行仪式、账目公开、停止卖官鬻爵。作为回报，改革派不得另立自己的信仰。他们还说，这个提议只提这一次，就连他们内部也好不容易才达成一致。"
+ },
+ "te_custom_religion_origins.40.f": {
+  "en": "Three drafts of the offer were found in the folder. The earliest \\\"notes the concerns raised\\\". Somebody struck that out and wrote that the clergy \\\"regret certain abuses\\\". The draft that was delivered says that offices were sold and will not be sold again. Each draft has more signatures than the one before.",
+  "zh": "文件夹里找到了三份提议草稿。最早的一份写着“注意到所提出的关切”。有人把它划掉，改写成神职人员“对某些弊端深感遗憾”。最终送达的那份则写明：职位确有买卖，今后绝不再卖。每一稿的签名都比前一稿多。"
+ },
+ "te_custom_religion_origins.40.t": {
+  "en": "Terms from the Old Clergy",
+  "zh": "旧神职人员的条件"
+ },
+ "te_custom_religion_origins.41.a": {
+  "en": "Pension them, and let them keep the houses.",
+  "zh": "给他们发养老金，房子也让他们留着。"
+ },
+ "te_custom_religion_origins.41.b": {
+  "en": "An oath is an oath. Turn them out.",
+  "zh": "誓言就是誓言。把他们赶出去。"
+ },
+ "te_custom_religion_origins.41.d": {
+  "en": "Most of the old clergy came over with the reform. Some did not. They will not swear to the new faith, they will not leave the houses that go with their posts, and they still hold the old services for anyone who comes. Our own clergy want them gone. The old ones say they are too old to learn it again.",
+  "zh": "多数旧神职人员跟随改革一起过来了。有些人没有。他们不肯向新信仰宣誓，不肯搬出随职位分配的住房，仍为任何前来的人举行旧式礼拜。我们自己的神职人员希望他们走人。老神职人员则说，自己年纪太大，学不来新东西了。"
+ },
+ "te_custom_religion_origins.41.f": {
+  "en": "An official went from house to house with the form and a pen. The fourth door was opened by a man in his eighties, who read the form through, handed it back, and asked whether the official would mind reaching something down from a high shelf. It was a box of candles. He said that he had been managing with the short ones.",
+  "zh": "一名官员带着表格和笔挨家挨户走访。开第四扇门的是一位八十多岁的老人，他把表格从头看到尾，递还回去，然后问官员能否帮忙从高架子上取样东西。那是一盒蜡烛。他说，这阵子一直靠短蜡烛将就着。"
+ },
+ "te_custom_religion_origins.41.t": {
+  "en": "The Clergy Who Did Not Sign",
+  "zh": "没有签字的神职人员"
+ },
+ "te_custom_religion_origins.50.a": {
+  "en": "Put it in the schools.",
+  "zh": "把它放进学校里。"
+ },
+ "te_custom_religion_origins.50.b": {
+  "en": "Send officials to preach it, district by district.",
+  "zh": "派官员逐区宣讲。"
+ },
+ "te_custom_religion_origins.50.c": {
+  "en": "Ideas take their own time. Leave the society to its work.",
+  "zh": "思想自有其节奏。让学社做自己的事吧。"
+ },
+ "te_custom_religion_origins.50.d": {
+  "en": "The new faith is admired by people who read. Its lectures are full, its essays are argued over, and almost nobody who works with their hands has heard of it. The society that founded it does not think this is a problem. The officials who must prepare the country for it do.",
+  "zh": "读书人很欣赏这个新信仰。它的讲座座无虚席，它的文章引发争论，而靠双手干活的人几乎没有一个听说过它。创立它的学社并不认为这是问题。负责让全国为它做好准备的官员却认为是。"
+ },
+ "te_custom_religion_origins.50.f": {
+  "en": "From a report on a public lecture, \\\"On the Rational Basis of Reverence\\\":\\n\\nThe hall was full. The speaker took questions for an hour. I counted eleven people I had seen at the last lecture and nine who had spoken at it. On leaving I asked the doorkeeper what they made of it. The doorkeeper said that they had been on the door and could not hear, and nobody had ever asked them in.",
+  "zh": "摘自一份关于公开讲座《论敬畏的理性基础》的报告：\\n\\n大厅里坐满了人。主讲人回答了一个小时的提问。我数了数，有十一个人是上次讲座见过的，有九个是上次发过言的。离场时我问看门人对此有何看法。看门人说自己一直守在门口，什么也听不见，从来也没人请自己进去。"
+ },
+ "te_custom_religion_origins.50.t": {
+  "en": "Well Reviewed and Little Attended",
+  "zh": "好评如潮，听者寥寥"
+ },
+ "te_custom_religion_origins.51.a": {
+  "en": "Keep the rules, and keep the song.",
+  "zh": "规条留下，歌也留下。"
+ },
+ "te_custom_religion_origins.51.b": {
+  "en": "Teach what the founders wrote.",
+  "zh": "教创立者写下的东西。"
+ },
+ "te_custom_religion_origins.51.d": {
+  "en": "The faith is now taught to people who never attended a lecture, and it has changed on the way. Teachers have cut the founders’ three hundred pages to a dozen rules and a song. The society has read the dozen rules and says that four of them are wrong and the song is worse. The teachers say that children know the song.",
+  "zh": "如今这个信仰开始传授给从未听过讲座的人，一路上它也变了样。教师们把创立者的三百页书删成了十二条规条和一首歌。学社读过这十二条规条后说，其中四条是错的，那首歌更糟。教师们说，孩子们会唱这首歌。"
+ },
+ "te_custom_religion_origins.51.f": {
+  "en": "Extract from the society’s letter of complaint:\\n\\nRule six states that \\\"goodness is its own reason\\\". Chapter six states that goodness has reasons, and gives forty pages of them. We do not see how the one was got from the other. We enclose the chapter again. We ask that it be read before the next printing, and that the verse about the lamb be removed, since no lamb appears anywhere in the work.",
+  "zh": "摘自学社的抗议信：\\n\\n第六条规条称“善即其自身的理由”。而第六章说善是有理由的，并用四十页加以阐述。我们看不出前者是怎么从后者得来的。现再次附上该章。我们要求在下次印刷前读一读它，并删去那段关于羔羊的歌词，因为全书从头到尾没有出现过任何羔羊。"
+ },
+ "te_custom_religion_origins.51.t": {
+  "en": "The Short Version",
+  "zh": "简写本"
+ },
  "te_debug_cc.1.a": {
   "en": "Close.",
   "zh": "关闭。"
@@ -25052,12 +25632,12 @@
   "zh": "调试：战利品"
  },
  "te_debug_monuments.7.a": {
-  "en": "Seed the buried sites and turn up every incidental one",
-  "zh": "播种埋藏遗址，并让所有附带遗址现世"
+  "en": "Seed the buried sites and turn up every one",
+  "zh": "播种埋藏遗址，并让全部遗址现世"
  },
  "te_debug_monuments.7.a.tt": {
-  "en": "Seeds the sites (never twice) and marks every incidental site known",
-  "zh": "播种遗址（不会重复），并将所有附带遗址标记为已知"
+  "en": "Seeds the sites (never twice) and marks every buried site known",
+  "zh": "播种遗址（不会重复），并将所有埋藏遗址标记为已知"
  },
  "te_debug_monuments.7.b": {
   "en": "Dig the grandest open site by the best method",
@@ -26531,6 +27111,30 @@
   "en": "Lawyers in the Streets",
   "zh": "街头的律师"
  },
+ "te_labor_events.1.a": {
+  "en": "Small raises for everyone, and work for those who lose theirs.",
+  "zh": "人人小幅加薪，失业者给安排工作。"
+ },
+ "te_labor_events.1.b": {
+  "en": "The unions signed for those raises, and they shall have them.",
+  "zh": "工会为这些加薪签了字，就该兑现。"
+ },
+ "te_labor_events.1.d_inflation": {
+  "en": "Prices are climbing, and the unions in every industry have asked for raises to match. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say their members' pay already buys less than it did.",
+  "zh": "物价不断上涨，各行业工会都要求加薪跟上。[SCOPE.gsInterestGroup('industrialists_ig').GetName]希望政府居中促成一项协定：各行业连续五年小幅加薪，作为回报，雇主为其裁掉的工人另找岗位。[SCOPE.gsInterestGroup('unions_ig').GetName]则说，会员的工资已经不如以前经花了。"
+ },
+ "te_labor_events.1.d_slump": {
+  "en": "Credit is short, orders are falling, and employers say they cannot pay the raises they agreed to. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say an agreement that has been signed should be kept.",
+  "zh": "信贷紧缩，订单减少，雇主们说付不起此前商定的加薪。[SCOPE.gsInterestGroup('industrialists_ig').GetName]希望政府居中促成一项协定：各行业连续五年小幅加薪，作为回报，雇主为其裁掉的工人另找岗位。[SCOPE.gsInterestGroup('unions_ig').GetName]则说，签了字的协议就应当遵守。"
+ },
+ "te_labor_events.1.f": {
+  "en": "The two delegations had been at it since the morning before. The employers sat along the window side of the table with their figures stacked in front of them. The union delegates sat opposite with the agreement now in force, its margins full of pencil marks. Each time a number changed, a clerk wrote the new one on the board by the door and wiped out the old. Nine trades were listed there. By daylight six of them had a figure that neither side had crossed out, and the clerk brought in more coffee and a clean cloth.",
+  "zh": "两个代表团从昨天上午一直谈到现在。雇主坐在桌子靠窗的一侧，面前摞着各种数字。工会代表坐在对面，手里是现行的协议，页边写满了铅笔批注。每当有个数字改动，书记员就把新数字写上门边的黑板，擦掉旧的。黑板上列着九个行业。天亮时，其中六个行业的数字双方都没有再划掉，书记员端来更多咖啡，换上一块干净桌布。"
+ },
+ "te_labor_events.1.t": {
+  "en": "Pay and Prices",
+  "zh": "工资与物价"
+ },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
   "zh": "我们作过承诺。付款。"
@@ -26590,6 +27194,102 @@
  "te_lolr.2.t_refused": {
   "en": "Our Guarantor Walks Away",
   "zh": "我们的担保国弃我们而去"
+ },
+ "te_lum_stand_events.1.a": {
+  "en": "Receive the signatories, and slow the work.",
+  "zh": "接见签名者，放缓研制工作。"
+ },
+ "te_lum_stand_events.1.b": {
+  "en": "Scientists should keep to science.",
+  "zh": "科学家就该专心做科学。"
+ },
+ "te_lum_stand_events.1.c": {
+  "en": "Take away [SCOPE.sCharacter('te_lum_c').GetLastName]'s clearance.",
+  "zh": "吊销[SCOPE.sCharacter('te_lum_c').GetLastName]的涉密许可。"
+ },
+ "te_lum_stand_events.1.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is collecting signatures against our nuclear weapons program. The petition asks the government to slow the work and to say in public what the weapons are for. Several people who have signed it are employed by the program.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_lum_c').GetFullName]正在征集签名，反对我国的核武器计划。请愿书要求政府放缓研制工作，并公开说明这些武器的用途。几名签名者就受雇于该计划。"
+ },
+ "te_lum_stand_events.1.f": {
+  "en": "To the head of the government, from the undersigned. We have taught the people who do this work, and some of us have done it ourselves. We know what one of these weapons does to a city, because we have made the calculation. We ask that no new stage of the program begin until the government has set out when such a weapon would be used and who would give the order. Our names and places of work are given below. We have sent this letter to you before showing it to anyone else.",
+  "zh": "署名者谨呈政府首脑：从事这项工作的人是我们教出来的，我们当中有些人也亲自做过。我们知道这样一件武器会对一座城市造成什么后果，因为我们做过计算。我们请求，在政府说明这样的武器将在何时使用、由谁下令之前，不要启动该计划的任何新阶段。我们的姓名和工作单位附后。我们在给任何人看之前，先把这封信送交给您。"
+ },
+ "te_lum_stand_events.1.t": {
+  "en": "The Scientists' Petition",
+  "zh": "科学家请愿书"
+ },
+ "te_lum_stand_events.2.a": {
+  "en": "Give the program what it needs.",
+  "zh": "计划需要什么就给什么。"
+ },
+ "te_lum_stand_events.2.b": {
+  "en": "Thank them for the advice.",
+  "zh": "感谢其建言。"
+ },
+ "te_lum_stand_events.2.c": {
+  "en": "This is not the government's policy.",
+  "zh": "这并非政府的政策。"
+ },
+ "te_lum_stand_events.2.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], is telling every audience that will listen that the country needs nuclear weapons, and needs them sooner than the government plans. The speeches are popular with officers. Colleagues at the universities have asked the government to say that [SCOPE.sCharacter('te_lum_c').GetLastName] doesn't speak for it.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_lum_c').GetFullName]逢人便讲，国家需要核武器，而且要比政府计划的更早拥有。这些演说在军官中很受欢迎。大学里的同事则请求政府声明，[SCOPE.sCharacter('te_lum_c').GetLastName]并不代表官方。"
+ },
+ "te_lum_stand_events.2.f": {
+  "en": "\\\"I have been asked whether I sleep well. I sleep very well. I would sleep badly if I knew how to build this weapon and kept quiet while another country built it first. You in this room have sons and daughters in uniform. Go and ask them whether they want the enemy to have the only one. My colleagues say that knowledge carries a duty. I agree with them, and I am doing mine. Give the laboratories the money, give them the people, and stop asking them to apologize.\\\"",
+  "zh": "“有人问我睡得好不好。我睡得很好。如果我知道怎么造这种武器，却一声不吭，让别的国家抢先造出来，我才会睡不好。在座各位都有穿军装的儿女。去问问他们，愿不愿意敌人独占这种武器。我的同事说，知识附带着责任。我同意，而我正在履行我的责任。给实验室拨钱，给他们人手，别再要求他们道歉。”"
+ },
+ "te_lum_stand_events.2.t": {
+  "en": "An Advocate for the Bomb",
+  "zh": "原子弹的鼓吹者"
+ },
+ "te_lum_stand_events.3.a": {
+  "en": "Honor the work, and leave the politics alone.",
+  "zh": "表彰其成就，不过问其政治。"
+ },
+ "te_lum_stand_events.3.b": {
+  "en": "Denounce it by name.",
+  "zh": "点名谴责。"
+ },
+ "te_lum_stand_events.3.c": {
+  "en": "We could use someone like that in office.",
+  "zh": "这样的人正适合从政。"
+ },
+ "te_lum_stand_events.3.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has begun to speak for the [SCOPE.sPoliticalMovement('te_lum_mv').GetName]. The work that made the name is sound, and the movement prints it on every poster. Listeners who would never have come to its meetings now do.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_lum_c').GetFullName]开始为[SCOPE.sPoliticalMovement('te_lum_mv').GetName]发声。那些让其成名的成就货真价实，该运动把它们印在每一张海报上。原本绝不会参加他们集会的人，现在也来了。"
+ },
+ "te_lum_stand_events.3.f": {
+  "en": "Heard on the way out of the lecture hall:\\n\\n\\\"I came for the science. There were ten minutes of it.\\\"\\n\\n\\\"Somebody that clever must have thought it through.\\\"\\n\\n\\\"My mother wasn't born here. I sat in the second row and looked at the floor.\\\"\\n\\n\\\"They were giving out membership forms at the door. I took two, one for my brother.\\\"",
+  "zh": "走出演讲厅时听到的话：\\n\\n“我是冲着科学来的。里头只讲了十分钟。”\\n\\n“那么聪明的人，肯定是想清楚了的。”\\n\\n“我妈不是在这儿出生的。我坐在第二排，一直盯着地板。”\\n\\n“门口在发入会表。我拿了两张，一张给我弟弟。”"
+ },
+ "te_lum_stand_events.3.t": {
+  "en": "A Respected Name",
+  "zh": "一个受人尊敬的名字"
+ },
+ "te_lum_stand_events.4.a": {
+  "en": "Lift the ban. Let people read it.",
+  "zh": "解除禁令，让人们读。"
+ },
+ "te_lum_stand_events.4.b": {
+  "en": "The ban stands.",
+  "zh": "禁令不变。"
+ },
+ "te_lum_stand_events.4.c": {
+  "en": "Put [SCOPE.sCharacter('te_lum_c').GetLastName] on the far side of the border.",
+  "zh": "把[SCOPE.sCharacter('te_lum_c').GetLastName]赶出国境。"
+ },
+ "te_lum_stand_events.4.d": {
+  "en": "The censor has banned the new book by [SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]. It is now copied by hand and read aloud at meetings of the [SCOPE.sPoliticalMovement('te_lum_mv').GetName], which has made its author the best-known voice it has.",
+  "zh": "审查官查禁了[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_lum_c').GetFullName]的新书。如今它靠手抄流传，并在[SCOPE.sPoliticalMovement('te_lum_mv').GetName]的集会上朗读，这场运动也使其作者成了自己最响亮的代言人。"
+ },
+ "te_lum_stand_events.4.f": {
+  "en": "The copyist worked at the kitchen table after the children were asleep. She had the borrowed book until morning. She wrote small, to save paper, and left out the chapter headings. When her hand cramped she held it under warm water and dried it carefully before she touched the page. At the scene in the courtroom she stopped writing and read to the end of the chapter, then went back and copied it. She wrapped the book in a pillowcase before it was light.",
+  "zh": "孩子们睡下后，抄写人伏在厨房桌上抄书。借来的书可以留到早上。为了省纸，她把字写得很小，章节标题也省掉了。手抽筋时，她把手浸在温水里，仔细擦干后才去碰书页。读到法庭那一场时，她停了笔，一口气读完那一章，然后翻回去再抄。天亮前，她用枕套把书包了起来。"
+ },
+ "te_lum_stand_events.4.t": {
+  "en": "A Banned Book",
+  "zh": "禁书"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",
@@ -27919,6 +28619,66 @@
   "en": "The Suspension Lapses",
   "zh": "暂停兑付期届满"
  },
+ "te_schooling_events.1.a": {
+  "en": "The state will pay for those who can do the work.",
+  "zh": "能胜任学业的，学费由国家出。"
+ },
+ "te_schooling_events.1.b": {
+  "en": "Whoever wants a degree can pay for it.",
+  "zh": "谁想拿学位，谁自己掏钱。"
+ },
+ "te_schooling_events.1.d": {
+  "en": "Students pay fees to study at a university, and most families cannot afford them. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] under which the state pays the fees instead. More of the young would go on to a university, and fewer would start work straight from school. The owners of the great estates say that they would be taxed for the schooling of other people's children.",
+  "zh": "学生上大学要缴学费，而多数家庭负担不起。[SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName]要求为[SCOPE.sLaw('schools_law').GetName]增添一项[concept_amendment]，改由国家支付学费。这样会有更多年轻人上大学，毕业离校就直接工作的人会减少。大地产主说，这等于向他们征税，去供别人的孩子读书。"
+ },
+ "te_schooling_events.1.f": {
+  "en": "\\\"I teach the oldest class at my school, so I am the one the pupils come to when they have to decide. This year I told four of them that they should go on to a university. One has parents who can pay, and she is going. The second has an uncle who will lend him the money for one year, and he hopes to find the rest while he studies. The other two thanked me and said they had already asked at home. They are both good at mathematics, better than I was at their age. I have been asked to speak to the government for the teachers of this district, and I would like to talk about those two.\\\"",
+  "zh": "“我教学校里最高的年级，所以学生要做决定时都来找我。今年我对其中四个说，他们应该上大学。一个的父母付得起，她要去了。第二个有位叔叔愿意借他一年的钱，他打算边读书边筹其余的。另外两个谢过我，说已经在家里问过了。他们俩数学都很好，比我在他们这个年纪时还强。我受本区教师之托向政府进言，想说一说这两个孩子。”"
+ },
+ "te_schooling_events.1.t": {
+  "en": "Who Pays the Fees",
+  "zh": "学费由谁出"
+ },
+ "te_schooling_events.2.a": {
+  "en": "Everyone who finishes will have somewhere to go.",
+  "zh": "每个毕业生都该有个去处。"
+ },
+ "te_schooling_events.2.b": {
+  "en": "Seventeen is old enough to find a job.",
+  "zh": "十七岁，够大了，可以去找工作了。"
+ },
+ "te_schooling_events.2.d": {
+  "en": "The law keeps everyone at school until 17, and many leave with no course or training to go on to. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] promising a place to everyone who finishes: at a university, at a college or in a trade. The young would start work a year later. Employers say they need them now.",
+  "zh": "法律规定人人上学到17岁，许多人离校时却没有课程或培训可以接着读。[SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName]要求为[SCOPE.sLaw('schools_law').GetName]增添一项[concept_amendment]，承诺每个毕业生都有去处：进大学、进学院或学一门手艺。这样年轻人会晚一年开始工作。雇主们说现在就缺人。"
+ },
+ "te_schooling_events.2.f": {
+  "en": "Report of the secondary school heads on what their leavers do next. In the last week of the school year we asked everyone who was leaving where they were going. A third had a place at a university or a college. A third had found work. The rest wrote that they were waiting to hear, or left the line empty. We went back to those who left it empty. Several had applied to a course that was already full. Others had wanted to learn a trade and had found no one in it who would take them on. We think that a pupil who has finished school should be told, before the last day, where there is a place for them. The figures for each school are enclosed.",
+  "zh": "中学校长们关于毕业生去向的报告：学年最后一周，我们询问了每一位即将离校的学生要去哪里。三分之一考上了大学或学院。三分之一找到了工作。其余的写着还在等消息，或者干脆空着。我们回头找那些空着的学生。有几个人申请的课程早已满员。另一些想学一门手艺，却找不到愿意收他们的师傅。我们认为，学生毕业前就应该在离校之前得知哪里有位置可去。各校数字附后。"
+ },
+ "te_schooling_events.2.t": {
+  "en": "What Comes After School",
+  "zh": "毕业之后"
+ },
+ "te_schooling_events.3.a": {
+  "en": "Keep the schools open in the evening.",
+  "zh": "让学校晚上也开着门。"
+ },
+ "te_schooling_events.3.b": {
+  "en": "They had their schooling when they were young.",
+  "zh": "他们年轻时已经上过学了。"
+ },
+ "te_schooling_events.3.d": {
+  "en": "Most working people left school long ago and have been taught little since. The [SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName] ask for an [concept_amendment] to [SCOPE.sLaw('schools_law').GetName] opening evening classes for adults and broadcasting courses that people can follow at home. Shopkeepers and small employers say they will be the ones asked to spare their staff for it.",
+  "zh": "多数劳动者早已离开学校，此后几乎没再学过什么。[SCOPE.gsInterestGroup('schooling_sponsor_ig').GetName]要求为[SCOPE.sLaw('schools_law').GetName]增添一项[concept_amendment]，开办成人夜校，并广播可在家收听的课程。店主和小雇主说，到头来要他们让员工抽空去上课。"
+ },
+ "te_schooling_events.3.f": {
+  "en": "The desks had been made for children, and the men and women who came in from work sat at them sideways. The teacher had written a sum on the board and was going from row to row. A woman in the second row had taken off her coat and then put it on again, because the heating went off when the children went home. She had filled a page and crossed most of it out. The man beside her turned his own page toward her and pointed to the line where he had carried the figure over. She read it through twice and started the sum again underneath.",
+  "zh": "课桌是给孩子做的，下班赶来的男男女女只能侧身坐着。老师在黑板上写了一道算术题，正一排一排地巡视。第二排的一位妇女脱下外套又穿上，因为孩子们放学后暖气就停了。她写满了一页，又把大部分划掉了。旁边的男人把自己那页转向她，指给她看他进位的那一行。她看了两遍，在下面重新算起。"
+ },
+ "te_schooling_events.3.t": {
+  "en": "The Evening Class",
+  "zh": "夜校"
+ },
  "te_seabed.10.a": {
   "en": "Close the rest of the field as a reserve.",
   "zh": "将该矿区的其余部分封闭，作为保护区。"
@@ -28226,6 +28986,74 @@
  "te_union.2.t": {
   "en": "Out of the Common Currency",
   "zh": "退出共同货币"
+ },
+ "te_we_col_event": {
+  "en": "Event",
+  "zh": "事件"
+ },
+ "te_world_prize_events.1.a": {
+  "en": "May it go to the deserving.",
+  "zh": "愿它归于当之无愧者。"
+ },
+ "te_world_prize_events.1.d": {
+  "en": "[SCOPE.sCharacter('te_wp_late').GetFullName], who ran [SCOPE.sCompany('te_wp_house').GetName] in [SCOPE.sCountry('te_wp_home').GetName], has died and left the fortune to found a prize. A committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] will honor work in Science, the Arts and Peace.",
+  "zh": "曾在[SCOPE.sCountry('te_wp_home').GetName]经营[SCOPE.sCompany('te_wp_house').GetName]的[SCOPE.sCharacter('te_wp_late').GetFullName]去世了，并留下遗产设立一项奖。位于[GetGlobalVariable('te_wp_seat').GetState.GetCityHubName]的一个委员会将表彰科学、艺术与和平领域的成就。"
+ },
+ "te_world_prize_events.1.f": {
+  "en": "The will ran to three pages, and the last of them was in pencil. The lawyer read it aloud twice, because the nephews had asked him to. The house went to the housekeeper. The horses went to a neighbor who had always admired them. Everything else was to be put out at interest, and the interest given away to strangers. One of the nephews asked who would choose the strangers. The lawyer turned the page over and said that a committee was mentioned.",
+  "zh": "遗嘱写了三页，最后一页是用铅笔写的。律师应几位侄子的要求念了两遍。房子归女管家。马归一位向来喜爱它们的邻居。其余一切拿去生息，利息赠予陌生人。一位侄子问，由谁来挑这些陌生人。律师把那页纸翻过来，说上面提到了一个委员会。"
+ },
+ "te_world_prize_events.2.a": {
+  "en": "A triumph for the nation.",
+  "zh": "这是国家的荣耀。"
+ },
+ "te_world_prize_events.2.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')].",
+  "zh": "位于[GetGlobalVariable('te_wp_seat').GetState.GetCityHubName]的委员会决定将[ROOT.GetCountry.GetCustom('te_wp_name')]授予我国的[SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_wp_w').GetFullName]。"
+ },
+ "te_world_prize_events.2.f": {
+  "en": "\\\"The telegram came at breakfast. I read it, and then I read it to the cook, who asked whether there was money in it. I said there was. She asked whether I would be wanting a new coat for the dinner. I had not thought about a dinner. By ten there were eleven people in the front room, and somebody had let the dog out. I should like it put on record that I still had work to finish that day, and that I did not finish it.\\\"",
+  "zh": "“电报是早饭时送到的。我看了，又念给厨子听，她问里面有没有钱。我说有。她问我出席宴会要不要做件新外套。我压根没想过有什么宴会。到十点，前厅已经挤了十一个人，还有人把狗放了出去。请记录在案：那天我本来还有工作要做完，结果没有做完。”"
+ },
+ "te_world_prize_events.2.t": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins the Prize for [ROOT.GetCountry.GetCustom('te_wp_ev_field')]",
+  "zh": "[SCOPE.sCharacter('te_wp_w').GetFullName]荣获[ROOT.GetCountry.GetCustom('te_wp_ev_field')]奖"
+ },
+ "te_world_prize_events.3.a": {
+  "en": "Let them accept.",
+  "zh": "让他们去领奖。"
+ },
+ "te_world_prize_events.3.b": {
+  "en": "Refuse it on their behalf.",
+  "zh": "代为拒绝。"
+ },
+ "te_world_prize_events.3.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has chosen [SCOPE.sCharacter('te_wp_w').GetFullName], [SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')] from our own country, for [ROOT.GetCountry.GetCustom('te_wp_name')]. The winner speaks from the podium, and this one would embarrass us: [SCOPE.sCharacter('te_wp_w').GetCustom('te_wp_why_line')].\\n\\nIf [SCOPE.sCharacter('te_wp_w').GetLastName] accepts, the world will hear it. If we refuse on their behalf, there will be no speech and no honor.",
+  "zh": "位于[GetGlobalVariable('te_wp_seat').GetState.GetCityHubName]的委员会决定将[ROOT.GetCountry.GetCustom('te_wp_name')]授予我国的[SCOPE.sCharacter('te_wp_w').GetCustom('te_lum_job_low')][SCOPE.sCharacter('te_wp_w').GetFullName]。获奖者要在讲台上致辞，而这一位会让我们难堪：[SCOPE.sCharacter('te_wp_w').GetCustom('te_wp_why_line')]。\\n\\n如果[SCOPE.sCharacter('te_wp_w').GetLastName]接受，全世界都会听到。如果我们代为拒绝，就既没有演讲，也没有荣誉。"
+ },
+ "te_world_prize_events.3.f": {
+  "en": "To the minister, from the head of the press office. The committee has asked for the text of the speech by the first of the month, so that it can be translated. We have asked for it too. The laureate's reply was one line long and said that the speech was not finished. A copy of an early draft has reached us from the typist. Two pages thank the teachers. The third is about us, and it gives names. The passport is in your desk, as you asked.",
+  "zh": "新闻办公室主任呈部长。委员会要求在月初之前交来演讲稿，以便翻译。我们也向对方索要了。获奖者的回复只有一行，说演讲稿还没写完。打字员把一份早期草稿的抄本送到了我们手上。两页感谢老师。第三页写的是我们，而且点了名。护照按您的要求放在您的抽屉里。"
+ },
+ "te_world_prize_events.3.t": {
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] Wins, and Will Speak",
+  "zh": "[SCOPE.sCharacter('te_wp_w').GetFullName]获奖，并将发表演讲"
+ },
+ "te_world_prize_events.4.a": {
+  "en": "We accept it for everyone who worked for peace.",
+  "zh": "我们代表所有为和平出过力的人接受它。"
+ },
+ "te_world_prize_events.4.d": {
+  "en": "The committee in [GetGlobalVariable('te_wp_seat').GetState.GetCityHubName] has given [ROOT.GetCountry.GetCustom('te_wp_name')] for Peace to [SCOPE.sCharacter('te_wp_w').GetFullName]. In its words, the winner [ROOT.GetCountry.GetCustom('te_wp_deed_line')].",
+  "zh": "位于[GetGlobalVariable('te_wp_seat').GetState.GetCityHubName]的委员会将[ROOT.GetCountry.GetCustom('te_wp_name')]和平奖授予了[SCOPE.sCharacter('te_wp_w').GetFullName]。委员会称，获奖者[ROOT.GetCountry.GetCustom('te_wp_deed_line')]。"
+ },
+ "te_world_prize_events.4.f": {
+  "en": "Two men were sweeping the hall in the hour before the ceremony.\\n\\n\\\"Who is it this time?\\\"\\n\\n\\\"A head of government. For peace.\\\"\\n\\n\\\"My sister's boy came home because of that. He sits in the kitchen and doesn't say much, but he's in the kitchen.\\\"\\n\\n\\\"Then sweep under the front row as well.\\\"",
+  "zh": "典礼开始前一小时，两个男人在打扫大厅。\\n\\n“这回是谁？”\\n\\n“一位政府首脑。和平奖。”\\n\\n“我姐姐的儿子就是因为这个才回了家。他坐在厨房里，话不多，但人在厨房里。”\\n\\n“那第一排底下也扫一扫吧。”"
+ },
+ "te_world_prize_events.4.t": {
+  "en": "The Prize for Peace",
+  "zh": "和平奖"
  },
  "treaty_article_events.1.a": {
   "en": "Quietly thank our partners",
