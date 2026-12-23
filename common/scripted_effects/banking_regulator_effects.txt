@@ -20,6 +20,9 @@
 #     year's are spent it switches nothing on until its year starts again, and the panel says
 #     so (banking_reg_blocked). Lifting is free, as it is for the player.
 #
+# While the player's Interventions are on Automatic (banking_auto_running) it switches nothing
+# on or off; its posture, its year and its marks stand, and its counts start again after.
+#
 # Its year is twelve of its monthly pulses from when a posture was first set, not the
 # calendar year: the budget refills every twelve months.
 #
@@ -55,6 +58,8 @@ banking_regulator_monthly = {
 			limit = {
 				te_banking_cycle_running = yes
 				banking_is_market_economy = yes
+				# Automatic interventions run every tool, these four included.
+				banking_auto_running = no
 			}
 			if = {
 				limit = { var:bubble_pressure >= banking_reg_on_threshold }

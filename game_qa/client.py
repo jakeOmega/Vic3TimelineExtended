@@ -1185,10 +1185,9 @@ def add_verbs(sub) -> None:
                         "the window longer (#1905)" % (session.UNRESPONSIVE_S, session.MAX_UNRESPONSIVE_S))
     p.add_argument("--tick-settle-s", type=float, metavar="S",
                    help="how long each round's pause may wait for a long tick to end before anything is typed "
-                        "(#1963; the game's CPU rate back to %g of its paused rate): %g s by default, %g to %g, and "
-                        "0 turns the wait off. Not yet run live: if a session answers tick_unsettled on a paused "
-                        "game, start again with 0" % (session.TICK_SETTLE_RATIO, session.TICK_SETTLE_S,
-                                                      session.MIN_TICK_SETTLE_S, session.MAX_TICK_SETTLE_S))
+                        "(#1963; the game's CPU rate back to its paused rate): %g s by default, %g to %g, and "
+                        "0 turns the wait off. If a session answers tick_unsettled on a paused "
+                        "game, start again with 0" % (session.TICK_SETTLE_S, session.MIN_TICK_SETTLE_S, session.MAX_TICK_SETTLE_S))
     p.add_argument("--add-mod", action="append", default=[], metavar="WINDOWS_PATH",
                    help="a variant mod folder (a Windows drive path outside the user-data folder, holding "
                         ".metadata/metadata.json), loaded after the run's playset and before the overlay, for an A/B "

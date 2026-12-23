@@ -6663,7 +6663,11 @@ decolonization_events.90 = {
 	option = {
 		name = decolonization_events.90.a
 		default_option = yes
-		add_liberty_desire = 15
+		# A play that was the overlord's own civil war can have freed it since (Dutch East Indies, 1838).
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = 15
+		}
 		add_modifier = {
 			name = decol_backstab_resolve_modifier
 			days = normal_modifier_time
@@ -6713,7 +6717,10 @@ decolonization_events.90 = {
 	# Leave the door open.
 	option = {
 		name = decolonization_events.90.c
-		add_liberty_desire = -15
+		if = {
+			limit = { is_subject = yes }
+			add_liberty_desire = -15
+		}
 		change_relations = { country = scope:decol_backstab_overlord value = 15 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
@@ -6763,7 +6770,10 @@ decolonization_events.91 = {
 		}
 		save_scope_as = decol_colonial_power
 		scope:decol_backstab_subject = {
-			add_liberty_desire = -20
+			if = {
+				limit = { is_subject = yes }
+				add_liberty_desire = -20
+			}
 			post_notification = colonial_negotiations_started_notice
 		}
 		every_direct_subject = {
@@ -6796,7 +6806,10 @@ decolonization_events.91 = {
 		}
 		save_scope_as = decol_colonial_power
 		scope:decol_backstab_subject = {
-			add_liberty_desire = 20
+			if = {
+				limit = { is_subject = yes }
+				add_liberty_desire = 20
+			}
 			post_notification = colonial_crackdown_begun_notice
 		}
 		every_direct_subject = {

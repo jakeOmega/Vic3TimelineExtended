@@ -115,7 +115,8 @@ POLL_S = 0.2                    # between looks at the history and the log
 FOREGROUND_POLL_S = 1.0         # between looks at a window that does not respond
 HISTORY_TRIES = 4               # reads of the history file before it counts as unreadable
 HISTORY_RETRY_S = 0.1           # between those reads
-CLEAR_BACKSPACES = 64           # more than any command typed here is long
+CLEAR_BACKSPACES = 64           # more than the harness's own commands are long; a longer text raises it (clear_line)
+MAX_TEXT = 160                  # the longest command taken: the engine's tool windows need a path and a name (#2015)
 
 
 KEYBOARD_AWAY = ("a click since the console last answered may have given the keyboard to another window (a tool "
@@ -186,6 +187,7 @@ class Console:
         self._helper, self._proc, self._history_path, self._log = helper, proc, Path(history), log
         self._sleep, self._clock = sleep, clock
         self._on_wait = on_wait
+        self._longest = 0                   # the longest text typed: clear_line empties at least that
         self._probe = probe
         self._unresponsive_s = unresponsive_s
         self._seen: list[Parsed] = []       # console lines of the log since the current call began
@@ -257,10 +259,10 @@ class Console:
         return self._stranded
 
     def clear_line(self) -> None:
-        """Empty the console's input line with Backspaces, after the usual foreground check, and allow typing
-        again after a `stranded_text`. Nothing calls this by itself: whether to is the caller's decision."""
+        """Empty the console's input line with Backspaces (CLEAR_BACKSPACES, or as many as the longest text typed so
+        far), after the usual foreground check, and allow typing again after a `stranded_text`. Nothing calls this by itself: whether to is the caller's decision."""
         self._refuse_if_away()
-        self._keys([{"scan": SCAN_BACKSPACE} for _ in range(CLEAR_BACKSPACES)])
+        self._keys([{"scan": SCAN_BACKSPACE} for _ in range(max(CLEAR_BACKSPACES, self._longest))])
         self._stranded = False
 
     def send(self, text: str) -> None:
@@ -356,7 +358,7 @@ class Console:
             Enter refused with text typed   stranded_text until `clear_line()`
             log lines lost while waiting    log_gap (`entered` None unless the arrival was seen)
 
-        A text is one non-blank line of at most `CLEAR_BACKSPACES` ASCII characters.
+        A text is one non-blank line of at most `MAX_TEXT` ASCII characters.
         """
         self._check_text(text)
         self._refuse_if_away()
@@ -439,15 +441,14 @@ class Console:
         return win
 
     def _check_text(self, text: str) -> None:
-        """A text is one non-blank line of at most `CLEAR_BACKSPACES` ASCII characters."""
+        """A text is one non-blank line of at most `MAX_TEXT` ASCII characters."""
         if not text.strip() or "\n" in text or "\r" in text:
             raise ConsoleError("bad_text", "a console command is one non-blank line")
         if not text.isascii():
             raise ConsoleError("bad_text", "a console command is ASCII: the encodings of the game's history and "
                                            "log are unverified, so a command could not be proved to have arrived")
-        if len(text) > CLEAR_BACKSPACES:
-            raise ConsoleError("bad_text", "a console command is at most %d characters, so that clear_line() "
-                                           "can always empty what was typed" % CLEAR_BACKSPACES)
+        if len(text) > MAX_TEXT:
+            raise ConsoleError("bad_text", "a console command is at most %d characters" % MAX_TEXT)
 
     def _refuse_if_away(self) -> None:
         if self._keyboard_away and not self._reclaiming:
@@ -645,6 +646,7 @@ class Console:
     def _type(self, text: str) -> _Typed:
         """Type `text` and Enter. The history is read first, and a history that cannot be read stops it here."""
         before = self._history()
+        self._longest = max(self._longest, len(text))
         key = text.strip()
         typed = _Typed(key, before, key in [line.strip() for line in before])
         self._keys([{"text": text}, {"scan": SCAN_ENTER}])

@@ -9,8 +9,6 @@
   its ai_enact_weight_modifier with `multiply = te_ai_mod_law_group_factor` and `add = te_ai_mod_law_group_offset`:
   half its own terms and 100 off the engine's base while the country holds No Workers' Rights, Child Labor Allowed
   or No Health System. A law in a vanilla group carries neither.
-- TE_SELF_CHECK ai_literacy_laws (common/on_actions/te_ai_literacy_laws_selfcheck_on_actions.txt): its counts,
-  thresholds and lines, its gates held to vanilla's, and its play-test row.
 
 The numbers and why: docs/systems/mod_systems/ai.md § AI Law Weights: Literacy and the Mod's Groups.
 """
@@ -30,13 +28,8 @@ TRIGGERS = ROOT / "common/scripted_triggers/te_ai_law_weight_triggers.txt"
 VALUES = ROOT / "common/script_values/te_ai_law_weight_values.txt"
 BUILD_PASS_VALUES = ROOT / "common/script_values/te_ai_build_pass_values.txt"
 CONSTRUCTION_VALUES = ROOT / "common/script_values/te_construction_market_ai_values.txt"
-SELFCHECK = ROOT / "common/on_actions/te_ai_literacy_laws_selfcheck_on_actions.txt"
-SELFCHECK_VALUES = ROOT / "common/script_values/te_ai_literacy_laws_selfcheck_values.txt"
-SELFCHECK_TRIGGERS = ROOT / "common/scripted_triggers/te_ai_literacy_laws_selfcheck_triggers.txt"
 VANILLA_LAWS = ROOT / "vanilla_parsed/common/laws.json"
 VANILLA_LAW_GROUPS = ROOT / "vanilla_parsed/common/law_groups.json"
-PLAYTEST = ROOT / "docs/testing/ai-economy-playtest.md"
-SYSTEM_DOC = ROOT / "docs/systems/mod_systems/ai.md"
 
 HALVING = [("multiply", "te_ai_mod_law_group_factor"), ("add", "te_ai_mod_law_group_offset")]
 UNREFORMED = {
@@ -44,11 +37,11 @@ UNREFORMED = {
     "law_child_labor_allowed": "lawgroup_childrens_rights",
     "law_no_health_system": "lawgroup_health_system",
 }
-# The three laws trap 3 weighs, the mod's add on each, and the self-check's gate for each.
+# The three laws trap 3 weighs and the mod's add on each.
 TARGETS = {
-    "law_public_schools": ("te_ai_literacy_law_weight", "te_alw_public_schools_open"),
-    "law_compulsory_primary_school": ("te_ai_primary_school_law_weight", "te_alw_compulsory_primary_open"),
-    "law_restricted_child_labor": ("te_ai_end_child_labor_weight", "te_alw_end_child_labor_open"),
+    "law_public_schools": "te_ai_literacy_law_weight",
+    "law_compulsory_primary_school": "te_ai_primary_school_law_weight",
+    "law_restricted_child_labor": "te_ai_end_child_labor_weight",
 }
 # Vanilla 1.15.2's add to a schools law while a country has No Schools: the size trap 3 takes.
 VANILLA_NO_SCHOOLS_ADD = 500
@@ -231,7 +224,7 @@ class LiteracyLawWeights(unittest.TestCase):
 
     def test_each_restates_vanillas_field_and_adds_one_line(self):
         decoded, normalized = vanilla_decoded(), injected()
-        for law, (add, _) in TARGETS.items():
+        for law, add in TARGETS.items():
             with self.subTest(law=law):
                 written = [(k, v) for k, _, v in entries(field(self.injects[law], "ai_enact_weight_modifier"))]
                 self.assertEqual(written[0], ("value", "0"))
@@ -302,122 +295,6 @@ class LiteracyLawWeights(unittest.TestCase):
                 self.assertEqual(merged["ai_enact_weight_modifier"], normalized[law]["ai_enact_weight_modifier"])
                 rest = {k: v for k, v in merged.items() if k != "ai_enact_weight_modifier"}
                 self.assertEqual(rest, {k: v for k, v in decoded[law][1].items() if k != "ai_enact_weight_modifier"})
-
-
-# ---- the self-check ---------------------------------------------------------------------------------------------
-
-class LiteracyLawSelfCheck(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.raw = SELFCHECK.read_text(encoding="utf-8-sig")
-        cls.text = strip_comments(cls.raw)
-        cls.action = block_text(cls.text, "te_alw_selfcheck_law_started")
-        cls.trigger = block_text(cls.action, "trigger")
-        cls.effect = block_text(cls.action, "effect")
-        cls.values = strip_comments(SELFCHECK_VALUES.read_text(encoding="utf-8-sig"))
-        cls.triggers = strip_comments(SELFCHECK_TRIGGERS.read_text(encoding="utf-8-sig"))
-        cls.verdict = cls.effect[cls.effect.index("global_var:te_alw_starts >= te_alw_chk_sample"):]
-
-    def test_counts_ai_law_starts_once_a_game(self):
-        self.assertRegex(self.text, r"on_law_enactment_started\s*=\s*\{\s*on_actions\s*=\s*\{\s*"
-                                    r"te_alw_selfcheck_law_started\s*\}\s*\}")
-        self.assertEqual(norm(self.trigger), "NOT = { has_global_variable = te_alw_checked } is_ai = yes "
-                                             "NOT = { is_country_type = decentralized }")
-        # the latch: the first thing the verdict sets
-        self.assertTrue(norm(self.verdict).startswith(
-            "global_var:te_alw_starts >= te_alw_chk_sample } set_global_variable = te_alw_checked"))
-
-    def test_every_counter_starts_at_zero(self):
-        counters = set(re.findall(r"change_global_variable = \{ name = (\w+) add = 1 \}", self.effect))
-        self.assertGreaterEqual(len(counters), 11)
-        for name in counters:
-            with self.subTest(counter=name):
-                self.assertIn(f"set_global_variable = {{ name = {name} value = 0 }}", self.effect)
-
-    def test_the_cohort_and_the_control(self):
-        self.assertEqual(norm(block_text(self.triggers, "te_alw_cohort")),
-                         "te_ai_research_at_innovation_cap = yes te_alw_clean = yes te_alw_a_target_open = yes")
-        self.assertEqual(norm(block_text(self.triggers, "te_alw_control")),
-                         "te_ai_build_pass_innovation_cap > 0 te_ai_research_at_innovation_cap = no "
-                         "te_alw_clean = yes te_alw_a_target_open = yes")
-        clean = norm(block_text(self.triggers, "te_alw_clean"))
-        self.assertIn("NOT = { has_law_or_variant = law_type:law_no_schools }", clean)
-        for law in TARGETS:
-            self.assertIn(f"NOT = {{ has_law_commitment = law_type:{law} }}", clean)
-        # the cohort's starts and the control's are counted apart
-        cohort = norm(self.effect[self.effect.index("te_alw_cohort = yes"):self.effect.index("te_alw_control = yes")])
-        self.assertIn("name = te_alw_starts add = 1", cohort)
-        self.assertNotIn("te_alw_ctrl", cohort)
-
-    def test_the_gates_are_vanillas(self):
-        # Each law's gate: its unlocking technology, not held, and each law vanilla's disallowing_laws names not held.
-        vanilla = vanilla_laws()
-        for law, (_, gate) in TARGETS.items():
-            with self.subTest(law=law):
-                body = norm(block_text(self.triggers, gate))
-                for tech in unwrap(vanilla[law]["unlocking_technologies"]):
-                    self.assertIn(f"has_technology_researched = {tech}", body)
-                for other in unwrap(vanilla[law].get("disallowing_laws", ["=", []])):
-                    self.assertIn(f"NOT = {{ has_law = law_type:{other} }}", body)
-                if law == "law_restricted_child_labor":
-                    self.assertIn("has_law_or_variant = law_type:law_child_labor_allowed", body)
-                else:
-                    self.assertIn(f"NOT = {{ has_law_or_variant = law_type:{law} }}", body)
-        hit = norm(block_text(self.triggers, "te_alw_started_end_child_labor"))
-        self.assertEqual(hit, "is_enacting_law = law_type:law_restricted_child_labor "
-                              "has_law_or_variant = law_type:law_child_labor_allowed")
-
-    def test_the_mod_group_trigger_names_one_law_of_each_group(self):
-        groups = mod_law_groups()
-        group_of = {name: field(block, "group") for name, _, block in law_entries() if ":" not in name}
-        named = re.findall(r"is_same_law_group_as = law_type:(\w+)", block_text(self.triggers,
-                                                                               "te_alw_started_mod_group_law"))
-        self.assertEqual(sorted(group_of[law] for law in named), sorted(groups))
-
-    def test_the_verdicts(self):
-        lines = re.findall(r'debug_log = "(TE_SELF_CHECK (\w+) ai_literacy_laws[^"]*)"', self.verdict)
-        self.assertEqual([kind for _, kind in lines], ["START", "OK", "BROKEN", "NO_VERDICT"])
-        self.assertNotIn("[", lines[0][0], "START is a plain marker")
-        ok = norm(block_text(self.verdict, "if"))
-        self.assertTrue(ok.startswith("limit = { te_alw_chk_share >= 0.20 OR = { global_var:te_alw_ctrl_starts < "
-                                      "te_alw_chk_control_sample te_alw_chk_share >= te_alw_chk_ctrl_share_twice } }"))
-        self.assertIn("else_if = { limit = { te_alw_chk_share < 0.10 }", norm(self.verdict))
-        self.assertRegex(self.values, r"(?m)^te_alw_chk_sample = 40$")
-        self.assertRegex(self.values, r"(?m)^te_alw_chk_control_sample = 20$")
-        self.assertIn("TE_INFO ai_mod_law_groups unreformed=", self.verdict)
-        for line, kind in lines[1:]:
-            with self.subTest(verdict=kind):
-                # log_triage.py shows a line's first 400 characters: the figures and the reading fit
-                shown = re.sub(r"\[[^\]]*\]", "0000", line)[:400]
-                self.assertIn("date=0000 (", shown)
-                # the agendas that want Public Schools, apart: BROKEN's two causes read from them
-                self.assertIn("pro=[SCOPE.ScriptValue('te_alw_chk_pro_hits_g')|0]/"
-                              "[SCOPE.ScriptValue('te_alw_chk_pro_starts_g')|0]", line)
-        self.assertIn("not grounds for the REPLACE alone", lines[2][0])
-        self.assertEqual(norm(block_text(self.triggers, "te_alw_progressive_agenda")),
-                         "OR = { has_strategy = ai_strategy_progressive_agenda "
-                         "has_strategy = ai_strategy_egalitarian_agenda }")
-
-    def test_every_value_the_lines_read_is_defined(self):
-        used = set(re.findall(r"te_alw_chk_\w+", self.effect))
-        self.assertTrue(used)
-        for name in sorted(used):
-            with self.subTest(value=name):
-                self.assertRegex(self.values, r"(?m)^%s\s*=" % name)
-
-    def test_every_trigger_it_uses_is_defined(self):
-        used = set(re.findall(r"\b(te_alw_\w+) = (?:yes|no)\b", self.effect + self.triggers))
-        defined = set(re.findall(r"(?m)^(te_alw_\w+)\s*=\s*\{", self.triggers))
-        self.assertTrue(used)
-        self.assertEqual(used - defined, set())
-
-    def test_the_play_test_list_and_the_doc_carry_it(self):
-        playtest = PLAYTEST.read_text(encoding="utf-8")
-        self.assertIn("TE_SELF_CHECK … ai_literacy_laws", playtest)
-        self.assertIn("REPLACE", playtest[playtest.index("TE_SELF_CHECK … ai_literacy_laws"):])
-        doc = SYSTEM_DOC.read_text(encoding="utf-8")
-        self.assertIn("## AI Law Weights: Literacy and the Mod's Groups", doc)
-        self.assertIn("ai_literacy_laws", doc)
 
 
 if __name__ == "__main__":

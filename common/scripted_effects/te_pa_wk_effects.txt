@@ -217,6 +217,7 @@ te_pa_wk_monthly = {
 			if = {
 				limit = { exists = scope:te_pa_wk_hq_b }
 				set_variable = { name = te_pa_wk_hq value = scope:te_pa_wk_hq_b }
+				set_variable = { name = te_pa_wk_staff value = scope:te_pa_wk_hq_b.te_pa_wk_staffed }
 				set_variable = { name = te_pa_wk_in value = te_pa_wk_in_units }
 				set_variable = { name = te_pa_wk_out value = te_pa_wk_out_units }
 				scope:te_pa_wk_hq_b = {
@@ -323,6 +324,7 @@ te_pa_wk_clear = {
 	te_pa_drop = { VAR = te_pa_wk_paid_funds }
 	te_pa_drop = { VAR = te_pa_wk_paid_pool }
 	te_pa_drop = { VAR = te_pa_wk_in }
+	te_pa_drop = { VAR = te_pa_wk_staff }
 	te_pa_drop = { VAR = te_pa_wk_out }
 }
 
@@ -407,8 +409,10 @@ te_pa_wk_place_at = {
 # larger than half of it, other buyers hiding the input, logged as TE_PA_INFO and armed again at the next works'
 # first refresh, up to te_pa_sc_wk_in_tries readings, then a last INCONCLUSIVE line. BROKEN in the run of
 # 2026-12-20 (#2843) was real: the modifiers were _add ones, which the engine ignores outside a method. They scale
-# pm_te_pa_works's lines since 2026-12-22, and the latch became _v2 then, so a running game reads it again. BROKEN's
-# fallback: drop the purchase and the repayment (the owner, 2026-12-22: it isn't critical).
+# pm_te_pa_works's lines since 2026-12-22, and the latch became _v2 then, so a running game reads it again. The
+# run of 2026-12-23 read OK on a rise of 602 for a want of 7.7, and the save showed why: the purchase was multiplied by
+# the headquarters' staffed levels (te_pa_wk_staffed divides by them now). So a rise of over 10 times the input
+# (te_pa_sc_wk_in_most) is no longer OK but swamped, and the latch is _v3. BROKEN's fallback: drop the purchase and the repayment (the owner, 2026-12-22: it isn't critical).
 te_pa_wk_sc_input = {
 	if = {
 		limit = {
@@ -421,9 +425,12 @@ te_pa_wk_sc_input = {
 		set_global_variable = { name = te_pa_sc_wk_in_half value = { value = global_var:te_pa_sc_wk_in_want multiply = 0.5 } }
 		change_global_variable = { name = te_pa_sc_wk_in_n add = 1 }
 		if = {
-			limit = { global_var:te_pa_sc_wk_in_d >= global_var:te_pa_sc_wk_in_half }
+			limit = {
+				global_var:te_pa_sc_wk_in_d >= global_var:te_pa_sc_wk_in_half
+				global_var:te_pa_sc_wk_in_d <= te_pa_sc_wk_in_most
+			}
 			debug_log = "TE_SELF_CHECK OK pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (the headquarters' construction input reached its market) date=[TimeKeeper.GetCurrentDate.GetString]"
-			set_global_variable = { name = te_pa_sc_wk_in_done_v2 value = 1 }
+			set_global_variable = { name = te_pa_sc_wk_in_done_v3 value = 1 }
 		}
 		else_if = {
 			limit = {
@@ -431,17 +438,18 @@ te_pa_wk_sc_input = {
 					value = global_var:te_pa_sc_wk_in_half
 					multiply = -1
 				}
+				global_var:te_pa_sc_wk_in_d < global_var:te_pa_sc_wk_in_half
 			}
 			debug_log = "TE_SELF_CHECK BROKEN pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (a quiet month, buy orders moving less than half the headquarters' input either way, and the input not among them: the building modifier missed its market. Read the headquarters' input_goods in a save; fallback: drop the purchase) date=[TimeKeeper.GetCurrentDate.GetString]"
-			set_global_variable = { name = te_pa_sc_wk_in_done_v2 value = 1 }
+			set_global_variable = { name = te_pa_sc_wk_in_done_v3 value = 1 }
 		}
 		else_if = {
 			limit = { global_var:te_pa_sc_wk_in_n >= te_pa_sc_wk_in_tries }
-			debug_log = "TE_SELF_CHECK INCONCLUSIVE pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] readings=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (every reading's market fell by more than half the headquarters' input: other buyers hid it each time; no verdict) date=[TimeKeeper.GetCurrentDate.GetString]"
-			set_global_variable = { name = te_pa_sc_wk_in_done_v2 value = 1 }
+			debug_log = "TE_SELF_CHECK INCONCLUSIVE pa_works_hq_input buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] readings=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (every reading's market fell by more than half the headquarters' input, or rose by over 10 times it: other buyers hid it, or the input is far too large; read the headquarters' input_goods in a save against want) date=[TimeKeeper.GetCurrentDate.GetString]"
+			set_global_variable = { name = te_pa_sc_wk_in_done_v3 value = 1 }
 		}
 		else = {
-			debug_log = "TE_PA_INFO pa_works_hq_input swamped buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (other buyers fell by more than half the input: armed again at the next works' first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_PA_INFO pa_works_hq_input swamped buy_before=[GetGlobalVariable('te_pa_sc_wk_in_before').GetValue|2] buy_after=[GetGlobalVariable('te_pa_sc_wk_in_after').GetValue|2] want=[GetGlobalVariable('te_pa_sc_wk_in_want').GetValue|2] reading=[GetGlobalVariable('te_pa_sc_wk_in_n').GetValue|0] (the market fell by more than half the input, or rose by over 10 times it: armed again at the next works' first refresh) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		remove_global_variable = te_pa_sc_wk_in_armed
 		remove_global_variable = te_pa_sc_wk_in_firm
@@ -451,13 +459,13 @@ te_pa_wk_sc_input = {
 		remove_global_variable = te_pa_sc_wk_in_d
 		remove_global_variable = te_pa_sc_wk_in_half
 		if = {
-			limit = { has_global_variable = te_pa_sc_wk_in_done_v2 }
+			limit = { has_global_variable = te_pa_sc_wk_in_done_v3 }
 			remove_global_variable = te_pa_sc_wk_in_n
 		}
 	}
 	else_if = {
 		limit = {
-			NOT = { has_global_variable = te_pa_sc_wk_in_done_v2 }
+			NOT = { has_global_variable = te_pa_sc_wk_in_done_v3 }
 			NOT = { has_global_variable = te_pa_sc_wk_in_armed }
 			local_var:te_pa_wk_had_in ?= 0
 			scope:te_pa_wk_hq_b = { level >= 1 }
@@ -469,7 +477,7 @@ te_pa_wk_sc_input = {
 		set_global_variable = { name = te_pa_sc_wk_in_armed value = 1 }
 		set_global_variable = { name = te_pa_sc_wk_in_firm value = this }
 		set_global_variable = { name = te_pa_sc_wk_in_before value = scope:te_pa_wk_hq_b.state.market.mg:construction.market_goods_buy_orders }
-		set_global_variable = { name = te_pa_sc_wk_in_want value = { value = var:te_pa_wk_in multiply = te_pa_wk_hq_base } }
+		set_global_variable = { name = te_pa_sc_wk_in_want value = { value = var:te_pa_wk_in multiply = te_pa_wk_hq_base multiply = var:te_pa_wk_staff } }
 	}
 }
 

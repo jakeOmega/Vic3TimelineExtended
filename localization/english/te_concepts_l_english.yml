@@ -410,6 +410,8 @@
  automation_slowdown_modifier:0 "Automation Slowdown"
  automation_slowdown_modifier_desc:0 "The government has slowed automation to address public concerns, maintaining employment at the cost of productivity."
  banking_asset_relief_program_desc:0 "Applies the effects of the Asset Relief Program banking policy."
+ banking_auto_label:0 "Interventions"
+ banking_auto_tt:0 "#header Interventions#!\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours."
  banking_bail_in_regime_desc:0 "Applies the effects of the Bail-in Regime banking policy."
  banking_bank_holiday:0 "Bank Holiday"
  banking_bank_holiday_desc:0 "Applies the effects of the Bank Holiday banking policy."

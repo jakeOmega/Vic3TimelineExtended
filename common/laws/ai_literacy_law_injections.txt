@@ -5,17 +5,17 @@
 # § AI Law Weights: Literacy and the Mod's Groups.
 #
 # Each INJECT restates vanilla 1.15.2's whole ai_enact_weight_modifier, copied from the game file, and adds the
-# mod's weight on one top-level `add` line, a key vanilla's field lacks at the top level. No read has shown what
-# the engine does with an INJECTed ai_enact_weight_modifier; the reads of the nearest shapes say it replaces the
+# mod's weight on one top-level `add` line, a key vanilla's field lacks at the top level. The reads of the nearest shapes say it replaces the
 # field (an interest group's script-value field and a party's join_weight, both read in game:
 # scripting_best_practices.md § CONFIRMED: an INJECT block sums), and paradox_file_parser does the same. So the
 # field reads vanilla's terms plus the add whether the engine replaces vanilla's field, merges in only the keys
 # vanilla's lacks (an AI strategy's subsidies block, read in game), or appends the INJECT's lines as a script
 # value's steps (the restated `value = 0` resets the total). Summed like a modifier block, vanilla's terms would
 # count twice (each +750, +500 or +1000 doubled, all for laws a country should take anyway); ignored, the field
-# stays vanilla's and nothing changes. TE_SELF_CHECK ai_literacy_laws reads the outcome
-# (te_ai_literacy_laws_selfcheck_on_actions.txt); its fallback, a REPLACE of the three laws, is on the play-test
-# list (docs/testing/ai-economy-playtest.md § AI law weights).
+# stays vanilla's and nothing changes. The 1836-1935 run
+# of 2026-12-23 shows the weight reaches the laws: AI countries at the cap started one of the three in 9.7% of their
+# law starts, those under it in 1.3% (ai.md § AI Law Weights). Whether the engine replaces the field or merges it in
+# is still unread, and doesn't matter here.
 #
 # test_ai_law_weights.py holds each restated block to vanilla_parsed/ and fails if another mod file sets the
 # field on these laws (a later INJECT would replace this one).

@@ -168,6 +168,7 @@ Vanilla's `on_diplo_play_subject_backstab_overlord` (from code: a subject fighti
 
 - **The subject, `.90`:** fight for ourselves (+15 liberty desire, `decol_backstab_resolve_modifier`, −20 relations), appeal to the overlord's rivals (`decol_backstab_appeal_modifier`, +20 relations with each), or leave the door open (−15 liberty desire, +15 relations). The AI's weights read `attitude_towards_overlord`, behind `is_ai`, since it is an AI attitude.
 - **The overlord, `.91`:** offer autonomy (Decolonization Negotiations; the subject −20 liberty desire, every other direct subject +5) or make an example of it (Colonial Crackdown; the subject +20, the others −10).
+- A civil war in the overlord counts as its play too: in May 1838 of the 2026-12-23 run the Dutch East Indies' uprising fired the pair for six subjects at once, and the pacts were gone when the options ran. The options change liberty desire only on a country still a subject.
 - `TE_SELF_CHECK decol_backstab_scopes` checks, once a game, that `scope:actor` and `scope:overlord` arrive.
 
 ### A Player's Subject Asks First (2026-12-04)

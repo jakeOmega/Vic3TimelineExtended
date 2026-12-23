@@ -888,6 +888,57 @@ banking_dash_disable_cb_emergency_import_financing = {
 }
 
 # ---------------------------------------------------------------------------
+# Interventions: Manual or Automatic. Ops of the `op` saved scope: 0 Manual,
+# 1 Automatic. On Automatic the entry's monthly pulse draws at most one press a
+# month from the AI's own buttons, weights and gates (banking_auto_monthly,
+# written by scripts/generators/gen_banking_auto.py), and the regulator below
+# stands aside. A variable, so a revolution's winner keeps the setting.
+# ---------------------------------------------------------------------------
+banking_auto_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		te_banking_cycle_running = yes
+		is_player = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		exists = scope:op
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 1 }
+			custom_tooltip = banking_auto_tt_set_on
+			hidden_effect = {
+				set_variable = banking_auto_on
+				if = { limit = { has_variable = banking_reg_above } set_variable = { name = banking_reg_above value = 0 } }
+				if = { limit = { has_variable = banking_reg_below } set_variable = { name = banking_reg_below value = 0 } }
+			}
+		}
+		else = {
+			custom_tooltip = banking_auto_tt_set_off
+			hidden_effect = {
+				if = { limit = { has_variable = banking_auto_on } remove_variable = banking_auto_on }
+			}
+		}
+	}
+}
+
+banking_auto_is_on = {
+	scope = country
+	is_shown = { has_variable = banking_auto_on }
+	ai_is_valid = { always = no }
+	is_valid = { always = no }
+	effect = { }
+}
+
+# ---------------------------------------------------------------------------
 # The delegated regulator (banking_regulator_effects.txt). One interactive
 # handler parameterised by an `op` saved scope, as banking_mon_control_sgui:
 #   0  posture Off           1  posture Crisis Only     2  posture Lean Early
