@@ -3,60 +3,10 @@ BUILDINGS = {
 	s:STATE_ANTIOQUIA = {
 		region_state:CLM = {
 			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CLM" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_ANTIOQUIA = {
-		region_state:CLM = {
-			create_building = {
 				building = "building_naval_administration"
 				add_ownership = { country = { country = "c:CLM" levels = 1 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_ANTOFAGASTA = {
-		region_state:CHL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CHL" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_AREQUIPA = {
-		region_state:PEU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PEU" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_BAJIO = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_BAJO_PARAGUAY = {
-		region_state:PRG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PRG" levels = 3 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
 			}
 		}
 	}
@@ -73,40 +23,10 @@ BUILDINGS = {
 	s:STATE_BUENOS_AIRES = {
 		region_state:ARG = {
 			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 9 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_BUENOS_AIRES = {
-		region_state:ARG = {
-			create_building = {
 				building = "building_naval_administration"
 				add_ownership = { country = { country = "c:ARG" levels = 6 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_CAJAMARCA = {
-		region_state:PEU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PEU" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_CALIFORNIA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 37 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
 			}
 		}
 	}
@@ -120,86 +40,6 @@ BUILDINGS = {
 			}
 		}
 	}
-	s:STATE_CAUCA = {
-		region_state:CLM = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CLM" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_CENTRAL_CUBA = {
-		region_state:CUB = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CUB" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_CORRIENTES = {
-		region_state:ARG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_COSTA_RICA = {
-		region_state:COS = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:COS" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_CUNDINAMARCA = {
-		region_state:CLM = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CLM" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_EASTERN_CUBA = {
-		region_state:CUB = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CUB" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_ECUADOR = {
-		region_state:ECU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ECU" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_FLORIDA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 7 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
 	s:STATE_FLORIDA = {
 		region_state:USA = {
 			create_building = {
@@ -207,36 +47,6 @@ BUILDINGS = {
 				add_ownership = { country = { country = "c:USA" levels = 5 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_GEORGIA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 6 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_GUATEMALA = {
-		region_state:GUA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:GUA" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_HAITI = {
-		region_state:HAI = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:HAI" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
 			}
 		}
 	}
@@ -250,86 +60,6 @@ BUILDINGS = {
 			}
 		}
 	}
-	s:STATE_HONDURAS = {
-		region_state:HON = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:HON" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_ICA = {
-		region_state:PEU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PEU" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_ILLINOIS = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 24 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_JALISCO = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_KENTUCKY = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 3 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_LA_PAMPA = {
-		region_state:ARG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 5 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_LA_PAZ = {
-		region_state:BOL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BOL" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_LIMA = {
-		region_state:PEU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PEU" levels = 3 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
 	s:STATE_LIMA = {
 		region_state:PEU = {
 			create_building = {
@@ -337,36 +67,6 @@ BUILDINGS = {
 				add_ownership = { country = { country = "c:PEU" levels = 2 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_LOS_RIOS = {
-		region_state:CHL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CHL" levels = 3 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_LOUISIANA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_MASSACHUSETTS = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 13 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
 			}
 		}
 	}
@@ -377,66 +77,6 @@ BUILDINGS = {
 				add_ownership = { country = { country = "c:USA" levels = 5 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_MEXICO = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 4 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_MICHIGAN = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 13 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_MINAS_GERAIS = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 4 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_MIRANDA = {
-		region_state:VNZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:VNZ" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_MISSOURI = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 6 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_NEWFOUNDLAND = {
-		region_state:NEW = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:NEW" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
 			}
 		}
 	}
@@ -450,136 +90,6 @@ BUILDINGS = {
 			}
 		}
 	}
-	s:STATE_NEW_JERSEY = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 10 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_NEW_YORK = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 41 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_NICARAGUA = {
-		region_state:NIC = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:NIC" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_NORTH_CAROLINA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 12 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_OHIO = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 30 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_ONTARIO = {
-		region_state:CAN = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CAN" levels = 8 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_PANAMA = {
-		region_state:PNM = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:PNM" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_PARANA = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_PENNSYLVANIA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 26 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_PERNAMBUCO = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_POTOSI = {
-		region_state:BOL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BOL" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_PUERTO_RICO = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 5 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_RIO_DE_JANEIRO = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 6 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
 	s:STATE_RIO_DE_JANEIRO = {
 		region_state:BRZ = {
 			create_building = {
@@ -587,66 +97,6 @@ BUILDINGS = {
 				add_ownership = { country = { country = "c:BRZ" levels = 4 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_RIO_GRANDE = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_RIO_GRANDE_DO_SUL = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 8 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_RIO_NEGRO = {
-		region_state:ARG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_SANTA_CRUZ = {
-		region_state:BOL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BOL" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_SANTA_FE = {
-		region_state:ARG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_SANTIAGO = {
-		region_state:CHL = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CHL" levels = 4 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
 			}
 		}
 	}
@@ -657,106 +107,6 @@ BUILDINGS = {
 				add_ownership = { country = { country = "c:CHL" levels = 3 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_SANTO_DOMINGO = {
-		region_state:DOM = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:DOM" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_SAN_SALVADOR = {
-		region_state:ELS = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ELS" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_SAO_PAULO = {
-		region_state:BRZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:BRZ" levels = 4 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_SONORA = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_TENNESSEE = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 3 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_TEXAS = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 32 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_TUCUMAN = {
-		region_state:ARG = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:ARG" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_nco_incorporation" }
-			}
-		}
-	}
-	s:STATE_URUGUAY = {
-		region_state:URU = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:URU" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_VERACRUZ = {
-		region_state:MEX = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:MEX" levels = 1 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_VIRGINIA = {
-		region_state:USA = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 6 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
 			}
 		}
 	}
@@ -773,40 +123,10 @@ BUILDINGS = {
 	s:STATE_WASHINGTON = {
 		region_state:USA = {
 			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:USA" levels = 5 } }
-				reserves = 1
-				activate_production_methods = { "pm_mobile_warfare_tactics" }
-			}
-		}
-	}
-	s:STATE_WASHINGTON = {
-		region_state:USA = {
-			create_building = {
 				building = "building_naval_administration"
 				add_ownership = { country = { country = "c:USA" levels = 7 } }
 				reserves = 1
 				activate_production_methods = { "pm_simple_sailor_recruitment" }
-			}
-		}
-	}
-	s:STATE_WESTERN_CUBA = {
-		region_state:CUB = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:CUB" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
-			}
-		}
-	}
-	s:STATE_ZULIA = {
-		region_state:VNZ = {
-			create_building = {
-				building = "building_barrack"
-				add_ownership = { country = { country = "c:VNZ" levels = 2 } }
-				reserves = 1
-				activate_production_methods = { "pm_general_training" }
 			}
 		}
 	}

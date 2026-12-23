@@ -37,16 +37,19 @@ in, means the table's ruler or law did not hold: look for a death or a reform fi
   the building model missed a demand.
 - **Vanilla's old events.** None of the technology firsts (`technology_events`, elevators, dynamite) in the first two years:
   the companion adds a false trigger to eight of vanilla's pools. None of the replaced events either (`marx_events.1`,
-  `technology_events.40`); `error.log` should have a `Duplicated event ID` line for each of the 20, and the companion's copy
-  should have won.
+  `technology_events.40`); the logs should have a `Duplicated event ID` line for each of the 20, with the companion's
+  `zz_te_late_start_retired_events.txt` as the previous location. The other way round, vanilla's copy won.
 - **Canals.** Suez, Panama and Kiel are open to ships from the first day.
 - **Java.** No `demog_runaway` line for it: `te_late_start_add_farmland` gave it land.
-- **Armies.** Whether barracks come out at twice the battalions (Henan 128 for 64 in the first test): the formations may
-  bring their own, on top of `history/buildings`.
-- **Armies.** Barracks full, and no army disbanded in the first month.
+- **Armies.** `TE_LATE_START barracks OK` for the ten largest garrisons. In the first test they came out double (Henan 128
+  for 64 battalions), because battalions bring their own barracks. `under` means they don't, and `build_people.py` should
+  write them out again.
+- **Armies.** Barracks full, on the best training method each country knows, and no army disbanded in the first month.
 - **Journal.** Any entry about the 19th century that still shows. Retire it in `te_late_start_retired_entries.txt`.
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
+- **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
+  and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.

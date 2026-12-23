@@ -1,7 +1,7 @@
 # Leaders, armies and navies, 1946: the method
 
 Phase 3's two tables in `data/`: who led each country on January 1, 1946, and what it had under arms. `tools/build_people.py`
-checks them and writes the characters, formations, barracks and naval bases; `report` shows what each country has.
+checks them and writes the characters, formations and naval bases (battalions bring their own barracks); `report` shows what each country has.
 The United States rows in `americas.csv` are the worked example. Treaties, power blocs and relations are written
 by hand in `common/history/`, so leave them out.
 

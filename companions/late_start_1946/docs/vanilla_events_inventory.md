@@ -25,7 +25,7 @@ The table of all 2,407 events is [data/vanilla_events.csv](../data/vanilla_event
 
 1. **Set a flag** the event already reads, in `common/history/extra_history.txt`. This is how the companion closes entries today, and it is the safest. Each flag below was checked for what else reads it, in vanilla and in the main mod.
 2. **Close a pool.** Vanilla's timed events sit in named on_actions, and the pools below have no trigger of their own. The companion can add one in its own file: `tech_monthly_events = { trigger = { always = no } }`. Paradox's `_on_actions.md` allows a second file to add a trigger where the first has none. **We haven't tried it in the game**, so check the log after the first run. Never do this to `on_yearly_events` or the country pulses: they carry the main mod's events.
-3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads first wins, so the stub's file name has to sort before vanilla's (`00_...`). That order rests on one earlier observation, within one mod; it logs a `Duplicated event ID` line for each stub. Test one before writing all 20.
+3. **Replace the event** with a stub of the same id and `trigger = { always = no }`. The copy the game reads first wins. In every log so far a mod's `te_...` file was read before vanilla's `misc_...`, so either mods come first or names run backward: the stubs' file is called `zz_...`, which wins both ways. It logs a `Duplicated event ID` line for each stub, with the stub as the previous location when it won.
 
 ## Disable: whole pools
 

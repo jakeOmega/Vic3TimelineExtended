@@ -313,6 +313,10 @@ class PeopleTest(unittest.TestCase):
             found = self.people.force_problems(self.ARMY | {column: value})
             self.assertTrue(any(said in line for line in found), (column, found))
 
+    def test_battalions_are_left_to_bring_their_own_barracks(self):
+        for path in (MOD / "common" / "history" / "buildings").glob("*.txt"):
+            self.assertNotIn("building_barrack", path.read_text(encoding="utf-8-sig"), path.name)
+
     def test_an_army_is_shared_out_whole(self):
         units = self.people.battalions(self.ARMY)
         self.assertEqual(100, sum(units.values()))

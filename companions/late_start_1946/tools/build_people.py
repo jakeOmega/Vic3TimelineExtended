@@ -49,8 +49,6 @@ SHIPS = {
     "submarine": (("submarine",), 4, 200),
     "transport": (("troop_ship", "early_troop_ship"), 4, 200),
 }
-TRAINING = (("pm_mobile_warfare_tactics", "mobile_armor"), ("pm_nco_incorporation", "nco_training"),
-            ("pm_general_training", "general_staff"), ("pm_no_organization", ""))
 
 
 @cache
@@ -194,15 +192,20 @@ def barracks_limit(tag: str) -> int:
                if isinstance(m, dict) and "state_building_barrack_max_level_add" in m)
 
 
-def barracks_problems() -> list[str]:
+def wanted_barracks() -> dict[tuple[str, str], int]:
+    """{(country, state): battalions raised there}."""
     wanted: dict[tuple[str, str], int] = defaultdict(int)
     for group in GROUPS:
         for row in build_nations.read_rows("forces", group):
             if row["kind"] == "army" and row["tag"] in nations():
                 for (state, _), n in battalions(row).items():
                     wanted[row["tag"], state] += n
+    return wanted
+
+
+def barracks_problems() -> list[str]:
     return [f"forces: {tag} raises {n} battalions in {state}, over the {barracks_limit(tag)} its laws allow"
-            for (tag, state), n in sorted(wanted.items()) if n > barracks_limit(tag)]
+            for (tag, state), n in sorted(wanted_barracks().items()) if n > barracks_limit(tag)]
 
 
 def leader_problems(row: dict[str, str]) -> list[str]:
@@ -313,6 +316,15 @@ def checks(rulers: dict[str, str]) -> str:
             lines += ["\t\tif = {", f"\t\t\tlimit = {{ NOT = {{ has_law_or_variant = law_type:{law} }} }}",
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
+    lines += ["}", "", "# A month in: whether the largest garrisons have a level of barracks for each battalion, no more and no fewer",
+              "te_late_start_log_barracks = {"]
+    for (tag, state), n in sorted(wanted_barracks().items(), key=lambda entry: (-entry[1], entry[0]))[:10]:
+        lines += [f"\ts:STATE_{state}.region_state:{tag} ?= {{", "\t\tif = {",
+                  f"\t\t\tlimit = {{ has_building = building_barrack b:building_barrack.level = {n} }}",
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks OK {tag} {state} {n}"', "\t\t}", "\t\telse_if = {",
+                  f"\t\t\tlimit = {{ has_building = building_barrack b:building_barrack.level > {n} }}",
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks over {tag} {state} {n}"', "\t\t}", "\t\telse = {",
+                  f'\t\t\tdebug_log = "TE_LATE_START barracks under {tag} {state} {n}"', "\t\t}", "\t}"]
     return "\n".join([*lines, "}", ""])
 
 
@@ -378,7 +390,7 @@ def outputs() -> dict[Path, str]:
             found[common / "history" / "characters" / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
         if not forces:
             continue
-        lines, barracks = [STAMP, "MILITARY_FORMATIONS = {"], defaultdict(int)
+        lines, harbors = [STAMP, "MILITARY_FORMATIONS = {"], defaultdict(int)
         for i, row in enumerate(forces):
             tag = row["tag"]
             scope = f"te_late_start_{tag}_{i}"
@@ -387,28 +399,27 @@ def outputs() -> dict[Path, str]:
             if row["kind"] == "army":
                 for (state, unit), n in battalions(row).items():
                     lines.append(f"\t\t\tcombat_unit = {{ type = unit_type:{unit} state_region = s:STATE_{state} count = {n} }}")
-                    barracks[state, tag, "building_barrack"] += n
             else:
                 crew = 0
                 for ship, n in fleet(row).items():
                     lines.append(f"\t\t\tship = {{ type = ship_type:{ship} count = {n} }}")
                     crew += n * next(c for options, _, c in SHIPS.values() if ship.removeprefix("ship_type_") in options)
                 for state, n in split(max(1, round(crew / 1000)), amounts(row["raised"]) or {row["base"]: 1}).items():
-                    barracks[state, tag, "building_naval_administration"] += n
+                    harbors[state, tag] += n
             lines += [f"\t\t\tsave_scope_as = {scope}", "\t\t}"]
             if row["commander"]:
                 lines += [f"\t\tcreate_character = {{ template = {made[tag, row['commander']]} save_scope_as = {scope}_commander }}",
                           f"\t\tscope:{scope}_commander = {{ transfer_to_formation = scope:{scope} }}"]
             lines.append("\t}")
         found[common / "history" / "military_formations" / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
+        # An army's battalions bring their barracks with them: vanilla never gives a state both. Naval bases it writes out
         lines = [STAMP, "BUILDINGS = {"]
-        for (state, tag, building), levels in sorted(barracks.items()):
-            method = "pm_simple_sailor_recruitment" if building == "building_naval_administration" else next(
-                pm for pm, tech in TRAINING if not tech or tech in nations()[tag][1])
+        for (state, tag), levels in sorted(harbors.items()):
             lines += [f"\ts:STATE_{state} = {{", f"\t\tregion_state:{tag} = {{", "\t\t\tcreate_building = {",
-                      f'\t\t\t\tbuilding = "{building}"',
+                      '\t\t\t\tbuilding = "building_naval_administration"',
                       f'\t\t\t\tadd_ownership = {{ country = {{ country = "c:{tag}" levels = {levels} }} }}',
-                      "\t\t\t\treserves = 1", f'\t\t\t\tactivate_production_methods = {{ "{method}" }}', "\t\t\t}", "\t\t}", "\t}"]
+                      "\t\t\t\treserves = 1", '\t\t\t\tactivate_production_methods = { "pm_simple_sailor_recruitment" }',
+                      "\t\t\t}", "\t\t}", "\t}"]
         found[common / "history" / "buildings" / f"te_late_start_{group}_forces.txt"] = "\n".join([*lines, "}", ""])
     if rulers:
         found[common / "scripted_effects" / "te_late_start_checks.txt"] = checks(rulers)

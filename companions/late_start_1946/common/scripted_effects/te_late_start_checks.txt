@@ -3032,3 +3032,137 @@ te_late_start_log_laws = {
 		}
 	}
 }
+
+# A month in: whether the largest garrisons have a level of barracks for each battalion, no more and no fewer
+te_late_start_log_barracks = {
+	s:STATE_HENAN.region_state:CHI ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 64 }
+			debug_log = "TE_LATE_START barracks OK CHI HENAN 64"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 64 }
+			debug_log = "TE_LATE_START barracks over CHI HENAN 64"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under CHI HENAN 64"
+		}
+	}
+	s:STATE_SHANDONG.region_state:PCN ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 56 }
+			debug_log = "TE_LATE_START barracks OK PCN SHANDONG 56"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 56 }
+			debug_log = "TE_LATE_START barracks over PCN SHANDONG 56"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under PCN SHANDONG 56"
+		}
+	}
+	s:STATE_HOME_COUNTIES.region_state:GBR ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 54 }
+			debug_log = "TE_LATE_START barracks OK GBR HOME_COUNTIES 54"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 54 }
+			debug_log = "TE_LATE_START barracks over GBR HOME_COUNTIES 54"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under GBR HOME_COUNTIES 54"
+		}
+	}
+	s:STATE_ZHILI.region_state:PCN ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 45 }
+			debug_log = "TE_LATE_START barracks OK PCN ZHILI 45"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 45 }
+			debug_log = "TE_LATE_START barracks over PCN ZHILI 45"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under PCN ZHILI 45"
+		}
+	}
+	s:STATE_CHONGQING.region_state:CHI ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 43 }
+			debug_log = "TE_LATE_START barracks OK CHI CHONGQING 43"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 43 }
+			debug_log = "TE_LATE_START barracks over CHI CHONGQING 43"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under CHI CHONGQING 43"
+		}
+	}
+	s:STATE_NEW_YORK.region_state:USA ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 41 }
+			debug_log = "TE_LATE_START barracks OK USA NEW_YORK 41"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 41 }
+			debug_log = "TE_LATE_START barracks over USA NEW_YORK 41"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under USA NEW_YORK 41"
+		}
+	}
+	s:STATE_HUNAN.region_state:CHI ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 39 }
+			debug_log = "TE_LATE_START barracks OK CHI HUNAN 39"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 39 }
+			debug_log = "TE_LATE_START barracks over CHI HUNAN 39"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under CHI HUNAN 39"
+		}
+	}
+	s:STATE_SHANXI.region_state:CHI ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 39 }
+			debug_log = "TE_LATE_START barracks OK CHI SHANXI 39"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 39 }
+			debug_log = "TE_LATE_START barracks over CHI SHANXI 39"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under CHI SHANXI 39"
+		}
+	}
+	s:STATE_CALIFORNIA.region_state:USA ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 37 }
+			debug_log = "TE_LATE_START barracks OK USA CALIFORNIA 37"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 37 }
+			debug_log = "TE_LATE_START barracks over USA CALIFORNIA 37"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under USA CALIFORNIA 37"
+		}
+	}
+	s:STATE_JIANGSU.region_state:PCN ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 36 }
+			debug_log = "TE_LATE_START barracks OK PCN JIANGSU 36"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 36 }
+			debug_log = "TE_LATE_START barracks over PCN JIANGSU 36"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks under PCN JIANGSU 36"
+		}
+	}
+}

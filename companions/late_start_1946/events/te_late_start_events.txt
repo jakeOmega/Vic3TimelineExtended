@@ -5,6 +5,7 @@
 # 1 Iran evacuated  2 Tabriz  3 Trieste  4 India  5 Palestine  6, 7 Germany  8, 9 Indonesia
 # 10 to 17 NATO: 10 the United States decides  11 a country is invited  12 Britain is invited while it leads a bloc
 # 16 Britain and France are offered pacts instead  13, 14, 15, 17 hidden steps
+# 18 Newfoundland votes  19 Canada answers it
 
 te_late_start.1 = {
 	# REVIEWED 2026-12-23 (system_ungated): the UN has stood since October 1945 in this start, whatever the UN rule says
@@ -973,5 +974,102 @@ te_late_start.17 = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_nato country=[THIS.GetCountry.GetTagName] accepted and is not a member a month later (join_power_bloc failed, or it left at once)"
 			}
 		}
+	}
+}
+
+te_late_start.18 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.18.t
+	desc = te_late_start.18.d
+	flavor = te_late_start.18.f
+
+	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = {
+		c:NEW ?= this
+		exists = c:GBR
+		is_subject_of = c:GBR
+		is_subject_type = subject_type_colony
+		exists = c:CAN
+	}
+
+	option = {
+		name = te_late_start.18.a
+		default_option = yes
+		custom_tooltip = te_late_start_newfoundland_asks
+		hidden_effect = {
+			c:CAN = { trigger_event = { id = te_late_start.19 days = 270 popup = yes } }
+		}
+		if = {
+			limit = { exists = c:CAN }
+			change_relations = { country = c:CAN value = 20 }
+		}
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.18.b
+		te_late_start_newfoundland_governs_itself = yes
+		if = {
+			limit = { exists = c:CAN }
+			change_relations = { country = c:CAN value = -10 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = {
+		name = te_late_start.18.c
+		custom_tooltip = te_late_start_newfoundland_stays
+		add_radicals = { value = 0.15 }
+		ai_chance = { base = 1 }
+	}
+}
+
+te_late_start.19 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_late_start.19.t
+	desc = te_late_start.19.d
+	flavor = te_late_start.19.f
+
+	event_image = { texture = "gfx/event_pictures/movement_signing_ceremony.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): cancels when Newfoundland is no longer Britain's to give. te_late_start.18, the one call, tests the same three things when it queues this
+		c:CAN ?= this
+		exists = c:GBR
+		c:NEW ?= { is_subject_of = c:GBR }
+	}
+
+	option = {
+		name = te_late_start.19.a
+		default_option = yes
+		annex_with_incorporation = c:NEW
+		te_late_start_unrest_in_newfoundland = yes
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_late_start.19.b
+		c:NEW = { te_late_start_newfoundland_governs_itself = yes }
+		if = {
+			limit = { exists = c:NEW }
+			change_relations = { country = c:NEW value = -30 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -10 }
+		}
+		ai_chance = { base = 1 }
 	}
 }

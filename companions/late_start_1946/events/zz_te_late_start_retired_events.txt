@@ -1,5 +1,7 @@
-﻿# Vanilla events of another century that no flag closes: the same ids again, with a trigger that is never true. The first
-# copy the game reads wins, so this file's name has to sort before vanilla's. It logs a "Duplicated event ID" line for each.
+﻿# Vanilla events of another century that no flag closes: the same ids again, with a trigger that is never true. The game
+# keeps the first copy it reads. In every log so far it had read events/te_formation_overrides.txt before vanilla's
+# events/misc_unifications.txt: either mods come first, or names run backward from z. This file's name suits both. It logs
+# a "Duplicated event ID" line for each, which should give this file as the "Previous Location".
 # The list and the reasons are in data/vanilla_events.csv and docs/vanilla_events_inventory.md.
 
 namespace = amazonas

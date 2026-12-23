@@ -743,3 +743,17 @@ REPLACE:je_serial_killer = {
 		always = no
 	}
 }
+
+# The confederation of 1867. Newfoundland's vote on joining Canada has its own events (te_late_start.18 and .19).
+REPLACE:je_canada = {
+	icon = "gfx/interface/icons/event_icons/waving_flag.dds"
+	group = je_group_global_international_situations
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}

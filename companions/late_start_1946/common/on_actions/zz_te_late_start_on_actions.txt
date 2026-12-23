@@ -21,6 +21,7 @@ te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_restore_rulers = yes
 		te_late_start_add_farmland = yes
+		te_late_start_train_armies = yes
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
@@ -137,6 +138,7 @@ te_late_start_selfcheck_month = {
 			debug_log = "TE_SELF_CHECK OK late_start_month date=[TimeKeeper.GetCurrentDate.GetString]"
 			te_late_start_log_rulers = yes
 			te_late_start_log_laws = yes
+			te_late_start_log_barracks = yes
 			# Balance, for tuning tools/build_economy.py: money, people, standard of living
 			c:USA ?= { te_late_start_log_balance = yes }
 			c:GBR ?= { te_late_start_log_balance = yes }
@@ -353,6 +355,16 @@ te_late_start_settlements = {
 			}
 			set_global_variable = te_late_start_sent_9
 			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
+		}
+		# The second ballot was on July 22, 1948, and Newfoundland was Canadian from March 31, 1949
+		if = {
+			limit = {
+				game_date >= 1948.7.1
+				NOT = { has_global_variable = te_late_start_sent_18 }
+				exists = c:NEW
+			}
+			set_global_variable = te_late_start_sent_18
+			c:NEW = { trigger_event = { id = te_late_start.18 popup = yes } }
 		}
 		# NATO was signed on April 4, 1949. The offer waits for a Soviet bloc to stand against, and needs the DLC for blocs
 		if = {

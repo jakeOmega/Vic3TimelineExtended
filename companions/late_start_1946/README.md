@@ -49,15 +49,16 @@ country released later keeps an old culture that nobody has.
 ## Leaders and forces
 
 `data/leaders/` and `data/forces/` hold who led each country and what it had under arms, and `tools/build_people.py`
-writes the characters, formations, barracks and naval bases. [docs/people_method.md](docs/people_method.md) has the
-rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
+writes the characters, formations and naval bases (battalions bring their own barracks).
+[docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
 
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
-- `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany and Indonesia. The monthly pulse in
-  `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first option is what
-  happened, and the AI nearly always takes it. The effects are in `common/scripted_effects/te_late_start_settlements.txt`.
+- `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany, Indonesia and Newfoundland.
+  The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
+  option is what happened, and the AI nearly always takes it. The effects are in
+  `common/scripted_effects/te_late_start_settlements.txt`.
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
@@ -68,7 +69,7 @@ rules. Run `build_economy.py` after a change to `data/forces/`, because arms fac
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
-- `events/00_000_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do the
+- `events/zz_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do the
   same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch

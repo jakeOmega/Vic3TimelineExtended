@@ -5480,6 +5480,10 @@ When debugging a calculation chain in a running game (a multi-step script-value 
 
 **Always investigate log noise alongside instrumentation.** If `debug.log` is dominated by an unrelated error (the `Could not find texture` flood from an empty-icon modifier was the killer in this session), fix the noise source FIRST or the snapshot data won't survive long enough to read. `curl 'http://localhost:8950/logs/debug?summary=true'` shows the category breakdown — if one category dominates, find and fix it before relying on log-based debugging.
 
+## History Battalions Bring Their Own Barracks
+
+A `combat_unit` in `common/history/military_formations` builds the barracks it needs. Write `building_barrack` in `common/history/buildings` for the same state as well and the levels add up: the 1946 companion's first test game had 128 levels in Henan for 64 battalions. Vanilla 1.15.3 never gives one state both: of 248 states with battalions in its Europe, Asia and North America files, none has a barracks in the building files, which list them only in other states. Those barracks start on the oldest training method, so an effect at the start has to move them on. Ships are the other way round: vanilla writes `building_naval_administration` out for nearly every country with a fleet.
+
 ## Building Lifecycle Effect Gotchas
 
 - **`create_building` on an existing building of the same type does not set its level, and in some cases adds to it** (see the observations below). A "reset this site to level 1" helper that does `if = { has_building = X if = { level < 1 } remove_building = X }` then unconditionally `create_building = { building = X level = 1 }` will end up *incrementing* the existing N-level building by 1 each call instead of resetting it. For a true set-to-level-N pattern, always `remove_building` first (when present and at the wrong level), then `create_building`:

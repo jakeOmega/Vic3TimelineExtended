@@ -329,3 +329,24 @@ te_late_start_american_pact = {
 		}
 	}
 }
+
+# Country scope (Newfoundland): a dominion like Canada, with the parliament it gave up in 1934
+te_late_start_newfoundland_governs_itself = {
+	custom_tooltip = te_late_start_newfoundland_dominion
+	hidden_effect = {
+		if = {
+			limit = { is_subject_type = subject_type_colony }
+			change_subject_type = subject_type_dominion
+		}
+		te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
+		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
+	}
+}
+
+# Country scope (Canada), once Newfoundland is in: 48 in 100 had voted against
+te_late_start_unrest_in_newfoundland = {
+	every_scope_state = {
+		limit = { state_region = s:STATE_NEWFOUNDLAND }
+		add_radicals_in_state = { value = 0.2 }
+	}
+}

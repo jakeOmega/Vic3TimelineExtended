@@ -5,8 +5,8 @@ and the political movements, formable countries, scripts and characters with a h
 can happen in the 1946 setup and what to do about it. Vanilla's events have an inventory of their own.
 
 Everything marked `disable`, `adjust` or `rework` has since been closed or fixed as its row says (`status` is from before),
-except `je_canada`, which stays until Newfoundland's vote is scripted, and `je_dreyfus_affair`, `je_amazonas` and the
-positivists, which are closed at their events. The royalist movements are closed by `monarchy_stamped_out_var` on France
+except `je_dreyfus_affair`, `je_amazonas` and the positivists, which are closed at their events. Newfoundland's vote on
+joining Canada (`te_late_start.18`) does what `je_canada` was kept for. The royalist movements are closed by `monarchy_stamped_out_var` on France
 and Portugal rather than by replacing them, and Nightingale is left alone.
 
 ## Columns
