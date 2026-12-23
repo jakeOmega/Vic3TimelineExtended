@@ -58,10 +58,12 @@ Sources: [Rosstat](https://rosstat.gov.ru/storage/mediabank/VOV_ENG(1).pdf), p. 
 
 ## What it does to the workforce
 
-The census sets each country's workforce from its ages only from the first step, in 1947. At the start every country has
-the share its laws and technology give. `build_ages.py report` (needs SciPy) lists every country. Workers to 100 people:
+Every country's people open with about 25 workers to 100, the game's own base share, whatever their ages. Through 1946
+the laws and technology pull that toward the first column. From each state's first step in 1947 the census takes over and
+pulls it toward its own aim, about half the gap a year. So the aim, not the ages, is most of the change: the United States
+goes from 25 to about 34 either way. `build_ages.py report` (needs SciPy) lists every country. Workers to 100 people:
 
-| | As a game opens | The census's aim, made-up ages | The census's aim, 1946 ages | Births less deaths per 1,000, made-up and 1946 | Conscription pool |
+| | The laws' aim, 1946 | The census's aim, made-up ages | The census's aim, 1946 ages | Births less deaths per 1,000, made-up and 1946 | Conscription pool |
 |---|---|---|---|---|---|
 | United States | 42.5 | 33.1 | 33.9 | -12.6 to +2.8 | +15% |
 | Soviet Union | 37.5 | 31.2 | 29.9 | 9.1 to 12.5 | -16% |
