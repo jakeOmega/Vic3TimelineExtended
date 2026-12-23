@@ -245,6 +245,8 @@ _GUI_SYSTEMS = {
     "demog": "demographics_icons",
     # Private Actors (docs/systems/mod_systems/private_actors.md): the tab, the window, the state card and the alerts.
     "pa": "private_actors_icons",
+    # Luminaries (the Nation tab's section, the World window) and the World Events window.
+    "lum": "luminaries_icons",
 }
 _GUI_FILES = {
     "banking": ("gui/journal_entry_widgets/banking_dashboard_widget.gui",),
@@ -259,6 +261,7 @@ _GUI_FILES = {
     "demog": ("gui/te_demographics_widgets.gui",),
     # the Private Actors GUI library, by area (gui/te_pa_widgets.gui lists it)
     "pa": tuple(f"gui/te_pa_{area}.gui" for area in ("widgets", "tab", "window", "cards", "grants", "movement")),
+    "lum": ("gui/te_luminaries.gui", "gui/te_world_events.gui"),
 }
 
 # folder/size/mode/fill/style drive rendering and composing. A category that
@@ -486,12 +489,13 @@ CATEGORIES = {
         folder="war_goals", size=160, mode="cutout", fill=0.86, grade_strength=0.5,
         entity_dir="common/diplomatic_plays", field="texture",
         style="{subject}, one chunky readable object, " + PAINTED),
-    # The custom religions, one icon per heritage. Not rendered yet, and the size and
-    # layout are guesses: measure vanilla's religion_icons before the first render.
+    # The custom religions, one icon per heritage. Vanilla's 17 are 256 px: one emblem each, carved in weathered
+    # stone or aged metal, on transparency. Measured on 14 (2026-12-22): they span 0.83-0.96 of the side
+    # (median 0.93), centred, dark and nearly grey (median saturation 0.18, value 0.38).
     "religion": dict(
-        folder="religion_icons", size=100, mode="cutout", fill=0.92,
+        folder="religion_icons", size=256, mode="cutout", fill=0.93,
         entity_dir="common/religions", field="icon",
-        style=("{subject}, one compact bold object, simple chunky silhouette, " + PAINTED)),
+        style=("{subject}, one compact bold emblem in weathered carved relief, simple chunky silhouette, " + PAINTED)),
     "journal_entry": dict(
         folder="event_icons", size=150, mode="cutout", fill=0.89, panel_preview=True,
         entity_dir="common/journal_entries", field="icon",
@@ -1605,19 +1609,19 @@ ICONS: dict[str, dict[str, dict]] = {
         "law_prescribed_form": {"subject": "a row of identical plain grey artist's mannequins standing shoulder to shoulder on one long wooden stand", "seed": 1},
         # Migration (a vanilla group): the first three borrow Migration Controls' icon until these are painted, the
         # last Closed Borders'.
-        "law_border_inspection": {"subject": "a brass stethoscope lying across an open passenger ledger", "seed": None},
+        "law_border_inspection": {"subject": "a brass stethoscope lying across a thick closed leather ledger with an iron border-post stamp beside it", "seed": None},
         "law_guest_workers": {"subject": "a worn cardboard suitcase tied with string, a steel miner's helmet resting on top of it", "seed": None},
-        "law_selective_immigration": {"subject": "a closed passport lying on a rolled diploma tied with a ribbon", "seed": None},
-        "law_national_quotas": {"subject": "an iron turnstile gate standing beside a tall stack of paper tickets", "seed": None},
+        "law_selective_immigration": {"subject": "a small closed passport booklet with a plain band, lying on a thick rolled diploma tied with a wide ribbon", "seed": None},
+        "law_national_quotas": {"subject": "a heavy iron turnstile with three thick arms beside a tall stack of plain wooden tokens", "seed": None},
         # Children's Rights (a vanilla group): borrows Compulsory Primary School's icon until this is painted.
-        "law_compulsory_secondary_education": {"subject": "a pair of brass drawing compasses and a wooden set square lying on a thick closed geometry textbook", "seed": None},
+        "law_compulsory_secondary_education": {"subject": "a pair of thick brass drawing compasses and a wooden set square lying on a thick plain closed leather book", "seed": None},
         # Labor Associations (a vanilla group): borrows Right to Associate's icon until it is painted.
-        "law_sectoral_bargaining": {"subject": "two fountain pens crossed over one thick bound agreement with a red ribbon marker", "seed": None},
+        "law_sectoral_bargaining": {"subject": "two thick fountain pens crossed over one thick closed leather-bound agreement with a wide ribbon marker", "seed": None},
         # Citizenship (a vanilla group): they borrow State Religion's, National Guard's and Wealth Voting's icons
         # until painted.
-        "law_confessional_citizenship": {"subject": "a closed prayer book resting on a folded passport, a string of prayer beads looped around both", "seed": None},
-        "law_service_citizenship": {"subject": "a passport tucked into the open breast pocket of a folded soldier's tunic, a plain brass medal pinned beside it", "seed": None},
-        "law_proprietary_citizenship": {"subject": "a passport lying on a rolled property deed with a red wax seal, a heavy iron house key on top", "seed": None},
+        "law_confessional_citizenship": {"subject": "a thick closed leather book with a brass clasp resting on a small closed passport booklet, a string of large wooden prayer beads looped around both", "seed": None},
+        "law_service_citizenship": {"subject": "a small closed passport booklet lying on a neatly folded soldier's tunic with brass buttons, a plain round brass medal on a ribbon beside it", "seed": None},
+        "law_proprietary_citizenship": {"subject": "a small closed passport booklet lying on a thick rolled deed with a round wax seal, a large heavy iron house key on top", "seed": None},
         # Inheritance Laws
         "law_equal_inheritance": {"subject": "a long crusty loaf of bread cut into identical even slices on a wooden board", "seed": 2},
         # 2026-10-08 redesign (#822). Testation: a pen lying across the scroll
@@ -2179,13 +2183,13 @@ ICONS: dict[str, dict[str, dict]] = {
     # The custom religions, on vanilla's icons until these are rendered (owner, 2026-12-22):
     # one per heritage, none of them an existing faith's own emblem.
     "religion": {
-        "custom_religion_christian": {"subject": "a stout golden shepherd's crook crossed with a thick lit candle", "seed": None},
-        "custom_religion_muslim": {"subject": "a brass mosque lantern with pierced star-shaped panes glowing green", "seed": None},
-        "custom_religion_jewish": {"subject": "an open parchment scroll on two thick carved wooden rollers with silver finials", "seed": None},
-        "custom_religion_eastern": {"subject": "a round three-legged bronze incense burner with a curl of thick grey smoke", "seed": None},
-        "custom_religion_animist": {"subject": "a carved wooden spirit mask with a ring of large colorful feathers", "seed": None},
-        "custom_religion_buddhist": {"subject": "a large open pink lotus flower with a golden heart", "seed": None},
-        "custom_religion_custom": {"subject": "a golden sunburst disc with one large blue gemstone in the middle", "seed": None},
+        "custom_religion_christian": {"subject": "a thick aged bronze shepherd's crook crossed with a thick lit candle", "seed": None},
+        "custom_religion_muslim": {"subject": "a stout aged brass mosque lantern with dark green glass panes and a domed top", "seed": None},
+        "custom_religion_jewish": {"subject": "a thick closed scroll of dark tan parchment on two carved dark wooden rollers with silver finials, tied with a wide blue cloth band", "seed": None},
+        "custom_religion_eastern": {"subject": "a round three-legged incense burner of green weathered bronze with two upright handles and a domed lid", "seed": None},
+        "custom_religion_animist": {"subject": "a broad carved wooden spirit mask ringed by large thick feathers in muted red and green", "seed": None},
+        "custom_religion_buddhist": {"subject": "a large open lotus flower carved in stone with dusky pink petals and an aged gold heart", "seed": None},
+        "custom_religion_custom": {"subject": "a thick aged gold sunburst disc with one large dark blue gemstone in the middle", "seed": None},
     },
     # Batch 5: the mod's diplomatic plays on a vanilla war goal's picture.
     "war_goal": {
@@ -3874,6 +3878,32 @@ ICONS: dict[str, dict[str, dict]] = {
     # Demographics (demographics_gui_icons.md): the Leading Cause of Death cell, 44 px, shows
     # the leading cause's own icon (te_dg_dc_lead), the headstone until the first count.
     # The keys follow the pie's textures (pie_<cause>.dds).
+    # Luminaries and the World Events window, which borrowed Cultural Hegemony's specialty icons and the UN's
+    # peacekeepers. Drawn at 24-44 px; "leaving" and "bids_open" are also the two top-bar alerts' pictures.
+    "lum": {
+        "scientist": {"subject": "a thick polished brass telescope on a short wooden tripod, seen at an angle", "seed": None,
+                      "now": f"{_GI}/ch_icons/specialty_science.dds"},
+        "artist": {"subject": "a round brown clay jar holding three thick paintbrushes with red, blue and yellow tips", "seed": None,
+                   "now": f"{_GI}/ch_icons/specialty_art.dds"},
+        "world": {"subject": "a small globe showing the Earth's green continents and blue oceans, on a brass stand, with one thick gold laurel branch curving around its foot", "seed": None,
+                  "now": f"{_GI}/ch_icons/specialty_tourism.dds"},
+        "next": {"subject": "a thick five-pointed gold star resting in an open dark blue velvet jewel box", "seed": None,
+                 "now": f"{_GI}/ch_icons/foremost.dds"},
+        "leaving": {"subject": "a packed brown leather suitcase with a rolled blue blueprint strapped to its top", "seed": None,
+                    "now": f"{_GI}/ch_icons/specialty_science.dds"},
+        "fair": {"subject": "a wide grand exhibition hall with a big round green copper dome and tall arched blue windows", "seed": None,
+                 "now": f"{_GI}/ch_icons/specialty_industry.dds"},
+        "games": {"subject": "a thick bronze torch with a large orange flame, crossed with a green olive branch", "seed": None,
+                  "now": f"{_GI}/ch_icons/specialty_ideology.dds"},
+        "cup": {"subject": "a large gold trophy cup with two thick handles, an old brown leather football leaning against its base", "seed": None,
+                "now": f"{_GI}/ch_icons/specialty_sport.dds"},
+        "prize": {"subject": "a large round gold medal stamped with a plain star, hanging from a wide dark red ribbon", "seed": None,
+                  "now": f"{_GI}/ch_icons/foremost.dds"},
+        "peace": {"subject": "a plump slate-blue dove with folded wings holding a thick green olive branch in its beak", "seed": None,
+                  "now": f"{_GI}/un_icons/topic_peacekeepers.dds"},
+        "bids_open": {"subject": "a thick closed tan envelope with a big round red wax seal, a small gold trophy cup standing in front of it", "seed": None,
+                      "now": f"{_GI}/ch_icons/specialty_industry.dds"},
+    },
     "demog": {
         # s0 lost its pale face in the cut-out.
         "ov_leading_cause": {"subject": "a rounded grey granite headstone with a perfectly plain smooth face, a small bunch of red flowers at its foot on a patch of green grass", "seed": 2,
@@ -3915,6 +3945,21 @@ ICONS: dict[str, dict[str, dict]] = {
                            "now": f"{_GI}/institution_icons/institution_ministry_of_labor.dds"},
         "ov_gini": {"subject": "three stacks of plain gold coins each stamped with a small star, one stack tall and two short", "seed": 0,
                     "now": f"{_GI}/generic_icons/money.dds"},
+        # The Skills section's six (demographics_gui_icons.md § Skill icons): 44 px in a cell, 24 px beside a
+        # profession. Letters, Science and Commerce keep clear of Cultural Hegemony's specialties, whose book,
+        # microscope and scales stood in for them.
+        "skill_letters": {"subject": "a round brass inkwell with one large bright red feather quill standing in it, beside a thick closed brown book", "seed": None,
+                          "now": f"{_GI}/ch_icons/specialty_language.dds"},
+        "skill_science": {"subject": "a stout round laboratory flask filled to the neck with bright blue liquid, a brown cork in its neck", "seed": None,
+                          "now": f"{_GI}/ch_icons/specialty_science.dds"},
+        "skill_mechanics": {"subject": "a large thick steel gear with a heavy adjustable wrench lying across it", "seed": None,
+                            "now": f"{_GI}/ch_icons/specialty_industry.dds"},
+        "skill_crafts": {"subject": "a chunky wooden mallet crossed with a thick steel chisel with a red wooden handle", "seed": None,
+                         "now": f"{_GI}/goods_icons/tools.dds"},
+        "skill_commerce": {"subject": "a fat brown leather coin purse, open, spilling plain gold coins each stamped with a small star", "seed": None,
+                           "now": f"{_GI}/ch_icons/specialty_commerce.dds"},
+        "skill_command": {"subject": "a thick marshal's baton in dark red velvet with gold ends, lying across a folded green map", "seed": None,
+                          "now": f"{_GI}/ch_icons/specialty_martial.dds"},
     },
     "demog_pip": {
         # s0 came out broken.
