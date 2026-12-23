@@ -467,6 +467,35 @@ te_mon_fx_export_edge_pct = {
 	multiply = 1.25
 }
 
+# Country scope: inflation and expected inflation as the bank's panel prints them. The one-decimal format cuts toward
+# zero, so a figure between -0.1 and 0 would print "-0.0%": it is shown as 0.
+te_mon_inflation_display = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_inflation
+			OR = {
+				var:te_inflation >= 0
+				var:te_inflation <= -0.1
+			}
+		}
+		value = var:te_inflation
+	}
+}
+te_mon_inflation_expected_display = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_inflation_expected
+			OR = {
+				var:te_inflation_expected >= 0
+				var:te_inflation_expected <= -0.1
+			}
+		}
+		value = var:te_inflation_expected
+	}
+}
+
 te_mon_world_inflation_display = {
 	value = 0
 	if = {

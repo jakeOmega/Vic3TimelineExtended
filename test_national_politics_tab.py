@@ -47,6 +47,22 @@ def code(text):
     return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
 
 
+class OverviewCellTest(unittest.TestCase):
+    """An overview box is a sibling of the others, never inside one: it was drawn over it (PR #2769)."""
+
+    def test_no_overview_cell_sits_inside_another(self):
+        for path in sorted((ROOT / "gui").glob("*.gui")):
+            depth, open_at = 0, []
+            for n, line in enumerate(code(read(path)).splitlines(), 1):
+                if re.match(r"\s*te_nation_ov_cell = \{", line):
+                    self.assertEqual(open_at, [], "%s: an overview cell inside another (line %d of the code)"
+                                     % (path.name, n))
+                    open_at.append(depth)
+                depth += line.count("{") - line.count("}")
+                if open_at and depth <= open_at[-1]:
+                    open_at.pop()
+
+
 class OverrideTest(unittest.TestCase):
     """Vanilla's Politics window, with lines added inside MOD blocks and none taken away."""
 

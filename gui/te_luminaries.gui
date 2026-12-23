@@ -155,15 +155,15 @@ types te_luminaries_types
 			textbox = {
 				position = { 0 0 }
 				autoresize = yes
-				max_width = 190
+				max_width = 230
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_lum_bar_home"
 			}
 			widget = {
-				size = { 200 10 }
-				position = { 196 6 }
+				size = { 160 10 }
+				position = { 236 6 }
 				default_progressbar_horizontal = {
 					size = { 100% 100% }
 					blockoverride "values" {
@@ -188,15 +188,15 @@ types te_luminaries_types
 			textbox = {
 				position = { 0 0 }
 				autoresize = yes
-				max_width = 190
+				max_width = 230
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_lum_bar_best"
 			}
 			widget = {
-				size = { 200 10 }
-				position = { 196 6 }
+				size = { 160 10 }
+				position = { 236 6 }
 				default_progressbar_horizontal = {
 					size = { 100% 100% }
 					blockoverride "values" {
