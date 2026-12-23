@@ -217,153 +217,229 @@ te_cr_put_forward = {
 	random_list = {
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_pious
-				NOT = { has_variable = te_cr_keep_pious }
+				if = {
+					limit = {
+						has_variable = te_cr_had_pious
+						NOT = { has_variable = te_cr_keep_pious }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = pious }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_moralist
-				NOT = { has_variable = te_cr_keep_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_moralist
+						NOT = { has_variable = te_cr_keep_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_patriarchal
-				NOT = { has_variable = te_cr_keep_patriarchal }
+				if = {
+					limit = {
+						has_variable = te_cr_had_patriarchal
+						NOT = { has_variable = te_cr_keep_patriarchal }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = patriarchal }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_corporatist
-				NOT = { has_variable = te_cr_keep_corporatist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_corporatist
+						NOT = { has_variable = te_cr_keep_corporatist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = corporatist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_laissez_faire
-				NOT = { has_variable = te_cr_keep_laissez_faire }
+				if = {
+					limit = {
+						has_variable = te_cr_had_laissez_faire
+						NOT = { has_variable = te_cr_keep_laissez_faire }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = laissez_faire }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_buddhist_moralist
-				NOT = { has_variable = te_cr_keep_buddhist_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_buddhist_moralist
+						NOT = { has_variable = te_cr_keep_buddhist_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = buddhist_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_shinto_moralist
-				NOT = { has_variable = te_cr_keep_shinto_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_shinto_moralist
+						NOT = { has_variable = te_cr_keep_shinto_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = shinto_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_hindu_moralist
-				NOT = { has_variable = te_cr_keep_hindu_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_hindu_moralist
+						NOT = { has_variable = te_cr_keep_hindu_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = hindu_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_hindu_moralist_british_india
-				NOT = { has_variable = te_cr_keep_hindu_moralist_british_india }
+				if = {
+					limit = {
+						has_variable = te_cr_had_hindu_moralist_british_india
+						NOT = { has_variable = te_cr_keep_hindu_moralist_british_india }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = hindu_moralist_british_india }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_sikh_moralist
-				NOT = { has_variable = te_cr_keep_sikh_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_sikh_moralist
+						NOT = { has_variable = te_cr_keep_sikh_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = sikh_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_papal_moralist
-				NOT = { has_variable = te_cr_keep_papal_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_papal_moralist
+						NOT = { has_variable = te_cr_keep_papal_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = papal_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_montenegrin_moralist
-				NOT = { has_variable = te_cr_keep_montenegrin_moralist }
+				if = {
+					limit = {
+						has_variable = te_cr_had_montenegrin_moralist
+						NOT = { has_variable = te_cr_keep_montenegrin_moralist }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = montenegrin_moralist }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_confucian
-				NOT = { has_variable = te_cr_keep_confucian }
+				if = {
+					limit = {
+						has_variable = te_cr_had_confucian
+						NOT = { has_variable = te_cr_keep_confucian }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = confucian }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_orthodox_patriarch
-				NOT = { has_variable = te_cr_keep_orthodox_patriarch }
+				if = {
+					limit = {
+						has_variable = te_cr_had_orthodox_patriarch
+						NOT = { has_variable = te_cr_keep_orthodox_patriarch }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = orthodox_patriarch }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_russian_patriarch
-				NOT = { has_variable = te_cr_keep_russian_patriarch }
+				if = {
+					limit = {
+						has_variable = te_cr_had_russian_patriarch
+						NOT = { has_variable = te_cr_keep_russian_patriarch }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = russian_patriarch }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_oriental_orthodox_patriarch
-				NOT = { has_variable = te_cr_keep_oriental_orthodox_patriarch }
+				if = {
+					limit = {
+						has_variable = te_cr_had_oriental_orthodox_patriarch
+						NOT = { has_variable = te_cr_keep_oriental_orthodox_patriarch }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = oriental_orthodox_patriarch }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_ibadi_shura
-				NOT = { has_variable = te_cr_keep_ibadi_shura }
+				if = {
+					limit = {
+						has_variable = te_cr_had_ibadi_shura
+						NOT = { has_variable = te_cr_keep_ibadi_shura }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = ibadi_shura }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_ibadi_imamate
-				NOT = { has_variable = te_cr_keep_ibadi_imamate }
+				if = {
+					limit = {
+						has_variable = te_cr_had_ibadi_imamate
+						NOT = { has_variable = te_cr_keep_ibadi_imamate }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = ibadi_imamate }
 		}
 		0 = {
 			modifier = {
-				add = 10
-				has_variable = te_cr_had_islamic_inheritance
-				NOT = { has_variable = te_cr_keep_islamic_inheritance }
+				if = {
+					limit = {
+						has_variable = te_cr_had_islamic_inheritance
+						NOT = { has_variable = te_cr_keep_islamic_inheritance }
+					}
+					add = 10
+				}
 			}
 			te_cr_mark_kept = { I = islamic_inheritance }
 		}
@@ -530,23 +606,35 @@ te_cr_prophet_wishes = {
 	random_list = {
 		0 = {
 			modifier = {
-				add = 1
-				te_cr_devout_govern = yes
-				te_cr_law_binds_faith = yes
+				if = {
+					limit = {
+						te_cr_devout_govern = yes
+						te_cr_law_binds_faith = yes
+					}
+					add = 1
+				}
 			}
 		}
 		0 = {
 			modifier = {
-				add = 1
-				te_cr_devout_govern = no
+				if = {
+					limit = {
+						te_cr_devout_govern = no
+					}
+					add = 1
+				}
 			}
 			set_variable = { name = te_cr_wish value = 1 }
 			trigger_event = { id = te_custom_religion_origins.20 }
 		}
 		0 = {
 			modifier = {
-				add = 1
-				te_cr_law_binds_faith = no
+				if = {
+					limit = {
+						te_cr_law_binds_faith = no
+					}
+					add = 1
+				}
 			}
 			set_variable = { name = te_cr_wish value = 2 }
 			trigger_event = { id = te_custom_religion_origins.20 }

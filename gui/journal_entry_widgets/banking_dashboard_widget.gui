@@ -4408,7 +4408,6 @@ types banking_dashboard_widget_types
 				banking_dash_mon_button = {
 					size = { 136 26 }
 					down = "[Not( GetScriptedGui('banking_auto_is_on').IsShown( GuiScope.SetRoot( Country.MakeScope ).End ) )]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
 					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)0' ) ).End )]"
 					text = "banking_auto_btn_manual"
@@ -4416,7 +4415,6 @@ types banking_dashboard_widget_types
 				banking_dash_mon_button = {
 					size = { 136 26 }
 					down = "[GetScriptedGui('banking_auto_is_on').IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
-					enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 					onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 					tooltip = "[ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
 					text = "banking_auto_btn_auto"

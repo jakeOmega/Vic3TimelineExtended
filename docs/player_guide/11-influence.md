@@ -190,6 +190,8 @@ Socialist, and a monarch who takes absolute power over it is Absolutist
 Monarchist.
 The pie chart shows each model's share of world culture, weighted
 by the cultural pull of the countries running it rather than by their number.
+Some countries' versions have a name of their own, such as the Westminster Model
+for an English-speaking constitutional monarchy. The name has no effect.
 Hover a model in the legend for what qualifies. The tests run in a fixed
 order and a country counts as the first model it fits, so a Council Republic
 under Anarchy is Anarchist, not Communist, a monarchy with
@@ -359,7 +361,8 @@ you have a Cultural Institute.
 | Cultural Accord | Your power bloc | 400 | Your bloc gains a mandate at once, while it holds fewer than 5. You must lead the bloc, and the next Accord waits ten years. |
 
 A **Cultural Institute** is opened in another country and stands until you
-close it. Each takes 50 influence while it stands, adds 3% to your Pull
+close it. Yours may carry a writer's name from your language, such as the Goethe
+Institute. Each takes 50 influence while it stands, adds 3% to your Pull
 Multiplier, slowly improves relations with the host, and raises your Reach
 into it by 0.4. Only a country with the Ministry of Culture can have them: the
 law allows two, and its institution one more at each of levels 3 and 5. The host must not be at war with you, have
@@ -508,7 +511,8 @@ the program, the movement or the war, and changes how much the luminary wants to
 
 ## The Covert Warfare journal entry
 
-The Covert Warfare journal entry is where you run your intelligence agency.
+The Covert Warfare journal entry is where you run your intelligence agency. Its
+name, at the top of the tab, follows your laws and language.
 Every country holds covert operation slots from the start (one, major powers
 two, great powers three), but the entry becomes active only once you gain a
 slot beyond those: from the era 7 technology Mainframe Computers, or from the
