@@ -126,6 +126,10 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: GBR company_rolls_royce"
 		}
 		if = {
+			limit = { NOT = { c:GFR ?= { has_company = company_type:company_basf } } }
+			debug_log = "TE_LATE_START company gone: GFR company_basf"
+		}
+		if = {
 			limit = { NOT = { c:GUK ?= { has_company = company_type:company_bayer } } }
 			debug_log = "TE_LATE_START company gone: GUK company_bayer"
 		}
@@ -210,12 +214,12 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: PEU company_eea"
 		}
 		if = {
-			limit = { NOT = { c:PHI ?= { has_company = company_type:company_san_miguel } } }
-			debug_log = "TE_LATE_START company gone: PHI company_san_miguel"
-		}
-		if = {
 			limit = { NOT = { c:POL ?= { has_company = company_type:company_poznanski_cotton_products } } }
 			debug_log = "TE_LATE_START company gone: POL company_poznanski_cotton_products"
+		}
+		if = {
+			limit = { NOT = { c:POL ?= { has_company = company_type:company_ursus } } }
+			debug_log = "TE_LATE_START company gone: POL company_ursus"
 		}
 		if = {
 			limit = { NOT = { c:POR ?= { has_company = company_type:company_uniao_fabril } } }
@@ -316,6 +320,7 @@ te_late_start_selfcheck_companies = {
 				c:FIN ?= { has_company = company_type:company_fiskars }
 				c:FRA ?= { has_company = company_type:company_michelin has_company = company_type:company_mines_anzin has_company = company_type:company_renault has_company = company_type:company_saint_etienne has_company = company_type:company_schneider_creusot }
 				c:GBR ?= { has_company = company_type:company_armstrong_whitworth has_company = company_type:company_bolckow_vaughan has_company = company_type:company_bp has_company = company_type:company_j_p_coats has_company = company_type:company_rolls_royce }
+				c:GFR ?= { has_company = company_type:company_basf }
 				c:GUK ?= { has_company = company_type:company_bayer }
 				c:HND ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_madura_mills has_company = company_type:company_tata }
 				c:HUN ?= { has_company = company_type:company_manfred_weiss has_company = company_type:company_mav }
@@ -325,8 +330,7 @@ te_late_start_selfcheck_companies = {
 				c:NET ?= { has_company = company_type:company_philips has_company = company_type:company_shell has_company = company_type:company_van_vlissingen_en_dudok_van_heel }
 				c:NOR ?= { has_company = company_type:company_norsk_hydro }
 				c:PEU ?= { has_company = company_type:company_eea }
-				c:PHI ?= { has_company = company_type:company_san_miguel }
-				c:POL ?= { has_company = company_type:company_poznanski_cotton_products }
+				c:POL ?= { has_company = company_type:company_poznanski_cotton_products has_company = company_type:company_ursus }
 				c:POR ?= { has_company = company_type:company_uniao_fabril }
 				c:ROM ?= { has_company = company_type:company_resita_works has_company = company_type:company_romanian_star }
 				c:RUS ?= { has_company = company_type:company_branobel has_company = company_type:company_izhevsk_arms_plant has_company = company_type:company_john_hughes has_company = company_type:company_putilov_company }

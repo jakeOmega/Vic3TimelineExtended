@@ -88,3 +88,10 @@ te_late_start_state_land = {
 te_late_start_state_free_land = {
 	value = free_arable_land
 }
+
+# State scope: devastation in points, for the war damage self-checks
+
+te_late_start_devastation_points = {
+	value = devastation
+	multiply = 100
+}

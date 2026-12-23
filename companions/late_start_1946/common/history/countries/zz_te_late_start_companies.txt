@@ -166,6 +166,13 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_MIDLANDS
 		}
 	}
+	c:GFR ?= {
+		add_company = company_type:company_basf
+		company:company_basf = {
+			set_company_establishment_date = 1865.4.6
+			set_company_state_region = s:STATE_BADEN
+		}
+	}
 	c:GUK ?= {
 		add_company = company_type:company_bayer
 		company:company_bayer = {
@@ -289,18 +296,16 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_LIMA
 		}
 	}
-	c:PHI ?= {
-		add_company = company_type:company_san_miguel
-		company:company_san_miguel = {
-			set_company_establishment_date = 1890.9.29
-			set_company_state_region = s:STATE_LUZON
-		}
-	}
 	c:POL ?= {
 		add_company = company_type:company_poznanski_cotton_products
 		company:company_poznanski_cotton_products = {
 			set_company_establishment_date = 1872.1.1
 			set_company_state_region = s:STATE_GREATER_POLAND
+		}
+		add_company = company_type:company_ursus
+		company:company_ursus = {
+			set_company_establishment_date = 1893.1.1
+			set_company_state_region = s:STATE_MAZOVIA
 		}
 	}
 	c:POR ?= {

@@ -8,6 +8,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from collections import Counter, defaultdict
 from pathlib import Path
 from unittest import mock
@@ -342,6 +343,52 @@ class EconomyTest(unittest.TestCase):
         for state, owner, text in blocks("buildings"):
             if any("required_input_goods" in methods.get(name, ("", {}))[1] for name in re.findall(r'"(pm_[\w-]+)"', text)):
                 self.assertIn("building_power_plant", text, f"{owner} in {state}")
+
+
+class WarDamageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tool("build_war_damage")
+
+    def with_row(self, row: str) -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            table = Path(folder) / "war_damage.csv"
+            table.write_text(self.tool.TABLE.read_text(encoding="utf-8") + row + "\n", encoding="utf-8")
+            with unittest.mock.patch.object(self.tool, "TABLE", table):
+                return "\n".join(self.tool.problems())
+
+    def test_the_table_has_no_problems_and_its_game_file_is_current(self):
+        self.assertEqual([], self.tool.problems())
+        for path, text in self.tool.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run build_war_damage.py")
+
+    def test_mistakes_are_reported(self):
+        self.assertIn("no such state region", self.with_row("ATLANTIS,20,,Figures from memory"))
+        self.assertIn("RUHR is repeated", self.with_row("RUHR,20,,Figures from memory"))
+        self.assertIn("points is '0.2'", self.with_row("IOWA,0.2,,Figures from memory"))
+        self.assertIn("nowhere is not in sources", self.with_row("IOWA,20,nowhere,Burned"))
+        self.assertIn("doesn't say it is from memory", self.with_row("IOWA,20,,Burned"))
+
+    def test_what_a_devastated_state_loses_is_vanillas(self):
+        block = load_state(str(REPO)).get_data("Modifiers")["state_region_devastation"][1]
+        self.assertEqual(-self.tool.INFRASTRUCTURE, float(block["state_infrastructure_mult"][1]))
+        self.assertEqual(-self.tool.THROUGHPUT, float(block["building_throughput_add"][1]))
+        self.assertEqual(self.tool.FASTER, float(block["state_devastation_decay_mult"][1]))
+
+    def test_heavy_damage_fades_within_three_years(self):
+        self.assertAlmostEqual(0, self.tool.days_until(42, 42))
+        self.assertLess(self.tool.days_until(0, 100), 3.3 * 365)
+        self.assertGreater(self.tool.days_until(0, 42), 365)
+
+    def test_the_start_sets_it_and_the_bombs_aftermath(self):
+        history = (MOD / "common" / "history" / "extra_history.txt").read_text(encoding="utf-8-sig")
+        effects = (MOD / "common" / "scripted_effects" / "te_late_start_effects.txt").read_text(encoding="utf-8-sig")
+        for name in ("te_late_start_war_damage", "te_late_start_atomic_aftermath"):
+            self.assertIn(f"\t{name} = yes", history)
+        self.assertLessEqual({"CHUGOKU", "KYUSHU"}, set(self.tool.devastation()))
+        # The self-checks compare with the table's figure for the Ruhr
+        self.assertEqual(0.42, self.tool.devastation()["RUHR"])
+        self.assertIn("from 42 points", effects)
 
 
 class MergedCulturesTest(unittest.TestCase):
