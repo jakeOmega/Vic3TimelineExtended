@@ -1080,11 +1080,11 @@ class LayeredStateTests(unittest.TestCase):
         self.assertNotIn("decree_ours", self.state.mod_state.get_data("Decrees"))
         self.assertEqual(self.ems._STATE_HOLDS["later_mod"], "theirs")
 
-    def test_script_value_inject_appends_steps(self):
+    def test_script_value_inject_replaces_it(self):
         e = self.entry("Script Values", "sv_v")
         self.assertEqual(e["status"], "changed")
         self.assertEqual(e["value"][1]["multiply"], ["=", "3"])
-        self.assertEqual(e["value"][1]["value"], ["=", "1"])
+        self.assertNotIn("value", e["value"][1])
         self.assertEqual(e["definitions"][0]["file"], "game/common/script_values/00_values.txt")
 
     def test_server_merge_that_differs_from_the_model_is_flagged(self):

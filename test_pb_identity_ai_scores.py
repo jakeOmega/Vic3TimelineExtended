@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """The mod's power bloc identities in vanilla's AI acceptance scores (#1863).
 
-``common/script_values/modified.txt`` INJECTs a branch per mod identity into two
-vanilla script values, and each is read in its own set of scopes:
+``common/script_values/modified.txt`` restates two vanilla script values and adds a
+branch per mod identity, and each is read in its own set of scopes:
 
 * ``ai_power_bloc_identity_score``, from the invite action's AI acceptance
   (``28_invite_to_power_bloc.txt``): ``scope:actor`` is the inviting bloc's
@@ -28,8 +28,8 @@ OPERATORS = {"=", "?=", "<", ">", "<=", ">=", "!="}
 
 # Each value's bloc side, and the relations read that goes with it (ROOT's relations with it).
 SCOPES = {
-    "INJECT:ai_power_bloc_identity_score": ("scope:actor", '"relations(scope:actor)"'),
-    "INJECT:ai_power_bloc_identity_score_treaties": ("scope:target_country", '"relations(scope:target_country)"'),
+    "ai_power_bloc_identity_score": ("scope:actor", '"relations(scope:actor)"'),
+    "ai_power_bloc_identity_score_treaties": ("scope:target_country", '"relations(scope:target_country)"'),
 }
 
 
@@ -74,7 +74,8 @@ class IdentityScoreScopesTest(unittest.TestCase):
     def branches(self, value_name):
         """(identity, branch body) for each top-level `if` that tests a bloc's identity."""
         found = []
-        for key, _, body in self.top[value_name]:
+        ours = [key for key, _, _ in self.top[value_name]].index("if", 1)  # vanilla's is one if/else_if chain
+        for key, _, body in self.top[value_name][ours:]:
             self.assertEqual(key, "if", f"{value_name}: a top-level {key!r}; every branch is an `if`")
             limit = next(v for k, _, v in body if k == "limit")
             self.assertEqual(len(limit), 1, f"{value_name}: a branch's limit tests one bloc")
@@ -91,7 +92,7 @@ class IdentityScoreScopesTest(unittest.TestCase):
                     self.assertEqual(scope, f"{side}.power_bloc")
 
     def test_the_invitation_never_reads_source_country(self):
-        name = "INJECT:ai_power_bloc_identity_score"
+        name = "ai_power_bloc_identity_score"
         stray = [t for t in tokens_of(self.top[name]) if "scope:source_country" in t]
         self.assertEqual(stray, [], "the invite action sets no scope:source_country")
 

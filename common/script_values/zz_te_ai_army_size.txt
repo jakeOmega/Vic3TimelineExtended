@@ -8,8 +8,8 @@
 #
 # A bare copy, not an INJECT: of two bare script values the one read last wins
 # (scripting_best_practices.md, Load Order, fact 5), and zz_ sorts after ai_.
-# From 2026-12-22 to 2026-12-23 an INJECT held the cap alone, and every AI
-# country let its army go: 4,220 battalions in the world at the 1836 start, 30
+# From 2026-12-22 to 2026-12-23 an INJECT held the cap alone. It replaced
+# vanilla's value, so every AI wanted 0 and let its army go: 4,220 battalions in the world at the 1836 start, 30
 # by June 1845 in the owner's game. test_ai_army_size.py compares the copy with
 # vanilla's.
 
