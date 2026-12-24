@@ -1,0 +1,79 @@
+﻿# People who take office in the te_amer46 events and aren't in the country on January 1, 1946. te_amer46_seats_new makes them.
+
+# Eduardo Lonardi led the rising of September 1955
+te_amer46_ARG_eduardo_lonardi = {
+	first_name = te_amer46_name_eduardo
+	last_name = te_amer46_name_lonardi
+	historical = yes
+	birth_date = 1896.9.15
+	culture = cu:platinean
+	interest_group = ig_armed_forces
+	ideology = ideology_moderate
+	home_region = STATE_BUENOS_AIRES
+	traits = { honorable basic_offensive_planner }
+}
+
+# Gustavo Rojas Pinilla commander of the army, president from June 1953
+te_amer46_CLM_gustavo_rojas_pinilla = {
+	first_name = te_amer46_name_gustavo
+	last_name = te_amer46_name_rojas_pinilla
+	historical = yes
+	birth_date = 1900.3.12
+	culture = cu:north_andean
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_CUNDINAMARCA
+	traits = { ambitious engineer }
+}
+
+# Fulgencio Batista president from 1940 to 1944, back in March 1952
+te_amer46_CUB_fulgencio_batista = {
+	first_name = te_amer46_name_fulgencio
+	last_name = te_amer46_name_batista
+	historical = yes
+	birth_date = 1901.1.16
+	culture = cu:caribeno
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_EASTERN_CUBA
+	traits = { ruthless expert_political_operator }
+}
+
+# Carlos Castillo Armas led the invasion of June 1954
+te_amer46_GUA_carlos_castillo_armas = {
+	first_name = te_amer46_name_carlos
+	last_name = te_amer46_name_castillo_armas
+	historical = yes
+	birth_date = 1914.11.4
+	culture = cu:central_american
+	interest_group = ig_armed_forces
+	ideology = ideology_authoritarian
+	home_region = STATE_GUATEMALA
+	traits = { persistent inexperienced }
+}
+
+# José Figueres won the war of 1948
+te_amer46_COS_jose_figueres = {
+	first_name = te_amer46_name_jose
+	last_name = te_amer46_name_figueres
+	historical = yes
+	birth_date = 1906.9.25
+	culture = cu:central_american
+	interest_group = ig_petty_bourgeoisie
+	ideology = ideology_reformer
+	home_region = STATE_COSTA_RICA
+	traits = { brave experienced_political_operator }
+}
+
+# Félix Gouin headed the government from January to June 1946
+te_amer46_FRA_felix_gouin = {
+	first_name = te_amer46_name_felix
+	last_name = te_amer46_name_gouin
+	historical = yes
+	birth_date = 1884.10.4
+	culture = cu:french
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_PROVENCE
+	traits = { compliant experienced_political_operator }
+}
