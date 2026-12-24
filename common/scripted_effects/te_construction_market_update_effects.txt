@@ -102,6 +102,10 @@ te_construction_market_country_update_data = {
 # splits the smaller delivery as the larger one was split, and would teach a
 # figure far under the right one.
 #
+# TE_CM_PRIVATE_CAP lines: at most once a year for a country buying 500 private
+# points or more a week, the week it learns a figure and the five after it. They
+# say whether the queue really was full (docs/testing/ai-economy-playtest.md).
+#
 # Why the shortfall. Until 2026-12-24 the spill alone taught the figure. But the
 # sites can deliver more than the two purchases, and the government queue takes
 # that too. In a game from 1946 the United States' private queue used 170 of the
@@ -130,6 +134,14 @@ te_construction_market_calibrate_private_cap = {
 			value = te_construction_market_private_level_points_measured
 		}
 		set_variable = { name = te_cm_private_clean_weeks value = 0 }
+		if = {
+			limit = {
+				var:te_cm_cal_private >= 500
+				NOT = { has_variable = te_cm_cal_traced }
+			}
+			set_variable = { name = te_cm_cal_trace value = yes days = 38 }
+			set_variable = { name = te_cm_cal_traced value = yes days = 365 }
+		}
 	}
 	else_if = {
 		limit = { has_variable = te_cm_private_level_points }
@@ -146,6 +158,14 @@ te_construction_market_calibrate_private_cap = {
 			remove_variable = te_cm_private_level_points
 			remove_variable = te_cm_private_clean_weeks
 		}
+	}
+	if = {
+		limit = {
+			has_variable = te_cm_cal_trace
+			has_variable = te_cm_cal_private_before
+			has_variable = te_cm_cal_public_before
+		}
+		debug_log = "TE_CM_PRIVATE_CAP country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] bought_private=[THIS.Var('te_cm_cal_private').GetValue|1] before=[THIS.Var('te_cm_cal_private_before').GetValue|1] used_private=[THIS.ScriptValue('te_construction_market_private_points_used')|1] bought_public=[THIS.Var('te_cm_cal_public').GetValue|1] before=[THIS.Var('te_cm_cal_public_before').GetValue|1] used_public=[THIS.ScriptValue('te_construction_market_government_points_used')|1] levels_sized=[THIS.Var('te_cm_cal_private_levels').GetValue|0] levels_now=[THIS.ScriptValue('te_construction_market_private_queue_levels')|0] level_points=[THIS.ScriptValue('te_construction_market_private_level_points')|2] under_cap=[THIS.ScriptValue('te_construction_market_private_level_points_gap')|2] pool_wants=[THIS.ScriptValue('te_construction_market_private_spending_target')|0] price=[THIS.Var('te_construction_market_price_stabilizer').GetValue|0]"
 	}
 }
 
