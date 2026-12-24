@@ -136,6 +136,14 @@ te_nation_src_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_leg_division }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_leg_whip_cost }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_officer_academies_standing }
 		add = 1
 	}
@@ -1533,6 +1541,14 @@ te_nation_types_governance_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_leg_division }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_leg_whip_cost }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_mon_stance_politics_loose }
 		add = 1
 	}
@@ -1818,6 +1834,10 @@ te_nation_group_authority_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_leg_whip_cost }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_ta_education_aid_given }
 		add = 1
 	}
@@ -1916,6 +1936,10 @@ te_nation_type_country_authority_cost_add_count = {
 		limit = { has_modifier = te_demog_ms_restricted_contraception }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_leg_whip_cost }
+		add = 1
+	}
 }
 
 # Used by: the country_bureaucracy_mult row
@@ -2005,6 +2029,10 @@ te_nation_group_legitimacy_count = {
 		limit = { has_modifier = te_judicial_independence }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_leg_division }
+		add = 1
+	}
 }
 
 # Used by: the country_legitimacy_base_add row
@@ -2046,6 +2074,10 @@ te_nation_type_country_law_enactment_success_add_count = {
 	}
 	if = {
 		limit = { has_modifier = te_continuous_vote }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_leg_division }
 		add = 1
 	}
 }
