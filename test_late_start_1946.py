@@ -32,9 +32,11 @@ BY_HAND = (
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
+    "common/character_templates/zz_te_ecw_heirs.txt",
     "localization/english/te_late_start_l_english.yml",
     "localization/english/te_ecw_l_english.yml",
     "localization/english/te_ecw_quarrels_l_english.yml",
+    "localization/english/te_ecw_fifties_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (

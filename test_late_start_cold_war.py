@@ -17,6 +17,7 @@ PARTS = {
     "bars": "common/scripted_progress_bars",
     "plays": "common/diplomatic_plays",
     "goals": "common/war_goal_types",
+    "people": "common/character_templates",
 }
 
 
@@ -55,7 +56,7 @@ class ColdWarTest(unittest.TestCase):
 
     def test_every_text_exists_and_is_used(self):
         script = self.all.replace("$BY$", "5")
-        used = set(re.findall(r"\b(?:title|desc|flavor|name|text|header|effect_header|conclusion_desc|custom_tooltip) = \"?"
+        used = set(re.findall(r"\b(?:title|desc|flavor|name|text|header|effect_header|conclusion_desc|custom_tooltip|first_name|last_name) = \"?"
                               r"((?:te_ecw|je_te_ecw)[\w.]+)", re.sub(r"variable = {\s*name = \w+", "", script)))
         used = {key for key in used if not key.startswith("te_ecw_sent")}
         for step in (5, 10, 15, 20):
@@ -74,7 +75,7 @@ class ColdWarTest(unittest.TestCase):
         defined = {part: names(text) for part, text in self.text.items()}
         calls = re.findall(r"\b(te_ecw_\w+) = (yes|no|\{ [A-Z]+ =)", self.all)
         self.assertEqual(set(), {name for name, _ in calls} - defined["effects"] - defined["triggers"])
-        self.assertEqual(defined["modifiers"], set(re.findall(r"add_modifier = \{ name = (te_ecw_\w+)", self.all)))
+        self.assertEqual(defined["modifiers"], set(re.findall(r"(?:add_modifier = \{ name|MODIFIER) = (te_ecw_\w+)", self.all)))
         self.assertEqual(defined["entries"], set(re.findall(r"JE = (je_te_ecw_\w+)", self.all)))
         self.assertEqual(defined["buttons"], set(re.findall(r"scripted_button = (\w+)", self.text["entries"])))
         self.assertEqual(defined["bars"], set(re.findall(r"scripted_progress_bar = (\w+)", self.text["entries"])))
