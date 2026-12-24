@@ -33,7 +33,7 @@ class ColdWarTest(unittest.TestCase):
         cls.text = {part: read(path) for part, path in PARTS.items()}
         cls.all = "\n".join(cls.text.values())
         loc = (MOD / "localization/english/te_ecw_l_english.yml").read_text(encoding="utf-8-sig")
-        cls.loc = dict(re.findall(r'^ ([\w.]+):0 "(.*)"$', loc, re.M))
+        cls.loc = dict(re.findall(r'^ ([\w.]+):0 "(.*)"(?: #.*)?$', loc, re.M))
         cls.events = dict(re.findall(r"^(te_ecw\.\d+) = \{(.*?)^\}", cls.text["events"], re.M | re.S))
 
     def test_every_event_is_sent(self):
