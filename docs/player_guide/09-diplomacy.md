@@ -709,9 +709,11 @@ through the base game's leadership and unification plays, with up to three
 candidates. All of those but the Balkan Federation need Decolonization, and
 a candidate needs major power rank and, except for United Earth, a capital in the
 region. The regional unions also need a world that pushes them together: a
-top-three great power outside the region, every major power of the region allied
-to you, in a defensive pact or customs union with you, in your bloc, or your
-subject, and no rivalry or war with any of them.
+top-three great power outside the region, every major power and independent minor
+power of the region allied to you, in a defensive pact or customs union with you,
+in your bloc, or your subject, and no rivalry or war with any of them. An AI
+country also waits until a great power from outside the region has more prestige
+than it does.
 
 | Country | States needed | Also needs |
 |---|---|---|
@@ -719,7 +721,7 @@ subject, and no rivalry or war with any of them.
 | East African Federation | 65% | |
 | European Union | 50% | Pan-nationalism |
 | Intermarium | 65% | |
-| North American Union | 65% | |
+| North American Union | 80%: more than the United States, Mexico and Central America hold together | |
 | South American Union | 50% | |
 | Southeast Asian Union | 65% | |
 | Latin Union | 60% of the French, Iberian and Italian homelands in Europe | |
