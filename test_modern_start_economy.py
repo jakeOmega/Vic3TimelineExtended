@@ -1,0 +1,167 @@
+"""companions/modern_start_2026: resources, money, budgets and companies. The tables hold together and the game files fit them."""
+import csv
+import importlib.util
+import re
+import sys
+import unittest
+from collections import Counter
+from pathlib import Path
+
+import conftest  # noqa: F401  (stands in for the game's paths)
+
+REPO = Path(__file__).resolve().parent
+MOD = REPO / "companions" / "modern_start_2026"
+TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies")
+
+
+def load_tools():
+    """This mod's tools, without leaving the 1946 start's of the same names replaced for other tests."""
+    before = {name: sys.modules.pop(name, None) for name in TOOLS}
+    path = list(sys.path)
+    try:
+        found = {}
+        for name in TOOLS:
+            spec = importlib.util.spec_from_file_location(name, MOD / "tools" / f"{name}.py")
+            found[name] = sys.modules[name] = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(found[name])
+        return found
+    finally:
+        sys.path[:] = path
+        for name, module in before.items():
+            sys.modules.pop(name, None)
+            if module:
+                sys.modules[name] = module
+
+
+def table(name):
+    with (MOD / "data" / name).open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def script(name):
+    return (MOD / "common" / name).read_text(encoding="utf-8-sig")
+
+
+class EconomyTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tools = load_tools()
+        cls.money, cls.budgets, cls.companies = (cls.tools[f"build_{n}"] for n in ("money", "budgets", "companies"))
+        cls.tags = set(cls.money.nations())
+
+
+class ResourcesTest(EconomyTest):
+    def test_rows_are_sound(self):
+        known = {r["key"] for r in table("sources/resources.csv")}
+        mines = set(re.findall(r"building_(\w+)_mine = \{", "".join(
+            p.read_text(encoding="utf-8-sig") for p in (REPO / "common" / "buildings").glob("*.txt"))))
+        mines |= {"coal", "iron", "copper", "lead", "sulfur"}       # vanilla's
+        for name, amount, key in (("oil", "kbd", ("tag",)), ("gold", "tonnes", ("tag",)), ("minerals", "kt", ("tag", "mineral"))):
+            rows = table(f"{name}.csv")
+            twice = [k for k, n in Counter(tuple(r[k] for k in key) for r in rows).items() if n > 1]
+            self.assertEqual([], twice, name)
+            for r in rows:
+                self.assertIn(r["tag"], self.tags, name)
+                self.assertGreater(float(r[amount]), 0, r)
+                self.assertTrue(r["sources"], r)
+                self.assertLessEqual(set(r["sources"].split(";")), known, r)
+                self.assertIn(r.get("mine", "coal"), mines, r)
+
+    def test_world_totals_are_near_the_sources(self):
+        self.assertAlmostEqual(85, sum(float(r["kbd"]) for r in table("oil.csv")) / 1000, delta=2)
+        self.assertAlmostEqual(3300, sum(float(r["tonnes"]) for r in table("gold.csv")), delta=300)
+
+
+class MoneyTest(EconomyTest):
+    def test_tables_and_files_have_no_problems(self):
+        self.assertEqual([], self.money.problems())
+        self.assertEqual([], self.budgets.problems())
+        for path, text in self.money.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
+        self.assertEqual(self.budgets.render(), self.budgets.OUTPUT.read_text(encoding="utf-8-sig"))
+
+    def test_only_planned_economies_have_no_row(self):
+        planned = {t for t, row in self.money.nations().items()
+                   if "law_command_economy" in self.tools["build_nations"].nation_laws(row).values()}
+        self.assertEqual(planned, self.tags - set(self.money.rows()))
+
+    def test_members_of_the_euro_have_no_peg(self):
+        """The opening script has them adopt the euro, which a country with a peg can't."""
+        adopters = set(re.findall(r"c:(\w+) \?= \{ te_mon_effect_union_adopt", script("on_actions/zz_te_modern_start_on_actions.txt")))
+        self.assertGreater(len(adopters), 15)
+        self.assertEqual([], [t for t in sorted(adopters | {"GER"}) if self.money.rows()[t]["peg"]])
+
+    def test_a_country_above_the_crisis_line_is_spared_it(self):
+        start = self.money.render_start()
+        for tag, row in self.money.rows().items():
+            block = re.search(rf"c:{tag} \?= \{{(.*?)\n\t\}}", start, re.S)[1]
+            self.assertEqual(self.money.inflation(row) >= 50, "te_mon_hyper_cooldown" in block, tag)
+
+    def test_every_treaty_has_a_name(self):
+        names = (MOD / "localization/english/te_modern_start_economy_l_english.yml").read_text(encoding="utf-8-sig")
+        for name, _, _ in self.money.AREAS.values():
+            self.assertIn(f" {name}: ", names)
+
+    def test_a_treasury_follows_debt_less_what_is_held(self):
+        row = {"treasury": "", "debt": "100", "assets": "0"}
+        self.assertEqual(-0.2, self.budgets.treasury(row))
+        self.assertEqual(-0.35, self.budgets.treasury(row | {"debt": "300"}))
+        self.assertEqual(1, self.budgets.treasury(row | {"assets": "400"}))
+        self.assertEqual(0.25, self.budgets.treasury(row | {"assets": "101"}))
+        self.assertEqual(-0.5, self.budgets.treasury(row | {"treasury": "-50"}))
+
+    def test_the_log_is_read_as_it_is_written(self):
+        effects = script("scripted_effects/te_modern_start_economy.txt")
+        values = script("script_values/te_modern_start_values.txt")
+        for kind, tool in (("money", self.money), ("budget", self.budgets)):
+            line = re.search(rf'debug_log = "(TE_MODERN_START {kind} .*?)"\n', effects)[1]
+            for field, value in re.findall(r"(\w+)=\[THIS\.ScriptValue\('(\w+)'\)", line):
+                self.assertIn(f"{value} = {{", values)
+                line = line.replace(f"{field}=", f"{field}=1 ")
+            line = line.replace("[TimeKeeper.GetCurrentDate.GetString]", "January 1, 2026")
+            self.assertEqual("USA", tool.LOG.search(line.replace("[THIS.GetCountry.GetTagName]", "USA"))[2])
+
+
+class CompaniesTest(EconomyTest):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.before = cls.companies.without_companies(cls.companies.written())
+        cls.after = cls.companies.hand_over(cls.before)
+
+    def test_table_and_files_have_no_problems(self):
+        self.assertEqual([], self.companies.problems())
+        self.assertEqual([], self.companies.file_problems())
+
+    def test_a_company_owns_enough_to_stay_open(self):
+        has = self.companies.owned({p: self.after[p] for p in self.before})
+        self.assertGreater(len(has), 50)
+        self.assertEqual({}, {c: n for c, n in has.items() if n < self.companies.LEAST})
+        founded = set(re.findall(r"add_company = company_type:company_(\w+)", self.after[self.companies.COUNTRIES]))
+        self.assertEqual({name for _, name in has}, founded)
+
+    def test_nothing_but_owners_changes(self):
+        def rest(text):
+            return self.companies.BLOCK.sub(r"\1\4", text)
+        for path, text in self.before.items():
+            self.assertEqual(rest(text), rest(self.after[path]), path.name)
+
+    def test_checks_and_names_are_of_2026(self):
+        text = self.after[self.companies.CHECKS]
+        self.assertNotRegex(text, r"194\d|LATE_START|late_start")
+        self.assertIn(' company_standard_oil: "ExxonMobil"', self.after[self.companies.NAMES])
+
+    def test_slots_count_every_technology_and_law_that_gives_one(self):
+        from load_order_audit import load_state
+        game = load_state(str(REPO))
+        gives = set()
+        for kind in ("Technologies", "Laws"):
+            for name, entry in game.get_data(kind).items():
+                if "country_max_companies_add" in repr(entry):
+                    gives.add(name)
+        ahead = {"lab-grown_food", "neural_lace", "telepathic_communities", "law_algorithmic_governance"}     # nobody has them yet
+        self.assertEqual(gives - ahead, set(self.companies.SLOTS) & gives)
+
+
+if __name__ == "__main__":
+    unittest.main()
