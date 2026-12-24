@@ -928,7 +928,7 @@ te_ecw.13 = {
 			base = 0
 			modifier = {
 				trigger = { c:USA ?= { relations:root >= 50 } }
-				add = 10
+				add = 5
 			}
 		}
 	}

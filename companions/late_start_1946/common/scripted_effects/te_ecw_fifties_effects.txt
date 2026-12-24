@@ -183,11 +183,11 @@ te_ecw_settle_oil = {
 	te_ecw_close_oil = yes
 	set_global_variable = { name = te_ecw_oil_result value = $RESULT$ }
 	if = {
-		limit = { global_var:te_ecw_oil_result = 1 }
+		limit = { global_var:te_ecw_oil_result ?= 1 }
 		c:PER ?= { add_modifier = { name = te_ecw_oil_for_iran months = 120 } }
 	}
 	else_if = {
-		limit = { global_var:te_ecw_oil_result = 2 }
+		limit = { global_var:te_ecw_oil_result ?= 2 }
 		c:PER ?= { add_modifier = { name = te_ecw_half_the_profits months = 120 } }
 	}
 	else = {

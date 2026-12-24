@@ -1,0 +1,79 @@
+﻿# The AI may form another cabinet in the first days, before anything has happened. In three test games out of three the Soviet AI
+# put out the three groups the start seats and ruled with the rural folk alone, for a year in one of them, and began to
+# replace the laws of 1946 on January 4. So each AI country gets its cabinet back ten days in, and the law it had begun
+# is dropped. It waits months before it may change again, and after that it is free to.
+
+# Any scope, as the game opens: who governs where
+te_late_start_note_cabinets = {
+	every_country = {
+		every_interest_group = {
+			limit = { is_in_government = yes }
+			save_temporary_scope_as = te_late_start_minister
+			owner = {
+				add_to_variable_list = {
+					name = te_late_start_cabinet
+					target = scope:te_late_start_minister
+				}
+			}
+		}
+	}
+}
+
+# Any scope, ten days in
+te_late_start_seat_cabinets = {
+	every_country = {
+		limit = { has_variable_list = te_late_start_cabinet }
+		if = {
+			limit = {
+				is_player = no
+				is_revolutionary = no
+				any_interest_group = {
+					is_in_government = no
+					is_marginal = no
+					save_temporary_scope_as = te_late_start_minister
+					owner = {
+						is_target_in_variable_list = {
+							name = te_late_start_cabinet
+							target = scope:te_late_start_minister
+						}
+					}
+				}
+			}
+			debug_log = "TE_LATE_START cabinet put back: [THIS.GetCountry.GetTagName]"
+			every_interest_group = {
+				limit = {
+					is_in_government = no
+					is_marginal = no
+					save_temporary_scope_as = te_late_start_minister
+					owner = {
+						is_target_in_variable_list = {
+							name = te_late_start_cabinet
+							target = scope:te_late_start_minister
+						}
+					}
+				}
+				add_ruling_interest_group = yes
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					save_temporary_scope_as = te_late_start_minister
+					owner = {
+						NOT = {
+							is_target_in_variable_list = {
+								name = te_late_start_cabinet
+								target = scope:te_late_start_minister
+							}
+						}
+					}
+				}
+				remove_ruling_interest_group = yes
+			}
+			if = {
+				limit = { enacting_any_law = yes }
+				cancel_enactment = yes
+			}
+		}
+		clear_variable_list = te_late_start_cabinet
+	}
+}

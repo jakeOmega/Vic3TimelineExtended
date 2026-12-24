@@ -831,7 +831,7 @@ class SettlementsTest(unittest.TestCase):
 
     def test_every_text_exists(self):
         # A variable's name is no text
-        script = re.sub(r"\b(?:set|change)_(?:global_)?variable = {\s*name = \w+", "", self.events + self.effects)
+        script = re.sub(r"\w*_variable\w* = {\s*name = \w+", "", self.events + self.effects)
         wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", script))
         modifiers = {"te_late_start_army_overruled", "te_late_start_empty_farms", "te_late_start_newcomers_unhoused",
                      "te_late_start_price_controls", "te_late_start_pound_kept"}
