@@ -173,6 +173,9 @@ ELSEWHERE: dict[str, re.Pattern] = {
     # Two absorbing merges whose shared gates ask what only a joining merge writes
     # (docs/audits/mod_known_noise.md, "culture merges: absorb results' generic gate reads").
     "global variable": re.compile(r"te_cm_(?:switched|home_r)_(?:mongol|polynesian)"),
+    # A later start's own population pyramids: a companion mod's te_demog_start_ring.txt sets them, and here
+    # te_dg_given stays 0, so nothing reads them.
+    "local variable": re.compile(r"te_dg_given_(?:to|years)"),
 }
 """Names set outside the script this reads, or on purpose never set, with why. For one read in several places; a
 single read takes a `# REVIEWED` comment."""
