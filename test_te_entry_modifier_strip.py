@@ -1,4 +1,4 @@
-﻿"""The entry modifier strip on system tabs (#1383).
+"""The entry modifier strip on system tabs (#1383).
 
 A modifier script puts on a journal entry (`je:je_<x> ?= { add_modifier = {
 ... } }`), or one the entry scales (`scaling_modifiers_while_active`), shows in
@@ -42,7 +42,6 @@ NO_TAB = {
     "je_create_new_religion": "no tab; the entry is the founding's only panel",
     "je_research_commons": "no tab; the entry is the Research Commons' only panel (power_blocs.md § Research Commons)",
     "je_frontier_ai": "no tab yet; the entry is the Frontier AI Race's only panel (frontier_ai.md)",
-    "je_te_political_violence": "no tab while the system is off (counterterrorism.md § The Entry and its Teardown)",
     "je_te_political_violence": "no tab while the system is off (counterterrorism.md § The Panel)",
 }
 

@@ -1,4 +1,4 @@
-﻿"""Treaty articles: the AI's score by treaty length (play-test notes T1).
+"""Treaty articles: the AI's score by treaty length (play-test notes T1).
 
 Owner, 2026-12-03: "Vanilla made some treaty articles AI value dependent on
 treaty length - we may want to do the same."
