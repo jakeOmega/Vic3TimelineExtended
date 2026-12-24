@@ -7042,6 +7042,10 @@ follows expanded size rather than the effect count is a working theory: the corp
 effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (a few minutes); check it before adding a
 parameterized effect that calls large plain ones.
 
+## In a chain over many keys, write what doesn't depend on the key once, after the chain
+
+An effect called with `$KEY$` is read again for every set of arguments, so a long tail inside it is paid once a key. In a chain of `if` / `else_if` over the 45 colony sites, where one branch at most runs, let the branch set a local variable (`sr_cf_founded`, `sr_icpt_check`), or save the scope it found, and do the rest in one `if` after the chain. Set the variable to 0 before the chain. Two such moves in the fleets' script (2026-12-24) took 3.7M of 220.8M tokens off `scripts/analysis/expansion_cost.py`'s figure. In a body that a tooltip walks, the variable isn't set, so the tail's effects drop out of the tooltip: keep a cost the player must see inside the branch.
+
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 
 Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods
