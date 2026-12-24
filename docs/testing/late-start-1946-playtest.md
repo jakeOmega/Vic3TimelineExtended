@@ -10,7 +10,8 @@ empire was freed whole. Switzerland still lost its trade.
 ## How to run
 
 1. Deploy the main mod from the same branch: the companion needs its `common/scripted_triggers/te_start_date_triggers.txt`.
-2. Copy `companions/late_start_1946` to the mod folder as a mod of its own and put it after the main mod in the playset.
+2. Run `python3 companions/late_start_1946/tools/build_mod.py <mod folder>/late_start_1946` and put that mod after the main
+   mod in the playset.
 3. Start a new game as an observer and let it run to January 1947.
 4. Run `python3 scripts/analysis/log_triage.py`.
 
