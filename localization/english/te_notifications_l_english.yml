@@ -134,7 +134,7 @@
  notification_ch_we_held_cup_desc:0 "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_cup_name$. Every country that sent a team gains a little [concept_prestige] for four years."
  notification_ch_we_held_cup_name:0 "The $ch_we_cup_name$"
  notification_ch_we_held_cup_tooltip:0 "#header $notification_ch_we_held_cup_name$#!\n$notification_ch_we_held_cup_desc$"
- notification_ch_we_held_fair_desc:0 "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$."
+ notification_ch_we_held_fair_desc:0 "[SCOPE.sCountry('ch_we_host').GetName] has held the [ROOT.GetCountry.GetCustom('ch_we_fair_this_name')]."
  notification_ch_we_held_fair_name:0 "The $ch_we_fair_name$"
  notification_ch_we_held_fair_tooltip:0 "#header $notification_ch_we_held_fair_name$#!\n$notification_ch_we_held_fair_desc$"
  notification_ch_we_held_games_desc:0 "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_games_name$. Every country that sent a team gains a little [concept_prestige] for four years."

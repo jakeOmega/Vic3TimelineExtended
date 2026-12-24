@@ -34,6 +34,23 @@
 institution_ministry_of_commerce = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_commerce.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_commerce.dds"
+	# Names only: a council republic, Britain and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_commerce_commissariat
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_commerce_board_of_trade
+				trigger = { c:GBR ?= THIS }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_commerce_department
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 	modifier = {
 		state_trade_advantage_mult = 0.05
 		state_trade_capacity_mult = 0.05
@@ -46,6 +63,27 @@ institution_ministry_of_commerce = {
 institution_ministry_of_foreign_affairs = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_foreign_affairs.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_foreign_affairs.dds"
+	# Names only: a council republic, a Catholic theocracy, Britain and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_foreign_affairs_commissariat
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_foreign_affairs_secretariat
+				trigger = { has_law_or_variant = law_type:law_theocracy country_has_state_religion = rel:catholic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_foreign_affairs_foreign_office
+				trigger = { c:GBR ?= THIS }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_foreign_affairs_department
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 	modifier = {
 		country_improve_relations_speed_mult = 0.1
 		country_damage_relations_speed_mult = 0.1
@@ -113,6 +151,19 @@ institution_national_bank = {
 institution_ministry_of_culture = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_culture.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_culture.dds"
+	# Names only: a council republic and a Catholic theocracy.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_culture_commissariat
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_culture_pontifical
+				trigger = { has_law_or_variant = law_type:law_theocracy country_has_state_religion = rel:catholic }
+			}
+		}
+	}
 	modifier = {
 		state_assimilation_mult = 0.1
 		state_conversion_mult = 0.1
@@ -152,6 +203,23 @@ institution_ministry_of_labor = {
 institution_ministry_of_the_environment = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_the_environment.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_the_environment.dds"
+	# Names only: a council republic, America and other presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_the_environment_committee
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_the_environment_agency
+				trigger = { c:USA ?= THIS }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_the_environment_department
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 	modifier = {
 		building_group_bg_mining_throughput_add = -0.01
 		building_logging_camp_throughput_add = -0.01
@@ -199,6 +267,19 @@ institution_ministry_of_intelligence_and_security = {
 institution_ministry_of_refugee_affairs = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_refugee_affairs.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_refugee_affairs.dds"
+	# Names only: a council republic and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_refugee_affairs_committee
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_refugee_affairs_office
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 	modifier = {
 		state_yearly_cultural_acceptance_add = 0.2
 		country_mass_migration_attraction_mult = 0.1
@@ -246,6 +327,23 @@ institution_ministry_of_propaganda = {
 institution_ministry_of_science = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_science.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_science.dds"
+	# Names only: a council republic, a Catholic theocracy and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_science_academy
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_science_pontifical
+				trigger = { has_law_or_variant = law_type:law_theocracy country_has_state_religion = rel:catholic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_science_department
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 	modifier = {
 		country_academics_pol_str_mult = 0.05
 		country_tech_research_speed_mult = 0.05
@@ -257,6 +355,19 @@ institution_ministry_of_science = {
 institution_ministry_of_thought_control = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_thought_control.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_thought_control.dds"
+	# Names only: a council republic and a Catholic theocracy.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_thought_control_ideology
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_thought_control_holy_office
+				trigger = { has_law_or_variant = law_type:law_theocracy country_has_state_religion = rel:catholic }
+			}
+		}
+	}
 
 	modifier = {
 		state_monthly_loyalists_add = 0.001
@@ -269,6 +380,23 @@ institution_ministry_of_thought_control = {
 institution_ministry_of_consumer_protection = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_consumer_protection.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_consumer_protection.dds"
+	# Names only: a council republic, Britain and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_consumer_protection_committee
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_consumer_protection_fair_trading
+				trigger = { c:GBR ?= THIS }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_consumer_protection_bureau
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 
 	modifier = {
 		goods_input_construction_mult = 0.01
@@ -288,6 +416,19 @@ institution_ministry_of_consumer_protection = {
 institution_ministry_of_urban_planning = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_urban_planning.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_urban_planning.dds"
+	# Names only: a council republic and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_urban_planning_committee
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_urban_planning_department
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 
 	modifier = {
 		building_urban_center_throughput_add = 0.05
@@ -302,6 +443,27 @@ institution_ministry_of_urban_planning = {
 institution_ministry_of_religion = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_religion.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_religion.dds"
+	# Names only: a council republic, a Catholic theocracy, an Orthodox monarchy and Muslim countries.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_religion_council
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_religion_dicastery
+				trigger = { has_law_or_variant = law_type:law_theocracy country_has_state_religion = rel:catholic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_religion_synod
+				trigger = { country_has_monarchy_law = yes country_has_state_religion = rel:orthodox }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_religion_endowments
+				trigger = { OR = { country_has_state_religion = rel:sunni country_has_state_religion = rel:shiite country_has_state_religion = rel:ibadi } }
+			}
+		}
+	}
 
 	modifier = {
 		state_conversion_mult = 0.2
@@ -314,6 +476,19 @@ institution_ministry_of_religion = {
 institution_ministry_of_international_aid = {
 	icon = "gfx/interface/icons/institution_icons/institution_ministry_of_international_aid.dds"
 	background_texture = "gfx/interface/illustrations/institutions/institution_ministry_of_international_aid.dds"
+	# Names only: a council republic and presidential republics.
+	dynamic_name = {
+		first_valid = {
+			triggered_desc = {
+				desc = institution_ministry_of_international_aid_committee
+				trigger = { has_law = law_type:law_council_republic }
+			}
+			triggered_desc = {
+				desc = institution_ministry_of_international_aid_agency
+				trigger = { has_law = law_type:law_presidential_republic }
+			}
+		}
+	}
 
 	modifier = {
 		country_institution_cost_institution_ministry_of_foreign_affairs_mult = 0.2
