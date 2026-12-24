@@ -10,6 +10,8 @@
 # te_ct_effort    0 to 3; te_ct_ready  Readiness, 0 to 100
 # te_ct_groups    the Threat points of the groups at home; te_ct_c1 to te_ct_c5 the strength of each cause at home
 # te_ct_seen      the month index up to which organizations' attacks have been counted
+# te_ct_<grant>_until  the month index an event's grant runs to (te_ct_granted); te_ct_e1 to te_ct_e7, te_ct_ev_month
+#                 the months the events last came
 # te_ct_ai_month, te_ct_doc_month   the AI's last look, and the month the doctrine last changed
 te_ct_v_threat = { value = 0 if = { limit = { has_variable = te_ct_threat } value = var:te_ct_threat } }
 te_ct_v_fear = { value = 0 if = { limit = { has_variable = te_ct_fear } value = var:te_ct_fear } }
@@ -146,7 +148,12 @@ te_ct_cost_week = {
 	multiply = te_ct_cost_share_now
 	divide = 52
 	multiply = te_ct_bill_level
+	if = {
+		limit = { te_ct_granted = { G = hunt } }
+		add = te_ct_cost_level_week
+	}
 }
+te_ct_auth_hunt = 20
 te_ct_auth_intelligence = 15
 te_ct_auth_powers = 40
 te_ct_authority_held = {
@@ -154,6 +161,10 @@ te_ct_authority_held = {
 	if = { limit = { te_ct_is_intelligence = yes } value = te_ct_auth_intelligence }
 	else_if = { limit = { te_ct_is_powers = yes } value = te_ct_auth_powers }
 	multiply = te_ct_bill_level
+	if = {
+		limit = { te_ct_granted = { G = hunt } }
+		add = te_ct_auth_hunt
+	}
 }
 # Extraordinary Powers where the law protects assembly or speech: Legitimacy, a level.
 te_ct_powers_legitimacy = 3
@@ -178,6 +189,20 @@ te_ct_soft_now = {
 			te_ct_v_fear >= te_ct_soft_fear
 		}
 		value = te_ct_bill_level
+	}
+	if = {
+		limit = { te_ct_granted = { G = soft } }
+		add = te_ct_soft_grant
+	}
+}
+# An event's grants: approval lost for a year to a government that asks why, and Legitimacy won by candor.
+te_ct_soft_grant = 2
+te_ct_credit = 5
+te_ct_credit_now = {
+	value = 0
+	if = {
+		limit = { te_ct_granted = { G = credit } }
+		value = te_ct_credit
 	}
 }
 
@@ -277,9 +302,18 @@ te_ct_foil_doctrine = {
 	add = { value = te_ct_s_intelligence multiply = te_ct_foil_intelligence }
 	add = { value = te_ct_s_powers multiply = te_ct_foil_powers }
 }
+# What an event's answer adds for a time: a hunt for the cell, and methods kept quiet.
+te_ct_foil_hunt = 10
+te_ct_foil_quiet = 5
+te_ct_foil_grants = {
+	value = 0
+	if = { limit = { te_ct_granted = { G = hunt } } add = te_ct_foil_hunt }
+	if = { limit = { te_ct_granted = { G = quiet } } add = te_ct_foil_quiet }
+}
 te_ct_foil_chance = {
 	value = te_ct_foil_state
 	add = te_ct_foil_doctrine
+	add = te_ct_foil_grants
 	max = te_ct_foil_max
 }
 # How bad a strike is: major 10, serious 30, minor the rest; before Dynamite serious 10 and none major (Private
@@ -332,6 +366,8 @@ te_ct_fear_cut = {
 	value = 1
 	subtract = { value = te_ct_s_protection multiply = 0.15 }
 	subtract = { value = te_ct_s_intelligence multiply = 0.05 }
+	# a government that said it was in hand is believed less the next time
+	if = { limit = { te_ct_granted = { G = vow } } multiply = 1.25 }
 }
 te_ct_fear_fade = {
 	value = 0.06
@@ -515,4 +551,26 @@ te_ct_cost_level_week_reconciliation = {
 	value = gdp
 	multiply = te_ct_cost_share_reconciliation
 	divide = 52
+}
+
+# ---------------------------------------------------------------------------
+# The events (events/te_ct_events.txt)
+# ---------------------------------------------------------------------------
+
+# Legitimacy's share in what standing firm does: at 100 it takes 40% off Fear, at 50 it takes 20%.
+te_ct_firm_fear = {
+	value = government_legitimacy
+	max = 100
+	multiply = -0.004
+	multiply = te_ct_v_fear
+}
+te_ct_event_wait = 12
+te_ct_event_again = 120
+te_ct_event_draw = 25
+# The chance a month that a buried file comes out.
+te_ct_leak_chance = 3
+te_ct_since_event = {
+	value = te_history_month_index
+	if = { limit = { has_variable = te_ct_ev_month } subtract = var:te_ct_ev_month }
+	else = { add = te_ct_event_again }
 }

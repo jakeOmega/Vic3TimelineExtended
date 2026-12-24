@@ -14,3 +14,4 @@ What only the game can show of political violence and counterterrorism ([`counte
 2. AI countries use it: after ten years, `TE_CT strike` and `TE_CT foiled` lines name several countries, and no AI country's budget is broken by the bill.
 3. A revolution's winner: the meters carry on, and the doctrine is the one the old government held.
 4. The switch turned back off in a save that had it on: within a month the entry, its modifiers and its `te_ct_*` variables are gone.
+5. An event's timed answer ends: a year after Hunt the Cell (`te_ct.1`, third option) the weekly expenses and the authority held are back to the doctrine's own.

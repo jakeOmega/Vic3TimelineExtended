@@ -47,6 +47,24 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
 - **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
 
+## The Events
+
+`events/te_ct_events.txt`, a player's alone; an AI country's cells and doctrine run without them.
+
+| Event | Comes | Its answers |
+|---|---|---|
+| `te_ct.1` The attack | a serious or major strike, once a year at most (a notice otherwise) | stand firm, Extraordinary Powers at once, hunt the cell, ask why |
+| `te_ct.2` The plot foiled | a foiled attempt, every three years at most (a notice otherwise) | announce it, or say nothing |
+| `te_ct.3` Held without charge | Extraordinary Powers at Readiness 50, Fear under 20, Resentment 40 | release them, or hold the line |
+| `te_ct.4` The informant | Intelligence at Readiness 33 under Right of Assembly or Protected Speech | tell the court, or close the file, which may come out later (`te_ct_leak`) |
+| `te_ct.5` The former members | Reconciliation at Readiness 65 | sit with them, or stay away |
+| `te_ct.6` Calls for action | Fear 50 at Effort 0 or 1 | more Effort, Extraordinary Powers, or nothing |
+| `te_ct.7` The quiet year | Threat under 15 and Fear under 10 after Threat passed 40 (`te_ct_peak`) | wind down, or keep the measures |
+
+- The last five are drawn by `te_ct_draw_event`: 25% a month once one is due, at most one a year, and none twice in ten years.
+- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
+- Nothing an option does prints by itself, since it moves variables only. Each has a tooltip, and the test holds its figures to the script's.
+
 ## The Entry and its Teardown
 
 `je_te_political_violence` opens once a country has a group that hides or is armed, and stays. Every standing modifier is one of its `scaling_modifiers_while_active`, so all go with it, and a script never adds or removes one. They refresh a few days late, and `has_modifier` does not see them. `te_ct_close` removes every variable (the test checks the list). A revolution's winner re-runs `te_ct_open` holding the nation's variables, so it writes only what is unset.

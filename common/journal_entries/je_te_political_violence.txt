@@ -58,6 +58,10 @@ je_te_political_violence = {
 		modifier = te_ct_soft_on_violence
 		value = { value = te_ct_soft_now }
 	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_credit_won
+		value = { value = te_ct_credit_now }
+	}
 
 	immediate = {
 		te_ct_open = yes

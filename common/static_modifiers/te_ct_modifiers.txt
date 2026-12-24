@@ -35,6 +35,12 @@ te_ct_soft_on_violence = {
 	interest_group_ig_petty_bourgeoisie_approval_add = -1
 }
 
+# Candor after an event (te_ct_credit_now).
+te_ct_credit_won = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 1
+}
+
 # A struck state, for a year (te_ct_land).
 te_ct_struck_minor = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds

@@ -10048,6 +10048,7 @@
  te_ct_cell_3:0 "a cell of nationalists"
  te_ct_cell_4:0 "a cell of religious militants"
  te_ct_cell_5:0 "a cell of single-issue extremists"
+ te_ct_credit_won:0 "Plain Dealing"
  te_ct_doctrine_authority:0 "Security Doctrine"
  te_ct_doctrine_cost:0 "Security Doctrine"
  te_ct_doctrine_intelligence:0 "Intelligence"

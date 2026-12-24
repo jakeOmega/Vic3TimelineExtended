@@ -22,6 +22,7 @@ OWN_FILES = (
     "common/scripted_buttons/te_ct_buttons.txt",
     "common/static_modifiers/te_ct_modifiers.txt",
     "common/customizable_localization/te_ct_custom_loc.txt",
+    "events/te_ct_events.txt",
 )
 PROTECTION, INTELLIGENCE, POWERS, RECONCILIATION = 1, 2, 3, 4
 
@@ -34,14 +35,15 @@ def code(rel: str) -> str:
 class CtEval(Eval):
     """The values with a country's readings: its variables, `laws` it holds, and technologies."""
 
-    def __init__(self, laws=(), techs=(), **variables):
-        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "radicals", "exposure", "arms")}
+    def __init__(self, laws=(), techs=(), grants=(), **variables):
+        env = {f"var:te_ct_{k}": v for k, v in variables.items() if k not in ("gdp", "radicals", "exposure", "arms", "legitimacy")}
         env |= {
             "gdp": variables.get("gdp", 0),
             "radical_fraction": variables.get("radicals", 0),
             "modifier:country_org_exposure_add": variables.get("exposure", 0),
             "te_pa_on": False,
         }
+        env |= {f"grant:{g}": True for g in grants} | {"government_legitimacy": variables.get("legitimacy", 0)}
         if "arms" in variables:
             env["var:decol_arms_leak"] = variables["arms"]
         super().__init__(parse(VALUES), env)
@@ -53,6 +55,8 @@ class CtEval(Eval):
                 ok = v.split(":", 1)[1] in self.laws
             elif key == "has_technology_researched":
                 ok = v in self.techs
+            elif key == "te_ct_granted":
+                ok = self.env.get(f"grant:{dict((k, x) for k, _, x in items(v))['G']}", False)
             elif v in ("yes", "no") and key in self.triggers:
                 ok = self.holds(self.triggers[key][1]) == (v == "yes")
             else:
@@ -193,11 +197,43 @@ class SwitchTest(unittest.TestCase):
 
     def test_the_teardown_drops_every_variable(self):
         effects = code(EFFECTS)
-        written = set(re.findall(r"set_variable = \{\s*name = (te_ct_\w+)", re.sub(r"set_local_variable", "local", effects)))
-        for n in range(1, 6):
-            written.add(f"te_ct_c{n}")
+        written = set(re.findall(r"set_variable = \{\s*name = (te_ct_\w+)\s", re.sub(r"set_local_variable", "local", effects)))
+        written |= {f"te_ct_c{n}" for n in range(1, 6)} | {f"te_ct_e{n}" for n in range(1, 8)} | {"te_ct_peak"}
+        written |= {f"te_ct_{g}_until" for g in re.findall(r"te_ct_grant = \{ G = (\w+)", code("events/te_ct_events.txt"))}
         close = effects.split("te_ct_close = {", 1)[1]
         self.assertEqual(written - set(re.findall(r"remove_variable = (\w+)", close)), set())
+
+
+class EventTest(unittest.TestCase):
+    def test_grants(self):
+        self.assertEqual(value("te_ct_foil_chance", grants=["hunt", "quiet"]), 25)
+        self.assertEqual(value("te_ct_authority_held", grants=["hunt"]), 20)
+        self.assertAlmostEqual(value("te_ct_cost_week", grants=["hunt"], gdp=52e6), 1000, delta=1)
+        self.assertEqual(value("te_ct_fear_cut", grants=["vow"]), 1.25)
+        self.assertEqual(value("te_ct_soft_now", grants=["soft"]), 2)
+        self.assertEqual(value("te_ct_credit_now", grants=["credit"]), 5)
+        self.assertAlmostEqual(value("te_ct_firm_fear", fear=50, legitimacy=60), -12)
+
+    def test_every_grant_is_read(self):
+        read = set(re.findall(r"te_ct_granted = \{ G = (\w+)", code(VALUES) + code(EFFECTS)))
+        given = set(re.findall(r"te_ct_grant = \{ G = (\w+)", code("events/te_ct_events.txt")))
+        self.assertEqual(given, read)
+
+    def test_a_tooltip_gives_the_figures_its_option_moves(self):
+        """None of it prints by itself (variables only), so the tooltip is all a player has."""
+        loc = (ROOT / "localization/english/te_events_l_english.yml").read_text(encoding="utf-8-sig")
+        events = code("events/te_ct_events.txt")
+        options = re.findall(r"text = (te_ct\.\d\.\w_tt)\n(.*?)\n\t\t\}", events, re.S)
+        self.assertEqual(len(options), 17)
+        for key, body in options:
+            text = re.search(rf"^ {re.escape(key)}:0 \"(.*)\"$", loc, re.M).group(1)
+            for by in re.findall(r"te_ct_move = \{ M = \w+ BY = -?(\d+)", body):
+                with self.subTest(key, by=by):
+                    self.assertRegex(text, rf"#[GRv] {by}#!")
+
+    def test_each_event_has_one_default(self):
+        events = code("events/te_ct_events.txt").split("type = country_event")[1:]
+        self.assertEqual([e.count("default_option = yes") for e in events], [1] * 7)
 
 
 class IdentityTest(unittest.TestCase):
