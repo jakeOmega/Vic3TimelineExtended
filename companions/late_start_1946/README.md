@@ -101,6 +101,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
+- `events/te_late_start_china_events.txt`: China's truce, the talks, and the civil war if it breaks, with two journal
+  entries. [docs/china_method.md](docs/china_method.md) has the rules; the test is `test_late_start_china.py`.
 - `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany, Indonesia and Newfoundland.
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in

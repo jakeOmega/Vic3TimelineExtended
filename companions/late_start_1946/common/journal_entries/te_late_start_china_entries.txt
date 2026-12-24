@@ -1,0 +1,242 @@
+﻿# China's truce of January 1946 and the civil war (docs/china_method.md). Both are contextless: one entry for everybody. The
+# start and te_china_1946_war_begins open them. The entries only show and offer; the months run from
+# common/on_actions/zz_te_late_start_china_on_actions.txt
+
+je_te_china_1946_truce = {
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+	group = je_group_global_international_situations
+	activation_description = {
+		always = yes
+	}
+	should_be_involved = {
+		OR = {
+			c:CHI ?= this
+			c:PCN ?= this
+			c:USA ?= this
+		}
+	}
+	should_show_when_not_involved = {
+		OR = {
+			c:RUS ?= this
+			capital ?= { is_in_geographic_region = geographic_region_east_asia }
+		}
+	}
+	scripted_progress_bar = te_china_1946_strain_bar
+	scripted_button = te_china_1946_pull_back_button
+	scripted_button = te_china_1946_move_forward_button
+	scripted_button = te_china_1946_truce_teams_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_china_1946_truce_status_attack
+				trigger = { global_var:te_china_1946_phase ?= 2 }
+			}
+			triggered_desc = {
+				desc = je_te_china_1946_truce_status_high
+				trigger = { te_china_1946_strain_now >= 70 }
+			}
+			triggered_desc = {
+				desc = je_te_china_1946_truce_status_low
+				trigger = { te_china_1946_strain_now < 30 }
+			}
+			triggered_desc = {
+				desc = je_te_china_1946_truce_status
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	on_weekly_pulse = {
+		effect = {
+			scope:journal_entry = {
+				set_bar_progress = { name = te_china_1946_strain_bar value = te_china_1946_strain_now }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_te_china_1946_truce_one
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_china_1946_truce_one_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_truce_one_tt
+				global_var:te_china_1946_ending ?= 1
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_truce_one_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_truce_two
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_china_1946_truce_two_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_truce_two_tt
+				global_var:te_china_1946_ending ?= 2
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_truce_two_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_truce_lasts
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_china_1946_truce_lasts_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_truce_lasts_tt
+				global_var:te_china_1946_ending ?= 3
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_truce_lasts_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_truce_breaks
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_china_1946_truce_breaks_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_truce_breaks_tt
+				global_var:te_china_1946_phase ?= 3
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_truce_breaks_effect_tt
+		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_china_1946_truce_gone_conclusion
+		trigger = {
+			global_var:te_china_1946_phase ?= 4
+		}
+	}
+
+	weight = 10000
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = no
+	can_revolution_inherit = yes
+}
+
+je_te_china_1946_war = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_global_international_situations
+	activation_description = {
+		always = yes
+	}
+	should_be_involved = {
+		OR = {
+			c:CHI ?= this
+			c:PCN ?= this
+			c:USA ?= this
+			c:RUS ?= this
+		}
+	}
+	should_show_when_not_involved = {
+		capital ?= { is_in_geographic_region = geographic_region_east_asia }
+	}
+	scripted_button = te_china_1946_ship_arms_button
+	scripted_button = te_china_1946_hand_over_arms_button
+	scripted_button = te_china_1946_offer_line_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_china_1946_war_status_nationalists_lose
+				trigger = { te_china_1946_side_loses = { TAG = CHI OTHER = PCN SHARE = 0.1 } }
+			}
+			triggered_desc = {
+				desc = je_te_china_1946_war_status_communists_lose
+				trigger = { te_china_1946_side_loses = { TAG = PCN OTHER = CHI SHARE = 0.1 } }
+			}
+			triggered_desc = {
+				desc = je_te_china_1946_war_status_even
+				trigger = { always = yes }
+			}
+		}
+	}
+
+	outcome = {
+		header = je_te_china_1946_war_communists
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_china_1946_war_communists_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_war_communists_tt
+				global_var:te_china_1946_ending ?= 4
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_war_communists_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_war_nationalists
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_china_1946_war_nationalists_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_war_nationalists_tt
+				global_var:te_china_1946_ending ?= 5
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_war_nationalists_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_war_two
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_china_1946_war_two_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_war_two_tt
+				global_var:te_china_1946_ending ?= 2
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_war_two_effect_tt
+		}
+	}
+	outcome = {
+		header = je_te_china_1946_war_armistice
+		effect_header = je_standard_on_completion_header
+		color = "blue_negative"
+		conclusion_desc = je_te_china_1946_war_armistice_conclusion
+		trigger = {
+			custom_tooltip = {
+				text = je_te_china_1946_war_armistice_tt
+				global_var:te_china_1946_ending ?= 3
+			}
+		}
+		effect = {
+			custom_tooltip = je_te_china_1946_war_armistice_effect_tt
+		}
+	}
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_china_1946_war_gone_conclusion
+		trigger = {
+			global_var:te_china_1946_phase ?= 4
+		}
+	}
+
+	weight = 10000
+	should_be_pinned_by_default_involved = yes
+	should_be_pinned_by_default_uninvolved_or_context = no
+	can_revolution_inherit = yes
+}
