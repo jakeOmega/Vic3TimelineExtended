@@ -713,7 +713,8 @@ top-three great power outside the region, every major power and independent mino
 power of the region allied to you, in a defensive pact or customs union with you,
 in your bloc, or your subject, and no rivalry or war with any of them. An AI
 country also waits until a great power from outside the region has more prestige
-than it does.
+than it does, and until it and all those powers, its own subjects aside, have
+spent ten years together in a power bloc with at least 75% cohesion.
 
 | Country | States needed | Also needs |
 |---|---|---|

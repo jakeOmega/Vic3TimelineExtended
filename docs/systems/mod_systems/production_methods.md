@@ -190,6 +190,22 @@ A Distilleries or Luxury Production figure is what the method adds to the buildi
 
 - **Not verified in game:** `docs/testing/consumer-industry-methods-playtest.md`.
 
+### Liquor from farms and distilleries (owner, 2026-12-24)
+
+The owner found the Food Industry's distilleries rarely worth running late in the game. A 2043 save (written before Industrial Fermentation and its successors existed) showed why: rye farms made 92% of the world's liquor and Food Industries 2%, with distilling switched off on 9,237 of 9,468 Food Industry levels. Modern Potatoes (45 liquor a level) and Designed Potatoes (90) made it with no staff or inputs of their own, times the farms' throughput (3.9 on those levels), and gave up only 60 grain. So a farm gained by making liquor down to about 1.33 times the price of grain on Modern Potatoes and 0.67 times on Designed Potatoes, while a distillery's goods alone cost 19 to 23 a unit at base prices, before its 900 staff a level are paid. Liquor's price, fitted from building sales, was about 5 to 6 (base 30) in the two markets with the most rye farms.
+
+The farm now grows the raw material and the distillery makes the drink: both methods make mostly sugar (potato starch and its syrups), which the distilleries buy, give up less grain, and keep a little liquor. Each is worth the same at base prices as before, and as the apple orchard beside it.
+
+| Method (era) | Grain | Sugar | Liquor | Worth at base prices |
+|---|---|---|---|---|
+| Potatoes (base game) | −10 | | 10 | 100 |
+| Modern Potatoes (7), before | −60 | | 45 | 150 |
+| Modern Potatoes (7) | −45 | 25 | 10 | 150 |
+| Designed Potatoes (11), before | −60 | | 90 | 1,500 |
+| Designed Potatoes (11) | −30 | 55 | 15 | 1,500 |
+
+On that save's farms this takes their liquor from 693,000 to about 130,000 and adds about 410,000 sugar, 9% of what the world made. The distilleries' own figures did not change. In a save from before the change, liquor runs short and dear until Food Industries switch distilling on, and pops move some of their Intoxicants spending to tobacco, wine and Drugs. The Beverage Concentrates Plant's 30 liquor (6% of the save's supply) is factory-made and stays. `test_farm_liquor.py` holds the farm's liquor near the base game's and each potato method level with its orchard. Not run in game: whether the AI turns its distilleries on.
+
 ### Steel through the late eras (Workshop request, 2026-12-01)
 
 A Workshop player found the steel mill's automation with nothing between vanilla's Rotary Valve Engine (era 3) and Bespoke Alloys (era 13): ten eras, the widest gap of any industry's ladder (the paper mill's, era 6 to 13, is next; every other industry's is five eras or less). Its process group had nothing between Aluminum and Chromium Substitution (era 6) and Microgravity Alloying (era 12) either. The owner agreed to four methods on existing technologies, at the consumer industries' step of about a third more profit a worker each tier:

@@ -14,7 +14,8 @@
 # world-state gating in `possible`: external rank pressure (a top-3 GP
 # exists outside the region), bloc / treaty alignment with every major
 # regional constituent, and no rivalry / active war with any of them. The AI
-# also waits for an outside great power that outranks it.
+# also waits for an outside great power that outranks it, and for its partners
+# to have shared its power bloc for ten years.
 # UNE is gated on a power-bloc supermajority instead (no external bloc
 # applies for a global unification). All gating triggers live in
 # common/scripted_triggers/formable_gating_triggers.txt.
@@ -55,6 +56,7 @@ AFU = {
 		has_technology_researched = pan-nationalism
 		te_union_external_pressure = { REGION = united_africa }
 		te_union_ai_outranked = { REGION = united_africa }
+		te_union_ai_long_partners = { REGION = united_africa }
 		te_union_bloc_aligned = { REGION = united_africa }
 		te_union_no_internal_rivalry = { REGION = united_africa }
 	}
@@ -92,6 +94,7 @@ EUN = {
 		has_technology_researched = pan-nationalism
 		te_union_external_pressure = { REGION = united_europe }
 		te_union_ai_outranked = { REGION = united_europe }
+		te_union_ai_long_partners = { REGION = united_europe }
 		te_union_bloc_aligned = { REGION = united_europe }
 		te_union_no_internal_rivalry = { REGION = united_europe }
 	}
@@ -128,6 +131,7 @@ UNA = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = united_north_america }
 		te_union_ai_outranked = { REGION = united_north_america }
+		te_union_ai_long_partners = { REGION = united_north_america }
 		te_union_bloc_aligned = { REGION = united_north_america }
 		te_union_no_internal_rivalry = { REGION = united_north_america }
 	}
@@ -194,6 +198,7 @@ INM = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = intermarium }
 		te_union_ai_outranked = { REGION = intermarium }
+		te_union_ai_long_partners = { REGION = intermarium }
 		te_union_bloc_aligned = { REGION = intermarium }
 		te_union_no_internal_rivalry = { REGION = intermarium }
 	}
@@ -225,6 +230,7 @@ EAF = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = east_african_federation }
 		te_union_ai_outranked = { REGION = east_african_federation }
+		te_union_ai_long_partners = { REGION = east_african_federation }
 		te_union_bloc_aligned = { REGION = east_african_federation }
 		te_union_no_internal_rivalry = { REGION = east_african_federation }
 	}
@@ -274,6 +280,7 @@ DAR = {
 		has_technology_researched = pan-nationalism
 		te_union_external_pressure = { REGION = dar_al_islam }
 		te_union_ai_outranked = { REGION = dar_al_islam }
+		te_union_ai_long_partners = { REGION = dar_al_islam }
 		te_union_bloc_aligned = { REGION = dar_al_islam }
 		te_union_no_internal_rivalry = { REGION = dar_al_islam }
 		OR = {
@@ -757,6 +764,7 @@ SAM = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = south_american_union }
 		te_union_ai_outranked = { REGION = south_american_union }
+		te_union_ai_long_partners = { REGION = south_american_union }
 		te_union_bloc_aligned = { REGION = south_american_union }
 		te_union_no_internal_rivalry = { REGION = south_american_union }
 	}
@@ -789,6 +797,7 @@ SEU = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = southeast_asian_union }
 		te_union_ai_outranked = { REGION = southeast_asian_union }
+		te_union_ai_long_partners = { REGION = southeast_asian_union }
 		te_union_bloc_aligned = { REGION = southeast_asian_union }
 		te_union_no_internal_rivalry = { REGION = southeast_asian_union }
 	}
@@ -821,6 +830,7 @@ LTU = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = latin_union }
 		te_union_ai_outranked = { REGION = latin_union }
+		te_union_ai_long_partners = { REGION = latin_union }
 		te_union_bloc_aligned = { REGION = latin_union }
 		te_union_no_internal_rivalry = { REGION = latin_union }
 	}
@@ -853,6 +863,7 @@ WAF = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = west_african_federation }
 		te_union_ai_outranked = { REGION = west_african_federation }
+		te_union_ai_long_partners = { REGION = west_african_federation }
 		te_union_bloc_aligned = { REGION = west_african_federation }
 		te_union_no_internal_rivalry = { REGION = west_african_federation }
 	}
@@ -886,6 +897,7 @@ EAU = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = east_asian_union }
 		te_union_ai_outranked = { REGION = east_asian_union }
+		te_union_ai_long_partners = { REGION = east_asian_union }
 		te_union_bloc_aligned = { REGION = east_asian_union }
 		te_union_no_internal_rivalry = { REGION = east_asian_union }
 	}
@@ -919,6 +931,7 @@ ATU = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = atlantic_union }
 		te_union_ai_outranked = { REGION = atlantic_union }
+		te_union_ai_long_partners = { REGION = atlantic_union }
 		te_union_bloc_aligned = { REGION = atlantic_union }
 		te_union_no_internal_rivalry = { REGION = atlantic_union }
 	}

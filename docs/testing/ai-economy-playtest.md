@@ -175,7 +175,13 @@ The private purchase's cap is now the private queue's levels times the points a 
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **A country whose private queue is not full.** An AI economy early in a game. | No `te_cm_private_level_points` on it, or one that is dropped within weeks; private construction as before. | A figure that stays: the spill test is firing on a queue that is not full. |
+| **A country whose private queue is not full.** An AI economy early in a game. | No `te_cm_private_level_points` on it, or one that is dropped within weeks; private construction as before. **Failed in 1.8.0** (57 countries held one in February 1952 of a game from 1946), changed 2026-12-24: the private queue must also leave unused what was bought for it. Read it again in the next long run, with the investment pools, and the Ottoman case (1,000 levels queued) against `te_construction_market_bill_government`. | A figure that stays: the calibration is firing on a queue that is not full. |
+
+**Is a figure right?** (2026-12-24) In the late-start project's next game, with the change above, the American figure no longer stuck at 5 but stood at 14.4 in January 1947 and 15.6 in January 1948, with 120 and 115 private levels queued, and the cap held the purchase (levels × figure is the points bought). It had gone by June 1948. Monthly saves can't say whether the queue really was full. `debug.log` can. **Its first lines (United States, 1947, 1948 and 1952) said it was not**, and a figure now needs several full-looking weeks running. So in the next long run most countries should write no line at all, and those that do should have a full queue. How it works: a country buying 500 private points or more a week writes a `TE_CM_PRIVATE_CAP` line the week it learns a figure and for the five weeks after, at most once a year.
+
+- **Full queue, a right figure:** `used_private` stays level while `bought_private` rises above it, and `used_public` runs over `bought_public` by about the same amount.
+- **Not full, a wrong one:** `used_private` rises with `bought_private` in the weeks after the figure was learned. The first line then says why it was learned: `used_private` + `used_public` far from the two purchases is a delivery fault; otherwise it was a run of swings.
+- **The cap isn't what holds investment back** where `pool_wants` ÷ `price` is under `levels_now` × `level_points`.
 
 ## Construction Cost Scaling: the yearly cap and the small-economy rule (2026-11-13)
 

@@ -185,11 +185,14 @@ te_construction_market_private_points_used = {
 	min = 0
 }
 
-# Points the government queue used past its purchase at the last weekly
-# sizing (var:te_cm_cal_public), less a tolerance of a twentieth of the
-# purchase and at least a point. Above 0, construction sized for the private
-# queue went to the government's and the treasury paid for it: the private
-# queue was full.
+# Points the government queue used past its purchase at the last weekly sizing
+# (var:te_cm_cal_public), less a tolerance of a twentieth of the purchase and at
+# least a point. The bill and the delivery at a weekly pulse are that sizing's:
+# in the United States' weekly lines of 1947 to 1952 both follow the purchase of
+# the same week, also where it halved or tripled from the week before.
+# Above 0 is not enough to say the private queue was full: a delivery larger
+# than the purchases spills too, so the calibration also asks
+# te_construction_market_private_shortfall_margin.
 te_construction_market_private_spill = {
 	value = te_construction_market_government_points_used
 	if = {
@@ -205,16 +208,88 @@ te_construction_market_private_spill = {
 	}
 }
 
+# Points bought for the private queue at that sizing (var:te_cm_cal_private)
+# that it did not use.
+te_construction_market_private_shortfall = {
+	value = 0
+	if = {
+		limit = { has_variable = te_cm_cal_private }
+		value = var:te_cm_cal_private
+		subtract = te_construction_market_private_points_used
+		min = 0
+	}
+}
+
+# The shortfall, times four, less the spill. Above 0 (with a spill), at least a
+# quarter of what the government queue took over its purchase is construction
+# bought for the private queue that it could not use. A private queue that used
+# all that was bought for it has no shortfall, whatever the government's took.
+te_construction_market_private_shortfall_margin = {
+	value = te_construction_market_private_shortfall
+	multiply = 4
+	subtract = te_construction_market_private_spill
+}
+
+# The share of its purchase the private queue left unused in a week that looks
+# like a full queue: a spill, with a shortfall that accounts for it. 0 in any
+# other week, and with no levels queued or nothing billed.
+te_construction_market_private_full_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_cm_cal_private_levels
+			has_variable = te_cm_cal_private
+			var:te_cm_cal_private_levels >= 1
+			te_construction_market_private_queue_levels >= 1
+			te_construction_market_bill_total > 0
+			te_construction_market_private_spill > 0
+			te_construction_market_private_shortfall_margin > 0
+		}
+		value = te_construction_market_private_shortfall
+		divide = {
+			value = var:te_cm_cal_private
+			min = 1
+		}
+	}
+}
+
+# One week proves nothing. The split between the queues swings by several
+# hundredths either way, and by a fifth at times, in queues that are not full
+# (the United States' weekly lines of 1947, 1948 and 1952). So a figure is learned
+# only once weeks running with at least FULL_SHARE of the purchase left unused
+# have counted FULL_WEEKS, a week with BIG_SHARE or more counting twice.
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_FULL_SHARE = 0.03
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_BIG_SHARE = 0.25
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_FULL_WEEKS = 4
+
+# With a figure learned, a week with this share or more left unused only takes
+# the figure back by a fiftieth: enough to hold a full queue at what it takes,
+# and little lost where the week was a swing.
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_HOLD_SHARE = 0.01
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_HOLD = 0.98
+
+te_construction_market_private_level_points_held = {
+	value = te_construction_market_private_level_points
+	multiply = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_HOLD
+	min = {
+		value = modifier:country_max_weekly_construction_progress_add
+		multiply = 0.1
+	}
+}
+
 # What a private level took when the queue was full: the private points used
-# over the levels queued at the last weekly sizing, a hundredth under it so the
-# probe (below) starts from below, and never under a tenth of the per-project
-# cap or over it.
+# over the levels queued, a hundredth under it so the probe (below) starts from
+# below, and never under a tenth of the per-project cap or over it. The levels
+# are the fewer of those at the last weekly sizing and those queued now: levels
+# finished in between took little or nothing, and counting them would teach a
+# figure too low for the rest.
 te_construction_market_private_level_points_measured = {
 	value = te_construction_market_private_points_used
 	if = {
 		limit = { has_variable = te_cm_cal_private_levels }
 		divide = {
 			value = var:te_cm_cal_private_levels
+			max = te_construction_market_private_queue_levels
 			min = 1
 		}
 	}
@@ -236,13 +311,37 @@ te_construction_market_private_level_points_gap = {
 	}
 }
 
-# A week with no spill raises the learned figure by this factor, so the cap
-# finds its way back up when the private queue can take more (new levels in
-# more efficient states, a construction-efficiency technology). With the
-# back-off it costs a spill of about a hundredth of the private queue's points
-# every third week or so while the queue stays full.
-TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE = 1.01
+# A week in which the private queue was not seen full raises the learned figure,
+# so the cap finds its way back up when the queue can take more (new levels in
+# more efficient states, a construction-efficiency technology). For the first
+# TE_CONSTRUCTION_MARKET_PRIVATE_CAP_SLOW_WEEKS such weeks running
+# (var:te_cm_private_clean_weeks) it is a hundredth a week: a queue that stays
+# full is seen full again within them and held (te_construction_market_private_level_points_held),
+# so it costs a spill of a hundredth or two of its points. After them the
+# raise grows by a hundredth each week, to a tenth, since the figure is then too
+# low: from a tenth of the per-project cap it is back in about 30 weeks. At a
+# hundredth throughout it took 230, and a figure learned by mistake held a
+# country's investors back for years (2026-12-24).
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE = 0.01
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_SLOW_WEEKS = 4
+TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE_MAX_STEPS = 10
 TE_CONSTRUCTION_MARKET_PRIVATE_CAP_BACKOFF = 0.99
+
+# The factor the week raises the figure by. A figure with no count of clean
+# weeks is from before the count existed, when a queue that was not full could
+# teach one: it rises at the full rate at once.
+te_construction_market_private_cap_raise = {
+	value = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE_MAX_STEPS
+	if = {
+		limit = { has_variable = te_cm_private_clean_weeks }
+		value = var:te_cm_private_clean_weeks
+		subtract = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_SLOW_WEEKS
+		min = 1
+		max = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE_MAX_STEPS
+	}
+	multiply = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE
+	add = 1
+}
 
 
 # What the country's construction sites together deliver this week.
