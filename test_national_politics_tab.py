@@ -250,5 +250,33 @@ class DiversityFiguresTest(unittest.TestCase):
         self.assertNotRegex(code(read(TAB)), r"Var\('[\w]+'\)\.(?:GetValue\.)?GetState")
 
 
+class ViolenceCardTest(unittest.TestCase):
+    """Political Violence's card (counterterrorism.md § The Panel): the entry's own panel for the player's country,
+    the bare meters for another's, and nothing before the entry has opened."""
+
+    def test_the_card(self):
+        card = code(read(TAB))
+        card = card[card.index("type te_np_card_violence = "):card.index("type te_national_politics_help_body = ")]
+        self.assertIn("ScriptValue('te_np_ct_state')", card.split("te_nation_header", 1)[0])
+        own, other = card.split('visible = "[Not( Country.IsLocalPlayer )]"')
+        self.assertIn("te_ct_panel = {}", own[own.index("using = te_own_country_only"):])
+        self.assertNotIn("te_ct_panel", other)
+        for meter in ("threat", "fear", "resent"):
+            self.assertIn(f"te_ct_meter_{meter} = {{}}", other)
+        self.assertIn("'help_political_violence'", own)
+
+    def test_the_gate_follows_the_entrys_variable(self):
+        """te_ct_open sets the Threat and te_ct_close clears it, so the card comes and goes with the entry."""
+        value = read(VALUES)
+        value = value[value.index("te_np_ct_state = {"):]
+        self.assertIn("te_ct_on = yes", value)
+        self.assertIn("has_variable = te_ct_threat", value)
+        effects = read(ROOT / "common" / "scripted_effects" / "te_ct_effects.txt")
+        opened = effects[effects.index("te_ct_open = {"):effects.index("te_ct_month = {")]
+        self.assertIn("set_variable = { name = te_ct_threat ", opened)
+        closed = effects[effects.index("te_ct_close = {"):]
+        self.assertRegex(closed, r"remove_variable = te_ct_threat\b")
+
+
 if __name__ == "__main__":
     unittest.main()
