@@ -1,0 +1,14 @@
+﻿# Party names (te_party_names_effects.txt).
+
+# Root = Country.
+on_election_campaign_start = {
+	on_actions = {
+		te_party_names_campaign_start
+	}
+}
+
+te_party_names_campaign_start = {
+	effect = {
+		te_party_names_campaign_effect = yes
+	}
+}

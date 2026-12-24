@@ -969,6 +969,14 @@ such as Die Grünen or Movimento 5 Stelle. Enacting a Single-Party State while
 one of them is in the government lets you name it the one legal party, as you
 can one of the base game's parties.
 
+The base game's parties change their names as time goes on: Britain's Tories
+and Whigs become the Conservatives and the Liberals, and Italy's Catholics the
+Christian Democrats. Some names wait for more than the date. Australia's
+socialists are the Labor Party once the Trade Unions join them. America's two
+old parties trade names at the first election from 1932 on with the Trade
+Unions on the liberal side, or from 1964 in any case. A name changes nothing
+else about the party.
+
 ### Two-party politics
 
 The First Past the Post amendment gives each seat to whoever tops the poll, so a
