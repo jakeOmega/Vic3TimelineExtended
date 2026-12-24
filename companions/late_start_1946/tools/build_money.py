@@ -114,6 +114,7 @@ def render_start() -> str:
                   "te_policy_rate": float(row["rate"]), "te_policy_rate_target": float(row["rate"])}
         if row["peg"] == DOLLARS:
             values["te_mon_dollarised"] = 1
+            values["te_mon_dollarised_quiet_months"] = 0        # the main mod counts on from it
         if row["end"] in ("reform", "crisis"):
             # Holds the main mod's own hyperinflation crisis back until the date, which te_late_start_end_controls keeps
             end = controls_end(row)

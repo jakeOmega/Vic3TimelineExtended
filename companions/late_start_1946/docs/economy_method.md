@@ -20,8 +20,16 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    Methods from the newest technology era are left out but for a few (`IN_USE`), and so are oil-fired power and
    electric arc steel (`NOT_YET`), because factories had not changed over by 1946. The game's AI and players switch to them from there.
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
-   A country's buildings may add no more value than its real income allows (`Territory.output`), so jobs give way
-   where the game's methods make too much for the workers a poor country had. The rest work their own land.
+   A country's buildings may add no more value than its real income allows, less what its peasants grow
+   (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
+   rest work their own land. `data/measured.csv` corrects that by what the last test game made of the same files against
+   the calculator below: Japan came out a quarter richer than it said and China a sixth poorer. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
+   behind their newest method, which gives more people work for the same output.
+   The balance is struck twice. The first shows how many buildings of a kind stand together in each state, and the
+   second counts what economies of scale add to them (1% for each level past the first, up to 20 to 50) and what war
+   damage takes (`at_scale`). Landowners and capitalists are few but buy much, at a wealth of about 45, so their number
+   comes from the farms and factories they own. Peasants sell what `Territory.garden` says and buy a twentieth of what
+   they need.
    Nor may its buildings, their owners' offices, its armies and its officials ask for more workers than it has: a quarter
    of its people, less the 4% out of work. Factories have two degrees of automation to pick from, by income.
    The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence
@@ -31,10 +39,14 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    of a whole market, and sit in its leading country.
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
    they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   Gold is known by country too (`data/gold.csv`), since the mints buy any amount at one price. Vanilla's gold fields,
+   the Rand's among them, are used up and turned into mines as the game is set up.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
    shortage over many goods: past a third of what people want, each unit missing counts double.
-5. **By state.** Farms and mines go where the land and deposits are, factories where industrial workers and people are.
-   Government offices, universities, railways, power plants and ports follow population and what the state's buildings
+5. **By state.** Farms and mines go where the land and deposits are, factories where people are left over from them and
+   from the free land (`spare_hands`): shared by population alone, half of Hamburg's and Berlin's workers stood idle.
+   Government offices follow what the country's services need, less what economies of scale add: without that China made
+   almost twice the bureaucracy it used, on a third of its GDP. Universities, railways, power plants and ports follow population and what the state's buildings
    use. A country without a coast trades through a neighbor's ports, by a transit rights article in
    `common/history/treaties/`: without one it can't buy or sell anything. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
    A state whose buildings need electricity gets at least one power plant, and where people earned over $1,500 a year
@@ -44,8 +56,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 6. **Owners.** The state owns public buildings, and all industry under state-run economies. Farms belong to landowners,
    to their workers, or to cooperatives, by the law on land. The rest belongs to investors in the country's largest state.
 
-7. **Farmland.** Vanilla's arable land suits 1836. Where over 70,000 farm people would share one unit, `te_late_start_add_farmland`
-   adds land as the campaign opens (Java, Tonkin, Shandong and about thirty more); then every country gets at once the land
+7. **Farmland.** Vanilla's arable land suits 1836. Where a state's land has no room for nine tenths of its farmers on
+   subsistence farms, counting the land technology adds, `te_late_start_add_farmland`
+   adds land as the campaign opens (Shandong, Java, the Nile delta, Bihar and about 160 more). It gives more where the
+   buildings left too many people without work, and where one owner of a split state has more people than land; then every country gets at once the land
    the main mod gives for its technology. The game holds buildings to the map's own land as it sets them up, so farms are
    planned within that. It limits only a few small places (Transvaal, the Kuban, Hesse); the rest of the land goes to
    subsistence farms.
@@ -58,8 +72,6 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 - Factories follow population, not real industrial districts, except where a region gave `state_pops`. American states
   have their real populations and an estimated industry.
 - Railways are sized for infrastructure, so transportation is cheap in rich countries.
-- War damage is in the income figures, and the states start devastated too ([war_damage_method.md](war_damage_method.md)).
-  Buildings are not yet sized for that, so the hardest-hit countries start up to 9% below their income.
 - Living standards in the model sit at its ceiling nearly everywhere, so real ones in the game may start lower.
 - The game works out wealth and literacy again when a new game starts. Wealth comes out much lower in rich countries, and
   literacy between 20% and 40% everywhere, whatever the tables say: Americans at 29% in place of 96%, Ethiopians at 21% in
@@ -72,9 +84,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 `tools/estimate_economy.py [TAG]...` works out from the written files what each market makes and uses, its prices, each
 country's GDP, and what each building earns over its costs at a wage tied to GDP per person. Run it after a change and
-before a test game: prices should sit near base, and few buildings should lose money. With `--no-power --game <every
-debug.log>` it sets itself beside the fifth test game's first day: half of 246 prices came within 8 points, the American
-GDP within 10%, those of China and Britain at half and two thirds, because the poor there buy more services in the game. `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
+before a test game: prices should sit near base, and few buildings should lose money. Set beside the seventh
+test game a month in, the big countries' GDP came within a fifth but for Japan's and Mexico's (`data/measured.csv`), and
+goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
+`--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly

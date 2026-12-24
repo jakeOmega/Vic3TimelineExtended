@@ -45,13 +45,6 @@ COUNTRIES = {
 			set_company_state_region = s:STATE_MINAS_GERAIS
 		}
 	}
-	c:BUR ?= {
-		add_company = company_type:company_steel_brothers
-		company:company_steel_brothers = {
-			set_company_establishment_date = 1870.1.1
-			set_company_state_region = s:STATE_PEGU
-		}
-	}
 	c:CAN ?= {
 		add_company = company_type:company_hbc
 		company:company_hbc = {
@@ -74,6 +67,13 @@ COUNTRIES = {
 		company:company_kaiping_mining = {
 			set_company_establishment_date = 1912.6.1
 			set_company_state_region = s:STATE_ZHILI
+		}
+	}
+	c:CUB ?= {
+		add_company = company_type:company_bacardi
+		company:company_bacardi = {
+			set_company_establishment_date = 1862.2.4
+			set_company_state_region = s:STATE_EASTERN_CUBA
 		}
 	}
 	c:CZH ?= {
@@ -172,6 +172,18 @@ COUNTRIES = {
 			set_company_establishment_date = 1863.8.1
 			set_company_state_region = s:STATE_NORTH_RHINE
 		}
+		add_company = company_type:company_volkswagen
+		company:company_volkswagen = {
+			set_company_establishment_date = 1937.5.28
+			set_company_state_region = s:STATE_HANNOVER
+		}
+	}
+	c:GUS ?= {
+		add_company = company_type:company_siemens_and_halske
+		company:company_siemens_and_halske = {
+			set_company_establishment_date = 1847.10.12
+			set_company_state_region = s:STATE_BAVARIA
+		}
 	}
 	c:HND ?= {
 		add_company = company_type:company_bengal_coal_company
@@ -191,6 +203,11 @@ COUNTRIES = {
 		}
 	}
 	c:HUN ?= {
+		add_company = company_type:company_manfred_weiss
+		company:company_manfred_weiss = {
+			set_company_establishment_date = 1882.1.1
+			set_company_state_region = s:STATE_CENTRAL_HUNGARY
+		}
 		add_company = company_type:company_mav
 		company:company_mav = {
 			set_company_establishment_date = 1870.8.1
@@ -212,6 +229,11 @@ COUNTRIES = {
 		company:company_ilva = {
 			set_company_establishment_date = 1905.2.1
 			set_company_state_region = s:STATE_PIEDMONT
+		}
+		add_company = company_type:company_pirelli
+		company:company_pirelli = {
+			set_company_establishment_date = 1872.1.28
+			set_company_state_region = s:STATE_LOMBARDY
 		}
 	}
 	c:JAP ?= {
@@ -306,15 +328,15 @@ COUNTRIES = {
 		}
 	}
 	c:ROM ?= {
-		add_company = company_type:company_malaxa
-		company:company_malaxa = {
-			set_company_establishment_date = 1921.8.3
-			set_company_state_region = s:STATE_WALLACHIA
-		}
 		add_company = company_type:company_resita_works
 		company:company_resita_works = {
 			set_company_establishment_date = 1771.7.3
 			set_company_state_region = s:STATE_BANAT
+		}
+		add_company = company_type:company_romanian_star
+		company:company_romanian_star = {
+			set_company_establishment_date = 1895.1.1
+			set_company_state_region = s:STATE_WALLACHIA
 		}
 	}
 	c:RUS ?= {
@@ -337,6 +359,13 @@ COUNTRIES = {
 		company:company_putilov_company = {
 			set_company_establishment_date = 1934.12.17
 			set_company_state_region = s:STATE_INGRIA
+		}
+	}
+	c:SAF ?= {
+		add_company = company_type:company_de_beers
+		company:company_de_beers = {
+			set_company_establishment_date = 1888.3.13
+			set_company_state_region = s:STATE_CAPE_COLONY
 		}
 	}
 	c:SPA ?= {

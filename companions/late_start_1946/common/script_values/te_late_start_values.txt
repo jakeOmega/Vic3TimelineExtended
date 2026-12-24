@@ -5,7 +5,7 @@ te_late_start_punjab_india_people = {
 	s:STATE_PUNJAB = {
 		every_scope_state = {
 			if = {
-				limit = { owner = c:HND }
+				limit = { c:HND ?= owner }
 				add = state_population
 			}
 		}
@@ -17,7 +17,7 @@ te_late_start_punjab_pakistan_people = {
 	s:STATE_PUNJAB = {
 		every_scope_state = {
 			if = {
-				limit = { owner = c:PAK }
+				limit = { c:PAK ?= owner }
 				add = state_population
 			}
 		}

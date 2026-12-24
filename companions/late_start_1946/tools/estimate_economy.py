@@ -12,7 +12,7 @@ build_economy.py wrote rather than what it meant. For each market:
    same way: the main mod's defines. Trade centers carry goods from the markets where they are cheap.
 3. A country without workers for all its jobs fills every building by the same share. One with workers to spare has them
    living off its free land, in subsistence farms.
-4. GDP is a year of everything made less everything used, at those prices.
+4. GDP is a year of everything made less everything used to make it, at those prices.
 5. A worker's wage is WAGE_SHARE of GDP divided among the workers, an engineer earning three times a laborer as in the
    game. A building that can't pay it with something left stops hiring.
 
@@ -43,7 +43,6 @@ WORKING = 0.25              # the share of people who work, which the game logs 
 WAGE_SHARE = 0.55           # the part of GDP paid as wages; taxes, owners and land take the rest
 PRICE_RANGE = 0.999         # the main mod's defines: how far a price goes from its base,
 AT_MOST = 4                 # and how many times as much is sold as bought, or bought as sold, when it gets there
-SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 TRADE = 150                 # what a level of a trade center carries a week, as build_economy sizes them
 NOT_TRADED = {"construction", "merchant_marine", "gold"}
 TO_HIRE = 0.15              # the profit over costs below which a building stops hiring (a vanilla define)
@@ -122,7 +121,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
         if key not in found:
             found[key] = group(*key)
         found[key].levels += levels
-        found[key].bonus += levels * (scale(tag, building, levels) - lost)
+        found[key].bonus += levels * (model.scale(tag, building, levels) - lost)
 
     urban: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     losses: dict[str, float] = {}
@@ -159,13 +158,8 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     return countries
 
 
-def scale(tag: str, building: str, levels: float) -> float:
-    """What economies of scale add to each level's output and inputs, where this many stand in one state."""
-    return SCALE * max(0.0, min(levels - 1, model.most_scale(tag))) if model.scales(building) else 0.0
-
-
 def price_of(good: str, sold: float, bought: float) -> float:
-    if max(sold, bought) < 1e-9:
+    if good == "gold" or max(sold, bought) < 1e-9:              # the mints take gold at a fixed price
         return model.price(good)
     gap = (bought - sold) / max(min(sold, bought), 1e-9) / (AT_MOST - 1)
     return model.price(good) * (1 + PRICE_RANGE * min(1.0, max(-1.0, gap)))
@@ -245,9 +239,18 @@ def estimate(power: bool = True, apart: bool = False) -> tuple[dict[str, Country
         for tag in sorted({t.owner for t in members}):
             own = [t for t in members if t.owner == tag]
             c = countries[tag] = Country(tag, market, sum(t.population for t in own), built.get(tag, []))
+            farms = sum(g.levels for g in c.groups if g.building in model.FARMS)
+            if model.owner_kind("building_rye_farm", own[0].laws) == "building_manor_house":
+                # Landowners hold the subsistence farms too, a level of manor house for each
+                c.groups.append(manors := group(tag, "building_manor_house", owner_method("building_manor_house")))
+                manors.levels = free_farms(c, own, farms).levels
             c.staffed = min(1.0, c.people * WORKING / max(c.jobs, 1.0))
-            c.peasants = free_farms(c, own, sum(g.levels for g in c.groups if g.building in model.FARMS))
+            c.peasants = free_farms(c, own, farms)
             c.groups.append(c.peasants)
+            owners = sum(g.levels * workers(g.methods[0]).get(kind, 0) for g in c.groups if g.building in OWNERS
+                         for kind in ("aristocrats", "capitalists"))
+            for t in own:
+                t.rich = c.staffed * owners * t.population / c.people
             for g in c.groups:
                 for good, amount in g.goods.items():
                     (sold if amount > 0 else used)[good] += abs(amount) * g.levels * c.filled(g)
@@ -279,14 +282,24 @@ def estimate(power: bool = True, apart: bool = False) -> tuple[dict[str, Country
         found[market] = Market(sold, bought, {g: price_of(g, sold[g], bought[g]) for g in set(sold) | set(bought)})
     for c in countries.values():
         prices = found[c.market].prices
-        c.gdp = 52 * sum(c.filled(g) * g.levels * sum(n * prices[good] for good, n in g.goods.items()) for g in c.groups)
+        # What offices and schools use is no cost to anyone in the game's GDP: against the seventh test game's, counting it
+        # read the Soviet Union 30% and Communist China 46% too low
+        c.gdp = 52 * sum(c.filled(g) * g.levels * sum(n * prices[good] for good, n in g.goods.items())
+                         for g in c.groups if any(n > 0 for n in g.goods.values()))
     return countries, found
+
+
+@cache
+def more_land() -> dict[str, int]:
+    """{state: the arable land the mod adds as the campaign opens}."""
+    text = (HISTORY.parent / "scripted_effects" / "te_late_start_farmland.txt").read_text(encoding="utf-8-sig")
+    return {s: int(n) for s, n in re.findall(r"s:STATE_(\w+) = \{ add_arable_land = (\d+) \}", text)}
 
 
 def free_farms(c: Country, own: list, farms: float) -> Group:
     """Subsistence farms on the land that no other farm uses, as full as people without a job can fill them. Land
     technology and what te_late_start_farmland adds count too."""
-    extra = model.farmland()
+    extra = more_land()
     land = {"": 0.0, "rice_": 0.0}
     for t in own:
         more = 1 + sum(v for tech, v in model.growth("state_arable_land_mult").items() if tech in t.techs)

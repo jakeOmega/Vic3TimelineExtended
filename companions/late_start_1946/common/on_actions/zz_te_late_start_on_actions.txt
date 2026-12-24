@@ -44,6 +44,8 @@ te_late_start_selfcheck_start = {
 		te_late_start_check_war_damage = yes
 		te_late_start_study_rockets = yes
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		# Again: what a treasury may hold follows GDP, which reads too low until prices settle
+		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a

@@ -480,6 +480,7 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate value = 3 }
 		set_variable = { name = te_policy_rate_target value = 3 }
 		set_variable = { name = te_mon_dollarised value = 1 }
+		set_variable = { name = te_mon_dollarised_quiet_months value = 0 }
 	}
 	c:DOM ?= {
 		set_variable = { name = te_inflation value = 2 }
@@ -488,6 +489,7 @@ COUNTRIES = {
 		set_variable = { name = te_policy_rate value = 3 }
 		set_variable = { name = te_policy_rate_target value = 3 }
 		set_variable = { name = te_mon_dollarised value = 1 }
+		set_variable = { name = te_mon_dollarised_quiet_months value = 0 }
 	}
 	c:PEU ?= {
 		set_variable = { name = te_inflation value = 9 }

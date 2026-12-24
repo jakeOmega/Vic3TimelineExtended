@@ -52,7 +52,7 @@ te_late_start_partition_india = {
 			}
 		}
 		if = {
-			limit = { p:xCEAF5E.state.owner = c:PAK }
+			limit = { c:PAK ?= p:xCEAF5E.state.owner }
 			s:STATE_PUNJAB = {
 				set_owner_of_provinces = {
 					country = c:HND

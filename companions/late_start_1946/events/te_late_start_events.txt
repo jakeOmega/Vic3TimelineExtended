@@ -1087,6 +1087,13 @@ te_late_start.20 = {
 	immediate = { te_late_start_power_on = yes }
 }
 
+te_late_start.31 = {
+	type = country_event
+	hidden = yes
+
+	immediate = { te_late_start_treasuries = yes }
+}
+
 te_late_start.21 = {
 	type = country_event
 	placement = ROOT

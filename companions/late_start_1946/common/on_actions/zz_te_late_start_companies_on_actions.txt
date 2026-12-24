@@ -42,10 +42,6 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: BRZ company_vale"
 		}
 		if = {
-			limit = { NOT = { c:BUR ?= { has_company = company_type:company_steel_brothers } } }
-			debug_log = "TE_LATE_START company gone: BUR company_steel_brothers"
-		}
-		if = {
 			limit = { NOT = { c:CAN ?= { has_company = company_type:company_hbc } } }
 			debug_log = "TE_LATE_START company gone: CAN company_hbc"
 		}
@@ -60,6 +56,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:CHI ?= { has_company = company_type:company_kaiping_mining } } }
 			debug_log = "TE_LATE_START company gone: CHI company_kaiping_mining"
+		}
+		if = {
+			limit = { NOT = { c:CUB ?= { has_company = company_type:company_bacardi } } }
+			debug_log = "TE_LATE_START company gone: CUB company_bacardi"
 		}
 		if = {
 			limit = { NOT = { c:CZH ?= { has_company = company_type:company_erste_brunner } } }
@@ -130,6 +130,14 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: GUK company_bayer"
 		}
 		if = {
+			limit = { NOT = { c:GUK ?= { has_company = company_type:company_volkswagen } } }
+			debug_log = "TE_LATE_START company gone: GUK company_volkswagen"
+		}
+		if = {
+			limit = { NOT = { c:GUS ?= { has_company = company_type:company_siemens_and_halske } } }
+			debug_log = "TE_LATE_START company gone: GUS company_siemens_and_halske"
+		}
+		if = {
 			limit = { NOT = { c:HND ?= { has_company = company_type:company_bengal_coal_company } } }
 			debug_log = "TE_LATE_START company gone: HND company_bengal_coal_company"
 		}
@@ -140,6 +148,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:HND ?= { has_company = company_type:company_tata } } }
 			debug_log = "TE_LATE_START company gone: HND company_tata"
+		}
+		if = {
+			limit = { NOT = { c:HUN ?= { has_company = company_type:company_manfred_weiss } } }
+			debug_log = "TE_LATE_START company gone: HUN company_manfred_weiss"
 		}
 		if = {
 			limit = { NOT = { c:HUN ?= { has_company = company_type:company_mav } } }
@@ -156,6 +168,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:ITA ?= { has_company = company_type:company_ilva } } }
 			debug_log = "TE_LATE_START company gone: ITA company_ilva"
+		}
+		if = {
+			limit = { NOT = { c:ITA ?= { has_company = company_type:company_pirelli } } }
+			debug_log = "TE_LATE_START company gone: ITA company_pirelli"
 		}
 		if = {
 			limit = { NOT = { c:JAP ?= { has_company = company_type:company_mitsubishi } } }
@@ -218,12 +234,12 @@ te_late_start_selfcheck_companies = {
 			debug_log = "TE_LATE_START company gone: POR company_uniao_fabril"
 		}
 		if = {
-			limit = { NOT = { c:ROM ?= { has_company = company_type:company_malaxa } } }
-			debug_log = "TE_LATE_START company gone: ROM company_malaxa"
-		}
-		if = {
 			limit = { NOT = { c:ROM ?= { has_company = company_type:company_resita_works } } }
 			debug_log = "TE_LATE_START company gone: ROM company_resita_works"
+		}
+		if = {
+			limit = { NOT = { c:ROM ?= { has_company = company_type:company_romanian_star } } }
+			debug_log = "TE_LATE_START company gone: ROM company_romanian_star"
 		}
 		if = {
 			limit = { NOT = { c:RUS ?= { has_company = company_type:company_branobel } } }
@@ -240,6 +256,10 @@ te_late_start_selfcheck_companies = {
 		if = {
 			limit = { NOT = { c:RUS ?= { has_company = company_type:company_putilov_company } } }
 			debug_log = "TE_LATE_START company gone: RUS company_putilov_company"
+		}
+		if = {
+			limit = { NOT = { c:SAF ?= { has_company = company_type:company_de_beers } } }
+			debug_log = "TE_LATE_START company gone: SAF company_de_beers"
 		}
 		if = {
 			limit = { NOT = { c:SPA ?= { has_company = company_type:company_altos_hornos_de_vizcaya } } }
@@ -304,18 +324,19 @@ te_late_start_selfcheck_companies = {
 				c:AUS ?= { has_company = company_type:company_oesterreichisch_alpine_montangesellschaft }
 				c:BEL ?= { has_company = company_type:company_john_cockerill }
 				c:BRZ ?= { has_company = company_type:company_kablin has_company = company_type:company_vale }
-				c:BUR ?= { has_company = company_type:company_steel_brothers }
 				c:CAN ?= { has_company = company_type:company_hbc has_company = company_type:company_massey_harris }
 				c:CHI ?= { has_company = company_type:company_basic_textiles has_company = company_type:company_kaiping_mining }
+				c:CUB ?= { has_company = company_type:company_bacardi }
 				c:CZH ?= { has_company = company_type:company_erste_brunner has_company = company_type:company_skoda has_company = company_type:company_witkowitzer_bergbau_und_huttengewerkschaft }
 				c:EGY ?= { has_company = company_type:company_misr has_company = company_type:company_suez_company }
 				c:FIN ?= { has_company = company_type:company_fiskars }
 				c:FRA ?= { has_company = company_type:company_michelin has_company = company_type:company_mines_anzin has_company = company_type:company_renault has_company = company_type:company_saint_etienne has_company = company_type:company_schneider_creusot }
 				c:GBR ?= { has_company = company_type:company_armstrong_whitworth has_company = company_type:company_bolckow_vaughan has_company = company_type:company_bp has_company = company_type:company_j_p_coats has_company = company_type:company_rolls_royce }
-				c:GUK ?= { has_company = company_type:company_bayer }
+				c:GUK ?= { has_company = company_type:company_bayer has_company = company_type:company_volkswagen }
+				c:GUS ?= { has_company = company_type:company_siemens_and_halske }
 				c:HND ?= { has_company = company_type:company_bengal_coal_company has_company = company_type:company_madura_mills has_company = company_type:company_tata }
-				c:HUN ?= { has_company = company_type:company_mav }
-				c:ITA ?= { has_company = company_type:company_ansaldo has_company = company_type:company_fiat has_company = company_type:company_ilva }
+				c:HUN ?= { has_company = company_type:company_manfred_weiss has_company = company_type:company_mav }
+				c:ITA ?= { has_company = company_type:company_ansaldo has_company = company_type:company_fiat has_company = company_type:company_ilva has_company = company_type:company_pirelli }
 				c:JAP ?= { has_company = company_type:company_mitsubishi has_company = company_type:company_mitsui has_company = company_type:company_sumitomo has_company = company_type:company_yasuda }
 				c:MEX ?= { has_company = company_type:company_el_aguila has_company = company_type:company_fundidora_monterrey }
 				c:NET ?= { has_company = company_type:company_philips has_company = company_type:company_shell has_company = company_type:company_van_vlissingen_en_dudok_van_heel }
@@ -324,8 +345,9 @@ te_late_start_selfcheck_companies = {
 				c:PHI ?= { has_company = company_type:company_san_miguel }
 				c:POL ?= { has_company = company_type:company_poznanski_cotton_products has_company = company_type:company_ursus }
 				c:POR ?= { has_company = company_type:company_uniao_fabril }
-				c:ROM ?= { has_company = company_type:company_malaxa has_company = company_type:company_resita_works }
+				c:ROM ?= { has_company = company_type:company_resita_works has_company = company_type:company_romanian_star }
 				c:RUS ?= { has_company = company_type:company_branobel has_company = company_type:company_izhevsk_arms_plant has_company = company_type:company_john_hughes has_company = company_type:company_putilov_company }
+				c:SAF ?= { has_company = company_type:company_de_beers }
 				c:SPA ?= { has_company = company_type:company_altos_hornos_de_vizcaya has_company = company_type:company_duro_y_compania has_company = company_type:company_secn }
 				c:SWE ?= { has_company = company_type:company_gotaverken has_company = company_type:company_lkab }
 				c:SWI ?= { has_company = company_type:company_maschinenfabrik_oerlikon }
