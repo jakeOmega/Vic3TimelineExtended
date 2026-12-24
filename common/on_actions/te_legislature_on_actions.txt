@@ -25,7 +25,10 @@ on_yearly_pulse_country = {
 
 te_leg_yearly_on_action = {
 	trigger = { te_leg_sits = yes }
-	effect = { te_leg_ai_consider_dissolving = yes }
+	effect = {
+		te_leg_ai_consider_dissolving = yes
+		te_leg_yearly_events = yes
+	}
 }
 
 # The count waits ten days for clout to take the votes in. The hidden event

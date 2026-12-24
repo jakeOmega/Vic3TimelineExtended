@@ -7188,6 +7188,28 @@
  te_labor_events.1.t:0 "Pay and Prices"
 
 #
+# TE_LEGISLATURE_EVENTS
+#
+ te_legislature_events.2.a:0 "Then let the voters say who has their confidence."
+ te_legislature_events.2.b:0 "They have the numbers. Let them govern."
+ te_legislature_events.2.c:0 "We have work to finish, and we are staying to finish it."
+ te_legislature_events.2.d:0 "The government's groups hold [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_gov_share')|0]% of the seats in the chamber. The opposition has carried a motion that the chamber has no confidence in the government. Its members now ask us to call an election or to hand over the government."
+ te_legislature_events.2.f:0 "Order of business for the sitting, as posted at the door of the chamber:\n\nThe minutes of the last sitting will be read, because two members dispute them.\nThe motion of no confidence will be moved. The mover has asked for an hour and will have half of it, so that others may be heard.\nThe government will reply. It may send as many speakers as the opposition sent.\nMembers will vote by a show of hands and then by name, because the last count was challenged.\nThe water in the members' room is not to be drunk until the pipe is mended."
+ te_legislature_events.2.t:0 "A Motion of No Confidence"
+ te_legislature_events.3.a:0 "Go, then. The door is over there."
+ te_legislature_events.3.b:0 "Find the money for their districts."
+ te_legislature_events.3.c:0 "Remind them who put their names on the ballot."
+ te_legislature_events.3.d:0 "Members of the [SCOPE.gsInterestGroup('te_leg_from').GetName] are unhappy with the government they sit in. [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0] of them say they will leave its benches and join the [SCOPE.gsInterestGroup('te_leg_to').GetName] in opposition. They would stay for public money in their districts."
+ te_legislature_events.3.f:0 "\"I am telling you before I tell the others, because you got me the seat. I voted for the last three measures, and each time you said my district would be next. I went home and said the same to them. They have stopped asking me about it. They ask my neighbor, who sits on the other side and gets letters answered. I have written to the clerk to ask for a place on that bench. If there is something you can put in writing before the next sitting, I will read it.\""
+ te_legislature_events.3.t:0 "Crossing the Floor"
+ te_legislature_events.4.a:0 "Let every one of them speak."
+ te_legislature_events.4.b:0 "We have heard enough. Put it to the vote."
+ te_legislature_events.4.c:0 "Take their changes, if they will take the bill."
+ te_legislature_events.4.d:0 "The opponents of [SCOPE.sLaw('current_law_scope').GetName] have put down so many names to speak that the chamber can't reach a vote. The government can wait until the list is finished, end the debate by a vote of its own members, or accept changes to the bill that some opponents have offered to support."
+ te_legislature_events.4.f:0 "The clerk turned the hourglass and wrote down the time. The member at the rostrum had reached the third of the reports they meant to read aloud, and held the page close, because the light was going. Most of the benches were empty. A man near the back slept with his coat over his knees. Two others passed a sheet of paper between them, each striking out a line and handing it back. An usher came in with a tray of cups and set one down beside the clerk, who moved the ledger to make room for it and kept listening for the end of the page."
+ te_legislature_events.4.t:0 "The Long Debate"
+
+#
 # TE_LOLR
 #
  te_lolr.1.a:0 "We gave our word. Pay."

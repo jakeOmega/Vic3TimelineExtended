@@ -17,4 +17,5 @@ No second line means nobody called an early election: dissolve a chamber to see 
 - **One division at a time.** Whip, strike a deal and stake confidence on one paused day: the country's modifiers should list Division in the Chamber once.
 - **A civil war's winner.** Its chamber should have seats on the groups within a month.
 - **The card.** National Politics tab, on a country with a chamber and a law under debate: the longest group names fit, a greyed button gives its reason on hover, and a bench's hover adds up to its lean. Open National Info on another country with elections: no benches and no buttons.
+- **Handing over the government.** Fire `event te_legislature_events.2` on a government without 40% of the seats and take the second option: the largest opposition party should govern alone, with no interest group left over from the old government.
 - **The switch off again.** Load a save with a chamber after setting `te_leg_on` back to `no`: a month later no `te_leg_` modifier is left.

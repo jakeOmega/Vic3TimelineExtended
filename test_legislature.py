@@ -37,12 +37,13 @@ PLAYTEST = _path("docs", "testing", "legislature-playtest.md")
 LOC_DIR = _path("localization", "english")
 
 # Marks of one bill, on the country and on an interest group.
-BILL_MARKS = {"te_leg_bill", "te_leg_whip", "te_leg_stake", "te_leg_deals", "te_leg_reward", "te_leg_loss",
+BILL_MARKS = {"te_leg_bill", "te_leg_debated", "te_leg_whip", "te_leg_stake", "te_leg_deals", "te_leg_reward", "te_leg_loss",
               "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal"}
 CHAMBER_MARKS = {"te_leg_size", "te_leg_count_month", "te_leg_called", "te_leg_seats", "te_leg_clout"}
 # Scratch the count writes and removes itself.
 COUNT_MARKS = {"te_leg_root", "te_leg_target", "te_leg_weight", "te_leg_winner"}
-TIMED = {"te_leg_confidence_won", "te_leg_confidence_lost", "te_leg_dissolved", "te_leg_whipped", "te_leg_favor"}
+TIMED = {"te_leg_confidence_won", "te_leg_confidence_lost", "te_leg_dissolved", "te_leg_whipped", "te_leg_favor",
+         "te_leg_motion_defied", "te_leg_threatened", "te_leg_debate_cut", "te_leg_amended_against"}
 
 
 def _read(path):
@@ -114,7 +115,7 @@ class WriterTest(unittest.TestCase):
 
     def test_the_moves_leave_the_refresh_to_their_caller(self):
         callers = [n for n, body in self.effects.items() if "te_leg_refresh = yes" in body]
-        self.assertEqual(callers, ["te_leg_monthly"])
+        self.assertEqual(callers, ["te_leg_monthly", "te_leg_cross_the_floor"])
         self.assertEqual(self.effects["te_leg_monthly"].count("te_leg_refresh = yes"), 1)
 
     def test_every_modifier_is_removed_before_it_is_added(self):
@@ -161,6 +162,30 @@ class WriterTest(unittest.TestCase):
                 self.assertNotRegex(body, r"(?m)^\ttrigger = ", name)
 
 
+class ChamberEventsTest(unittest.TestCase):
+    """The motion, the crossing and the long debate."""
+
+    def setUp(self):
+        self.events = {n: b for n, b in _blocks(_read(EVENTS)).items() if n[-1] in "234"}
+
+    def test_the_default_answer_is_always_there(self):
+        self.assertEqual(len(self.events), 3)
+        for name, body in self.events.items():
+            options = body.split("\n\toption = {")[1:]
+            self.assertEqual(len(options), 3, name)
+            defaults = [o for o in options if "default_option = yes" in o]
+            self.assertEqual(len(defaults), 1, name)
+            self.assertNotIn("\n\t\ttrigger = {", defaults[0], name)
+
+    def test_seats_move_and_are_never_made(self):
+        body = _blocks(_read(EFFECTS))["te_leg_cross_the_floor"]
+        self.assertEqual(re.findall(r"name = te_leg_seats (\w+) = scope:te_leg_moved", body), ["subtract", "add"])
+
+    def test_the_debate_comes_up_once_a_bill(self):
+        self.assertIn("NOT = { has_variable = te_leg_debated }", _blocks(_read(TRIGGERS))["te_leg_debate_due"])
+        self.assertIn("set_variable = te_leg_debated", _blocks(_read(EFFECTS))["te_leg_roll_debate"])
+
+
 class ReferenceTest(unittest.TestCase):
     """The engine reads an unknown name as nothing, without a word."""
 
@@ -175,7 +200,7 @@ class ReferenceTest(unittest.TestCase):
     def test_every_name_is_defined(self):
         globals_ = {"te_leg_check_seats", "te_leg_check_call"}
         tooltips = set(re.findall(r"text = (te_leg_\w+)", self.text))
-        known = self.defined | BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS | globals_ | tooltips | {"te_leg_ig"}
+        known = self.defined | BILL_MARKS | CHAMBER_MARKS | COUNT_MARKS | globals_ | tooltips | set(re.findall(r"save_scope_as = (te_leg_\w+)", self.text)) | {"te_leg_ig", "te_leg_moved"}
         self.assertEqual(set(re.findall(r"\bte_leg_\w+", self.text)) - known, set())
 
     def test_every_tooltip_and_modifier_has_text(self):
