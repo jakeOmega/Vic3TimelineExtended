@@ -420,8 +420,8 @@
   "ko": "$ch_we_cup_name$ 개최"
  },
  "notification_ch_we_held_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
-  "ko": "[SCOPE.sCountry('ch_we_host').GetName](이)가 $ch_we_fair_name$를 개최했습니다."
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the [GetPlayer.GetCustom('ch_we_fair_this_name')].",
+  "ko": "[SCOPE.sCountry('ch_we_host').GetName](이)가 [GetPlayer.GetCustom('ch_we_fair_this_name')](을)를 개최했습니다."
  },
  "notification_ch_we_held_fair_name": {
   "en": "The $ch_we_fair_name$",
@@ -906,6 +906,30 @@
  "notification_gp_support_declined_notice_name": {
   "en": "A Colonial Power Keeps Its Distance",
   "ko": "식민 권력의 거리 두기"
+ },
+ "notification_gw_aerosol_flying_again_notice_desc": {
+  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
+  "ko": "세계가 우리가 유지하는 목표보다 더워졌고, 그 온난화를 가려 주던 국가들이 더는 충분히 가리지 못합니다. 우리 항공기가 다시 이륙했으며, 우리는 그 비용을 지급하고 있습니다."
+ },
+ "notification_gw_aerosol_flying_again_notice_name": {
+  "en": "Our Aerosol Fleet Is Flying Again",
+  "ko": "우리 에어로졸 기단의 비행 재개"
+ },
+ "notification_gw_haze_bill_paid_notice_desc": {
+  "en": "The country flying the largest haze has paid what we asked for the harm. In return we accept the haze for ten years.",
+  "ko": "가장 큰 연무를 살포하는 국가가 우리가 요청한 피해 보상을 지급했습니다. 그 대가로 우리는 10년 동안 연무를 받아들입니다."
+ },
+ "notification_gw_haze_bill_paid_notice_name": {
+  "en": "Our Claim Over the Haze Is Paid",
+  "ko": "연무 피해 보상 수령"
+ },
+ "notification_gw_haze_bill_refused_notice_desc": {
+  "en": "The country flying the largest haze refuses to pay for the harm we say it has done us.",
+  "ko": "가장 큰 연무를 살포하는 국가가, 우리가 입었다고 주장하는 피해의 보상을 거부합니다."
+ },
+ "notification_gw_haze_bill_refused_notice_name": {
+  "en": "Our Claim Over the Haze Is Refused",
+  "ko": "연무 피해 보상 거부"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2799,6 +2823,46 @@
   "en": "A Culture Merge Begins in Our Sphere",
   "ko": "우리 세력권에서 문화 통합 시작"
  },
+ "notification_te_ct_file_out_desc": {
+  "en": "The public has learned that our own informant helped to plan the crime they reported, and that we kept it from the court. [concept_te_ct_resentment] rises by 20.",
+  "ko": "우리 측 정보원이 자신이 신고한 범죄의 계획을 도왔고, 우리가 그 사실을 법원에 숨겼다는 것이 대중에게 알려졌습니다. [concept_te_ct_resentment]이 20 오릅니다."
+ },
+ "notification_te_ct_file_out_name": {
+  "en": "The File Comes Out",
+  "ko": "자료가 세상에 드러나다"
+ },
+ "notification_te_ct_foiled_desc": {
+  "en": "The police have arrested [GetPlayer.GetCustom('te_ct_cause_cell')] before it could act.",
+  "ko": "경찰이 [GetPlayer.GetCustom('te_ct_cause_cell')]을 행동에 나서기 전에 검거했습니다."
+ },
+ "notification_te_ct_foiled_name": {
+  "en": "Attack Foiled",
+  "ko": "공격 저지"
+ },
+ "notification_te_ct_strike_major_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed many people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen sharply.",
+  "ko": "경찰은 [SCOPE.sState('te_ct_state').GetName]에서 많은 사람을 숨지게 한 공격을 [GetPlayer.GetCustom('te_ct_cause_cell')]의 소행으로 봅니다. 그곳의 세금과 유입 인구가 1년 동안 줄고, [concept_te_ct_fear]가 급격히 커졌습니다."
+ },
+ "notification_te_ct_strike_major_name": {
+  "en": "Major Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ko": "[SCOPE.sState('te_ct_state').GetName]의 대규모 공격"
+ },
+ "notification_te_ct_strike_minor_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack in [SCOPE.sState('te_ct_state').GetName]. The damage is small. Taxes and arrivals there fall for a year.",
+  "ko": "경찰은 [SCOPE.sState('te_ct_state').GetName]에서 일어난 공격을 [GetPlayer.GetCustom('te_ct_cause_cell')]의 소행으로 봅니다. 피해는 작습니다. 그곳의 세금과 유입 인구가 1년 동안 줄어듭니다."
+ },
+ "notification_te_ct_strike_minor_name": {
+  "en": "Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ko": "[SCOPE.sState('te_ct_state').GetName] 습격"
+ },
+ "notification_te_ct_strike_serious_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed and injured people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen.",
+  "ko": "경찰은 [SCOPE.sState('te_ct_state').GetName]에서 사상자를 낸 공격을 [GetPlayer.GetCustom('te_ct_cause_cell')]의 소행으로 봅니다. 그곳의 세금과 유입 인구가 1년 동안 줄고, [concept_te_ct_fear]가 커졌습니다."
+ },
+ "notification_te_ct_strike_serious_name": {
+  "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ko": "[SCOPE.sState('te_ct_state').GetName]의 심각한 공격"
+ },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
   "ko": "총력 캠페인이 5년의 기간을 마치고 끝났습니다. 10년 동안은 다시 시작할 수 없습니다."
@@ -3450,6 +3514,46 @@
  "notification_te_pb_regime_swapped_name": {
   "en": "Bloc Principle Follows the New Government",
   "ko": "블록 원칙, 새 정부를 따름"
+ },
+ "notification_te_px_client_fell_notice_desc": {
+  "en": "The country we armed has lost its war and its independence. The arms we sent are still there.",
+  "ko": "우리가 무장시킨 국가가 전쟁에서 지고 독립을 잃었습니다. 우리가 보낸 무기는 여전히 그곳에 있습니다."
+ },
+ "notification_te_px_client_fell_notice_name": {
+  "en": "Our Client Is Gone",
+  "ko": "피지원국의 몰락"
+ },
+ "notification_te_px_client_stands_notice_desc": {
+  "en": "The war is over and [SCOPE.sCountry('te_px_c').GetName] still stands. It will remember who armed it.",
+  "ko": "전쟁이 끝났고 [SCOPE.sCountry('te_px_c').GetName](은)는 여전히 건재합니다. 누가 무장을 도왔는지 기억할 것입니다."
+ },
+ "notification_te_px_client_stands_notice_name": {
+  "en": "Our Client Came Through",
+  "ko": "피지원국의 생존"
+ },
+ "notification_te_px_demand_met_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped sending arms to [SCOPE.sCountry('te_px_c').GetName], as we demanded.",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](이)가 우리의 요구대로 [SCOPE.sCountry('te_px_c').GetName]에 대한 무기 지원을 중단했습니다."
+ },
+ "notification_te_px_demand_met_notice_name": {
+  "en": "The Arms Have Stopped",
+  "ko": "무기 지원 중단"
+ },
+ "notification_te_px_demand_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming [SCOPE.sCountry('te_px_c').GetName]. For six months, [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](은)는 [SCOPE.sCountry('te_px_c').GetName]의 무장을 계속 지원할 것입니다. 6개월 동안 [SCOPE.sCountry('te_px_c').GetName](와)과의 전쟁에 대한 [concept_war_support]가 더 빠르게 오릅니다."
+ },
+ "notification_te_px_demand_refused_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ko": "거부된 우리의 요구"
+ },
+ "notification_te_px_enemy_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to [SCOPE.sCountry('te_px_c').GetName], which is at war with us.",
+  "ko": "[SCOPE.sCountry('te_px_backer').GetName](이)가 우리와 전쟁 중인 [SCOPE.sCountry('te_px_c').GetName]에 무기와 자금을 보내고 있습니다."
+ },
+ "notification_te_px_enemy_armed_notice_name": {
+  "en": "Our Enemy Is Being Armed",
+  "ko": "적국에 대한 무기 지원"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

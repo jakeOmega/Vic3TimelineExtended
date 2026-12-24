@@ -79,6 +79,7 @@ RICH = 45                   # the wealth of landowners and capitalists: 43 in Ch
 PLOT = 0.23                 # and what a peasant grows and sells
 WORKING = 0.30              # the share of people who work on day one (WORKING_ADULT_RATIO_BASE in zz_te_late_start_defines.txt)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
+OUT = 0.04                  # and the part the land leaves without work, where data/unemployment.csv has no figure
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 FREIGHT = 150               # what a level of a trade center carries a week
 GRID = "building_grid_transfer_station"
@@ -1224,15 +1225,33 @@ def farmland() -> dict[str, int]:
     return found
 
 
+@cache
+def out_of_work() -> dict[str, tuple[float, float]]:
+    """{country: (the part of its workers to leave without work, the people who will come in the first two years)}."""
+    return {r["tag"]: (float(r["idle"]) / 100, float(r["newcomers"]) * 1000)
+            for r in build_map.read_table(DATA / "unemployment.csv")}
+
+
+@cache
+def homes() -> dict[str, float]:
+    """{country: its people}"""
+    found: dict[str, float] = defaultdict(float)
+    for t in territories():
+        found[t.owner] += t.population
+    return dict(found)
+
+
 def free_land(zone: Territory, state: str, people: float, sites: list[Site]) -> float:
     """The arable land, before technology, that a country's part of a state needs for its farms and for everyone there
-    without another job to live off."""
+    without another job to live off, newcomers too, but for those who were really out of work (data/unemployment.csv)."""
+    out, newcomers = out_of_work().get(zone.owner, (OUT, 0.0))
+    people *= 1 + newcomers / homes()[zone.owner]
     jobs = sum(b.levels * (sum(method(m).jobs for m in b.methods) + staff_of_owners(b.building, zone.laws)) for b in sites)
     towns = [(r, x) for r, x in zip(zone.recipes, zone.levels) if r.building == "building_urban_center"]
     if levels := sum(x for _, x in towns):
         jobs += sum(b.levels * urbanization(b.building) for b in sites) / town_size(zone.owner) * sum(r.jobs * x for r, x in towns) / levels
     farms = sum(b.levels for b in sites if b.building in FARMS)
-    return (farms + max(0.0, people * WORKING * (1 - IDLE) - jobs) / plot(state)) / zone.growth
+    return (farms + max(0.0, people * WORKING * (1 - out) - jobs) / plot(state)) / zone.growth
 
 
 def more_land(acres: dict[str, tuple[float, float]]) -> dict[str, int]:

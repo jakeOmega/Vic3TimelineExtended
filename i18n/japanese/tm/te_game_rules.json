@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "ja": "民間投資の一括処理"
  },
+ "rule_te_frontier_ai_rule": {
+  "en": "Frontier AI Race",
+  "ja": "最先端AI競争"
+ },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "ja": "巨匠"
@@ -518,6 +522,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "ja": "毎年、各国は、主要文化とは異なる新参者がどれだけ到着し定住したかを測定します。この摩擦は、文化的多数派とファシスト運動への支持と、それらの組織の過激度を高めます。急進的な気分と困難な時代もその支持を高めます。"
+ },
+ "setting_te_frontier_ai_disabled": {
+  "en": "Frontier AI Race Disabled",
+  "ja": "最先端AI競争を無効"
+ },
+ "setting_te_frontier_ai_disabled_desc": {
+  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
+  "ja": "最先端AI競争の[concept_journal_entry]は無効です。AI技術と$lawgroup_frontier_ai_control$の法律は、通常の効果を維持します。ゲームの途中で無効にすると、ジャーナル記事は終了し、そのボーナスと被害も消えます。"
+ },
+ "setting_te_frontier_ai_enabled": {
+  "en": "Frontier AI Race Enabled",
+  "ja": "最先端AI競争を有効"
+ },
+ "setting_te_frontier_ai_enabled_desc": {
+  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
+  "ja": "$ai_agents$以降、すべての国に、AIシステムの能力の高さと、それを制御する力とを比べる[concept_journal_entry]が現れます。高性能なシステムが制御を失うと、国に何年にもわたる深刻な被害を与えることがあります。"
  },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",

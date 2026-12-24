@@ -2,6 +2,7 @@
 """Work out prices, GDP and each building's profit on the first day from the building files, without the game.
 
     .venv/bin/python companions/late_start_1946/tools/estimate_economy.py [TAG]... [--no-power] [--apart] [--game <debug.log>...]
+    .venv/bin/python companions/late_start_1946/tools/estimate_economy.py --real [GOOD]...
 
 It reads common/history/buildings and common/history/production_methods as the game would, so it checks what
 build_economy.py wrote rather than what it meant. For each market:
@@ -20,7 +21,11 @@ With --no-power it takes the methods that need electricity out of use, as the ga
 game. With --apart the subjects in LEAVING have left their overlord's market, with the trade centers
 te_late_start_settlements gives them then. With TAGs it lists their goods and buildings. With --game it sets the prices, the GDP and the staffing beside those a test
 game logged on its first day. It leaves out throughput bonuses, qualifications and
-monopolies."""
+monopolies.
+
+With --real it sets each country's part of what the world makes beside its real part in 1946 and 1947
+(data/real_output.csv), for the goods named or for all in the table, and lists the widest gaps. The game's units are not
+tons, so only the parts of the world compare."""
 
 from __future__ import annotations
 
@@ -382,7 +387,86 @@ def report(tags: list[str], logs: list[str], power: bool, apart: bool) -> None:
               f" half within {sorted(map(abs, misses))[len(misses) // 2]:.0%}")
 
 
+@dataclass
+class Compared:
+    """One country's part of the world's output of a good, or several countries' together."""
+    good: str
+    country: str
+    tags: list[str]
+    real: dict[str, float | None]       # {year: its part}, nothing where the year isn't known
+    year: str                           # the one to judge by: 1946, the start's own, if the table has it for all, or 1947
+    ours: float
+    estimate: bool
+
+    @property
+    def expected(self) -> float:
+        return self.real[self.year] or 0.0
+
+    @property
+    def gap(self) -> float:
+        return self.ours - self.expected
+
+
+YEARS = ("1946", "1947")
+WORLD = "World"
+REST = "Everyone else"
+
+
+def output(countries: dict[str, Country], good: str) -> dict[str, float]:
+    """{country: what its buildings and peasants make of a good}."""
+    return {tag: sum(max(0.0, g.goods.get(good, 0.0)) * g.levels * c.filled(g) for g in c.groups) for tag, c in countries.items()}
+
+
+def compare(countries: dict[str, Country], rows: list[dict[str, str]]) -> list[Compared]:
+    """Each row of real_output.csv beside the building files, with what the rest of the world makes after each good."""
+    found = []
+    for good in dict.fromkeys(r["good"] for r in rows):
+        mine = [r for r in rows if r["good"] == good]
+        world = next(r for r in mine if r["country"] == WORLD)
+        made = output(countries, good)
+        whole = sum(made.values())
+        year = next(y for y in YEARS if all(r[y] for r in mine))
+        named = []
+        for r in mine:
+            if r is world:
+                continue
+            tags = model.build_map.tags(r["tags"])
+            named.append(Compared(good, r["country"], tags, {y: float(r[y]) / float(world[y]) if r[y] and world[y] else None for y in YEARS},
+                                  year, sum(made[t] for t in tags) / whole, r["estimate"] == "yes"))
+        left = {y: 1 - sum(c.real[y] for c in named) if all(c.real[y] is not None for c in named) else None for y in YEARS}
+        others = sorted(set(made) - {t for c in named for t in c.tags})
+        found += sorted(named, key=lambda c: -c.expected)
+        found.append(Compared(good, REST, others, left, year, sum(made[t] for t in others) / whole, False))
+    return found
+
+
+def real_report(goods: list[str]) -> int:
+    rows = model.build_map.read_table(model.DATA / "real_output.csv")
+    known = list(dict.fromkeys(r["good"] for r in rows))
+    if unknown := set(goods) - set(known):
+        print(f"No real figures for {', '.join(sorted(unknown))}. There are some for {', '.join(known)}.")
+        return 2
+    countries, _ = estimate()
+    found = compare(countries, [r for r in rows if not goods or r["good"] in goods])
+
+    def part(x: float | None) -> str:
+        return f"{x:8.1%}" if x is not None else f"{'-':>8}"
+    for good in dict.fromkeys(c.good for c in found):
+        made = output(countries, good)
+        print(f"\n{good}: part of the world's output, made in {sum(n > 0.001 * sum(made.values()) for n in made.values())} countries"
+              f"\n  {'':24}{'1946':>8}{'1947':>8}{'ours':>8}{'gap':>8}   against {next(c.year for c in found if c.good == good)}")
+        for c in found:
+            if c.good == good:
+                print(f"  {c.country:24}{part(c.real['1946'])}{part(c.real['1947'])}{part(c.ours)}{100 * c.gap:+8.1f}" + ("  estimate" if c.estimate else ""))
+    print("\nThe widest gaps, in points of the world's output")
+    for c in sorted((c for c in found if c.country != REST), key=lambda c: -abs(c.gap))[:20]:
+        print(f"  {c.good:12}{c.country:24}{100 * c.gap:+6.1f}   ours is {c.ours / c.expected if c.expected else math.inf:.2f} times the real part")
+    return 0
+
+
 def main(argv: list[str]) -> int:
+    if argv[:1] == ["--real"]:
+        return real_report(argv[1:])
     power = "--no-power" not in argv
     apart = "--apart" in argv
     argv = [a for a in argv if a not in ("--no-power", "--apart")]

@@ -43,6 +43,18 @@
   "en": "Ministry of Commerce",
   "ja": "商務省"
  },
+ "institution_ministry_of_commerce_board_of_trade": {
+  "en": "Board of Trade",
+  "ja": "通商院"
+ },
+ "institution_ministry_of_commerce_commissariat": {
+  "en": "People's Commissariat of Foreign Trade",
+  "ja": "外国貿易人民委員部"
+ },
+ "institution_ministry_of_commerce_department": {
+  "en": "Department of Commerce",
+  "ja": "商務省"
+ },
  "institution_ministry_of_commerce_desc": {
   "en": "The ministry promoting the nation's trade and commercial interests at home and abroad.",
   "ja": "国内外で国の貿易と商業上の利益を促進する省。"
@@ -51,25 +63,61 @@
   "en": "Ministry of Consumer Protection",
   "ja": "消費者保護省"
  },
+ "institution_ministry_of_consumer_protection_bureau": {
+  "en": "Consumer Protection Bureau",
+  "ja": "消費者保護局"
+ },
+ "institution_ministry_of_consumer_protection_committee": {
+  "en": "State Committee for Standards",
+  "ja": "国家標準委員会"
+ },
  "institution_ministry_of_consumer_protection_desc": {
   "en": "Safeguarding the public from unsafe goods and unscrupulous sellers.",
   "ja": "安全でない商品や悪質な販売者から市民を守る。"
+ },
+ "institution_ministry_of_consumer_protection_fair_trading": {
+  "en": "Office of Fair Trading",
+  "ja": "公正取引庁"
  },
  "institution_ministry_of_culture": {
   "en": "Ministry of Culture",
   "ja": "文化省"
  },
+ "institution_ministry_of_culture_commissariat": {
+  "en": "People's Commissariat for Enlightenment",
+  "ja": "教育人民委員部"
+ },
  "institution_ministry_of_culture_desc": {
   "en": "Fostering the national culture and spreading it at home and abroad.",
   "ja": "国民文化を育み、国内外に広める。"
+ },
+ "institution_ministry_of_culture_pontifical": {
+  "en": "Pontifical Council for Culture",
+  "ja": "教皇庁文化評議会"
  },
  "institution_ministry_of_foreign_affairs": {
   "en": "Ministry of Foreign Affairs",
   "ja": "外務省"
  },
+ "institution_ministry_of_foreign_affairs_commissariat": {
+  "en": "People's Commissariat for Foreign Affairs",
+  "ja": "外務人民委員部"
+ },
+ "institution_ministry_of_foreign_affairs_department": {
+  "en": "Department of State",
+  "ja": "国務省"
+ },
  "institution_ministry_of_foreign_affairs_desc": {
   "en": "The diplomatic corps representing the nation's interests abroad.",
   "ja": "国外で国益を代表する外交団。"
+ },
+ "institution_ministry_of_foreign_affairs_foreign_office": {
+  "en": "Foreign Office",
+  "ja": "外務省"
+ },
+ "institution_ministry_of_foreign_affairs_secretariat": {
+  "en": "Secretariat of State",
+  "ja": "国務省"
  },
  "institution_ministry_of_intelligence_and_security": {
   "en": "Ministry of Intelligence and Security",
@@ -94,6 +142,14 @@
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
   "ja": "国際援助省"
+ },
+ "institution_ministry_of_international_aid_agency": {
+  "en": "Agency for International Development",
+  "ja": "国際開発庁"
+ },
+ "institution_ministry_of_international_aid_committee": {
+  "en": "Committee for Foreign Economic Relations",
+  "ja": "対外経済関係委員会"
  },
  "institution_ministry_of_international_aid_desc": {
   "en": "Channeling the nation's aid and development funds to other countries.",
@@ -147,28 +203,76 @@
   "en": "Ministry of Refugee Affairs",
   "ja": "難民省"
  },
+ "institution_ministry_of_refugee_affairs_committee": {
+  "en": "Committee for Resettlement",
+  "ja": "移住委員会"
+ },
  "institution_ministry_of_refugee_affairs_desc": {
   "en": "Receiving and settling those who flee to the nation for safety.",
   "ja": "安全を求めて国に逃れてきた人々を受け入れ、定住させる。"
+ },
+ "institution_ministry_of_refugee_affairs_office": {
+  "en": "Office of Refugee Resettlement",
+  "ja": "難民再定住室"
  },
  "institution_ministry_of_religion": {
   "en": "Ministry of Religion",
   "ja": "宗教省"
  },
+ "institution_ministry_of_religion_council": {
+  "en": "Council for Religious Affairs",
+  "ja": "宗教問題評議会"
+ },
  "institution_ministry_of_religion_desc": {
   "en": "Overseeing the nation's religious life and upholding the state faith.",
   "ja": "国の宗教生活を監督し、国教を守る。"
+ },
+ "institution_ministry_of_religion_dicastery": {
+  "en": "Dicastery for the Faith",
+  "ja": "教理省"
+ },
+ "institution_ministry_of_religion_endowments": {
+  "en": "Ministry of Religious Endowments",
+  "ja": "宗教寄進省"
+ },
+ "institution_ministry_of_religion_synod": {
+  "en": "Holy Synod",
+  "ja": "聖務会院"
  },
  "institution_ministry_of_science": {
   "en": "Ministry of Science",
   "ja": "科学省"
  },
+ "institution_ministry_of_science_academy": {
+  "en": "Academy of Sciences",
+  "ja": "科学アカデミー"
+ },
+ "institution_ministry_of_science_department": {
+  "en": "Office of Scientific Research",
+  "ja": "科学研究局"
+ },
  "institution_ministry_of_science_desc": {
   "en": "Funding and coordinating the nation's scientific research.",
   "ja": "国の科学研究に資金を提供し、調整する。"
  },
+ "institution_ministry_of_science_pontifical": {
+  "en": "Pontifical Academy of Sciences",
+  "ja": "教皇庁科学アカデミー"
+ },
  "institution_ministry_of_the_environment": {
   "en": "Ministry of the Environment",
+  "ja": "環境省"
+ },
+ "institution_ministry_of_the_environment_agency": {
+  "en": "Environmental Protection Agency",
+  "ja": "環境保護庁"
+ },
+ "institution_ministry_of_the_environment_committee": {
+  "en": "State Committee for Nature Protection",
+  "ja": "国家自然保護委員会"
+ },
+ "institution_ministry_of_the_environment_department": {
+  "en": "Department of the Environment",
   "ja": "環境省"
  },
  "institution_ministry_of_the_environment_desc": {
@@ -183,9 +287,25 @@
   "en": "Tasked with ensuring that no citizen thinks otherwise than the state.",
   "ja": "国民の誰一人として国家と異なる考えを持たないよう徹底する任務を負う。"
  },
+ "institution_ministry_of_thought_control_holy_office": {
+  "en": "Holy Office",
+  "ja": "検邪聖省"
+ },
+ "institution_ministry_of_thought_control_ideology": {
+  "en": "Department of Ideological Work",
+  "ja": "思想工作部"
+ },
  "institution_ministry_of_urban_planning": {
   "en": "Ministry of Urban Planning",
   "ja": "都市計画省"
+ },
+ "institution_ministry_of_urban_planning_committee": {
+  "en": "State Committee for Construction",
+  "ja": "国家建設委員会"
+ },
+ "institution_ministry_of_urban_planning_department": {
+  "en": "Department of Housing and Urban Development",
+  "ja": "住宅都市開発省"
  },
  "institution_ministry_of_urban_planning_desc": {
   "en": "Directing the growth and rebuilding of the nation's cities.",

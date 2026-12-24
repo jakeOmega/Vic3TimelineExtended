@@ -164,8 +164,8 @@ te_ecw_month = {
 				NOT = { has_global_variable = te_ecw_sent_19 }
 				te_ecw_berlin_is_split = yes
 				te_ecw_powers_at_war = no
-				exists = c:GUK
-				exists = c:GFR
+				c:GUK ?= { te_ecw_is_western_zone = yes }
+				c:GFR ?= { te_ecw_is_western_zone = yes }
 			}
 			set_global_variable = te_ecw_sent_19
 			c:USA = { trigger_event = { id = te_ecw.19 popup = yes } }

@@ -265,14 +265,6 @@ BUILDINGS = {
 				activate_production_methods = { "pm_steel_frame_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
 			}
 			create_building = {
-				building = "building_food_industry"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:FRA" levels = 1 region = "STATE_ILE_DE_FRANCE" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
-			}
-			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:FRA" levels = 5 region = "STATE_ILE_DE_FRANCE" }
@@ -3546,7 +3538,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:AFG" levels = 4 region = "STATE_KABUL" }
+					building = { type = "building_financial_district" country = "c:AFG" levels = 3 region = "STATE_KABUL" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_bakery" "pm_disabled_canning" "pm_disabled_distillery" "pm_manual_dough_processing" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -5050,6 +5042,14 @@ BUILDINGS = {
 				activate_production_methods = { "pm_fertilization" "pm_sugar_beets" "pm_tools_disabled" "pm_no_precision_environmental_management" }
 			}
 			create_building = {
+				building = "building_arms_industry"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:EGY" levels = 1 region = "STATE_LOWER_EGYPT" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_rifles" "pm_automation_disabled" "pm_no_facility_emission_standards" "pm_maintenance" "pm_carbon_capture_na_firearms_manufacturing" "pm_carbon_capture_na_automation_building_arms_industry" }
+			}
+			create_building = {
 				building = "building_automotive_industry"
 				add_ownership = {
 					building = { type = "building_financial_district" country = "c:EGY" levels = 2 region = "STATE_LOWER_EGYPT" }
@@ -5132,7 +5132,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_paper_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:EGY" levels = 9 region = "STATE_LOWER_EGYPT" }
+					building = { type = "building_financial_district" country = "c:EGY" levels = 8 region = "STATE_LOWER_EGYPT" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_pulp_pressing" "pm_automation_disabled" "pm_no_effluent_filtration" "pm_maintenance" "pm_carbon_capture_na_automation_building_paper_mill" }
@@ -5221,7 +5221,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:EGY" levels = 4 region = "STATE_LOWER_EGYPT" }
+					building = { type = "building_financial_district" country = "c:EGY" levels = 5 region = "STATE_LOWER_EGYPT" }
 					company = { type = company_suez_company country = "c:EGY" levels = 5 }
 				}
 				reserves = 1
@@ -5774,7 +5774,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_opium_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:EGY" levels = 2 region = "STATE_MIDDLE_EGYPT" }
+					building = { type = "building_manor_house" country = "c:EGY" levels = 3 region = "STATE_MIDDLE_EGYPT" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_opium_plantation" "pm_road_carts" "pm_hand_harvesting" }

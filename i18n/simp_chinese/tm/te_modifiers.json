@@ -103,6 +103,14 @@
   "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
   "zh": "每月为国家的储备增加[concept_ch_soft_power]。无需文化部，但没有文化部时国家只能获得一半。"
  },
+ "country_chaplain_battalions_add": {
+  "en": "Battalions with Chaplains",
+  "zh": "配备牧师的营队"
+ },
+ "country_chaplain_battalions_add_desc": {
+  "en": "Battalions whose barracks train under $pm_regimental_chaplains$. An understaffed barracks counts for less. Each month their share of your regular battalions sets the strength of $te_regimental_chaplains_ministry$.",
+  "zh": "营房按$pm_regimental_chaplains$训练的营队。人员不足的营房按较低权重计算。每月它们在你常备营队中所占的比例决定$te_regimental_chaplains_ministry$的强度。"
+ },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
   "zh": "气候适应速度"
@@ -396,6 +404,14 @@
   "zh": "[GetLawType('law_ministry_of_war').GetName]的[concept_enactment_success]几率"
  },
  "country_enactment_success_chance_law_ministry_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "zh": "制定该特定法律的可能性固定增加若干百分点"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_minority_rights_protection').GetName]",
+  "zh": "[GetLawType('law_minority_rights_protection').GetName]的[concept_enactment_success]几率"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "zh": "制定该特定法律的可能性固定增加若干百分点"
  },
@@ -6630,6 +6646,14 @@
  "state_pop_support_movement_civil_rights_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "zh": "被$movement_civil_rights_name$吸引的[Concept('concept_pop', '人群')]比例的增减。"
+ },
+ "state_pop_support_movement_corpocratic_mult": {
+  "en": "$movement_corpocratic_name$ [concept_pop] Attraction",
+  "zh": "$movement_corpocratic_name$[concept_pop]吸引力"
+ },
+ "state_pop_support_movement_corpocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_corpocratic_name$.",
+  "zh": "被$movement_corpocratic_name$吸引的[Concept('concept_pop', '人群')]比例的增减。"
  },
  "state_pop_support_movement_environmental_mult": {
   "en": "$movement_environmental_name$ [concept_pop] Attraction",

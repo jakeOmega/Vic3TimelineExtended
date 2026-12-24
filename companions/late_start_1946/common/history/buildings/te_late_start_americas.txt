@@ -33,7 +33,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_aerospace_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_aeroplane_production" "pm_no_rockets" "pm_manual_production" "pm_maintenance" "pm_carbon_capture_na_aeroplanes" }
@@ -154,7 +154,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 29 region = "STATE_ALASKA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 31 region = "STATE_ALASKA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -234,7 +234,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sulfur_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 3 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 4 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_sulfur_mine" "pm_dynamite_building_sulfur_mine" "pm_steam_donkey_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_no_carbon_capture_steam_automation_building_sulfur_mine" }
@@ -242,7 +242,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:CAN" levels = 12 region = "STATE_ALBERTA" }
+					building = { type = "building_wheat_farm" country = "c:CAN" levels = 13 region = "STATE_ALBERTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_tractors" "pm_no_precision_environmental_management" }
@@ -765,7 +765,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PEU" levels = 1 region = "STATE_LIMA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_condensing_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_livestock_ranch"
@@ -1166,7 +1166,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:MEX" levels = 6 region = "STATE_BAJA_CALIFORNIA" }
+					building = { type = "building_wheat_farm" country = "c:MEX" levels = 5 region = "STATE_BAJA_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_fertilization" "pm_no_secondary" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -1210,7 +1210,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_banana_plantation"
 				add_ownership = {
-					building = { type = "building_banana_plantation" country = "c:MEX" levels = 3 region = "STATE_BAJIO" }
+					building = { type = "building_banana_plantation" country = "c:MEX" levels = 4 region = "STATE_BAJIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "default_building_banana_plantation" "default_labour" "pm_road_carts" "pm_hand_harvesting" }
@@ -1294,14 +1294,6 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_crystal_glass" "pm_disabled_ceramics" "pm_automatic_bottle_blowers" "pm_no_glassworks_fume_ventilation" "pm_maintenance" "pm_no_carbon_capture_glassblowing" }
-			}
-			create_building = {
-				building = "building_motor_industry"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MEX" levels = 1 region = "STATE_MEXICO" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -1401,7 +1393,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:PRG" levels = 1 region = "STATE_BAJO_PARAGUAY" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_soil_enriching_farming_building_rice_farm" "pm_no_secondary" "pm_tools_disabled" "pm_no_precision_environmental_management" }
+				activate_production_methods = { "pm_fertilization_building_rice_farm" "pm_no_secondary" "pm_tools_disabled" "pm_no_precision_environmental_management" }
 			}
 			create_building = {
 				building = "building_sugar_plantation"
@@ -1739,7 +1731,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 6 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 7 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_coal_mine" "pm_dynamite_building_coal_mine" "pm_steam_donkey_building_coal_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_no_carbon_capture_steam_automation_building_coal_mine" }
@@ -1779,7 +1771,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sulfur_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 5 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 4 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_sulfur_mine" "pm_dynamite_building_sulfur_mine" "pm_steam_donkey_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_no_carbon_capture_steam_automation_building_sulfur_mine" }
@@ -2379,7 +2371,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_cotton_plantation"
 				add_ownership = {
-					building = { type = "building_cotton_plantation" country = "c:USA" levels = 53 region = "STATE_CALIFORNIA" }
+					building = { type = "building_cotton_plantation" country = "c:USA" levels = 52 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_cotton_plantation" "default_labour" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -2395,7 +2387,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 14 region = "STATE_CALIFORNIA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 15 region = "STATE_CALIFORNIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_no_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -2428,10 +2420,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 11 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_disabled_distillery" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
+				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"
@@ -2468,18 +2460,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:USA" levels = 6 }
+					country = { country = "c:USA" levels = 7 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_port" "pm_steam_paddleboats" "pm_no_emissions_control" "pm_maintenance_graded_light" }
-			}
-			create_building = {
-				building = "building_steel_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -3349,7 +3333,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 8 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -4512,7 +4496,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -4581,7 +4565,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -4689,7 +4673,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rice_farm"
 				add_ownership = {
-					building = { type = "building_rice_farm" country = "c:USA" levels = 41 region = "STATE_GEORGIA" }
+					building = { type = "building_rice_farm" country = "c:USA" levels = 42 region = "STATE_GEORGIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer_building_rice_farm" "pm_fig_orchards_building_rice_farm" "pm_steam_threshers_building_rice_farm" "pm_no_precision_environmental_management" }
@@ -4724,7 +4708,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -6064,7 +6048,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 14 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_YORK" }
+					company = { type = company_general_electric country = "c:USA" levels = 8 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -6137,8 +6122,8 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 10 region = "STATE_NEW_YORK" }
-					company = { type = company_us_steel country = "c:USA" levels = 18 }
+					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
+					company = { type = company_us_steel country = "c:USA" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -6178,7 +6163,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tooling_workshop"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 25 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 24 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
@@ -6390,7 +6375,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 11 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -6533,7 +6518,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -7085,7 +7070,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_rubber_grips" "pm_rotary_valve_engine_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -7158,7 +7143,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_KENTUCKY" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_KENTUCKY" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -7193,7 +7178,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -7270,7 +7255,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -7677,7 +7662,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:PEU" levels = 2 region = "STATE_LIMA" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_condensing_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
+				activate_production_methods = { "pm_atmospheric_engine_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_carbon_capture_na_steam_automation_building_iron_mine" }
 			}
 			create_building = {
 				building = "building_lead_mine"
@@ -8293,7 +8278,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_electrics_industry"
@@ -8607,7 +8592,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_vineyard"
 				add_ownership = {
-					building = { type = "building_vineyard" country = "c:USA" levels = 2 region = "STATE_MARYLAND" }
+					building = { type = "building_vineyard" country = "c:USA" levels = 1 region = "STATE_MARYLAND" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_vineyard" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -9295,7 +9280,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:MEX" levels = 7 region = "STATE_MEXICO" }
+					building = { type = "building_financial_district" country = "c:MEX" levels = 8 region = "STATE_MEXICO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_steam_engines" "pm_automation_disabled" "pm_maintenance" "pm_carbon_capture_na_base_building_motor_industry" "pm_carbon_capture_na_automation_building_motor_industry" }
@@ -9516,7 +9501,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 13 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 12 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -9750,7 +9735,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 10 region = "STATE_MINNESOTA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 11 region = "STATE_MINNESOTA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -9777,7 +9762,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -10171,7 +10156,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 29 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 30 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -10355,7 +10340,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -10499,7 +10484,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_iron_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 20 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 21 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_iron_mine" "pm_dynamite_building_iron_mine" "pm_steam_donkey_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_iron_mine" "pm_no_carbon_capture_steam_automation_building_iron_mine" }
@@ -10515,7 +10500,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_MONTANA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_MONTANA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -10555,7 +10540,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:USA" levels = 7 }
+					country = { country = "c:USA" levels = 6 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -10630,7 +10615,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_rubber_grips" "pm_rotary_valve_engine_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -11179,7 +11164,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 11 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 10 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -11203,7 +11188,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 6 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
@@ -11435,7 +11420,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:USA" levels = 162 }
+					country = { country = "c:USA" levels = 161 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -11443,7 +11428,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 27 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 30 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_disabled_distillery" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -11467,7 +11452,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 49 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 50 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_rotary_valve_engine_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
@@ -11483,18 +11468,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:USA" levels = 17 }
+					country = { country = "c:USA" levels = 16 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_modern_port" "pm_steam_paddleboats" "pm_no_emissions_control" "pm_maintenance_graded_light" }
-			}
-			create_building = {
-				building = "building_steel_mill"
-				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 5 region = "STATE_NEW_YORK" }
-				}
-				reserves = 1
-				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
 			}
 			create_building = {
 				building = "building_textile_mill"
@@ -11531,7 +11508,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:USA" levels = 155 }
+					country = { country = "c:USA" levels = 154 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -11810,7 +11787,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -12231,7 +12208,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_aerospace_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 15 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 14 region = "STATE_NEW_YORK" }
 					company = { type = company_boeing country = "c:USA" levels = 5 }
 				}
 				reserves = 1
@@ -12289,8 +12266,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 7 region = "STATE_NEW_YORK" }
-					company = { type = company_general_electric country = "c:USA" levels = 8 }
+					building = { type = "building_financial_district" country = "c:USA" levels = 14 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -12314,7 +12290,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 17 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 16 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -12338,7 +12314,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 10 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
@@ -12362,7 +12338,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					company = { type = company_us_steel country = "c:USA" levels = 29 }
+					company = { type = company_us_steel country = "c:USA" levels = 30 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -12482,7 +12458,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 37 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 35 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -12490,7 +12466,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:USA" levels = 47 region = "STATE_OKLAHOMA" }
+					building = { type = "building_wheat_farm" country = "c:USA" levels = 48 region = "STATE_OKLAHOMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
@@ -12509,7 +12485,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_food_industry"
@@ -12530,7 +12506,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -12557,7 +12533,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
+				activate_production_methods = { "pm_rubber_grips" "pm_rotary_valve_engine_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -12646,7 +12622,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_sulfur_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 6 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 7 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_pump_building_sulfur_mine" "pm_dynamite_building_sulfur_mine" "pm_steam_donkey_mine" "pm_rail_transport_mine" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_sulfur_mine" "pm_no_carbon_capture_steam_automation_building_sulfur_mine" }
@@ -12702,7 +12678,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_chemical_plant"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CAN" levels = 5 region = "STATE_ONTARIO" }
+					building = { type = "building_financial_district" country = "c:CAN" levels = 6 region = "STATE_ONTARIO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_nitrogen_fixation" "pm_manual_batch_processing" "pm_no_synthesis_scrubbing" "pm_maintenance" "pm_no_carbon_capture_fertilizer_production" }
@@ -12916,7 +12892,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_vineyard"
 				add_ownership = {
-					building = { type = "building_vineyard" country = "c:USA" levels = 17 region = "STATE_OREGON" }
+					building = { type = "building_vineyard" country = "c:USA" levels = 16 region = "STATE_OREGON" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_vineyard" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -12924,7 +12900,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:USA" levels = 43 region = "STATE_OREGON" }
+					building = { type = "building_wheat_farm" country = "c:USA" levels = 42 region = "STATE_OREGON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
@@ -12944,6 +12920,14 @@ BUILDINGS = {
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_sewing_machines" "pm_no_luxury_clothes" "pm_automatic_power_looms" "pm_no_branding_building" "pm_maintenance" }
+			}
+			create_building = {
+				building = "building_tooling_workshop"
+				add_ownership = {
+					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+				}
+				reserves = 1
+				activate_production_methods = { "pm_rubber_grips" "pm_assembly_lines_building_tooling_workshop" "pm_no_facility_emission_standards" "pm_maintenance" "pm_no_carbon_capture_automation_building_tooling_workshop" }
 			}
 			create_building = {
 				building = "building_university"
@@ -13668,7 +13652,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_aerospace_industry"
 				add_ownership = {
-					company = { type = company_boeing country = "c:USA" levels = 27 }
+					company = { type = company_boeing country = "c:USA" levels = 26 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_aeroplane_production" "pm_no_rockets" "pm_manual_production" "pm_maintenance" "pm_carbon_capture_na_aeroplanes" }
@@ -13717,7 +13701,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_construction_sector"
 				add_ownership = {
-					country = { country = "c:USA" levels = 3 }
+					country = { country = "c:USA" levels = 4 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_arc_welded_buildings" "pm_no_construction_automation" "pm_construction_no_effect" "pm_maintenance" }
@@ -13750,7 +13734,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_food_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 24 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 23 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_baking_powder" "pm_disabled_canning" "pm_patent_stills" "pm_automated_bakery" "pm_maintenance" "pm_carbon_capture_na_canning" }
@@ -13758,7 +13742,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 21 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 22 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_precision_tools" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
@@ -13774,7 +13758,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 15 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 14 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
@@ -13798,7 +13782,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					company = { type = company_us_steel country = "c:USA" levels = 40 }
+					company = { type = company_us_steel country = "c:USA" levels = 42 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -13863,7 +13847,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:USA" levels = 35 }
+					country = { country = "c:USA" levels = 36 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_trains" "pm_steel_passenger_carriages" "pm_maintenance_graded_light" }
@@ -14476,7 +14460,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -15297,7 +15281,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:BRZ" levels = 17 region = "STATE_SAO_PAULO" }
+					building = { type = "building_financial_district" country = "c:BRZ" levels = 16 region = "STATE_SAO_PAULO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_atmospheric_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -16237,7 +16221,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_dye_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:BRZ" levels = 2 region = "STATE_SAO_PAULO" }
+					building = { type = "building_manor_house" country = "c:BRZ" levels = 3 region = "STATE_SAO_PAULO" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_dye_plantation" "default_labour" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -16477,7 +16461,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_railway"
 				add_ownership = {
-					country = { country = "c:BRZ" levels = 11 }
+					country = { country = "c:BRZ" levels = 12 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_trains" "pm_wooden_passenger_carriages" "pm_maintenance_graded_light" }
@@ -16999,7 +16983,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_copper_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHL" levels = 2 region = "STATE_SANTIAGO" }
+					building = { type = "building_financial_district" country = "c:CHL" levels = 3 region = "STATE_SANTIAGO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_copper_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_partial_bulk_transport" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_copper_mine" "pm_carbon_capture_na_steam_automation_building_copper_mine" }
@@ -17075,7 +17059,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_TENNESSEE" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_TENNESSEE" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -17102,7 +17086,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -17163,7 +17147,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_motor_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_diesel_engines" "pm_assembly_lines_building_motor_industry" "pm_maintenance" "pm_no_carbon_capture_base_building_motor_industry" "pm_no_carbon_capture_automation_building_motor_industry" }
@@ -17291,7 +17275,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_livestock_ranch"
 				add_ownership = {
-					building = { type = "building_livestock_ranch" country = "c:USA" levels = 17 region = "STATE_TEXAS" }
+					building = { type = "building_livestock_ranch" country = "c:USA" levels = 16 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_mechanized_slaughtering" "pm_intensive_grazing_ranch" "pm_electric_fencing" "pm_refrigerated_rail_cars_building_livestock_ranch" "pm_plain_feed" }
@@ -17307,7 +17291,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_oil_rig"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 45 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 44 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_combustion_derricks" "pm_tanker_cars" "pm_shallow_well" "pm_maintenance_heavy" "pm_carbon_capture_na_base_building_oil_rig" }
@@ -17331,7 +17315,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_vineyard"
 				add_ownership = {
-					building = { type = "building_vineyard" country = "c:USA" levels = 43 region = "STATE_TEXAS" }
+					building = { type = "building_vineyard" country = "c:USA" levels = 45 region = "STATE_TEXAS" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_vineyard" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -17414,7 +17398,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_precision_tools" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -18195,7 +18179,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_VIRGINIA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_VIRGINIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -18230,7 +18214,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -18439,7 +18423,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 10 region = "STATE_WASHINGTON" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 11 region = "STATE_WASHINGTON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -18455,7 +18439,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:USA" levels = 39 region = "STATE_WASHINGTON" }
+					building = { type = "building_wheat_farm" country = "c:USA" levels = 38 region = "STATE_WASHINGTON" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }
@@ -18474,7 +18458,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -19095,7 +19079,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_logging_camp"
 				add_ownership = {
-					building = { type = "building_logging_camp" country = "c:USA" levels = 4 region = "STATE_WEST_VIRGINIA" }
+					building = { type = "building_logging_camp" country = "c:USA" levels = 3 region = "STATE_WEST_VIRGINIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_electric_saw_mills" "pm_increased_hardwood" "pm_chainsaws" "pm_log_carts" }
@@ -19119,7 +19103,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_vineyard"
 				add_ownership = {
-					building = { type = "building_vineyard" country = "c:USA" levels = 4 region = "STATE_WEST_VIRGINIA" }
+					building = { type = "building_vineyard" country = "c:USA" levels = 3 region = "STATE_WEST_VIRGINIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_vineyard" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -19138,7 +19122,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_mass_automobile_production" "pm_no_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
+				activate_production_methods = { "pm_mass_automobile_production" "pm_tank_production" "pm_assembly_lines_building_automotive_industry" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_automobile_production" "pm_no_carbon_capture_automation_building_automotive_industry" }
 			}
 			create_building = {
 				building = "building_chemical_plant"
@@ -19151,7 +19135,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_electrics_industry"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 1 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 2 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_telephones" "pm_manual_assembly" "pm_maintenance" }
@@ -19403,10 +19387,10 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 4 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 3 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_tubular_steel_furniture" "pm_precision_tools" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
+				activate_production_methods = { "pm_tubular_steel_furniture" "pm_no_luxuries" "pm_assembly_lines_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
 			}
 			create_building = {
 				building = "building_glassworks"
@@ -19435,7 +19419,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_steel_mill"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:USA" levels = 8 region = "STATE_NEW_YORK" }
+					building = { type = "building_financial_district" country = "c:USA" levels = 9 region = "STATE_NEW_YORK" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_open_hearth_process" "pm_rotary_valve_engine_building_steel_mill" "pm_no_emissions_control" "pm_maintenance" "pm_no_carbon_capture_steelmaking_process" "pm_no_carbon_capture_automation_building_steel_mill" }
@@ -19563,7 +19547,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_wheat_farm"
 				add_ownership = {
-					building = { type = "building_wheat_farm" country = "c:USA" levels = 34 region = "STATE_WYOMING" }
+					building = { type = "building_wheat_farm" country = "c:USA" levels = 33 region = "STATE_WYOMING" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_chemical_fertilizer" "pm_citrus_orchards" "pm_compression_ignition_tractors" "pm_no_precision_environmental_management" }

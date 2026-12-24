@@ -531,6 +531,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "zh": "#b [THIS.GetState.GetName]#!\\n在你的轰炸机航程内：你的附属国#v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!在其所在战略区域#v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!内拥有一个地区。"
  },
+ "te_px_arms_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
+  "zh": "[SCOPE.sCountry('country').GetName]正在向[SCOPE.sCountry('target_country').GetName]输送武器。"
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "zh": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName]已对[SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]实施科技禁运。"

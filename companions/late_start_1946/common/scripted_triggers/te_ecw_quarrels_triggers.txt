@@ -72,6 +72,27 @@ te_ecw_china_can_join = {
 	}
 }
 
+# Any scope: a Communist China next to North Korea, busy elsewhere or not
+te_ecw_communist_china_on_yalu = {
+	any_country = {
+		OR = {
+			c:PCN ?= this
+			AND = {
+				c:CHI ?= this
+				te_ecw_is_communist = yes
+			}
+		}
+		exists = c:NKO
+		is_adjacent_to_country = c:NKO
+	}
+}
+
+# Any scope: the truce of 1946 in China broke, and there was a war
+te_ecw_china_has_fought = {
+	has_global_variable = te_china_1946_war_months
+	global_var:te_china_1946_war_months > 0
+}
+
 te_ecw_china_borders_korea = {
 	any_country = { te_ecw_china_can_join = yes }
 }

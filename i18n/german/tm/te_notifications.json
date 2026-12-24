@@ -456,8 +456,8 @@
   "de": "$ch_we_cup_name$"
  },
  "notification_ch_we_held_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
-  "de": "[SCOPE.sCountry('ch_we_host').GetAltName('NOM')|U] hat die $ch_we_fair_name$ ausgerichtet."
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the [GetPlayer.GetCustom('ch_we_fair_this_name')].",
+  "de": "[SCOPE.sCountry('ch_we_host').GetAltName('NOM')|U] hat die [GetPlayer.GetCustom('ch_we_fair_this_name')] ausgerichtet."
  },
  "notification_ch_we_held_fair_name": {
   "en": "The $ch_we_fair_name$",
@@ -942,6 +942,30 @@
  "notification_gp_support_declined_notice_name": {
   "en": "A Colonial Power Keeps Its Distance",
   "de": "Eine Kolonialmacht hält Abstand"
+ },
+ "notification_gw_aerosol_flying_again_notice_desc": {
+  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
+  "de": "Die Welt ist wärmer als das Ziel, das wir halten, und die Länder, die diese Erwärmung verbargen, verbergen nicht mehr genug davon. Unsere Flugzeuge sind wieder gestartet, und wir bezahlen dafür."
+ },
+ "notification_gw_aerosol_flying_again_notice_name": {
+  "en": "Our Aerosol Fleet Is Flying Again",
+  "de": "Unsere Aerosolflotte fliegt wieder"
+ },
+ "notification_gw_haze_bill_paid_notice_desc": {
+  "en": "The country flying the largest haze has paid what we asked for the harm. In return we accept the haze for ten years.",
+  "de": "Das Land mit dem größten Dunstschleier hat bezahlt, was wir für den Schaden verlangt haben. Im Gegenzug nehmen wir den Dunst zehn Jahre lang hin."
+ },
+ "notification_gw_haze_bill_paid_notice_name": {
+  "en": "Our Claim Over the Haze Is Paid",
+  "de": "Unsere Forderung wegen des Dunstes ist bezahlt"
+ },
+ "notification_gw_haze_bill_refused_notice_desc": {
+  "en": "The country flying the largest haze refuses to pay for the harm we say it has done us.",
+  "de": "Das Land mit dem größten Dunstschleier weigert sich, für den Schaden zu zahlen, den es uns nach unserer Ansicht zugefügt hat."
+ },
+ "notification_gw_haze_bill_refused_notice_name": {
+  "en": "Our Claim Over the Haze Is Refused",
+  "de": "Unsere Forderung wegen des Dunstes ist abgelehnt"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2835,6 +2859,46 @@
   "en": "A Culture Merge Begins in Our Sphere",
   "de": "Eine Kulturverschmelzung beginnt in unserem Einflussbereich"
  },
+ "notification_te_ct_file_out_desc": {
+  "en": "The public has learned that our own informant helped to plan the crime they reported, and that we kept it from the court. [concept_te_ct_resentment] rises by 20.",
+  "de": "Die Öffentlichkeit hat erfahren, dass unser eigener Informant die Tat, die er meldete, mitgeplant hat und dass wir dies dem Gericht vorenthalten haben. Der [concept_te_ct_resentment] steigt um 20."
+ },
+ "notification_te_ct_file_out_name": {
+  "en": "The File Comes Out",
+  "de": "Die Akte kommt ans Licht"
+ },
+ "notification_te_ct_foiled_desc": {
+  "en": "The police have arrested [GetPlayer.GetCustom('te_ct_cause_cell')] before it could act.",
+  "de": "Die Polizei hat [GetPlayer.GetCustom('te_ct_cause_cell')] verhaftet, bevor sie zuschlagen konnte."
+ },
+ "notification_te_ct_foiled_name": {
+  "en": "Attack Foiled",
+  "de": "Anschlag vereitelt"
+ },
+ "notification_te_ct_strike_major_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed many people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen sharply.",
+  "de": "Die Polizei macht [GetPlayer.GetCustom('te_ct_cause_cell')] für einen Anschlag verantwortlich, der in [SCOPE.sState('te_ct_state').GetName] viele Menschen getötet hat. Steuern und Zuzug sinken dort ein Jahr lang, und die [concept_te_ct_fear] ist stark gestiegen."
+ },
+ "notification_te_ct_strike_major_name": {
+  "en": "Major Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "de": "Schwerer Anschlag in [SCOPE.sState('te_ct_state').GetName]"
+ },
+ "notification_te_ct_strike_minor_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack in [SCOPE.sState('te_ct_state').GetName]. The damage is small. Taxes and arrivals there fall for a year.",
+  "de": "Die Polizei macht [GetPlayer.GetCustom('te_ct_cause_cell')] für einen Anschlag in [SCOPE.sState('te_ct_state').GetName] verantwortlich. Der Schaden ist gering. Steuern und Zuzug sinken dort ein Jahr lang."
+ },
+ "notification_te_ct_strike_minor_name": {
+  "en": "Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "de": "Angriff in [SCOPE.sState('te_ct_state').GetName]"
+ },
+ "notification_te_ct_strike_serious_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed and injured people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen.",
+  "de": "Die Polizei macht [GetPlayer.GetCustom('te_ct_cause_cell')] für einen Anschlag verantwortlich, der in [SCOPE.sState('te_ct_state').GetName] Menschen getötet und verletzt hat. Steuern und Zuzug sinken dort ein Jahr lang, und die [concept_te_ct_fear] ist gestiegen."
+ },
+ "notification_te_ct_strike_serious_name": {
+  "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "de": "Ernster Anschlag in [SCOPE.sState('te_ct_state').GetName]"
+ },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
   "de": "Die Intensivkampagne hat ihre fünf Jahre durchlaufen und ist beendet. Sie kann zehn Jahre lang nicht zurückkehren."
@@ -3486,6 +3550,46 @@
  "notification_te_pb_regime_swapped_name": {
   "en": "Bloc Principle Follows the New Government",
   "de": "Blockprinzip folgt der neuen Regierung"
+ },
+ "notification_te_px_client_fell_notice_desc": {
+  "en": "The country we armed has lost its war and its independence. The arms we sent are still there.",
+  "de": "Das Land, das wir bewaffnet haben, hat seinen Krieg und seine Unabhängigkeit verloren. Die Waffen, die wir geschickt haben, sind noch dort."
+ },
+ "notification_te_px_client_fell_notice_name": {
+  "en": "Our Client Is Gone",
+  "de": "Unser Schützling ist verloren"
+ },
+ "notification_te_px_client_stands_notice_desc": {
+  "en": "The war is over and [SCOPE.sCountry('te_px_c').GetName] still stands. It will remember who armed it.",
+  "de": "Der Krieg ist vorbei, und [SCOPE.sCountry('te_px_c').GetAltName('NOM')] steht noch. Man wird sich erinnern, wer die Waffen geliefert hat."
+ },
+ "notification_te_px_client_stands_notice_name": {
+  "en": "Our Client Came Through",
+  "de": "Unser Schützling hat bestanden"
+ },
+ "notification_te_px_demand_met_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped sending arms to [SCOPE.sCountry('te_px_c').GetName], as we demanded.",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] hat die Waffenlieferungen an [SCOPE.sCountry('te_px_c').GetAltName('AKK')] eingestellt, wie wir es gefordert haben."
+ },
+ "notification_te_px_demand_met_notice_name": {
+  "en": "The Arms Have Stopped",
+  "de": "Die Waffenlieferungen sind eingestellt"
+ },
+ "notification_te_px_demand_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming [SCOPE.sCountry('te_px_c').GetName]. For six months, [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] wird [SCOPE.sCountry('te_px_c').GetAltName('AKK')] weiter bewaffnen. Sechs Monate lang steigt der [concept_war_support] für unseren Krieg mit [SCOPE.sCountry('te_px_c').GetAltName('DAT')] schneller."
+ },
+ "notification_te_px_demand_refused_notice_name": {
+  "en": "Our Demand Was Refused",
+  "de": "Unsere Forderung wurde zurückgewiesen"
+ },
+ "notification_te_px_enemy_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to [SCOPE.sCountry('te_px_c').GetName], which is at war with us.",
+  "de": "[SCOPE.sCountry('te_px_backer').GetAltName('NOM')|U] schickt Waffen und Geld an [SCOPE.sCountry('te_px_c').GetAltName('AKK')], womit ein Kriegsgegner von uns unterstützt wird."
+ },
+ "notification_te_px_enemy_armed_notice_name": {
+  "en": "Our Enemy Is Being Armed",
+  "de": "Unser Feind wird bewaffnet"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

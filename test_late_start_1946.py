@@ -404,6 +404,44 @@ class EconomyTest(unittest.TestCase):
             self.assertGreaterEqual(built[place], int(row["levels"]), place)
             self.assertLessEqual(set(self.build.tags(row["sources"])), keys, place)
 
+    def test_real_output_is_sourced_and_adds_up(self):
+        rows = self.build.read_table(MOD / "data" / "real_output.csv")
+        keys = [r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "real_output.csv")]
+        self.assertEqual(sorted(keys), sorted({k for r in rows for k in self.build.tags(r["sources"])}))
+        on_map = set().union(*self.owners.values())
+        for good in {r["good"] for r in rows}:
+            mine = [r for r in rows if r["good"] == good]
+            named = [r for r in mine if r["country"] != "World"]
+            world, = (r for r in mine if r["country"] == "World")
+            with self.subTest(good=good):
+                self.assertEqual(1, len({r["unit"] for r in mine}))
+                tags = [t for r in named for t in self.build.tags(r["tags"])]
+                self.assertEqual(len(tags), len(set(tags)))
+                self.assertEqual(set(), set(tags) - on_map)
+                self.assertTrue(all(r["tags"] for r in named))
+                # The report judges each good by one year, so every country needs a figure for it
+                full = [y for y in ("1946", "1947") if all(r[y] for r in mine)]
+                self.assertTrue(full)
+                for year in full:
+                    self.assertLessEqual(sum(float(r[year]) for r in named), float(world[year]) * 1.001)
+
+    @unittest.skipUnless(importlib.util.find_spec("scipy"), "build_economy.py needs SciPy, which CI does not have")
+    def test_shares_of_output_are_set_beside_the_real_ones(self):
+        tool = load_tool("estimate_economy")
+
+        def country(tag, levels):
+            mill = tool.Group(tag, "building_steel_mill", (), levels, {"steel": 10.0, "coal": -5.0})
+            return tool.Country(tag, tag, 1e6, [mill])
+        row = {"good": "steel", "estimate": "", "1946": ""}
+        rows = [{**row, "country": "World", "tags": "", "1947": "200"},
+                {**row, "country": "United States", "tags": "USA", "1947": "120"},
+                {**row, "country": "Germany", "tags": "GUK;GUS", "1947": "40", "estimate": "yes"}]
+        found = tool.compare({t: country(t, n) for t, n in (("USA", 4), ("GUK", 1), ("GUS", 1), ("BRZ", 2))}, rows)
+        self.assertEqual(["United States", "Germany", "Everyone else"], [c.country for c in found])
+        self.assertEqual([("1947", 0.5, 0.6), ("1947", 0.25, 0.2), ("1947", 0.25, 0.2)],
+                         [(c.year, c.ours, round(c.expected, 6)) for c in found])
+        self.assertEqual(["BRZ"], found[-1].tags)
+
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
         built = defaultdict(set)
@@ -617,6 +655,15 @@ class PeopleTest(unittest.TestCase):
         king = self.TRUMAN | {"tag": "ARA", "roles": "ruler"}
         self.assertEqual([], self.people.ruler_problems([king]))
         self.assertTrue(self.people.ruler_problems([king | {"roles": "ruler;ig_leader"}]))
+
+    def test_the_african_national_congress_agitates_from_outside_the_parties(self):
+        rows = [r for r in self.people.build_nations.read_rows("leaders", "africa") if r["roles"] == "agitator"]
+        self.assertEqual({"SAF"}, {r["tag"] for r in rows})
+        text = (MOD / "common" / "character_templates" / "te_late_start_africa.txt").read_text(encoding="utf-8-sig")
+        for row in rows:
+            block = text.split(f"te_late_start_SAF_{self.people.key(row['first'] + ' ' + row['last'])} = {{")[1].split("\n}")[0]
+            self.assertIn("is_agitator = yes", block)
+            self.assertNotIn("ig_leader", block)
 
     def test_the_army_law_limits_a_states_barracks(self):
         self.assertEqual((5, 100), (self.people.barracks_limit("LAO"), self.people.barracks_limit("CHI")))

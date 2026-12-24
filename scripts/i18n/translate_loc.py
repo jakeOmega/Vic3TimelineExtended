@@ -668,12 +668,23 @@ def chunk_glossary(chunk: list[Entry], tm: dict[str, dict], vanilla: VanillaTerm
 # the others from its translation, swapping in each line's own tokens.
 
 TEMPLATE_TOKEN = re.compile(r"\$[^$\s]+\$|\[[^\[\]]*\]")
+CONCEPT_DISPLAY = re.compile(r"\[Concept\(\s*'[^']*'\s*,\s*'([^']*)'\s*\)[^\[\]]*\]")
 
 
 def template_signature(value: str) -> str:
     """The English with every token blanked: `$X$` for a reference, `[V]` for
-    a script value."""
-    return TEMPLATE_TOKEN.sub(lambda m: "$X$" if m.group(0).startswith("$") else "[V]", value)
+    a script value. A concept call keeps the words it displays, `[V:Lunar
+    Population]`: they get translated, so a swap could not find them in the
+    example's text, and a line that displays other words is another template."""
+    def blank(match: re.Match) -> str:
+        token = match.group(0)
+        if token.startswith("$"):
+            return "$X$"
+        display = CONCEPT_DISPLAY.fullmatch(token)
+        words = TEMPLATE_TOKEN.sub("$X$", display.group(1)) if display else ""
+        return f"[V:{words}]" if re.search(r"\w", words.replace("$X$", "")) else "[V]"
+
+    return TEMPLATE_TOKEN.sub(blank, value)
 
 
 def token_mapping(example_en: str, line_en: str) -> dict[str, str] | None:

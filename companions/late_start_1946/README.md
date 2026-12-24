@@ -20,9 +20,9 @@ played it without a crash, the longest to January 1954.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
-  month, a few in March or April 1946, `late_start_punjab` in the month after India is divided,
-  `late_start_india_asked` when Britain is asked about that, and `late_start_transfers` in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take
-  the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
+  month, a few in March or April 1946, `late_start_punjab` two months after India is divided,
+  `late_start_india_asked` when Britain is asked about that, and `late_start_transfers` in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN
+  with Lahore or Amritsar in the wrong country, take the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
 
 ## The political map
@@ -44,6 +44,10 @@ played it without a crash, the longest to January 1954.
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
+
+`data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
+from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
 
 ## Public services, debt and gold
 

@@ -308,7 +308,15 @@ te_ecw.51 = {
 	placement = ROOT
 
 	title = te_ecw.51.t
-	desc = te_ecw.51.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.51.d_no_war
+				trigger = { NOT = { te_ecw_china_has_fought = yes } }
+			}
+			desc = te_ecw.51.d
+		}
+	}
 	flavor = te_ecw.51.f
 
 	event_image = { texture = "gfx/event_pictures/world_war_declaration.dds" }
@@ -582,7 +590,7 @@ te_ecw.54 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 10 }
 		}
-		add_modifier = { name = te_ecw_behind months = 24 }
+		add_modifier = { name = te_ecw_korea_let_be months = 24 }
 		ai_chance = { base = 2 }
 	}
 }
@@ -593,7 +601,15 @@ te_ecw.55 = {
 	placement = ROOT
 
 	title = te_ecw.55.t
-	desc = te_ecw.55.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.55.d_no_china
+				trigger = { NOT = { te_ecw_communist_china_on_yalu = yes } }
+			}
+			desc = te_ecw.55.d
+		}
+	}
 	flavor = te_ecw.55.f
 
 	event_image = { texture = "gfx/event_pictures/bomber_base_alert.dds" }
@@ -748,7 +764,7 @@ te_ecw.56 = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 10 }
 		}
-		add_modifier = { name = te_ecw_stands_apart months = 24 }
+		add_modifier = { name = te_ecw_not_our_war months = 24 }
 		ai_chance = { base = 2 }
 	}
 }
@@ -871,7 +887,7 @@ te_ecw.58 = {
 		name = te_ecw.58.a
 		default_option = yes
 		custom_tooltip = te_ecw_tt_korea_fights_on
-		add_modifier = { name = te_ecw_no_terms months = 12 }
+		add_modifier = { name = te_ecw_fight_on months = 12 }
 		ai_chance = {
 			base = 8
 			modifier = {
@@ -956,7 +972,7 @@ te_ecw.59 = {
 	option = {
 		name = te_ecw.59.b
 		custom_tooltip = te_ecw_tt_korea_fights_on
-		add_modifier = { name = te_ecw_no_terms months = 12 }
+		add_modifier = { name = te_ecw_fight_on months = 12 }
 		ai_chance = {
 			base = 9
 			modifier = {
@@ -986,7 +1002,15 @@ te_ecw.60 = {
 			desc = te_ecw.60.d
 		}
 	}
-	flavor = te_ecw.60.f
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.60.f_whole
+				trigger = { global_var:te_ecw_korea_result <= 2 }
+			}
+			desc = te_ecw.60.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/proxy_war_map.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1001,7 +1025,6 @@ te_ecw.60 = {
 	option = {
 		name = te_ecw.60.a
 		default_option = yes
-		custom_tooltip = te_ecw_tt_korea_news
 		add_modifier = { name = te_ecw_own_counsel months = 12 }
 		ai_chance = { base = 10 }
 	}
