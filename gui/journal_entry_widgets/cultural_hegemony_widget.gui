@@ -112,7 +112,7 @@
 ###   12 exported-model block (the models section's "census taken" gate)
 ###   (11, the "Rank N of M" line, is retired: the overview and the board's
 ###   own-rank line test ch_rank_self_display without a saved scope)
-###   31-45 one "Political models" legend row each (op = 30 + ch_model code)
+###   31-46 one "Political models" legend row each (op = 30 + ch_model code)
 
 ### The panel's type sizes (CH-15; gui_style_guide.md rule 3, the owner's
 ### pass of 2026-10-17, its grandfathering lifted for this rework, 2026-10-27):
@@ -892,12 +892,21 @@ types cultural_hegemony_widget_types
 				frame = 2
 				tooltip = "ch_model_developmentalist_junta_tt"
 			}
+			icon = {
+				size = { 14 14 }
+				parentanchor = center
+				visible = "[EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_model'), '(CFixedPoint)16' )]"
+				texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
+				framesize = { 128 128 }
+				frame = 2
+				tooltip = "ch_model_corpocratic_tt"
+			}
 		}
 	}
 
 	### One "Political models" legend row: the model's pie texture as its swatch
 	### (frame 2 is the coloured disc), its name and its share of world culture.
-	### Whether it shows is ch_show_sgui's decision (ops 31-45). The name is the
+	### Whether it shows is ch_show_sgui's decision (ops 31-46). The name is the
 	### model's short name: "Liberal / Progressive Democratic" and five others do
 	### not fit a line beside the pie. Its hover (ch_model_<model>_tt) gives the
 	### full name and the laws that put a country in the model, written from
@@ -1456,6 +1465,23 @@ types cultural_hegemony_widget_types
 								}
 								blockoverride "label" {
 									text = "je_ch_ov_model_developmentalist_junta"
+								}
+							}
+							te_ch_ov_icon_label = {
+								visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_disp_model_code'), '(CFixedPoint)16' )]"
+								blockoverride "cell_size" {
+									size = { 144 58 }
+								}
+								blockoverride "label_width" {
+									max_width = 142
+								}
+								blockoverride "icon_texture" {
+									texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
+									framesize = { 128 128 }
+									frame = 2
+								}
+								blockoverride "label" {
+									text = "je_ch_ov_model_corpocratic"
 								}
 							}
 						}
@@ -6297,13 +6323,13 @@ types cultural_hegemony_widget_types
 
 	### Political models: today's pie and its legend, then the annual history
 	### chart, one section since 2026-12-18 (the owner's column split). The
-	### history drew its own key of all fifteen models; the pie's legend names
+	### history drew its own key of all sixteen models; the pie's legend names
 	### the colors now, and each bar's hover gives every share, so the key is
 	### the chart viewer's alone (te_ch_hist_model_key).
 	###
 	### Every country's political model
 	### (ch_set_political_model) weighted by its cultural pull: each model's share
-	### of world culture, recounted with the leaderboard. The pie is fifteen
+	### of world culture, recounted with the leaderboard. The pie is sixteen
 	### stacked progresspies, one per model, each filled to the model's
 	### CUMULATIVE share as a 0-1 fraction (max = 1, as every vanilla
 	### progresspie; ch_model_pie_cum_<n>_display) and declared largest first, so
@@ -6378,8 +6404,17 @@ types cultural_hegemony_widget_types
 							size = { 100% 100% }
 							min = 0
 							max = 1
-							value = "[FixedPointToFloat(GuiScope.SetRoot( Country.MakeScope ).ScriptValue('ch_model_pie_cum_15_display'))]"
+							value = "[FixedPointToFloat(GuiScope.SetRoot( Country.MakeScope ).ScriptValue('ch_model_pie_cum_16_display'))]"
 							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
+							framesize = { 128 128 }
+							frame = 2
+						}
+						progresspie = {
+							size = { 100% 100% }
+							min = 0
+							max = 1
+							value = "[FixedPointToFloat(GuiScope.SetRoot( Country.MakeScope ).ScriptValue('ch_model_pie_cum_15_display'))]"
+							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
 							framesize = { 128 128 }
 							frame = 2
 						}
@@ -6673,6 +6708,17 @@ types cultural_hegemony_widget_types
 					}
 					ch_model_legend_row = {
 						blockoverride "legend_visible" {
+							visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)46' ) ).End )]"
+						}
+						blockoverride "legend_swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
+						blockoverride "legend_label" {
+							text = "je_ch_ov_model_corpocratic"
+							tooltip = "ch_model_corpocratic_tt"
+						}
+						blockoverride "legend_value" { text = "je_ch_widget_models_share_corpocratic" }
+					}
+					ch_model_legend_row = {
+						blockoverride "legend_visible" {
 							visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
 						}
 						blockoverride "legend_swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
@@ -6743,7 +6789,7 @@ types cultural_hegemony_widget_types
 	### The key under the world models' large chart: two columns of the models'
 	### short names, read down then across in the chart's order (republican
 	### at the bottom of each bar first), each one's full name and laws on
-	### hover. All fifteen models stay visible even if their present-day
+	### hover. All sixteen models stay visible even if their present-day
 	### share is zero. Only the chart's full-screen viewer
 	### (te_chart_ch_models_popup, gen_te_history_charts.py) shows it; the
 	### panel's section names the colors with the pie's legend (2026-12-18).
@@ -6854,6 +6900,14 @@ types cultural_hegemony_widget_types
 				blockoverride "hist_label" {
 					text = "je_ch_ov_model_developmentalist_junta"
 					tooltip = "ch_model_developmentalist_junta_tt"
+				}
+			}
+			ch_model_hist_legend_row = {
+				visible = "[GetScriptedGui('ch_show_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+				blockoverride "hist_swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
+				blockoverride "hist_label" {
+					text = "je_ch_ov_model_corpocratic"
+					tooltip = "ch_model_corpocratic_tt"
 				}
 			}
 			ch_model_hist_legend_row = {
