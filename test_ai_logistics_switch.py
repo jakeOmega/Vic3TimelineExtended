@@ -51,6 +51,15 @@ class LogisticsSwitchTest(unittest.TestCase):
         self.assertLess(switch.index("remove_variable = te_mil_logistics_switched"),
                         switch.index("te_mil_logistics_switch_to"))
 
+    def test_trim_churn_is_at_most_what_the_last_trim_took(self):
+        # A fleet's growth after a small trim is not the trim built back (the US, 105 to 254 levels after one of 6).
+        trim = block(text(HOOK), "te_mil_naval_trim")
+        churn = trim.split("name = te_mil_trim_churn value = 0", 1)[1].split("debug_log", 1)[0]
+        self.assertIn("max = local_var:te_mil_trim_removed", churn)
+        self.assertIn("max = var:te_mil_naval_last_removed", churn)
+        self.assertLess(churn.index("max = var:te_mil_naval_last_removed"),
+                        churn.index("name = te_mil_naval_last_removed value"))
+
 
 if __name__ == "__main__":
     unittest.main()
