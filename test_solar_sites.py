@@ -2485,9 +2485,11 @@ class FreeColoniesTest(unittest.TestCase):
     def test_every_dispatched_helper_exists_and_names_its_key(self):
         # The fleets' console actions (slice 6) live with the fleets.
         fleets = _strip(_raw("common", "scripted_effects", "sr_fleet_effects.txt"))
+        economy = _strip(_raw("common", "scripted_effects", "sr_colony_economy_effects.txt"))
         for action in gss.SITE_ACTIONS:
             with self.subTest(action=action):
-                home = fleets if action in ("debug_integrity", "debug_occupy") else self.shared
+                home = (fleets if action in ("debug_integrity", "debug_occupy")
+                        else economy if action == "focus_step" else self.shared)
                 body = _block(home, f"sr_site_{action}_at")
                 self.assertIn("$KEY$", body)
         for dispatcher in ("sr_site_by_index", "sr_site_by_scope"):

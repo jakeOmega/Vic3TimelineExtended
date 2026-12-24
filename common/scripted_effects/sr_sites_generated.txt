@@ -2326,6 +2326,10 @@ sr_site_release_terra = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2378,6 +2382,10 @@ sr_site_release_terra_disc = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2429,6 +2437,10 @@ sr_site_release_disc = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2478,6 +2490,10 @@ sr_site_release = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2532,6 +2548,10 @@ sr_site_release_terra_disc2 = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2581,6 +2601,10 @@ sr_site_release_lunar = {
 	if = { limit = { has_global_variable = sr_site_petition_$KEY$ } remove_global_variable = sr_site_petition_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_ind_$KEY$ } remove_global_variable = sr_site_ind_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_native_$KEY$ } remove_global_variable = sr_site_native_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_econ_pop_$KEY$ } remove_global_variable = sr_site_econ_pop_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	sr_site_clear_ties = { KEY = $KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
@@ -2702,6 +2726,7 @@ sr_site_monthly_on_mars = {
 	if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
+			NOT = { te_solar_expansion_on = yes }
 			has_global_variable = sr_site_pop_$KEY$
 			global_var:sr_site_pop_$KEY$ > 0
 			OR = {
@@ -2726,6 +2751,17 @@ sr_site_monthly_on_mars = {
 			global_var:sr_site_holder_$KEY$ ?= { var:sr_cov_push_sabotage_site ?= $INDEX$ }
 		}
 		global_var:sr_site_holder_$KEY$ = { sr_site_sabotage_at = { KEY = $KEY$ } }
+	}
+	# 6c. Its economy (solar expansion design § A): births and deaths in growth's
+	# place, then its local industry. After the sabotage, whose losses it reads.
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			te_solar_expansion_on = yes
+			has_global_variable = sr_site_pop_$KEY$
+			global_var:sr_site_pop_$KEY$ > 0
+		}
+		sr_site_econ_step = { KEY = $KEY$ }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -2850,6 +2886,7 @@ sr_site_monthly = {
 	if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
+			NOT = { te_solar_expansion_on = yes }
 			has_global_variable = sr_site_pop_$KEY$
 			global_var:sr_site_pop_$KEY$ > 0
 			OR = {
@@ -2874,6 +2911,17 @@ sr_site_monthly = {
 			global_var:sr_site_holder_$KEY$ ?= { var:sr_cov_push_sabotage_site ?= $INDEX$ }
 		}
 		global_var:sr_site_holder_$KEY$ = { sr_site_sabotage_at = { KEY = $KEY$ } }
+	}
+	# 6c. Its economy (solar expansion design § A): births and deaths in growth's
+	# place, then its local industry. After the sabotage, whose losses it reads.
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			te_solar_expansion_on = yes
+			has_global_variable = sr_site_pop_$KEY$
+			global_var:sr_site_pop_$KEY$ > 0
+		}
+		sr_site_econ_step = { KEY = $KEY$ }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -3009,6 +3057,7 @@ sr_site_monthly_terra = {
 	if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
+			NOT = { te_solar_expansion_on = yes }
 			has_global_variable = sr_site_pop_$KEY$
 			global_var:sr_site_pop_$KEY$ > 0
 			OR = {
@@ -3033,6 +3082,17 @@ sr_site_monthly_terra = {
 			global_var:sr_site_holder_$KEY$ ?= { var:sr_cov_push_sabotage_site ?= $INDEX$ }
 		}
 		global_var:sr_site_holder_$KEY$ = { sr_site_sabotage_at = { KEY = $KEY$ } }
+	}
+	# 6c. Its economy (solar expansion design § A): births and deaths in growth's
+	# place, then its local industry. After the sabotage, whose losses it reads.
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			te_solar_expansion_on = yes
+			has_global_variable = sr_site_pop_$KEY$
+			global_var:sr_site_pop_$KEY$ > 0
+		}
+		sr_site_econ_step = { KEY = $KEY$ }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -3168,6 +3228,7 @@ sr_site_monthly_on_moon = {
 	if = {
 		limit = {
 			sr_colonies_contested_enabled = yes
+			NOT = { te_solar_expansion_on = yes }
 			has_global_variable = sr_site_pop_$KEY$
 			global_var:sr_site_pop_$KEY$ > 0
 			OR = {
@@ -3192,6 +3253,17 @@ sr_site_monthly_on_moon = {
 			global_var:sr_site_holder_$KEY$ ?= { var:sr_cov_push_sabotage_site ?= $INDEX$ }
 		}
 		global_var:sr_site_holder_$KEY$ = { sr_site_sabotage_at = { KEY = $KEY$ } }
+	}
+	# 6c. Its economy (solar expansion design § A): births and deaths in growth's
+	# place, then its local industry. After the sabotage, whose losses it reads.
+	if = {
+		limit = {
+			sr_colonies_contested_enabled = yes
+			te_solar_expansion_on = yes
+			has_global_variable = sr_site_pop_$KEY$
+			global_var:sr_site_pop_$KEY$ > 0
+		}
+		sr_site_econ_step = { KEY = $KEY$ }
 	}
 	# 7. A held colony's autonomy (simple and full; slice 5 design § 2).
 	if = {
@@ -20327,6 +20399,7 @@ sr_site_set_free = {
 	if = { limit = { has_global_variable = sr_site_aut_asked_$KEY$ } remove_global_variable = sr_site_aut_asked_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_integrity_$KEY$ } remove_global_variable = sr_site_integrity_$KEY$ }
@@ -20351,6 +20424,7 @@ sr_site_set_free_lunar = {
 	if = { limit = { has_global_variable = sr_site_aut_asked_$KEY$ } remove_global_variable = sr_site_aut_asked_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_self_$KEY$ } remove_global_variable = sr_site_self_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_resisting_$KEY$ } remove_global_variable = sr_site_resisting_$KEY$ }
+	if = { limit = { has_global_variable = sr_site_focus_$KEY$ } remove_global_variable = sr_site_focus_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_garrison_due_$KEY$ } remove_global_variable = sr_site_garrison_due_$KEY$ }
 	if = { limit = { has_global_variable = sr_site_integrity_$KEY$ } remove_global_variable = sr_site_integrity_$KEY$ }
@@ -20691,7 +20765,7 @@ sr_site_declare_on_moon = {
 }
 
 # A world's helper by its index (local_var:sr_site_idx): sr_site_<DO>_at = { KEY = <key> },
-# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, toggle_supply, debug_aut, debug_integrity, debug_occupy (sr_colony_autonomy_effects.txt).
+# DO one of aut_add, charter, revoke, garrison, let_go, abandon_home, abandon_free, rejoin, decline, breach, toggle_supply, focus_step, debug_aut, debug_integrity, debug_occupy (sr_colony_autonomy_effects.txt).
 sr_site_by_index = {
 	if = {
 		limit = { local_var:sr_site_idx = 1 }
@@ -23249,6 +23323,52 @@ sr_free_debug_full_ties = {
 	if = { limit = { has_variable = sr_free_supply_marius_hills } set_variable = { name = sr_free_ties_marius_hills value = sr_free_ties_full } }
 	if = { limit = { has_variable = sr_free_supply_daedalus } set_variable = { name = sr_free_ties_daedalus value = sr_free_ties_full } }
 	if = { limit = { has_variable = sr_free_supply_imbrium } set_variable = { name = sr_free_ties_imbrium value = sr_free_ties_full } }
+}
+
+# ===== The colony economy (solar expansion design § A) =====
+# The set-all buttons (sr_colony_focus_all_sgui): every colony THIS holds takes
+# the focus scope:op.
+sr_site_focus_set_all = {
+	sr_site_focus_set_at = { KEY = valles_marineris }
+	sr_site_focus_set_at = { KEY = olympus_mons }
+	sr_site_focus_set_at = { KEY = hellas_planitia }
+	sr_site_focus_set_at = { KEY = utopia_planitia }
+	sr_site_focus_set_at = { KEY = arcadia_planitia }
+	sr_site_focus_set_at = { KEY = ceres }
+	sr_site_focus_set_at = { KEY = vesta }
+	sr_site_focus_set_at = { KEY = psyche }
+	sr_site_focus_set_at = { KEY = pallas }
+	sr_site_focus_set_at = { KEY = hygiea }
+	sr_site_focus_set_at = { KEY = io }
+	sr_site_focus_set_at = { KEY = europa }
+	sr_site_focus_set_at = { KEY = ganymede }
+	sr_site_focus_set_at = { KEY = callisto }
+	sr_site_focus_set_at = { KEY = himalia }
+	sr_site_focus_set_at = { KEY = amalthea }
+	sr_site_focus_set_at = { KEY = venus }
+	sr_site_focus_set_at = { KEY = mercury }
+	sr_site_focus_set_at = { KEY = titan }
+	sr_site_focus_set_at = { KEY = enceladus }
+	sr_site_focus_set_at = { KEY = rhea }
+	sr_site_focus_set_at = { KEY = mimas }
+	sr_site_focus_set_at = { KEY = iapetus }
+	sr_site_focus_set_at = { KEY = titania }
+	sr_site_focus_set_at = { KEY = oberon }
+	sr_site_focus_set_at = { KEY = miranda }
+	sr_site_focus_set_at = { KEY = ariel }
+	sr_site_focus_set_at = { KEY = triton }
+	sr_site_focus_set_at = { KEY = proteus }
+	sr_site_focus_set_at = { KEY = pluto }
+	sr_site_focus_set_at = { KEY = eris }
+	sr_site_focus_set_at = { KEY = makemake }
+	sr_site_focus_set_at = { KEY = haumea }
+	sr_site_focus_set_at = { KEY = sedna }
+	sr_site_focus_set_at = { KEY = shackleton }
+	sr_site_focus_set_at = { KEY = peary }
+	sr_site_focus_set_at = { KEY = tranquility }
+	sr_site_focus_set_at = { KEY = marius_hills }
+	sr_site_focus_set_at = { KEY = daedalus }
+	sr_site_focus_set_at = { KEY = imbrium }
 }
 
 # ===== The colonization overview's lists (audit SPC-6; display only) =====

@@ -1381,7 +1381,10 @@ PAGE_KEPT = {f"gfx/interface/icons/{p}" for p in (
     "generic_icons/trend_nochange.dds", "building_icons/building_government_administration.dds",
     "building_icons/building_space_mine.dds", "building_icons/building_space_command.dds",
     "building_icons/building_tourism_industry.dds", "covert_icons/operation_slot.dds",
-    "building_icons/building_advanced_material_fabricator.dds")}
+    "building_icons/building_advanced_material_fabricator.dds",
+    # The colony economy (solar expansion design § A): vanilla's own for each reading.
+    "pops_icons/sol_middle_icon.dds", "lens_toolbar_icons/trade_route_export_lens_option.dds",
+    "lens_toolbar_icons/trade_route_import_lens_option.dds")}
 # In page order: the caption or module name that follows each icon, its file in
 # SR_ICONS, and the placeholder it replaced. The Defenses icon is on the module
 # row and the Defenses tile.

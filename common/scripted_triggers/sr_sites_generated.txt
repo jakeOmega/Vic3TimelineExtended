@@ -9366,6 +9366,411 @@ sr_md_scope_room_kept = {
 	}
 }
 
+# ===== The colony economy (solar expansion design § A) =====
+# Any scope: ships still run between Earth and the world: a free colony with a
+# supplier, or a held one neither blockaded nor occupied, whose holder can launch
+# (sr_econ_shipping_stopped, sr_econ_refresh).
+sr_site_supplied_valles_marineris = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_valles_marineris sr_site_suppliers_value_valles_marineris >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_valles_marineris }
+			NOT = { has_global_variable = sr_site_occupier_valles_marineris }
+			global_var:sr_site_holder_valles_marineris ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_olympus_mons = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_olympus_mons sr_site_suppliers_value_olympus_mons >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_olympus_mons }
+			NOT = { has_global_variable = sr_site_occupier_olympus_mons }
+			global_var:sr_site_holder_olympus_mons ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_hellas_planitia = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_hellas_planitia sr_site_suppliers_value_hellas_planitia >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_hellas_planitia }
+			NOT = { has_global_variable = sr_site_occupier_hellas_planitia }
+			global_var:sr_site_holder_hellas_planitia ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_utopia_planitia = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_utopia_planitia sr_site_suppliers_value_utopia_planitia >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_utopia_planitia }
+			NOT = { has_global_variable = sr_site_occupier_utopia_planitia }
+			global_var:sr_site_holder_utopia_planitia ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_arcadia_planitia = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_arcadia_planitia sr_site_suppliers_value_arcadia_planitia >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_arcadia_planitia }
+			NOT = { has_global_variable = sr_site_occupier_arcadia_planitia }
+			global_var:sr_site_holder_arcadia_planitia ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_ceres = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_ceres sr_site_suppliers_value_ceres >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_ceres }
+			NOT = { has_global_variable = sr_site_occupier_ceres }
+			global_var:sr_site_holder_ceres ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_vesta = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_vesta sr_site_suppliers_value_vesta >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_vesta }
+			NOT = { has_global_variable = sr_site_occupier_vesta }
+			global_var:sr_site_holder_vesta ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_psyche = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_psyche sr_site_suppliers_value_psyche >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_psyche }
+			NOT = { has_global_variable = sr_site_occupier_psyche }
+			global_var:sr_site_holder_psyche ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_pallas = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_pallas sr_site_suppliers_value_pallas >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_pallas }
+			NOT = { has_global_variable = sr_site_occupier_pallas }
+			global_var:sr_site_holder_pallas ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_hygiea = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_hygiea sr_site_suppliers_value_hygiea >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_hygiea }
+			NOT = { has_global_variable = sr_site_occupier_hygiea }
+			global_var:sr_site_holder_hygiea ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_io = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_io sr_site_suppliers_value_io >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_io }
+			NOT = { has_global_variable = sr_site_occupier_io }
+			global_var:sr_site_holder_io ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_europa = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_europa sr_site_suppliers_value_europa >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_europa }
+			NOT = { has_global_variable = sr_site_occupier_europa }
+			global_var:sr_site_holder_europa ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_ganymede = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_ganymede sr_site_suppliers_value_ganymede >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_ganymede }
+			NOT = { has_global_variable = sr_site_occupier_ganymede }
+			global_var:sr_site_holder_ganymede ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_callisto = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_callisto sr_site_suppliers_value_callisto >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_callisto }
+			NOT = { has_global_variable = sr_site_occupier_callisto }
+			global_var:sr_site_holder_callisto ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_himalia = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_himalia sr_site_suppliers_value_himalia >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_himalia }
+			NOT = { has_global_variable = sr_site_occupier_himalia }
+			global_var:sr_site_holder_himalia ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_amalthea = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_amalthea sr_site_suppliers_value_amalthea >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_amalthea }
+			NOT = { has_global_variable = sr_site_occupier_amalthea }
+			global_var:sr_site_holder_amalthea ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_venus = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_venus sr_site_suppliers_value_venus >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_venus }
+			NOT = { has_global_variable = sr_site_occupier_venus }
+			global_var:sr_site_holder_venus ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_mercury = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_mercury sr_site_suppliers_value_mercury >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_mercury }
+			NOT = { has_global_variable = sr_site_occupier_mercury }
+			global_var:sr_site_holder_mercury ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_titan = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_titan sr_site_suppliers_value_titan >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_titan }
+			NOT = { has_global_variable = sr_site_occupier_titan }
+			global_var:sr_site_holder_titan ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_enceladus = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_enceladus sr_site_suppliers_value_enceladus >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_enceladus }
+			NOT = { has_global_variable = sr_site_occupier_enceladus }
+			global_var:sr_site_holder_enceladus ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_rhea = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_rhea sr_site_suppliers_value_rhea >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_rhea }
+			NOT = { has_global_variable = sr_site_occupier_rhea }
+			global_var:sr_site_holder_rhea ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_mimas = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_mimas sr_site_suppliers_value_mimas >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_mimas }
+			NOT = { has_global_variable = sr_site_occupier_mimas }
+			global_var:sr_site_holder_mimas ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_iapetus = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_iapetus sr_site_suppliers_value_iapetus >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_iapetus }
+			NOT = { has_global_variable = sr_site_occupier_iapetus }
+			global_var:sr_site_holder_iapetus ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_titania = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_titania sr_site_suppliers_value_titania >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_titania }
+			NOT = { has_global_variable = sr_site_occupier_titania }
+			global_var:sr_site_holder_titania ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_oberon = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_oberon sr_site_suppliers_value_oberon >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_oberon }
+			NOT = { has_global_variable = sr_site_occupier_oberon }
+			global_var:sr_site_holder_oberon ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_miranda = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_miranda sr_site_suppliers_value_miranda >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_miranda }
+			NOT = { has_global_variable = sr_site_occupier_miranda }
+			global_var:sr_site_holder_miranda ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_ariel = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_ariel sr_site_suppliers_value_ariel >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_ariel }
+			NOT = { has_global_variable = sr_site_occupier_ariel }
+			global_var:sr_site_holder_ariel ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_triton = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_triton sr_site_suppliers_value_triton >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_triton }
+			NOT = { has_global_variable = sr_site_occupier_triton }
+			global_var:sr_site_holder_triton ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_proteus = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_proteus sr_site_suppliers_value_proteus >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_proteus }
+			NOT = { has_global_variable = sr_site_occupier_proteus }
+			global_var:sr_site_holder_proteus ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_pluto = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_pluto sr_site_suppliers_value_pluto >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_pluto }
+			NOT = { has_global_variable = sr_site_occupier_pluto }
+			global_var:sr_site_holder_pluto ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_eris = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_eris sr_site_suppliers_value_eris >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_eris }
+			NOT = { has_global_variable = sr_site_occupier_eris }
+			global_var:sr_site_holder_eris ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_makemake = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_makemake sr_site_suppliers_value_makemake >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_makemake }
+			NOT = { has_global_variable = sr_site_occupier_makemake }
+			global_var:sr_site_holder_makemake ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_haumea = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_haumea sr_site_suppliers_value_haumea >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_haumea }
+			NOT = { has_global_variable = sr_site_occupier_haumea }
+			global_var:sr_site_holder_haumea ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_sedna = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_sedna sr_site_suppliers_value_sedna >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_sedna }
+			NOT = { has_global_variable = sr_site_occupier_sedna }
+			global_var:sr_site_holder_sedna ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_shackleton = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_shackleton sr_site_suppliers_value_shackleton >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_shackleton }
+			NOT = { has_global_variable = sr_site_occupier_shackleton }
+			global_var:sr_site_holder_shackleton ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_peary = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_peary sr_site_suppliers_value_peary >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_peary }
+			NOT = { has_global_variable = sr_site_occupier_peary }
+			global_var:sr_site_holder_peary ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_tranquility = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_tranquility sr_site_suppliers_value_tranquility >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_tranquility }
+			NOT = { has_global_variable = sr_site_occupier_tranquility }
+			global_var:sr_site_holder_tranquility ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_marius_hills = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_marius_hills sr_site_suppliers_value_marius_hills >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_marius_hills }
+			NOT = { has_global_variable = sr_site_occupier_marius_hills }
+			global_var:sr_site_holder_marius_hills ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_daedalus = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_daedalus sr_site_suppliers_value_daedalus >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_daedalus }
+			NOT = { has_global_variable = sr_site_occupier_daedalus }
+			global_var:sr_site_holder_daedalus ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+sr_site_supplied_imbrium = {
+	OR = {
+		AND = { has_global_variable = sr_site_free_imbrium sr_site_suppliers_value_imbrium >= 1 }
+		AND = {
+			NOT = { has_global_variable = sr_site_blockaded_imbrium }
+			NOT = { has_global_variable = sr_site_occupier_imbrium }
+			global_var:sr_site_holder_imbrium ?= { NOT = { has_variable = sr_econ_shipping_stopped } }
+		}
+	}
+}
+
 # ===== Autonomy and free colonies (slice 5 design) =====
 # Some world is a free colony. Any scope.
 sr_free_any = {

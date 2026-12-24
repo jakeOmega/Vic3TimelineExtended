@@ -322,6 +322,8 @@ def _longest_figure(name):
              # The overview's Crews cell (colony people design § 10): our colonies short of crews.
              "sr_disp_understaffed_count": WORLDS,
              "sr_disp_emig_last_sent": SETTLERS_SENT, "sr_disp_emig_bill_week": SETTLERS_LC_WEEK, "sr_disp_offworld_pop": OFFWORLD_PEOPLE,
+             # The colony economy: a person fed is 0.02 Launch Capacity a week and at most 6.4 pounds of exports.
+             "sr_disp_econ_exports": OFFWORLD_PEOPLE * 6.4, "sr_disp_econ_imports": OFFWORLD_PEOPLE * 0.02,
              "sr_disp_fab_rate": FAB_RATE_CEILING, "sr_disp_fab_stock": FAB_STOCK,
              "sr_disp_ms_waiting": SHIP_SLOTS, "sr_disp_ms_flying": SHIP_SLOTS,
              "sr_disp_mod_upkeep_levels": UPKEEP_CEILING,
@@ -497,14 +499,14 @@ CELLS = {
     "value-row label (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_label"'),
         r"je_space_race_widget_(setbacks_label|eta_label|colonies_held_label|cf_in_flight_label|cf_ships_label|cf_store_label"
-        r"|emig_sent_label|emig_bill_label|offworld_label|orbit_\w+_label|fab_label|shipments_label|mod_upkeep_label"
+        r"|emig_sent_label|emig_bill_label|offworld_label|econ_\w+_total_label|orbit_\w+_label|fab_label|shipments_label|mod_upkeep_label"
         r"|ebase_label|ebase_queued_label|eb_unassigned_label|resort_label|resort_queued_label|free_trade_label|sc_rate_label|sc_strength_label|sc_upkeep_label|sc_reserve_label"
         r"|sc_orders_label|sc_order_months_label"
         r"|cf_drive_label|mq_next_label|cf_debt_label|cf_cost_(?:moon|landing|mars|jupiter|saturn|uranus|kuiper))"),
     "value-row figure (te_sr_value_row)": (
         ("te_sr_value_row", 'block "row_value"'),
         r"je_space_race_widget_((setbacks|eta)_(?!label)\w+|colonies_held_figure|cf_in_flight_figure|cf_ships_figure|cf_store_figure"
-        r"|emig_sent_figure|emig_bill_figure|offworld_figure|fab_figure|shipments_figure|mod_upkeep_figure|ebase_figure|ebase_queued_figure"
+        r"|emig_sent_figure|emig_bill_figure|offworld_figure|econ_\w+_total_figure|fab_figure|shipments_figure|mod_upkeep_figure|ebase_figure|ebase_queued_figure"
         r"|eb_unassigned_figure"
         r"|resort_figure|resort_queued_figure"
         r"|free_trade_figure|sc_rate_figure|sc_rate_paused|sc_strength_figure|sc_upkeep_figure|sc_reserve_figure"
@@ -582,6 +584,15 @@ CELLS = {
     "a colony's priority (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_emig_prio_0"'),
         r"je_space_race_widget_emig_prio_\d"),
+    "a colony's focus (te_sr_colony_page)": (
+        ("te_sr_colony_page", 'text = "je_space_race_widget_econ_focus_1"'),
+        r"je_space_race_widget_econ_focus_\d"),
+    "every colony's focus (te_sr_sec_colonies)": (
+        ("te_sr_sec_colonies", 'text = "je_space_race_widget_econ_focus_1"'),
+        r"je_space_race_widget_econ_focus_\d"),
+    "every colony's focus label (te_sr_sec_colonies)": (
+        ("te_sr_sec_colonies", 'text = "je_space_race_widget_econ_all_label"'),
+        r"je_space_race_widget_econ_all_label"),
     "emigration label (te_sr_sec_colonies)": (
         ("te_sr_sec_colonies", 'text = "je_space_race_widget_emig_label"'),
         r"je_space_race_widget_emig_label"),
@@ -618,15 +629,15 @@ CELLS = {
     # A colony's page (colony management design § 8; the owner's review of 2026-10-30).
     "a section's heading on a colony's page (te_sr_page_heading)": (
         ("te_sr_page_heading", 'block "heading_text"'),
-        r"je_space_race_widget_(cv_(people|modules|autonomy|defences)|fw_(ships|condition|orders))"),
+        r"je_space_race_widget_(cv_(people|modules|autonomy|defences)|econ_heading|fw_(ships|condition|orders))"),
     "a tile's caption on a colony's page (te_sr_page_tile)": (
         ("te_sr_page_tile", 'block "tile_caption"'),
         r"je_space_race_widget_(page_(staffing|bases|resorts|status|terraformed)|ch_\w+|modules_col_slots"
         r"|fw_role_(war|rapid|siege|carrier|tender)|fw_drive|fw_fire_(fleets|defences)|fw_dock|fw_repair"
-        r"|fw_colony)"),
+        r"|fw_colony|econ_(?:living|growth|suff|native|exports|imports))"),
     "a word beside a page heading, or a page tile's word (te_sr_page_value)": (
         ("te_sr_page_value", None),
-        r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+"
+        r"je_space_race_widget_(page_settlers|autonomy_status_\w+|autonomy_held_months_\w+|def_status_\w+|econ_focus|econ_cut_off"
         r"|terra_(?:years_left|finished|idle)|fw_dock_(?:none|earth|port|flight)|world_people_[nk]_\w+)"),
     # A shared world's people in a box of their own under People (the owner,
     # 2026-12-04): "Our Lunar Population", linking the planetary population concept.
