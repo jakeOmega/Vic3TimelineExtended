@@ -136,7 +136,7 @@ un_membership_eligible = {
 # revolution's winner too.
 # Scope: country
 un_government_unrecognized = {
-	has_variable = un_unrecognized_government
+	has_variable = un_unrecognized_government # REVIEWED 2026-12-24: only a companion mod sets it (docs/systems/un_redesign_design.md §0.8)
 	NOT = { has_variable = un_member_modifier_on }
 }
 
