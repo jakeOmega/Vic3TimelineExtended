@@ -178,6 +178,35 @@ te_nation_src_private_actors_count = {
 	}
 }
 
+# Used by: the monthly pulse, for te_nation_src_skilled_public
+te_nation_src_skilled_public_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_demog_sk_public_command }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_commerce }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_crafts }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_letters }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_mechanics }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_science }
+		add = 1
+	}
+}
+
 # Used by: the monthly pulse, for te_nation_src_family_measures
 te_nation_src_family_measures_count = {
 	value = 0
@@ -1031,7 +1060,7 @@ te_nation_src_treaty_aid_count = {
 te_nation_list_governance_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_310837b1 }
+		limit = { has_variable = te_nation_src_set_9ea9c3a9 }
 		if = {
 			limit = { var:te_nation_src_governance > 0 }
 			add = te_nation_src_governance_count
@@ -1047,7 +1076,7 @@ te_nation_list_governance_count = {
 te_nation_list_society_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_310837b1 }
+		limit = { has_variable = te_nation_src_set_9ea9c3a9 }
 		if = {
 			limit = { var:te_nation_src_living_standards > 0 }
 			add = te_nation_src_living_standards_count
@@ -1055,6 +1084,10 @@ te_nation_list_society_count = {
 		if = {
 			limit = { var:te_nation_src_demography > 0 }
 			add = te_nation_src_demography_count
+		}
+		if = {
+			limit = { var:te_nation_src_skilled_public > 0 }
+			add = te_nation_src_skilled_public_count
 		}
 		if = {
 			limit = { var:te_nation_src_family_measures > 0 }
@@ -1106,7 +1139,7 @@ te_nation_list_society_count = {
 te_nation_list_economy_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_310837b1 }
+		limit = { has_variable = te_nation_src_set_9ea9c3a9 }
 		if = {
 			limit = { var:te_nation_src_construction > 0 }
 			add = te_nation_src_construction_count
@@ -1150,7 +1183,7 @@ te_nation_list_economy_count = {
 te_nation_list_science_and_space_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_310837b1 }
+		limit = { has_variable = te_nation_src_set_9ea9c3a9 }
 		if = {
 			limit = { var:te_nation_src_luminaries > 0 }
 			add = te_nation_src_luminaries_count
@@ -1177,7 +1210,7 @@ te_nation_list_science_and_space_count = {
 te_nation_list_international_count = {
 	value = 0
 	if = {
-		limit = { has_variable = te_nation_src_set_310837b1 }
+		limit = { has_variable = te_nation_src_set_9ea9c3a9 }
 		if = {
 			limit = { var:te_nation_src_nuclear_order > 0 }
 			add = te_nation_src_nuclear_order_count
@@ -1441,6 +1474,10 @@ te_nation_types_governance_count = {
 	}
 	if = {
 		limit = { has_modifier = te_demog_pension_pos_raised }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_letters }
 		add = 1
 	}
 	if = {
@@ -1749,6 +1786,10 @@ te_nation_group_authority_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_demog_sk_public_letters }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_jud_unelected_authority }
 		add = 1
 	}
@@ -1858,6 +1899,10 @@ te_nation_type_country_bureaucracy_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = cr_federal_protection_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_demog_sk_public_letters }
 		add = 1
 	}
 }

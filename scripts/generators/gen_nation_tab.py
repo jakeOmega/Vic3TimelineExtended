@@ -112,6 +112,8 @@ SECTIONS = {
         # Demographic policies: measures, pensions, the health bill, family limitation
         "te_demog_ms_*", "te_demog_pension_pos_*", "te_demog_health_bill_*",
         "te_demog_family_limitation", "te_demog_lx_gap_politics",
+        # what a broadly skilled public gives (te_demog_sk_public_area)
+        "te_demog_sk_public_*",
         # uploaded minds: the Devout's approval while the minds pass a share (behind its switch, off by default)
         "te_demog_um_devout",
         # Custom religion: the founder's authority and the settlement (te_cr_refresh_standing)
@@ -505,6 +507,8 @@ SOURCE_GROUPS = {
                    "te_continuous_vote"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
+    # A public broadly skilled in each of the census's six skills
+    "skilled_public": ("te_demog_sk_public_*",),
     "family_measures": ("te_demog_ms_*",),
     "civil_rights": ("cr_*",),
     # A colonial subject's overlord in decline, a great power's stance on colonialism, an overlord's
@@ -678,7 +682,8 @@ NOT_A_ROW = {
     "country_judicial_independence_growth_add": "row: Judicial Independence (the score's growth), and the National "
                                                 "Politics tab's Judiciary card",
     "country_max_weekly_construction_progress_add": "row: Private Construction",
-    "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); the "
+    "state_*_investment_pool_contribution_add": "row: Private Construction (Overinvestment's pool contributions); an "
+                                                "enterprising public's own lines; the "
                                                 "Robot Tax's and the Automation Dividend's own lines in the Economy list",
     "country_tech_spread_add": "row: Global Technological Development",
     "country_nuclear_program_progress_mult": "the Nuclear tab's program rate and its assistance and sabotage note",
@@ -697,6 +702,12 @@ NOT_A_ROW = {
     "unit_army_experience_gain_mult": "Joint Exercises' own line",
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
+    # A broadly skilled public (te_demog_sk_public_*)
+    "building_group_bg_manufacturing_throughput_add": "the skilled public's own lines, and the Skills section's hovers",
+    "building_training_rate_mult": "the skilled public's own lines, and the Skills section's hovers",
+    "goods_output_services_mult": "the skilled public's own lines, and the Skills section's hovers",
+    "state_chronic_mortality_mult": "the skilled public's own lines, and the Skills section's hovers",
+    "unit_morale_recovery_mult": "the skilled public's own lines, and the Skills section's hovers",
     # A class's acceptance limits (Service and Proprietary Citizenship among the castes): the modifier's own lines
     "country_*_acceptance_min_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",
     "country_*_acceptance_max_add": "the caste modifiers' own lines, and the pop's acceptance tooltip",

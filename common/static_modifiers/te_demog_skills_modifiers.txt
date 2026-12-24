@@ -1,0 +1,46 @@
+﻿# What a public broadly skilled in each of the census's six skills gives its country (owner, 2026-12-23;
+# docs/systems/mod_systems/demographics.md § "Skills"): each at full strength, which the public reaches at a skill of 4 in
+# every state. Applied at multiplier te_dg_skb_<a> (0 to 1) from one refresh site, te_demog_sk_public_area, once a census
+# year under the Demographics rule's Full setting. The six skills' tooltips and the player guide state these figures.
+te_demog_sk_public_letters = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_bureaucracy_mult = 0.1
+}
+
+te_demog_sk_public_science = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	state_chronic_mortality_mult = -0.1
+}
+
+te_demog_sk_public_mechanics = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.075
+}
+
+te_demog_sk_public_crafts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	goods_output_services_mult = 0.1
+}
+
+te_demog_sk_public_commerce = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_academics_investment_pool_contribution_add = 0.03
+	state_aristocrats_investment_pool_contribution_add = 0.03
+	state_bureaucrats_investment_pool_contribution_add = 0.03
+	state_capitalists_investment_pool_contribution_add = 0.03
+	state_clergymen_investment_pool_contribution_add = 0.03
+	state_clerks_investment_pool_contribution_add = 0.03
+	state_engineers_investment_pool_contribution_add = 0.03
+	state_farmers_investment_pool_contribution_add = 0.03
+	state_laborers_investment_pool_contribution_add = 0.03
+	state_machinists_investment_pool_contribution_add = 0.03
+	state_officers_investment_pool_contribution_add = 0.03
+	state_shopkeepers_investment_pool_contribution_add = 0.03
+	state_soldiers_investment_pool_contribution_add = 0.03
+}
+
+te_demog_sk_public_command = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.3
+	unit_morale_recovery_mult = 0.1
+}

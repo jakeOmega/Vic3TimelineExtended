@@ -17,7 +17,9 @@
 # workforce-weighted or summed over the states. te_dg_skp_<a> is what the country's pool last added to a state's skill (or
 # took); te_dg_sk_pool_year the year of the country's last pool; te_dg_sk_fgn the share of its states' migration that crossed
 # its border, above 0 for a country people move to and below 0 for one they leave. Global: te_dg_wsk_<a>, what the world's
-# migrants bring, and te_dg_wref, the refugees' share of them at an intake of 100% (te_demog_sk_world).
+# migrants bring, and te_dg_wref, the refugees' share of them at an intake of 100% (te_demog_sk_world); te_dg_sk_unit, set
+# once the skills are on their one scale (te_demog_sk_rescale). Country, under Full: te_dg_skb_<a>, how much of skill <a>'s
+# public bonus it holds, 0 to 1 (te_demog_sk_public_area).
 #
 # The sums ride the census's own pop walk (te_demog_work_walk_init, _pop, _store in te_demog_effects.txt), so they run
 # where the cohorts run (Full and Display only); the country's means close its census (te_demog_country_census).
@@ -131,6 +133,7 @@ te_demog_sk_walk_store = {
 				}
 			}
 		}
+		te_demog_sk_rescale = yes
 		set_variable = { name = te_dg_sk_year value = te_demog_year }
 		set_variable = { name = te_dg_sk_month value = te_history_month_index }
 		set_variable = { name = te_dg_sk_w value = local_var:te_sk_w }
@@ -294,6 +297,7 @@ te_demog_sk_store_area = {
 			value = local_var:te_sk_t_$A$
 			divide = { value = local_var:te_sk_w min = 1 }
 			multiply = { value = 1 add = modifier:state_pop_qualifications_mult add = modifier:state_skill_$A$_training_mult min = 0 }
+			divide = { value = te_demog_k_sk_u_$A$ min = 0.1 }
 		}
 	}
 	set_local_variable = { name = te_sk_h value = local_var:te_sk_t_$A$ }
@@ -352,8 +356,8 @@ te_demog_sk_store_area = {
 
 # THIS = a state, from te_demog_sk_walk_store: skill $A$'s part of profession $P$'s weighted mean, now and at the target.
 te_demog_sk_add_weight = {
-	change_local_variable = { name = te_sk_q_$P$ add = { value = local_var:te_sk_h_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
-	change_local_variable = { name = te_sk_qt_$P$ add = { value = local_var:te_sk_t_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
+	change_local_variable = { name = te_sk_q_$P$ add = { value = local_var:te_sk_h_$A$ multiply = te_demog_k_sk_u_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
+	change_local_variable = { name = te_sk_qt_$P$ add = { value = local_var:te_sk_t_$A$ multiply = te_demog_k_sk_u_$A$ multiply = te_demog_k_sk_w_$P$_$A$ } }
 }
 
 # THIS = a state, from te_demog_sk_walk_store: profession $P$'s level (its 1836 level x 1 + the technologies' rise x 1
@@ -546,6 +550,7 @@ te_demog_sk_foreign_share = {
 # te_demog_rf_flight have a place already): the share of the leavers who fled (te_dg_ref_oute), scaled so that the arrivals hold the same
 # share once each country has taken its own x te_demog_refugee_intake. Where every country is closed to them nobody arrives as one.
 te_demog_sk_world = {
+	te_demog_sk_rescale = yes
 	set_local_variable = { name = te_sk_wn value = 0 }
 	set_local_variable = { name = te_sk_wout value = 0 }
 	set_local_variable = { name = te_sk_win value = 0 }
@@ -673,6 +678,7 @@ te_demog_sk_world_store = {
 # its states, weighted by their workforce, and the trained people per employed worker, after the year's pool; then, for a tracked country, one
 # TE_INFO demog_skills line a year (trained share/trained per job by profession, skill/target by skill).
 te_demog_sk_country = {
+	te_demog_sk_rescale = yes
 	te_demog_sk_pool = yes
 	te_demog_sk_foreign_share = yes
 	set_local_variable = { name = te_sk_cw value = 0 }
@@ -699,9 +705,15 @@ te_demog_sk_country = {
 		te_demog_sk_country_area = { A = crafts }
 		te_demog_sk_country_area = { A = commerce }
 		te_demog_sk_country_area = { A = command }
+		te_demog_sk_public_area = { A = letters }
+		te_demog_sk_public_area = { A = science }
+		te_demog_sk_public_area = { A = mechanics }
+		te_demog_sk_public_area = { A = crafts }
+		te_demog_sk_public_area = { A = commerce }
+		te_demog_sk_public_area = { A = command }
 		if = {
 			limit = { te_history_country_is_tracked = yes }
-			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skt_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skt_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skt_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skt_crafts').GetValue|2] cmc=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skt_commerce').GetValue|2] cmd=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skt_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_INFO demog_skills country=[THIS.GetCountry.GetTagName] year=[THIS.ScriptValue('te_demog_year')|0] aca=[THIS.Var('te_dg_sk_academics').GetValue|3]/[THIS.Var('te_dg_skr_academics').GetValue|1] ari=[THIS.Var('te_dg_sk_aristocrats').GetValue|3]/[THIS.Var('te_dg_skr_aristocrats').GetValue|1] bur=[THIS.Var('te_dg_sk_bureaucrats').GetValue|3]/[THIS.Var('te_dg_skr_bureaucrats').GetValue|1] cap=[THIS.Var('te_dg_sk_capitalists').GetValue|3]/[THIS.Var('te_dg_skr_capitalists').GetValue|1] cle=[THIS.Var('te_dg_sk_clergymen').GetValue|3]/[THIS.Var('te_dg_skr_clergymen').GetValue|1] clk=[THIS.Var('te_dg_sk_clerks').GetValue|3]/[THIS.Var('te_dg_skr_clerks').GetValue|1] eng=[THIS.Var('te_dg_sk_engineers').GetValue|3]/[THIS.Var('te_dg_skr_engineers').GetValue|1] far=[THIS.Var('te_dg_sk_farmers').GetValue|3]/[THIS.Var('te_dg_skr_farmers').GetValue|1] mac=[THIS.Var('te_dg_sk_machinists').GetValue|3]/[THIS.Var('te_dg_skr_machinists').GetValue|1] off=[THIS.Var('te_dg_sk_officers').GetValue|3]/[THIS.Var('te_dg_skr_officers').GetValue|1] sho=[THIS.Var('te_dg_sk_shopkeepers').GetValue|3]/[THIS.Var('te_dg_skr_shopkeepers').GetValue|1] let=[THIS.Var('te_dg_sk_letters').GetValue|2]/[THIS.Var('te_dg_skt_letters').GetValue|2] sci=[THIS.Var('te_dg_sk_science').GetValue|2]/[THIS.Var('te_dg_skt_science').GetValue|2] mec=[THIS.Var('te_dg_sk_mechanics').GetValue|2]/[THIS.Var('te_dg_skt_mechanics').GetValue|2] cra=[THIS.Var('te_dg_sk_crafts').GetValue|2]/[THIS.Var('te_dg_skt_crafts').GetValue|2] cmc=[THIS.Var('te_dg_sk_commerce').GetValue|2]/[THIS.Var('te_dg_skt_commerce').GetValue|2] cmd=[THIS.Var('te_dg_sk_command').GetValue|2]/[THIS.Var('te_dg_skt_command').GetValue|2] pub=[THIS.Var('te_dg_skb_letters').GetValue|2]/[THIS.Var('te_dg_skb_science').GetValue|2]/[THIS.Var('te_dg_skb_mechanics').GetValue|2]/[THIS.Var('te_dg_skb_crafts').GetValue|2]/[THIS.Var('te_dg_skb_commerce').GetValue|2]/[THIS.Var('te_dg_skb_command').GetValue|2] date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }
@@ -745,6 +757,109 @@ te_demog_sk_country_area = {
 	}
 	set_variable = { name = te_dg_sk_$A$ value = { value = local_var:te_sk_chw divide = { value = local_var:te_sk_cw min = 1 } } }
 	set_variable = { name = te_dg_skt_$A$ value = { value = local_var:te_sk_ctw divide = { value = local_var:te_sk_cw min = 1 } } }
+}
+
+# THIS = a country, from te_demog_sk_country, after te_sk_cw: the bonus of a public broadly skilled in $A$ (owner,
+# 2026-12-23). Each state counts from 0 at te_demog_k_sk_public_start to 1 at te_demog_k_sk_public_span above it, so a
+# brilliant capital can't make up for the rest, and the country's share is their mean by workforce. The one refresh site of
+# te_demog_sk_public_$A$, under Full only; te_demog_sk_public_clear takes it off once the census no longer runs.
+te_demog_sk_public_area = {
+	set_local_variable = { name = te_sk_pb value = 0 }
+	if = {
+		limit = { te_demog_effects_run = yes }
+		every_scope_state = {
+			limit = {
+				has_variable = te_dg_sk_w
+				has_variable = te_dg_sk_$A$
+			}
+			change_local_variable = {
+				name = te_sk_pb
+				add = {
+					value = var:te_dg_sk_$A$
+					subtract = te_demog_k_sk_public_start
+					divide = { value = te_demog_k_sk_public_span min = 0.1 }
+					min = 0
+					max = 1
+					multiply = var:te_dg_sk_w
+				}
+			}
+		}
+	}
+	set_variable = { name = te_dg_skb_$A$ value = { value = local_var:te_sk_pb divide = { value = local_var:te_sk_cw min = 1 } } }
+	if = {
+		limit = { has_modifier = te_demog_sk_public_$A$ }
+		remove_modifier = te_demog_sk_public_$A$
+	}
+	if = {
+		limit = { var:te_dg_skb_$A$ >= 0.005 }
+		add_modifier = { name = te_demog_sk_public_$A$ multiplier = var:te_dg_skb_$A$ }
+	}
+}
+
+# THIS = a country, on its yearly pulse outside Full (te_demog_country_yearly): the public's bonuses off. With the rule
+# Disabled the census, their refresh site, no longer runs.
+te_demog_sk_public_clear = {
+	te_demog_sk_public_off = { A = letters }
+	te_demog_sk_public_off = { A = science }
+	te_demog_sk_public_off = { A = mechanics }
+	te_demog_sk_public_off = { A = crafts }
+	te_demog_sk_public_off = { A = commerce }
+	te_demog_sk_public_off = { A = command }
+}
+
+# THIS = a country, from te_demog_sk_public_clear: skill $A$'s bonus off.
+te_demog_sk_public_off = {
+	if = {
+		limit = { has_modifier = te_demog_sk_public_$A$ }
+		remove_modifier = te_demog_sk_public_$A$
+	}
+}
+
+# Any scope, before anything reads or moves a skill (te_demog_sk_walk_store, te_demog_sk_country, te_demog_sk_world): once a
+# game, the skills a save from before 2026-12-23 holds go onto the one scale (te_demog_k_sk_u_<a>). A new game marks itself
+# at its first walk, when nobody holds a skill. Letters, Mechanics and Command have a unit of 1.
+te_demog_sk_rescale = {
+	if = {
+		limit = { NOT = { has_global_variable = te_dg_sk_unit } }
+		set_global_variable = { name = te_dg_sk_unit value = 1 }
+		every_state = {
+			limit = { has_variable = te_dg_sk_science }
+			te_demog_sk_rescale_area = { A = science }
+			te_demog_sk_rescale_area = { A = crafts }
+			te_demog_sk_rescale_area = { A = commerce }
+		}
+		every_country = {
+			limit = { has_variable = te_dg_sk_science }
+			te_demog_sk_rescale_area = { A = science }
+			te_demog_sk_rescale_area = { A = crafts }
+			te_demog_sk_rescale_area = { A = commerce }
+			set_variable = { name = te_dg_skb_letters value = 0 }
+			set_variable = { name = te_dg_skb_science value = 0 }
+			set_variable = { name = te_dg_skb_mechanics value = 0 }
+			set_variable = { name = te_dg_skb_crafts value = 0 }
+			set_variable = { name = te_dg_skb_commerce value = 0 }
+			set_variable = { name = te_dg_skb_command value = 0 }
+		}
+		if = {
+			limit = { has_global_variable = te_dg_wsk_science }
+			set_global_variable = { name = te_dg_wsk_science value = { value = global_var:te_dg_wsk_science divide = { value = te_demog_k_sk_u_science min = 0.1 } } }
+			set_global_variable = { name = te_dg_wsk_crafts value = { value = global_var:te_dg_wsk_crafts divide = { value = te_demog_k_sk_u_crafts min = 0.1 } } }
+			set_global_variable = { name = te_dg_wsk_commerce value = { value = global_var:te_dg_wsk_commerce divide = { value = te_demog_k_sk_u_commerce min = 0.1 } } }
+		}
+	}
+}
+
+# THIS = a state or a country, from te_demog_sk_rescale: skill $A$, its target and what the pool last moved.
+te_demog_sk_rescale_area = {
+	set_variable = { name = te_dg_sk_$A$ value = { value = var:te_dg_sk_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
+	if = {
+		limit = { has_variable = te_dg_skt_$A$ }
+		set_variable = { name = te_dg_skt_$A$ value = { value = var:te_dg_skt_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
+	}
+	if = {
+		limit = { has_variable = te_dg_skp_$A$ }
+		set_variable = { name = te_dg_skp_$A$ value = { value = var:te_dg_skp_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
+	}
 }
 
 # ---- The hand-out --------------------------------------------------------------------------------------------------

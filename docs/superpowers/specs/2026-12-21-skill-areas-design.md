@@ -112,7 +112,8 @@ fall to 0.8 in 2062): his country's workers of 1994 are at ×3.1 for academics, 
    laws and policies allow (`country_migrant_skill_mult`, `country_emigrant_skill_mult`), and drawing above the average
    lowers it for the rest. Net flows only.
 5. **An AI run,** to see whether AI countries value schools and the ministries enough, and that jobs fill.
-6. **Skills read by other systems,** each its own design: medicine for the census's mortality, Letters speeding the other
+6. **A broadly skilled public (built 2026-12-24):** six national bonuses, and the skills on one scale; `docs/systems/mod_systems/demographics.md` § "Skills". The skills in § 3 and § 4 are on the coefficients' scale.
+7. **Skills read by other systems,** each its own design: medicine for the census's mortality, Letters speeding the other
    skills' training, Command feeding army quality.
 
 ## 6. The designer's calls

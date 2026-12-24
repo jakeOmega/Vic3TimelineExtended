@@ -254,13 +254,83 @@ class TestSkills(unittest.TestCase):
             self.assertIn(f"name = te_sk_f_{f} add", pop)
 
     def test_every_skill_is_one_for_the_reference_worker(self):
-        """An accepted, fully literate worker of wealth 20 in an ordinary job (not a favored one): the shared scale."""
+        """An accepted, fully literate worker of wealth 20 in an ordinary job (not a favored one): the coefficients' scale."""
         ref = features(literacy=1, wealth=20)
         for a, c in _coefficients(self.k).items():
             self.assertAlmostEqual(sum(v * ref[f] for f, v in c.items()), 1, delta=0.03, msg=a)
 
     def test_engineers_lean_on_science_and_never_get_harder(self):
         self.assertEqual(_weights(self.k)["engineers"], {"science": 0.7, "mechanics": 0.3})
+
+
+class TestPublicBonus(unittest.TestCase):
+    """A broadly skilled public's six bonuses, and the one scale they read (owner, 2026-12-23)."""
+
+    FULL = {"letters": {"country_bureaucracy_mult": 0.1}, "science": {"state_chronic_mortality_mult": -0.1},
+            "mechanics": {"building_group_bg_manufacturing_throughput_add": 0.075},
+            "crafts": {"goods_output_services_mult": 0.1},
+            "commerce": {f"state_{p}_investment_pool_contribution_add": 0.03 for p in PROFESSIONS + ["laborers", "soldiers"]},
+            "command": {"building_training_rate_mult": 0.3, "unit_morale_recovery_mult": 0.1}}
+
+    @classmethod
+    def setUpClass(cls):
+        cls.k = _constants()
+        cls.text = EFFECTS.read_text(encoding="utf-8-sig")
+
+    def share(self, states):
+        """te_dg_skb_<a> over (skill, workforce) states, as te_demog_sk_public_area."""
+        start, span = self.k["te_demog_k_sk_public_start"], self.k["te_demog_k_sk_public_span"]
+        return sum(min(max((s - start) / span, 0), 1) * n for s, n in states) / sum(n for _, n in states)
+
+    def test_the_modifiers_carry_the_approved_figures(self):
+        parser = ParadoxFileParser()
+        parser.parse_file(str(ROOT / "common/static_modifiers/te_demog_skills_modifiers.txt"), apply_directives=False)
+        got = {n: {k: float(v[1]) for k, v in body[1].items() if k != "icon"} for n, body in parser.data.items()}
+        self.assertEqual(got, {f"te_demog_sk_public_{a}": v for a, v in self.FULL.items()})
+
+    def test_the_tooltips_give_the_same_figures(self):
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for a, fields in self.FULL.items():
+            line = re.search(rf"(?m)^ te_demog_sk_atl_{a}:0 .*$", loc).group(0)
+            self.assertIn(f"Var('te_dg_skb_{a}')", line)
+            for v in set(fields.values()):
+                self.assertIn(f"#G {v * 100:+g}%#!", line)
+
+    def test_starts_at_one_and_is_full_at_four(self):
+        self.assertEqual([self.share([(s, 1)]) for s in (0.5, 1, 2.5, 4, 9)], [0, 0, 0.5, 1, 1])
+        self.assertAlmostEqual(self.share([(9, 100), (0.2, 300)]), 0.25)     # a brilliant capital, a neglected country
+
+    def test_one_refresh_site_under_full_only(self):
+        self.assertEqual(self.text.count("add_modifier = {"), 1)
+        area = _body(self.text, "te_demog_sk_public_area")
+        self.assertLess(area.index("te_demog_effects_run = yes"), area.index("every_scope_state"))
+        self.assertLess(area.index("remove_modifier"), area.index("add_modifier"))
+        for call, body in (("te_demog_sk_public_area", _body(self.text, "te_demog_sk_country")),
+                           ("te_demog_sk_public_off", _body(self.text, "te_demog_sk_public_clear"))):
+            self.assertEqual(re.findall(rf"{call} = \{{ A = (\w+) \}}", body), SKILLS, call)
+        on_actions = (ROOT / "common/on_actions/te_demog_on_actions.txt").read_text(encoding="utf-8-sig")
+        self.assertEqual(on_actions.count("te_demog_sk_public_clear = yes"), 1)
+
+    def test_an_older_save_is_converted_once_before_any_read(self):
+        """Every skill whose unit isn't 1 is converted, in states, countries and the world's figures."""
+        body = _body(self.text, "te_demog_sk_rescale")
+        self.assertLess(body.index("name = te_dg_sk_unit"), body.index("every_state"))
+        moved = [a for a in SKILLS if self.k[f"te_demog_k_sk_u_{a}"] != 1]
+        self.assertEqual(re.findall(r"te_demog_sk_rescale_area = \{ A = (\w+) \}", body), moved * 2)
+        self.assertEqual(re.findall(r"set_global_variable = \{ name = te_dg_wsk_(\w+)", body), moved)
+        for name, first in (("te_demog_sk_walk_store", "name = te_dg_sk_year value"), ("te_demog_sk_world", "every_country"),
+                            ("te_demog_sk_country", "te_demog_sk_pool = yes")):
+            host = _body(self.text, name)
+            self.assertLess(host.index("te_demog_sk_rescale = yes"), host.index(first), name)
+
+    def test_the_unit_changes_nobodys_training(self):
+        """The units cancel between a skill's target and the professions that read it."""
+        plain = dict(self.k, **{f"te_demog_k_sk_u_{a}": 1.0 for a in SKILLS})
+        pops = [(1000.0, 1.0, features(0.7, 14)), (400.0, 0.8, features(0.3, 8, accepted=False))]
+        for p in PROFESSIONS:
+            self.assertAlmostEqual(trained(targets(pops), p), trained(targets(pops, k=plain), p, k=plain), msg=p)
+        self.assertIn("divide = { value = te_demog_k_sk_u_$A$ min = 0.1 }", _body(self.text, "te_demog_sk_store_area"))
+        self.assertEqual(_body(self.text, "te_demog_sk_add_weight").count("multiply = te_demog_k_sk_u_$A$"), 2)
 
 
 class TestClassShares(unittest.TestCase):
@@ -381,7 +451,7 @@ def targets(pops, q=0.0, mu=None, k=None):
     """The six targets from (workforce, law multiplier, features) pops, as te_demog_sk_store_area takes them."""
     k, n = k or _constants(), sum(p[0] for p in pops)
     return {a: max(1 + q + (mu or {}).get(a, 0), 0) * sum(w * m * sum(c.get(x, 0) * f[x] for x in f) for w, m, f in pops) / n
-            for a, c in _coefficients(k).items()}
+            / k[f"te_demog_k_sk_u_{a}"] for a, c in _coefficients(k).items()}
 
 
 def foreign_share(nets):
@@ -418,7 +488,7 @@ def pool(states, rate=None):
 
 def trained(skills, p, rise=0.0, k=None):
     k = k or _constants()
-    return min(1, sum(w * skills[a] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] * (1 + rise), 0.1))
+    return min(1, sum(w * skills[a] * k[f"te_demog_k_sk_u_{a}"] for a, w in _weights(k)[p].items()) / max(k[f"te_demog_k_sk_l_{p}"] * (1 + rise), 0.1))
 
 
 class TestModel(unittest.TestCase):
