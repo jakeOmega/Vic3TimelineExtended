@@ -177,6 +177,12 @@ The private purchase's cap is now the private queue's levels times the points a 
 |---|---|---|
 | **A country whose private queue is not full.** An AI economy early in a game. | No `te_cm_private_level_points` on it, or one that is dropped within weeks; private construction as before. **Failed in 1.8.0** (57 countries held one in February 1952 of a game from 1946), changed 2026-12-24: the private queue must also leave unused what was bought for it. Read it again in the next long run, with the investment pools, and the Ottoman case (1,000 levels queued) against `te_construction_market_bill_government`. | A figure that stays: the calibration is firing on a queue that is not full. |
 
+**Is a figure right?** (2026-12-24) In the late-start project's next game, with the change above, the American figure no longer stuck at 5 but stood at 14.4 in January 1947 and 15.6 in January 1948, with 120 and 115 private levels queued, and the cap held the purchase (levels × figure is the points bought). It had gone by June 1948. Monthly saves can't say whether the queue really was full. `debug.log` now can: a country buying 500 private points or more a week writes a `TE_CM_PRIVATE_CAP` line the week it learns a figure and for the five weeks after, at most once a year.
+
+- **Full queue, a right figure:** `used_private` stays level while `bought_private` rises above it, and `used_public` runs over `bought_public` by about the same amount.
+- **Not full, a wrong one:** `used_private` rises with `bought_private` in the weeks after the figure was learned. The first line then says why it was learned: `used_private` + `used_public` far from the two purchases is a delivery fault; a split that fits the `before` purchases is a late bill.
+- **The cap isn't what holds investment back** where `pool_wants` ÷ `price` is under `levels_now` × `level_points`.
+
 ## Construction Cost Scaling: the yearly cap and the small-economy rule (2026-11-13)
 
 Two changes to Construction Cost Scaling (`docs/systems/mod_systems/construction.md`). The scaling's own factor now moves at most a tenth of itself at a yearly pulse, so a step in a rich country's share no longer moves its whole demand for the construction good on one day. And an optional game rule, Small-Economy Construction (off by default), makes construction and construction maintenance cheaper for a small economy: a tenth of the price with almost no GDP, the full price from a GDP of 10 million. Neither has been run in the game.

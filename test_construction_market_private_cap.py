@@ -23,6 +23,7 @@ and a figure that is too low comes back in months.
 
 Run: python3 -m unittest test_construction_market_private_cap -v
 """
+import re
 import unittest
 from pathlib import Path
 
@@ -141,6 +142,22 @@ class TheScriptShape(unittest.TestCase):
                      "var:te_cm_private_clean_weeks < 1",
                      "te_construction_market_private_level_points_gap <= 0"):
             self.assertIn(name, body)
+
+
+    def test_the_trace_reads_only_what_exists_and_runs_at_most_once_a_year(self):
+        text = UPDATE.read_text(encoding="utf-8-sig")
+        body = text[text.index("te_construction_market_calibrate_private_cap = {"):]
+        body = body[:body.index("\n}\n")]
+        self.assertIn("name = te_cm_cal_traced value = yes days = 365", body)
+        self.assertIn("NOT = { has_variable = te_cm_cal_traced }", body)
+        line = next(x for x in body.splitlines() if "debug_log" in x)
+        values = TARGET.read_text(encoding="utf-8-sig")
+        for name in re.findall(r"ScriptValue\('(\w+)'\)", line):
+            self.assertIn(f"\n{name} = {{", values)
+        # The figure's own variable may be gone by then: its script value stands in.
+        self.assertNotIn("te_cm_private_level_points", line)
+        for name in ("te_cm_cal_private_before", "te_cm_cal_public_before"):
+            self.assertIn(f"has_variable = {name}", body)
 
 
 class TheOwnersSave(unittest.TestCase):
