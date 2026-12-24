@@ -65,12 +65,12 @@ ALB,Spiro,Moisiu,general,1900.5.5,,albanian,,armed_forces,communist_leader,honor
 AUS,Leopold,Figl,ruler;ig_leader,1902.10.2,,south_german,,devout,moderate,honorable;basic_political_operator,AUSTRIA,wikidata_people,"Chancellor since December 20, 1945, from the People's Party. The game makes the leader of the governing party a parliament's ruler, so he stands in for the president"
 AUS,Adolf,Schärf,ig_leader,1890.4.20,,south_german,,trade_unions,reformer,reserved;basic_political_operator,MORAVIA,wikidata_people,Vice chancellor and leader of the Socialists
 BEL,Prince,Charles,ruler,1903.10.10,,flemish,,landowners,moderate,reserved;aesthete,FLANDERS,state_leaders_1946;wikidata_people,"Regent since September 1944, because parliament kept his brother Leopold III abroad"
-BEL,Prince,Baudouin,heir,1930.9.7,,flemish,,landowners,moderate,reserved;pious,FLANDERS,wikidata_people,"Next in line, though he lived in Switzerland with his father. Without him the game would invent an heir"
+BEL,Prince,Baudouin,heir,1930.9.7,,flemish,,landowners,child,trait_child,FLANDERS,wikidata_people,"Next in line, though he lived in Switzerland with his father. Without him the game would invent an heir"
 BEL,Achille,Van Acker,ig_leader,1898.4.8,,flemish,,trade_unions,reformer,persistent;basic_political_operator,FLANDERS,wikidata_people,Socialist prime minister
 BEL,Paul-Henri,Spaak,ig_leader,1899.1.25,,wallonian,,intelligentsia,reformer,charismatic;experienced_diplomat,FLANDERS,wikidata_people,Socialist foreign minister
 BEL,August,de Schryver,ig_leader,1898.5.16,,flemish,,devout,moderate,tactful;basic_political_operator,FLANDERS,wiki_de_schryver,"First president of the Christian Social Party, then in opposition"
 BEL,Jean-Baptiste,Piron,general,1896.4.10,,wallonian,,armed_forces,moderate,brave;basic_offensive_planner,WALLONIA,wikidata_people,"Led the Belgian brigade in the liberation. Aide to the regent, and commander of the troops in Germany from March 1946"
-BUL,Tsar,Simeon II,ruler,1937.6.16,,bulgarian,,landowners,moderate,,BULGARIA,state_leaders_1946;wiki_simeon,"Eight years old, under three regents"
+BUL,Tsar,Simeon II,ruler,1937.6.16,,bulgarian,,landowners,child,trait_child,BULGARIA,state_leaders_1946;wiki_simeon,"Eight years old, under three regents"
 BUL,Kimon,Georgiev,ig_leader,1882.8.11,,bulgarian,,intelligentsia,authoritarian,ambitious;basic_political_operator,NORTHERN_THRACE,wikidata_people,"Prime minister, from the Zveno group"
 BUL,Georgi,Dimitrov,ig_leader,1882.6.18,,bulgarian,atheist,trade_unions,vanguardist,persistent;inspirational_orator,BULGARIA,,"Communist leader, back from Moscow since November 1945"
 BUL,Nikola,Petkov,ig_leader,1893.7.21,,bulgarian,,rural_folk,land_reformer,honorable;basic_political_operator,BULGARIA,wikidata_people,Leader of the Agrarians who had left the government
@@ -106,7 +106,7 @@ IRE,Richard,Mulcahy,ig_leader,1886.5.10,,irish,,industrialists,moderate,direct;b
 IRE,William,Norton,ig_leader,1900.11.2,,irish,,trade_unions,reformer,direct;basic_political_operator,LEINSTER,wiki_norton;wikidata_people,Leader of the Labour Party
 IRE,Daniel,McKenna,general,1892.7.1,,irish,,armed_forces,moderate,meticulous;basic_defensive_strategist,ULSTER,,Chief of staff. Only the year of birth is known here
 ITA,Prince,Umberto,ruler,1904.9.15,,north_italian,,landowners,moderate,tactful,PIEDMONT,state_leaders_1946;wikidata_people,"Held the crown's powers as lieutenant of the realm from June 1944. His father, Victor Emmanuel III, stayed king in name until May 1946"
-ITA,Prince,Vittorio Emanuele,heir,1937.2.12,,north_italian,,landowners,moderate,,CAMPANIA,wikidata_people,Umberto's son
+ITA,Prince,Vittorio Emanuele,heir,1937.2.12,,north_italian,,landowners,child,trait_child,CAMPANIA,wikidata_people,Umberto's son
 ITA,Alcide,De Gasperi,ig_leader,1881.4.3,,north_italian,,devout,moderate,honorable;expert_political_operator,SOUTH_TYROL,wikidata_people,"Christian Democratic prime minister since December 10, 1945"
 ITA,Palmiro,Togliatti,ig_leader,1893.3.26,,north_italian,atheist,trade_unions,communist_leader,tactful;experienced_political_operator,PIEDMONT,wikidata_people,Communist leader and minister of justice
 ITA,Pietro,Nenni,ig_leader,1891.2.9,,north_italian,,intelligentsia,republican_leader,charismatic;inspirational_orator,ROMAGNA,wikidata_people,Socialist leader and deputy prime minister

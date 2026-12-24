@@ -13830,7 +13830,7 @@ BUILDINGS = {
 					building = { type = "building_manor_house" country = "c:BRZ" levels = 1 region = "STATE_PERNAMBUCO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_simple_forestry" "pm_no_hardwood" "pm_chainsaws" "pm_road_carts" }
+				activate_production_methods = { "pm_simple_forestry" "pm_hardwood" "pm_chainsaws" "pm_road_carts" }
 			}
 			create_building = {
 				building = "building_furniture_manufactory"

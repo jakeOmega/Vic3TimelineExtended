@@ -4664,7 +4664,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_furniture_manufactory"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:AST" levels = 5 region = "STATE_NEW_SOUTH_WALES" }
+					building = { type = "building_financial_district" country = "c:AST" levels = 4 region = "STATE_NEW_SOUTH_WALES" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_tubular_steel_furniture" "pm_precision_tools" "pm_rotary_valve_engine_building_furniture_manufactory" "pm_no_branding_building" "pm_maintenance" "pm_no_carbon_capture_automation_building_furniture_manufactory" }
@@ -6269,7 +6269,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_vineyard"
 				add_ownership = {
-					building = { type = "building_vineyard" country = "c:AST" levels = 1 region = "STATE_SOUTH_AUSTRALIA" }
+					building = { type = "building_vineyard" country = "c:AST" levels = 2 region = "STATE_SOUTH_AUSTRALIA" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_vineyard" "pm_partial_bulk_transport" "pm_hand_harvesting" }
@@ -7407,7 +7407,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:AST" levels = 2 region = "STATE_NEW_SOUTH_WALES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_brine_electrolysis" "pm_manual_batch_processing" "pm_maintenance" "pm_carbon_capture_na_explosives_building_chemical_plant" }
+				activate_production_methods = { "pm_brine_electrolysis" "pm_continuous_processing" "pm_maintenance" "pm_carbon_capture_na_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_food_industry"
