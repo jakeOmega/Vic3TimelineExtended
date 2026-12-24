@@ -2626,3 +2626,34 @@ S="--runs 200 --points 8 --fin-law law_prudential_narrow_banking"
 .venv/bin/python scripts/analysis/banking_cycle_sim.py $S --only gold --regulator lean --reg-budget 4
 .venv/bin/python scripts/analysis/banking_cycle_sim.py $S --only fiat --exclude-tool all   # passive
 ```
+
+## 31. Random events a third as often, twice as strong (2026-12-24)
+
+Owner's request: fewer banking event popups, each worth more. The cooldowns went from 18 (20 / 24 / 30) months to
+54 (60 / 72 / 90) and the blank draw from 260 to 780. The average wait goes from 20 to 37 months, by phase and
+technology, to 60 to 110. The options' cycle value and bubble pressure figures are doubled; momentum is not.
+
+Measured with a scratch harness (not committed) that replaces the aggregate stand-in with the real pool: each month
+it reads the draws' own gates and weights for the phase, bubble and an early / middle / late technology set, then
+applies one option's own figures, picked by the options' base `ai_chance`. Fiat, market economy, 240 centuries a
+cell. Crashes a century (the standard error is about 0.25 without tools, 0.2 with):
+
+| Arm | Events a century | Price, 0 points | Price, 8 points | Growth, 0 points |
+|---|---|---|---|---|
+| no events | 0 | 14.0 | 6.1 | 18.5 |
+| before | 48 | 16.5 | 7.2 | 20.4 |
+| a third as often | 16 | 14.8 | 6.5 | 19.4 |
+| **a third, cycle and bubble ×2 (shipped)** | 16 | 15.4 | 6.8 | 19.8 |
+| a third, momentum ×1.5 as well | 16 | 16.0 | 7.1 | 20.2 |
+| a third, momentum ×2 as well | 16 | 16.2 | 7.0 | 19.9 |
+
+**F41. The events' share of the crashes falls by about a third to a half, and crash severity does not move**
+(51.1 against 51.3 without tools, 39.8 against 38.7 with 8 points).
+
+**F42. Momentum was already the largest part of an event.** It loses a tenth a month and is added to the cycle
+value every month, so a point adds up to about 9 cycle value. Letting the bank fail (−4) takes some 36 off the
+cycle over the next two years beside its cycle value figure; doubled it would take 72 off a 0 to 100 scale,
+whatever the player then did. So it keeps its figures.
+
+`--event-channel`, still a crude aggregate, was rescaled the same way: a third as often, twice the bubble. Figures
+quoted with it in earlier sections are from before.
