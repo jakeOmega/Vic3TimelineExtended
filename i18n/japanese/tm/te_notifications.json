@@ -452,8 +452,8 @@
   "ja": "$ch_we_cup_name$"
  },
  "notification_ch_we_held_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
-  "ja": "[SCOPE.sCountry('ch_we_host').GetName]が$ch_we_fair_name$を開催しました。"
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the [GetPlayer.GetCustom('ch_we_fair_this_name')].",
+  "ja": "[SCOPE.sCountry('ch_we_host').GetName]が[GetPlayer.GetCustom('ch_we_fair_this_name')]を開催しました。"
  },
  "notification_ch_we_held_fair_name": {
   "en": "The $ch_we_fair_name$",
@@ -705,7 +705,7 @@
  },
  "notification_decol_iw_rebels_armed_notice_name": {
   "en": "Foreign Arms for the Rebels",
-  "ja": "反乱勢力への外国の武器"
+  "ja": "反乱勢力への外国の兵器"
  },
  "notification_decol_iw_talks_opened_notice_desc": {
   "en": "[SCOPE.sCountry('decol_iw_talks_metropole').GetName] has opened talks to end the war.",
@@ -938,6 +938,30 @@
  "notification_gp_support_declined_notice_name": {
   "en": "A Colonial Power Keeps Its Distance",
   "ja": "植民地国家が距離を置く"
+ },
+ "notification_gw_aerosol_flying_again_notice_desc": {
+  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
+  "ja": "世界は我々が保つ目標よりも暖かく、その温暖化を隠していた国々は、もはや十分に隠していません。我々の航空機は再び離陸し、その費用を我々が支払っています。"
+ },
+ "notification_gw_aerosol_flying_again_notice_name": {
+  "en": "Our Aerosol Fleet Is Flying Again",
+  "ja": "我々のエアロゾル航空隊が再び飛行中"
+ },
+ "notification_gw_haze_bill_paid_notice_desc": {
+  "en": "The country flying the largest haze has paid what we asked for the harm. In return we accept the haze for ten years.",
+  "ja": "最大の煙霧を生んでいる国が、我々の求めた被害の補償を支払いました。見返りに、我々は10年間その煙霧を受け入れます。"
+ },
+ "notification_gw_haze_bill_paid_notice_name": {
+  "en": "Our Claim Over the Haze Is Paid",
+  "ja": "煙霧への請求が支払われた"
+ },
+ "notification_gw_haze_bill_refused_notice_desc": {
+  "en": "The country flying the largest haze refuses to pay for the harm we say it has done us.",
+  "ja": "最大の煙霧を生んでいる国は、我々が受けたと主張する被害の補償を拒否しました。"
+ },
+ "notification_gw_haze_bill_refused_notice_name": {
+  "en": "Our Claim Over the Haze Is Refused",
+  "ja": "煙霧への請求が拒否された"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2831,6 +2855,46 @@
   "en": "A Culture Merge Begins in Our Sphere",
   "ja": "勢力圏内での文化統合の開始"
  },
+ "notification_te_ct_file_out_desc": {
+  "en": "The public has learned that our own informant helped to plan the crime they reported, and that we kept it from the court. [concept_te_ct_resentment] rises by 20.",
+  "ja": "我々自身の情報提供者が、自ら通報した犯罪の計画に加担していたこと、そして我々がそれを裁判所に隠していたことを世間が知りました。[concept_te_ct_resentment]が20高まります。"
+ },
+ "notification_te_ct_file_out_name": {
+  "en": "The File Comes Out",
+  "ja": "明るみに出た資料"
+ },
+ "notification_te_ct_foiled_desc": {
+  "en": "The police have arrested [GetPlayer.GetCustom('te_ct_cause_cell')] before it could act.",
+  "ja": "警察は[GetPlayer.GetCustom('te_ct_cause_cell')]を、行動に移る前に逮捕しました。"
+ },
+ "notification_te_ct_foiled_name": {
+  "en": "Attack Foiled",
+  "ja": "襲撃の阻止"
+ },
+ "notification_te_ct_strike_major_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed many people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen sharply.",
+  "ja": "警察は、[SCOPE.sState('te_ct_state').GetName]で多数の死者を出した襲撃を[GetPlayer.GetCustom('te_ct_cause_cell')]の犯行と見ています。同州の税収と来訪者は1年間減少し、[concept_te_ct_fear]は急激に高まりました。"
+ },
+ "notification_te_ct_strike_major_name": {
+  "en": "Major Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ja": "[SCOPE.sState('te_ct_state').GetName]で大規模な襲撃"
+ },
+ "notification_te_ct_strike_minor_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack in [SCOPE.sState('te_ct_state').GetName]. The damage is small. Taxes and arrivals there fall for a year.",
+  "ja": "警察は、[SCOPE.sState('te_ct_state').GetName]での襲撃を[GetPlayer.GetCustom('te_ct_cause_cell')]の犯行と見ています。被害は軽微です。同州の税収と来訪者は1年間減少します。"
+ },
+ "notification_te_ct_strike_minor_name": {
+  "en": "Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ja": "[SCOPE.sState('te_ct_state').GetName]での襲撃"
+ },
+ "notification_te_ct_strike_serious_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed and injured people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen.",
+  "ja": "警察は、[SCOPE.sState('te_ct_state').GetName]で死傷者を出した襲撃を[GetPlayer.GetCustom('te_ct_cause_cell')]の犯行と見ています。同州の税収と来訪者は1年間減少し、[concept_te_ct_fear]は高まりました。"
+ },
+ "notification_te_ct_strike_serious_name": {
+  "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "ja": "[SCOPE.sState('te_ct_state').GetName]で深刻な襲撃"
+ },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
   "ja": "緊急キャンペーンは5年間の実施を終えて終了しました。10年間は再開できません。"
@@ -3482,6 +3546,46 @@
  "notification_te_pb_regime_swapped_name": {
   "en": "Bloc Principle Follows the New Government",
   "ja": "ブロックの原則が新政府に追随"
+ },
+ "notification_te_px_client_fell_notice_desc": {
+  "en": "The country we armed has lost its war and its independence. The arms we sent are still there.",
+  "ja": "我々が武器を供与した国は戦争に敗れ、独立を失いました。我々が送った武器は今も現地に残っています。"
+ },
+ "notification_te_px_client_fell_notice_name": {
+  "en": "Our Client Is Gone",
+  "ja": "支援先の消滅"
+ },
+ "notification_te_px_client_stands_notice_desc": {
+  "en": "The war is over and [SCOPE.sCountry('te_px_c').GetName] still stands. It will remember who armed it.",
+  "ja": "戦争は終わり、[SCOPE.sCountry('te_px_c').GetName]は今も存続しています。同国は誰が武器を与えてくれたかを忘れないでしょう。"
+ },
+ "notification_te_px_client_stands_notice_name": {
+  "en": "Our Client Came Through",
+  "ja": "支援先は持ちこたえた"
+ },
+ "notification_te_px_demand_met_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped sending arms to [SCOPE.sCountry('te_px_c').GetName], as we demanded.",
+  "ja": "[SCOPE.sCountry('te_px_backer').GetName]は、我々の要求どおり[SCOPE.sCountry('te_px_c').GetName]への武器供与を停止しました。"
+ },
+ "notification_te_px_demand_met_notice_name": {
+  "en": "The Arms Have Stopped",
+  "ja": "武器供与が停止された"
+ },
+ "notification_te_px_demand_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming [SCOPE.sCountry('te_px_c').GetName]. For six months, [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "ja": "[SCOPE.sCountry('te_px_backer').GetName]は[SCOPE.sCountry('te_px_c').GetName]への武器供与を続けます。6か月間、[SCOPE.sCountry('te_px_c').GetName]との戦争に対する[concept_war_support]がより速く上昇します。"
+ },
+ "notification_te_px_demand_refused_notice_name": {
+  "en": "Our Demand Was Refused",
+  "ja": "我々の要求は拒否された"
+ },
+ "notification_te_px_enemy_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to [SCOPE.sCountry('te_px_c').GetName], which is at war with us.",
+  "ja": "[SCOPE.sCountry('te_px_backer').GetName]が、我々と戦争中の[SCOPE.sCountry('te_px_c').GetName]に武器と資金を送っています。"
+ },
+ "notification_te_px_enemy_armed_notice_name": {
+  "en": "Our Enemy Is Being Armed",
+  "ja": "敵が武器を供与されている"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

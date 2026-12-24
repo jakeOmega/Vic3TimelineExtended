@@ -991,6 +991,14 @@
   "en": "The algorithm is held in common and answers to no Director. Every citizen's feedback weighs the same in it, whatever their wealth, and because grievances reach it directly, political movements are less active.",
   "de": "Der Algorithmus wird gemeinschaftlich verwaltet und ist keinem Direktor unterstellt. Die Rückmeldung jedes Bürgers zählt darin gleich viel, unabhängig vom Vermögen, und weil Beschwerden ihn direkt erreichen, sind politische Bewegungen weniger aktiv."
  },
+ "amendment_collective_cantonal_assembly": {
+  "en": "Cantonal Assembly",
+  "de": "Landsgemeinde"
+ },
+ "amendment_collective_cantonal_assembly_desc": {
+  "en": "Citizens vote in the open square of their own canton, in their own language, and the cantons guard what they have agreed. It stands while the country has a voting franchise, a Federal System or Devolved Administration, and Multilingual Federalism.",
+  "de": "Die Bürger stimmen auf dem offenen Platz ihres eigenen Kantons in ihrer eigenen Sprache ab, und die Kantone hüten, was sie vereinbart haben. Er gilt, solange das Land ein Wahlrecht, ein Föderales System oder eine Dezentralisierte Verwaltung sowie einen Mehrsprachigen Föderalismus hat."
+ },
  "amendment_collective_direct_democracy": {
   "en": "Direct Democracy",
   "de": "Direkte Demokratie"
@@ -1006,6 +1014,14 @@
  "amendment_collective_free_federation_desc": {
   "en": "Delegates act on mandates from below. A law without a political movement behind it passes less often, and one a movement carries wins its supporters over to the federation.",
   "de": "Delegierte handeln auf Mandate von unten hin. Ein Gesetz ohne Protestbewegung dahinter wird seltener verabschiedet, und eines, das eine Bewegung trägt, gewinnt deren Anhänger für die Föderation."
+ },
+ "amendment_collective_golden_liberty": {
+  "en": "Golden Liberty",
+  "de": "Goldene Freiheit"
+ },
+ "amendment_collective_golden_liberty_desc": {
+  "en": "Every noble is the equal of every other, and any of them may stop a law. It stands while the oligarchy keeps its vassals' customs and is Polish or Lithuanian, or holds Mazovia and Lithuania together.",
+  "de": "Jeder Adlige ist jedem anderen gleich, und jeder von ihnen darf ein Gesetz aufhalten. Er gilt, solange die Oligarchie die Bräuche ihrer Vasallen wahrt und polnisch oder litauisch ist oder Masowien und Litauen zusammenhält."
  },
  "amendment_collective_leadership": {
   "en": "Collective Leadership",
@@ -1070,6 +1086,10 @@
  "amendment_corporate_security_powers_desc": {
   "en": "An [concept_amendment] commissioning company guards with police powers in their own mines, mills and company towns. The companies pay for the guards and direct them, strikes included, while the public force polices everywhere else.",
   "de": "Ein [concept_amendment], der Werkschützer von Unternehmen in ihren eigenen Minen, Fabriken und Werkssiedlungen mit polizeilichen Befugnissen beauftragt. Die Unternehmen bezahlen die Wachleute und führen sie an, auch bei Streiks, während die öffentliche Polizei überall sonst für Ordnung sorgt."
+ },
+ "amendment_crown_and_algorithm_desc": {
+  "en": "The monarch reigns and the algorithm rules. The crown steadies the machine's standing: the Algorithmic Mandate moves legitimacy half as far, and changes in living standards stir people less.",
+  "de": "Der Monarch herrscht, und der Algorithmus regiert. Die Krone festigt die Stellung der Maschine: Das Algorithmische Mandat verschiebt die Legitimität nur halb so weit, und Änderungen des Lebensstandards bewegen die Menschen weniger."
  },
  "amendment_env_grandfather_clause_desc": {
   "en": "An [concept_amendment] exempting existing industrial works from part of the Ministry of the Environment's standards, softening its pollution and emissions reductions while industry adapts.",
@@ -1215,13 +1235,25 @@
   "en": "The state has chosen to revive Old Norse as the national standard, drawing on the language of the Eddas, the sagas, and the oldest parliamentary tradition in Europe.",
   "de": "Der Staat hat sich entschieden, das Altnordische als nationalen Standard wiederzubeleben, gestützt auf die Sprache der Edden, der Sagas und der ältesten parlamentarischen Tradition Europas."
  },
+ "amendment_langreform_revived_northern_desc": {
+  "en": "The state has chosen to revive the old tongue of the north, the language of its songs and epics, as the national standard.",
+  "de": "Der Staat hat beschlossen, die alte Sprache des Nordens, die Sprache seiner Lieder und Epen, als nationale Standardsprache wiederzubeleben."
+ },
  "amendment_langreform_revived_pali_desc": {
   "en": "The state has chosen to revive Pali, the canonical language of Theravada Buddhism, as the national scholarly standard - a tongue of elegant simplicity and monastic discipline.",
   "de": "Der Staat hat sich entschieden, das Pali wiederzubeleben, die kanonische Sprache des Theravada-Buddhismus, als nationalen Gelehrtenstandard - eine Sprache von eleganter Schlichtheit und klösterlicher Disziplin."
  },
+ "amendment_langreform_revived_polynesian_desc": {
+  "en": "The state has chosen to revive the formal speech of the Polynesian chiefs as the national standard, and children learn the genealogies and the star paths in it.",
+  "de": "Der Staat hat beschlossen, die förmliche Rede der polynesischen Häuptlinge als nationale Standardsprache wiederzubeleben, und die Kinder lernen in ihr die Stammbäume und die Sternenwege."
+ },
  "amendment_langreform_revived_prussian_desc": {
   "en": "The state has chosen to revive Old Prussian, the extinct Baltic tongue prized by linguists for its extraordinary archaism, in an unprecedented act of cultural resurrection.",
   "de": "Der Staat hat sich entschieden, das Altpreußische wiederzubeleben, die ausgestorbene baltische Sprache, von Linguisten für ihren außerordentlichen Archaismus geschätzt, in einem beispiellosen Akt kultureller Wiedererweckung."
+ },
+ "amendment_langreform_revived_quechua_desc": {
+  "en": "The state has chosen to revive Classical Quechua, the administrative language of the Inca, as the national standard for its offices and schools.",
+  "de": "Der Staat hat beschlossen, das klassische Quechua, die Verwaltungssprache der Inka, als nationale Standardsprache für seine Ämter und Schulen wiederzubeleben."
  },
  "amendment_langreform_revived_sanskrit_desc": {
   "en": "The state has chosen to revive Sanskrit as the foundation of the national language, harnessing its unmatched grammatical precision and vast philosophical-scientific literature.",
@@ -1230,6 +1262,10 @@
  "amendment_langreform_revived_slavonic_desc": {
   "en": "The state has chosen to revive Old Church Slavonic as a pan-Slavic literary standard, drawing on its centuries of use as the sacred language of Orthodox Slavic civilization.",
   "de": "Der Staat hat sich entschieden, das Altkirchenslawische als panslawischen Literaturstandard wiederzubeleben, gestützt auf seine jahrhundertelange Verwendung als heilige Sprache der orthodox-slawischen Zivilisation."
+ },
+ "amendment_langreform_revived_tibetan_desc": {
+  "en": "The state has chosen to revive Classical Tibetan, the language of the Buddhist canon, as the national standard, taught by the monasteries.",
+  "de": "Der Staat hat beschlossen, das klassische Tibetisch, die Sprache des buddhistischen Kanons, als nationale Standardsprache wiederzubeleben, gelehrt von den Klöstern."
  },
  "amendment_langreform_simplification": {
   "en": "Language Simplification",
@@ -1350,6 +1386,26 @@
  "amendment_undivided_farm_succession_desc": {
   "en": "An [concept_amendment] letting one heir take the family farm whole and pay the others out. Under Forced Heirship, peasants no longer have fewer children to keep the plot whole. In farming states, the siblings who do not inherit leave the land, so migration rises. The rise scales with the state's share of Peasants and Farmers, and it is refreshed at each state's yearly update. The amendment also raises the target of the [concept_inheritance_concentration] by #v 10#!.",
   "de": "Ein [concept_amendment], der es einem Erben erlaubt, den Familienhof ungeteilt zu übernehmen und die anderen auszuzahlen. Unter Noterbrecht haben Bauern nicht mehr weniger Kinder, um das Grundstück ungeteilt zu halten. In Agrarstaaten verlassen die Geschwister, die nicht erben, das Land, sodass die Migration steigt. Der Anstieg skaliert mit dem Anteil der Bauern und Landwirte im Staat und wird bei der jährlichen Aktualisierung jedes Staates erneuert. Der Nachtrag erhöht außerdem das Ziel des [Concept('concept_inheritance_concentration', 'Dynastischen Vermögens')] um #v 10#!."
+ },
+ "amendment_warrior_code_adyghe_desc": {
+  "en": "The princes and their riders keep the Circassian code: restraint, respect for elders and guests, and shame worse than death for a coward.",
+  "de": "Die Fürsten und ihre Reiter halten den tscherkessischen Kodex: Zurückhaltung, Achtung vor Älteren und Gästen und eine Schande, die für einen Feigling schlimmer ist als der Tod."
+ },
+ "amendment_warrior_code_bushido_desc": {
+  "en": "The samurai houses hold the army to the way of the warrior: loyalty to one's lord, courage under fire and a clean death over surrender.",
+  "de": "Die Samuraihäuser verpflichten das Heer auf den Weg des Kriegers: Treue zum eigenen Herrn, Mut im Feuer und ein reiner Tod statt der Kapitulation."
+ },
+ "amendment_warrior_code_furusiyya_desc": {
+  "en": "The old horsemen's art still schools the officers: riding, the lance and the bow, and the generosity a victor owes the beaten.",
+  "de": "Die alte Kunst der Reiter schult noch immer die Offiziere: das Reiten, die Lanze und der Bogen und die Großmut, die der Sieger dem Besiegten schuldet."
+ },
+ "amendment_warrior_code_kshatriya_desc": {
+  "en": "The warrior lineages fight by the duty they were born to: to face the enemy, keep their word and spare those who have laid down their arms.",
+  "de": "Die Kriegergeschlechter kämpfen nach der Pflicht, in die sie geboren wurden: dem Feind entgegentreten, Wort halten und jene verschonen, die die Waffen niedergelegt haben."
+ },
+ "amendment_warrior_code_pashtunwali_desc": {
+  "en": "The tribes' own code governs the fighting men: hospitality, sanctuary for whoever asks it, and an insult never left unanswered.",
+  "de": "Der eigene Kodex der Stämme regelt die Kämpfer: Gastfreundschaft, Zuflucht für jeden, der darum bittet, und eine Beleidigung, die nie unbeantwortet bleibt."
  },
  "amendment_whistleblower_shield": {
   "en": "Whistleblower Protection Act",
@@ -2259,6 +2315,10 @@
   "en": "Communist / Vanguardist",
   "de": "Kommunistisch / Avantgardistisch"
  },
+ "ch_model_corpocratic": {
+  "en": "Corpocratic",
+  "de": "Korpokratisch"
+ },
  "ch_model_corporatist": {
   "en": "Corporatist",
   "de": "Korporatistisch"
@@ -2450,6 +2510,10 @@
  "ch_sponsor_orgs_cost_desc": {
   "en": "The running cost of funding kindred organizations abroad.",
   "de": "Die laufenden Kosten für die Finanzierung verwandter Organisationen im Ausland."
+ },
+ "ch_spv_coffeehouse": {
+  "en": "The Coffeehouse",
+  "de": "Das Kaffeehaus"
  },
  "ch_spv_laureates": {
   "en": "Home of Laureates",
@@ -2738,6 +2802,14 @@
  "climate_political_turmoil_modifier_desc": {
   "en": "The clash between environmental and industrial interests has radicalized [Concept('concept_political_movement', 'political movements')] across the country.",
   "de": "Der Zusammenstoß zwischen Umwelt- und Industrieinteressen hat [Concept('concept_political_movement', 'Protestbewegungen')] im ganzen Land radikalisiert."
+ },
+ "climate_refugee_nansen_modifier": {
+  "en": "Nansen Passports",
+  "de": "Nansen-Pässe"
+ },
+ "climate_refugee_nansen_modifier_desc": {
+  "en": "Refugees whose own countries can no longer give them papers receive a passport from us, and other governments have begun to honor it.",
+  "de": "Flüchtlinge, deren eigene Länder ihnen keine Papiere mehr ausstellen können, erhalten von uns einen Pass, und andere Regierungen haben begonnen, ihn anzuerkennen."
  },
  "climate_refugee_rejection_modifier": {
   "en": "Closed Borders to Climate Refugees",
@@ -3152,8 +3224,8 @@
   "de": "Wie lange ein [concept_ch_specialty] schon gewählt ist. Sie steigt bei jeder Neuberechnung um 10 Punkte bis auf 100%, unter dem Gesetz [GetLawType('law_ministry_of_culture').GetName], oder um 5 ohne, und der Anteil eines Schwerpunkts an dessen [concept_ch_prize] wächst mit ihr. Außerhalb seines Platzes schwindet sie um etwa 3 Punkte je Neuberechnung und bleibt erhalten, wenn der Schwerpunkt erneut gewählt wird."
  },
  "concept_ch_exported_model_desc": {
-  "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into one of fifteen families by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
-  "de": "Das exportierte Modell ist das politische Modell der weltweit führenden Kulturmacht. Das Spiel ordnet bei jeder Neuzählung jedes Land anhand seiner Gesetze einer von fünfzehn Familien zu.\\n\\nIn jedem Land, das den [Concept('concept_foreign_cultural_benchmark', 'Ausländischen Kultur-Vergleichswert')] trägt, werden die zum Modell passenden politischen Bewegungen aktiver und ziehen mehr Bevölkerungsgruppen an. Der Schub ist null, solange der Anteil des Modells an der Weltkultur unter #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!% liegt. Ab diesem Anteil wächst der Schub mit dem Anteil."
+  "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into a family by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
+  "de": "Das exportierte Modell ist das politische Modell der weltweit führenden Kulturmacht. Das Spiel ordnet bei jeder Neuzählung jedes Land anhand seiner Gesetze einer Familie zu.\\n\\nIn jedem Land, das den [Concept('concept_foreign_cultural_benchmark', 'Ausländischen Kultur-Vergleichswert')] trägt, werden die zum Modell passenden politischen Bewegungen aktiver und ziehen mehr Bevölkerungsgruppen an. Der Schub ist null, solange der Anteil des Modells an der Weltkultur unter #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!% liegt. Ab diesem Anteil wächst der Schub mit dem Anteil."
  },
  "concept_ch_fit": {
   "en": "Fit",
@@ -3960,8 +4032,8 @@
   "de": "Besiedlung des Sonnensystems"
  },
  "concept_solar_colonization_desc": {
-  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 40 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
-  "de": "Die Errichtung dauerhafter Siedlungen im gesamten Sonnensystem. Ein Land kann nach seiner Mondlandung im [concept_space_race] Kolonien gründen. Sein Raumfahrtprogramm muss $pm_solar_colonization$ ($cislunar_infrastructure$) oder eine spätere Methode betreiben. Es gibt 40 Standorte in sechs Stufen:\\n• Der Mond.\\n• Mars und die Asteroiden.\\n• Die Monde des Jupiter und die Venus.\\n• Merkur und die Monde des Saturn.\\n• Die Monde von Uranus und Neptun.\\n• Der Kuipergürtel.\\nDie Standorte jenseits des Mondes erfordern zusätzlich die Marslandung. Jeder Standort kann nur einmal beansprucht werden, von jedem beliebigen Land."
+  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 45 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
+  "de": "Die Errichtung dauerhafter Siedlungen im gesamten Sonnensystem. Ein Land kann nach seiner Mondlandung im [concept_space_race] Kolonien gründen. Sein Raumfahrtprogramm muss $pm_solar_colonization$ ($cislunar_infrastructure$) oder eine spätere Methode betreiben. Es gibt 45 Standorte in sechs Stufen:\\n• Der Mond.\\n• Mars und die Asteroiden.\\n• Die Monde des Jupiter und die Venus.\\n• Merkur und die Monde des Saturn.\\n• Die Monde von Uranus und Neptun.\\n• Der Kuipergürtel.\\nDie Standorte jenseits des Mondes erfordern zusätzlich die Marslandung. Jeder Standort kann nur einmal beansprucht werden, von jedem beliebigen Land."
  },
  "concept_space_milestone": {
   "en": "Space Milestone",
@@ -4000,8 +4072,8 @@
   "de": "Eine Blockade schneidet unsere Kolonien an einem Ort ab. Eine feindliche Flotte blockiert dort unsere Kolonien, solange sie dort Position bezogen hat und keine Flotte von uns den Orbit hält. Ein Land, das mit uns im Frieden ist, kann sie auf dieselbe Weise durch Unterbindung blockieren. Die Unterbindung gibt uns einen Casus Belli gegen dieses Land.\\n\\nEine blockierte Kolonie leidet unter diesen Folgen:\\n• Weder Siedler noch Module erreichen sie.\\n• Ihr Bergbau und ihr Transport kommen zum Erliegen.\\n• Jeder Monat der Blockade zählt als einer ohne Kontakt zur Heimat.\\n\\nBei der Erde blockiert uns eine Flotte, die mit uns im Krieg ist, solange sie im Orbit steht und keine der unseren dort ist. Dann kann nichts von uns die Erde verlassen. Unsere Kolonien auf dem Mond sind blockiert, und jede Kolonie verliert den Kontakt zur Heimat."
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon and Mars, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "de": "Wie weit eine Kolonie ihre eigenen Angelegenheiten selbst regelt, von #v 0#! bis #v 100#!. Jeden Monat ändert sich die Autonomie einer Kolonie um diese Posten:\\n• #v +0,05#! je 10.000 ihrer Einwohner.\\n• #v +0,01#! je Transitmonat von der Erde nach unserem Antrieb, höchstens #v +0,5#!.\\n• #v +0,25#! nach einem Jahr ohne Siedler oder Module.\\n• #v +0,25#!, solange wir im Krieg sind.\\n• #v +0,2#!, solange sie eine Garnison hat.\\n• #v -0,25#! für die Anziehungskraft der Heimat.\\n• #v -0,4#!, solange sie eine Charta hat.\\nVerdeckte Operationen gegen uns können zwei weitere Posten hinzufügen: Aufwiegelung aus dem Ausland an jeder Kolonie und Sabotage an der Kolonie, die eine Operation trifft. Der Tooltip der Kolonie zeigt beide, aber nicht, wer dahintersteckt.\\nAutonomie pendelt sich auch ein: #v 1%#! von ihr geht jeden Monat ab. Daher pendelt sie sich beim #v 100#!-Fachen der Summe der Posten ein. Eine Kolonie mit weniger als #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! Einwohnern hat keinen dieser Posten. Ihre Autonomie pendelt sich nur ein, und die Kolonie stellt keine Forderungen. Autonomie hat ihren Nutzen: Eine Kolonie baut eigene Module, schneller, je mehr Autonomie und Bevölkerung sie hat. Bei #v 50#! Autonomie verlangt die Kolonie Selbstverwaltung: eine Charta, eine Garnison oder ihre Freiheit. Eine Charta kann auf der Seite der Kolonie widerrufen werden. Diese Kolonie sinkt dann auf #v 99#!, und jede andere Kolonie gewinnt #v 10#!. Bei #v 100#! Autonomie erklärt sich die Kolonie zu einer [Concept('concept_sr_free_colony', 'Freien Kolonie')]. Bei „Volle Kolonien“ kann unsere Marineinfanterie sie dort stattdessen halten. Eine Kolonie zu halten erfordert ein Bataillon je #v 100.000#! ihrer Einwohner. Auf dem Mond und dem Mars halten unsere Marineinfanteristen an allen unseren Kolonien auf dieser Welt zusammen jede unserer dortigen Kolonien bei #v 100#!. Jeden Monat verliert die Marineinfanterie #v 0,5#! Bataillone für jeden Punkt, um den die Posten der Kolonie #v 1#! übersteigen, den das Einpendeln bei #v 100#! abzieht. Eine Kolonie, die sich bei #v 120#! einpendeln würde, kostet zum Beispiel etwa alle zehn Monate ein Bataillon. Reicht die Marineinfanterie nicht aus, erklärt sich die Kolonie für frei, zusammen mit jeder neben ihr gehaltenen Kolonie. Solange wir eine Kolonie auf diese Weise halten, verlieren die Interessengruppen, die koloniale Ausbeutung ablehnen, an Zustimmung. Jedes verlorene Bataillon lässt die Zahl der Radikalen unter ihnen wachsen."
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "de": "Wie weit eine Kolonie ihre eigenen Angelegenheiten selbst regelt, von #v 0#! bis #v 100#!. Jeden Monat ändert sich die Autonomie einer Kolonie um diese Posten:\\n• #v +0,05#! je 10.000 ihrer Einwohner und bis zu #v +0,15#! zusätzlich, je größer der Anteil der dort Geborenen wird.\\n• Bis zu #v -0,15#! für einen Lebensstandard über #v 15#! und bis zu #v +0,15#! für einen darunter.\\n• #v +0,01#! je Transitmonat von der Erde nach unserem Antrieb, höchstens #v +0,5#!.\\n• #v +0,25#! nach einem Jahr ohne Siedler oder Module.\\n• #v +0,25#!, solange wir im Krieg sind.\\n• #v +0,2#!, solange sie eine Garnison hat.\\n• #v -0,25#! für die Anziehungskraft der Heimat.\\n• #v -0,4#!, solange sie eine Charta hat.\\nVerdeckte Operationen gegen uns können zwei weitere Posten hinzufügen: Aufwiegelung aus dem Ausland an jeder Kolonie und Sabotage an der Kolonie, die eine Operation trifft. Der Tooltip der Kolonie zeigt beide, aber nicht, wer dahintersteckt.\\nAutonomie pendelt sich auch ein: #v 1%#! von ihr geht jeden Monat ab. Daher pendelt sie sich beim #v 100#!-Fachen der Summe der Posten ein. Eine Kolonie mit weniger als #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! Einwohnern hat keinen dieser Posten. Ihre Autonomie pendelt sich nur ein, und die Kolonie stellt keine Forderungen. Autonomie hat ihren Nutzen: Eine Kolonie baut eigene Module, schneller, je mehr Autonomie und Bevölkerung sie hat. Bei #v 50#! Autonomie verlangt die Kolonie Selbstverwaltung: eine Charta, eine Garnison oder ihre Freiheit. Eine Charta kann auf der Seite der Kolonie widerrufen werden. Diese Kolonie sinkt dann auf #v 99#!, und jede andere Kolonie gewinnt #v 10#!. Bei #v 100#! Autonomie erklärt sich die Kolonie zu einer [Concept('concept_sr_free_colony', 'Freien Kolonie')]. Bei „Volle Kolonien“ kann unsere Marineinfanterie sie dort stattdessen halten. Eine Kolonie zu halten erfordert ein Bataillon je #v 100.000#! ihrer Einwohner. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan halten unsere Marineinfanteristen an allen unseren Kolonien auf dieser Welt zusammen jede unserer dortigen Kolonien bei #v 100#!. Jeden Monat verliert die Marineinfanterie #v 0,5#! Bataillone für jeden Punkt, um den die Posten der Kolonie #v 1#! übersteigen, den das Einpendeln bei #v 100#! abzieht. Eine Kolonie, die sich bei #v 120#! einpendeln würde, kostet zum Beispiel etwa alle zehn Monate ein Bataillon. Reicht die Marineinfanterie nicht aus, erklärt sich die Kolonie für frei, zusammen mit jeder neben ihr gehaltenen Kolonie. Solange wir eine Kolonie auf diese Weise halten, verlieren die Interessengruppen, die koloniale Ausbeutung ablehnen, an Zustimmung. Jedes verlorene Bataillon lässt die Zahl der Radikalen unter ihnen wachsen."
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4052,8 +4124,8 @@
   "de": "Garnison"
  },
  "concept_sr_garrison_desc": {
-  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon and Mars, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
-  "de": "Eine Garnison ist eine Truppe Marineinfanterie, die an einer Kolonie an Land gesetzt wird, um deren Forderung nach Selbstverwaltung zu beantworten. Eine Kolonie stellt die Forderung, wenn ihre [concept_sr_colony_autonomy] #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#! erreicht.\\n\\nEine Garnison funktioniert so:\\n• Die Garnison besteht aus #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! Bataillonen [concept_sr_marines], die binnen #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! Monaten an der Kolonie angelandet werden. Auf dem Mond und dem Mars zählen unsere Bataillone an jeder unserer dortigen Kolonien.\\n• Die Garnison senkt die Autonomie der Kolonie um #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! und bleibt zehn Jahre.\\n• Solange die Garnison steht, steigt die Autonomie der Kolonie um #v 0,2#! pro Monat."
+  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon, Mercury, Venus, Mars and Titan, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
+  "de": "Eine Garnison ist eine Truppe Marineinfanterie, die an einer Kolonie an Land gesetzt wird, um deren Forderung nach Selbstverwaltung zu beantworten. Eine Kolonie stellt die Forderung, wenn ihre [concept_sr_colony_autonomy] #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#! erreicht.\\n\\nEine Garnison funktioniert so:\\n• Die Garnison besteht aus #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! Bataillonen [concept_sr_marines], die binnen #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! Monaten an der Kolonie angelandet werden. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan zählen unsere Bataillone an jeder unserer dortigen Kolonien.\\n• Die Garnison senkt die Autonomie der Kolonie um #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! und bleibt zehn Jahre.\\n• Solange die Garnison steht, steigt die Autonomie der Kolonie um #v 0,2#! pro Monat."
  },
  "concept_sr_ground_type_desc": {
   "en": "Which goods a site's ground holds for $building_space_mine$s. A mine level on it makes more of some goods and less of others than the same level on $sr_ground_mixed$ ground. The site's [concept_sr_base_grade] then scales all of it. At base prices every type earns the same a level. Therefore, which type is best depends on which goods are expensive. What each type is rich and poor in:\\n#b $sr_ground_mixed$#!: the $sr_site_name_near_earth$, every good as the production method lists it.\\n#b $sr_ground_metallic$#!: rich in $gold$, $iron$ and $copper$. Poor in $sulfur$ and $glass$.\\n#b $sr_ground_rocky$#!: rich in $iron$ and $glass$. Poor in $gold$.\\n#b $sr_ground_carbonaceous$#!: rich in $sulfur$ and $glass$. Poor in $gold$.\\n#b $sr_ground_sulfurous$#!: very rich in $sulfur$. Poor in $gold$.\\n#b $sr_ground_hydrocarbon$#!: very rich in $glass$ and rich in $sulfur$. Poor in every metal.\\n#b $sr_ground_icy$#!: fairly rich in $sulfur$ and $glass$. Poor in $gold$.\\nAmong sites of one type, the better grade makes more of every good. It therefore earns more a level whenever the type makes money. Levels past all of our room count as $sr_ground_mixed$. Each site's hover in Solar System gives its type's figures.",
@@ -4076,8 +4148,8 @@
   "de": "Marineinfanterie"
  },
  "concept_sr_marines_desc": {
-  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon and Mars, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon and Mars, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
-  "de": "Marineinfanterie besteht aus Bataillonen zu je #v 1.000#! $spacers$. Flotten führen sie mit, Kolonien verteidigen sich mit ihr, und sie beantwortet die Forderung einer Kolonie nach Selbstverwaltung.\\n\\nFlotten führen Bataillone wie folgt mit:\\n• Angriffsträger fassen #v 2#! Bataillone je Stärkepunkt.\\n• Schnelle Eingreifschiffe fassen #v 1#! je #v 10#! Punkte.\\n• Eine Flotte füllt sich an der Erde mit Marineinfanterie auf, soweit unser [concept_sr_space_personnel] es zulässt.\\n\\nFehlt einem Land das Personal, zählt seine Marineinfanterie nur in dem Umfang, in dem es sie [Concept('concept_sr_crew','bemannen')] kann.\\n\\nAn einer unserer Kolonien an Land gesetzt, verteidigt die Marineinfanterie diese. Auf dem Mond und dem Mars verteidigt sie jede unserer Kolonien auf dieser Welt. Sobald die [concept_sr_integrity] einer Kolonie verloren ist, kann ein Feind sie einnehmen, wenn er mehr als das 1,5-Fache der an der Kolonie angelandeten Marineinfanterie und der Miliz der Kolonie zusammen aufbietet. Die Miliz besteht aus einem Bataillon je 20.000 Menschen, mindestens einem. Der Angriff tötet gegnerische Marineinfanterie in Höhe der Hälfte dieser Summe, und jedes unserer Bataillone geht mit der Kolonie verloren. Eine Flotte, die sich mit mehr als dem 1,5-Fachen der Marineinfanterie eines Besatzers nähert, befreit die Kolonie.\\n\\nDie Marineinfanterie jeder Seite zählt für jede besetzte Stufe der Übungsgelände ihrer Kolonien #v 5%#! mehr, höchstens #v +25%#!. Dadurch braucht ausgebildete Marineinfanterie weniger Bataillone, um eine Kolonie einzunehmen oder zu halten, und weniger von ihr fallen beim Einnehmen.\\n\\nMarineinfanterie bildet auch die [concept_sr_garrison] einer Kolonie, die deren Forderung nach Selbstverwaltung beantwortet. Eine Kolonie bei #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! Autonomie kann mit Gewalt gehalten werden, statt frei zu werden. Sie zu halten erfordert ein Bataillon je #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! ihrer Einwohner. Auf dem Mond und dem Mars umfasst die Zahl die Einwohner jeder auf dieser Welt gehaltenen Kolonie von uns, und unsere Marineinfanterie irgendwo auf der Welt hält sie zusammen."
+  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon, Mercury, Venus, Mars and Titan, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon, Mercury, Venus, Mars and Titan, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
+  "de": "Marineinfanterie besteht aus Bataillonen zu je #v 1.000#! $spacers$. Flotten führen sie mit, Kolonien verteidigen sich mit ihr, und sie beantwortet die Forderung einer Kolonie nach Selbstverwaltung.\\n\\nFlotten führen Bataillone wie folgt mit:\\n• Angriffsträger fassen #v 2#! Bataillone je Stärkepunkt.\\n• Schnelle Eingreifschiffe fassen #v 1#! je #v 10#! Punkte.\\n• Eine Flotte füllt sich an der Erde mit Marineinfanterie auf, soweit unser [concept_sr_space_personnel] es zulässt.\\n\\nFehlt einem Land das Personal, zählt seine Marineinfanterie nur in dem Umfang, in dem es sie [Concept('concept_sr_crew','bemannen')] kann.\\n\\nAn einer unserer Kolonien an Land gesetzt, verteidigt die Marineinfanterie diese. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan verteidigt sie jede unserer Kolonien auf dieser Welt. Sobald die [concept_sr_integrity] einer Kolonie verloren ist, kann ein Feind sie einnehmen, wenn er mehr als das 1,5-Fache der an der Kolonie angelandeten Marineinfanterie und der Miliz der Kolonie zusammen aufbietet. Die Miliz besteht aus einem Bataillon je 20.000 Menschen, mindestens einem. Der Angriff tötet gegnerische Marineinfanterie in Höhe der Hälfte dieser Summe, und jedes unserer Bataillone geht mit der Kolonie verloren. Eine Flotte, die sich mit mehr als dem 1,5-Fachen der Marineinfanterie eines Besatzers nähert, befreit die Kolonie.\\n\\nDie Marineinfanterie jeder Seite zählt für jede besetzte Stufe der Übungsgelände ihrer Kolonien #v 5%#! mehr, höchstens #v +25%#!. Dadurch braucht ausgebildete Marineinfanterie weniger Bataillone, um eine Kolonie einzunehmen oder zu halten, und weniger von ihr fallen beim Einnehmen.\\n\\nMarineinfanterie bildet auch die [concept_sr_garrison] einer Kolonie, die deren Forderung nach Selbstverwaltung beantwortet. Eine Kolonie bei #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! Autonomie kann mit Gewalt gehalten werden, statt frei zu werden. Sie zu halten erfordert ein Bataillon je #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! ihrer Einwohner. Auf dem Mond, dem Merkur, der Venus, dem Mars und dem Titan umfasst die Zahl die Einwohner jeder auf dieser Welt gehaltenen Kolonie von uns, und unsere Marineinfanterie irgendwo auf der Welt hält sie zusammen."
  },
  "concept_sr_module": {
   "en": "Colony Module",
@@ -4088,8 +4160,8 @@
   "de": "Ein Modul ist ein Teil der Ausrüstung einer Kolonie. Die Methode Modulfertigung des Raumfahrtprogramms baut Module in Warteschlangenreihenfolge, zu #v 100#! Punkten je Modul. Jedes Modul wird von der Erde im [concept_sr_launch_window] seines Standorts geliefert, zum Mond sofort. Ein Standort in der [concept_sr_yard_reach] einer unserer Orbitalwerften bekommt seine Module stattdessen vor Ort gebaut. Ein Modul wird für den installiert, der den Standort hält, wenn es landet.\\n\\nEine Kolonie nimmt so viele Module auf, wie ihre Bevölkerung [concept_sr_crew] kann. Jedes Modul außer dem Habitat braucht eine Besatzung, und eine Kolonie, der es an Besatzungen fehlt, lässt ihre bemannten Module unter voller Stärke laufen.\\n\\nHabitate schaffen Platz für die Menschen der Kolonie:\\n• Jedes Habitat fügt die Hälfte des Startplatzes der Kolonie hinzu. Der Startplatz ist der Platz der Kolonie für Menschen vor ihren Modulen.\\n• Jede der Technologien $nuclear_thermal_propulsion$, $orbital_manufacturing$, $advanced_nanofabrication$, $space_colonization$ und $molecular_assemblers$ fügt jedem Habitat weitere #v 10%#! des Startplatzes hinzu.\\n• $space_colonization$ und $terraforming$ erhöhen den Startplatz jeweils um #v 50%#!, sodass er sich mit beiden verdoppelt.\\n• Die Größe der Welt begrenzt die Habitate einer Kolonie auf #v 1#! bis #v 4#!. Über die Grenze hinaus kostet jedes Habitat #v 100#! Punkte mehr als das letzte, solange der Modulvorrat den Preis tragen kann.\\n\\nJede Einrichtung gibt ihren Bonus je besetzter Stufe. Die Einrichtungen sind Bergbaukomplex, Orbitalwerft, Forschungsstation, Kulturzentrum, Außerplanetares Resort, Geheimanlage, Übungsgelände, Nuklearkommandozentrale, Materialgießerei und Verwaltung. Einige von ihnen leisten mehr als einen Bonus:\\n• Ein Bergbaukomplex fügt Platz für Außerplanetare Minen hinzu.\\n• Ein Außerplanetares Resort fügt Platz für Ferienkolonien hinzu.\\n• Eine Orbitalwerft fügt Punkte für die Modulfertigung und Flottenstärke hinzu und baut die Module für die Kolonien in ihrer Reichweite.\\n• Eine Verwaltung senkt die Autonomie, für #v 25#! Autorität je besetzter Stufe.\\n\\nRaumhäfen und Verteidigungsanlagen bedienen und bekämpfen [Concept('concept_sr_space_fleet', 'Weltraumflotten')]. Daher funktionieren sie nur bei „Volle Kolonien“."
  },
  "concept_sr_planetary_population_desc": {
-  "en": "Planetary population is our people on one world, the Moon or Mars. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
-  "de": "Die Planetare Bevölkerung sind unsere Menschen auf einer Welt, dem Mond oder dem Mars. Die Zahl umfasst die Einwohner jeder Kolonie von uns auf dieser Welt, außer einer Kolonie, die ein anderes Land besetzt hält.\\n\\nUnsere [concept_sr_marines] an einer dieser Kolonien verteidigen alle. Sie zählen auch für die [concept_sr_garrison] jeder Kolonie dort. Erreicht eine Kolonie dort #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], kann unsere Marineinfanterie sie mit Gewalt halten, statt sie frei werden zu lassen. Ein Bataillon hält #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Menschen. Jede Kolonie auf der Welt zu halten erfordert daher ein Bataillon je #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! dieser Bevölkerung."
+  "en": "Planetary population is our people on one world, the Moon, Mercury, Venus, Mars or Titan. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
+  "de": "Die Planetare Bevölkerung sind unsere Menschen auf einer Welt: dem Mond, dem Merkur, der Venus, dem Mars oder dem Titan. Die Zahl umfasst die Einwohner jeder Kolonie von uns auf dieser Welt, außer einer Kolonie, die ein anderes Land besetzt hält.\\n\\nUnsere [concept_sr_marines] an einer dieser Kolonien verteidigen alle. Sie zählen auch für die [concept_sr_garrison] jeder Kolonie dort. Erreicht eine Kolonie dort #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], kann unsere Marineinfanterie sie mit Gewalt halten, statt sie frei werden zu lassen. Ein Bataillon hält #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! Menschen. Jede Kolonie auf der Welt zu halten erfordert daher ein Bataillon je #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! dieser Bevölkerung."
  },
  "concept_sr_propellant_depots_desc": {
   "en": "Propellant depots are fuel stores that let the Space Program launch outside a [concept_sr_launch_window]. Depots work as follows:\\n• A launch outside the window costs a premium of progress for the extra propellant.\\n• #bold $asteroid_mining$#! gives us depots, as does a #bold $sr_colony_shackleton_depot$#! of our own.\\n• #bold $nuclear_thermal_propulsion$#! makes the premium smaller.\\n\\nThe program launches early only when the premium delays later colonies by no more months than the launch saves. An Ambitious [concept_sr_approach] accepts twice the delay. A Safe approach never launches early. A By Hand load pays no premium.",
@@ -4140,8 +4212,8 @@
   "de": "Die $spacers_no_icon$, die unsere [Concept('concept_sr_space_fleet', 'Weltraumflotten')] bemannen, als unsere [Concept('concept_sr_marines', 'Marineinfanterie')] kämpfen und die militärischen und verdeckten Module unserer Kolonien besetzen, bei „Volle Kolonien“. Jede besetzte Stufe einer $building_space_forces_base$ ($cislunar_infrastructure$, die Technologie, die die ersten Module fertigt) bildet #v 1.000#! aus. Im Dienst:\\n• Ein Punkt Flottenstärke: #v 100#!, #v 50#! mit $artificial_intelligence$\\n• Ein Marinebataillon, an Bord oder in einer Garnison: #v 1.000#!\\n• Eine Stufe Raumhafen, Verteidigungsanlagen, Geheimanlage, Übungsgelände oder Nuklearkommandozentrale an einer von uns gehaltenen Kolonie: #v 1.000#!, zusätzlich zu ihrer Besatzung\\nFehlt es an Personal, arbeitet alles im Dienst mit dem Anteil, den wir besetzen können. Die Bodenreserve braucht bis zum Start keines, und ein Start bindet nur das Überzählige."
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid, Venus, Mercury and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, or on Mars, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "de": "Die Kolonien, für die eine Orbitalwerft [Concept('concept_sr_module', 'Koloniemodule')] baut: jede Kolonie von uns am selben Ort wie die Werft. Ein solches Modul kostet dieselben Punkte wie an der Erde, braucht aber keinen Transportplatz, kein Startfenster und keinen Start. Die Orte mit mehreren Standorten:\\n#bold Der Mond:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ und $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ und $sr_site_name_arcadia_planitia$\\n#bold Jupitermonde:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ und $sr_site_name_amalthea$\\n#bold Saturnmonde:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ und $sr_site_name_iapetus$\\n#bold Uranusmonde:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ und $sr_site_name_ariel$\\n#bold Neptunmonde:#! $sr_site_name_triton$ und $sr_site_name_proteus$\\nJeder andere Standort ist ein Ort für sich: jeder Asteroid, die Venus, der Merkur und jede Welt des Kuipergürtels. Werft und Kolonie müssen beide uns gehören und dürfen weder blockiert noch besetzt sein.\\n\\nNur eine Werft reicht über die Monde eines Planeten hinweg. Verteidigungsanlagen und [Concept('concept_sr_marines', 'Marineinfanterie')] an einer unserer Kolonien auf dem Mond oder auf dem Mars verteidigen jede unserer dortigen Kolonien, aber jeder Mond von Jupiter, Saturn, Uranus und Neptun wird nur von seinen eigenen verteidigt."
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "de": "Die Kolonien, für die eine Orbitalwerft [Concept('concept_sr_module', 'Koloniemodule')] baut: jede Kolonie von uns am selben Ort wie die Werft. Ein solches Modul kostet dieselben Punkte wie an der Erde, braucht aber keinen Transportplatz, kein Startfenster und keinen Start. Die Orte mit mehreren Standorten:\\n#bold Der Mond:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ und $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ und $sr_site_name_arcadia_planitia$\\n#bold Merkur:#! $sr_site_name_mercury$, $sr_site_name_caloris$ und $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ und $sr_site_name_maxwell_montes$\\n#bold Jupitermonde:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ und $sr_site_name_amalthea$\\n#bold Saturnmonde:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ und $sr_site_name_kraken_mare$\\n#bold Uranusmonde:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ und $sr_site_name_ariel$\\n#bold Neptunmonde:#! $sr_site_name_triton$ und $sr_site_name_proteus$\\nJeder andere Standort ist ein Ort für sich: jeder Asteroid und jede Welt des Kuipergürtels. Werft und Kolonie müssen beide uns gehören und dürfen weder blockiert noch besetzt sein.\\n\\nNur eine Werft reicht über die Monde eines Planeten hinweg. Verteidigungsanlagen und [Concept('concept_sr_marines', 'Marineinfanterie')] an einer unserer Kolonien auf dem Mond, dem Merkur, der Venus, dem Mars oder dem Titan verteidigen jede unserer dortigen Kolonien, aber jeder Mond von Jupiter, Saturn, Uranus und Neptun wird nur von seinen eigenen verteidigt."
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4226,6 +4298,70 @@
  "concept_te_construction_queue_cap_desc": {
   "en": "Each week a construction queue can use at most one week's maximum progress for each level it has queued. The government's purchase and the private investors' are each held to their own queue's figure, so buying more than that costs nothing extra, and nothing is bought while construction is paused.",
   "de": "Jede Woche kann eine Baureihe höchstens den maximalen Wochenfortschritt für jede ihrer eingereihten Stufen nutzen. Der Einkauf der Regierung und der der privaten Investoren sind jeweils an den Wert ihrer eigenen Baureihe gebunden, sodass ein Kauf über diesen Wert hinaus nichts extra kostet und nichts gekauft wird, solange die Bauarbeiten pausiert sind."
+ },
+ "concept_te_ct_cause_desc": {
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
+  "de": "Eine Sache ist die Art von Politik, für die eine extremistische Gruppe kämpft: die revolutionäre Linke, die radikale Rechte, der Nationalismus, militante Religion oder ein einzelnes Anliegen. Eine [concept_te_ct_cell] kämpft für eine der Sachen, für die im Land eine Organisation im Untergrund oder bewaffnet ist."
+ },
+ "concept_te_ct_cell_desc": {
+  "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
+  "de": "Eine Zelle ist eine kleine Gruppe von Extremisten, die keine Organisation kontrolliert. Zellen entstehen in einem Land, in dem eine Organisation im Untergrund oder bewaffnet ist. Sie entstehen auch dort, wo eine militante Organisation [concept_te_ct_network] hat.\\n\\nDie Chance, dass eine Zelle in einem Monat einen Anschlag versucht, beträgt 0,12% für jeden Punkt [concept_te_ct_threat]. Der Staat kann den Versuch vereiteln ([concept_te_ct_foil]). Andernfalls trifft der Anschlag einen der inkorporierten Staaten und ist leicht, ernst oder schwer."
+ },
+ "concept_te_ct_doctrine_desc": {
+  "en": "A security doctrine is how a government answers political violence. There are four: Protection, Intelligence, Extraordinary Powers and Reconciliation. One is in force at a time.\\n\\nWhat a doctrine achieves depends on [concept_te_ct_readiness]. What it costs depends on [concept_te_ct_effort].",
+  "de": "Eine Sicherheitsdoktrin ist die Art, wie eine Regierung auf politische Gewalt antwortet. Es gibt vier: Schutz, Aufklärung, Sondervollmachten und Versöhnung. Eine ist jeweils in Kraft.\\n\\nWas eine Doktrin erreicht, hängt von der [concept_te_ct_readiness] ab. Was sie kostet, hängt vom [Concept('concept_te_ct_effort', 'Aufwand')] ab."
+ },
+ "concept_te_ct_effort_desc": {
+  "en": "Effort is how much a government puts behind its [concept_te_ct_doctrine], from 0 to 3. It sets the level that [concept_te_ct_readiness] moves toward.\\n\\nThe doctrine's cost follows Effort. After Effort is lowered, the cost falls only as fast as Readiness does.",
+  "de": "Der Aufwand gibt an, wie viel eine Regierung hinter ihre [concept_te_ct_doctrine] stellt, von 0 bis 3. Er legt den Wert fest, auf den sich die [concept_te_ct_readiness] zubewegt.\\n\\nDie Kosten der Doktrin folgen dem Aufwand. Wird der Aufwand gesenkt, sinken die Kosten nur so schnell wie die Bereitschaft."
+ },
+ "concept_te_ct_fear_desc": {
+  "en": "Public Fear measures how frightened people are of political violence, from 0 to 100. Every attack raises it, and it fades by 6% of itself each month.\\n\\nAt 100, Public Fear costs a country 15 [concept_legitimacy] and 40% of its tourism. Frightened people also accept harsh measures more easily, so Extraordinary Powers cause less [concept_te_ct_resentment] while Public Fear is high.",
+  "de": "Die Angst in der Bevölkerung misst, wie sehr sich die Menschen vor politischer Gewalt fürchten, von 0 bis 100. Jeder Anschlag erhöht sie, und jeden Monat lässt sie um 6% ihres Werts nach.\\n\\nBei 100 kostet die Angst in der Bevölkerung ein Land 15 [concept_legitimacy] und 40% seines Tourismus. Verängstigte Menschen nehmen harte Maßnahmen auch eher hin, daher erzeugen Sondervollmachten weniger [concept_te_ct_resentment], solange die Angst in der Bevölkerung hoch ist."
+ },
+ "concept_te_ct_foil_desc": {
+  "en": "The Foil Chance is the chance that the state stops an attempt by a [concept_te_ct_cell] before it strikes. It is at most 80%.\\n\\nThe laws, institutions and technologies that help to expose hidden organizations give between 0% and 30%. The [concept_te_ct_doctrine] and the government's answers to events add to it. So does each partner in a $te_security_cooperation$ treaty.",
+  "de": "Die Vereitelungschance ist die Chance, dass der Staat den Versuch einer [concept_te_ct_cell] stoppt, bevor sie zuschlägt. Sie beträgt höchstens 80%.\\n\\nDie Gesetze, Institutionen und Technologien, die helfen, verborgene Organisationen aufzudecken, geben zwischen 0% und 30%. Die [concept_te_ct_doctrine] und die Antworten der Regierung bei Ereignissen kommen hinzu. Ebenso jeder Partner eines Vertrags über $te_security_cooperation$."
+ },
+ "concept_te_ct_network_desc": {
+  "en": "Networks abroad are the ties between extremists who fight for the same [concept_te_ct_cause] in different countries. A country has them only for causes that have a militant organization of its own.\\n\\nThey raise the target of the [concept_te_ct_threat] by up to 20. The rise grows with the number of organizations in hiding or armed abroad. An armed one counts three times as much as one in hiding, and those in neighboring countries count twice.\\n\\nNetworks reach further after $mass_media$, $television_broadcasting$ and $social_media$. A $te_security_cooperation$ treaty weakens them.",
+  "de": "Netzwerke im Ausland sind die Verbindungen zwischen Extremisten, die in verschiedenen Ländern für dieselbe [concept_te_ct_cause] kämpfen. Ein Land hat sie nur für Sachen, die eine eigene militante Organisation haben.\\n\\nSie erhöhen den Zielwert der [concept_te_ct_threat] um bis zu 20. Der Anstieg wächst mit der Zahl der Organisationen, die im Ausland im Untergrund oder bewaffnet sind. Eine bewaffnete zählt dreimal so viel wie eine im Untergrund, und jene in Nachbarländern zählen doppelt.\\n\\nNach $mass_media$, $television_broadcasting$ und $social_media$ reichen Netzwerke weiter. Ein Vertrag über $te_security_cooperation$ schwächt sie."
+ },
+ "concept_te_ct_readiness_desc": {
+  "en": "Readiness is how far a [concept_te_ct_doctrine] has taken hold, from 0 to 100. The doctrine's effects grow with it.\\n\\nReadiness moves 4 points a month toward 33 for each level of [concept_te_ct_effort]. Extraordinary Powers climb by 10 a month instead. A country that changes its doctrine keeps 25% of its Readiness.",
+  "de": "Die Bereitschaft gibt an, wie weit eine [concept_te_ct_doctrine] Fuß gefasst hat, von 0 bis 100. Die Wirkungen der Doktrin wachsen mit ihr.\\n\\nDie Bereitschaft bewegt sich um 4 Punkte im Monat auf 33 je Stufe [concept_te_ct_effort] zu. Sondervollmachten steigen stattdessen um 10 im Monat. Ein Land, das seine Doktrin wechselt, behält 25% seiner Bereitschaft."
+ },
+ "concept_te_ct_resentment_desc": {
+  "en": "Resentment measures how many people feel policed rather than protected, from 0 to 100. Informants, Extraordinary Powers, Emergency Measures and Sweeps raise it. It fades by 3% of itself each month, so it lasts longer than [concept_te_ct_fear].\\n\\nAt 100, Resentment adds 25 to the target of the [concept_te_ct_threat] and makes every [concept_political_movement] more active.",
+  "de": "Der Unmut misst, wie viele Menschen sich eher überwacht als geschützt fühlen, von 0 bis 100. Informanten, Sondervollmachten, Notmaßnahmen und Razzien erhöhen ihn. Jeden Monat lässt er um 3% seines Werts nach und hält daher länger an als die [concept_te_ct_fear].\\n\\nBei 100 erhöht der Unmut den Zielwert der [concept_te_ct_threat] um 25 und macht jede [concept_political_movement] aktiver."
+ },
+ "concept_te_ct_threat_desc": {
+  "en": "Threat measures how much political violence is being prepared in a country, from 0 to 100. The higher it is, the more often a [concept_te_ct_cell] attempts an attack.\\n\\nEach month Threat moves 10% of the way to its target. Organizations in hiding or armed raise the target most. Radicals, [concept_te_ct_resentment], [concept_te_ct_network], money from abroad and arms left over from a war raise it too. Two doctrines lower it: Extraordinary Powers and Reconciliation.",
+  "de": "Die Bedrohung misst, wie viel politische Gewalt in einem Land vorbereitet wird, von 0 bis 100. Je höher sie ist, desto öfter versucht eine [concept_te_ct_cell] einen Anschlag.\\n\\nJeden Monat bewegt sich die Bedrohung um 10% des Weges auf ihren Zielwert zu. Organisationen im Untergrund oder unter Waffen erhöhen den Zielwert am stärksten. Auch Radikale, [concept_te_ct_resentment], [concept_te_ct_network], Geld aus dem Ausland und Waffen, die von einem Krieg übrig sind, erhöhen ihn. Zwei Doktrinen senken ihn: Sondervollmachten und Versöhnung."
+ },
+ "concept_te_fai_alarm_desc": {
+  "en": "Public alarm measures how worried a country's people are about its AI systems, from 0 to 100. It angers the $ig_trade_unions$ and the $ig_intelligentsia$.\\n\\nA [concept_te_fai_control_gap] over 10 raises alarm each month. Alarm falls by 2 a month, or by 4 under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$.",
+  "de": "Die Öffentliche Besorgnis misst, wie beunruhigt die Menschen eines Landes über seine KI-Systeme sind, von 0 bis 100. Sie verärgert zwei Gruppen: $ig_trade_unions$ und $ig_intelligentsia$.\\n\\nEine [concept_te_fai_control_gap] über 10 erhöht die Besorgnis jeden Monat. Die Besorgnis sinkt um 2 im Monat oder um 4 unter $te_fai_safety_button$, $te_fai_pause_button$ oder einem $te_fai_safety_accord$."
+ },
+ "concept_te_fai_capability_desc": {
+  "en": "Capability measures how much a country's most advanced AI system can do, from 0 to 100.\\n\\nCapability rises each month. It rises faster with:\\n• a posture that favors speed\\n• more $building_software_industry$ levels, compared with the country that has the most\\n• a leading country to learn from\\n• Industrial Espionage against a more capable country\\n\\nThe limit is 40 until the country researches $artificial_intelligence$.",
+  "de": "Die Leistungsfähigkeit misst, wie viel das fortschrittlichste KI-System eines Landes leisten kann, von 0 bis 100.\\n\\nDie Leistungsfähigkeit steigt jeden Monat. Sie steigt schneller mit:\\n• einer Haltung, die Tempo bevorzugt\\n• mehr Stufen $building_software_industry$ im Vergleich zum Land mit den meisten\\n• einem führenden Land, von dem sich lernen lässt\\n• Industriespionage gegen ein leistungsfähigeres Land\\n\\nDie Obergrenze liegt bei 40, bis das Land $artificial_intelligence$ erforscht."
+ },
+ "concept_te_fai_control_desc": {
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "de": "Die Kontrolle misst, wie gut ein Land sein fortschrittlichstes KI-System versteht und es anhalten kann, von 0 bis 100.\\n\\nDie Kontrolle steigt jeden Monat, und schneller, sobald das System leistungsfähiger ist. Sie kann höchstens 5 höher als die [concept_te_fai_capability] sein, weil niemand lernen kann, ein System zu kontrollieren, das noch nicht gebaut wurde."
+ },
+ "concept_te_fai_control_gap_desc": {
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
+  "de": "Die Kontrolllücke ist die [concept_te_fai_capability] der KI eines Landes abzüglich ihrer [concept_te_fai_control].\\n\\n• Unter 10, beherrscht: keine Gefahr\\n• Ab 10, angespannt: die öffentliche Besorgnis wächst\\n• Ab 30, entgleitend: die öffentliche Besorgnis wächst rasch\\n• Ab 45, kritisch: ein Land kann die Kontrolle über ein hochleistungsfähiges System verlieren"
+ },
+ "concept_te_legislature": {
+  "en": "Legislature",
+  "de": "Legislative"
+ },
+ "concept_te_legislature_desc": {
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "de": "Eine Legislative ist die gewählte Kammer eines Landes, das [Concept('concept_election','Wahlen')] abhält. Ihre Sitze werden 10 Tage nach jeder Wahl unter den [Concept('concept_interest_group','Interessengruppen')] nach ihrem [Concept('concept_clout','Politischen Druck')] verteilt und bleiben bis zur nächsten so. Die Zahl der Sitze ist die Kubikwurzel der Bevölkerung, von 40 bis 750.\\n\\nBei der Sitzverteilung gilt:\\n• Eine Gruppe ohne Partei gewinnt halb so viele.\\n• Unter Relativer Mehrheitswahl gewinnen die Gruppen der größten Partei 25% mehr.\\n\\nWährend ein Gesetz beschlossen wird, neigt jede Gruppe dafür oder dagegen. Die Neigung hängt von Folgendem ab:\\n• Ihrer Ansicht über das Gesetz.\\n• Ob sie in der Regierung ist.\\n• Ihrer [concept_approval].\\n• Der Ansicht ihrer Partei.\\n\\nDie Neigung der Kammer ist der Durchschnitt nach Sitzen, die des Landes der Durchschnitt nach Politischem Druck. Jeder Punkt, um den die Kammer über dem Land liegt, erhöht die Erfolgschance des Gesetzes um 0,4 Prozentpunkte, bis zu 15. Jeder Punkt darunter nimmt ebenso viel weg."
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -5275,6 +5411,22 @@
   "en": "Tracks accumulated progress toward completing the Consciousness Network.",
   "de": "Verfolgt den angesammelten Fortschritt bei der Fertigstellung des Bewusstseinsnetzwerks."
  },
+ "consent_aerosol_injection": {
+  "en": "Aerosol Injection Consent",
+  "de": "Zustimmung zur Aerosolinjektion"
+ },
+ "consent_aerosol_injection_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] consents to the haze flown by [TARGET_COUNTRY.GetNameNoFormatting]",
+  "de": "[SOURCE_COUNTRY.GetAltNameNoFormatting('NOM')|U] stimmt dem Dunstschleier zu, den [TARGET_COUNTRY.GetAltNameNoFormatting('NOM')] ausbringt"
+ },
+ "consent_aerosol_injection_desc": {
+  "en": "A country under somebody else's haze agrees to live with it, usually for a price.",
+  "de": "Ein Land unter dem Dunstschleier eines anderen willigt ein, damit zu leben, meist für einen Preis."
+ },
+ "consent_aerosol_injection_effects_desc": {
+  "en": "• The consenting country no longer loses relations each January with the country that flies.\\n• It can't demand an Aerosol Injection Ban of that country.",
+  "de": "• Das zustimmende Land verliert nicht länger jeden Januar Beziehungen zu dem Land, das fliegt.\\n• Es kann von diesem Land kein Verbot der Aerosolinjektion fordern."
+ },
  "construction": {
   "en": "Construction Services",
   "de": "Baudienstleistungen"
@@ -6279,6 +6431,10 @@
   "en": "Emergency food imports and agricultural relief programs are mitigating the worst effects of crop failures, at significant cost.",
   "de": "Notfall-Lebensmittelimporte und landwirtschaftliche Hilfsprogramme mildern die schlimmsten Folgen der Missernten, zu erheblichen Kosten."
  },
+ "crop_failure_seed_keepers_modifier_desc": {
+  "en": "Farmers are replanting from the national seed stores with varieties that stand the heat and the drought better.",
+  "de": "Die Bauern bepflanzen ihre Felder neu aus den staatlichen Saatgutlagern mit Sorten, die Hitze und Dürre besser standhalten."
+ },
  "cultural_concord": {
   "en": "Cultural Concord",
   "de": "Kultureller Einklang"
@@ -6790,6 +6946,22 @@
  "emission_standards_modifier_desc": {
   "en": "Binding industrial emission standards imposed across the market. Compliance adds a small [concept_throughput] penalty to buildings, substantially reduces local [concept_pollution_system], lowers greenhouse gas emissions by 10%, and reduces national authority. (Market leaders only.)",
   "de": "Verbindliche industrielle Emissionsstandards, die marktweit vorgeschrieben werden. Die Einhaltung bringt Gebäuden einen kleinen [concept_throughput]-Abzug, verringert die lokale [concept_pollution_system] erheblich, senkt die Treibhausgasemissionen um 10% und verringert die nationale Autorität. (Nur für Marktführer.)"
+ },
+ "end_aerosol_injection": {
+  "en": "Aerosol Injection Ban",
+  "de": "Verbot der Aerosolinjektion"
+ },
+ "end_aerosol_injection_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] ends its Aerosol Injection",
+  "de": "[SOURCE_COUNTRY.GetAltNameNoFormatting('NOM')|U] beendet die eigene Aerosolinjektion"
+ },
+ "end_aerosol_injection_desc": {
+  "en": "A promise to ground the injection fleet and leave the sky as it is. Whoever flies the haze decides the weather of countries that were never asked.",
+  "de": "Das Versprechen, die Injektionsflotte am Boden zu lassen und den Himmel so zu belassen, wie er ist. Wer den Dunstschleier ausbringt, entscheidet über das Wetter von Ländern, die nie gefragt wurden."
+ },
+ "end_aerosol_injection_effects_desc": {
+  "en": "• The country that flies winds its Aerosol Injection down over #v 5#! years.\\n• It can't adopt Aerosol Injection again, or call the wind-down off, while the treaty stands.",
+  "de": "• Das Land, das fliegt, fährt seine Aerosolinjektion über #v 5#! Jahre herunter.\\n• Solange der Vertrag besteht, kann es die Aerosolinjektion nicht erneut einführen oder den Rückbau abbrechen."
  },
  "enemy_war_crime_rage_modifier_desc": {
   "en": "Enemy atrocities have enraged the nation, bolstering [concept_war_support] and steeling morale.",
@@ -7455,6 +7627,14 @@
   "en": "The state's bureaus govern as peers, each in its own field. A Coordinator keeps them in step. None of them answers to a chief executive.",
   "de": "Die Behörden des Staates regieren als Gleiche, jede in ihrem eigenen Bereich. Ein Koordinator hält sie im Gleichschritt. Keine von ihnen ist einem Regierungschef unterstellt."
  },
+ "gov_collective_administration_greek": {
+  "en": "Collegial Administration",
+  "de": "Kollegiale Verwaltung"
+ },
+ "gov_collective_administration_greek_desc": {
+  "en": "A board of trained officials governs together. The Archon they choose for a term leads it.",
+  "de": "Ein Gremium geschulter Beamter regiert gemeinsam. Der Archon, den sie auf Zeit wählen, führt es."
+ },
  "gov_collective_algorithmic_commons": {
   "en": "Algorithmic Commons",
   "de": "Algorithmische Allmende"
@@ -7462,6 +7642,22 @@
  "gov_collective_algorithmic_commons_desc": {
   "en": "An open algorithm governs, held in common. Its Steward keeps it running but cannot override it, and no one stands above it.",
   "de": "Ein offener Algorithmus regiert, gemeinschaftlich verwaltet. Sein Verwalter hält ihn am Laufen, kann ihn aber nicht außer Kraft setzen, und niemand steht über ihm."
+ },
+ "gov_collective_cantonal_assembly": {
+  "en": "Cantonal Assembly",
+  "de": "Landsgemeinde"
+ },
+ "gov_collective_cantonal_assembly_desc": {
+  "en": "The cantons vote on their laws in open assembly, each in its own language. The Speaker they elect presides over the federation.",
+  "de": "Die Kantone stimmen in offener Versammlung über ihre Gesetze ab, jeder in seiner eigenen Sprache. Der Sprecher, den sie wählen, steht der Föderation vor."
+ },
+ "gov_collective_cantonal_assembly_helvetic": {
+  "en": "Cantonal Assembly",
+  "de": "Landsgemeinde"
+ },
+ "gov_collective_cantonal_assembly_helvetic_desc": {
+  "en": "The cantons vote on their laws by a show of hands in the open square. The Landammann they elect presides over the federation.",
+  "de": "Die Kantone stimmen auf offenem Platz per Handheben über ihre Gesetze ab. Der Landammann, den sie wählen, steht der Föderation vor."
  },
  "gov_collective_free_federation": {
   "en": "Free Federation",
@@ -7471,6 +7667,14 @@
   "en": "Communes and associations govern themselves and send delegates, bound by their mandates, to coordinate what they share.",
   "de": "Kommunen und Vereinigungen regieren sich selbst und entsenden Delegierte, gebunden an ihre Mandate, um das Gemeinsame zu koordinieren."
  },
+ "gov_collective_golden_liberty": {
+  "en": "Rzeczpospolita",
+  "de": "Rzeczpospolita"
+ },
+ "gov_collective_golden_liberty_desc": {
+  "en": "The nobles are the commonwealth. The Marshal keeps order in a parliament where any member may stop a law.",
+  "de": "Die Adligen sind das Gemeinwesen. Der Marschall wahrt die Ordnung in einem Parlament, in dem jedes Mitglied ein Gesetz aufhalten darf."
+ },
  "gov_collective_governance": {
   "en": "Collective Governance",
   "de": "Kollektive Regierungsführung"
@@ -7478,6 +7682,14 @@
  "gov_collective_governance_desc": {
   "en": "No single person holds supreme executive power. A body of equals governs, and whoever chairs it is first among equals.",
   "de": "Keine einzelne Person hält die oberste Exekutivgewalt. Ein Gremium von Gleichen regiert, und wer den Vorsitz führt, ist Erster unter Gleichen."
+ },
+ "gov_collective_leadership_communist": {
+  "en": "Collective Leadership",
+  "de": "Kollektive Führung"
+ },
+ "gov_collective_leadership_communist_desc": {
+  "en": "The party's committee governs together and plans the economy. The First Secretary leads the committee and answers to it.",
+  "de": "Das Komitee der Partei regiert gemeinsam und plant die Wirtschaft. Der Erste Sekretär führt das Komitee und ist ihm verantwortlich."
  },
  "gov_collective_noble_commonwealth": {
   "en": "Noble Commonwealth",
@@ -7538,6 +7750,14 @@
  "gov_direct_democracy_desc": {
   "en": "Citizens with the vote decide policy themselves, in assemblies and referendums. The Speaker who convenes them holds no power of their own.",
   "de": "Stimmberechtigte Bürger entscheiden selbst über die Politik, in Versammlungen und Volksabstimmungen. Der Sprecher, der sie einberuft, besitzt keine eigene Macht."
+ },
+ "gov_direct_democracy_nordic": {
+  "en": "Direct Democracy",
+  "de": "Direkte Demokratie"
+ },
+ "gov_direct_democracy_nordic_desc": {
+  "en": "Citizens vote on the laws themselves, as free farmers once did at the thing. The Lawspeaker presides and recites what they decided.",
+  "de": "Die Bürger stimmen selbst über die Gesetze ab, wie einst freie Bauern beim Thing. Der Gesetzessprecher führt den Vorsitz und trägt vor, was sie beschlossen haben."
  },
  "gov_direct_democracy_single_party_state": {
   "en": "Collective Leadership",
@@ -7830,6 +8050,10 @@
  "healthcare_aid_effects_desc": {
   "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
   "de": "• Weitet den [concept_health_care_access] aus, beschleunigt die Verbreitung von Medizin und verbessert den [concept_sol] im Zielland. Wo die Volkszählung Geburten und Todesfälle nicht festlegt, senkt die Hilfe stattdessen die Sterblichkeit.\\n• Jede Hilfsstufe über der ersten fügt #v 50%#! dessen hinzu, was Stufe 1 gibt: Stufe 1 gibt #v +1#! [concept_sol], Stufe 5 #v +3#!.\\n• Das Ausgangsland zahlt je Stufe #v 10%#! mehr für sein Gesundheitssystem.\\n• Das Ausgangsland gewinnt [concept_power_bloc_leverage] über das Zielland, unabhängig von der Stufe.\\n• Verbessert die Beziehungen im Laufe der Zeit."
+ },
+ "heir_ed_grand_tour_cost_desc": {
+  "en": "The [concept_heir] is traveling between foreign courts, which takes [concept_influence] to arrange.",
+  "de": "Der [concept_heir] bereist fremde Höfe, und das zu arrangieren kostet [concept_influence]."
  },
  "heir_ed_ideology_focus_active_desc": {
   "en": "Ideological tutors are guiding the [concept_heir]'s political worldview. This costs [concept_authority] to maintain.",
@@ -12211,6 +12435,10 @@
   "en": "Establishing Martian orbit before descent allows for methodical preparation and contingency planning.",
   "de": "Das Erreichen der Marsumlaufbahn vor dem Abstieg ermöglicht methodische Vorbereitung und Notfallplanung."
  },
+ "sr_choice_mars_private_desc": {
+  "en": "A company flies straight to the surface in its own ship. It is quick, and it leaves little margin if anything goes wrong.",
+  "de": "Ein Unternehmen fliegt mit seinem eigenen Schiff direkt zur Oberfläche. Das geht schnell und lässt wenig Spielraum, falls etwas schiefgeht."
+ },
  "sr_choice_mars_robotic_desc": {
   "en": "Sending robots ahead to prepare the landing site dramatically reduces human risk and accelerates readiness.",
   "de": "Das Vorausschicken von Robotern zur Vorbereitung des Landeplatzes verringert das Risiko für Menschen erheblich und beschleunigt die Einsatzbereitschaft."
@@ -12222,6 +12450,10 @@
  "sr_choice_orbital_military_desc": {
   "en": "A trained military pilot brings discipline and experience, reducing mission risk and maintaining steady progress.",
   "de": "Ein geschulter Militärpilot bringt Disziplin und Erfahrung mit, verringert das Missionsrisiko und sichert einen stetigen Fortschritt."
+ },
+ "sr_choice_orbital_party_hero_desc": {
+  "en": "The Party's candidate has trained as long and as hard as any test pilot, which lowers the risk of the mission and speeds it.",
+  "de": "Der Kandidat der Partei hat so lange und so hart trainiert wie jeder Testpilot, was das Risiko der Mission senkt und sie beschleunigt."
  },
  "sr_choice_orbital_scientist_desc": {
   "en": "A research scientist brings analytical expertise but limited flight training, adding moderate risk to the mission.",
@@ -12298,6 +12530,14 @@
  "sr_colony_callisto_gateway_desc": {
   "en": "A gateway colony on Callisto serving as the staging point for deep outer system missions.",
   "de": "Eine Tor-Kolonie auf Kallisto, die als Ausgangspunkt für Missionen ins ferne äußere System dient."
+ },
+ "sr_colony_caloris_impact_desc": {
+  "en": "Drill sites and seismic stations around Caloris Basin, reconstructing the impact that made it.",
+  "de": "Bohrplätze und seismische Stationen rund um das Caloris-Becken, die den Einschlag rekonstruieren, der es schuf."
+ },
+ "sr_colony_caloris_mining_desc": {
+  "en": "Mines across the lava plains of Caloris Basin, digging metal from ground an impact melted through.",
+  "de": "Minen auf den Lavaebenen des Caloris-Beckens, die Metall aus einem Boden graben, den ein Einschlag durchgeschmolzen hat."
  },
  "sr_colony_ceres_observatory_desc": {
   "en": "An observatory on Ceres leveraging the dwarf planet's position to study the asteroid belt.",
@@ -12403,6 +12643,22 @@
   "en": "A volcanological research station studying Io's spectacular tidal heating and eruptions.",
   "de": "Eine vulkanologische Forschungsstation, die Ios spektakuläre Gezeitenerwärmung und Eruptionen untersucht."
  },
+ "sr_colony_kraken_shipping_desc": {
+  "en": "Barges on Titan's largest sea, carrying hydrocarbons between the shore works and the landing field.",
+  "de": "Lastkähne auf Titans größtem Meer, die Kohlenwasserstoffe zwischen den Uferwerken und dem Landeplatz befördern."
+ },
+ "sr_colony_kraken_submarine_desc": {
+  "en": "Submarines charting the floor of Kraken Mare and sampling its liquid methane at every depth.",
+  "de": "U-Boote, die den Grund des Kraken Mare kartieren und sein flüssiges Methan in jeder Tiefe beproben."
+ },
+ "sr_colony_maat_sulfur_desc": {
+  "en": "A chemical works above Maat Mons, making acids and industrial compounds from the sulfur in the clouds.",
+  "de": "Ein Chemiewerk über dem Maat Mons, das aus dem Schwefel in den Wolken Säuren und Industrieverbindungen herstellt."
+ },
+ "sr_colony_maat_watch_desc": {
+  "en": "A station above the largest volcano on Venus, measuring its gases, its heat and any new lava.",
+  "de": "Eine Station über dem größten Vulkan der Venus, die seine Gase, seine Hitze und jede neue Lava misst."
+ },
  "sr_colony_makemake_chemistry_desc": {
   "en": "An ice chemistry laboratory on Makemake studying the pristine materials of the early solar system.",
   "de": "Ein Eischemielabor auf Makemake, das die unberührten Materialien des frühen Sonnensystems untersucht."
@@ -12418,6 +12674,14 @@
  "sr_colony_marius_lavatubes_desc": {
   "en": "A settlement sealed inside the lava tubes beneath the Marius Hills, shielded from radiation and meteorites by meters of basalt.",
   "de": "Eine Siedlung, abgeschlossen in den Lavaröhren unter den Marius-Hügeln, durch Meter von Basalt vor Strahlung und Meteoriten geschützt."
+ },
+ "sr_colony_maxwell_frost_desc": {
+  "en": "Machines scraping the metallic frost from the heights of Maxwell Montes for its metals.",
+  "de": "Maschinen, die den metallischen Reif von den Höhen der Maxwell Montes schaben, um seine Metalle zu gewinnen."
+ },
+ "sr_colony_maxwell_laboratories_desc": {
+  "en": "Laboratories on Maxwell Montes, testing materials and instruments in the heat and pressure of the surface of Venus.",
+  "de": "Labore auf den Maxwell Montes, die Werkstoffe und Instrumente in der Hitze und im Druck der Venusoberfläche prüfen."
  },
  "sr_colony_mercury_ice_desc": {
   "en": "An ice extraction facility mining water from Mercury's permanently shadowed polar craters.",
@@ -12498,6 +12762,14 @@
  "sr_colony_psyche_industrial_desc": {
   "en": "Industrial-scale mining of Psyche's exposed metallic core, rich in iron and nickel.",
   "de": "Bergbau im industriellen Maßstab am freiliegenden metallischen Kern der Psyche, reich an Eisen und Nickel."
+ },
+ "sr_colony_rachmaninoff_hollows_desc": {
+  "en": "Rovers sent out from Rachmaninoff Basin to study Mercury's hollows, bright pits where the ground is still wearing away.",
+  "de": "Rover, die vom Rachmaninow-Becken ausgesandt werden, um Merkurs Hohlformen zu untersuchen, helle Gruben, in denen der Boden noch immer schwindet."
+ },
+ "sr_colony_rachmaninoff_volcanic_desc": {
+  "en": "Mines in the ash and lava of Rachmaninoff Basin, some of the youngest volcanic ground on Mercury.",
+  "de": "Minen in der Asche und Lava des Rachmaninow-Beckens, einem der jüngsten vulkanischen Böden auf dem Merkur."
  },
  "sr_colony_rhea_observation_desc": {
   "en": "An observation post on Rhea studying Saturn's ring system from within.",
@@ -12594,6 +12866,14 @@
  "sr_dome_breach_repairs_desc": {
   "en": "Replacement domes, seals and life support for a colony that lost its air, launched from Earth: #v 1,000#! Launch Capacity a week, whatever the Space Program's mission and funding.",
   "de": "Ersatzkuppeln, Dichtungen und Lebenserhaltung für eine Kolonie, die ihre Luft verloren hat, von der Erde aus gestartet: #v 1.000#! Startkapazität pro Woche, gleich welche Mission und Finanzierung das Raumfahrtprogramm hat."
+ },
+ "sr_earth_imports": {
+  "en": "Colony Imports",
+  "de": "Kolonieimporte"
+ },
+ "sr_earth_imports_desc": {
+  "en": "Food, spare parts and medicine for our colonies: #v 20#! Launch Capacity a week for each 1,000 people they can't provide for themselves, whatever the Space Program's mission and funding.",
+  "de": "Nahrung, Ersatzteile und Medizin für unsere Kolonien: #v 20#! Startkapazität pro Woche je 1.000 Menschen, die sie nicht selbst versorgen können, gleich welche Mission und Finanzierung das Raumfahrtprogramm hat."
  },
  "sr_ebase_mix_antimatter_penalty_desc": {
   "en": "Only Io's Extraplanetary Mine levels harvest $antimatter$, from Jupiter's radiation belts, so levels working anywhere else make none.",
@@ -12895,6 +13175,10 @@
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
   "de": "Unsere methodische Orbit-zuerst-Strategie lieferte unschätzbare Erfahrung im Marsorbit."
  },
+ "sr_mars_private_expedition_desc": {
+  "en": "A company's ship carried the crew that landed on Mars under our flag, and its rockets are in demand.",
+  "de": "Das Schiff eines Unternehmens brachte die Besatzung, die unter unserer Flagge auf dem Mars landete, und seine Raketen sind gefragt."
+ },
  "sr_mars_resource_extraction_desc": {
   "en": "Resource extraction surveys on Mars have identified promising deposits, accelerating our research capabilities.",
   "de": "Rohstoffuntersuchungen auf dem Mars haben vielversprechende Lagerstätten identifiziert und beschleunigen unsere Forschungskapazitäten."
@@ -12987,6 +13271,14 @@
   "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
   "de": "Unsere [GetPlayer.GetCustom('te_crew_word_plural')] haben den Mond betreten."
  },
+ "sr_offworld_exports": {
+  "en": "Colony Exports",
+  "de": "Kolonieexporte"
+ },
+ "sr_offworld_exports_desc": {
+  "en": "What our colonies sell on Earth, after freight.",
+  "de": "Was unsere Kolonien auf der Erde verkaufen, abzüglich Fracht."
+ },
  "sr_offworld_population": {
   "en": "Off-World Population",
   "de": "Außerplanetare Bevölkerung"
@@ -13006,6 +13298,10 @@
  "sr_orbital_military_pilot_desc": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
   "de": "Unser erster [GetPlayer.GetCustom('te_crew_word')] war ein militärischer Testpilot und fördert militärische Technologie und Einfluss."
+ },
+ "sr_orbital_party_hero_desc": {
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was chosen by the Party, and now tours the world as its best-known member.",
+  "de": "Unser erster [GetPlayer.GetCustom('te_crew_word')] wurde von der Partei ausgewählt und bereist nun als ihr bekanntestes Mitglied die Welt."
  },
  "sr_orbital_scientist": {
   "en": "Scientist Pioneer",
@@ -13923,6 +14219,10 @@
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "de": "Die Nachwirkungen eines taktischen [concept_nuclear_strike]."
  },
+ "te_antarctic_station_heroic_desc": {
+  "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",
+  "de": "Unsere Station auf dem antarktischen Eis setzt das Werk der ersten Überwinterer fort, deren Namen die Welt noch kennt."
+ },
  "te_antarctic_station_modifier_desc": {
   "en": "This country keeps a research station on the Antarctic ice.",
   "de": "Dieses Land unterhält eine Forschungsstation auf dem antarktischen Eis."
@@ -13930,6 +14230,10 @@
  "te_antarctic_station_upkeep_desc": {
   "en": "A research station on the Antarctic ice costs 0.1% of GDP a year to keep, billed each week. The cost is never less than 1,000 a week.",
   "de": "Eine Forschungsstation auf dem antarktischen Eis kostet im Unterhalt 0,1% des BIP pro Jahr, wöchentlich abgerechnet. Die Kosten betragen nie weniger als 1.000 pro Woche."
+ },
+ "te_antarctic_station_whalers_desc": {
+  "en": "Our station on the Antarctic ice grew out of a whaling harbor. The scientists travel south with the fleet and report where the whales are.",
+  "de": "Unsere Station auf dem antarktischen Eis ging aus einem Walfanghafen hervor. Die Wissenschaftler reisen mit der Flotte nach Süden und melden, wo die Wale sind."
  },
  "te_asat_strike_action_action_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up.",
@@ -14375,6 +14679,78 @@
   "en": "Rival gangs fight over what a broken criminal network held here.",
   "de": "Rivalisierende Banden kämpfen um das, was ein zerschlagenes Kriminelles Netzwerk hier hielt."
  },
+ "te_ct_credit_won_desc": {
+  "en": "Our government told the public what it knew about the extremists, or gave up powers it no longer needed.",
+  "de": "Unsere Regierung hat der Öffentlichkeit mitgeteilt, was sie über die Extremisten wusste, oder Befugnisse aufgegeben, die sie nicht mehr brauchte."
+ },
+ "te_ct_doctrine_authority_desc": {
+  "en": "The authority our security doctrine takes up.",
+  "de": "Die Autorität, die unsere Sicherheitsdoktrin beansprucht."
+ },
+ "te_ct_doctrine_cost_desc": {
+  "en": "The weekly cost of our security doctrine.",
+  "de": "Die wöchentlichen Kosten unserer Sicherheitsdoktrin."
+ },
+ "te_ct_doctrine_intelligence_desc": {
+  "en": "We put informants among the groups. Each level of [concept_te_ct_effort], once ready, adds #v 12%#! to the [concept_te_ct_foil], 4% to the chance that an organization is exposed, and #v 0.3#! [concept_te_ct_resentment] a month. The Resentment is doubled under $law_guaranteed_liberties$ or $law_strong_privacy_rights$, and halved under $law_intrusive_surveillance$.",
+  "de": "Wir schleusen Informanten in die Gruppen ein. Jede Stufe [concept_te_ct_effort] bringt, sobald die Bereitschaft erreicht ist, #v 12%#! auf die [concept_te_ct_foil], 4% auf die Chance, dass eine Organisation aufgedeckt wird, und #v 0,3#! [concept_te_ct_resentment] im Monat. Der Unmut wird unter $law_guaranteed_liberties$ oder $law_strong_privacy_rights$ verdoppelt und unter $law_intrusive_surveillance$ halbiert."
+ },
+ "te_ct_doctrine_powers_desc": {
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
+  "de": "Wir inhaftieren Verdächtige, durchsuchen Häuser und verhandeln Fälle vor Sondergerichten. Jede Stufe [concept_te_ct_effort] nimmt, sobald die Bereitschaft erreicht ist, #v 10#! von der [concept_te_ct_threat] weg, bringt #v 6%#! auf die [concept_te_ct_foil] und lässt die [concept_te_ct_fear] schneller nachlassen. Sie bringt auch bis zu #v 1#! [concept_te_ct_resentment] im Monat, und weniger, solange die Menschen Angst haben. Diese Vollmachten sind früher bereit als jede andere Doktrin."
+ },
+ "te_ct_doctrine_protection_desc": {
+  "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
+  "de": "Wir bewachen die Orte, die am ehesten angegriffen werden. Jede Stufe [concept_te_ct_effort] bringt, sobald die Bereitschaft erreicht ist, #v 8%#! auf die [concept_te_ct_foil] und nimmt 15% von der [concept_te_ct_fear] weg, die jeder Anschlag auslöst. Gelingende Anschläge sind auch seltener schwer. Der Schutz senkt die [concept_te_ct_threat] nicht."
+ },
+ "te_ct_doctrine_reconciliation_desc": {
+  "en": "We take up grievances and help members leave the groups. Each level of [concept_te_ct_effort], once ready, takes #v 6#! off the [concept_te_ct_threat] and lowers [concept_te_ct_resentment]. While [concept_te_ct_fear] is 30 or more, the $ig_armed_forces$, the $ig_landowners$ and the $ig_petty_bourgeoisie$ approve of us less.",
+  "de": "Wir greifen Beschwerden auf und helfen Mitgliedern, die Gruppen zu verlassen. Jede Stufe [concept_te_ct_effort] nimmt, sobald die Bereitschaft erreicht ist, #v 6#! von der [concept_te_ct_threat] weg und senkt den [Concept('concept_te_ct_resentment', 'Unmut')]. Solange die [concept_te_ct_fear] 30 oder mehr beträgt, stimmen uns folgende Gruppen weniger zu: $ig_armed_forces$, $ig_landowners$ und $ig_petty_bourgeoisie$."
+ },
+ "te_ct_fear_bar_desc": {
+  "en": "How frightened people are of political violence",
+  "de": "Wie sehr sich die Menschen vor politischer Gewalt fürchten"
+ },
+ "te_ct_powers_unlawful_desc": {
+  "en": "We detain people without charge under laws that promise them a hearing.",
+  "de": "Wir halten Menschen ohne Anklage fest, obwohl Gesetze ihnen eine Anhörung versprechen."
+ },
+ "te_ct_public_fear_desc": {
+  "en": "People stay at home and ask what the government is doing about the attacks.",
+  "de": "Die Menschen bleiben zu Hause und fragen, was die Regierung gegen die Anschläge unternimmt."
+ },
+ "te_ct_resent_bar_desc": {
+  "en": "How many people feel policed rather than protected",
+  "de": "Wie viele Menschen sich eher überwacht als geschützt fühlen"
+ },
+ "te_ct_resentment": {
+  "en": "Resentment",
+  "de": "Unmut"
+ },
+ "te_ct_resentment_desc": {
+  "en": "Searches, informants and detentions have turned bystanders into supporters.",
+  "de": "Durchsuchungen, Informanten und Inhaftierungen haben aus Unbeteiligten Unterstützer gemacht."
+ },
+ "te_ct_soft_on_violence_desc": {
+  "en": "The government is seen helping former members of the groups, or asking what their grievances were.",
+  "de": "Man sieht die Regierung ehemaligen Mitgliedern der Gruppen helfen oder nach ihren Beschwerden fragen."
+ },
+ "te_ct_struck_major_desc": {
+  "en": "An attack in the last year killed many people in this state.",
+  "de": "Ein Anschlag im letzten Jahr hat in diesem Staat viele Menschen getötet."
+ },
+ "te_ct_struck_minor_desc": {
+  "en": "An attack in the last year has left this state on edge.",
+  "de": "Ein Anschlag im letzten Jahr hat diesen Staat in Anspannung versetzt."
+ },
+ "te_ct_struck_serious_desc": {
+  "en": "An attack in the last year killed and injured people in this state.",
+  "de": "Ein Anschlag im letzten Jahr hat in diesem Staat Menschen getötet und verletzt."
+ },
+ "te_ct_threat_bar_desc": {
+  "en": "How much political violence is being prepared",
+  "de": "Wie viel politische Gewalt vorbereitet wird"
+ },
  "te_debris_cleaner_prestige_desc": {
   "en": "Our Space Program clears debris that every country in orbit would otherwise have to fly through, and the world notices: +1% prestige for every 0.1 point we remove a month.",
   "de": "Unser Raumfahrtprogramm räumt Schrott weg, durch den sonst jedes Land im Orbit hindurchfliegen müsste, und die Welt nimmt es wahr: +1% Prestige für je 0,1 Punkt, den wir pro Monat beseitigen."
@@ -14419,6 +14795,134 @@
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "de": "Unsere Sender und uns wohlgesinnte ausländische Zeitungen führen eine koordinierte Kampagne gegen die Institutionen einer rivalisierenden Macht."
  },
+ "te_fai_activate_button_desc": {
+  "en": "Decide whether to switch on our superintelligence, and what it is for.",
+  "de": "Entscheiden, ob wir unsere Superintelligenz einschalten und wozu sie dienen soll."
+ },
+ "te_fai_after_the_loss_desc": {
+  "en": "We are rebuilding what we had to destroy to contain an AI system.",
+  "de": "Wir bauen wieder auf, was wir zerstören mussten, um ein KI-System einzudämmen."
+ },
+ "te_fai_alarm_bar_desc": {
+  "en": "$te_fai_alarm_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_alarm_value')|0]#! of 100",
+  "de": "$te_fai_alarm_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_alarm_value')|0]#! von 100"
+ },
+ "te_fai_balanced_button_desc": {
+  "en": "Split our effort. Whether control keeps up depends on our law on frontier AI.",
+  "de": "Unsere Anstrengungen aufteilen. Ob die Kontrolle Schritt hält, hängt von unserem Gesetz zu Frontier-KI ab."
+ },
+ "te_fai_called_for_help_desc": {
+  "en": "We have asked other countries to help us contain an AI system.",
+  "de": "Wir haben andere Länder gebeten, uns bei der Eindämmung eines KI-Systems zu helfen."
+ },
+ "te_fai_capability_bar_desc": {
+  "en": "$te_fai_capability_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_cap_value')|0]#! of 100",
+  "de": "$te_fai_capability_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_cap_value')|0]#! von 100"
+ },
+ "te_fai_control_bar_desc": {
+  "en": "$te_fai_control_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_ctl_value')|0]#! of 100",
+  "de": "$te_fai_control_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_ctl_value')|0]#! von 100"
+ },
+ "te_fai_falling_behind_desc": {
+  "en": "Another great or major power has a more capable AI system than ours.",
+  "de": "Eine andere Groß- oder Mittelmacht hat ein leistungsfähigeres KI-System als wir."
+ },
+ "te_fai_first_superintelligence_desc": {
+  "en": "We were the first country to build a superintelligence and keep it under control.",
+  "de": "Wir waren das erste Land, das eine Superintelligenz gebaut und unter Kontrolle gehalten hat."
+ },
+ "te_fai_frontier_systems_desc": {
+  "en": "Our laboratories and staffs work with our own most capable AI systems.",
+  "de": "Unsere Labore und Stäbe arbeiten mit unseren eigenen leistungsfähigsten KI-Systemen."
+ },
+ "te_fai_help_button_desc": {
+  "en": "Ask every country that knows such systems for its engineers.",
+  "de": "Jedes Land, das solche Systeme kennt, um seine Ingenieure bitten."
+ },
+ "te_fai_loss_of_control_desc": {
+  "en": "An AI system we do not control is spreading through our networks.",
+  "de": "Ein KI-System, das wir nicht kontrollieren, breitet sich durch unsere Netze aus."
+ },
+ "te_fai_machine_administration_desc": {
+  "en": "An AI system we do not control assigns our officials their work.",
+  "de": "Ein KI-System, das wir nicht kontrollieren, teilt unseren Beamten ihre Arbeit zu."
+ },
+ "te_fai_pause_button_desc": {
+  "en": "Stop training stronger systems and study the ones we have.",
+  "de": "Das Training stärkerer Systeme einstellen und jene untersuchen, die wir haben."
+ },
+ "te_fai_public_alarm_desc": {
+  "en": "The public doubts that we can control the AI systems we are building.",
+  "de": "Die Öffentlichkeit zweifelt daran, dass wir die KI-Systeme, die wir bauen, kontrollieren können."
+ },
+ "te_fai_quiet_button_desc": {
+  "en": "Isolate the systems we know it has reached, with our own people and no help from abroad.",
+  "de": "Die Systeme isolieren, von denen wir wissen, dass es sie erreicht hat, mit eigenen Leuten und ohne Hilfe aus dem Ausland."
+ },
+ "te_fai_race_button_desc": {
+  "en": "Put almost everything into capability. Control falls behind quickly.",
+  "de": "Fast alles in die Leistungsfähigkeit stecken. Die Kontrolle fällt rasch zurück."
+ },
+ "te_fai_release_halted_desc": {
+  "en": "We stopped the release of an AI system to study what it had done.",
+  "de": "Wir haben die Freigabe eines KI-Systems gestoppt, um zu untersuchen, was es getan hat."
+ },
+ "te_fai_research_paused_desc": {
+  "en": "We have told our laboratories to stop training stronger AI systems.",
+  "de": "Wir haben unsere Labore angewiesen, keine stärkeren KI-Systeme mehr zu trainieren."
+ },
+ "te_fai_safety_accord": {
+  "en": "AI Safety Accord",
+  "de": "KI-Sicherheitsabkommen"
+ },
+ "te_fai_safety_accord_article_short_desc": {
+  "en": "Both countries slow their AI race and share their safety research",
+  "de": "Beide Länder bremsen ihren KI-Wettlauf und teilen ihre Sicherheitsforschung"
+ },
+ "te_fai_safety_accord_desc": {
+  "en": "Two countries agree to build their AI systems more slowly and to tell each other how they keep them under control.",
+  "de": "Zwei Länder kommen überein, ihre KI-Systeme langsamer zu bauen und einander mitzuteilen, wie sie sie unter Kontrolle halten."
+ },
+ "te_fai_safety_accord_effects_desc": {
+  "en": "• AI [concept_te_fai_capability] grows 10% slower and [concept_te_fai_control] 25% faster in both countries, however many of these accords they hold.\\n• Both learn twice as much from the country with the best control.\\n• [concept_te_fai_alarm] falls by 4 a month.\\n• Neither can choose $te_fai_race_button$, nor for six months after its last accord ends.\\n• Improves relations over time (at most +20).\\n• Ends if the two countries go to war.",
+  "de": "• Die [concept_te_fai_capability] der KI wächst in beiden Ländern 10% langsamer und die [concept_te_fai_control] 25% schneller, gleich wie viele dieser Abkommen sie halten.\\n• Beide lernen doppelt so viel von dem Land mit der besten Kontrolle.\\n• Die [concept_te_fai_alarm] sinkt um 4 im Monat.\\n• Keines kann $te_fai_race_button$ wählen, auch nicht sechs Monate nach Ende seines letzten Abkommens.\\n• Verbessert die Beziehungen mit der Zeit (höchstens +20).\\n• Endet, wenn die beiden Länder Krieg gegeneinander führen."
+ },
+ "te_fai_safety_button_desc": {
+  "en": "Release nothing our own evaluators have not passed. Capability rises more slowly.",
+  "de": "Nichts freigeben, was unsere eigenen Prüfer nicht durchgelassen haben. Die Leistungsfähigkeit steigt langsamer."
+ },
+ "te_fai_shared_with_us_desc": {
+  "en": "Another country lets our researchers put questions to its superintelligence.",
+  "de": "Ein anderes Land lässt unsere Forscher seiner Superintelligenz Fragen stellen."
+ },
+ "te_fai_shut_down_button_desc": {
+  "en": "Cut power to every data center in the country and restart from clean machines.",
+  "de": "Jedem Rechenzentrum im Land den Strom abstellen und mit sauberen Maschinen neu beginnen."
+ },
+ "te_fai_shut_it_down_desc": {
+  "en": "We have cut power to our data centers to stop an AI system from spreading.",
+  "de": "Wir haben unseren Rechenzentren den Strom abgestellt, um die Ausbreitung eines KI-Systems zu stoppen."
+ },
+ "te_fai_spillover": {
+  "en": "A Crisis Abroad",
+  "de": "Eine Krise im Ausland"
+ },
+ "te_fai_spillover_desc": {
+  "en": "An AI system that another country does not control is reaching our automated industry.",
+  "de": "Ein KI-System, das ein anderes Land nicht kontrolliert, greift auf unsere automatisierte Industrie über."
+ },
+ "te_fai_use_advantage_desc": {
+  "en": "Our superintelligence works for our government alone.",
+  "de": "Unsere Superintelligenz arbeitet allein für unsere Regierung."
+ },
+ "te_fai_use_service_desc": {
+  "en": "Our superintelligence works in our hospitals, schools and offices.",
+  "de": "Unsere Superintelligenz arbeitet in unseren Krankenhäusern, Schulen und Büros."
+ },
+ "te_fai_use_shared_desc": {
+  "en": "Our superintelligence answers any country that asks.",
+  "de": "Unsere Superintelligenz antwortet jedem Land, das fragt."
+ },
  "te_fric_friction": {
   "en": "Cultural Friction",
   "de": "Kulturelle Reibung"
@@ -14446,6 +14950,34 @@
  "te_history_untracked": {
   "en": "#lore History is kept only for played countries and major powers.#!",
   "de": "#lore Die Geschichte wird nur für gespielte Länder und Mittelmächte geführt.#!"
+ },
+ "te_ins_bitter_peace_modifier_desc": {
+  "en": "People here fought us while we occupied their land. The peace gave us the state, and they have not accepted it.",
+  "de": "Die Menschen hier haben gegen uns gekämpft, während wir ihr Land besetzt hielten. Der Frieden hat uns den Staat gegeben, und sie haben ihn nicht angenommen."
+ },
+ "te_ins_occupation_bar_desc": {
+  "en": "The highest Resistance in any country we occupy",
+  "de": "Der höchste Widerstand in einem Land, das wir besetzen"
+ },
+ "te_ins_pacification_modifier_desc": {
+  "en": "We are governing occupied land as well as our own.",
+  "de": "Wir regieren neben unserem eigenen auch besetztes Land."
+ },
+ "te_ins_peoples_war_cost_modifier_desc": {
+  "en": "Every village has rifles, and the tax collector is no longer the only one with armed men.",
+  "de": "Jedes Dorf hat Gewehre, und der Steuereintreiber ist nicht mehr der einzige, der Bewaffnete bei sich hat."
+ },
+ "te_ins_peoples_war_modifier_desc": {
+  "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
+  "de": "Kämpfer in den besetzten Gebieten halten den Vormarsch des Feindes auf und führen unsere eigenen Armeen."
+ },
+ "te_ins_resistance_bar_desc": {
+  "en": "How strongly occupied land fights the occupier",
+  "de": "Wie stark sich besetztes Land gegen den Besatzer wehrt"
+ },
+ "te_ins_strain_modifier_desc": {
+  "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
+  "de": "Unsere Nachschubzüge werden angegriffen, und unsere Soldaten finden in den Gebieten, die wir besetzen, keine Ruhe."
  },
  "te_jmap_area": {
   "en": "Area",
@@ -14819,6 +15351,110 @@
   "en": "We added judges who will rule our way. The courts challenge nothing, and the public trusts them less.",
   "de": "Wir haben Richter hinzugefügt, die in unserem Sinne urteilen werden. Die Gerichte beanstanden nichts, und die Öffentlichkeit vertraut ihnen weniger."
  },
+ "te_jud_lc_leaned_desc": {
+  "en": "We had a word with the judges about a case, they ruled against us, and the newspapers learned of it.",
+  "de": "Wir haben mit den Richtern über einen Fall gesprochen, sie haben gegen uns entschieden, und die Zeitungen haben davon erfahren."
+ },
+ "te_jud_lc_p_archive_no_desc": {
+  "en": "The highest court let the government stop a newspaper from printing a secret history.",
+  "de": "Das oberste Gericht hat der Regierung erlaubt, eine Zeitung am Abdruck einer geheimen Geschichte zu hindern."
+ },
+ "te_jud_lc_p_archive_up_desc": {
+  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
+  "de": "Das oberste Gericht hat entschieden, dass die Regierung eine Zeitung nicht am Abdruck einer geheimen Geschichte hindern darf."
+ },
+ "te_jud_lc_p_climate_no_desc": {
+  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
+  "de": "Das oberste Gericht hat entschieden, dass es Sache der Regierung ist, wie der Gefahr eines sich erwärmenden Klimas zu begegnen ist."
+ },
+ "te_jud_lc_p_climate_up_desc": {
+  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
+  "de": "Das oberste Gericht hat die Regierung angewiesen, die Emissionen zu senken, die ihre Bürger gefährden."
+ },
+ "te_jud_lc_p_dossier_no_desc": {
+  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
+  "de": "Das oberste Gericht hat zugelassen, dass ein Kriegsgericht einen Offizier aufgrund von Beweisen verurteilt, die die Verteidigung nie gesehen hat."
+ },
+ "te_jud_lc_p_dossier_up_desc": {
+  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
+  "de": "Das oberste Gericht hat eine Verurteilung aufgehoben, die auf Beweisen beruhte, die die Verteidigung nie gesehen hat."
+ },
+ "te_jud_lc_p_formula_no_desc": {
+  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
+  "de": "Das oberste Gericht hat entschieden, dass ein Unternehmen geheim halten darf, wie sein Modell einen Angeklagten bewertet."
+ },
+ "te_jud_lc_p_formula_up_desc": {
+  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
+  "de": "Das oberste Gericht hat entschieden, dass ein Angeklagter das Modell prüfen darf, das an seinem Strafmaß mitgewirkt hat."
+ },
+ "te_jud_lc_p_gold_no_desc": {
+  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
+  "de": "Das oberste Gericht hat entschieden, dass Anleihen, die Gold versprachen, in Papier bezahlt werden dürfen."
+ },
+ "te_jud_lc_p_gold_up_desc": {
+  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
+  "de": "Das oberste Gericht hat entschieden, dass Anleihen, die Gold versprachen, zum Goldwert bezahlt werden müssen."
+ },
+ "te_jud_lc_p_schools_no_desc": {
+  "en": "The highest court ruled that the state may send children to separate schools by descent.",
+  "de": "Das oberste Gericht hat entschieden, dass der Staat Kinder nach Abstammung auf getrennte Schulen schicken darf."
+ },
+ "te_jud_lc_p_schools_up_desc": {
+  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
+  "de": "Das oberste Gericht hat entschieden, dass der Staat Kinder nicht nach Abstammung auf getrennte Schulen schicken darf."
+ },
+ "te_jud_lc_p_seizure_no_desc": {
+  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
+  "de": "Das oberste Gericht hat entschieden, dass die Regierung ein Werk beschlagnahmen darf, auf das ihre Armeen angewiesen sind."
+ },
+ "te_jud_lc_p_seizure_up_desc": {
+  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
+  "de": "Das oberste Gericht hat entschieden, dass die Regierung ein Werk nicht ohne ein Gesetz beschlagnahmen darf, das dies erlaubt."
+ },
+ "te_jud_lc_p_shift_no_desc": {
+  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
+  "de": "Das oberste Gericht hat entschieden, dass eine Firma den Arbeitern, die ihre Maschinen ersetzen, nichts weiter schuldet."
+ },
+ "te_jud_lc_p_shift_up_desc": {
+  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
+  "de": "Das oberste Gericht hat entschieden, dass eine Firma den Arbeitern, deren Fertigkeiten ihre Maschinen erlernt haben, einen Anteil schuldet."
+ },
+ "te_jud_lc_p_strike_no_desc": {
+  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
+  "de": "Das oberste Gericht hat entschieden, dass eine Gewerkschaft nicht für die Verluste aufkommen muss, die ihr Streik verursacht."
+ },
+ "te_jud_lc_p_strike_up_desc": {
+  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
+  "de": "Das oberste Gericht hat entschieden, dass eine Gewerkschaft für die Verluste aufkommen muss, die ihr Streik verursacht."
+ },
+ "te_jud_lc_p_title_no_desc": {
+  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
+  "de": "Das oberste Gericht hat entschieden, dass kein Anrecht auf Land die Ankunft des staatlichen Rechts überdauert hat."
+ },
+ "te_jud_lc_p_title_up_desc": {
+  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
+  "de": "Das oberste Gericht hat entschieden, dass ein Volk sein Anrecht auf das Land behielt, als das staatliche Recht kam."
+ },
+ "te_jud_lc_p_trust_no_desc": {
+  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
+  "de": "Das oberste Gericht hat entschieden, dass ein Unternehmen kein Gesetz bricht, wenn es wächst, bis es seinen Geschäftszweig beherrscht."
+ },
+ "te_jud_lc_p_trust_up_desc": {
+  "en": "The highest court ordered a trust divided into separate companies.",
+  "de": "Das oberste Gericht hat die Aufteilung eines Trusts in getrennte Unternehmen angeordnet."
+ },
+ "te_jud_lc_p_warrant_no_desc": {
+  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
+  "de": "Das oberste Gericht hat entschieden, dass die Polizei für die Unterlagen, die ein Unternehmen über seine Kunden führt, keinen Durchsuchungsbefehl braucht."
+ },
+ "te_jud_lc_p_warrant_up_desc": {
+  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
+  "de": "Das oberste Gericht hat entschieden, dass die Polizei einen Durchsuchungsbefehl braucht, um die Aufzeichnungen darüber zu lesen, wo ein Mensch gewesen ist."
+ },
+ "te_jud_lc_statute_desc": {
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
+  "de": "Wir haben ein Gesetz verabschiedet, um ein Urteil des obersten Gerichts aufzuheben, und dabei viel von unserem Ansehen bei der Legislative verbraucht."
+ },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
   "de": "Bürger, die das Gesetz lesen, wissen, wann es gebrochen wird, und ein Gericht, das für sie urteilt, hat Leser hinter sich."
@@ -14875,6 +15511,82 @@
   "en": "The courts' standing with the public and with lenders, in proportion to our [concept_judicial_independence] (now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!).",
   "de": "Das Ansehen der Gerichte bei der Öffentlichkeit und bei Kreditgebern, im Verhältnis zu unserer [concept_judicial_independence] (derzeit #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!)."
  },
+ "te_leg_amended_against_desc": {
+  "en": "The government accepted the opposition's changes to a law this group had fought for.",
+  "de": "Die Regierung hat die Änderungen der Opposition an einem Gesetz angenommen, für das diese Gruppe gekämpft hatte."
+ },
+ "te_leg_confidence_lost_desc": {
+  "en": "The government staked its existence on a law that never passed.",
+  "de": "Die Regierung hat ihre Existenz an ein Gesetz geknüpft, das nie verabschiedet wurde."
+ },
+ "te_leg_confidence_won_desc": {
+  "en": "The government staked its existence on a law, and the chamber passed it.",
+  "de": "Die Regierung hat ihre Existenz an ein Gesetz geknüpft, und die Kammer hat es verabschiedet."
+ },
+ "te_leg_debate_amended_desc": {
+  "en": "Some of the bill's opponents wrote part of it, and will vote for it.",
+  "de": "Einige Gegner der Vorlage haben an ihr mitgeschrieben und werden für sie stimmen."
+ },
+ "te_leg_debate_closed_desc": {
+  "en": "The government ended the speeches and brought the bill to a vote.",
+  "de": "Die Regierung hat die Reden beendet und die Vorlage zur Abstimmung gebracht."
+ },
+ "te_leg_debate_cut_desc": {
+  "en": "The government ended a debate while members were still waiting to speak.",
+  "de": "Die Regierung hat eine Debatte beendet, während Mitglieder noch auf ihre Redezeit warteten."
+ },
+ "te_leg_debate_heard_desc": {
+  "en": "The bill waits while the members on the speakers' list take their turns.",
+  "de": "Die Vorlage wartet, während die Mitglieder auf der Rednerliste nacheinander zu Wort kommen."
+ },
+ "te_leg_dissolved": {
+  "en": "Early Dissolution",
+  "de": "Vorzeitige Auflösung"
+ },
+ "te_leg_dissolved_desc": {
+  "en": "The government sent the members home before their time to suit itself.",
+  "de": "Die Regierung hat die Mitglieder vor Ablauf ihrer Zeit nach Hause geschickt, wie es ihr passte."
+ },
+ "te_leg_division": {
+  "en": "Division in the Chamber",
+  "de": "Spaltung in der Kammer"
+ },
+ "te_leg_division_desc": {
+  "en": "The [concept_te_legislature] stands apart from the country on the bill before it. When its members favor the bill more than the country does, the bill is more likely to pass.",
+  "de": "Die [concept_te_legislature] steht bei der vorliegenden Vorlage abseits des Landes. Wenn ihre Mitglieder die Vorlage stärker befürworten als das Land, wird diese wahrscheinlicher verabschiedet."
+ },
+ "te_leg_favor": {
+  "en": "Favor Owed by the Government",
+  "de": "Gefallen, den die Regierung schuldet"
+ },
+ "te_leg_favor_desc": {
+  "en": "These members gave us their votes in return for public money in their districts. Their supporters know who won it for them.",
+  "de": "Diese Mitglieder haben uns ihre Stimmen für öffentliches Geld in ihren Wahlkreisen gegeben. Ihre Anhänger wissen, wer es für sie errungen hat."
+ },
+ "te_leg_motion_defied_desc": {
+  "en": "The chamber voted that it had no confidence in the government, and the government stayed.",
+  "de": "Die Kammer hat der Regierung das Vertrauen entzogen, und die Regierung ist geblieben."
+ },
+ "te_leg_threatened": {
+  "en": "Threatened by the Whips",
+  "de": "Von den Einpeitschern bedroht"
+ },
+ "te_leg_threatened_desc": {
+  "en": "Members who meant to leave the government's benches were told what it would cost them.",
+  "de": "Mitgliedern, die die Regierungsbänke verlassen wollten, wurde gesagt, was es sie kosten würde."
+ },
+ "te_leg_whip_cost_desc": {
+  "en": "The government is spending its standing to hold its members to one line until the bill is settled.",
+  "de": "Die Regierung verbraucht ihr Ansehen, um ihre Mitglieder auf eine Linie zu halten, bis über die Vorlage entschieden ist."
+ },
+ "te_leg_whipped": {
+  "en": "Made to Vote the Government’s Way",
+  "de": "Auf Regierungslinie gezwungen"
+ },
+ "te_leg_whipped_desc": {
+  "en": "The whips made these members vote for a law their supporters dislike.",
+  "de": "Die Einpeitscher haben diese Mitglieder dazu gebracht, für ein Gesetz zu stimmen, das ihren Anhängern missfällt."
+ },
  "te_legitimacy_boost": {
   "en": "Popular Mandate Reinforced",
   "de": "Volksmandat gestärkt"
@@ -14894,6 +15606,10 @@
  "te_lum_astronauts": {
   "en": "Resident Astronauts",
   "de": "Astronauten im Land"
+ },
+ "te_lum_chief_physicist_desc": {
+  "en": "A physicist of note who lives here has agreed to lead the work on the bomb. Pacifists and humanitarians refuse.",
+  "de": "Ein namhafter Physiker, der hier lebt, hat zugestimmt, die Arbeit an der Bombe zu leiten. Pazifisten und Menschenfreunde verweigern sich."
  },
  "te_lum_find": {
   "en": "Find Talent Abroad",
@@ -15019,6 +15735,110 @@
   "en": "An anti-satellite strike destroyed our satellites. Our forces have lost their reconnaissance and links, and our space program its tracking network, until replacements are launched.",
   "de": "Ein Antisatellitenschlag hat unsere Satelliten zerstört. Unsere Streitkräfte haben ihre Aufklärung und Verbindungen verloren und unser Raumfahrtprogramm sein Verfolgungsnetz, bis Ersatz gestartet ist."
  },
+ "te_party_apra": {
+  "en": "APRA",
+  "de": "APRA"
+ },
+ "te_party_autentico": {
+  "en": "Auténtico Party",
+  "de": "Auténtico-Partei"
+ },
+ "te_party_ccf": {
+  "en": "Co-operative Commonwealth Federation",
+  "de": "Co-operative Commonwealth Federation"
+ },
+ "te_party_cdu": {
+  "en": "CDU",
+  "de": "CDU"
+ },
+ "te_party_ceda": {
+  "en": "CEDA",
+  "de": "CEDA"
+ },
+ "te_party_centre": {
+  "en": "Centre Party",
+  "de": "Zentrumspartei"
+ },
+ "te_party_copei": {
+  "en": "COPEI",
+  "de": "COPEI"
+ },
+ "te_party_country": {
+  "en": "Country Party",
+  "de": "Landpartei"
+ },
+ "te_party_fdp": {
+  "en": "FDP",
+  "de": "FDP"
+ },
+ "te_party_justicialist": {
+  "en": "Justicialist Party",
+  "de": "Justizialistische Partei"
+ },
+ "te_party_komeito": {
+  "en": "Komeito",
+  "de": "Komeito"
+ },
+ "te_party_kuomintang": {
+  "en": "Kuomintang",
+  "de": "Kuomintang"
+ },
+ "te_party_left": {
+  "en": "Left Party",
+  "de": "Linkspartei"
+ },
+ "te_party_libertarian": {
+  "en": "Libertarian Party",
+  "de": "Libertäre Partei"
+ },
+ "te_party_nacionalista": {
+  "en": "Nacionalista Party",
+  "de": "Nacionalista-Partei"
+ },
+ "te_party_nationalist": {
+  "en": "Nationalist Party",
+  "de": "Nationalistische Partei"
+ },
+ "te_party_pasok": {
+  "en": "PASOK",
+  "de": "PASOK"
+ },
+ "te_party_prohibition": {
+  "en": "Prohibition Party",
+  "de": "Prohibitionspartei"
+ },
+ "te_party_sfio": {
+  "en": "SFIO",
+  "de": "SFIO"
+ },
+ "te_party_smallholders": {
+  "en": "Independent Smallholders’ Party",
+  "de": "Unabhängige Kleinlandwirtepartei"
+ },
+ "te_party_socialist": {
+  "en": "Socialist Party",
+  "de": "Sozialistenpartei"
+ },
+ "te_party_united": {
+  "en": "United Party",
+  "de": "Vereinigte Partei"
+ },
+ "te_party_vvd": {
+  "en": "VVD",
+  "de": "VVD"
+ },
+ "te_party_wafd": {
+  "en": "Wafd Party",
+  "de": "Wafd-Partei"
+ },
+ "te_party_workers": {
+  "en": "Workers’ Party",
+  "de": "Arbeiterpartei"
+ },
+ "te_party_yabloko": {
+  "en": "Yabloko",
+  "de": "Jabloko"
+ },
  "te_pb_summit_ambassadors_desc": {
   "en": "The bloc's ambassadors now coordinate their work, and every member's diplomacy goes further for it.",
   "de": "Die Botschafter des Blocks koordinieren nun ihre Arbeit, und die Diplomatie jedes Mitglieds reicht dadurch weiter."
@@ -15090,6 +15910,50 @@
  "te_political_commissars_indoctrination_desc": {
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "de": "Parteikommissare in jeder Einheit schulen die Truppen und durch sie deren Familien in Loyalität zur Regierung. Skaliert mit dem Anteil Ihrer regulären Bataillone, die unter $pm_political_commissars$ ausgebildet werden."
+ },
+ "te_px_arms_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] liefert uns keine Waffen mehr."
+ },
+ "te_px_arms_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending us arms and money for our war.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] schickt uns Waffen und Geld für unseren Krieg."
+ },
+ "te_px_arms_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped sending arms to [TARGET_COUNTRY.GetName].",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] liefert keine Waffen mehr an [TARGET_COUNTRY.GetAltName('AKK')]."
+ },
+ "te_px_arms_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to [TARGET_COUNTRY.GetName] for its war.",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] schickt Waffen und Geld an [TARGET_COUNTRY.GetAltName('AKK')] für dessen Krieg."
+ },
+ "te_px_arms_action_desc": {
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
+  "de": "Ein Land im Krieg bewaffnen, ohne in den Krieg einzutreten. Solange der Krieg dauert, kämpft die Armee des belieferten Landes mit Ausländischen Waffen, und seine [concept_treasury] erhält jeden Monat Geld aus unserer. Jeder kann sehen, wer sie schickt. Ein Land kann jeweils nur ein anderes Land bewaffnen."
+ },
+ "te_px_arms_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
+  "de": "[COUNTRY.GetAdjectiveNoFlag|U]es Land liefert Waffen an [TARGET_COUNTRY.GetAltName('AKK')]"
+ },
+ "te_px_arms_action_effect_desc_global": {
+  "en": "Arms a country at war",
+  "de": "Bewaffnet ein Land im Krieg"
+ },
+ "te_px_arms_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] sends arms to [TARGET_COUNTRY.GetName]",
+  "de": "[COUNTRY.GetAltName('NOM')|U] liefert Waffen an [TARGET_COUNTRY.GetAltName('AKK')]"
+ },
+ "te_px_defied_modifier_desc": {
+  "en": "We told a foreign government to stop arming our enemy, and it refused in public.",
+  "de": "Wir haben eine fremde Regierung aufgefordert, unseren Feind nicht länger zu bewaffnen, und sie hat sich öffentlich geweigert."
+ },
+ "te_px_foreign_arms_modifier_desc": {
+  "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
+  "de": "Länder außerhalb unseres Krieges schicken uns Waffen, Munition und Ausbilder."
+ },
+ "te_px_yielded_modifier_desc": {
+  "en": "We stopped arming a country at war because its enemy told us to.",
+  "de": "Wir haben aufgehört, ein Land im Krieg zu bewaffnen, weil dessen Feind es von uns verlangt hat."
  },
  "te_rb_audit": {
   "en": "Regional Audit",
@@ -15230,6 +16094,10 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "de": "Ein Forschungsverbund hat dieses Land mit einem $te_rc_technology_embargo$ belegt. Seine [concept_technology_spread] ist gesenkt, solange das Embargo andauert, und zwar umso stärker, je größer der Anteil des Blocks an der weltweiten [concept_innovation] ist."
+ },
+ "te_regimental_chaplains_ministry_desc": {
+  "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
+  "de": "In jedem Regiment dient ein Feldgeistlicher, leitet dessen Gebete und schreibt an die Familien der Toten. Skaliert mit dem Anteil der Bataillone, die einen haben."
  },
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
@@ -15430,6 +16298,22 @@
  "te_seabed_tender_inquiry_desc": {
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "de": "Die Versorgungsflotte der Mine liegt im Hafen, während eine Untersuchung den Verlust eines ihrer Schiffe klärt."
+ },
+ "te_security_cooperation": {
+  "en": "Security Cooperation",
+  "de": "Sicherheitszusammenarbeit"
+ },
+ "te_security_cooperation_article_short_desc": {
+  "en": "Both countries will warn each other of extremists",
+  "de": "Beide Länder werden einander vor Extremisten warnen"
+ },
+ "te_security_cooperation_desc": {
+  "en": "A mutual agreement between the police forces of two countries to pass on what they learn about extremists who work across borders.",
+  "de": "Eine gegenseitige Vereinbarung zwischen den Polizeikräften zweier Länder, weiterzugeben, was sie über grenzüberschreitend tätige Extremisten erfahren."
+ },
+ "te_security_cooperation_effects_desc": {
+  "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
+  "de": "• $te_security_cooperation_tt$\\n• Verbessert die Beziehungen mit der Zeit (höchstens +40).\\n• Endet, wenn die beiden Länder Krieg gegeneinander führen."
  },
  "te_soldiers_caste": {
   "en": "Soldiers",

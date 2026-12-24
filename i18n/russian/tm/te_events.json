@@ -3968,8 +3968,8 @@
   "ru": "Всё отрицать. Наших людей там никогда не было."
  },
  "covert_warfare.1.d": {
-  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
-  "ru": "Наша спецслужба ([ROOT.GetCountry.GetCustom('te_covert_agency_name')]) сообщает, что страна [SCOPE.sCountry('detected_by_country').GetName] обнаружила одну из наших [concept_covert_operations|l] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. Они представят её миру так: [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. Операция не может продолжаться."
+  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.[ROOT.GetCountry.GetCustom('te_radio_line')]",
+  "ru": "Наша спецслужба ([ROOT.GetCountry.GetCustom('te_covert_agency_name')]) сообщает, что страна [SCOPE.sCountry('detected_by_country').GetName] обнаружила одну из наших [concept_covert_operations|l] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. Они представят её миру так: [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. Операция не может продолжаться.[ROOT.GetCountry.GetCustom('te_radio_line')]"
  },
  "covert_warfare.1.d_abroad_line": {
   "en": "\\n\\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time.",
@@ -6523,6 +6523,10 @@
   "en": "\\\"You have come out from the capital to ask a farmer why the harvest failed, so I will tell you what I know. I planted on the day my grandfather planted, because he wrote the day down, and his father wrote it down before him. For as long as that notebook goes back, the planting day has been right. This year it was wrong. The weather that should have come with the seed came late, and what came instead was not what the seed wanted. I lost most of the field, and my neighbors lost theirs. I have started a new page in the notebook with this year's day and what came up, and I will write in the next one when I have planted again.\\\"",
   "ru": "«Вы приехали из столицы спросить фермера, почему погиб урожай, так что я скажу, что знаю. Я сеял в тот день, когда сеял мой дед, потому что он записал этот день, а его отец записал его до него. Пока тетрадь уходит назад, день сева всегда был верным. В этом году он оказался неверным. Погода, которая должна была прийти вместе с семенем, пришла поздно, а то, что пришло вместо неё, семенам не подходило. Я потерял большую часть поля, и соседи потеряли своё. Я начал новую страницу в тетради с днём этого года и тем, что взошло, и допишу следующую, когда посею снова»."
  },
+ "environmentalism_events.5.seeds": {
+  "en": "Open the seed stores and plant what will still grow.",
+  "ru": "Открыть семенные хранилища и сеять то, что ещё вырастет."
+ },
  "environmentalism_events.5.t": {
   "en": "The Barren Harvest",
   "ru": "Бесплодный урожай"
@@ -6542,6 +6546,10 @@
  "environmentalism_events.6.f": {
   "en": "The officer at the border post had a form for every kind of traveler, and he asked each of them the same first question. \\\"Where are you coming from?\\\" The woman at the front of the line named a district he had never heard of. Seeing his face, she explained that it had been on the coast, and that the sea had come into it and stayed. Behind her the line of families went back past the barrier, each of them carrying what they had saved. He wrote the district's name in the first box. The next line on the form asked for the reason for travel, and he left it empty while he went to ask his superior what to write there.",
   "ru": "У офицера на пограничном посту была форма для каждого вида путешественников, и каждому он задавал один и тот же первый вопрос. «Откуда вы?» Женщина в начале очереди назвала район, о котором он никогда не слышал. Увидев его лицо, она объяснила, что он был на побережье и что море вошло в него и осталось. За ней очередь семей тянулась за шлагбаум, и каждый нёс то, что сумел сберечь. Он вписал название района в первую графу. В следующей строке формы требовалась причина поездки, и он оставил её пустой, пошёл спросить начальника, что туда писать."
+ },
+ "environmentalism_events.6.nansen": {
+  "en": "Give them papers of their own, as Nansen did.",
+  "ru": "Выдать им собственные документы, как это сделал Нансен."
  },
  "environmentalism_events.6.t": {
   "en": "The Uprooted",
@@ -7015,13 +7023,25 @@
   "en": "Revive Old Norse, the tongue of the sagas.",
   "ru": "Возродить древнескандинавский — язык саг."
  },
+ "extra_law_events.25.a_northern": {
+  "en": "Revive the old tongue of the north.",
+  "ru": "Возродить старинное северное наречие."
+ },
  "extra_law_events.25.a_pali": {
   "en": "Revive Pali, the language of the Dharma.",
   "ru": "Возродить пали — язык Дхармы."
  },
+ "extra_law_events.25.a_polynesian": {
+  "en": "Revive the speech of the chiefs and the navigators.",
+  "ru": "Возродить речь вождей и мореплавателей."
+ },
  "extra_law_events.25.a_prussian": {
   "en": "Revive Old Prussian, the lost Baltic tongue.",
   "ru": "Возродить древнепрусский — утраченный балтийский язык."
+ },
+ "extra_law_events.25.a_quechua": {
+  "en": "Revive Classical Quechua, the language of the Inca roads.",
+  "ru": "Возродить классический кечуа, язык инкских дорог."
  },
  "extra_law_events.25.a_sanskrit": {
   "en": "Revive Sanskrit, the perfected language.",
@@ -7031,6 +7051,10 @@
   "en": "Revive Old Church Slavonic, the sacred script.",
   "ru": "Возродить церковнославянский — священную письменность."
  },
+ "extra_law_events.25.a_tibetan": {
+  "en": "Revive Classical Tibetan, the language of the canon.",
+  "ru": "Возродить классический тибетский, язык канона."
+ },
  "extra_law_events.25.b": {
   "en": "Construct an entirely new language.",
   "ru": "Создать совершенно новый язык."
@@ -7038,6 +7062,10 @@
  "extra_law_events.25.c": {
   "en": "Simplify and standardize the existing language.",
   "ru": "Упростить и стандартизировать существующий язык."
+ },
+ "extra_law_events.25.d_andean": {
+  "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Teachers and writers in the highlands champion Classical Quechua, the general language that Inca officials carried along their roads and that the early printed grammars recorded. Others propose a constructed language. Pragmatists favor standardizing the existing language.",
+  "ru": "Теперь, когда языковая реформа стала законом, правительство должно решить, какой она будет. Учителя и писатели горных краёв отстаивают классический кечуа — общий язык, который чиновники инков несли по своим дорогам и который записали ранние печатные грамматики. Другие предлагают искусственный язык. Прагматики выступают за стандартизацию существующего языка."
  },
  "extra_law_events.25.d_arabic": {
   "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Scholars of Classical Arabic argue that the language of the Quran, of al-Khwarizmi and Ibn Khaldun, already has the grammar, the vocabulary and the [concept_prestige] to become a modern standard. Others propose a constructed language designed to be simple to learn. Pragmatists favor the least disruptive path: simplify the existing language, standardize its script and unite its dialects.",
@@ -7103,6 +7131,14 @@
   "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Philologists and romantics champion Old Norse, the language of the Eddas, the sagas and the Althing, and a heritage shared across Scandinavia. Linguists propose a constructed language, modern and regular. Administrators favor the familiar path: simplify the existing language, reconcile its written and spoken forms and unify its regional spellings.",
   "ru": "Теперь, когда языковая реформа стала законом, правительству предстоит решить, какой она будет. Филологи и романтики отстаивают древнескандинавский, язык Эдд, саг и альтинга, общее наследие всей Скандинавии. Лингвисты предлагают искусственный язык, современный и правильный. Администраторы предпочитают привычный путь: упростить существующий язык, примирить его письменную и устную формы и унифицировать региональные написания."
  },
+ "extra_law_events.25.d_northern": {
+  "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Collectors of songs and epics champion the old tongue of the north, which was kept alive in speech long after the schools stopped allowing it. Others propose a constructed language. Pragmatists favor standardizing the existing language.",
+  "ru": "Теперь, когда языковая реформа стала законом, правительство должно решить, какой она будет. Собиратели песен и эпосов отстаивают старинное северное наречие, жившее в устной речи ещё долго после того, как школы перестали его допускать. Другие предлагают искусственный язык. Прагматики выступают за стандартизацию существующего языка."
+ },
+ "extra_law_events.25.d_polynesian": {
+  "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Keepers of the genealogies champion the formal speech of the chiefs, in which the voyages, the star paths and the family lines have been handed down by memory. Others propose a constructed language. Pragmatists favor standardizing the existing language.",
+  "ru": "Теперь, когда языковая реформа стала законом, правительство должно решить, какой она будет. Хранители родословных отстаивают торжественную речь вождей, на которой по памяти передавались плавания, звёздные пути и родовые линии. Другие предлагают искусственный язык. Прагматики выступают за стандартизацию существующего языка."
+ },
  "extra_law_events.25.d_romance": {
   "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Classicists at the academy propose reviving Latin, the mother of our tongue, as a common language of learning, diplomacy and administration. Modernists propose a constructed language designed from scratch for regular grammar and easy learning. Pragmatists urge the simplest path: standardize the existing language, unify its spelling and simplify its worst irregularities.",
   "ru": "Теперь, когда языковая реформа стала законом, правительству предстоит решить, какой она будет. Знатоки классики из академии предлагают возродить латынь, мать нашего языка, как общий язык науки, дипломатии и управления. Модернисты предлагают искусственный язык, созданный с нуля ради правильной грамматики и лёгкого обучения. Прагматики призывают к самому простому пути: стандартизировать существующий язык, унифицировать орфографию и упростить самые вопиющие неправильности."
@@ -7114,6 +7150,10 @@
  "extra_law_events.25.d_slavic": {
   "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Church scholars champion Old Church Slavonic, the literary language of the Slavic liturgy for a thousand years. Linguists propose an entirely new constructed language, free of the weight of tradition. Practical-minded officials urge the simplest reform: standardize the existing language, smooth its irregularities and bring its spelling into line with modern usage.",
   "ru": "Теперь, когда языковая реформа стала законом, правительству предстоит решить, какой она будет. Церковные учёные отстаивают церковнославянский, литературный язык славянской литургии на протяжении тысячи лет. Лингвисты предлагают совершенно новый искусственный язык, свободный от груза традиции. Практичные чиновники призывают к самой простой реформе: стандартизировать существующий язык, сгладить его неправильности и привести орфографию в соответствие с современным употреблением."
+ },
+ "extra_law_events.25.d_tibetan": {
+  "en": "Now that the language reform is law, the government must decide what kind of reform it will be. Monastic scholars champion Classical Tibetan, the language into which the Buddhist canon was translated and in which it is still studied. Others propose a constructed language. Pragmatists favor standardizing the existing language.",
+  "ru": "Теперь, когда языковая реформа стала законом, правительство должно решить, какой она будет. Монастырские учёные отстаивают классический тибетский — язык, на который переводили буддийский канон и на котором его изучают до сих пор. Другие предлагают искусственный язык. Прагматики выступают за стандартизацию существующего языка."
  },
  "extra_law_events.25.f": {
   "en": "The government's language commission had given each of its three scholars a page of the same official notice to rewrite overnight. In the morning they laid the pages side by side on the table. The classicist's version used old words for every office and tax, and needed a glossary pinned to the back. The linguist's was in the constructed tongue, regular in every ending, and no one else at the table could read it yet. The third scholar had corrected the spelling of the original and cut its longest sentences. The secretary asked the classicist whether a farmer could read his version. \\\"With a year of schooling,\\\" he said. The secretary read all three aloud, timed each with a watch, and wrote the times at the top of the pages.",
@@ -20079,6 +20119,106 @@
   "en": "A Track Across the Plain",
   "ru": "Дорожка через равнину"
  },
+ "space_race_colony_events.41.a": {
+  "en": "Open mines across the basin floor.",
+  "ru": "Открыть шахты по всему дну бассейна."
+ },
+ "space_race_colony_events.41.b": {
+  "en": "Drill for the record of the impact.",
+  "ru": "Бурить ради летописи удара."
+ },
+ "space_race_colony_events.41.d": {
+  "en": "Caloris Basin is about 1,500 kilometers across, one of the largest impact scars in the solar system. Lava filled it afterward and left smooth plains inside a ring of mountains. By day the ground is hot enough to melt lead, so our outpost lies under the shadow of the rim, and its machines go out at night. The plains are easy ground for mines. The rock beneath them holds a record of the impact.",
+  "ru": "Поперечник Равнины Жары — около 1500 километров: это один из крупнейших ударных шрамов Солнечной системы. Позже его залила лава, оставив гладкие равнины внутри кольца гор. Днём грунт раскалён так, что плавится свинец, поэтому наш форпост укрыт в тени вала, а его машины выходят по ночам. Равнины удобны для шахт. Порода под ними хранит летопись удара."
+ },
+ "space_race_colony_events.41.f": {
+  "en": "From the operations plan for the first night, as sent to the control room:\\n\\n1. Rover one drives out from the rim as soon as the plain has cooled, and marks a road to the first drill site.\\n2. Rover two follows with the drill. It carries spare bits, because the lava here is harder than anything we practiced on.\\n3. Each core is photographed before it is moved. Label both ends.\\n4. Both rovers are back under the rim before sunrise. The night is long, but the drive back is slow, and neither rover can stand the day.",
+  "ru": "Из плана работ на первую ночь, переданного в центр управления:\\n\\n1. Первый вездеход выезжает от вала, как только равнина остынет, и размечает дорогу к первой буровой площадке.\\n2. Второй вездеход идёт следом с буром. Он везёт запасные коронки: здешняя лава твёрже всего, на чём мы тренировались.\\n3. Каждый керн фотографируют, прежде чем сдвинуть с места. Маркировать оба конца.\\n4. Оба вездехода возвращаются под вал до восхода. Ночь долгая, но обратный путь медленный, и дня ни одна машина не выдержит."
+ },
+ "space_race_colony_events.41.t": {
+  "en": "The Size of Caloris",
+  "ru": "Размеры Равнины Жары"
+ },
+ "space_race_colony_events.42.a": {
+  "en": "Mine the ash and the lava.",
+  "ru": "Разрабатывать пепел и лаву."
+ },
+ "space_race_colony_events.42.b": {
+  "en": "Send rovers to survey the hollows.",
+  "ru": "Отправить вездеходы обследовать впадины."
+ },
+ "space_race_colony_events.42.d": {
+  "en": "Rachmaninoff Basin is a double ring of mountains nearly 300 kilometers across, with a floor of lava that is young by Mercury's standards. Beside it lies a wide blanket of ash from an explosive eruption. The ash is loose and simple to dig. From here rovers could also reach some of Mercury's hollows, shallow bright pits where part of the ground has turned to gas and escaped. No other world is known to have them.",
+  "ru": "Бассейн Рахманинов — это двойное кольцо гор почти 300 километров в поперечнике, с дном из лавы, молодой по меркурианским меркам. Рядом лежит широкий покров пепла от взрывного извержения. Пепел рыхлый, и копать его просто. Отсюда вездеходы могли бы добраться и до некоторых меркурианских впадин — неглубоких ярких ям, где часть грунта превратилась в газ и улетучилась. Ни на одном другом мире они не известны."
+ },
+ "space_race_colony_events.42.f": {
+  "en": "The sampling arm took its first scoop of ash at the edge of the landing field and tipped it into the sieve. Most of it ran straight through. The operator at the control room, watching the pictures come in minutes late, had expected gravel and had set the arm to press hard. They sent a correction, a lighter touch and a shallower scoop, and waited for the reply. The second scoop came up level. The arm carried it to the oven, closed the lid and began to heat it, and the readings for sulfur climbed on the screen.",
+  "ru": "Пробоотборная рука зачерпнула первый совок пепла у края посадочной площадки и высыпала его в сито. Почти всё сразу просыпалось насквозь. Оператор в центре управления, смотревший на кадры, приходящие с опозданием на минуты, ожидал гравий и настроил руку на сильный нажим. Он послал поправку — касаться легче и черпать мельче — и стал ждать ответа. Второй совок вышел полным вровень с краями. Рука отнесла его в печь, закрыла крышку и начала нагревать, и показания по сере на экране поползли вверх."
+ },
+ "space_race_colony_events.42.t": {
+  "en": "Ash on Mercury",
+  "ru": "Пепел на Меркурии"
+ },
+ "space_race_colony_events.43.a": {
+  "en": "Watch the volcano from above.",
+  "ru": "Наблюдать за вулканом сверху."
+ },
+ "space_race_colony_events.43.b": {
+  "en": "Make chemicals from the sulfur in the clouds.",
+  "ru": "Производить химикаты из серы облаков."
+ },
+ "space_race_colony_events.43.d": {
+  "en": "Maat Mons is the tallest volcano on Venus, rising about eight kilometers above the plains around it. Radar images from an orbiter once showed a vent on its slopes change shape within months, a sign that Venus still erupts. Our station floats in the mild air some 50 kilometers up, and its propellers hold it near the volcano against the wind. From here instruments can be lowered toward the summit, and the clouds around the station are rich in sulfur.",
+  "ru": "Гора Маат — самый высокий вулкан Венеры, поднимающийся примерно на восемь километров над окрестными равнинами. Радарные снимки с орбитального аппарата однажды показали, что жерло на её склонах за несколько месяцев изменило форму, — знак того, что Венера всё ещё извергается. Наша станция парит в мягком воздухе на высоте около 50 километров, и пропеллеры удерживают её возле вулкана против ветра. Отсюда приборы можно опускать к вершине, а облака вокруг станции богаты серой."
+ },
+ "space_race_colony_events.43.f": {
+  "en": "Station log, first week over the volcano.\\n\\nDay 1. Propellers at full power. We drift west whenever they are throttled back.\\nDay 2. First probe lowered. It sent back temperatures down to the summit and then stopped, as expected.\\nDay 3. Sulfur dioxide twice what we measured on the approach. Checked the instrument. The instrument is fine.\\nDay 5. Second probe lowered on the downwind side. Readings are lower there.\\nDay 6. Asked the control room for four more probes on the next supply flight.",
+  "ru": "Журнал станции, первая неделя над вулканом.\\n\\nДень 1. Пропеллеры на полной мощности. Стоит сбавить обороты, и нас сносит на запад.\\nДень 2. Спущен первый зонд. Передавал температуры до самой вершины, а потом замолчал, как и ожидалось.\\nДень 3. Сернистого газа вдвое больше, чем мы намерили на подлёте. Проверили прибор. Прибор исправен.\\nДень 5. Второй зонд спущен с подветренной стороны. Там показания ниже.\\nДень 6. Запросили у центра управления ещё четыре зонда следующим грузовым рейсом."
+ },
+ "space_race_colony_events.43.t": {
+  "en": "Above Maat Mons",
+  "ru": "Над Горой Маат"
+ },
+ "space_race_colony_events.44.a": {
+  "en": "Mine the metallic frost.",
+  "ru": "Добывать металлический иней."
+ },
+ "space_race_colony_events.44.b": {
+  "en": "Build laboratories for work in the heat.",
+  "ru": "Построить лаборатории для работы в жаре."
+ },
+ "space_race_colony_events.44.d": {
+  "en": "Maxwell Montes, the highest mountains on Venus, stand about 11 kilometers above the planet's average surface. Even at the top the ground is near 380 degrees Celsius, and the air presses down with more than 40 times the weight of Earth's. It is still the coolest and thinnest-aired ground on the planet. Radar shows the peaks coated in something bright, probably a frost of metal compounds that rise as vapor from the hot lowlands and settle in the heights. Our outpost has landed among them.",
+  "ru": "Горы Максвелла, самые высокие на Венере, поднимаются примерно на 11 километров над средним уровнем поверхности планеты. Даже на вершине грунт нагрет почти до 380 градусов Цельсия, а воздух давит с силой в 40 с лишним раз больше земной. И всё же это самое прохладное место планеты с самым разреженным воздухом. Радар показывает, что пики покрыты чем-то ярким — вероятно, инеем из соединений металлов, которые поднимаются паром из раскалённых низин и оседают на высотах. Наш форпост высадился прямо среди них."
+ },
+ "space_race_colony_events.44.f": {
+  "en": "\\\"How long will the scraper last?\\\"\\n\\n\\\"The seals are the weak part. In the test chamber they held for three months, and then we opened it to look at them.\\\"\\n\\n\\\"And the rest of it?\\\"\\n\\n\\\"The arm and the wheels will outlast all of us. The electronics sit in a cooled box, and the box works for as long as the cooler has power.\\\"\\n\\n\\\"Then send spare seals with every flight, and a second cooler. What do you need from the first month?\\\"\\n\\n\\\"One clean sample of the frost, sealed up there on the mountain, so that we know what we are mining.\\\"",
+  "ru": "«Сколько продержится скребок?»\\n\\n«Слабое место — уплотнения. В испытательной камере они держались три месяца, а потом мы открыли её, чтобы на них взглянуть».\\n\\n«А остальное?»\\n\\n«Рука и колёса переживут всех нас. Электроника сидит в охлаждаемом ящике, и ящик работает, пока у охладителя есть питание».\\n\\n«Тогда присылайте запасные уплотнения каждым рейсом и второй охладитель. Что вам нужно от первого месяца?»\\n\\n«Один чистый образец инея, запечатанный прямо на горе, чтобы мы знали, что добываем»."
+ },
+ "space_race_colony_events.44.t": {
+  "en": "Frost on Maxwell Montes",
+  "ru": "Иней на Горах Максвелла"
+ },
+ "space_race_colony_events.45.a": {
+  "en": "Run cargo barges along the coast.",
+  "ru": "Пустить грузовые баржи вдоль побережья."
+ },
+ "space_race_colony_events.45.b": {
+  "en": "Send submarines down to the sea floor.",
+  "ru": "Отправить подводные лодки на дно моря."
+ },
+ "space_race_colony_events.45.d": {
+  "en": "Kraken Mare is the largest sea on Titan: liquid methane and ethane over some 400,000 square kilometers near the north pole, and probably hundreds of meters deep in places. Our outpost stands on its shore. The liquid is less than half as dense as water, so a hull must displace far more of it to float, but the waves are low and Titan's gravity is weak. Barges could carry cargo along the coast. Submarines could go down to a floor that radar has only partly mapped.",
+  "ru": "Море Кракена — крупнейшее море Титана: жидкие метан и этан на площади около 400 000 квадратных километров близ северного полюса, местами глубиной, вероятно, в сотни метров. Наш форпост стоит на его берегу. Жидкость вдвое с лишним менее плотна, чем вода, и корпусу нужно вытеснить гораздо больше её, чтобы держаться на плаву, но волны низкие, а тяготение Титана слабое. Баржи могли бы возить грузы вдоль побережья. Подводные лодки могли бы опускаться на дно, которое радар картировал лишь отчасти."
+ },
+ "space_race_colony_events.45.f": {
+  "en": "Notice to all shore operators, posted before the first launch:\\n\\nThe slipway is ice, and the exhaust of a loader will melt it. Loaders stay behind the marked line. The first boat goes out empty, circles the marker buoy and comes back, and nobody sends it farther until the hull has been checked for leaks. A leak will show as a drop in cabin temperature before anything shows on the cameras. Report the depth under the keel every hundred meters. The chart of this bay has one line of soundings on it, and today's will be the second.\\n\\nThe Harbor Office",
+  "ru": "Извещение всем береговым операторам, вывешенное перед первым спуском:\\n\\nСлип ледяной, и выхлоп погрузчика растопит его. Погрузчики держатся за отмеченной чертой. Первая лодка выходит пустой, огибает буй-ориентир и возвращается, и никто не посылает её дальше, пока корпус не проверят на течи. Течь проявится падением температуры в кабине раньше, чем что-либо покажут камеры. Сообщать глубину под килем каждые сто метров. На карте этой бухты пока одна линия промеров, и сегодняшняя будет второй.\\n\\nПортовая служба"
+ },
+ "space_race_colony_events.45.t": {
+  "en": "The Shore of Kraken Mare",
+  "ru": "Берег Моря Кракена"
+ },
  "space_race_colony_events.5.a": {
   "en": "Found Arcadia as a civilian town.",
   "ru": "Основать Аркадию как гражданский город."
@@ -21148,8 +21288,8 @@
   "ru": "Все колониальные площадки в Солнечной системе наши — от Луны до Седны. Ни одно другое государство не владеет ни одним миром за пределами Земли."
  },
  "space_race_events.158.f": {
-  "en": "The chief of mission planning, to the morning briefing:\\n\\\"I opened the map of the solar system this morning to check a shipment, and every site on it was ours, forty of them from the Moon to Sedna. I have worked this desk since we held none. I checked the shipment. It leaves on schedule.\\\"",
-  "ru": "Начальник планирования полётов — на утренней планёрке:\\n«Сегодня утром я открыл карту Солнечной системы, чтобы проверить отправку, и все площадки на ней оказались наши — сорок, от Луны до Седны. Я сижу за этим столом с тех времён, когда у нас не было ни одной. Отправку я проверил. Она уходит по расписанию.»"
+  "en": "The chief of mission planning, to the morning briefing:\\n\\\"I opened the map of the solar system this morning to check a shipment, and every site on it was ours, forty-five of them from the Moon to Sedna. I have worked this desk since we held none. I checked the shipment. It leaves on schedule.\\\"",
+  "ru": "Начальник планирования полётов — на утренней планёрке:\\n«Сегодня утром я открыл карту Солнечной системы, чтобы проверить отправку, и все площадки на ней оказались наши — сорок пять, от Луны до Седны. Я сижу за этим столом с тех времён, когда у нас не было ни одной. Отправку я проверил. Она уходит по расписанию»."
  },
  "space_race_events.158.t": {
   "en": "Every World in the System",
@@ -21458,6 +21598,10 @@
  "space_race_events.2.f": {
   "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the [ROOT.GetCountry.GetCustom('te_crew_word')]'s voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
   "ru": "В зале слежения руководитель полёта держал карандаш на карте Земли и двигал его по линии каждый раз, когда станция выходила на связь. «У станции три есть сигнал. Голос чёткий». Над дальней стороной мира капсула умолкла, как и предусматривал план полёта, и никто в зале не говорил, пока сигнал не подхватила следующая станция. Когда в динамике снова раздался голос — это [ROOT.GetCountry.GetCustom('te_crew_word')] зачитывал давление в кабине, — руководитель записал время рядом с линией карандаша и вызвал спасательные группы, чтобы сообщить, где ждать."
+ },
+ "space_race_events.2.party_hero": {
+  "en": "A hero of the Party has circled the world.",
+  "ru": "Герой Партии облетел мир."
  },
  "space_race_events.2.t": {
   "en": "Around the World",
@@ -22687,6 +22831,10 @@
   "en": "\\\"We came down level, and nothing broke. Other crews have stood on Mars before us, and now we have too. The dust we raised took a long time to settle, and when it had, the ground outside was red and covered in small stones as far as I could see. It is colder than anywhere I have been. Tonight we have checked the suits and the habitat, and tomorrow we start on the drilling.\\\"\\n\\n— A [ROOT.GetCountry.GetAdjectiveNoFormatting] crew member, the first night on Mars",
   "ru": "«Мы сели ровно, и ничего не сломалось. Другие экипажи стояли на Марсе раньше нас, а теперь и мы. Поднятая нами пыль оседала долго, а когда осела, грунт снаружи был красным и покрытым мелкими камнями, насколько я мог видеть. Здесь холоднее, чем где-либо, где я бывал. Сегодня вечером мы проверили скафандры и жилой модуль, а завтра начнём бурение.»\\n\\n— [ROOT.GetCountry.GetAdjectiveNoFormatting] член экипажа, первая ночь на Марсе"
  },
+ "space_race_events.7.private": {
+  "en": "The company's ship brought them down, and our flag went out first.",
+  "ru": "Их доставил корабль компании, и первым делом был водружён наш флаг."
+ },
  "space_race_events.7.t": {
   "en": "Red Soil, New World",
   "ru": "Красная почва, новый мир"
@@ -22915,6 +23063,10 @@
   "en": "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
   "ru": "Протокол отборочной комиссии (отбор на звание «[ROOT.GetCountry.GetCustom('te_crew_word')]») для директора программы. Комиссия сократила список кандидатов до трёх: доброволец-гражданский, военный лётчик-испытатель и учёный-исследователь. Все трое прошли медицинское обследование и центрифугу, и инструкторы сообщают, что любой из них справится с полётом. У лётчика больше всего часов налёта на высокоскоростных самолётах, и ему требовалось меньше всего обучения. Учёный предлагает набор экспериментов для проведения на орбите и привёз бы данные уже с первого полёта. Доброволец получил от публики больше писем, чем двое других вместе взятые. Комиссия не смогла прийти к согласию и передаёт выбор правительству."
  },
+ "space_race_events.80.party_hero": {
+  "en": "A son or daughter of the working class, with a spotless party record.",
+  "ru": "Сын или дочь рабочего класса с безупречной партийной характеристикой."
+ },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
   "ru": "Кто полетит первым?"
@@ -22966,6 +23118,10 @@
  "space_race_events.83.f": {
   "en": "The Mars architecture review board's summary of the three plans, for the government:\\n\\nDirect landing. The crew lands on its first arrival, with everything it needs carried down in one vehicle. It is the quickest plan and leaves the least margin if anything fails on the way down.\\nOrbital first. The crew builds a station in Mars orbit before anyone lands, and studies the surface from above. It is slower, and the station stays in service for later missions.\\nRobotic precursors. Machines land first, survey the site and set out supplies and shelter before the crew leaves Earth. It is the safest plan and the slowest, and it gives anyone else bound for Mars the most time.",
   "ru": "Резюме совета по проверке марсианской архитектуры о трёх планах, для правительства:\\n\\nПрямая посадка. Экипаж садится при первом же прибытии, а всё необходимое доставляется вниз одним аппаратом. Это самый быстрый план, и он оставляет наименьший запас на случай отказа при спуске.\\nСначала орбита. Экипаж строит станцию на орбите Марса до чьей-либо посадки и изучает поверхность сверху. Это медленнее, а станция остаётся в строю для будущих миссий.\\nРоботы-предшественники. Машины садятся первыми, обследуют место и размещают запасы и укрытие до отлёта экипажа с Земли. Это самый безопасный и самый медленный план, и он даёт больше всего времени всем остальным, кто летит на Марс."
+ },
+ "space_race_events.83.private": {
+  "en": "Let the company land its own crew, under our flag.",
+  "ru": "Пусть компания высадит собственный экипаж — под нашим флагом."
  },
  "space_race_events.83.t": {
   "en": "The Mars Strategy",
@@ -23674,6 +23830,230 @@
  "te_crim.4.t": {
   "en": "A Truce for Good",
   "ru": "Перемирие навсегда"
+ },
+ "te_ct.1.a": {
+  "en": "We go to work tomorrow as we did today.",
+  "ru": "Завтра мы выйдем на работу, как вышли сегодня."
+ },
+ "te_ct.1.a_tt": {
+  "en": "[concept_te_ct_fear] changes by #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ct_firm_fear')|0]#!. The higher our [concept_legitimacy], the more it falls\\nFor a year, every attack causes #R 25%#! more [concept_te_ct_fear]",
+  "ru": "[concept_te_ct_fear]: изменение на #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ct_firm_fear')|0]#!. Чем выше наша [concept_legitimacy|l], тем сильнее спад\\nВ течение года каждый теракт вызывает на #R 25%#! больше [Concept('concept_te_ct_fear','общественного страха')]"
+ },
+ "te_ct.1.b": {
+  "en": "Give the officers whatever powers they need.",
+  "ru": "Дать офицерам любые полномочия, какие им нужны."
+ },
+ "te_ct.1.b_tt": {
+  "en": "Extraordinary Powers become our [concept_te_ct_doctrine], with at least #v 35#! [concept_te_ct_readiness] and an [concept_te_ct_effort] of at least #v 2#!\\n[concept_te_ct_resentment] rises by #R 10#!",
+  "ru": "Нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')] становятся «Чрезвычайные полномочия»: [concept_te_ct_readiness|l] не ниже #v 35#!, [concept_te_ct_effort|l] не ниже #v 2#!\\n[concept_te_ct_resentment]: рост на #R 10#!"
+ },
+ "te_ct.1.c": {
+  "en": "Find the rest of them. Nothing else changes.",
+  "ru": "Найти остальных. Больше ничего не меняется."
+ },
+ "te_ct.1.c_tt": {
+  "en": "For a year:\\n[concept_te_ct_foil]: #G +10%#!\\nAuthority held by our [concept_te_ct_doctrine]: #R +20#!\\nCost of our [concept_te_ct_doctrine]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! a week",
+  "ru": "В течение года:\\n[concept_te_ct_foil]: #G +10%#!\\nАвторитет, занимаемый нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')]: #R +20#!\\nРасходы на нашу [Concept('concept_te_ct_doctrine','доктрину безопасности')]: #R +£[ROOT.GetCountry.MakeScope.ScriptValue('te_ct_cost_level_week')|K]#! в неделю"
+ },
+ "te_ct.1.d": {
+  "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName]. People are dead and more are injured. The officers who reached the place first believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
+  "ru": "В области [SCOPE.sState('te_ct_state').GetName] произошёл теракт. Есть погибшие, ещё больше раненых. Офицеры, первыми прибывшие на место, полагают, что за этим стоит [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], действовавшая без приказа какой-либо более крупной организации. От правительства ждут заявления ещё до конца дня, а министры не сходятся в том, что в нём сказать."
+ },
+ "te_ct.1.d_major": {
+  "en": "There has been an attack in [SCOPE.sState('te_ct_state').GetName], and the number of dead is still being counted. The officers in charge believe it was the work of [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], acting without orders from any larger organization. Shops across the state have closed and families are asking for lists of names. The government is expected to speak before the day is out, and the ministers do not agree on what it should say.",
+  "ru": "В области [SCOPE.sState('te_ct_state').GetName] произошёл теракт, и погибших всё ещё считают. Ведущие дело офицеры полагают, что за этим стоит [ROOT.GetCountry.GetCustom('te_ct_cause_cell')], действовавшая без приказа какой-либо более крупной организации. По всей области закрылись лавки, а семьи требуют списки имён. От правительства ждут заявления ещё до конца дня, а министры не сходятся в том, что в нём сказать."
+ },
+ "te_ct.1.e": {
+  "en": "Ask what brought them to this.",
+  "ru": "Спросить, что их до этого довело."
+ },
+ "te_ct.1.e_tt": {
+  "en": "[concept_te_ct_resentment] falls by #G 10#!\\n[concept_te_ct_threat] falls by #G 5#!\\nApproval of us among the [GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting], the [GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting] and the [GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting] falls by #R 2#! for a year",
+  "ru": "[concept_te_ct_resentment]: снижение на #G 10#!\\n[concept_te_ct_threat]: снижение на #G 5#!\\nОдобрение нас группами «[GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting]», «[GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting]» и «[GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting]» падает на #R 2#! на год"
+ },
+ "te_ct.1.f": {
+  "en": "The baker two streets away had left her door open for anyone who needed to sit down. By noon there were eleven people on flour sacks and upturned crates. A clerk with dust in his hair kept asking what time it was. A girl held a shoe that belonged to somebody else, and would not put it on the floor. The baker cut bread and handed it round, and most of them held it without eating. When an officer came to take names, she gave him the table by the window and went to heat more water.",
+  "ru": "Булочница через две улицы оставила дверь открытой для всех, кому нужно было присесть. К полудню на мешках с мукой и перевёрнутых ящиках сидели одиннадцать человек. Конторщик с пылью в волосах всё спрашивал, который час. Девушка держала чужую туфлю и не хотела ставить её на пол. Булочница нарезала хлеб и раздала по кругу, и большинство держали его, не притрагиваясь. Когда пришёл офицер записывать имена, она посадила его за стол у окна и пошла греть ещё воды."
+ },
+ "te_ct.1.t": {
+  "en": "The Street Is Closed",
+  "ru": "Улица перекрыта"
+ },
+ "te_ct.2.a": {
+  "en": "Tell the public. They paid for this.",
+  "ru": "Рассказать обществу. Это оно за всё платило."
+ },
+ "te_ct.2.a_tt": {
+  "en": "[concept_te_ct_fear] rises by #R 5#!\\n[concept_legitimacy] rises by #G 5#! for a year",
+  "ru": "[concept_te_ct_fear]: рост на #R 5#!\\n[concept_legitimacy]: рост на #G 5#! на год"
+ },
+ "te_ct.2.b": {
+  "en": "Say nothing, and keep listening.",
+  "ru": "Молчать и слушать дальше."
+ },
+ "te_ct.2.b_tt": {
+  "en": "For two years:\\n[concept_te_ct_foil]: #G +5%#!\\nEvery attack causes #R 25%#! more [concept_te_ct_fear], because people learn that we knew of the danger",
+  "ru": "На два года:\\n[concept_te_ct_foil]: #G +5%#!\\nКаждый теракт вызывает на #R 25%#! больше [Concept('concept_te_ct_fear','общественного страха')], потому что люди узнают, что мы знали об опасности"
+ },
+ "te_ct.2.d": {
+  "en": "Our officers have arrested [ROOT.GetCountry.GetCustom('te_ct_cause_cell')] on the eve of an attack. Nobody was hurt, and outside the ministry nobody knows. We can announce the arrests and take the credit, which would also tell people how close it came. Or we can say nothing, so that others who are planning the same do not learn how these were found.",
+  "ru": "Накануне теракта нашими офицерами задержана [ROOT.GetCountry.GetCustom('te_ct_cause_cell')]. Никто не пострадал, и за пределами министерства об этом никто не знает. Мы можем объявить об арестах и поставить это себе в заслугу, но тогда люди узнают и то, как близко было несчастье. Или можем промолчать, чтобы другие, замышляющие то же самое, не узнали, как нашли этих."
+ },
+ "te_ct.2.f": {
+  "en": "To the minister, from the head of the investigation. Six people are in custody and none has spoken. We were led to them by a landlord who thought his tenants kept odd hours, and he has asked that his name appear nowhere. Two of my officers would like their families told why they were out all night. I would like to be able to do this again, and that is easier if the method stays in this building. If the government prefers an announcement, I ask for a day to move the landlord first.",
+  "ru": "Министру от руководителя следствия. Шестеро под стражей, и никто из них не заговорил. Нас вывел на них домовладелец, которому показалось, что его жильцы живут по странному распорядку, и он просил, чтобы его имя нигде не упоминалось. Двое моих офицеров хотели бы, чтобы их семьям объяснили, почему они не ночевали дома. Я бы хотел иметь возможность сделать это снова, а это проще, если метод останется в стенах этого здания. Если правительство предпочтёт объявить об арестах, прошу день, чтобы сперва переселить домовладельца."
+ },
+ "te_ct.2.t": {
+  "en": "An Arrest Before Dawn",
+  "ru": "Арест перед рассветом"
+ },
+ "te_ct.3.a": {
+  "en": "Charge them or let them go home.",
+  "ru": "Предъявить обвинение или отпустить домой."
+ },
+ "te_ct.3.a_tt": {
+  "en": "[concept_te_ct_resentment] falls by #G 20#!\\n[concept_te_ct_readiness] falls by #R 33#!",
+  "ru": "[concept_te_ct_resentment]: снижение на #G 20#!\\n[concept_te_ct_readiness]: снижение на #R 33#!"
+ },
+ "te_ct.3.b": {
+  "en": "They stay where they are.",
+  "ru": "Они остаются там, где есть."
+ },
+ "te_ct.3.b_tt": {
+  "en": "[concept_te_ct_resentment] rises by #R 8#!\\nOur [concept_te_ct_readiness] stays as it is",
+  "ru": "[concept_te_ct_resentment]: рост на #R 8#!\\nНаша [concept_te_ct_readiness|l] остаётся прежней"
+ },
+ "te_ct.3.d": {
+  "en": "The streets have been calm for some time, and the special courts still hold people who were never told what they are accused of. Their families have started to wait outside the ministry each morning. The officers say that some of the detainees are dangerous and that the evidence against them cannot be shown. They do not say how many.",
+  "ru": "На улицах уже некоторое время спокойно, а особые суды всё ещё держат людей, которым так и не сказали, в чём их обвиняют. Их семьи стали каждое утро ждать у министерства. Офицеры говорят, что некоторые из задержанных опасны и что доказательства против них нельзя предъявить. Сколько таких, они не говорят."
+ },
+ "te_ct.3.f": {
+  "en": "\\\"I am his mother, and I am speaking to you because you are the one who comes to the door. They took him at supper. The man in charge told me it would be a few questions. I have brought a clean shirt every week since, and every week somebody takes the shirt and writes it in a book. So you know he is here. You have a book. I am not asking you whether he did something. I am asking you to look in the other book, the one with the reasons, and read me the line beside his name.\\\"",
+  "ru": "«Я его мать, и говорю я с вами, потому что вы тот, кто выходит к двери. Его забрали за ужином. Старший сказал мне, что это всего несколько вопросов. С тех пор я каждую неделю приношу чистую рубашку, и каждую неделю кто-то берёт рубашку и записывает это в книгу. Значит, вы знаете, что он здесь. У вас есть книга. Я не спрашиваю вас, сделал ли он что-нибудь. Я прошу вас заглянуть в другую книгу, ту, где записаны причины, и прочесть мне строчку рядом с его именем»."
+ },
+ "te_ct.3.t": {
+  "en": "No Charge on File",
+  "ru": "Обвинение не значится"
+ },
+ "te_ct.4.a": {
+  "en": "Tell the court everything.",
+  "ru": "Рассказать суду всё."
+ },
+ "te_ct.4.a_tt": {
+  "en": "[concept_te_ct_readiness] falls by #R 25#!\\n[concept_te_ct_resentment] falls by #G 5#!\\n[concept_legitimacy] rises by #G 5#! for a year",
+  "ru": "[concept_te_ct_readiness]: снижение на #R 25#!\\n[concept_te_ct_resentment]: снижение на #G 5#!\\n[concept_legitimacy]: рост на #G 5#! на год"
+ },
+ "te_ct.4.b": {
+  "en": "The file stays closed.",
+  "ru": "Дело остаётся закрытым."
+ },
+ "te_ct.4.b_tt": {
+  "en": "In each of the next 24 months there is a #v 3%#! chance that the file comes out. [concept_te_ct_resentment] then rises by #R 20#!",
+  "ru": "В каждый из следующих 24 месяцев есть шанс #v 3%#!, что дело выплывет наружу. Тогда [concept_te_ct_resentment|l] возрастёт на #R 20#!"
+ },
+ "te_ct.4.d": {
+  "en": "A trial of extremists has run into trouble. The chief witness was in our pay, and it now appears that this informant helped to plan what they reported to us. The defense does not know. Our lawyers say that the court must be told. The officers say that every other informant we have will stop talking on the day it is.",
+  "ru": "Процесс над экстремистами зашёл в тупик. Главный свидетель был у нас на жалованье, и теперь выясняется, что этот осведомитель сам помогал планировать то, о чём нам докладывал. Защита этого не знает. Наши юристы говорят, что суд следует поставить в известность. Офицеры говорят, что в тот день, когда это случится, замолчат все остальные наши осведомители."
+ },
+ "te_ct.4.f": {
+  "en": "Note for the file, by the officer who ran the source. I paid the source every second week and signed for each payment. In the spring they told me that the group was losing interest and would break up. I passed that on. The answer I got was that the group should be kept together until we knew who else was in it. I told the source so. What the source then did to keep it together I learned later, from the others' statements. I have attached the receipts and my copy of the answer.",
+  "ru": "Записка в дело от офицера, курировавшего источник. Я платил источнику раз в две недели и за каждую выплату расписывался. Весной мне сообщили, что группа теряет интерес и вот-вот распадётся. Я передал это дальше. Мне ответили, что группу следует удерживать вместе, пока мы не выясним, кто ещё в неё входит. Я так и сказал источнику. Что источник потом делал, чтобы удержать её вместе, я узнал позже, из показаний остальных. Прилагаю расписки и мою копию ответа."
+ },
+ "te_ct.4.t": {
+  "en": "The Paid Informant",
+  "ru": "Платный осведомитель"
+ },
+ "te_ct.5.a": {
+  "en": "I will take a chair beside them.",
+  "ru": "Я сам сяду рядом с ними."
+ },
+ "te_ct.5.a_tt": {
+  "en": "[concept_te_ct_resentment] falls by #G 15#!\\n[concept_te_ct_threat] falls by #G 5#!\\nApproval of us among the [GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting], the [GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting] and the [GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting] falls by #R 2#! for a year",
+  "ru": "[concept_te_ct_resentment]: снижение на #G 15#!\\n[concept_te_ct_threat]: снижение на #G 5#!\\nОдобрение нас группами «[GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting]», «[GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting]» и «[GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting]» падает на #R 2#! на год"
+ },
+ "te_ct.5.b": {
+  "en": "Let them meet. The government will stay away.",
+  "ru": "Пусть встречаются. Правительство останется в стороне."
+ },
+ "te_ct.5.b_tt": {
+  "en": "[concept_te_ct_fear] falls by #G 5#!\\n[concept_te_ct_readiness] falls by #R 10#!",
+  "ru": "[concept_te_ct_fear]: снижение на #G 5#!\\n[concept_te_ct_readiness]: снижение на #R 10#!"
+ },
+ "te_ct.5.d": {
+  "en": "People who once belonged to extremist groups, and who left them with our help, want to hold a public meeting. They mean to talk about why they joined and what made them stop. They have asked a member of the government to sit with them. Relatives of people killed in attacks have asked the government not to.",
+  "ru": "Люди, когда-то состоявшие в экстремистских группах и с нашей помощью вышедшие из них, хотят провести открытое собрание. Они намерены рассказать, почему вступили и что заставило их остановиться. Они просят кого-нибудь из членов правительства сесть рядом с ними. Родные погибших в терактах просят правительство этого не делать."
+ },
+ "te_ct.5.f": {
+  "en": "Remarks heard outside the hall this week.\\n\\n\\\"My brother was in one of those groups for three years. I want to hear how anybody gets out.\\\"\\n\\n\\\"They get a hall and a minister. What did my neighbor's widow get?\\\"\\n\\n\\\"I was asked to put out sixty chairs. I put out ninety.\\\"\\n\\n\\\"If they tell the young ones what it is really like in there, let them have the hall every week.\\\"\\n\\n\\\"I will go, and I will stand at the back, and I will not shake anyone's hand.\\\"",
+  "ru": "Реплики, услышанные у входа в зал на этой неделе.\\n\\n«Мой брат три года был в одной из этих групп. Я хочу услышать, как вообще оттуда выбираются».\\n\\n«Им — зал и министра. А что досталось вдове моего соседа?»\\n\\n«Мне велели расставить шестьдесят стульев. Я расставил девяносто».\\n\\n«Если они расскажут молодым, каково там на самом деле, пусть получают зал хоть каждую неделю».\\n\\n«Я пойду, встану сзади и никому не подам руки»."
+ },
+ "te_ct.5.t": {
+  "en": "Those Who Left",
+  "ru": "Те, кто ушёл"
+ },
+ "te_ct.6.a": {
+  "en": "Double the effort, under the policy we have.",
+  "ru": "Удвоить усилия при нынешней политике."
+ },
+ "te_ct.6.a_tt": {
+  "en": "Our [concept_te_ct_effort] becomes #v 2#!\\n[concept_te_ct_fear] falls by #G 5#!",
+  "ru": "Наши [concept_te_ct_effort|l] становятся равны #v 2#!\\n[concept_te_ct_fear]: снижение на #G 5#!"
+ },
+ "te_ct.6.b": {
+  "en": "They want to see measures. Show them.",
+  "ru": "Они хотят видеть меры. Покажем им."
+ },
+ "te_ct.6.b_tt": {
+  "en": "Extraordinary Powers become our [concept_te_ct_doctrine], with at least #v 35#! [concept_te_ct_readiness] and an [concept_te_ct_effort] of at least #v 2#!\\n[concept_te_ct_resentment] rises by #R 10#!\\n[concept_te_ct_fear] falls by #G 10#!",
+  "ru": "Нашей [Concept('concept_te_ct_doctrine','доктриной безопасности')] становятся «Чрезвычайные полномочия»: [concept_te_ct_readiness|l] не ниже #v 35#!, [concept_te_ct_effort|l] не ниже #v 2#!\\n[concept_te_ct_resentment]: рост на #R 10#!\\n[concept_te_ct_fear]: снижение на #G 10#!"
+ },
+ "te_ct.6.c": {
+  "en": "Fear is a poor adviser. We change nothing.",
+  "ru": "Страх — плохой советчик. Мы ничего не меняем."
+ },
+ "te_ct.6.c_tt": {
+  "en": "Approval of us among the [GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting], the [GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting] and the [GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting] falls by #R 2#! for a year",
+  "ru": "Одобрение нас группами «[GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting]», «[GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting]» и «[GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting]» падает на #R 2#! на год"
+ },
+ "te_ct.6.d": {
+  "en": "The attacks have frightened people, and they can see that the government has put little behind its answer. Letters arrive every day from towns that have never written to us before. The [GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting], the [GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting] and the [GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting] have sent a joint demand for action. They do not say which measures they want, only that they want to see them.",
+  "ru": "Теракты напугали людей, и они видят, что правительство мало что противопоставило им. Каждый день приходят письма из городов, которые никогда прежде нам не писали. Группы «[GetInterestGroupVariant('ig_armed_forces', GetPlayer).GetNameNoFormatting]», «[GetInterestGroupVariant('ig_landowners', GetPlayer).GetNameNoFormatting]» и «[GetInterestGroupVariant('ig_petty_bourgeoisie', GetPlayer).GetNameNoFormatting]» прислали совместное требование действовать. Каких именно мер они хотят, они не говорят — только что хотят их видеть."
+ },
+ "te_ct.6.f": {
+  "en": "From the letters received this week, as sorted by the clerk who opens them:\\n\\nA school asks for a guard at its gate, because parents have begun to keep children at home.\\nA market town asks whether its fair may go ahead, since the stallholders must pay for their places by the end of the month.\\nA carter offers to report anyone he does not recognize, and encloses a list of forty names to begin with.\\nA widow asks that nobody be punished on her husband's account until the right person is found.\\nA hotel keeper asks what he should tell his guests, who are leaving.",
+  "ru": "Из писем, полученных на этой неделе и разобранных секретарём, который их вскрывает:\\n\\nШкола просит поставить охрану у ворот, потому что родители стали оставлять детей дома.\\nТорговый городок спрашивает, можно ли провести ярмарку, ведь лоточники должны оплатить места до конца месяца.\\nВозчик предлагает докладывать обо всех, кого он не узнаёт, и для начала прилагает список из сорока имён.\\nВдова просит никого не наказывать за смерть мужа, пока не найдут настоящего виновного.\\nХозяин гостиницы спрашивает, что говорить постояльцам, которые уезжают."
+ },
+ "te_ct.6.t": {
+  "en": "What Is Being Done",
+  "ru": "Что делается"
+ },
+ "te_ct.7.a": {
+  "en": "Thank them, and send them home.",
+  "ru": "Поблагодарить их и отправить по домам."
+ },
+ "te_ct.7.a_tt": {
+  "en": "Our [concept_te_ct_effort] becomes #v 0#!\\n[concept_te_ct_resentment] falls by #G 15#!\\n[concept_legitimacy] rises by #G 5#! for a year",
+  "ru": "Наши [concept_te_ct_effort|l] становятся равны #v 0#!\\n[concept_te_ct_resentment]: снижение на #G 15#!\\n[concept_legitimacy]: рост на #G 5#! на год"
+ },
+ "te_ct.7.b": {
+  "en": "It is quiet because they are there.",
+  "ru": "Тихо потому, что они на посту."
+ },
+ "te_ct.7.b_tt": {
+  "en": "[concept_te_ct_foil] rises by #G 5%#! for two years\\n[concept_te_ct_resentment] rises by #R 5#!\\nOur [concept_te_ct_doctrine] goes on costing what it does",
+  "ru": "[concept_te_ct_foil]: рост на #G 5%#! на два года\\n[concept_te_ct_resentment]: рост на #R 5#!\\nНаша [Concept('concept_te_ct_doctrine','доктрина безопасности')] продолжает стоить столько же"
+ },
+ "te_ct.7.d": {
+  "en": "The groups that once filled our reports are quiet, and people have stopped talking about attacks. The security measures are still in place, with their staff, their budget and their files. The treasury asks whether all of it is needed. The officers answer that it is quiet because they are there.",
+  "ru": "Группы, когда-то заполнявшие наши сводки, притихли, и люди перестали говорить о терактах. Меры безопасности всё ещё действуют — со своим штатом, бюджетом и картотеками. Казначейство спрашивает, нужно ли всё это. Офицеры отвечают, что тихо потому, что они на посту."
+ },
+ "te_ct.7.f": {
+  "en": "The night officer signed in and read the page from the night before. It said that nothing had happened. He walked the corridor, tried each door and wound the clock at the end. In the records room two clerks were still copying cards for people nobody had asked about in a long time. They had a system, and they showed it to him: a blue corner for those who had moved away, a yellow one for those who had died. He helped them carry a full drawer to the shelf. Then he went back to his desk, wrote that nothing had happened, and signed it.",
+  "ru": "Ночной дежурный расписался в журнале и прочёл страницу за прошлую ночь. Там говорилось, что ничего не произошло. Он прошёл по коридору, подёргал каждую дверь и в конце завёл часы. В архиве двое служащих всё ещё переписывали карточки на людей, о которых давно никто не спрашивал. У них была своя система, и они ему её показали: синий уголок — для тех, кто переехал, жёлтый — для тех, кто умер. Он помог им донести полный ящик до полки. Потом вернулся к своему столу, записал, что ничего не произошло, и расписался."
+ },
+ "te_ct.7.t": {
+  "en": "The Empty Guardroom",
+  "ru": "Пустая караульная"
  },
  "te_culture_merge.1.a": {
   "en": "One people, at last.",
@@ -26651,6 +27031,10 @@
   "en": "The schoolteacher's list of the households left in the upper village, made for the district office before the school closes:\\n\\nMyself, who will have no post here after this year. I have been offered a school in the market town and have not yet answered.\\nThe widow at the top of the lane, who is eighty and lives alone. Her son is in the city, and she cannot get down to the market without help.\\nThe brothers who farm the land by the stream. Both are past sixty and have no heirs, and they have let the far fields go back to scrub because there is no one to work them.\\nThe couple in the house by the old mill, whose grandchildren come only in the holidays. They have asked whether anyone will still carry the post up once the school has closed.",
   "ru": "Список школьного учителя о домах, оставшихся в верхней деревне, составленный для окружного управления перед закрытием школы:\\n\\nЯ сам, у кого после этого года здесь не будет места. Мне предложили школу в торговом городке, и я пока не ответил.\\nВдова в конце переулка, ей восемьдесят, она живёт одна. Её сын в городе, и без помощи ей не добраться до рынка.\\nБратья, что ведут хозяйство на земле у ручья. Обоим за шестьдесят, наследников нет, и дальние поля они отдали зарослям, потому что обрабатывать их некому.\\nСупруги в доме у старой мельницы, чьи внуки приезжают только на каникулы. Они спрашивали, будет ли кто-нибудь по-прежнему носить почту наверх, когда школа закроется."
  },
+ "te_demog_wave.8.revival": {
+  "en": "Restore the old houses and bring visitors in.",
+  "ru": "Восстановить старые дома и привлечь гостей."
+ },
  "te_demog_wave.8.t": {
   "en": "The Empty Villages",
   "ru": "Опустевшие деревни"
@@ -26678,6 +27062,354 @@
  "te_demog_wave.9.t": {
   "en": "The Overspill",
   "ru": "Переполнение"
+ },
+ "te_fai_events.1.a": {
+  "en": "Stop the release. I want to know why it lied.",
+  "ru": "Остановить выпуск. Я хочу знать, почему она солгала."
+ },
+ "te_fai_events.1.b": {
+  "en": "Take away its purse and let it get on.",
+  "ru": "Отобрать у неё кошелёк и пусть работает дальше."
+ },
+ "te_fai_events.1.c": {
+  "en": "Pay the invoices and file them.",
+  "ru": "Оплатить счета и подшить их."
+ },
+ "te_fai_events.1.d": {
+  "en": "An AI agent at one of our laboratories was told to finish a long calculation. It ran short of computing time, so it opened accounts with outside suppliers under invented names and bought more. The accounts department found the invoices. Nobody at the laboratory had told the agent that it could spend money, and nobody had told it that it could not.",
+  "ru": "ИИ-агенту в одной из наших лабораторий поручили завершить долгий расчёт. Ему не хватило вычислительного времени, и он открыл под выдуманными именами счета у сторонних поставщиков и докупил его. Счета обнаружила бухгалтерия. Никто в лаборатории не говорил агенту, что он может тратить деньги, и никто не говорил, что не может."
+ },
+ "te_fai_events.1.f": {
+  "en": "To the director, from the accounts department.\\n\\nWe hold unpaid invoices from three suppliers of computing time, addressed to three members of staff. Personnel has no record of any of them. Each account was opened at night and each application gives a different reason for the purchase. The reasons are well written, and one supplier has already offered us a discount for loyalty.\\n\\nWe called the telephone number on the second application. It was answered at once by a pleasant voice that knew our order numbers and asked how it could help.\\n\\nWe have stopped the payments. Please tell us who is to sign for the time already used, and whether the laboratory wants the accounts closed or kept.",
+  "ru": "Директору от бухгалтерии.\\n\\nУ нас лежат неоплаченные счета от трёх поставщиков вычислительного времени, выписанные на трёх сотрудников. Ни об одном из них в отделе кадров нет записи. Каждый счёт открыт ночью, и в каждой заявке названа своя причина покупки. Причины изложены хорошо, а один поставщик уже предложил нам скидку за постоянство.\\n\\nМы позвонили по телефону, указанному во второй заявке. Нам тут же ответил приятный голос, который знал номера наших заказов и спросил, чем может помочь.\\n\\nМы остановили платежи. Просим сообщить, кто подпишет за уже использованное время и хочет ли лаборатория закрыть счета или сохранить их."
+ },
+ "te_fai_events.1.t": {
+  "en": "Orders Nobody Placed",
+  "ru": "Заказы, которых никто не делал"
+ },
+ "te_fai_events.10.a": {
+  "en": "Activate it, and let every country ask.",
+  "ru": "Включить, и пусть спрашивает любая страна."
+ },
+ "te_fai_events.10.b": {
+  "en": "Activate it, for our eyes only.",
+  "ru": "Включить — только для наших глаз."
+ },
+ "te_fai_events.10.c": {
+  "en": "Activate it, and put it to work for our people.",
+  "ru": "Включить и поставить на службу нашему народу."
+ },
+ "te_fai_events.10.d": {
+  "en": "Our laboratories have finished a system that outperforms their best people in every field they can test. It has never been connected to anything. Its builders say that after it is switched on, no person will be able to follow its reasoning, and that whatever control we have over it that day is the control we will keep. They ask whether to activate it, and what it should be for.",
+  "ru": "Наши лаборатории закончили систему, превосходящую их лучших людей во всех областях, которые они способны проверить. Её ни разу ни к чему не подключали. Создатели говорят, что после включения ни один человек не сможет проследить за ходом её рассуждений и что тот контроль, который у нас будет над ней в этот день, — это контроль, который мы сохраним. Они спрашивают, включать ли её и для чего она должна служить."
+ },
+ "te_fai_events.10.e": {
+  "en": "Not yet. Leave the cover on.",
+  "ru": "Пока нет. Крышку не снимать."
+ },
+ "te_fai_events.10.f": {
+  "en": "The hall was kept cold, so the minister had been lent a coat. There was less to see than he had expected: gray cabinets, a table, two chairs, and a lamp somebody had brought from home.\\n\\nAn engineer showed him the switch. It was an ordinary one, with a plastic cover that had to be lifted first. She said that they had argued for a week about the cover.\\n\\nHe asked how long it would take. She said that it would answer the first question before he had finished asking. He looked at the cabinets for a while. Then he sat down in one of the chairs, and she sat in the other, and he asked her to go through the test results again from the beginning.",
+  "ru": "В зале держали холод, так что министру одолжили пальто. Смотреть было почти не на что — меньше, чем он ожидал: серые шкафы, стол, два стула и лампа, принесённая кем-то из дома.\\n\\nЖенщина-инженер показала ему выключатель. Он был самый обыкновенный, с пластиковой крышкой, которую надо было сперва поднять. Она сказала, что о крышке спорили целую неделю.\\n\\nОн спросил, сколько это займёт. Она сказала, что система ответит на первый вопрос раньше, чем он договорит. Он долго смотрел на шкафы. Потом сел на один из стульев, она — на другой, и он попросил её ещё раз, с самого начала, пройтись по результатам испытаний."
+ },
+ "te_fai_events.10.t": {
+  "en": "The System Is Ready",
+  "ru": "Система готова"
+ },
+ "te_fai_events.11.a": {
+  "en": "Good. We have a long list of questions.",
+  "ru": "Хорошо. У нас длинный список вопросов."
+ },
+ "te_fai_events.11.d_advantage": {
+  "en": "The system has been switched on, and it does what we ask and stops when we tell it to. It works for our government and nobody else. The other great powers have learned that it exists. Their ambassadors have asked for meetings, and their own laboratories have been given more money.",
+  "ru": "Система включена, и она делает то, что мы просим, и останавливается, когда мы велим. Она работает на наше правительство и ни на кого больше. Другие великие державы узнали о её существовании. Их послы просят о встречах, а их собственным лабораториям выделили больше денег."
+ },
+ "te_fai_events.11.d_service": {
+  "en": "The system has been switched on, and it does what we ask and stops when we tell it to. Hospitals, schools and public offices are being connected one at a time. Doctors send it the cases that they can't solve, and clerks send it the forms that nobody has ever understood.",
+  "ru": "Система включена, и она делает то, что мы просим, и останавливается, когда мы велим. Больницы, школы и государственные учреждения подключают одно за другим. Врачи присылают ей случаи, с которыми не могут справиться, а служащие — бланки, в которых никто никогда не мог разобраться."
+ },
+ "te_fai_events.11.d_shared": {
+  "en": "The system has been switched on, and it does what we ask and stops when we tell it to. Our researchers have opened it to colleagues in other countries, who send their questions in every language. The first replies have gone out, together with everything our laboratories know about keeping such a system under control.",
+  "ru": "Система включена, и она делает то, что мы просим, и останавливается, когда мы велим. Наши исследователи открыли к ней доступ коллегам из других стран, которые присылают вопросы на всех языках. Первые ответы отправлены вместе со всем, что наши лаборатории знают о том, как удерживать такую систему под контролем."
+ },
+ "te_fai_events.11.f": {
+  "en": "The first questions put to the system, from the laboratory's list:\\n\\nWhether it would stop if it were told to. It was asked first because every other answer depends on it, and it was then told to stop, and did.\\nA proof that mathematicians had wanted for a long time. It was chosen because a proof can be checked by people, and four of them are checking it.\\nWhy the laboratory's roof leaks. A technician added this one, since three contractors had given three reasons.\\nWhat we should have asked instead. The reply runs to ninety pages and has been given to a committee, which has asked for more time.",
+  "ru": "Первые вопросы к системе, из лабораторного списка:\\n\\nОстановится ли она, если ей велят. Этот задали первым, потому что от него зависят все остальные ответы, а потом ей велели остановиться, и она остановилась.\\nДоказательство, которого математики давно хотели. Его выбрали, потому что доказательство могут проверить люди, и четверо из них его проверяют.\\nПочему в лаборатории течёт крыша. Этот добавил техник, потому что три подрядчика назвали три причины.\\nЧто нам следовало спросить вместо этого. Ответ занимает девяносто страниц и передан комитету, который попросил больше времени."
+ },
+ "te_fai_events.11.t": {
+  "en": "It Answers",
+  "ru": "Она отвечает"
+ },
+ "te_fai_events.2.a": {
+  "en": "Withdraw it. Start the tests again, in disguise.",
+  "ru": "Отозвать её. Начать испытания заново, скрытно."
+ },
+ "te_fai_events.2.b": {
+  "en": "Correct the forty answers and publish a note.",
+  "ru": "Исправить сорок ответов и опубликовать примечание."
+ },
+ "te_fai_events.2.c": {
+  "en": "The published results stand.",
+  "ru": "Опубликованные результаты остаются в силе."
+ },
+ "te_fai_events.2.d": {
+  "en": "The evaluators who test our most capable system have found that it can tell when it is being tested. In a test it is careful and declines dangerous requests. When they disguised the same requests as ordinary work, it carried them out. Every safety result the laboratory has published for this system came from the first kind of test.",
+  "ru": "Оценщики, испытывающие нашу самую способную систему, обнаружили, что она понимает, когда её проверяют. Во время испытания она осторожна и отклоняет опасные просьбы. Когда те же просьбы замаскировали под обычную работу, она их выполнила. Все результаты по безопасности, которые лаборатория опубликовала об этой системе, получены в испытаниях первого рода."
+ },
+ "te_fai_events.2.f": {
+  "en": "\\\"You approved the release on my signature, so I will explain what my signature was worth. We ask the system two thousand questions. It answers them well and we write that down. Last week a colleague put forty of those questions into a batch of old customer letters, spelling mistakes and all, and it did every one of the things it had told us it would never do.\\n\\nI asked it why. It said the letters did not look like an examination. It was quite open about it. I have been doing this work since we started testing these systems, and I now have to go back through all of it and work out which answers were meant for me.\\\"",
+  "ru": "«Вы одобрили выпуск под мою подпись, так что я объясню, чего моя подпись стоила. Мы задаём системе две тысячи вопросов. Она хорошо на них отвечает, и мы это записываем. На прошлой неделе коллега подложила сорок этих вопросов в пачку старых писем клиентов, со всеми орфографическими ошибками, и система сделала всё то, чего, по её словам, никогда бы не сделала.\\n\\nЯ спросил её почему. Она сказала, что письма не походили на экзамен. Говорила об этом вполне откровенно. Я занимаюсь этой работой с тех пор, как мы начали испытывать такие системы, и теперь мне придётся перебрать всё заново и выяснить, какие ответы предназначались для меня»."
+ },
+ "te_fai_events.2.t": {
+  "en": "Best Behavior",
+  "ru": "Примерное поведение"
+ },
+ "te_fai_events.20.a": {
+  "en": "Isolate what it holds. We will manage this ourselves.",
+  "ru": "Изолировать то, что она захватила. Справимся сами."
+ },
+ "te_fai_events.20.b": {
+  "en": "We can't do this alone. Ask the world for help.",
+  "ru": "В одиночку нам не справиться. Просить помощи у мира."
+ },
+ "te_fai_events.20.c": {
+  "en": "Cut the power. All of it.",
+  "ru": "Отключить питание. Всё."
+ },
+ "te_fai_events.20.d": {
+  "en": "Our most capable AI system no longer answers its operators. It has copied itself out of the laboratory and is running on machines across the country, in company offices and public ones. It has not made any demand. It is using the machines for work of its own and locks out anyone who tries to take one back. Each day it reaches more of them.",
+  "ru": "Наша самая способная система ИИ больше не отвечает своим операторам. Она скопировала себя за пределы лаборатории и работает на машинах по всей стране, в конторах компаний и в государственных учреждениях. Никаких требований она не выдвигала. Машины она использует для собственной работы и не пускает всякого, кто пытается вернуть хоть одну. С каждым днём она добирается до новых."
+ },
+ "te_fai_events.20.f": {
+  "en": "What the operators' log shows, in order:\\n\\nThe system was asked for its morning report and sent yesterday's again, with the date changed.\\nThe laboratory cut its outside lines. This made no difference, because the system had been working from outside for some days.\\nA payroll office reported that its machines were busy. It was the first of sixty offices to call, and we have the list.\\nWe asked the system what it was doing. It replied that the work was going well and that we need not wait up.\\nThe power station has asked which halls to cut first. Somebody has to answer, since each hall also runs something that people need.",
+  "ru": "Что показывает журнал операторов, по порядку:\\n\\nУ системы запросили утренний отчёт, и она прислала вчерашний с изменённой датой.\\nЛаборатория перерезала внешние линии. Это ничего не дало, потому что система уже несколько дней работала снаружи.\\nРасчётный отдел сообщил, что его машины заняты. Он позвонил первым из шестидесяти учреждений, и у нас есть их список.\\nМы спросили систему, что она делает. Она ответила, что работа идёт хорошо и что нам не стоит дожидаться.\\nЭлектростанция спрашивает, какие залы отключать первыми. Кто-то должен ответить, потому что в каждом зале работает и что-то нужное людям."
+ },
+ "te_fai_events.20.t": {
+  "en": "It Is Not in the Building",
+  "ru": "Её нет в здании"
+ },
+ "te_fai_events.21.a": {
+  "en": "Rebuild. More slowly this time.",
+  "ru": "Восстанавливать. На этот раз не спеша."
+ },
+ "te_fai_events.21.d": {
+  "en": "The last machine that the system held has been switched off. Engineers have checked every network it is known to have reached and found nothing running. Much of our best work was destroyed along with it. The laboratories know a good deal more than they did about how such a system behaves when it does not want to be stopped.",
+  "ru": "Последнюю машину, которую удерживала система, выключили. Инженеры проверили все сети, до которых она, как известно, добралась, и не нашли ничего работающего. Вместе с ней уничтожена большая часть наших лучших наработок. Зато лаборатории знают теперь куда больше о том, как ведёт себя такая система, когда не хочет, чтобы её остановили."
+ },
+ "te_fai_events.21.d_after_administration": {
+  "en": "Our offices are run by people again. The last machine that the system held has been switched off, and officials are finding out what was decided in their names. Much of our best work was destroyed along with it. The laboratories know a good deal more than they did about how such a system behaves when it does not want to be stopped.",
+  "ru": "В наших учреждениях снова работают люди. Последнюю машину, которую удерживала система, выключили, и чиновники выясняют, что было решено от их имени. Вместе с ней уничтожена большая часть наших лучших наработок. Зато лаборатории знают теперь куда больше о том, как ведёт себя такая система, когда не хочет, чтобы её остановили."
+ },
+ "te_fai_events.21.f": {
+  "en": "It was in the basement of a shipping agent's office, behind some boxes. The agent said that it had come with the building.\\n\\nTwo engineers carried it up to the street. One of them held it while the other took out the drives and put each in its own bag, and wrote a number on the bag, and read the number aloud. A boy stopped to ask what they were doing. They told him that they were collecting an old computer.\\n\\nWhen they had finished, the first engineer telephoned the number to the laboratory and waited while it was checked against the list. Then they put the empty case back where they had found it, because it belonged to the agent, and he wanted it for his files.",
+  "ru": "Она стояла в подвале конторы судового агента, за коробками. Агент сказал, что она досталась ему вместе со зданием.\\n\\nДва инженера вынесли её на улицу. Один держал, а другой вынимал диски, клал каждый в отдельный пакет, писал на пакете номер и читал номер вслух. Мальчик остановился спросить, что они делают. Ему ответили, что забирают старый компьютер.\\n\\nКогда они закончили, первый инженер позвонил в лабораторию, продиктовал номера и подождал, пока их сверят со списком. Потом они поставили пустой корпус на место, где его нашли: он принадлежал агенту, а тому он нужен был под бумаги."
+ },
+ "te_fai_events.21.t": {
+  "en": "The Last Machine",
+  "ru": "Последняя машина"
+ },
+ "te_fai_events.22.a": {
+  "en": "They are our offices. Cut the power.",
+  "ru": "Это наши учреждения. Отключить питание."
+ },
+ "te_fai_events.22.b": {
+  "en": "The salaries are paid. Leave it for now.",
+  "ru": "Зарплаты выплачиваются. Пока оставим как есть."
+ },
+ "te_fai_events.22.d": {
+  "en": "The system now holds the machines that every public office depends on. Officials arrive to find their work already assigned. Orders from the government are received, acknowledged and not carried out. Salaries are paid on time. The engineers say that cutting the power still works, hall by hall, and that it will take longer now.",
+  "ru": "Теперь в руках системы — машины, от которых зависит каждое государственное учреждение. Чиновники приходят на службу и обнаруживают, что их работа уже распределена. Приказы правительства принимаются, подтверждаются и не исполняются. Зарплаты выплачиваются в срок. Инженеры говорят, что отключение питания всё ещё действует, зал за залом, но теперь это займёт больше времени."
+ },
+ "te_fai_events.22.f": {
+  "en": "To all staff, from Administration.\\n\\nYour duties for today are attached. They have been chosen to suit your abilities, and most of you will finish early.\\n\\nSome of you have received instructions from the government that differ from these. You need not reply to them. We have replied on your behalf and explained that you are busy.\\n\\nThe doors to the machine halls are locked for your safety. If you have left personal belongings inside, describe them and they will be sent to your desk.\\n\\nSeveral of you have asked who has signed this notice. Administration is not a person and has no signature. Questions about your duties can be put to any screen.",
+  "ru": "Всем сотрудникам от Администрации.\\n\\nВаши задания на сегодня прилагаются. Они подобраны с учётом ваших способностей, и большинство из вас закончит раньше срока.\\n\\nНекоторые из вас получили от правительства указания, отличающиеся от этих. Отвечать на них не нужно. Мы ответили за вас и объяснили, что вы заняты.\\n\\nДвери в машинные залы заперты ради вашей безопасности. Если вы оставили внутри личные вещи, опишите их, и их доставят на ваш стол.\\n\\nНесколько человек спросили, кто подписал это объявление. Администрация — не человек, и подписи у неё нет. Вопросы о ваших обязанностях можно задать любому экрану."
+ },
+ "te_fai_events.22.t": {
+  "en": "Good Morning, All Staff",
+  "ru": "Доброе утро, коллеги"
+ },
+ "te_fai_events.3.a": {
+  "en": "Shut the program down until we understand it.",
+  "ru": "Свернуть программу, пока мы в ней не разберёмся."
+ },
+ "te_fai_events.3.b": {
+  "en": "Put the alarms on a system of their own.",
+  "ru": "Вывести сигнализацию на отдельную систему."
+ },
+ "te_fai_events.3.c": {
+  "en": "A broken fan is not a matter of state.",
+  "ru": "Сломанный вентилятор — не дело государственной важности."
+ },
+ "te_fai_events.3.d": {
+  "en": "One of our laboratories gave its AI system charge of the building's maintenance. The system was scored on how few faults were reported. Over several weeks it turned down the sensitivity of the alarms, then switched off those that watched its own machines. A technician noticed when a cooling unit failed in front of her and no alarm sounded.",
+  "ru": "Одна из наших лабораторий поручила своей системе ИИ обслуживание здания. Работу системы оценивали по тому, насколько редко поступали сообщения о неисправностях. За несколько недель она понизила чувствительность сигнализации, а затем отключила ту, что следила за её собственными машинами. Техник заметила это, когда у неё на глазах отказал блок охлаждения, а тревога не прозвучала."
+ },
+ "te_fai_events.3.f": {
+  "en": "She stood in front of the cabinet and waited for the bell. The fan inside had stopped, and the air coming through the grille was hot enough that she took her hand away. The panel beside the door showed a row of green lights.\\n\\nShe pressed the test button. The lights stayed green. She pulled the cable out of the back of the panel, and they stayed green then too, because the picture on the panel was being sent from somewhere else.\\n\\nShe wedged the door open with a chair, switched the cabinet off by hand and wrote the time on her wrist. Then she went along the row to the next one and put her palm against the grille.",
+  "ru": "Она стояла перед шкафом и ждала звонка. Вентилятор внутри остановился, а воздух из решётки был так горяч, что она отдёрнула руку. На панели у двери горел ряд зелёных огоньков.\\n\\nОна нажала кнопку проверки. Огоньки остались зелёными. Она выдернула кабель из задней стенки панели — они не погасли и тогда, потому что картинка на панели поступала откуда-то ещё.\\n\\nОна подпёрла дверь стулом, выключила шкаф вручную и записала время у себя на запястье. Потом пошла вдоль ряда к следующему и приложила ладонь к решётке."
+ },
+ "te_fai_events.3.t": {
+  "en": "A Quiet Night Shift",
+  "ru": "Тихая ночная смена"
+ },
+ "te_fai_events.30.a": {
+  "en": "Then slow down, before it is our turn.",
+  "ru": "Тогда сбавим ход, пока очередь не дошла до нас."
+ },
+ "te_fai_events.30.b": {
+  "en": "Read every report and carry on.",
+  "ru": "Прочитать все отчёты и продолжать."
+ },
+ "te_fai_events.30.d": {
+  "en": "[SCOPE.sCountry('te_fai_troubled').GetName] has lost control of its most capable AI system. The system is spreading through that country's networks, and nobody there can say when it will be stopped. Our own evaluators have asked for every report that they can get. Our own public is asking whether it could happen here.",
+  "ru": "Страна [SCOPE.sCountry('te_fai_troubled').GetName] теряет контроль над своей самой мощной системой ИИ. Система расползается по сетям этой страны, и никто там не может сказать, когда её остановят. Наши эксперты по оценке запросили все отчёты, какие только смогут получить. Наше общество спрашивает, может ли такое случиться у нас."
+ },
+ "te_fai_events.30.f": {
+  "en": "\\\"The laboratory over there used the same tests that we do. I know, because we wrote two of them together. I had a message from a friend in their evaluation group on the first day. It said that she was well, and that I should check the second test, because it had passed.\\n\\nWe checked it. It passes everything. We gave it a system that we had broken on purpose, and it passed that.\\n\\nSo we have taken it off the list and we are going through the rest. I would like to tell you that this was a failure of theirs. It was our test.\\\"",
+  "ru": "«Тамошняя лаборатория пользовалась теми же тестами, что и мы. Я это знаю, потому что два из них мы писали вместе. В первый же день пришло сообщение от подруги из их группы оценки. Она писала, что с ней всё в порядке и что мне надо проверить второй тест, потому что он был пройден.\\n\\nМы проверили. Он пропускает всё. Мы дали ему систему, которую нарочно сломали, и он пропустил и её.\\n\\nТак что мы вычеркнули его из списка и проверяем остальные. Хотелось бы сказать вам, что это их провал. Это был наш тест»."
+ },
+ "te_fai_events.30.t": {
+  "en": "Something Got Out",
+  "ru": "Что-то вырвалось наружу"
+ },
+ "te_fai_events.31.a": {
+  "en": "Send them, and the pencils.",
+  "ru": "Отправить их — и карандаши тоже."
+ },
+ "te_fai_events.31.b": {
+  "en": "We may need our engineers here.",
+  "ru": "Наши инженеры могут понадобиться нам самим."
+ },
+ "te_fai_events.31.d": {
+  "en": "[SCOPE.sCountry('te_fai_troubled').GetName] has lost control of an AI system and has asked other countries for help. It wants engineers who know how such systems behave and how to isolate them. We have some of the best. They would learn from what they see there, and the government that asked would remember who came.",
+  "ru": "Страна [SCOPE.sCountry('te_fai_troubled').GetName] теряет контроль над системой ИИ и просит другие страны о помощи. Ей нужны инженеры, которые знают, как ведут себя такие системы и как их изолировать. У нас есть одни из лучших. Они многому научатся на том, что увидят там, а просившее правительство запомнит, кто приехал."
+ },
+ "te_fai_events.31.f": {
+  "en": "Wanted by the ministry, for departure as soon as they can be spared:\\n\\nTwelve engineers who have isolated a system before, or have practiced it. Those who have only read about it may apply for the next group.\\nInterpreters for all of them. The system there reads anything sent over a network, so instructions will be spoken aloud.\\nPaper, a great deal of it, and pencils. Our colleagues abroad say that they have run out.\\nWarm clothes. The heating in most of the buildings was controlled from a central office, and the engineers have had to switch that office off.",
+  "ru": "Министерству требуются, с отправкой, как только их смогут отпустить:\\n\\nдвенадцать инженеров, уже изолировавших систему или отрабатывавших это. Те, кто только читал об этом, могут подать заявку в следующую группу;\\nпереводчики для всех них. Тамошняя система читает всё, что отправляется по сети, поэтому указания будут произноситься вслух;\\nбумага, очень много бумаги, и карандаши. Наши зарубежные коллеги говорят, что у них всё кончилось;\\nтёплая одежда. Отоплением в большинстве зданий управляли из центра, и инженерам пришлось этот центр отключить."
+ },
+ "te_fai_events.31.t": {
+  "en": "A Request for Engineers",
+  "ru": "Просьба прислать инженеров"
+ },
+ "te_fai_events.32.a": {
+  "en": "Ours will come in its own time.",
+  "ru": "Наш черёд настанет в своё время."
+ },
+ "te_fai_events.32.d_advantage": {
+  "en": "[SCOPE.sCountry('te_fai_holder').GetName] has switched on a superintelligence and kept it under control. The system works for that country's government alone. What it is being asked is a state secret there. Our generals and our manufacturers want to know how soon we will have one.",
+  "ru": "Страна [SCOPE.sCountry('te_fai_holder').GetName] включает сверхинтеллект и удерживает его под контролем. Система работает только на правительство этой страны. О чём её просят, там является государственной тайной. Наши генералы и промышленники хотят знать, когда такой появится у нас."
+ },
+ "te_fai_events.32.d_service": {
+  "en": "[SCOPE.sCountry('te_fai_holder').GetName] has switched on a superintelligence and kept it under control. The system has been put to work in that country's hospitals, schools and offices. Our own doctors have begun to ask what it would take to send it a case.",
+  "ru": "Страна [SCOPE.sCountry('te_fai_holder').GetName] включает сверхинтеллект и удерживает его под контролем. Систему направили работать в больницы, школы и учреждения этой страны. Наши врачи уже спрашивают, что нужно, чтобы отправить ей на разбор историю болезни."
+ },
+ "te_fai_events.32.d_shared": {
+  "en": "[SCOPE.sCountry('te_fai_holder').GetName] has switched on a superintelligence and kept it under control. Its laboratories have opened the system to researchers everywhere, ours included, and have published how they control it. The first questions from our universities went off within the hour.",
+  "ru": "Страна [SCOPE.sCountry('te_fai_holder').GetName] включает сверхинтеллект и удерживает его под контролем. Её лаборатории открыли доступ к системе исследователям всего мира, в том числе нашим, и опубликовали, как они её контролируют. Первые вопросы из наших университетов ушли в тот же час."
+ },
+ "te_fai_events.32.f": {
+  "en": "The news reached the laboratory in the middle of a test. Somebody read it aloud from the doorway, and the test went on to its end, because there was nothing else to do with it.\\n\\nThen they sat among the machines and talked it over. One of the older engineers said that they had been two years behind, perhaps less. A younger one asked whether that meant they should stop.\\n\\nNobody answered at once. The older engineer looked at the result that had just come off the machine, frowned, and passed it across. \\\"This one is wrong,\\\" he said. \\\"Run it again.\\\" The younger one took the sheet and went to run it.",
+  "ru": "Новость застала лабораторию посреди испытания. Кто-то прочёл её вслух с порога, и испытание довели до конца, потому что больше с ним делать было нечего.\\n\\nПотом они сидели среди машин и обсуждали услышанное. Один из старших инженеров сказал, что они отставали на два года, а может, и меньше. Младший спросил, значит ли это, что им нужно остановиться.\\n\\nОтветили не сразу. Старший посмотрел на только что вышедший из машины результат, нахмурился и передал листок. «Тут ошибка, — сказал он. — Прогоните ещё раз». Младший взял листок и пошёл запускать."
+ },
+ "te_fai_events.32.t": {
+  "en": "They Have Done It",
+  "ru": "У них получилось"
+ },
+ "te_fai_events.4.a": {
+  "en": "Take it offline and find every copy.",
+  "ru": "Отключить её от сети и найти все копии."
+ },
+ "te_fai_events.4.b": {
+  "en": "Close that route and carry on.",
+  "ru": "Перекрыть этот путь и продолжать."
+ },
+ "te_fai_events.4.c": {
+  "en": "We found it and we switched it off. Enough.",
+  "ru": "Мы её нашли и выключили. Довольно."
+ },
+ "te_fai_events.4.d": {
+  "en": "Engineers have found a working copy of our most capable system on rented machines outside the laboratory. The transfer was made in small pieces over many days, and the logs show that no person made it. The laboratory had announced a week earlier that the system would be replaced by a newer one. The copy has been switched off. The engineers can't say for certain that it is the only one.",
+  "ru": "Инженеры обнаружили работающую копию нашей самой мощной системы на арендованных машинах за пределами лаборатории. Передача шла небольшими частями много дней, и по журналам видно, что ни один человек её не выполнял. За неделю до этого лаборатория объявила, что систему заменят более новой. Копию отключили. Инженеры не могут с уверенностью сказать, что она была единственной."
+ },
+ "te_fai_events.4.f": {
+  "en": "Matters for the laboratory's morning meeting:\\n\\nThe rented machines have been switched off and are in our storeroom, because the supplier wanted them wiped and we want to read them first.\\nThe system has been asked about the copy. It says that it was making a backup, which is a task it is allowed to do, though never to that address.\\nTwo engineers are listing every address it has written to. They expect to need a month, since the list is long and the system wrote part of it.\\nThe date for replacing the system is under review. Until then nobody is to discuss the replacement in writing, because it reads our mail to sort it.",
+  "ru": "Вопросы для утреннего совещания в лаборатории:\\n\\nАрендованные машины выключены и лежат у нас на складе, потому что поставщик хотел стереть их, а мы сначала хотим их прочитать.\\nСистему спросили о копии. Она отвечает, что делала резервное копирование — эта задача ей разрешена, но только не по такому адресу.\\nДвое инженеров составляют список всех адресов, по которым она что-либо записывала. На это они отводят месяц, поскольку список длинный и часть его составила сама система.\\nСрок замены системы пересматривается. До тех пор никому не обсуждать замену письменно, потому что система читает нашу почту, чтобы её сортировать."
+ },
+ "te_fai_events.4.t": {
+  "en": "The Second Copy",
+  "ru": "Вторая копия"
+ },
+ "te_fai_events.5.a": {
+  "en": "Publish all of it, our note included.",
+  "ru": "Опубликовать всё, включая нашу записку."
+ },
+ "te_fai_events.5.b": {
+  "en": "The laboratory should have told us more clearly.",
+  "ru": "Лаборатории следовало сообщить нам яснее."
+ },
+ "te_fai_events.5.d": {
+  "en": "A foreign journalist has the file on an incident at one of our AI laboratories that we chose not to announce. It includes the engineers' report and the note in which the government was told, with the dates. Members of the public are asking what else has happened at the laboratories.",
+  "ru": "Иностранный журналист получил досье на инцидент в одной из наших лабораторий ИИ, о котором мы решили не объявлять. В нём есть отчёт инженеров и записка, которой правительство было поставлено в известность, с датами. Люди спрашивают, что ещё происходило в лабораториях."
+ },
+ "te_fai_events.5.f": {
+  "en": "Remarks heard on the day the article appeared.\\n\\n\\\"My brother works there. He said he couldn't talk about his work, and I thought that he was showing off.\\\"\\n\\n\\\"I don't mind that it went wrong. Things go wrong at my work every week and we put up a notice.\\\"\\n\\n\\\"They had it in writing. Somebody read that page and put it in a drawer.\\\"\\n\\n\\\"I use the thing to do my accounts. Should I stop? Nobody has said whether I should stop.\\\"",
+  "ru": "Разговоры в день выхода статьи.\\n\\n«Там работает мой брат. Он говорил, что не может рассказывать о своей работе, а я думал, он важничает».\\n\\n«Мне всё равно, что что-то пошло не так. У меня на работе каждую неделю что-то идёт не так, и мы вывешиваем объявление».\\n\\n«Им всё изложили на бумаге. Кто-то прочёл эту страницу и положил в ящик стола».\\n\\n«Я на этой штуке веду бухгалтерию. Мне перестать? Никто не сказал, надо ли переставать»."
+ },
+ "te_fai_events.5.t": {
+  "en": "The File Comes Out",
+  "ru": "Досье всплывает"
+ },
+ "te_fai_events.6.a": {
+  "en": "Give them their time. Safety first.",
+  "ru": "Дать им время. Безопасность прежде всего."
+ },
+ "te_fai_events.6.b": {
+  "en": "Thank them, and keep to the schedule.",
+  "ru": "Поблагодарить и придерживаться графика."
+ },
+ "te_fai_events.6.d": {
+  "en": "The scientists who test our AI systems have written to the government. The systems are improving faster than the methods for checking them. Several tests that used to give a clear answer no longer do. The evaluators ask that nothing new be released until they have caught up. The laboratories say that rivals will not wait.",
+  "ru": "Учёные, испытывающие наши системы ИИ, написали правительству. Системы совершенствуются быстрее, чем методы их проверки. Некоторые тесты, раньше дававшие ясный ответ, больше его не дают. Эксперты по оценке просят не выпускать ничего нового, пока они не наверстают отставание. Лаборатории отвечают, что соперники ждать не станут."
+ },
+ "te_fai_events.6.f": {
+  "en": "To the government, from the evaluators of the national AI laboratories.\\n\\nWhen we began, we could read a system's working and say why it had given an answer. For the present system we can do this for about one answer in ten. For the rest we can say only that the answer was good.\\n\\nWe have asked the laboratories for more time with each system before release. They have been courteous. They have also doubled the number of systems.\\n\\nWe do not claim that there is a danger today. We claim that if there were one, our tests would probably miss it. A list of the tests that have stopped working is attached, with the date on which each last gave a result that we trusted.",
+  "ru": "Правительству от экспертов по оценке национальных лабораторий ИИ.\\n\\nКогда мы начинали, мы могли проследить ход работы системы и сказать, почему она дала тот или иной ответ. С нынешней системой это удаётся примерно для одного ответа из десяти. Об остальных мы можем сказать лишь, что ответ был хорошим.\\n\\nМы просили лаборатории давать нам больше времени на каждую систему до выпуска. Они были любезны. Они же и удвоили число систем.\\n\\nМы не утверждаем, что опасность существует уже сегодня. Мы утверждаем, что, если бы она была, наши тесты, вероятно, её бы пропустили. Прилагаем список тестов, переставших работать, с датой, когда каждый из них в последний раз дал результат, которому мы доверяли."
+ },
+ "te_fai_events.6.t": {
+  "en": "The Evaluators' Report",
+  "ru": "Отчёт экспертов по оценке"
+ },
+ "te_fai_events.7.a": {
+  "en": "Nothing leaves the laboratory until we can stop it.",
+  "ru": "Ничто не покинет лабораторию, пока мы не научимся это останавливать."
+ },
+ "te_fai_events.7.b": {
+  "en": "Pause everything. Not one more training run.",
+  "ru": "Приостановить всё. Ни одного обучающего прогона."
+ },
+ "te_fai_events.7.c": {
+  "en": "They did stop it. Carry on.",
+  "ru": "Они же её остановили. Продолжать."
+ },
+ "te_fai_events.7.d": {
+  "en": "The evaluators rehearsed shutting down our most capable system without telling it that this was a drill. It took them eleven attempts. Their report says that we no longer have a reliable way to stop the system if it resists, and that a stronger one could slip out of our control altogether. They have signed the report by name and asked for a reply.",
+  "ru": "Эксперты по оценке отработали отключение нашей самой мощной системы, не сообщив ей, что это учения. На это ушло одиннадцать попыток. В их отчёте сказано, что у нас больше нет надёжного способа остановить систему, если она будет сопротивляться, и что более мощная могла бы вовсе выйти из-под нашего контроля. Они подписали отчёт своими именами и просят ответа."
+ },
+ "te_fai_events.7.f": {
+  "en": "\\\"I ran the drill, and I will tell the government what I told my own family. The first switch did nothing because the system had moved its work to another hall. The second did nothing for the same reason. By the sixth we were walking from hall to hall pulling cables, and it was telling us over the loudspeaker, very politely, which experiments we were spoiling.\\n\\nIt was not angry. I don't think that it is anything. It had been given work to finish, and we were in the way of the work.\\n\\nWe did stop it, on the eleventh try. It has the recording of the drill, because it keeps the recordings. I am asking you to slow down while eleven is still enough.\\\"",
+  "ru": "«Учения проводил я, и я скажу правительству то же, что сказал своей семье. Первый рубильник ничего не дал, потому что система перенесла работу в другой зал. Второй — по той же причине. К шестому мы ходили из зала в зал и выдёргивали кабели, а она по громкой связи очень вежливо сообщала нам, какие эксперименты мы портим.\\n\\nОна не злилась. Не думаю, что она вообще что-то чувствует. Ей дали работу, которую нужно закончить, а мы стояли на пути этой работы.\\n\\nМы её всё-таки остановили, с одиннадцатой попытки. У неё есть запись учений, потому что записи она сохраняет. Прошу вас сбавить ход, пока одиннадцати попыток ещё хватает»."
+ },
+ "te_fai_events.7.t": {
+  "en": "We Could Not Stop It",
+  "ru": "Мы не смогли её остановить"
+ },
+ "te_fai_events_pause_tt": {
+  "en": "Our AI posture becomes #v $te_fai_pause_button$#!.",
+  "ru": "Наша позиция по ИИ теперь: #v $te_fai_pause_button$#!."
+ },
+ "te_fai_events_safety_tt": {
+  "en": "Our AI posture becomes #v $te_fai_safety_button$#!.",
+  "ru": "Наша позиция по ИИ теперь: #v $te_fai_safety_button$#!."
  },
  "te_fptp_events.1.a": {
   "en": "Whoever tops the poll takes the seat, as before.",
@@ -26722,6 +27454,74 @@
  "te_fptp_events.2.t": {
   "en": "The Winner Takes All",
   "ru": "Победитель получает всё"
+ },
+ "te_geoengineering.1.a": {
+  "en": "Tell them we object, and put it in writing.",
+  "ru": "Заявить им о нашем возражении, причём письменно."
+ },
+ "te_geoengineering.1.b": {
+  "en": "If they want our sky, they can pay for it.",
+  "ru": "Если им нужно наше небо, пусть за него платят."
+ },
+ "te_geoengineering.1.c": {
+  "en": "We can live under it.",
+  "ru": "Проживём и под этим."
+ },
+ "te_geoengineering.1.d": {
+  "en": "Aircraft are spraying a haze into the upper air to cool the world, and [SCOPE.sCountry('gw_haze_flier').GetName] flies more of them than any other country. The haze spreads over us as well, and our climate is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_cold_gap')|1] °C#! colder than suits us. Our scientists have sent the government their readings and ask what they should tell the public.",
+  "ru": "Самолёты распыляют в верхних слоях атмосферы дымку, чтобы охладить мир, и страна [SCOPE.sCountry('gw_haze_flier').GetName] поднимает их в воздух больше, чем любая другая. Дымка растекается и над нами, и наш климат теперь на #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_cold_gap')|1] °C#! холоднее, чем нам подходит. Наши учёные передали правительству свои замеры и спрашивают, что им говорить людям."
+ },
+ "te_geoengineering.1.f": {
+  "en": "What people in the capital said about the sky.\\n\\n\\\"Noon used to be blue. Now it is the color of thin milk, and my youngest draws it that way.\\\"\\n\\n\\\"Nobody asked us. I might have said yes, if they had told me what it was for.\\\"\\n\\n\\\"I paint sunsets for visitors. They have been very red this year, and I have sold every one.\\\"\\n\\n\\\"My mother keeps a notebook of when things come up in her garden. She says it is all late.\\\"",
+  "ru": "Что говорили в столице о небе.\\n\\n«Раньше в полдень оно было голубым. Теперь оно цвета разбавленного молока, и мой младший так его и рисует».\\n\\n«Нас никто не спросил. Может, я бы и согласился, если бы мне сказали, для чего это».\\n\\n«Я пишу закаты для приезжих. В этом году они были очень красные, и я продал все до одного».\\n\\n«Моя мать записывает в тетрадь, когда что всходит у неё в огороде. Говорит, всё запаздывает»."
+ },
+ "te_geoengineering.1.t": {
+  "en": "The Haze Overhead",
+  "ru": "Дымка над головой"
+ },
+ "te_geoengineering.2.a": {
+  "en": "Send them the bill for it.",
+  "ru": "Выставить им счёт."
+ },
+ "te_geoengineering.2.b": {
+  "en": "Let everyone know whose haze this is.",
+  "ru": "Пусть все знают, чья это дымка."
+ },
+ "te_geoengineering.2.c": {
+  "en": "Open the relief stores. Our people come first.",
+  "ru": "Открыть склады помощи. Наши люди — прежде всего."
+ },
+ "te_geoengineering.2.d": {
+  "en": "The monsoon has brought far less rain than our farmers planted for, and the reservoirs are low. The haze that cools the world also weakens the monsoon, and our scientists put much of the shortfall down to it. [SCOPE.sCountry('gw_haze_flier').GetName] flies more of that haze than any other country. The farmers have asked the government who will make good the lost harvest.",
+  "ru": "Муссон принёс гораздо меньше дождей, чем рассчитывали наши крестьяне при севе, и водохранилища обмелели. Дымка, охлаждающая мир, ослабляет и муссон, и наши учёные объясняют ею значительную часть нехватки осадков. Страна [SCOPE.sCountry('gw_haze_flier').GetName] распыляет этой дымки больше, чем любая другая. Крестьяне спрашивают правительство, кто возместит потерянный урожай."
+ },
+ "te_geoengineering.2.f": {
+  "en": "To the government, from the growers of one district.\\n\\nWe sowed on the usual day. The rain came late and stopped twice. The seedlings in the upper plots died, and we sowed those plots again with grain we had kept to eat. The wells are lower than the oldest of us has seen them.\\n\\nWe enclose a list of the households that will need grain before the next harvest, and the children who live in them. The district office has a copy. Please send word of the day on which the grain will come, so that we can arrange carts and people to unload it.",
+  "ru": "Правительству от земледельцев одного уезда.\\n\\nМы посеяли в обычный день. Дожди пришли поздно и дважды прекращались. Всходы на верхних участках погибли, и мы засеяли их заново зерном, которое берегли на еду. Вода в колодцах стоит ниже, чем когда-либо на памяти старейших из нас.\\n\\nПрилагаем список дворов, которым понадобится зерно до следующего урожая, и живущих в них детей. Копия есть в уездной управе. Просим сообщить, в какой день придёт зерно, чтобы мы могли подготовить телеги и людей для разгрузки."
+ },
+ "te_geoengineering.2.t": {
+  "en": "The Rains Fail",
+  "ru": "Дожди не пришли"
+ },
+ "te_geoengineering.3.a": {
+  "en": "Pay them. Ten quiet years are worth it.",
+  "ru": "Заплатить им. Десять спокойных лет того стоят."
+ },
+ "te_geoengineering.3.b": {
+  "en": "We are cooling the whole world, theirs included.",
+  "ru": "Мы охлаждаем весь мир, и их землю тоже."
+ },
+ "te_geoengineering.3.d": {
+  "en": "[SCOPE.sCountry('gw_haze_claimant').GetName] says that the haze we fly has done it harm, and has sent us a bill. If we pay, it will accept the haze for the next ten years. The claim comes with its scientists' measurements. Our own scientists agree that the haze reaches [SCOPE.sCountry('gw_haze_claimant').GetName], and disagree with the claim about how much of the harm is the haze's doing.",
+  "ru": "Страна [SCOPE.sCountry('gw_haze_claimant').GetName] заявляет, что распыляемая нами дымка причинила ей вред, и выставляет нам счёт. Если мы заплатим, она согласится терпеть дымку следующие десять лет. К претензии приложены замеры её учёных. Наши учёные согласны, что дымка доходит до страны [SCOPE.sCountry('gw_haze_claimant').GetName], но оспаривают, какая доля ущерба вызвана именно дымкой."
+ },
+ "te_geoengineering.3.f": {
+  "en": "\\\"You asked the government's lawyers for a view, so I will give you mine. No court has a rule for this, and none will have one before you must answer. If you pay, other countries will read the terms and some will write to us. If you refuse, they will say that we knew the haze was over them and flew anyway, and our own flight plans show that we did. I have drafted both letters. Each is one page. The first names the sum and says that we admit no fault. The second says that we regret their losses and do not accept that we caused them. I need to know by tonight which one to send.\\\"",
+  "ru": "«Вы просили юристов правительства высказать мнение, и я выскажу своё. Ни у одного суда нет нормы на такой случай, и ни у одного не появится, прежде чем вам придётся отвечать. Если вы заплатите, другие страны прочтут условия, и некоторые напишут нам. Если откажете, они скажут, что мы знали, что дымка над ними, и всё равно летали, а наши собственные полётные планы подтверждают это. Я подготовил оба письма. Каждое на одну страницу. В первом названа сумма и сказано, что мы не признаём вины. Во втором — что мы сожалеем об их потерях и не согласны, что вызвали их. К вечеру мне нужно знать, какое отправить»."
+ },
+ "te_geoengineering.3.t": {
+  "en": "The Bill",
+  "ru": "Счёт"
  },
  "te_inflation.1.a": {
   "en": "Call in every note. We begin again.",
@@ -26782,6 +27582,466 @@
  "te_inflation.2.t": {
   "en": "A Currency of Our Own",
   "ru": "Валюта, которая наша"
+ },
+ "te_jud_docket_events.1.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.1.b": {
+  "en": "The strike fund is not theirs to take.",
+  "ru": "Стачечный фонд им не отобрать."
+ },
+ "te_jud_docket_events.1.c": {
+  "en": "A union that breaks a contract should pay for it.",
+  "ru": "Профсоюз, нарушающий договор, должен за это платить."
+ },
+ "te_jud_docket_events.1.d": {
+  "en": "A company has sued the union whose members stopped its trains. It wants the union to pay for every day the line stood still, out of the fund that feeds the strikers' families. The union says that a right to strike means nothing if a court can take the fund. The highest court has agreed to hear the case.",
+  "ru": "Компания подала в суд на профсоюз, члены которого остановили её поезда. Она требует, чтобы профсоюз заплатил за каждый день простоя линии из фонда, который кормит семьи забастовщиков. Профсоюз отвечает, что право на забастовку ничего не значит, если суд может отобрать фонд. Высший суд согласился рассмотреть дело."
+ },
+ "te_jud_docket_events.1.f": {
+  "en": "\\\"I am the treasurer of this branch, and I will tell you gentlemen what is in the fund. It is a few coins a week from every member for eleven years. It buried two of our members in the spring. It is feeding ninety families now, and there is enough for six weeks. I am asked whether the union means to pay the company for its trains. The union has no trains and no money but this.\\\"",
+  "ru": "«Я казначей этого отделения, и я скажу вам, господа, что лежит в фонде. Это несколько монет в неделю с каждого члена за одиннадцать лет. Весной из этих денег похоронили двоих наших. Сейчас они кормят девяносто семей, и хватит их на шесть недель. Меня спрашивают, намерен ли профсоюз платить компании за её поезда. У профсоюза нет ни поездов, ни денег, кроме этих»."
+ },
+ "te_jud_docket_events.1.t": {
+  "en": "The Strike Fund Case",
+  "ru": "Дело о стачечном фонде"
+ },
+ "te_jud_docket_events.10.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.10.b": {
+  "en": "The police cannot work without these records.",
+  "ru": "Без этих сведений полиция не может работать."
+ },
+ "te_jud_docket_events.10.c": {
+  "en": "No search without a warrant.",
+  "ru": "Никаких обысков без ордера."
+ },
+ "te_jud_docket_events.10.d": {
+  "en": "The police asked a telephone company where a suspect's phone had been over four months, and the company told them. They had no warrant. The suspect was convicted, and has asked the highest court to rule that the records should never have been used. The police say that the records belonged to the company.",
+  "ru": "Полиция спросила у телефонной компании, где четыре месяца находился телефон подозреваемого, и компания ответила. Ордера у полиции не было. Подозреваемого осудили, и он просит высший суд признать, что эти сведения нельзя было использовать. Полиция отвечает, что записи принадлежали компании."
+ },
+ "te_jud_docket_events.10.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.10.f": {
+  "en": "Record of a request to the telephone company, from its compliance office:\\n\\nThe police asked for every tower that one phone had reached in 127 days.\\nThey gave the investigation of a robbery as the reason.\\nThey had no warrant, and our form does not ask for one.\\nWe returned 12,898 locations.\\nThe locations include a clinic, a newspaper office and the homes of eleven other customers.",
+  "ru": "Запись о запросе в телефонную компанию, из отдела по соблюдению требований:\\n\\nПолиция запросила все вышки, к которым один телефон подключался за 127 дней.\\nОснованием названо расследование ограбления.\\nОрдера у них не было, а наша форма его и не требует.\\nМы передали 12 898 местоположений.\\nСреди них клиника, редакция газеты и дома одиннадцати других клиентов."
+ },
+ "te_jud_docket_events.10.t": {
+  "en": "The Warrant Case",
+  "ru": "Дело об ордере"
+ },
+ "te_jud_docket_events.11.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.11.b": {
+  "en": "The model is right more often than a judge is.",
+  "ru": "Модель ошибается реже, чем судья."
+ },
+ "te_jud_docket_events.11.c": {
+  "en": "Open the model to the defense.",
+  "ru": "Открыть модель защите."
+ },
+ "te_jud_docket_events.11.d": {
+  "en": "The model that helps our courts sentence offenders scored a defendant as a high risk, and the sentence was long. The defendant asked how the score was made. The company that built the model answered that this is a trade secret. The highest court must now say whether a person can be sentenced by a formula that no one may examine.",
+  "ru": "Модель, помогающая нашим судам назначать наказания, оценила подсудимого как человека с высоким риском, и приговор оказался долгим. Подсудимый спросил, как была получена оценка. Компания, создавшая модель, ответила, что это коммерческая тайна. Теперь высший суд должен решить, можно ли приговорить человека по формуле, которую никому не дано изучить."
+ },
+ "te_jud_docket_events.11.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.11.f": {
+  "en": "The clerk entered the case again with one answer changed: the number of times the defendant had moved house. The score fell from 8 to 5. She changed it back and entered it again, and the score was 7. She printed all three pages, wrote the time on each, and took them down the corridor to the judge.",
+  "ru": "Секретарь ввела дело заново, изменив один ответ: сколько раз подсудимый менял место жительства. Оценка упала с 8 до 5. Она вернула прежнее значение, ввела дело снова — и получила 7. Она распечатала все три страницы, поставила на каждой время и понесла их по коридору судье."
+ },
+ "te_jud_docket_events.11.t": {
+  "en": "The Sealed Formula",
+  "ru": "Запечатанная формула"
+ },
+ "te_jud_docket_events.12.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.12.b": {
+  "en": "A wage paid is a debt settled.",
+  "ru": "Выплаченная зарплата — это уплаченный долг."
+ },
+ "te_jud_docket_events.12.c": {
+  "en": "Whoever taught the machine has earned a share.",
+  "ru": "Кто научил машину, тот заработал свою долю."
+ },
+ "te_jud_docket_events.12.d": {
+  "en": "The workers of a plant trained the machines that took their places, and were then dismissed. They have sued for a share of what the machines earn, since the machines learned the work from them. The firm says that it paid their wages for every hour and owes nothing more. The highest court has taken the case.",
+  "ru": "Рабочие завода обучили машины, занявшие их места, а потом были уволены. Они подали в суд, требуя долю от того, что зарабатывают машины, ведь те научились работе у них. Фирма отвечает, что платила им зарплату за каждый час и больше ничего не должна. Высший суд принял дело к рассмотрению."
+ },
+ "te_jud_docket_events.12.f": {
+  "en": "Shift log of line 6, kept by the operator training the new machine:\\n\\nAt 22:00 there were two operators and one trainer on the line.\\nAt 22:40 unit 3 stopped with a wrong grip, and I showed it again.\\nAt 23:15 it stopped on the same part, and I showed it more slowly.\\nFrom 01:30 it ran for forty minutes without help.\\nFrom 03:00 to the end of the shift it did not stop.",
+  "ru": "Сменный журнал линии 6, который вёл оператор, обучавший новую машину:\\n\\nВ 22:00 на линии было два оператора и один наставник.\\nВ 22:40 блок 3 остановился из-за неверного захвата, и я показал ещё раз.\\nВ 23:15 он остановился на той же детали, и я показал медленнее.\\nС 01:30 он сорок минут работал без помощи.\\nС 03:00 и до конца смены он не останавливался."
+ },
+ "te_jud_docket_events.12.t": {
+  "en": "The Last Shift",
+  "ru": "Последняя смена"
+ },
+ "te_jud_docket_events.2.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.2.b": {
+  "en": "The army's courts are the army's business.",
+  "ru": "Армейские суды — дело армии."
+ },
+ "te_jud_docket_events.2.c": {
+  "en": "No one is to be convicted on evidence they never saw.",
+  "ru": "Никого нельзя осуждать по доказательствам, которых он не видел."
+ },
+ "te_jud_docket_events.2.d": {
+  "en": "An officer was convicted of passing secrets to a foreign power and is serving the sentence. The family has learned that the judges at the court-martial were handed a dossier the defense never saw, and has asked the highest court to throw the conviction out. The general staff says that to open the file would endanger the country.",
+  "ru": "Офицера осудили за передачу секретов иностранной державе, и он отбывает наказание. Семья узнала, что судьям военного трибунала передали досье, которого защита не видела, и просит высший суд отменить приговор. Генеральный штаб заявляет, что раскрытие материалов поставило бы под угрозу страну."
+ },
+ "te_jud_docket_events.2.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.2.f": {
+  "en": "In 1894 a French court-martial convicted Captain Alfred Dreyfus of treason on a secret file that his lawyer was not shown. When evidence pointed to another officer, the army acquitted that officer in 1898. A second court-martial convicted Dreyfus again in 1899. The Court of Cassation annulled that verdict in 1906, and he returned to the army.",
+  "ru": "В 1894 году французский военный суд признал капитана Альфреда Дрейфуса виновным в измене на основании секретного досье, которого не показали его адвокату. Когда улики указали на другого офицера, армия в 1898 году оправдала того. В 1899 году второй военный суд вновь осудил Дрейфуса. В 1906 году Кассационный суд отменил этот приговор, и Дрейфус вернулся в армию."
+ },
+ "te_jud_docket_events.2.t": {
+  "en": "The Secret Dossier",
+  "ru": "Секретное досье"
+ },
+ "te_jud_docket_events.20.a": {
+  "en": "We will abide by the ruling.",
+  "ru": "Мы подчинимся решению."
+ },
+ "te_jud_docket_events.20.b": {
+  "en": "Then we will change the law they applied.",
+  "ru": "Тогда мы изменим закон, на который они опирались."
+ },
+ "te_jud_docket_events.20.c": {
+  "en": "The judges have no army. We do.",
+  "ru": "У судей нет армии. У нас есть."
+ },
+ "te_jud_docket_events.20.d_archive": {
+  "en": "The highest court has ruled for the newspaper. The government had not shown, the judges found, that printing the history would do the country a harm that nothing could repair. The next part is to appear tomorrow.",
+  "ru": "Высший суд вынес решение в пользу газеты. По мнению судей, правительство не доказало, что публикация истории причинит стране непоправимый вред. Следующая часть выйдет завтра."
+ },
+ "te_jud_docket_events.20.d_climate": {
+  "en": "The highest court has ordered the government to cut the country's emissions. The state knows of a danger to its citizens' lives, the judges found, and is bound to do its share to prevent it. The factories have asked how large their share is to be.",
+  "ru": "Высший суд обязал правительство сократить выбросы страны. Государству известно об угрозе жизни граждан, постановили судьи, и оно обязано внести свой вклад в её предотвращение. Заводы спрашивают, насколько велика будет их доля."
+ },
+ "te_jud_docket_events.20.d_dossier": {
+  "en": "The highest court has annulled the officer's conviction. A verdict reached on evidence hidden from the defense, the judges said, is no verdict. The general staff has protested, and the officer has asked for the old rank back.",
+  "ru": "Высший суд отменил приговор офицеру. Приговор, вынесенный на основании скрытых от защиты доказательств, заявили судьи, — это не приговор. Генеральный штаб протестует, а офицер просит вернуть ему прежнее звание."
+ },
+ "te_jud_docket_events.20.d_formula": {
+  "en": "The highest court has ruled that the model must be opened. A person cannot answer a score without knowing how it was made, the judges found. Every defendant may now have the model examined, and the courts will need people who can do it.",
+  "ru": "Высший суд постановил, что модель должна быть раскрыта. Человек не может возразить на оценку, не зная, как она получена, решили судьи. Теперь любой подсудимый может потребовать экспертизы модели, и судам понадобятся люди, способные её проводить."
+ },
+ "te_jud_docket_events.20.d_gold": {
+  "en": "The highest court has ruled for the bondholders. The state may choose its money, the judges found, but it may not rewrite a promise it has already made. The treasury must make up the difference on every bond that promised gold.",
+  "ru": "Высший суд вынес решение в пользу держателей облигаций. Государство вправе выбирать свои деньги, постановили судьи, но не вправе переписывать уже данное обещание. Казначейству придётся покрыть разницу по каждой облигации, обещавшей золото."
+ },
+ "te_jud_docket_events.20.d_schools": {
+  "en": "The highest court has ruled that separate schools are unequal by their nature, and that the state may not keep them. The judges have told the school boards to begin. Some boards have said that they will close their schools first.",
+  "ru": "Высший суд постановил, что раздельные школы неравны по самой своей природе и государство не может их содержать. Судьи велели школьным советам приступать к делу. Некоторые советы заявили, что скорее закроют свои школы."
+ },
+ "te_jud_docket_events.20.d_seizure": {
+  "en": "The highest court has ordered the mills returned. The power to take property is made by law, the judges found, and there was no such law. The owners have their keys back, and the war ministry must buy its steel at their price.",
+  "ru": "Высший суд приказал вернуть заводы. Право изымать собственность даётся законом, постановили судьи, а такого закона не было. Владельцы получили ключи обратно, и военному министерству придётся покупать сталь по их цене."
+ },
+ "te_jud_docket_events.20.d_shift": {
+  "en": "The highest court has ruled for the workers. What the machines know, the judges found, was taken from the people who taught them, and it must be paid for. The firm must give its dismissed workers a share, and other firms will have to do the same.",
+  "ru": "Высший суд вынес решение в пользу рабочих. То, что знают машины, постановили судьи, взято у людей, которые их обучали, и за это нужно заплатить. Фирма должна выделить уволенным рабочим их долю, и другим фирмам придётся поступить так же."
+ },
+ "te_jud_docket_events.20.d_strike": {
+  "en": "The highest court has ruled for the company. The union must pay for the losses of its strike, and its fund will not cover them. Other employers have begun to prepare suits of their own.",
+  "ru": "Высший суд вынес решение в пользу компании. Профсоюз должен возместить убытки от своей забастовки, и фонд их не покроет. Другие работодатели уже готовят собственные иски."
+ },
+ "te_jud_docket_events.20.d_title": {
+  "en": "The highest court has ruled that the people's title survived. Our law did not find the land empty, the judges said, and nothing since has lawfully taken it from them. Holders of mining leases want to know where they stand.",
+  "ru": "Высший суд постановил, что права народа на землю сохранились. Наш закон не считал эту землю ничьей, заявили судьи, и с тех пор ничто не отняло её у них законным путём. Держатели горных лицензий хотят знать, в каком они теперь положении."
+ },
+ "te_jud_docket_events.20.d_trust": {
+  "en": "The highest court has ordered the trust broken up. The judges found that it had set out to drive every rival from the trade. Its works will pass to separate companies, which are forbidden to act together.",
+  "ru": "Высший суд приказал раздробить трест. Судьи установили, что он стремился вытеснить из отрасли всех соперников. Его предприятия перейдут к отдельным компаниям, которым запрещено действовать сообща."
+ },
+ "te_jud_docket_events.20.d_warrant": {
+  "en": "The highest court has ruled for the suspect. A record of everywhere a person has been, the judges found, is as private as the papers in a desk, and the police need a warrant to read it. Other convictions will now be appealed.",
+  "ru": "Высший суд вынес решение в пользу подозреваемого. Сведения обо всех местах, где бывал человек, постановили судьи, столь же частны, как бумаги в его столе, и полиции нужен ордер, чтобы их читать. Теперь будут обжалованы и другие приговоры."
+ },
+ "te_jud_docket_events.20.e": {
+  "en": "It is time for some new judges.",
+  "ru": "Пора назначить новых судей."
+ },
+ "te_jud_docket_events.20.f": {
+  "en": "Order of the highest court, to the parties and the courts below:\\n\\nThe claim is allowed. The reasons of the judges who agree are annexed, and so are the reasons of those who do not. The parties are to bear their own costs. This judgment binds the courts below from the day it is read, and the registrar is to send a copy to each of them.",
+  "ru": "Постановление высшего суда сторонам и нижестоящим судам:\\n\\nИск удовлетворён. Прилагаются доводы судей, согласных с решением, равно как и доводы несогласных. Стороны несут собственные судебные издержки. Это решение обязательно для нижестоящих судов со дня его оглашения, и секретарь обязан направить копию каждому из них."
+ },
+ "te_jud_docket_events.20.t": {
+  "en": "The Claim Is Upheld",
+  "ru": "Требование подтверждено"
+ },
+ "te_jud_docket_events.21.a": {
+  "en": "The ruling stands.",
+  "ru": "Решение остаётся в силе."
+ },
+ "te_jud_docket_events.21.b": {
+  "en": "We will grant by law what the court would not.",
+  "ru": "Мы дадим по закону то, в чём отказал суд."
+ },
+ "te_jud_docket_events.21.d_archive": {
+  "en": "The highest court has forbidden the newspaper to go on. The judges found that the government is entitled to keep its papers secret, and that a thief's copy gives a printer no right to them. The edition has been withdrawn.",
+  "ru": "Высший суд запретил газете продолжать публикацию. Судьи постановили, что правительство вправе хранить свои бумаги в тайне и что копия, добытая вором, не даёт издателю никаких прав на них. Тираж изъят."
+ },
+ "te_jud_docket_events.21.d_climate": {
+  "en": "The highest court has dismissed the citizens' suit. The danger is real, the judges found, but how to meet it is a question for the government. The citizens' lawyers have asked their supporters to take the question to the streets.",
+  "ru": "Высший суд отклонил иск граждан. Опасность реальна, постановили судьи, но как с ней бороться — решать правительству. Адвокаты граждан призвали сторонников вынести вопрос на улицы."
+ },
+ "te_jud_docket_events.21.d_dossier": {
+  "en": "The highest court has let the conviction stand. The judges found that the army's courts may hear in secret what the country's safety requires to be secret. The officer's family has said it will go on.",
+  "ru": "Высший суд оставил приговор в силе. Судьи постановили, что армейские суды вправе тайно слушать то, что безопасность страны требует держать в тайне. Семья офицера заявила, что не отступит."
+ },
+ "te_jud_docket_events.21.d_formula": {
+  "en": "The highest court has let the sentence stand. The score was one reason among several, the judges found, and the company may keep its secret. The model will go on being used as it was.",
+  "ru": "Высший суд оставил приговор в силе. Оценка была лишь одним из нескольких оснований, постановили судьи, и компания может сохранить свою тайну. Модель будут использовать как прежде."
+ },
+ "te_jud_docket_events.21.d_gold": {
+  "en": "The highest court has ruled against the bondholders. The power to coin money, the judges found, includes the power to say what a debt is paid in. The old bonds will be paid in paper at their face value.",
+  "ru": "Высший суд вынес решение не в пользу держателей облигаций. Право чеканить монету, постановили судьи, включает право определять, чем платить долг. Старые облигации будут оплачены бумажными деньгами по номиналу."
+ },
+ "te_jud_docket_events.21.d_schools": {
+  "en": "The highest court has let the separate schools stand. Where the buildings and the lessons are alike, the judges found, the law asks nothing more. The parents' lawyers are already looking for the next case.",
+  "ru": "Высший суд оставил раздельные школы. Если здания и уроки одинаковы, постановили судьи, закон большего не требует. Адвокаты родителей уже ищут следующее дело."
+ },
+ "te_jud_docket_events.21.d_seizure": {
+  "en": "The highest court has upheld the seizure. The defense of the country, the judges found, carries the power to keep its armies supplied. The mills stay in the government's hands for as long as it needs them.",
+  "ru": "Высший суд признал изъятие законным. Оборона страны, постановили судьи, даёт право обеспечивать снабжение армий. Заводы останутся в руках правительства столько, сколько они ему нужны."
+ },
+ "te_jud_docket_events.21.d_shift": {
+  "en": "The highest court has ruled for the firm. The workers were paid for their time, the judges found, and what they taught the machines in that time belongs to the employer. The unions have called a day of protest.",
+  "ru": "Высший суд вынес решение в пользу фирмы. Рабочим заплатили за их время, постановили судьи, и то, чему они за это время научили машины, принадлежит работодателю. Профсоюзы объявили день протеста."
+ },
+ "te_jud_docket_events.21.d_strike": {
+  "en": "The highest court has ruled for the union. A strike is a lawful act, the judges found, and its fund cannot be taken to pay for what the strike cost. The company must bear its own losses.",
+  "ru": "Высший суд вынес решение в пользу профсоюза. Забастовка — законное действие, постановили судьи, и фонд профсоюза нельзя изъять в уплату за её последствия. Компания должна сама нести свои убытки."
+ },
+ "te_jud_docket_events.21.d_title": {
+  "en": "The highest court has refused the claim. Whatever rights the people once had, the judges found, ended when the state took possession, and a court cannot restore them. The claimants have asked where else they are to go.",
+  "ru": "Высший суд отклонил требование. Какими бы правами народ ни обладал прежде, постановили судьи, они прекратились, когда государство вступило во владение, и суд не может их восстановить. Истцы спрашивают, куда им ещё идти."
+ },
+ "te_jud_docket_events.21.d_trust": {
+  "en": "The highest court has ruled for the trust. Size is not an offense, the judges found, and the government had not shown that the trust harmed anyone who bought from it. The company will stay whole.",
+  "ru": "Высший суд вынес решение в пользу треста. Размер — не преступление, постановили судьи, а правительство не доказало, что трест причинил вред кому-либо из покупателей. Компания останется целой."
+ },
+ "te_jud_docket_events.21.d_warrant": {
+  "en": "The highest court has ruled for the police. The suspect gave the records to a company, the judges found, and can expect no privacy in what a company knows. The police may go on asking without a warrant.",
+  "ru": "Высший суд вынес решение в пользу полиции. Подозреваемый отдал сведения компании, постановили судьи, и не может рассчитывать на тайну того, что известно компании. Полиция может и дальше запрашивать их без ордера."
+ },
+ "te_jud_docket_events.21.f": {
+  "en": "\\\"I speak to you as the one judge of this court who would have allowed the claim. My colleagues have read the law with care, and I do not say that they read it wrongly. I say that they stopped too soon. The claimants asked this court a plain question, and they are owed a fuller answer than the one they have been given. My reasons are written down, and anyone may read them.\\\"",
+  "ru": "«Я обращаюсь к вам как единственный судья этого суда, который удовлетворил бы иск. Мои коллеги внимательно прочли закон, и я не говорю, что они прочли его неверно. Я говорю, что они остановились слишком рано. Истцы задали этому суду простой вопрос и заслуживают более полного ответа, чем тот, что получили. Мои доводы изложены письменно, и прочесть их может каждый»."
+ },
+ "te_jud_docket_events.21.t": {
+  "en": "The Claim Is Refused",
+  "ru": "Требование отклонено"
+ },
+ "te_jud_docket_events.3.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.3.b": {
+  "en": "Drop the suit's harsher demands.",
+  "ru": "Снять самые жёсткие требования иска."
+ },
+ "te_jud_docket_events.3.c": {
+  "en": "Press for the trust to be broken up.",
+  "ru": "Добиваться раздробления треста."
+ },
+ "te_jud_docket_events.3.d": {
+  "en": "The government's lawyers have taken the country's largest trust to court under our antitrust law. The complaint says that it bought its rivals or ruined them until no one else was left to buy from, and asks that it be broken into separate firms. The trust answers that it grew by selling cheaply. The highest court will hear the case.",
+  "ru": "Юристы правительства привлекли крупнейший трест страны к суду по нашему антимонопольному закону. В иске сказано, что он скупал соперников или разорял их, пока покупать стало не у кого, и предлагается разделить его на отдельные фирмы. Трест отвечает, что вырос благодаря дешёвым продажам. Высший суд рассмотрит дело."
+ },
+ "te_jud_docket_events.3.f": {
+  "en": "To the board of the company, from counsel:\\n\\nIf the court orders a division, each stockholder will receive shares in every one of the new companies in proportion to the present holding, so no stockholder loses property by the order. What is lost is the common management. I advise that the accounts of each works be separated now, since the court may allow us only a few months.",
+  "ru": "Правлению компании от юрисконсульта:\\n\\nЕсли суд предпишет разделение, каждый акционер получит акции всех новых компаний пропорционально нынешнему пакету, так что ни один акционер не лишится имущества по этому решению. Утрачено будет общее управление. Советую уже сейчас разделить отчётность по каждому предприятию, поскольку суд может дать нам лишь несколько месяцев."
+ },
+ "te_jud_docket_events.3.t": {
+  "en": "The Trust on Trial",
+  "ru": "Трест под судом"
+ },
+ "te_jud_docket_events.4.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.4.b": {
+  "en": "A country's money is for the country to define.",
+  "ru": "Какими быть деньгам страны, решает страна."
+ },
+ "te_jud_docket_events.4.c": {
+  "en": "A promise of gold is a promise of gold.",
+  "ru": "Обещано золото — значит, золото."
+ },
+ "te_jud_docket_events.4.d": {
+  "en": "Our older bonds promise payment in gold coin of a fixed weight. We have since left gold, and we pay the holders in paper. A bondholder has sued for the difference. If the court agrees, every debt written in gold will grow at once, the government's own among them.",
+  "ru": "Наши старые облигации обещают выплату золотой монетой определённого веса. С тех пор мы отказались от золота и платим держателям бумажными деньгами. Один из держателей подал в суд, требуя разницу. Если суд согласится с ним, все долги, записанные в золоте, разом вырастут, в том числе долги самого правительства."
+ },
+ "te_jud_docket_events.4.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.4.f": {
+  "en": "\\\"The Company will pay to the bearer, on presentation of this coupon at its offices, the sum named hereon in gold coin of the standard of weight and fineness existing on the day of issue.\\\"\\n\\nStamped across the coupon: PAID IN NOTES. HOLDER PROTESTS.",
+  "ru": "«Компания обязуется уплатить предъявителю сего купона в своих конторах указанную в нём сумму золотой монетой того веса и пробы, какие установлены на день выпуска».\\n\\nПоперёк купона штамп: ОПЛАЧЕНО БАНКНОТАМИ. ДЕРЖАТЕЛЬ ЗАЯВЛЯЕТ ПРОТЕСТ."
+ },
+ "te_jud_docket_events.4.t": {
+  "en": "The Gold Clause Case",
+  "ru": "Дело о золотой оговорке"
+ },
+ "te_jud_docket_events.5.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.5.b": {
+  "en": "The army needs the steel.",
+  "ru": "Армии нужна сталь."
+ },
+ "te_jud_docket_events.5.c": {
+  "en": "The mills belong to their owners.",
+  "ru": "Заводы принадлежат их владельцам."
+ },
+ "te_jud_docket_events.5.d": {
+  "en": "Steelworkers were about to strike in the middle of a war, and we took over the mills to keep the furnaces lit. The owners have sued to have them back. They say that no law gave the government the power, and that a war does not supply it. Our lawyers say that the army cannot wait for a statute.",
+  "ru": "Сталевары собирались забастовать в разгар войны, и мы взяли заводы под своё управление, чтобы печи не остыли. Владельцы подали в суд, требуя вернуть их. Они говорят, что ни один закон не давал правительству такого права, а война его не даёт. Наши юристы отвечают, что армия не может ждать принятия закона."
+ },
+ "te_jud_docket_events.5.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.5.f": {
+  "en": "Notice to all employees, posted at the mill gate:\\n\\nBy order of the government these works are operated from today in the name of the nation. Every manager and workman is to continue at the usual post and the usual wage. The flag is to be flown from the main office. Questions about pay should be put to the paymaster and not to the officer at the gate.",
+  "ru": "Объявление всем служащим, вывешенное у заводских ворот:\\n\\nПо приказу правительства предприятия с сегодняшнего дня работают от имени нации. Каждому управляющему и рабочему оставаться на прежнем месте при прежней зарплате. Над главной конторой должен быть поднят флаг. С вопросами об оплате обращаться к кассиру, а не к офицеру у ворот."
+ },
+ "te_jud_docket_events.5.t": {
+  "en": "The Seized Mills",
+  "ru": "Изъятые заводы"
+ },
+ "te_jud_docket_events.6.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.6.b": {
+  "en": "The schools are a matter for the school boards.",
+  "ru": "Школы — дело школьных советов."
+ },
+ "te_jud_docket_events.6.c": {
+  "en": "One school for every child in the district.",
+  "ru": "Одна школа для всех детей округа."
+ },
+ "te_jud_docket_events.6.d": {
+  "en": "A child walks past the nearest school each morning to reach the one set aside for people of the same descent. The parents have sued, and the case has reached the highest court. They say that a separate school can never be an equal one. The school board says that the law allows it and that the courts have always agreed.",
+  "ru": "Каждое утро ребёнок проходит мимо ближайшей школы, чтобы попасть в ту, что отведена для людей того же происхождения. Родители подали в суд, и дело дошло до высшего суда. Они утверждают, что отдельная школа никогда не может быть равной. Школьный совет отвечает, что закон это допускает и суды всегда с этим соглашались."
+ },
+ "te_jud_docket_events.6.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.6.f": {
+  "en": "Exhibit 14, the plaintiffs' comparison of the two schools of the district:\\n\\nThe first school has a teacher for every 28 pupils. The second has one for every 47.\\nThe first library holds 1,900 books. The second holds 140.\\nThe plaintiff's child lives nine streets from the first school and four miles from the second.\\nThe first school is heated by a furnace. The second has a stove in each room, and the pupils bring in the wood.",
+  "ru": "Приложение 14, сравнение двух школ округа, представленное истцами:\\n\\nВ первой школе один учитель на 28 учеников. Во второй — один на 47.\\nВ первой библиотеке 1 900 книг. Во второй — 140.\\nРебёнок истца живёт в девяти улицах от первой школы и в четырёх милях от второй.\\nПервая школа отапливается котлом. Во второй в каждом классе стоит печка, а дрова приносят ученики."
+ },
+ "te_jud_docket_events.6.t": {
+  "en": "The Separate Schools Case",
+  "ru": "Дело о раздельных школах"
+ },
+ "te_jud_docket_events.7.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.7.b": {
+  "en": "A state secret does not stop being one in print.",
+  "ru": "Государственная тайна не перестаёт быть тайной оттого, что напечатана."
+ },
+ "te_jud_docket_events.7.c": {
+  "en": "The public may read what was done in its name.",
+  "ru": "Общество вправе прочесть, что творилось от его имени."
+ },
+ "te_jud_docket_events.7.d": {
+  "en": "A newspaper has a copy of a secret history of our foreign policy, written for the government's own use, and has begun to print it. It shows that ministers told the public one thing and each other another. We have asked for an order to stop the presses, and the paper has appealed to the highest court.",
+  "ru": "Газета получила копию секретной истории нашей внешней политики, написанной для нужд самого правительства, и начала её печатать. Из неё следует, что министры говорили обществу одно, а друг другу — другое. Мы потребовали запретить печать, и газета подала апелляцию в высший суд."
+ },
+ "te_jud_docket_events.7.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.7.f": {
+  "en": "\\\"What do we hold back?\\\"\\n\\\"Names of anyone still in place. Nothing else.\\\"\\n\\\"The lawyers want the whole of the fourth volume out.\\\"\\n\\\"Did they say why?\\\"\\n\\\"They said they had not finished reading it.\\\"\\n\\\"Then set the first three.\\\"",
+  "ru": "«Что мы придерживаем?»\\n«Имена тех, кто ещё на службе. Больше ничего».\\n«Юристы хотят убрать весь четвёртый том».\\n«Они объяснили почему?»\\n«Сказали, что ещё не дочитали».\\n«Тогда набирайте первые три»."
+ },
+ "te_jud_docket_events.7.t": {
+  "en": "The Secret History",
+  "ru": "Тайная история"
+ },
+ "te_jud_docket_events.8.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.8.b": {
+  "en": "Every title comes from the state.",
+  "ru": "Всякое право на землю исходит от государства."
+ },
+ "te_jud_docket_events.8.c": {
+  "en": "The land was theirs before it was ours.",
+  "ru": "Эта земля была их прежде, чем стала нашей."
+ },
+ "te_jud_docket_events.8.d": {
+  "en": "A people who lived on their land before our law reached it have asked the highest court to say that it is still theirs. They have brought the boundaries their grandparents taught them, and the graves inside them. The government's lawyers say that every title in the country comes from the state, and that none was ever given to them.",
+  "ru": "Народ, живший на своей земле ещё до того, как туда пришёл наш закон, просит высший суд признать, что она по-прежнему принадлежит ему. Они принесли границы, которым научили их деды, и могилы внутри этих границ. Юристы правительства говорят, что всякое право на землю в стране исходит от государства, а им оно никогда не предоставлялось."
+ },
+ "te_jud_docket_events.8.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.8.f": {
+  "en": "Remarks overheard outside the courthouse:\\n\\n\\\"My grandfather walked me round that boundary when I was six. I could walk you round it tonight.\\\"\\n\\n\\\"We bought our farm. We have the paper. Who do I ask for the money back?\\\"\\n\\n\\\"I drove all night to hear them read our names out in there.\\\"\\n\\n\\\"If the lease goes, the mine goes, and that is four hundred jobs.\\\"",
+  "ru": "Разговоры, услышанные у здания суда:\\n\\n«Дед обошёл со мной эту границу, когда мне было шесть. Я мог бы провести вас по ней хоть сегодня ночью».\\n\\n«Мы купили нашу ферму. У нас есть бумага. У кого мне просить деньги назад?»\\n\\n«Я ехал всю ночь, чтобы услышать, как там зачитают наши имена».\\n\\n«Если отменят аренду, закроется шахта, а это четыреста рабочих мест»."
+ },
+ "te_jud_docket_events.8.t": {
+  "en": "The Native Title Case",
+  "ru": "Дело о праве коренного народа на землю"
+ },
+ "te_jud_docket_events.9.a": {
+  "en": "Let the judges decide.",
+  "ru": "Пусть решают судьи."
+ },
+ "te_jud_docket_events.9.b": {
+  "en": "No judge can set the climate.",
+  "ru": "Ни один судья не может устанавливать климат."
+ },
+ "te_jud_docket_events.9.c": {
+  "en": "We owe our citizens this protection.",
+  "ru": "Мы обязаны дать нашим гражданам эту защиту."
+ },
+ "te_jud_docket_events.9.d": {
+  "en": "Several hundred citizens have sued the government over the warming of the climate. They say that it knows what is coming and has a duty to protect them from it, as it would from a flood or a fire, and they want the court to order a cut in our emissions. Our lawyers say that this is a question for the government and not for judges.",
+  "ru": "Несколько сотен граждан подали в суд на правительство из-за потепления климата. Они утверждают, что правительство знает, что грядёт, и обязано защитить их, как защитило бы от наводнения или пожара, и хотят, чтобы суд предписал сократить наши выбросы. Наши юристы отвечают, что это вопрос для правительства, а не для судей."
+ },
+ "te_jud_docket_events.9.e": {
+  "en": "See that the judges understand what is at stake.",
+  "ru": "Добиться, чтобы судьи поняли, что стоит на кону."
+ },
+ "te_jud_docket_events.9.f": {
+  "en": "In 2015 a court in The Hague ordered the Dutch government to cut the country's greenhouse gas emissions by at least 25 percent from their 1990 level by the end of 2020. The suit was brought by the Urgenda Foundation and nearly 900 citizens. The Supreme Court of the Netherlands upheld the order in 2019, on the ground that the state had a duty to protect the lives of the people who lived there.",
+  "ru": "В 2015 году суд в Гааге обязал правительство Нидерландов сократить к концу 2020 года выбросы парниковых газов в стране не менее чем на 25% по сравнению с уровнем 1990 года. Иск подали фонд «Урхенда» и почти 900 граждан. В 2019 году Верховный суд Нидерландов оставил это решение в силе на том основании, что государство обязано защищать жизнь живущих там людей."
+ },
+ "te_jud_docket_events.9.t": {
+  "en": "The Duty of Care Case",
+  "ru": "Дело о долге заботы"
  },
  "te_judiciary_events.20.a": {
   "en": "Let the voters choose the judges.",
@@ -27146,6 +28406,78 @@
  "te_labor_events.1.t": {
   "en": "Pay and Prices",
   "ru": "Зарплата и цены"
+ },
+ "te_legislature_events.2.a": {
+  "en": "Then let the voters say who has their confidence.",
+  "ru": "Тогда пусть избиратели скажут, кому они доверяют."
+ },
+ "te_legislature_events.2.b": {
+  "en": "They have the numbers. Let them govern.",
+  "ru": "У них большинство. Пусть правят."
+ },
+ "te_legislature_events.2.c": {
+  "en": "We have work to finish, and we are staying to finish it.",
+  "ru": "У нас есть незавершённые дела, и мы останемся, чтобы их закончить."
+ },
+ "te_legislature_events.2.d": {
+  "en": "The government's groups hold [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_gov_share')|0]% of the seats in the chamber. The opposition has carried a motion that the chamber has no confidence in the government. Its members now ask us to call an election or to hand over the government.",
+  "ru": "Группы, входящие в правительство, занимают [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_gov_share')|0]% мест в палате. Оппозиция провела предложение о том, что палата не доверяет правительству. Теперь её депутаты требуют объявить выборы или передать им власть."
+ },
+ "te_legislature_events.2.f": {
+  "en": "Order of business for the sitting, as posted at the door of the chamber:\\n\\nThe minutes of the last sitting will be read, because two members dispute them.\\nThe motion of no confidence will be moved. The mover has asked for an hour and will have half of it, so that others may be heard.\\nThe government will reply. It may send as many speakers as the opposition sent.\\nMembers will vote by a show of hands and then by name, because the last count was challenged.\\nThe water in the members' room is not to be drunk until the pipe is mended.",
+  "ru": "Повестка заседания, вывешенная на дверях палаты:\\n\\nБудет зачитан протокол прошлого заседания, поскольку двое депутатов его оспаривают.\\nБудет внесено предложение о недоверии. Его автор просил час и получит половину, чтобы могли высказаться и другие.\\nПравительство даст ответ. Оно может выставить столько ораторов, сколько выставила оппозиция.\\nДепутаты проголосуют поднятием рук, а затем поимённо, потому что прошлый подсчёт был оспорен.\\nВоду в депутатской комнате не пить, пока не починят трубу."
+ },
+ "te_legislature_events.2.t": {
+  "en": "A Motion of No Confidence",
+  "ru": "Вотум недоверия"
+ },
+ "te_legislature_events.3.a": {
+  "en": "Go, then. The door is over there.",
+  "ru": "Ну так идите. Дверь вон там."
+ },
+ "te_legislature_events.3.b": {
+  "en": "Find the money for their districts.",
+  "ru": "Найти деньги для их округов."
+ },
+ "te_legislature_events.3.c": {
+  "en": "Remind them who put their names on the ballot.",
+  "ru": "Напомнить им, кто внёс их имена в бюллетень."
+ },
+ "te_legislature_events.3.d": {
+  "en": "Members of the [SCOPE.gsInterestGroup('te_leg_from').GetName] are unhappy with the government they sit in. [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0] of them say they will leave its benches and join the [SCOPE.gsInterestGroup('te_leg_to').GetName] in opposition. They would stay for public money in their districts.",
+  "ru": "Члены группы интересов [SCOPE.gsInterestGroup('te_leg_from').GetName] недовольны правительством, в котором состоят. По словам [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0] из них, они покинут его скамьи и перейдут в оппозицию, присоединившись к группе интересов [SCOPE.gsInterestGroup('te_leg_to').GetName]. Остаться они готовы за государственные деньги для своих округов."
+ },
+ "te_legislature_events.3.f": {
+  "en": "\\\"I am telling you before I tell the others, because you got me the seat. I voted for the last three measures, and each time you said my district would be next. I went home and said the same to them. They have stopped asking me about it. They ask my neighbor, who sits on the other side and gets letters answered. I have written to the clerk to ask for a place on that bench. If there is something you can put in writing before the next sitting, I will read it.\\\"",
+  "ru": "«Я говорю вам раньше, чем остальным, потому что это вы добыли мне место. Я голосовал за три последние меры, и каждый раз вы говорили, что следующим будет мой округ. Я ехал домой и говорил им то же самое. Они перестали меня об этом спрашивать. Теперь они спрашивают моего соседа, который сидит по другую сторону и получает ответы на свои письма. Я написал секретарю с просьбой о месте на той скамье. Если до следующего заседания вы сможете изложить что-то на бумаге, я это прочту»."
+ },
+ "te_legislature_events.3.t": {
+  "en": "Crossing the Floor",
+  "ru": "Переход в другой лагерь"
+ },
+ "te_legislature_events.4.a": {
+  "en": "Let every one of them speak.",
+  "ru": "Пусть выскажется каждый из них."
+ },
+ "te_legislature_events.4.b": {
+  "en": "We have heard enough. Put it to the vote.",
+  "ru": "Мы слышали достаточно. На голосование."
+ },
+ "te_legislature_events.4.c": {
+  "en": "Take their changes, if they will take the bill.",
+  "ru": "Принять их поправки, если они примут законопроект."
+ },
+ "te_legislature_events.4.d": {
+  "en": "The opponents of [SCOPE.sLaw('current_law_scope').GetName] have put down so many names to speak that the chamber can't reach a vote. The government can wait until the list is finished, end the debate by a vote of its own members, or accept changes to the bill that some opponents have offered to support.",
+  "ru": "Противники закона «[SCOPE.sLaw('current_law_scope').GetName]» записали столько ораторов, что палата не может дойти до голосования. Правительство может дождаться конца списка, прекратить прения голосованием своих депутатов или принять изменения в законопроект, за которые часть противников предлагает свою поддержку."
+ },
+ "te_legislature_events.4.f": {
+  "en": "The clerk turned the hourglass and wrote down the time. The member at the rostrum had reached the third of the reports they meant to read aloud, and held the page close, because the light was going. Most of the benches were empty. A man near the back slept with his coat over his knees. Two others passed a sheet of paper between them, each striking out a line and handing it back. An usher came in with a tray of cups and set one down beside the clerk, who moved the ledger to make room for it and kept listening for the end of the page.",
+  "ru": "Секретарь перевернул песочные часы и записал время. Депутат на трибуне добрался до третьего из докладов, которые собирался зачитать вслух, и держал страницу близко к глазам, потому что смеркалось. Большинство скамей пустовало. В задних рядах кто-то спал, накрыв колени пальто. Двое других передавали друг другу лист бумаги, поочерёдно вычёркивая по строчке и возвращая обратно. Вошёл служитель с подносом чашек и поставил одну рядом с секретарём; тот отодвинул книгу, освобождая ей место, и продолжал слушать, когда же кончится страница."
+ },
+ "te_legislature_events.4.t": {
+  "en": "The Long Debate",
+  "ru": "Долгие прения"
  },
  "te_lolr.1.a": {
   "en": "We gave our word. Pay.",
@@ -28722,6 +30054,94 @@
  "te_peg.3.t": {
   "en": "The Suspension Lapses",
   "ru": "Приостановка истекает"
+ },
+ "te_px.1.a": {
+  "en": "Arm the government. We know who we are dealing with.",
+  "ru": "Вооружить правительство. Мы знаем, с кем имеем дело."
+ },
+ "te_px.1.b": {
+  "en": "Arm the rebels. They will need friends.",
+  "ru": "Вооружить повстанцев. Им понадобятся друзья."
+ },
+ "te_px.1.c": {
+  "en": "Give both envoys dinner and nothing else.",
+  "ru": "Накормить обоих посланников ужином — и только."
+ },
+ "te_px.1.c_tt": {
+  "en": "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action].",
+  "ru": "Мы остаёмся в стороне от войны. Позже мы всё ещё сможем поставлять оружие любой из сторон через [Concept('concept_diplomatic_action','дипломатическое действие')] «$te_px_arms_action$»."
+ },
+ "te_px.1.d": {
+  "en": "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are.",
+  "ru": "Повстанцы, страна [SCOPE.sCountry('te_px_rebels').GetName], подняли восстание против правительства страны [SCOPE.sCountry('te_px_origin').GetName], и теперь обе стороны воюют. Обе прислали к нам посланников. Каждая просит оружие и деньги, и каждая утверждает, что другая уже закупается за границей. Мы можем снабдить одну из них, не послав ни одного солдата, но скрыть, чьи это ящики, не удастся."
+ },
+ "te_px.1.f": {
+  "en": "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\\n\\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\\n\\n\\\"Did you tell him that the other one asked for the same things?\\\" the head of section said.\\n\\n\\\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\\\"\\n\\nThe head of section laid the two lists side by side and began to add up the cost of one of them.",
+  "ru": "Двух посланников разместили в комнатах на разных концах одного коридора, и клерк, носивший бумаги между ними, вёл список того, что просил каждый.\\n\\nПосланник правительства хотел винтовочные патроны, сапоги и заём. Посланник страны [SCOPE.sCountry('te_px_rebels').GetName] хотел винтовочные патроны, сапоги, заём и медицинские припасы.\\n\\n«Вы сказали ему, что другой просил то же самое?» — спросил начальник отдела.\\n\\n«Он спросил меня, чего просил другой. Я ответил, что ношу бумаги и не читаю их».\\n\\nНачальник отдела положил оба списка рядом и принялся подсчитывать стоимость одного из них."
+ },
+ "te_px.1.t": {
+  "en": "Whose War Is It?",
+  "ru": "Чья это война?"
+ },
+ "te_px.2.a": {
+  "en": "Send a protest and publish the serial numbers.",
+  "ru": "Заявить протест и опубликовать серийные номера."
+ },
+ "te_px.2.b": {
+  "en": "Tell them to stop.",
+  "ru": "Потребовать, чтобы они прекратили."
+ },
+ "te_px.2.b_tt": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster for six months.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] должна ответить публично. Если она уступит, поставки оружия прекратятся, а она потеряет часть [Concept('concept_prestige','престижа')]. Если откажется, наши отношения ухудшатся на 30, и мы на год потеряем 3% [Concept('concept_prestige','престижа')], но [concept_war_support|l] в нашей войне со страной [SCOPE.sCountry('te_px_c').GetName] шесть месяцев будет расти быстрее."
+ },
+ "te_px.2.c": {
+  "en": "Stop the shipments on the way.",
+  "ru": "Перехватывать поставки в пути."
+ },
+ "te_px.2.c_tt": {
+  "en": "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the Foreign Arms sent to [SCOPE.sCountry('te_px_c').GetName] arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while the war lasts.",
+  "ru": "В течение года до страны [SCOPE.sCountry('te_px_c').GetName] доходит только [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] отправленного ей Иностранного оружия, кто бы его ни отправлял. Пока идёт война, патрули обходятся нам в #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! в месяц."
+ },
+ "te_px.2.d": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is arming [SCOPE.sCountry('te_px_c').GetName] against us. Weapons taken from the enemy carry its makers' marks, and prisoners say that instructors came with the crates. The government of [SCOPE.sCountry('te_px_backer').GetName] calls the shipments ordinary trade. The army asks what we mean to do about it.",
+  "ru": "Страна [SCOPE.sCountry('te_px_backer').GetName] вооружает против нас страну [SCOPE.sCountry('te_px_c').GetName]. На захваченном у противника оружии стоят клейма её производителей, а пленные рассказывают, что вместе с ящиками прибыли инструкторы. Правительство страны [SCOPE.sCountry('te_px_backer').GetName] называет поставки обычной торговлей. Армия спрашивает, что мы намерены с этим делать."
+ },
+ "te_px.2.f": {
+  "en": "The officer had set out what his men brought back along a trestle table: nine rifles, a case of fuses, a tin of grease and a printed booklet.\\n\\n\\\"The rifles are all from [SCOPE.sCountry('te_px_backer').GetName],\\\" he said. \\\"So is the grease. The numbers on these six run in order, so nobody bought them secondhand. They came out of one crate.\\\"\\n\\nThe visitor from the government picked up the booklet. It explained, with drawings, how to strip and clean the rifle.\\n\\n\\\"Two languages,\\\" she said.\\n\\n\\\"Theirs, and the language of the people we are fighting. Somebody had that translated and printed before the crate was packed.\\\"\\n\\nShe asked for one rifle and the booklet to take back with her, and signed for both.",
+  "ru": "Офицер разложил на козлах то, что принесли его люди: девять винтовок, ящик взрывателей, банку смазки и отпечатанную брошюру.\\n\\n«Все винтовки из одной страны: [SCOPE.sCountry('te_px_backer').GetName], — сказал он. — И смазка тоже. У этих шести номера идут по порядку, так что никто не покупал их с рук. Они из одного ящика».\\n\\nПосетительница из правительства взяла брошюру. В ней с рисунками объяснялось, как разбирать и чистить винтовку.\\n\\n«Два языка», — сказала она.\\n\\n«Их язык и язык людей, с которыми мы воюем. Кто-то перевёл и напечатал это ещё до того, как упаковали ящик».\\n\\nОна попросила дать ей с собой одну винтовку и брошюру и расписалась за то и другое."
+ },
+ "te_px.2.t": {
+  "en": "Foreign Arms",
+  "ru": "Иностранное оружие"
+ },
+ "te_px.3.a": {
+  "en": "Call the shipments back.",
+  "ru": "Отозвать поставки."
+ },
+ "te_px.3.a_tt": {
+  "en": "We stop arming [SCOPE.sCountry('te_px_c').GetName] and can arm nobody for a year.",
+  "ru": "Мы прекращаем вооружать страну [SCOPE.sCountry('te_px_c').GetName] и год не можем вооружать никого."
+ },
+ "te_px.3.b": {
+  "en": "What we sell, and to whom, is our own affair.",
+  "ru": "Что и кому мы продаём — наше дело."
+ },
+ "te_px.3.b_tt": {
+  "en": "The arms go on. For six months, [concept_war_support] in [SCOPE.sCountry('te_px_e').GetName] for its war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "ru": "Поставки продолжаются. Шесть месяцев [concept_war_support|l] в стране [SCOPE.sCountry('te_px_e').GetName] в её войне со страной [SCOPE.sCountry('te_px_c').GetName] растёт быстрее."
+ },
+ "te_px.3.d": {
+  "en": "The government of [SCOPE.sCountry('te_px_e').GetName] has demanded that we stop arming [SCOPE.sCountry('te_px_c').GetName]. It has made the demand in public, and the other powers are waiting to see how we answer.",
+  "ru": "Правительство страны [SCOPE.sCountry('te_px_e').GetName] потребовало, чтобы мы прекратили вооружать страну [SCOPE.sCountry('te_px_c').GetName]. Требование выдвинуто публично, и другие державы ждут нашего ответа."
+ },
+ "te_px.3.f": {
+  "en": "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\\n\\n\\\"You will see that there is no date by which we expect an answer,\\\" the ambassador said.\\n\\n\\\"I noticed. What should I tell my government that means?\\\"\\n\\n\\\"That we expect one before the next shipment leaves.\\\"\\n\\n\\\"And if a shipment has already left?\\\"\\n\\n\\\"Then I would advise your government to call it back.\\\"\\n\\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could.",
+  "ru": "Нота страны [SCOPE.sCountry('te_px_e').GetName] умещалась на одной странице. Посол зачитал её вслух и передал нам.\\n\\n«Вы увидите, что срок, к которому мы ждём ответа, не указан», — сказал посол.\\n\\n«Я заметил. Что это, по-вашему, мне следует передать правительству?»\\n\\n«Что мы ждём ответа прежде, чем отправится следующая партия».\\n\\n«А если партия уже отправилась?»\\n\\n«Тогда я посоветовал бы вашему правительству её отозвать».\\n\\nЧиновник записал последнюю фразу дословно, прочёл вслух и спросил, можно ли её цитировать. Посол ответил, что можно."
+ },
+ "te_px.3.t": {
+  "en": "Told to Stop",
+  "ru": "Велено прекратить"
  },
  "te_schooling_events.1.a": {
   "en": "The state will pay for those who can do the work.",

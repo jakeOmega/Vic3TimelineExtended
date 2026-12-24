@@ -1083,6 +1083,10 @@
   "en": "Union of East Asian Council Republics",
   "ru": "Союз восточноазиатских советских республик"
  },
+ "dyn_c_ecumenical_commonwealth": {
+  "en": "Ecumenical Commonwealth",
+  "ru": "Вселенское содружество"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "ru": "Империя Земли"
@@ -1142,6 +1146,10 @@
  "dyn_c_european_union": {
   "en": "European Union",
   "ru": "Европейский союз"
+ },
+ "dyn_c_evangelical_union_of_europe": {
+  "en": "Evangelical Union of Europe",
+  "ru": "Евангелический союз Европы"
  },
  "dyn_c_federal_district_of_columbia": {
   "en": "Federal District of Columbia",
@@ -1514,6 +1522,10 @@
  "dyn_c_republique_mondiale_adj": {
   "en": "Mondiale",
   "ru": "всемирный"
+ },
+ "dyn_c_res_publica_christiana": {
+  "en": "Res Publica Christiana",
+  "ru": "Res Publica Christiana"
  },
  "dyn_c_rme_holy_roman_see": {
   "en": "Holy Roman See",

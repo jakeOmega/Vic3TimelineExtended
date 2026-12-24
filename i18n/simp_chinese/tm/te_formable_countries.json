@@ -1083,6 +1083,10 @@
   "en": "Union of East Asian Council Republics",
   "zh": "东亚委员会共和国联盟"
  },
+ "dyn_c_ecumenical_commonwealth": {
+  "en": "Ecumenical Commonwealth",
+  "zh": "普世共同体"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "zh": "地球帝国"
@@ -1142,6 +1146,10 @@
  "dyn_c_european_union": {
   "en": "European Union",
   "zh": "欧洲联盟"
+ },
+ "dyn_c_evangelical_union_of_europe": {
+  "en": "Evangelical Union of Europe",
+  "zh": "欧洲福音联盟"
  },
  "dyn_c_federal_district_of_columbia": {
   "en": "Federal District of Columbia",
@@ -1514,6 +1522,10 @@
  "dyn_c_republique_mondiale_adj": {
   "en": "Mondiale",
   "zh": "世界"
+ },
+ "dyn_c_res_publica_christiana": {
+  "en": "Res Publica Christiana",
+  "zh": "基督教共和国"
  },
  "dyn_c_rme_holy_roman_see": {
   "en": "Holy Roman See",

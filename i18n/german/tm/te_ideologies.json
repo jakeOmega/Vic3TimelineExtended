@@ -15,6 +15,10 @@
   "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
   "de": "Dieser Anführer vertritt die Ansicht, dass koloniale Herrschaft Unrecht ist und dass kolonisierte Völker sich selbst regieren sollten."
  },
+ "ideology_corpocratic_movement_desc": {
+  "en": "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners.",
+  "de": "Diese Bewegung will, dass der Staat wie ein Unternehmen geführt wird, von und für die Menschen, die Anteile an ihm besitzen. Sie lehnt Monarchen, Kirchen und Räte ab, die über den Eigentümern stehen würden."
+ },
  "ideology_corporate": {
   "en": "Corpocrat",
   "de": "Korpokrat"
