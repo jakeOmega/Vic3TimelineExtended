@@ -1420,8 +1420,24 @@ te_ecw.84 = {
 	placement = ROOT
 
 	title = te_ecw.84.t
-	desc = te_ecw.84.d
-	flavor = te_ecw.84.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.84.d_again
+				trigger = { has_global_variable = te_late_start_refused_bonn }
+			}
+			desc = te_ecw.84.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.84.f_again
+				trigger = { has_global_variable = te_late_start_refused_bonn }
+			}
+			desc = te_ecw.84.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1487,9 +1503,17 @@ te_ecw.84 = {
 			text = te_ecw_tt_bonn_waits
 			c:GUS ?= { add_radicals = { value = 0.06 } }
 		}
+		te_late_start_ask_once_more = { WHAT = bonn SENT = te_ecw_sent_84 }
 		if = {
 			limit = { exists = c:RUS }
 			change_relations = { country = c:RUS value = 5 }
+		}
+		# The first refusal's copy is still running when the second comes
+		hidden_effect = {
+			if = {
+				limit = { has_modifier = te_ecw_garrison_on_rhine }
+				remove_modifier = te_ecw_garrison_on_rhine
+			}
 		}
 		add_modifier = { name = te_ecw_garrison_on_rhine months = 48 }
 		ai_chance = { base = 2 }
@@ -1664,8 +1688,24 @@ te_ecw.87 = {
 	placement = ROOT
 
 	title = te_ecw.87.t
-	desc = te_ecw.87.d
-	flavor = te_ecw.87.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.87.d_again
+				trigger = { has_global_variable = te_late_start_refused_austria }
+			}
+			desc = te_ecw.87.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.87.f_again
+				trigger = { has_global_variable = te_late_start_refused_austria }
+			}
+			desc = te_ecw.87.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/colonial_flag_lowering.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -1734,8 +1774,15 @@ te_ecw.87 = {
 		name = te_ecw.87.c
 		custom_tooltip = {
 			text = te_ecw_tt_austria_occupied
-			c:AUS ?= { add_modifier = { name = te_ecw_still_occupied months = 60 } }
+			c:AUS ?= {
+				if = {
+					limit = { has_modifier = te_ecw_still_occupied }
+					remove_modifier = te_ecw_still_occupied
+				}
+				add_modifier = { name = te_ecw_still_occupied months = 60 }
+			}
 		}
+		te_late_start_ask_once_more = { WHAT = austria SENT = te_ecw_sent_87 }
 		te_ecw_raise_tension = { BY = 5 }
 		if = {
 			limit = { exists = c:AUS }
@@ -1773,6 +1820,14 @@ te_ecw.88 = {
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
 		c:AUS ?= this
 		te_ecw_austria_waits = yes
+	}
+
+	# From a first refusal two years ago (te_ecw.87)
+	immediate = {
+		if = {
+			limit = { has_modifier = te_ecw_still_occupied }
+			remove_modifier = te_ecw_still_occupied
+		}
 	}
 
 	option = {

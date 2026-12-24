@@ -45,6 +45,12 @@ the side ahead gets some prestige.
 | West Germany's army (`.84` to `.86`) | October 1954 to 1957, NATO standing, West Germany still under American protection | West Germany is no subject, or there is one Germany |
 | Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
 
+**Asked once more.** Five refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), West Germany's sovereignty (`.84`) and
+Austria (`.87`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+`te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
+choice, as is asking only twice.
+
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
 camp, so a Yugoslavia that leaves the bloc closes its border, as it did in 1949.

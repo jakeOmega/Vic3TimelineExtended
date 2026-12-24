@@ -590,6 +590,7 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1947.10.20
 				NOT = { has_global_variable = te_late_start_sent_5 }
+				NOT = { has_global_variable = te_late_start_later_palestine }
 				exists = c:GBR
 			}
 			set_global_variable = te_late_start_sent_5
@@ -599,6 +600,7 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.4.20
 				NOT = { has_global_variable = te_late_start_sent_6 }
+				NOT = { has_global_variable = te_late_start_later_zones }
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
 				te_late_start_zones_can_join = yes
 			}

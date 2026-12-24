@@ -297,8 +297,24 @@ te_late_start.5 = {
 	placement = ROOT
 
 	title = te_late_start.5.t
-	desc = te_late_start.5.d
-	flavor = te_late_start.5.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.5.d_again
+				trigger = { has_global_variable = te_late_start_refused_palestine }
+			}
+			desc = te_late_start.5.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.5.f_again
+				trigger = { has_global_variable = te_late_start_refused_palestine }
+			}
+			desc = te_late_start.5.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/un_assembly_hall_vote.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -350,6 +366,7 @@ te_late_start.5 = {
 	option = {
 		name = te_late_start.5.c
 		custom_tooltip = te_late_start_palestine_stay
+		te_late_start_ask_once_more = { WHAT = palestine SENT = te_late_start_sent_5 }
 		s:STATE_PALESTINE = {
 			random_scope_state = {
 				limit = { owner = ROOT }
@@ -378,8 +395,24 @@ te_late_start.6 = {
 	placement = ROOT
 
 	title = te_late_start.6.t
-	desc = te_late_start.6.d
-	flavor = te_late_start.6.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.6.d_again
+				trigger = { has_global_variable = te_late_start_refused_zones }
+			}
+			desc = te_late_start.6.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.6.f_again
+				trigger = { has_global_variable = te_late_start_refused_zones }
+			}
+			desc = te_late_start.6.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -437,6 +470,7 @@ te_late_start.6 = {
 	option = {
 		name = te_late_start.6.c
 		custom_tooltip = te_late_start_germany_wait
+		te_late_start_ask_once_more = { WHAT = zones SENT = te_late_start_sent_6 }
 		c:GUS = { add_radicals = { value = 0.2 } }
 		if = {
 			limit = { exists = c:RUS }

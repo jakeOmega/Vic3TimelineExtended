@@ -398,3 +398,22 @@ te_late_start_unrest_in_newfoundland = {
 		add_radicals_in_state = { value = 0.2 }
 	}
 }
+
+# Any scope: a refusal that isn't final yet. The question SENT was the sent flag of comes back once, after two years, and
+# the pulse that sends it tests the same things again. WHAT: palestine, zones, korea, bonn or austria. Globals:
+#   te_late_start_refused_WHAT  it was refused once, so the next refusal is final; the events' second texts read it too
+#   te_late_start_later_WHAT    the two years
+te_late_start_ask_once_more = {
+	if = {
+		limit = { NOT = { has_global_variable = te_late_start_refused_$WHAT$ } }
+		custom_tooltip = {
+			text = te_late_start_asked_again_tt
+			set_global_variable = te_late_start_refused_$WHAT$
+			set_global_variable = { name = te_late_start_later_$WHAT$ value = yes days = 730 }
+			remove_global_variable = $SENT$
+		}
+	}
+	else = {
+		custom_tooltip = te_late_start_refused_for_good_tt
+	}
+}
