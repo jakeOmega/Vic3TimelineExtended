@@ -305,6 +305,8 @@ te_late_start_invite_to_nato = {
 				is_subject = no
 				NOT = { c:RUS ?= { is_in_same_power_bloc = c:$TAG$ } }
 				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+				# Italy, if the Popular Front won the vote of 1948 (te_ecw.39)
+				NOT = { has_variable = te_ecw_front_governs }
 			}
 		}
 		c:$TAG$ = {
