@@ -6903,7 +6903,7 @@ types cultural_hegemony_widget_types
 				}
 			}
 			ch_model_hist_legend_row = {
-				visible = "[GetScriptedGui('ch_show_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
+				visible = "[GetScriptedGui('ch_show_sgui').IsShown( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)50' ) ).End )]"
 				blockoverride "hist_swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
 				blockoverride "hist_label" {
 					text = "je_ch_ov_model_corpocratic"
