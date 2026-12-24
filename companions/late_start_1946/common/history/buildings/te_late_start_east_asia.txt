@@ -598,7 +598,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"
@@ -2137,7 +2137,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_coal_mine"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:JAP" levels = 19 region = "STATE_KANTO" }
+					building = { type = "building_financial_district" country = "c:JAP" levels = 20 region = "STATE_KANTO" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_condensing_engine_pump_building_coal_mine" "pm_no_explosives" "pm_no_steam_automation" "pm_road_carts" "pm_no_tailings_management" "pm_maintenance_traditional" "pm_no_carbon_capture_mining_equipment_building_coal_mine" "pm_carbon_capture_na_steam_automation_building_coal_mine" }
@@ -2923,7 +2923,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_rice_farm"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:JAP" levels = 3 region = "STATE_KANSAI" }
+					building = { type = "building_manor_house" country = "c:JAP" levels = 4 region = "STATE_KANSAI" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_fertilization_building_rice_farm" "pm_no_secondary" "pm_tools_disabled" "pm_no_precision_environmental_management" }
@@ -5897,7 +5897,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_port"
 				add_ownership = {
-					country = { country = "c:GBR" levels = 6 }
+					country = { country = "c:GBR" levels = 5 }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_industrial_port" "pm_no_water_personal_transport" "pm_no_emissions_control" "pm_maintenance_graded_light" }
@@ -8212,7 +8212,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:SKO" levels = 1 region = "STATE_YANGHO" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_dye_workshops" "pm_no_luxury_clothes" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
+				activate_production_methods = { "pm_dye_workshops" "pm_craftsman_sewing" "pm_traditional_looms" "pm_no_branding_building" "pm_maintenance" }
 			}
 			create_building = {
 				building = "building_tooling_workshop"

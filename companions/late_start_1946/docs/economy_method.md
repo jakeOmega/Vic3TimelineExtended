@@ -46,6 +46,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    of a whole market, and sit in its leading country.
    Oil is known by country: `data/oil.csv` has what each pumped in 1946, no country pumps more, and those with more than
    they use sell all of it. `BARREL` is set so that America, two thirds of the world's oil, about covers its own use.
+   Eight small countries sell what they really sold (`data/exports.csv`: Swiss machines, Finnish paper, Uruguayan wool)
+   until it pays for all they buy (`paid_for`). Before that the plan let Denmark buy goods for a fifth of its income and
+   sell almost nothing. Their centers are sized to four fifths of that trade (`SELLERS`), because the calculator says more
+   could not pay their staff, and the clerks count among the workers a country has.
    Gold is known by country too (`data/gold.csv`), since the mints buy any amount at one price. Vanilla's gold fields,
    the Rand's among them, are used up and turned into mines as the game is set up.
    A market that can't make what it promised to sell sells less. Where a market is short, the program spreads the
@@ -102,9 +106,16 @@ at all. A big difference is a warning, not a mistake in itself.
 
 ## Tuning after a test
 
-Rich small countries (Switzerland, Sweden, the Netherlands) come out poor in money, at half to four fifths of their real
-income beside America's, though their people live nearly as well as Americans do: their small markets are cheap. Better
-machines don't help, since they only leave Swedes without work.
+Rich small countries come out poor in money, though their people live nearly as well as Americans do. At base prices
+their buildings are worth about their real income. What takes it away is that they buy oil, copper, sulfur and coal
+at up to double price, and that services, of which they have too many, are cheap. In the twenty-second test game
+Switzerland's oil, copper and sulfur stood 36% to 74% over base. `data/exports.csv` closes part of the gap by the
+calculator: Switzerland from 0.70 to 0.80 of its real income beside America's, Finland 0.79 to 0.89, Uruguay 0.74 to 0.84,
+Sweden 0.84 to 0.90, Ireland 0.80 to 0.84, Denmark 0.53 to 0.57. Iceland and Luxembourg stay far too poor: with 130,000 and
+290,000 people, one level of a building is too much of anything. Tried without use: letting everyone import all it lacks
+rather than 60%, twice the trade centers and nothing more to sell, half the town centers, and no steel mills where there
+is neither coal nor ore. Read a small country's figure as the mean of several runs: the order in which the calculator settles trade
+moves Denmark's by a tenth.
 
 `debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month, each half year until
 1948 and each January from then to 1955: GDP, wealth, standard of living, idle workers. Fifteen countries also log their prices and how full their
