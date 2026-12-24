@@ -149,8 +149,7 @@ switch goes on.
 | Self-check | Question | Fallback |
 |---|---|---|
 | `px_pact_on_rebels` | Does a pact made by script to a revolutionary country stand the month after? | Keep the record alone and drop the pact, as `decol_iw_arming` |
-| `px_client_paid` | Does the client's treasury get the payment? | The pact's `income_transfer`, a share of income |
-| `px_settles` | Does the pulse see the war end with the record intact? | Settle from `on_war_end` |
+| `px_pact_stands` | Logged BROKEN only: is the pact gone in the backer's first month, with the war still on? | As above |
 | `ins_occupation_reads` | Is Resistance above 0 three months into an occupation? | Count provinces, as `gm_state_tr_who_province_share` |
 
 ## 7. For the owner

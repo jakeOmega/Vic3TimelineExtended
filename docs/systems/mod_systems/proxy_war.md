@@ -1,0 +1,48 @@
+# Proxy and Asymmetric Warfare
+
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+**Off for now.** `te_proxy_war_on` (`common/scripted_triggers/te_proxy_war_triggers.txt`) is `always = no` until the owner has
+played it. Set it to `always = yes` to turn the whole system on. Loaded with it off, a save's pacts and records end at the
+next monthly pulse. Design, with what two reviews changed:
+`docs/superpowers/specs/2026-12-24-proxy-asymmetric-warfare-design.md`. Every number is a first proposal, in
+`common/script_values/te_proxy_war_values.txt`.
+
+## Send Arms
+
+**A country outside a war can arm a country in it** (2026-12-24): the pact `te_px_arms_action`
+(`common/diplomatic_actions/te_proxy_war_actions.txt`), public, one-sided, 50 influence, no approval. The client gets
+Foreign Arms (`te_px_foreign_arms_modifier`, +5% offense and defense times the root of the backers' weights summed, at most
+two times) and a monthly payment. The enemy's relations with the backer fall each month. Either side can end it.
+
+- **The pact is the switch, the record is the state.** A pact holds no months and no enemy, so the backer carries
+  `te_px_client`, `_enemy`, `_state`, `_months`, `_weight`, `_pay` (header of `te_proxy_war_effects.txt`). One client at a
+  time, so the record is plain variables. Its enemy is the client's largest by GDP when the arms began, and the arms last
+  as long as that war does, even if the client is still fighting someone else.
+- **The backer's monthly pulse** (`te_px_month`) pays, refreshes the client's arms (`te_px_refresh_client`, the one refresh
+  site) and, once the war is over, settles. The pact's own end (`te_px_pact_ended`) does the same earlier if the engine runs
+  it. A record is cleared before its pact is removed, so nothing settles twice. A record without a pact, as a revolution's
+  winner inherits, ends quietly.
+- **Weight, not rank.** GDP over the enemy's, at most 4, no floor, halved where supplies can't reach
+  (`te_px_supplies_reach`). `decol_iw_backer_weight` has a floor of 0.25 because only great powers use it. Here anyone can.
+- **Who may** (`te_px_may_arm`, and the action's four `possible` lines): outside the war, no friend of any of the client's
+  enemies, arming nobody else here or through `decolonization_events.74`, and no pact broken in the last year
+  (`te_px_barred`).
+- **Wars of independence.** Rebels holding `decol_iw_metropole` can be armed by pact, and their backers' weights go into
+  that system's own sum (`decol_iw_arms_weight_sum`), so they get no `te_px_foreign_arms_modifier`. The colonial power can't
+  be armed by pact: its arms come from `decolonization_events.79`.
+- **Settlement** (`te_px_settle`): scale = months / 24. `decol_leave_arms_behind`, shared with `decolonization_events.24`,
+  puts `decol_arms_leak_modifier` on the client's capital state and its neighbors and `decol_arms_leak` on their owners, which
+  `te_crim` reads. A client still alive and not the enemy's subject: relations up to +40 (+15 with opposed politics), and an
+  obligation from 12 months.
+
+**Events** (`events/te_proxy_war_events.txt`). `te_px.10` (hidden, a month into a revolution or secession) asks each great
+power with a stake `te_px.1`, Whose War Is It?. `te_px.2`, Foreign Arms, reaches the enemy a month after arms begin, at most
+once a year: protest, demand they stop (`te_px.3` to the backer), or hunt the convoys (that client's arms count 60% for a
+year, for a monthly cost). A refused demand gives the enemy +0.25 war support a beat for six months
+(`zz_te_war_support_injections.txt`) and costs it prestige for a year.
+
+**AI** (`te_px_ai_wants_to_arm`): at peace, solvent, a year's payment in reserve, hostile to an enemy of the client and at
+least half that enemy's GDP, fewer than two backers there already, and the client isn't the stronger army by half.
+
+**What only the game shows:** `docs/testing/proxy-war-playtest.md`.
