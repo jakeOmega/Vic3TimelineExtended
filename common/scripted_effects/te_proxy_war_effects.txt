@@ -78,6 +78,9 @@ te_px_refresh_client = {
 		set_variable = { name = te_px_arms_mult value = 0 }
 		if = {
 			limit = {
+				# has_variable: a tooltip walks this before the writes above run
+				has_variable = te_px_arms_weight
+				has_variable = te_px_arms_mult
 				var:te_px_arms_weight > 0
 				NOT = { has_variable = decol_iw_metropole }
 			}
