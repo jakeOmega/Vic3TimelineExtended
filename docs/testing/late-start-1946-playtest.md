@@ -46,20 +46,21 @@ beside the real incomes.
 
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
   Peasants rise in every big country's first year as its subsistence farms fill.
-- **Incomes against the US.** In the ninth game, by July 1947: Britain 1.16, the USSR 1.17, France 0.94, Italy 0.98, Japan
-  1.29, India 1.08, China 1.13 (1.0 is right). `data/measured.csv` still holds the eighth game's, which the buildings
-  were sized by.
+- **Incomes against the US.** On average over the ninth, eleventh, twelfth and thirteenth games, by July 1947: Britain 1.14,
+  the USSR 1.16, France 0.99, Italy 1.00, Japan 1.34, India 1.02, China 1.16 (1.0 is right). Low: Switzerland 0.44, Denmark
+  0.49, Ireland 0.62, Finland 0.64, Sweden 0.81. The buildings have been sized by these figures (`data/measured.csv`) since.
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
 - **Switzerland's trade center** lost its staff in all three games from the eleventh to the thirteenth, even with no need for
-  ships, and its GDP in July 1947 was 7M to 12M. The cause isn't known.
+  ships, and its GDP in July 1947 was 7M to 12M. It had more jobs than people, so its buildings took each other's workers. The
+  build leaves a tenth of the workers free since (`IDLE`); its `staffed` line's `trade` should stay near 8.
 - **The Eastern bloc.** In the same three games the USSR expelled Poland by May 1946 and Mongolia in April, and Romania left:
   the bloc's cohesion was about 40, below which the AI expels members. `te_late_start_red_army` adds 25 until March 1953.
   Poland, Romania, Bulgaria and Mongolia should still be members in August 1947.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
-  the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none in the ninth and eleventh.
-  In the last two its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
+  the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
+  In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
   The AI may not choose that before 1956 now (`te_ai_may_free_whole_empire`); it may still free colonies one at a time.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.

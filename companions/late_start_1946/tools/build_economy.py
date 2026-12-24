@@ -78,7 +78,7 @@ PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vani
 RICH = 45                   # the wealth of landowners and capitalists: 43 in China to 53 in America in the sixth game
 PLOT = 0.19                 # and what a peasant grows and sells
 WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
-IDLE = 0.04                 # the part of them without a job
+IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 FREIGHT = 150               # what a level of a trade center carries a week
 GRID = "building_grid_transfer_station"
@@ -740,7 +740,7 @@ def wells() -> dict[str, float]:
 
 @cache
 def measured() -> dict[str, float]:
-    """{country: how much more or less to build than its income asks}, from how rich the last test game showed it beside
+    """{country: how much more or less to build than its income asks}, from how rich the last test games showed it beside
     the United States, a month in and a year and a half in, and the factor that game's files were built with
     (data/measured.csv). It goes part of the way each time, so that a second round can't overshoot."""
     real = {tag: income for tag, (_, income) in read_census.real_income().items()}

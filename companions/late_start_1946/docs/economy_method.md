@@ -22,9 +22,9 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
    A country's buildings may add no more value than its real income allows, less what its peasants grow
    (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
-   rest work their own land. `data/measured.csv` corrects that by how rich the last test game showed each country beside
-   the United States, a month in and in July 1947: after the eighth, China and India build less and Canada more
-   (`measured`). In the table, `used` is the correction that game's files were built with, so replace all three
+   rest work their own land. `data/measured.csv` corrects that by how rich the last test games showed each country beside
+   the United States, a month in and in July 1947: after the ninth to the thirteenth (the tenth had no United States), Japan and Mexico build less and Sweden more
+   (`measured`). In the table, `used` is the correction those games' files were built with, so replace all three
    columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
    people have cotton mills whatever the balance says (`floors`). Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
    behind their newest method, which gives more people work for the same output.
@@ -34,7 +34,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    comes from the farms and factories they own. Peasants sell what `Territory.garden` says and buy a twentieth of what
    they need.
    Nor may its buildings, their owners' offices, its armies and its officials ask for more workers than it has: a quarter
-   of its people, less the 4% out of work. Factories have two degrees of automation to pick from, by income.
+   of its people, less a tenth (`IDLE`): about 4% were out of work, and the rest go to what the game adds. With 4% Switzerland
+   had more jobs than people in the test games, and its trade center lost its staff to other employers. Factories have two degrees of automation to pick from, by income.
    The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence
    farms apart (matched against the logs of the test games, within 5% for the big countries). The program holds to that,
    and picks what each center makes to fit the buyers.
