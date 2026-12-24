@@ -1033,6 +1033,8 @@ society_technology_events.11 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
+		# Political violence has attacks of its own (counterterrorism.md), once it is on.
+		te_ct_on = no
 		has_technology_researched = terrorism_and_anti_terrorism
 		NOT = { has_modifier = ste_terror_security_state }
 		NOT = { has_modifier = ste_terror_unity_resilience }

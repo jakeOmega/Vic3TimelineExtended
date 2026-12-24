@@ -1,0 +1,52 @@
+# Political Violence and Counterterrorism
+
+Part of the [mod systems reference](../mod_systems.md), which indexes every system.
+
+The country's side of political violence: how likely an attack is, how frightened people are, how the state fights it and what that costs in trust. Private Actors' organizations ([`private_actors.md`](private_actors.md)) are the groups; this system reads them and never founds one, sets a militancy or picks a victim. Design, with the reasoning and the simulated outcomes: [`2026-12-24-counterterrorism-design.md`](../../superpowers/specs/2026-12-24-counterterrorism-design.md).
+
+**Off for now.** The switch is the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), `always = no`. Turning it on is that one line. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
+
+Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, buttons, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
+
+## The Three Meters
+
+Country variables, 0 to 100, moved by the entry's monthly pulse (`te_ct_month`).
+
+| Meter | Rises | Falls | At 100 |
+|---|---|---|---|
+| Threat (`te_ct_threat`) | a tenth of the way to `te_ct_threat_target` a month | the same | the chance of a cell's attempt is 12% a month |
+| Public Fear (`te_ct_fear`) | attacks | 6% of itself a month | Legitimacy −15, tourism −40%, and Extraordinary Powers cause a third of their Resentment |
+| Resentment (`te_ct_resent`) | harsh policy | 3% of itself a month | movement activism +0.05, 25 points on the Threat target |
+
+**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
+
+**Guarded reads.** Every variable is read through a `te_ct_v_<name>` value that answers 0 while it is unset. Private Actors' marks outlive its rule, so `te_ct_mv_is_org` asks `te_pa_on` first.
+
+## Attacks
+
+- **An organization's own** (Private Actors' verbs) keep their effects there. The pulse counts those since the month it last read (`te_ct_seen`) and adds 10 Fear for each. It counts by month stamp because a country's pulse is 30 days, so a calendar month can hold none or two.
+- **A cell's.** With an Underground or Armed group at home, the chance of an attempt each month is Threat × 0.12%. The cause is drawn by the strength of the causes at home, then the attempt is foiled at the Foil Chance or strikes an incorporated state drawn by size and turmoil. Foiled: Fear +2. Minor, serious, major: Fear +6, +15, +30, and a year's mark on the state (`te_ct_struck_<size>`). None is major before Dynamite.
+- **Causes** 1 to 5 (`te_ct_mv_cause`): the revolutionary left, the radical right, nationalists, religious militants, single causes. The text names a cause and never whose. No file of the system reads a culture, a faith or a homeland, and `test_te_ct.py` keeps it so.
+
+Text stays at the level of newspapers and cabinets. It never describes means, materials or method.
+
+## The Doctrine
+
+One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100) moves toward Effort × 33 at 4 a month, 10 upward for Extraordinary Powers; strength is Readiness ÷ 33. A change of doctrine keeps a quarter of Readiness.
+
+| Doctrine | A point of strength | Resentment a month | A level costs |
+|---|---|---|---|
+| 1 Protection | Foil +8, Fear from attacks −15%, milder strikes | none | 0.10% of GDP a year |
+| 2 Intelligence | Foil +12, Fear from attacks −5%, organizations' exposure chance +4 | +0.3, doubled under Guaranteed Liberties or Strong Privacy Rights, halved under Intrusive Surveillance | 0.10% of GDP a year, 15 authority |
+| 3 Extraordinary Powers | Foil +6, Threat target −10, Fear falls 2% a month faster | +1, less with Fear | 40 authority; 3 Legitimacy under Right of Assembly or Protected Speech |
+| 4 Reconciliation | Threat target −6, Resentment falls 1% a month faster | −0.3 | 0.15% of GDP a year; −1 approval from three interest groups while Fear is 30 or more |
+
+- The bill is on the **higher** of Effort and strength (`te_ct_bill_level`), so an idle doctrine can't be kept ready for free.
+- The Foil Chance starts at 10 plus Private Actors' `country_org_exposure_add`, held to 0 to 30, and never passes 80. Intelligence's exposure points are a term of their own in `te_pa_org_expose_value` (`te_ct_expose_term`), not a `country_org_exposure_add`, or they would count twice.
+- `gdp` is a yearly figure and a country's expenses are weekly: the bill divides by 52.
+- Private Actors' Emergency Measures and Sweeps add Resentment too.
+- **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
+
+## The Entry and its Teardown
+
+`je_te_political_violence` opens once a country has a group that hides or is armed, and stays. Every standing modifier is one of its `scaling_modifiers_while_active`, so all go with it, and a script never adds or removes one. They refresh a few days late, and `has_modifier` does not see them. `te_ct_close` removes every variable (the test checks the list). A revolution's winner re-runs `te_ct_open` holding the nation's variables, so it writes only what is unset.

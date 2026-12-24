@@ -1,0 +1,286 @@
+﻿# Political violence and counterterrorism: the effects (docs/systems/mod_systems/counterterrorism.md). Country scope
+# unless a line says otherwise. The meters' home is je_te_political_violence, whose monthly pulse calls te_ct_month;
+# every standing modifier is declared on the entry, so nothing here adds one but the mark on a struck state.
+
+# The entry's immediate. A revolution's winner re-runs it holding the loser's variables, so it writes only what is
+# unset: Threat opens at its target, and attacks from before the entry are not counted.
+te_ct_open = {
+	if = {
+		limit = { NOT = { has_variable = te_ct_doctrine } }
+		set_variable = { name = te_ct_doctrine value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_ct_effort } }
+		set_variable = { name = te_ct_effort value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_ct_ready } }
+		set_variable = { name = te_ct_ready value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_ct_seen } }
+		set_variable = { name = te_ct_seen value = te_history_month_index }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_ct_fear } }
+		set_variable = { name = te_ct_fear value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_ct_resent } }
+		set_variable = { name = te_ct_resent value = 0 }
+	}
+	te_ct_read_groups = yes
+	if = {
+		limit = { NOT = { has_variable = te_ct_threat } }
+		set_variable = { name = te_ct_threat value = te_ct_threat_target }
+	}
+}
+
+# The month. The groups first; then the organizations' own attacks, and a cell's; then the meters, whose step reads
+# this month's Fear, and Readiness.
+te_ct_month = {
+	te_ct_read_groups = yes
+	set_local_variable = { name = te_ct_n value = te_ct_org_strikes }
+	set_variable = { name = te_ct_seen value = te_history_month_index }
+	set_variable = { name = te_ct_fear value = te_ct_fear_next }
+	set_variable = { name = te_ct_resent value = te_ct_resent_next }
+	set_variable = { name = te_ct_threat value = te_ct_threat_next }
+	if = {
+		limit = { local_var:te_ct_n > 0 }
+		set_local_variable = {
+			name = te_ct_org_fear
+			value = {
+				value = local_var:te_ct_n
+				multiply = te_ct_fear_org
+			}
+		}
+		te_ct_fear_add = { POINTS = local_var:te_ct_org_fear }
+	}
+	random = {
+		chance = te_ct_attempt_chance
+		te_ct_attempt = yes
+	}
+	set_variable = { name = te_ct_ready value = te_ct_ready_next }
+	if = {
+		limit = {
+			is_ai = yes
+			te_ct_ai_since_look >= te_ct_ai_wait
+		}
+		te_ct_ai_look = yes
+	}
+}
+
+# The groups at home: their points, the strength of each cause, and what foreign money the organizations take.
+te_ct_read_groups = {
+	set_variable = { name = te_ct_groups value = 0 }
+	set_variable = { name = te_ct_money value = 0 }
+	set_variable = { name = te_ct_c1 value = 0 }
+	set_variable = { name = te_ct_c2 value = 0 }
+	set_variable = { name = te_ct_c3 value = 0 }
+	set_variable = { name = te_ct_c4 value = 0 }
+	set_variable = { name = te_ct_c5 value = 0 }
+	save_scope_as = te_ct_home
+	every_political_movement = {
+		limit = { te_ct_mv_level >= 1 }
+		save_scope_as = te_ct_mv
+		scope:te_ct_home = { change_variable = { name = te_ct_groups add = scope:te_ct_mv.te_ct_mv_points } }
+		if = {
+			limit = { te_ct_mv_is_org = yes }
+			scope:te_ct_home = { change_variable = { name = te_ct_money add = scope:te_ct_mv.te_pa_ml_foreign_value } }
+		}
+		if = {
+			limit = { te_ct_mv_hidden = yes }
+			te_ct_read_cause = { N = 1 }
+			te_ct_read_cause = { N = 2 }
+			te_ct_read_cause = { N = 3 }
+			te_ct_read_cause = { N = 4 }
+			te_ct_read_cause = { N = 5 }
+		}
+	}
+}
+# Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its own.
+te_ct_read_cause = {
+	if = {
+		limit = { te_ct_mv_cause = $N$ }
+		scope:te_ct_home = { change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength } }
+	}
+}
+
+# An attack's POINTS of Fear, less what the doctrine saves.
+te_ct_fear_add = {
+	set_variable = {
+		name = te_ct_fear
+		value = {
+			value = $POINTS$
+			multiply = te_ct_fear_cut
+			add = te_ct_v_fear
+			max = 100
+		}
+	}
+}
+
+# A cell's attempt: whose cause it is, whether it is foiled, and if not where it lands and how hard.
+te_ct_attempt = {
+	set_local_variable = { name = te_ct_cause value = 0 }
+	set_local_variable = { name = te_ct_draw_left value = te_ct_v_causes }
+	te_ct_draw_cause = { N = 1 }
+	te_ct_draw_cause = { N = 2 }
+	te_ct_draw_cause = { N = 3 }
+	te_ct_draw_cause = { N = 4 }
+	te_ct_draw_cause = { N = 5 }
+	# the cause of the last attempt, for the text (te_ct_cause_cell)
+	set_variable = { name = te_ct_last_cause value = local_var:te_ct_cause }
+	set_local_variable = { name = te_ct_hit value = 1 }
+	random = {
+		chance = te_ct_foil_chance
+		set_local_variable = { name = te_ct_hit value = 0 }
+	}
+	if = {
+		limit = { local_var:te_ct_hit = 0 }
+		te_ct_fear_add = { POINTS = te_ct_fear_foiled }
+		debug_log = "TE_CT foiled country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { is_ai = no }
+			post_notification = te_ct_foiled
+		}
+	}
+	else = {
+		te_ct_strike = yes
+	}
+}
+# Cause N in the draw: taken at its share of the strength not yet passed over.
+te_ct_draw_cause = {
+	if = {
+		limit = {
+			local_var:te_ct_cause = 0
+			te_ct_v_c$N$ > 0
+		}
+		set_local_variable = { name = te_ct_draw_c value = te_ct_v_c$N$ }
+		random = {
+			chance = te_ct_draw_chance
+			set_local_variable = { name = te_ct_cause value = $N$ }
+		}
+		change_local_variable = { name = te_ct_draw_left subtract = te_ct_v_c$N$ }
+	}
+}
+
+# A strike. The state is drawn by its size and its turmoil, never by who lives there.
+te_ct_strike = {
+	random_scope_state = {
+		limit = { is_incorporated = yes }
+		weight = {
+			base = 1
+			modifier = { trigger = { state_population >= 500000 } add = 1 }
+			modifier = { trigger = { state_population >= 2000000 } add = 2 }
+			modifier = { trigger = { state_population >= 5000000 } add = 3 }
+			modifier = { trigger = { is_capital = yes } add = 2 }
+			modifier = { trigger = { turmoil >= 0.1 } add = 1 }
+			modifier = { trigger = { turmoil >= 0.25 } add = 2 }
+		}
+		save_scope_as = te_ct_state
+	}
+	if = {
+		limit = { exists = scope:te_ct_state }
+		set_local_variable = { name = te_ct_sev value = 1 }
+		random = {
+			chance = te_ct_serious_roll
+			set_local_variable = { name = te_ct_sev value = 2 }
+		}
+		random = {
+			chance = te_ct_major_chance
+			set_local_variable = { name = te_ct_sev value = 3 }
+		}
+		if = {
+			limit = { local_var:te_ct_sev = 3 }
+			te_ct_land = { SIZE = major }
+		}
+		else_if = {
+			limit = { local_var:te_ct_sev = 2 }
+			te_ct_land = { SIZE = serious }
+		}
+		else = {
+			te_ct_land = { SIZE = minor }
+		}
+	}
+}
+# The strike lands (scope:te_ct_state): Fear, the state's year, and a player's notice. A state carries one mark: the
+# newer attack's replaces the older's.
+te_ct_land = {
+	te_ct_fear_add = { POINTS = te_ct_fear_$SIZE$ }
+	scope:te_ct_state = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_ct_struck_minor }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ct_struck_serious }
+		remove_modifier_if_exists_effect = { MODIFIER = te_ct_struck_major }
+		add_modifier = { name = te_ct_struck_$SIZE$ days = 365 }
+	}
+	debug_log = "TE_CT strike size=$SIZE$ country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	if = {
+		limit = { is_ai = no }
+		post_notification = te_ct_strike_$SIZE$
+	}
+}
+
+# Doctrine N, a change of it: a quarter of Readiness is kept.
+te_ct_set_doctrine = {
+	if = {
+		limit = { NOT = { te_ct_v_doctrine = $N$ } }
+		set_variable = {
+			name = te_ct_ready
+			value = {
+				value = te_ct_v_ready
+				multiply = te_ct_switch_keep
+			}
+		}
+		set_variable = { name = te_ct_doctrine value = $N$ }
+		set_variable = { name = te_ct_doc_month value = te_history_month_index }
+	}
+}
+
+# The AI's look, twice a year: the doctrine, at most every two years, then the Effort.
+te_ct_ai_look = {
+	set_variable = { name = te_ct_ai_month value = te_history_month_index }
+	if = {
+		limit = {
+			te_ct_v_threat >= 15
+			te_ct_ai_since_doctrine >= te_ct_ai_doctrine_wait
+		}
+		set_local_variable = { name = te_ct_want value = te_ct_ai_doctrine }
+		if = {
+			limit = { local_var:te_ct_want = 1 }
+			te_ct_set_doctrine = { N = 1 }
+		}
+		else_if = {
+			limit = { local_var:te_ct_want = 2 }
+			te_ct_set_doctrine = { N = 2 }
+		}
+		else_if = {
+			limit = { local_var:te_ct_want = 3 }
+			te_ct_set_doctrine = { N = 3 }
+		}
+		else = {
+			te_ct_set_doctrine = { N = 4 }
+		}
+	}
+	set_variable = { name = te_ct_effort value = te_ct_ai_effort }
+}
+
+# The entry ends (the switch off): nothing of the system is left. Struck states' marks run out by themselves.
+te_ct_close = {
+	remove_variable = te_ct_threat
+	remove_variable = te_ct_fear
+	remove_variable = te_ct_resent
+	remove_variable = te_ct_doctrine
+	remove_variable = te_ct_effort
+	remove_variable = te_ct_ready
+	remove_variable = te_ct_groups
+	remove_variable = te_ct_money
+	remove_variable = te_ct_c1
+	remove_variable = te_ct_c2
+	remove_variable = te_ct_c3
+	remove_variable = te_ct_c4
+	remove_variable = te_ct_c5
+	remove_variable = te_ct_seen
+	remove_variable = te_ct_ai_month
+	remove_variable = te_ct_doc_month
+	remove_variable = te_ct_last_cause
+}

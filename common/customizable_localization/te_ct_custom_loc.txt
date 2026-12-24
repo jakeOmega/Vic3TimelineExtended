@@ -1,0 +1,48 @@
+﻿# Political violence: whose cause the last cell was (te_ct_last_cause). A cause is a kind of politics, never a people
+# or a faith by name (te_ct_mv_cause). Country scope; the keys are plain text.
+te_ct_cause_cell = {
+	type = country
+	text = {
+		trigger = { var:te_ct_last_cause ?= 1 }
+		localization_key = te_ct_cell_1
+	}
+	text = {
+		trigger = { var:te_ct_last_cause ?= 2 }
+		localization_key = te_ct_cell_2
+	}
+	text = {
+		trigger = { var:te_ct_last_cause ?= 3 }
+		localization_key = te_ct_cell_3
+	}
+	text = {
+		trigger = { var:te_ct_last_cause ?= 4 }
+		localization_key = te_ct_cell_4
+	}
+	text = {
+		trigger = { var:te_ct_last_cause ?= 5 }
+		localization_key = te_ct_cell_5
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_ct_cell_0
+	}
+}
+te_ct_doctrine_name = {
+	type = country
+	text = {
+		trigger = { te_ct_is_protection = yes }
+		localization_key = te_ct_doctrine_protection
+	}
+	text = {
+		trigger = { te_ct_is_intelligence = yes }
+		localization_key = te_ct_doctrine_intelligence
+	}
+	text = {
+		trigger = { te_ct_is_powers = yes }
+		localization_key = te_ct_doctrine_powers
+	}
+	text = {
+		trigger = { te_ct_is_reconciliation = yes }
+		localization_key = te_ct_doctrine_reconciliation
+	}
+}

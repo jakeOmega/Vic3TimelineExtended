@@ -123,6 +123,8 @@ te_pa_org_expose_value = {
 	add = te_pa_di_org_term
 	# a foreign country's Undermine a Foreign Organization operation (te_pa_org_values.txt)
 	add = te_pa_ub_expose_term
+	# the security doctrine Intelligence (te_ct_values.txt, counterterrorism.md), 0 while that system is off
+	add = te_ct_expose_term
 	min = 0
 	max = te_pa_org_expose_max
 	round = yes

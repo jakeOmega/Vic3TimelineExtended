@@ -1,0 +1,56 @@
+﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md). All but the three marks on a
+# struck state are declared on je_te_political_violence, scaled by the value named beside each.
+
+# Public Fear, a point (te_ct_v_fear, 0 to 100).
+te_ct_public_fear = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_legitimacy_base_add = -0.15
+	building_tourism_industry_throughput_add = -0.004
+}
+# Resentment, a point (te_ct_v_resent, 0 to 100).
+te_ct_resentment = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	political_movement_radicalism_add = 0.0005
+}
+# The doctrine's bill: pounds a week (te_ct_cost_week) and authority (te_ct_authority_held).
+te_ct_doctrine_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_expenses_add = 1
+	country_te_budget_expense_covert_add = 1
+}
+te_ct_doctrine_authority = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_authority_cost_add = 1
+}
+# Extraordinary Powers under laws that protect assembly or speech (te_ct_powers_legit_now).
+te_ct_powers_unlawful = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+# Reconciliation while people are afraid (te_ct_soft_now).
+te_ct_soft_on_violence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_ig_armed_forces_approval_add = -1
+	interest_group_ig_landowners_approval_add = -1
+	interest_group_ig_petty_bourgeoisie_approval_add = -1
+}
+
+# A struck state, for a year (te_ct_land).
+te_ct_struck_minor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.05
+	state_migration_pull_mult = -0.1
+	building_tourism_industry_throughput_add = -0.1
+}
+te_ct_struck_serious = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.1
+	state_migration_pull_mult = -0.2
+	building_tourism_industry_throughput_add = -0.2
+}
+te_ct_struck_major = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.15
+	state_migration_pull_mult = -0.3
+	building_tourism_industry_throughput_add = -0.3
+}
