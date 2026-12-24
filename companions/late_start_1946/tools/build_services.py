@@ -162,7 +162,9 @@ def buildings() -> tuple[Counter, Counter, Counter]:
             for tag, levels in re.findall(r'country = \{ country = "c:(\w+)" levels = (\d+)', part):
                 (offices if building == OFFICE else owned)[tag] += int(levels)
                 if building == OFFICE:
-                    made[tag] += int(levels) * next(n for m, n in OFFICE_METHODS.items() if m in part)
+                    # Economies of scale: 1% more for each other level in the state, up to 20 and what technology adds
+                    more = min(int(levels) - 1, 20 + modifiers(tag)["building_economy_of_scale_level_cap_add"]) / 100
+                    made[tag] += int(levels) * (1 + more) * next(n for m, n in OFFICE_METHODS.items() if m in part)
     return owned, offices, made
 
 
