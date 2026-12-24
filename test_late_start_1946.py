@@ -33,6 +33,7 @@ BY_HAND = (
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
     "common/character_templates/zz_te_ecw_heirs.txt",
+    "common/character_templates/zz_te_amer46_people.txt",
     "common/character_templates/te_vietnam_characters.txt",
     "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
@@ -47,6 +48,7 @@ BY_HAND = (
     "common/character_templates/te_asia46_characters.txt",
     "common/country_definitions/te_asia46_countries.txt",
     "localization/english/te_asia46_l_english.yml",
+    "localization/english/te_amer46_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (

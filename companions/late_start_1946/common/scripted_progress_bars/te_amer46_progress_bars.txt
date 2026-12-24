@@ -1,0 +1,34 @@
+﻿# The Americas, Britain and France at home. Each bar shows a variable that te_amer46_effects.txt keeps.
+
+te_amer46_fear_bar = {
+	name = "te_amer46_fear_bar"
+	desc = "te_amer46_fear_bar_desc"
+
+	default_bad = yes
+
+	start_value = 30
+	min_value = 0
+	max_value = 100
+}
+
+te_amer46_program_bar = {
+	name = "te_amer46_program_bar"
+	desc = "te_amer46_program_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 4
+}
+
+te_amer46_majority_bar = {
+	name = "te_amer46_majority_bar"
+	desc = "te_amer46_majority_bar_desc"
+
+	default_green = yes
+
+	start_value = 55
+	min_value = 0
+	max_value = 100
+}
