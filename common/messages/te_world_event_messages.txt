@@ -10,8 +10,23 @@ te_wp_awarded = {
 	color = neutral
 }
 
-# A host was chosen for an event we did not bid for; scope:ch_we_winner.
-te_we_host_chosen = {
+# A host was chosen for an event we did not bid for; scope:ch_we_winner. One for
+# each event: the text can't read ROOT, which is no country in the monthly pulse.
+te_we_host_chosen_fair = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_we_host_chosen_games = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = neutral
+}
+
+te_we_host_chosen_cup = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
 	notification_type = feed
