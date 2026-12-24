@@ -1,0 +1,109 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: what the card shows (gui/te_legislature.gui) beyond the
+#  system's own values. Display only: nothing in script reads these.
+# ======================================================================
+
+# Country scope. 0 no chamber, 1 a chamber, 2 a chamber with a bill before it.
+te_leg_ui_state = {
+	value = 0
+	if = {
+		limit = { te_leg_sits = yes }
+		add = 1
+		if = {
+			limit = { te_leg_has_bill = yes }
+			add = 1
+		}
+	}
+}
+
+# Country scope. The chance to pass as the game shows it now, in percent.
+te_leg_ui_chance = {
+	value = 0
+	if = {
+		limit = { te_leg_has_bill = yes }
+		add = enactment_chance
+		multiply = 100
+	}
+}
+
+# Country scope. The ayes' share of the votes, in percent.
+te_leg_ui_aye_share = {
+	value = te_leg_ayes_total
+	multiply = 100
+	divide = {
+		value = te_leg_seats_held
+		min = 1
+	}
+}
+
+# Interest-group scope. Its seats, 0 where no chamber sits.
+te_leg_ui_seats = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_seats }
+		add = var:te_leg_seats
+	}
+}
+
+# Interest-group scope. The terms of its lean as last refreshed: they add up to
+# te_leg_ui_sum, which te_leg_lean holds to -100 to 100.
+# Its view of the law.
+te_leg_ui_stance = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_st }
+		add = var:te_leg_st
+	}
+}
+
+# Government or opposition.
+te_leg_ui_side = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_sd }
+		add = var:te_leg_sd
+	}
+}
+
+# Its approval.
+te_leg_ui_approval = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_ap }
+		add = var:te_leg_ap
+	}
+}
+
+# The pull toward its party.
+te_leg_ui_party = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_base }
+		add = var:te_leg_base
+		subtract = te_leg_ui_stance
+		subtract = te_leg_ui_side
+		subtract = te_leg_ui_approval
+	}
+}
+
+# The government's moves.
+te_leg_ui_worked = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_raw
+			has_variable = te_leg_base
+		}
+		add = var:te_leg_raw
+		subtract = var:te_leg_base
+	}
+}
+
+# The sum.
+te_leg_ui_sum = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_raw }
+		add = var:te_leg_raw
+	}
+}
