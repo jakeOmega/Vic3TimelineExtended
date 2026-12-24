@@ -39,5 +39,6 @@ ch_model_hist_total_share = {
 	add = global_var:ch_ideology_liberal_share
 	add = global_var:ch_ideology_reactionary_share
 	add = global_var:ch_ideology_developmentalist_junta_share
+	add = global_var:ch_ideology_corpocratic_share
 	add = global_var:ch_ideology_fascist_share
 }

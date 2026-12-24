@@ -65,6 +65,11 @@ te_pb_regime_is_authoritarian = {
 	}
 }
 
+# Scope: country. No country has the model while te_corpocratic_model_on is off.
+te_pb_regime_is_corpocratic = {
+	var:ch_model ?= 16
+}
+
 # Variants. Each takes the place of its family's own group, so the family's
 # trigger excludes it.
 
@@ -206,6 +211,19 @@ te_pb_regime_open_authoritarian = {
 	}
 }
 
+te_pb_regime_open_corpocratic = {
+	custom_tooltip = {
+		text = te_pb_regime_open_corpocratic_tt
+		OR = {
+			te_pb_regime_is_corpocratic = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_corpocratic }
+			}
+		}
+	}
+}
+
 te_pb_regime_open_universal_see = {
 	custom_tooltip = {
 		text = te_pb_regime_open_universal_see_tt
@@ -280,6 +298,10 @@ te_pb_regime_bloc_matches_leader = {
 		AND = {
 			te_pb_regime_is_authoritarian = yes
 			power_bloc = { has_principle_group = principle_group:principle_group_regime_authoritarian }
+		}
+		AND = {
+			te_pb_regime_is_corpocratic = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_corpocratic }
 		}
 		AND = {
 			te_pb_regime_is_universal_see = yes
