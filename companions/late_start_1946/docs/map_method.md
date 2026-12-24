@@ -163,7 +163,7 @@ Run the tool from the repository root as `python3 companions/late_start_1946/too
    writes from them.
 2. `report <group>` lists the rows with no source. `where <area or state>` lists each province's old owner and center.
 3. Compare the draft's borders with modern ones first, and explain or fix every difference, because the game's regions
-   often reach across a border. Use `late_start_1946/tools/match_borders.py` in the project's files: it lines up Natural
+   often reach across a border. Use `tools/match_borders.py`: it lines up Natural
    Earth's countries (public domain) with the provinces before comparing. Never move a province on its center alone. The
    coordinates drift by up to 0.35 degrees, enough to put a province by a border on the wrong side.
 4. Check each owner, split, subject and new country against sources. Then go through the region's open disputes on that
