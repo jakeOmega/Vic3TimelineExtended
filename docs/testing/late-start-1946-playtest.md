@@ -43,6 +43,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
 | `late_start_aid` | Two months into the Marshall Plan, money has been paid and a member has the entry | Nothing spent: `te_ecw_pay_aid`. No entry: event `te_ecw.16` didn't reach the members |
 | `late_start_berlin` | The airlift has begun, the US has its entry and the USSR the blockade's | `te_ecw_add_entry` |
+| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, which is about half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so. The fallback is a truce and `end=7` |
+| `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
+| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Removed goals and exhausted war support don't end a war. The map changes anyway after nine months; end the war with a capitulation instead |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -142,3 +145,6 @@ beside the real incomes.
 - **A country gone in the middle.** Greece a subject, one Germany during the blockade, or war between the two powers should
   each end the entry it concerns, with no more event of that chain.
 - **The armed convoy** (`te_ecw.26`, as the US, pushing on): does the diplomatic play open under the truce of 1946?
+- **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
+  5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's
+  land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
