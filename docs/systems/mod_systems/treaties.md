@@ -30,6 +30,12 @@ Key gotchas:
 - **Authority and politics:** the article's `source_modifier` carries `country_authority_cost_add = -750`, the sum of the five forced policies that cost authority (emission standards 200, reforestation 100, public transit 150, fossil-fuel divestment 200, green building codes 100). The source cannot repeal them, and charging for them could push it under its authority limit (bureaucracy falls, which can start a bankruptcy cycle) for a choice it no longer has. Climate adaptation costs authority but is not forced, so it keeps its cost. The treaty's own former +300 authority cost is replaced by `interest_group_ig_industrialists_approval_add = -2`. `test_gw_treaty_authority_waiver.py` fails if the waiver and the policy costs drift apart. The article also needs the source to hold `je_global_warming` (the waiver assumes there is something to waive). Market members of a bound leader are not bound: they hold the market-wide policies (emission standards costs 200) but have no variable, no waiver, and cannot repeal.
 - **Button lock integration:** Remove-button `possible`/`visible` checks in `common/scripted_buttons/global_warming_buttons.txt` now block rollback when `has_emissions_reduction_treaty` is present (for emissions-reduction policies only).
 
+### Aerosol Injection Ban and Consent
+
+- **Keys:** `end_aerosol_injection` (Aerosol Injection Ban) and `consent_aerosol_injection`, in `common/treaty_articles/te_aerosol_injection.txt`, hidden until `te_geoengineering_politics_on` is on.
+- **Read live, no hooks:** `gw_aerosol_bound_to_end` and `gw_aerosol_consents_to = { FLIER = X }` walk the treaties in force. The ban's work is done by the policy's monthly step (`gw_aerosol_deployer_month_effect`): a bound country is put on a five-year wind-down (`gw_aerosol_ban_years`) once, marked by `gw_aerosol_wind_bound`, and can't adopt the policy, set a goal or (the AI) call the wind-down off. Consent takes the flier off the January objections of the country that gave it, and bars that country from demanding a ban.
+- **AI:** `end_aerosol_injection_ai_demand_weight` is 1 only against a country that flies and only for a demander that objects to the haze, and 0.5 where the warming beneath the haze is a degree or more above what suits the demander. Not run in game: `docs/testing/geoengineering-playtest.md`.
+
 ### Corporate Concessions
 
 - **Article key:** `corporate_concessions` in `common/treaty_articles/104_corporate_concessions.txt`, defined long before and revived by the Private Actors second pass (2026-11-29, the owner: "for company-specific investment rights"). Design: `docs/vanilla/treaty_articles_reference.md` § Article 3; the system: `docs/systems/mod_systems/private_actors.md`.
@@ -55,6 +61,7 @@ Every `can_be_enforced` article tells the AI where a demand buys nothing, throug
 
 | Article | The AI demands it only where |
 |---|---|
+| Aerosol Injection Ban | the source flies a haze the demander finds too cold (half weight where the end of it would leave the demander too warm) |
 | Seize Company | the company owns at least `company_article_ai_min_levels` (5) levels and the receiver has no company of its type |
 | Disband Company | the company owns at least 5 levels |
 | Minority Protection | a people or faith of the protector is discriminated in the state (culture at least 5% below acceptance 80, or faith at least 10% below medium acceptance) |
