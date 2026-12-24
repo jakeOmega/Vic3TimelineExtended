@@ -10524,6 +10524,11 @@ pm_designed_crops_rice_farm = {
 	required_input_goods = digital_access
 }
 
+# Potatoes for the table and the starch works, with only a little of the farm's own spirits:
+# the farm grows the sugar and the Food Industry's Distilleries make the drink. At 45 and 90
+# liquor a level, rye farms made nine tenths of the world's liquor on a 2043 save and sold it
+# below what a distillery costs to run (owner, 2026-12-24; test_farm_liquor.py;
+# docs/systems/mod_systems/production_methods.md § "Liquor from farms and distilleries").
 pm_modern_potatoes = {
 	texture = "gfx/interface/icons/production_method_icons/pm_modern_potatoes.dds"
 
@@ -10536,8 +10541,9 @@ pm_modern_potatoes = {
 		workforce_scaled = {
 			# Input goods
 			# Output goods
-			goods_output_grain_add = -60                         # Price:   20, Total cost: -1200.0 (-800.00%)
-			goods_output_liquor_add = 45                         # Price:   30, Total cost:  1350.0 (900.00%)
+			goods_output_grain_add = -45                         # Price:   20, Total cost:  -900.0 (-600.00%)
+			goods_output_sugar_add = 25                          # Price:   30, Total cost:   750.0 (500.00%)
+			goods_output_liquor_add = 10                         # Price:   30, Total cost:   300.0 (200.00%)
 			# Total input cost: 0
 			# Total output cost: 150.0
 			# Profit: 150.0
@@ -10640,8 +10646,9 @@ pm_designed_potatoes = {
 		workforce_scaled = {
 			# Input goods
 			# Output goods
-			goods_output_grain_add = -60                         # Price:   20, Total cost: -1200.0 (-80.00%)
-			goods_output_liquor_add = 90                         # Price:   30, Total cost:  2700.0 (180.00%)
+			goods_output_grain_add = -30                         # Price:   20, Total cost:  -600.0 (-40.00%)
+			goods_output_sugar_add = 55                          # Price:   30, Total cost:  1650.0 (110.00%)
+			goods_output_liquor_add = 15                         # Price:   30, Total cost:   450.0 (30.00%)
 			# Total input cost: 0
 			# Total output cost: 1500.0
 			# Profit: 1500.0
