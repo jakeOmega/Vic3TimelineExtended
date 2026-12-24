@@ -3,7 +3,7 @@
 # ============================================================================
 # Two readings that used to be a chain of `triggered_desc` entries on the journal
 # entry: the country's influence tier (six branches) and the world hegemon's
-# exported political model (fifteen). Both are read from the widget as
+# exported political model (sixteen). Both are read from the widget as
 # [JournalEntry.GetCountry.GetCustom('<key>')].
 #
 # Neither block owns a threshold or a classification. The tier reads `ch_tier`,
@@ -114,7 +114,7 @@ ch_tier_blurb = {
 	}
 }
 
-# The world hegemon's political model, in the fifteen families
+# The world hegemon's political model, in the sixteen families
 # ch_set_political_model classifies it into. The guard comes first: the global
 # does not exist until the first rebuild, and on an old save it can be absent
 # for up to a year.
@@ -185,6 +185,10 @@ ch_exported_model_text = {
 	text = {
 		trigger = { global_var:ch_rank_1_ideology = 15 }
 		localization_key = ch_model_developmentalist_junta
+	}
+	text = {
+		trigger = { global_var:ch_rank_1_ideology = 16 }
+		localization_key = ch_model_corpocratic
 	}
 	text = {
 		localization_key = ch_model_unknown
@@ -316,6 +320,25 @@ ch_country_model_text = {
 		localization_key = ch_model_developmentalist_junta
 	}
 	text = {
+		trigger = { var:ch_model_census = 16 }
+		localization_key = ch_model_corpocratic
+	}
+	text = {
 		localization_key = ch_model_unknown
+	}
+}
+
+# The Corpocratic model's place in the order hover (ch_model_order_tt); empty
+# while te_corpocratic_model_on switches the model off.
+ch_model_order_corpocratic = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { te_corpocratic_model_on = yes }
+		localization_key = ch_model_order_corpocratic_on
+	}
+	text = {
+		localization_key = ch_model_order_corpocratic_off
 	}
 }

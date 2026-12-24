@@ -50,7 +50,8 @@
 #   12  exported-model block (the models section's "census taken" gate)
 #   (11 was the "Rank N of M" line; the overview and the board's own-rank
 #   line now test ch_rank_self_display without a saved scope)
-#   31-45  one "Political models" legend row each (op = 30 + ch_model code)
+#   31-46  one "Political models" legend row each (op = 30 + ch_model code)
+#   50  the Corpocratic model's row in the history chart's key (its switch)
 #   (fail open: no scope -> the row shows)
 #
 # ---- ch_active_<programme>_sgui --------------------------------------------
@@ -263,7 +264,7 @@ ch_show_sgui = {
 			limit = { exists = scope:op scope:op = 12 }
 			has_global_variable = ch_rank_1_ideology
 		}
-		# 31-45: one "Political models" legend row per model, op = 30 + the
+		# 31-46: one "Political models" legend row per model, op = 30 + the
 		# model's ch_model code. A row shows once its model holds at least half a
 		# percent of world culture, so the legend lists only what the pie shows.
 		trigger_else_if = {
@@ -340,6 +341,17 @@ ch_show_sgui = {
 			limit = { exists = scope:op scope:op = 45 }
 			has_global_variable = ch_ideology_developmentalist_junta_share
 			global_var:ch_ideology_developmentalist_junta_share >= 0.5
+		}
+		trigger_else_if = {
+			limit = { exists = scope:op scope:op = 46 }
+			has_global_variable = ch_ideology_corpocratic_share
+			global_var:ch_ideology_corpocratic_share >= 0.5
+		}
+		# 50: the Corpocratic model's row in the history chart's key, while its
+		# switch is on.
+		trigger_else_if = {
+			limit = { exists = scope:op scope:op = 50 }
+			te_corpocratic_model_on = yes
 		}
 		trigger_else = {
 			always = no

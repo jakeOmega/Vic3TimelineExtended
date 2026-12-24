@@ -15,7 +15,7 @@ name: CI
 #
 # - A pull request: Python 3.12, and 3.11 only to byte-compile the repo's Python (preflight's compile311 check, in the
 #   checks job). The checks and the unit tests are separate jobs that run side by side, and the
-#   tests are split in two jobs by file (scripts/preflight.py --shard). The daily tier (preflight's DAILY_TESTS: slow
+#   tests are split in four jobs by file (scripts/preflight.py --shard). The daily tier (preflight's DAILY_TESTS: slow
 #   tests ordinary pull requests rarely break) runs only where the pull request's diff touches what a test reads.
 # - A push to main, the daily run (cron) and a run started by hand: Python 3.11 and 3.12, every test, the daily tier
 #   included (--daily), each version's tests in two jobs as well. The daily run opens an issue, or comments on the open one, when it fails or times out.
@@ -166,13 +166,14 @@ jobs:
     # of burning the default 6-hour allowance. By 2026-12-15 the whole suite with
     # the daily tier (about 7,000 s of test time) ran 25 to 45 minutes in one job
     # and passed the cap on a slow runner (the daily run of 41b425f, and seven
-    # pushes to main in two days), so every event now runs it in two parts.
+    # pushes to main in two days), so every event runs it in parts.
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        # A pull request: 3.12, in two parts. Otherwise: both versions, each in two parts.
-        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"python-version":"3.12","shard":"1/2"},{"python-version":"3.12","shard":"2/2"}]' || '[{"python-version":"3.11","shard":"1/2"},{"python-version":"3.11","shard":"2/2"},{"python-version":"3.12","shard":"1/2"},{"python-version":"3.12","shard":"2/2"}]') }}
+        # A pull request: 3.12, in four parts, since people and sessions wait for it. Otherwise: both versions, each in
+        # two parts, which nobody waits for: every job counts toward the 20 GitHub runs at a time for the account.
+        include: ${{ fromJSON(github.event_name == 'pull_request' && '[{"python-version":"3.12","shard":"1/4"},{"python-version":"3.12","shard":"2/4"},{"python-version":"3.12","shard":"3/4"},{"python-version":"3.12","shard":"4/4"}]' || '[{"python-version":"3.11","shard":"1/2"},{"python-version":"3.11","shard":"2/2"},{"python-version":"3.12","shard":"1/2"},{"python-version":"3.12","shard":"2/2"}]') }}
     env:
       VIC3_BASE_GAME: /nonexistent/game
       VIC3_MOD_DEPLOY_TARGET: /nonexistent/deploy

@@ -635,7 +635,7 @@ class SystemMapsTest(unittest.TestCase):
         text = code(COLORS)
         models = re.findall(r"te_jmap_ch_model = \{ MODEL = (\d+) \}\s*\}\s*value = \"te_jmap_ch_(\w+)\"",
                             code(HOST))
-        self.assertEqual([int(n) for n, _ in models], list(range(1, 16)), "one branch per model code")
+        self.assertEqual([int(n) for n, _ in models], list(range(1, 17)), "one branch per model code")
         for _n, model in models:
             h = pie[model]
             hsv = colorsys.rgb_to_hsv(*(int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)))
