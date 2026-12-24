@@ -456,6 +456,17 @@ treaty_name_visa_waiver = {
 	}
 }
 
+treaty_name_security_cooperation = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_security_cooperation
+		}
+	}
+	weight = {
+		value = 100
+	}
+}
+
 treaty_name_un_mission_support = {
 	trigger = {
 		any_scope_article_option = {

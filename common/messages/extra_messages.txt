@@ -3021,3 +3021,9 @@ te_ct_strike_major = {
 	notification_type = toast
 	color = bad
 }
+te_ct_file_out = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}

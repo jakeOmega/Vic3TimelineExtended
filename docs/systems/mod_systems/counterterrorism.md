@@ -6,7 +6,7 @@ The country's side of political violence: how likely an attack is, how frightene
 
 **Off for now.** The switch is the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), `always = no`. Turning it on is that one line. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
 
-Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, buttons, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
+Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, the panel's scripted GUIs, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
 
 ## The Three Meters
 
@@ -18,17 +18,29 @@ Country variables, 0 to 100, moved by the entry's monthly pulse (`te_ct_month`).
 | Public Fear (`te_ct_fear`) | attacks | 6% of itself a month | Legitimacy −15, tourism −40%, and Extraordinary Powers cause a third of their Resentment |
 | Resentment (`te_ct_resent`) | harsh policy | 3% of itself a month | movement activism +0.05, 25 points on the Threat target |
 
-**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
+**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), states taken in a bitter peace (`te_ins_bitter_peace_modifier`, proxy_war.md: 2 a state, at most 10, nothing while that system is off), networks abroad (at most 20), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
 
 **Guarded reads.** Every variable is read through a `te_ct_v_<name>` value that answers 0 while it is unset. Private Actors' marks outlive its rule, so `te_ct_mv_is_org` asks `te_pa_on` first.
 
 ## Attacks
 
 - **An organization's own** (Private Actors' verbs) keep their effects there. The pulse counts those since the month it last read (`te_ct_seen`) and adds 10 Fear for each. It counts by month stamp because a country's pulse is 30 days, so a calendar month can hold none or two.
-- **A cell's.** With an Underground or Armed group at home, the chance of an attempt each month is Threat × 0.12%. The cause is drawn by the strength of the causes at home, then the attempt is foiled at the Foil Chance or strikes an incorporated state drawn by size and turmoil. Foiled: Fear +2. Minor, serious, major: Fear +6, +15, +30, and a year's mark on the state (`te_ct_struck_<size>`). None is major before Dynamite.
+- **A cell's.** With an Underground or Armed group at home, or networks abroad behind a Militant one, the chance of an attempt each month is Threat × 0.12%. The cause is drawn by the strength of the causes at home, then the attempt is foiled at the Foil Chance or strikes an incorporated state drawn by size and turmoil. Foiled: Fear +2. Minor, serious, major: Fear +6, +15, +30, and a year's mark on the state (`te_ct_struck_<size>`). None is major before Dynamite.
 - **Causes** 1 to 5 (`te_ct_mv_cause`): the revolutionary left, the radical right, nationalists, religious militants, single causes. The text names a cause and never whose. No file of the system reads a culture, a faith or a homeland, and `test_te_ct.py` keeps it so.
 
 Text stays at the level of newspapers and cabinets. It never describes means, materials or method.
+
+## Networks Abroad
+
+Causes cross borders. The global month (`te_ct_world_month`) sums each cause's strength over the world: 1 for an Underground group, 3 for an Armed one. A country then reads the causes it has at home, at Militant or above (`te_ct_read_networks`):
+
+points = min(20, the sum over those causes of (the world's strength − its own + its neighbors') × 0.25 × connection) × (1 − 0.25 for each partner)
+
+- A neighbor's strength counts twice, once in the world's and once by itself: the **safe haven**.
+- **Connection** is 0.25, and 0.25 more for each of `mass_media`, `television_broadcasting` and `social_media`. A wave rises out of the world's own condition, and none has a date.
+- **Partners** are the country's Security Cooperation treaties (`te_security_cooperation`), three at most. Each also adds 3 to the Foil Chance. The month's reading counts them, so the article carries no modifier.
+- With networks abroad a country can have cells while its own groups are only Militant. The draw of a cell's cause gives them a small weight (`te_ct_weight_<n>`).
+- Sponsors are not a new action: a foreign service pays a group through Private Actors' Foreign Backing or Covert Warfare, and the money shows in Threat.
 
 ## The Doctrine
 
@@ -46,6 +58,34 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - `gdp` is a yearly figure and a country's expenses are weekly: the bill divides by 52.
 - Private Actors' Emergency Measures and Sweeps add Resentment too.
 - **The AI** looks twice a year and changes doctrine at most every two years (`te_ct_ai_doctrine`, `te_ct_ai_effort`).
+
+## The Events
+
+`events/te_ct_events.txt`, a player's alone; an AI country's cells and doctrine run without them.
+
+| Event | Comes | Its answers |
+|---|---|---|
+| `te_ct.1` The attack | a serious or major strike, once a year at most (a notice otherwise) | stand firm, Extraordinary Powers at once, hunt the cell, ask why |
+| `te_ct.2` The plot foiled | a foiled attempt, every three years at most (a notice otherwise) | announce it, or say nothing |
+| `te_ct.3` Held without charge | Extraordinary Powers at Readiness 50, Fear under 20, Resentment 40 | release them, or hold the line |
+| `te_ct.4` The informant | Intelligence at Readiness 33 under Right of Assembly or Protected Speech | tell the court, or close the file, which may come out later (`te_ct_leak`) |
+| `te_ct.5` The former members | Reconciliation at Readiness 65 | sit with them, or stay away |
+| `te_ct.6` Calls for action | Fear 50 at Effort 0 or 1 | more Effort, Extraordinary Powers, or nothing |
+| `te_ct.7` The quiet year | Threat under 15 and Fear under 10 after Threat passed 40 (`te_ct_peak`) | wind down, or keep the measures |
+
+- The last five are drawn by `te_ct_draw_event`: 25% a month once one is due, at most one a year, and none twice in ten years.
+- **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
+- Nothing an option does prints by itself, since it moves variables only. Each has a tooltip, and the test holds its figures to the script's.
+
+## The Panel
+
+`gui/journal_entry_widgets/te_political_violence_widget.gui`, on the journal entry: the three meters with next month's figure (red for a rise, green for a fall), the Foil Chance and the attempts to expect in ten years, the four doctrines with what a level does and costs, the Effort stepper with Readiness and the bill, and a row for each cause with a militant group at home.
+
+- Its controls are `common/scripted_guis/te_ct_sguis.txt`. The entry has no scripted buttons: the AI sets its doctrine and Effort in the month's pulse.
+- The doctrine in force is a pressed stand-in, as in Private Actors (`gui_review_lessons.md` § "Showing which option is in force").
+- The entry's own three bars are hidden by `te_je_bars_on_top_marker`, and its status line is empty while it is active.
+- There is no Help page and no tab in the Timeline Extended window yet: both would show in every game, so they wait for the switch. The link at the foot opens the Private Actors tab, where the organizations are.
+- Not seen in game.
 
 ## The Entry and its Teardown
 

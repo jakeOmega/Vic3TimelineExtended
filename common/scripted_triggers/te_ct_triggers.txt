@@ -83,3 +83,47 @@ te_ct_can_lower = {
 		te_ct_v_effort > 0
 	}
 }
+
+# Country scope: what an event granted for a time still runs. G: hunt, quiet, vow, credit, soft, buried. A month stamp
+# on the country and not a timed modifier, so a revolution's winner goes on under it.
+te_ct_granted = {
+	has_variable = te_ct_$G$_until
+	var:te_ct_$G$_until > te_history_month_index
+}
+# Country scope: event N has not come in the last MONTHS.
+te_ct_event_rested = {
+	OR = {
+		NOT = { has_variable = te_ct_e$N$ }
+		var:te_ct_e$N$ <= {
+			value = te_history_month_index
+			subtract = $MONTHS$
+		}
+	}
+}
+# Country scope: the state of affairs each of the drawn events speaks of (te_ct_draw_event and the event's own trigger).
+te_ct_due_held = {
+	te_ct_is_powers = yes
+	te_ct_v_ready >= 50
+	te_ct_v_fear < 20
+	te_ct_v_resent >= 40
+}
+te_ct_due_informant = {
+	te_ct_is_intelligence = yes
+	te_ct_v_ready >= 33
+	te_ct_liberal_speech = yes
+}
+te_ct_due_former = {
+	te_ct_is_reconciliation = yes
+	te_ct_v_ready >= 65
+}
+te_ct_due_calls = {
+	te_ct_v_fear >= 50
+	te_ct_v_effort <= 1
+	in_default = no
+}
+te_ct_due_quiet = {
+	has_variable = te_ct_peak
+	te_ct_v_threat < 15
+	te_ct_v_fear < 10
+	te_ct_v_effort > 0
+}
