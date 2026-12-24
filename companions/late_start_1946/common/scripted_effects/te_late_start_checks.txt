@@ -3489,15 +3489,15 @@ te_late_start_log_barracks = {
 	}
 	s:STATE_HOME_COUNTIES.region_state:GBR ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 54 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK GBR HOME_COUNTIES 54"
+			limit = { has_building = building_barrack b:building_barrack.level = 52 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK GBR HOME_COUNTIES 52"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 54 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over GBR HOME_COUNTIES 54"
+			limit = { has_building = building_barrack b:building_barrack.level > 52 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over GBR HOME_COUNTIES 52"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under GBR HOME_COUNTIES 54"
+			debug_log = "TE_LATE_START barracks $WHEN$ under GBR HOME_COUNTIES 52"
 		}
 	}
 	s:STATE_ZHILI.region_state:PCN ?= {
@@ -3526,19 +3526,6 @@ te_late_start_log_barracks = {
 			debug_log = "TE_LATE_START barracks $WHEN$ under CHI CHONGQING 43"
 		}
 	}
-	s:STATE_NEW_YORK.region_state:USA ?= {
-		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 41 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK USA NEW_YORK 41"
-		}
-		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 41 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over USA NEW_YORK 41"
-		}
-		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under USA NEW_YORK 41"
-		}
-	}
 	s:STATE_HUNAN.region_state:CHI ?= {
 		if = {
 			limit = { has_building = building_barrack b:building_barrack.level = 39 }
@@ -3563,6 +3550,19 @@ te_late_start_log_barracks = {
 		}
 		else = {
 			debug_log = "TE_LATE_START barracks $WHEN$ under CHI SHANXI 39"
+		}
+	}
+	s:STATE_NEW_YORK.region_state:USA ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 39 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK USA NEW_YORK 39"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 39 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over USA NEW_YORK 39"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks $WHEN$ under USA NEW_YORK 39"
 		}
 	}
 	s:STATE_CALIFORNIA.region_state:USA ?= {
