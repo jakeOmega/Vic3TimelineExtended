@@ -100,9 +100,9 @@ Each is raised by the state of the world, at most once in ten years for a countr
 
 1. **The Haze Overhead**: a country begins to object. Protest (10 relations with the largest flier now) / ask it to
    pay (event 3) / accept the haze (no objection for ten years; the Environmental Movement stirs).
-2. **The Rains Fail**: a monsoon country under at least 0.5 °C of somebody else's haze, a small monthly chance. Ask for
+2. **The Rains Fail**: a monsoon country under at least 0.5 °C of somebody else's haze, 15% each January. Ask for
    compensation (event 3) / blame the fliers in public (relations, fewer radicals) / pay for relief ourselves.
-3. **The Bill**: the largest flier. Pay (one payment; the claimant accepts the haze for ten years) / refuse (relations).
+3. **The Bill**: the largest flier, at most one in five years, for 5% of a year's income of whichever country earns less. Pay (one payment; the claimant accepts the haze for ten years) / refuse (relations).
 
 A country standing by is told when it starts to fly again.
 

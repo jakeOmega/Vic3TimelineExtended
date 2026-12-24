@@ -94,10 +94,10 @@ half as much again and Confidence moves government benches by 15. These are soft
 Three events, each with a cost on every side:
 
 - **Motion of No Confidence.** Yearly, when government benches hold under 40% of the seats and the count is at least six
-  months old: a chance of twice the shortfall in points, a quarter of that under Presidential Republic. Go to the
+  months old: a chance of twice the shortfall in points, a quarter of that under Presidential Republic, and none once an early election is called. Go to the
   country; hand the government to the largest opposition party, if there is one; or stay on at −15 legitimacy (−5 for a
   president).
-- **Crossing the Floor.** Yearly 20%, for a government group at −5 approval or worse with 5% of the seats: a quarter of
+- **Crossing the Floor.** Yearly 20%, in a year no motion is due, for a government group at −5 approval or worse with 5% of the seats: a quarter of
   its bench goes to the largest opposition bench, or pay to keep them, or threaten them (−5 approval).
 - **The Long Debate.** Once a bill at most, 5% a month when noes hold 40%: sit it out (slower), close the debate (−5
   legitimacy, +4 points), or amend it (+4 points, the law's strongest supporter in government loses 4 approval).

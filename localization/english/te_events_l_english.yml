@@ -6990,6 +6990,27 @@
  te_fptp_events.2.t:0 "The Winner Takes All"
 
 #
+# TE_GEOENGINEERING
+#
+ te_geoengineering.1.a:0 "Tell them we object, and put it in writing."
+ te_geoengineering.1.b:0 "If they want our sky, they can pay for it."
+ te_geoengineering.1.c:0 "We can live under it."
+ te_geoengineering.1.d:0 "Aircraft are spraying a haze into the upper air to cool the world, and [SCOPE.sCountry('gw_haze_flier').GetName] flies more of them than any other country. The haze spreads over us as well, and our climate is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_cold_gap')|1] °C#! colder than suits us. Our scientists have sent the government their readings and ask what they should tell the public."
+ te_geoengineering.1.f:0 "What people in the capital said about the sky.\n\n\"Noon used to be blue. Now it is the color of thin milk, and my youngest draws it that way.\"\n\n\"Nobody asked us. I might have said yes, if they had told me what it was for.\"\n\n\"I paint sunsets for visitors. They have been very red this year, and I have sold every one.\"\n\n\"My mother keeps a notebook of when things come up in her garden. She says it is all late.\""
+ te_geoengineering.1.t:0 "The Haze Overhead"
+ te_geoengineering.2.a:0 "Send them the bill for it."
+ te_geoengineering.2.b:0 "Let everyone know whose haze this is."
+ te_geoengineering.2.c:0 "Open the relief stores. Our people come first."
+ te_geoengineering.2.d:0 "The monsoon has brought far less rain than our farmers planted for, and the reservoirs are low. The haze that cools the world also weakens the monsoon, and our scientists put much of the shortfall down to it. [SCOPE.sCountry('gw_haze_flier').GetName] flies more of that haze than any other country. The farmers have asked the government who will make good the lost harvest."
+ te_geoengineering.2.f:0 "To the government, from the growers of one district.\n\nWe sowed on the usual day. The rain came late and stopped twice. The seedlings in the upper plots died, and we sowed those plots again with grain we had kept to eat. The wells are lower than the oldest of us has seen them.\n\nWe enclose a list of the households that will need grain before the next harvest, and the children who live in them. The district office has a copy. Please send word of the day on which the grain will come, so that we can arrange carts and people to unload it."
+ te_geoengineering.2.t:0 "The Rains Fail"
+ te_geoengineering.3.a:0 "Pay them. Ten quiet years are worth it."
+ te_geoengineering.3.b:0 "We are cooling the whole world, theirs included."
+ te_geoengineering.3.d:0 "[SCOPE.sCountry('gw_haze_claimant').GetName] says that the haze we fly has done it harm, and has sent us a bill. If we pay, it will accept the haze for the next ten years. The claim comes with its scientists' measurements. Our own scientists agree that the haze reaches [SCOPE.sCountry('gw_haze_claimant').GetName], and disagree with the claim about how much of the harm is the haze's doing."
+ te_geoengineering.3.f:0 "\"You asked the government's lawyers for a view, so I will give you mine. No court has a rule for this, and none will have one before you must answer. If you pay, other countries will read the terms and some will write to us. If you refuse, they will say that we knew the haze was over them and flew anyway, and our own flight plans show that we did. I have drafted both letters. Each is one page. The first names the sum and says that we admit no fault. The second says that we regret their losses and do not accept that we caused them. I need to know by tonight which one to send.\""
+ te_geoengineering.3.t:0 "The Bill"
+
+#
 # TE_INFLATION
 #
  te_inflation.1.a:0 "Call in every note. We begin again."
@@ -7225,6 +7246,28 @@
  te_labor_events.1.d_slump:0 "Credit is short, orders are falling, and employers say they cannot pay the raises they agreed to. The [SCOPE.gsInterestGroup('industrialists_ig').GetName] want the government to broker a pact: five years of small raises in every trade, and in return employers will find new posts for the workers whose jobs they cut. The [SCOPE.gsInterestGroup('unions_ig').GetName] say an agreement that has been signed should be kept."
  te_labor_events.1.f:0 "The two delegations had been at it since the morning before. The employers sat along the window side of the table with their figures stacked in front of them. The union delegates sat opposite with the agreement now in force, its margins full of pencil marks. Each time a number changed, a clerk wrote the new one on the board by the door and wiped out the old. Nine trades were listed there. By daylight six of them had a figure that neither side had crossed out, and the clerk brought in more coffee and a clean cloth."
  te_labor_events.1.t:0 "Pay and Prices"
+
+#
+# TE_LEGISLATURE_EVENTS
+#
+ te_legislature_events.2.a:0 "Then let the voters say who has their confidence."
+ te_legislature_events.2.b:0 "They have the numbers. Let them govern."
+ te_legislature_events.2.c:0 "We have work to finish, and we are staying to finish it."
+ te_legislature_events.2.d:0 "The government's groups hold [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_gov_share')|0]% of the seats in the chamber. The opposition has carried a motion that the chamber has no confidence in the government. Its members now ask us to call an election or to hand over the government."
+ te_legislature_events.2.f:0 "Order of business for the sitting, as posted at the door of the chamber:\n\nThe minutes of the last sitting will be read, because two members dispute them.\nThe motion of no confidence will be moved. The mover has asked for an hour and will have half of it, so that others may be heard.\nThe government will reply. It may send as many speakers as the opposition sent.\nMembers will vote by a show of hands and then by name, because the last count was challenged.\nThe water in the members' room is not to be drunk until the pipe is mended."
+ te_legislature_events.2.t:0 "A Motion of No Confidence"
+ te_legislature_events.3.a:0 "Go, then. The door is over there."
+ te_legislature_events.3.b:0 "Find the money for their districts."
+ te_legislature_events.3.c:0 "Remind them who put their names on the ballot."
+ te_legislature_events.3.d:0 "Members of the [SCOPE.gsInterestGroup('te_leg_from').GetName] are unhappy with the government they sit in. [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0] of them say they will leave its benches and join the [SCOPE.gsInterestGroup('te_leg_to').GetName] in opposition. They would stay for public money in their districts."
+ te_legislature_events.3.f:0 "\"I am telling you before I tell the others, because you got me the seat. I voted for the last three measures, and each time you said my district would be next. I went home and said the same to them. They have stopped asking me about it. They ask my neighbor, who sits on the other side and gets letters answered. I have written to the clerk to ask for a place on that bench. If there is something you can put in writing before the next sitting, I will read it.\""
+ te_legislature_events.3.t:0 "Crossing the Floor"
+ te_legislature_events.4.a:0 "Let every one of them speak."
+ te_legislature_events.4.b:0 "We have heard enough. Put it to the vote."
+ te_legislature_events.4.c:0 "Take their changes, if they will take the bill."
+ te_legislature_events.4.d:0 "The opponents of [SCOPE.sLaw('current_law_scope').GetName] have put down so many names to speak that the chamber can't reach a vote. The government can wait until the list is finished, end the debate by a vote of its own members, or accept changes to the bill that some opponents have offered to support."
+ te_legislature_events.4.f:0 "The clerk turned the hourglass and wrote down the time. The member at the rostrum had reached the third of the reports they meant to read aloud, and held the page close, because the light was going. Most of the benches were empty. A man near the back slept with his coat over his knees. Two others passed a sheet of paper between them, each striking out a line and handing it back. An usher came in with a tray of cups and set one down beside the clerk, who moved the ledger to make room for it and kept listening for the end of the page."
+ te_legislature_events.4.t:0 "The Long Debate"
 
 #
 # TE_LOLR

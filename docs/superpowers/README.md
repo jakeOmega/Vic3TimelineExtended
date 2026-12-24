@@ -23,7 +23,7 @@ Status was checked on 2026-10-19 against `main` at `67dca09`, and again on 2026-
 
 | Doc | Status | What's left |
 |-----|--------|-------------|
-| [specs/2026-12-24-legislature-design.md](specs/2026-12-24-legislature-design.md): an elected chamber whose seats stand between elections, its division on a bill, and what a government can do about it (whip, deal, stake its confidence, dissolve), behind `te_leg_on` | Partial: the core and the card built, switched off | The three events, the owner's calls in its § 9 |
+| [specs/2026-12-24-legislature-design.md](specs/2026-12-24-legislature-design.md): an elected chamber whose seats stand between elections, its division on a bill, and what a government can do about it (whip, deal, stake its confidence, dissolve), behind `te_leg_on` | Built, switched off | The owner's calls in its § 9, a play-test, then the switch |
 
 ### Legislated tax code
 

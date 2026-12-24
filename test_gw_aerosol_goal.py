@@ -350,6 +350,17 @@ class TreatyTest(unittest.TestCase):
         self.assertIn("NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_aerosol_deployer } }", self.effects)
         self.assertIn("NOT = { scope:other_country = { gw_aerosol_consents_to = { FLIER = ROOT } } }", self.articles)
 
+    def test_the_events_wait_for_the_switch_and_a_paid_bill_ends_the_objection(self):
+        events = " ".join(strip_comments((ROOT / "events/te_geoengineering_events.txt")
+                                         .read_text(encoding="utf-8-sig")).split())
+        flies = self.triggers.split(" gw_haze_flier_flies = {", 1)[1]
+        self.assertTrue(flies.strip().startswith("te_geoengineering_politics_on = yes"))
+        self.assertEqual(events.count("trigger = { gw_haze_flier_flies = yes"), 2)
+        self.assertEqual(events.count("trigger = { te_geoengineering_politics_on = yes"), 1)
+        self.assertIn("scope:gw_haze_claimant = { add_treasury = scope:gw_haze_bill gw_haze_accept_effect = yes", events)
+        objects = self.triggers.split(" gw_aerosol_objects_to_haze = {", 1)[1]
+        self.assertIn("NOT = { has_variable = gw_haze_accepted }", objects[:600])
+
     def test_both_articles_hide_behind_the_switch(self):
         shown = "visible = { te_geoengineering_politics_on = yes has_game_rule = global_warming_enabled }"
         self.assertEqual(self.articles.count(shown), 2)
