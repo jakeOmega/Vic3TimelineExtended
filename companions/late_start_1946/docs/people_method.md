@@ -8,6 +8,12 @@ by hand in `common/history/`, so leave them out.
 Write from your own knowledge first and add sources where they are easy to find, governments before armies. Cite keys
 from `data/sources/<group>.csv`, and say in the note what is an estimate.
 
+Every row for Europe and the Americas was checked on December 24, 2026. A leader with the source `wikidata_people` has the
+date of birth Wikidata gives (where it gives several, one of them), and the note says where sources disagree. Posts were read
+in Wikidata's terms of office or on Wikipedia. Army sizes are held against the Correlates of War's military personnel by
+country (`military_personnel_1946`), which counts sailors too and repeats round guesses for some small countries. How an army
+divides into rows, its mix and its home states are still estimates.
+
 ## Leaders: `data/leaders/<group>.csv`
 
 One row a person: `tag,first,last,roles,born,female,culture,religion,interest_group,ideology,traits,home,sources,note`

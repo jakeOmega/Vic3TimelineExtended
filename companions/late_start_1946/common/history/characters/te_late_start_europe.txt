@@ -30,6 +30,7 @@ CHARACTERS = {
 		create_character = { template = te_late_start_FRA_edouard_herriot }
 		create_character = { template = te_late_start_FRA_rene_pleven }
 		create_character = { template = te_late_start_FRA_francois_tanguy_prigent }
+		create_character = { template = te_late_start_FRA_alphonse_juin }
 		create_character = { template = te_late_start_FRA_philippe_leclerc }
 	}
 	c:GUS ?= {
