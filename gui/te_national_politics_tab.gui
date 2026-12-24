@@ -10,7 +10,8 @@
 ### where te_jud_landmark_docket_on is on), Cultural Friction,
 ### Regional Diversity (the Unitary Cost, Regional Blocs slice b) and Displaced
 ### Workers (Automation Policy, 2026-12-18), and the Legislature
-### (gui/te_legislature.gui), drawn only where a chamber sits. Room is left
+### (gui/te_legislature.gui), drawn only where a chamber sits, and Political
+### Violence, drawn only where its journal entry has opened. Room is left
 ### for Systemic Corruption (and the Criminal Network that feeds it, spec § 4). Each is a type,
 ### te_np_card_<system>, placed in te_np_tab_sections (narrow, in the cards'
 ### order) and te_np_wide_sections (full screen: the overview and Judiciary,
@@ -21,7 +22,7 @@
 ### DATA. No journal entry and no gate: every card reads the shown country,
 ### Country, which each mount supplies (the window's and the Politics window's,
 ### the player's; National Info's, any country's), never GetPlayer, and has no
-### control but the Legislature's, under te_own_country_only (test_te_system_tab_bodies.py's BindingTest). The score rows read the
+### control but the Legislature's and Political Violence's, under te_own_country_only (test_te_system_tab_bodies.py's BindingTest). The score rows read the
 ### systems' own display values and common/script_values/te_np_values.txt. The
 ### shared pieces (the panel, rows, notes, the target bar, the modifier list,
 ### the overview box) are the Nation tab's (gui/te_nation_tab.gui).
@@ -87,8 +88,8 @@ types te_national_politics_widget_types
 	### ----------------------------------------------------------------------
 	### The overview (style rule 4): one box a system, two to a row, always
 	### shown. Regional Diversity and Displaced Workers take the second row, the
-	### Legislature the third; Corruption joins it when it comes. te_nation_panel
-	### stacks the rows.
+	### Legislature and Political Violence the third; Corruption starts a fourth
+	### when it comes. te_nation_panel stacks the rows.
 	### ----------------------------------------------------------------------
 	type te_np_overview_panel = te_nation_panel {
 		flowcontainer = {
@@ -178,6 +179,21 @@ types te_national_politics_widget_types
 				}
 				blockoverride "fig" {
 					text = "te_np_ov_leg_fig"
+				}
+			}
+			te_nation_ov_cell = {
+				tooltip = "te_np_ov_ct_tt"
+				blockoverride "icon" {
+					texture = "gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds"
+				}
+				blockoverride "caption" {
+					text = "te_np_ov_ct_cap"
+				}
+				blockoverride "word" {
+					text = "te_np_ov_ct_word"
+				}
+				blockoverride "fig" {
+					text = "te_np_ov_ct_fig"
 				}
 			}
 		}
@@ -948,6 +964,60 @@ types te_national_politics_widget_types
 	}
 
 	### ----------------------------------------------------------------------
+	### POLITICAL VIOLENCE (docs/systems/mod_systems/counterterrorism.md): for
+	### the player's own country the journal entry's whole panel, controls and
+	### all (te_ct_panel, gui/journal_entry_widgets/
+	### te_political_violence_widget.gui); for another country its three meters
+	### and Foil Chance. Drawn only where the entry has opened. The "?" opens
+	### the system's own Help page.
+	### ----------------------------------------------------------------------
+	type te_np_card_violence = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_np_ct_state'), '(CFixedPoint)0' )]"
+		direction = vertical
+		minimumsize = { 520 -1 }
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_np_sec_ct"
+			}
+			te_help_button = {
+				visible = "[Not( GetMetaPlayer.IsObserver )]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'help_political_violence')]"
+			}
+		}
+		flowcontainer = {
+			using = te_own_country_only
+			direction = vertical
+			parentanchor = hcenter
+			ignoreinvisible = yes
+
+			te_ct_panel = {}
+		}
+		flowcontainer = {
+			visible = "[Not( Country.IsLocalPlayer )]"
+			direction = vertical
+			parentanchor = hcenter
+			ignoreinvisible = yes
+
+			te_nation_panel = {
+				te_ct_meter_threat = {}
+				te_ct_meter_fear = {}
+				te_ct_meter_resent = {}
+				te_ct_figure = {
+					blockoverride "figure_name" {
+						text = "te_ct_foil_label"
+					}
+					blockoverride "figure_value" {
+						text = "te_ct_foil_value"
+					}
+				}
+			}
+		}
+	}
+
+	### ----------------------------------------------------------------------
 	### The Help page, in te_popups (gui/te_popups.gui): how each card's system
 	### works, one subheading a system. Reads no country, so it opens from any
 	### host (test_te_help_pages.py).
@@ -988,6 +1058,14 @@ types te_national_politics_widget_types
 		}
 		te_nation_note = {
 			text = "te_np_how_lc"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_np_how_sub_ct"
+			}
+		}
+		te_nation_note = {
+			text = "te_np_how_ct"
 		}
 		te_nation_subheader = {
 			blockoverride "subheader_text" {
@@ -1039,6 +1117,7 @@ types te_national_politics_widget_types
 		te_np_card_legislature = {}
 		te_np_card_judiciary = {}
 		te_np_card_cases = {}
+		te_np_card_violence = {}
 		te_np_card_friction = {}
 		te_np_card_diversity = {}
 		te_np_card_automation = {}
@@ -1046,8 +1125,8 @@ types te_national_politics_widget_types
 
 	### The tab full screen (the window's full-screen mount, National Info, and
 	### the Politics window, which is full screen only): three 520 columns, the
-	### overview and Judiciary, then Cultural Friction, then Regional
-	### Diversity. Corruption joins the third column when it comes.
+	### overview and Judiciary, then Cultural Friction, then Political
+	### Violence and Regional Diversity. Corruption joins the third column when it comes.
 	type te_np_wide_sections = te_ui_columns_three {
 		blockoverride "column_1" {
 			te_np_overview_panel = {}
@@ -1082,6 +1161,11 @@ types te_national_politics_widget_types
 		}
 
 		blockoverride "column_3" {
+			te_np_card_violence = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
 			te_np_card_diversity = {
 				blockoverride "te_nation_header_size" {
 					size = { 520 44 }

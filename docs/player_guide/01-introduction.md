@@ -511,7 +511,9 @@ relief your cooperative regional blocs give. From Industrial Robotics, the
 Displaced Workers card shows your automated share, its rise so far this year,
 the workers machines have put out of work, and what moves them:
 unemployment, your [automation law](06-politics.md#automation-policy) and the
-pace at which the displaced find other work.
+pace at which the displaced find other work. Once extremists in your country hide
+or take up arms, the [Political Violence](07-social-movements.md#political-violence)
+card shows the Threat and holds your security doctrine.
 
 ## How the guide is organized
 
