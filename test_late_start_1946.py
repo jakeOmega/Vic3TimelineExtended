@@ -997,6 +997,31 @@ class TransfersTest(unittest.TestCase):
         self.assertLessEqual(scopes, set(re.findall(r"save_temporary_scope_as = (\w+)", self.text)))
 
 
+class ScriptTest(unittest.TestCase):
+    """What the game refused as it loaded the sixteenth test game, and says only in its log."""
+
+    @classmethod
+    def setUpClass(cls):
+        files = [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]
+        cls.text = {f.name: re.sub(r"#.*", "", f.read_text(encoding="utf-8-sig")) for f in files}
+
+    def test_geographic_regions_exist(self):
+        known = set(json.loads((REPO / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")))
+        for path in (REPO / "common" / "geographic_regions").glob("*.txt"):
+            known |= set(re.findall(r"^(geographic_region_\w+)", path.read_text(encoding="utf-8-sig"), re.M))
+        for name, text in self.text.items():
+            self.assertEqual(set(), set(re.findall(r"\bgeographic_region_\w+", text)) - known, name)
+
+    def test_relations_are_not_read_through_a_tag(self):
+        for name, text in self.text.items():
+            self.assertNotRegex(text, r"relations:c:", f"{name}: write c:TAG ?= {{ relations:root ... }}")
+
+    def test_visible_outcomes_have_a_color(self):
+        for name, text in self.text.items():
+            for outcome in re.findall(r"\n\toutcome = \{\n(.*?)\n\t\}", text, re.S):
+                self.assertTrue("color = " in outcome or "hidden" in outcome, f"{name}: {outcome[:80]}")
+
+
 class NationsTest(unittest.TestCase):
     """What a country starts with follows from its row, and each mistake in a row is reported."""
 

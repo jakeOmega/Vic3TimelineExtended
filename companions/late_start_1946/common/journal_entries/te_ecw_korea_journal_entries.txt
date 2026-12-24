@@ -39,6 +39,7 @@ je_te_ecw_korean_war = {
 	outcome = {
 		header = te_ecw_korea_line_header
 		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
 		conclusion_desc = je_te_ecw_korean_war_line_conclusion_desc
 		trigger = {
 			custom_tooltip = {

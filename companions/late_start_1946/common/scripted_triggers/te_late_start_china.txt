@@ -65,3 +65,12 @@ te_china_1946_can_step_in = {
 	NOT = { has_war_with = c:CHI }
 	NOT = { has_war_with = c:PCN }
 }
+
+# State scope. The game has no geographic region for the Northeast
+te_china_1946_in_manchuria = {
+	OR = {
+		state_region = s:STATE_NORTHERN_MANCHURIA
+		state_region = s:STATE_SOUTHERN_MANCHURIA
+		state_region = s:STATE_SHENGJING
+	}
+}

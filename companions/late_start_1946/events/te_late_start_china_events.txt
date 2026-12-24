@@ -151,7 +151,7 @@ te_china_1946.3 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chin
 		c:RUS ?= this
 		te_china_1946_can_step_in = yes
 		c:PCN ?= {
-			any_scope_state = { is_in_geographic_region = geographic_region_manchuria }
+			any_scope_state = { te_china_1946_in_manchuria = yes }
 		}
 		te_china_1946_truce_open = yes
 	}

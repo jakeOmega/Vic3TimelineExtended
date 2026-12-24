@@ -927,7 +927,7 @@ te_ecw.13 = {
 		ai_chance = {
 			base = 0
 			modifier = {
-				trigger = { relations:c:USA >= 50 }
+				trigger = { c:USA ?= { relations:root >= 50 } }
 				add = 10
 			}
 		}

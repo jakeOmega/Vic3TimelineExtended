@@ -428,7 +428,7 @@ te_ecw_korea_take_held = {
 		every_scope_state = {
 			limit = {
 				is_incorporated = no
-				is_homeland = cu:korean
+				state_region = { is_homeland = cu:korean }
 			}
 			set_state_type = incorporated
 		}
