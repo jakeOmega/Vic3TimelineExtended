@@ -43,6 +43,18 @@
   "en": "Ministry of Commerce",
   "de": "Handelsministerium"
  },
+ "institution_ministry_of_commerce_board_of_trade": {
+  "en": "Board of Trade",
+  "de": "Handelsamt"
+ },
+ "institution_ministry_of_commerce_commissariat": {
+  "en": "People's Commissariat of Foreign Trade",
+  "de": "Volkskommissariat für Außenhandel"
+ },
+ "institution_ministry_of_commerce_department": {
+  "en": "Department of Commerce",
+  "de": "Handelsministerium"
+ },
  "institution_ministry_of_commerce_desc": {
   "en": "The ministry promoting the nation's trade and commercial interests at home and abroad.",
   "de": "Das Ministerium, das die Handels- und Wirtschaftsinteressen der Nation im In- und Ausland fördert."
@@ -51,25 +63,61 @@
   "en": "Ministry of Consumer Protection",
   "de": "Verbraucherschutzministerium"
  },
+ "institution_ministry_of_consumer_protection_bureau": {
+  "en": "Consumer Protection Bureau",
+  "de": "Verbraucherschutzamt"
+ },
+ "institution_ministry_of_consumer_protection_committee": {
+  "en": "State Committee for Standards",
+  "de": "Staatskomitee für Standards"
+ },
  "institution_ministry_of_consumer_protection_desc": {
   "en": "Safeguarding the public from unsafe goods and unscrupulous sellers.",
   "de": "Schützt die Öffentlichkeit vor unsicheren Waren und skrupellosen Verkäufern."
+ },
+ "institution_ministry_of_consumer_protection_fair_trading": {
+  "en": "Office of Fair Trading",
+  "de": "Amt für lauteren Wettbewerb"
  },
  "institution_ministry_of_culture": {
   "en": "Ministry of Culture",
   "de": "Kulturministerium"
  },
+ "institution_ministry_of_culture_commissariat": {
+  "en": "People's Commissariat for Enlightenment",
+  "de": "Volkskommissariat für Bildungswesen"
+ },
  "institution_ministry_of_culture_desc": {
   "en": "Fostering the national culture and spreading it at home and abroad.",
   "de": "Fördert die nationale Kultur und verbreitet sie im In- und Ausland."
+ },
+ "institution_ministry_of_culture_pontifical": {
+  "en": "Pontifical Council for Culture",
+  "de": "Päpstlicher Rat für die Kultur"
  },
  "institution_ministry_of_foreign_affairs": {
   "en": "Ministry of Foreign Affairs",
   "de": "Außenministerium"
  },
+ "institution_ministry_of_foreign_affairs_commissariat": {
+  "en": "People's Commissariat for Foreign Affairs",
+  "de": "Volkskommissariat für Äußere Angelegenheiten"
+ },
+ "institution_ministry_of_foreign_affairs_department": {
+  "en": "Department of State",
+  "de": "State Department"
+ },
  "institution_ministry_of_foreign_affairs_desc": {
   "en": "The diplomatic corps representing the nation's interests abroad.",
   "de": "Das diplomatische Korps, das die Interessen der Nation im Ausland vertritt."
+ },
+ "institution_ministry_of_foreign_affairs_foreign_office": {
+  "en": "Foreign Office",
+  "de": "Foreign Office"
+ },
+ "institution_ministry_of_foreign_affairs_secretariat": {
+  "en": "Secretariat of State",
+  "de": "Staatssekretariat"
  },
  "institution_ministry_of_intelligence_and_security": {
   "en": "Ministry of Intelligence and Security",
@@ -94,6 +142,14 @@
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
   "de": "Ministerium für Internationale Hilfe"
+ },
+ "institution_ministry_of_international_aid_agency": {
+  "en": "Agency for International Development",
+  "de": "Behörde für internationale Entwicklung"
+ },
+ "institution_ministry_of_international_aid_committee": {
+  "en": "Committee for Foreign Economic Relations",
+  "de": "Komitee für Außenwirtschaftsbeziehungen"
  },
  "institution_ministry_of_international_aid_desc": {
   "en": "Channeling the nation's aid and development funds to other countries.",
@@ -147,28 +203,76 @@
   "en": "Ministry of Refugee Affairs",
   "de": "Flüchtlingsministerium"
  },
+ "institution_ministry_of_refugee_affairs_committee": {
+  "en": "Committee for Resettlement",
+  "de": "Umsiedlungskomitee"
+ },
  "institution_ministry_of_refugee_affairs_desc": {
   "en": "Receiving and settling those who flee to the nation for safety.",
   "de": "Nimmt jene auf und siedelt jene an, die in die Nation flüchten, um Sicherheit zu finden."
+ },
+ "institution_ministry_of_refugee_affairs_office": {
+  "en": "Office of Refugee Resettlement",
+  "de": "Amt für Flüchtlingsumsiedlung"
  },
  "institution_ministry_of_religion": {
   "en": "Ministry of Religion",
   "de": "Religionsministerium"
  },
+ "institution_ministry_of_religion_council": {
+  "en": "Council for Religious Affairs",
+  "de": "Rat für religiöse Angelegenheiten"
+ },
  "institution_ministry_of_religion_desc": {
   "en": "Overseeing the nation's religious life and upholding the state faith.",
   "de": "Beaufsichtigt das religiöse Leben der Nation und wahrt den Staatsglauben."
+ },
+ "institution_ministry_of_religion_dicastery": {
+  "en": "Dicastery for the Faith",
+  "de": "Dikasterium für die Glaubenslehre"
+ },
+ "institution_ministry_of_religion_endowments": {
+  "en": "Ministry of Religious Endowments",
+  "de": "Ministerium für religiöse Stiftungen"
+ },
+ "institution_ministry_of_religion_synod": {
+  "en": "Holy Synod",
+  "de": "Heiliger Synod"
  },
  "institution_ministry_of_science": {
   "en": "Ministry of Science",
   "de": "Wissenschaftsministerium"
  },
+ "institution_ministry_of_science_academy": {
+  "en": "Academy of Sciences",
+  "de": "Akademie der Wissenschaften"
+ },
+ "institution_ministry_of_science_department": {
+  "en": "Office of Scientific Research",
+  "de": "Amt für wissenschaftliche Forschung"
+ },
  "institution_ministry_of_science_desc": {
   "en": "Funding and coordinating the nation's scientific research.",
   "de": "Finanziert und koordiniert die wissenschaftliche Forschung der Nation."
  },
+ "institution_ministry_of_science_pontifical": {
+  "en": "Pontifical Academy of Sciences",
+  "de": "Päpstliche Akademie der Wissenschaften"
+ },
  "institution_ministry_of_the_environment": {
   "en": "Ministry of the Environment",
+  "de": "Umweltministerium"
+ },
+ "institution_ministry_of_the_environment_agency": {
+  "en": "Environmental Protection Agency",
+  "de": "Umweltschutzbehörde"
+ },
+ "institution_ministry_of_the_environment_committee": {
+  "en": "State Committee for Nature Protection",
+  "de": "Staatskomitee für Naturschutz"
+ },
+ "institution_ministry_of_the_environment_department": {
+  "en": "Department of the Environment",
   "de": "Umweltministerium"
  },
  "institution_ministry_of_the_environment_desc": {
@@ -183,9 +287,25 @@
   "en": "Tasked with ensuring that no citizen thinks otherwise than the state.",
   "de": "Damit betraut, sicherzustellen, dass kein Bürger anders denkt als der Staat."
  },
+ "institution_ministry_of_thought_control_holy_office": {
+  "en": "Holy Office",
+  "de": "Heiliges Offizium"
+ },
+ "institution_ministry_of_thought_control_ideology": {
+  "en": "Department of Ideological Work",
+  "de": "Abteilung für ideologische Arbeit"
+ },
  "institution_ministry_of_urban_planning": {
   "en": "Ministry of Urban Planning",
   "de": "Stadtplanungsministerium"
+ },
+ "institution_ministry_of_urban_planning_committee": {
+  "en": "State Committee for Construction",
+  "de": "Staatskomitee für Bauwesen"
+ },
+ "institution_ministry_of_urban_planning_department": {
+  "en": "Department of Housing and Urban Development",
+  "de": "Ministerium für Wohnungsbau und Stadtentwicklung"
  },
  "institution_ministry_of_urban_planning_desc": {
   "en": "Directing the growth and rebuilding of the nation's cities.",

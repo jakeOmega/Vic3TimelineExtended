@@ -103,6 +103,14 @@
   "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
   "ko": "매달 국가의 비축분에 더해지는 [concept_ch_soft_power]입니다. 문화부가 없어도 되지만, 없으면 국가는 절반만 얻습니다."
  },
+ "country_chaplain_battalions_add": {
+  "en": "Battalions with Chaplains",
+  "ko": "군종이 있는 대대"
+ },
+ "country_chaplain_battalions_add_desc": {
+  "en": "Battalions whose barracks train under $pm_regimental_chaplains$. An understaffed barracks counts for less. Each month their share of your regular battalions sets the strength of $te_regimental_chaplains_ministry$.",
+  "ko": "병영이 $pm_regimental_chaplains$ 방식으로 훈련하는 대대입니다. 인력이 부족한 병영은 그만큼 적게 계산됩니다. 매달 정규군 대대 중 이 대대의 비율이 $te_regimental_chaplains_ministry$의 강도를 정합니다."
+ },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
   "ko": "기후 적응 속도"
@@ -396,6 +404,14 @@
   "ko": "[GetLawType('law_ministry_of_war').GetName]의 [concept_enactment_success] 확률"
  },
  "country_enactment_success_chance_law_ministry_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_minority_rights_protection').GetName]",
+  "ko": "[GetLawType('law_minority_rights_protection').GetName]의 [concept_enactment_success] 확률"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ko": "해당 법의 제정 가능성을 고정 퍼센트포인트만큼 높임"
  },
@@ -6630,6 +6646,14 @@
  "state_pop_support_movement_civil_rights_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "ko": "$movement_civil_rights_name$에 이끌리는 [Concept('concept_pop', '인구층')]의 비율 증감입니다."
+ },
+ "state_pop_support_movement_corpocratic_mult": {
+  "en": "$movement_corpocratic_name$ [concept_pop] Attraction",
+  "ko": "$movement_corpocratic_name$의 [concept_pop] 유인"
+ },
+ "state_pop_support_movement_corpocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_corpocratic_name$.",
+  "ko": "$movement_corpocratic_name$에 이끌리는 [Concept('concept_pop', '인구층')]의 비율 증감입니다."
  },
  "state_pop_support_movement_environmental_mult": {
   "en": "$movement_environmental_name$ [concept_pop] Attraction",

@@ -6263,6 +6263,10 @@
   "en": "Geophysical Survey Techniques",
   "es": "Técnicas de prospección geofísica"
  },
+ "pm_geothermal_fields": {
+  "en": "Geothermal Fields",
+  "es": "Campos geotérmicos"
+ },
  "pm_getzner_bludenz_textile_works": {
   "en": "Getzner Bludenz Textile Works",
   "es": "Fábricas textiles Getzner Bludenz"
@@ -8643,6 +8647,10 @@
   "en": "Growth hormone brewed by engineered bacteria, given by injection or implant, makes each animal put on more lean meat from the same feed. The herds are also dosed against the diseases that spread through crowded pens.",
   "es": "La hormona del crecimiento producida por bacterias modificadas, administrada por inyección o implante, hace que cada animal gane más carne magra con el mismo pienso. A los rebaños también se les dosifica contra las enfermedades que se propagan por los corrales hacinados."
  },
+ "pm_regimental_chaplains": {
+  "en": "Regimental Chaplains",
+  "es": "Capellanes de regimiento"
+ },
  "pm_regional_branding_building_furniture_manufactory": {
   "en": "Regional Marketing",
   "es": "Marketing regional"
@@ -9570,6 +9578,14 @@
  "pm_trade_center_trade_quantity_advanced_4": {
   "en": "Autonomous Logistics",
   "es": "Logística autónoma"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers": {
+  "en": "Hired Carriers",
+  "es": "Transportistas contratados"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers_desc": {
+  "en": "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade.",
+  "es": "Los mercaderes extranjeros recogen los bienes y se los llevan en carro, barcaza y ferrocarril. El Centro de comercio no necesita Marina mercante propia, pero cada empleado gestiona muy poco comercio."
  },
  "pm_transistors": {
   "en": "Transistors",

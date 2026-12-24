@@ -2207,6 +2207,14 @@
   "en": "The colony on $sr_site_name_callisto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "zh": "位于$sr_site_name_callisto$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
  },
+ "building_sr_site_caloris": {
+  "en": "$sr_site_name_caloris$ Colony",
+  "zh": "$sr_site_name_caloris$殖民地"
+ },
+ "building_sr_site_caloris_desc": {
+  "en": "The colony at $sr_site_name_caloris$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "zh": "位于水星$sr_site_name_caloris$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
+ },
  "building_sr_site_ceres": {
   "en": "$sr_site_name_ceres$ Colony",
   "zh": "$sr_site_name_ceres$殖民地"
@@ -2311,6 +2319,22 @@
   "en": "The colony on $sr_site_name_io$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "zh": "位于$sr_site_name_io$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
  },
+ "building_sr_site_kraken_mare": {
+  "en": "$sr_site_name_kraken_mare$ Colony",
+  "zh": "$sr_site_name_kraken_mare$殖民地"
+ },
+ "building_sr_site_kraken_mare_desc": {
+  "en": "The colony at $sr_site_name_kraken_mare$ on Titan, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "zh": "位于土卫六$sr_site_name_kraken_mare$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
+ },
+ "building_sr_site_maat_mons": {
+  "en": "$sr_site_name_maat_mons$ Colony",
+  "zh": "$sr_site_name_maat_mons$殖民地"
+ },
+ "building_sr_site_maat_mons_desc": {
+  "en": "The colony at $sr_site_name_maat_mons$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "zh": "位于金星$sr_site_name_maat_mons$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
+ },
  "building_sr_site_makemake": {
   "en": "$sr_site_name_makemake$ Colony",
   "zh": "$sr_site_name_makemake$殖民地"
@@ -2326,6 +2350,14 @@
  "building_sr_site_marius_hills_desc": {
   "en": "The colony at $sr_site_name_marius_hills$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "zh": "月球上位于$sr_site_name_marius_hills$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
+ },
+ "building_sr_site_maxwell_montes": {
+  "en": "$sr_site_name_maxwell_montes$ Colony",
+  "zh": "$sr_site_name_maxwell_montes$殖民地"
+ },
+ "building_sr_site_maxwell_montes_desc": {
+  "en": "The colony at $sr_site_name_maxwell_montes$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "zh": "位于金星$sr_site_name_maxwell_montes$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
  },
  "building_sr_site_mercury": {
   "en": "$sr_site_name_mercury$ Colony",
@@ -2406,6 +2438,14 @@
  "building_sr_site_psyche_desc": {
   "en": "The colony on $sr_site_name_psyche$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "zh": "位于$sr_site_name_psyche$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
+ },
+ "building_sr_site_rachmaninoff": {
+  "en": "$sr_site_name_rachmaninoff$ Colony",
+  "zh": "$sr_site_name_rachmaninoff$殖民地"
+ },
+ "building_sr_site_rachmaninoff_desc": {
+  "en": "The colony at $sr_site_name_rachmaninoff$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "zh": "位于水星$sr_site_name_rachmaninoff$的殖民地，在此列出，是为了让“割让殖民地”条约条款能把它从一国转给另一国。它永远不会被建造。"
  },
  "building_sr_site_rhea": {
   "en": "$sr_site_name_rhea$ Colony",

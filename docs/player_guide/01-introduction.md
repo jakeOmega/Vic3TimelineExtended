@@ -311,7 +311,7 @@ the mod.
 
 ### Game rules
 
-The mod adds twenty-nine game rules to the game setup screen. Each one turns a
+The mod adds thirty game rules to the game setup screen. Each one turns a
 system on or off, and a few offer a reduced version of the system. You choose
 them when you start a campaign, and outside Ironman you can change them later.
 
@@ -329,10 +329,10 @@ law closest to it. What you finished stays: completed space milestones,
 monuments already built, a religion already founded. Culture merges and a probe
 already on its way to another star pause instead, and carry on when the rule is
 turned back on. Turned back on, the Banking Cycle, Monuments, Colonial Empire,
-Covert Warfare, Cultural Hegemony, Frontier AI Race and space race entries come
-back within a month or two wherever their conditions are met (Covert Warfare with
-no operations or agent networks, the AI race from the beginning). So does the World War entry, unless a world war
-was being fought or winding down when you turned the rule off, and the United
+Covert Warfare, Cultural Hegemony, Frontier AI Race, Political Violence and space
+race entries come back within a month or two wherever their conditions are met
+(Covert Warfare with no operations or agent networks, the AI race and Political
+Violence from the beginning). So does the World War entry, unless a world war was being fought or winding down when you turned the rule off, and the United
 Nations, which has to be founded anew. The other systems' entries don't return
 in that campaign.
 
@@ -368,6 +368,7 @@ turn a default system off.
 | Cultural Friction | Cultural Friction Enabled | A yearly measure of how strongly your primary cultures resent newcomers unlike them. It raises support for the cultural majority and fascist movements and the militancy of their organizations, and can bring on the nativist backlash event. A radical mood and hard times raise that support too. *Disabled*: none of it. Turned off in a running game, it ends within a year. | [Social movements](07-social-movements.md#cultural-friction) |
 | Luminaries | Luminaries Enabled | Named scientists, artists, stars and pioneers who help the country they live in and can move abroad. *Disabled*: none appear. Turned off in a running game, those who exist return to private life within a month. | [Cultural hegemony and covert warfare](11-influence.md#luminaries) |
 | Frontier AI Race | Frontier AI Race Enabled | The race for capable AI systems from AI Agents on, and the danger of losing control of one. *Disabled*: no race and no danger; the Frontier AI Control laws keep their ordinary effects. | [Government, laws and characters](06-politics.md#the-frontier-ai-race) |
+| Political Violence | Political Violence Enabled | Attacks by small cells once an extremist organization hides or is armed, the fear they spread, and the security doctrines that answer them. *Disabled*: no cells and no journal entry; the organizations and their own attacks stay. | [Social movements](07-social-movements.md#political-violence) |
 | Batched Private Investment | Batched Investment Enabled | A late-game speed measure. *Enabled*: once a country's investors queue hundreds of building levels a week, each building they choose at home grows by up to a tenth of its size at once. *Disabled*: one level at a time, as in the base game, and each late-game week takes longer to work out. Switched in a running game, it applies at once. | [Economy and construction](03-economy.md#excess-private-construction) |
 | Global Commons | Enabled | *Enabled*: seabed licenses that cap the Deep-Sea Mine, which only governments build, the Law of the Sea's seabed terms at the UN, Antarctic research stations and the Antarctic Treaty. *Disabled*: the Deep-Sea Mine has no cap, and private investors build it too. | [The extended timeline](02-timeline.md#seabed-licenses) |
 | Power Bloc Principle Slots | Up to Eight | *Up to Eight*: four technologies the bloc leader researches each add a principle slot, up to eight. *Four (Base Game)*: the base game's slots only. | [Diplomacy](09-diplomacy.md#principle-slots) |

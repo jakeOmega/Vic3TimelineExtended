@@ -3,6 +3,7 @@
 #   te_vietnam_stage   1 talks, 2 the play that opens the war, 3 war
 #   te_vietnam_talks   0 to 100
 #   te_vietnam_months  months since the stage began (te_vietnam_count for the talks, from the first event)
+#   te_vietnam_signed  Hanoi signed the terms of March 1946, which promised the south a vote
 #   te_vietnam_settle  the armistice agreed, by the reason it will close with, until the fighting stops
 #   te_vietnam_end     why the question closed: 1 a free state in the union, 2 independence, 3 French terms, 4 Vietnam won,
 #                      5 divided, 6 overtaken by other events, 7 no settlement

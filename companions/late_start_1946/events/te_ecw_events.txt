@@ -386,6 +386,8 @@ te_ecw.6 = {
 				c:TUR ?= {
 					is_subject = no
 					te_ecw_in_moscows_camp = no
+					# It may have let the Soviets onto the Straits (te_ecw.29)
+					NOT = { has_modifier = te_ecw_bases_given }
 					NOT = { has_war_with = ROOT }
 				}
 			}
@@ -621,13 +623,13 @@ te_ecw.10 = {
 			is_power_bloc_leader = no
 		}
 		te_ecw_greece_turns_communist = yes
-		custom_tooltip = {
-			text = te_ecw_tt_join_moscow
-			if = {
-				limit = {
-					is_in_power_bloc = no
-					c:RUS ?= { is_power_bloc_leader = yes }
-				}
+		if = {
+			limit = {
+				is_in_power_bloc = no
+				c:RUS ?= { is_power_bloc_leader = yes }
+			}
+			custom_tooltip = {
+				text = te_ecw_tt_join_moscow
 				join_power_bloc = c:RUS
 			}
 		}
@@ -876,6 +878,7 @@ te_ecw.13 = {
 		c:RUS ?= this
 		exists = c:USA
 		has_global_variable = te_ecw_plan
+		te_ecw_powers_at_war = no
 	}
 
 	option = {
@@ -1294,8 +1297,8 @@ te_ecw.19 = {
 	trigger = {
 		c:USA ?= this
 		te_ecw_berlin_is_split = yes
-		exists = c:GUK
-		exists = c:GFR
+		c:GUK ?= { te_ecw_is_western_zone = yes }
+		c:GFR ?= { te_ecw_is_western_zone = yes }
 	}
 
 	option = {

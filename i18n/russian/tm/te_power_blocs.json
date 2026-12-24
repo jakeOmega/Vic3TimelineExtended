@@ -303,6 +303,14 @@
   "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
   "ru": "[concept_power_bloc] выступает за рабочее государство. Профсоюзы получают больший вес у каждого члена блока, тяжёлая промышленность производит больше, а государственные предприятия платят казне больше.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_corpocratic": {
+  "en": "Shareholder Compact",
+  "ru": "Договор акционеров"
+ },
+ "principle_group_regime_corpocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\\n\\n$te_pb_regime_swap_note$",
+  "ru": "[concept_power_bloc] отстаивает власть тех, кто владеет государством. Во всех странах-участницах растёт вес промышленников, капиталисты реинвестируют больше, а компаниям легче продавать за рубежом. С III уровня люди острее реагируют на рост и падение своего уровня жизни.\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_regime_fascist": {
   "en": "National Rebirth",
   "ru": "Национальное возрождение"
@@ -311,6 +319,14 @@
   "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
   "ru": "[concept_power_bloc] выступает за вооружённую нацию. Вооружённые силы получают больший вес у каждого члена блока, призвать на службу можно больше людей, а вооружение обходится государству дешевле.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "ru": "Дом мудрости"
+ },
+ "principle_group_regime_house_of_wisdom_desc": {
+  "en": "The [concept_power_bloc] stands for learning under one faith, with Baghdad's scholars at its head. The intelligentsia gains clout in every member, the devout approve, society research goes faster and [concept_technology_spread] runs wider.\\n\\n$te_pb_regime_variant_note_technocratic$",
+  "ru": "[concept_power_bloc] отстаивает учёность под сенью единой веры во главе с багдадскими учёными. Во всех странах-участницах растёт вес интеллигенции, набожные одобряют это, исследования в области общества идут быстрее, а [concept_technology_spread|l] охватывает больше.\\n\\n$te_pb_regime_variant_note_technocratic$"
+ },
  "principle_group_regime_liberal": {
   "en": "Liberal Order",
   "ru": "Либеральный порядок"
@@ -318,6 +334,14 @@
  "principle_group_regime_liberal_desc": {
   "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
   "ru": "[concept_power_bloc] выступает за власть по согласию. Члены блока привлекают больше мигрантов, их политические движения порождают больше лоялистов, а слабое правительство вызывает гнев у меньшего числа людей.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_mandate_of_heaven": {
+  "en": "Mandate of Heaven",
+  "ru": "Небесный мандат"
+ },
+ "principle_group_regime_mandate_of_heaven_desc": {
+  "en": "The [concept_power_bloc] stands under a Son of Heaven. Its thrones hold more [concept_legitimacy] than any other crowns and their officials more [concept_bureaucracy], but no court is safe from losing Heaven's favor.\\n\\n$te_pb_regime_variant_note_monarchist$",
+  "ru": "[concept_power_bloc] стоит под властью Сына Неба. У его престолов больше [Concept('concept_legitimacy','легитимности')], чем у любых других корон, а у их чиновников — больше [Concept('concept_bureaucracy','бюрократии')], но ни один двор не застрахован от утраты благоволения Неба.\\n\\n$te_pb_regime_variant_note_monarchist$"
  },
  "principle_group_regime_monarchist": {
   "en": "Concert of Crowns",
@@ -351,6 +375,14 @@
   "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
   "ru": "[concept_power_bloc] выступает за правление под одной верой. Верующие получают больший вес у каждого члена блока, обращение в государственную религию идёт быстрее, а правительства обладают большим [Concept('concept_authority','авторитетом')].\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_universal_see": {
+  "en": "The Universal See",
+  "ru": "Вселенский престол"
+ },
+ "principle_group_regime_universal_see_desc": {
+  "en": "The [concept_power_bloc] stands under the Pope in Rome. Conversion to the state religion goes faster in every member, governments hold more [concept_authority], and countries of one faith listen to each other more readily.\\n\\n$te_pb_regime_variant_note_theocratic$",
+  "ru": "[concept_power_bloc] стоит под властью папы римского. Обращение в государственную религию идёт быстрее во всех странах-участницах, у правительств больше [Concept('concept_authority','авторитета')], а страны одной веры охотнее прислушиваются друг к другу.\\n\\n$te_pb_regime_variant_note_theocratic$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "ru": "Развитие сельских районов"
@@ -366,6 +398,14 @@
  "principle_group_technology_controls_desc": {
   "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
   "ru": "[concept_power_bloc] оставляет знания своих членов внутри себя: «$science_aid$» не покидает блок, члены защищают свои исследования от иностранных шпионов, а с уровня III лидер может сократить [Concept('concept_technology_spread','распространение технологий')] соперника."
+ },
+ "principle_group_tianxia": {
+  "en": "Tianxia",
+  "ru": "Тянься"
+ },
+ "principle_group_tianxia_desc": {
+  "en": "All under heaven looks to the [concept_power_bloc_leader]. Its [concept_influence] and [concept_prestige] rise with the courts that send it envoys, and its [Concept('concept_subject', '$concept_subjects|q$')] grow less restless.",
+  "ru": "Вся Поднебесная взирает на [Concept('concept_power_bloc_leader','лидера блока государств')]. Его [concept_influence|l] и [concept_prestige|l] растут с числом дворов, присылающих к нему послов, а его [Concept('concept_subject', '$concept_subjects|q$')] ведут себя спокойнее."
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",

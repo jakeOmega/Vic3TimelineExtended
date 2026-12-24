@@ -60,6 +60,8 @@ te_late_start_selfcheck_start = {
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+		# and only where one country holds the whole state region. The rest get theirs a day later
+		c:USA ?= { trigger_event = { id = te_late_start_land.1 days = 1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
 		# seat at the United Nations
 		every_country = {
@@ -606,8 +608,8 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.4.20
 				NOT = { has_global_variable = te_late_start_sent_6 }
-				exists = c:USA
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }

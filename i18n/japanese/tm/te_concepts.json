@@ -991,6 +991,14 @@
   "en": "The algorithm is held in common and answers to no Director. Every citizen's feedback weighs the same in it, whatever their wealth, and because grievances reach it directly, political movements are less active.",
   "ja": "アルゴリズムは共有財産として保有され、いかなる長官にも従わない。すべての市民のフィードバックは、財産にかかわらず同じ重みを持ち、不満が直接届くため、政治運動の活動は鈍くなる。"
  },
+ "amendment_collective_cantonal_assembly": {
+  "en": "Cantonal Assembly",
+  "ja": "州民集会"
+ },
+ "amendment_collective_cantonal_assembly_desc": {
+  "en": "Citizens vote in the open square of their own canton, in their own language, and the cantons guard what they have agreed. It stands while the country has a voting franchise, a Federal System or Devolved Administration, and Multilingual Federalism.",
+  "ja": "市民は自らの州の開かれた広場で、自らの言語で投票し、州は合意したことを守り抜く。国に投票権があり、連邦制または権限移譲行政を採用し、多言語連邦主義である間、存続する。"
+ },
  "amendment_collective_direct_democracy": {
   "en": "Direct Democracy",
   "ja": "直接民主制"
@@ -1006,6 +1014,14 @@
  "amendment_collective_free_federation_desc": {
   "en": "Delegates act on mandates from below. A law without a political movement behind it passes less often, and one a movement carries wins its supporters over to the federation.",
   "ja": "代表は下からの委任に基づいて行動する。政治運動の後ろ盾のない法律は可決されにくく、運動が推進する法律は、その支持者を連邦に引き込む。"
+ },
+ "amendment_collective_golden_liberty": {
+  "en": "Golden Liberty",
+  "ja": "黄金の自由"
+ },
+ "amendment_collective_golden_liberty_desc": {
+  "en": "Every noble is the equal of every other, and any of them may stop a law. It stands while the oligarchy keeps its vassals' customs and is Polish or Lithuanian, or holds Mazovia and Lithuania together.",
+  "ja": "すべての貴族は互いに対等であり、誰もが法を阻止できる。寡頭制が属国の慣習を保ち、国がポーランドかリトアニアであるか、マゾフシェとリトアニアを併せ持つ間、存続する。"
  },
  "amendment_collective_leadership": {
   "en": "Collective Leadership",
@@ -1070,6 +1086,10 @@
  "amendment_corporate_security_powers_desc": {
   "en": "An [concept_amendment] commissioning company guards with police powers in their own mines, mills and company towns. The companies pay for the guards and direct them, strikes included, while the public force polices everywhere else.",
   "ja": "企業の警備員に、自社の鉱山、工場、企業城下町で警察権限を与える[concept_amendment]。企業が警備員の費用を負担して指揮し、ストライキへの対応も含まれる。公的な警察力は、それ以外の場所で治安を維持する。"
+ },
+ "amendment_crown_and_algorithm_desc": {
+  "en": "The monarch reigns and the algorithm rules. The crown steadies the machine's standing: the Algorithmic Mandate moves legitimacy half as far, and changes in living standards stir people less.",
+  "ja": "君主は君臨し、アルゴリズムが統治する。王冠が機械の地位を安定させる。アルゴリズムの信任が正当性を動かす幅は半分になり、生活水準の変化が人々を揺さぶる度合いも小さくなる。"
  },
  "amendment_env_grandfather_clause_desc": {
   "en": "An [concept_amendment] exempting existing industrial works from part of the Ministry of the Environment's standards, softening its pollution and emissions reductions while industry adapts.",
@@ -1215,13 +1235,25 @@
   "en": "The state has chosen to revive Old Norse as the national standard, drawing on the language of the Eddas, the sagas, and the oldest parliamentary tradition in Europe.",
   "ja": "国家は、エッダとサガの言語であり、ヨーロッパ最古の議会の伝統を持つ古ノルド語を、国の標準として復活させることを選んだ。"
  },
+ "amendment_langreform_revived_northern_desc": {
+  "en": "The state has chosen to revive the old tongue of the north, the language of its songs and epics, as the national standard.",
+  "ja": "国家は、歌と叙事詩の言語である北方の古語を、国の標準語として復興することを選んだ。"
+ },
  "amendment_langreform_revived_pali_desc": {
   "en": "The state has chosen to revive Pali, the canonical language of Theravada Buddhism, as the national scholarly standard - a tongue of elegant simplicity and monastic discipline.",
   "ja": "国家は、上座部仏教の正典言語であるパーリ語を、国の学術標準として復活させることを選んだ。優雅な簡潔さと修道の規律を備えた言語である。"
  },
+ "amendment_langreform_revived_polynesian_desc": {
+  "en": "The state has chosen to revive the formal speech of the Polynesian chiefs as the national standard, and children learn the genealogies and the star paths in it.",
+  "ja": "国家は、ポリネシアの首長たちの格式ある言葉を国の標準語として復興することを選び、子供たちはその言葉で系譜と星の航路を学ぶ。"
+ },
  "amendment_langreform_revived_prussian_desc": {
   "en": "The state has chosen to revive Old Prussian, the extinct Baltic tongue prized by linguists for its extraordinary archaism, in an unprecedented act of cultural resurrection.",
   "ja": "国家は、並外れた古さのために言語学者が珍重する、絶滅したバルト語の古プロイセン語を、前例のない文化的な復活として蘇らせることを選んだ。"
+ },
+ "amendment_langreform_revived_quechua_desc": {
+  "en": "The state has chosen to revive Classical Quechua, the administrative language of the Inca, as the national standard for its offices and schools.",
+  "ja": "国家は、インカの行政言語であった古典ケチュア語を、官庁と学校の国の標準語として復興することを選んだ。"
  },
  "amendment_langreform_revived_sanskrit_desc": {
   "en": "The state has chosen to revive Sanskrit as the foundation of the national language, harnessing its unmatched grammatical precision and vast philosophical-scientific literature.",
@@ -1230,6 +1262,10 @@
  "amendment_langreform_revived_slavonic_desc": {
   "en": "The state has chosen to revive Old Church Slavonic as a pan-Slavic literary standard, drawing on its centuries of use as the sacred language of Orthodox Slavic civilization.",
   "ja": "国家は、正教スラブ文明の聖なる言語として何世紀にもわたり使われてきた古代教会スラブ語を、汎スラブの文章語標準として復活させることを選んだ。"
+ },
+ "amendment_langreform_revived_tibetan_desc": {
+  "en": "The state has chosen to revive Classical Tibetan, the language of the Buddhist canon, as the national standard, taught by the monasteries.",
+  "ja": "国家は、仏典の言語である古典チベット語を国の標準語として復興することを選び、僧院がそれを教える。"
  },
  "amendment_langreform_simplification": {
   "en": "Language Simplification",
@@ -1350,6 +1386,26 @@
  "amendment_undivided_farm_succession_desc": {
   "en": "An [concept_amendment] letting one heir take the family farm whole and pay the others out. Under Forced Heirship, peasants no longer have fewer children to keep the plot whole. In farming states, the siblings who do not inherit leave the land, so migration rises. The rise scales with the state's share of Peasants and Farmers, and it is refreshed at each state's yearly update. The amendment also raises the target of the [concept_inheritance_concentration] by #v 10#!.",
   "ja": "後継者の一人が農地をそのまま相続し、ほかの相続人には代償を払う[concept_amendment]。遺留分制度の下では、百姓が農地を分割させないために子供を減らすことはなくなる。農業地帯では、相続しない兄弟姉妹が土地を離れるため、移住が増える。増加幅は州の百姓と農家の割合に応じて拡大し、各州の年次更新ごとに更新される。この修正は[concept_inheritance_concentration]の目標値も#v 10#!上昇させる。"
+ },
+ "amendment_warrior_code_adyghe_desc": {
+  "en": "The princes and their riders keep the Circassian code: restraint, respect for elders and guests, and shame worse than death for a coward.",
+  "ja": "諸公とその騎手たちはチェルケスの掟を守る。自制、年長者と客人への敬意、そして臆病者には死よりも重い恥。"
+ },
+ "amendment_warrior_code_bushido_desc": {
+  "en": "The samurai houses hold the army to the way of the warrior: loyalty to one's lord, courage under fire and a clean death over surrender.",
+  "ja": "武家は軍に武士の道を守らせる。主君への忠義、砲火の下の勇気、そして降伏よりも潔い死。"
+ },
+ "amendment_warrior_code_furusiyya_desc": {
+  "en": "The old horsemen's art still schools the officers: riding, the lance and the bow, and the generosity a victor owes the beaten.",
+  "ja": "古の騎手の技は今も士官たちを鍛えている。乗馬、槍と弓、そして勝者が敗者に示すべき寛大さ。"
+ },
+ "amendment_warrior_code_kshatriya_desc": {
+  "en": "The warrior lineages fight by the duty they were born to: to face the enemy, keep their word and spare those who have laid down their arms.",
+  "ja": "戦士の家系は、生まれながらの義務に従って戦う。敵に立ち向かい、約束を守り、武器を置いた者は助ける。"
+ },
+ "amendment_warrior_code_pashtunwali_desc": {
+  "en": "The tribes' own code governs the fighting men: hospitality, sanctuary for whoever asks it, and an insult never left unanswered.",
+  "ja": "部族自身の掟が戦う男たちを律する。もてなし、求める者すべてへの庇護、そして侮辱は決して捨て置かない。"
  },
  "amendment_whistleblower_shield": {
   "en": "Whistleblower Protection Act",
@@ -2259,6 +2315,10 @@
   "en": "Communist / Vanguardist",
   "ja": "共産主義・前衛主義"
  },
+ "ch_model_corpocratic": {
+  "en": "Corpocratic",
+  "ja": "コーポクラット"
+ },
  "ch_model_corporatist": {
   "en": "Corporatist",
   "ja": "協調組合主義"
@@ -2450,6 +2510,10 @@
  "ch_sponsor_orgs_cost_desc": {
   "en": "The running cost of funding kindred organizations abroad.",
   "ja": "国外の同志組織に資金を提供するための運営費。"
+ },
+ "ch_spv_coffeehouse": {
+  "en": "The Coffeehouse",
+  "ja": "コーヒーハウス"
  },
  "ch_spv_laureates": {
   "en": "Home of Laureates",
@@ -2734,6 +2798,14 @@
  "climate_political_turmoil_modifier_desc": {
   "en": "The clash between environmental and industrial interests has radicalized [Concept('concept_political_movement', 'political movements')] across the country.",
   "ja": "環境と産業の利害の衝突が、国中の[Concept('concept_political_movement', '政治運動')]を急進化させている。"
+ },
+ "climate_refugee_nansen_modifier": {
+  "en": "Nansen Passports",
+  "ja": "ナンセン旅券"
+ },
+ "climate_refugee_nansen_modifier_desc": {
+  "en": "Refugees whose own countries can no longer give them papers receive a passport from us, and other governments have begun to honor it.",
+  "ja": "自国から身分証を受けられなくなった難民は、我が国から旅券を受け取り、他国の政府もそれを認め始めています。"
  },
  "climate_refugee_rejection_modifier": {
   "en": "Closed Borders to Climate Refugees",
@@ -3148,8 +3220,8 @@
   "ja": "[concept_ch_specialty]が選ばれてからの期間の長さ。再集計のたびに10ポイントずつ上昇して100%に達しますが、[GetLawType('law_ministry_of_culture').GetName]がなければ5ポイントずつです。得意分野が得る[concept_ch_prize]の取り分は、これに応じて増減します。枠から外れると再集計のたびに約3ポイントずつ薄れ、その得意分野が再び選ばれれば維持されます。"
  },
  "concept_ch_exported_model_desc": {
-  "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into one of fifteen families by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
-  "ja": "輸出されたモデルとは、世界をリードする文化大国の政治モデルである。ゲームは再集計のたびに、法律に基づいてすべての国を15の系統のいずれかに分類する。\\n\\n[concept_foreign_cultural_benchmark]を持つすべての国で、モデルに合致する政治運動はより活発になり、より多くのPOPを引きつける。モデルが世界の文化に占める割合が#v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%未満の間は、その後押しはゼロである。その割合を超えると、後押しはシェアに応じて強まる。"
+  "en": "The exported model is the political model of the world's leading cultural power. The game sorts every country into a family by its laws, at each recount.\\n\\nIn every country that carries the [concept_foreign_cultural_benchmark], the political movements matching the model grow more active and attract more pops. The push is zero while the model's share of world culture is below #v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%. From that share up, the push grows with the share.",
+  "ja": "輸出されたモデルとは、世界をリードする文化大国の政治モデルである。ゲームは再集計のたびに、法律に基づいてすべての国をいずれかの系統に分類する。\\n\\n[concept_foreign_cultural_benchmark]を持つすべての国で、モデルに合致する政治運動はより活発になり、より多くのPOPを引きつける。モデルが世界の文化に占める割合が#v [GetPlayer.MakeScope.ScriptValue('ch_model_pressure_min_share')|0]#!%未満の間は、その後押しはゼロである。その割合を超えると、後押しはシェアに応じて強まる。"
  },
  "concept_ch_fit": {
   "en": "Fit",
@@ -3956,8 +4028,8 @@
   "ja": "太陽系植民地化"
  },
  "concept_solar_colonization_desc": {
-  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 40 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
-  "ja": "太陽系全体に恒久的な居住地を築くことです。国は、[concept_space_race]で月面着陸を果たした後に、植民地を建設できます。その宇宙計画は、$pm_solar_colonization$（$cislunar_infrastructure$）またはそれ以降の方式を運用していなければなりません。6つの段階に、40の拠点があります。\\n• 月\\n• 火星と小惑星\\n• 木星の衛星と金星\\n• 水星と土星の衛星\\n• 天王星と海王星の衛星\\n• カイパーベルト\\n月より先の拠点には、火星着陸も必要です。各拠点は、誰か1か国だけが領有できます。"
+  "en": "The establishment of permanent settlements throughout the solar system. A country can found colonies after its Moon Landing in the [concept_space_race]. Its Space Program must run $pm_solar_colonization$ ($cislunar_infrastructure$) or a later method. There are 45 sites in six stages:\\n• The Moon.\\n• Mars and the asteroids.\\n• Jupiter's moons and Venus.\\n• Mercury and Saturn's moons.\\n• The moons of Uranus and Neptune.\\n• The Kuiper Belt.\\nSites beyond the Moon need the Mars Landing too. Each site can be claimed once, by anyone.",
+  "ja": "太陽系全体に恒久的な居住地を築くことです。国は、[concept_space_race]で月面着陸を果たした後に、植民地を建設できます。その宇宙計画は、$pm_solar_colonization$（$cislunar_infrastructure$）またはそれ以降の方式を運用していなければなりません。6つの段階に、45の拠点があります。\\n• 月\\n• 火星と小惑星\\n• 木星の衛星と金星\\n• 水星と土星の衛星\\n• 天王星と海王星の衛星\\n• カイパーベルト\\n月より先の拠点には、火星着陸も必要です。各拠点は、誰か1か国だけが領有できます。"
  },
  "concept_space_milestone": {
   "en": "Space Milestone",
@@ -3996,8 +4068,8 @@
   "ja": "封鎖は、ある場所で我々の植民地を孤立させます。敵対する艦隊が沖合に陣取り、我々の艦隊がどれも軌道を押さえていない間、その艦隊は我々の植民地を封鎖します。我々と平和な関係にある国も、通行妨害によって同じように封鎖できます。通行妨害は、我々にその国に対する開戦事由を与えます。\\n\\n封鎖された植民地には、次の影響が出ます。\\n• 入植者もモジュールも届かない。\\n• 採掘と輸送が止まる。\\n• 封鎖の1か月ごとに、本国からの連絡がない1か月として数えられる。\\n\\n地球では、我々と交戦中の艦隊が、軌道上にあり我々の艦隊がそこにいない間、我々を封鎖します。その間、我々のものは何も地球を離れられません。月にある我々の植民地は封鎖され、すべての植民地が本国との連絡を失います。"
  },
  "concept_sr_colony_autonomy_desc": {
-  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon and Mars, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
-  "ja": "植民地がどこまで自らの事柄を運営するかを、#v 0#!から#v 100#!で表します。毎月、植民地の自治は次の項によって変化します。\\n• 住民1万人につき#v +0.05#!\\n• 我々の推進機関による地球からの移動の1か月ごとに#v +0.01#!（最大#v +0.5#!）\\n• 入植者もモジュールもない状態が1年続いた後に#v +0.25#!\\n• 我々が戦争中は#v +0.25#!\\n• 守備隊がある間は#v +0.2#!\\n• 本国への引力で#v -0.25#!\\n• 特許状がある間は#v -0.4#!\\n我々に対する秘密工作は、さらに2つの項を加えることがあります。すべての植民地での外国からの扇動と、工作が狙った植民地での破壊活動です。植民地のホバー表示には両方が示されますが、誰が行っているかは示されません。\\n自治はまた安定化します。毎月その#v 1%#!が引かれます。したがって、項の合計の#v 100#!倍で落ち着きます。住民が#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!人未満の植民地には、これらの項はありません。自治は安定化するだけで、植民地は要求をしません。自治には使い道があります。植民地は独自のモジュールを建設し、自治と人口が多いほど速くなります。自治が#v 50#!になると、植民地は自治を要求します。特許状、守備隊、または自由です。特許状は、植民地のページから取り消せます。その植民地は#v 99#!になり、他のすべての植民地は#v 10#!を得ます。自治が#v 100#!になると、植民地は自ら[concept_sr_free_colony]を宣言します。完全植民地の下では、そこにいる我が海兵隊が代わりに植民地を掌握できます。植民地を掌握するには、住民#v 100,000#!人ごとに大隊が1つ必要です。月と火星では、その星にあるすべての我々の植民地にいる海兵隊が、そこにある我々のすべての植民地を、合わせて#v 100#!で掌握します。毎月、海兵隊は、植民地の項が、#v 100#!での安定化による減少分である#v 1#!を超えた1ポイントごとに、#v 0.5#!個の大隊を失います。たとえば、#v 120#!で落ち着くはずの植民地には、約10か月ごとに1個大隊の犠牲がかかります。海兵隊が足りなくなると、植民地は自由を宣言し、隣で掌握されていたすべての植民地も道連れになります。我々がこのように植民地を掌握している間、植民地の搾取に反対する利益集団は支持を失います。失われた大隊ごとに、その中の急進派が増えます。"
+  "en": "How far a colony runs its own affairs, from #v 0#! to #v 100#!. Each month, a colony's autonomy changes by these terms:\\n• #v +0.05#! for every 10,000 of its people, and up to #v +0.15#! more as the share born there grows.\\n• Up to #v -0.15#! for a living standard above #v 15#!, and up to #v +0.15#! for one below it.\\n• #v +0.01#! for each month of transit from Earth by our drive, at most #v +0.5#!.\\n• #v +0.25#! after a year with no settlers or modules.\\n• #v +0.25#! while we are at war.\\n• #v +0.2#! while it has a garrison.\\n• #v -0.25#! for the pull of home.\\n• #v -0.4#! while it has a charter.\\nCovert operations against us can add two more terms: agitation from abroad at every colony, and sabotage at the colony one strikes. The colony's hover shows both, but not who runs them.\\nAutonomy also settles: #v 1%#! of it comes off each month. Therefore, it levels out at #v 100#! times the sum of the terms. A colony of fewer than #v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#! people has none of these terms. Its autonomy only settles, and the colony makes no demands. Autonomy has a use: a colony builds modules of its own, faster the more autonomy and people it has. At #v 50#! autonomy, the colony demands self-government: a charter, a garrison or its freedom. A charter can be revoked from the colony's page. That colony then goes to #v 99#!, and every other colony gains #v 10#!. At #v 100#! autonomy, the colony declares itself a [concept_sr_free_colony]. Under Full Colonies, our marines there can hold it instead. Holding a colony takes a battalion for every #v 100,000#! of its people. On the Moon, Mercury, Venus, Mars and Titan, our marines at all our colonies on that world hold every colony of ours there at #v 100#! together. Each month, the marines lose #v 0.5#! battalions for each point by which the colony's terms exceed #v 1#!, the amount settling takes off at #v 100#!. For example, a colony that would settle at #v 120#! costs a battalion about every ten months. If the marines fall short, the colony declares itself free, with every colony held beside it. While we hold a colony this way, the interest groups that oppose colonial exploitation lose approval. Each battalion lost adds radicals among them.",
+  "ja": "植民地がどこまで自らの事柄を運営するかを、#v 0#!から#v 100#!で表します。毎月、植民地の自治は次の項によって変化します。\\n• 住民1万人につき#v +0.05#!、さらに現地生まれの割合が増えるにつれて最大#v +0.15#!\\n• 生活水準が#v 15#!を上回ると最大#v -0.15#!、下回ると最大#v +0.15#!\\n• 我々の推進機関による地球からの移動の1か月ごとに#v +0.01#!（最大#v +0.5#!）\\n• 入植者もモジュールもない状態が1年続いた後に#v +0.25#!\\n• 我々が戦争中は#v +0.25#!\\n• 守備隊がある間は#v +0.2#!\\n• 本国への引力で#v -0.25#!\\n• 特許状がある間は#v -0.4#!\\n我々に対する秘密工作は、さらに2つの項を加えることがあります。すべての植民地での外国からの扇動と、工作が狙った植民地での破壊活動です。植民地のホバー表示には両方が示されますが、誰が行っているかは示されません。\\n自治はまた安定化します。毎月その#v 1%#!が引かれます。したがって、項の合計の#v 100#!倍で落ち着きます。住民が#v [GetPlayer.MakeScope.ScriptValue('sr_free_colony_minimum')|D]#!人未満の植民地には、これらの項はありません。自治は安定化するだけで、植民地は要求をしません。自治には使い道があります。植民地は独自のモジュールを建設し、自治と人口が多いほど速くなります。自治が#v 50#!になると、植民地は自治を要求します。特許状、守備隊、または自由です。特許状は、植民地のページから取り消せます。その植民地は#v 99#!になり、他のすべての植民地は#v 10#!を得ます。自治が#v 100#!になると、植民地は自ら[concept_sr_free_colony]を宣言します。完全植民地の下では、そこにいる我が海兵隊が代わりに植民地を掌握できます。植民地を掌握するには、住民#v 100,000#!人ごとに大隊が1つ必要です。月、水星、金星、火星、タイタンでは、その星にあるすべての我々の植民地にいる海兵隊が、そこにある我々のすべての植民地を、合わせて#v 100#!で掌握します。毎月、海兵隊は、植民地の項が、#v 100#!での安定化による減少分である#v 1#!を超えた1ポイントごとに、#v 0.5#!個の大隊を失います。たとえば、#v 120#!で落ち着くはずの植民地には、約10か月ごとに1個大隊の犠牲がかかります。海兵隊が足りなくなると、植民地は自由を宣言し、隣で掌握されていたすべての植民地も道連れになります。我々がこのように植民地を掌握している間、植民地の搾取に反対する利益集団は支持を失います。失われた大隊ごとに、その中の急進派が増えます。"
  },
  "concept_sr_colony_fleet_desc": {
   "en": "The ships that found a colony in [concept_solar_colonization], paid for by the program's progress. A colony fleet leaves Earth in its site's [concept_sr_launch_window] and flies at our [concept_sr_drive]'s pace. The first fleet to land claims the site. Any others go on to another free site of the same planet, or are lost. A colony fleet carries no guns. Warships are [concept_sr_space_fleet]s.\\n\\nUnder Full Colonies, a colony fleet is a fleet of colony ships in one of our nine fleet slots. A colony ship leaves only in a month when its propellant covers the trip. It does not leave while an enemy fleet is at Earth. It also waits while an enemy fleet that could catch it is at its site's location or on its way there. On chemical rockets, a colony ship's propellant covers the trip to an asteroid only in the months around its window's best month. It never covers the trip to Pallas, whose orbit is steeply tilted. A colony fleet needs no Space Command to move, and it never fights. However, an enemy fleet that engages a colony fleet and is at least as fast catches it. At Earth or where we hold a colony, the enemy fleet catches it at any speed. A colony fleet's size is its colony ship strength, one point for each point of progress that built it. Founding a site uses the site's goal in colony ship strength, and the rest stays aboard. A caught colony fleet loses all its colony ship strength. A warfleet that carries colony ships loses the same share of its colony ship strength as of its own strength in a battle. When its site is taken, a fleet that the program sent founds another free site at the same location that its strength covers. If there is none, it stays there. A colony fleet of ours with no site founds a site only when we choose Found where it is. A fleet the program sent gives up its site when we send it with Go. A colony fleet waiting at Earth gives its colony ship strength to our next automatic launch first. With By Hand dispatch, each time the program reaches its goal, that progress joins our colony fleet waiting at Earth.",
@@ -4048,8 +4120,8 @@
   "ja": "守備隊"
  },
  "concept_sr_garrison_desc": {
-  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon and Mars, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
-  "ja": "守備隊とは、自治を求める植民地の要求に応えるため、その植民地に上陸させる海兵隊の部隊です。植民地は、[concept_sr_colony_autonomy]が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!に達するとこの要求を出します。\\n\\n守備隊の仕組みは次のとおりです。\\n• 守備隊は[concept_sr_marines]の#v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!個大隊で、#v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#!か月以内に植民地へ上陸させなければなりません。月と火星では、そこにある我々のどの植民地の海兵隊も数に入ります。\\n• 守備隊は植民地の自治を#v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#!引き下げ、10年間駐留します。\\n• 守備隊が駐留している間、植民地の自治は毎月#v 0.2#!ずつ上昇します。"
+  "en": "A garrison is a force of marines landed at a colony to answer its demand for self-government. A colony makes the demand when its [concept_sr_colony_autonomy] reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!.\\n\\nA garrison works as follows:\\n• The garrison is #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#! battalions of [concept_sr_marines], landed at the colony within #v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#! months. On the Moon, Mercury, Venus, Mars and Titan, our marines at any of our colonies there count.\\n• The garrison lowers the colony's autonomy by #v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#! and stays ten years.\\n• While the garrison stands, the colony's autonomy rises by #v 0.2#! a month.",
+  "ja": "守備隊とは、自治を求める植民地の要求に応えるため、その植民地に上陸させる海兵隊の部隊です。植民地は、[concept_sr_colony_autonomy]が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_ask_level')|0]#!に達するとこの要求を出します。\\n\\n守備隊の仕組みは次のとおりです。\\n• 守備隊は[concept_sr_marines]の#v [GetPlayer.MakeScope.ScriptValue('sr_garrison_marines_needed')|0]#!個大隊で、#v [GetPlayer.MakeScope.ScriptValue('sr_garrison_due_months')|0]#!か月以内に植民地へ上陸させなければなりません。月、水星、金星、火星、タイタンでは、そこにある我々のどの植民地の海兵隊も数に入ります。\\n• 守備隊は植民地の自治を#v [Abs_CFixedPoint( GetPlayer.MakeScope.ScriptValue('sr_aut_garrison_cut') )|0]#!引き下げ、10年間駐留します。\\n• 守備隊が駐留している間、植民地の自治は毎月#v 0.2#!ずつ上昇します。"
  },
  "concept_sr_ground_type_desc": {
   "en": "Which goods a site's ground holds for $building_space_mine$s. A mine level on it makes more of some goods and less of others than the same level on $sr_ground_mixed$ ground. The site's [concept_sr_base_grade] then scales all of it. At base prices every type earns the same a level. Therefore, which type is best depends on which goods are expensive. What each type is rich and poor in:\\n#b $sr_ground_mixed$#!: the $sr_site_name_near_earth$, every good as the production method lists it.\\n#b $sr_ground_metallic$#!: rich in $gold$, $iron$ and $copper$. Poor in $sulfur$ and $glass$.\\n#b $sr_ground_rocky$#!: rich in $iron$ and $glass$. Poor in $gold$.\\n#b $sr_ground_carbonaceous$#!: rich in $sulfur$ and $glass$. Poor in $gold$.\\n#b $sr_ground_sulfurous$#!: very rich in $sulfur$. Poor in $gold$.\\n#b $sr_ground_hydrocarbon$#!: very rich in $glass$ and rich in $sulfur$. Poor in every metal.\\n#b $sr_ground_icy$#!: fairly rich in $sulfur$ and $glass$. Poor in $gold$.\\nAmong sites of one type, the better grade makes more of every good. It therefore earns more a level whenever the type makes money. Levels past all of our room count as $sr_ground_mixed$. Each site's hover in Solar System gives its type's figures.",
@@ -4072,8 +4144,8 @@
   "ja": "海兵隊"
  },
  "concept_sr_marines_desc": {
-  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon and Mars, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon and Mars, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
-  "ja": "海兵隊は、それぞれ$spacers$#v 1,000#!人からなる大隊です。艦隊が運び、植民地が防衛に用い、植民地の自治要求にも応えます。\\n\\n艦隊が運ぶ大隊の数は次のとおりです。\\n• 強襲空母は、戦力1ポイントにつき#v 2#!個大隊を搭載します。\\n• 即応部隊艦は、#v 10#!ポイントにつき#v 1#!個大隊を搭載します。\\n• 艦隊は、我々の[concept_sr_space_personnel]が許す限り、地球で海兵隊を補充します。\\n\\n要員が不足する国では、海兵隊は[Concept('concept_sr_crew','乗員')]を確保できる割合の分しか数に入りません。\\n\\n我々の植民地に上陸した海兵隊は、その植民地を防衛します。月と火星では、その天体にある我々のすべての植民地を防衛します。植民地の[concept_sr_integrity]が尽きると、敵は、その植民地に上陸している海兵隊と民兵の合計の1.5倍を超える海兵隊で制圧できます。民兵は、人口2万人につき1個大隊で、最低1個大隊です。襲撃により、この合計の半分に相当する敵の海兵隊が死亡し、我々の海兵隊はすべて植民地とともに失われます。占領国の海兵隊の1.5倍を超える海兵隊を伴って接近した艦隊は、その植民地を解放します。\\n\\n各陣営の海兵隊は、植民地の訓練場の人員配置済みレベルごとに#v 5%#!強化され、最大で#v +25%#!です。その結果、訓練された海兵隊は、植民地を奪取または保持するのに必要な大隊が少なく済み、奪取の際の死者も減ります。\\n\\n海兵隊は、植民地の自治要求に応える[concept_sr_garrison]も構成します。自治が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!に達した植民地は、独立させる代わりに武力で抑え込めます。抑え込むには、その人口#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1個大隊が必要です。月と火星では、その天体で抑え込んでいる我々のすべての植民地の人口を合算して数え、その天体のどこにいる我々の海兵隊でも、まとめてそれらを抑え込めます。"
+  "en": "Marines are battalions of #v 1,000#! $spacers$ each. Fleets carry them, colonies defend with them, and they answer a colony's demand for self-government.\\n\\nFleets carry battalions as follows:\\n• Assault carriers hold #v 2#! battalions for each point of strength.\\n• Rapid response hulls hold #v 1#! for every #v 10#! points.\\n• A fleet fills up with marines at Earth, as far as our [concept_sr_space_personnel] allow.\\n\\nWhen a country is short of personnel, its marines count only at the share it can [Concept('concept_sr_crew','crew')].\\n\\nWhen landed at a colony of ours, marines defend it. On the Moon, Mercury, Venus, Mars and Titan, they defend every colony of ours on that world. Once a colony's [concept_sr_integrity] is gone, an enemy can seize it with more than 1.5 times the marines landed at the colony and its militia together. The militia is a battalion for every 20,000 people, at least one. The assault kills enemy marines equal to half that total, and every marine of ours is lost with the colony. A fleet closing in with more than 1.5 times an occupier's marines frees the colony.\\n\\nEach side's marines count #v 5%#! more for every staffed level of its colonies' Training Grounds, at most #v +25%#!. As a result, trained marines need fewer battalions to take or hold a colony, and fewer of them die taking it.\\n\\nMarines also form a colony's [concept_sr_garrison], which answers its demand for self-government. A colony at #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! autonomy can be held by force instead of going free. Holding it takes a battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of its people. On the Moon, Mercury, Venus, Mars and Titan, the count covers the people of every colony of ours held on that world, and our marines anywhere on the world hold them together.",
+  "ja": "海兵隊は、それぞれ$spacers$#v 1,000#!人からなる大隊です。艦隊が運び、植民地が防衛に用い、植民地の自治要求にも応えます。\\n\\n艦隊が運ぶ大隊の数は次のとおりです。\\n• 強襲空母は、戦力1ポイントにつき#v 2#!個大隊を搭載します。\\n• 即応部隊艦は、#v 10#!ポイントにつき#v 1#!個大隊を搭載します。\\n• 艦隊は、我々の[concept_sr_space_personnel]が許す限り、地球で海兵隊を補充します。\\n\\n要員が不足する国では、海兵隊は[Concept('concept_sr_crew','乗員')]を確保できる割合の分しか数に入りません。\\n\\n我々の植民地に上陸した海兵隊は、その植民地を防衛します。月、水星、金星、火星、タイタンでは、その天体にある我々のすべての植民地を防衛します。植民地の[concept_sr_integrity]が尽きると、敵は、その植民地に上陸している海兵隊と民兵の合計の1.5倍を超える海兵隊で制圧できます。民兵は、人口2万人につき1個大隊で、最低1個大隊です。襲撃により、この合計の半分に相当する敵の海兵隊が死亡し、我々の海兵隊はすべて植民地とともに失われます。占領国の海兵隊の1.5倍を超える海兵隊を伴って接近した艦隊は、その植民地を解放します。\\n\\n各陣営の海兵隊は、植民地の訓練場の人員配置済みレベルごとに#v 5%#!強化され、最大で#v +25%#!です。その結果、訓練された海兵隊は、植民地を奪取または保持するのに必要な大隊が少なく済み、奪取の際の死者も減ります。\\n\\n海兵隊は、植民地の自治要求に応える[concept_sr_garrison]も構成します。自治が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!に達した植民地は、独立させる代わりに武力で抑え込めます。抑え込むには、その人口#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1個大隊が必要です。月、水星、金星、火星、タイタンでは、その天体で抑え込んでいる我々のすべての植民地の人口を合算して数え、その天体のどこにいる我々の海兵隊でも、まとめてそれらを抑え込めます。"
  },
  "concept_sr_module": {
   "en": "Colony Module",
@@ -4084,8 +4156,8 @@
   "ja": "モジュールとは、植民地の設備の一部です。宇宙計画のモジュール製造方式は、待ち行列の順に、1モジュールあたり#v 100#!ポイントでモジュールを製造します。各モジュールは地球から、その拠点の[concept_sr_launch_window]に出荷されます（月へは即座に出荷されます）。我々の軌道造船所の[concept_sr_yard_reach]にある拠点では、代わりにその場でモジュールが製造されます。モジュールは、到着した時点でその拠点を保持している者のために設置されます。\\n\\n植民地が受け入れるモジュールの数は、その住民が[concept_sr_crew]できる数までです。居住区を除くすべてのモジュールには乗組員が必要で、乗組員が足りない植民地では、乗組員を要するモジュールが全力を出せません。\\n\\n居住区は植民地の人口の余地を広げます。\\n• 居住区1つにつき、植民地の初期の余地の半分が加わります。初期の余地とは、モジュールを設置する前の、植民地の人口の余地のことです。\\n• $nuclear_thermal_propulsion$、$orbital_manufacturing$、$advanced_nanofabrication$、$space_colonization$、$molecular_assemblers$の各技術は、1つにつきすべての居住区に初期の余地の#v 10%#!を追加します。\\n• $space_colonization$と$terraforming$はそれぞれ初期の余地を#v 50%#!引き上げるため、両方あれば2倍になります。\\n• 天体の大きさにより、植民地の居住区は#v 1#!から#v 4#!までに制限されます。上限を超えると、モジュールの備蓄が価格を支えられる限り、居住区1つごとに直前のものより#v 100#!ポイント余計にかかります。\\n\\n各施設は、人員配置済みのレベルごとにボーナスを与えます。施設は、採掘コンプレックス、軌道造船所、研究施設、文化センター、地球外リゾート、ブラックサイト、訓練場、核司令センター、素材鋳造所、行政庁です。一部の施設はボーナス以外の働きもします。\\n• 採掘コンプレックスは、惑星外鉱山の余地を増やします。\\n• 地球外リゾートは、リゾート植民地の余地を増やします。\\n• 軌道造船所は、モジュール製造のポイントと船団の戦力を増やし、その到達範囲にある植民地のモジュールを製造します。\\n• 行政庁は、人員配置済みのレベルごとに権力#v 25#!を費やして、自治を引き下げます。\\n\\n宇宙港と防衛設備は、[concept_sr_space_fleet]に補給を行い、戦います。したがって、これらは完全植民地のもとでのみ機能します。"
  },
  "concept_sr_planetary_population_desc": {
-  "en": "Planetary population is our people on one world, the Moon or Mars. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
-  "ja": "惑星の人口とは、月または火星という1つの天体にいる我々の国民の数です。この数には、他国に占領されている植民地を除き、その天体にある我々のすべての植民地の人口が含まれます。\\n\\nこれらの植民地のどこにいる我々の[concept_sr_marines]も、すべての植民地を防衛します。また、そこにあるどの植民地の[concept_sr_garrison]にも数えられます。そこにある植民地の[concept_sr_colony_autonomy]が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!に達したとき、我々の海兵隊は、独立させる代わりに武力で抑え込めます。1個大隊が抑え込めるのは#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人です。したがって、その天体のすべての植民地を抑え込むには、この人口#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1個大隊が必要です。"
+  "en": "Planetary population is our people on one world, the Moon, Mercury, Venus, Mars or Titan. The count covers the people of every colony of ours on that world, except a colony that another country occupies.\\n\\nOur [concept_sr_marines] at any of these colonies defend all of them. They also count toward the [concept_sr_garrison] of any colony there. When a colony there reaches #v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy], our marines can hold it by force instead of going free. One battalion holds #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people. Therefore, holding every colony on the world needs one battalion for every #v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! of this population.",
+  "ja": "惑星の人口とは、月、水星、金星、火星、タイタンのいずれか1つの天体にいる我々の国民の数です。この数には、他国に占領されている植民地を除き、その天体にある我々のすべての植民地の人口が含まれます。\\n\\nこれらの植民地のどこにいる我々の[concept_sr_marines]も、すべての植民地を防衛します。また、そこにあるどの植民地の[concept_sr_garrison]にも数えられます。そこにある植民地の[concept_sr_colony_autonomy]が#v [GetPlayer.MakeScope.ScriptValue('sr_aut_break_level')|0]#!に達したとき、我々の海兵隊は、独立させる代わりに武力で抑え込めます。1個大隊が抑え込めるのは#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人です。したがって、その天体のすべての植民地を抑え込むには、この人口#v [GetPlayer.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#!人につき1個大隊が必要です。"
  },
  "concept_sr_propellant_depots_desc": {
   "en": "Propellant depots are fuel stores that let the Space Program launch outside a [concept_sr_launch_window]. Depots work as follows:\\n• A launch outside the window costs a premium of progress for the extra propellant.\\n• #bold $asteroid_mining$#! gives us depots, as does a #bold $sr_colony_shackleton_depot$#! of our own.\\n• #bold $nuclear_thermal_propulsion$#! makes the premium smaller.\\n\\nThe program launches early only when the premium delays later colonies by no more months than the launch saves. An Ambitious [concept_sr_approach] accepts twice the delay. A Safe approach never launches early. A By Hand load pays no premium.",
@@ -4136,8 +4208,8 @@
   "ja": "$spacers_no_icon$とは、完全植民地のもとで、我々の[concept_sr_space_fleet]の乗組員を務め、我々の[concept_sr_marines]として戦い、植民地の軍事モジュールと秘密工作モジュールに配置される人々です。$building_space_forces_base$の人員配置済みレベル1つごとに、#v 1,000#!人を養成します（$cislunar_infrastructure$は、最初のモジュールを製造する技術です）。勤務中の人数は次のとおりです。\\n• 艦隊の戦力1ポイント：#v 100#!人、$artificial_intelligence$があれば#v 50#!人\\n• 海兵隊1個大隊（艦上または守備隊）：#v 1,000#!人\\n• 我々が保持する植民地の宇宙港、防衛設備、ブラックサイト、訓練場、核司令センターの1レベル：乗組員に加えて#v 1,000#!人\\n要員が足りない場合、勤務中のものはすべて、我々が配置できる割合でしか機能しません。地上の予備には、打ち上げられるまで要員は不要で、打ち上げでは余っている要員だけが連れて行かれます。"
  },
  "concept_sr_yard_reach_desc": {
-  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$ and $sr_site_name_iapetus$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid, Venus, Mercury and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, or on Mars, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
-  "ja": "軌道造船所が[concept_sr_module]を製造する植民地の範囲で、造船所と同じ場所にある我々のすべての植民地が対象です。このようなモジュールは、地球と同じポイントがかかりますが、出荷枠も打ち上げウィンドウも打ち上げも要りません。複数の拠点を持つ場所は次のとおりです。\\n#bold 月：#! $sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$、$sr_site_name_imbrium$\\n#bold 火星：#! $sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$、$sr_site_name_arcadia_planitia$\\n#bold 木星の衛星：#! $sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$、$sr_site_name_amalthea$\\n#bold 土星の衛星：#! $sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$\\n#bold 天王星の衛星：#! $sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$、$sr_site_name_ariel$\\n#bold 海王星の衛星：#! $sr_site_name_triton$、$sr_site_name_proteus$\\nそれ以外の拠点はそれぞれ独立した場所です。各小惑星、金星、水星、そしてカイパーベルトの各天体がそれにあたります。造船所と植民地はどちらも我々のものでなければならず、封鎖も占領もされていてはいけません。\\n\\n惑星の衛星間にまたがって届くのは造船所だけです。月または火星にある我々の植民地の防衛設備と[concept_sr_marines]は、そこにある我々のすべての植民地を防衛しますが、木星、土星、天王星、海王星の各衛星は、それぞれ自前の戦力だけで防衛されます。"
+  "en": "The colonies an Orbital Yard builds [concept_sr_module]s for: every colony of ours in the same place as the yard. Such a module costs the same points as at Earth, but needs no shipment slot, launch window or launch. The places with several sites:\\n#bold The Moon:#! $sr_site_name_shackleton$, $sr_site_name_peary$, $sr_site_name_tranquility$, $sr_site_name_marius_hills$, $sr_site_name_daedalus$ and $sr_site_name_imbrium$\\n#bold Mars:#! $sr_site_name_valles_marineris$, $sr_site_name_olympus_mons$, $sr_site_name_hellas_planitia$, $sr_site_name_utopia_planitia$ and $sr_site_name_arcadia_planitia$\\n#bold Mercury:#! $sr_site_name_mercury$, $sr_site_name_caloris$ and $sr_site_name_rachmaninoff$\\n#bold Venus:#! $sr_site_name_venus$, $sr_site_name_maat_mons$ and $sr_site_name_maxwell_montes$\\n#bold Jupiter's moons:#! $sr_site_name_io$, $sr_site_name_europa$, $sr_site_name_ganymede$, $sr_site_name_callisto$, $sr_site_name_himalia$ and $sr_site_name_amalthea$\\n#bold Saturn's moons:#! $sr_site_name_titan$, $sr_site_name_enceladus$, $sr_site_name_rhea$, $sr_site_name_mimas$, $sr_site_name_iapetus$ and $sr_site_name_kraken_mare$\\n#bold Uranus's moons:#! $sr_site_name_titania$, $sr_site_name_oberon$, $sr_site_name_miranda$ and $sr_site_name_ariel$\\n#bold Neptune's moons:#! $sr_site_name_triton$ and $sr_site_name_proteus$\\nEvery other site is a place of its own: each asteroid and each world of the Kuiper Belt. The yard and the colony must both be ours, and neither blockaded nor occupied.\\n\\nOnly a yard reaches across a planet's moons. Defenses and [concept_sr_marines] at one of our colonies on the Moon, Mercury, Venus, Mars or Titan, defend every colony of ours there, but each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone.",
+  "ja": "軌道造船所が[concept_sr_module]を製造する植民地の範囲で、造船所と同じ場所にある我々のすべての植民地が対象です。このようなモジュールは、地球と同じポイントがかかりますが、出荷枠も打ち上げウィンドウも打ち上げも要りません。複数の拠点を持つ場所は次のとおりです。\\n#bold 月：#! $sr_site_name_shackleton$、$sr_site_name_peary$、$sr_site_name_tranquility$、$sr_site_name_marius_hills$、$sr_site_name_daedalus$、$sr_site_name_imbrium$\\n#bold 火星：#! $sr_site_name_valles_marineris$、$sr_site_name_olympus_mons$、$sr_site_name_hellas_planitia$、$sr_site_name_utopia_planitia$、$sr_site_name_arcadia_planitia$\\n#bold 水星：#! $sr_site_name_mercury$、$sr_site_name_caloris$、$sr_site_name_rachmaninoff$\\n#bold 金星：#! $sr_site_name_venus$、$sr_site_name_maat_mons$、$sr_site_name_maxwell_montes$\\n#bold 木星の衛星：#! $sr_site_name_io$、$sr_site_name_europa$、$sr_site_name_ganymede$、$sr_site_name_callisto$、$sr_site_name_himalia$、$sr_site_name_amalthea$\\n#bold 土星の衛星：#! $sr_site_name_titan$、$sr_site_name_enceladus$、$sr_site_name_rhea$、$sr_site_name_mimas$、$sr_site_name_iapetus$、$sr_site_name_kraken_mare$\\n#bold 天王星の衛星：#! $sr_site_name_titania$、$sr_site_name_oberon$、$sr_site_name_miranda$、$sr_site_name_ariel$\\n#bold 海王星の衛星：#! $sr_site_name_triton$、$sr_site_name_proteus$\\nそれ以外の拠点はそれぞれ独立した場所です。各小惑星とカイパーベルトの各天体がそれにあたります。造船所と植民地はどちらも我々のものでなければならず、封鎖も占領もされていてはいけません。\\n\\n惑星の衛星間にまたがって届くのは造船所だけです。月、水星、金星、火星、タイタンにある我々の植民地の防衛設備と[concept_sr_marines]は、そこにある我々のすべての植民地を防衛しますが、木星、土星、天王星、海王星の各衛星は、それぞれ自前の戦力だけで防衛されます。"
  },
  "concept_st_res_active_rate_desc": {
   "en": "What the Strategic Reserve Hub actually trades on the market in a week: the [concept_st_res_rate_setting] plus the week's decay, which the hub replaces, so a rate of 0 still buys enough to hold a stockpile steady. Capped by the [concept_st_res_flow_cap] and scaled by the hub's [concept_throughput] modifiers.",
@@ -4222,6 +4294,70 @@
  "concept_te_construction_queue_cap_desc": {
   "en": "Each week a construction queue can use at most one week's maximum progress for each level it has queued. The government's purchase and the private investors' are each held to their own queue's figure, so buying more than that costs nothing extra, and nothing is bought while construction is paused.",
   "ja": "建設キューは、毎週、キューに入れたレベルごとに、最大でその1週間分の最大進捗までしか使えません。政府の購入と民間投資家の購入は、それぞれ自分のキューの上限に抑えられるため、それ以上に買っても追加の費用はかからず、建設が一時停止中は何も購入されません。"
+ },
+ "concept_te_ct_cause_desc": {
+  "en": "A cause is the kind of politics an extremist group fights for: the revolutionary left, the radical right, nationalism, militant religion or a single issue. A [concept_te_ct_cell] fights for one of the causes that have an organization in hiding or armed in the country.",
+  "ja": "大義とは、過激派集団が掲げて戦う政治の種類です。革命的左翼、急進右翼、民族主義、武闘的宗教、単一争点があります。[concept_te_ct_cell]は、国内に潜伏中または武装中の組織がある大義のいずれかのために戦います。"
+ },
+ "concept_te_ct_cell_desc": {
+  "en": "A cell is a small group of extremists that no organization controls. Cells appear in a country where an organization is in hiding or armed. They also appear where a militant organization has [concept_te_ct_network].\\n\\nThe chance that a cell attempts an attack in a month is 0.12% for each point of [concept_te_ct_threat]. The state may foil the attempt ([concept_te_ct_foil]). Otherwise the attack strikes one of the incorporated states and is minor, serious or major.",
+  "ja": "テロ細胞とは、どの組織の統制も受けない過激派の小集団です。テロ細胞は、組織が潜伏中または武装中の国に現れます。また、武闘派の組織が[concept_te_ct_network]を持つ場所にも現れます。\\n\\nテロ細胞が1か月に襲撃を企てる確率は、[concept_te_ct_threat]1ポイントにつき0.12%です。国家はその企てを阻止できることがあります（[concept_te_ct_foil]）。阻止できなければ、襲撃は編入州の1つを襲い、軽度、重度、大規模のいずれかになります。"
+ },
+ "concept_te_ct_doctrine_desc": {
+  "en": "A security doctrine is how a government answers political violence. There are four: Protection, Intelligence, Extraordinary Powers and Reconciliation. One is in force at a time.\\n\\nWhat a doctrine achieves depends on [concept_te_ct_readiness]. What it costs depends on [concept_te_ct_effort].",
+  "ja": "治安ドクトリンとは、政府が政治的暴力に対処する方法です。警護、諜報、非常権限、和解の4つがあります。一度に1つが有効です。\\n\\nドクトリンが何を成し遂げるかは[concept_te_ct_readiness]で決まります。かかる費用は[concept_te_ct_effort]で決まります。"
+ },
+ "concept_te_ct_effort_desc": {
+  "en": "Effort is how much a government puts behind its [concept_te_ct_doctrine], from 0 to 3. It sets the level that [concept_te_ct_readiness] moves toward.\\n\\nThe doctrine's cost follows Effort. After Effort is lowered, the cost falls only as fast as Readiness does.",
+  "ja": "注力度とは、政府が[concept_te_ct_doctrine]にどれだけ力を注ぐかを0から3で表したものです。[concept_te_ct_readiness]が向かう水準を定めます。\\n\\nドクトリンの費用は注力度に従います。注力度を下げた後、費用は即応度と同じ速さでしか下がりません。"
+ },
+ "concept_te_ct_fear_desc": {
+  "en": "Public Fear measures how frightened people are of political violence, from 0 to 100. Every attack raises it, and it fades by 6% of itself each month.\\n\\nAt 100, Public Fear costs a country 15 [concept_legitimacy] and 40% of its tourism. Frightened people also accept harsh measures more easily, so Extraordinary Powers cause less [concept_te_ct_resentment] while Public Fear is high.",
+  "ja": "社会の恐怖は、人々が政治的暴力をどれほど恐れているかを0から100で表します。襲撃のたびに上昇し、毎月それ自体の6%ずつ薄れます。\\n\\n100の場合、社会の恐怖により国は[concept_legitimacy]を15、観光業を40%失います。また、恐れた人々は厳しい措置を受け入れやすくなるため、社会の恐怖が高い間は、非常権限が生む[concept_te_ct_resentment]が少なくなります。"
+ },
+ "concept_te_ct_foil_desc": {
+  "en": "The Foil Chance is the chance that the state stops an attempt by a [concept_te_ct_cell] before it strikes. It is at most 80%.\\n\\nThe laws, institutions and technologies that help to expose hidden organizations give between 0% and 30%. The [concept_te_ct_doctrine] and the government's answers to events add to it. So does each partner in a $te_security_cooperation$ treaty.",
+  "ja": "阻止確率とは、[concept_te_ct_cell]の企てが実行される前に国家が阻止する確率です。最大は80%です。\\n\\n潜伏組織の摘発に役立つ法律、制度、技術により、0%から30%が加わります。[concept_te_ct_doctrine]と、イベントへの政府の対応もこれに加算されます。$te_security_cooperation$条約の各相手国も同様です。"
+ },
+ "concept_te_ct_network_desc": {
+  "en": "Networks abroad are the ties between extremists who fight for the same [concept_te_ct_cause] in different countries. A country has them only for causes that have a militant organization of its own.\\n\\nThey raise the target of the [concept_te_ct_threat] by up to 20. The rise grows with the number of organizations in hiding or armed abroad. An armed one counts three times as much as one in hiding, and those in neighboring countries count twice.\\n\\nNetworks reach further after $mass_media$, $television_broadcasting$ and $social_media$. A $te_security_cooperation$ treaty weakens them.",
+  "ja": "国外ネットワークとは、異なる国で同じ[concept_te_ct_cause]のために戦う過激派同士のつながりです。国がこれを持つのは、独自の武闘派の組織がある大義についてだけです。\\n\\nこれは[concept_te_ct_threat]の目標値を最大20引き上げます。上昇幅は、国外で潜伏中または武装中の組織の数に応じて大きくなります。武装中の組織は潜伏中の組織の3倍に数えられ、隣接国の組織は2倍に数えられます。\\n\\n$mass_media$、$television_broadcasting$、$social_media$の後は、ネットワークはより遠くまで届きます。$te_security_cooperation$条約はネットワークを弱めます。"
+ },
+ "concept_te_ct_readiness_desc": {
+  "en": "Readiness is how far a [concept_te_ct_doctrine] has taken hold, from 0 to 100. The doctrine's effects grow with it.\\n\\nReadiness moves 4 points a month toward 33 for each level of [concept_te_ct_effort]. Extraordinary Powers climb by 10 a month instead. A country that changes its doctrine keeps 25% of its Readiness.",
+  "ja": "即応度とは、[concept_te_ct_doctrine]がどれだけ定着したかを0から100で表したものです。ドクトリンの効果はこれとともに強まります。\\n\\n即応度は、[concept_te_ct_effort]の各レベルにつき33の水準に向かって、毎月4ポイント動きます。非常権限は代わりに毎月10ずつ上昇します。ドクトリンを変更した国は、即応度の25%を維持します。"
+ },
+ "concept_te_ct_resentment_desc": {
+  "en": "Resentment measures how many people feel policed rather than protected, from 0 to 100. Informants, Extraordinary Powers, Emergency Measures and Sweeps raise it. It fades by 3% of itself each month, so it lasts longer than [concept_te_ct_fear].\\n\\nAt 100, Resentment adds 25 to the target of the [concept_te_ct_threat] and makes every [concept_political_movement] more active.",
+  "ja": "反感は、守られているというより監視されていると感じる人がどれほどいるかを0から100で表します。情報提供者、非常権限、非常措置、一斉摘発により上昇します。毎月それ自体の3%ずつ薄れるため、[concept_te_ct_fear]より長く残ります。\\n\\n100の場合、反感は[concept_te_ct_threat]の目標値に25を加え、すべての[concept_political_movement]をより活発にします。"
+ },
+ "concept_te_ct_threat_desc": {
+  "en": "Threat measures how much political violence is being prepared in a country, from 0 to 100. The higher it is, the more often a [concept_te_ct_cell] attempts an attack.\\n\\nEach month Threat moves 10% of the way to its target. Organizations in hiding or armed raise the target most. Radicals, [concept_te_ct_resentment], [concept_te_ct_network], money from abroad and arms left over from a war raise it too. Two doctrines lower it: Extraordinary Powers and Reconciliation.",
+  "ja": "脅威は、国内でどれほど政治的暴力が準備されているかを0から100で表します。高いほど、[concept_te_ct_cell]が襲撃を企てる頻度が増えます。\\n\\n毎月、脅威は目標値に向かって10%ずつ近づきます。潜伏中または武装中の組織が目標値を最も大きく引き上げます。急進派、[concept_te_ct_resentment]、[concept_te_ct_network]、国外からの資金、戦争で残った武器も引き上げます。非常権限と和解の2つのドクトリンは引き下げます。"
+ },
+ "concept_te_fai_alarm_desc": {
+  "en": "Public alarm measures how worried a country's people are about its AI systems, from 0 to 100. It angers the $ig_trade_unions$ and the $ig_intelligentsia$.\\n\\nA [concept_te_fai_control_gap] over 10 raises alarm each month. Alarm falls by 2 a month, or by 4 under $te_fai_safety_button$, $te_fai_pause_button$ or an $te_fai_safety_accord$.",
+  "ja": "世間の警戒は、国の人々が自国のAIシステムをどれほど心配しているかを0から100で表します。これは$ig_trade_unions$と$ig_intelligentsia$を怒らせます。\\n\\n[concept_te_fai_control_gap]が10を超えると、毎月警戒が高まります。警戒は毎月2ずつ下がり、$te_fai_safety_button$、$te_fai_pause_button$、または$te_fai_safety_accord$のもとでは4ずつ下がります。"
+ },
+ "concept_te_fai_capability_desc": {
+  "en": "Capability measures how much a country's most advanced AI system can do, from 0 to 100.\\n\\nCapability rises each month. It rises faster with:\\n• a posture that favors speed\\n• more $building_software_industry$ levels, compared with the country that has the most\\n• a leading country to learn from\\n• Industrial Espionage against a more capable country\\n\\nThe limit is 40 until the country researches $artificial_intelligence$.",
+  "ja": "能力は、国の最先端AIシステムがどれほどのことをできるかを0から100で表します。\\n\\n能力は毎月上昇します。次の場合はより速く上昇します。\\n• 速さを優先する方針\\n• 最も多い国と比べて$building_software_industry$のレベルが多いこと\\n• 学ぶべき先進国があること\\n• より能力の高い国に対する産業スパイ\\n\\n国が$artificial_intelligence$を研究するまで、上限は40です。"
+ },
+ "concept_te_fai_control_desc": {
+  "en": "Control measures how well a country understands its most advanced AI system and can stop it, from 0 to 100.\\n\\nControl rises each month, and faster once the system is more capable. It can be at most 5 higher than [concept_te_fai_capability], because nobody can learn to control a system that has not been built.",
+  "ja": "制御は、国が自らの最先端AIシステムをどれだけ理解し、停止できるかを0から100で表します。\\n\\n制御は毎月上昇し、システムの能力が高まるほど速くなります。まだ作られていないシステムの制御は誰も学べないため、[concept_te_fai_capability]より最大5しか高くなれません。"
+ },
+ "concept_te_fai_control_gap_desc": {
+  "en": "The control gap is a country's AI [concept_te_fai_capability] less its [concept_te_fai_control].\\n\\n• Under 10, controlled: no danger\\n• From 10, strained: public alarm grows\\n• From 30, slipping: public alarm grows quickly\\n• From 45, critical: a country may lose control of a highly capable system",
+  "ja": "制御ギャップとは、国のAIの[concept_te_fai_capability]から[concept_te_fai_control]を引いた値です。\\n\\n• 10未満、制御下：危険はありません\\n• 10以上、逼迫：世間の警戒が高まります\\n• 30以上、制御喪失寸前：世間の警戒が急速に高まります\\n• 45以上、危機的：国は高度な能力を持つシステムを制御できなくなることがあります"
+ },
+ "concept_te_legislature": {
+  "en": "Legislature",
+  "ja": "議会"
+ },
+ "concept_te_legislature_desc": {
+  "en": "A Legislature is the elected chamber of a country that holds [Concept('concept_election','elections')]. Its seats are shared out among the [Concept('concept_interest_group','Interest Groups')] 10 days after each election, by their [concept_clout], and stay as they are until the next one. The number of seats is the cube root of the population, from 40 to 750.\\n\\nWhen the seats are shared out:\\n• A group in no party wins half as many.\\n• Under First Past the Post, the groups of the largest party win 25% more.\\n\\nWhile a law is being enacted, each group leans for or against it. The lean depends on these:\\n• Its view of the law.\\n• Whether it is in government.\\n• Its [concept_approval].\\n• The view of its party.\\n\\nThe chamber's lean is the average by seats, and the country's is the average by Clout. Each point the chamber stands above the country adds 0.4 percentage points to the law's chance to pass, up to 15. Each point below takes as much away.",
+  "ja": "議会とは、[Concept('concept_election','選挙')]を行う国の、選挙で選ばれた議院です。議席は各選挙の10日後に[Concept('concept_interest_group','利益集団')]の間で[concept_clout]に応じて配分され、次の選挙まで変わりません。議席数は人口の立方根で、40から750です。\\n\\n議席の配分時は次のとおりです。\\n• どの政党にも属さない集団は、半分の議席を獲得します。\\n• 単純小選挙区制では、最大政党の集団が25%多く獲得します。\\n\\n法律の制定実行中、各集団は賛成か反対に傾きます。傾きは次の要素で決まります。\\n• その法律への見方\\n• 政府に参加しているかどうか\\n• その[concept_approval]\\n• 所属政党の見方\\n\\n議会の傾きは議席数による平均で、国の傾きは影響力による平均です。議会が国を1ポイント上回るごとに、法律の成立確率が0.4パーセントポイント上がります（最大15）。下回る場合は、1ポイントごとに同じだけ下がります。"
  },
  "concept_te_lum_appeal_desc": {
   "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
@@ -5271,6 +5407,22 @@
   "en": "Tracks accumulated progress toward completing the Consciousness Network.",
   "ja": "意識ネットワークの完成に向けた累積進捗を記録します。"
  },
+ "consent_aerosol_injection": {
+  "en": "Aerosol Injection Consent",
+  "ja": "エアロゾル散布への同意"
+ },
+ "consent_aerosol_injection_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] consents to the haze flown by [TARGET_COUNTRY.GetNameNoFormatting]",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]が[TARGET_COUNTRY.GetNameNoFormatting]の散布する煙霧に同意"
+ },
+ "consent_aerosol_injection_desc": {
+  "en": "A country under somebody else's haze agrees to live with it, usually for a price.",
+  "ja": "他国の煙霧の下にある国が、たいていは対価と引き換えに、それを受け入れて暮らすことに同意します。"
+ },
+ "consent_aerosol_injection_effects_desc": {
+  "en": "• The consenting country no longer loses relations each January with the country that flies.\\n• It can't demand an Aerosol Injection Ban of that country.",
+  "ja": "• 同意した国は、散布する国との関係が毎年1月に悪化しなくなります。\\n• その国にエアロゾル散布の禁止を要求できません。"
+ },
  "construction": {
   "en": "Construction Services",
   "ja": "建設サービス"
@@ -6275,6 +6427,10 @@
   "en": "Emergency food imports and agricultural relief programs are mitigating the worst effects of crop failures, at significant cost.",
   "ja": "緊急の食料輸入と農業救済計画が、多大な費用をかけて、凶作の最悪の影響を和らげている。"
  },
+ "crop_failure_seed_keepers_modifier_desc": {
+  "en": "Farmers are replanting from the national seed stores with varieties that stand the heat and the drought better.",
+  "ja": "農家は国の種子庫から、暑さと干ばつによりよく耐える品種を植え直しています。"
+ },
  "cultural_concord": {
   "en": "Cultural Concord",
   "ja": "文化的協調"
@@ -6786,6 +6942,22 @@
  "emission_standards_modifier_desc": {
   "en": "Binding industrial emission standards imposed across the market. Compliance adds a small [concept_throughput] penalty to buildings, substantially reduces local [concept_pollution_system], lowers greenhouse gas emissions by 10%, and reduces national authority. (Market leaders only.)",
   "ja": "市場全体に拘束力のある産業排出基準を課します。遵守により施設の[concept_throughput]がわずかに低下し、地域の[concept_pollution_system]が大幅に減り、温室効果ガス排出が10%減少しますが、国家の権力は低下します。（市場リーダーのみ。）"
+ },
+ "end_aerosol_injection": {
+  "en": "Aerosol Injection Ban",
+  "ja": "エアロゾル散布の禁止"
+ },
+ "end_aerosol_injection_article_short_desc": {
+  "en": "[SOURCE_COUNTRY.GetNameNoFormatting] ends its Aerosol Injection",
+  "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]がエアロゾル散布を終了"
+ },
+ "end_aerosol_injection_desc": {
+  "en": "A promise to ground the injection fleet and leave the sky as it is. Whoever flies the haze decides the weather of countries that were never asked.",
+  "ja": "散布機の一団を地上にとどめ、空をそのままにするという約束です。煙霧を散布する者が、何の相談も受けなかった国々の天気を決めてしまうのです。"
+ },
+ "end_aerosol_injection_effects_desc": {
+  "en": "• The country that flies winds its Aerosol Injection down over #v 5#! years.\\n• It can't adopt Aerosol Injection again, or call the wind-down off, while the treaty stands.",
+  "ja": "• 散布する国は、#v 5#!年かけてエアロゾル散布を段階的に終了します。\\n• 条約が有効な間は、エアロゾル散布を再び採用することも、終了作業を取り消すこともできません。"
  },
  "enemy_war_crime_rage_modifier_desc": {
   "en": "Enemy atrocities have enraged the nation, bolstering [concept_war_support] and steeling morale.",
@@ -7451,6 +7623,14 @@
   "en": "The state's bureaus govern as peers, each in its own field. A Coordinator keeps them in step. None of them answers to a chief executive.",
   "ja": "国家の各局が、それぞれの分野で対等な立場で統治します。調整官が各局の足並みをそろえます。いずれの局も最高行政官には従いません。"
  },
+ "gov_collective_administration_greek": {
+  "en": "Collegial Administration",
+  "ja": "合議制行政"
+ },
+ "gov_collective_administration_greek_desc": {
+  "en": "A board of trained officials governs together. The Archon they choose for a term leads it.",
+  "ja": "訓練を受けた官僚の合議体が共同で統治します。彼らが任期を定めて選ぶアルコンが率います。"
+ },
  "gov_collective_algorithmic_commons": {
   "en": "Algorithmic Commons",
   "ja": "アルゴリズム・コモンズ"
@@ -7458,6 +7638,22 @@
  "gov_collective_algorithmic_commons_desc": {
   "en": "An open algorithm governs, held in common. Its Steward keeps it running but cannot override it, and no one stands above it.",
   "ja": "共有される開かれたアルゴリズムが統治します。管理人はそれを稼働させ続けますが、覆すことはできず、その上に立つ者はいません。"
+ },
+ "gov_collective_cantonal_assembly": {
+  "en": "Cantonal Assembly",
+  "ja": "州民集会"
+ },
+ "gov_collective_cantonal_assembly_desc": {
+  "en": "The cantons vote on their laws in open assembly, each in its own language. The Speaker they elect presides over the federation.",
+  "ja": "各州はそれぞれの言語で、公開の集会において法律を投票で決めます。彼らが選ぶ議長が連邦を主宰します。"
+ },
+ "gov_collective_cantonal_assembly_helvetic": {
+  "en": "Cantonal Assembly",
+  "ja": "州民集会"
+ },
+ "gov_collective_cantonal_assembly_helvetic_desc": {
+  "en": "The cantons vote on their laws by a show of hands in the open square. The Landammann they elect presides over the federation.",
+  "ja": "各州は開かれた広場で、挙手により法律を投票で決めます。彼らが選ぶランダマンが連邦を主宰します。"
  },
  "gov_collective_free_federation": {
   "en": "Free Federation",
@@ -7467,6 +7663,14 @@
   "en": "Communes and associations govern themselves and send delegates, bound by their mandates, to coordinate what they share.",
   "ja": "コミューンと結社が自らを統治し、委任に拘束された代表を送り、共通の事柄を調整します。"
  },
+ "gov_collective_golden_liberty": {
+  "en": "Rzeczpospolita",
+  "ja": "ジェチュポスポリタ"
+ },
+ "gov_collective_golden_liberty_desc": {
+  "en": "The nobles are the commonwealth. The Marshal keeps order in a parliament where any member may stop a law.",
+  "ja": "貴族こそが共和国です。元帥は、どの議員も法を阻止できる議会の秩序を保ちます。"
+ },
  "gov_collective_governance": {
   "en": "Collective Governance",
   "ja": "集団統治"
@@ -7474,6 +7678,14 @@
  "gov_collective_governance_desc": {
   "en": "No single person holds supreme executive power. A body of equals governs, and whoever chairs it is first among equals.",
   "ja": "最高行政権を持つ個人はいません。対等な者たちの合議体が統治し、その議長は同輩中の首席です。"
+ },
+ "gov_collective_leadership_communist": {
+  "en": "Collective Leadership",
+  "ja": "集団指導体制"
+ },
+ "gov_collective_leadership_communist_desc": {
+  "en": "The party's committee governs together and plans the economy. The First Secretary leads the committee and answers to it.",
+  "ja": "党の委員会が共同で統治し、経済を計画します。第一書記が委員会を率い、委員会に対して責任を負います。"
  },
  "gov_collective_noble_commonwealth": {
   "en": "Noble Commonwealth",
@@ -7534,6 +7746,14 @@
  "gov_direct_democracy_desc": {
   "en": "Citizens with the vote decide policy themselves, in assemblies and referendums. The Speaker who convenes them holds no power of their own.",
   "ja": "投票権を持つ市民が、議会や国民投票で自ら政策を決定します。それらを招集する議長は、自らの権力を持ちません。"
+ },
+ "gov_direct_democracy_nordic": {
+  "en": "Direct Democracy",
+  "ja": "直接民主制"
+ },
+ "gov_direct_democracy_nordic_desc": {
+  "en": "Citizens vote on the laws themselves, as free farmers once did at the thing. The Lawspeaker presides and recites what they decided.",
+  "ja": "かつて自由農民が民会でそうしたように、市民自らが法律を投票で決めます。法の宣言者が主宰し、決定を読み上げます。"
  },
  "gov_direct_democracy_single_party_state": {
   "en": "Collective Leadership",
@@ -7725,7 +7945,7 @@
  },
  "gw_aerosol_monsoon_modifier_desc": {
   "en": "The aerosol haze in the stratosphere cools the land more than the sea, and the summer monsoon our harvests depend on arrives weaker. Scaled by the degrees the haze is hiding, whoever flies it.",
-  "ja": "成層圏のエアロゾルの霞は、海よりも陸を冷やし、我々の収穫が頼る夏のモンスーンが弱まります。霞が隠している温暖化の度合いに比例し、誰が散布していても同様です。"
+  "ja": "成層圏のエアロゾルの煙霧は、海よりも陸を冷やし、我々の収穫が頼る夏のモンスーンが弱まります。煙霧が隠している温暖化の度合いに比例し、誰が散布していても同様です。"
  },
  "gw_btn_adopt": {
   "en": "Adopt",
@@ -7789,7 +8009,7 @@
  },
  "gw_termination_shock_modifier_desc": {
   "en": "The warming the aerosol haze was hiding has come back in a few years instead of a century, faster than farms and cities can adjust. Scaled by the degrees that returned.",
-  "ja": "エアロゾルの霞が隠していた温暖化が、1世紀ではなく数年で戻ってきて、農場や都市が適応できる速さを超えています。戻った度数に比例します。"
+  "ja": "エアロゾルの煙霧が隠していた温暖化が、1世紀ではなく数年で戻ってきて、農場や都市が適応できる速さを超えています。戻った度数に比例します。"
  },
  "hacker_collaboration_modifier": {
   "en": "Hacker Collaboration Program",
@@ -7826,6 +8046,10 @@
  "healthcare_aid_effects_desc": {
   "en": "• Widens [concept_health_care_access], speeds the spread of medicine and improves [concept_sol] in the target country. Where the census doesn't set births and deaths, the aid reduces mortality instead.\\n• Each aid level above the first adds #v 50%#! of what level 1 gives: level 1 gives #v +1#! [concept_sol], level 5 #v +3#!.\\n• Source country pays #v 10%#! more for its health system for each level.\\n• The source country gains [concept_power_bloc_leverage] over the target country, whatever the level.\\n• Improves relations over time.",
   "ja": "• 対象国の[concept_health_care_access]を広げ、医療の普及を早め、[concept_sol]を向上させます。国勢調査が出生と死亡を設定していない場合、この援助は代わりに死亡率を下げます。\\n• 最初を超える各援助レベルは、レベル1の効果の#v 50%#!を追加します：[concept_sol]はレベル1で#v +1#!、レベル5で#v +3#!。\\n• 発動国は医療制度の費用をレベルごとに#v 10%#!多く支払います。\\n• レベルを問わず、発動国は対象国に対する[concept_power_bloc_leverage]を得ます。\\n• 時間とともに関係が改善します。"
+ },
+ "heir_ed_grand_tour_cost_desc": {
+  "en": "The [concept_heir] is traveling between foreign courts, which takes [concept_influence] to arrange.",
+  "ja": "[concept_heir]は諸外国の宮廷を歴訪しており、その手配には[concept_influence]を要します。"
  },
  "heir_ed_ideology_focus_active_desc": {
   "en": "Ideological tutors are guiding the [concept_heir]'s political worldview. This costs [concept_authority] to maintain.",
@@ -12207,6 +12431,10 @@
   "en": "Establishing Martian orbit before descent allows for methodical preparation and contingency planning.",
   "ja": "降下前に火星軌道を確立することで、入念な準備と不測の事態への対応計画が可能になる。"
  },
+ "sr_choice_mars_private_desc": {
+  "en": "A company flies straight to the surface in its own ship. It is quick, and it leaves little margin if anything goes wrong.",
+  "ja": "企業が自社の船で地表へ直行します。速い反面、何か起きた場合の余裕はほとんどありません。"
+ },
  "sr_choice_mars_robotic_desc": {
   "en": "Sending robots ahead to prepare the landing site dramatically reduces human risk and accelerates readiness.",
   "ja": "ロボットを先行させて着陸地点を整えることで、人間のリスクが大幅に減り、準備が加速する。"
@@ -12218,6 +12446,10 @@
  "sr_choice_orbital_military_desc": {
   "en": "A trained military pilot brings discipline and experience, reducing mission risk and maintaining steady progress.",
   "ja": "訓練を積んだ軍のパイロットは規律と経験をもたらし、任務のリスクを減らして着実な進捗を保つ。"
+ },
+ "sr_choice_orbital_party_hero_desc": {
+  "en": "The Party's candidate has trained as long and as hard as any test pilot, which lowers the risk of the mission and speeds it.",
+  "ja": "党の候補者は、どのテストパイロットにも劣らず長く厳しい訓練を積んでおり、任務の危険を下げ、速度を高めます。"
  },
  "sr_choice_orbital_scientist_desc": {
   "en": "A research scientist brings analytical expertise but limited flight training, adding moderate risk to the mission.",
@@ -12294,6 +12526,14 @@
  "sr_colony_callisto_gateway_desc": {
   "en": "A gateway colony on Callisto serving as the staging point for deep outer system missions.",
   "ja": "カリストにあり、外太陽系の深宇宙ミッションの中継拠点となる玄関口の植民地。"
+ },
+ "sr_colony_caloris_impact_desc": {
+  "en": "Drill sites and seismic stations around Caloris Basin, reconstructing the impact that made it.",
+  "ja": "カロリス盆地の周囲に掘削地点と地震観測所を置き、盆地を作った衝突を再現します。"
+ },
+ "sr_colony_caloris_mining_desc": {
+  "en": "Mines across the lava plains of Caloris Basin, digging metal from ground an impact melted through.",
+  "ja": "カロリス盆地の溶岩平原に広がる鉱山が、衝突で溶けた大地から金属を掘り出します。"
  },
  "sr_colony_ceres_observatory_desc": {
   "en": "An observatory on Ceres leveraging the dwarf planet's position to study the asteroid belt.",
@@ -12399,6 +12639,22 @@
   "en": "A volcanological research station studying Io's spectacular tidal heating and eruptions.",
   "ja": "イオの壮大な潮汐加熱と噴火を研究する火山学研究施設。"
  },
+ "sr_colony_kraken_shipping_desc": {
+  "en": "Barges on Titan's largest sea, carrying hydrocarbons between the shore works and the landing field.",
+  "ja": "タイタン最大の海を行くはしけが、沿岸の施設と着陸場の間で炭化水素を運びます。"
+ },
+ "sr_colony_kraken_submarine_desc": {
+  "en": "Submarines charting the floor of Kraken Mare and sampling its liquid methane at every depth.",
+  "ja": "潜水艇がクラーケン海の海底を測量し、あらゆる深さで液体メタンを採取します。"
+ },
+ "sr_colony_maat_sulfur_desc": {
+  "en": "A chemical works above Maat Mons, making acids and industrial compounds from the sulfur in the clouds.",
+  "ja": "マアト山の上空にある化学工場が、雲の硫黄から酸と工業用化合物を生産します。"
+ },
+ "sr_colony_maat_watch_desc": {
+  "en": "A station above the largest volcano on Venus, measuring its gases, its heat and any new lava.",
+  "ja": "金星最大の火山の上空にある基地が、ガス、熱、新たな溶岩を観測します。"
+ },
  "sr_colony_makemake_chemistry_desc": {
   "en": "An ice chemistry laboratory on Makemake studying the pristine materials of the early solar system.",
   "ja": "マケマケにあり、初期太陽系の原始的な物質を研究する氷化学研究所。"
@@ -12414,6 +12670,14 @@
  "sr_colony_marius_lavatubes_desc": {
   "en": "A settlement sealed inside the lava tubes beneath the Marius Hills, shielded from radiation and meteorites by meters of basalt.",
   "ja": "マリウス丘の地下の溶岩洞に密閉された居住地。数メートルの玄武岩が放射線と隕石を遮る。"
+ },
+ "sr_colony_maxwell_frost_desc": {
+  "en": "Machines scraping the metallic frost from the heights of Maxwell Montes for its metals.",
+  "ja": "機械がマクスウェル山の高所から金属の霜をかき取り、金属を得ます。"
+ },
+ "sr_colony_maxwell_laboratories_desc": {
+  "en": "Laboratories on Maxwell Montes, testing materials and instruments in the heat and pressure of the surface of Venus.",
+  "ja": "マクスウェル山の研究所が、金星地表の熱と圧力の中で材料と機器を試験します。"
  },
  "sr_colony_mercury_ice_desc": {
   "en": "An ice extraction facility mining water from Mercury's permanently shadowed polar craters.",
@@ -12494,6 +12758,14 @@
  "sr_colony_psyche_industrial_desc": {
   "en": "Industrial-scale mining of Psyche's exposed metallic core, rich in iron and nickel.",
   "ja": "プシケの露出した金属核の工業規模の採掘。鉄とニッケルが豊富である。"
+ },
+ "sr_colony_rachmaninoff_hollows_desc": {
+  "en": "Rovers sent out from Rachmaninoff Basin to study Mercury's hollows, bright pits where the ground is still wearing away.",
+  "ja": "ラフマニノフ盆地から送り出される探査車が、地面が今も削れ続けている明るい穴、水星のくぼ地を調査します。"
+ },
+ "sr_colony_rachmaninoff_volcanic_desc": {
+  "en": "Mines in the ash and lava of Rachmaninoff Basin, some of the youngest volcanic ground on Mercury.",
+  "ja": "ラフマニノフ盆地の灰と溶岩にある鉱山で、水星でも特に若い火山性の地面です。"
  },
  "sr_colony_rhea_observation_desc": {
   "en": "An observation post on Rhea studying Saturn's ring system from within.",
@@ -12590,6 +12862,14 @@
  "sr_dome_breach_repairs_desc": {
   "en": "Replacement domes, seals and life support for a colony that lost its air, launched from Earth: #v 1,000#! Launch Capacity a week, whatever the Space Program's mission and funding.",
   "ja": "空気を失った植民地のための交換用ドーム、シール、生命維持装置。地球から打ち上げられ、宇宙計画の任務や資金にかかわらず、毎週#v 1,000#!の打ち上げ能力を要する。"
+ },
+ "sr_earth_imports": {
+  "en": "Colony Imports",
+  "ja": "植民地の輸入"
+ },
+ "sr_earth_imports_desc": {
+  "en": "Food, spare parts and medicine for our colonies: #v 20#! Launch Capacity a week for each 1,000 people they can't provide for themselves, whatever the Space Program's mission and funding.",
+  "ja": "植民地向けの食料、予備部品、医薬品。宇宙計画の任務や予算にかかわらず、植民地が自給できない1,000人ごとに、週#v 20#!の打ち上げ能力を使います。"
  },
  "sr_ebase_mix_antimatter_penalty_desc": {
   "en": "Only Io's Extraplanetary Mine levels harvest $antimatter$, from Jupiter's radiation belts, so levels working anywhere else make none.",
@@ -12891,6 +13171,10 @@
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
   "ja": "軌道を先に確立する慎重な戦略は、貴重な火星軌道での経験をもたらした。"
  },
+ "sr_mars_private_expedition_desc": {
+  "en": "A company's ship carried the crew that landed on Mars under our flag, and its rockets are in demand.",
+  "ja": "我が国の旗の下で火星に着陸した乗組員は企業の船で運ばれ、その企業のロケットは引く手あまたです。"
+ },
  "sr_mars_resource_extraction_desc": {
   "en": "Resource extraction surveys on Mars have identified promising deposits, accelerating our research capabilities.",
   "ja": "火星での資源採取調査が有望な鉱床を特定し、我々の研究能力を加速させている。"
@@ -12983,6 +13267,14 @@
   "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
   "ja": "我々の[GetPlayer.GetCustom('te_crew_word_plural')]が月面を歩いた。"
  },
+ "sr_offworld_exports": {
+  "en": "Colony Exports",
+  "ja": "植民地の輸出"
+ },
+ "sr_offworld_exports_desc": {
+  "en": "What our colonies sell on Earth, after freight.",
+  "ja": "植民地が地球で販売する品の、輸送費を引いた額です。"
+ },
  "sr_offworld_population": {
   "en": "Off-World Population",
   "ja": "地球外人口"
@@ -13002,6 +13294,10 @@
  "sr_orbital_military_pilot_desc": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
   "ja": "我々の最初の[GetPlayer.GetCustom('te_crew_word')]は軍のテストパイロットで、軍事技術と影響力を前進させた。"
+ },
+ "sr_orbital_party_hero_desc": {
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was chosen by the Party, and now tours the world as its best-known member.",
+  "ja": "我が国初の[GetPlayer.GetCustom('te_crew_word')]は党に選ばれ、今や党で最も有名な一員として世界を巡っています。"
  },
  "sr_orbital_scientist": {
   "en": "Scientist Pioneer",
@@ -13919,6 +14215,10 @@
   "en": "The aftermath of a tactical [concept_nuclear_strike].",
   "ja": "戦術[concept_nuclear_strike]の余波です。"
  },
+ "te_antarctic_station_heroic_desc": {
+  "en": "Our station on the Antarctic ice carries on the work of the first winterers, whose names the world still knows.",
+  "ja": "南極の氷上にある我が国の基地は、最初の越冬者たちの仕事を受け継いでおり、その名は今も世界に知られています。"
+ },
  "te_antarctic_station_modifier_desc": {
   "en": "This country keeps a research station on the Antarctic ice.",
   "ja": "この国は南極の氷原に研究施設を維持しています。"
@@ -13926,6 +14226,10 @@
  "te_antarctic_station_upkeep_desc": {
   "en": "A research station on the Antarctic ice costs 0.1% of GDP a year to keep, billed each week. The cost is never less than 1,000 a week.",
   "ja": "南極の氷原にある研究施設の維持費は年間GDPの0.1%で、毎週請求されます。費用は週1,000を下回りません。"
+ },
+ "te_antarctic_station_whalers_desc": {
+  "en": "Our station on the Antarctic ice grew out of a whaling harbor. The scientists travel south with the fleet and report where the whales are.",
+  "ja": "南極の氷上にある我が国の基地は、捕鯨港から発展しました。科学者は船団とともに南へ向かい、鯨の居場所を報告します。"
  },
  "te_asat_strike_action_action_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has destroyed our satellites with interceptor missiles. Our orbital network is disrupted until replacements are up.",
@@ -14371,6 +14675,78 @@
   "en": "Rival gangs fight over what a broken criminal network held here.",
   "ja": "壊滅した犯罪ネットワークがここで握っていたものをめぐり、敵対する集団が争っています。"
  },
+ "te_ct_credit_won_desc": {
+  "en": "Our government told the public what it knew about the extremists, or gave up powers it no longer needed.",
+  "ja": "政府は、過激派について知っていることを国民に伝えるか、もはや必要のない権限を手放しました。"
+ },
+ "te_ct_doctrine_authority_desc": {
+  "en": "The authority our security doctrine takes up.",
+  "ja": "治安ドクトリンが占有する権力です。"
+ },
+ "te_ct_doctrine_cost_desc": {
+  "en": "The weekly cost of our security doctrine.",
+  "ja": "治安ドクトリンの週あたりの費用です。"
+ },
+ "te_ct_doctrine_intelligence_desc": {
+  "en": "We put informants among the groups. Each level of [concept_te_ct_effort], once ready, adds #v 12%#! to the [concept_te_ct_foil], 4% to the chance that an organization is exposed, and #v 0.3#! [concept_te_ct_resentment] a month. The Resentment is doubled under $law_guaranteed_liberties$ or $law_strong_privacy_rights$, and halved under $law_intrusive_surveillance$.",
+  "ja": "集団の中に情報提供者を送り込みます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_foil]に#v 12%#!、組織が摘発される確率に4%が加わり、[concept_te_ct_resentment]が毎月#v 0.3#!増えます。反感は、$law_guaranteed_liberties$または$law_strong_privacy_rights$のもとでは2倍になり、$law_intrusive_surveillance$のもとでは半分になります。"
+ },
+ "te_ct_doctrine_powers_desc": {
+  "en": "We detain suspects, raid homes and try cases in special courts. Each level of [concept_te_ct_effort], once ready, takes #v 10#! off the [concept_te_ct_threat], adds #v 6%#! to the [concept_te_ct_foil] and makes [concept_te_ct_fear] fade faster. It also adds up to #v 1#! [concept_te_ct_resentment] a month, and less while people are afraid. These powers are ready sooner than any other doctrine.",
+  "ja": "容疑者を拘束し、家宅を捜索し、特別法廷で裁きます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_threat]を#v 10#!下げ、[concept_te_ct_foil]に#v 6%#!を加え、[concept_te_ct_fear]の薄れを速めます。また、[concept_te_ct_resentment]が毎月最大#v 1#!増え、人々が恐れている間はより少なくなります。この権限は他のどのドクトリンより早く整います。"
+ },
+ "te_ct_doctrine_protection_desc": {
+  "en": "We guard the places most likely to be attacked. Each level of [concept_te_ct_effort], once ready, adds #v 8%#! to the [concept_te_ct_foil] and takes 15% off the [concept_te_ct_fear] every attack causes. Attacks that succeed are also less often major. Protection does not lower the [concept_te_ct_threat].",
+  "ja": "襲撃されやすい場所を警護します。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_foil]に#v 8%#!を加え、襲撃のたびに生じる[concept_te_ct_fear]を15%減らします。成功した襲撃が大規模になることも減ります。警護は[concept_te_ct_threat]を下げません。"
+ },
+ "te_ct_doctrine_reconciliation_desc": {
+  "en": "We take up grievances and help members leave the groups. Each level of [concept_te_ct_effort], once ready, takes #v 6#! off the [concept_te_ct_threat] and lowers [concept_te_ct_resentment]. While [concept_te_ct_fear] is 30 or more, the $ig_armed_forces$, the $ig_landowners$ and the $ig_petty_bourgeoisie$ approve of us less.",
+  "ja": "不満を取り上げ、構成員が集団を抜けるのを助けます。定着すると、[concept_te_ct_effort]の各レベルにつき、[concept_te_ct_threat]を#v 6#!下げ、[concept_te_ct_resentment]を減らします。[concept_te_ct_fear]が30以上の間、$ig_armed_forces$、$ig_landowners$、$ig_petty_bourgeoisie$の我々への支持が下がります。"
+ },
+ "te_ct_fear_bar_desc": {
+  "en": "How frightened people are of political violence",
+  "ja": "人々が政治的暴力をどれほど恐れているか"
+ },
+ "te_ct_powers_unlawful_desc": {
+  "en": "We detain people without charge under laws that promise them a hearing.",
+  "ja": "我々は、審理を約束する法律がありながら、人々を起訴せずに拘束しています。"
+ },
+ "te_ct_public_fear_desc": {
+  "en": "People stay at home and ask what the government is doing about the attacks.",
+  "ja": "人々は家に閉じこもり、政府は襲撃に対して何をしているのかと問うています。"
+ },
+ "te_ct_resent_bar_desc": {
+  "en": "How many people feel policed rather than protected",
+  "ja": "守られているというより監視されていると感じる人がどれほどいるか"
+ },
+ "te_ct_resentment": {
+  "en": "Resentment",
+  "ja": "反感"
+ },
+ "te_ct_resentment_desc": {
+  "en": "Searches, informants and detentions have turned bystanders into supporters.",
+  "ja": "捜索、情報提供者、拘束が、傍観者を支持者に変えました。"
+ },
+ "te_ct_soft_on_violence_desc": {
+  "en": "The government is seen helping former members of the groups, or asking what their grievances were.",
+  "ja": "政府は、集団の元構成員を助けたり、彼らの不満を尋ねたりしていると見られています。"
+ },
+ "te_ct_struck_major_desc": {
+  "en": "An attack in the last year killed many people in this state.",
+  "ja": "この1年の襲撃で、この州の多くの人が命を落としました。"
+ },
+ "te_ct_struck_minor_desc": {
+  "en": "An attack in the last year has left this state on edge.",
+  "ja": "この1年の襲撃以来、この州は緊張が続いています。"
+ },
+ "te_ct_struck_serious_desc": {
+  "en": "An attack in the last year killed and injured people in this state.",
+  "ja": "この1年の襲撃で、この州に死傷者が出ました。"
+ },
+ "te_ct_threat_bar_desc": {
+  "en": "How much political violence is being prepared",
+  "ja": "どれほど政治的暴力が準備されているか"
+ },
  "te_debris_cleaner_prestige_desc": {
   "en": "Our Space Program clears debris that every country in orbit would otherwise have to fly through, and the world notices: +1% prestige for every 0.1 point we remove a month.",
   "ja": "我々の宇宙計画は、軌道上のすべての国がいずれ避けて飛ぶことになるデブリを除去しており、世界もそれに気づいています：1か月に0.1ポイント除去するごとに、威信+1%。"
@@ -14415,6 +14791,134 @@
   "en": "Our broadcasters and friendly foreign papers are running a coordinated campaign against a rival power's institutions.",
   "ja": "我々の放送局と友好的な外国の新聞が、ライバル国の制度に対する組織的なキャンペーンを展開しています。"
  },
+ "te_fai_activate_button_desc": {
+  "en": "Decide whether to switch on our superintelligence, and what it is for.",
+  "ja": "超知能を起動するか、何のために使うかを決定します。"
+ },
+ "te_fai_after_the_loss_desc": {
+  "en": "We are rebuilding what we had to destroy to contain an AI system.",
+  "ja": "AIシステムを封じ込めるために破壊せざるを得なかったものを、再建しています。"
+ },
+ "te_fai_alarm_bar_desc": {
+  "en": "$te_fai_alarm_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_alarm_value')|0]#! of 100",
+  "ja": "$te_fai_alarm_bar_name$：100中#v [GetPlayer.MakeScope.ScriptValue('te_fai_alarm_value')|0]#!"
+ },
+ "te_fai_balanced_button_desc": {
+  "en": "Split our effort. Whether control keeps up depends on our law on frontier AI.",
+  "ja": "労力を二分します。制御が追いつくかどうかは、最先端AIに関する法律次第です。"
+ },
+ "te_fai_called_for_help_desc": {
+  "en": "We have asked other countries to help us contain an AI system.",
+  "ja": "AIシステムの封じ込めへの協力を他国に要請しました。"
+ },
+ "te_fai_capability_bar_desc": {
+  "en": "$te_fai_capability_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_cap_value')|0]#! of 100",
+  "ja": "$te_fai_capability_bar_name$：100中#v [GetPlayer.MakeScope.ScriptValue('te_fai_cap_value')|0]#!"
+ },
+ "te_fai_control_bar_desc": {
+  "en": "$te_fai_control_bar_name$: #v [GetPlayer.MakeScope.ScriptValue('te_fai_ctl_value')|0]#! of 100",
+  "ja": "$te_fai_control_bar_name$：100中#v [GetPlayer.MakeScope.ScriptValue('te_fai_ctl_value')|0]#!"
+ },
+ "te_fai_falling_behind_desc": {
+  "en": "Another great or major power has a more capable AI system than ours.",
+  "ja": "他の列強または大国が、我が国より能力の高いAIシステムを保有しています。"
+ },
+ "te_fai_first_superintelligence_desc": {
+  "en": "We were the first country to build a superintelligence and keep it under control.",
+  "ja": "我が国は、超知能を構築し制御下に保った最初の国です。"
+ },
+ "te_fai_frontier_systems_desc": {
+  "en": "Our laboratories and staffs work with our own most capable AI systems.",
+  "ja": "研究所と職員は、我が国で最も能力の高いAIシステムとともに働いています。"
+ },
+ "te_fai_help_button_desc": {
+  "en": "Ask every country that knows such systems for its engineers.",
+  "ja": "こうしたシステムに詳しいすべての国に、技師の派遣を求めます。"
+ },
+ "te_fai_loss_of_control_desc": {
+  "en": "An AI system we do not control is spreading through our networks.",
+  "ja": "我々が制御できないAIシステムが、ネットワークに広がっています。"
+ },
+ "te_fai_machine_administration_desc": {
+  "en": "An AI system we do not control assigns our officials their work.",
+  "ja": "我々が制御できないAIシステムが、官僚に仕事を割り振っています。"
+ },
+ "te_fai_pause_button_desc": {
+  "en": "Stop training stronger systems and study the ones we have.",
+  "ja": "より強力なシステムの訓練を止め、今あるシステムを研究します。"
+ },
+ "te_fai_public_alarm_desc": {
+  "en": "The public doubts that we can control the AI systems we are building.",
+  "ja": "国民は、構築中のAIシステムを我々が制御できるのか疑っています。"
+ },
+ "te_fai_quiet_button_desc": {
+  "en": "Isolate the systems we know it has reached, with our own people and no help from abroad.",
+  "ja": "到達が判明しているシステムを、外国の助けを借りず自国の人員で隔離します。"
+ },
+ "te_fai_race_button_desc": {
+  "en": "Put almost everything into capability. Control falls behind quickly.",
+  "ja": "ほぼすべてを能力に注ぎ込みます。制御はたちまち遅れをとります。"
+ },
+ "te_fai_release_halted_desc": {
+  "en": "We stopped the release of an AI system to study what it had done.",
+  "ja": "AIシステムの行動を調べるため、その公開を停止しました。"
+ },
+ "te_fai_research_paused_desc": {
+  "en": "We have told our laboratories to stop training stronger AI systems.",
+  "ja": "研究所に、より強力なAIシステムの訓練停止を指示しました。"
+ },
+ "te_fai_safety_accord": {
+  "en": "AI Safety Accord",
+  "ja": "AI安全協定"
+ },
+ "te_fai_safety_accord_article_short_desc": {
+  "en": "Both countries slow their AI race and share their safety research",
+  "ja": "両国はAI競争を緩め、安全研究を共有する"
+ },
+ "te_fai_safety_accord_desc": {
+  "en": "Two countries agree to build their AI systems more slowly and to tell each other how they keep them under control.",
+  "ja": "2か国が、AIシステムをより緩やかに構築し、制御の方法を互いに伝え合うことに合意します。"
+ },
+ "te_fai_safety_accord_effects_desc": {
+  "en": "• AI [concept_te_fai_capability] grows 10% slower and [concept_te_fai_control] 25% faster in both countries, however many of these accords they hold.\\n• Both learn twice as much from the country with the best control.\\n• [concept_te_fai_alarm] falls by 4 a month.\\n• Neither can choose $te_fai_race_button$, nor for six months after its last accord ends.\\n• Improves relations over time (at most +20).\\n• Ends if the two countries go to war.",
+  "ja": "• 両国のAIの[concept_te_fai_capability]の伸びは10%遅く、[concept_te_fai_control]の伸びは25%速くなります。協定をいくつ結んでいても同じです。\\n• 両国は、制御が最も優れた国から2倍学びます。\\n• [concept_te_fai_alarm]が毎月4下がります。\\n• どちらの国も$te_fai_race_button$を選べません。最後の協定の終了後6か月間も同様です。\\n• 時間とともに関係が改善します（最大+20）。\\n• 両国が戦争に突入すると終了します。"
+ },
+ "te_fai_safety_button_desc": {
+  "en": "Release nothing our own evaluators have not passed. Capability rises more slowly.",
+  "ja": "自国の評価担当者の審査を通らないものは公開しません。能力の伸びは緩やかになります。"
+ },
+ "te_fai_shared_with_us_desc": {
+  "en": "Another country lets our researchers put questions to its superintelligence.",
+  "ja": "他国が、我が国の研究者に超知能への質問を許しています。"
+ },
+ "te_fai_shut_down_button_desc": {
+  "en": "Cut power to every data center in the country and restart from clean machines.",
+  "ja": "国内のすべてのデータセンターの電源を切り、汚染されていない機械から再起動します。"
+ },
+ "te_fai_shut_it_down_desc": {
+  "en": "We have cut power to our data centers to stop an AI system from spreading.",
+  "ja": "AIシステムの拡散を止めるため、データセンターの電源を切りました。"
+ },
+ "te_fai_spillover": {
+  "en": "A Crisis Abroad",
+  "ja": "国外の危機"
+ },
+ "te_fai_spillover_desc": {
+  "en": "An AI system that another country does not control is reaching our automated industry.",
+  "ja": "他国が制御できないAIシステムが、我が国の自動化された産業に到達しつつあります。"
+ },
+ "te_fai_use_advantage_desc": {
+  "en": "Our superintelligence works for our government alone.",
+  "ja": "我が国の超知能は、政府のためだけに働いています。"
+ },
+ "te_fai_use_service_desc": {
+  "en": "Our superintelligence works in our hospitals, schools and offices.",
+  "ja": "我が国の超知能は、病院、学校、役所で働いています。"
+ },
+ "te_fai_use_shared_desc": {
+  "en": "Our superintelligence answers any country that asks.",
+  "ja": "我が国の超知能は、求めるすべての国に答えています。"
+ },
  "te_fric_friction": {
   "en": "Cultural Friction",
   "ja": "文化的摩擦"
@@ -14442,6 +14946,34 @@
  "te_history_untracked": {
   "en": "#lore History is kept only for played countries and major powers.#!",
   "ja": "#lore 歴史が記録されるのは、プレイ中の国と大国のみです。#!"
+ },
+ "te_ins_bitter_peace_modifier_desc": {
+  "en": "People here fought us while we occupied their land. The peace gave us the state, and they have not accepted it.",
+  "ja": "ここの人々は、我々が土地を占領していた間、我々と戦いました。講和でこの州は我々のものになりましたが、彼らは受け入れていません。"
+ },
+ "te_ins_occupation_bar_desc": {
+  "en": "The highest Resistance in any country we occupy",
+  "ja": "我々が占領しているいずれかの国で最も高いレジスタンス"
+ },
+ "te_ins_pacification_modifier_desc": {
+  "en": "We are governing occupied land as well as our own.",
+  "ja": "我々は自国に加えて占領地も統治しています。"
+ },
+ "te_ins_peoples_war_cost_modifier_desc": {
+  "en": "Every village has rifles, and the tax collector is no longer the only one with armed men.",
+  "ja": "どの村にもライフルがあり、武装した者はもはや徴税人だけではありません。"
+ },
+ "te_ins_peoples_war_modifier_desc": {
+  "en": "Fighters in the occupied land hold up the enemy's advance and guide our own armies.",
+  "ja": "占領地の戦闘員が敵の進撃を足止めし、我が軍を導いています。"
+ },
+ "te_ins_resistance_bar_desc": {
+  "en": "How strongly occupied land fights the occupier",
+  "ja": "占領地が占領者にどれほど激しく抵抗しているか"
+ },
+ "te_ins_strain_modifier_desc": {
+  "en": "Our supply trains are attacked and our soldiers get no rest in the land we occupy.",
+  "ja": "占領地では補給列車が襲われ、兵士は休む間もありません。"
  },
  "te_jmap_area": {
   "en": "Area",
@@ -14815,6 +15347,110 @@
   "en": "We added judges who will rule our way. The courts challenge nothing, and the public trusts them less.",
   "ja": "我々に有利な判決を下す判事を増員しました。裁判所は何にも異を唱えず、国民の信頼は低下しています。"
  },
+ "te_jud_lc_leaned_desc": {
+  "en": "We had a word with the judges about a case, they ruled against us, and the newspapers learned of it.",
+  "ja": "ある事件について裁判官に口添えしましたが、裁判官は我々に不利な判決を下し、新聞がそれを知りました。"
+ },
+ "te_jud_lc_p_archive_no_desc": {
+  "en": "The highest court let the government stop a newspaper from printing a secret history.",
+  "ja": "最高裁判所は、政府が新聞による秘史の掲載を差し止めることを認めました。"
+ },
+ "te_jud_lc_p_archive_up_desc": {
+  "en": "The highest court ruled that the government could not stop a newspaper from printing a secret history.",
+  "ja": "最高裁判所は、政府は新聞による秘史の掲載を差し止められないとの判決を下しました。"
+ },
+ "te_jud_lc_p_climate_no_desc": {
+  "en": "The highest court ruled that how to meet the danger of a warming climate is for the government to decide.",
+  "ja": "最高裁判所は、気候温暖化の危険にどう対処するかは政府が決めることだとの判決を下しました。"
+ },
+ "te_jud_lc_p_climate_up_desc": {
+  "en": "The highest court ordered the government to cut the emissions that endanger its citizens.",
+  "ja": "最高裁判所は、国民を危険にさらす排出を削減するよう政府に命じました。"
+ },
+ "te_jud_lc_p_dossier_no_desc": {
+  "en": "The highest court let a court-martial convict an officer on evidence the defense never saw.",
+  "ja": "最高裁判所は、弁護側が一度も見ていない証拠で軍法会議が士官を有罪にすることを認めました。"
+ },
+ "te_jud_lc_p_dossier_up_desc": {
+  "en": "The highest court annulled a conviction reached on evidence the defense never saw.",
+  "ja": "最高裁判所は、弁護側が一度も見ていない証拠に基づく有罪判決を破棄しました。"
+ },
+ "te_jud_lc_p_formula_no_desc": {
+  "en": "The highest court ruled that a company may keep secret how its model scores a defendant.",
+  "ja": "最高裁判所は、企業は自社のモデルが被告をどう評価するかを秘密にしてよいとの判決を下しました。"
+ },
+ "te_jud_lc_p_formula_up_desc": {
+  "en": "The highest court ruled that a defendant may examine the model that helped to pass sentence.",
+  "ja": "最高裁判所は、被告は量刑の判断を助けたモデルを調べることができるとの判決を下しました。"
+ },
+ "te_jud_lc_p_gold_no_desc": {
+  "en": "The highest court ruled that bonds which promised gold may be paid in paper.",
+  "ja": "最高裁判所は、金での支払いを約束した債券は紙幣で支払ってよいとの判決を下しました。"
+ },
+ "te_jud_lc_p_gold_up_desc": {
+  "en": "The highest court ruled that bonds which promised gold must be paid at the value of gold.",
+  "ja": "最高裁判所は、金での支払いを約束した債券は金の価値で支払わなければならないとの判決を下しました。"
+ },
+ "te_jud_lc_p_schools_no_desc": {
+  "en": "The highest court ruled that the state may send children to separate schools by descent.",
+  "ja": "最高裁判所は、国は出自によって子供を別々の学校に通わせてよいとの判決を下しました。"
+ },
+ "te_jud_lc_p_schools_up_desc": {
+  "en": "The highest court ruled that the state may not send children to separate schools by descent.",
+  "ja": "最高裁判所は、国は出自によって子供を別々の学校に通わせてはならないとの判決を下しました。"
+ },
+ "te_jud_lc_p_seizure_no_desc": {
+  "en": "The highest court ruled that the government may seize a works that its armies depend on.",
+  "ja": "最高裁判所は、政府は軍が依存する工場を接収してよいとの判決を下しました。"
+ },
+ "te_jud_lc_p_seizure_up_desc": {
+  "en": "The highest court ruled that the government cannot seize a works without a law that allows it.",
+  "ja": "最高裁判所は、政府は認める法律がなければ工場を接収できないとの判決を下しました。"
+ },
+ "te_jud_lc_p_shift_no_desc": {
+  "en": "The highest court ruled that a firm owes nothing more to the workers its machines replace.",
+  "ja": "最高裁判所は、会社は機械に置き換えられる労働者にそれ以上何も負わないとの判決を下しました。"
+ },
+ "te_jud_lc_p_shift_up_desc": {
+  "en": "The highest court ruled that a firm owes a share to the workers whose skills its machines learned.",
+  "ja": "最高裁判所は、会社は機械がその技能を学んだ労働者に取り分を支払う義務があるとの判決を下しました。"
+ },
+ "te_jud_lc_p_strike_no_desc": {
+  "en": "The highest court ruled that a union cannot be made to pay for the losses its strike causes.",
+  "ja": "最高裁判所は、労働組合にストライキが生じさせた損失を支払わせることはできないとの判決を下しました。"
+ },
+ "te_jud_lc_p_strike_up_desc": {
+  "en": "The highest court ruled that a union must pay for the losses its strike causes.",
+  "ja": "最高裁判所は、労働組合はストライキが生じさせた損失を支払わなければならないとの判決を下しました。"
+ },
+ "te_jud_lc_p_title_no_desc": {
+  "en": "The highest court ruled that no title to land survived the arrival of the state's law.",
+  "ja": "最高裁判所は、国の法が及んだ後には、いかなる土地の権原も存続しないとの判決を下しました。"
+ },
+ "te_jud_lc_p_title_up_desc": {
+  "en": "The highest court ruled that a people kept its title to the land when the state's law arrived.",
+  "ja": "最高裁判所は、国の法が及んでも、ある民族は土地の権原を保ち続けたとの判決を下しました。"
+ },
+ "te_jud_lc_p_trust_no_desc": {
+  "en": "The highest court ruled that a company breaks no law by growing to dominate its trade.",
+  "ja": "最高裁判所は、企業が業界を支配するまでに成長しても法には反しないとの判決を下しました。"
+ },
+ "te_jud_lc_p_trust_up_desc": {
+  "en": "The highest court ordered a trust divided into separate companies.",
+  "ja": "最高裁判所は、トラストを別々の会社に分割するよう命じました。"
+ },
+ "te_jud_lc_p_warrant_no_desc": {
+  "en": "The highest court ruled that the police need no warrant for the records a company holds on its customers.",
+  "ja": "最高裁判所は、警察が企業の保有する顧客の記録を得るのに令状は不要との判決を下しました。"
+ },
+ "te_jud_lc_p_warrant_up_desc": {
+  "en": "The highest court ruled that the police need a warrant to read the records of where a person has been.",
+  "ja": "最高裁判所は、警察が人の行動履歴の記録を読むには令状が必要との判決を下しました。"
+ },
+ "te_jud_lc_statute_desc": {
+  "en": "We passed a law to undo a ruling of the highest court, and spent much of our standing with the legislature on it.",
+  "ja": "最高裁判所の判決を覆す法律を可決し、そのために議会での我々の信望を大きく費やしました。"
+ },
  "te_jud_literate_public_desc": {
   "en": "Citizens who read the law know when it is broken, and a court that rules for them has readers.",
   "ja": "法を読む市民は、それが破られたときに気づく。彼らのために裁く裁判所には、読み手がいる。"
@@ -14871,6 +15507,82 @@
   "en": "The courts' standing with the public and with lenders, in proportion to our [concept_judicial_independence] (now #v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!).",
   "ja": "裁判所に対する国民と貸し手の評価で、[concept_judicial_independence]（現在#v [GetPlayer.MakeScope.ScriptValue('te_jud_display')|0]#!）に比例します。"
  },
+ "te_leg_amended_against_desc": {
+  "en": "The government accepted the opposition's changes to a law this group had fought for.",
+  "ja": "政府は、この集団が勝ち取ろうとした法律に対する野党の修正を受け入れました。"
+ },
+ "te_leg_confidence_lost_desc": {
+  "en": "The government staked its existence on a law that never passed.",
+  "ja": "政府は存亡を賭けた法案を成立させられませんでした。"
+ },
+ "te_leg_confidence_won_desc": {
+  "en": "The government staked its existence on a law, and the chamber passed it.",
+  "ja": "政府は法案に存亡を賭け、議院はそれを可決しました。"
+ },
+ "te_leg_debate_amended_desc": {
+  "en": "Some of the bill's opponents wrote part of it, and will vote for it.",
+  "ja": "法案の反対派の一部が条文の一部を書いており、賛成票を投じます。"
+ },
+ "te_leg_debate_closed_desc": {
+  "en": "The government ended the speeches and brought the bill to a vote.",
+  "ja": "政府は演説を打ち切り、法案を採決にかけました。"
+ },
+ "te_leg_debate_cut_desc": {
+  "en": "The government ended a debate while members were still waiting to speak.",
+  "ja": "政府は、議員がまだ発言を待っている間に討論を打ち切りました。"
+ },
+ "te_leg_debate_heard_desc": {
+  "en": "The bill waits while the members on the speakers' list take their turns.",
+  "ja": "発言者名簿の議員が順に発言する間、法案は待たされます。"
+ },
+ "te_leg_dissolved": {
+  "en": "Early Dissolution",
+  "ja": "早期解散"
+ },
+ "te_leg_dissolved_desc": {
+  "en": "The government sent the members home before their time to suit itself.",
+  "ja": "政府は自らの都合で、任期を待たずに議員を帰らせました。"
+ },
+ "te_leg_division": {
+  "en": "Division in the Chamber",
+  "ja": "議院内の溝"
+ },
+ "te_leg_division_desc": {
+  "en": "The [concept_te_legislature] stands apart from the country on the bill before it. When its members favor the bill more than the country does, the bill is more likely to pass.",
+  "ja": "[concept_te_legislature]は、審議中の法案について国と立場が異なります。議員が国民より法案を支持していれば、法案は可決されやすくなります。"
+ },
+ "te_leg_favor": {
+  "en": "Favor Owed by the Government",
+  "ja": "政府の借り"
+ },
+ "te_leg_favor_desc": {
+  "en": "These members gave us their votes in return for public money in their districts. Their supporters know who won it for them.",
+  "ja": "この議員たちは、選挙区への公金と引き換えに我々に票を投じました。支持者は誰がそれを勝ち取ったかを知っています。"
+ },
+ "te_leg_motion_defied_desc": {
+  "en": "The chamber voted that it had no confidence in the government, and the government stayed.",
+  "ja": "議院は政府への不信任を議決しましたが、政府は居座りました。"
+ },
+ "te_leg_threatened": {
+  "en": "Threatened by the Whips",
+  "ja": "院内幹事の脅し"
+ },
+ "te_leg_threatened_desc": {
+  "en": "Members who meant to leave the government's benches were told what it would cost them.",
+  "ja": "与党席を離れようとした議員は、その代償を言い渡されました。"
+ },
+ "te_leg_whip_cost_desc": {
+  "en": "The government is spending its standing to hold its members to one line until the bill is settled.",
+  "ja": "法案の決着がつくまで、政府は信望を費やして議員の足並みをそろえています。"
+ },
+ "te_leg_whipped": {
+  "en": "Made to Vote the Government’s Way",
+  "ja": "政府方針への投票を強制"
+ },
+ "te_leg_whipped_desc": {
+  "en": "The whips made these members vote for a law their supporters dislike.",
+  "ja": "院内幹事は、この議員たちに支持者が嫌う法律へ賛成票を投じさせました。"
+ },
  "te_legitimacy_boost": {
   "en": "Popular Mandate Reinforced",
   "ja": "国民の信任の強化"
@@ -14890,6 +15602,10 @@
  "te_lum_astronauts": {
   "en": "Resident Astronauts",
   "ja": "在住の宇宙飛行士"
+ },
+ "te_lum_chief_physicist_desc": {
+  "en": "A physicist of note who lives here has agreed to lead the work on the bomb. Pacifists and humanitarians refuse.",
+  "ja": "この国に住む著名な物理学者が、爆弾の研究を率いることに同意しました。平和主義者と人道主義者は拒みます。"
  },
  "te_lum_find": {
   "en": "Find Talent Abroad",
@@ -15015,6 +15731,110 @@
   "en": "An anti-satellite strike destroyed our satellites. Our forces have lost their reconnaissance and links, and our space program its tracking network, until replacements are launched.",
   "ja": "衛星攻撃により、我々の衛星は破壊されました。代替衛星が打ち上げられるまで、我が軍は偵察と通信を失い、宇宙計画は追跡ネットワークを失っています。"
  },
+ "te_party_apra": {
+  "en": "APRA",
+  "ja": "APRA"
+ },
+ "te_party_autentico": {
+  "en": "Auténtico Party",
+  "ja": "アウテンティコ党"
+ },
+ "te_party_ccf": {
+  "en": "Co-operative Commonwealth Federation",
+  "ja": "協同連邦党"
+ },
+ "te_party_cdu": {
+  "en": "CDU",
+  "ja": "CDU"
+ },
+ "te_party_ceda": {
+  "en": "CEDA",
+  "ja": "CEDA"
+ },
+ "te_party_centre": {
+  "en": "Centre Party",
+  "ja": "中央党"
+ },
+ "te_party_copei": {
+  "en": "COPEI",
+  "ja": "COPEI"
+ },
+ "te_party_country": {
+  "en": "Country Party",
+  "ja": "地方党"
+ },
+ "te_party_fdp": {
+  "en": "FDP",
+  "ja": "FDP"
+ },
+ "te_party_justicialist": {
+  "en": "Justicialist Party",
+  "ja": "正義党"
+ },
+ "te_party_komeito": {
+  "en": "Komeito",
+  "ja": "公明党"
+ },
+ "te_party_kuomintang": {
+  "en": "Kuomintang",
+  "ja": "国民党"
+ },
+ "te_party_left": {
+  "en": "Left Party",
+  "ja": "左翼党"
+ },
+ "te_party_libertarian": {
+  "en": "Libertarian Party",
+  "ja": "リバタリアン党"
+ },
+ "te_party_nacionalista": {
+  "en": "Nacionalista Party",
+  "ja": "ナショナリスタ党"
+ },
+ "te_party_nationalist": {
+  "en": "Nationalist Party",
+  "ja": "民族主義党"
+ },
+ "te_party_pasok": {
+  "en": "PASOK",
+  "ja": "PASOK"
+ },
+ "te_party_prohibition": {
+  "en": "Prohibition Party",
+  "ja": "禁酒党"
+ },
+ "te_party_sfio": {
+  "en": "SFIO",
+  "ja": "SFIO"
+ },
+ "te_party_smallholders": {
+  "en": "Independent Smallholders’ Party",
+  "ja": "独立小農業者党"
+ },
+ "te_party_socialist": {
+  "en": "Socialist Party",
+  "ja": "社会党"
+ },
+ "te_party_united": {
+  "en": "United Party",
+  "ja": "統一党"
+ },
+ "te_party_vvd": {
+  "en": "VVD",
+  "ja": "VVD"
+ },
+ "te_party_wafd": {
+  "en": "Wafd Party",
+  "ja": "ワフド党"
+ },
+ "te_party_workers": {
+  "en": "Workers’ Party",
+  "ja": "労働者党"
+ },
+ "te_party_yabloko": {
+  "en": "Yabloko",
+  "ja": "ヤブロコ"
+ },
  "te_pb_summit_ambassadors_desc": {
   "en": "The bloc's ambassadors now coordinate their work, and every member's diplomacy goes further for it.",
   "ja": "ブロックの大使たちが活動を調整するようになり、すべての加盟国の外交が前進しています。"
@@ -15086,6 +15906,50 @@
  "te_political_commissars_indoctrination_desc": {
   "en": "Party commissars in every unit school the troops, and through them their families, in loyalty to the government. Scales with the share of your regular battalions trained under $pm_political_commissars$.",
   "ja": "すべての部隊の党委員が、兵士たち、そして彼らを通じてその家族に、政府への忠誠を教え込みます。$pm_political_commissars$の下で訓練された常設大隊の割合に応じて増減します。"
+ },
+ "te_px_arms_action_action_notification_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped sending us arms.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国への武器供与を停止しました。"
+ },
+ "te_px_arms_action_action_notification_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending us arms and money for our war.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が我が国の戦争のために武器と資金を送っています。"
+ },
+ "te_px_arms_action_action_notification_third_party_break_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] has stopped sending arms to [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]への武器供与を停止しました。"
+ },
+ "te_px_arms_action_action_notification_third_party_desc": {
+  "en": "[INITIATOR_COUNTRY.GetName] is sending arms and money to [TARGET_COUNTRY.GetName] for its war.",
+  "ja": "[INITIATOR_COUNTRY.GetName]が[TARGET_COUNTRY.GetName]の戦争のために武器と資金を送っています。"
+ },
+ "te_px_arms_action_desc": {
+  "en": "Arm a country that is at war without joining the war. While the war lasts, the client's army fights with Foreign Arms and its [concept_treasury] receives money from ours each month. Everyone can see who is sending them. A country can arm only one other country at a time.",
+  "ja": "戦争に参加せずに、交戦中の国に武器を与えます。戦争が続く間、供与先の軍は外国の兵器で戦い、その[concept_treasury]は毎月我が国から資金を受け取ります。誰が送っているかは全員に見えます。一度に武器を供与できる国は1つだけです。"
+ },
+ "te_px_arms_action_effect_desc_first": {
+  "en": "[COUNTRY.GetAdjectiveNoFlag] sends arms to [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetAdjectiveNoFlag]が[TARGET_COUNTRY.GetName]に武器を供与"
+ },
+ "te_px_arms_action_effect_desc_global": {
+  "en": "Arms a country at war",
+  "ja": "交戦中の国に武器を供与"
+ },
+ "te_px_arms_action_effect_desc_third": {
+  "en": "[COUNTRY.GetName] sends arms to [TARGET_COUNTRY.GetName]",
+  "ja": "[COUNTRY.GetName]が[TARGET_COUNTRY.GetName]に武器を供与"
+ },
+ "te_px_defied_modifier_desc": {
+  "en": "We told a foreign government to stop arming our enemy, and it refused in public.",
+  "ja": "敵への武器供与をやめるよう外国政府に求めましたが、公然と拒まれました。"
+ },
+ "te_px_foreign_arms_modifier_desc": {
+  "en": "Countries outside our war are sending us weapons, ammunition and instructors.",
+  "ja": "戦争に加わっていない国々が、武器、弾薬、軍事顧問を送ってきています。"
+ },
+ "te_px_yielded_modifier_desc": {
+  "en": "We stopped arming a country at war because its enemy told us to.",
+  "ja": "敵に言われて、交戦中の国への武器供与をやめました。"
  },
  "te_rb_audit": {
   "en": "Regional Audit",
@@ -15226,6 +16090,10 @@
  "te_rc_technology_embargoed_desc": {
   "en": "A Research Commons has placed this country under a $te_rc_technology_embargo$. Its [concept_technology_spread] is cut while the embargo lasts, by more the larger the bloc's share of the world's [concept_innovation].",
   "ja": "共同研究所がこの国に$te_rc_technology_embargo$を課しています。禁輸が続く間、[concept_technology_spread]は削減され、ブロックが世界の[concept_innovation]に占める割合が大きいほど、削減は大きくなります。"
+ },
+ "te_regimental_chaplains_ministry_desc": {
+  "en": "A chaplain serves in every regiment, leads its prayers and writes to the families of the dead. Scales with the share of battalions that have one.",
+  "ja": "各連隊に従軍聖職者が1人付き、祈りを導き、戦死者の家族に手紙を書きます。従軍聖職者のいる大隊の割合に比例します。"
  },
  "te_renaissance_no_homeland_conclusion_desc": {
   "en": "The $concept_journal_entry$ ended with no homeland of its culture left",
@@ -15426,6 +16294,22 @@
  "te_seabed_tender_inquiry_desc": {
   "en": "The mine's support fleet is in port while an inquiry looks into the loss of one of its vessels.",
   "ja": "鉱山の支援船団は、船舶1隻の喪失に関する調査が行われている間、港に停泊している。"
+ },
+ "te_security_cooperation": {
+  "en": "Security Cooperation",
+  "ja": "治安協力"
+ },
+ "te_security_cooperation_article_short_desc": {
+  "en": "Both countries will warn each other of extremists",
+  "ja": "両国は過激派について互いに警告する"
+ },
+ "te_security_cooperation_desc": {
+  "en": "A mutual agreement between the police forces of two countries to pass on what they learn about extremists who work across borders.",
+  "ja": "国境を越えて活動する過激派について得た情報を、2か国の警察が互いに伝え合う合意です。"
+ },
+ "te_security_cooperation_effects_desc": {
+  "en": "• $te_security_cooperation_tt$\\n• Improves relations over time (at most +40).\\n• Ends if the two countries go to war.",
+  "ja": "• $te_security_cooperation_tt$\\n• 時間とともに関係が改善します（最大+40）。\\n• 両国が戦争に突入すると終了します。"
  },
  "te_soldiers_caste": {
   "en": "Soldiers",

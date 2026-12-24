@@ -303,6 +303,14 @@
   "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
   "zh": "[concept_power_bloc]代表工人国家。各成员国的工会获得势力，重工业产出更高，国有企业向国库上缴更多。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_corpocratic": {
+  "en": "Shareholder Compact",
+  "zh": "股东契约"
+ },
+ "principle_group_regime_corpocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\\n\\n$te_pb_regime_swap_note$",
+  "zh": "该[concept_power_bloc]主张由拥有国家的人来治理。实业家在每个成员国的势力增加，资本家的再投资更多，企业对外销售更为便利。自三级起，人们对生活水平的升降反应更为强烈。\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_regime_fascist": {
   "en": "National Rebirth",
   "zh": "民族复兴"
@@ -311,6 +319,14 @@
   "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
   "zh": "[concept_power_bloc]代表全民皆兵的国家。各成员国的军队获得势力，可征召更多男丁，军备对国家的花费更低。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "zh": "智慧宫"
+ },
+ "principle_group_regime_house_of_wisdom_desc": {
+  "en": "The [concept_power_bloc] stands for learning under one faith, with Baghdad's scholars at its head. The intelligentsia gains clout in every member, the devout approve, society research goes faster and [concept_technology_spread] runs wider.\\n\\n$te_pb_regime_variant_note_technocratic$",
+  "zh": "该[concept_power_bloc]主张在同一信仰之下治学，以巴格达的学者为首。知识分子在每个成员国的势力增加，虔信者表示赞许，社会研究进展更快，[concept_technology_spread]的范围更广。\\n\\n$te_pb_regime_variant_note_technocratic$"
+ },
  "principle_group_regime_liberal": {
   "en": "Liberal Order",
   "zh": "自由秩序"
@@ -318,6 +334,14 @@
  "principle_group_regime_liberal_desc": {
   "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
   "zh": "[concept_power_bloc]代表基于同意的政府。成员国吸引更多移民，其政治运动产生更多效忠派，软弱的政府激怒的人更少。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_mandate_of_heaven": {
+  "en": "Mandate of Heaven",
+  "zh": "天命"
+ },
+ "principle_group_regime_mandate_of_heaven_desc": {
+  "en": "The [concept_power_bloc] stands under a Son of Heaven. Its thrones hold more [concept_legitimacy] than any other crowns and their officials more [concept_bureaucracy], but no court is safe from losing Heaven's favor.\\n\\n$te_pb_regime_variant_note_monarchist$",
+  "zh": "该[concept_power_bloc]奉一位天子。其君主拥有的[concept_legitimacy]高于任何其他王冠，其官员拥有更多[concept_bureaucracy]，但没有哪个朝廷能免于失去天眷。\\n\\n$te_pb_regime_variant_note_monarchist$"
  },
  "principle_group_regime_monarchist": {
   "en": "Concert of Crowns",
@@ -351,6 +375,14 @@
   "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
   "zh": "[concept_power_bloc]代表同一信仰之下的统治。各成员国的虔信者获得势力，向国教的皈依更快，政府持有更多[concept_authority]。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_universal_see": {
+  "en": "The Universal See",
+  "zh": "普世圣座"
+ },
+ "principle_group_regime_universal_see_desc": {
+  "en": "The [concept_power_bloc] stands under the Pope in Rome. Conversion to the state religion goes faster in every member, governments hold more [concept_authority], and countries of one faith listen to each other more readily.\\n\\n$te_pb_regime_variant_note_theocratic$",
+  "zh": "该[concept_power_bloc]奉罗马教宗。每个成员国改宗国教的速度更快，政府拥有更多[concept_authority]，信仰相同的国家更愿意倾听彼此。\\n\\n$te_pb_regime_variant_note_theocratic$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "zh": "农村发展"
@@ -366,6 +398,14 @@
  "principle_group_technology_controls_desc": {
   "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
   "zh": "[concept_power_bloc]把成员所知的一切留在成员之间：$science_aid$不会流出集团，成员保护其研究免受外国间谍窥探，从三级起，领导者还可以削减对手的[concept_technology_spread]。"
+ },
+ "principle_group_tianxia": {
+  "en": "Tianxia",
+  "zh": "天下体系"
+ },
+ "principle_group_tianxia_desc": {
+  "en": "All under heaven looks to the [concept_power_bloc_leader]. Its [concept_influence] and [concept_prestige] rise with the courts that send it envoys, and its [Concept('concept_subject', '$concept_subjects|q$')] grow less restless.",
+  "zh": "普天之下皆仰望[concept_power_bloc_leader]。向其遣使的朝廷越多，其[concept_influence]和[concept_prestige]越高，其[Concept('concept_subject', '$concept_subjects|q$')]也越少躁动。"
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",
