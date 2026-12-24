@@ -3,7 +3,8 @@
 Four countries had been promised a government of their own when the game starts: the Philippines, Transjordan, Burma and
 Ceylon. Each overlord is asked on the real date, and history is the AI's likeliest answer, not the only one. The events
 are in `events/te_ls_indep_events.txt`, the rules in `common/scripted_effects/te_ls_indep.txt` and the text in
-`localization/english/te_ls_indep_l_english.yml`. Nothing here has been tried in the game yet.
+`localization/english/te_ls_indep_l_english.yml`. In the sixteenth and
+eighteenth test games the Philippines, Transjordan and Burma were freed near their dates.
 
 ## The questions
 

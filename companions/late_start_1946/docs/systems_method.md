@@ -1,7 +1,7 @@
 # Empires, spies, rockets and expected living standards
 
 Where four of the main mod's systems start in 1946. The script is `common/scripted_effects/te_late_start_systems.txt`,
-sent from `common/on_actions/zz_te_late_start_on_actions.txt`. Nothing here has been tried in the game yet.
+sent from `common/on_actions/zz_te_late_start_on_actions.txt`. Played since the seventh test game.
 
 An entry opens some days into the game, so what belongs to an entry waits for the first monthly pulse that finds it,
 and a variable on the country keeps it to once.

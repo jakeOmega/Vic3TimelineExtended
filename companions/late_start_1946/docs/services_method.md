@@ -2,7 +2,7 @@
 
 `data/services.csv` has one row for each country that starts with more than the least the game allows.
 `tools/build_services.py` checks it and writes `common/history/countries/zz_te_late_start_services.txt` and
-`common/scripted_effects/te_late_start_treasuries.txt`. Nothing here has been played yet.
+`common/scripted_effects/te_late_start_treasuries.txt`. Played since the seventh test game.
 
 ## Service levels
 

@@ -3,7 +3,7 @@
 `data/money.csv` has one row for each country with a paper currency. `tools/build_money.py` checks it and writes
 `common/history/countries/zz_te_late_start_money.txt`, `common/history/treaties/te_late_start_money_treaties.txt` and
 `common/scripted_effects/te_late_start_money_controls.txt`. The rest is by hand in
-`common/scripted_effects/te_late_start_money.txt`. Nothing here has been played yet.
+`common/scripted_effects/te_late_start_money.txt`. Played since the seventh test game.
 
 Left out: countries on coin or gold, where the main mod expects stable prices, and the Soviet Union and Mongolia, where the
 plan sets prices. Morocco, Tunisia and British India were moved from gold to paper money for this.

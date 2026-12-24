@@ -1,11 +1,23 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Fourteen test games had run by December 24, 2026, none with a
-crash: the first through 1946, the others to August 1947. India was divided on June 1, 1947 in every game from the tenth
-on. In the tenth the AI's United States formed the North American Union by September 1946; in the next four a block until
-1966 stopped such unions. The main mod's stricter rules (PR 2992) have replaced the block for the regional unions since, so
-the next game should again end with none. In the fourteenth the Eastern bloc held but for Romania and Albania, and no
-empire was freed whole. Switzerland still lost its trade.
+What only the game can show about `companions/late_start_1946`. Eighteen test games had run by December 24, 2026, none with a
+crash: the first through 1946, most to August 1947, the sixteenth to February 1952 and the eighteenth to January 1954.
+
+Holding in every game since the tenth: India divided on June 1, 1947, and since the fourteenth no empire freed whole. In both
+long games the Marshall Plan, the airlift, NATO, the two Koreas and the Soviet bomb (December 1949) came near their dates.
+Neither had a war in Korea: in the sixteenth Moscow refused, as it often should.
+
+What went wrong in the long games, each with a change that the nineteenth plays first:
+
+| Seen | Changed |
+|---|---|
+| France stood for the Atlantic Union in May 1949 and by August the United States and four others were part of it | The AI needs ten years in a bloc with its partners, counted from 1956 |
+| Wars the AI planned from the first day: Persia, Uruguay, Czechoslovakia, Yugoslavia | "Conquests before 1951", below |
+| China's truce never broke (16th); the Communists gave way twice, and the war of 1949 ended with nothing settled (18th) | "China", below |
+| Moscow expelled Yugoslavia, Mongolia and North Korea in 1947 and 1948 | "The Eastern bloc", below |
+| A Soviet civil war in 1949, begun by a movement of 2% strength (16th) | `te_late_start_stalins_order`; none in the 18th |
+| Private investors' money piled up, 883M in the United States by October 1950 | The main mod's PR 3024 |
+| Peasants went from 9% to 33% of Americans by 1952, and the Soviet Union's from 43% to 68% | Open: the workforce grows faster than the jobs |
 
 ## How to run
 
@@ -71,6 +83,8 @@ beside the real incomes.
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
+- **Incomes in the long games.** The mean distance from the real income against the US was .25 in February 1946, .31 in July
+  1947, .35 in January 1950 and .42 in February 1952 (the sixteenth game). The world may diverge; the first two years shouldn't.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
   the fourteenth and Switzerland's in every one. In the fourteenth's saves only 3 of 17 emptyings came with a change of method
   and 1 with a lack of cash. Where a center emptied, employers in the state paying a tenth more had hired far more people
@@ -78,15 +92,19 @@ beside the real incomes.
   shops and offices (`building_urban_center`) paid more in 11 of 14 emptyings and pleased clerks better in 12, by 60 to 320
   points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
   as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
-  worth about 200 since. If centers empty as often with that, it should come out.
+  worth about 200 since. In the sixteenth none emptied to August 1947, against 6 to 17 a game before, and 4 in six years.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
   with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. In the fifteenth Yugoslavia, Romania and
   Poland were expelled between April 7 and May 2 at a cohesion of 68, all three on friendly terms with Moscow, so neither
   relations nor cohesion is the reason. By the game's own scores none should have come near the 100 that expels a member. The
-  companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`). If friends are still expelled, the score isn't what
-  decides and the line should come out. All the members of January 1946 should still belong in August 1947.
+  companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`), in force since the seventeenth. In the eighteenth nobody was
+  expelled at a healthy cohesion, but it fell from 68 to 33 in 1946, a point a week, while the rural folk governed the USSR
+  alone: cohesion heads for 30 plus 0.7 of the leader's legitimacy. It fell again from August 1947, during the war with
+  Persia, to 14. Yugoslavia went in December 1947 at 37, Mongolia in March 1948 at 14. The cabinet is put back since
+  (`late_start_cabinets`) and the war shouldn't come. All the members of January 1946 should still belong in March 1948,
+  when the quarrel with Tito may begin.
 - **Conquests before 1951.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
   Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
   now it drops them monthly (`TE_LATE_START conquests dropped=` says how many). If such wars still come, the plan isn't
@@ -145,14 +163,16 @@ beside the real incomes.
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with
   high inflation, such as Mexico, Ecuador and Morocco, may break early.
-- **The loan.** As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
+- **The loan.** Offered in the eighteenth game, where Congress refused it (2 in 22). As the US, `event te_late_start.26`, then as Britain `te_late_start.27`: Britain's debt falls by about 9% of
   its GDP and America's gold by the same sum. `event te_late_start.30` as the Netherlands ties its rate to America's.
 - **Newfoundland.** As Canada, `event te_late_start.19`: the first option takes it in as an incorporated state. The second,
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they
   stand empty? If empty, raise `te_late_start_empty_farms`, or move Poles there by script.
 - **China.** Expect a civil war in about four games of five, mostly by the end of 1948 (`tools/estimate_china.py`); the first
-  version never broke in the sixteenth game. `TE_LATE_START China ending=N` says how it ended (the numbers are
+  version never broke in the sixteenth game. In the eighteenth attacks were ordered in 1947 and 1948 and the Communists gave way
+  both times within days, so the war begins the day after now. The one of June 1949 ended in a year: both sides fought revolts
+  as well, their war support fell by two thirds, and the AI made peace. `TE_LATE_START China ending=N` says how it ended (the numbers are
   in `te_late_start_china.txt`). When it comes to war: does it last one to four years, who wins, and does the United States join it? The strengths in
   `common/static_modifiers/te_late_start_china.txt` are guesses. If the Nationalists still win every game, raise Armed
   Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
