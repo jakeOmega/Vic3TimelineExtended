@@ -1,4 +1,4 @@
-"""``ch_set_political_model`` gives each governance principle the model the owner chose under Technocracy.
+"""``ch_set_political_model`` sorts law sets into the models the owner chose (2026-12-24).
 
 Technocracy (and Algorithmic Governance) says how a state is run, so it names the model over a monarchy or a
 republic. Council Republic, Corporate State, Theocracy and Neocameralism say whose the state is, so they are never
@@ -11,13 +11,16 @@ import re
 import unittest
 from pathlib import Path
 
-from test_country_is_fascist import Evaluator, law_parents, parse_block
+from test_country_is_fascist import FLAG_TRIGGERS, Evaluator, law_parents, parse_block, trigger_bodies
 from test_law_has_law_same_group import TOKEN, code
 
 ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
+MISC = ROOT / "common/scripted_triggers/misc_triggers.txt"
+COLLECTIVE = ROOT / "common/scripted_triggers/collective_governance_triggers.txt"
 LOC = ROOT / "localization/english/te_miscellaneous_l_english.yml"
-COMMUNIST, FASCIST, CORPORATIST, RELIGIOUS, MIXED, TECHNOCRATIC = 1, 3, 4, 8, 12, 13
+COMMUNIST, ANARCHIST, FASCIST, CORPORATIST, SOCIALIST, ABSOLUTIST, CONSTITUTIONAL = range(1, 8)
+RELIGIOUS, REACTIONARY, JUNTA, LIBERAL, MIXED, TECHNOCRATIC, REPUBLICAN = range(8, 15)
 EXPERT_RULE = ("law_technocracy", "law_algorithmic_governance")
 
 
@@ -27,17 +30,14 @@ class PoliticalModelTest(unittest.TestCase):
         text = code(EFFECTS)
         start = re.search(r"(?m)^ch_set_political_model = \{", text)
         cls.chain = parse_block(TOKEN.findall(text[start.end():]), 0)[0]
-        flags = ("ch_government_led_by_communists", "ch_has_regressive_laws")
-        # both are False here: no case below has a planned economy or a junta
-        bodies = {name: ["OR", "=", "{", "}"] for name in flags}
-        bodies["collective_governance_is_popular"] = ["OR", "=", "{", "}"]
+        bodies = {**trigger_bodies(MISC), **trigger_bodies(COLLECTIVE)}
+        bodies["ch_has_regressive_laws"] = ["OR", "=", "{", "}"]  # False: no case below has such a law
         cls.evaluator = Evaluator(bodies, law_parents())
 
-    def model(self, *laws):
-        return self._run(self.chain, frozenset(laws))
+    def model(self, *laws, left=False, fascists=False, communists=False):
+        return self._run(self.chain, frozenset(laws), dict(zip(FLAG_TRIGGERS, (left, fascists, communists))))
 
-    def _run(self, block, laws):
-        flags = {"ch_government_led_by_the_left": False, "ch_government_led_by_fascists": False}
+    def _run(self, block, laws, flags):
         for key, value in block:
             if key == "set_variable":
                 return int(dict(value)["value"])
@@ -45,7 +45,7 @@ class PoliticalModelTest(unittest.TestCase):
                 limit = next(v for k, v in value if k == "limit")
                 if not self.evaluator._all(limit, laws, flags):
                     continue
-            return self._run([item for item in value if item[0] != "limit"], laws)
+            return self._run([item for item in value if item[0] != "limit"], laws, flags)
         raise AssertionError("no branch set a model")
 
     def test_expert_rule_names_the_model_of_monarchies_and_republics(self):
@@ -62,14 +62,36 @@ class PoliticalModelTest(unittest.TestCase):
                 ("law_corporate_state", "law_state_religion", CORPORATIST),
                 ("law_theocracy", "law_state_religion", RELIGIOUS),
                 ("law_theocracy", "law_people_of_the_book", RELIGIOUS),
-                ("law_theocracy", "law_freedom_of_conscience", MIXED),
+                ("law_theocracy", "law_freedom_of_conscience", RELIGIOUS),
                 ("law_neocameralism", "law_state_religion", MIXED),
             ):
                 with self.subTest(power=power, governance=governance, church=church):
                     self.assertEqual(self.model(power, governance, church), want)
 
-    def test_ancestral_citizenship_still_comes_first(self):
-        self.assertEqual(self.model("law_technocracy", "law_theocracy", "law_state_religion", "law_ethnostate"), FASCIST)
+    def test_ancestral_citizenship_alone_is_not_fascist(self):
+        elected = ("law_parliamentary_republic", "law_universal_suffrage", "law_protected_speech", "law_ethnostate")
+        self.assertEqual(self.model(*elected), LIBERAL)
+        self.assertEqual(self.model(*elected, fascists=True), FASCIST)
+        self.assertEqual(self.model("law_monarchy", "law_landed_voting", "law_ethnostate"), CONSTITUTIONAL)
+        for power in ("law_autocracy", "law_bakufu", "law_single_party_state"):
+            self.assertEqual(self.model("law_monarchy", power, "law_ethnostate"), FASCIST, power)
+
+    def test_a_republic_without_elections_is_authoritarian(self):
+        for governance in ("law_presidential_republic", "law_parliamentary_republic", "law_direct_democracy"):
+            for power in ("law_autocracy", "law_neo_absolutism", "law_single_party_state"):
+                with self.subTest(governance=governance, power=power):
+                    self.assertEqual(self.model(governance, power), REACTIONARY)
+                    self.assertEqual(self.model(governance, power, "law_professional_army", "law_secret_police"), JUNTA)
+            self.assertEqual(self.model(governance, "law_oligarchy"), REPUBLICAN)
+
+    def test_a_council_republic_that_votes_is_socialist(self):
+        for power in ("law_universal_suffrage", "law_labour_suffrage", "law_wealth_voting"):
+            for citizenship in ("law_multicultural", "law_ethnostate"):
+                self.assertEqual(self.model("law_council_republic", power, citizenship, fascists=True), SOCIALIST)
+            self.assertEqual(self.model("law_council_republic", power, "law_command_economy"), COMMUNIST)
+        for power in ("law_single_party_state", "law_autocracy", "law_technocracy"):
+            self.assertEqual(self.model("law_council_republic", power, "law_cooperative_ownership"), COMMUNIST)
+        self.assertEqual(self.model("law_council_republic", "law_anarchy"), ANARCHIST)
 
     def test_the_legend_lists_the_models_in_the_scripts_order(self):
         text = LOC.read_text(encoding="utf-8-sig")

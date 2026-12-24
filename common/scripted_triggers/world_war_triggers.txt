@@ -19,6 +19,8 @@ country_is_democratic = {
 		has_law = law_type:law_presidential_republic
 		has_law = law_type:law_parliamentary_republic
 		has_law = law_type:law_monarchy
+		has_law = law_type:law_social_monarchy
+		has_law = law_type:law_direct_democracy # displayed as Collective Governance
 	}
 	NOR = {
 		has_law = law_type:law_single_party_state
@@ -26,11 +28,24 @@ country_is_democratic = {
 	}
 }
 
+# The second way in is the Communist political model's (ch_set_political_model):
+# a one-party command economy communists run (owner, 2026-12-24). The fascist
+# camp is tested first, so no country is in both.
 country_is_communist = {
-	has_law = law_type:law_council_republic
 	OR = {
-		has_law = law_type:law_command_economy
-		has_law = law_type:law_cooperative_ownership
+		AND = {
+			has_law = law_type:law_council_republic
+			OR = {
+				has_law = law_type:law_command_economy
+				has_law = law_type:law_cooperative_ownership
+			}
+		}
+		AND = {
+			has_law = law_type:law_single_party_state
+			has_law = law_type:law_command_economy
+			ch_government_led_by_communists = yes
+			NOT = { country_is_fascist = yes }
+		}
 	}
 }
 
@@ -370,8 +385,8 @@ ww_opposed_great_power_exists = {
 
 # ww_opposed_great_power_exists as one line of the entry's activation list,
 # which names our camp where it is the reason (an inactive entry's page shows
-# its possible list, never its status). A communist one-party state without
-# Council Republic counts as Authoritarian, which no camp opposes under the
+# its possible list, never its status). A one-party state that communists do
+# not run counts as Authoritarian, which no camp opposes under the
 # late unlock: the line says so, and its hover gives each camp's laws.
 # Scope: country
 ww_opposed_great_power_exists_tt = {

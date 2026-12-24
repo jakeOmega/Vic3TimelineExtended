@@ -341,13 +341,13 @@ and authoritarian oppose each other while neither has Combined Arms.
 
 | Camp | Laws |
 |---|---|
-| Democratic | Census Suffrage, Universal Suffrage, Liquid Democracy, Wealth Voting or Landed Voting; Presidential Republic, Parliamentary Republic or Monarchy; neither Single-Party State nor Autocracy |
-| Communist | Council Republic, with Command Economy or Cooperative Ownership |
+| Democratic | Census Suffrage, Universal Suffrage, Liquid Democracy, Wealth Voting or Landed Voting; Presidential Republic, Parliamentary Republic, Monarchy, Social Monarchy or Collective Governance; neither Single-Party State nor Autocracy |
+| Communist | Council Republic, with Command Economy or Cooperative Ownership; or Single-Party State with Command Economy when a Communist or Vanguardist group runs the government, unless the country is fascist |
 | Fascist | Corporate State with Single-Party State; or Autocracy or Single-Party State with Ancestral Citizenship; or Single-Party State with Cultural Citizenship; or Autocracy with Cultural Citizenship (the last two with the conditions below). Never under a Council Republic |
 | Authoritarian | Autocracy, Single-Party State or Oligarchy, when not communist or fascist |
 
-A one-party state with Command Economy is authoritarian, not communist, until it
-also enacts Council Republic.
+A one-party state with Command Economy that any other group runs is
+authoritarian, not communist, until it also enacts Council Republic.
 
 Cultural Citizenship is a common starting law, so it needs a condition. In a Single-Party State
 it makes a country fascist unless a left-wing group runs the government, and under Autocracy
