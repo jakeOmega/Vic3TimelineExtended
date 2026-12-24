@@ -894,7 +894,7 @@
 #
  covert_warfare.1.a:0 "Recall our operatives and apologize through back-channels"
  covert_warfare.1.b:0 "Deny everything. Our people were never there."
- covert_warfare.1.d:0 "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on."
+ covert_warfare.1.d:0 "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.[ROOT.GetCountry.GetCustom('te_radio_line')]"
  covert_warfare.1.d_abroad:0 "$covert_warfare.1.d$$covert_warfare.1.d_abroad_line$"
  covert_warfare.1.d_abroad_line:0 "\n\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time."
  covert_warfare.1.d_home:0 "$covert_warfare.1.d$$covert_warfare.1.d_home_line$"
