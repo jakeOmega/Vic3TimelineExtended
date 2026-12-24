@@ -542,6 +542,14 @@ te_late_start_settlements = {
 				exists = c:GBR
 			}
 			set_global_variable = te_late_start_sent_4
+			# The AI's review leaves India to this question (te_awaits_scripted_settlement)
+			if = {
+				limit = { c:HND ?= { is_subject_of = c:GBR } }
+				debug_log = "TE_SELF_CHECK OK late_start_india_asked"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_india_asked (British India was no longer Britain's when the partition came up. Fine if a player or a war freed it; otherwise find what did: the colonial empire review logs decol_ai_review freed)"
+			}
 			c:GBR = { trigger_event = { id = te_late_start.4 popup = yes } }
 		}
 		if = {

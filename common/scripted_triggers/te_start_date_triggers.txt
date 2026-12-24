@@ -10,3 +10,10 @@ te_past_start_date = {
 te_past_start_months = {
 	game_date > 1836.3.1
 }
+
+# Country scope (a subject). True while a later start still has a dated settlement to put to its overlord, such as the
+# partition of India, so that the AI's monthly review (decol_ai_subject_to_free) doesn't free it whole first. Only a
+# companion mod has any.
+te_awaits_scripted_settlement = {
+	always = no
+}

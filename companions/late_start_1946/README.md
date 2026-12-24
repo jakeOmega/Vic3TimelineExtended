@@ -3,8 +3,8 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. Four test games (December 23, 2026) played it without a
-crash, the last three to August 1947.
+events for the settlements that were still open and for NATO. Nine test games (December 23 and 24, 2026)
+played it without a crash, the last eight to August 1947.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -12,7 +12,7 @@ crash, the last three to August 1947.
 - `common/history/extra_history.txt` replaces the main mod's file of that name, which gives every country its 1836 laws.
   What a new system in the main mod adds there has to be added here too.
 - `debug.log` carries `TE_SELF_CHECK` lines whose names start with `late_start_`: some as the campaign opens, most after a
-  month, a few in March or April 1946, `late_start_punjab` in the month after India is divided, and `late_start_transfers`
+  month, a few in March or April 1946, `late_start_punjab` in the month after India is divided, `late_start_india_asked` when Britain is asked about that, and `late_start_transfers`
   in December 1946. The playtest list says what each means. `TE_LATE_START` lines say which rulers or laws did not hold. If `late_start_punjab` says BROKEN, take
   the `if` on `xCEAF5E` out of `te_late_start_partition_india`: Pakistan then keeps
   the state whole.
@@ -115,7 +115,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   `common/scripted_effects/te_late_start_systems.txt`. [docs/systems_method.md](docs/systems_method.md) has the figures
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
-  "after the start date" mean 1946.
+  "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
+  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies and Newfoundland.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.

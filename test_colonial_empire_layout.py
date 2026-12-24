@@ -776,6 +776,8 @@ class HoldingsTest(unittest.TestCase):
             self.assertIn(line, may)
         self.assertIn("liberty_desire >= 75", _block(self.triggers, "decol_ai_subject_to_free"))
         self.assertIn("liberty_desire >= 50", _block(self.triggers, "decol_ai_subject_to_raise"))
+        for name in ("decol_ai_subject_to_free", "decol_ai_subject_to_raise"):
+            self.assertIn("te_awaits_scripted_settlement = no", _block(self.triggers, name))
 
     def test_the_subject_snapshot(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")

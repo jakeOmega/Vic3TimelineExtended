@@ -9,3 +9,27 @@ te_past_start_date = {
 te_past_start_months = {
 	game_date > 1946.3.1
 }
+
+# Country scope (a subject). True until the question about it has been put to its overlord (te_late_start_settlements). In
+# the eighth and ninth test games the AI's monthly review freed British India whole weeks before Britain was asked about
+# the partition.
+te_awaits_scripted_settlement = {
+	OR = {
+		AND = {
+			c:HND ?= this
+			NOT = { has_global_variable = te_late_start_sent_4 }
+		}
+		AND = {
+			c:TRE ?= this
+			NOT = { has_global_variable = te_late_start_sent_3 }
+		}
+		AND = {
+			c:DEI ?= this
+			NOT = { has_global_variable = te_late_start_sent_9 }
+		}
+		AND = {
+			c:NEW ?= this
+			NOT = { has_global_variable = te_late_start_sent_18 }
+		}
+	}
+}

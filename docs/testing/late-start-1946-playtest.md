@@ -1,9 +1,10 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Eight test games had run by December 24, 2026, none with a
-crash: the first through 1946, the others to August 1947. In the eighth, all 29 late start self-checks were OK. Since
-then buildings have been resized again, vanilla's retired events moved to one file, and three rulers kept from an early
-end, which no game has shown yet. Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
+What only the game can show about `companions/late_start_1946`. Nine test games had run by December 24, 2026, none with a
+crash: the first through 1946, the others to August 1947. In the ninth, all late start self-checks were OK, vanilla's 20
+retired events were off, and Stalin, Tildy and Ho still ruled after a month. India was never divided in the eighth or
+ninth: the main mod's AI review of colonies freed it whole in May or June 1947, before Britain was asked. The review now
+leaves it alone until then, which no game has shown yet. Pakistan should be founded in June 1947.
 
 ## How to run
 
@@ -31,21 +32,27 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
 | `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
+| `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
 
 `TE_LATE_START census` lines give each country's GDP, people, living standards, idle workers and peasants, and the
-`prices`, `levels` and `staffed` lines the markets of six big economies. `tools/read_census.py <every debug.log>` sets them
+`prices`, `levels` and `staffed` lines the markets of six big economies and four small ones. `tools/read_census.py <every debug.log>` sets them
 beside the real incomes.
 
 ## Look for
 
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
   Peasants rise in every big country's first year as its subsistence farms fill.
-- **Incomes against the US.** The buildings were resized after the eighth game (`data/measured.csv`). In February 1946
-  China should come out about 1.3 times too rich, India 1.15 and Japan 1.2 (1.46, 1.30 and 1.32 in the eighth game).
+- **Incomes against the US.** In the ninth game, by July 1947: Britain 1.16, the USSR 1.17, France 0.94, Italy 0.98, Japan
+  1.29, India 1.08, China 1.13 (1.0 is right). `data/measured.csv` still holds the eighth game's, which the buildings
+  were sized by.
+- **Small countries that collapse.** In the ninth game Switzerland's GDP fell from 12.0M in February 1946 to 2.4M in July and
+  came back to 9.8M a year later; its standard of living went from 19.8 to 12.6. Venezuela, Paraguay and Bolivia fell too.
+  Nothing in that game's logs says why. The `TE_LATE_START prices` and `staffed` lines now cover the four: look for goods
+  at +75% or more.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
@@ -55,7 +62,7 @@ beside the real incomes.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
   India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
   the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
-- **Idle workers.** In July 1947 of the eighth game, 11% in China, 18% in Indonesia and 14% in the British zone. Factories
+- **Idle workers.** In July 1947 of the ninth game, 12% in China, 18% in Indonesia and 13% in the British zone. Factories
   now go where people are left over, and `te_late_start_add_farmland` gives land for the rest. The `TE_LATE_START idle` lines
   say where any are left, and whether they have free farmland.
 - **Gold mines.** The Rand's are made by using up vanilla's gold fields (`force_resource_depletion`), which no game has tried.

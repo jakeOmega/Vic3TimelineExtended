@@ -854,6 +854,13 @@ class SystemsTest(unittest.TestCase):
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
 
+    def test_the_start_date_file_has_every_trigger_of_the_file_it_replaces(self):
+        path = "common/scripted_triggers/te_start_date_triggers.txt"
+        main, ours = ((root / path).read_text(encoding="utf-8-sig") for root in (REPO, MOD))
+        names = re.findall(r"^(\w+) = \{", main, re.M)
+        self.assertIn("te_awaits_scripted_settlement", names)
+        self.assertEqual(names, re.findall(r"^(\w+) = \{", ours, re.M))
+
     def test_replaced_vanilla_events_are_read_after_vanillas(self):
         """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
         stubs = [p for p in (MOD / "events").rglob("*.txt") if "retired_events" in p.name]

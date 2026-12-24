@@ -92,6 +92,7 @@ te_late_start_partition_india = {
 	te_late_start_trading_houses = { STATE = STATE_BOMBAY TAG = HND LEVELS = 40 }
 	te_late_start_trading_houses = { STATE = STATE_SINDH TAG = PAK LEVELS = 10 }
 	te_late_start_trading_houses = { STATE = STATE_EAST_BENGAL TAG = PAK LEVELS = 10 }
+	debug_log = "TE_LATE_START India partitioned [TimeKeeper.GetCurrentDate.GetString]"
 }
 
 # Global scope: gives TAG's part of STATE this many trade centers, unless it has some
