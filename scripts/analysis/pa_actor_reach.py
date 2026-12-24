@@ -63,7 +63,7 @@ import csv
 import functools
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -419,6 +419,7 @@ class World:
         self.var_types: dict[str, set] = collections.defaultdict(set)
         self.list_types: dict[str, set] = collections.defaultdict(set)
         self._pattern_cache: dict[str, list] = {}
+        self._planted_on: World | None = None    # the world this one is a copy of, with definitions planted (planted)
         self._creating = None
         self.call_args: dict[str, list] = collections.defaultdict(list)
         self.arg_callers: dict[str, set] = collections.defaultdict(set)
@@ -462,7 +463,10 @@ class World:
             rx = re.compile("^" + re.sub(r"\\\$[A-Za-z_]+\\\$", "[A-Za-z0-9_]+", re.escape(word)) + "$")
             prefix = word.split("$", 1)[0]
             ok = word.count("$") >= 2 and len(prefix) >= 6
-            self._pattern_cache[word] = [n for n in self.by_name if n.startswith(prefix) and rx.match(n)] if ok else []
+            base = self._planted_on
+            names, known = (self.by_name, []) if base is None else (
+                [n for n in self.by_name if n not in base.by_name], base.pattern(word))
+            self._pattern_cache[word] = [*known, *(n for n in names if n.startswith(prefix) and rx.match(n))] if ok else []
         return self._pattern_cache[word]
 
     @staticmethod
@@ -969,6 +973,8 @@ class Model:
     engine: Engine
     defs: dict
     world: World
+    # the reaches run over it (walked), which go when it does; a copy with planted definitions starts with none
+    reaches: dict = field(default_factory=dict, init=False, repr=False, compare=False)
 
     @property
     def pa_defs(self):
@@ -1000,12 +1006,12 @@ def planted(m: Model, texts: dict) -> Model:
     """A copy of the model with the definitions of texts ({path relative to the root: text}, each under
     common/scripted_effects, scripted_triggers or script_values) beside its own, or in place of one of the same name,
     for a test to plant a definition and run a reach over it. Each planted definition's scope is its comment's
-    (scope_from_comment), unclassified otherwise; the shared model, its world and its caches are untouched."""
+    (scope_from_comment), unclassified otherwise; the shared model, its world and its reaches are untouched."""
     import copy
     import dataclasses
     world = copy.copy(m.world)
     world.by_name = collections.defaultdict(list, m.world.by_name)
-    world._pattern_cache = {}
+    world._pattern_cache, world._planted_on = {}, m.world
     defs = dict(m.defs)
     for rel, text in texts.items():
         kind = next(k for folder, k in _PLANT_KINDS.items() if f"/{folder}/" in f"/{rel}")
@@ -1511,6 +1517,16 @@ class Reach:
                 self.walk(c.val, scope, stack, args, chain)
 
 
+def walked(m: Model, roots: dict, side: str = "movement", kind=Reach) -> Reach:
+    """The reach (`kind`: Reach or a subclass taking a model and a side) from the roots on a side, run once for a model:
+    several checks read the same one, and a run takes seconds. Read it; don't run it on."""
+    key = (kind, side, tuple(roots.items()))
+    if key not in m.reaches:
+        r = m.reaches[key] = kind(m, side)
+        r.run(roots)
+    return m.reaches[key]
+
+
 def writers_index(m: Model, scopes=(ACTOR, MOVEMENT, "?")) -> dict:
     """{variable: definitions that give it a value on an actor-like scope (a company, a political movement or one
     unknown; the container side adds a container)}."""
@@ -1624,8 +1640,8 @@ def reach_findings(m: Model, roots: dict, side: str = "movement") -> list:
     which follows the kind gate's side), never that a writer was entered at all: te_pa_row_sync is entered through its
     movement branch, and a field only its firm branch writes is not written on the movement's path (the chassis S3;
     S2's review)."""
-    r = Reach(m, side)
-    found = r.run(roots)
+    r = walked(m, roots, side)
+    found = list(r.findings.values())
     if side == "container":
         own, bound, who = CA_PREFIXES, container_bound, "a container actor"
         writers = writers_index(m, (ACTOR, MOVEMENT, CONTAINER, "?"))
@@ -1711,8 +1727,8 @@ class _FieldReach(Reach):
     """The movement reach, recording each variable written on the actor (THIS, or a reference that may hold it) and each
     removal there, by the definition that does it (a removal through te_pa_drop counts as its caller's)."""
 
-    def __init__(self, m: Model):
-        super().__init__(m, "movement")
+    def __init__(self, m: Model, side: str = "movement"):
+        super().__init__(m, side)
         self.field_writes: dict = {}         # name -> {definition: chain}
         self.field_removes: set = set()      # (name, definition)
 
@@ -1736,8 +1752,7 @@ def record_field_findings(m: Model, roots: dict, mirror, derived, staged) -> lis
     or one in two, is a Finding of kind "record_field"; a staged field a definition writes and does not remove, of kind
     "staged". An entry ending in "*" classes every field its prefix begins (a record kept one an interest group,
     te_pa_pu_ig_*, whose groups are the game's, not the config's)."""
-    r = _FieldReach(m)
-    r.run(roots)
+    r = walked(m, roots, kind=_FieldReach)
     lists = {"mirror": set(mirror), "derived": set(derived), "staged": set(staged)}
     found = []
     for name, wheres in sorted(r.field_writes.items()):
@@ -1806,14 +1821,15 @@ class _CallSpy(Reach):
         pass
 
 
-def enters_ca_findings(m: Model) -> list:
+def enters_ca_findings(m: Model, names=None) -> list:
     """A call into a container actor's own definitions (te_pa_ca_*) from a firm's side or a movement's (each Private
     Actors definition not the container's own, walked once on each side, so each skips the te_pa_is_ca = yes side of a
     kind gate): outside a container's scope (a walk over a list of them, a saved container actor), or, for the
-    country's steps (COUNTRY_CA_ENTRIES), a country's scope. A Finding of kind "enters_ca"."""
+    country's steps (COUNTRY_CA_ENTRIES), a country's scope. A Finding of kind "enters_ca". names: read only the
+    definitions of these names (a test's planted one: each is walked alone, so the others' findings don't change)."""
     found = []
     for d in m.pa_defs:
-        if d.name.startswith(CA_PREFIXES):
+        if d.name.startswith(CA_PREFIXES) or (names is not None and d.name not in names):
             continue
         for side in ("firm", "movement"):
             r = _CaCallSpy(m, side)
@@ -1907,8 +1923,7 @@ def text_set(m: Model, roots: dict, gui_roots, loc: dict | None = None, types: d
     import gui_test_helpers as g
     root = str(m.root)
     loc = g.load_loc(str(m.root / "localization" / "english")) if loc is None else loc
-    r = Reach(m, side)
-    r.run(roots)
+    r = walked(m, roots, side)
     custom = g.custom_loc(root)
     custom[LEDGER_LINE] = sorted(k for k in custom.get(LEDGER_LINE, ())
                                  if k == "te_pa_ledger_verb_unknown"
@@ -2353,8 +2368,7 @@ def actor_store_findings(m: Model, roots: dict, ref_kinds: dict, side: str = "mo
     actor in is in the kind table as that kind ("movement", "container") or "either" (a Finding of kind "kind_table"
     where it is missing or says another), so a reference a slice opens to an actor is classed when it is opened; and
     every row of the table names a kind of KINDS."""
-    r = _StoreReach(m, side)
-    r.run(roots)
+    r = walked(m, roots, side, _StoreReach)
     found = []
     for (kind, name), chain in sorted([(("scope", n), c) for n, c in r.saved_actor.items()]
                                       + [(("var", n), c) for n, c in r.var_actor.items()]):
@@ -2431,9 +2445,9 @@ def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: d
     "company" in a firm's own; inside a block that changes scope it is unknown. A walk over te_pa_rows, te_pa_ma_rows or
     te_pa_ca_rows gives its rows' te_pa_r_firm that list's kind. texts: {path relative to the root: text} whose
     definitions are read instead of the mod's (a test plants one)."""
-    r = Reach(m, side)
-    r.run(roots)
+    r = walked(m, roots, side)
     either = {f"{k}:{n}" for (k, n), kind in ref_kinds.items() if kind in ("either", "movement", "container")}
+    names_either = re.compile(rf"(?<![\w:])(?:{'|'.join(map(re.escape, sorted(either))) or '(?!)'})\b")
     found: list = []
     defs = m.pa_defs
     if texts is not None:
@@ -2447,9 +2461,8 @@ def kind_compare_table_findings(m: Model, roots: dict, ref_kinds: dict, texts: d
     for d in defs:
         if d.kind not in ("effect", "trigger", "value", "custom_loc", "sgui", "on_action"):
             continue
-        flat = _flat(d.node)
         reached = d.name in r.reached
-        if not reached and not any(re.search(rf"(?<![\w:]){re.escape(e)}\b", flat) for e in either):
+        if not reached and not names_either.search(_flat(d.node)):
             continue
         if d.name.startswith(MA_PREFIXES):
             this = "movement"

@@ -741,6 +741,10 @@ gw_remove_aerosol_injection_button = {
 	visible = {
 		is_ai = yes
 		gw_policy_aerosol_injection_active = yes
+		OR = {
+			gw_aerosol_winding = no
+			in_default = yes
+		}
 	}
 
 	# Repeal only once the climate will has fallen gw_ai_repeal_band below the
@@ -763,7 +767,21 @@ gw_remove_aerosol_injection_button = {
 
 	possible = { gw_possible_remove_aerosol_injection = yes }
 
-	effect = { gw_effect_remove_aerosol_injection = yes }
+	# With te_geoengineering_politics_on it winds its haze down instead, unless
+	# it is in default or flies none.
+	effect = {
+		if = {
+			limit = {
+				te_geoengineering_politics_on = yes
+				in_default = no
+				gw_aerosol_own_effort > 0
+			}
+			gw_effect_aerosol_wind_down = yes
+		}
+		else = {
+			gw_effect_remove_aerosol_injection = yes
+		}
+	}
 }
 
 gw_capture_standard_button = {

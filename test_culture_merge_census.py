@@ -44,9 +44,16 @@ def script_of(raw):
     return "\n".join(line.split("#", 1)[0].rstrip() for line in raw.splitlines())
 
 
+_TEXTS = {}
+
+
 def text_of(path):
-    """A script file's text without the BOM and without comments."""
-    return script_of(path.read_text(encoding="utf-8-sig"))
+    """A script file's text without the BOM and without comments, read once for each version of the file."""
+    stat = path.stat()
+    key = (path, stat.st_mtime_ns, stat.st_size)
+    if key not in _TEXTS:
+        _TEXTS[key] = script_of(path.read_text(encoding="utf-8-sig"))
+    return _TEXTS[key]
 
 
 def in_place(text):

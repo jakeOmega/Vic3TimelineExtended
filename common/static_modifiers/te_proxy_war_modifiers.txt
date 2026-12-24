@@ -1,0 +1,20 @@
+﻿# Proxy and asymmetric warfare (docs/systems/mod_systems/proxy_war.md).
+
+# On a client, x te_px_arms_mult, two months at a time (te_px_refresh_client).
+te_px_foreign_arms_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_offense_mult = 0.05
+	unit_defense_mult = 0.05
+}
+
+# On a backer that stopped when told to (te_px.3.a).
+te_px_yielded_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.02
+}
+
+# On a country whose demand was refused (te_px.3.b).
+te_px_defied_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}

@@ -1,0 +1,326 @@
+"""Geoengineering's temperature to hold (te_geoengineering_politics_on).
+
+Design: docs/superpowers/specs/2026-12-24-geoengineering-politics-design.md. The
+script values are run as written, with the switch forced on, against a Python
+model of the rule: each deployer flies only while the world is warmer than its
+goal, the aerosols hide at most 2 °C, and the efforts pay for exactly the haze
+that flies. Nothing in the engine would notice a bill that pays for a haze
+nobody flies, or a goal button whose hover promises another temperature.
+"""
+
+import itertools
+import math
+import re
+import unittest
+from pathlib import Path
+
+from test_space_race_soft_cap import _parse
+from test_tax_code_rule import load
+
+ROOT = Path(__file__).resolve().parent
+GOAL = "common/script_values/gw_aerosol_goal_values.txt"
+AEROSOL = "common/script_values/global_warming_aerosol_values.txt"
+COST = "common/script_values/global_warming_cost_values.txt"
+EFFECTS = "common/scripted_effects/global_warming_effects.txt"
+TRIGGERS = "common/scripted_triggers/global_warming_triggers.txt"
+SWITCH = "te_geoengineering_politics_on"
+GOALS = (0.5, 1.0, 1.5, 2.0, 2.5, 3.0)
+CAP = 2.0
+WORLD = 1000.0
+
+
+def _text(path):
+    return (ROOT / path).read_text(encoding="utf-8-sig")
+
+
+def _loc(key):
+    for path in sorted((ROOT / "localization/english").glob("*_l_english.yml")):
+        m = re.search(rf'(?m)^ {re.escape(key)}:\d+ "(.*)"', path.read_text(encoding="utf-8-sig"))
+        if m:
+            return m.group(1)
+    raise AssertionError(f"no loc for {key}")
+
+
+def _bodies(path):
+    return {key: body for key, _, body in _parse(_text(path))}
+
+
+class World:
+    """A fail-closed evaluator of the script values, for one country in one
+    world: `given` fixes values the engine or another file supplies."""
+
+    COMPARE = {"<": lambda a, b: a < b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b,
+               ">=": lambda a, b: a >= b, "=": lambda a, b: a == b}
+    VALUES = {**_bodies(AEROSOL), **_bodies(GOAL), **_bodies(COST)}
+
+    def __init__(self, warming, globals_=None, variables=None, dust=0.0, switch=True, given=None):
+        self.globals = dict(globals_ or {})
+        if dust:
+            self.globals["gw_g_reflector_nuclear"] = dust
+        self.vars = dict(variables or {})
+        self.switch = switch
+        self.given = {"gw_unmasked_temperature": warming, **(given or {})}
+
+    def number(self, token):
+        if isinstance(token, list):
+            return self.run(token)
+        try:
+            return float(token)
+        except ValueError:
+            pass
+        if token.startswith("var:"):
+            return float(self.vars[token[4:]])       # KeyError: an unguarded read
+        if token.startswith("global_var:"):
+            return float(self.globals[token[11:]])
+        if token in self.given:
+            return float(self.given[token])
+        return self.number(self.VALUES[token])
+
+    def holds(self, body):
+        for key, op, value in body:
+            if key == "has_variable":
+                ok = value in self.vars
+            elif key == "has_global_variable":
+                ok = value in self.globals
+            elif key == SWITCH:
+                ok = self.switch == (value == "yes")
+            elif key == "gw_country_in_monsoon_region":
+                ok = self.given.get(key, False) == (value == "yes")
+            elif key == "capital":
+                ok = self.holds(value)
+            else:
+                ok = self.COMPARE[op](self.number(key), self.number(value))
+            if not ok:
+                return False
+        return True
+
+    def run(self, body):
+        x, taken = 0.0, False
+        for key, _, value in body:
+            if key in ("if", "else_if", "else"):
+                if key == "if":
+                    taken = False
+                if taken:
+                    continue
+                limit = [v for k, _, v in value if k == "limit"]
+                if limit and not self.holds(limit[0]):
+                    continue
+                taken = True
+                x = self.steps(x, [t for t in value if t[0] != "limit"])
+            else:
+                x = self.steps(x, [(key, "=", value)])
+        return x
+
+    def steps(self, x, body):
+        for key, _, value in body:
+            if key == "value":
+                x = self.number(value)
+            elif key == "add":
+                x += self.number(value)
+            elif key == "subtract":
+                x -= self.number(value)
+            elif key == "multiply":
+                x *= self.number(value)
+            elif key == "divide":
+                x /= self.number(value)              # ZeroDivisionError: an unguarded one
+            elif key == "min":
+                x = max(x, self.number(value))
+            elif key == "max":
+                x = min(x, self.number(value))
+            elif key == "round":
+                x = float(math.floor(x + 0.5 + 1e-9))
+            elif key == "ceiling":
+                x = float(math.ceil(x - 1e-9))
+            elif key == "floor":
+                x = float(math.floor(x + 1e-9))
+            else:
+                raise AssertionError(f"unknown step {key}")
+        return x
+
+
+def _gdps(capacities):
+    """The counts' globals for six capacities in degrees (5 °C a whole world GDP)."""
+    counts = {f"gw_g_aerosol_gdp_{i}": c / 5 * WORLD for i, c in enumerate(capacities, 1)}
+    return {"gw_g_gdp_sum": WORLD, **counts}
+
+
+def _efforts(world):
+    """gw_aerosol_store_effort_effect as each call runs it."""
+    effect = _text(EFFECTS)
+    body = effect[effect.index("gw_aerosol_store_effort_effect = {"):]
+    body = body[body.index("value = {") :]
+    body = body[: body.index("\n\t\t}") + 4]
+    calls = re.findall(r"gw_aerosol_store_effort_effect = \{ N = (\d) ABOVE = ([\d.]+) AT = ([\d.]+) \}", effect)
+    out = []
+    for n, above, at in calls:
+        script = body.replace("$N$", n).replace("$ABOVE$", above).replace("$AT$", at)
+        out.append(world.run(_parse(script)[0][2]))
+    return out
+
+
+def _step(warming, capacities, dust=0.0):
+    """One monthly step: the target, the settled temperature and the efforts."""
+    world = World(warming, _gdps(capacities), dust=dust)
+    world.globals["gw_g_aerosol_target"] = world.number("gw_aerosol_target_value")
+    world.globals["gw_g_aerosol_settled"] = world.number("gw_aerosol_settled_value")
+    efforts = _efforts(world)
+    for i, e in enumerate(efforts, 1):
+        world.globals[f"gw_g_aerosol_effort_{i}"] = e
+    return world, world.globals["gw_g_aerosol_target"], world.globals["gw_g_aerosol_settled"], efforts
+
+
+GRID = [(t, caps) for t in (0.0, 0.4, 1.0, 1.23, 2.0, 2.77, 3.0, 4.5)
+        for caps in itertools.product((0.0, 0.31, 1.4), repeat=6) if sum(caps)][::5]
+
+
+class TargetTest(unittest.TestCase):
+    def test_the_grid_against_the_model(self):
+        for warming, caps in GRID:
+            _, target, settled, efforts = _step(warming, caps)
+            reach = [min(sum(caps[: i + 1]), warming - g) for i, g in enumerate(GOALS)]
+            model = min(CAP, max(0.0, *reach))
+            where = (warming, caps)
+            self.assertAlmostEqual(target, model, delta=0.0051, msg=where)
+            self.assertAlmostEqual(settled, warming - target, places=6, msg=where)
+            # The bill pays for exactly the haze that flies.
+            self.assertAlmostEqual(sum(e * c for e, c in zip(efforts, caps)), target, delta=0.011, msg=where)
+            for goal, cap, effort in zip(GOALS, caps, efforts):
+                self.assertTrue(0 <= effort <= 1, where)
+                if cap and goal > settled + 0.01:
+                    self.assertEqual(effort, 0, where)       # content with the world: standing by
+            flying = [g for g, c in zip(GOALS, caps) if c]
+            if target:
+                self.assertGreaterEqual(settled, min(flying) - 0.0051, where)
+
+    def test_the_lowest_goal_that_can_be_reached_sets_the_temperature(self):
+        # A cold-loving two degrees against a mild three: the first flies alone.
+        _, target, settled, efforts = _step(3.0, (0, 1.9, 0, 0, 0, 1.0))
+        self.assertEqual((target, settled), (1.9, 1.1))
+        self.assertEqual((efforts[1], efforts[5]), (1, 0))
+
+    def test_the_cap_is_shared_by_the_classes_short_of_their_goal(self):
+        _, target, settled, efforts = _step(4.5, (3.0, 1.0, 0, 0, 0, 0))
+        self.assertEqual((target, settled), (2.0, 2.5))
+        self.assertEqual(efforts[:2], [0.5, 0.5])
+
+    def test_dust_spares_the_fleet(self):
+        """A nuclear war's dust hides warming too, so the haze has less to do."""
+        _, target, settled, _ = _step(3.0, (0, 0, 2.0, 0, 0, 0), dust=1.0)
+        self.assertEqual((target, settled), (0.5, 1.5))
+
+    def test_the_mask_is_not_read(self):
+        """The target can't chase its own effect."""
+        for name in ("gw_aerosol_goal_target_value", "gw_aerosol_settled_value", "gw_aerosol_goal_warming"):
+            self.assertNotIn("gw_aerosol_mask", str(World.VALUES[name]))
+
+
+class CountryTest(unittest.TestCase):
+    def test_the_bill_follows_the_effort_and_the_switch(self):
+        world, *_ = _step(2.0, (0, 0, 2.0, 0, 0, 0))
+        world.vars["gw_aerosol_goal"] = 3
+        world.given["gdp"] = 5200.0
+        self.assertAlmostEqual(world.number("gw_aerosol_own_effort"), 0.25)
+        self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 0.25)
+        world.switch = False
+        self.assertAlmostEqual(world.number("gw_aerosol_cost_now_value"), 1.0)
+
+    def test_the_hover_is_what_happens(self):
+        """gw_aerosol_settled_if_<k> against a step run with the country there."""
+        others = (0.3, 0, 0.6, 0, 0, 0.4)
+        own = 0.8
+        for warming in (1.2, 2.4, 3.6):
+            for now, then in itertools.product(range(1, 7), repeat=2):
+                caps = list(others)
+                caps[now - 1] += own
+                world, *_ = _step(warming, caps)
+                world.vars.update(gw_aerosol_counted_class=now, gw_aerosol_counted_gdp=own / 5 * WORLD)
+                world.given["gdp"] = own / 5 * WORLD
+                moved = list(others)
+                moved[then - 1] += own
+                self.assertAlmostEqual(world.number(f"gw_aerosol_settled_if_{then}"), _step(warming, moved)[2],
+                                       delta=0.0051, msg=(warming, now, then))
+
+    def test_adopting_flies_and_an_older_haze_keeps_its_climate(self):
+        for warming in (1.0, 1.3, 1.5, 2.2, 3.4, 5.0):
+            goal = World(warming).number("gw_aerosol_default_class") / 2
+            self.assertLess(goal, warming)
+        # T 2.2 under a 1.0 haze settles at 1.2: the goal is 1.0, not the default 2.0.
+        world = World(2.2, {"gw_g_aerosol_target": 1.0})
+        self.assertEqual(world.number("gw_aerosol_seed_class"), 2)
+
+    def test_the_wind_down_ends_after_its_years(self):
+        world, *_ = _step(3.0, (0, 0.9, 0, 0, 0, 0))
+        world.vars["gw_aerosol_goal"] = 2
+        step = world.number("gw_aerosol_wind_step_value")
+        world.vars.update(gw_aerosol_wind_step=step, gw_aerosol_wind=world.number("gw_aerosol_own_effort"))
+        years = World.VALUES["gw_aerosol_wind_years"]
+        self.assertEqual(world.number("gw_aerosol_wind_years_left"), float(years))
+        months = 0
+        while world.vars["gw_aerosol_wind"] > 1e-9:
+            world.vars["gw_aerosol_wind"] -= step
+            months += 1
+        self.assertEqual(months, 12 * int(years))
+        self.assertIn(f"#v {years}#! years", _loc("gw_aerosol_wind_down_tt"))
+
+    def test_preferences_follow_the_capitals_record(self):
+        for heat, winter, monsoon, pref in ((30.4, 14, False, 1.0), (27.6, 4, False, 1.5), (25.4, 5, False, 2.0),
+                                            (25.7, -7, False, 2.5), (33.9, 14, True, 1.5)):
+            world = World(3.0, given={"te_climate_heat_index": heat, "te_climate_winter_mean": winter,
+                                      "gw_country_in_monsoon_region": monsoon})
+            self.assertEqual(world.number("gw_aerosol_pref_value"), pref, heat)
+
+
+class ObjectionTest(unittest.TestCase):
+    def test_the_gap_reads_the_felt_climate_without_the_dust(self):
+        world = World(3.0, {"gw_g_aerosol_mask": 2.5}, {"gw_aerosol_pref": 2.5}, dust=1.0)
+        self.assertAlmostEqual(world.number("gw_aerosol_cold_gap"), 1.0)     # 1.5 of haze: felt 1.5
+
+    def test_the_figures_in_the_hover(self):
+        values = load(GOAL)
+        self.assertIn(f"#v {values['gw_aerosol_objection_min_gap']} °C#!", _loc("gw_aerosol_state_tt"))
+        self.assertIn(f"#R {-int(values['gw_aerosol_objection_per_degree'])}#!", _loc("gw_aerosol_state_tt"))
+        self.assertIn("At full effort the haze costs 1% of GDP", _loc("gw_aerosol_state_tt"))
+
+    def test_one_charge_a_year_never_at_a_click(self):
+        text = _text(EFFECTS)
+        self.assertEqual(text.count("value = gw_aerosol_objection_loss"), 1)
+        year = text[text.index("gw_aerosol_objections_year_effect = {"):]
+        year = year[: year.index("\n}")]
+        self.assertIn("NOT = { THIS = scope:gw_aerosol_deployer }", year)
+        self.assertIn("remove_variable = gw_aerosol_flown", year)
+
+
+class WiringTest(unittest.TestCase):
+    def test_the_switch_is_one_trigger(self):
+        self.assertIn(load(TRIGGERS)[SWITCH], ({"always": "no"}, {"always": "yes"}))
+
+    def test_off_the_target_and_the_objections_are_the_old_ones(self):
+        world = World(3.0, {**_gdps((0,) * 6), "gw_g_aerosol_gdp": 200.0}, switch=False)
+        self.assertEqual(world.number("gw_aerosol_target_value"), 1.0)
+        text = _text(EFFECTS)
+        update = text[text.index("gw_aerosol_update_mask_effect = {"):]
+        update = update[: update.index("\n}")]
+        self.assertRegex(update, r"gw_aerosol_deployers > 0\s*te_geoengineering_politics_on = no")
+
+    def test_the_effort_calls_are_the_goals(self):
+        calls = re.findall(r"gw_aerosol_store_effort_effect = \{ N = (\d) ABOVE = ([\d.]+) AT = ([\d.]+) \}",
+                           _text(EFFECTS))
+        self.assertEqual([(int(n), float(a), float(b)) for n, a, b in calls],
+                         [(i, g + 0.006, g - 0.006) for i, g in enumerate(GOALS, 1)])
+        for i, goal in enumerate(GOALS, 1):
+            self.assertIn(f"{goal}", _loc(f"gw_aerosol_goal_{i}"))
+            self.assertIn(f"#v {goal} °C#!", _loc(f"gw_aerosol_goal_{i}_tt"))
+
+    def test_the_step_order(self):
+        text = _text(EFFECTS)
+        update = text[text.index("gw_aerosol_update_mask_effect = {"):]
+        self.assertLess(update.index("name = gw_g_aerosol_target value"), update.index("gw_aerosol_goal_step_effect"))
+        step = text[text.index("gw_aerosol_goal_step_effect = {\n"):]
+        step = step[: step.index("\n}")]
+        order = [step.index(x) for x in ("gw_g_aerosol_settled", "N = 6", "gw_aerosol_objections_year_effect",
+                                         "gw_aerosol_deployer_month_effect")]
+        self.assertEqual(order, sorted(order))
+
+
+if __name__ == "__main__":
+    unittest.main()

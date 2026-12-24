@@ -32,6 +32,7 @@ COSTS = {
     "sr_colonial_garrisons": ("garrison", 200),
     "sr_strike_settlement": ("strike", 500),
     "sr_dome_breach_repairs": ("breach", 1000),
+    "sr_earth_imports": ("imports", 20),
 }
 # The three the entry declared: their units' count and its gate.
 COUNTED = {"upkeep": "sr_mod_upkeep_levels", "supply": "sr_free_supply_count", "garrison": "sr_garrison_count"}
@@ -186,7 +187,10 @@ class ValueTest(unittest.TestCase):
         for key, _ in COSTS.values():
             with self.subTest(key=key):
                 self.assertIn(f"add = {{ value = sr_ccost_{key}_units multiply = sr_ccost_{key}_lc }}", total)
-        self.assertEqual(total.count("add = {"), len(COSTS))
+        # The imports only past what the exports pay for, at the good's base price.
+        self.assertIn("if = { limit = { sr_ccost_imports_units > 0 } add = { value = sr_econ_exports_now divide = -200 "
+                      "add = { value = sr_ccost_imports_units multiply = sr_ccost_imports_lc } min = 0 } }", total)
+        self.assertEqual(total.count("add = {"), len(COSTS) + 1)
         self.assertEqual(_flat(_block(self.values, "sr_ccost_lc_now")),
                          "value = 0 if = { limit = { has_variable = sr_ccost_lc } value = var:sr_ccost_lc }")
 
@@ -301,7 +305,7 @@ class LocTest(unittest.TestCase):
     def test_each_desc_gives_its_amount_and_none_says_throughput_or_a_share(self):
         for modifier, (_, lc) in COSTS.items():
             with self.subTest(modifier=modifier):
-                desc = _loc(f"{modifier}_desc")
+                desc = _loc(f"{modifier}_desc")  # the imports' unit is a thousand people
                 self.assertIn(f"#v {lc:,}#! Launch Capacity a week", desc)
                 self.assertNotIn("throughput", desc)
                 self.assertNotIn("base Launch Capacity", desc)

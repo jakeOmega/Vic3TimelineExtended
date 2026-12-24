@@ -75,10 +75,13 @@ class TestBackerStake(unittest.TestCase):
             self.assertIn(f"remove_variable = {var}", self.settle)
 
     def test_leak_on_capital_and_neighbours(self):
-        self.assertEqual(self.settle.count("name = decol_arms_leak_modifier"), 2)
-        self.assertEqual(self.settle.count("remove_modifier = decol_arms_leak_modifier"), 2)
-        self.assertIn("every_neighbouring_state", self.settle)
-        self.assertEqual(self.settle.count("name = decol_arms_leak value = decol_stake_leak_now"), 2)
+        self.assertIn("decol_leave_arms_behind = yes", self.settle)
+        leak = _block(_read("common/scripted_effects/decolonization_war_effects.txt"),
+                      r"^decol_leave_arms_behind\s*=\s*\{")
+        self.assertEqual(leak.count("name = decol_arms_leak_modifier"), 2)
+        self.assertEqual(leak.count("remove_modifier = decol_arms_leak_modifier"), 2)
+        self.assertIn("every_neighbouring_state", leak)
+        self.assertEqual(leak.count("name = decol_arms_leak value = decol_stake_leak_now"), 2)
 
     def test_free_rebels_owe_the_backer(self):
         self.assertIn("set_owes_obligation_to = { country = scope:decol_stake_backer setting = yes }", self.settle)

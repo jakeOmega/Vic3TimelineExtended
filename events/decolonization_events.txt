@@ -3604,44 +3604,7 @@ decolonization_events.24 = {
 		# whoever holds them now.
 		var:decol_iw_stake_state ?= {
 			save_scope_as = decol_stake_state
-			remove_modifier = decol_arms_leak_modifier
-			add_modifier = {
-				name = decol_arms_leak_modifier
-				multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
-				days = decol_stake_leak_days
-				is_decaying = yes
-			}
-			owner = {
-				if = {
-					limit = {
-						OR = {
-							NOT = { has_variable = decol_arms_leak }
-							var:decol_arms_leak < decol_stake_leak_now
-						}
-					}
-					set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
-				}
-			}
-			every_neighbouring_state = {
-				remove_modifier = decol_arms_leak_modifier
-				add_modifier = {
-					name = decol_arms_leak_modifier
-					multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
-					days = decol_stake_leak_days
-					is_decaying = yes
-				}
-				owner = {
-					if = {
-						limit = {
-							OR = {
-								NOT = { has_variable = decol_arms_leak }
-								var:decol_arms_leak < decol_stake_leak_now
-							}
-						}
-						set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
-					}
-				}
-			}
+			decol_leave_arms_behind = yes
 		}
 		# The rebels are free: alive, and neither at war with their old rulers nor
 		# their subject. Relations by how far apart our politics are, an
@@ -6164,6 +6127,8 @@ decolonization_events.74 = {
 			NOT = { has_variable = decol_iw_arming }
 			# a stake from an earlier war still to settle (.24, the next month)
 			NOT = { has_variable = decol_iw_stake_in }
+			# already arming someone by pact (te_px_arms_action)
+			NOT = { has_variable = te_px_client }
 		}
 		ai_chance = {
 			base = 2

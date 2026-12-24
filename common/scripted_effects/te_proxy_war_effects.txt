@@ -1,0 +1,305 @@
+﻿# ============================================================================
+# PROXY AND ASYMMETRIC WARFARE - effects
+# docs/systems/mod_systems/proxy_war.md
+#
+# SEND ARMS. The pact te_px_arms_action is the switch; this record on the
+# backer is what everything reads (a pact holds no months and no enemy):
+#   te_px_client   whom it arms            te_px_enemy   the client's largest
+#   te_px_state    the client's capital                  enemy when it began
+#   te_px_months   months paid             te_px_weight  its weight this month
+#   te_px_pay      this month's payment    te_px_barred  timed: broke off
+# On the client: te_px_backers, te_px_arms_weight, te_px_arms_mult, and the
+# timed te_px_hunted. On the enemy: te_px_heard (timed: one "Foreign Arms" a
+# year), te_px_hunting (timed: whose convoys it hunts), te_px_refused (timed:
+# whose backer refused it, read by the war support value).
+#
+# The backer's monthly pulse is the one that pays, refreshes and settles; the
+# pact's own ending does the same earlier. A record is always cleared before
+# its pact is removed, so the pact's end finds nothing left to do.
+# ============================================================================
+
+# Begin. Scope: the backer; scope:te_px_c, the client, at war. From the
+# action's accept_effect and te_px.1's options.
+te_px_begin = {
+	save_scope_as = te_px_backer
+	scope:te_px_c = {
+		ordered_enemy_in_war = {
+			order_by = gdp
+			max = 1
+			save_scope_as = te_px_e
+		}
+	}
+	if = {
+		limit = { exists = scope:te_px_e }
+		set_variable = { name = te_px_client value = scope:te_px_c }
+		set_variable = { name = te_px_enemy value = scope:te_px_e }
+		if = {
+			limit = { exists = scope:te_px_c.capital }
+			set_variable = { name = te_px_state value = scope:te_px_c.capital }
+		}
+		set_variable = { name = te_px_months value = 0 }
+		set_variable = { name = te_px_weight value = te_px_weight_now }
+		te_px_refresh_client = yes
+		scope:te_px_e = {
+			post_notification = te_px_enemy_armed_notice
+			if = {
+				limit = { NOT = { has_variable = te_px_heard } }
+				set_variable = { name = te_px_heard days = 365 }
+				trigger_event = { id = te_px.2 days = 30 }
+			}
+		}
+	}
+}
+
+# From te_px.1: the record, then the pact, which a script's create makes
+# without running the action's accept_effect.
+te_px_arm_by_event = {
+	$CLIENT$ = { save_scope_as = te_px_c }
+	te_px_begin = yes
+	create_diplomatic_pact = {
+		country = scope:te_px_c
+		type = te_px_arms_action
+	}
+}
+
+# The arms a client holds, counted afresh from every backer's record: remove,
+# then add at the root of the weights summed. Two months long, so it lapses
+# when no backer is left. Its one refresh site. A colony's rebels get none: the
+# same weights count into their own foreign arms (decol_iw_arms_weight_sum).
+# Scope: any; scope:te_px_c.
+te_px_refresh_client = {
+	scope:te_px_c = {
+		if = {
+			limit = { has_modifier = te_px_foreign_arms_modifier }
+			remove_modifier = te_px_foreign_arms_modifier
+		}
+		set_variable = { name = te_px_backers value = te_px_backers_now }
+		set_variable = { name = te_px_arms_weight value = te_px_weight_sum }
+		set_variable = { name = te_px_arms_mult value = 0 }
+		if = {
+			limit = {
+				# has_variable: a tooltip walks this before the writes above run
+				has_variable = te_px_arms_weight
+				has_variable = te_px_arms_mult
+				var:te_px_arms_weight > 0
+				NOT = { has_variable = decol_iw_metropole }
+			}
+			te_set_sqrt = { IN = var:te_px_arms_weight OUT = te_px_arms_mult }
+			if = {
+				limit = { has_variable = te_px_hunted }
+				change_variable = { name = te_px_arms_mult multiply = te_px_hunted_factor }
+			}
+			add_modifier = {
+				name = te_px_foreign_arms_modifier
+				months = 2
+				multiplier = var:te_px_arms_mult
+			}
+		}
+	}
+}
+
+# A backer's month. Scope: the backer (te_px_monthly_country).
+te_px_month = {
+	save_scope_as = te_px_backer
+	var:te_px_client ?= { save_scope_as = te_px_c }
+	var:te_px_enemy ?= { save_scope_as = te_px_e }
+	if = {
+		# The switch went off: nothing is settled, everything ends.
+		limit = { te_proxy_war_on = no }
+		te_px_end_quietly = yes
+	}
+	else_if = {
+		limit = { te_px_war_runs = no }
+		te_px_settle = yes
+	}
+	else_if = {
+		# The pact is gone and its end left the record: a revolution's winner that
+		# inherited the variables, or a pact the engine refused.
+		limit = {
+			NOT = { has_diplomatic_pact = { who = scope:te_px_c type = te_px_arms_action } }
+		}
+		if = {
+			limit = {
+				var:te_px_months = 0
+				NOT = { has_global_variable = te_selfcheck_px_pact_stands }
+			}
+			set_global_variable = te_selfcheck_px_pact_stands
+			debug_log = "TE_SELF_CHECK BROKEN px_pact_stands backer=[THIS.GetCountry.GetNameNoFormatting] (the arms pact is gone a month after it was made, with the war still on: keep the record alone and drop the pact, docs/testing/proxy-war-playtest.md) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		te_px_end_quietly = yes
+	}
+	else = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_selfcheck_px_pact_on_rebels }
+				scope:te_px_c = {
+					OR = {
+						is_revolutionary = yes
+						is_secessionist = yes
+					}
+				}
+			}
+			set_global_variable = te_selfcheck_px_pact_on_rebels
+			debug_log = "TE_SELF_CHECK OK px_pact_on_rebels backer=[THIS.GetCountry.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		change_variable = { name = te_px_months add = 1 }
+		set_variable = { name = te_px_weight value = te_px_weight_now }
+		set_variable = { name = te_px_pay value = te_px_pay_now }
+		add_treasury = {
+			value = var:te_px_pay
+			multiply = -1
+		}
+		scope:te_px_c = {
+			add_treasury = scope:te_px_backer.var:te_px_pay
+		}
+		if = {
+			limit = { scope:te_px_e.relations:root > te_px_relations_floor }
+			change_relations = {
+				country = scope:te_px_e
+				value = te_px_relations_monthly
+			}
+		}
+		te_px_refresh_client = yes
+	}
+}
+
+# The hunter's month: the hunt is paid for while the client still fights us.
+# Scope: the enemy (te_px_monthly_country).
+te_px_hunt_month = {
+	save_scope_as = te_px_hunter
+	if = {
+		limit = {
+			te_proxy_war_on = yes
+			var:te_px_hunting ?= { has_war_with = scope:te_px_hunter }
+		}
+		add_treasury = {
+			value = te_px_hunt_monthly
+			multiply = -1
+		}
+	}
+	else = {
+		remove_variable = te_px_hunting
+	}
+}
+
+# The war is over: the arms left behind, and a living client's gratitude, both
+# by the months armed. Scope: the backer; scope:te_px_c and scope:te_px_e where
+# they still exist.
+te_px_settle = {
+	if = {
+		limit = { var:te_px_months >= 1 }
+		save_scope_as = decol_stake_backer
+		set_variable = { name = decol_iw_stake_scale value = te_px_stake_scale }
+		var:te_px_state ?= { decol_leave_arms_behind = yes }
+		if = {
+			limit = {
+				exists = scope:te_px_c
+				scope:te_px_c = {
+					is_country_alive = yes
+					trigger_if = {
+						limit = { exists = scope:te_px_e }
+						NOT = { is_subject_of = scope:te_px_e }
+					}
+				}
+			}
+			change_relations = {
+				country = scope:te_px_c
+				value = te_px_gratitude_now
+			}
+			if = {
+				limit = { var:te_px_months >= te_px_stake_obligation_months }
+				scope:te_px_c = {
+					set_owes_obligation_to = { country = scope:decol_stake_backer setting = yes }
+				}
+			}
+			post_notification = te_px_client_stands_notice
+		}
+		else = {
+			post_notification = te_px_client_fell_notice
+		}
+		remove_variable = decol_iw_stake_scale
+	}
+	te_px_end_quietly = yes
+}
+
+# The record goes, then the pact, then the client's arms are counted again.
+# Scope: the backer; scope:te_px_c where it exists.
+te_px_end_quietly = {
+	te_px_clear_record = yes
+	if = {
+		limit = {
+			exists = scope:te_px_c
+			scope:te_px_c = { is_country_alive = yes }
+		}
+		if = {
+			limit = { has_diplomatic_pact = { who = scope:te_px_c type = te_px_arms_action } }
+			remove_diplomatic_pact = {
+				country = scope:te_px_c
+				type = te_px_arms_action
+			}
+		}
+		te_px_refresh_client = yes
+	}
+}
+
+te_px_clear_record = {
+	remove_variable = te_px_client
+	remove_variable = te_px_enemy
+	remove_variable = te_px_state
+	remove_variable = te_px_months
+	remove_variable = te_px_weight
+	remove_variable = te_px_pay
+}
+
+# The pact's own end (its manual and auto break effects). Whichever of root and
+# scope:target_country the engine names first, the backer is the one whose
+# record names the other. $BROKEN$ is yes when one of the two broke it.
+te_px_pact_ended = {
+	if = {
+		limit = { var:te_px_client ?= scope:target_country }
+		scope:target_country = { save_scope_as = te_px_c }
+		te_px_pact_ended_backer = { BROKEN = $BROKEN$ }
+	}
+	else_if = {
+		# The client sent the arms back: no blame, and no gratitude.
+		limit = { scope:target_country = { var:te_px_client ?= root } }
+		save_scope_as = te_px_c
+		scope:target_country = {
+			te_px_pact_ended_backer = { BROKEN = no }
+		}
+	}
+}
+
+# Scope: the backer; scope:te_px_c.
+te_px_pact_ended_backer = {
+	save_scope_as = te_px_backer
+	var:te_px_enemy ?= { save_scope_as = te_px_e }
+	if = {
+		limit = { te_px_war_runs = no }
+		te_px_settle = yes
+	}
+	else = {
+		if = {
+			limit = { always = $BROKEN$ }
+			change_relations = { country = scope:te_px_c value = -20 }
+			set_variable = { name = te_px_barred days = te_px_barred_days }
+		}
+		te_px_clear_record = yes
+		te_px_refresh_client = yes
+	}
+}
+
+# Civil war (te_proxy_war_on_actions.txt): a month on, once the two sides are at
+# war, the great powers with a stake are asked (te_px.10, then te_px.1).
+# ROOT = the government, scope:target = the rebels.
+te_px_on_civil_war = {
+	if = {
+		limit = {
+			te_proxy_war_on = yes
+			exists = scope:target
+		}
+		save_scope_as = te_px_origin
+		scope:target = { save_scope_as = te_px_rebels }
+		trigger_event = { id = te_px.10 days = 30 }
+	}
+}

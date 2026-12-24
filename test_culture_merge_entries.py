@@ -17,6 +17,7 @@ of its clauses, and that every name an output uses is defined somewhere.
 Run: python3 -m unittest test_culture_merge_entries -v
 """
 
+import functools
 import json
 import re
 import sys
@@ -102,7 +103,9 @@ def all_english_loc_keys():
     return _ALL_LOC
 
 
+@functools.lru_cache(maxsize=None)
 def entry_nodes():
+    """{name: node} of the generated journal entries, parsed once: read, never changed, by the tests."""
     nodes, _ = parse_text(JE_FILE.read_text(encoding="utf-8-sig"), "te_culture_merges_generated.txt")
     return {n.key: n for n in nodes if n.children}
 
@@ -1111,6 +1114,11 @@ class CanStartTest(unittest.TestCase):
                     continue
                 flat = squash(waiting)
                 counter = "te_cm_wait_years_%s" % merge.key
+                if not gen.core_waits(merge):
+                    # Only a core part's wait counts years: a read of a counter nothing sets logs an error.
+                    self.assertNotIn(counter, flat)
+                    self.assertTrue(flat.startswith("any_country = { has_journal_entry = %s }" % wait_for[0]), flat)
+                    continue
                 self.assertTrue(
                     flat.startswith("any_country = { has_journal_entry = %s } NOT = { AND = { has_variable = %s" % (wait_for[0], counter)), flat
                 )

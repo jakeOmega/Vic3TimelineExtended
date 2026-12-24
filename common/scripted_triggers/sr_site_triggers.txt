@@ -26,6 +26,14 @@ sr_colonies_contested_enabled = {
 	}
 }
 
+# The solar expansion (docs/superpowers/specs/2026-12-24-solar-expansion-design.md):
+# the colony economy. Off until it has been tried in game: set to always = yes to
+# play with it. Every part reads this one switch; test_solar_expansion.py holds
+# that nothing changes while it is off. Any scope.
+te_solar_expansion_on = {
+	always = no
+}
+
 # Fleets (full only; later slices).
 sr_colonies_full_enabled = {
 	has_game_rule = space_race_colonies_full

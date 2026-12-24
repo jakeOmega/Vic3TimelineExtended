@@ -1,0 +1,8 @@
+﻿# A country standing by under Aerosol Injection flies again
+# (gw_aerosol_deployer_month_effect).
+gw_aerosol_flying_again_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
