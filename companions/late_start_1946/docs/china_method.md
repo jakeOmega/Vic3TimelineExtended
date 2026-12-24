@@ -1,7 +1,8 @@
 # China's truce of January 1946
 
 On day one the Nationalists (CHI) and the Communists (PCN) are under the truce of January 10, 1946. This chain decides
-whether it breaks. Nothing here has been tried in the game yet.
+whether it breaks. The sixteenth test game (to February 1952) played its first version: no war, and a truce that lasted to 1951,
+with strain never above 27 after the spring of 1946. The weights below are the second version, not yet played.
 
 It should not run on rails (Jake, December 24, 2026): the first months follow what came up in 1946, every event has
 alternatives, and what comes later follows the state of the truce or the war, not the calendar.
@@ -19,17 +20,23 @@ event ids nor their tests are shared.
 | The truce's and the war's journal entries | `common/journal_entries/te_late_start_china_entries.txt` |
 | Their six buttons and the strain bar | `common/scripted_buttons/`, `common/scripted_progress_bars/` |
 | The war itself | `common/diplomatic_plays/`, `common/war_goal_types/` |
+| The odds outside the game | `tools/estimate_china.py` |
 | Tests | `test_late_start_china.py` at the top of the repo |
 
 ## The truce
 
 **Strain** starts at 30 of 100 and rises 3 a month: 1 less with relations of -40 or better, 1 less again from 0, 2 less
-once the armies merge, 1 more if the American mission has gone. Choices move it by 5 to 25. At 100 one side, more often
-the stronger, must attack or pull back.
+once the armies merge, 1 more if the American mission has gone. A truce that settles nothing wears thin: 1 more from July
+1946 and 1 more again from January 1947, unless the armies are merging. Choices move it by 5 to 25. At 100 one side, more
+often the stronger, must attack or pull back.
+
+The buttons move it by 10 or 15. The AI sees nothing to defuse below 40 (truce teams: 50). In the first version it pulled back
+at any strain, and two sides doing so twice a year outran the monthly rise for good.
 
 **The term** is six months, as at the start. A week before it ends the Nationalists attack, or offer another year, a
 line between two countries, or (strain 35 or less) one government. The Communists answer. A renewed truce that is
-still holding in January 1951 ends the chain.
+still holding in January 1951 ends the chain. The AI trusts the truce less each time it is given more time (twice at most):
+both sides then lean further toward attacking, unless the armies are merging.
 
 | Month of 1946 | Who decides | Choices, the first as in history |
 |---|---|---|
@@ -41,9 +48,12 @@ still holding in January 1951 ends the chain.
 | June | United States | Stop the arms, arm the Nationalists, more truce teams, go home |
 | June | Nationalists | The truce runs out |
 
-A sketch of these odds outside the game (20,000 runs, the event file's AI weights, relations staying at -80, the
-Nationalist army stronger, a guess at how often the AI presses the buttons) gave war in 83% of games, mostly in the summer
-of 1946, one government in 13% and a truce to 1951 in 4%. The AI offers a line only when its army is the weaker.
+`tools/estimate_china.py` plays the truce outside the game with the weights in the files. War breaks out in 76 to 88% of
+games, half the time by the summer or autumn of 1946 and nine times in ten by 1948; one government comes in 6 to 15%, a truce to
+1951 in 3 to 9%, a line before any war in up to 5%. The range covers what the files don't say: how often the AI looks at
+the buttons, whose army is the stronger, and relations on day one. An earlier sketch gave the first version 83% war. It
+put the American envoy's event after the end of the term instead of before it. With that right the first version gives 60 to
+80% as the sixteenth game had it, without the Manchurian event, so that game was not a rare one. The AI offers a line only when its army is the weaker.
 
 ## The war
 

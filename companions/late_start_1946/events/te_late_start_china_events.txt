@@ -403,10 +403,24 @@ te_china_1946.7 = {
 		default_option = yes
 		te_china_1946_attack = yes
 		ai_chance = {
-			base = 8
+			base = 6
 			modifier = {
 				trigger = { te_china_1946_strain_now >= 60 }
-				add = 12
+				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 1
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 2
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 2
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 3
 			}
 			modifier = {
 				trigger = { te_china_1946_strain_now < 40 }
@@ -414,7 +428,7 @@ te_china_1946.7 = {
 			}
 			modifier = {
 				trigger = { te_china_1946_strain_now < 25 }
-				add = -3
+				add = -2
 			}
 			modifier = {
 				trigger = { army_power_projection < c:PCN.army_power_projection }
@@ -463,7 +477,7 @@ te_china_1946.7 = {
 		te_china_1946_ask_other = { ID = 10 }
 		ig_approval_effect = { IG = ig_landowners MODIFIER = ig_approval_negative_modifier DAYS = normal_modifier_time }
 		ai_chance = {
-			base = 6
+			base = 4
 		}
 	}
 }
@@ -515,6 +529,20 @@ te_china_1946.8 = { # REVIEWED 2026-12-24: sent by te_china_1946_send or te_chin
 			modifier = {
 				trigger = { te_china_1946_strain_now >= 60 }
 				add = 6
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 1
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 1
+			}
+			modifier = {
+				trigger = {
+					te_china_1946_renewals_now >= 2
+					NOT = { has_global_variable = te_china_1946_army_merging }
+				}
+				add = 2
 			}
 			modifier = {
 				trigger = { army_power_projection > c:CHI.army_power_projection }

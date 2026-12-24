@@ -15,7 +15,7 @@
  war_goal_te_china_1946_rule_type_desc:0 "The winner governs all of China. If the Nationalists lose, they keep Formosa. If a side gives way before the fighting starts, the truce is restored instead. Holding land does not enforce this goal. Only a capitulation or a peace does."
  # The truce entry
  je_te_china_1946_truce:0 "A Truce in China"
- je_te_china_1946_truce_reason:0 "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\n\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides. At 100, one side must decide whether to attack.\n\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower."
+ je_te_china_1946_truce_reason:0 "On January 10, 1946, the Nationalist government and the Communists agreed to stop fighting. American, Nationalist and Communist officers travel together to the places where it goes on.\n\n#b Strain#! measures how close the truce is to failing. It changes every month and with the choices of both sides, and from July 1946 it rises faster unless the armies are merging. At 100, one side must decide whether to attack.\n\nThe truce also has a term. As it runs out, the Nationalists choose what follows: an attack, another year, a line between the two, or an offer to share the government if strain is 35 or lower."
  je_te_china_1946_truce_status:0 "The truce holds, and the shooting has not stopped everywhere. Months left in its term: #v [GetGlobalVariable('te_china_1946_truce_months').GetValue|0]#!."
  je_te_china_1946_truce_status_high:0 "The truce is close to failing. Both armies are moving, and the truce teams are turned back at the lines."
  je_te_china_1946_truce_status_low:0 "The truce holds along most of the line. The two sides have begun to talk about one government."
@@ -99,7 +99,7 @@
  te_china_1946_stretch_add_2:0 "The Nationalists' overstretch rises by #v 2#!"
  te_china_1946_stretch_subtract_2:0 "The Nationalists' overstretch falls by #v 2#!"
  te_china_1946_attack_tt:0 "The truce ends and we demand all of China. War breaks out in about three weeks unless one side gives way."
- te_china_1946_army_merging_tt:0 "The two armies begin to merge. Strain on the truce falls by 2 more each month, and the Communists are more willing to share a government."
+ te_china_1946_army_merging_tt:0 "The two armies begin to merge. Strain on the truce falls by 2 more each month and no longer rises faster as the truce ages, and the Communists are more willing to share a government."
  te_china_1946_mediator_gone_tt:0 "The American mission in China ends. Strain on the truce rises by 1 more each month."
  te_china_1946_offer_year_tt:0 "We offer the Communists another year of truce. They answer within days."
  te_china_1946_offer_line_tt:0 "We offer the other side a line between two countries. They answer within days."

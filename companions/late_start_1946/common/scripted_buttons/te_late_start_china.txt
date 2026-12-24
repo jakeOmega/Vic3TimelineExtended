@@ -23,18 +23,20 @@ te_china_1946_pull_back_button = {
 		set_variable = { name = te_china_1946_moved value = yes days = 180 }
 	}
 
+	# Below 40 the AI sees nothing to defuse: with a weight there it kept the strain near 0 for good
 	ai_chance = {
-		value = 5
+		value = 0
 		if = {
-			limit = { te_china_1946_strain_now >= 60 }
-			add = 10
-		}
-		if = {
-			limit = {
-				c:PCN ?= this
-				army_power_projection < c:CHI.army_power_projection
-			}
+			limit = { te_china_1946_strain_now >= 40 }
 			add = 5
+			if = {
+				limit = { te_china_1946_strain_now >= 60 }
+				add = 5
+			}
+			if = {
+				limit = { te_china_1946_is_weaker_party = yes }
+				add = 5
+			}
 		}
 	}
 }
@@ -63,14 +65,14 @@ te_china_1946_move_forward_button = {
 	}
 
 	ai_chance = {
-		value = 5
+		value = 0
+		if = {
+			limit = { te_china_1946_strain_now >= 40 }
+			add = 5
+		}
 		if = {
 			limit = { te_china_1946_strain_now >= 80 }
 			add = 10
-		}
-		if = {
-			limit = { te_china_1946_strain_now < 40 }
-			add = -5
 		}
 	}
 }
@@ -103,7 +105,11 @@ te_china_1946_truce_teams_button = {
 	}
 
 	ai_chance = {
-		value = 5
+		value = 0
+		if = {
+			limit = { te_china_1946_strain_now >= 50 }
+			add = 5
+		}
 		if = {
 			limit = { te_china_1946_strain_now >= 60 }
 			add = 10

@@ -8,9 +8,23 @@ te_china_1946_strain_now = {
 	}
 }
 
-# What a month adds to the strain. The bar's text shows it
+# What a month adds to the strain. The bar's text shows it. A truce that settles nothing wears thin from the summer of 1946
 te_china_1946_strain_monthly = {
 	value = 3
+	if = {
+		limit = {
+			game_date >= 1946.7.1
+			NOT = { has_global_variable = te_china_1946_army_merging }
+		}
+		add = 1
+	}
+	if = {
+		limit = {
+			game_date >= 1947.1.1
+			NOT = { has_global_variable = te_china_1946_army_merging }
+		}
+		add = 1
+	}
 	if = {
 		limit = { c:PCN ?= { c:CHI ?= { relations:prev >= -40 } } }
 		subtract = 1
@@ -34,6 +48,15 @@ te_china_1946_truce_months_left = {
 	if = {
 		limit = { has_global_variable = te_china_1946_truce_months }
 		add = global_var:te_china_1946_truce_months
+	}
+}
+
+# How often the truce has been given more time. The AI trusts it less each time
+te_china_1946_renewals_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_china_1946_renewals }
+		add = global_var:te_china_1946_renewals
 	}
 }
 

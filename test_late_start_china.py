@@ -1,4 +1,5 @@
 """China's truce of January 1946 in the 1946 start (companions/late_start_1946, docs/china_method.md)."""
+import importlib.util
 import re
 import subprocess
 import unittest
@@ -32,6 +33,13 @@ def block(text, start):
         if not depth:
             return text[first:i + 1]
     raise ValueError("unbalanced braces")
+
+
+def estimate_china():
+    spec = importlib.util.spec_from_file_location("estimate_china", MOD / "tools" / "estimate_china.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class ChinaTest(unittest.TestCase):
@@ -132,6 +140,29 @@ class ChinaTest(unittest.TestCase):
     def test_buttons_and_bars_named_by_the_entries_exist(self):
         self.assertEqual(self.defined("buttons"), set(re.findall(r"scripted_button = (\w+)", self.script["entries"])))
         self.assertEqual(self.defined("bars"), set(re.findall(r"scripted_progress_bar = (\w+)", self.script["entries"])))
+
+    def test_most_games_go_to_war_and_some_do_not(self):
+        """By tools/estimate_china.py: the sixteenth test game's truce could not break after the spring of 1946."""
+        tool = estimate_china()
+        files = tool.Files()
+        for strong in ("CHI", "PCN"):
+            for press in (0.05, 0.3):
+                share, war = tool.sample(files, 1000, press=press, strong=strong)
+                self.assertTrue(0.7 < share["war"] < 0.95, (strong, press, share))
+                self.assertGreater(share["one government"], 0.02)
+                self.assertGreater(share["truce lasts"], 0.005)
+                self.assertGreater(sum(month <= 36 for month in war), 0.85 * len(war))
+
+    def test_the_ai_leaves_a_calm_truce_alone(self):
+        tool = estimate_china()
+        files = tool.Files()
+        for me in ("CHI", "PCN"):
+            game = tool.Game(files, None)
+            for strain, wanted in ((39, False), (40, True), (100, True)):
+                game.vars["te_china_1946_strain"] = strain
+                for button in ("pull_back", "move_forward"):
+                    chance = tool.get(files.buttons[f"te_china_1946_{button}_button"], "ai_chance")
+                    self.assertEqual(wanted, game.value(chance, me) > 0, (me, strain, button))
 
     def test_both_sides_exist_when_the_game_starts(self):
         owners = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common" / "history" / "states").glob("*east_asia*"))
