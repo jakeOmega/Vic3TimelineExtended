@@ -1423,6 +1423,10 @@ te_ecw.84 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = te_ecw.84.d_alone
+				trigger = { te_late_start_nato_stands = no }
+			}
+			triggered_desc = {
 				desc = te_ecw.84.d_again
 				trigger = { has_global_variable = te_late_start_refused_bonn }
 			}
@@ -1453,6 +1457,7 @@ te_ecw.84 = {
 	option = {
 		name = te_ecw.84.a
 		default_option = yes
+		trigger = { te_late_start_nato_stands = yes }
 		custom_tooltip = {
 			text = te_ecw_tt_bonn_army
 			set_global_variable = { name = te_ecw_bonn value = 1 }
@@ -1469,6 +1474,33 @@ te_ecw.84 = {
 			modifier = {
 				trigger = { has_global_variable = te_ecw_tension global_var:te_ecw_tension < 25 }
 				add = -14
+			}
+		}
+	}
+
+	# No alliance for it to join: a pact with us alone
+	option = {
+		name = te_ecw.84.e
+		trigger = { te_late_start_nato_stands = no }
+		custom_tooltip = {
+			text = te_ecw_tt_bonn_pact
+			set_global_variable = { name = te_ecw_bonn value = 3 }
+			c:GUS ?= { trigger_event = { id = te_ecw.89 days = 190 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = -20 }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		ai_chance = {
+			base = 14
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = -10
 			}
 		}
 	}
@@ -1560,21 +1592,15 @@ te_ecw.85 = {
 	option = {
 		name = te_ecw.85.b
 		trigger = {
-			exists = c:GBR
+			c:GBR ?= {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
 		}
 		custom_tooltip = {
 			text = te_ecw_tt_paris_british
-			c:GBR ?= { add_modifier = { name = te_ecw_garrison_on_rhine months = 60 } }
+			c:GBR ?= { trigger_event = { id = te_ecw.91 days = 10 popup = yes } }
 		}
-		if = {
-			limit = { exists = c:GUS }
-			change_relations = { country = c:GUS value = 10 }
-		}
-		if = {
-			limit = { exists = c:GBR }
-			change_relations = { country = c:GBR value = 15 }
-		}
-		add_modifier = { name = te_ecw_paris_agreements months = 48 }
 		ai_chance = { base = 8 }
 	}
 
@@ -1607,7 +1633,15 @@ te_ecw.86 = {
 	placement = ROOT
 
 	title = te_ecw.86.t
-	desc = te_ecw.86.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.86.d_unarmed
+				trigger = { global_var:te_ecw_bonn ?= 2 }
+			}
+			desc = te_ecw.86.d
+		}
+	}
 	flavor = te_ecw.86.f
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
@@ -1904,9 +1938,115 @@ te_ecw.90 = {
 		if = {
 			limit = {
 				is_subject = no
+				global_var:te_ecw_bonn ?= 3
+			}
+			te_late_start_american_pact = yes
+		}
+		else_if = {
+			limit = {
+				is_subject = no
 				te_late_start_nato_stands = yes
 			}
 			te_late_start_invite_to_nato = { TAG = GUS }
+		}
+	}
+}
+
+# Britain, late 1954, if France asks for its divisions on the Rhine (te_ecw.85)
+te_ecw.91 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_ecw.91.t
+	desc = te_ecw.91.d
+	flavor = te_ecw.91.f
+
+	event_image = { texture = "gfx/event_pictures/military_formation_update.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+		c:GBR ?= this
+		is_subject = no
+		c:FRA ?= { NOT = { has_war_with = ROOT } }
+		te_ecw_west_germany_waits = yes
+	}
+
+	option = {
+		name = te_ecw.91.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ecw_tt_paris_agrees
+			c:FRA ?= { add_modifier = { name = te_ecw_paris_agreements months = 48 } }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 15 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		ai_chance = { base = 20 }
+	}
+
+	option = {
+		name = te_ecw.91.b
+		custom_tooltip = {
+			text = te_ecw_tt_rhine_bonn_pays
+			c:FRA ?= { add_modifier = { name = te_ecw_paris_agreements months = 48 } }
+			add_treasury = {
+				value = c:GUS.gdp
+				multiply = 0.005
+			}
+			c:GUS ?= {
+				add_treasury = {
+					value = gdp
+					multiply = -0.005
+				}
+			}
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = 5 }
+		}
+		if = {
+			limit = { exists = c:GUS }
+			change_relations = { country = c:GUS value = -20 }
+		}
+		add_modifier = { name = te_ecw_garrison_on_rhine months = 60 }
+		ai_chance = { base = 6 }
+	}
+
+	option = {
+		name = te_ecw.91.c
+		custom_tooltip = {
+			text = te_ecw_tt_paris_vetoes
+			set_global_variable = te_ecw_france_vetoes
+			c:FRA ?= { add_modifier = { name = te_ecw_no_german_soldiers months = 48 } }
+		}
+		if = {
+			limit = { exists = c:FRA }
+			change_relations = { country = c:FRA value = -20 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -20 }
+		}
+		if = {
+			limit = { exists = c:RUS }
+			change_relations = { country = c:RUS value = 10 }
+		}
+		add_modifier = { name = te_ecw_own_counsel months = 24 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 6
+			}
 		}
 	}
 }

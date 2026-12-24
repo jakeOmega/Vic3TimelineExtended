@@ -56,7 +56,10 @@ class VietnamTest(unittest.TestCase):
             body = block(self.events, name)
             options = body.split("\toption = {")[1:]
             always = [o for o in options if "\n\t\ttrigger = {" not in o]
-            self.assertGreaterEqual(len(always), 2, name)
+            # Two options with opposite triggers are one that is always there
+            tests = re.findall(r"\n\t\ttrigger = { (.+) }\n", body)
+            pairs = sum(f"NOT = {{ {test} }}" in tests for test in tests)
+            self.assertGreaterEqual(len(always) + pairs, 2, name)
             self.assertEqual(1, body.count("default_option = yes"), name)
             for option in options:
                 self.assertGreater(int(re.search(r"base = (\d+)", option)[1]), 0, name)

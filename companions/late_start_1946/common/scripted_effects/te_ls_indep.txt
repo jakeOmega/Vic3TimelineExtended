@@ -2,6 +2,7 @@
 #   te_ls_indep_asked_TAG     the question is out (150 days, so one that nobody could answer is asked again)
 #   te_ls_indep_later_TAG     put off for two years
 #   te_ls_indep_put_off_TAG   it was put off once, and can't be again
+#   te_ls_indep_freed_TAG     its overlord let it go when asked
 #   te_ls_indep_settled_TAG   answered for good
 #   te_ls_indep_date_BUR      Britain has agreed to Burma's independence and Burma writes its constitution
 #   te_ls_indep_new_TAG       free for less than two months: what follows waits
@@ -96,6 +97,7 @@ te_ls_indep_free = {
 			# The new country's own ruler, and the treaty if one was promised
 			trigger_event = { id = te_ls_indep.20 days = 2 }
 		}
+		set_global_variable = te_ls_indep_freed_$TAG$
 		debug_log = "TE_LATE_START $TAG$ independent [TimeKeeper.GetCurrentDate.GetString]"
 	}
 	te_ls_indep_settle = { TAG = $TAG$ }
@@ -388,6 +390,8 @@ te_ls_indep_what_follows = {
 			NOT = { has_global_variable = te_ls_indep_sent_2 }
 			NOT = { has_global_variable = te_ls_indep_new_PHI }
 			NOT = { has_global_variable = te_ls_indep_no_terms }
+			# The terms go with the independence that America gave, not with one won in a war
+			has_global_variable = te_ls_indep_freed_PHI
 			exists = c:USA
 			c:PHI ?= {
 				is_subject = no
@@ -406,6 +410,7 @@ te_ls_indep_what_follows = {
 			c:EOT ?= {
 				is_subject = no
 				has_law = law_type:law_monarchy
+				ruler ?= { has_template = te_late_start_EOT_emir_abdullah_of_transjordan }
 			}
 		}
 		set_global_variable = te_ls_indep_sent_5

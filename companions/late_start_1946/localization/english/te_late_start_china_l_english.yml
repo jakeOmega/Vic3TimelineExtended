@@ -153,6 +153,8 @@
  te_china_1946_victory_desc:0 "We have won the Chinese Civil War."
  te_china_1946_parties_in:0 "Room for Other Parties"
  te_china_1946_parties_in_desc:0 "We have given other parties a place in public life after the settlement in China."
+ te_china_1946_offices_open:0 "Offices on the Other Side"
+ te_china_1946_offices_open_desc:0 "Our officials have desks in the other China, and theirs have desks here."
  te_china_1946_amnesty:0 "Amnesty"
  te_china_1946_amnesty_desc:0 "We have pardoned those who served the other side in the civil war."
  te_china_1946_purge:0 "The Reckoning"

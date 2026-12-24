@@ -18,8 +18,24 @@ te_late_start.1 = {
 	placement = ROOT
 
 	title = te_late_start.1.t
-	desc = te_late_start.1.d
-	flavor = te_late_start.1.f
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.1.d_alone
+				trigger = { NOT = { exists = c:AZB } }
+			}
+			desc = te_late_start.1.d
+		}
+	}
+	flavor = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_late_start.1.f_alone
+				trigger = { NOT = { exists = c:AZB } }
+			}
+			desc = te_late_start.1.f
+		}
+	}
 
 	event_image = { texture = "gfx/event_pictures/post_war_order_map.dds" }
 	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
@@ -30,7 +46,6 @@ te_late_start.1 = {
 	trigger = {
 		c:RUS ?= this
 		exists = c:PER
-		exists = c:AZB
 	}
 
 	option = {
@@ -58,12 +73,19 @@ te_late_start.1 = {
 			limit = { exists = c:KUR }
 			change_relations = { country = c:KUR value = -20 }
 		}
-		custom_tooltip = te_late_start_iran_leave
+		if = {
+			limit = { exists = c:AZB }
+			custom_tooltip = te_late_start_iran_leave
+		}
+		else = {
+			custom_tooltip = te_late_start_iran_leave_alone
+		}
 		ai_chance = { base = 20 }
 	}
 
 	option = {
 		name = te_late_start.1.b
+		trigger = { exists = c:AZB }
 		custom_tooltip = te_late_start_iran_stay
 		change_infamy = 15
 		if = {
@@ -86,6 +108,28 @@ te_late_start.1 = {
 			limit = { c:KUR ?= { is_subject = no } }
 			create_diplomatic_pact = { country = c:KUR type = protectorate }
 		}
+		ai_chance = { base = 2 }
+	}
+
+	# Nobody left in the north to protect
+	option = {
+		name = te_late_start.1.c
+		trigger = { NOT = { exists = c:AZB } }
+		custom_tooltip = te_late_start_iran_stay_alone
+		change_infamy = 15
+		if = {
+			limit = { exists = c:PER }
+			change_relations = { country = c:PER value = -40 }
+		}
+		if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -40 }
+		}
+		if = {
+			limit = { exists = c:GBR }
+			change_relations = { country = c:GBR value = -40 }
+		}
+		add_modifier = { name = te_late_start_caspian_garrison months = 60 }
 		ai_chance = { base = 2 }
 	}
 }
@@ -398,6 +442,10 @@ te_late_start.6 = {
 	desc = {
 		first_valid = {
 			triggered_desc = {
+				desc = te_late_start.6.d_some
+				trigger = { te_late_start_zones_are_whole = no }
+			}
+			triggered_desc = {
 				desc = te_late_start.6.d_again
 				trigger = { has_global_variable = te_late_start_refused_zones }
 			}
@@ -408,7 +456,14 @@ te_late_start.6 = {
 		first_valid = {
 			triggered_desc = {
 				desc = te_late_start.6.f_again
-				trigger = { has_global_variable = te_late_start_refused_zones }
+				# The first text has the Ruhr in it, and this one Mainz
+				trigger = {
+					te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+					OR = {
+						has_global_variable = te_late_start_refused_zones
+						NOT = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+					}
+				}
 			}
 			desc = te_late_start.6.f
 		}
@@ -428,7 +483,13 @@ te_late_start.6 = {
 	option = {
 		name = te_late_start.6.a
 		default_option = yes
-		custom_tooltip = te_late_start_germany_west
+		if = {
+			limit = { te_late_start_zones_are_whole = yes }
+			custom_tooltip = te_late_start_germany_west
+		}
+		else = {
+			custom_tooltip = te_late_start_germany_west_some
+		}
 		te_late_start_two_germanies = yes
 		if = {
 			limit = { exists = c:RUS }
@@ -454,6 +515,11 @@ te_late_start.6 = {
 		}
 		custom_tooltip = te_late_start_germany_offer
 		c:RUS ?= { trigger_event = { id = te_late_start.7 days = 7 } }
+		# If Moscow never gets to answer, the zones are still apart in four months and we are asked again
+		hidden_effect = {
+			set_global_variable = { name = te_late_start_later_zones value = yes days = 120 }
+			remove_global_variable = te_late_start_sent_6
+		}
 		if = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -10 }
@@ -494,13 +560,10 @@ te_late_start.7 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.6 and its second option need the same four zones; cancels if one is gone within the seven days
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): te_late_start.6 and its second option need the same zones; cancels if that changed within the seven days, and te_late_start.6 comes again
 		c:RUS ?= this
-		exists = c:GSV
-		c:GSV = { is_subject_of = ROOT }
-		exists = c:GUS
-		exists = c:GUK
-		exists = c:GFR
+		c:GSV ?= { is_subject_of = ROOT }
+		te_late_start_zones_can_join = yes
 	}
 
 	option = {
@@ -1702,7 +1765,7 @@ te_late_start.30 = {
 			limit = { exists = c:USA }
 			change_relations = { country = c:USA value = -15 }
 		}
-		ai_chance = { base = 0 }
+		ai_chance = { base = 1 }
 	}
 }
 

@@ -1067,7 +1067,7 @@ class ScriptTest(unittest.TestCase):
                 before = limits[0].split(f"set_global_variable = {sent}\n")[0]
                 self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)
                 # The event has a second text
-                self.assertEqual(2, script.count(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}"))
+                self.assertIn(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}", script)
 
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():

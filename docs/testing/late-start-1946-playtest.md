@@ -191,6 +191,8 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **The United Nations.** Founded in the first months with about 50 members and five permanent ones.
 - **A refusal asked again.** Refuse a South Korean state (`te_ecw.45`) or stay in Palestine (`te_late_start.5`): the same
   question should come once more, two years later, with its second text, and never a third time.
+- **A pact for West Germany.** Without NATO, `event te_ecw.84` and the pact: West Germany should have a defensive pact with
+  the United States the day after it is independent.
 - **The settlements.** India, Palestine and Germany split along the right states (`event te_late_start.4`, `.5`, `.6`).
 - **Money.** `TE_LATE_START money` lines come with each census, and `build_money.py game <every debug.log>` lists them.
   Hungary has a new currency and about 5% inflation from August 1946. The bank cycle stays near 50 until 1948. Pegs with

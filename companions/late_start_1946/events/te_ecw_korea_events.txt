@@ -1035,7 +1035,7 @@ te_ecw.60 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] holds when queued; cancels if it changed in the days between
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [6 calls] holds when queued; cancels if it changed in the days between
 		has_global_variable = te_ecw_korea_result
 	}
 

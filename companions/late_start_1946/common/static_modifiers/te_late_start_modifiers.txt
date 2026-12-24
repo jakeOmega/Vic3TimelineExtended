@@ -85,3 +85,10 @@ te_late_start_statute = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_cannot_decrease_autonomy_bool = yes
 }
+
+# The Soviet Union: it stayed in northern Iran with no government there to protect (te_late_start.1)
+te_late_start_caspian_garrison = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.05
+}

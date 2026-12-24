@@ -204,11 +204,17 @@ te_late_start_one_palestine = {
 	}
 }
 
-# Any scope: the American zone takes in the British and French ones
+# Any scope: the American zone takes in the British and French ones, or the one of them that is still in those hands
 te_late_start_join_western_zones = {
 	c:GUS ?= {
-		annex = c:GUK
-		annex = c:GFR
+		if = {
+			limit = { te_late_start_zone_is_held = { TAG = GUK BY = GBR } }
+			annex = c:GUK
+		}
+		if = {
+			limit = { te_late_start_zone_is_held = { TAG = GFR BY = FRA } }
+			annex = c:GFR
+		}
 	}
 }
 
@@ -220,7 +226,10 @@ te_late_start_two_germanies = {
 			limit = { is_subject = yes }
 			change_subject_type = subject_type_protectorate
 		}
-		change_relations = { country = c:GSV value = -60 }
+		if = {
+			limit = { exists = c:GSV }
+			change_relations = { country = c:GSV value = -60 }
+		}
 	}
 	c:GSV ?= { set_variable = te_late_start_divided_germany }
 }
@@ -228,7 +237,10 @@ te_late_start_two_germanies = {
 te_late_start_one_germany = {
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
-		annex = c:GSV
+		if = {
+			limit = { exists = c:GSV }
+			annex = c:GSV
+		}
 		if = {
 			limit = { is_subject = yes }
 			make_independent = yes
