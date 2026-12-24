@@ -6,20 +6,24 @@ from pathlib import Path
 
 MOD = Path(__file__).resolve().parent / "companions" / "late_start_1946"
 PARTS = {
-    "events": "events/te_ecw_events.txt",
-    "pulse": "common/on_actions/zz_te_ecw_on_actions.txt",
-    "effects": "common/scripted_effects/te_ecw_effects.txt",
-    "triggers": "common/scripted_triggers/te_ecw_triggers.txt",
-    "values": "common/script_values/te_ecw_values.txt",
-    "modifiers": "common/static_modifiers/te_ecw_modifiers.txt",
-    "entries": "common/journal_entries/te_ecw_journal_entries.txt",
-    "buttons": "common/scripted_buttons/te_ecw_buttons.txt",
-    "bars": "common/scripted_progress_bars/te_ecw_progress_bars.txt",
+    "events": "events",
+    "pulse": "common/on_actions",
+    "effects": "common/scripted_effects",
+    "triggers": "common/scripted_triggers",
+    "values": "common/script_values",
+    "modifiers": "common/static_modifiers",
+    "entries": "common/journal_entries",
+    "buttons": "common/scripted_buttons",
+    "bars": "common/scripted_progress_bars",
+    "plays": "common/diplomatic_plays",
+    "goals": "common/war_goal_types",
 }
 
 
-def read(path: str) -> str:
-    return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+def read(folder: str) -> str:
+    """Every te_ecw file of a folder, without its comments."""
+    files = sorted((MOD / folder).glob("*te_ecw_*.txt"))
+    return "\n".join(re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig")) for path in files)
 
 
 def names(text: str) -> set[str]:
@@ -32,7 +36,7 @@ class ColdWarTest(unittest.TestCase):
     def setUpClass(cls):
         cls.text = {part: read(path) for part, path in PARTS.items()}
         cls.all = "\n".join(cls.text.values())
-        loc = (MOD / "localization/english/te_ecw_l_english.yml").read_text(encoding="utf-8-sig")
+        loc = "\n".join(path.read_text(encoding="utf-8-sig") for path in sorted((MOD / "localization/english").glob("te_ecw_*.yml")))
         cls.loc = dict(re.findall(r'^ ([\w.]+):0 "(.*)"(?: #.*)?$', loc, re.M))
         cls.events = dict(re.findall(r"^(te_ecw\.\d+) = \{(.*?)^\}", cls.text["events"], re.M | re.S))
 
@@ -42,6 +46,8 @@ class ColdWarTest(unittest.TestCase):
     def test_every_event_offers_an_option_to_whoever_gets_it(self):
         # .27 shares four options between two outcomes and two sides
         for name, body in self.events.items():
+            if "hidden = yes" in body:
+                continue
             options = re.findall(r"^\toption = \{(.*?)^\t\}", body, re.M | re.S)
             self.assertEqual(1, sum("default_option = yes" in o for o in options), name)
             open_to_all = [o for o in options if "\t\ttrigger = {" not in re.sub(r"\t\tai_chance = \{.*", "", o, flags=re.S)]
@@ -58,7 +64,9 @@ class ColdWarTest(unittest.TestCase):
             used |= {entry, f"{entry}_reason"}
         for modifier in names(self.text["modifiers"]):
             used |= {modifier, f"{modifier}_desc"}
-        used.add("je_group_te_late_start")
+        used |= {"je_group_te_late_start", *names(self.text["plays"]), *(f"{play}_desc" for play in names(self.text["plays"]))}
+        used |= {f"war_goal_{goal}{end}" for goal in names(self.text["goals"])
+                 for end in ("", "_desc", "_sway_desc", "_type_name", "_type_desc")}
         self.assertEqual(set(), used - set(self.loc))
         self.assertEqual(set(), set(self.loc) - used)
 
@@ -135,6 +143,23 @@ class ColdWarTest(unittest.TestCase):
         idle = self.berlin(lambda m: 1)
         self.assertNotIn("full", idle)
         self.assertTrue(4 <= idle["empty"] <= 10, idle)
+
+    # ---- The Italian vote ----
+
+    def front_wins(self, *facts: str) -> float:
+        """The Popular Front's chance in te_ecw_italy_counts when each of `facts` holds."""
+        body = re.search(r"^te_ecw_italy_counts = \{(.*?)^\}", self.text["effects"], re.M | re.S)[1]
+        weights = []
+        for base, branch in re.findall(r"^\t\t(\d+) = \{(.*?)^\t\t\}", body, re.M | re.S):
+            tilts = re.findall(r"limit = \{ (.*) \}\s+add = (-?\d+)", branch)
+            weights.append(int(base) + sum(int(n) for limit, n in tilts if any(fact in limit for fact in facts)))
+        return weights[1] / sum(weights)
+
+    def test_the_italian_vote_follows_the_campaign(self):
+        real = self.front_wins("italy_american", "italy_soviet", "campaign ?= 1", "te_ecw_prague", "te_ecw_joined")
+        alone = self.front_wins("campaign ?= 3")
+        self.assertTrue(0.03 <= real <= 0.1, real)
+        self.assertTrue(0.5 <= alone <= 0.7, alone)
 
 
 if __name__ == "__main__":

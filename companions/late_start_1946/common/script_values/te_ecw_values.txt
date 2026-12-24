@@ -24,6 +24,10 @@ te_ecw_tension_target = {
 		add = 10
 	}
 	if = {
+		limit = { te_ecw_korea_fights = yes }
+		add = 15
+	}
+	if = {
 		limit = {
 			has_technology_researched = nuclear_weapons
 			c:RUS ?= { has_technology_researched = nuclear_weapons }

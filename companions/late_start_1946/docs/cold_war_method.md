@@ -1,17 +1,18 @@
-# The early Cold War, 1946 to 1951
+# The early Cold War, 1946 to 1955
 
 The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockade, and the rivalry they add up to. Jake's
 brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
 railroading, sanity checks and alternatives throughout, journal entries where they fit.
 
-Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.27`). The header of
-`common/scripted_effects/te_ecw_effects.txt` lists every variable. `test_late_start_cold_war.py` checks that each event is
+Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.63`): the first three chains in
+`te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*` and Korea in `te_ecw_korea_*`. The header of each file in
+`common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
 sent, each text exists, and that both contests below run as history did on the script's own figures.
 
 ## How it holds together
 
 **Tension** (`te_ecw_tension`, 0 to 100, from 30 in February 1946) moves a point a month toward a level read from the game:
-30, less a quarter of US-Soviet relations, plus 10 for NATO, 20 for a blockade, 10 for armed partisans in Greece and 5 once
+30, less a quarter of US-Soviet relations, plus 10 for NATO, 20 for a blockade, 10 for armed partisans in Greece, 15 for war in Korea and 5 once
 both powers have the bomb. Choices move it by 5 to 20. Three things read it:
 
 - **NATO** (`te_late_start.10`) isn't offered while tension is below 25. It waits, up to the end of 1955.
@@ -30,6 +31,11 @@ the side ahead gets some prestige.
 | American help to Greece (`.5`, `.6`) | the war runs. The US is asked only if Britain isn't paying | the helper is at war with Greece |
 | The aid program (`.12` to `.18`) | June 1947 to 1949, four countries in Europe free to answer | the US is gone. A member leaves on war with the US or on losing its independence |
 | Berlin (`.19` to `.27`) | June 1948 to 1949, three western zones, a Soviet zone, no war between the powers | the powers go to war, or Germany is no longer split |
+| The Straits (`.28` to `.31`) | August 1946 to July 1947, Turkey independent and outside Moscow's camp, no war between them | each answer |
+| Prague (`.32` to `.34`) | February 1948 to 1949, Czechoslovakia at peace, voting, not Communist, with the left in its government | each answer |
+| The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
+| Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
+| Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
@@ -54,11 +60,37 @@ November to February and -2 while fighters are in the corridors. With a step add
 pass 80 in the spring of 1949, when the Soviet Union is asked to lift the blockade. Left at one step the city is empty
 nine months in.
 
+**The Italian vote.** The Popular Front's chance is about one in fifteen on the real course (American and Soviet money, the
+Church's campaign, the news from Prague, the aid program) and about three in five if nobody meddles and Italy keeps every
+party in. If it wins and governs, NATO doesn't invite Italy.
+
+**Korea.** The south becomes a state a hundred days after the vote is called. From 1950 to 1953 the north asks itself each
+spring whether to attack. The AI asks Moscow in a little over half of those springs and Moscow agrees, or looks away,
+about two times in three, more often with the bomb and a Communist China next door, seldom while tension is low, and hardly ever if the
+Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
+
+- The north opens a play at escalation 80, as China's chain does, with one goal on each side: all of Korea.
+- The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
+  China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
+- After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200
+  days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
+- Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
+
+## Defaults picked for Jake to change
+
+- The Soviet Union takes no land in the Straits quarrel: its worst outcome for Turkey is a treaty of military access.
+- A Czechoslovakia that turns the Communists out may be threatened with a play to change its government. The AI hardly ever
+  does it.
+- Moscow's pilots in Korea are a bonus to the north's army, never an open war, unless a player chooses one.
+- British, French and Turkish brigades are money and prestige. They don't enter the war.
+
 ## Sources
 
 Wikipedia, read on December 24, 2026: [Greek Civil War](https://en.wikipedia.org/wiki/Greek_Civil_War),
 [Marshall Plan](https://en.wikipedia.org/wiki/Marshall_Plan),
-[Berlin Blockade](https://en.wikipedia.org/wiki/Berlin_Blockade). From memory: the British note of February 21, 1947, the
+[Berlin Blockade](https://en.wikipedia.org/wiki/Berlin_Blockade). The chains after Berlin are
+written from memory, dates included: the Straits, Prague, Italy, Tito and Korea. Tito's line about loving one's own country
+no less is quoted. Also from memory: the British note of February 21, 1947, the
 $400 million of March 12, and the details of the Long Telegram. The people who speak in the flavor texts are invented, apart from
 Churchill's and Marshall's lines, which are quoted.
 
@@ -68,3 +100,6 @@ Churchill's and Marshall's lines, which are quoted.
   takes).
 - Whether an entry that has ended can be added again at once. Only the government that flees to Crete needs it, and it
   avoids the question: the war's entry stays open until an option is taken.
+- Whether the play that opens the Korean War becomes one (`late_start_korea_war`), whether `join_war` brings in the United
+  States and China on the right side, and whether `end_play` stops the war for the armistice (`late_start_korea_peace`).
+- Whether `leave_power_bloc` frees Yugoslavia at once, so that `te_ecw.42` and `.43` find it outside.

@@ -119,8 +119,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
 - The early Cold War, in the files whose names start with `te_ecw_`: the war in Greece and the Truman Doctrine, the
-  Marshall Plan, the Berlin blockade, and the tension between the two powers that NATO and one Germany depend on. Five
-  journal entries, in a section of their own (`je_group_te_late_start`) that any other chain may use.
+  Marshall Plan, the Berlin blockade, the Turkish Straits, Prague and the Italian vote of 1948, Tito's break with Stalin,
+  the two Koreas and their war, and the tension between the two powers that NATO and one Germany depend on. Six journal
+  entries, in a section of their own (`je_group_te_late_start`) that any other chain may use.
   [docs/cold_war_method.md](docs/cold_war_method.md) has the checks, the figures and the sources.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
