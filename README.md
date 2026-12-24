@@ -291,6 +291,7 @@ Files at the repo root form the data-server spine plus a handful of one-shot gen
 | Path | Role |
 |---|---|
 | `scripts/deploy.sh` | rsync the engine-required top-level entries (`common/`, `events/`, `gui/`, `gfx/`, `localization/`, `map_data/`, `.metadata/`, plus `thumbnail.png`) into the Paradox mod folder, then the non-English loc copies staged by `gen_non_english_loc.py`. Dry-run by default; pass `--apply` to actually copy. Override target via `VIC3_MOD_DEPLOY_TARGET=...`. |
+| `scripts/local_edits.py` | Your own changes to the deployed mod, put back by every deploy: listed in `<mod folder>.local_edits.json` beside the mod folder (`add FILE FIND REPLACE [--entry NAME]` records one), staged into `build/local/` by `deploy.sh`. An edit that no longer fits stops the deploy; `deploy.sh --apply --release` leaves them all out, for a Workshop upload. |
 | `scripts/watch_deploy_on_edit.sh` | Continuous deploy watcher (inotifywait with polling fallback). Auto-started by VS Code via `.vscode/tasks.json`. |
 | `scripts/format_paradox_tabs.py` | Re-tabs brace-based Paradox `.txt` files from inferred brace depth. Only safe for brace-format `.txt` — *never* on YAML / JSON / Python. `--check` for CI-style verification. |
 | `scripts/snapshot_balance.py` | Snapshots PM balance metrics into `docs/data/balance_snapshot.json` for diff-based reviews. |

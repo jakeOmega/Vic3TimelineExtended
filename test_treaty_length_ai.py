@@ -93,6 +93,8 @@ PATTERNS = {
     "debt_receivership": ("A", RESTRICTION),
     "nuclear_disarmament": ("A", RESTRICTION),
     "nuclear_program_pause": ("A", RESTRICTION),
+    "end_aerosol_injection": ("A", RESTRICTION),
+    "consent_aerosol_injection": ("A", "the consenting source gives up its objection"),
     # A_target: the target commits.
     "extend_influence": ("A_target", "the target is leaned on while the source pays"),
     "join_united_nations": ("A_target", "the target must join the United Nations while the treaty stands"),
@@ -103,6 +105,7 @@ PATTERNS = {
     "nuclear_arms_limitation": ("B", "mutual"),
     "cultural_exchange_program": ("B", "mutual"),
     "te_visa_waiver": ("B", "mutual"),
+    "te_fai_safety_accord": ("B", "mutual"),
     # B_long: both sides are bound, and both would rather keep it long.
     "grid_interconnection_agreement": ("B_long", GRID),
     # C: a quantity given for the treaty's length.

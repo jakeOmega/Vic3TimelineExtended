@@ -1,0 +1,314 @@
+﻿# ============================================================================
+# TREATY ARTICLES: end_aerosol_injection and consent_aerosol_injection
+# ============================================================================
+# The politics of geoengineering, behind te_geoengineering_politics_on
+# (docs/superpowers/specs/2026-12-24-geoengineering-politics-design.md § 4).
+# Both are read live, from the treaty (gw_aerosol_bound_to_end,
+# gw_aerosol_consents_to in global_warming_triggers.txt), so no hook has to
+# set or clear anything.
+# ============================================================================
+
+# SOURCE winds its haze down over gw_aerosol_ban_years and may not fly while the
+# article stands: the first monthly step begins it (gw_aerosol_deployer_month_effect),
+# so a revolution's winner still bound by the treaty is put back on the wind-down.
+end_aerosol_injection = {  # REVIEWED 2026-12-24 (involvement): an imposed restriction, like enforce_emissions_reduction, which builds none
+	icon = "gfx/interface/icons/gw_icons/policy_aerosol_injection.dds"
+	kind = directed
+	cost = 100
+
+	relations_progress_per_day = -0.15
+	relations_improvement_min = 0
+
+	flags = {
+		show_in_lens
+		can_be_enforced
+		can_be_renegotiated
+		giftable
+	}
+
+	usage_limit = once_per_side
+	maintenance_paid_by = target_country
+
+	show_in_lens = {
+		te_geoengineering_politics_on = yes
+		has_game_rule = global_warming_enabled
+	}
+
+	visible = {
+		te_geoengineering_politics_on = yes
+		has_game_rule = global_warming_enabled
+	}
+
+	# ROOT is the source, the country that flies; scope:other_country demands.
+	# A country already bound qualifies, or its treaty could not be renegotiated.
+	possible = {
+		has_diplomatic_relevance = scope:other_country
+		custom_tooltip = {
+			text = gw_ban_source_flies_tt
+			OR = {
+				gw_policy_aerosol_injection_active = yes
+				gw_aerosol_bound_to_end = yes
+			}
+		}
+		custom_tooltip = {
+			text = gw_ban_demander_consented_tt
+			NOT = {
+				scope:other_country = { gw_aerosol_consents_to = { FLIER = ROOT } }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = end_aerosol_injection }
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = end_aerosol_injection_effects_desc
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { request }
+
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = { gw_aerosol_objects_to_haze = yes }
+				add = 0.1
+			}
+		}
+
+		# Only of a country whose haze it objects to, and at half where the end of
+		# all haze would leave it too warm.
+		proposal_weight = { value = end_aerosol_injection_ai_demand_weight }
+		wargoal_score_multiplier = { value = end_aerosol_injection_ai_demand_weight }
+
+		inherent_accept_score = {
+			value = 0
+			if = {
+				limit = { scope:source_country = this }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -60
+				}
+				if = {
+					limit = { gw_aerosol_winding = yes }
+					add = {
+						desc = "gw_ai_haze_winding"
+						value = 40
+					}
+				}
+				if = {
+					limit = { gw_unmasked_temperature >= 3.0 }
+					add = {
+						desc = "gw_ai_haze_needed"
+						value = -30
+					}
+				}
+			}
+			else = {
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -10
+				}
+				if = {
+					limit = { gw_aerosol_objects_to_haze = yes }
+					add = {
+						desc = "gw_ai_haze_too_cold"
+						value = 50
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the source is bound.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+
+	wargoal = {
+		execution_priority = 50
+		contestion_type = control_target_country_capital
+
+		maneuvers = {
+			value = 0
+
+			add = {
+				desc = "MANEUVERS_BASE_VALUE"
+				value = 2.5
+			}
+
+			scope:target_country = {
+				multiply = {
+					desc = "MANEUVERS_TARGET_COUNTRY_POPULATION_FACTOR"
+					value = total_population
+					divide = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_FACTOR
+					multiply = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER
+					max = define:NDiplomacy|SWAY_OFFER_WARGOAL_MANEUVERS_COST_POPULATION_SCALING_MULTIPLIER_MAX_TOTAL
+				}
+			}
+		}
+
+		infamy = {
+			value = 0
+
+			add = {
+				desc = "INFAMY_BASE_VALUE"
+				value = 10
+			}
+			scope:target_country = {
+				multiply = {
+					value = gdp
+					divide = 10000000
+					add = 1
+					max = 2.5
+				}
+			}
+		}
+	}
+}
+
+# SOURCE stops objecting to TARGET's haze: no yearly loss of relations, no demand
+# that it end. TARGET pays for it with a money transfer in the same treaty.
+consent_aerosol_injection = {  # REVIEWED 2026-12-24 (involvement): a promise not to object, which gives neither side a presence in the other
+	icon = "gfx/interface/icons/invention_icons/geoengineering.dds"
+	kind = directed
+	cost = 50
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		giftable
+		friendly
+	}
+
+	usage_limit = once_per_side
+	maintenance_paid_by = target_country
+
+	show_in_lens = {
+		te_geoengineering_politics_on = yes
+		has_game_rule = global_warming_enabled
+	}
+
+	visible = {
+		te_geoengineering_politics_on = yes
+		has_game_rule = global_warming_enabled
+	}
+
+	# ROOT is the source, the country that consents.
+	possible = {
+		custom_tooltip = {
+			text = gw_consent_target_flies_tt
+			scope:other_country = { gw_policy_aerosol_injection_active = yes }
+		}
+		scope:other_country = {
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			no_duplicate_treaty_article = { ARTICLE_TYPE = consent_aerosol_injection }
+		}
+	}
+
+	# Nothing left to consent to: the flier stops paying upkeep.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = gw_consent_target_flies_tt
+				scope:target_country = { gw_policy_aerosol_injection_active = yes }
+			}
+		}
+	}
+
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = consent_aerosol_injection_effects_desc
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		evaluation_chance = {
+			value = 0
+			if = {
+				limit = {
+					te_geoengineering_politics_on = yes
+					OR = {
+						gw_policy_aerosol_injection_active = yes
+						gw_aerosol_objects_to_haze = yes
+					}
+				}
+				add = 0.05
+			}
+		}
+
+		# Consent is worth asking only of a country that objects.
+		proposal_weight = {
+			value = 0
+			if = {
+				limit = { scope:source_country = { gw_aerosol_objects_to_haze = yes } }
+				value = 1
+			}
+		}
+
+		inherent_accept_score = {
+			value = 0
+			if = {
+				limit = { scope:source_country = this }
+				add = {
+					desc = "DIPLOMATIC_ACCEPTANCE_BASE"
+					value = -10
+				}
+				if = {
+					limit = { gw_aerosol_objects_to_haze = yes }
+					add = {
+						desc = "gw_ai_haze_too_cold"
+						value = -30
+					}
+				}
+				if = {
+					limit = { scope:target_country.relations:root >= relations_threshold:cordial }
+					add = {
+						desc = "AI_CORDIAL_RELATIONS"
+						value = 20
+					}
+				}
+			}
+			else = {
+				if = {
+					limit = { scope:source_country = { gw_aerosol_objects_to_haze = yes } }
+					add = {
+						desc = "gw_ai_haze_objector_quiet"
+						value = 25
+					}
+				}
+				else = {
+					add = {
+						desc = "gw_ai_haze_not_objecting"
+						value = -50
+					}
+				}
+			}
+		}
+
+		# Treaty length, pattern A (te_treaty_length_ai_values.txt): the source is bound.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = treaty_binding_period_commitment_acceptance
+			}
+		}
+	}
+}

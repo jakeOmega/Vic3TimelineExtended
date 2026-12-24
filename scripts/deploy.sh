@@ -6,6 +6,7 @@
 #   ./scripts/deploy.sh            # dry-run (prints what would change)
 #   ./scripts/deploy.sh --apply    # actually syncs
 #   ./scripts/deploy.sh --apply --checksum   # copy only files whose contents changed (into a running game)
+#   ./scripts/deploy.sh --apply --release    # leave out your local edits: before a Workshop upload
 #
 # The source is this repo; the destination is the Paradox mod folder on the
 # Windows side (reached from WSL via /mnt/c/...). Only files the Clausewitz
@@ -23,6 +24,10 @@
 # past about 8,190 effects, vanilla's and every mod's together. The changed
 # common/ and events/ files are staged into build/flat/ and shipped in place of
 # the repo's; line numbers match the repo's, so a log line still points home.
+#
+# Your own changes to the deployed copy (a cheat, a value to try) are kept in
+# <mod folder>.local_edits.json, beside the mod folder, and put into what each
+# deploy ships (scripts/local_edits.py). --release leaves them out.
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -38,6 +43,7 @@ fi
 
 APPLY=0
 CHECKSUM=0
+RELEASE=0
 for arg in "$@"; do
   case "$arg" in
     --apply) APPLY=1 ;;
@@ -45,7 +51,8 @@ for arg in "$@"; do
     # rewrites the whole mod (139 MB on 2026-12-14) and a running game reloads all of it. Slower to compare,
     # but copies only what changed: use it for a deploy into a running game.
     --checksum) CHECKSUM=1 ;;
-    *) echo "Unknown argument: $arg (expected --apply, --checksum)" >&2; exit 2 ;;
+    --release) RELEASE=1; CHECKSUM=1 ;;  # by contents: no edited line may stay because a size and a time match
+    *) echo "Unknown argument: $arg (expected --apply, --checksum, --release)" >&2; exit 2 ;;
   esac
 done
 
@@ -59,6 +66,17 @@ RSYNC_FLAGS=(
 )
 [[ "$APPLY" -eq 0 ]] && RSYNC_FLAGS+=(--dry-run)
 [[ "$CHECKSUM" -eq 1 ]] && RSYNC_FLAGS+=(--checksum)
+
+if [[ -z "$DEST" ]]; then
+  echo "No deploy target configured."
+  echo "Run python3 scripts/setup.py to configure paths, or set VIC3_MOD_DEPLOY_TARGET."
+  exit 1
+fi
+if [[ ! -d "$DEST" ]]; then
+  echo "Deploy target does not exist: $DEST"
+  echo "Create it first, or re-run python3 scripts/setup.py."
+  exit 1
+fi
 
 LOC_GEN="$REPO_ROOT/scripts/generators/gen_non_english_loc.py"
 LOC_STAGE="$REPO_ROOT/build/localization"
@@ -86,9 +104,23 @@ for rel in "${FLAT_FILES[@]}"; do
   [[ -n "$rel" ]] && FLAT_EXCLUDES+=(--exclude="/$rel")
 done
 
+# The files your local edits change, taken from what would ship and staged with
+# the edits in. An edit that no longer fits stops the deploy here.
+LOCAL_STAGE="$REPO_ROOT/build/local"
+LOCAL_FILES=()
+if [[ "$RELEASE" -eq 0 ]]; then
+  LOCAL_LIST="$(python3 "$REPO_ROOT/scripts/local_edits.py" --target "$DEST" --out "$LOCAL_STAGE" --list)"
+  [[ -n "$LOCAL_LIST" ]] && mapfile -t LOCAL_FILES <<< "$LOCAL_LIST"
+fi
+LOCAL_EXCLUDES=()
+for rel in "${LOCAL_FILES[@]}"; do
+  LOCAL_EXCLUDES+=(--exclude="/$rel")
+done
+
 # Include only game-required top-level entries; exclude everything else.
 # Trailing /*** means "this directory and everything under it".
 INCLUDES=(
+  "${LOCAL_EXCLUDES[@]}"
   "${FLAT_EXCLUDES[@]}"
   --include=/common
   --include=/common/***
@@ -114,17 +146,6 @@ INCLUDES=(
   --exclude=.DS_Store
 )
 
-if [[ -z "$DEST" ]]; then
-  echo "No deploy target configured."
-  echo "Run python3 scripts/setup.py to configure paths, or set VIC3_MOD_DEPLOY_TARGET."
-  exit 1
-fi
-if [[ ! -d "$DEST" ]]; then
-  echo "Deploy target does not exist: $DEST"
-  echo "Create it first, or re-run python3 scripts/setup.py."
-  exit 1
-fi
-
 # Stage the non-English copies first, so a misnamed English loc file stops the
 # deploy before anything is synced. Only changed files are rewritten, so the
 # staged mtimes stay put for rsync -t.
@@ -147,4 +168,10 @@ FLAT_FLAGS=()
 for flag in "${RSYNC_FLAGS[@]}"; do
   [[ "$flag" != "--delete" ]] && FLAT_FLAGS+=("$flag")
 done
-rsync "${FLAT_FLAGS[@]}" "$FLAT_STAGE/" "$DEST/"
+rsync "${FLAT_FLAGS[@]}" "${LOCAL_EXCLUDES[@]}" "$FLAT_STAGE/" "$DEST/"
+
+if [[ ${#LOCAL_FILES[@]} -gt 0 ]]; then
+  rsync "${FLAT_FLAGS[@]}" "$LOCAL_STAGE/" "$DEST/"
+  echo
+  echo "Your local edits are in ${#LOCAL_FILES[@]} of the deployed files. Before a Workshop upload, deploy with --apply --release."
+fi

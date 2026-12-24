@@ -689,6 +689,7 @@ gw_aerosol_update_mask_effect = {
 #            gw_aerosol_wind_step     what each month takes off that
 #            gw_aerosol_flown         effort summed over the year's months, for January
 #            gw_aerosol_counted_*     its part of the last count (the goal hovers)
+#            gw_aerosol_wind_bound    the wind-down is a treaty's, at the treaty's pace
 #            gw_aerosol_standing_by   it flew nothing at the last step
 #            gw_aerosol_pref          the warming its climate suits (every country)
 #   global   gw_g_aerosol_gdp_<n>     the GDP behind each goal, wind-downs scaled
@@ -840,10 +841,22 @@ gw_aerosol_deployer_month_effect = {
 		limit = {
 			is_ai = yes
 			gw_aerosol_winding = yes
+			gw_aerosol_bound_to_end = no
 			in_default = no
 			gw_ai_adopt_margin_aerosol_injection >= 0
 		}
 		gw_aerosol_stop_winding_effect = yes
+	}
+	# A treaty to end the haze: down over gw_aerosol_ban_years, once. The step
+	# first, as in gw_effect_aerosol_wind_down.
+	if = {
+		limit = {
+			NOT = { has_variable = gw_aerosol_wind_bound }
+			gw_aerosol_bound_to_end = yes
+		}
+		set_variable = { name = gw_aerosol_wind_step value = gw_aerosol_ban_step_value }
+		set_variable = { name = gw_aerosol_wind value = gw_aerosol_own_effort }
+		set_variable = { name = gw_aerosol_wind_bound value = yes }
 	}
 	if = {
 		limit = {
@@ -877,6 +890,7 @@ gw_aerosol_objections_year_effect = {
 				NOT = { THIS = scope:gw_aerosol_deployer }
 				gw_aerosol_objects_to_haze = yes
 				gw_aerosol_objection_loss < 0
+				NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_aerosol_deployer } }
 			}
 			change_relations = { country = scope:gw_aerosol_deployer value = gw_aerosol_objection_loss }
 		}
@@ -925,6 +939,10 @@ gw_aerosol_stop_winding_effect = {
 	if = {
 		limit = { has_variable = gw_aerosol_wind_step }
 		remove_variable = gw_aerosol_wind_step
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_wind_bound }
+		remove_variable = gw_aerosol_wind_bound
 	}
 }
 

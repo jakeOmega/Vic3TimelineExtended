@@ -28,13 +28,17 @@ VALUES = _path("common", "script_values", "te_legislature_values.txt")
 MODIFIERS = _path("common", "static_modifiers", "te_legislature_modifiers.txt")
 ON_ACTIONS = _path("common", "on_actions", "te_legislature_on_actions.txt")
 EVENTS = _path("events", "te_legislature_events.txt")
+UI_VALUES = _path("common", "script_values", "te_legislature_ui_values.txt")
+SGUIS = _path("common", "scripted_guis", "te_legislature_sguis.txt")
+CARD = _path("gui", "te_legislature.gui")
+TAB = _path("gui", "te_national_politics_tab.gui")
 SPEC = _path("docs", "superpowers", "specs", "2026-12-24-legislature-design.md")
 PLAYTEST = _path("docs", "testing", "legislature-playtest.md")
 LOC_DIR = _path("localization", "english")
 
 # Marks of one bill, on the country and on an interest group.
 BILL_MARKS = {"te_leg_bill", "te_leg_whip", "te_leg_stake", "te_leg_deals", "te_leg_reward", "te_leg_loss",
-              "te_leg_st", "te_leg_base", "te_leg_raw", "te_leg_deal"}
+              "te_leg_st", "te_leg_sd", "te_leg_ap", "te_leg_base", "te_leg_raw", "te_leg_deal"}
 CHAMBER_MARKS = {"te_leg_size", "te_leg_count_month", "te_leg_called", "te_leg_seats", "te_leg_clout"}
 # Scratch the count writes and removes itself.
 COUNT_MARKS = {"te_leg_root", "te_leg_target", "te_leg_weight", "te_leg_winner"}
@@ -161,7 +165,7 @@ class ReferenceTest(unittest.TestCase):
     """The engine reads an unknown name as nothing, without a word."""
 
     def setUp(self):
-        self.files = (TRIGGERS, EFFECTS, VALUES, ON_ACTIONS, EVENTS)
+        self.files = (TRIGGERS, EFFECTS, VALUES, UI_VALUES, SGUIS, ON_ACTIONS, EVENTS)
         self.text = "\n".join(_read(path) for path in self.files)
         self.defined = set()
         for path in self.files + (MODIFIERS,):
@@ -196,6 +200,55 @@ class ReferenceTest(unittest.TestCase):
         self.assertEqual(names, {"legislature_seats", "legislature_early_election"})
         for name in names:
             self.assertIn(name, listed)
+
+
+class CardTest(unittest.TestCase):
+    """gui/te_legislature.gui: every key, value and button it names exists, it
+    shows only where a chamber sits, and each button moves and refreshes once."""
+
+    def setUp(self):
+        with open(CARD, encoding="utf-8-sig") as handle:
+            self.card = "\n".join(line for line in handle.read().splitlines() if not line.lstrip().startswith("#"))
+        self.sguis = _blocks(_read(SGUIS))
+        loc = "\n".join(_read(path) for path in glob.glob(os.path.join(LOC_DIR, "*.yml")))
+        self.loc = dict(re.findall(r'(?m)^ (te_leg_ui_\w+):0 "(.*)"', loc))
+
+    def test_every_name_exists(self):
+        keys = set(re.findall(r'(?:text|tooltip) = "(te_leg_ui_\w+)"', self.card))
+        keys |= set(re.findall(r"Localize\( '(te_leg_ui_\w+)' \)", self.card))
+        self.assertEqual(keys, set(self.loc))
+        values = set(_blocks(_read(VALUES))) | set(_blocks(_read(UI_VALUES)))
+        used = set(re.findall(r"ScriptValue\('(\w+)'\)", self.card + "".join(self.loc.values())))
+        self.assertEqual(used - values, set())
+        self.assertEqual({v for v in _blocks(_read(UI_VALUES))} - used, set(), "a display value nothing shows")
+        self.assertEqual(set(re.findall(r"GetScriptedGui\('(\w+)'\)", self.card)), set(self.sguis))
+
+    def test_it_shows_only_where_a_chamber_sits(self):
+        body = self.card[self.card.index("type te_np_card_legislature"):]
+        self.assertRegex(body, r"^type te_np_card_legislature = flowcontainer \{\n\t\tvisible = \"\[GreaterThan_CFixedPoint"
+                               r"\( Country\.MakeScope\.ScriptValue\('te_leg_ui_state'\), '\(CFixedPoint\)0' \)\]")
+        self.assertIn("te_leg_sits = yes", _blocks(_read(UI_VALUES))["te_leg_ui_state"])
+        for name, body in self.sguis.items():
+            self.assertRegex(body, r"is_shown = \{\s*te_leg_sits = yes\s*\}", name)
+
+    def test_the_tab_places_it_in_both_layouts(self):
+        with open(TAB, encoding="utf-8-sig") as handle:
+            self.assertEqual(handle.read().count("te_np_card_legislature = {"), 2)
+
+    def test_a_button_moves_once_and_refreshes_once(self):
+        moves = {"te_leg_whip_sgui": "te_leg_whip_the_vote", "te_leg_deal_sgui": "te_leg_strike_deal",
+                 "te_leg_stake_sgui": "te_leg_stake_confidence", "te_leg_dissolve_sgui": "te_leg_dissolve"}
+        self.assertEqual(set(self.sguis), set(moves))
+        for name, move in moves.items():
+            body = self.sguis[name][self.sguis[name].index("effect = {"):]
+            self.assertEqual(body.count(f"{move} = yes"), 1, name)
+            # The dissolution moves no lean.
+            self.assertEqual(body.count("te_leg_refresh = yes"), int(name != "te_leg_dissolve_sgui"), name)
+
+    def test_the_hovers_quote_the_values(self):
+        values = _blocks(_read(VALUES))
+        self.assertIn(f"#v {values['te_leg_points_per_edge']}#!", self.loc["te_leg_ui_effect_tt"])
+        self.assertIn(f"up to #v {values['te_leg_effect_cap']}#!", self.loc["te_leg_ui_effect_tt"])
 
 
 class FiguresTest(unittest.TestCase):

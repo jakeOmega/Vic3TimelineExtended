@@ -192,6 +192,8 @@ technology files, 2026-10-31. The tree goes from 39 technologies in eras 11 and
 
 ### 3.5 Superintelligence (reserved)
 
+**2026-12-24:** designed in `2026-12-24-frontier-ai-risk-design.md`, as a threshold and not a technology.
+
 The owner's framing: a technology after which "humans are no longer even close
 to the smartest entities on Earth for the first time in our species' history".
 No payload of modifiers carries that. What can is changing the rules the player

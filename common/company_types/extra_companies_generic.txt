@@ -187,6 +187,8 @@ REPLACE:company_basic_electrics = {
 		"dynamic_company_type_consortium"
 		"dynamic_company_type_corporation"
 		"dynamic_company_type_conglomerate"
+		"dynamic_company_type_syndicate"
+		"dynamic_company_type_combine"
 	}
 
 	building_types = {

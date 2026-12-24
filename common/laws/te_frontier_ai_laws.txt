@@ -94,6 +94,14 @@ law_private_ai_labs = {
 		interest_group_ig_industrialists_pol_str_mult = 0.1
 	}
 
+	on_enact = {
+		# The Frontier AI Race (te_fai_values.txt), once switched on.
+		if = {
+			limit = { te_fai_on = yes }
+			custom_tooltip = te_fai_law_private_tt
+		}
+	}
+
 	ai_enact_weight_modifier = {
 		value = 0
 
@@ -117,6 +125,14 @@ law_national_ai_licensing = {
 		country_covert_defense_economic_add = 5
 		country_intelligence_capacity_add = 1
 		country_pv_ip_cost_mult = -0.25
+	}
+
+	on_enact = {
+		# The Frontier AI Race (te_fai_values.txt), once switched on.
+		if = {
+			limit = { te_fai_on = yes }
+			custom_tooltip = te_fai_law_licensing_tt
+		}
 	}
 
 	ai_enact_weight_modifier = {
@@ -148,6 +164,14 @@ law_state_ai_monopoly = {
 		# Strict IP Protection's figure.
 		country_covert_defense_economic_add = 10
 		interest_group_ig_armed_forces_pol_str_mult = 0.1
+	}
+
+	on_enact = {
+		# The Frontier AI Race (te_fai_values.txt), once switched on.
+		if = {
+			limit = { te_fai_on = yes }
+			custom_tooltip = te_fai_law_monopoly_tt
+		}
 	}
 
 	ai_enact_weight_modifier = {
@@ -192,6 +216,11 @@ law_international_ai_oversight = {
 
 	on_enact = {
 		custom_tooltip = law_international_ai_oversight_falls_tt
+		# The Frontier AI Race (te_fai_values.txt), once switched on.
+		if = {
+			limit = { te_fai_on = yes }
+			custom_tooltip = te_fai_law_oversight_tt
+		}
 	}
 
 	ai_enact_weight_modifier = {
@@ -225,6 +254,11 @@ law_open_weights = {
 	# (te_frontier_ai_open_weights_spread, te_frontier_ai_values.txt).
 	on_enact = {
 		custom_tooltip = law_open_weights_world_spread_tt
+		# The Frontier AI Race (te_fai_values.txt), once switched on.
+		if = {
+			limit = { te_fai_on = yes }
+			custom_tooltip = te_fai_law_open_tt
+		}
 	}
 
 	ai_enact_weight_modifier = {

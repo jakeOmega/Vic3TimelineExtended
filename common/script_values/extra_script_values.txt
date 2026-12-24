@@ -3840,6 +3840,23 @@ enforce_emissions_reduction_ai_demand_weight = {
 	}
 }
 
+# The end of a haze the demander finds too cold (te_aerosol_injection.txt); half
+# where the warming beneath it is a degree or more above what suits it.
+end_aerosol_injection_ai_demand_weight = {
+	value = 0
+	if = {
+		limit = {
+			scope:source_country = { gw_aerosol_own_effort > 0 }
+			scope:target_country = { gw_aerosol_objects_to_haze = yes }
+		}
+		value = 1
+		if = {
+			limit = { scope:target_country = { gw_aerosol_warmth_beneath >= 1 } }
+			multiply = 0.5
+		}
+	}
+}
+
 # Only of a country not already pegged. possible holds the pretext (default);
 # the one-peg-at-a-time rule is in can_ratify, which a war goal doesn't check,
 # and can't move to possible, which can't tell the treaty being renegotiated

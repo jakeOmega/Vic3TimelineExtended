@@ -1,0 +1,621 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: values
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Every tunable figure of the monthly count. test_te_fai.py holds a Python twin of
+# the count, reads these figures and checks the pace the design states.
+#
+# Readings are guarded: 0 before a country's first count.
+# ============================================================================
+
+# --- Readings (country) ------------------------------------------------------
+
+te_fai_cap_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_cap }
+		value = var:te_fai_cap
+	}
+}
+
+te_fai_ctl_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_ctl }
+		value = var:te_fai_ctl
+	}
+}
+
+te_fai_alarm_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_alarm }
+		value = var:te_fai_alarm
+	}
+}
+
+# The control gap: capability less control, never below 0.
+te_fai_gap = {
+	value = te_fai_cap_value
+	subtract = te_fai_ctl_value
+	min = 0
+}
+
+# How far the leader among major powers and greater is ahead of us. 0 for the
+# leader itself.
+te_fai_lag = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_cap_major }
+		value = global_var:te_fai_w_cap_major
+		subtract = te_fai_cap_value
+	}
+	min = 0
+}
+
+# --- The monthly count -------------------------------------------------------
+
+# Points a month at full compute, full effort, factors of 1.
+te_fai_rate = 0.6
+
+# Software Industry levels, stored on the country at each count.
+te_fai_software_levels = {
+	value = "country_has_building_type_levels(bt:building_software_industry)"
+}
+
+# Compute: a country with no Software Industry still takes part at 0.3, and the
+# country with the most levels works at 1.
+te_fai_compute_floor = 0.3
+te_fai_compute = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_fai_software
+			has_global_variable = te_fai_w_software
+		}
+		value = var:te_fai_software
+		divide = {
+			value = global_var:te_fai_w_software
+			min = 1
+		}
+	}
+	max = 1
+	multiply = 0.7	# 1 less te_fai_compute_floor
+	add = te_fai_compute_floor
+}
+
+# The posture's effort: 0 Race, 1 Balanced (the default), 2 Safety First, 3 Pause.
+te_fai_effort_cap = {
+	value = 0.75
+	if = {
+		limit = { var:te_fai_posture ?= 0 }
+		value = 1
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 2 }
+		value = 0.55
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 3 }
+		value = 0
+	}
+	# In a crisis nobody trains anything; everyone works on control.
+	if = {
+		limit = { has_variable = te_fai_spread }
+		value = 0
+	}
+}
+
+te_fai_effort_ctl = {
+	value = 0.5
+	if = {
+		limit = { var:te_fai_posture ?= 0 }
+		value = 0.25
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 2 }
+		value = 1
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 3 }
+		value = 1
+	}
+	# In a crisis nobody trains anything; everyone works on control.
+	if = {
+		limit = { has_variable = te_fai_spread }
+		value = 1
+	}
+}
+
+# The Frontier AI Control law. te_fai_law_*_tt quote these.
+te_fai_law_cap = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_private_ai_labs }
+		value = 1.2
+	}
+	if = {
+		limit = { has_law = law_type:law_state_ai_monopoly }
+		value = 1.1
+	}
+	if = {
+		limit = { has_law = law_type:law_international_ai_oversight }
+		value = 0.85
+	}
+	if = {
+		limit = { has_law = law_type:law_open_weights }
+		value = 1.05
+	}
+}
+
+te_fai_law_ctl = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_private_ai_labs }
+		value = 0.75
+	}
+	if = {
+		limit = { has_law = law_type:law_national_ai_licensing }
+		value = 1.1
+	}
+	if = {
+		limit = { has_law = law_type:law_state_ai_monopoly }
+		value = 0.9
+	}
+	if = {
+		limit = { has_law = law_type:law_international_ai_oversight }
+		value = 1.4
+	}
+	if = {
+		limit = { has_law = law_type:law_open_weights }
+		value = 1.2
+	}
+}
+
+# A follower learns from the leader: 1 plus a hundredth for each point behind
+# the world's most capable system, doubled while its country publishes the
+# weights (Open Weights).
+# An industrial espionage operation adds our distance from its target a second
+# time (te_fai_spy_month). It steals systems, never the control over them.
+te_fai_catch_up_cap = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_cap }
+		value = global_var:te_fai_w_cap
+		subtract = te_fai_cap_value
+		min = 0
+		divide = 100
+		if = {
+			limit = { has_global_variable = te_fai_w_open }
+			multiply = 2
+		}
+	}
+	if = {
+		limit = { has_variable = te_fai_spy_lead }
+		add = {
+			value = var:te_fai_spy_lead
+			divide = 100
+		}
+	}
+	add = 1
+}
+
+# The capability a further espionage target has to beat (te_fai_spy_month).
+te_fai_spy_reach = {
+	value = te_fai_cap_value
+	if = {
+		limit = { has_variable = te_fai_spy_lead }
+		add = var:te_fai_spy_lead
+	}
+}
+
+# Safety research is published: the same toward the world's best control.
+te_fai_catch_up_ctl = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_ctl }
+		value = global_var:te_fai_w_ctl
+		subtract = te_fai_ctl_value
+		min = 0
+		divide = 100
+		if = {
+			limit = { has_variable = te_fai_accord }
+			multiply = 2
+		}
+	}
+	add = 1
+}
+
+# The AI Safety Accord. te_fai_safety_accord_effects_desc quotes these.
+te_fai_accord_cap = {
+	value = 1
+	if = {
+		limit = { has_variable = te_fai_accord }
+		value = 0.9
+	}
+}
+
+te_fai_accord_ctl = {
+	value = 1
+	if = {
+		limit = { has_variable = te_fai_accord }
+		value = 1.25
+	}
+}
+
+# A stronger system teaches more about its control.
+te_fai_learning = {
+	value = te_fai_cap_value
+	divide = 100
+	add = 0.5
+}
+
+te_fai_cap_ceiling = {
+	value = 40
+	if = {
+		limit = { has_technology_researched = artificial_intelligence }
+		value = 100
+	}
+}
+
+# Control can't pass capability by more than 5.
+te_fai_ctl_ceiling = {
+	value = te_fai_cap_value
+	add = 5
+	max = 100
+}
+
+te_fai_cap_gain = {
+	value = te_fai_rate
+	multiply = te_fai_compute
+	multiply = te_fai_effort_cap
+	multiply = te_fai_law_cap
+	multiply = te_fai_catch_up_cap
+	multiply = te_fai_accord_cap
+}
+
+te_fai_ctl_gain = {
+	value = te_fai_rate
+	multiply = te_fai_compute
+	multiply = te_fai_effort_ctl
+	multiply = te_fai_law_ctl
+	multiply = te_fai_catch_up_ctl
+	multiply = te_fai_accord_ctl
+	multiply = te_fai_learning
+}
+
+# Next month's figures. A ceiling stops a rise and never lowers a figure.
+te_fai_cap_next = {
+	value = te_fai_cap_value
+	if = {
+		limit = { te_fai_cap_value < te_fai_cap_ceiling }
+		add = te_fai_cap_gain
+		max = te_fai_cap_ceiling
+	}
+}
+
+te_fai_ctl_next = {
+	value = te_fai_ctl_value
+	if = {
+		limit = { te_fai_ctl_value < te_fai_ctl_ceiling }
+		add = te_fai_ctl_gain
+		max = te_fai_ctl_ceiling
+	}
+}
+
+# Public alarm: a gap over 10 adds a tenth of the excess a month. It fades by 2,
+# and by 4 under Safety First, Pause or an accord.
+te_fai_alarm_next = {
+	value = te_fai_gap
+	subtract = 10
+	min = 0
+	divide = 10
+	add = te_fai_alarm_value
+	subtract = te_fai_alarm_fade
+	min = 0
+	max = 100
+}
+
+te_fai_alarm_fade = {
+	value = 2
+	if = {
+		limit = {
+			OR = {
+				var:te_fai_posture ?= 2
+				var:te_fai_posture ?= 3
+				has_variable = te_fai_accord
+			}
+		}
+		value = 4
+	}
+}
+
+# --- The entry's scaling modifiers (te_fai_modifiers.txt) --------------------
+
+te_fai_frontier_scale = {
+	value = te_fai_cap_value
+	divide = 100
+}
+
+# From 10 points behind to 50, major powers and greater only.
+te_fai_behind_scale = {
+	value = 0
+	if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = te_fai_lag
+		subtract = 10
+		divide = 40
+		# Another country keeps a superintelligence to itself.
+		if = {
+			limit = {
+				has_global_variable = te_fai_w_advantage_months
+				NOT = { has_variable = te_fai_use }
+			}
+			min = 1
+		}
+	}
+	min = 0
+	max = 1
+}
+
+te_fai_alarm_scale = {
+	value = te_fai_alarm_value
+	divide = 100
+}
+
+te_fai_pause_scale = {
+	value = 0
+	if = {
+		limit = {
+			var:te_fai_posture ?= 3
+			te_fai_can_set_posture = yes
+		}
+		value = 1
+	}
+}
+
+te_fai_use_shared_scale = {
+	value = 0
+	if = {
+		limit = { var:te_fai_use ?= 1 }
+		value = 1
+	}
+}
+
+te_fai_use_advantage_scale = {
+	value = 0
+	if = {
+		limit = { var:te_fai_use ?= 2 }
+		value = 1
+	}
+}
+
+te_fai_use_service_scale = {
+	value = 0
+	if = {
+		limit = { var:te_fai_use ?= 3 }
+		value = 1
+	}
+}
+
+te_fai_first_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_first_months }
+		value = 1
+	}
+}
+
+te_fai_received_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_received_months }
+		value = 1
+	}
+}
+
+te_fai_scar_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_scar_months }
+		value = 1
+	}
+}
+
+te_fai_administration_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_administration }
+		value = 1
+	}
+}
+
+te_fai_crisis_scale = {
+	value = te_fai_spread_value
+	divide = 100
+}
+
+# Another country's crisis reaches us through our own automated share, unless we
+# know how to keep it out.
+te_fai_spillover_scale = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_fai_w_spill
+			has_variable = te_automation_share
+			NOT = { has_variable = te_fai_spread }
+			te_fai_ctl_value < 60
+		}
+		value = global_var:te_fai_w_spill
+		multiply = var:te_automation_share
+	}
+	max = 1
+}
+
+te_fai_help_scale = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_fai_spread
+			var:te_fai_response ?= 1
+		}
+		value = 1
+	}
+}
+
+te_fai_shut_down_scale = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_fai_spread
+			var:te_fai_response ?= 2
+		}
+		value = 1
+	}
+}
+
+# --- Risk ---------------------------------------------------------------------
+
+# Percent a month: gap x capability / 1,000, half as much again under Open
+# Weights. From capability 20 and a gap of 10 (te_fai_can_have_incident).
+te_fai_incident_chance = {
+	value = te_fai_gap
+	multiply = te_fai_cap_value
+	divide = 1000
+	if = {
+		limit = { has_law = law_type:law_open_weights }
+		multiply = 1.5
+	}
+}
+
+# Percent a month that control is lost, from capability 70 and a gap over 45,
+# six months after the critical warning at the earliest (te_fai_can_lose_control).
+te_fai_loss_chance = {
+	value = te_fai_gap
+	subtract = 45
+	min = 0
+	divide = 30
+}
+
+# `random` may cut a chance's fraction, so each roll is nested: 10% outside, ten
+# times the chance inside (scripting_best_practices.md, "A Per-Mille Chance").
+te_fai_incident_roll = {
+	value = te_fai_incident_chance
+	multiply = 10
+	round = yes
+	max = 100
+}
+
+te_fai_loss_roll = {
+	value = te_fai_loss_chance
+	multiply = 10
+	round = yes
+	max = 100
+}
+
+# Percent that an activated superintelligence stays under control: certain at a
+# gap of 10 or less, 75 at 20, 50 at 30, none at 50.
+te_fai_activation_chance = {
+	value = te_fai_gap
+	subtract = 10
+	multiply = -2.5
+	add = 100
+	min = 0
+	max = 100
+}
+
+# --- The crisis ---------------------------------------------------------------
+
+te_fai_spread_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_spread }
+		value = var:te_fai_spread
+	}
+}
+
+te_fai_spread_start = {
+	value = te_fai_gap
+	divide = 2
+	add = 30
+	max = 60
+}
+
+# What spread gains a month before our response.
+te_fai_spread_pressure = {
+	value = 2
+	if = {
+		limit = { has_variable = te_automation_share }
+		add = {
+			value = var:te_automation_share
+			multiply = 3
+		}
+	}
+	subtract = {
+		value = te_fai_ctl_value
+		divide = 50
+	}
+}
+
+te_fai_spread_change_quiet = {
+	value = te_fai_spread_pressure
+	subtract = 2.5
+}
+
+te_fai_spread_change_help = {
+	value = te_fai_spread_pressure
+	subtract = 3
+	if = {
+		limit = { has_variable = te_fai_helpers }
+		subtract = {
+			value = var:te_fai_helpers
+			multiply = 0.5
+			max = 3
+		}
+	}
+}
+
+te_fai_spread_change_shut = {
+	value = te_fai_spread_pressure
+	subtract = 7
+}
+
+# Under the response in force: 0 Contain Quietly, 1 Call for Help, 2 Shut It Down.
+te_fai_spread_change = {
+	value = te_fai_spread_change_quiet
+	if = {
+		limit = { var:te_fai_response ?= 1 }
+		value = te_fai_spread_change_help
+	}
+	if = {
+		limit = { var:te_fai_response ?= 2 }
+		value = te_fai_spread_change_shut
+	}
+}
+
+te_fai_spread_next = {
+	value = te_fai_spread_value
+	add = te_fai_spread_change
+	min = 0
+	max = 100
+}
+
+te_fai_repair_cost = {
+	value = sv_treasury_event_small
+	multiply = -1
+}
+
+# --- The accord, as a computer country weighs it --------------------------------
+# Scope: country (the one deciding)
+
+te_fai_accord_ai_gap = {
+	value = te_fai_gap
+	divide = 2
+	max = 25
+}
+
+te_fai_accord_ai_alarm = {
+	value = te_fai_alarm_value
+	divide = 4
+	max = 20
+}

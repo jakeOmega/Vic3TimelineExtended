@@ -23,7 +23,7 @@ Status was checked on 2026-10-19 against `main` at `67dca09`, and again on 2026-
 
 | Doc | Status | What's left |
 |-----|--------|-------------|
-| [specs/2026-12-24-legislature-design.md](specs/2026-12-24-legislature-design.md): an elected chamber whose seats stand between elections, its division on a bill, and what a government can do about it (whip, deal, stake its confidence, dissolve), behind `te_leg_on` | Partial: the core built, switched off | The card in the National Politics tab, the three events, the owner's calls in its § 9 |
+| [specs/2026-12-24-legislature-design.md](specs/2026-12-24-legislature-design.md): an elected chamber whose seats stand between elections, its division on a bill, and what a government can do about it (whip, deal, stake its confidence, dissolve), behind `te_leg_on` | Partial: the core and the card built, switched off | The three events, the owner's calls in its § 9 |
 
 ### Legislated tax code
 
@@ -66,6 +66,7 @@ The first playable milestone shipped behind the experimental, default-off `te_ta
 
 | Doc | Status | What's left |
 |-----|--------|-------------|
+| [specs/2026-12-24-frontier-ai-risk-design.md](specs/2026-12-24-frontier-ai-risk-design.md): the Frontier AI Race, capability against control from AI Agents on, incidents, superintelligence as a threshold, the loss-of-control crisis, the AI Safety Accord | Building, behind `te_fai_on` (off) | The events and crisis, the accord, then an in-game look before it is switched on |
 | [specs/2026-10-31-era-13-technology-tree-design.md](specs/2026-10-31-era-13-technology-tree-design.md): today's era 12 split into a grounded era 12 and a hard-science-fiction era 13 (costs 1.5M and 3M), Bioenhanced Soldiers up from 11, sixteen new technologies (the era 11 AI wave, Rejuvenation Therapies, Post-Work Society, Compact and Aneutronic Fusion, Von Neumann Machines, the identity line to Self-Directed Evolution), a law-group trio (Bodily Autonomy, Automation Policy, Frontier AI Control), Superintelligence reserved for its own design | Built (2026-11-01): phases 1 and 2 and all twelve of phase 3's items (§ 9); Superintelligence reserved (§ 3.5) | The observer runs (§ 4.1, `docs/testing/era-13-playtest.md`), which size the innovation budget and phase 3's first-estimate magnitudes; the play-test list; the owner's review of each PR's Decisions |
 
 ### Cultures
