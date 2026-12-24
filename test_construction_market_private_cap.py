@@ -366,5 +366,20 @@ class TheAmericanLines(unittest.TestCase):
         self.assertGreater(figures[-1] or cap, 8.09 * 2)
 
 
+class BritishIndia(unittest.TestCase):
+    """The only country with a figure in the late-start project's game of 1946 to 1954 (June 26, 1952)."""
+
+    def test_points_never_delivered_do_not_count_as_left_unused(self):
+        # 1,109.8 points bought, 1,063.7 delivered; the next weeks' use followed the purchase.
+        variables = sized(9.4, 1100.4, 49)
+        e = env(variables, *bill(11.2, 1052.5), levels=53, cap=49.99)
+        self.assertGreater(e.value("te_construction_market_private_spill"), 0)
+        self.assertGreater(e.value("te_construction_market_private_shortfall"), 45)
+        self.assertLess(e.value("te_construction_market_private_full_share"), 0.01)
+        for _ in range(6):
+            self.assertFalse(calibrate(variables, e, 49.99))
+        self.assertNotIn("te_cm_private_level_points", variables)
+
+
 if __name__ == "__main__":
     unittest.main()
