@@ -24,3 +24,9 @@ te_late_start_pound_kept = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	country_prestige_mult = 0.1
 }
+
+# On the Eastern bloc (common/history/power_blocs)
+te_late_start_red_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	power_bloc_cohesion_add = 25
+}

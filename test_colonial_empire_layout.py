@@ -779,6 +779,13 @@ class HoldingsTest(unittest.TestCase):
         for name in ("decol_ai_subject_to_free", "decol_ai_subject_to_raise"):
             self.assertIn("te_awaits_scripted_settlement = no", _block(self.triggers, name))
 
+    def test_a_later_start_can_keep_the_ai_from_freeing_its_whole_empire(self):
+        button = _block(_read(os.path.join(REPO, "common", "scripted_buttons", "colonial_empire_buttons.txt")),
+                        "ce_planned_decolonization")
+        weight = " ".join(button.split())
+        self.assertIn("limit = { te_ai_may_free_whole_empire = no } multiply = 0", weight)
+        self.assertLess(weight.rindex("add = "), weight.index("te_ai_may_free_whole_empire"))
+
     def test_the_subject_snapshot(self):
         refresh = _block(_read(DISPLAY), "colonial_empire_refresh_display")
         chunk = refresh[refresh.index("clear_variable_list = colonial_empire_subject_capitals"):]

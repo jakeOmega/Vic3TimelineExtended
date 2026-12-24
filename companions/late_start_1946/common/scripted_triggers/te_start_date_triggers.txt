@@ -39,3 +39,9 @@ te_awaits_scripted_settlement = {
 te_ai_may_found_unions = {
 	game_date >= 1966.1.1
 }
+
+# Any scope. In two of the three test games of December 24, 2026 France set out in the spring of 1947 to free every colony it
+# had. In fact it gave its African colonies governments of their own from 1956 and most of them independence by 1962.
+te_ai_may_free_whole_empire = {
+	game_date >= 1956.1.1
+}

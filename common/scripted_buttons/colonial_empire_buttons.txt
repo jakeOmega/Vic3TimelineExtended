@@ -161,6 +161,11 @@ ce_planned_decolonization = {
 			limit = { colonial_ai_holds_colonies_in_civil_war = yes }
 			multiply = 0
 		}
+		# Not in the first years of a later start (te_start_date_triggers.txt)
+		if = {
+			limit = { te_ai_may_free_whole_empire = no }
+			multiply = 0
+		}
 	}
 
 	possible = {

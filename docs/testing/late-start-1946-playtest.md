@@ -3,7 +3,8 @@
 What only the game can show about `companions/late_start_1946`. Thirteen test games had run by December 24, 2026, none with a
 crash: the first through 1946, the others to August 1947. In the tenth Britain was asked about India and divided it on
 June 1, 1947 (71 million people in Pakistan), but the AI's United States had formed the North American Union by September
-1946. No game has shown yet that the AI leaves such unions alone until 1966, or that Switzerland keeps its trade.
+1946. The AI has left such unions alone since, with the block until 1966. No game has shown yet that Switzerland keeps its
+trade, or that the Eastern bloc holds together.
 
 ## How to run
 
@@ -53,9 +54,13 @@ beside the real incomes.
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
 - **Switzerland's trade center** lost its staff in all three games from the eleventh to the thirteenth, even with no need for
   ships, and its GDP in July 1947 was 7M to 12M. The cause isn't known.
-- **The Eastern bloc.** In the same three games the USSR expelled Poland by May 1946 and Mongolia later, and Romania left.
+- **The Eastern bloc.** In the same three games the USSR expelled Poland by May 1946 and Mongolia in April, and Romania left:
+  the bloc's cohesion was about 40, below which the AI expels members. `te_late_start_red_army` adds 25 until March 1953.
+  Poland, Romania, Bulgaria and Mongolia should still be members in August 1947.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none in the ninth and eleventh.
+  In the last two its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
+  The AI may not choose that before 1956 now (`te_ai_may_free_whole_empire`); it may still free colonies one at a time.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still

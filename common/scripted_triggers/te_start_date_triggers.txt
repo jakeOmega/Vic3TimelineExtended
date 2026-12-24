@@ -23,3 +23,9 @@ te_awaits_scripted_settlement = {
 te_ai_may_found_unions = {
 	always = yes
 }
+
+# Any scope. May the AI set out to free all its colonies (ce_planned_decolonization)? A campaign that begins with that
+# technology says no for its first years. The AI may still free one colony at a time, and players may do as they like.
+te_ai_may_free_whole_empire = {
+	always = yes
+}
