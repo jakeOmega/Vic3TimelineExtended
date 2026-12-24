@@ -11,7 +11,7 @@ te_wp_awarded = {
 }
 
 # A host was chosen for an event we did not bid for; scope:ch_we_winner. One for
-# each event, since the text can't read which event it is from ROOT.
+# each event: the text can't read ROOT, which is no country in the monthly pulse.
 te_we_host_chosen_fair = {
 	type = country
 	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"

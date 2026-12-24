@@ -574,3 +574,53 @@ te_imperial_summit_name = {
 		localization_key = te_imperial_summit_name_default
 	}
 }
+
+# covert_warfare.1's line on an exposed Influence Campaign: the station it spoke
+# through, by the political model of the country that ran it (the codes of
+# ch_set_political_model). Nothing for any other operation. Reads the target from
+# scope:detected_by_country, so no other event may show it.
+te_radio_line = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = {
+			var:iw_burned_type_code ?= 6
+			var:ch_model ?= 1
+		}
+		localization_key = te_radio_line_communist
+	}
+	text = {
+		trigger = {
+			var:iw_burned_type_code ?= 6
+			var:ch_model ?= 3
+		}
+		localization_key = te_radio_line_fascist
+	}
+	text = {
+		trigger = {
+			var:iw_burned_type_code ?= 6
+			var:ch_model ?= 8
+		}
+		localization_key = te_radio_line_faithful
+	}
+	text = {
+		trigger = {
+			var:iw_burned_type_code ?= 6
+			OR = {
+				var:ch_model ?= 11
+				var:ch_model ?= 14
+			}
+		}
+		localization_key = te_radio_line_free
+	}
+	text = {
+		trigger = {
+			var:iw_burned_type_code ?= 6
+		}
+		localization_key = te_radio_line_other
+	}
+	text = {
+		localization_key = te_radio_line_default
+	}
+}

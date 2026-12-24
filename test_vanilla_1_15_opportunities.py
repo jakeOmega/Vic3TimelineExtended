@@ -264,7 +264,7 @@ class MilitaryReachTest(unittest.TestCase):
 
 
 class InstitutionNamesTest(unittest.TestCase):
-    """#1451: five ministries take era and government names, each with loc."""
+    """#1451: ministries take era and government names, each with loc."""
 
     INSTITUTIONS = ("institution_ministry_of_war", "institution_national_bank", "institution_ministry_of_labor",
                     "institution_ministry_of_intelligence_and_security", "institution_ministry_of_propaganda")
@@ -283,6 +283,17 @@ class InstitutionNamesTest(unittest.TestCase):
                     self.assertTrue(key.startswith(name + "_"), key)
                     self.assertIn(key, loc)
                     self.assertNotEqual(loc[key][0], "te_unused_l_english.yml", key)
+
+    def test_every_ministry_has_one(self):
+        """Names only (2026-12-24): each of the mod's ministries is called something else somewhere."""
+        text = _strip_comments(_text("common/institutions/extra_institutions.txt"))
+        loc = _all_loc()
+        for name in re.findall(r"(?m)^(institution_ministry_\w+) = \{", text):
+            with self.subTest(institution=name):
+                keys = re.findall(r"desc = (\w+)", _block(_top(text, name), "dynamic_name = {"))
+                self.assertGreaterEqual(len(keys), 2)
+                for key in keys:
+                    self.assertTrue(key.startswith(name + "_") and key in loc, key)
 
     def test_the_laws_it_reads_exist(self):
         text = _strip_comments(_text("common/institutions/extra_institutions.txt"))

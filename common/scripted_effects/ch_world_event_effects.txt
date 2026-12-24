@@ -218,6 +218,11 @@ ch_we_tick = {
 				global_var:ch_we_draw_pick = { save_scope_as = ch_we_winner }
 				remove_global_variable = ch_we_draw_pick
 				remove_global_variable = ch_we_draw_left
+				# what this World's Fair is called (ch_we_event_name)
+				if = {
+					limit = { global_var:ch_we_code_now = 1 }
+					scope:ch_we_winner = { ch_we_name_the_fair = yes }
+				}
 				scope:ch_we_winner = {
 					set_global_variable = { name = ch_we_$E$_host value = this }
 					set_variable = { name = ch_we_$E$_spike value = ch_we_spike_base }
@@ -698,6 +703,33 @@ ch_we_games_greece = {
 			}
 			ch_we_games_to_greece = { MONTHS = ch_we_no_call_months NEWS = ch_we_games_to_athens }
 		}
+	}
+}
+
+# A World's Fair takes a name of its own when it falls on its host's hundredth
+# or two hundredth year (within two years of it), under a monarch new to the
+# throne, or in a capital founded within ten years. Global ch_we_fair_kind: 1, 2
+# or 3, unset for a plain World's Fair. Names only. The founding year and the
+# reign are the Grand Monuments' (monument_events_on_actions.txt), so with that
+# rule off only the capital counts. Scope: the host, when it is chosen; the Fair
+# opens four years later.
+ch_we_name_the_fair = {
+	remove_global_variable = ch_we_fair_kind
+	if = {
+		limit = { ch_we_fair_is_centennial = yes }
+		set_global_variable = { name = ch_we_fair_kind value = 1 }
+	}
+	else_if = {
+		limit = {
+			country_has_monarchy_law = yes
+			has_variable = gm_ruler_months
+			var:gm_ruler_months <= 24
+		}
+		set_global_variable = { name = ch_we_fair_kind value = 2 }
+	}
+	else_if = {
+		limit = { te_demog_pc_years_since <= 10 }
+		set_global_variable = { name = ch_we_fair_kind value = 3 }
 	}
 }
 

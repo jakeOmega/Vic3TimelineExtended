@@ -3564,8 +3564,8 @@
   "ko": "개최국 결정"
  },
  "notification_te_we_host_chosen_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_fair_name$. $ch_we_award_other_tt$",
-  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 $ch_we_fair_name$의 개최국이 됩니다. $ch_we_award_other_tt$"
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [GetPlayer.GetCustom('ch_we_fair_this_name')]. $ch_we_award_other_tt$",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 [GetPlayer.GetCustom('ch_we_fair_this_name')]의 개최국이 됩니다. $ch_we_award_other_tt$"
  },
  "notification_te_we_host_chosen_fair_name": {
   "en": "Host Chosen",

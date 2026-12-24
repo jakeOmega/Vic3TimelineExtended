@@ -82,7 +82,8 @@ The weight holds the zero cases that sit in `can_ratify` and can't move to `poss
 - **How it works:** Each entry in `common/dynamic_treaty_names/` has a `trigger` (checked against the treaty's articles via `any_scope_article_option = { has_type = X }`) and a `weight` (higher = more likely). The engine picks one of the matching names at random, weighted by `weight` (vanilla `common/dynamic_treaty_names/readme.md`), so a heavy name is only the likeliest, not guaranteed; the treaty draft's randomize button (`TreatyDraft.RandomizeName`) re-rolls it.
 - **Coverage by article type:**
   - Corporate: `seize_company`, `disband_company`, `enforce_privatization`, `corporate_concessions`, `free_port_concession`, `money_transfer`
-  - Humanitarian: `minority_protection`, `cultural_exchange`, `religious_mission_rights`
+  - Humanitarian: `minority_protection`, `cultural_exchange`, `religious_mission_rights` (named for the faith of the side that sends the missionaries, the article's `target_country`)
+  - One article, one name: `nuclear_arms_limitation`, `nuclear_guarantee`, `nuclear_basing`, `swap_line`, both currency pegs, `te_cede_colony`, `return_cultural_property`, `te_reparations`, the five seabed leases
   - Military: `dmz_and_disarmament`
   - Economic: `grid_interconnection` (`grid_interconnection_agreement`: Grid Interconnection Treaty, a Power Pool)
   - Diplomatic/Aid: `education_aid`, `healthcare_aid`, `request_influence`, `extend_influence`, `crisis_resolution`

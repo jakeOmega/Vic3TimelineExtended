@@ -3596,8 +3596,8 @@
   "ja": "開催国決定"
  },
  "notification_te_we_host_chosen_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_fair_name$. $ch_we_award_other_tt$",
-  "ja": "次の$ch_we_fair_name$の開催国は[SCOPE.sCountry('ch_we_winner').GetName]です。$ch_we_award_other_tt$"
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [GetPlayer.GetCustom('ch_we_fair_this_name')]. $ch_we_award_other_tt$",
+  "ja": "次の[GetPlayer.GetCustom('ch_we_fair_this_name')]の開催国は[SCOPE.sCountry('ch_we_winner').GetName]です。$ch_we_award_other_tt$"
  },
  "notification_te_we_host_chosen_fair_name": {
   "en": "Host Chosen",
