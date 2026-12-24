@@ -3,7 +3,7 @@
 
 je_te_vietnam_talks = {
 	icon = "gfx/interface/icons/event_icons/event_scales.dds"
-	group = je_group_foreign_affairs
+	group = je_group_te_late_start
 
 	activation_description = {
 		always = yes
@@ -161,7 +161,7 @@ je_te_vietnam_talks = {
 
 je_te_vietnam_war = {
 	icon = "gfx/interface/icons/event_icons/event_military.dds"
-	group = je_group_foreign_affairs
+	group = je_group_te_late_start
 
 	activation_description = {
 		always = yes
