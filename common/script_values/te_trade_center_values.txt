@@ -1,0 +1,53 @@
+﻿# Trade Centers and Merchant Marine (common/on_actions/te_trade_center_on_actions.txt).
+
+# State scope: Merchant Marine on sale in the state's market, a week.
+te_tc_market_ships_for_sale = {
+	value = 0
+	if = {
+		limit = { exists = market }
+		market = {
+			mg:merchant_marine = { add = market_goods_sell_orders }
+		}
+	}
+}
+
+# State scope: 5 for each Trade Center level, at least 5.
+te_tc_ships_wanted = {
+	value = 0
+	if = {
+		limit = { exists = b:building_trade_center }
+		add = b:building_trade_center.level
+	}
+	multiply = 5
+	min = 5
+}
+
+# The self-check hired_carriers' counters, any scope.
+te_tc_hired_n_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_tc_hired_n }
+		add = global_var:te_tc_hired_n
+	}
+}
+te_tc_hired_kept_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_tc_hired_kept }
+		add = global_var:te_tc_hired_kept
+	}
+}
+te_tc_hired_staffed_g = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_tc_hired_staffed }
+		add = global_var:te_tc_hired_staffed
+	}
+}
+te_tc_hired_kept_share = {
+	value = te_tc_hired_kept_g
+	divide = {
+		value = te_tc_hired_n_g
+		min = 1
+	}
+}

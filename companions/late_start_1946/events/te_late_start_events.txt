@@ -6,7 +6,7 @@
 # 10 to 17 NATO: 10 the United States decides  11 a country is invited  12 Britain is invited while it leads a bloc
 # 16 Britain and France are offered pacts instead  13, 14, 15, 17 hidden steps
 # 18 Newfoundland votes  19 Canada answers it
-# 20 a hidden step: the power comes on
+# 20 a hidden step: the power comes on, and trade centers keep their clerks
 # 21 to 25 the transfers of Germans under the Potsdam agreement (common/scripted_effects/te_late_start_transfers.txt):
 # 21 Czechoslovakia, 22 Poland and 23 Hungary decide  24 the power that holds a zone, in winter  25 the zone itself
 # 26 America votes on the loan to Britain  27 Britain takes it  28 or is refused  29 the pound becomes convertible
@@ -1084,7 +1084,10 @@ te_late_start.20 = {
 	type = country_event
 	hidden = yes
 
-	immediate = { te_late_start_power_on = yes }
+	immediate = {
+		te_late_start_power_on = yes
+		te_late_start_keep_trade_clerks = yes
+	}
 }
 
 te_late_start.31 = {

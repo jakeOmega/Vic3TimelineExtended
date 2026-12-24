@@ -484,7 +484,7 @@ te_late_start_expectations = {
 }
 
 # The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose
-# countries are gone by then does nothing.
+# countries are gone by then does nothing, and one whose countries are at war with each other waits for the peace.
 te_late_start_settlements = {
 	effect = {
 		# Britain left Iran by the treaty's date, March 2, 1946
@@ -503,6 +503,7 @@ te_late_start_settlements = {
 				game_date >= 1946.2.20
 				NOT = { has_global_variable = te_late_start_sent_1 }
 				exists = c:RUS
+				NOT = { c:PER ?= { has_war_with = c:RUS } }
 			}
 			set_global_variable = te_late_start_sent_1
 			c:RUS = { trigger_event = { id = te_late_start.1 popup = yes } }
@@ -512,6 +513,8 @@ te_late_start_settlements = {
 				game_date >= 1946.10.20
 				NOT = { has_global_variable = te_late_start_sent_8 }
 				exists = c:NET
+				NOT = { c:IDN ?= { has_war_with = c:NET } }
+				NOT = { c:DEI ?= { has_war_with = c:NET } }
 			}
 			set_global_variable = te_late_start_sent_8
 			c:NET = { trigger_event = { id = te_late_start.8 popup = yes } }
@@ -521,6 +524,8 @@ te_late_start_settlements = {
 				game_date >= 1946.11.20
 				NOT = { has_global_variable = te_late_start_sent_2 }
 				exists = c:PER
+				NOT = { c:RUS ?= { has_war_with = c:PER } }
+				NOT = { c:AZB ?= { has_war_with = c:PER } }
 				has_global_variable = te_late_start_iran_evacuated
 			}
 			set_global_variable = te_late_start_sent_2
@@ -531,6 +536,8 @@ te_late_start_settlements = {
 				game_date >= 1947.1.20
 				NOT = { has_global_variable = te_late_start_sent_3 }
 				exists = c:GBR
+				NOT = { c:ITA ?= { has_war_with = c:GBR } }
+				NOT = { c:YUG ?= { has_war_with = c:GBR } }
 			}
 			set_global_variable = te_late_start_sent_3
 			c:GBR = { trigger_event = { id = te_late_start.3 popup = yes } }
@@ -540,6 +547,7 @@ te_late_start_settlements = {
 				game_date >= 1947.5.20
 				NOT = { has_global_variable = te_late_start_sent_4 }
 				exists = c:GBR
+				NOT = { c:HND ?= { has_war_with = c:GBR } }
 			}
 			set_global_variable = te_late_start_sent_4
 			# The AI's review leaves India to this question (te_awaits_scripted_settlement)
@@ -566,6 +574,7 @@ te_late_start_settlements = {
 				game_date >= 1949.4.20
 				NOT = { has_global_variable = te_late_start_sent_6 }
 				exists = c:USA
+				NOT = { c:RUS ?= { has_war_with = c:USA } }
 			}
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
@@ -575,6 +584,8 @@ te_late_start_settlements = {
 				game_date >= 1949.10.20
 				NOT = { has_global_variable = te_late_start_sent_9 }
 				exists = c:NET
+				NOT = { c:IDN ?= { has_war_with = c:NET } }
+				NOT = { c:DEI ?= { has_war_with = c:NET } }
 			}
 			set_global_variable = te_late_start_sent_9
 			c:NET = { trigger_event = { id = te_late_start.9 popup = yes } }
@@ -662,8 +673,15 @@ te_late_start_settlements = {
 				game_date >= 1949.3.20
 				NOT = { has_global_variable = te_late_start_sent_10 }
 				has_dlc_feature = power_bloc_features
-				c:USA ?= { is_subject = no }
-				c:RUS ?= { is_power_bloc_leader = yes }
+				# Nobody founds it against a friend, and after ten years the world has gone its own way
+				game_date < 1956.1.1
+				c:USA ?= {
+					is_subject = no
+					c:RUS ?= {
+						is_power_bloc_leader = yes
+						relations:prev < relations_threshold:cordial
+					}
+				}
 			}
 			set_global_variable = te_late_start_sent_10
 			c:USA = { trigger_event = { id = te_late_start.10 popup = yes } }
