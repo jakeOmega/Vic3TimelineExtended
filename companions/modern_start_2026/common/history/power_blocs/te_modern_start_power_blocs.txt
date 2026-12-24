@@ -1,0 +1,20 @@
+﻿# PHASE 0 TEST, on the 1836 map: does a bloc with one currency work beside defense treaties with a country outside it?
+# France stands for the leader of the EU. The real blocs replace this in phase 1.
+POWER_BLOCS = {
+	c:FRA ?= {
+		create_power_bloc = {
+			name = ZOLLVEREIN
+			map_color = { 0 51 153 }
+			founding_date = 1993.11.1 # the Maastricht Treaty
+			identity = identity_trade_league
+			principle = principle_internal_trade_1
+			member = c:BEL
+			member = c:NET
+			member = c:SAR
+		}
+		if = {
+			limit = { has_dlc_feature = power_bloc_features }
+			power_bloc = { add_principle = principle_monetary_union_2 }
+		}
+	}
+}

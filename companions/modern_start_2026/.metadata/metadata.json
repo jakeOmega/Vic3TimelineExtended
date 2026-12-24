@@ -1,0 +1,16 @@
+{
+	"name" : "Vic3TimelineExtended - 2026 Start (test)",
+	"id" : "",
+	"version" : "0.0.1",
+	"supported_game_version" : "1.15.3",
+	"short_description" : "Start on January 1, 2026. Early test build. Load after Vic3TimelineExtended.",
+	"tags" : [ "Historical" ],
+	"relationships" : [],
+	"game_custom_data" : {
+		"multiplayer_synchronized" : true,
+		"replace_paths" : [
+			"common/history/power_blocs",
+			"common/history/treaties"
+		]
+	}
+}

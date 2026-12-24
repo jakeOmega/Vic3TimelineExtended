@@ -1,0 +1,24 @@
+﻿# Replaces the main mod's file of the same path: the game starts in 2026.
+# Any scope. True after the day the game starts on.
+te_past_start_date = {
+	game_date > 2026.1.1
+}
+
+# Any scope. True once the first two months are over. A monthly pulse may reach a country on any day of its first month.
+te_past_start_months = {
+	game_date > 2026.3.1
+}
+
+# Country scope (a subject). No dated event decides any subject's future in this start.
+te_awaits_scripted_settlement = {
+	always = no
+}
+
+# Any scope. The AI's limits for 2026 are set with the political map (phase 1).
+te_ai_may_found_unions = {
+	always = no
+}
+
+te_ai_may_free_whole_empire = {
+	always = no
+}

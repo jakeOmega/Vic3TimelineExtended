@@ -1,0 +1,70 @@
+﻿# PHASE 0 TEST: NATO as defense treaties. The USA and Britain stay outside the bloc; France leads it and the other three
+# belong to it.
+TREATIES = {
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:USA
+		second_country = c:GBR
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:USA
+		second_country = c:FRA
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:USA
+		second_country = c:BEL
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:USA
+		second_country = c:NET
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:USA
+		second_country = c:SAR
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+	create_treaty = {
+		name = treaty_name_holy_alliance
+		first_country = c:GBR
+		second_country = c:FRA
+		is_draft = no
+		entered_into_force_on = 1949.8.24
+		binding_period = { years = 100 }
+		articles_to_create = {
+			{ article = defensive_pact }
+		}
+	}
+}
