@@ -18,7 +18,7 @@ What went wrong in the long games, each with a change that the nineteenth plays 
 | A Soviet civil war in 1949, begun by a movement of 2% strength (16th) | `te_late_start_stalins_order`; none in the 18th |
 | Private investors' money piled up, 883M in the United States by October 1950 | The main mod's PR 3024 |
 | The United States lost five times its GDP in March 1948, went bankrupt, and its government built nothing after that (16th to 19th) | `te_ecw.35` wrote a share as `-5e-05`, which the game reads as -5. American figures after that date prove nothing |
-| Peasants went from 9% to 33% of Americans by 1952, and the Soviet Union's from 43% to 68% | Open: the workforce grows faster than the jobs |
+| Peasants went from 9% to 33% of Americans by 1952, and the Soviet Union's from 43% to 68% | "The workforce", below |
 
 ## How to run
 
@@ -122,6 +122,9 @@ beside the real incomes.
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
   has a notch at the men of the war.
+- **The workforce.** From the twenty-first game people open with 30 workers to 100, not 25, and a fifth more buildings to
+  match. American peasants should stay under 15% to 1948, and every country's idle and peasants grow less than before. World
+  GDP opens about a sixth higher.
 - **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
   is headed.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game

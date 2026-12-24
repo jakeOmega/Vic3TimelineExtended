@@ -24,3 +24,12 @@ NAI = {
 	OBSOLETE_SHIP_DISBAND_GRACE_DAYS = 1825		# vanilla 100
 	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 0.99		# vanilla 0.8, and the game takes nothing from 1 up: above this share of its sailors needed, the AI scraps at once
 }
+
+# The part of a new pop's people who work. The main mod's census pulls it toward what a country's ages, schools and laws allow:
+# in 1946 about 34% in the United States, 30% in Britain and the Soviet Union and 26% in India. From vanilla's 25% the
+# American workforce grew by a third in four years, faster than any country builds, and the newcomers became peasants. The
+# buildings are sized for this figure (WORKING in tools/build_economy.py), and
+# common/script_values/zz_te_late_start_workforce.txt tells the census about it: change all three together
+NPops = {
+	WORKING_ADULT_RATIO_BASE = 0.3		# vanilla 0.25
+}

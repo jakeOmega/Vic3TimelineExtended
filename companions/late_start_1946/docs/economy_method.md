@@ -33,7 +33,7 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    damage takes (`at_scale`). Landowners and capitalists are few but buy much, at a wealth of about 45, so their number
    comes from the farms and factories they own. Peasants sell what `Territory.garden` says and buy a twentieth of what
    they need.
-   Nor may its buildings, their owners' offices, its armies and its officials ask for more workers than it has: a quarter
+   Nor may its buildings, their owners' offices, its armies and its officials ask for more workers than it has: 30%
    of its people, less a tenth (`IDLE`): about 4% were out of work, and the rest go to what the game adds. With 4% Switzerland
    had more jobs than people in the test games, and its trade center lost its staff to other employers. Factories have two degrees of automation to pick from, by income.
    The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence

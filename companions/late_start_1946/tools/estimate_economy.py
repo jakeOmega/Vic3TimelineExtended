@@ -39,7 +39,7 @@ import build_war_damage  # noqa: E402
 import read_census  # noqa: E402
 
 HISTORY = model.ROOT / "common" / "history"
-WORKING = 0.25              # the share of people who work, which the game logs (wf_engine)
+WORKING = model.WORKING     # the share of people who work
 WAGE_SHARE = 0.55           # the part of GDP paid as wages; taxes, owners and land take the rest
 PRICE_RANGE = 0.999         # the main mod's defines: how far a price goes from its base,
 AT_MOST = 4                 # and how many times as much is sold as bought, or bought as sold, when it gets there

@@ -72,12 +72,12 @@ IN_USE = {"pm_semiautomatic_rifles", "pm_sound_film", "pm_styrene_butadiene_rubb
 # open hearths. Oil and the electric arc came later.
 NOT_YET = {"pm_oil-fired_plant", "pm_power_centralized_control_systems", "pm_electric_arc_process"}
 MODERN = 7000               # the income a person, in 1990 dollars, from which no factory runs on older methods
-AMERICAN = 5.4              # what an American's work is worth a year at full employment, in the game's money
+AMERICAN = 6.48             # what an American's work is worth a year at full employment, in the game's money
 SPREAD = 0.95               # the power by which incomes in the game follow the real ones
 PEASANT_SPENDING = 0.05     # the part of what they need that peasants buy (vanilla's consumption_mult)
 RICH = 45                   # the wealth of landowners and capitalists: 43 in China to 53 in America in the sixth game
-PLOT = 0.19                 # and what a peasant grows and sells
-WORKING = 0.25              # the share of people who work, which a test game logged (wf_engine)
+PLOT = 0.23                 # and what a peasant grows and sells
+WORKING = 0.30              # the share of people who work on day one (WORKING_ADULT_RATIO_BASE in zz_te_late_start_defines.txt)
 IDLE = 0.10                 # the part of them the buildings leave free: about 4% out of work, and the rest for what the game adds
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 FREIGHT = 150               # what a level of a trade center carries a week

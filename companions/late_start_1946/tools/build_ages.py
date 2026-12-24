@@ -271,7 +271,7 @@ def report() -> None:
     """Each country's figures from the main mod's own census model (scripts/analysis/demographics_model.py)."""
     from ages_effects import rows
 
-    print("workers per 100 people, who open at about 25 everywhere: `laws` what the laws and technology pull toward in\n"
+    print("workers per 100 people, who open at about 30 everywhere: `laws` what the laws and technology pull toward in\n"
           "1946, `made up` and `1946` what the census steers to from 1947\n"
           "with the main mod's smooth ages and with these; then births less deaths per 1,000, and men per 100 women\n"
           "aged 20 to 59, both ways\n")
