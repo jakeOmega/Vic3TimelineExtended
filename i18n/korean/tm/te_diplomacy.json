@@ -531,6 +531,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "ko": "#b [THIS.GetState.GetName]#!\\n우리 폭격기 사정권: 우리의 종속국 #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#!(이)가 해당 전략 지역 #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!에 주를 보유하고 있습니다."
  },
+ "te_px_arms_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
+  "ko": "[SCOPE.sCountry('country').GetName](이)가 [SCOPE.sCountry('target_country').GetName]에 무기를 보내고 있습니다."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ko": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName](이)가 [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName]에 기술 금수를 부과했습니다."

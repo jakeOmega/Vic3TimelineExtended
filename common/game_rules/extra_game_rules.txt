@@ -816,3 +816,19 @@ te_frontier_ai_rule = {
 		flag = te_frontier_ai_disabled
 	}
 }
+
+# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): small cells, Threat, Public
+# Fear and Resentment, and the security doctrines. On by default. Read only through te_ct_on (te_ct_triggers.txt),
+# written against the disabled setting, so a game begun before the rule runs it. Switched off mid-game, the entry ends
+# with its modifiers and figures (te_ct_close); on again, the net opens it anew where a group hides or is armed.
+te_political_violence_rule = {
+	default = te_political_violence_enabled
+
+	te_political_violence_enabled = {
+		flag = te_political_violence_enabled
+	}
+
+	te_political_violence_disabled = {
+		flag = te_political_violence_disabled
+	}
+}

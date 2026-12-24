@@ -15,6 +15,10 @@
   "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
   "ru": "Этот лидер считает, что колониальное правление неправильно и что колонизированные народы должны управлять собой сами."
  },
+ "ideology_corpocratic_movement_desc": {
+  "en": "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners.",
+  "ru": "Это движение хочет, чтобы государством управляли как компанией — силами и в интересах тех, кто владеет его акциями. Оно выступает против монархов, церквей и советов, которые стояли бы над собственниками."
+ },
  "ideology_corporate": {
   "en": "Corpocrat",
   "ru": "Корпократ"

@@ -303,6 +303,14 @@
   "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
   "ja": "[concept_power_bloc]は労働者国家を掲げる。加盟国すべてで労働組合の影響力が高まり、重工業の生産量が増え、国営企業が国庫により多く納める。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_corpocratic": {
+  "en": "Shareholder Compact",
+  "ja": "株主盟約"
+ },
+ "principle_group_regime_corpocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\\n\\n$te_pb_regime_swap_note$",
+  "ja": "この[concept_power_bloc]は、国家を所有する者による統治を掲げます。すべての加盟国で実業家の影響力が増し、資本家の再投資が増え、会社は国外で販売しやすくなります。ティアIII以降は、人々が生活水準の上下により強く反応するようになります。\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_regime_fascist": {
   "en": "National Rebirth",
   "ja": "民族再生"
@@ -311,6 +319,14 @@
   "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
   "ja": "[concept_power_bloc]は武装した国民を掲げる。加盟国すべてで軍部の影響力が高まり、より多くの男性を徴兵でき、兵器の費用が国家の負担として軽くなる。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "ja": "知恵の館"
+ },
+ "principle_group_regime_house_of_wisdom_desc": {
+  "en": "The [concept_power_bloc] stands for learning under one faith, with Baghdad's scholars at its head. The intelligentsia gains clout in every member, the devout approve, society research goes faster and [concept_technology_spread] runs wider.\\n\\n$te_pb_regime_variant_note_technocratic$",
+  "ja": "この[concept_power_bloc]は、バグダードの学者を筆頭とする、一つの信仰の下での学問を掲げます。すべての加盟国で知識人の影響力が増し、信者は支持し、社会研究が速くなり、[concept_technology_spread]がより広がります。\\n\\n$te_pb_regime_variant_note_technocratic$"
+ },
  "principle_group_regime_liberal": {
   "en": "Liberal Order",
   "ja": "自由主義秩序"
@@ -318,6 +334,14 @@
  "principle_group_regime_liberal_desc": {
   "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
   "ja": "[concept_power_bloc]は同意に基づく統治を掲げる。加盟国はより多くの移民を引きつけ、政治運動はより多くの体制派を生み、弱い政府に怒る人は減る。\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_mandate_of_heaven": {
+  "en": "Mandate of Heaven",
+  "ja": "天命"
+ },
+ "principle_group_regime_mandate_of_heaven_desc": {
+  "en": "The [concept_power_bloc] stands under a Son of Heaven. Its thrones hold more [concept_legitimacy] than any other crowns and their officials more [concept_bureaucracy], but no court is safe from losing Heaven's favor.\\n\\n$te_pb_regime_variant_note_monarchist$",
+  "ja": "この[concept_power_bloc]は天子の下にあります。その王座は他のいかなる王冠よりも多くの[concept_legitimacy]を持ち、その官吏はより多くの[concept_bureaucracy]を持ちますが、天の寵を失う恐れのない宮廷はありません。\\n\\n$te_pb_regime_variant_note_monarchist$"
  },
  "principle_group_regime_monarchist": {
   "en": "Concert of Crowns",
@@ -351,6 +375,14 @@
   "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
   "ja": "[concept_power_bloc]は一つの信仰の下での統治を掲げる。加盟国すべてで信者の影響力が高まり、国教への改宗が速く進み、政府がより多くの[concept_authority]を保持する。\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_universal_see": {
+  "en": "The Universal See",
+  "ja": "普遍聖座"
+ },
+ "principle_group_regime_universal_see_desc": {
+  "en": "The [concept_power_bloc] stands under the Pope in Rome. Conversion to the state religion goes faster in every member, governments hold more [concept_authority], and countries of one faith listen to each other more readily.\\n\\n$te_pb_regime_variant_note_theocratic$",
+  "ja": "この[concept_power_bloc]はローマ教皇の下にあります。すべての加盟国で国教への改宗が速くなり、政府はより多くの[concept_authority]を持ち、同じ信仰の国々は互いの言葉に耳を傾けやすくなります。\\n\\n$te_pb_regime_variant_note_theocratic$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "ja": "農村開発"
@@ -366,6 +398,14 @@
  "principle_group_technology_controls_desc": {
   "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
   "ja": "[concept_power_bloc]はメンバーの知識をメンバーの内にとどめます。ブロック外へ$science_aid$は出ず、メンバーは研究を外国のスパイから守り、ティアIIIからはリーダーがライバルの[concept_technology_spread]を断つことができます。"
+ },
+ "principle_group_tianxia": {
+  "en": "Tianxia",
+  "ja": "天下"
+ },
+ "principle_group_tianxia_desc": {
+  "en": "All under heaven looks to the [concept_power_bloc_leader]. Its [concept_influence] and [concept_prestige] rise with the courts that send it envoys, and its [Concept('concept_subject', '$concept_subjects|q$')] grow less restless.",
+  "ja": "天下のすべてが[concept_power_bloc_leader]を仰ぎます。使節を送る宮廷が増えるほど、その[concept_influence]と[concept_prestige]は高まり、その[Concept('concept_subject', '$concept_subjects|q$')]の不穏は和らぎます。"
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",

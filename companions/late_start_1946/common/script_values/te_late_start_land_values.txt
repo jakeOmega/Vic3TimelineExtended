@@ -1,0 +1,10 @@
+﻿# State scope, for te_late_start_add_split_land: the land its owner's technology adds to this part of a shared region,
+te_late_start_split_land = {
+	value = arable_land
+	multiply = modifier:state_arable_land_mult
+	floor = yes
+}
+# and the same once noted
+te_late_start_split_land_due = {
+	value = var:te_late_start_land_due
+}

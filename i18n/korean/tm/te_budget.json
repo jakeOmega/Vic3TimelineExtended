@@ -111,6 +111,14 @@
   "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
   "ko": "이중 청구가 아닙니다. 이 금액은 이미 $country_expenses_add$ 항목에 포함되어 있습니다. 예산 패널의 내역 탭에서 국제 연합 아래에 표시할 수 있도록 다시 적은 것입니다."
  },
+ "country_te_budget_income_colony_exports_add": {
+  "en": "Breakdown: Colony Exports",
+  "ko": "내역: 식민지 수출"
+ },
+ "country_te_budget_income_colony_exports_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Colony Exports.",
+  "ko": "별도의 추가 지급이 아닙니다. $country_tax_income_add$ 항목에 이미 이 금액이 포함되어 있습니다. 예산 패널의 내역 탭에서 식민지 수출 아래에 표시할 수 있도록 다시 적은 것입니다."
+ },
  "country_te_budget_income_pension_reform_add": {
   "en": "Breakdown: Pension Reform",
   "ko": "내역: 연금 개혁"
@@ -546,6 +554,14 @@
  "te_budget_chart_source_expense_un_tt": {
   "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]",
   "ko": "#b 국제 연합#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]"
+ },
+ "te_budget_chart_source_income_colony_exports": {
+  "en": "Colony Exports",
+  "ko": "식민지 수출"
+ },
+ "te_budget_chart_source_income_colony_exports_tt": {
+  "en": "#b Colony Exports#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]",
+  "ko": "#b 식민지 수출#!\\n주간 금액: @money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]"
  },
  "te_budget_chart_source_income_pension_reform": {
   "en": "Pension Reform",

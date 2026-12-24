@@ -15,6 +15,14 @@
   "en": "Civil Rights",
   "es": "Derechos civiles"
  },
+ "movement_corpocratic": {
+  "en": "Corpocratic Movement",
+  "es": "Movimiento corpocrático"
+ },
+ "movement_corpocratic_short": {
+  "en": "Corpocratic",
+  "es": "Corpocrático"
+ },
  "movement_crushed_assimilation_drive_modifier": {
   "en": "Assimilation Drive",
   "es": "Campaña de asimilación"

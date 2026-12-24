@@ -303,6 +303,14 @@
   "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
   "es": "El [concept_power_bloc|l] defiende el Estado de los trabajadores. Los sindicatos ganan peso en cada miembro, la industria pesada produce más y las empresas estatales pagan más al Tesoro.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_corpocratic": {
+  "en": "Shareholder Compact",
+  "es": "Pacto de accionistas"
+ },
+ "principle_group_regime_corpocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\\n\\n$te_pb_regime_swap_note$",
+  "es": "El [concept_power_bloc|l] representa el gobierno de quienes son dueños del Estado. Los industrialistas ganan peso en todos los miembros, los capitalistas reinvierten más y las empresas venden en el extranjero con más facilidad. A partir del nivel III la gente reacciona con más fuerza cuando su nivel de vida sube o baja.\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_regime_fascist": {
   "en": "National Rebirth",
   "es": "Renacimiento nacional"
@@ -311,6 +319,14 @@
   "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
   "es": "El [concept_power_bloc|l] defiende la nación en armas. Las fuerzas armadas ganan peso en cada miembro, se puede reclutar a más hombres y las armas cuestan menos al Estado.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "es": "Casa de la Sabiduría"
+ },
+ "principle_group_regime_house_of_wisdom_desc": {
+  "en": "The [concept_power_bloc] stands for learning under one faith, with Baghdad's scholars at its head. The intelligentsia gains clout in every member, the devout approve, society research goes faster and [concept_technology_spread] runs wider.\\n\\n$te_pb_regime_variant_note_technocratic$",
+  "es": "El [concept_power_bloc|l] representa el saber bajo una sola fe, con los eruditos de Bagdad a la cabeza. La intelectualidad gana peso en todos los miembros, los devotos lo aprueban, la investigación de sociedad avanza más deprisa y la [concept_technology_spread|l] llega más lejos.\\n\\n$te_pb_regime_variant_note_technocratic$"
+ },
  "principle_group_regime_liberal": {
   "en": "Liberal Order",
   "es": "Orden liberal"
@@ -318,6 +334,14 @@
  "principle_group_regime_liberal_desc": {
   "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
   "es": "El [concept_power_bloc|l] defiende el gobierno por consentimiento. Los miembros atraen más migrantes, sus movimientos políticos generan más leales y un gobierno débil enfurece a menos gente.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_mandate_of_heaven": {
+  "en": "Mandate of Heaven",
+  "es": "Mandato del cielo"
+ },
+ "principle_group_regime_mandate_of_heaven_desc": {
+  "en": "The [concept_power_bloc] stands under a Son of Heaven. Its thrones hold more [concept_legitimacy] than any other crowns and their officials more [concept_bureaucracy], but no court is safe from losing Heaven's favor.\\n\\n$te_pb_regime_variant_note_monarchist$",
+  "es": "El [concept_power_bloc|l] se alza bajo un Hijo del Cielo. Sus tronos tienen más [concept_legitimacy|l] que cualquier otra corona y sus funcionarios más [concept_bureaucracy|l], pero ninguna corte está a salvo de perder el favor del Cielo.\\n\\n$te_pb_regime_variant_note_monarchist$"
  },
  "principle_group_regime_monarchist": {
   "en": "Concert of Crowns",
@@ -351,6 +375,14 @@
   "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
   "es": "El [concept_power_bloc|l] defiende el gobierno bajo una sola fe. Los devotos ganan peso en cada miembro, la conversión a la religión del Estado avanza más deprisa y los gobiernos tienen más [concept_authority|l].\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_universal_see": {
+  "en": "The Universal See",
+  "es": "La Sede universal"
+ },
+ "principle_group_regime_universal_see_desc": {
+  "en": "The [concept_power_bloc] stands under the Pope in Rome. Conversion to the state religion goes faster in every member, governments hold more [concept_authority], and countries of one faith listen to each other more readily.\\n\\n$te_pb_regime_variant_note_theocratic$",
+  "es": "El [concept_power_bloc|l] está bajo la autoridad del Papa de Roma. La conversión a la religión del Estado avanza más deprisa en todos los miembros, los gobiernos tienen más [concept_authority|l] y los países de una misma fe se escuchan con más facilidad.\\n\\n$te_pb_regime_variant_note_theocratic$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "es": "Desarrollo rural"
@@ -366,6 +398,14 @@
  "principle_group_technology_controls_desc": {
   "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
   "es": "El [concept_power_bloc|l] guarda lo que saben sus miembros entre ellos: $science_aid$ no sale del bloque, los miembros protegen su investigación de los espías extranjeros y, desde el nivel III, el líder puede recortar la [concept_technology_spread|l] de un rival."
+ },
+ "principle_group_tianxia": {
+  "en": "Tianxia",
+  "es": "Tianxia"
+ },
+ "principle_group_tianxia_desc": {
+  "en": "All under heaven looks to the [concept_power_bloc_leader]. Its [concept_influence] and [concept_prestige] rise with the courts that send it envoys, and its [Concept('concept_subject', '$concept_subjects|q$')] grow less restless.",
+  "es": "Todo bajo el cielo mira al [concept_power_bloc_leader|l]. Su [concept_influence|l] y su [concept_prestige|l] aumentan con las cortes que le envían emisarios, y sus [Concept('concept_subject', '$concept_subjects|q$')|l] se vuelven menos inquietos."
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",
