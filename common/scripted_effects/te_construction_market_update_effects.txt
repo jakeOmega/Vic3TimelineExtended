@@ -87,36 +87,64 @@ te_construction_market_country_update_data = {
 #
 # How. Last week's bill splits the construction delivered between the queues
 # (te_construction_market_government_points_used: the government's share of
-# what was billed). If the government's queue used more than it bought
-# (te_construction_market_private_spill above 0), the private queue was full,
-# and what it used over its levels is what a level takes. Otherwise the figure
-# rises a hundredth a week until it is back at the per-project cap, where it
-# is dropped. Points neither queue used are delivered but not billed, so the
-# split then reads the private queue's share high: the figure learned is too
-# loose, never too tight, and the points it lets through are not billed.
+# what was billed). The private queue was full if both hold: the government's
+# queue used more than it bought (te_construction_market_private_spill above
+# 0), and the private queue used clearly less than was bought for it
+# (te_construction_market_private_shortfall_margin above 0). Then what it used
+# over its levels is what a level takes. Otherwise the figure rises, slowly at
+# first and then faster (te_construction_market_private_cap_raise), until it is
+# back at the per-project cap, where it is dropped. Points neither queue used
+# are delivered but not billed, so the split then reads the private queue's
+# share high: the figure learned is too loose, never too tight, and the points
+# it lets through are not billed.
+#
+# The week after it learns, it does not learn again: a bill a week behind still
+# splits the smaller delivery as the larger one was split, and would teach a
+# figure far under the right one.
+#
+# Why the shortfall. Until 2026-12-24 the spill alone taught the figure. But the
+# sites can deliver more than the two purchases, and the government queue takes
+# that too. In a game from 1946 the United States' private queue used 170 of the
+# 171 points bought for it (32 levels queued, 5 worked on) while the
+# government's used 303 against 217. The figure was learned as 170 / 32 = 5
+# against a cap of 50, the purchase it then allowed was used in full, and each
+# further spill taught the same figure again: investors sat on 883M for years.
 te_construction_market_calibrate_private_cap = {
 	if = {
 		limit = {
-			has_variable = te_cm_cal_public
 			has_variable = te_cm_cal_private_levels
 			var:te_cm_cal_private_levels >= 1
+			te_construction_market_private_queue_levels >= 1
 			te_construction_market_bill_total > 0
 			te_construction_market_private_spill > 0
+			te_construction_market_private_shortfall_margin > 0
+			NOT = {
+				AND = {
+					has_variable = te_cm_private_clean_weeks
+					var:te_cm_private_clean_weeks < 1
+				}
+			}
 		}
 		set_variable = {
 			name = te_cm_private_level_points
 			value = te_construction_market_private_level_points_measured
 		}
+		set_variable = { name = te_cm_private_clean_weeks value = 0 }
 	}
 	else_if = {
 		limit = { has_variable = te_cm_private_level_points }
+		if = {
+			limit = { has_variable = te_cm_private_clean_weeks }
+			change_variable = { name = te_cm_private_clean_weeks add = 1 }
+		}
 		change_variable = {
 			name = te_cm_private_level_points
-			multiply = TE_CONSTRUCTION_MARKET_PRIVATE_CAP_PROBE
+			multiply = te_construction_market_private_cap_raise
 		}
 		if = {
 			limit = { te_construction_market_private_level_points_gap <= 0 }
 			remove_variable = te_cm_private_level_points
+			remove_variable = te_cm_private_clean_weeks
 		}
 	}
 }

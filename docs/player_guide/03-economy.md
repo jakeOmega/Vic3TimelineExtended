@@ -50,7 +50,7 @@ maximum progress for each level in the queue. Construction efficiency makes a
 level progress faster than the points it uses, so a full private queue takes
 fewer points than that. What the private queue can't use goes to the
 government queue, and the treasury pays for it; the market notices on the bill
-and buys that much less for investors from the next week. The share of points that goes to
+and buys that much less for investors within a couple of weeks. The share of points that goes to
 private projects is recalculated every week from the two purchases, and your
 economic-system law no longer sets it.
 

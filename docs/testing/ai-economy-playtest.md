@@ -175,7 +175,7 @@ The private purchase's cap is now the private queue's levels times the points a 
 
 | Check | Expect | If it fails |
 |---|---|---|
-| **A country whose private queue is not full.** An AI economy early in a game. | No `te_cm_private_level_points` on it, or one that is dropped within weeks; private construction as before. | A figure that stays: the spill test is firing on a queue that is not full. |
+| **A country whose private queue is not full.** An AI economy early in a game. | No `te_cm_private_level_points` on it, or one that is dropped within weeks; private construction as before. **Failed in 1.8.0** (57 countries held one in February 1952 of a game from 1946), changed 2026-12-24: the private queue must also leave unused what was bought for it. Read it again in the next long run, with the investment pools, and the Ottoman case (1,000 levels queued) against `te_construction_market_bill_government`. | A figure that stays: the calibration is firing on a queue that is not full. |
 
 ## Construction Cost Scaling: the yearly cap and the small-economy rule (2026-11-13)
 
