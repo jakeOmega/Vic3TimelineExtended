@@ -16,6 +16,14 @@ te_china_1946_villages_armed = {
 	building_training_rate_mult = 0.25
 }
 
+# CHI and PCN, at war with each other. In the eighteenth test game both lost two thirds of their war support in seven months, and
+# the AI made a peace that settled nothing
+te_china_1946_no_terms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_war_support_casualties_mult = -0.6
+	country_war_support_battles_decrease_mult = -0.6
+}
+
 # PCN, te_china_1946.5
 te_china_1946_land_divided = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds

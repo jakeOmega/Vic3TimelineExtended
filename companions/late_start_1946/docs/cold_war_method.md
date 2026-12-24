@@ -77,7 +77,7 @@ spring whether to attack. The AI asks Moscow in a little over half of those spri
 about two times in three, more often with the bomb and a Communist China next door, seldom while tension is low, and hardly ever if the
 Americans signed a pact with the south. So war comes in most games, and not always in 1950. It is a real war on the map:
 
-- The north opens a play at escalation 80, as China's chain does, with one goal on each side: all of Korea.
+- The north opens a play that becomes a war the next day, as China's chain does, with one goal on each side: all of Korea.
 - The United States is asked three days in, Moscow, Britain, France and Turkey once the Americans fight, and a Communist
   China on the Yalu after four months or once the north has lost 30% of its land. Each may join, send help or stay out.
 - After a year, or six months if a side has lost 35% of its land, somebody is offered an armistice, and again every 200

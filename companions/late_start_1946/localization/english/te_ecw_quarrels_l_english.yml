@@ -239,7 +239,7 @@
  te_ecw_tt_moscow_refuses:0 "North Korea does not attack this year."
  te_ecw_tt_moscow_approves:0 "North Korea may attack within weeks. For three years it has:\n[GetStaticModifier('te_ecw_soviet_arms').GetDesc]"
  te_ecw_tt_moscow_waits:0 "North Korea may attack within weeks, without our help."
- te_ecw_tt_north_attacks:0 "We start a diplomatic play against South Korea for the whole of Korea. War is likely within weeks. The Americans and the Chinese may join it."
+ te_ecw_tt_north_attacks:0 "We start a diplomatic play against South Korea for the whole of Korea. War breaks out within days. The Americans and the Chinese may join it."
  te_ecw_tt_north_holds:0 "There is no attack this year."
  te_ecw_tt_korea_us_joins:0 "We join the war on South Korea's side."
  te_ecw_tt_korea_us_arms:0 "For three years South Korea has:\n[GetStaticModifier('te_ecw_american_arms').GetDesc]"

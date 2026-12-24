@@ -248,8 +248,9 @@ te_china_1946_attack = {
 	}
 }
 
-# Any scope. The attacker's play at escalation 80, so that the war breaks out in about three weeks; at runtime the engine
-# does not honor war = yes. Each side claims all of China, so neither can give way for nothing
+# Any scope. The attacker's play, which te_late_start.32 turns into a war the next day: at runtime the engine does not honor
+# war = yes here. If that fails, escalation 80 brings the war in about three weeks, unless a side gives way. Each side claims
+# all of China, so neither can give way for nothing
 te_china_1946_open_play = {
 	c:$ATTACKER$ = {
 		if = {
@@ -268,6 +269,7 @@ te_china_1946_open_play = {
 				primary_demand = yes
 			}
 		}
+		trigger_event = { id = te_late_start.32 days = 1 }
 	}
 }
 
@@ -316,7 +318,7 @@ te_china_1946_war_begins = {
 
 # --- the war ---
 
-# Any scope. The only place that puts these two on: two months long, so they lapse by themselves when the war is over
+# Any scope. The only place that puts these on: two months long, so they lapse by themselves when the war is over
 te_china_1946_war_modifiers = {
 	c:CHI ?= {
 		if = {
@@ -338,6 +340,27 @@ te_china_1946_war_modifiers = {
 			remove_modifier = te_china_1946_villages_armed
 		}
 		add_modifier = { name = te_china_1946_villages_armed months = 2 }
+	}
+	te_china_1946_fight_on = { TAG = CHI }
+	te_china_1946_fight_on = { TAG = PCN }
+}
+
+te_china_1946_fight_on = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_no_terms }
+			remove_modifier = te_china_1946_no_terms
+		}
+		add_modifier = { name = te_china_1946_no_terms months = 2 }
+	}
+}
+
+te_china_1946_stop_fighting_on = {
+	c:$TAG$ ?= {
+		if = {
+			limit = { has_modifier = te_china_1946_no_terms }
+			remove_modifier = te_china_1946_no_terms
+		}
 	}
 }
 
@@ -679,6 +702,8 @@ te_china_1946_end = {
 			remove_modifier = te_china_1946_villages_armed
 		}
 	}
+	te_china_1946_stop_fighting_on = { TAG = CHI }
+	te_china_1946_stop_fighting_on = { TAG = PCN }
 }
 
 # Any scope, five days after a settlement (te_china_1946.29): did the land change hands? Once a game

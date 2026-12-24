@@ -16,6 +16,7 @@ on_monthly_pulse = {
 		te_late_start_empires_and_spies
 		te_late_start_settlements
 		te_late_start_transfers
+		te_late_start_quiet_borders
 	}
 }
 
@@ -31,6 +32,7 @@ on_monthly_pulse_country = {
 te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_restore_rulers = yes
+		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
 		te_late_start_log_barracks = { WHEN = start }
@@ -481,6 +483,12 @@ te_late_start_expectations = {
 			te_late_start_expect_todays_living = yes
 		}
 	}
+}
+
+# The AI's plans of conquest (common/scripted_effects/te_late_start_conquest.txt). The date is a choice
+te_late_start_quiet_borders = {
+	trigger = { game_date < 1951.1.1 }
+	effect = { te_late_start_drop_conquests = yes }
 }
 
 # The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose

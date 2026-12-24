@@ -22,9 +22,9 @@
 #
 # Mirror the load-bearing conditions in `ai_will_do` so the AI doesn't
 # pursue candidacy under conditions that would just block the play.
-# India, Indonesia and China have no such gates. There, and in
-# te_union_ai_outranked, `te_ai_may_found_unions` (te_start_date_triggers.txt)
-# lets a companion mod with a later start hold the AI off for its first years.
+# India, Indonesia and China have no such gates; there
+# `te_ai_may_found_unions` (te_start_date_triggers.txt) lets a companion mod
+# with a later start hold the AI off for its first years.
 #
 # All require the era_6 `decolonization` mod tech (era_6.txt:785).
 # UNE additionally gates on era-11 `quantum_communications` and era-12

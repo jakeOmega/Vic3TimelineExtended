@@ -57,14 +57,17 @@ put the American envoy's event after the end of the term instead of before it. W
 
 ## The war
 
-`te_china_1946_attack` ends the truce and opens `dp_te_china_1946_civil_war` at escalation 80, since the engine doesn't
-honor `war = yes` during play. Both sides hold the goal Rule over China. If one gives way before the fighting, nobody
+`te_china_1946_attack` ends the truce and opens `dp_te_china_1946_civil_war`. A hidden event the next day turns the play
+into a war (`te_late_start.32`), since the engine doesn't honor `war = yes` during a game. Until the eighteenth test game the
+play ran its three weeks, and there the AI's Communists gave way twice. Both sides hold the goal Rule over China. If one gives way before the fighting, nobody
 wins China for nothing: the truce comes back for a year. The same happens if the engine refuses the play.
 
 - The Nationalists' **overstretch**, 0 to 10, takes 3% off their army's defense and 1 off legitimacy a point. It starts at 1, and
   rises with Siping, bad money and every six months of war. American aid and a smaller army lower it.
 - The Communists get Armed Villages for as long as the war lasts, and Land for the Tillers if they divided the land. They
   start with half the men and older weapons. These figures are guesses until a test game shows how the war goes.
+- Both lose war support 60% more slowly to casualties and lost battles (`te_china_1946_no_terms`). In the eighteenth game it
+  was gone within a year, while both also fought revolts, and the AI made a peace that settled nothing.
 - Events wait on the war: Soviet arms from month 3, American aid once the Nationalists have lost 10% of their land and
   five months have passed, or from month 14, prices from month 10, a garrison's terms at 15%, a line at 35% or after two and a half years.
 

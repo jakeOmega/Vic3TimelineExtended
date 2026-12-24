@@ -39,7 +39,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
-| `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | The engine refused the play, or a side backed down without its goal being enforced. The truce comes back for a year, so the game goes on. Read `te_china_1946_open_play` |
+| `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
 | `late_start_rivalry` | In April 1946 the US and the USSR both have the entry "Two Powers", and tension has a level to move toward | `te_ecw_open_rivalry`: the two countries' entries, or `te_ecw_tension_target`, which reads `relations(c:RUS)` in American scope |
 | `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
@@ -87,6 +87,11 @@ beside the real incomes.
   relations nor cohesion is the reason. By the game's own scores none should have come near the 100 that expels a member. The
   companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`). If friends are still expelled, the score isn't what
   decides and the line should come out. All the members of January 1946 should still belong in August 1947.
+- **Conquests before 1951.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
+  Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
+  now it drops them monthly (`TE_LATE_START conquests dropped=` says how many). If such wars still come, the plan isn't
+  what decides, and guarantees or truces are the next thing to try. Between the countries of `te_late_start_may_fight` they
+  should come as before.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
   In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.

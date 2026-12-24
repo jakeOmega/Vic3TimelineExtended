@@ -261,10 +261,8 @@ te_union_external_pressure = {
 	}
 }
 
-# AI only: used in ai_will_do, and by the unification plays for AI initiators. A campaign with a later start can hold the
-# AI off for its first years (te_start_date_triggers.txt).
+# AI only: used in ai_will_do, and by the unification plays for AI initiators.
 te_union_ai_outranked = {
-	te_ai_may_found_unions = yes
 	any_country = {
 		country_rank >= rank_value:great_power
 		prestige > ROOT.prestige
@@ -275,6 +273,7 @@ te_union_ai_outranked = {
 # AI only, in the same places. A subject of ROOT needs no tenure of its own. Two
 # countries in one bloc with ten years' tenure each have shared it for ten.
 te_union_ai_long_partners = {
+	te_ai_may_count_bloc_years = yes
 	is_in_power_bloc = yes
 	tenure_in_current_power_bloc_years >= 10
 	power_bloc ?= { current_cohesion_percentage >= 0.75 }

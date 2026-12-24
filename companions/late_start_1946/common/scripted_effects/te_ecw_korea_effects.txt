@@ -102,8 +102,8 @@ te_ecw_one_korea = {
 
 # ---- The war ----
 
-# Any scope. At escalation 80 the war breaks out in about three weeks: the engine doesn't honor war = yes once a game is
-# running. Each side claims the whole country, so neither can give way for nothing
+# Any scope. te_late_start.32 turns the play into a war the next day: the engine doesn't honor war = yes here once a game is
+# running. If that fails, escalation 80 brings the war in about three weeks. Each side claims the whole country, so neither can give way for nothing
 te_ecw_korea_open_play = {
 	c:NKO = {
 		create_diplomatic_play = {
@@ -118,6 +118,7 @@ te_ecw_korea_open_play = {
 				primary_demand = yes
 			}
 		}
+		trigger_event = { id = te_late_start.32 days = 1 }
 	}
 }
 

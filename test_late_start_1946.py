@@ -869,6 +869,20 @@ class SystemsTest(unittest.TestCase):
         self.assertIn("te_awaits_scripted_settlement", names)
         self.assertEqual(names, re.findall(r"^(\w+) = \{", ours, re.M))
 
+    def test_wars_of_this_mod_are_not_among_the_conquests_dropped(self):
+        def read(path):
+            return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+        may_fight = re.findall(r"te_late_start_both_among = { A = (\w+) B = (\w+) }",
+                               read("common/scripted_triggers/te_late_start_triggers.txt"))
+        for pair in [("CHI", "PCN"), ("NKO", "SKO"), ("FRA", "VNM"), ("HND", "PAK"), ("PER", "AZB")]:
+            self.assertIn(pair, may_fight)
+        event = read("events/te_late_start_events.txt").split("te_late_start.32 = {")[1]
+        hurried = set(re.findall(r"is_diplomatic_play_type = (dp_\w+)", event.split("set_war = yes")[0]))
+        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects")
+                   for m in re.finditer(r"type = (dp_\w+).*?te_late_start\.32 days = 1",
+                                        read(f"common/scripted_effects/{name}.txt"), re.S)}
+        self.assertEqual(hurried, openers)
+
     def test_replaced_vanilla_events_are_read_after_vanillas(self):
         """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
         stubs = [p for p in (MOD / "events").rglob("*.txt") if "retired_events" in p.name]
