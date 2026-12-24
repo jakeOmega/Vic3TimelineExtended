@@ -1,0 +1,146 @@
+﻿# The AI's yearly choice of Hired Carriers in its Trade Centers (docs/systems/mod_systems/transport_goods.md, "Hired
+# Carriers"). A market with no port has no Merchant Marine, and a Trade Center that uses some then works at a quarter of
+# its capacity and sheds its staff. Left alone, the AI keeps such centers on Regular Trading for decades (saves of 1838
+# to 1935), and once on a method without ships it would not leave it, since it marks a method whose input its market
+# lacks down to a hundredth.
+#   On: under a quarter staffed at two yearly passes in a row, with no Merchant Marine for sale in the market at either.
+#   Later methods move so much that even without ships they trade more than this one (Mass-Scale Trading keeps half of
+#   Regular Trading's full quantity), so a center that still finds staff, or that has only slumped, stays on its method.
+#   Not in a state of 50,000 people or fewer, where the engine always picks vanilla's Small-Scale Trading.
+#   Off: the market sells enough Merchant Marine for the center, or the center is at least 10 levels and 90% staffed,
+#   which is big enough to use the ships a trade slot brings. A center moved off for its size isn't moved back for five
+#   years.
+# A player's Trade Centers are the player's.
+#
+# Self-check hired_carriers (docs/testing/hired-carriers-playtest.md): whether centers moved onto it are still on it a
+# year later, and how many are then at least half staffed.
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_tc_hired_carriers_yearly
+	}
+}
+
+on_monthly_pulse = {
+	on_actions = {
+		te_tc_hired_carriers_selfcheck
+	}
+}
+
+te_tc_hired_carriers_yearly = {
+	trigger = {
+		is_ai = yes
+		NOT = { is_country_type = decentralized }
+	}
+	effect = {
+		# Last year's moves are read before this year's are made.
+		every_scope_state = {
+			limit = { has_variable = te_tc_hired }
+			remove_variable = te_tc_hired
+			if = {
+				limit = {
+					b:building_trade_center ?= { level >= 1 }
+				}
+				if = {
+					limit = { NOT = { has_global_variable = te_tc_hired_n } }
+					set_global_variable = { name = te_tc_hired_n value = 0 }
+					set_global_variable = { name = te_tc_hired_kept value = 0 }
+					set_global_variable = { name = te_tc_hired_staffed value = 0 }
+				}
+				change_global_variable = { name = te_tc_hired_n add = 1 }
+				if = {
+					limit = {
+						b:building_trade_center = {
+							has_active_production_method = pm_trade_center_trade_quantity_hired_carriers
+						}
+					}
+					change_global_variable = { name = te_tc_hired_kept add = 1 }
+				}
+				if = {
+					limit = {
+						b:building_trade_center = { occupancy >= 0.5 }
+					}
+					change_global_variable = { name = te_tc_hired_staffed add = 1 }
+				}
+			}
+		}
+		every_scope_state = {
+			limit = {
+				b:building_trade_center ?= { level >= 1 }
+			}
+			if = {
+				limit = {
+					NOT = { has_variable = te_tc_hired_outgrown }
+					state_population > 50000
+					te_market_has_no_merchant_marine = yes
+					b:building_trade_center = {
+						occupancy < 0.25
+						NOT = { has_active_production_method = pm_trade_center_trade_quantity_hired_carriers }
+					}
+				}
+				if = {
+					limit = { has_variable = te_tc_empty_last_year }
+					remove_variable = te_tc_empty_last_year
+					te_activate_production_method = {
+						BUILDING = building_trade_center
+						PM = pm_trade_center_trade_quantity_hired_carriers
+					}
+					set_variable = te_tc_hired
+				}
+				else = {
+					# Gone before the pass after next, so only two passes in a row count.
+					set_variable = { name = te_tc_empty_last_year days = 500 }
+				}
+			}
+			else_if = {
+				limit = {
+					b:building_trade_center = {
+						has_active_production_method = pm_trade_center_trade_quantity_hired_carriers
+					}
+					OR = {
+						te_market_ships_for_trade_center = yes
+						b:building_trade_center = {
+							level >= 10
+							occupancy >= 0.9
+						}
+					}
+				}
+				if = {
+					limit = { te_market_ships_for_trade_center = no }
+					set_variable = { name = te_tc_hired_outgrown days = 1825 }
+				}
+				# The AI moves on from Regular Trading by itself.
+				te_activate_production_method = {
+					BUILDING = building_trade_center
+					PM = pm_trade_center_trade_quantity_normal
+				}
+			}
+		}
+	}
+}
+
+# Once a game, when 20 moved centers have been read a year later.
+te_tc_hired_carriers_selfcheck = {
+	trigger = {
+		NOT = { has_global_variable = te_tc_hired_checked }
+		has_global_variable = te_tc_hired_n
+		global_var:te_tc_hired_n >= 20
+	}
+	effect = {
+		set_global_variable = te_tc_hired_checked
+		debug_log = "TE_SELF_CHECK START hired_carriers (the verdict line follows; none after this one means the engine dropped the templated line)"
+		random_country = {
+			if = {
+				limit = { te_tc_hired_kept_share >= 0.75 }
+				debug_log = "TE_SELF_CHECK OK hired_carriers kept=[SCOPE.ScriptValue('te_tc_hired_kept_g')|0]/[SCOPE.ScriptValue('te_tc_hired_n_g')|0] staffed=[SCOPE.ScriptValue('te_tc_hired_staffed_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI Trade Centers moved onto Hired Carriers were still on it a year later; staffed= are at least half staffed, all were under a quarter before)"
+			}
+			else_if = {
+				limit = { te_tc_hired_kept_share < 0.5 }
+				debug_log = "TE_SELF_CHECK BROKEN hired_carriers kept=[SCOPE.ScriptValue('te_tc_hired_kept_g')|0]/[SCOPE.ScriptValue('te_tc_hired_n_g')|0] staffed=[SCOPE.ScriptValue('te_tc_hired_staffed_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI Trade Centers moved onto Hired Carriers were off it a year later: the switch didn't take, or the AI undoes it; docs/testing/hired-carriers-playtest.md)"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK NO_VERDICT hired_carriers kept=[SCOPE.ScriptValue('te_tc_hired_kept_g')|0]/[SCOPE.ScriptValue('te_tc_hired_n_g')|0] staffed=[SCOPE.ScriptValue('te_tc_hired_staffed_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (between half and three quarters of the moved centers were still on Hired Carriers: read a save, docs/testing/hired-carriers-playtest.md)"
+			}
+		}
+	}
+}
