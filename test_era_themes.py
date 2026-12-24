@@ -13,6 +13,16 @@ except ImportError:  # no Pillow, as on CI
     themes = None
 
 REPO = Path(__file__).resolve().parent
+
+
+def drawn():
+    """Every skin image, or a skip where the speed numerals' font is missing."""
+    try:
+        return list(themes.skin_images(themes.MODERN))
+    except SystemExit as missing:
+        raise unittest.SkipTest(str(missing)) from missing
+
+
 SCRIPT = (REPO / "common/themes/te_era_themes.txt").read_text(encoding="utf-8-sig")
 
 # The colors the game writes text in; a skin can't change them.
@@ -60,13 +70,23 @@ class PaletteTest(unittest.TestCase):
                 with self.subTest(theme=p.name, kind=kind):
                     self.assertGreaterEqual(contrast(pressed, normal), 1.2)
 
+    def test_the_current_speed_stands_out(self):
+        for p in themes.THEMES:
+            for off, filled, current in (p.run, p.hold):
+                with self.subTest(theme=p.name):
+                    self.assertGreaterEqual(contrast(current, filled), 1.5)
+                    self.assertGreaterEqual(contrast(filled, off), 1.2)
+                    self.assertGreaterEqual(contrast(themes.MARK, current), 3.5)
+
     def test_sliced_images_keep_the_games_size(self):
-        sizes = {name: (c.w, c.h) for name, c in themes.skin_images(themes.MODERN)}
+        sizes = {name: (c.w, c.h) for name, c in drawn()}
         for name, size in {
             "buttons/default_button_bg": (114, 38), "tabs/tab_button_1": (240, 44),
             "tabs/tab_button_vertical": (808, 48), "backgrounds/popup_bg_frame": (1600, 600),
             "backgrounds/top_header_frame": (1140, 212), "main_hud/sidebar_skin_bg_3": (100, 460),
             "main_hud/lens_toolbar_bg": (920, 160), "main_hud/speedometer_bg": (328, 144),
+            "main_hud/speedometer_current_speed": (1100, 256), "main_hud/speedometer_pointer": (800, 200),
+            "main_hud/play_button": (210, 54), "main_hud/pause_icon": (74, 66),
             "main_hud/topbar_bg": (416, 160),
         }.items():
             self.assertEqual(sizes[name], size, name)
@@ -78,7 +98,7 @@ class WiringTest(unittest.TestCase):
             self.skipTest("needs Pillow and numpy")
         vanilla = {line.split("\t")[0] for line in
                    (REPO / "docs/engine/vanilla_asset_paths.txt").read_text(encoding="utf-8").splitlines()}
-        for name, _ in themes.skin_images(themes.MODERN):
+        for name, _ in drawn():
             self.assertIn(f"gfx/interface/{name}.dds", vanilla)
 
     def test_no_theme_needs_a_dlc_or_picks_itself(self):

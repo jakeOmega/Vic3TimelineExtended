@@ -36,6 +36,8 @@ RGB = tuple[int, int, int]
 NEUTRAL: RGB = (128, 128, 128)  # no effect under the overlay blend mode
 WHITE: RGB = (255, 255, 255)
 BLACK: RGB = (0, 0, 0)
+MARK: RGB = (238, 240, 232)      # numerals and symbols, the cream the game writes in
+SPEED_FONT = "InterDisplay-Bold.otf"
 
 
 @dataclass(frozen=True)
@@ -56,6 +58,8 @@ class Palette:
     map_button: tuple[RGB, RGB]
     danger: tuple[RGB, RGB]
     disabled: RGB
+    run: tuple[RGB, RGB, RGB]      # speed control while time runs: off, filled, current
+    hold: tuple[RGB, RGB, RGB]     # the same while the game is paused
     action_frame: RGB
     hover: RGB          # color-dodged over a button; black would be no change
     unread: RGB
@@ -78,6 +82,8 @@ MODERN = Palette(
     map_button=((32, 56, 86), (40, 72, 110)),
     danger=((76, 37, 41), (98, 46, 51)),
     disabled=(43, 47, 52),
+    run=((32, 43, 42), (40, 86, 68), (62, 130, 102)),
+    hold=((44, 37, 41), (92, 48, 54), (146, 72, 78)),
     action_frame=(164, 184, 206), hover=(104, 112, 124), unread=(150, 98, 44),
     sea=(58, 79, 99), shallow=(77, 102, 124), coast=(38, 54, 70),
     graticule=(68, 90, 111), sea_text=(118, 142, 164),
@@ -461,8 +467,79 @@ def hud(p: Palette):
         yield f"main_hud/{name}", c.paint(c.shape(polyline([*edge, (-5, 148)], 3)), p.line)
 
 
+def sector(cx, cy, r0, r1, a0, a1, gap, base):
+    """A piece of a ring from angle a0 to a1 (degrees), cut `gap` pixels short at both ends
+    and level at `base`."""
+    def arc(r, start, stop):
+        trim = math.degrees(math.asin(gap / r))
+        steps = np.radians(np.linspace(start + trim, stop - trim, 24))
+        return [(cx + r * math.cos(t), min(cy - r * math.sin(t), base)) for t in steps]
+    return arc(r1, a0, a1) + arc(r0, a0, a1)[::-1]
+
+
+def many(draws):
+    def draw(d, s):
+        for one in draws:
+            one(d, s)
+    return draw
+
+
+def numeral(text, x, y, size):
+    return lambda d, s: d.text((x * s, y * s), text, fill=255, anchor="mm",
+                               font=ImageFont.truetype(str(find_font(SPEED_FONT)), size * s))
+
+
+def speed_control(p: Palette):
+    """The moving parts of the speed control. A sheet of 5 speeds; top row running, bottom paused."""
+    w, h, cx, cy, r0, r1 = 220, 128, 110.5, 111, 62, 105
+    edges = (200, 153, 113, 67, 27, -20)    # left to right; the ends are cut level
+    c = Canvas(5 * w, 2 * h)
+    parts = {}
+    for row in range(2):
+        for speed in range(5):
+            for i in range(5):
+                state = 2 if i == speed else int(i < speed)
+                ox, oy = speed * w, row * h
+                a1, a0 = edges[i], edges[i + 1]
+                piece = polygon(sector(ox + cx, oy + cy, r0, r1, a0, a1, 3, oy + 123.5))
+                mid = math.radians((min(a1, 180) + max(a0, 0)) / 2)
+                at = (ox + cx + 84 * math.cos(mid), oy + cy - 84 * math.sin(mid))
+                shapes, marks = parts.setdefault((row, state), ([], []))
+                shapes.append(piece)
+                marks.append(numeral(str(i + 1), *at, 24))
+    for (row, state), (shapes, marks) in parts.items():
+        c.paint(c.shape(many(shapes)), (p.run, p.hold)[row][state])
+        c.paint(c.shape(many(marks)), MARK if state else p.action_frame, 255 if state else 170)
+    yield "main_hud/speedometer_current_speed", c
+
+    c = Canvas(800, 200)
+    hands = []
+    for row in range(2):
+        for i, angle in enumerate((176, 134, 90, 46, 4)):
+            x, y, t = i * 160 + 80, row * 100 + 83, math.radians(angle)
+            along, across = (math.cos(t), -math.sin(t)), (math.sin(t), math.cos(t))
+            hands.append(polygon([(x + along[0] * a + across[0] * b, y + along[1] * a + across[1] * b)
+                                  for a, b in ((0, 3.2), (58, 1.6), (70, 0), (58, -1.6), (0, -3.2))]))
+            hands.append(lambda d, s, x=x, y=y: d.ellipse([(x - 6) * s, (y - 6) * s, (x + 6) * s, (y + 6) * s], fill=255))
+    yield "main_hud/speedometer_pointer", c.paint(c.shape(many(hands)), MARK)
+
+    # Metal the game cuts the lever and the cogwheel out of.
+    yield "main_hud/play_pause_lever_texture", flat(120, 90, p.action_frame)
+    yield "main_hud/speedometer_cogwheel_texture", flat(60, 60, p.line)
+
+    c = Canvas(210, 54)     # normal, hovered, pressed
+    for x, color in ((0, p.run[1]), (70, p.run[2]), (140, p.run[0])):
+        c.paint(c.shape(polygon([(x + 5, 2), (x + 64.5, 18.5), (x + 64, 53.5), (x + 2, 53.5), (x + 2.5, 26)])), color)
+        c.paint(c.shape(polygon([(x + 21, 17), (x + 46, 31), (x + 21, 45)])), MARK)
+    yield "main_hud/play_button", c
+    c = Canvas(74, 66)
+    c.paint(c.shape(polygon([(21.5, 0), (71.5, 31), (60, 65), (3, 47.5), (9, 24)])), p.hold[1])
+    yield "main_hud/pause_icon", c.paint(c.shape(many([polygon([(x, 20), (x + 8, 20), (x + 8, 47), (x, 47)])
+                                                      for x in (21, 35)])), MARK)
+
+
 def skin_images(p: Palette):
-    for part in (backgrounds, buttons, tabs, hud):
+    for part in (backgrounds, buttons, tabs, hud, speed_control):
         yield from part(p)
 
 
