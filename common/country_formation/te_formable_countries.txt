@@ -20,6 +20,8 @@
 #
 # Mirror the load-bearing conditions in `ai_will_do` so the AI doesn't
 # pursue candidacy under conditions that would just block the play.
+# `te_ai_may_found_unions` (te_start_date_triggers.txt) lets a companion mod
+# with a later start hold the AI off for its first years.
 #
 # All require the era_6 `decolonization` mod tech (era_6.txt:785).
 # UNE additionally gates on era-11 `quantum_communications` and era-12
@@ -50,6 +52,7 @@ AFU = {
 	required_states_fraction = 0.5
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
 		afu_formation_external_pressure = yes
@@ -86,6 +89,7 @@ EUN = {
 	required_states_fraction = 0.5
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
 		eu_formation_external_pressure = yes
@@ -120,6 +124,7 @@ UNA = {
 	required_states_fraction = 0.65
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		una_formation_external_pressure = yes
 		una_formation_bloc_aligned = yes
@@ -185,6 +190,7 @@ INM = {
 	required_states_fraction = 0.65
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		inm_formation_external_pressure = yes
 		inm_formation_bloc_aligned = yes
@@ -215,6 +221,7 @@ EAF = {
 	required_states_fraction = 0.65
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		eaf_formation_external_pressure = yes
 		eaf_formation_bloc_aligned = yes
@@ -262,6 +269,7 @@ DAR = {
 	required_states_fraction = 0.5
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
 		dar_formation_external_pressure = yes
@@ -346,7 +354,10 @@ BHA = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -407,7 +418,10 @@ NUS = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -431,7 +445,10 @@ ZHO = {
 
 	required_states_fraction = 0.65
 
-	ai_will_do = { has_technology_researched = decolonization }
+	ai_will_do = {
+		te_ai_may_found_unions = yes
+		has_technology_researched = decolonization
+	}
 
 	possible = {
 		has_technology_researched = decolonization
@@ -745,6 +762,7 @@ SAM = {
 	required_states_fraction = 0.5
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = south_american_union }
 		te_union_bloc_aligned = { REGION = south_american_union }
@@ -776,6 +794,7 @@ SEU = {
 	required_states_fraction = 0.65
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = southeast_asian_union }
 		te_union_bloc_aligned = { REGION = southeast_asian_union }
@@ -807,6 +826,7 @@ LTU = {
 	required_states_fraction = 0.6
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = latin_union }
 		te_union_bloc_aligned = { REGION = latin_union }
@@ -838,6 +858,7 @@ WAF = {
 	required_states_fraction = 0.65
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = west_african_federation }
 		te_union_bloc_aligned = { REGION = west_african_federation }
@@ -870,6 +891,7 @@ EAU = {
 	required_states_fraction = 0.8
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = east_asian_union }
 		te_union_bloc_aligned = { REGION = east_asian_union }
@@ -902,6 +924,7 @@ ATU = {
 	required_states_fraction = 0.7
 
 	ai_will_do = {
+		te_ai_may_found_unions = yes
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = atlantic_union }
 		te_union_bloc_aligned = { REGION = atlantic_union }

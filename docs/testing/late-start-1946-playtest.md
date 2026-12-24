@@ -1,10 +1,9 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Nine test games had run by December 24, 2026, none with a
-crash: the first through 1946, the others to August 1947. In the ninth, all late start self-checks were OK, vanilla's 20
-retired events were off, and Stalin, Tildy and Ho still ruled after a month. India was never divided in the eighth or
-ninth: the main mod's AI review of colonies freed it whole in May or June 1947, before Britain was asked. The review now
-leaves it alone until then, which no game has shown yet. Pakistan should be founded in June 1947.
+What only the game can show about `companions/late_start_1946`. Ten test games had run by December 24, 2026, none with a
+crash: the first through 1946, the others to August 1947. In the tenth Britain was asked about India and divided it on
+June 1, 1947 (71 million people in Pakistan), but the AI's United States had formed the North American Union by September
+1946. No game has shown yet that the AI leaves such unions alone until 1966, or that Switzerland keeps its trade.
 
 ## How to run
 
@@ -49,10 +48,12 @@ beside the real incomes.
 - **Incomes against the US.** In the ninth game, by July 1947: Britain 1.16, the USSR 1.17, France 0.94, Italy 0.98, Japan
   1.29, India 1.08, China 1.13 (1.0 is right). `data/measured.csv` still holds the eighth game's, which the buildings
   were sized by.
-- **Small countries that collapse.** In the ninth game Switzerland's GDP fell from 12.0M in February 1946 to 2.4M in July and
-  came back to 9.8M a year later; its standard of living went from 19.8 to 12.6. Venezuela, Paraguay and Bolivia fell too.
-  Nothing in that game's logs says why. The `TE_LATE_START prices` and `staffed` lines now cover the four: look for goods
-  at +75% or more.
+- **Countries without a coast.** In the ninth and tenth games Switzerland's trade centers lost their staff by July 1946: they
+  need ships, which only trade could bring. Its GDP fell from 11.7M to 7.5M in the tenth (12.0M to 2.4M in the ninth).
+  With `te_late_start_inland_trade` the `staffed` line's `trade` should stay near 8, and copper, sulfur and oil under +75%.
+  Look at Paraguay and Bolivia too.
+- **Colonies freed early.** In the tenth game Mali, Algeria and two more colonies had left France by July 1947; in the ninth
+  none had.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
