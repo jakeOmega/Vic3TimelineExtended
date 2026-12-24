@@ -51,12 +51,18 @@ class PartiesTest(unittest.TestCase):
             self.assertEqual(set(body), set(written), key)
             for field in set(body) - {"name", "available_for_interest_group", "join_weight"}:
                 self.assertEqual(body[field], written[field], f"{key} {field}")
-            ladder = body["name"][1]["first_valid"][1]["triggered_desc"]
+            ladder = self.tool.names(key.removesuffix("_party"))
             self.assertEqual(ladder, written["name"][1]["first_valid"][1]["triggered_desc"][-len(ladder):], key)
             available = dict(written["available_for_interest_group"][1])
             tied = available.pop("trigger_else_if", None)
             self.assertEqual(body["available_for_interest_group"][1], available, key)
             self.assertEqual(bool(self.tool.homes(key.removesuffix("_party"))), tied is not None, key)
+
+    def test_countries_without_a_row_keep_the_main_mods_names(self):
+        """Spain and Portugal have no rows, and their parties came after 1946."""
+        text = json.dumps(self.ours["socialist_party"][1]["name"])
+        self.assertIn("te_party_socialist", text)
+        self.assertIn("c:POR", text)
 
     def test_join_weight_is_the_main_mods_and_one_term(self):
         for key, (_, body) in self.main.items():
