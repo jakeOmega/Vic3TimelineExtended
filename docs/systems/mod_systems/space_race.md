@@ -245,6 +245,15 @@ Design § B. `gen_solar_sites.EXPANSION_SITES` (indexes 41 to 45: two on Mercury
 - **Shared worlds** (`SHARED_WORLDS`: one garrison and one Orbital Yard for the body) now include Mercury, Venus and Titan. `CONFED_WORLDS` is still the Moon and Mars.
 - **The first month switched on**, `sr_expansion_sites_begin` scales Mercury's, Venus's and Titan's terraforming work to their new site counts, once.
 
+### Surface maps (switched off)
+
+Design § C. `te_popup = sr_surface` opens `te_sr_surface_popup`: the Moon, Mercury, Venus, Mars or Titan, each site pinned at its latitude and longitude. Two buttons open it, one under the system map and one on the page of a colony on those worlds; both are hidden while `te_solar_expansion_on` is `always = no` (`sr_disp_expansion_on`).
+
+- **Generated** in `gen_solar_sites.surface_rows`: places in `SURFACE_COORDS`, each mosaic's middle longitude in `SURFACE_BODIES`. A new site on one of these worlds needs a place there; `test_solar_expansion.py` checks that its name meets no other.
+- **Client-side keys**: `sr_surface_body` (the world shown, the Moon while unset) and `sr_surface_site` (the site picked).
+- **The row under the map** is the colony target popup's (`_site_row(..., surface=True)`), so its Target button and reasons are the same. A target chosen here leaves the window open.
+- **Pictures**: `gfx/interface/illustrations/space_race/surface_<world>.dds`, drawn from public domain USGS and NASA mosaics by `scripts/image_pipeline/gen_surface_maps.py`.
+
 ### Autonomy, free colonies, abandonment and colony life
 
 Design: `docs/superpowers/specs/2026-10-26-solar-colonization-free-colonies-design.md` (slice 5). Simple and full colonies only; races only has none of it. Simple Colonies was the rule's default from this slice until 6d made it Full Colonies. Hand-written parts: `common/scripted_effects/sr_colony_autonomy_effects.txt`, `common/scripted_triggers/sr_colony_autonomy_triggers.txt`, `common/script_values/sr_colony_autonomy_values.txt` (every number); the per-world blocks are generated (`gen_solar_sites.py`'s slice 5 section).

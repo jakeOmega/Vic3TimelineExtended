@@ -1509,7 +1509,8 @@ class InterdictionTest(unittest.TestCase):
                                  r"set_local_variable = \{ name = sr_cb_p value = 2 \}")
 
     def test_the_price_is_charged_once_per_fleet_and_target(self):
-        body = _block(self.combat, "sr_cb_charge_interdict")
+        self.assertIn("sr_cb_charge_icpt_target = { N = $N$ }", _block(self.combat, "sr_cb_charge_interdict"))
+        body = _block(self.combat, "sr_cb_charge_icpt_target")
         self.assertIn("NOT = { var:sr_fl_$N$_icpt = scope:sr_icpt_target }", body)
         self.assertIn("set_variable = { name = sr_fl_$N$_icpt value = scope:sr_icpt_target }", body)
         self.assertIn("change_infamy = sr_interdiction_infamy", body)
@@ -1519,6 +1520,19 @@ class InterdictionTest(unittest.TestCase):
         values = _raw(FLEET_VALUES)
         self.assertEqual(_number(values, "sr_interdiction_infamy"), 5)
         self.assertEqual(_number(values, "sr_interdiction_dossier"), 10)
+
+    def test_the_monthly_check_acts_once_after_its_chain(self):
+        """A world's check only says what to do (sr_icpt_check), so the acting is
+        written once a slot and not once a world."""
+        chain = re.sub(r"\s+", " ", _block(self.generated, "sr_fl_check_icpt_at")).strip()
+        self.assertTrue(chain.startswith("set_local_variable = { name = sr_icpt_check value = 0 }"))
+        self.assertTrue(chain.endswith("if = { limit = { local_var:sr_icpt_check = 1 } sr_fl_end_icpt = { N = $N$ } } "
+                                       "else_if = { limit = { local_var:sr_icpt_check = 2 } "
+                                       "sr_cb_charge_icpt_target = { N = $N$ } }"))
+        check = re.sub(r"\s+", " ", _block(self.combat, "sr_cb_check_icpt"))
+        self.assertIn("set_local_variable = { name = sr_icpt_check value = 1 } } else = { "
+                      "set_local_variable = { name = sr_icpt_check value = 2 } "
+                      "global_var:sr_site_holder_$KEY$ ?= { save_scope_as = sr_icpt_target } }", check)
 
     def test_the_lists_hold_only_interdicting_slots_at_their_own_location(self):
         body = _block(self.generated, "sr_icpt_rebuild")

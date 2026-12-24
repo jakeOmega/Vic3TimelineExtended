@@ -1691,6 +1691,8 @@ sr_cb_check_target = {
 # (its holder at war with us, now our ally, or the world taken, freed or gone)
 # stands off: at war, that blockades its holder anyway. A world that changed
 # hands to another country at peace with us is a new interdiction, at its price.
+# Says which in local_var:sr_icpt_check, 1 stand off, 2 keep on (the holder saved as
+# scope:sr_icpt_target); sr_fl_check_icpt_at does it, once and not once a world.
 sr_cb_check_icpt = {
 	if = {
 		# or its target is not at its location (LOC; sr_cb_check_target, #2430)
@@ -1700,10 +1702,11 @@ sr_cb_check_icpt = {
 				NOT = { var:sr_fl_$N$_loc = $LOC$ }
 			}
 		}
-		sr_fl_end_icpt = { N = $N$ }
+		set_local_variable = { name = sr_icpt_check value = 1 }
 	}
 	else = {
-		sr_cb_charge_interdict = { N = $N$ KEY = $KEY$ }
+		set_local_variable = { name = sr_icpt_check value = 2 }
+		global_var:sr_site_holder_$KEY$ ?= { save_scope_as = sr_icpt_target }
 	}
 }
 
@@ -1727,6 +1730,11 @@ sr_fl_end_icpt = {
 # of it (.105).
 sr_cb_charge_interdict = {
 	global_var:sr_site_holder_$KEY$ ?= { save_scope_as = sr_icpt_target }
+	sr_cb_charge_icpt_target = { N = $N$ }
+}
+
+# The same with the holder already in scope:sr_icpt_target.
+sr_cb_charge_icpt_target = {
 	if = {
 		limit = {
 			exists = scope:sr_icpt_target
