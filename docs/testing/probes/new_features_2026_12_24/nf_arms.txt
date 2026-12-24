@@ -1,0 +1,26 @@
+# Send Arms, to the first country at war we may arm, by the effect te_px.1 uses
+random_country = {
+	limit = {
+		te_px_can_be_client = yes
+		save_temporary_scope_as = te_qa_nf_try
+		ROOT = {
+			te_px_free_to_arm = yes
+			te_px_outside_war_of = { CLIENT = scope:te_qa_nf_try }
+			te_px_no_friend_against = { CLIENT = scope:te_qa_nf_try }
+		}
+	}
+	save_scope_as = te_qa_nf_client
+}
+if = {
+	limit = { exists = scope:te_qa_nf_client }
+	te_px_arm_by_event = { CLIENT = scope:te_qa_nf_client }
+	debug_log = "TE_QA_NF arms sent to [SCOPE.sCountry('te_qa_nf_client').GetNameNoFormatting]"
+}
+else = {
+	debug_log = "TE_QA_NF arms: nobody to arm"
+}
+# Who holds Resistance now
+every_country = {
+	limit = { has_variable = te_ins_level }
+	debug_log = "TE_QA_NF resistance [THIS.GetCountry.GetNameNoFormatting]"
+}

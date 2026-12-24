@@ -1,0 +1,6 @@
+# What the colony page's Clear Queue button runs, for Valles Marineris (world 1).
+save_scope_value_as = { name = site value = 1 }
+sr_mod_clear_from_scope = yes
+# Shackleton, on the Moon, as our target: its mark on the Surface Maps
+set_variable = { name = sr_cf_target value = 35 }
+debug_log = "TE_QA_NF module queue cleared"
