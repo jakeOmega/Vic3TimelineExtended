@@ -1890,7 +1890,7 @@
  je_space_race_widget_econ_exports:0 "Exports a Week"
  je_space_race_widget_econ_exports_total_figure:0 "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_exports')|D]"
  je_space_race_widget_econ_exports_total_label:0 "Colony exports a week"
- je_space_race_widget_econ_exports_total_tt:0 "What our colonies' exports pay us each week, after freight. Near colonies pay best under Export. Under a freight of about 70%, a colony costs more to feed than its exports pay, and does better under Self-Sufficiency."
+ je_space_race_widget_econ_exports_total_tt:0 "What our colonies' exports pay us each week, after freight. Near colonies pay best under Export. Where freight leaves less than about 70% of the price, a colony costs more to feed than its exports pay, and does better under Self-Sufficiency."
  je_space_race_widget_econ_exports_tt:0 "#header Exports#!\nWhat the colony's goods pay us each week: up to #v @money!6.4#! for each person at work. The more it makes for itself, the less it ships, down to a tenth. In brackets is what freight leaves of the price: each month of transit by our drive takes #v 2%#!, down to #v 30%#!.\nHalf of its module crews' time goes to the modules. A chartered colony pays us #v 80%#!."
  je_space_race_widget_econ_focus:0 "Focus"
  je_space_race_widget_econ_focus_1:0 "Self-Sufficiency"

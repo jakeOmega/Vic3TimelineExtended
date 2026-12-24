@@ -5959,6 +5959,10 @@
   "en": "Geophysical Survey Techniques",
   "ru": "Методы геофизической разведки"
  },
+ "pm_geothermal_fields": {
+  "en": "Geothermal Fields",
+  "ru": "Геотермальные поля"
+ },
  "pm_getzner_bludenz_textile_works": {
   "en": "Getzner Bludenz Textile Works",
   "ru": "Текстильные заводы Гецнер в Блуденце"
@@ -8091,6 +8095,10 @@
   "en": "Growth hormone brewed by engineered bacteria, given by injection or implant, makes each animal put on more lean meat from the same feed. The herds are also dosed against the diseases that spread through crowded pens.",
   "ru": "Гормон роста, выращенный генно-инженерными бактериями и вводимый инъекцией или имплантом, позволяет каждому животному набирать больше постного мяса на том же корме. Стадам также дают лекарства от болезней, распространяющихся в тесных загонах."
  },
+ "pm_regimental_chaplains": {
+  "en": "Regimental Chaplains",
+  "ru": "Полковые капелланы"
+ },
  "pm_regional_branding_building_furniture_manufactory": {
   "en": "Regional Marketing",
   "ru": "Региональный маркетинг"
@@ -8974,6 +8982,14 @@
  "pm_trade_center_trade_quantity_advanced_4": {
   "en": "Autonomous Logistics",
   "ru": "Автономная логистика"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers": {
+  "en": "Hired Carriers",
+  "ru": "Наёмные перевозчики"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers_desc": {
+  "en": "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade.",
+  "ru": "Иностранные купцы сами забирают товары и увозят их на телегах, баржах и по железной дороге. Торговому центру не нужны собственные торговые корабли, но каждый работник обслуживает очень мало торговли."
  },
  "pm_transistors": {
   "en": "Transistors",

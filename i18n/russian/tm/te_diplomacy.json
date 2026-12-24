@@ -531,6 +531,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "ru": "#b [THIS.GetState.GetName]#!\\nВ зоне досягаемости ваших бомбардировщиков: ваше зависимое государство #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! владеет областью в стратегическом регионе #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
  },
+ "te_px_arms_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
+  "ru": "Страна [SCOPE.sCountry('country').GetName] поставляет оружие стране [SCOPE.sCountry('target_country').GetName]."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "ru": "Страна [SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] наложила на страну [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] технологическое эмбарго."

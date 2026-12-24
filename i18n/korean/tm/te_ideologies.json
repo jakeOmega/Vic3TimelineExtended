@@ -15,6 +15,10 @@
   "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
   "ko": "이 지도자는 식민 지배가 잘못되었으며 식민 지배를 받는 민족이 스스로를 다스려야 한다고 여깁니다."
  },
+ "ideology_corpocratic_movement_desc": {
+  "en": "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners.",
+  "ko": "이 운동은 국가가 주식을 가진 사람들에 의해, 그들을 위해 기업처럼 운영되기를 원합니다. 소유주 위에 서려는 군주, 교회, 평의회에 반대합니다."
+ },
  "ideology_corporate": {
   "en": "Corpocrat",
   "ko": "기업 관료주의"

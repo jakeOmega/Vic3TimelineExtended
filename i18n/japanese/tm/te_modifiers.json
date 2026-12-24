@@ -103,6 +103,14 @@
   "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
   "ja": "毎月、国のストックに[concept_ch_soft_power]が加算される。文化省は必須ではないが、ない場合は国の獲得量が半分になる。"
  },
+ "country_chaplain_battalions_add": {
+  "en": "Battalions with Chaplains",
+  "ja": "従軍聖職者のいる大隊"
+ },
+ "country_chaplain_battalions_add_desc": {
+  "en": "Battalions whose barracks train under $pm_regimental_chaplains$. An understaffed barracks counts for less. Each month their share of your regular battalions sets the strength of $te_regimental_chaplains_ministry$.",
+  "ja": "兵営で$pm_regimental_chaplains$により訓練を行う大隊です。人員不足の兵営は、より少なく数えます。毎月、常設大隊に占めるこの大隊の割合が、$te_regimental_chaplains_ministry$の強さを決定します。"
+ },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
   "ja": "気候適応率"
@@ -396,6 +404,14 @@
   "ja": "[GetLawType('law_ministry_of_war').GetName]の[concept_enactment_success]確率"
  },
  "country_enactment_success_chance_law_ministry_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_minority_rights_protection').GetName]",
+  "ja": "[GetLawType('law_minority_rights_protection').GetName]の[concept_enactment_success]確率"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ja": "この特定の法律を制定できる可能性への、パーセントポイントでの固定の増加"
  },
@@ -6630,6 +6646,14 @@
  "state_pop_support_movement_civil_rights_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "ja": "$movement_civil_rights_name$に引き付けられる[Concept('concept_pop', 'POP')]の割合の増減。"
+ },
+ "state_pop_support_movement_corpocratic_mult": {
+  "en": "$movement_corpocratic_name$ [concept_pop] Attraction",
+  "ja": "$movement_corpocratic_name$の[concept_pop]の引き付け"
+ },
+ "state_pop_support_movement_corpocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_corpocratic_name$.",
+  "ja": "$movement_corpocratic_name$に引き付けられる[Concept('concept_pop', 'POP')]の割合の増減。"
  },
  "state_pop_support_movement_environmental_mult": {
   "en": "$movement_environmental_name$ [concept_pop] Attraction",

@@ -5178,6 +5178,45 @@
   "de": "von der Union der Ostasiatischen Räterepubliken",
   "base": "dyn_c_eau_union_of_east_asian_council_republics"
  },
+ "dyn_c_ecumenical_commonwealth": {
+  "en": "Ecumenical Commonwealth",
+  "de": "Ökumenisches Gemeinwesen"
+ },
+ "dyn_c_ecumenical_commonwealth_AKK": {
+  "en": "Ecumenical Commonwealth",
+  "de": "das Ökumenische Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_DAT": {
+  "en": "Ecumenical Commonwealth",
+  "de": "dem Ökumenischen Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_GEN": {
+  "en": "Ecumenical Commonwealth",
+  "de": "des Ökumenischen Gemeinwesens",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_IN": {
+  "en": "Ecumenical Commonwealth",
+  "de": "im Ökumenischen Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_NACH": {
+  "en": "Ecumenical Commonwealth",
+  "de": "in das Ökumenische Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_NOM": {
+  "en": "Ecumenical Commonwealth",
+  "de": "das Ökumenische Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
+ "dyn_c_ecumenical_commonwealth_VON": {
+  "en": "Ecumenical Commonwealth",
+  "de": "vom Ökumenischen Gemeinwesen",
+  "base": "dyn_c_ecumenical_commonwealth"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "de": "Reich der Erde"
@@ -5692,6 +5731,45 @@
   "en": "European Union",
   "de": "von der Europäischen Union",
   "base": "dyn_c_european_union"
+ },
+ "dyn_c_evangelical_union_of_europe": {
+  "en": "Evangelical Union of Europe",
+  "de": "Evangelische Union Europas"
+ },
+ "dyn_c_evangelical_union_of_europe_AKK": {
+  "en": "Evangelical Union of Europe",
+  "de": "die Evangelische Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_DAT": {
+  "en": "Evangelical Union of Europe",
+  "de": "der Evangelischen Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_GEN": {
+  "en": "Evangelical Union of Europe",
+  "de": "der Evangelischen Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_IN": {
+  "en": "Evangelical Union of Europe",
+  "de": "in der Evangelischen Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_NACH": {
+  "en": "Evangelical Union of Europe",
+  "de": "in die Evangelische Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_NOM": {
+  "en": "Evangelical Union of Europe",
+  "de": "die Evangelische Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
+ },
+ "dyn_c_evangelical_union_of_europe_VON": {
+  "en": "Evangelical Union of Europe",
+  "de": "von der Evangelischen Union Europas",
+  "base": "dyn_c_evangelical_union_of_europe"
  },
  "dyn_c_federal_district_of_columbia": {
   "en": "Federal District of Columbia",
@@ -8654,6 +8732,45 @@
  "dyn_c_republique_mondiale_adj": {
   "en": "Mondiale",
   "de": "Mondiale"
+ },
+ "dyn_c_res_publica_christiana": {
+  "en": "Res Publica Christiana",
+  "de": "Res Publica Christiana"
+ },
+ "dyn_c_res_publica_christiana_AKK": {
+  "en": "Res Publica Christiana",
+  "de": "die Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_DAT": {
+  "en": "Res Publica Christiana",
+  "de": "der Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_GEN": {
+  "en": "Res Publica Christiana",
+  "de": "der Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_IN": {
+  "en": "Res Publica Christiana",
+  "de": "in der Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_NACH": {
+  "en": "Res Publica Christiana",
+  "de": "in die Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_NOM": {
+  "en": "Res Publica Christiana",
+  "de": "die Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
+ },
+ "dyn_c_res_publica_christiana_VON": {
+  "en": "Res Publica Christiana",
+  "de": "von der Res Publica Christiana",
+  "base": "dyn_c_res_publica_christiana"
  },
  "dyn_c_rme_holy_roman_see": {
   "en": "Holy Roman See",
