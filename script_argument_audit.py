@@ -289,7 +289,22 @@ def _name_pattern(name: str) -> re.Pattern | None:
     return re.compile("^" + "[A-Za-z0-9_]+".join(re.escape(p) for p in literal) + "$")
 
 
-def _dispatch_targets(call: Call, helpers, calls_by_name) -> tuple[list[str], bool]:
+class _Families:
+    """Which helpers a dispatched name (`helper_$KIND$`) fits, each name's pattern tried against the helpers once."""
+
+    def __init__(self, helpers):
+        self._names = sorted(helpers)
+        self._fitting: dict[str, list[str] | None] = {}
+
+    def fitting(self, name: str) -> list[str] | None:
+        """The helpers `name` fits, sorted; None when it is all parameters."""
+        if name not in self._fitting:
+            pattern = _name_pattern(name)
+            self._fitting[name] = None if pattern is None else [n for n in self._names if pattern.match(n)]
+        return self._fitting[name]
+
+
+def _dispatch_targets(call: Call, families: _Families, calls_by_name) -> tuple[list[str], bool]:
     """(targets, resolved). Resolved targets are literal expansions; otherwise
     every defined helper the name's pattern matches, bar the dispatcher's own
     definition."""
@@ -307,13 +322,13 @@ def _dispatch_targets(call: Call, helpers, calls_by_name) -> tuple[list[str], bo
             sub = dict(zip(params, combo))
             targets.append(PARAM_RE.sub(lambda m: sub[m.group(1)], call.name))
         return targets, True
-    pattern = _name_pattern(call.name)
-    if pattern is None:
+    fitting = families.fitting(call.name)
+    if fitting is None:
         return [], False
-    return sorted(n for n in helpers if pattern.match(n) and n != call.helper), False
+    return [n for n in fitting if n != call.helper], False
 
 
-def _resolve_dispatchers(calls: list[Call], helpers) -> dict[int, tuple[list[str], bool]]:
+def _resolve_dispatchers(calls: list[Call], families: _Families) -> dict[int, tuple[list[str], bool]]:
     """{id(call): (targets, resolved)} for every dispatcher call.
 
     Two passes: a dispatcher reached only through another dispatcher (the tax
@@ -333,10 +348,10 @@ def _resolve_dispatchers(calls: list[Call], helpers) -> dict[int, tuple[list[str
                 out.setdefault(t, []).append(c)
         return out
 
-    by_pattern = attribute(lambda c: _dispatch_targets(c, helpers, {})[0])
-    first = {id(c): _dispatch_targets(c, helpers, by_pattern) for c in dispatch}
+    by_pattern = attribute(lambda c: _dispatch_targets(c, families, {})[0])
+    first = {id(c): _dispatch_targets(c, families, by_pattern) for c in dispatch}
     calls_by_name = attribute(lambda c: first[id(c)][0])
-    return {id(c): _dispatch_targets(c, helpers, calls_by_name) for c in dispatch}
+    return {id(c): _dispatch_targets(c, families, calls_by_name) for c in dispatch}
 
 
 def audit(mod_state=None, mod_path: str | None = None,
@@ -373,7 +388,8 @@ def audit(mod_state=None, mod_path: str | None = None,
                 scans.append(scan_text(text, os.path.relpath(abs_p, mod_path).replace("\\", "/"), helpers))
                 result.files_audited += 1
 
-    dispatched = _resolve_dispatchers([c for s in scans for c in s.calls], helpers)
+    families = _Families(helpers)
+    dispatched = _resolve_dispatchers([c for s in scans for c in s.calls], families)
 
     for s in scans:
         used: set[int] = set()
@@ -390,8 +406,7 @@ def audit(mod_state=None, mod_path: str | None = None,
                         result.call_sites.setdefault(t, []).append(c)
                         found.append(_check(c, t, helpers[t]))
                     elif resolved:
-                        family = _name_pattern(c.name)
-                        if family and any(family.match(n) for n in helpers):
+                        if families.fitting(c.name):
                             found.append(Flag(c.file, c.line, c.name, t, target_missing=True))
             for f in found:
                 if f is None:

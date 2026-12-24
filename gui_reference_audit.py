@@ -9,6 +9,7 @@ CLI prints only; regenerate() writes docs/engine/gui_reference_report.md.
 """
 from __future__ import annotations
 
+from bisect import bisect_left
 import json
 import re
 from dataclasses import dataclass, field
@@ -144,6 +145,20 @@ def defined_names(text: str) -> set[str]:
     return depth0_names(text)[0]
 
 
+_BRACE = re.compile(r"[{}]")
+
+
+def _body_end(syntax: str, start: int) -> int:
+    """The offset just past the brace that closes the block whose body starts at `start`; the text's end when none
+    does."""
+    depth = 1
+    for m in _BRACE.finditer(syntax, start):
+        depth += 1 if m[0] == "{" else -1
+        if not depth:
+            return m.end()
+    return len(syntax)
+
+
 def blocks(syntax: str):
     """Yield direct assignment blocks (name, opening offset, body start/end).
 
@@ -152,10 +167,7 @@ def blocks(syntax: str):
     """
     pos = 0
     while m := OPEN.search(syntax, pos):
-        depth, end = 1, m.end()
-        while end < len(syntax) and depth:
-            depth += {"{": 1, "}": -1}.get(syntax[end], 0)
-            end += 1
+        end = _body_end(syntax, m.end())
         yield m[1].removeprefix("INJECT:").removeprefix("REPLACE:"), m.start(), m.end(), end - 1
         pos = end
 
@@ -346,8 +358,9 @@ def audit(mod_path: str | Path | None = None, vanilla_path: str | Path | None = 
             flag(file, 1, "bom", "UTF-8 BOM", "error", "missing")
         text = raw.decode("utf-8-sig")
         code, syntax = masks(text)
+        newlines = [m.start() for m in re.finditer("\n", text)]
         def line(offset):
-            return text.count("\n", 0, offset) + 1
+            return bisect_left(newlines, offset) + 1
         # Track properties per actual brace block, including inline blocks.
         stack = [False]
         for m in re.finditer(r"[{}]|\bvisible\s*=", syntax):
@@ -402,10 +415,7 @@ def audit(mod_path: str | Path | None = None, vanilla_path: str | Path | None = 
         text = read(path)
         code, syntax = masks(text)
         for m in re.finditer(r"\bwidget\s*=\s*\{", syntax):
-            depth, end = 1, m.end()
-            while end < len(syntax) and depth:
-                depth += {"{": 1, "}": -1}.get(syntax[end], 0)
-                end += 1
+            end = _body_end(syntax, m.end())
             body = code[m.end():end - 1]
             fields = dict(re.findall(r'\b(gui|name)\s*=\s*"([^"\n]+)"', body))
             file, ln = str(path.relative_to(root)), text.count("\n", 0, m.start()) + 1
