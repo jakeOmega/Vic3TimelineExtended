@@ -808,7 +808,9 @@ class ViewerTest(unittest.TestCase):
                     self.assertEqual(visibles, [f'visible = "[Not( IsDataModelEmpty( {lists[system]} ) )]"'])
                 else:
                     self.assertEqual(visibles, [])
-                    self.assertNotIn("visible", body)
+                    # but for the Corpocratic row, which goes with its model's switch
+                    self.assertEqual(body.count("visible = "), 1)
+                    self.assertRegex(body, r"visible = [^\n]*'\(CFixedPoint\)50'[^\n]*\n[^\n]*ch_pie_corpocratic")
 
 
 def _fixed_width(node):

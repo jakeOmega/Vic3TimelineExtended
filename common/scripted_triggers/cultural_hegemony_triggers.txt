@@ -335,6 +335,38 @@ ch_has_regressive_laws = {
 	}
 }
 
+# ---- The Corpocratic model ----
+# Scope: any
+# The one switch for the Corpocratic model (code 16) and its principle group,
+# Shareholder Compact. Set it to always = no to ship without them: no country
+# is classified as 16 any more (the next monthly pulse reclassifies those that
+# were), the group is not offered, and the hovers and the history chart's key stop
+# naming the model. Neocameralism then resolves on the country's other laws.
+te_corpocratic_model_on = {
+	always = yes
+}
+
+# Scope: country
+# The state belongs to its shareholders: Neocameralism, or a presidential or
+# parliamentary republic with Proprietary Citizenship ("the state belongs to
+# those who own a part of it") whose vote goes with wealth.
+ch_is_corpocratic = {
+	OR = {
+		has_law_or_variant = law_type:law_neocameralism
+		AND = {
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+			}
+			has_law_or_variant = law_type:law_proprietary_citizenship
+			OR = {
+				has_law_or_variant = law_type:law_oligarchy
+				has_law_or_variant = law_type:law_wealth_voting
+			}
+		}
+	}
+}
+
 # ---- Who leads the government ----
 # Scope: country
 # True when the interest group with the most clout in government holds a

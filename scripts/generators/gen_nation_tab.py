@@ -106,6 +106,9 @@ SECTIONS = {
         # Private Actors' patronage: the firms' money for an interest group, one modifier a group, refreshed each
         # quarter from the country's total for it (te_pa_gen_patronage_quarter, te_pa_politics_effects.txt)
         "te_pa_patronage_*",
+        # The Legislature: the division on the bill under debate and the whip's price while it runs
+        # (te_legislature_effects.txt; behind its switch, off by default)
+        "te_leg_division", "te_leg_whip_cost",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -239,6 +242,8 @@ KEEP_IN_LIST = {
     "covert_*": "a foreign operation's effect, while it runs: All Modifiers, among the timed ones, is where a "
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
                 "with the timed covert_destabilization_general",
+    "te_jud_lc_*": "the landmark docket: each precedent's effects are on the National Politics tab's Landmark Cases "
+                   "section, and it is switched off (te_jud_landmark_docket_on)",
     "gm_name_carrier_slot": "transient: while a monument's naming box is open",
     "cheaty": "debug",
     "ch_debug_funding_cap": "debug",
@@ -507,10 +512,10 @@ SOURCE_GROUPS = {
                    "te_demog_pension_pos_*"),
     # The nuclear taboo, and a conceded crisis freeze
     "nuclear_order": ("nd_taboo_*", "nd_crisis_programme_freeze"),
-    # Barracks doctrine, heir education, Liquid Democracy
+    # Barracks doctrine, heir education, Liquid Democracy, the Legislature
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
                    "te_regimental_chaplains_ministry", "heir_ed_*",
-                   "te_continuous_vote"),
+                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
     # A public broadly skilled in each of the census's six skills

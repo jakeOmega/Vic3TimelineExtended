@@ -4017,6 +4017,12 @@ country_enactment_success_chance_law_ministry_of_commerce_add = {
 	percent = yes
 }
 
+country_enactment_success_chance_law_minority_rights_protection_add = {
+	decimals = 0
+	color = good
+	percent = yes
+}
+
 country_enactment_success_chance_law_ministry_of_war_add = {
 	decimals = 0
 	color = good

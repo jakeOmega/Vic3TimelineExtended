@@ -79,6 +79,8 @@
  principle_group_regime_authoritarian_desc:0 "The [concept_power_bloc] stands for a firm hand. Governments hold more [concept_authority] in every member, turmoil does less harm and the armed forces gain clout.\n\n$te_pb_regime_swap_note$"
  principle_group_regime_communist:0 "World Revolution"
  principle_group_regime_communist_desc:0 "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\n\n$te_pb_regime_swap_note$"
+ principle_group_regime_corpocratic:0 "Shareholder Compact"
+ principle_group_regime_corpocratic_desc:0 "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\n\n$te_pb_regime_swap_note$"
  principle_group_regime_fascist:0 "National Rebirth"
  principle_group_regime_fascist_desc:0 "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\n\n$te_pb_regime_swap_note$"
  principle_group_regime_house_of_wisdom:0 "House of Wisdom"

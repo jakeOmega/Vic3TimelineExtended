@@ -1,0 +1,32 @@
+﻿# The Corpocratic Movement (movement_corpocratic,
+# common/political_movements/new_ideological_movements.txt). The figures are in
+# common/script_values/te_corpocratic_movement_values.txt;
+# docs/systems/mod_systems/cultural_hegemony.md § The Corpocratic Movement.
+
+# Country scope. The movement's demands are met: Neocameralism and Proprietary
+# Citizenship, both. It does not form then, and one that exists disbands. Not
+# ch_is_corpocratic: a republic of shareholders still lacks Neocameralism, and
+# Neocameralism alone leaves citizenship open.
+te_ccm_demand_met = {
+	has_law_or_variant = law_type:law_neocameralism
+	has_law_or_variant = law_type:law_proprietary_citizenship
+}
+
+# Country scope. The Corpocratic model holds enough of world culture to count
+# for this country: the country holds the cultural hegemony journal entry (so
+# nothing counts with the Cultural Hegemony rule off, when the census globals
+# stop updating), and the model's share at the last recount is at least
+# te_ccm_min_share.
+te_ccm_model_counts = {
+	has_journal_entry = je_cultural_hegemony
+	has_global_variable = ch_ideology_corpocratic_share
+	global_var:ch_ideology_corpocratic_share >= te_ccm_min_share
+}
+
+# Country scope. The world's leading cultural power runs the Corpocratic model
+# and this country trails it (it carries the Foreign Cultural Benchmark,
+# ch_trails_hegemon), so the leader's pull on this country counts too.
+te_ccm_leader_pull_counts = {
+	global_var:ch_rank_1_ideology ?= 16
+	ch_trails_hegemon = yes
+}

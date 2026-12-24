@@ -63,6 +63,7 @@ te_history_record_cultural_hegemony_models = {
 						te_history_copy_ch_model = { MODEL = liberal }
 						te_history_copy_ch_model = { MODEL = reactionary }
 						te_history_copy_ch_model = { MODEL = developmentalist_junta }
+						te_history_copy_ch_model = { MODEL = corpocratic }
 						te_history_copy_ch_model = { MODEL = fascist }
 						# Rounding may leave the sum a fraction below 100. The outer
 						# boundary is exactly 100; hover still shows the stored shares.
@@ -109,7 +110,7 @@ te_history_record_cultural_hegemony_models = {
 }
 
 # Scope: new sample container. Palette/order matches gen_ch_model_pie_textures.
-# No world/country iteration: all fifteen aggregates already exist.
+# No world/country iteration: all sixteen aggregates already exist.
 te_history_copy_ch_model = {
 	set_variable = { name = ch_model_hist_$MODEL$ value = global_var:ch_ideology_$MODEL$_share }
 	change_variable = { name = ch_model_hist_$MODEL$ divide = var:ch_model_hist_total }

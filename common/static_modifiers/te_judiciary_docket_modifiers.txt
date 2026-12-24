@@ -1,0 +1,167 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): static modifiers
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# The precedents: per case, the claim's side (up) and the other side's (no). Only
+# te_jud_lc_refresh_side adds or removes them, so none has a duration.
+te_jud_lc_p_strike_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_trade_unions_pol_str_mult = -0.1
+	state_pop_support_movement_labor_mult = 0.2
+}
+
+te_jud_lc_p_strike_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_trade_unions_pol_str_mult = 0.05
+	interest_group_ig_industrialists_approval_add = -1
+}
+
+te_jud_lc_p_dossier_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	interest_group_ig_armed_forces_approval_add = -1
+}
+
+te_jud_lc_p_dossier_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_armed_forces_approval_add = 1
+	interest_group_ig_intelligentsia_approval_add = -1
+}
+
+te_jud_lc_p_trust_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_industrialists_pol_str_mult = -0.1
+	building_group_bg_light_industry_throughput_add = 0.03
+}
+
+te_jud_lc_p_trust_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_industrialists_pol_str_mult = 0.05
+	building_group_bg_heavy_industry_throughput_add = 0.03
+}
+
+te_jud_lc_p_gold_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_risk_premium_add = -0.005
+	country_minting_mult = -0.1
+}
+
+te_jud_lc_p_gold_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_risk_premium_add = 0.005
+	country_minting_mult = 0.1
+}
+
+te_jud_lc_p_seizure_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_capitalists_investment_pool_efficiency_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_jud_lc_p_seizure_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_capitalists_investment_pool_efficiency_mult = -0.05
+	country_military_goods_cost_mult = -0.05
+}
+
+te_jud_lc_p_schools_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_education_access_add = 0.02
+	country_enactment_success_chance_law_minority_rights_protection_add = 0.15
+	state_pop_support_movement_cultural_majority_mult = 0.2
+}
+
+te_jud_lc_p_schools_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_petty_bourgeoisie_approval_add = 1
+	state_pop_support_movement_civil_rights_mult = 0.25
+	state_radicals_from_political_movements_mult = 0.05
+}
+
+te_jud_lc_p_archive_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	interest_group_ig_intelligentsia_approval_add = 1
+	country_judicial_independence_growth_add = 1
+	state_pop_support_movement_anti_war_mult = 0.2
+}
+
+te_jud_lc_p_archive_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_armed_forces_approval_add = 1
+	state_pop_support_movement_anti_war_mult = -0.1
+	country_legitimacy_base_add = -3
+}
+
+te_jud_lc_p_title_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_acceptance_homeland_add = 5
+	building_group_bg_mining_throughput_add = -0.03
+}
+
+te_jud_lc_p_title_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_pop_support_movement_cultural_minority_mult = 0.2
+	building_group_bg_mining_throughput_add = 0.02
+}
+
+te_jud_lc_p_climate_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_greenhouse_gas_emissions_mult = -0.05
+	building_group_bg_heavy_industry_throughput_add = -0.03
+}
+
+te_jud_lc_p_climate_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_pop_support_movement_environmental_mult = 0.25
+	building_group_bg_heavy_industry_throughput_add = 0.02
+}
+
+te_jud_lc_p_warrant_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_suppression_cost_mult = 0.1
+	country_legitimacy_base_add = 3
+}
+
+te_jud_lc_p_warrant_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_suppression_cost_mult = -0.1
+	country_judicial_independence_growth_add = -1
+}
+
+te_jud_lc_p_formula_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_judicial_independence_ceiling_add = 10
+	state_bureaucracy_population_base_cost_factor_mult = 0.03
+}
+
+te_jud_lc_p_formula_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_bureaucracy_population_base_cost_factor_mult = -0.03
+	country_legitimacy_base_add = -3
+}
+
+te_jud_lc_p_shift_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	state_capitalists_investment_pool_contribution_add = -0.02
+}
+
+te_jud_lc_p_shift_no = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_pop_support_movement_labor_mult = 0.2
+	interest_group_ig_trade_unions_approval_add = -1
+	state_capitalists_investment_pool_contribution_add = 0.02
+}
+
+# A statute that answers a ruling (te_jud_docket_events.20 and .21): five years, decaying.
+te_jud_lc_statute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 150
+}
+
+# The claim was upheld against a government that had leaned on the judges.
+te_jud_lc_leaned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+}

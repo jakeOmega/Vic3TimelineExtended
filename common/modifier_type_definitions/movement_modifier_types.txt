@@ -39,8 +39,8 @@ state_pop_support_movement_transhumanist_mult = {
 }
 
 # Private Actors organizations, slice D: an organization's local branch raises its own movement's attraction in its state
-# (te_pa_local_<type>, gen_private_actors.render_lc_modifiers), and the Reform league holds locals. The environmental and
-# technocratic movements are the mod's. (The minority rights league holds none: private_actors_config.LC_NO_LOCALS.)
+# (te_pa_local_<type>, gen_private_actors.render_lc_modifiers), and the Reform league holds locals. The environmental,
+# technocratic and corpocratic movements are the mod's. (The minority rights league holds none: private_actors_config.LC_NO_LOCALS.)
 
 state_pop_support_movement_environmental_mult = {
 	decimals = 0
@@ -52,6 +52,15 @@ state_pop_support_movement_environmental_mult = {
 }
 
 state_pop_support_movement_technocratic_mult = {
+	decimals = 0
+	color = neutral
+	percent = yes
+	game_data = {
+		ai_value = 0
+	}
+}
+
+state_pop_support_movement_corpocratic_mult = {
 	decimals = 0
 	color = neutral
 	percent = yes
