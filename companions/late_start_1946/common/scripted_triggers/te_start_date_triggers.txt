@@ -31,6 +31,7 @@ te_awaits_scripted_settlement = {
 			c:NEW ?= this
 			NOT = { has_global_variable = te_late_start_sent_18 }
 		}
+		te_ls_indep_waits = yes
 	}
 }
 

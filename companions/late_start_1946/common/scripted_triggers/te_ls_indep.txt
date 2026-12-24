@@ -1,0 +1,91 @@
+﻿# The independence dates of 1946 to 1948 (events/te_ls_indep_events.txt).
+
+# Any scope: TAG is still FROM's, and nobody has answered for good whether and when it goes free. Past 1955 nothing is held
+# back for a question that never came.
+te_ls_indep_open = {
+	game_date < 1955.1.1
+	NOT = { has_global_variable = te_ls_indep_settled_$TAG$ }
+	exists = c:$FROM$
+	c:$TAG$ ?= {
+		is_direct_subject_of = c:$FROM$
+		is_subject_of_and_not_being_freed = c:$FROM$
+		NOT = { is_subject_type = subject_type_dominion }
+		NOT = { has_war_with = c:$FROM$ }
+	}
+}
+
+# Country scope (a subject): its question is open. te_awaits_scripted_settlement reads it, so the AI doesn't free the country
+# before its overlord has been asked.
+te_ls_indep_waits = {
+	OR = {
+		AND = {
+			c:PHI ?= this
+			te_ls_indep_open = { TAG = PHI FROM = USA }
+		}
+		AND = {
+			c:EOT ?= this
+			te_ls_indep_open = { TAG = EOT FROM = GBR }
+		}
+		AND = {
+			c:BUR ?= this
+			te_ls_indep_open = { TAG = BUR FROM = GBR }
+		}
+		AND = {
+			c:CEY ?= this
+			te_ls_indep_open = { TAG = CEY FROM = GBR }
+		}
+	}
+}
+
+# Country scope (an overlord): it has promised a date to at least one of the four
+te_ls_indep_owes_a_date = {
+	OR = {
+		AND = {
+			c:USA ?= this
+			te_ls_indep_open = { TAG = PHI FROM = USA }
+		}
+		AND = {
+			c:GBR ?= this
+			OR = {
+				te_ls_indep_open = { TAG = EOT FROM = GBR }
+				te_ls_indep_open = { TAG = BUR FROM = GBR }
+				te_ls_indep_open = { TAG = CEY FROM = GBR }
+			}
+		}
+	}
+}
+
+# Country scope (a subject): the question about it is on its overlord's desk, or on Burma's own
+te_ls_indep_being_asked = {
+	OR = {
+		AND = { c:PHI ?= this has_global_variable = te_ls_indep_asked_PHI }
+		AND = { c:EOT ?= this has_global_variable = te_ls_indep_asked_EOT }
+		AND = { c:BUR ?= this has_global_variable = te_ls_indep_asked_BUR }
+		AND = { c:CEY ?= this has_global_variable = te_ls_indep_asked_CEY }
+	}
+}
+
+# Country scope: nobody's subject, or a dominion with its own cabinet
+te_ls_indep_governs_itself = {
+	OR = {
+		is_subject = no
+		is_subject_type = subject_type_dominion
+	}
+}
+
+# Country scope (Burma)
+te_ls_indep_has_aung_san = {
+	any_scope_character = { has_template = te_late_start_BUR_aung_san }
+}
+
+# Country scope (Burma): it governs itself or has been promised that it will, and has no council republic
+te_ls_indep_burma_prepares = {
+	OR = {
+		te_ls_indep_governs_itself = yes
+		AND = {
+			has_global_variable = te_ls_indep_date_BUR
+			te_ls_indep_waits = yes
+		}
+	}
+	NOT = { has_law = law_type:law_council_republic }
+}
