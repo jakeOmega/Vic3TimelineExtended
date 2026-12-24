@@ -82,6 +82,10 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
 | `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
 | `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
+| `late_start_japan_peace` | Prints OK with the terms when Japan's treaty takes effect. No BROKEN line: `Japan: the occupation is closed, result 4` means that something else freed it first | Find what freed Japan; look for a war or a revolt |
+| `late_start_kashmir_line` | After a line is drawn Pakistan holds a part of Kashmir | `set_owner_of_provinces` in `te_asia46_kashmir_draw_line` |
+| `late_start_kashmir_war` | An ordered attack over Kashmir became a war. Silent in most games | As for `late_start_korea_war` |
+| `late_start_malaya_independent` | `create_country` made `MLY` | `te_asia46_new_malaya` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -231,3 +235,12 @@ beside the real incomes.
 - **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
   5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's
   land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
+- **Japan** (a game to June 1952). Is it independent between April and June 1952, with a pact with America and still trading?
+  Watch its GDP over the year after it leaves the American market. If it falls by more than a tenth, raise the trade centers in
+  `te_asia46_free_japan`.
+- **Kashmir** (a game to January 1949). `TE_LATE_START Kashmir, India's hold` lines give the course: expect it to stay between 35
+  and 75 and to end as `result=3` about the turn of 1949. On the map Pakistan then has the north and west of the state, and India the
+  Valley, Jammu and Ladakh. As India, `event te_asia46.21`, third option, tries the open war.
+- **Malaya** (a game to 1954 shows half of it). `TE_LATE_START Malaya` lines: expect the hold between 25 and 45 in 1950 to 1952 and rising after. If it
+  is near 5 or above 80 by 1953, change `te_asia46_malaya_change`. As Britain, `event te_asia46.56`, second option, founds the country at once: does it
+  have the Tunku, a flag and an army?
