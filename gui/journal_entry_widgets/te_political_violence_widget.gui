@@ -153,23 +153,28 @@ types te_ct_widget_types
 		spacing = 8
 		margin = { 4 3 }
 
-		button = {
-			using = default_button_action
-			size = { 176 42 }
+		flowcontainer = {
+			using = te_own_country_only
 			parentanchor = vcenter
-			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
-			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+			ignoreinvisible = yes
 
-			block "doctrine_open" {}
+			button = {
+				using = default_button_action
+				size = { 176 42 }
+				enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
 
-			textbox = {
-				parentanchor = center
-				align = center|nobaseline
-				autoresize = yes
-				max_width = 168
-				elide = right
-				fontsize = 17
-				block "doctrine_name" {}
+				block "doctrine_open" {}
+
+				textbox = {
+					parentanchor = center
+					align = center|nobaseline
+					autoresize = yes
+					max_width = 168
+					elide = right
+					fontsize = 17
+					block "doctrine_name" {}
+				}
 			}
 		}
 		button = {
