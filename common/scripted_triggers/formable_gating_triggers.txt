@@ -256,8 +256,10 @@ te_union_external_pressure = {
 	}
 }
 
-# AI only: used in ai_will_do, and by the unification plays for AI initiators.
+# AI only: used in ai_will_do, and by the unification plays for AI initiators. A campaign with a later start can hold the
+# AI off for its first years (te_start_date_triggers.txt).
 te_union_ai_outranked = {
+	te_ai_may_found_unions = yes
 	any_country = {
 		country_rank >= rank_value:great_power
 		prestige > ROOT.prestige
