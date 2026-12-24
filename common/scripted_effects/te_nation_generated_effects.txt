@@ -14,6 +14,7 @@ te_nation_refresh_source_flags = {
 	set_variable = { name = te_nation_src_nuclear_order value = te_nation_src_nuclear_order_count }
 	set_variable = { name = te_nation_src_governance value = te_nation_src_governance_count }
 	set_variable = { name = te_nation_src_private_actors value = te_nation_src_private_actors_count }
+	set_variable = { name = te_nation_src_skilled_public value = te_nation_src_skilled_public_count }
 	set_variable = { name = te_nation_src_family_measures value = te_nation_src_family_measures_count }
 	set_variable = { name = te_nation_src_civil_rights value = te_nation_src_civil_rights_count }
 	set_variable = { name = te_nation_src_decolonization value = te_nation_src_decolonization_count }
@@ -36,5 +37,5 @@ te_nation_refresh_source_flags = {
 	set_variable = { name = te_nation_src_foreign value = te_nation_src_foreign_count }
 	set_variable = { name = te_nation_src_treaty_aid value = te_nation_src_treaty_aid_count }
 	# Every flag above is set (_ready_limit)
-	set_variable = te_nation_src_set_310837b1
+	set_variable = te_nation_src_set_9ea9c3a9
 }

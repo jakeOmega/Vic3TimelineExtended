@@ -195,6 +195,7 @@ class TestWorld(unittest.TestCase):
 
     def world(self, countries):
         eng = _WorldEngine(countries)
+        eng.fixtures["global_var:te_dg_sk_unit"] = 1.0     # the skills already on their one scale
         eng.call("te_demog_sk_world")
         return eng, eng.fixtures["global_var:te_dg_wref"]
 

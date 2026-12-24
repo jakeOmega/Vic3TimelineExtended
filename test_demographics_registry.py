@@ -85,6 +85,7 @@ RESETTLE_GEN_VALUES = ROOT / "common" / "script_values" / "te_demog_resettle_gen
 REFUGE_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_refuge_effects.txt"
 REFUGE_VALUES = ROOT / "common" / "script_values" / "te_demog_refuge_values.txt"
 # uploaded minds (2026-10-19; docs/superpowers/archive/specs/2026-10-16-demographics-uploaded-minds-design.md)
+SKILLS_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_skills_effects.txt"
 UM_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_um_effects.txt"
 UM_GEN_EFFECTS = ROOT / "common" / "scripted_effects" / "te_demog_um_generated_effects.txt"
 UM_VALUES = ROOT / "common" / "script_values" / "te_demog_um_values.txt"
@@ -618,6 +619,9 @@ class _Engine:
         # gives it, and its self-check writes debug_log
         self.effects.update(_raw_blocks([REFUGE_EFFECTS]))
         self.effects.update({"te_demog_rf_flight": "", "te_demog_rf_selfcheck": ""})
+        # the bonuses of a broadly skilled public come off outside Full in the yearly country pulse (2026-12-24)
+        skills = _raw_blocks([SKILLS_EFFECTS])
+        self.effects.update({n: skills[n] for n in ("te_demog_sk_public_clear", "te_demog_sk_public_off")})
         # the self-check rate_below_measured (2026-10-20) reads globals and writes debug_log lines:
         # test_demographics_rate_floor runs it
         self.effects.update({"te_demog_rbm_selfcheck_flows": "", "te_demog_rbm_selfcheck_arm": ""})
