@@ -763,6 +763,14 @@ nuclear_program_display_first_device_year = {
 nuclear_program_display_aid_bonus = {
 	value = modifier:country_nuclear_program_progress_mult
 	multiply = 100
+	# Our own Chief Physicist's part is not foreign (te_lum_chief_physicist, 5% each)
+	if = {
+		limit = { has_modifier = te_lum_chief_physicist }
+		subtract = {
+			value = var:te_lum_b_phys
+			multiply = 5
+		}
+	}
 }
 
 # Delivery and home-defence ratings as percentages. The underlying modifier

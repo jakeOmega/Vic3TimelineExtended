@@ -79,6 +79,13 @@ sr_orbital_profile = {
 
 	text = {
 		trigger = {
+			has_variable = sr_orbital_party_hero
+		}
+		localization_key = je_space_race_orbital_status_party_hero
+	}
+
+	text = {
+		trigger = {
 			has_variable = sr_ambitious_orbital
 		}
 		localization_key = je_space_race_orbital_status_ambitious
@@ -221,6 +228,13 @@ sr_mars_landing_profile = {
 			has_variable = sr_mars_robotic
 		}
 		localization_key = je_space_race_mars_landing_status_robotic
+	}
+
+	text = {
+		trigger = {
+			has_variable = sr_mars_private
+		}
+		localization_key = je_space_race_mars_landing_status_private
 	}
 
 	text = {

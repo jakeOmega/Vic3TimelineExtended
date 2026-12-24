@@ -143,6 +143,10 @@ te_nation_src_governance_count = {
 		limit = { has_modifier = te_political_commissars_indoctrination }
 		add = 1
 	}
+	if = {
+		limit = { has_modifier = te_regimental_chaplains_ministry }
+		add = 1
+	}
 }
 
 # Used by: the monthly pulse, for te_nation_src_private_actors
@@ -533,6 +537,10 @@ te_nation_src_luminaries_count = {
 	}
 	if = {
 		limit = { has_modifier = te_lum_astronauts }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_lum_chief_physicist }
 		add = 1
 	}
 	if = {
@@ -961,7 +969,15 @@ te_nation_src_space_count = {
 te_nation_src_commons_count = {
 	value = 0
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_antarctic_station_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
 		add = 1
 	}
 	if = {
@@ -1562,6 +1578,10 @@ te_nation_types_governance_count = {
 	}
 	if = {
 		limit = { has_modifier = te_political_commissars_indoctrination }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_regimental_chaplains_ministry }
 		add = 1
 	}
 	if = {
@@ -2216,6 +2236,10 @@ te_nation_group_interest_groups_count = {
 	}
 	if = {
 		limit = { has_modifier = te_political_commissars_indoctrination }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_regimental_chaplains_ministry }
 		add = 1
 	}
 	if = {
@@ -2885,6 +2909,15 @@ te_nation_type_interest_group_ig_armed_forces_pop_attraction_mult_count = {
 	value = 0
 	if = {
 		limit = { has_modifier = te_officer_academies_standing }
+		add = 1
+	}
+}
+
+# Used by: the interest_group_ig_devout_pop_attraction_mult row
+te_nation_type_interest_group_ig_devout_pop_attraction_mult_count = {
+	value = 0
+	if = {
+		limit = { has_modifier = te_regimental_chaplains_ministry }
 		add = 1
 	}
 }
@@ -4428,7 +4461,15 @@ te_nation_types_science_and_space_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_antarctic_station_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
 		add = 1
 	}
 	if = {
@@ -4553,7 +4594,15 @@ te_nation_group_research_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_antarctic_station_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
 		add = 1
 	}
 	if = {
@@ -4650,7 +4699,15 @@ te_nation_type_country_tech_research_speed_mult_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_antarctic_station_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
 		add = 1
 	}
 	if = {
@@ -4768,7 +4825,15 @@ te_nation_type_country_weekly_innovation_max_add_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_antarctic_station_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
 		add = 1
 	}
 }
@@ -5066,6 +5131,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_hallowed_ground }
 		add = 1
 	}
@@ -5283,6 +5352,10 @@ te_nation_group_standing_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_cr_hallowed_ground }
 		add = 1
 	}
@@ -5474,6 +5547,10 @@ te_nation_type_country_prestige_mult_count = {
 	}
 	if = {
 		limit = { has_modifier = sr_suborbital }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
 		add = 1
 	}
 	if = {

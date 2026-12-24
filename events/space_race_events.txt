@@ -121,10 +121,26 @@ space_race_events.2 = {
 		add_loyalists = { value = large_radicals pop_type = academics }
 	}
 
+	# Party Hero - prestige, cultural pull and influence
+	option = {
+		name = space_race_events.2.party_hero
+		trigger = { has_variable = sr_orbital_party_hero }
+		ai_chance = { base = 5 }
+		sr_apply_milestone_reward_base = { MILESTONE = orbital }
+		add_modifier = {
+			name = sr_orbital_party_hero
+			days = long_modifier_time
+			is_decaying = yes
+		}
+		add_loyalists = { value = medium_radicals strata = lower }
+		add_loyalists = { value = medium_radicals pop_type = bureaucrats }
+	}
+
 	# Fallback - no choice made
 	option = {
 		name = space_race_events.2.e
 		trigger = {
+			NOT = { has_variable = sr_orbital_party_hero }
 			NOT = { has_variable = sr_orbital_civilian }
 			NOT = { has_variable = sr_orbital_military }
 			NOT = { has_variable = sr_orbital_scientist }
@@ -591,10 +607,25 @@ space_race_events.7 = {
 		add_loyalists = { value = medium_radicals }
 	}
 
+	# Private expedition - prestige, cultural pull and launch capacity
+	option = {
+		name = space_race_events.7.private
+		trigger = { has_variable = sr_mars_private }
+		ai_chance = { base = 5 }
+		sr_apply_milestone_reward_base = { MILESTONE = mars_landing }
+		add_modifier = {
+			name = sr_mars_private_expedition
+			days = long_modifier_time
+			is_decaying = yes
+		}
+		add_loyalists = { value = large_radicals pop_type = capitalists }
+	}
+
 	# Fallback - no strategy chosen
 	option = {
 		name = space_race_events.7.e
 		trigger = {
+			NOT = { has_variable = sr_mars_private }
 			NOT = { has_variable = sr_mars_direct }
 			NOT = { has_variable = sr_mars_orbital_first }
 			NOT = { has_variable = sr_mars_robotic }
@@ -4702,6 +4733,24 @@ space_race_events.80 = {
 			text = "SR_ORBITAL_SCIENTIST_CHOSEN_TT"
 		}
 	}
+
+	# Party Hero - a one-party state's own choice, beside the other three
+	option = {
+		name = space_race_events.80.party_hero
+		trigger = { sr_party_hero_open = yes }
+		highlighted_option = yes
+		ai_chance = {
+			base = 5
+		}
+		set_variable = { name = sr_orbital_party_hero value = yes }
+		# The entry declares it from the variable (#1404); the preview shows it.
+		show_as_tooltip = {
+			je:je_space_race_orbital ?= { add_modifier = sr_choice_orbital_party_hero }
+		}
+		custom_tooltip = {
+			text = "SR_ORBITAL_PARTY_HERO_CHOSEN_TT"
+		}
+	}
 }
 
 # Event 81: Probe Mission Target Choice
@@ -4891,6 +4940,28 @@ space_race_events.83 = {
 		}
 		custom_tooltip = {
 			text = "SR_MARS_ROBOTIC_CHOSEN_TT"
+		}
+	}
+
+	# Private expedition - a launch company's own landing, beside the other three
+	option = {
+		name = space_race_events.83.private
+		trigger = { sr_private_expedition_open = yes }
+		highlighted_option = yes
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { has_variable = sr_ambitious_mars_landing }
+				add = 3
+			}
+		}
+		set_variable = { name = sr_mars_private value = yes }
+		# The entry declares it from the variable (#1404); the preview shows it.
+		show_as_tooltip = {
+			je:je_space_race_mars_landing ?= { add_modifier = sr_choice_mars_private }
+		}
+		custom_tooltip = {
+			text = "SR_MARS_PRIVATE_CHOSEN_TT"
 		}
 	}
 }

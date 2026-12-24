@@ -5,7 +5,7 @@ interstellar probe, and solar colonization) declares, in
 `scaling_modifiers_while_active`, its cost (`sr_space_program_cost`), its two
 funding modifiers (`sr_funding_progress`, `sr_funding_throughput`), its approach
 (`sr_safe_approach`, `sr_ambitious_approach`) and, for the four milestones with a
-choice event, the thirteen choice modifiers (`sr_choice_*`). The engine re-reads
+choice event, the choice modifiers (`sr_choice_*`). The engine re-reads
 each value from the owning country about every four days (design:
 docs/superpowers/specs/2026-11-06-scaling-modifiers-design.md § 4.10).
 
@@ -46,7 +46,8 @@ APPROACHES = {"sr_safe_approach": "sr_safe_{m}", "sr_ambitious_approach": "sr_am
 CHOICES = {
     "orbital": ("80", {"sr_choice_orbital_civilian": "sr_orbital_civilian",
                        "sr_choice_orbital_military": "sr_orbital_military",
-                       "sr_choice_orbital_scientist": "sr_orbital_scientist"}),
+                       "sr_choice_orbital_scientist": "sr_orbital_scientist",
+                       "sr_choice_orbital_party_hero": "sr_orbital_party_hero"}),
     "moon_landing": ("5", {"sr_choice_site_shackleton": "sr_moon_site_shackleton",
                            "sr_choice_site_equatorial": "sr_moon_site_equatorial",
                            "sr_choice_site_tranquility": "sr_moon_site_tranquility",
@@ -57,7 +58,8 @@ CHOICES = {
                      "sr_choice_probe_tour": "sr_probe_target_tour"}),
     "mars_landing": ("83", {"sr_choice_mars_direct": "sr_mars_direct",
                             "sr_choice_mars_orbital": "sr_mars_orbital_first",
-                            "sr_choice_mars_robotic": "sr_mars_robotic"}),
+                            "sr_choice_mars_robotic": "sr_mars_robotic",
+                            "sr_choice_mars_private": "sr_mars_private"}),
 }
 
 
@@ -207,7 +209,7 @@ class DeclarationShapeTest(unittest.TestCase):
                                  _read(os.path.join(REPO, "common", "static_modifiers", "space_race_modifiers.txt"))))
         named = {mod for _, choices in CHOICES.values() for mod in choices}
         self.assertEqual(named, defined)
-        self.assertEqual(len(named), 14)
+        self.assertEqual(len(named), 16)
         for m, (_, choices) in CHOICES.items():
             for modifier, var in choices.items():
                 with self.subTest(milestone=m, modifier=modifier):

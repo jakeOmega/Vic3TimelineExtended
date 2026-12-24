@@ -709,6 +709,35 @@ te_demog_wave.8 = {
 			}
 		}
 	}
+
+	# The Village Revival: spares the services, for money instead of authority, and brings visitors. Open where the state
+	# already has a tourism industry, or to a country with a Ministry of Culture
+	option = {
+		name = te_demog_wave.8.revival
+		trigger = {
+			OR = {
+				scope:te_wave_state = { has_building = building_tourism_industry }
+				has_law = law_type:law_ministry_of_culture
+			}
+		}
+		highlighted_option = yes
+		scope:te_wave_state = {
+			add_modifier = { name = te_demog_wave_villages_fields days = long_modifier_time is_decaying = yes }
+			add_modifier = { name = te_demog_wave_villages_alone days = long_modifier_time is_decaying = yes }
+			add_modifier = { name = te_demog_wave_villages_revival days = long_modifier_time is_decaying = yes }
+		}
+		add_treasury = te_demog_wave_cost_revival
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = {
+					in_default = no
+					scaled_debt < 0.25
+				}
+				add = 2
+			}
+		}
+	}
 }
 
 # ======================================================================

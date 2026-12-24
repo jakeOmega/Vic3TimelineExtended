@@ -1604,6 +1604,78 @@ amendment_langreform_revived_aramaic = {
 	amendment_activism_multiplier = 0
 }
 
+amendment_langreform_revived_quechua = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		country_bureaucracy_mult = 0.05
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_polynesian = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		state_education_access_add = 0.05
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_tibetan = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		state_conversion_mult = 0.1
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_northern = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		country_acceptance_shared_heritage_trait_group_add = 5
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
 amendment_langreform_constructed = {
 	parent = law_state_led_language_reform
 	allowed_laws = { law_state_led_language_reform }

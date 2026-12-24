@@ -12905,6 +12905,49 @@ pm_base_building_renewable_power = {
 	}
 }
 
+# Geothermal Fields: steam from the ground, where the ground is hot. Steel and engines in place
+# of Renewable Power's electronics and telephones, a little less electricity, and visitors.
+pm_geothermal_fields = {
+	texture = "gfx/interface/icons/production_method_icons/pm_geophysical_survey_techniques_coal_mine.dds"
+	is_hidden_when_unavailable = yes
+
+	unlocking_geographic_regions = {
+		geographic_region_ring_of_fire
+		geographic_region_iceland
+		geographic_region_great_rift_valley
+	}
+
+	building_modifiers = {
+		workforce_scaled = {
+			# Input goods
+			goods_input_steel_add = 45                           # Price:   50, Total cost:  2250.0 (69.23%)
+			goods_input_engines_add = 10                         # Price:   60, Total cost:   600.0 (18.46%)
+			goods_input_copper_add = 10                          # Price:   40, Total cost:   400.0 (12.31%)
+			# Output goods
+			goods_output_electricity_add = 400                   # Price:   30, Total cost: 12000.0 (100.00%)
+			# Total input cost: 3250.0
+			# Total output cost: 12000.0
+			# Profit: 8750.0
+			# Profit margin: 269.23%
+			# Zero profit price multiplier: 0.27
+			# Employment: 1000
+			# Wage breakeven: 8.75
+		}
+
+		level_scaled = {
+			building_employment_laborers_add = 500
+			building_employment_machinists_add = 400
+			building_employment_engineers_add = 100
+		}
+	}
+
+	state_modifiers = {
+		unscaled = {
+			building_tourism_industry_throughput_add = 0.05
+		}
+	}
+}
+
 pm_base_building_advanced_renewable_power = {
 	texture = "gfx/interface/icons/production_method_icons/pm_base_building_advanced_renewable_power.dds"
 
@@ -13035,6 +13078,7 @@ pm_ai_managed_power_plant = {
 		pm_modern_coal-fired_plant
 		pm_modern_oil-fired_plant
 		pm_base_building_renewable_power
+		pm_geothermal_fields
 		pm_base_building_advanced_renewable_power
 	}
 

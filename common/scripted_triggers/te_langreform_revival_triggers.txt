@@ -1,0 +1,24 @@
+﻿# Four more languages that language reform can revive (extra_law_events.25), beside
+# the eighteen of te_heritage_triggers.txt. Apart from those because the Grand
+# Monuments pair each te_heritage_* with a skin, and these have none. Country scope.
+
+te_revival_quechua = {
+	any_primary_culture = { has_discrimination_trait = language_quechuan }
+}
+
+te_revival_polynesian = {
+	any_primary_culture = { has_discrimination_trait = language_polynesian }
+}
+
+te_revival_tibetan = {
+	country_has_state_religion = rel:gelugpa
+}
+
+te_revival_northern = {
+	any_primary_culture = {
+		OR = {
+			has_discrimination_trait = language_ainu
+			has_discrimination_trait = language_sami
+		}
+	}
+}

@@ -1970,6 +1970,10 @@ extra_law_events.25 = {
 						te_heritage_mayan = yes
 						te_heritage_prussian = yes
 						te_heritage_aramaic = yes
+						te_revival_quechua = yes
+						te_revival_polynesian = yes
+						te_revival_tibetan = yes
+						te_revival_northern = yes
 					}
 				}
 				desc = extra_law_events.25.d_multi
@@ -2054,6 +2058,22 @@ extra_law_events.25 = {
 			triggered_desc = {
 				trigger = { any_primary_culture = { has_discrimination_trait_group = language_group_baltic } }
 				desc = extra_law_events.25.d_baltic
+			}
+			triggered_desc = {
+				trigger = { te_revival_quechua = yes }
+				desc = extra_law_events.25.d_andean
+			}
+			triggered_desc = {
+				trigger = { te_revival_polynesian = yes }
+				desc = extra_law_events.25.d_polynesian
+			}
+			triggered_desc = {
+				trigger = { te_revival_tibetan = yes }
+				desc = extra_law_events.25.d_tibetan
+			}
+			triggered_desc = {
+				trigger = { te_revival_northern = yes }
+				desc = extra_law_events.25.d_northern
 			}
 			triggered_desc = {
 				trigger = { always = yes }
@@ -2526,6 +2546,106 @@ extra_law_events.25 = {
 		}
 		active_law:lawgroup_language_policy = {
 			add_amendment = { type = amendment_langreform_revived_aramaic sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
+		}
+		add_loyalists = {
+			value = small_radicals
+			pop_type = clergymen
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
+	}
+	option = { # Revive Classical Quechua
+		name = extra_law_events.25.a_quechua
+		trigger = {
+			te_revival_quechua = yes
+		}
+		active_law:lawgroup_language_policy = {
+			add_amendment = { type = amendment_langreform_revived_quechua sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
+		}
+		add_loyalists = {
+			value = small_radicals
+			pop_type = clergymen
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
+	}
+	option = { # Revive the Chiefly Polynesian Tongue
+		name = extra_law_events.25.a_polynesian
+		trigger = {
+			te_revival_polynesian = yes
+		}
+		active_law:lawgroup_language_policy = {
+			add_amendment = { type = amendment_langreform_revived_polynesian sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
+		}
+		add_loyalists = {
+			value = small_radicals
+			pop_type = clergymen
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
+	}
+	option = { # Revive Classical Tibetan
+		name = extra_law_events.25.a_tibetan
+		trigger = {
+			te_revival_tibetan = yes
+		}
+		active_law:lawgroup_language_policy = {
+			add_amendment = { type = amendment_langreform_revived_tibetan sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
+		}
+		add_loyalists = {
+			value = small_radicals
+			pop_type = clergymen
+		}
+		add_loyalists = {
+			value = very_small_radicals
+			strata = middle
+		}
+		add_radicals = {
+			value = very_small_radicals
+			pop_type = bureaucrats
+		}
+		custom_tooltip = {
+			text = language_reform_reeducation_tooltip
+			trigger_event = { id = extra_law_events.35 }
+		}
+	}
+	option = { # Revive the Tongue of the North
+		name = extra_law_events.25.a_northern
+		trigger = {
+			te_revival_northern = yes
+		}
+		active_law:lawgroup_language_policy = {
+			add_amendment = { type = amendment_langreform_revived_northern sponsor = ROOT.ig:ig_intelligentsia cooldown = 0 }
 		}
 		add_loyalists = {
 			value = small_radicals
