@@ -4,19 +4,15 @@
 # common/script_values/war_support_values.txt. Its last term,
 # war_support_from_journal_entries, is the one slot that accepts a per-line
 # desc key, so every add = { value desc } below shows as its own row in the
-# war support breakdown. We INJECT into it rather than redeclare it.
+# war support breakdown. The value below restates vanilla's terms first.
 #
 # root = country, scope:war = the war being evaluated (a country in two wars
 # is evaluated once per war). No randomness is allowed in this script value.
 # It runs for every country in every war each beat: keep conditions to
 # has_modifier / variable / pact / war-participant checks -- no every_country.
 #
-# The file is zz_-prefixed so it sorts after vanilla war_support_values.txt.
-# INJECT errors when its target entry does not exist yet (1.12 inject_types
-# digest, which lists common/script_values as INJECT-capable). Alphabetical
-# load order across the merged tree is assumed, not documented; every other
-# mod INJECT file already sorts after its vanilla target, and a te_ prefix
-# would sort before w, so the prefix is a free hedge.
+# The file is zz_-prefixed so it sorts after vanilla war_support_values.txt: of
+# two bare script values, the one read last wins.
 #
 # Scale: vanilla per-beat factors run from -5 (fully occupied) to about +2;
 # the rival boost, taking loans and a loyal subject are +-0.25. War support is
@@ -24,7 +20,59 @@
 #
 # desc keys live in localization/english/te_miscellaneous_l_english.yml.
 
-INJECT:war_support_from_journal_entries = {
+# Vanilla's whole value (war_support_values.txt), then the mod's steps. A bare copy, since an
+# INJECT into a script value replaces it (test_script_value_injects.py).
+war_support_from_journal_entries = {
+	if = {
+		limit = {
+			has_journal_entry = je_the_first_carlist_war
+			exists = c:SPA
+			exists = c:SPC
+			scope:war = {
+				is_war_participant = c:SPA
+				is_war_participant = c:SPC
+			}
+			c:SPA = { is_diplomatic_play_enemy_of = c:SPC }
+		}
+		add = {
+			value = 10.0
+			desc = "je_the_first_carlist_war"
+		}
+	}
+	if = {
+		limit = {
+			has_variable = rcw_russian_faction
+			has_global_variable = rcw_exhaustion_level
+			global_var:rcw_exhaustion_level >= 1
+			scope:war.diplomatic_play = {
+				OR = {
+					is_diplomatic_play_type = dp_unify_russia
+					is_diplomatic_play_type = dp_revolution
+				}
+			}
+		}
+		add = {
+			value = enemy_occupation
+			if = {
+				limit = { global_var:rcw_exhaustion_level >= 4 }
+				multiply = -2.0
+			}
+			else_if = {
+				limit = { global_var:rcw_exhaustion_level >= 3 }
+				multiply = -1.0
+			}
+			else_if = {
+				limit = { global_var:rcw_exhaustion_level >= 2 }
+				multiply = -0.5
+			}
+			else = {
+				multiply = -0.25
+			}
+			desc = "WAR_SUPPORT_CHANGE_FROM_RCW_EXHAUSTION"
+		}
+	}
+
+	### Timeline Extended's steps
 	# ---- Space (solar colonization fleets design § 10) ----
 	# Occupied colonies (each world we occupy from an enemy, less each of ours an
 	# enemy occupies, 0.1 to 0.25 by its people) and the last battle (+-0.1,
