@@ -95,6 +95,80 @@ te_late_start_partition_india = {
 	debug_log = "TE_LATE_START India partitioned [TimeKeeper.GetCurrentDate.GetString]"
 }
 
+# Global scope, monthly (te_late_start_punjab_people in the on_actions file), once, the month after the partition: the
+# people of Amritsar. The game shares out a cut state's people by its land, so India's one province of STATE_PUNJAB came
+# with some 370,000, where the district had 1.4 million in 1941. The rest are taken from the Hindus and Sikhs in Pakistan's
+# part. The province's fields and Amritsar's mills hold about 700,000; the others live in
+# STATE_HILL_PUNJAB, India's own next door, which gets the land to farm.
+te_late_start_people_amritsar = {
+	set_global_variable = { name = te_late_start_punjab_moved value = 0 }
+	s:STATE_PUNJAB.region_state:PAK ?= { save_temporary_scope_as = te_ls_west }
+	if = {
+		limit = { exists = scope:te_ls_west }
+		te_late_start_cross_the_punjab = { STATE = STATE_PUNJAB PEOPLE = te_late_start_amritsar_room }
+		if = {
+			limit = { local_var:te_ls_crossed > 0 }
+			s:STATE_PUNJAB.region_state:HND ?= {
+				if = {
+					limit = { NOT = { has_building = building_textile_mill } }
+					create_building = {
+						building = building_textile_mill
+						add_ownership = { country = { country = c:HND levels = 3 } }
+						reserves = 1
+					}
+				}
+			}
+		}
+		te_late_start_cross_the_punjab = { STATE = STATE_HILL_PUNJAB PEOPLE = te_late_start_amritsar_farmers }
+		if = {
+			limit = { local_var:te_ls_crossed > 0 }
+			s:STATE_HILL_PUNJAB = { add_arable_land = 20 }
+		}
+	}
+}
+
+# Global scope: PEOPLE Hindus and Sikhs of scope:te_ls_west to India's part of STATE, at most half of them, booked at both
+# ends in the main mod's census. Sets local te_ls_crossed, those who went.
+te_late_start_cross_the_punjab = {
+	set_local_variable = { name = te_ls_crossed value = 0 }
+	set_local_variable = { name = te_ls_to_cross value = $PEOPLE$ }
+	s:$STATE$.region_state:HND ?= { save_temporary_scope_as = te_ls_east }
+	if = {
+		limit = {
+			exists = scope:te_ls_east
+			local_var:te_ls_to_cross >= 1000
+		}
+		scope:te_ls_west = {
+			set_local_variable = { name = te_ls_may_cross value = te_late_start_punjab_may_cross }
+			set_local_variable = { name = te_dg_expelled value = 0 }
+			every_scope_pop = {
+				limit = {
+					OR = {
+						religion = rel:hindu
+						religion = rel:sikh
+					}
+				}
+				set_local_variable = { name = te_ls_go value = te_late_start_punjab_pop_part }
+				if = {
+					limit = { local_var:te_ls_go >= 100 }
+					move_partial_pop = {
+						state = scope:te_ls_east
+						population = { value = local_var:te_ls_go }
+					}
+					change_local_variable = { name = te_dg_expelled add = local_var:te_ls_go }
+				}
+			}
+			if = {
+				limit = { local_var:te_dg_expelled > 0 }
+				te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out }
+				scope:te_ls_east = { te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in } }
+				set_local_variable = { name = te_ls_crossed value = local_var:te_dg_expelled }
+				change_global_variable = { name = te_late_start_punjab_moved add = local_var:te_dg_expelled }
+			}
+		}
+	}
+}
+
 # Global scope: gives TAG's part of STATE this many trade centers, unless it has some
 te_late_start_trading_houses = {
 	s:$STATE$.region_state:$TAG$ ?= {
