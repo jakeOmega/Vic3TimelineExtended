@@ -1,0 +1,713 @@
+<!-- For whoever adds events: a new event is a row in its country's table under "Country by country", in date order. A new journal entry is a row in the table under "Journal entries" and a section below it. A new limit on the AI is a row under "What the AI may not do". Dates are when the game sends the event: the first of a month, plus any delay. -->
+
+# Playing the 1946 start
+
+The 1946 start is a companion to Vic3TimelineExtended. It opens a campaign on
+January 1, 1946 instead of 1836, a few months after the end of the Second World
+War, and the game still runs to 2136. The borders, governments, laws,
+technology, people, factories, leaders, armies, navies and treaties are those of
+that day.
+
+The setup is historical and the play is free. For the first ten years, dated
+events bring up the questions the real governments faced, and each has more than
+one answer. After that the main mod's own systems carry the game, as they do in
+any campaign. This guide covers what the 1946 start changes. For everything else,
+read the [main guide](../../../docs/player_guide/README.md).
+
+This is an early test build. More events for the years to 1955 are still being
+added, and this guide describes only those already in the game.
+
+## Switching it on
+
+You need Victoria 3 version 1.15 and both mods: Vic3TimelineExtended and the 1946
+start. The two are made to match, so use a copy of the main mod that came with or
+after your copy of the 1946 start.
+
+1. Put the 1946 start's folder in your Victoria 3 `mod` folder, beside the main
+   mod. It isn't on the Steam Workshop.
+2. In the launcher, add both mods to one playset and enable them. The 1946 start
+   is listed as Vic3TimelineExtended - 1946 Start (test).
+3. Put the 1946 start **after** Vic3TimelineExtended in the load order. The main
+   guide tells you to load Vic3TimelineExtended last. With this start, it comes
+   second to last.
+4. Start a new campaign. The date on the setup screen is January 1, 1946. If it
+   says 1836, the load order is wrong or the 1946 start isn't enabled.
+
+Don't add the 1946 start to a campaign already under way, or remove it from one.
+In multiplayer, every player needs the same version of both mods. To go back to
+1836, disable the 1946 start and leave the main mod on.
+
+The main mod's [game rules](../../../docs/player_guide/01-introduction.md#game-rules)
+work here too. A system you switch off doesn't get its 1946 setup: with
+Decolonization off, for example, no empire opens with a Colonial Stability figure.
+The dated events run whatever the rules say. NATO and the other power blocs need
+the expansion that adds power blocs, Sphere of Influence. Without it, NATO is
+never offered.
+
+The text is in English in every language for now.
+
+## What is different
+
+The start is built by hand for 1946, so little of what you know from 1836 holds.
+The parts below are the ones to know before you pick a country.
+
+### Who holds what
+
+The map shows who controlled the land, not who claimed it.
+
+- Germany is four countries: the American Zone, the British Zone, the French Zone
+  and the Soviet Zone, each a subject of the power that occupies it. Berlin is in
+  the Soviet Zone.
+- Korea is two: North Korea under the Soviet Union and South Korea under the
+  United States. Japan is an American puppet.
+- China is two: China, under the Nationalists, and Communist China. A truce holds
+  between them.
+- Vietnam, governed from Hanoi, sits beside French Indochina, and Indonesia beside
+  the Dutch East Indies.
+- Iran has two breakaway governments in its northwest, in Tabriz and Mahabad.
+- Trieste is under British rule. Italy and Yugoslavia both claim it.
+
+Britain's empire is the largest. Canada, Australia, New Zealand and South Africa
+are dominions, and for twenty years the Statute of Westminster keeps anyone from
+lowering their autonomy. British India, Burma, Ceylon, Newfoundland and Transjordan are
+subjects, and Britain owns most of its African colonies outright. The princely
+states are part of British India.
+
+### Blocs and treaties
+
+Three power blocs stand on the first day.
+
+| Bloc | Leader | Members |
+|---|---|---|
+| The Eastern Bloc | Soviet Union | Poland, Romania, Bulgaria, Yugoslavia, Albania and Mongolia, with strong leverage on Czechoslovakia and Hungary |
+| The British Commonwealth and Empire | Britain | Britain's subjects |
+| The Pan-American Union | United States | Nineteen countries of Latin America. Argentina stays out |
+
+While Stalin rules, the Red Army's presence holds the Eastern Bloc together
+with 45 points of cohesion and makes outsiders far less willing to join. The
+bonus fades over five years once he is gone, so expect the bloc to loosen then.
+
+Relations between the United States and the Soviet Union start at 0. They won the
+war together and haven't fallen out yet.
+
+### War damage
+
+The states the war was fought over open with devastation: Okinawa at 60, the west
+of the Soviet Union and Hamburg near 50, the Ruhr at 42, Tokyo and Osaka at 38,
+London at 10. It fades by itself. A state at 50 takes about two years to recover,
+one at 20 about a year. Hiroshima and Nagasaki carry a weaker form of the main
+mod's nuclear aftermath for about two years.
+
+Populations have the ages and sexes the war left. The Soviet Union has about 65
+men for every 100 women between 20 and 59, so its workforce and its reserves of
+soldiers are smaller than its population suggests.
+
+### Money and prices
+
+Many countries open with high inflation and low interest rates, because their
+governments still hold prices down by law. While the Price and Credit Controls
+modifier lasts, a rate below inflation doesn't overheat your banking cycle, and
+AI banks keep the rate they started with. You may change yours.
+
+| Country | Controls end |
+|---|---|
+| Italy and Trieste | November 1947 |
+| Most countries that have them | January 1, 1948 |
+| The four zones of Germany | June 1948 |
+| France | January 1949 |
+| Japan | April 1949 |
+| United States | March 1951 |
+| Britain | November 1951 |
+
+When controls end in an AI country, its inflation comes down to 6% or less. In
+yours it doesn't, so bring prices under control before the date. Hungary,
+Romania and China start in hyperinflation. If you play one, the main mod's
+inflation crisis is your first problem.
+
+Much of the world's money follows someone else's. Australia, New Zealand, South
+Africa, Ireland, Egypt, Iraq and the British colonies follow the pound. Canada,
+Mexico and much of Latin America follow the dollar, and the French colonies the
+franc. A country in a currency area takes its leader's interest rate.
+[Banking](../../../docs/player_guide/04-banking.md) explains how.
+
+Britain opens deep in debt, at about 70% of its limit. The United States opens
+with its gold reserve almost full.
+
+### Parties and governments
+
+Seventy-two countries have the parties of 1946 under their own names. Britain
+votes between Labour and the Conservatives, France among the Communists, the
+SFIO, the Popular Republican Movement and others. Interest groups stay in the
+party they belonged to until January 1, 1956, and choose for themselves
+afterward. A party governs whole: to bring in one of its interest groups, you
+take them all. Some groups belong to no party, such as the armed forces in most
+countries.
+
+### Systems already running
+
+Several of the main mod's systems open with a history behind them.
+
+| System | At the start |
+|---|---|
+| United Nations | Founded in the first months, with its real founding members and five permanent seats |
+| Nuclear Weapons | The United States has two warheads. The Soviet Union funds its program at a pace that brings a bomb about the end of 1949, and Britain about 1953 |
+| Colonial Empire | Colonial Stability is 50 for the United States, 45 for Britain, 40 for France and 30 for the Netherlands |
+| Covert warfare | Agent networks are in place. The strongest are Soviet ones in Britain and Chinese Communist ones in China |
+| Space race | The United States, the Soviet Union and Britain have a head start on guided rockets |
+| Culture merges | The American, German, Italian and French merges are complete |
+| Companies | Eighty-four companies stand in 40 countries, and each of those countries has a slot free |
+
+The base game's journal entries and events about the nineteenth century are
+closed.
+
+## How the dated events work
+
+An event comes up near its real date, once, and only if the world still has what it
+is about. If Tito no longer rules Yugoslavia, Moscow doesn't quarrel with him. If
+Burma is already free, nobody asks Britain about it. An event that doesn't fit is
+skipped or waits, so your changes to the world change which questions you get.
+
+The first answer is usually the historical one, and the AI usually takes it. It
+sometimes takes another, so no two campaigns run quite alike. Tooltips say what an
+answer commits you to and when it is really the other side that decides.
+
+An answer often lands on another country's desk. If you play the Soviet Union and
+send a note about the Turkish Straits, Turkey decides how to answer, and then the
+United States decides whether to back it. Playing any of these countries, you get
+the question yourself.
+
+## Journal entries
+
+The longer stories have journal entries, in a section of the journal called The
+World After the War. China's two are listed with the international situations.
+
+| Entry | Who sees it | From |
+|---|---|---|
+| [Two Powers](#two-powers) | United States, Soviet Union | February 1946 |
+| [A Truce in China](#china-the-truce-and-the-war), then The Chinese Civil War | The two Chinas, the United States and the Soviet Union, with East Asia looking on | January 1946 |
+| [The Talks on Vietnam](#vietnam-the-talks-and-the-war), then The War in Indochina | France, Vietnam | March 1946 |
+| [Promised Dates](#countries-with-a-promised-date) | United States, Britain | Early 1946 |
+| [Waiting for Our Date](#countries-with-a-promised-date) | Philippines, Transjordan, Burma, Ceylon | Early 1946 |
+| [War in the Mountains](#war-in-the-mountains) | Greece | November 1946 |
+| [American Aid](#american-aid) | Members of the recovery program | Spring 1948 |
+| [The Berlin Airlift](#the-blockade-of-berlin) | United States | Summer 1948 |
+| [The Road to Berlin](#the-blockade-of-berlin) | Soviet Union | Summer 1948 |
+| [The Korean War](#the-korean-war) | Countries fighting in it | 1950 at the earliest |
+| [The Oil of Abadan](#the-oil-of-abadan) | Iran, Britain | Spring 1951 |
+
+### Two Powers
+
+Tension between the United States and the Soviet Union runs from 0 to 100 and
+starts at 30. Each month it moves a point toward a level set by the state of the
+world:
+
+| What it reads | Effect on the level |
+|---|---|
+| The starting point | 30 |
+| Relations between the two | A quarter of the figure, up when they are bad and down when they are good |
+| A blockade of Berlin | +20 |
+| War in Korea | +15 |
+| NATO stands | +10 |
+| Arms for the Greek partisans | +10 |
+| Both have the bomb | +5 |
+
+Two buttons move it. Propose Talks takes off 10 points and adds 10 relations.
+Show Our Strength adds 5 points, costs 10 relations and raises army costs, and
+gives you prestige. Each can be used once every two years.
+
+Tension below 25 changes what the world offers. NATO isn't proposed, the AI is far
+more willing to settle on one neutral Germany, and Austria can go free years
+early. After a year at 10 or less the quarrel is settled and the entry ends.
+Otherwise it ends in January 1956, with a bonus for the side that did better.
+Greece, the recovery of Europe (with eight members or more), Berlin and Korea
+count 10 each.
+
+### China: the truce and the war
+
+The truce between the Nationalists and the Communists has a term of six months and
+a bar, Strain on the Truce. Strain starts at 30 and rises by 3 a month. Better
+relations between the two slow it. It rises faster from July 1946, and again from
+January 1947, unless the two armies have begun to merge. At 100 one side is asked
+whether to attack or order everyone back.
+
+When the term runs out, about the end of June 1946, the Nationalists choose:
+attack, offer another year, offer a line between two countries, or, while strain is
+35 or less, offer seats in the government. The Communists answer each offer. An AI
+rarely agrees to share a government unless the armies have begun to merge or strain
+is below 15. A truce that still holds in January 1951 ends the
+story with nothing settled.
+
+| Button | Who | Effect |
+|---|---|---|
+| Pull the Armies Back | Either side | Strain −15, and the armed forces resent it. Once every six months, shared with the next |
+| Move the Armies Up | Either side | Strain +15 |
+| Send More Truce Teams | United States | Strain −10 |
+
+Most campaigns see a war. It favors the Communists the longer it runs: the
+Nationalists' overstretch grows every four months, and each step costs their army
+4% of its strength and their government legitimacy. The Communists win back war
+support every month while less than a quarter of their land is occupied. As the
+Nationalists, win early or settle. As the Communists, hold your ground.
+
+The United States can ship arms to the Nationalists and the Soviet Union to the
+Communists. Either side can offer a line once every ten months. The war ends with
+one side holding all of China (the Nationalists keep Formosa if they lose), with
+two countries along the front, or with no winner. An AI side that is losing and
+has little war support left gives up after six months or more. You are never made
+to.
+
+### Vietnam: the talks and the war
+
+The Talks on Vietnam runs a bar from 0 to 100, starting at 40. It drifts down
+while the high commissioner in Saigon has a free hand, the militias are armed and
+generals sit in the French government. The left in the French government and
+good relations push it up.
+
+- At 70 or more, from October 1946, France is offered a treaty to put to Hanoi.
+- At 35 or less, from November 1946, a clash over the customs at Haiphong brings
+  the two close to war.
+- After 21 months without either, the talks close with a two-year truce and no
+  borders move.
+
+France can Recall the High Commissioner or Send Rice to Tonkin, for 5
+points each. Vietnam can Restrain the Militias for 5 or Go to Paris in
+Person for 10. Each has a price at home.
+
+The War in Indochina isn't decided by occupation. One side has to give up or the
+two have to agree. After a year of war, either can Propose a Conference, once
+a year. After a year and a half France may set up a State of Vietnam under the
+former emperor, after two years the Communist powers may arm Hanoi, and from the
+third year the United States may pay part of the French bill. After four years, or
+sooner if its war support falls to 25, France is asked whether to go on.
+
+At a conference France can offer everything north of the 17th parallel, leave
+altogether, or walk out. If Vietnam is divided, the south decides two years later
+whether to hold elections with the north.
+
+### Countries with a promised date
+
+The Philippines, Transjordan, Burma and Ceylon have been promised governments of
+their own. The overlord is asked about each on its date and can free it, put it off
+or keep it.
+
+| Country | Overlord | Asked |
+|---|---|---|
+| Transjordan | Britain | March 1946 |
+| Philippines | United States | July 4, 1946 |
+| Burma | Britain | January 1947 |
+| Ceylon | Britain | February 1948 |
+
+Putting a country off works once, for two years. It costs 30 relations, turns
+people there radical and raises its liberty desire by 20. Refusing outright costs 5
+infamy and 60 relations, and raises liberty desire by 40. As the overlord you can
+settle any of them early with a button in Promised Dates. As one of the four, you can
+Press for an Earlier Date once a year, and a refusal costs you 10 relations
+with your overlord.
+
+### War in the Mountains
+
+Greece fights a Communist army in its mountains. The Government's Hold on Greece
+starts at 50, or 40 if you offer an amnesty first. At 100 the government has won,
+and at 0 Athens falls.
+
+| What moves it | Each month |
+|---|---|
+| The war itself | −1 |
+| British help | +1.5 |
+| American help | +4, and +6 after a year |
+| Paying for it alone | +1 |
+| Arms from Yugoslavia | −1.5 |
+| Arms from Albania or Bulgaria | −0.5 each |
+
+With no help you lose slowly, so an ally matters more than any battle. Clear a
+Range adds 6 once a year and makes military goods dearer for six months. Offer
+Talks opens after a year, while your hold is between 30 and 70. If Athens falls
+you choose between a Communist Greece in Moscow's bloc, one that answers to nobody, and
+fighting on from Crete with your hold at 20. Crete works once.
+
+### American Aid
+
+If the United States offers a recovery program in 1947, each country in Europe
+decides whether to join. The money starts ten months later and runs for 46 months.
+A member gets 0.22% of its GDP a month, or half that if the offer was half, and
+the United States pays. You choose whether it goes to industry, homes or debts. You
+have recovered when your output per person is 30% above where it stood.
+
+Congress votes on the program each year and can halve it or turn it into arms.
+Moscow can forbid its friends to join, and a friend who joins anyway leaves the
+Eastern Bloc.
+
+### The blockade of Berlin
+
+If the Soviet Union closes the roads to Berlin and the United States supplies the
+city by air, both get an entry with the same bar: the city's stocks, starting at
+45.
+
+| What moves the stocks | Each month |
+|---|---|
+| What the city uses | −10 |
+| Each step of the airlift, up to four | +4 |
+| The Royal Air Force | +3 |
+| Winter, November to February | −4 |
+| Soviet fighters in the corridors | −2 |
+
+At 80 the Soviet Union is asked to open the roads, and at 0 the western powers
+leave the city. As the United States, use Send More Aircraft whenever it is
+ready, every 75 days: one step alone can't feed the city. Stop Goods for the
+East lowers the 80 to 65. As the Soviet Union, you can Send Fighters Into the
+Corridors once every nine months and Lift the Blockade at any time.
+
+### The Korean War
+
+Once both Koreas are independent, the north asks itself each spring from 1950 to
+1953 whether to attack. It usually asks Moscow first. An American defensive pact
+with the south makes an attack much less likely.
+
+The war is fought on the map, with all of Korea as the prize. The United States is
+asked to join within days. A Communist China on the Yalu is asked after four
+months, or as soon as the north has lost 30% of its land. Britain, France
+and Turkey can send a brigade without entering the war.
+
+After six months you can Offer an Armistice, once every 200 days. Each side
+then keeps the land it holds, with a truce of five years. Whoever wins outright
+takes in the other half and becomes Korea. If you play the losing half, you carry on
+as Korea.
+
+### The Oil of Abadan
+
+In 1951 Iran is asked whether to take over the British company's oilfields. If it
+does, Britain can refuse to let anyone buy the oil. The boycott cuts Iran's oil
+output by 70% until the quarrel is settled. After six months Iran can Settle for
+Half and Britain can Let Abadan Go. A boycott that lasts 54 months ends in
+Iran's favor. Before that, the United States may be asked to back a coup in Tehran,
+which works three times in five.
+
+## Country by country
+
+Each table lists the main events a country is asked about, in order, with the month they
+come up in if history has gone its usual way. An event with no date follows from
+another country's choice, and smaller follow-ups are left out. Countries that aren't here play the 1946 setup and the
+main mod's systems without dated events of their own, apart from the ones
+[many countries share](#events-many-countries-share).
+
+### United States
+
+You are the richest country in the world, with the only bomb, and most of the
+decade's questions reach you sooner or later. Your answers decide whether there is
+a recovery program, an airlift, a NATO and a West Germany.
+
+| When | Event | What you decide |
+|---|---|---|
+| March 1946 | A Long Telegram | How firmly to meet Moscow |
+| June 1946 | A Letter from China | Arms, truce teams, or bringing the envoy home |
+| July 1946 | The Fourth of July | Independence for the Philippines, and on what terms |
+| July 1946 | A Loan to Britain | Whether to lend 9% of Britain's GDP |
+| August 1946 | A Battleship to Istanbul | How far to back Turkey, if Moscow asks for bases and Turkey refuses |
+| December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
+| April 1947 | Two Countries on a Map | Help for Greece and Turkey, only if Britain has stopped paying |
+| June 1947 | Commencement Day | A recovery program for all of Europe, for the west, at half price, or none |
+| February 1948 | The News from Prague | How to answer a Communist takeover in Czechoslovakia |
+| March 1948 | Letters to Calabria | Whether to meddle in the Italian vote |
+| April 1948 | The Thirty-Eighth Parallel | A state in South Korea, an offer of one neutral Korea, or neither |
+| July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
+| Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
+| April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
+| May 1949 | Three Zones or One Germany | West Germany, or an offer of one neutral Germany |
+| Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
+| After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
+| If the north attacks | War in Korea | Fight, send arms, or stay out |
+| Third year of the war in Indochina | The Bill for Indochina | Pay France, press for a conference, or stay out |
+| During China's war | The China Bill | Whether to go on arming the Nationalists |
+| 1953 | A Plan for Tehran | A coup in Iran, if the boycott still runs |
+| After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
+| Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
+| October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
+
+Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose members
+can call each other to war when they are attacked, and it opens with two free
+mandates. It is offered from April 1949 to the end of 1955, and only while the
+Soviet Union leads a bloc, tension is 25 or more and your relations with Moscow
+are below cordial. If your price controls run out in 1951 with inflation still high,
+the [Banking](../../../docs/player_guide/04-banking.md) tools are yours to use.
+
+### Soviet Union
+
+You hold the east of Europe with an army that wants to go home, and you're a few
+years from a bomb. Stalin steadies the country while he rules: +25 legitimacy and
+calmer political movements. Both fade over five years once he is gone. Your shops
+are few and your towns still damaged.
+
+| When | Event | What you decide |
+|---|---|---|
+| March 1946 | The Date in the Iran Treaty | Leave northern Iran, or take its two breakaway governments as protectorates |
+| March 1946 | A Speech in Missouri | How to answer Churchill |
+| April 1946 | The Red Army Goes Home | Who gets Manchuria's cities, villages and arms depots |
+| August 1946 | Bases on the Bosporus | Whether to press Turkey over the Straits |
+| June 1947 | Invited to Paris | Whether you and your allies may take American money |
+| Three months into China's war | What the Comrades Ask For | Arms for the Chinese Communists |
+| February 1948 | The President in Prague | What to do if Czechoslovakia turns its Communists out |
+| March 1948 | The Comrades in Rome | Money for the Italian left |
+| March 1948 | The Marshal in Belgrade | Whether to discipline Tito |
+| July 1948 | The Road to Berlin | Whether to close the roads |
+| Summer 1948 | One Korea, or The Other Half | One neutral Korea if the Americans offer it, or a state in the north |
+| May 1949 | An Offer About Germany | One neutral Germany, if the Americans offer it |
+| Month after your first device | First Lightning | Hide the bomb, announce it, or offer controls |
+| Springs of 1950 to 1953 | Leave to Attack | Whether North Korea may attack |
+| When the Americans fight in Korea | The Americans Are In | Pilots, nothing, or your own army |
+| March 1953 | The Dacha at Kuntsevo | Whether to send for doctors |
+| After Stalin's death | The Hall of Columns | Malenkov, Khrushchev or Beria |
+| A hundred days later | The Seventeenth of June | How to meet the rising in East Germany |
+| April 1955 | A Chancellor in Moscow | Whether to leave Austria |
+| May 1955 | The Treaty in Warsaw | How to answer West Germany's sovereignty |
+
+First Lightning follows your nuclear program, not the calendar, so more funding
+brings it sooner. Doctors save Stalin three times in ten, and the question comes
+back each March while he lives. Until March 1953 he returns to office if an election
+unseats him, as long as you keep the council republic and single-party rule. The
+quarrel with Tito needs both men in power and Yugoslavia in your bloc.
+
+### Britain
+
+You won the war and can't pay for it. The American loan buys time at a price: from
+July 1947 anyone may change pounds for dollars, and in August the dollars run out.
+Meanwhile the empire asks its questions one after another.
+
+| When | Event | What you decide |
+|---|---|---|
+| March 1946 | The Emir Asks Again | Independence for Transjordan |
+| July 1946 | The American Loan | Borrow 9% of your GDP and repay 3.7% of it a year for 50 years from December 1951 |
+| December 1946 | The Trains in Winter | Whether your zone takes more expelled Germans |
+| January 1947 | A Visitor from Rangoon | Independence for Burma |
+| February 1947 | Whose City Is Trieste? | A free territory, Italy or Yugoslavia |
+| March 1947 | A Note for Washington | Whether to go on paying for Greece's war |
+| June 1947 | A Date for India | Two countries, one dominion, or not yet |
+| August 1947 | The Dollars Run Out | Suspend, keep paying, or devalue, only if you took the loan |
+| November 1947 | The Mandate Comes Up for a Vote | Partition of Palestine, one state, or staying |
+| Early 1948 | What Burma Owes | Burma's debts, if it is a republic |
+| February 1948 | Ceylon Has Waited Politely | A dominion, independence, or neither |
+| July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
+| April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
+| May 1950 | The French Plan | Whether to join the coal and steel pool |
+| If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
+| Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
+
+Partition gives Pakistan Sindh, the northwest frontier, Baluchistan, the western
+Punjab and eastern Bengal. If you answer "not yet", much of India turns against you
+and the question returns in a year. If you join NATO, your subjects join with you.
+
+### France
+
+Your government spans Communists, Socialists and Christian Democrats. Who sits in
+it matters abroad too: the left keeps the talks with Hanoi alive, and the generals
+wear them down.
+
+| When | Event | What you decide |
+|---|---|---|
+| March 1946 | The Fleet Off Haiphong | A free state in the French Union, recognition, or neither |
+| June 1946 | A Republic in Saigon | Whether the south becomes a republic of its own |
+| September 1946 | The Conference at Fontainebleau | What to sign with Hanoi |
+| Winter 1946 | The Customs Boat, or The Treaty Is Ready | A war or a treaty, by how the talks stand |
+| Eighteen months into the war | The Emperor Abroad | A State of Vietnam, a conference, or neither |
+| Fourth year of the war | The Dirty War | A conference, one more plan, or Saigon's own army |
+| April 1949 | An Invitation to Washington | Whether to join NATO |
+| May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
+| Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
+| Late 1954 | Germans in Uniform | Whether West Germany may join NATO |
+
+If you answer "never" to the last one, West Germany stays out of NATO.
+
+### The rest of western Europe
+
+These countries mostly answer for themselves in stories that others begin.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| Netherlands | November 1946 | Talks With the Republic | A truce with Indonesia, or preparing for war |
+| Netherlands | November 1949 | The Last Flag in the Indies | Hand over the islands, with or without New Guinea, or stay |
+| Italy | March 1948 | The Eighteenth of April | How to fight the election |
+| Italy | April 1948 | The Center Holds, or Garibaldi's List | What to do with the result |
+| Austria | 1955 | Austria Is Free | Neutrality, NATO, or no promise, if Moscow leaves |
+| Newfoundland | July 1948 | The Second Ballot | Join Canada, govern yourselves, or stay a colony |
+| Canada | Spring 1949 | A Tenth Province | Whether to take Newfoundland |
+
+The Popular Front in Italy wins about once in fifteen campaigns if everyone does
+what they did, and three times in five if nobody interferes. If it governs, Italy
+isn't asked into NATO.
+
+### Germany
+
+You can play any of the four zones. Until 1949 the occupying power makes the big
+decisions and your work is recovery: ruined cities, and trains of people expelled
+from the east.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| American and British Zones | June 1946 | A Room in Every House | Where to put the people arriving |
+| Soviet Zone | October 1946 | A Room in Every House | The same |
+| West Germany | Late May 1950 | A Letter from Paris | Whether to pool coal and steel with France |
+
+In May 1949 the United States usually joins the three western zones into West
+Germany, which grows out of the American Zone, and the Soviet Zone becomes East
+Germany. If the Americans agree in October 1954, West Germany is independent the
+next spring under Adenauer, and NATO invites it the day after unless France objected.
+
+### Eastern Europe and the Balkans
+
+Most of these countries start in the Eastern Bloc or under its pressure. Poland,
+Czechoslovakia and Hungary also decide the fate of the Germans who still live there.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| Czechoslovakia | February 1946 | Trains to Bavaria | How many of about two million Germans to expel |
+| Hungary | February 1946 | Who Counts as German? | The same, for a smaller number |
+| Poland | March 1946 | The Germans East of the Oder | The same, for about two million |
+| Greece | November 1946 | The Mountains Again | Who pays for the war against the partisans |
+| Yugoslavia, Albania, Bulgaria | December 1946 | Mules at the Border | Whether to arm the Greek partisans |
+| Czechoslovakia | February 1948 | Twelve Resignations | Let the Communists take over, turn them out, or bargain |
+| Yugoslavia | Spring 1948 | The First Letter | Defy Stalin, submit, or play for time |
+| Yugoslavia | Autumn 1948 | An Offer Without Conditions | Whether to take American wheat |
+
+Expelling everyone empties farms and workshops, and other people move in over time.
+Stopping the trains keeps your workers. If you stay in the recovery program against
+Moscow's word, you get Summoned to Moscow, and refusing it means leaving the bloc.
+
+### The Middle East
+
+Three questions run through the region: the Straits, the oil and Palestine.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| Transjordan | May 1946 | A Crown in Amman | What sort of king the emir will be |
+| Turkey | August 1946 | A Note from Moscow | Refuse Soviet bases, accept them, or offer talks |
+| Iran | December 1946 | The Road to Tabriz | Retake the northwest, or let it govern itself |
+| Turkey | Spring 1947 | Money for the Straits | Whether to take an American grant |
+| Iran | March 1951 | The Refinery at Abadan | Take the oilfields, ask for half, or leave them |
+| Iran | Early 1952 | A Year Without Tankers | Hold out, settle, or let the prime minister rule by decree |
+| Iran | 1953 | The Second Attempt, or A Colonel at Midnight | What follows a coup that worked, or one that failed |
+
+If Britain accepts the partition of Palestine, Israel becomes independent in most of
+it. Transjordan takes the hill country west of the Jordan, and the Arab states turn
+hostile. Israel starts with twelve battalions and ten years of gifts from abroad.
+
+### South and Southeast Asia
+
+Four countries here have been promised a date, and Vietnam has to win one.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| Vietnam | March 1946 | The Fifteen Thousand | Whether French troops may land in the north |
+| Vietnam | From October 1946 | The French Treaty, or The Ultimatum | Sign, fight, or write to Washington |
+| Vietnam | In a war | The Road to the Hills | Fight from the hills, or hold Hanoi |
+| Vietnam | At a conference | The Seventeenth Parallel | Take the north, or fight on |
+| Philippines | From September 1946 | The Huks Keep Their Rifles | Fight them, pardon them, or change the tenants' share |
+| Philippines | From March 1947 | Equal Rights | American bases and business rights |
+| Burma | February 1947 | The Hill Leaders at Panglong | A union, one country, or let the Shan states stay British |
+| Burma | July 1947 | Two Hundred Bren Guns | How well to guard Aung San |
+| Burma | January 1948 | Before Sunrise | A republic or a dominion |
+| Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
+| Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |
+
+If you do nothing about the stolen guns in Burma, nothing stops the men who come for
+the council. A guard stops them half the time, and arresting U Saw settles it.
+
+### China and Korea
+
+China's story is in [its own section](#china-the-truce-and-the-war), and Korea's in
+[The Korean War](#the-korean-war). These are the events that set the terms.
+
+| Country | When | Event | What you decide |
+|---|---|---|---|
+| China | February 1946 | A Council of Forty | Whether to share power on paper |
+| Communist China | March 1946 | Sixty Divisions | Whether to begin merging the armies |
+| China | May 1946 | North of Siping | How far to push into the Northeast |
+| Communist China | May 1946 | Settling Accounts | Whether to divide the land now |
+| China | June 1946 | The Term Runs Out | War, another year, a line, or one government |
+| China and Communist China | During their war | What Can Still Be Held, or At the River | Whether to offer or accept a line |
+| South Korea | February 1949 | Whose Rice Fields | Land reform |
+| North Korea | April, 1950 to 1953 | South of the Parallel, then Four in the Morning | Whether to attack |
+
+Beginning to merge the armies is the surest way to a long truce. Strain then rises
+2 less a month, and the Communists are readier to join one government.
+
+### Events many countries share
+
+Some questions go to a group of countries at once.
+
+| When | Event | Who is asked |
+|---|---|---|
+| December 1946 | A Price for Our Money | Britain, France, Belgium, Luxembourg, the Netherlands, Norway, Denmark, Czechoslovakia, Ethiopia, Iran, Chile, Peru and Paraguay |
+| April 1947 | A Price for Our Money | Turkey, Syria and Lebanon |
+| Summer 1947 | Washington's Offer | Countries of Europe the recovery program covers |
+| Spring 1948 | What the Money Is For | Members of the program |
+| April 1949 | An Invitation to Washington | Belgium, Canada, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway and Portugal |
+| June 1950 | Room for More | Italy, Belgium, the Netherlands and Luxembourg |
+
+A Price for Our Money is about joining the Monetary Fund. Fixing your money to the
+dollar ties your interest rate to America's. You can also join and set your own rate, or
+stay out.
+
+## What the AI may not do
+
+Left alone, the AI remakes this world within a few years: it conquers neighbors,
+frees whole empires and founds continental unions. So the 1946 start holds it back
+until fixed dates. **None of these limits apply to you.** You can conquer, free,
+unite and federate from the first day.
+
+### Until 1956
+
+These limits end on January 1, 1956.
+
+| The AI may not | What can still happen |
+|---|---|
+| Plan the conquest of a neighbor | It drops such plans each month, but still fights over other quarrels and joins its allies' wars. Some countries may plan to conquer each other: the two Chinas, the two Koreas, India and Pakistan, Iran and its breakaway governments, the Dutch or the Dutch East Indies and Indonesia, France or French Indochina and Vietnam, and Israel and anyone |
+| Set out to free its whole empire | It doesn't use the Colonial Empire entry's buttons for that and seldom gives up a colony in an event. Monthly drift doesn't take its Colonial Stability below 20. A colony can still break away, and the dated events still free countries |
+| Merge its power bloc into a regional union, such as an Atlantic or European one | From 1956 it needs ten years in the bloc and 75% cohesion first |
+
+### Until 1966
+
+Until January 1, 1966, the AI may not form these countries, although some
+already have the technology for them:
+
+- India, Indonesia and China, as unions of their regions
+- the Balkan Federation
+- Germany, Italy and Yugoslavia
+
+West Germany and East Germany still appear in 1949, because an event makes them. One
+neutral Germany can still come from an event too.
+
+### Until the question is asked
+
+The AI doesn't free a country in its own review of its colonies while a dated event
+about that country is still to come.
+
+| Overlord | Countries that wait |
+|---|---|
+| Britain | British India, Trieste, Newfoundland, Transjordan, Burma, Ceylon |
+| France | French Indochina, until the matter of Vietnam is settled |
+| Netherlands | Dutch East Indies |
+| United States | Philippines |
+
+A war, the United Nations or a player can still free any of them sooner. For
+Transjordan, the Philippines, Burma and Ceylon the wait ends in 1955 at the latest.
+
+### Never
+
+The AI never forms Scandinavia, or the India that the base game lets a country form
+before Decolonization is researched. You still can.
+
+### What this means for your plans
+
+Before 1956 your neighbors are safer company than usual, and a weak empire under the
+AI doesn't collapse by itself. If you want its colonies free, back their independence
+yourself. From 1956 expect faster decolonization, more wars of conquest and blocs that
+start to merge. From 1966 a divided Germany under the AI may try to unite by force.
+A player's own empire has no floor under its stability and can fall at any time.
+
+## Rough edges
+
+The build has been played by the AI to January 1954 without a crash, but much of it
+is new. A few things are known to be off:
+
+- Many small countries are poorer than they were.
+- Unemployment is high in India, China and western Germany.
+- What follows 1954 hasn't been seen in a test game yet, the 1955 events included.
