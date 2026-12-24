@@ -157,8 +157,8 @@ class PaceTest(unittest.TestCase):
 
 
 class ScriptTest(unittest.TestCase):
-    def test_the_switch_is_one_trigger(self):
-        self.assertRegex(block(code(TRIGGERS), "te_fai_on"), r"^\s*always = (no|yes)\s*$")
+    def test_the_switch_is_the_rule_and_an_older_save_has_it_on(self):
+        self.assertRegex(block(code(TRIGGERS), "te_fai_on"), r"^\s*NOT = \{ has_game_rule = te_frontier_ai_disabled \}\s*$")
 
     def test_off_means_off(self):
         """The count, the entry and its end all read the switch, and cleaning up happens outside its gate."""
@@ -168,7 +168,7 @@ class ScriptTest(unittest.TestCase):
         entry = code(ENTRY)
         self.assertEqual(entry.count("te_fai_has_program = yes") >= 3, True)
         self.assertRegex(entry, r"NOT = \{ te_fai_on = yes \}")
-        self.assertNotIn("disable_evaluation", entry)
+        self.assertRegex(entry, r"disable_evaluation = \{\s*NOT = \{ te_fai_on = yes \}\s*\}")
         monthly = block(code(EFFECTS), "te_fai_monthly")
         self.assertRegex(monthly, r"NOT = \{ te_fai_on = yes \}\s*\}\s*te_fai_clear = yes")
 

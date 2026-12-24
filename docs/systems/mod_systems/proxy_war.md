@@ -2,8 +2,8 @@
 
 Part of the [mod systems reference](../mod_systems.md), which indexes every system.
 
-**Off for now.** `te_proxy_war_on` (`common/scripted_triggers/te_proxy_war_triggers.txt`) is `always = no` until the owner has
-played it. Set it to `always = yes` to turn the whole system on. Loaded with it off, a save's pacts and records end at the
+**The switch.** `te_proxy_war_on` (`common/scripted_triggers/te_proxy_war_triggers.txt`) turns the whole system on, and is
+`always = yes` since 2026-12-24. There is no game rule. Loaded with it off, a save's pacts and records end at the
 next monthly pulse. Design, with what two reviews changed:
 `docs/superpowers/specs/2026-12-24-proxy-asymmetric-warfare-design.md`. Every number is a first proposal, in
 `common/script_values/te_proxy_war_values.txt` and `te_resistance_values.txt`.

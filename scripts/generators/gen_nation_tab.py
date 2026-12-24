@@ -107,7 +107,7 @@ SECTIONS = {
         # quarter from the country's total for it (te_pa_gen_patronage_quarter, te_pa_politics_effects.txt)
         "te_pa_patronage_*",
         # The Legislature: the division on the bill under debate and the whip's price while it runs
-        # (te_legislature_effects.txt; behind its switch, off by default)
+        # (te_legislature_effects.txt)
         "te_leg_division", "te_leg_whip_cost",
     ),
     "society": (
@@ -243,7 +243,7 @@ KEEP_IN_LIST = {
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
                 "with the timed covert_destabilization_general",
     "te_jud_lc_*": "the landmark docket: each precedent's effects are on the National Politics tab's Landmark Cases "
-                   "section, and it is switched off (te_jud_landmark_docket_on)",
+                   "section",
     "gm_name_carrier_slot": "transient: while a monument's naming box is open",
     "cheaty": "debug",
     "ch_debug_funding_cap": "debug",

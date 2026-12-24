@@ -797,3 +797,22 @@ te_luminaries_rule = {
 		flag = te_luminaries_disabled
 	}
 }
+
+# The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md): capability
+# against control from AI Agents on, up to a superintelligence and the crisis of
+# losing one. On by default. Read only through te_fai_on (te_fai_triggers.txt),
+# written against the disabled setting, so a game begun before the rule runs it
+# from its next month. Switched off mid-game, the entry ends with its modifiers
+# and each country's next monthly pulse clears its figures (te_fai_clear); on
+# again, every country starts from nothing.
+te_frontier_ai_rule = {
+	default = te_frontier_ai_enabled
+
+	te_frontier_ai_enabled = {
+		flag = te_frontier_ai_enabled
+	}
+
+	te_frontier_ai_disabled = {
+		flag = te_frontier_ai_disabled
+	}
+}

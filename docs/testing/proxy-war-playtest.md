@@ -1,7 +1,7 @@
 # Proxy and asymmetric warfare play-test checklist
 
-`docs/systems/mod_systems/proxy_war.md`. Nothing here can be seen until `te_proxy_war_on` is set to `always = yes`
-(`common/scripted_triggers/te_proxy_war_triggers.txt`), so this list waits for that. In-game checks do not gate a merge.
+`docs/systems/mod_systems/proxy_war.md`. On since 2026-12-24 (`te_proxy_war_on`).
+In-game checks do not gate a merge.
 
 ## Self-checks
 
