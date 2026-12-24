@@ -13,7 +13,8 @@
 # To compensate for losing the rank gate, each carries sophisticated
 # world-state gating in `possible`: external rank pressure (a top-3 GP
 # exists outside the region), bloc / treaty alignment with every major
-# regional constituent, and no rivalry / active war with any of them.
+# regional constituent, and no rivalry / active war with any of them. The AI
+# also waits for an outside great power that outranks it.
 # UNE is gated on a power-bloc supermajority instead (no external bloc
 # applies for a global unification). All gating triggers live in
 # common/scripted_triggers/formable_gating_triggers.txt.
@@ -52,17 +53,18 @@ AFU = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		afu_formation_external_pressure = yes
-		afu_formation_bloc_aligned = yes
-		afu_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_africa }
+		te_union_ai_outranked = { REGION = united_africa }
+		te_union_bloc_aligned = { REGION = united_africa }
+		te_union_no_internal_rivalry = { REGION = united_africa }
 	}
 
 	possible = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		afu_formation_external_pressure = yes
-		afu_formation_bloc_aligned = yes
-		afu_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_africa }
+		te_union_bloc_aligned = { REGION = united_africa }
+		te_union_no_internal_rivalry = { REGION = united_africa }
 	}
 
 	max_num_formation_candidates = 3
@@ -71,7 +73,7 @@ AFU = {
 	# Hedjaz, qualifies via misri ∈ AFU.cultures). Bind candidacy to an
 	# African-capital power so the African Union is led from Africa.
 	can_be_formation_candidate = {
-		is_major_african_power = yes
+		te_is_major_union_power = { REGION = united_africa }
 	}
 }
 
@@ -88,27 +90,30 @@ EUN = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		eu_formation_external_pressure = yes
-		eu_formation_bloc_aligned = yes
-		eu_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_europe }
+		te_union_ai_outranked = { REGION = united_europe }
+		te_union_bloc_aligned = { REGION = united_europe }
+		te_union_no_internal_rivalry = { REGION = united_europe }
 	}
 
 	possible = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		eu_formation_external_pressure = yes
-		eu_formation_bloc_aligned = yes
-		eu_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_europe }
+		te_union_bloc_aligned = { REGION = united_europe }
+		te_union_no_internal_rivalry = { REGION = united_europe }
 	}
 
 	max_num_formation_candidates = 3
 	# Bind candidacy to a region-capital power (see AFU). Engine candidacy is
 	# culture-only, which leaks across regions where culture lists overlap.
 	can_be_formation_candidate = {
-		is_major_european_power = yes
+		te_is_major_union_power = { REGION = united_europe }
 	}
 }
 
+# North America's share is set above what the United States' own 50 states, Mexico's 15 and Central America's 6
+# hold together (71 of 92), so it takes Canada or the Caribbean too.
 UNA = {
 	geographic_region = geographic_region_united_north_america
 
@@ -117,25 +122,26 @@ UNA = {
 	unification_play = dp_unify_united_north_america
 	leadership_play = dp_leadership_united_north_america
 
-	required_states_fraction = 0.65
+	required_states_fraction = 0.8
 
 	ai_will_do = {
 		has_technology_researched = decolonization
-		una_formation_external_pressure = yes
-		una_formation_bloc_aligned = yes
-		una_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_north_america }
+		te_union_ai_outranked = { REGION = united_north_america }
+		te_union_bloc_aligned = { REGION = united_north_america }
+		te_union_no_internal_rivalry = { REGION = united_north_america }
 	}
 
 	possible = {
 		has_technology_researched = decolonization
-		una_formation_external_pressure = yes
-		una_formation_bloc_aligned = yes
-		una_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = united_north_america }
+		te_union_bloc_aligned = { REGION = united_north_america }
+		te_union_no_internal_rivalry = { REGION = united_north_america }
 	}
 
 	max_num_formation_candidates = 3
 	can_be_formation_candidate = {
-		is_major_north_american_power = yes
+		te_is_major_union_power = { REGION = united_north_america }
 	}
 }
 
@@ -186,21 +192,22 @@ INM = {
 
 	ai_will_do = {
 		has_technology_researched = decolonization
-		inm_formation_external_pressure = yes
-		inm_formation_bloc_aligned = yes
-		inm_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = intermarium }
+		te_union_ai_outranked = { REGION = intermarium }
+		te_union_bloc_aligned = { REGION = intermarium }
+		te_union_no_internal_rivalry = { REGION = intermarium }
 	}
 
 	possible = {
 		has_technology_researched = decolonization
-		inm_formation_external_pressure = yes
-		inm_formation_bloc_aligned = yes
-		inm_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = intermarium }
+		te_union_bloc_aligned = { REGION = intermarium }
+		te_union_no_internal_rivalry = { REGION = intermarium }
 	}
 
 	max_num_formation_candidates = 3
 	can_be_formation_candidate = {
-		is_major_intermarium_power = yes
+		te_is_major_union_power = { REGION = intermarium }
 	}
 }
 
@@ -216,21 +223,22 @@ EAF = {
 
 	ai_will_do = {
 		has_technology_researched = decolonization
-		eaf_formation_external_pressure = yes
-		eaf_formation_bloc_aligned = yes
-		eaf_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = east_african_federation }
+		te_union_ai_outranked = { REGION = east_african_federation }
+		te_union_bloc_aligned = { REGION = east_african_federation }
+		te_union_no_internal_rivalry = { REGION = east_african_federation }
 	}
 
 	possible = {
 		has_technology_researched = decolonization
-		eaf_formation_external_pressure = yes
-		eaf_formation_bloc_aligned = yes
-		eaf_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = east_african_federation }
+		te_union_bloc_aligned = { REGION = east_african_federation }
+		te_union_no_internal_rivalry = { REGION = east_african_federation }
 	}
 
 	max_num_formation_candidates = 3
 	can_be_formation_candidate = {
-		is_major_east_african_power = yes
+		te_is_major_union_power = { REGION = east_african_federation }
 	}
 }
 
@@ -264,9 +272,10 @@ DAR = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		dar_formation_external_pressure = yes
-		dar_formation_bloc_aligned = yes
-		dar_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = dar_al_islam }
+		te_union_ai_outranked = { REGION = dar_al_islam }
+		te_union_bloc_aligned = { REGION = dar_al_islam }
+		te_union_no_internal_rivalry = { REGION = dar_al_islam }
 		OR = {
 			country_has_state_religion = rel:sunni
 			country_has_state_religion = rel:shiite
@@ -281,9 +290,9 @@ DAR = {
 	possible = {
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
-		dar_formation_external_pressure = yes
-		dar_formation_bloc_aligned = yes
-		dar_formation_no_internal_rivalry = yes
+		te_union_external_pressure = { REGION = dar_al_islam }
+		te_union_bloc_aligned = { REGION = dar_al_islam }
+		te_union_no_internal_rivalry = { REGION = dar_al_islam }
 		OR = {
 			country_has_state_religion = rel:sunni
 			country_has_state_religion = rel:shiite
@@ -300,7 +309,7 @@ DAR = {
 	# otherwise an Indian (bengali/panjabi/sindi/baluchi) or Malay candidate leaks
 	# in via shared cultures, even though it could never lead the Caliphate.
 	can_be_formation_candidate = {
-		is_major_dar_al_islam_power = yes
+		te_is_major_union_power = { REGION = dar_al_islam }
 	}
 }
 
@@ -747,6 +756,7 @@ SAM = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = south_american_union }
+		te_union_ai_outranked = { REGION = south_american_union }
 		te_union_bloc_aligned = { REGION = south_american_union }
 		te_union_no_internal_rivalry = { REGION = south_american_union }
 	}
@@ -778,6 +788,7 @@ SEU = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = southeast_asian_union }
+		te_union_ai_outranked = { REGION = southeast_asian_union }
 		te_union_bloc_aligned = { REGION = southeast_asian_union }
 		te_union_no_internal_rivalry = { REGION = southeast_asian_union }
 	}
@@ -809,6 +820,7 @@ LTU = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = latin_union }
+		te_union_ai_outranked = { REGION = latin_union }
 		te_union_bloc_aligned = { REGION = latin_union }
 		te_union_no_internal_rivalry = { REGION = latin_union }
 	}
@@ -840,6 +852,7 @@ WAF = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = west_african_federation }
+		te_union_ai_outranked = { REGION = west_african_federation }
 		te_union_bloc_aligned = { REGION = west_african_federation }
 		te_union_no_internal_rivalry = { REGION = west_african_federation }
 	}
@@ -872,6 +885,7 @@ EAU = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = east_asian_union }
+		te_union_ai_outranked = { REGION = east_asian_union }
 		te_union_bloc_aligned = { REGION = east_asian_union }
 		te_union_no_internal_rivalry = { REGION = east_asian_union }
 	}
@@ -904,6 +918,7 @@ ATU = {
 	ai_will_do = {
 		has_technology_researched = decolonization
 		te_union_external_pressure = { REGION = atlantic_union }
+		te_union_ai_outranked = { REGION = atlantic_union }
 		te_union_bloc_aligned = { REGION = atlantic_union }
 		te_union_no_internal_rivalry = { REGION = atlantic_union }
 	}
