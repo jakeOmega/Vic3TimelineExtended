@@ -10,4 +10,8 @@ NGame = {
 NAI = {
 	OBSOLETE_SHIP_DISBAND_GRACE_DAYS = 1825		# vanilla 100
 	DISBAND_OBSOLETE_SHIP_CREW_RATIO = 1.2		# vanilla 0.8: above this share of its sailors needed, the AI scraps at once
+
+	# In each of the five test games that recorded it, the USSR's AI expelled one to three friendly allies between February
+	# and May 1946. At 250, a leader still throws out a hostile member of a bloc that is falling apart.
+	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
 }

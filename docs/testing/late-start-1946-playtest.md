@@ -68,18 +68,26 @@ beside the real incomes.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
   the fourteenth and Switzerland's in every one. In the fourteenth's saves only 3 of 17 emptyings came with a change of method
   and 1 with a lack of cash. Where a center emptied, employers in the state paying a tenth more had hired far more people
-  than elsewhere, and a building over half staffed doesn't raise its pay to compete. `te_late_start_trade_clerks` makes the
-  posts half as attractive again for five years: count the emptyings with it. If there are as many, the reading is wrong, and
-  the modifier should come out.
+  than elsewhere, and a building over half staffed doesn't raise its pay to compete. The fifteenth's saves say more: the city's
+  shops and offices (`building_urban_center`) paid more in 11 of 14 emptyings and pleased clerks better in 12, by 60 to 320
+  points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
+  as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
+  worth about 200 since. If centers empty as often with that, it should come out.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
-  with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. Poland, Romania, Bulgaria, Albania and
-  Mongolia should still be members in August 1947.
+  with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. In the fifteenth Yugoslavia, Romania and
+  Poland were expelled between April 7 and May 2 at a cohesion of 68, all three on friendly terms with Moscow, so neither
+  relations nor cohesion is the reason. By the game's own scores none should have come near the 100 that expels a member. The
+  companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`). If friends are still expelled, the score isn't what
+  decides and the line should come out. All the members of January 1946 should still belong in August 1947.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
   In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
   The AI may not choose that before 1956 now (`te_ai_may_free_whole_empire`); it may still free colonies one at a time.
+  In the fifteenth France, the Netherlands, Belgium and Portugal kept every state, but the US let Puerto Rico go in October
+  1946 (`decolonization_events.13`; also in the thirteenth) and Hawaii in July 1947 (`.9`). Its AI is a fifth as likely to
+  answer `.9` that way before 1956 now, and half as likely for `.13`.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still

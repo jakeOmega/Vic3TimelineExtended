@@ -31,9 +31,10 @@ te_late_start_red_army = {
 	power_bloc_cohesion_add = 25
 }
 
-# On every trade center for the first five years (te_late_start_keep_trade_clerks). A tenth better pay is enough to draw
-# workers away, so half as attractive again leaves room
+# On every trade center for the first five years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
+# points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
+# where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160
 te_late_start_trade_clerks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	building_job_attractiveness_mult = 0.5
+	building_job_attractiveness_mult = 2
 }

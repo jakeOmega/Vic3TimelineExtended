@@ -1229,6 +1229,12 @@ decolonization_events.9 = {
 				trigger = { colonial_low_acceptance_count >= 3 }
 				add = 5
 			}
+			# A late start's AI seldom gives up a territory before its colonial years are over: the 1946 start's
+			# United States let Hawaii and Puerto Rico go within 18 months. A weight, not a lock
+			modifier = {
+				trigger = { te_ai_may_free_whole_empire = no }
+				factor = 0.2
+			}
 			# Half as likely while our overlord pays to hold our empire together
 			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
 			modifier = {
@@ -1267,6 +1273,10 @@ decolonization_events.9 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			modifier = {
+				trigger = { te_ai_may_free_whole_empire = no }
+				factor = 0.2
+			}
 			# Half as likely while our overlord pays to hold our empire together
 			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
 			modifier = {
@@ -1670,6 +1680,11 @@ decolonization_events.13 = {
 				trigger = { NOT = { country_rank >= rank_value:great_power } }
 				add = 5
 			}
+			# As in decolonization_events.9, but by half: below bar 40 the other answer is a war
+			modifier = {
+				trigger = { te_ai_may_free_whole_empire = no }
+				factor = 0.5
+			}
 			# Half as likely while our overlord pays to hold our empire together
 			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
 			modifier = {
@@ -1777,6 +1792,10 @@ decolonization_events.13 = {
 		highlighted_option = yes
 		ai_chance = {
 			base = 3
+			modifier = {
+				trigger = { te_ai_may_free_whole_empire = no }
+				factor = 0.5
+			}
 			# Half as likely while our overlord pays to hold our empire together
 			# (Support Colonial Empire, 2026-12-04): a weight, not a lock
 			modifier = {
