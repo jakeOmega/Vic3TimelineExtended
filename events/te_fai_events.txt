@@ -550,7 +550,7 @@ te_fai_events.30 = {
 	}
 
 	option = { # Note it
-		name = te_fai_events.30.b
+		name = te_fai_events.30.b # REVIEWED 2026-12-24 (no_effect_option): carrying on is the choice; the control and alarm came with the news
 		default_option = yes
 		custom_tooltip = te_fai_loss_abroad_tt
 		ai_chance = { base = 1 }

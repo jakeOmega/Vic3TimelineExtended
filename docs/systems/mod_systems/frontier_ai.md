@@ -13,7 +13,8 @@ Not yet tried in the game.
 monthly count and the laws' lines all read it, and `te_fai_monthly` clears a country's variables when it goes off. To
 switch it on for players: set it to `yes`, add a game rule and have `te_fai_on` read that, add
 `disable_evaluation` on the rule to `je_frontier_ai` (it has none now, because a pruned inactive record never comes
-back), merge the player guide text, and work through the in-game checks.
+back), merge the player guide text, and work through
+[the in-game checks](../../testing/frontier-ai-playtest.md).
 
 **Files:** `te_fai_*` in `common/` (`scripted_triggers`, `script_values`, `scripted_effects`, `on_actions`,
 `static_modifiers`, `scripted_buttons`, `scripted_progress_bars`, `customizable_localization`, `game_concepts`),
