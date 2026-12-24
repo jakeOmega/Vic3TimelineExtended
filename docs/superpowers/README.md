@@ -19,6 +19,12 @@ Status was checked on 2026-10-19 against `main` at `67dca09`, and again on 2026-
 | [specs/2026-11-28-ownership-concentration-scope.md](specs/2026-11-28-ownership-concentration-scope.md): concentration within the capitalist class. Financial Districts and company headquarters hire their owners as a fixed partnership (`unscaled`) plus a smaller per-level part, so owners a level fall as a district or company grows and each takes a larger dividend; a ninth Dynastic Wealth target term, Scale of Fortunes, reads property per owner in each state's ownership buildings | Built 2026-11-28 in one PR on the owner's answers (its Decisions section): the partnership at 6T + 0.4T a level, the headquarters' own gated tiers, Scale of Fortunes and two self-checks | The save measurements M1–M3 (§ 9) to settle the sizes; the play-test list (`docs/testing/ownership-concentration-playtest.md`) |
 | [specs/2026-12-21-skill-areas-design.md](specs/2026-12-21-skill-areas-design.md): pop qualifications from six skills per state (Letters, Science, Mechanics, Crafts, Commerce, Command) with a mix and a level per profession, schools and ministries as training, production methods raising the levels, a country pool and a global migrant pool | The core, § 5 item 1 (2026-12-21) | § 5 items 2 to 6 |
 
+### Legislature
+
+| Doc | Status | What's left |
+|-----|--------|-------------|
+| [specs/2026-12-24-legislature-design.md](specs/2026-12-24-legislature-design.md): an elected chamber whose seats stand between elections, its division on a bill, and what a government can do about it (whip, deal, stake its confidence, dissolve), behind `te_leg_on` | Partial: the core built, switched off | The card in the National Politics tab, the three events, the owner's calls in its § 9 |
+
 ### Legislated tax code
 
 The first playable milestone shipped behind the experimental, default-off `te_tax_code_rule` in #680. The AI and release design (packages 6–7) and the Light code are archived.

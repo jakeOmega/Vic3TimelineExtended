@@ -1616,3 +1616,264 @@ movement_technocratic = {
 		add = movement_radicalism_suppressed_after_civil_war
 	}
 }
+
+# The Corpocratic Movement (the owner approved it on 2026-12-24, beside the
+# Corpocratic model). It wants Neocameralism and Proprietary Citizenship
+# (ideology_corpocratic_movement, extra_ideologies.txt). Built like the
+# Technocratic Movement above: a soft cap, not a gate. Any country with Corporate
+# Charters, the technology that unlocks Proprietary Citizenship, can form it at a
+# low weight, and the Corpocratic model's share of world culture makes it likely
+# (te_ccm_creation_weight, te_corpocratic_movement_values.txt). It goes with the
+# model's one switch, te_corpocratic_model_on (cultural_hegemony_triggers.txt).
+# docs/systems/mod_systems/cultural_hegemony.md § The Corpocratic Movement.
+movement_corpocratic = {
+	category = movement_category_ideological
+
+	ideology = ideology_corpocratic_movement
+	character_ideologies = {
+		ideology_corporate
+	}
+
+	# Its demands are met (Neocameralism and Proprietary Citizenship both in
+	# force), or the Corpocratic model is switched off.
+	disband_trigger = {
+		OR = {
+			te_ccm_demand_met = yes
+			te_corpocratic_model_on = no
+		}
+	}
+	on_disbanded = {
+	}
+
+	creation_trigger = {
+		te_corpocratic_model_on = yes
+		has_technology_researched = corporate_charters
+		NOT = { te_ccm_demand_met = yes }
+	}
+	creation_weight = {
+		value = te_ccm_creation_weight
+	}
+	on_created = {
+		add_movement_enthusiasm_modifier = yes
+	}
+
+	character_support_trigger = {
+		OR = {
+			has_ideology = ideology:ideology_corporate
+			scope:interest_group ?= {
+				OR = {
+					is_interest_group_type = ig_petty_bourgeoisie
+					is_interest_group_type = ig_industrialists
+				}
+			}
+		}
+	}
+	character_support_weight = {
+		value = 100
+		if = {
+			limit = {
+				has_ideology = ideology:ideology_corporate
+			}
+			multiply = {
+				value = 5
+			}
+		}
+	}
+
+	pop_support_trigger = {
+		NOR = {
+			is_pop_type = clergymen
+			is_pop_type = peasants
+			is_pop_type = slaves
+		}
+	}
+
+	pop_support_factors = {
+		movement_support_high_urbanization
+		movement_support_high_literacy
+		movement_support_capitalists
+		movement_support_shopkeepers
+		movement_support_clerks
+	}
+
+	# Those who own firms, or live by them: capitalists most, then shopkeepers
+	# and clerks, educated and urban. The figures are the Technocratic Movement's
+	# scale. Suppression and bolstering act on it as on vanilla's movements.
+	pop_support_weight = {
+		if = {
+			limit = {
+				exists = scope:political_movement
+				scope:political_movement ?= {
+					OR = {
+						is_being_suppressed = yes
+						is_being_bolstered = yes
+					}
+				}
+			}
+			if = {
+				limit = {
+					scope:political_movement = {
+						is_being_suppressed = yes
+					}
+				}
+				add = {
+					value = suppression_base_value
+					multiply = {
+						value = -0.5
+						add = owner.modifier:country_suppression_attraction_factor
+					}
+					desc = "concept_suppressed"
+				}
+			}
+			else = {
+				add = {
+					value = bolstering_base_value
+					multiply = {
+						value = 0.5
+						add = owner.modifier:country_bolster_attraction_factor
+					}
+					desc = "concept_bolstered"
+				}
+			}
+		}
+
+		add = {
+			desc = "URBAN_STATE"
+			value = 10
+			multiply = state.state_urbanization_rate
+		}
+
+		if = {
+			limit = {
+				strata = upper
+			}
+			if = {
+				limit = {
+					is_pop_type = capitalists
+				}
+				add = {
+					value = 15
+					desc = "POP_CAPITALISTS"
+				}
+			}
+			else = {
+				add = {
+					value = 2
+					desc = "UPPER_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = middle
+			}
+			if = {
+				limit = {
+					is_pop_type = shopkeepers
+				}
+				add = {
+					value = 10
+					desc = "POP_SHOPKEEPERS"
+				}
+			}
+			else = {
+				add = {
+					value = 3
+					desc = "MIDDLE_NO_ICON"
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				strata = lower
+			}
+			if = {
+				limit = {
+					is_pop_type = clerks
+				}
+				add = {
+					value = 5
+					desc = "POP_CLERKS"
+				}
+			}
+			else = {
+				add = {
+					value = 1
+					desc = "LOWER_NO_ICON"
+				}
+			}
+		}
+
+		multiply = { # Illiterate pops participate at 1/10 the rate of fully literate pops
+			desc = "POP_LITERACY"
+			value = literacy_rate
+			multiply = 0.9
+			add = 0.10
+		}
+
+		# The soft cap and the example abroad (te_ccm_pop_example_mult): x0.6
+		# with no corpocratic share of world culture, rising with the share
+		# (x1 at 25%), so the movement seldom reaches the support it needs to
+		# form unless the Corpocratic model is strong.
+		if = {
+			limit = {
+				exists = owner
+			}
+			multiply = {
+				value = owner.te_ccm_pop_example_mult
+				desc = "TE_CORPOCRATIC_MODEL_ABROAD"
+			}
+		}
+	}
+
+	revolution = {
+		possible = {
+			political_movement_support >= 0.05
+		}
+
+		weight = {
+			value = 50
+		}
+
+		state_weight = {
+			value = 1
+			add = scope:clout
+			add = { value = this.turmoil divide = 2 }
+			subtract = this.loyalists
+		}
+	}
+
+	secession = {
+		possible = {
+			always = no
+		}
+
+		weight = {
+			value = 1
+		}
+
+		state_weight = {
+			value = 1
+			add = { value = this.turmoil divide = 2 }
+			subtract = this.loyalists
+		}
+	}
+
+	# A state that owns the firms stirs it most. Every other economic system
+	# answers it.
+	additional_radicalism_factors = {
+		owner = {
+			if = {
+				limit = { has_law = law_type:law_command_economy }
+				add = {
+					value = te_ccm_command_economy_activism
+					desc = "TE_LAW_COMMAND_ECONOMY"
+				}
+			}
+		}
+
+		# Vanilla's post-defeat damping, last as in every vanilla ideological
+		# movement. Movement scope: it reads this.days_since_movement_defeated.
+		add = movement_radicalism_suppressed_after_civil_war
+	}
+}

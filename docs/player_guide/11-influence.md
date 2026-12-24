@@ -227,7 +227,8 @@ It is less likely to form than most movements while the model holds little of
 world culture. Once the model holds more than 5%, the movement becomes likelier
 to form in every country with Central Archives, and pops everywhere join it
 more readily, the more so the larger the share. It is likelier still in a
-country that trails a leading cultural power running Technocracy.
+country that trails a leading cultural power running Technocracy. The Corpocratic
+model has its own movement too, which works the same way from Corporate Charters.
 
 ### Cultural programs
 

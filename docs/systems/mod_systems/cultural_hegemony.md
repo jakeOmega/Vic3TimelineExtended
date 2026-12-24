@@ -48,6 +48,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
   - Technocratic → technocratic (the mod's own movement, since 2026-12-04: § The Technocratic Movement) → positivist → transhumanist. All three approve of Technocracy; the modernizers, the second fallback until then, have no stance on it.
   - Republican → radical → liberal → modernizer
   - Developmentalist Junta → modernizer → land reform → labor
+  - Corpocratic → corpocratic (the mod's own, § The Corpocratic Movement) → anti-communist, the one other movement that approves of Proprietary Citizenship
 - **Baseline (constant).** Every rebuild (about every 6 months: 180-day lock, the yearly pulse and war-end rebuilds), `ch_refresh_baseline_model_pressure` runs on every JE holder:
   - It strips `ch_hegemon_model_pressure` and `_weak` from all movements.
   - It then re-applies them non-decaying for 13 months where the country carries the Foreign Cultural Benchmark (`ch_trails_hegemon`), with `multiplier = ch_model_pressure_mult`.
@@ -232,3 +233,14 @@ Worked: with no technocratic power, or a few small ones at 5% of world culture o
 **Abroad, once it exists.** It is the Technocratic model's primary movement in `ch_apply_hegemon_movement_pressure` (above), so the baseline pressure, events 7, 15 and 18 to 20, and Covert Ideological Subversion reach it first.
 
 **Elsewhere.** The AI's progressive agenda lists it as pro (`ai.md` § AI Coverage of the Mod's Content). Private Actors maps it to the Reform league at base militancy 3, the positivists' (`private_actors_config.ORG_ARCHETYPE`, `ORG_BASE`); slice D builds that kind. It has no registered pop-support modifier, so firms' money doesn't move it, as with the Environmental Movement. The movements probe gives it code 46. Tests: `test_technocratic_movement.py`. Play-test: `docs/testing/cultural-hegemony-playtest.md` § The Technocratic Movement.
+
+## The Corpocratic Movement
+
+`movement_corpocratic` (2026-12-24, approved by the owner with the Corpocratic model) is the Technocratic Movement's twin: the same creation weight, soft cap on pop support and figures (`te_ccm_*`, `te_corpocratic_movement_values.txt`), read off the Corpocratic model's share of world culture and code 16. Without a corpocratic power it is rare. None of it has been tried in game. What differs:
+
+- **It wants two laws,** Neocameralism and Proprietary Citizenship (`ideology_corpocratic_movement`). Republics are neutral, since one can be Corpocratic itself; a Corporate State, where companies serve the nation, is disapproved. It disbands only when both laws are in force (`te_ccm_demand_met`), not when the country becomes Corpocratic.
+- **It forms with Corporate Charters,** which unlocks Proprietary Citizenship. Neocameralism waits for Marketing Research. Its weight's three technologies are Corporate Management, Modern Financial Instruments and Marketing Research.
+- **Who joins:** capitalists most, then shopkeepers and clerks. Its leaders hold the Corporate ideology (`ideology_corporate`), the one a ruler must hold for the AI to want Neocameralism (`ai_will_do`).
+- **Command Economy** adds activism, in place of Hereditary Bureaucrats.
+- **One switch.** `te_corpocratic_model_on` (`cultural_hegemony_triggers.txt`) set to `always = no` stops it forming and disbands any that exist, along with the model and the bloc principles.
+- **Elsewhere.** On no AI agenda's list (every score is under 20, `ai.md`). Private Actors hosts it as a Reform league, base militancy 3. Movement number 48. Tests: `test_corpocratic_movement.py`.

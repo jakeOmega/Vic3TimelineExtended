@@ -1,0 +1,561 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: script values
+#  Design: docs/superpowers/specs/2026-12-24-legislature-design.md
+#
+#  Seats are held by interest groups (var:te_leg_seats on the group), and a
+#  party's are its members' sum. A LEAN runs from -100 (all against the bill)
+#  to 100 (all for it).
+# ======================================================================
+
+# ---- The count ----
+
+# Interest-group scope. What a group's clout is worth in seats. The engine
+# gives script no party vote share; clout after an election already holds the
+# votes. te_leg_winner: a member of the largest party under First Past the Post.
+te_leg_seat_weight = {
+	value = ig_clout
+	if = {
+		limit = { has_party = no }
+		multiply = 0.5
+	}
+	else_if = {
+		limit = { has_variable = te_leg_winner }
+		multiply = 1.25
+	}
+	min = 0
+}
+
+# Country scope.
+te_leg_total_weight = {
+	value = 0
+	every_interest_group = { add = te_leg_seat_weight }
+	min = 0.001
+}
+
+# Country scope. One Newton step toward the cube root of the population in
+# thousands (var:te_leg_root holds the last guess).
+te_leg_root_step = {
+	value = total_population
+	divide = 1000
+	divide = var:te_leg_root
+	divide = var:te_leg_root
+	add = var:te_leg_root
+	add = var:te_leg_root
+	divide = 3
+	min = 1
+}
+
+# Country scope. The seats to share out: the cube root of the population.
+te_leg_target_size = {
+	value = var:te_leg_root
+	multiply = 10
+	min = 40
+	max = 750
+	round = yes
+}
+
+# Interest-group scope, during the count.
+te_leg_seats_won = {
+	value = te_leg_seat_weight
+	multiply = owner.var:te_leg_target
+	divide = owner.var:te_leg_weight
+	round = yes
+}
+
+# Country scope. The seats the groups hold.
+te_leg_seats_held = {
+	value = 0
+	every_interest_group = {
+		limit = { has_variable = te_leg_seats }
+		add = var:te_leg_seats
+	}
+}
+
+# Country scope. Above 0 when under half the size is held.
+te_leg_seats_missing = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_size }
+		add = var:te_leg_size
+		multiply = 0.5
+		subtract = te_leg_seats_held
+	}
+}
+
+# Country scope. How far rounding left the count from its target (self-check).
+te_leg_count_gap = {
+	value = te_leg_seats_held
+	subtract = te_leg_target_size
+	if = {
+		limit = { te_leg_seats_held < te_leg_target_size }
+		multiply = -1
+	}
+}
+
+# Country scope. The government benches, in seats and in percent.
+te_leg_gov_seats = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			has_variable = te_leg_seats
+			is_in_government = yes
+		}
+		add = var:te_leg_seats
+	}
+}
+
+te_leg_gov_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_size }
+		add = te_leg_gov_seats
+		multiply = 100
+		divide = var:te_leg_size
+	}
+}
+
+# Country scope. Months since the count.
+te_leg_age = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_count_month }
+		add = te_history_month_index
+		subtract = var:te_leg_count_month
+	}
+	min = 0
+}
+
+# Country scope. The points of clout the government's groups have gained since
+# the count: what an election now would add to their seats.
+te_leg_drift = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			has_variable = te_leg_clout
+			is_in_government = yes
+		}
+		add = ig_clout
+		subtract = var:te_leg_clout
+	}
+	multiply = 100
+}
+
+# ---- The lean on a bill ----
+
+# Interest-group scope, while the owner enacts a law.
+te_leg_stance = {
+	value = 0
+	if = {
+		limit = {
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value > approve
+			}
+		}
+		add = 80
+	}
+	else_if = {
+		limit = {
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value > neutral
+			}
+		}
+		add = 50
+	}
+	else_if = {
+		limit = {
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value < disapprove
+			}
+		}
+		add = -80
+	}
+	else_if = {
+		limit = {
+			law_enactment_stance = {
+				law = owner.currently_enacting_law.type
+				value < neutral
+			}
+		}
+		add = -50
+	}
+}
+
+te_leg_side = {
+	value = -10
+	if = {
+		limit = { is_in_government = yes }
+		add = 20
+	}
+}
+
+# Party scope. The members' stored stances, by seats.
+te_leg_party_seats = {
+	value = 0
+	every_member = {
+		limit = { has_variable = te_leg_seats }
+		add = var:te_leg_seats
+	}
+}
+
+te_leg_party_mean = {
+	value = 0
+	every_member = {
+		limit = {
+			has_variable = te_leg_seats
+			has_variable = te_leg_st
+		}
+		add = {
+			value = var:te_leg_st
+			multiply = var:te_leg_seats
+		}
+	}
+	divide = {
+		value = te_leg_party_seats
+		min = 1
+	}
+}
+
+# Interest-group scope. 40% of the way from its own stance to its party's.
+te_leg_party_line = {
+	value = 0
+	if = {
+		limit = {
+			has_party = yes
+			has_variable = te_leg_st
+			party = { te_leg_party_seats > 0 }
+		}
+		add = party.te_leg_party_mean
+		subtract = var:te_leg_st
+		multiply = 0.4
+	}
+}
+
+# Interest-group scope. The lean before the government works the bill.
+te_leg_base_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_st }
+		add = var:te_leg_st
+	}
+	add = te_leg_side
+	add = ig_approval
+	add = te_leg_party_line
+}
+
+# Interest-group scope. What the government's own moves add.
+te_leg_worked = {
+	value = 0
+	if = {
+		limit = {
+			is_in_government = yes
+			owner = { has_variable = te_leg_whip }
+		}
+		add = te_leg_whip_lean
+	}
+	if = {
+		limit = {
+			is_in_government = yes
+			owner = { has_variable = te_leg_stake }
+		}
+		add = owner.te_leg_stake_lean
+	}
+	if = {
+		limit = { has_variable = te_leg_deal }
+		add = te_leg_deal_lean
+	}
+}
+
+# Interest-group scope. Both, once te_leg_base is stored.
+te_leg_raw_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_base }
+		add = var:te_leg_base
+	}
+	add = te_leg_worked
+}
+
+te_leg_whip_lean = 40
+te_leg_deal_lean = 60
+
+# Country scope.
+te_leg_stake_lean = {
+	value = 30
+	if = {
+		limit = { te_leg_presidential = yes }
+		multiply = 0.5
+	}
+}
+
+# Interest-group scope. The lean as last refreshed.
+te_leg_lean = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_raw }
+		add = var:te_leg_raw
+	}
+	min = -100
+	max = 100
+}
+
+te_leg_lean_base = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_base }
+		add = var:te_leg_base
+	}
+	min = -100
+	max = 100
+}
+
+# Interest-group scope. The bench's votes for the bill, and against it.
+te_leg_ayes = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_seats }
+		add = te_leg_lean
+		add = 100
+		multiply = var:te_leg_seats
+		divide = 200
+	}
+	round = yes
+}
+
+te_leg_noes = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_seats }
+		add = var:te_leg_seats
+		subtract = te_leg_ayes
+	}
+}
+
+# ---- The division ----
+
+# Country scope.
+te_leg_ayes_total = {
+	value = 0
+	every_interest_group = { add = te_leg_ayes }
+}
+
+te_leg_noes_total = {
+	value = 0
+	every_interest_group = { add = te_leg_noes }
+}
+
+# Country scope. The mean lean, by seats.
+te_leg_margin = {
+	value = 0
+	every_interest_group = {
+		limit = { has_variable = te_leg_seats }
+		add = {
+			value = te_leg_lean
+			multiply = var:te_leg_seats
+		}
+	}
+	divide = {
+		value = te_leg_seats_held
+		min = 1
+	}
+}
+
+# Country scope. The mean lean by today's clout, before any whip or deal: what
+# vanilla's own chance already counts.
+te_leg_country_margin = {
+	value = 0
+	every_interest_group = {
+		add = {
+			value = te_leg_lean_base
+			multiply = ig_clout
+		}
+	}
+}
+
+# Country scope. How far the chamber stands from the country.
+te_leg_edge = {
+	value = te_leg_margin
+	subtract = te_leg_country_margin
+}
+
+# Country scope. Percentage points on the enactment success chance, and
+# te_leg_division's multiplier.
+te_leg_effect = {
+	value = te_leg_edge
+	multiply = te_leg_points_per_edge
+	min = te_leg_effect_floor
+	max = te_leg_effect_cap
+}
+
+te_leg_points_per_edge = 0.4
+te_leg_effect_cap = 15
+te_leg_effect_floor = -15
+
+# ---- What a move would gain, in points, before it is made ----
+
+# Country scope.
+te_leg_whip_gain = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			has_variable = te_leg_raw
+			has_variable = te_leg_seats
+			is_in_government = yes
+		}
+		add = {
+			value = var:te_leg_raw
+			add = te_leg_whip_lean
+			min = -100
+			max = 100
+			subtract = te_leg_lean
+			multiply = var:te_leg_seats
+		}
+	}
+	divide = {
+		value = te_leg_seats_held
+		min = 1
+	}
+	add = te_leg_edge
+	multiply = te_leg_points_per_edge
+	min = te_leg_effect_floor
+	max = te_leg_effect_cap
+	subtract = te_leg_effect
+}
+
+te_leg_stake_gain = {
+	value = 0
+	every_interest_group = {
+		limit = {
+			has_variable = te_leg_raw
+			has_variable = te_leg_seats
+			is_in_government = yes
+		}
+		add = {
+			value = var:te_leg_raw
+			add = owner.te_leg_stake_lean
+			min = -100
+			max = 100
+			subtract = te_leg_lean
+			multiply = var:te_leg_seats
+		}
+	}
+	divide = {
+		value = te_leg_seats_held
+		min = 1
+	}
+	add = te_leg_edge
+	multiply = te_leg_points_per_edge
+	min = te_leg_effect_floor
+	max = te_leg_effect_cap
+	subtract = te_leg_effect
+}
+
+# Interest-group scope.
+te_leg_deal_gain = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_raw
+			has_variable = te_leg_seats
+		}
+		add = var:te_leg_raw
+		add = te_leg_deal_lean
+		min = -100
+		max = 100
+		subtract = te_leg_lean
+		multiply = var:te_leg_seats
+		divide = {
+			value = owner.te_leg_seats_held
+			min = 1
+		}
+	}
+	add = owner.te_leg_edge
+	multiply = te_leg_points_per_edge
+	min = te_leg_effect_floor
+	max = te_leg_effect_cap
+	subtract = owner.te_leg_effect
+}
+
+# ---- Prices ----
+
+# Country scope. A tenth of produced authority, at least 50, while the bill runs.
+te_leg_whip_authority = {
+	value = produced_authority
+	multiply = 0.1
+	min = 50
+	round = yes
+}
+
+# Country scope. The AI whips only with twice the price to spare.
+te_leg_ai_authority_to_spare = {
+	value = te_leg_whip_authority
+	multiply = 2
+}
+
+# Interest-group scope. 2% of yearly GDP times its share of the seats, doubled
+# for each deal already struck on this bill.
+te_leg_deal_price = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_seats
+			owner = { has_variable = te_leg_size }
+		}
+		add = owner.gdp
+		multiply = 0.02
+		multiply = var:te_leg_seats
+		divide = owner.var:te_leg_size
+	}
+	if = {
+		limit = { owner = { has_variable = te_leg_deals } }
+		if = {
+			limit = { owner = { var:te_leg_deals >= 1 } }
+			multiply = 2
+		}
+		if = {
+			limit = { owner = { var:te_leg_deals >= 2 } }
+			multiply = 2
+		}
+		if = {
+			limit = { owner = { var:te_leg_deals >= 3 } }
+			multiply = 2
+		}
+		if = {
+			limit = { owner = { var:te_leg_deals >= 4 } }
+			multiply = 2
+		}
+	}
+}
+
+# Country scope. The legitimacy a dissolution costs: 20 the day after a count,
+# falling evenly to 2 at three years.
+te_leg_dissolve_cost = {
+	value = te_leg_age
+	multiply = -0.5
+	add = 20
+	min = 2
+	if = {
+		limit = { te_leg_presidential = yes }
+		multiply = 1.5
+	}
+	round = yes
+}
+
+# Country scope. The legitimacy a staked bill pays if it passes: 10 at a success
+# chance of 20% or less when staked, none at 60% or more.
+te_leg_stake_reward = {
+	value = 0.6
+	subtract = enactment_chance
+	multiply = 25
+	min = 0
+	max = 10
+	round = yes
+}
+
+# Country scope. What it costs if it fails: never less than dissolving.
+te_leg_stake_loss = {
+	value = te_leg_dissolve_cost
+	min = 15
+}

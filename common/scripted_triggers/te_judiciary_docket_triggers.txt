@@ -1,0 +1,203 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): scripted triggers (country scope)
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# THE SWITCH. always = no leaves the docket out: no case is filed, the National
+# Politics tab draws no Landmark Cases section, and the monthly pulse takes away
+# what a save holds (te_jud_lc_monthly). Set it to always = yes to turn it on.
+te_jud_landmark_docket_on = {
+	always = no
+}
+
+# The courts that can hear a landmark case: judges who decide by law, whom the
+# executive can't ignore (not a paper court, not a packed one).
+te_jud_lc_court_hears = {
+	OR = {
+		has_law = law_type:law_statutory_courts
+		has_law = law_type:law_constitutional_review
+		has_law = law_type:law_judicial_supremacy
+		has_law = law_type:law_algorithmic_jurisprudence
+	}
+	NOT = { te_jud_paper_court = yes }
+}
+
+# A case may be filed. The score is read here only: a case already filed goes on
+# below 30, so leaning on the judges can't end it. Three years pass after a
+# ruling, and a forced law or a docket case (te_jud_case_filed) comes first.
+te_jud_lc_can_file = {
+	te_jud_landmark_docket_on = yes
+	NOT = { is_revolutionary = yes }
+	te_jud_lc_court_hears = yes
+	has_variable = te_judicial_independence
+	var:te_judicial_independence >= 30
+	NOT = { has_variable = te_jud_lc_case }
+	NOT = { has_variable = te_jud_case_filed }
+	trigger_if = {
+		limit = { has_variable = te_jud_lc_last }
+		te_jud_lc_since_last >= 36
+	}
+}
+
+# What each case is about still stands. False: a case before the court is moot,
+# and a precedent has nothing left to govern.
+te_jud_lc_subject_strike = {
+	OR = {
+		has_law = law_type:law_right_to_associate
+		has_law = law_type:law_sectoral_bargaining
+	}
+}
+
+te_jud_lc_subject_dossier = {
+	always = yes
+}
+
+te_jud_lc_subject_trust = {
+	has_law = law_type:law_trust_busting
+}
+
+te_jud_lc_subject_gold = {
+	has_law = law_type:law_fiat_currency
+}
+
+te_jud_lc_subject_seizure = {
+	always = yes
+}
+
+te_jud_lc_subject_schools = {
+	OR = {
+		has_law = law_type:law_racial_segregation
+		has_law = law_type:law_minority_rights_discrimination
+		has_law = law_type:law_minority_rights_ghettoization
+	}
+}
+
+te_jud_lc_subject_archive = {
+	OR = {
+		has_law = law_type:law_protected_speech
+		has_law = law_type:law_right_of_assembly
+	}
+	OR = {
+		has_law = law_type:law_state_secrets
+		has_law = law_type:law_informal_government_secrecy
+	}
+}
+
+te_jud_lc_subject_title = {
+	always = yes
+}
+
+te_jud_lc_subject_climate = {
+	has_game_rule = global_warming_enabled
+}
+
+te_jud_lc_subject_warrant = {
+	OR = {
+		has_law = law_type:law_minimal_privacy_protection
+		has_law = law_type:law_intrusive_surveillance
+	}
+}
+
+te_jud_lc_subject_formula = {
+	has_law = law_type:law_algorithmic_jurisprudence
+}
+
+te_jud_lc_subject_shift = {
+	has_law = law_type:law_unrestricted_automation
+}
+
+# The case before the court is moot (te_jud_lc_monthly, until the court rules).
+te_jud_lc_moot = {
+	OR = {
+		NOT = { te_jud_lc_court_hears = yes }
+		AND = {
+			var:te_jud_lc_case ?= 1
+			NOT = { te_jud_lc_subject_strike = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 3
+			NOT = { te_jud_lc_subject_trust = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 4
+			NOT = { te_jud_lc_subject_gold = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 6
+			NOT = { te_jud_lc_subject_schools = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 7
+			NOT = { te_jud_lc_subject_archive = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 9
+			NOT = { te_jud_lc_subject_climate = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 10
+			NOT = { te_jud_lc_subject_warrant = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 11
+			NOT = { te_jud_lc_subject_formula = yes }
+		}
+		AND = {
+			var:te_jud_lc_case ?= 12
+			NOT = { te_jud_lc_subject_shift = yes }
+		}
+	}
+}
+
+# A claim against the state: the judges' independence and a war weigh on it, and
+# the government may lean on the judges or defy the ruling.
+te_jud_lc_state_case = {
+	OR = {
+		var:te_jud_lc_case ?= 2 # dossier
+		var:te_jud_lc_case ?= 4 # gold
+		var:te_jud_lc_case ?= 5 # seizure
+		var:te_jud_lc_case ?= 6 # schools
+		var:te_jud_lc_case ?= 7 # archive
+		var:te_jud_lc_case ?= 8 # title
+		var:te_jud_lc_case ?= 9 # climate
+		var:te_jud_lc_case ?= 10 # warrant
+		var:te_jud_lc_case ?= 11 # formula
+	}
+}
+
+# A claim of right, which a court with the last word on the constitution favors.
+te_jud_lc_rights_case = {
+	OR = {
+		var:te_jud_lc_case ?= 6 # schools
+		var:te_jud_lc_case ?= 7 # archive
+		var:te_jud_lc_case ?= 8 # title
+		var:te_jud_lc_case ?= 10 # warrant
+	}
+}
+
+# KEY's answer in force, by what became of the ruling (te_jud_lc_side_<key>):
+#   1 upheld and obeyed        2 refused, and it stands
+#   3 refused, then granted by statute
+#   4 upheld, then reversed by statute
+#   5 upheld and defied        6 upheld, and the court packed (nothing in force)
+# The claim's side is the law of the land on 1 and 3, the other side's on 2, 4 and 5.
+te_jud_lc_up_in_force = {
+	te_jud_landmark_docket_on = yes
+	OR = {
+		var:te_jud_lc_side_$KEY$ ?= 1
+		var:te_jud_lc_side_$KEY$ ?= 3
+	}
+	te_jud_lc_left_$KEY$ > 0
+	te_jud_lc_subject_$KEY$ = yes
+}
+
+te_jud_lc_no_in_force = {
+	te_jud_landmark_docket_on = yes
+	OR = {
+		var:te_jud_lc_side_$KEY$ ?= 2
+		var:te_jud_lc_side_$KEY$ ?= 4
+		var:te_jud_lc_side_$KEY$ ?= 5
+	}
+	te_jud_lc_left_$KEY$ > 0
+	te_jud_lc_subject_$KEY$ = yes
+}

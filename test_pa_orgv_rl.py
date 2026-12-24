@@ -5,7 +5,7 @@ The kit by stage and the 301 list are test_pa_orgv.py's (KIT, VERB_LISTS); the l
 probe tiers and counters are test_pa_orgv_c.py's; the types with no locals (LC_NO_LOCALS) test_pa_locals.py's; the
 generated Demand's model with the Civil Rights entry running test_pa_od_best.py's. Pinned here:
 
-- the hosting: the design's fifteen types and the technocratic one, each a Reform league, hosted and built;
+- the hosting: the design's fifteen types, the technocratic one and the corpocratic one, each a Reform league, hosted and built;
 - the Boycott of a firm that funds against its Demand: its target is a firm whose open side money is against the law
   being enacted, only while that law is the league's Demand, the one that spends most, and the Union's Boycott's hit
   with the league's own line (444);
@@ -50,11 +50,12 @@ GEN_VALUES = "common/script_values/te_pa_gen_values.txt"
 MISC_LOC = "localization/english/te_miscellaneous_l_english.yml"
 CONCEPT_LOC = "localization/english/te_concepts_l_english.yml"
 
-# The design's fifteen (§ 7.2's table, slice D) and the technocratic type the mod added after it.
+# The design's fifteen (§ 7.2's table, slice D) and the two types the mod added after it.
 REFORM = ("movement_anti_slavery", "movement_royalist_constitutional", "movement_liberal", "movement_radical",
           "movement_positivist", "movement_utilitarian", "movement_land_reform", "movement_feminist",
           "movement_modernizer", "movement_corporatist", "movement_minority_rights", "movement_environmental",
-          "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic")
+          "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic",
+          "movement_corpocratic")
 CIVIL_RIGHTS_LAWS = ("law_multicultural", "law_minority_rights_protection", "law_minority_rights_affirmative_action")
 
 
@@ -71,7 +72,7 @@ def loc_keys(rel: str) -> set:
 
 
 class HostingTest(unittest.TestCase):
-    def test_the_sixteen_types_are_reform_leagues(self):
+    def test_the_seventeen_types_are_reform_leagues(self):
         self.assertEqual(tuple(cfg.ORG_REFORM_D), REFORM)
         for movement in REFORM:
             with self.subTest(movement=movement):

@@ -104,9 +104,11 @@ class MovementListTests(unittest.TestCase):
                 self.assertEqual(pro & anti, set())
 
     def test_every_mod_movement_is_placed_somewhere(self):
-        self.assertEqual(len(self.movements), 5)
+        # The Corpocratic Movement is on no list on purpose: every agenda scores it under 20 either way (ai.md)
+        unplaced = {"movement_corpocratic"}
+        self.assertEqual(len(self.movements), 6)
         placed = set().union(*(pro | anti for pro, anti in PLACEMENT.values()))
-        self.assertEqual(placed, set(self.movements),
+        self.assertEqual(placed, set(self.movements) - unplaced,
                          "a movement the mod defines is on no agenda's list (or a listed one is gone)")
 
     def test_each_placement_agrees_with_the_alignment_score(self):

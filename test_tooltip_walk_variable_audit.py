@@ -95,6 +95,37 @@ class SetThenReadTests(unittest.TestCase):
         self.assertEqual(_flags(r), [(SGUIS, 5, "global_var:x_g")])
 
 
+class SharedCallTests(unittest.TestCase):
+    """A call is walked once and its walk shared by the calls it holds for: same arguments, scope and saved scopes read."""
+
+    EFFECT = "x_read = {\n\tif = { limit = { scope:x_who.var:x_a > 1 } add_treasury = 1 }\n}\n"
+
+    def flagged(self, first: str, second: str) -> list[int]:
+        r = _run({SGUIS: _sgui(f"\t\t{first} = {{ save_scope_as = x_who }}\n"
+                               "\t\tx_read = yes\n"
+                               f"\t\t{second} = {{ save_scope_as = x_who }}\n"
+                               "\t\tcapital = { set_variable = { name = x_a value = 2 } }\n"
+                               "\t\tx_read = yes"), EFFECTS: self.EFFECT})
+        return _flags(r)
+
+    def test_a_walk_is_not_shared_across_another_saved_scope(self):
+        self.assertEqual(self.flagged("owner", "capital"), [(EFFECTS, 2, "var:x_a")])
+        self.assertEqual(self.flagged("capital", "owner"), [])
+
+    def test_a_shared_walk_still_checks_what_its_caller_wrote(self):
+        self.assertEqual(self.flagged("capital", "capital"), [(EFFECTS, 2, "var:x_a")])
+
+    def test_a_scope_a_helper_saves_reaches_the_next_call_each_time(self):
+        """The second x_mark walks nothing (its walk is shared), and must still move x_who off the owner."""
+        r = _run({SGUIS: _sgui("\t\tcapital = { x_mark = yes }\n"
+                               "\t\towner = { save_scope_as = x_who }\n"
+                               "\t\tcapital = { x_mark = yes }\n"
+                               "\t\tx_read = yes"),
+                  EFFECTS: "x_mark = {\n\tset_variable = { name = x_a value = 2 }\n\tsave_scope_as = x_who\n}\n"
+                           + self.EFFECT})
+        self.assertEqual(_flags(r), [(EFFECTS, 6, "var:x_a")])
+
+
 class GuardTests(unittest.TestCase):
     def test_a_has_variable_guard_holds(self):
         r = _run({SGUIS: _sgui("\t\tset_variable = { name = x_a value = 2 }\n"
