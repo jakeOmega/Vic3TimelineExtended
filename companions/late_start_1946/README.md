@@ -3,6 +3,9 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 `python3 companions/late_start_1946/tools/build_mod.py OUT` writes it to the mod folder `OUT`.
 
+How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
+same change.
+
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
 lacks, so the build copies the English into the ten other languages every time. Don't copy this folder by hand, and never
 commit another language's folder. A translation waits until the events are settled.
@@ -41,6 +44,10 @@ played it without a crash, the longest to January 1954.
 `tools/build_economy.py` turns `data/economy/` into populations and buildings.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
+
+`data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
+from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
 
 ## Public services, debt and gold
 

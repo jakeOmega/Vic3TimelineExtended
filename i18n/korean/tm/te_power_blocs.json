@@ -303,6 +303,14 @@
   "en": "The [concept_power_bloc] stands for the workers' state. Trade unions gain clout in every member, heavy industry produces more and state enterprises pay more to the treasury.\\n\\n$te_pb_regime_swap_note$",
   "ko": "[concept_power_bloc]은 노동자의 국가를 표방합니다. 모든 회원국에서 노동조합의 정치력이 커지고, 중공업 생산이 늘며, 국영 기업이 국고에 더 많이 납입합니다.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_corpocratic": {
+  "en": "Shareholder Compact",
+  "ko": "주주 협약"
+ },
+ "principle_group_regime_corpocratic_desc": {
+  "en": "The [concept_power_bloc] stands for government by those who own the state. The industrialists gain clout in every member, capitalists reinvest more and firms sell abroad more easily. From tier III people react more strongly when their standard of living rises or falls.\\n\\n$te_pb_regime_swap_note$",
+  "ko": "[concept_power_bloc]은 국가를 소유한 이들의 통치를 표방합니다. 모든 회원국에서 기업가의 정치력이 커지고, 자본가의 재투자가 늘며, 회사가 해외에 더 쉽게 팝니다. III단계부터 사람들은 생활 수준의 오르내림에 더 강하게 반응합니다.\\n\\n$te_pb_regime_swap_note$"
+ },
  "principle_group_regime_fascist": {
   "en": "National Rebirth",
   "ko": "민족 부흥"
@@ -311,6 +319,14 @@
   "en": "The [concept_power_bloc] stands for the nation in arms. The armed forces gain clout in every member, more men can be conscripted and arms cost the state less.\\n\\n$te_pb_regime_swap_note$",
   "ko": "[concept_power_bloc]은 무장한 민족을 표방합니다. 모든 회원국에서 군부의 정치력이 커지고, 더 많은 사람을 징병할 수 있으며, 국가의 무기 비용이 줄어듭니다.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_house_of_wisdom": {
+  "en": "House of Wisdom",
+  "ko": "지혜의 집"
+ },
+ "principle_group_regime_house_of_wisdom_desc": {
+  "en": "The [concept_power_bloc] stands for learning under one faith, with Baghdad's scholars at its head. The intelligentsia gains clout in every member, the devout approve, society research goes faster and [concept_technology_spread] runs wider.\\n\\n$te_pb_regime_variant_note_technocratic$",
+  "ko": "[concept_power_bloc]은 바그다드의 학자들을 정점으로 한 신앙 아래의 학문을 표방합니다. 모든 회원국에서 지식인의 정치력이 커지고, 종교인이 찬성하며, 사회 연구가 빨라지고 [concept_technology_spread]가 더 널리 퍼집니다.\\n\\n$te_pb_regime_variant_note_technocratic$"
+ },
  "principle_group_regime_liberal": {
   "en": "Liberal Order",
   "ko": "자유주의 질서"
@@ -318,6 +334,14 @@
  "principle_group_regime_liberal_desc": {
   "en": "The [concept_power_bloc] stands for government by consent. Members draw more migrants, their political movements make more loyalists and a weak government angers fewer people.\\n\\n$te_pb_regime_swap_note$",
   "ko": "[concept_power_bloc]은 동의에 의한 통치를 표방합니다. 회원국은 더 많은 이민자를 끌어들이고, 정치 운동에서 충성파가 더 많이 생기며, 허약한 정부에 분노하는 사람이 줄어듭니다.\\n\\n$te_pb_regime_swap_note$"
+ },
+ "principle_group_regime_mandate_of_heaven": {
+  "en": "Mandate of Heaven",
+  "ko": "천명"
+ },
+ "principle_group_regime_mandate_of_heaven_desc": {
+  "en": "The [concept_power_bloc] stands under a Son of Heaven. Its thrones hold more [concept_legitimacy] than any other crowns and their officials more [concept_bureaucracy], but no court is safe from losing Heaven's favor.\\n\\n$te_pb_regime_variant_note_monarchist$",
+  "ko": "[concept_power_bloc]은 천자를 받듭니다. 그 왕좌는 다른 어느 왕관보다 큰 [concept_legitimacy]을, 그 관리들은 더 많은 [concept_bureaucracy]을 지니지만, 어느 조정도 천명을 잃을 위험에서 안전하지 않습니다.\\n\\n$te_pb_regime_variant_note_monarchist$"
  },
  "principle_group_regime_monarchist": {
   "en": "Concert of Crowns",
@@ -351,6 +375,14 @@
   "en": "The [concept_power_bloc] stands for rule under one faith. The devout gain clout in every member, conversion to the state religion goes faster and governments hold more [concept_authority].\\n\\n$te_pb_regime_swap_note$",
   "ko": "[concept_power_bloc]은 하나의 신앙에 의한 통치를 표방합니다. 모든 회원국에서 종교인의 정치력이 커지고, 국교로의 개종이 빨라지며, 정부가 더 많은 [concept_authority]를 지닙니다.\\n\\n$te_pb_regime_swap_note$"
  },
+ "principle_group_regime_universal_see": {
+  "en": "The Universal See",
+  "ko": "보편 성좌"
+ },
+ "principle_group_regime_universal_see_desc": {
+  "en": "The [concept_power_bloc] stands under the Pope in Rome. Conversion to the state religion goes faster in every member, governments hold more [concept_authority], and countries of one faith listen to each other more readily.\\n\\n$te_pb_regime_variant_note_theocratic$",
+  "ko": "[concept_power_bloc]은 로마의 교황을 받듭니다. 모든 회원국에서 국교로의 개종이 빨라지고, 정부가 더 많은 [concept_authority]를 지니며, 같은 신앙의 국가들은 서로의 말에 더 귀를 기울입니다.\\n\\n$te_pb_regime_variant_note_theocratic$"
+ },
  "principle_group_rural": {
   "en": "Rural Development",
   "ko": "농촌 개발"
@@ -366,6 +398,14 @@
  "principle_group_technology_controls_desc": {
   "en": "The [concept_power_bloc] keeps what its members know among its members: no $science_aid$ leaves the bloc, members guard their research against foreign spies, and from tier III the leader can cut a rival's [concept_technology_spread].",
   "ko": "[concept_power_bloc]은 회원국이 아는 것을 회원국 안에만 둡니다. $science_aid$는 블록 밖으로 나가지 않고, 회원국은 외국 첩자로부터 연구를 지키며, III단계부터 대표국이 경쟁국의 [concept_technology_spread]를 차단할 수 있습니다."
+ },
+ "principle_group_tianxia": {
+  "en": "Tianxia",
+  "ko": "천하"
+ },
+ "principle_group_tianxia_desc": {
+  "en": "All under heaven looks to the [concept_power_bloc_leader]. Its [concept_influence] and [concept_prestige] rise with the courts that send it envoys, and its [Concept('concept_subject', '$concept_subjects|q$')] grow less restless.",
+  "ko": "천하가 [concept_power_bloc_leader]을 우러러봅니다. 사절을 보내는 조정이 늘수록 그 [concept_influence]과 [concept_prestige]이 커지고, 그 [Concept('concept_subject', '$concept_subjects|q$')]의 불만이 줄어듭니다."
  },
  "principle_group_urban_planning": {
   "en": "Urban Planning",

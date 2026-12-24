@@ -7,7 +7,7 @@ agrarian,FRA,te_party_independents_and_peasants,1951,,CNIP
 agrarian,HUN,te_party_smallholders,1930,,The Independent Smallholders
 agrarian,NOR,te_party_centre,1959,,The Farmers' Party's later name
 agrarian,ROM,te_party_national_peasants,1926,,The Peasants' Party after its merger
-agrarian,SWE,te_party_centre,1957,,The Farmers' League's later name
+agrarian,SWE,te_party_centre,1958,,The Farmers' League's later name
 agrarian,SWI,te_party_swiss_peoples,1971,,SVP
 agrarian,SWI,te_party_farmers_traders_independents,1936,,BGB
 agrarian,USA,te_party_farmer_labor,1918,,The People's Party was gone by 1908
@@ -29,9 +29,10 @@ conservative,BRZ,party_social_democrats,1945,republic,PSD of 1945: the conservat
 conservative,CAN,party_conservative,2003,,
 conservative,CAN,te_party_progressive_conservative,1942,,
 conservative,CZH,te_party_civic_democratic,1991,not_single_party,ODS
-conservative,DEN,te_party_conservative_peoples,1915,,Højre's successor
+conservative,DEN,te_party_conservative_peoples,1916,,Højre's successor
 conservative,FIN,te_party_national_coalition,1918,,
 conservative,FRA,te_party_the_republicans,2015,republic,
+conservative,FRA,te_party_union_popular_movement,2002,republic,UMP
 conservative,FRA,te_party_rally_for_the_republic,1976,republic,RPR
 conservative,FRA,te_party_rally_of_the_french_people,1947,republic,RPF
 conservative,FRA,te_party_republican_federation,1903,republic,
@@ -42,7 +43,7 @@ conservative,german,te_party_german_conservative,1876,,
 conservative,GRE,te_party_new_democracy,1974,,
 conservative,GRE,te_party_national_radical_union,1956,,
 conservative,GRE,party_peoples_party,1920,,
-conservative,HUN,te_party_democratic_forum,1988,not_single_party,MDF
+conservative,HUN,te_party_democratic_forum,1987,not_single_party,MDF
 conservative,IRE,te_party_fianna_fail,1926,,
 conservative,ITA,te_party_forza_italia,1994,republic,
 conservative,ITA,te_party_monarchist_national,1946,republic,Once the king is gone
@@ -79,7 +80,7 @@ liberal,CUB,te_party_autentico,1934,,
 liberal,DEN,party_venstre,1870,,
 liberal,FIN,te_party_liberal_peoples,1965,,
 liberal,FRA,te_party_union_for_french_democracy,1978,republic,UDF
-liberal,GBR,party_liberal_democrats,1988,,The merger with the Social Democrats
+liberal,GBR,party_liberal_democrats,1989,,The name of the 1988 merger with the Social Democrats
 liberal,GBR,party_liberal,1860,,The Liberals of 1859; vanilla waits for free trade
 liberal,german,te_party_fdp,1948,not_single_party,
 liberal,german,te_party_german_democratic,1918,,DDP
@@ -97,7 +98,7 @@ liberal,NET,te_party_vvd,1948,,
 liberal,NET,te_party_freedom_league,1921,,
 liberal,PHI,party_liberal,1946,,
 liberal,POL,te_party_civic_platform,2001,not_single_party,
-liberal,POR,party_social_democrats,1974,not_single_party republic,PSD
+liberal,POR,party_social_democrats,1976,not_single_party republic,"PSD, called PPD until then"
 liberal,RUS,te_party_yabloko,1993,republic,
 liberal,SAF,te_party_united,1934,,
 liberal,SAF,te_party_south_african,1911,,
@@ -123,6 +124,7 @@ radical,SPA,te_party_radical_republican,1908,,
 religious,CHL,te_party_christian_democratic,1957,,
 religious,DEN,party_christian_peoples_party,1970,,
 religious,FRA,te_party_popular_republican_movement,1944,republic,MRP
+religious,FRA,te_party_popular_democratic,1924,republic,PDP
 religious,FRA,te_party_popular_liberal_action,1901,republic,ALP
 religious,ITA,te_party_christian_democracy,1943,,DC
 religious,ITA,te_party_italian_peoples,1919,,PPI
@@ -147,7 +149,7 @@ socialist,CHL,te_party_socialist,1933,,
 socialist,FIN,party_social_democrats,1903,,
 socialist,FRA,te_party_socialist,1969,,
 socialist,FRA,te_party_sfio,1905,,
-socialist,GBR,te_party_social_democratic_federation,1881,no_unions,Labour once the unions join
+socialist,GBR,te_party_social_democratic_federation,1884,no_unions,Labour once the unions join
 socialist,GRE,te_party_pasok,1974,,
 socialist,JAP,te_party_japan_socialist,1945,votes_widened,
 socialist,NET,party_labour_party,1946,,PvdA

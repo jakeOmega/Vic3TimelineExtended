@@ -196,8 +196,8 @@
   "ja": "警戒的な関係"
  },
  "ALGORITHMIC_GOVERNANCE_TT_MANDATE": {
-  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up.",
-  "ja": "[concept_legitimacy]は#b アルゴリズム的信任#!を通じて成果に連動します。平均[concept_sol]が[concept_sol_expectations]を上回る1ポイントごとに#v +5#!、下回る1ポイントごとに#v -5#!となり、どちらも最大#v 40#!です。期待が追いつくにつれ、信任はゼロに向けて縮小します。"
+  "en": "[concept_legitimacy] follows results through the #b Algorithmic Mandate#!: #v +5#! for each point that average [concept_sol] runs ahead of [concept_sol_expectations] and #v -5#! for each point it falls behind, up to #v 40#! either way. The mandate shrinks toward nothing as expectations catch up. In a monarchy the crown holds the machine steady (#b Crown and Algorithm#!), and the mandate moves half as far.",
+  "ja": "[concept_legitimacy]は#b アルゴリズム的信任#!を通じて成果に連動します。平均[concept_sol]が[concept_sol_expectations]を上回る1ポイントごとに#v +5#!、下回る1ポイントごとに#v -5#!となり、どちらも最大#v 40#!です。期待が追いつくにつれ、信任はゼロに向けて縮小します。君主制では王冠が機械を安定させ（#b 王冠とアルゴリズム#!）、信任の変動は半分になります。"
  },
  "ANTI_COLONIALIST_COLONIES_HELD": {
   "en": "The country still rules colonies",
@@ -999,9 +999,17 @@
   "en": "Under Anarchy, the law gains the #b Free Federation#! amendment. Delegates act on mandates from below. Therefore, laws pass less often without a [Concept('concept_political_movement','political movement')] behind them. Passing a law a movement backs turns more of its supporters into [Concept('concept_loyalist','loyalists')]. [Concept('concept_bolster','Bolstering')] a movement costs less.",
   "ja": "無政府のもとでは、この法は#b 自由連邦制#!修正を得ます。代表者は下からの委任に基づいて行動します。そのため、後ろ盾となる[Concept('concept_political_movement','政治運動')]がない法は、成立しにくくなります。運動が支持する法を成立させると、その支持者のより多くが[Concept('concept_loyalist','体制派')]になります。運動の[Concept('concept_bolster','強化')]に要する費用は減ります。"
  },
+ "COLLECTIVE_GOVERNANCE_TT_CANTONAL": {
+  "en": "With a federal or devolved state of several languages, a voting franchise gains the #b Cantonal Assembly#! amendment instead of Direct Democracy: calmer movements and a country that is harder to pull apart, but laws pass more slowly.",
+  "ja": "複数の言語を持つ連邦制または分権の国では、投票権は直接民主制の代わりに#b 州民集会#!の修正を得ます。運動は穏やかになり、国は分裂しにくくなりますが、法律の可決は遅くなります。"
+ },
  "COLLECTIVE_GOVERNANCE_TT_FOLLOWS_DOP": {
   "en": "The amendment changes whenever the Distribution of Power does.",
   "ja": "修正は、権力の配分が変わるたびに変化します。"
+ },
+ "COLLECTIVE_GOVERNANCE_TT_GOLDEN": {
+  "en": "With Traditional Vassalage in the lands of Poland and Lithuania, an oligarchy gains the #b Golden Liberty#! amendment instead of the Patrician Council: aristocrats gain far more political strength and the country gains [concept_legitimacy], but laws pass less often.",
+  "ja": "ポーランドとリトアニアの地で伝統的な臣従制がある場合、寡頭制は貴族評議会の代わりに#b 黄金の自由#!の修正を得ます。貴族の政治力が大きく高まり、国は[concept_legitimacy]を得ますが、法律の可決は少なくなります。"
  },
  "COLLECTIVE_GOVERNANCE_TT_PARTY": {
   "en": "Under Single-Party State, gains the #b Collective Leadership#! amendment: the party's presidium governs together, and with no single leader for a coup to remove, the country gains +25% [concept_coup_resistance].",
@@ -1391,21 +1399,25 @@
   "en": "Enable workers at failing enterprises to acquire them before insolvency cascades through the network. Best deployed in panic or deep downturn to preserve productive capacity.",
   "ja": "経営破綻した企業の労働者が、破綻がネットワーク全体に波及する前にその企業を取得できるようにします。パニックや深刻な不況の際に展開するのが最適で、生産能力を守ります。"
  },
+ "CYCLE_VALUE_10_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +10#!",
+  "ja": "[concept_banking_cycle]値：#P +10#!"
+ },
  "CYCLE_VALUE_12_DESC": {
   "en": "[concept_banking_cycle] Value: #P +12#!",
   "ja": "[concept_banking_cycle]値：#P +12#!"
  },
- "CYCLE_VALUE_2_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +2#!",
-  "ja": "[concept_banking_cycle]値：#P +2#!"
- },
- "CYCLE_VALUE_3_DESC": {
-  "en": "[concept_banking_cycle] Value: #P +3#!",
-  "ja": "[concept_banking_cycle]値：#P +3#!"
+ "CYCLE_VALUE_4_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +4#!",
+  "ja": "[concept_banking_cycle]値：#P +4#!"
  },
  "CYCLE_VALUE_5_DESC": {
   "en": "[concept_banking_cycle] Value: #P +5#!",
   "ja": "[concept_banking_cycle]値：#P +5#!"
+ },
+ "CYCLE_VALUE_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #P +6#!",
+  "ja": "[concept_banking_cycle]値：#P +6#!"
  },
  "CYCLE_VALUE_MINUS_10_DESC": {
   "en": "[concept_banking_cycle] Value: #R -10#!",
@@ -1415,6 +1427,18 @@
   "en": "[concept_banking_cycle] Value: #R -15#!",
   "ja": "[concept_banking_cycle]値：#R -15#!"
  },
+ "CYCLE_VALUE_MINUS_16_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -16#!",
+  "ja": "[concept_banking_cycle]値：#R -16#!"
+ },
+ "CYCLE_VALUE_MINUS_20_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -20#!",
+  "ja": "[concept_banking_cycle]値：#R -20#!"
+ },
+ "CYCLE_VALUE_MINUS_30_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -30#!",
+  "ja": "[concept_banking_cycle]値：#R -30#!"
+ },
  "CYCLE_VALUE_MINUS_3_DESC": {
   "en": "[concept_banking_cycle] Value: #R -3#!",
   "ja": "[concept_banking_cycle]値：#R -3#!"
@@ -1423,9 +1447,9 @@
   "en": "[concept_banking_cycle] Value: #R -5#!",
   "ja": "[concept_banking_cycle]値：#R -5#!"
  },
- "CYCLE_VALUE_MINUS_8_DESC": {
-  "en": "[concept_banking_cycle] Value: #R -8#!",
-  "ja": "[concept_banking_cycle]値：#R -8#!"
+ "CYCLE_VALUE_MINUS_6_DESC": {
+  "en": "[concept_banking_cycle] Value: #R -6#!",
+  "ja": "[concept_banking_cycle]値：#R -6#!"
  },
  "DECOL_SUPPORT_ACCEPT_BASELINE": {
   "en": "from the help offered to the colonial empire of [SCOPE.GetRootScope.GetCountry.GetNameNoFormatting]",
@@ -1577,7 +1601,7 @@
  },
  "GW_AEROSOL_INJECTION_DESC": {
   "en": "Fly sulfate aerosols into the stratosphere to reflect sunlight, at a running cost of one percent of GDP a year. The haze masks warming for the whole world, a degree for each fifth of world GDP that runs it, at most #v 2 °C#!, while emissions go on accumulating beneath it. If no country keeps it up, the masked warming returns within a few years. It weakens the monsoons, and countries that object think less of us.\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]$te_pa_gen_ps_sys_aerosol_injection$",
-  "ja": "成層圏に硫酸塩エアロゾルを散布して日光を反射させます。維持費は年にGDPの1%です。この霞は全世界の温暖化を覆い隠し、実施する国が世界のGDPの5分の1を占めるごとに1度、最大#v 2 °C#!まで覆いますが、排出物はその下で蓄積し続けます。どの国も継続しなければ、覆い隠された温暖化は数年以内に戻ります。モンスーンを弱め、反対する国は我々への評価を下げます。\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]$te_pa_gen_ps_sys_aerosol_injection$"
+  "ja": "成層圏に硫酸塩エアロゾルを散布して日光を反射させます。維持費は年にGDPの1%です。この煙霧は全世界の温暖化を覆い隠し、実施する国が世界のGDPの5分の1を占めるごとに1度、最大#v 2 °C#!まで覆いますが、排出物はその下で蓄積し続けます。どの国も継続しなければ、覆い隠された温暖化は数年以内に戻ります。モンスーンを弱め、反対する国は我々への評価を下げます。\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_AEROSOL_INJECTION_ROW": {
   "en": "Aerosol Injection",
@@ -1697,7 +1721,7 @@
  },
  "GW_REMOVE_AEROSOL_INJECTION_DESC": {
   "en": "Ends the policy and its running cost of 1% of GDP a year:\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\nIf no other country keeps its aircraft flying, the warming the haze hides comes back. 63% of it returns within one year, and 95% within three.$te_pa_gen_ps_sys_aerosol_injection$",
-  "ja": "政策と、年にGDPの1%の維持費を終了します：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n他のどの国も航空機を飛ばし続けなければ、霞が隠していた温暖化が戻ります。1年以内に63%、3年以内に95%が戻ります。$te_pa_gen_ps_sys_aerosol_injection$"
+  "ja": "政策と、年にGDPの1%の維持費を終了します：\\n[GetStaticModifier('aerosol_injection_modifier').GetDesc]\\n他のどの国も航空機を飛ばし続けなければ、煙霧が隠していた温暖化が戻ります。1年以内に63%、3年以内に95%が戻ります。$te_pa_gen_ps_sys_aerosol_injection$"
  },
  "GW_REMOVE_CAPTURE_STANDARD": {
   "en": "Lower the Capture Standard",
@@ -1847,6 +1871,14 @@
   "en": "Progress made so far is kept.",
   "ja": "これまでの進捗は維持されます。"
  },
+ "HE_DISABLE_CADET_FOCUS": {
+  "en": "Stop: Cadet Corps",
+  "ja": "中止：士官候補生団"
+ },
+ "HE_DISABLE_CADET_FOCUS_DESC": {
+  "en": "Take the [concept_heir] out of uniform.",
+  "ja": "[concept_heir]に軍服を脱がせます。"
+ },
  "HE_DISABLE_CONSERVATIVE_DESC": {
   "en": "Dismiss the conservative tutors.",
   "ja": "保守派の家庭教師を解任します。"
@@ -1866,6 +1898,14 @@
  "HE_DISABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Progress made so far is kept.",
   "ja": "これまでの進捗は維持されます。"
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS": {
+  "en": "Stop: Classical Examiners",
+  "ja": "中止：古典の試験官"
+ },
+ "HE_DISABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Send the examiners back to the academy.",
+  "ja": "試験官を学院へ帰らせます。"
  },
  "HE_DISABLE_MILITARY_FOCUS": {
   "en": "Stop: Military Focus",
@@ -1911,6 +1951,14 @@
   "en": "Progress made so far is kept.",
   "ja": "これまでの進捗は維持されます。"
  },
+ "HE_DISABLE_TOUR_FOCUS": {
+  "en": "Stop: Grand Tour",
+  "ja": "中止：グランドツアー"
+ },
+ "HE_DISABLE_TOUR_FOCUS_DESC": {
+  "en": "Call the [concept_heir] home.",
+  "ja": "[concept_heir]を呼び戻します。"
+ },
  "HE_ENABLE_ADMIN_FOCUS": {
   "en": "Administrative Focus",
   "ja": "行政重視"
@@ -1922,6 +1970,18 @@
  "HE_ENABLE_ADMIN_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Administrative#!. Any existing trait focus will be replaced.",
   "ja": "[concept_heir]の教育の重点を#bold 行政#!に設定します。既存の特性の重点は置き換えられます。"
+ },
+ "HE_ENABLE_CADET_FOCUS": {
+  "en": "Cadet Corps",
+  "ja": "士官候補生団"
+ },
+ "HE_ENABLE_CADET_FOCUS_DESC": {
+  "en": "Enroll the [concept_heir] beside the sons of the officers. The chance of advancing military training is the same as under the Military Focus, and an [concept_heir] who has had even one lesson there is half likely to side with the $ig_armed_forces$ on coming of age, whatever the mentors taught.",
+  "ja": "[concept_heir]を士官の子息たちと共に入団させます。軍事訓練が進む確率は軍事重視と同じで、そこで一度でも授業を受けた[concept_heir]は、指南役が何を教えたかにかかわらず、成人時に半分の確率で$ig_armed_forces$の側につきます。"
+ },
+ "HE_ENABLE_CADET_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Cadet Corps#!. Any existing trait focus will be replaced.",
+  "ja": "[concept_heir]の教育の重点を#bold 士官候補生団#!に設定します。既存の特性の重点は置き換えられます。"
  },
  "HE_ENABLE_CONSERVATIVE_DESC": {
   "en": "Engage traditional and religious tutors to guide the [concept_heir] toward conservative values. Possible ideologies, of those our country can have:\\n• #bold Royalist#!, #bold Traditionalist#!, #bold Authoritarian#! or #bold Theocrat#!\\n• with sustained tutoring, #bold Ethno-Nationalist#! or #bold Jingoist#!\\n• with lighter tutoring, #bold Moderate#!",
@@ -1942,6 +2002,18 @@
  "HE_ENABLE_DIPLO_FOCUS_EFFECT_TT": {
   "en": "Set the [concept_heir]'s education focus to #bold Diplomatic#!. Any existing trait focus will be replaced.",
   "ja": "[concept_heir]の教育の重点を#bold 外交#!に設定します。既存の特性の重点は置き換えられます。"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS": {
+  "en": "Classical Examiners",
+  "ja": "古典の試験官"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_DESC": {
+  "en": "Scholars who have passed the examinations lecture the [concept_heir] every day. The chance of advancing administrative training is the same as under the Administrative Focus, but a slow [concept_heir] never wastes a lesson, and the $ig_intelligentsia$ approves in place of the $ig_industrialists$.",
+  "ja": "試験に合格した学者が、毎日[concept_heir]に講義します。行政訓練が進む確率は行政重視と同じですが、覚えの遅い[concept_heir]でも授業を無駄にすることはなく、$ig_industrialists$の代わりに$ig_intelligentsia$が支持します。"
+ },
+ "HE_ENABLE_EXAMINERS_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Classical Examiners#!. Any existing trait focus will be replaced.",
+  "ja": "[concept_heir]の教育の重点を#bold 古典の試験官#!に設定します。既存の特性の重点は置き換えられます。"
  },
  "HE_ENABLE_MILITARY_FOCUS": {
   "en": "Military Focus",
@@ -1986,6 +2058,18 @@
  "HE_ENABLE_REGRESSIVE_EFFECT_TT": {
   "en": "Set the [concept_heir]'s IG focus to #bold Regressive#!. Any existing IG focus will be replaced.",
   "ja": "[concept_heir]の利益集団の重点を#bold 復古派#!に設定します。既存の利益集団の重点は置き換えられます。"
+ },
+ "HE_ENABLE_TOUR_FOCUS": {
+  "en": "Grand Tour",
+  "ja": "グランドツアー"
+ },
+ "HE_ENABLE_TOUR_FOCUS_DESC": {
+  "en": "Send the [concept_heir] abroad to see how others rule. The chance of advancing diplomatic training is the same as under the Diplomatic Focus, and no advance costs [concept_innovation], but the tour takes [concept_influence] for as long as it lasts.",
+  "ja": "他国の統治を見せるために[concept_heir]を外遊させます。外交訓練が進む確率は外交重視と同じで、進歩に[concept_innovation]は一切かかりませんが、外遊が続く間は[concept_influence]を消費します。"
+ },
+ "HE_ENABLE_TOUR_FOCUS_EFFECT_TT": {
+  "en": "Set the [concept_heir]'s education focus to the #bold Grand Tour#!. Any existing trait focus will be replaced.",
+  "ja": "[concept_heir]の教育の重点を#bold グランドツアー#!に設定します。既存の特性の重点は置き換えられます。"
  },
  "HE_SKILL_ADVANCE_COST_TT": {
   "en": "Each time this study advances:",
@@ -2331,6 +2415,10 @@
   "en": "Requires a Modernization Aid agreement (in force or in this treaty)",
   "ja": "近代化援助協定が必要です(有効なもの、またはこの条約に含まれるもの)"
  },
+ "RULER_TITLE_TE_ARCHON": {
+  "en": "Archon",
+  "ja": "アルコン"
+ },
  "RULER_TITLE_TE_BASILEUS": {
   "en": "Basileus",
   "ja": "バシレウス"
@@ -2371,6 +2459,10 @@
   "en": "Ecumenical Patriarch",
   "ja": "全地総主教"
  },
+ "RULER_TITLE_TE_FIRST_SECRETARY": {
+  "en": "First Secretary",
+  "ja": "第一書記"
+ },
  "RULER_TITLE_TE_FIRST_SYNDIC": {
   "en": "First Syndic",
   "ja": "首席シンディク"
@@ -2379,9 +2471,17 @@
   "en": "Grand Logothete",
   "ja": "大ロゴテテス"
  },
+ "RULER_TITLE_TE_LANDAMMANN": {
+  "en": "Landammann",
+  "ja": "ランダマン"
+ },
  "RULER_TITLE_TE_LATIN_PATRIARCH": {
   "en": "Latin Patriarch",
   "ja": "ラテン総大司教"
+ },
+ "RULER_TITLE_TE_LAWSPEAKER": {
+  "en": "Lawspeaker",
+  "ja": "法の宣言者"
  },
  "RULER_TITLE_TE_ORACLE": {
   "en": "Oracle",
@@ -2523,6 +2623,10 @@
   "en": "We will establish orbital infrastructure around Mars before attempting a surface landing. The reusable orbital infrastructure will accelerate our research and space-program output for ten years, fading over that time.",
   "ja": "火星への地表着陸を試みる前に、火星周回軌道のインフラを整備します。再利用可能な周回軌道インフラは、10年間、我々の研究と宇宙計画の産出を加速させ、その間に薄れていきます。"
  },
+ "SR_MARS_PRIVATE_CHOSEN_TT": {
+  "en": "A launch company will attempt a direct landing on Mars in its own ship. Success will yield [concept_prestige], cultural pull and launch capacity for ten years, fading over that time.",
+  "ja": "打ち上げ企業が自社の船で火星への直接着陸を試みます。成功すれば、10年間、次第に薄れていく[concept_prestige]、文化的引力、打ち上げ能力が得られます。"
+ },
  "SR_MARS_ROBOTIC_CHOSEN_TT": {
   "en": "Robotic precursors will prepare a landing site and cache supplies before the crew arrives. For ten years, their mining and survey systems will raise our space-mine output and innovation capacity. Their resource surveys will also speed our research and the space race program, and raise our cultural pull. Each bonus fades over the ten years.",
   "ja": "ロボットの先遣隊が、乗組員の到着前に着陸地点を整備し、物資を貯蔵します。10年間、その採掘・調査システムが我々の惑星外鉱山の産出と革新能力を高めます。その資源調査は、我々の研究と宇宙開発競争計画も加速させ、文化的引力を高めます。各ボーナスは10年かけて薄れていきます。"
@@ -2566,6 +2670,10 @@
  "SR_ORBITAL_MILITARY_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a military test pilot, bringing precision and discipline to the mission. The military expertise will accelerate our military research and diplomatic influence for ten years, fading over that time.",
   "ja": "我々の最初の[GetPlayer.GetCustom('te_crew_word')]は軍のテストパイロットで、ミッションに精密さと規律をもたらします。軍事的な専門知識は、10年間、我々の軍事研究と外交的影響力を加速させ、その間に薄れていきます。"
+ },
+ "SR_ORBITAL_PARTY_HERO_CHOSEN_TT": {
+  "en": "The Party will choose our first [GetPlayer.GetCustom('te_crew_word')] from its own ranks. A safe return will yield [concept_prestige], cultural pull and [concept_influence] for ten years, fading over that time.",
+  "ja": "党は最初の[GetPlayer.GetCustom('te_crew_word')]を党員の中から選びます。無事に帰還すれば、10年間、次第に薄れていく[concept_prestige]、文化的引力、[concept_influence]が得られます。"
  },
  "SR_ORBITAL_SCIENTIST_CHOSEN_TT": {
   "en": "Our first [GetPlayer.GetCustom('te_crew_word')] will be a scientist, turning orbital flight into a research mission. The scientific findings will raise our research speed and innovation cap for ten years, fading over that time.",
@@ -3904,8 +4012,8 @@
   "ja": "民間の購入"
  },
  "TE_CM_STAT_PRIVATE_TT": {
-  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and the market buys that much less for it the next week.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
-  "ja": "#header 民間の建設#!\\n投資家は[concept_investment_pool]から、民間事業向けに建設力を購入します。毎週プールの24分の1を、民間キューが使える量を上限として購入し、これはプールの週あたりの収入とほぼ等しくなるところで落ち着きます。\\n民間キューが使える量：毎週@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!\\n\\n民間キューが使い切れなかった分は政府キューに回り、市場ではその分だけ翌週の購入が減ります。\\n\\n建設ポイントの民間の割合は、あなたの経済体制の[concept_law]ではなく、毎週の政府と民間の購入に従って決まります。"
+  "en": "#header Private Construction#!\\nInvestors buy construction for private projects from the [concept_investment_pool]: a 24th of it each week, up to what the private queue can use, which settles at about the pool's weekly income.\\nThe private queue can use: @construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#! per week\\n\\nWhat a full private queue can't use goes to the government queue, and within weeks the market buys that much less for it.\\n\\nThe private share of construction points follows the government and private purchases each week, not your economic-system [concept_law].",
+  "ja": "#header 民間の建設#!\\n投資家は[concept_investment_pool]から、民間事業向けに建設力を購入します。毎週プールの24分の1を、民間キューが使える量を上限として購入し、これはプールの週あたりの収入とほぼ等しくなるところで落ち着きます。\\n民間キューが使える量：毎週@construction! #v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_queue_cap')|1]#!\\n\\n民間キューが使い切れなかった分は政府キューに回り、数週間のうちに市場の購入はその分だけ減ります。\\n\\n建設ポイントの民間の割合は、あなたの経済体制の[concept_law]ではなく、毎週の政府と民間の購入に従って決まります。"
  },
  "TE_CM_STAT_PRIVATE_VALUE": {
   "en": "$TE_CM_FIG_PRIVATE_USE$ a week (#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_private_share')|0]%#! of points)",
@@ -3922,6 +4030,10 @@
  "TE_CM_STAT_TREASURY_VALUE": {
   "en": "@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#! a week",
   "ja": "毎週@money!#v [GetPlayer.MakeScope.ScriptValue('te_construction_market_display_treasury_bill')|1*]#!"
+ },
+ "TE_CORPOCRATIC_MODEL_ABROAD": {
+  "en": "$ch_model_corpocratic$ Model's Share of World Culture",
+  "ja": "世界の文化における$ch_model_corpocratic$モデルの割合"
  },
  "TE_CR_ABANDON_FAITH": {
   "en": "Give Up the Faith",
@@ -4454,6 +4566,54 @@
  "TE_INFAMY_STRAIT_SHORE_SHARE": {
   "en": "Share of the [concept_state] taken",
   "ja": "奪取した[concept_state]の割合"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON": {
+  "en": "End the People's War",
+  "ja": "人民戦争を終える"
+ },
+ "TE_INS_END_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Order the villages to hand in their weapons and leave the fighting to the army.",
+  "ja": "村々に武器の引き渡しを命じ、戦いは軍に任せます。"
+ },
+ "TE_INS_GARRISON_BUTTON": {
+  "en": "Garrison",
+  "ja": "駐留"
+ },
+ "TE_INS_GARRISON_BUTTON_DESC": {
+  "en": "Hold the towns and the railways, and leave the villages alone.",
+  "ja": "町と鉄道を守り、村には手を出しません。"
+ },
+ "TE_INS_PACIFICATION_BUTTON": {
+  "en": "Pacification",
+  "ja": "宣撫"
+ },
+ "TE_INS_PACIFICATION_BUTTON_DESC": {
+  "en": "Bring food, police and public works to the occupied land.",
+  "ja": "占領地に食料、治安維持、公共事業をもたらします。"
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON": {
+  "en": "Call a People's War",
+  "ja": "人民戦争を呼びかける"
+ },
+ "TE_INS_PEOPLES_WAR_BUTTON_DESC": {
+  "en": "Arm the villages and tell everyone in the occupied land to fight.",
+  "ja": "村々に武器を与え、占領地の全員に戦うよう呼びかけます。"
+ },
+ "TE_INS_REPRISALS_BUTTON": {
+  "en": "Reprisals",
+  "ja": "報復"
+ },
+ "TE_INS_REPRISALS_BUTTON_DESC": {
+  "en": "Take hostages, and burn the villages that hide fighters.",
+  "ja": "人質を取り、戦闘員をかくまう村を焼き払います。"
+ },
+ "TE_LAW_COMMAND_ECONOMY": {
+  "en": "Has $law_command_economy$",
+  "ja": "$law_command_economy$がある"
+ },
+ "TE_LAW_VARIANT_TT_REPEAL": {
+  "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
+  "ja": "この修正は国の他の法律や指導者に従うもので、それらが必要とする間は撤回できません"
  },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
@@ -5313,7 +5473,7 @@
  },
  "WAR_SUPPORT_TE_DECOL_FOREIGN_ARMS": {
   "en": "Foreign arms",
-  "ja": "外国の武器"
+  "ja": "外国の兵器"
  },
  "WAR_SUPPORT_TE_DECOL_INDEPENDENCE": {
   "en": "Fighting for independence",
@@ -5323,9 +5483,21 @@
   "en": "Settlers to defend",
   "ja": "守るべき入植者"
  },
+ "WAR_SUPPORT_TE_INS_FIGHTING_ON": {
+  "en": "Fighting on under occupation",
+  "ja": "占領下での抗戦"
+ },
+ "WAR_SUPPORT_TE_INS_OCCUPATION": {
+  "en": "Resistance in the land we occupy",
+  "ja": "占領地でのレジスタンス"
+ },
  "WAR_SUPPORT_TE_NUCLEAR_SHADOW": {
   "en": "Enemy nuclear arsenal",
   "ja": "敵の核兵器"
+ },
+ "WAR_SUPPORT_TE_PX_FOREIGN_INTERFERENCE": {
+  "en": "Foreign interference",
+  "ja": "外国の干渉"
  },
  "WAR_SUPPORT_TE_SPACE_BATTLES": {
   "en": "Battles in space",
@@ -5448,8 +5620,8 @@
   "ja": "イデオロギー陣営が我が国と対立する列強。我が国は#b 権威主義#!とみなされる：#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 陣営#!のうち、民主主義だけがこれと対立し、それも双方が$combined_arms$を持たない間に限られる"
  },
  "WW_REQ_OPPOSED_GP_AUTHORITARIAN_TT": {
-  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$",
-  "ja": "イデオロギー陣営が我が国と対立する列強。我が国は#b 権威主義#!とみなされ、これと対立する陣営はない：#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 民主主義、共産主義、ファシズムの陣営#!だけが互いに対立し、一党独裁国家が共産主義とみなされるのは$law_council_republic$の場合のみ"
+  "en": "A great power whose ideological camp opposes ours. We count as #b Authoritarian#!, which no camp opposes: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another, and a one-party state is communist only with $law_council_republic$, or with a $law_command_economy$ that communists run",
+  "ja": "イデオロギー陣営が我が国と対立する列強。我が国は#b 権威主義#!とみなされ、これと対立する陣営はない：#tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt 民主主義、共産主義、ファシズムの陣営#!だけが互いに対立し、一党独裁国家が共産主義とみなされるのは$law_council_republic$の場合、または共産主義者が運営する$law_command_economy$を伴う場合のみ"
  },
  "WW_REQ_OPPOSED_GP_NONALIGNED_TT": {
   "en": "A great power whose ideological camp opposes ours. We are in no camp, so none opposes us: only the #tooltippable;tooltip:[GetPlayer.GetTooltipTag],je_world_war_camps_tt democratic, communist and fascist camps#! oppose one another",
@@ -5599,6 +5771,10 @@
   "en": "Corporate Security Powers",
   "ja": "企業の保安権限"
  },
+ "amendment_crown_and_algorithm": {
+  "en": "Crown and Algorithm",
+  "ja": "王冠とアルゴリズム"
+ },
  "amendment_env_grandfather_clause": {
   "en": "Environmental Grandfather Clause",
   "ja": "環境規制の既得権条項"
@@ -5695,13 +5871,25 @@
   "en": "Old Norse Revival",
   "ja": "古ノルド語の復興"
  },
+ "amendment_langreform_revived_northern": {
+  "en": "Northern Tongue Revival",
+  "ja": "北方の古語の復興"
+ },
  "amendment_langreform_revived_pali": {
   "en": "Pali Revival",
   "ja": "パーリ語の復興"
  },
+ "amendment_langreform_revived_polynesian": {
+  "en": "Polynesian Revival",
+  "ja": "ポリネシア語の復興"
+ },
  "amendment_langreform_revived_prussian": {
   "en": "Old Prussian Revival",
   "ja": "古プロイセン語の復興"
+ },
+ "amendment_langreform_revived_quechua": {
+  "en": "Quechua Revival",
+  "ja": "ケチュア語の復興"
  },
  "amendment_langreform_revived_sanskrit": {
   "en": "Sanskrit Revival",
@@ -5710,6 +5898,10 @@
  "amendment_langreform_revived_slavonic": {
   "en": "Old Church Slavonic Revival",
   "ja": "古代教会スラヴ語の復興"
+ },
+ "amendment_langreform_revived_tibetan": {
+  "en": "Classical Tibetan Revival",
+  "ja": "古典チベット語の復興"
  },
  "amendment_language_naturalization_requirement": {
   "en": "Language Requirement for Naturalization",
@@ -5758,6 +5950,26 @@
  "amendment_undivided_farm_succession": {
   "en": "Undivided Farm Succession",
   "ja": "農地の単独相続"
+ },
+ "amendment_warrior_code_adyghe": {
+  "en": "Adyghe Khabze",
+  "ja": "アディゲ・ハブゼ"
+ },
+ "amendment_warrior_code_bushido": {
+  "en": "Bushidō",
+  "ja": "武士道"
+ },
+ "amendment_warrior_code_furusiyya": {
+  "en": "Furusiyya",
+  "ja": "フルーシーヤ"
+ },
+ "amendment_warrior_code_kshatriya": {
+  "en": "Kshatriya Dharma",
+  "ja": "クシャトリヤ・ダルマ"
+ },
+ "amendment_warrior_code_pashtunwali": {
+  "en": "Pashtunwali",
+  "ja": "パシュトゥーンワーリー"
  },
  "amendment_worker_board_seats": {
   "en": "Worker Board Seats",
@@ -8940,8 +9152,12 @@
   "ja": "#title $ch_model_anarchist$#!\\n$law_anarchy$の国。$law_council_republic$であっても該当します。"
  },
  "ch_model_communist_tt": {
-  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ not under $law_anarchy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes it $ch_model_fascist$ instead.",
-  "ja": "#title $ch_model_communist$#!\\n$law_anarchy$ではない$law_council_republic$、または$law_command_economy$を持つ$law_single_party_state$で、政府内で最も強い利益集団が$ideology_communist$または$ideology_vanguardist$のイデオロギーを持つ国。$law_national_supremacy$を持つ国も含まれます。$law_ethnostate$の場合は、代わりに$ch_model_fascist$になります。"
+  "en": "#title $ch_model_communist$#!\\nA $law_council_republic$ that holds no elections or has a $law_command_economy$, or a $law_single_party_state$ with a $law_command_economy$ whose strongest interest group in government holds the $ideology_communist$ or $ideology_vanguardist$ ideology, even one with $law_national_supremacy$. $law_ethnostate$ makes a $law_single_party_state$ $ch_model_fascist$ instead, unless it is a $law_council_republic$.",
+  "ja": "#title $ch_model_communist$#!\\n選挙を行わないか$law_command_economy$を持つ$law_council_republic$、または$law_command_economy$を持つ$law_single_party_state$で、政府内で最も強い利益集団が$ideology_communist$または$ideology_vanguardist$のイデオロギーを持つ国。$law_national_supremacy$を持つ国も含まれます。$law_ethnostate$は、$law_council_republic$でない限り、$law_single_party_state$を代わりに$ch_model_fascist$にします。"
+ },
+ "ch_model_corpocratic_tt": {
+  "en": "#title $ch_model_corpocratic$#!\\nA country counts as this model if either of these holds:\\n• It is under $law_neocameralism$.\\n• It is a $law_presidential_republic$ or $law_parliamentary_republic$ with $law_proprietary_citizenship$, and it has $law_oligarchy$ or $law_wealth_voting$.\\nThat holds even under $law_technocracy$. A $law_corporate_state$ is $ch_model_corporatist$ instead.",
+  "ja": "#title $ch_model_corpocratic$#!\\n次のいずれかに当てはまる国は、このモデルに分類されます：\\n• $law_neocameralism$を採用している。\\n• $law_proprietary_citizenship$を持つ$law_presidential_republic$または$law_parliamentary_republic$で、$law_oligarchy$か$law_wealth_voting$を採用している。\\n$law_technocracy$の下でも同様です。$law_corporate_state$は代わりに$ch_model_corporatist$になります。"
  },
  "ch_model_corporatist_tt": {
   "en": "#title $ch_model_corporatist$#!\\nA $law_corporate_state$.",
@@ -8956,8 +9172,8 @@
   "ja": "#title $ch_model_developmentalist_junta$#!\\n$ch_model_junta_test_tt$さらに$law_interventionism$または$law_command_economy$を採用しています。次の旧体制の法律は、いずれも維持していません：\\n• $law_serfdom$、$law_guild_system$、$law_peasant_levies$、$law_hereditary_bureaucrats$、$law_feudal_contracts$\\n• $law_slave_trade$、$law_legacy_slavery$、$law_debt_slavery$\\n• $law_isolationism$、$law_traditionalism$、$law_extraction_economy$、$law_industry_banned$"
  },
  "ch_model_fascist_tt": {
-  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds:\\n• The country has $law_ethnostate$.\\n• The country has a $law_single_party_state$ with $law_national_supremacy$, unless its strongest interest group in government holds a left-wing ideology ($ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$).\\n• The country has $law_national_supremacy$ under $law_autocracy$, and its strongest interest group in government holds the $ideology_fascist$ or $ideology_ethno_nationalist$ ideology.",
-  "ja": "#title $ch_model_fascist$#!\\n次のいずれかに当てはまる国は、このモデルに分類されます：\\n• $law_ethnostate$を採用している。\\n• $law_single_party_state$と$law_national_supremacy$を採用している。ただし、政府内で最も強い利益集団が左派のイデオロギー（$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$、$ideology_vanguardist$）を持つ場合を除く。\\n• $law_autocracy$の下で$law_national_supremacy$を採用し、政府内で最も強い利益集団が$ideology_fascist$または$ideology_ethno_nationalist$のイデオロギーを持つ。"
+  "en": "#title $ch_model_fascist$#!\\nA country counts as this model if any of these holds, unless it is a $law_council_republic$:\\n• It has $law_ethnostate$ with $law_autocracy$ or a $law_single_party_state$.\\n• It has $law_ethnostate$, or $law_national_supremacy$ under $law_autocracy$, and the strongest interest group in government is $ideology_fascist$ or $ideology_ethno_nationalist$.\\n• It is a $law_single_party_state$ with $law_national_supremacy$, unless that group is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.",
+  "ja": "#title $ch_model_fascist$#!\\n$law_council_republic$でない限り、次のいずれかに当てはまる国は、このモデルに分類されます：\\n• $law_autocracy$または$law_single_party_state$と共に$law_ethnostate$を採用している。\\n• $law_ethnostate$、または$law_autocracy$の下で$law_national_supremacy$を採用し、政府内で最も強い利益集団が$ideology_fascist$または$ideology_ethno_nationalist$である。\\n• $law_national_supremacy$を持つ$law_single_party_state$である。ただしその集団が左派（$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$、$ideology_vanguardist$）の場合を除く。"
  },
  "ch_model_hist_empty": {
   "en": "No global model history yet. The next cultural recount records the first annual snapshot.",
@@ -9004,8 +9220,8 @@
   "ja": "#title $ch_model_military_junta$#!\\n$ch_model_junta_test_tt$さらに$law_interventionism$または$law_command_economy$を採用し、旧体制の法律を一つも維持していない場合は、代わりに$ch_model_developmentalist_junta$に分類されます。"
  },
  "ch_model_order_tt": {
-  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_religious$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
-  "ja": "#lore 複数のモデルに当てはまる国は、次のうち最初のものに分類されます：$ch_model_anarchist$、$ch_model_communist$、$ch_model_fascist$、$ch_model_corporatist$、$ch_model_socialist$、$ch_model_technocratic$、$ch_model_royalist_absolutist$、$ch_model_royalist_constitutional$、$ch_model_religious$、$ch_model_reactionary$、$ch_model_developmentalist_junta$、$ch_model_military_junta$、$ch_model_liberal$、$ch_model_republican$、$ch_model_other$。#!"
+  "en": "#lore A country that fits several models counts as the first of: $ch_model_anarchist$, $ch_model_communist$, $ch_model_fascist$, $ch_model_corporatist$, $ch_model_socialist$, $ch_model_religious$, [GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$, $ch_model_royalist_absolutist$, $ch_model_royalist_constitutional$, $ch_model_reactionary$, $ch_model_developmentalist_junta$, $ch_model_military_junta$, $ch_model_liberal$, $ch_model_republican$, $ch_model_other$.#!",
+  "ja": "#lore 複数のモデルに当てはまる国は、次のうち最初のものに分類されます：$ch_model_anarchist$、$ch_model_communist$、$ch_model_fascist$、$ch_model_corporatist$、$ch_model_socialist$、$ch_model_religious$、[GetPlayer.GetCustom('ch_model_order_corpocratic')]$ch_model_technocratic$、$ch_model_royalist_absolutist$、$ch_model_royalist_constitutional$、$ch_model_reactionary$、$ch_model_developmentalist_junta$、$ch_model_military_junta$、$ch_model_liberal$、$ch_model_republican$、$ch_model_other$。#!"
  },
  "ch_model_other_tt": {
   "en": "#title $ch_model_other$#!\\nA country that fits none of the other models.",
@@ -9028,16 +9244,16 @@
   "ja": "#G （その国自身のもの）#!"
  },
  "ch_model_reactionary_tt": {
-  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$.",
-  "ja": "#title $ch_model_reactionary$#!\\n$law_autocracy$と$law_state_religion$を採用し、$law_monarchy$、$law_social_monarchy$、$law_theocracy$のいずれでもない国。"
+  "en": "#title $ch_model_reactionary$#!\\nA country with $law_autocracy$ and $law_state_religion$ that is not a $law_monarchy$, a $law_social_monarchy$ or a $law_theocracy$. A $law_presidential_republic$, a $law_parliamentary_republic$ or a country under $law_direct_democracy$ also counts with $law_autocracy$ or a $law_single_party_state$, unless it is a military government.",
+  "ja": "#title $ch_model_reactionary$#!\\n$law_autocracy$と$law_state_religion$を採用し、$law_monarchy$、$law_social_monarchy$、$law_theocracy$のいずれでもない国。$law_presidential_republic$、$law_parliamentary_republic$、または$law_direct_democracy$の国も、軍事政権でない限り、$law_autocracy$か$law_single_party_state$を採用していれば含まれます。"
  },
  "ch_model_religious_tt": {
-  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$ with $law_state_religion$.",
-  "ja": "#title $ch_model_religious$#!\\n$law_state_religion$を伴う$law_theocracy$。"
+  "en": "#title $ch_model_religious$#!\\nA $law_theocracy$, even under $law_technocracy$.",
+  "ja": "#title $ch_model_religious$#!\\n$law_theocracy$の国。$law_technocracy$の下でも同様です。"
  },
  "ch_model_republican_tt": {
-  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$.",
-  "ja": "#title $ch_model_republican$#!\\n$law_presidential_republic$または$law_parliamentary_republic$の国、あるいは$law_direct_democracy$の国で、$ch_model_liberal$には届かないもの。"
+  "en": "#title $ch_model_republican$#!\\nA $law_presidential_republic$ or $law_parliamentary_republic$, or a country under $law_direct_democracy$, that falls short of $ch_model_liberal$ and has neither $law_autocracy$ nor a $law_single_party_state$.",
+  "ja": "#title $ch_model_republican$#!\\n$law_presidential_republic$または$law_parliamentary_republic$の国、あるいは$law_direct_democracy$の国で、$ch_model_liberal$には届かず、$law_autocracy$も$law_single_party_state$も持たないもの。"
  },
  "ch_model_royalist_absolutist": {
   "en": "Absolutist Monarchist",
@@ -9056,12 +9272,12 @@
   "ja": "#title $ch_model_royalist_constitutional$#!\\n$law_autocracy$を伴わない$law_monarchy$または$law_social_monarchy$。$law_universal_suffrage$を採用していても該当します。$law_colonial_administration$は$law_monarchy$として扱われます。"
  },
  "ch_model_socialist_tt": {
-  "en": "#title $ch_model_socialist$#!\\nA country with $law_cooperative_ownership$, or with a $law_command_economy$ whose strongest interest group in government holds a left-wing ideology, counts as this model. The left-wing ideologies are $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ and $ideology_vanguardist$. That holds even with $law_national_supremacy$. $law_ethnostate$ makes the country $ch_model_fascist$ instead.",
-  "ja": "#title $ch_model_socialist$#!\\n$law_cooperative_ownership$を採用している国、または$law_command_economy$を採用し、政府内で最も強い利益集団が左派のイデオロギーを持つ国は、このモデルに分類されます。左派のイデオロギーは$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$、$ideology_vanguardist$です。$law_national_supremacy$を採用していても同様です。$law_ethnostate$の場合は、代わりに$ch_model_fascist$になります。"
+  "en": "#title $ch_model_socialist$#!\\nA country counts as this model if any of these holds:\\n• It has $law_cooperative_ownership$.\\n• It is a $law_council_republic$ that holds elections and has no $law_command_economy$.\\n• It has a $law_command_economy$, and the strongest interest group in government is left-wing: $ideology_proletarian$, $ideology_state_socialist$, $ideology_communist$ or $ideology_vanguardist$.\\nThat holds even with $law_national_supremacy$, but not where $law_ethnostate$ makes it $ch_model_fascist$.",
+  "ja": "#title $ch_model_socialist$#!\\n次のいずれかに当てはまる国は、このモデルに分類されます：\\n• $law_cooperative_ownership$を採用している。\\n• 選挙を行い、$law_command_economy$を持たない$law_council_republic$である。\\n• $law_command_economy$を採用し、政府内で最も強い利益集団が左派（$ideology_proletarian$、$ideology_state_socialist$、$ideology_communist$、$ideology_vanguardist$）である。\\n$law_national_supremacy$を採用していても同様ですが、$law_ethnostate$により$ch_model_fascist$となる場合を除きます。"
  },
  "ch_model_technocratic_tt": {
-  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$.",
-  "ja": "#title $ch_model_technocratic$#!\\n$law_technocracy$または$law_algorithmic_governance$の国。$law_monarchy$であっても該当します。"
+  "en": "#title $ch_model_technocratic$#!\\nA country under $law_technocracy$ or $law_algorithmic_governance$, even a $law_monarchy$, but not a $law_theocracy$ or one under $law_neocameralism$.",
+  "ja": "#title $ch_model_technocratic$#!\\n$law_technocracy$または$law_algorithmic_governance$の国。$law_monarchy$であっても該当しますが、$law_theocracy$の国や$law_neocameralism$下の国は該当しません。"
  },
  "ch_nationalist_rally_ig": {
   "en": "Nationalist Rally",
@@ -9552,20 +9768,20 @@
   "ja": "#weak マスメディアが必要#!"
  },
  "ch_sp_music_pick_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "ja": "#title $ch_sp_music$#!\\n提供したサービスを数えます。マスメディアが必要です。\\n[concept_ch_establishment]が最大のときの[concept_ch_fit]：#v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore 直近の集計時点。#!\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_row_name$#!\\nCounts services provided. It needs Mass Media.\\n[concept_ch_fit] at full [concept_ch_establishment]: #v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_row_full$",
+  "ja": "#title $ch_spv_music_row_name$#!\\n提供したサービスを数えます。マスメディアが必要です。\\n[concept_ch_establishment]が最大のときの[concept_ch_fit]：#v [ScriptContainer.GetVariableValue('ch_spr_fit')|%0]#!\\n#lore 直近の集計時点。#!\\n\\n$ch_spv_music_row_full$"
  },
  "ch_sp_music_sig_line": {
-  "en": "$ch_sp_music$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
-  "ja": "$ch_sp_music$のみ、[concept_ch_signature]として：#v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
+  "en": "$ch_spv_music_name$ alone, as the [concept_ch_signature]: #v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]",
+  "ja": "$ch_spv_music_name$のみ、[concept_ch_signature]として：#v +[Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#![AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_less' )]"
  },
  "ch_sp_music_sig_tt": {
-  "en": "#title $ch_sp_music$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
-  "ja": "#title [concept_ch_signature]としての$ch_sp_music$#!\\n選ばれた得意分野は現在、#v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!の素点を獲得しています。これ単独では#v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!を獲得します。[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
+  "en": "#title $ch_spv_music_name$ as [concept_ch_signature]#!\\nThe chosen specialties win #v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#! raw pull now. This one alone would win #v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!.[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]",
+  "ja": "#title [concept_ch_signature]としての$ch_spv_music_name$#!\\n選ばれた得意分野は現在、#v [Country.MakeScope.ScriptValue('cultural_pull_from_specialties_display')|1]#!の素点を獲得しています。これ単独では#v [Country.MakeScope.Var('ch_sp_music_sigwould').GetValue|1]#!を獲得します。[AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'te_tt_newline' )][AddLocalizationIf( LessThan_CFixedPoint( Country.MakeScope.Var('ch_sp_music_sigwould').GetValue, Country.MakeScope.ScriptValue('cultural_pull_from_specialties') ), 'ch_sp_sig_worse_warning' )]"
  },
  "ch_sp_music_tt": {
-  "en": "#title $ch_sp_music$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
-  "ja": "#title $ch_sp_music$#!\\n提供したサービスを数えます。マスメディアが必要です。\\n世界に占める割合：#v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]：#v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]：#v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]：#v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]：#v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n賞の取り分：#v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore 直近の集計時点。#!\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+  "en": "#title $ch_spv_music_name$#!\\nCounts services provided. It needs Mass Media.\\nShare of the world: #v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]: #v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]: #v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]: #v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]: #v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\nCut of the prize: #v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore As of the last recount.#!\\n\\n$ch_spv_music_full$",
+  "ja": "#title $ch_spv_music_name$#!\\n提供したサービスを数えます。マスメディアが必要です。\\n世界に占める割合：#v [Country.MakeScope.Var('ch_sp_music_scale').GetValue|%1]#!\\n[concept_ch_specialization]：#v [Country.MakeScope.Var('ch_sp_music_spec').GetValue|%0]#!\\n[concept_ch_establishment]：#v [Country.MakeScope.ScriptValue('ch_sp_music_est_pct')|0]%#!\\n[concept_ch_fit]：#v [Country.MakeScope.Var('ch_sp_music_fit').GetValue|%0]#!\\n[concept_ch_prize]：#v [Country.MakeScope.ScriptValue('ch_sp_prize_display')|1]#!\\n賞の取り分：#v +[Country.MakeScope.Var('ch_sp_music_cut').GetValue|1]#![AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)1' ), 'ch_sp_music_lead_1' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)2' ), 'ch_sp_music_lead_2' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)3' ), 'ch_sp_music_lead_3' )][AddLocalizationIf( GreaterThanOrEqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_leaders'), '(CFixedPoint)4' ), 'ch_sp_music_lead_more' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)1' ), 'ch_sp_music_first_line' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'te_tt_newline' )][AddLocalizationIf( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('ch_sp_music_first_state'), '(CFixedPoint)2' ), 'ch_sp_first_us' )]\\n#lore 直近の集計時点。#!\\n\\n$ch_spv_music_full$"
  },
  "ch_sp_no_protectionism_tt": {
   "en": "Cultural Protectionism is not running",
@@ -9971,6 +10187,18 @@
   "en": "Sponsor Kindred Organizations",
   "ja": "同胞組織への支援"
  },
+ "ch_spv_carnival_republic": {
+  "en": "Carnival Republic",
+  "ja": "カーニバル共和国"
+ },
+ "ch_spv_carnival_republic_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "ja": "この形式の$ch_sp_music$は、国が次の条件を満たしている間、通常の形式に取って代わります：集会の権利か言論の保護があり、芸術・観光の施設レベルの20%以上がリオデジャネイロ、ルイジアナ、ヴェネトにあること。[concept_ch_prize]と[concept_ch_establishment]は引き継がれます。\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_spv_carnival_republic_modifier').GetDesc]\\n次の通常のボーナスと置き換わります：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_carnival_republic_modifier": {
+  "en": "Specialty: Carnival Republic",
+  "ja": "得意分野：カーニバル共和国"
+ },
  "ch_spv_classical_revival": {
   "en": "The Classical Revival",
   "ja": "古典の復興"
@@ -9983,9 +10211,17 @@
   "en": "Specialty: The Classical Revival",
   "ja": "得意分野：古典の復興"
  },
+ "ch_spv_coffeehouse_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ja": "この形式の$ch_sp_cuisine$は、国が次の条件を満たしている間、通常の形式に取って代わります：首都がオーストリア、東トラキア、下エジプトのいずれかにあり、集会の権利か言論の保護があること。[concept_ch_prize]と[concept_ch_establishment]は引き継がれます。\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_spv_coffeehouse_modifier').GetDesc]\\n次の通常のボーナスと置き換わります：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_coffeehouse_modifier": {
+  "en": "Specialty: The Coffeehouse",
+  "ja": "得意分野：コーヒーハウス"
+ },
  "ch_spv_cuisine_ordinary": {
-  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.",
-  "ja": "[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n国が条件を満たすと、この得意分野は効果の異なる別の形式になります：\\n#v ワインの国#!：シャンパン、ポートワイン、シェリーを製造する企業があるか、世界で最も多くのワインを生産している場合。"
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Wine Country#! if it has a company that makes Champagne, Port Wine or Sherry, or makes the most wine in the world.\\n#v The Tea Ceremony#! if it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world.\\n#v The Coffeehouse#! if its capital is in Austria, Eastern Thrace or Lower Egypt, and it has Right of Assembly or Protected Speech.\\n#v The Spice Table#! if it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world.",
+  "ja": "[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]\\n\\n国が条件を満たすと、この得意分野は効果の異なる別の形式になります：\\n#v ワインの国#!：シャンパン、ポートワイン、シェリーを製造する企業があるか、世界で最も多くのワインを生産している場合。\\n#v 茶の儀礼#!：アッサム茶か中国茶を製造する企業があるか、中国、日本、朝鮮のいずれかの系統を持ち、茶の生産量が世界の上位3か国に入る場合。\\n#v コーヒーハウス#!：首都がオーストリア、東トラキア、下エジプトのいずれかにあり、集会の権利か言論の保護がある場合。\\n#v 香辛料の食卓#!：サンスクリットかアラビアの系統を持ち、食料品の生産量が世界の上位3か国に入る場合。"
  },
  "ch_spv_faith_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_faith_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Holy See#! if it is a Catholic theocracy that holds Lazio and its Vatican City.\\n#v Keeper of the Holy Places#! if it has a Muslim state religion and holds Hedjaz.\\n#v A New Revelation#! if it founded its own religion and still keeps it as the state religion.",
@@ -10043,6 +10279,10 @@
   "en": "Specialty: Home of Laureates",
   "ja": "得意分野：受賞者の祖国"
  },
+ "ch_spv_music_ordinary": {
+  "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v The Opera Season#! if it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses.\\n#v Carnival Republic#! if it has Right of Assembly or Protected Speech, and at least 20% of its arts and tourism building levels are in Rio de Janeiro, Louisiana or Venetia.",
+  "ja": "[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]\\n\\n国が条件を満たすと、この得意分野は効果の異なる別の形式になります：\\n#v オペラの季節#!：スカラ座、サン・カルロ劇場、またはオペラハウスとして建てた大記念碑2つを保有している場合。\\n#v カーニバル共和国#!：集会の権利か言論の保護があり、芸術・観光の施設レベルの20%以上がリオデジャネイロ、ルイジアナ、ヴェネトにある場合。"
+ },
  "ch_spv_new_revelation": {
   "en": "A New Revelation",
   "ja": "新たな啓示"
@@ -10067,9 +10307,45 @@
   "en": "Specialty: The New Tongue",
   "ja": "得意分野：新しい言語"
  },
+ "ch_spv_opera_season": {
+  "en": "The Opera Season",
+  "ja": "オペラの季節"
+ },
+ "ch_spv_opera_season_full": {
+  "en": "This form of $ch_sp_music$ takes the place of the ordinary one while the country meets its condition: it holds La Scala, the Teatro di San Carlo, or two Grand Monuments built as opera houses. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]",
+  "ja": "この形式の$ch_sp_music$は、国が次の条件を満たしている間、通常の形式に取って代わります：スカラ座、サン・カルロ劇場、またはオペラハウスとして建てた大記念碑2つを保有していること。[concept_ch_prize]と[concept_ch_establishment]は引き継がれます。\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_spv_opera_season_modifier').GetDesc]\\n次の通常のボーナスと置き換わります：\\n[GetStaticModifier('ch_sp_music_modifier').GetDesc]"
+ },
+ "ch_spv_opera_season_modifier": {
+  "en": "Specialty: The Opera Season",
+  "ja": "得意分野：オペラの季節"
+ },
  "ch_spv_science_ordinary": {
   "en": "At full [concept_ch_fit]:\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\nThis specialty takes another form, with other bonuses, when the country qualifies:\\n#v Home of Laureates#! if it has accepted three World Prizes for its scientists.",
   "ja": "[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_sp_science_modifier').GetDesc]\\n\\n国が条件を満たすと、この得意分野は効果の異なる別の形式になります：\\n#v 受賞者の祖国#!：科学者への世界賞を3回受け入れた場合。"
+ },
+ "ch_spv_spice_table": {
+  "en": "The Spice Table",
+  "ja": "香辛料の食卓"
+ },
+ "ch_spv_spice_table_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a Sanskrit or Arabic heritage and one of the three largest grocery outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ja": "この形式の$ch_sp_cuisine$は、国が次の条件を満たしている間、通常の形式に取って代わります：サンスクリットかアラビアの系統を持ち、食料品の生産量が世界の上位3か国に入ること。[concept_ch_prize]と[concept_ch_establishment]は引き継がれます。\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_spv_spice_table_modifier').GetDesc]\\n次の通常のボーナスと置き換わります：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_spice_table_modifier": {
+  "en": "Specialty: The Spice Table",
+  "ja": "得意分野：香辛料の食卓"
+ },
+ "ch_spv_tea_ceremony": {
+  "en": "The Tea Ceremony",
+  "ja": "茶の儀礼"
+ },
+ "ch_spv_tea_ceremony_full": {
+  "en": "This form of $ch_sp_cuisine$ takes the place of the ordinary one while the country meets its condition: it has a company that makes Assam Tea or China Tea, or a Chinese, Japanese or Korean heritage and one of the three largest tea outputs in the world. It keeps the same [concept_ch_prize] and [concept_ch_establishment].\\n\\nAt full [concept_ch_fit]:\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\nIt replaces the ordinary bonuses:\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]",
+  "ja": "この形式の$ch_sp_cuisine$は、国が次の条件を満たしている間、通常の形式に取って代わります：アッサム茶か中国茶を製造する企業があるか、中国、日本、朝鮮のいずれかの系統を持ち、茶の生産量が世界の上位3か国に入ること。[concept_ch_prize]と[concept_ch_establishment]は引き継がれます。\\n\\n[concept_ch_fit]が最大のとき：\\n[GetStaticModifier('ch_spv_tea_ceremony_modifier').GetDesc]\\n次の通常のボーナスと置き換わります：\\n[GetStaticModifier('ch_sp_cuisine_modifier').GetDesc]"
+ },
+ "ch_spv_tea_ceremony_modifier": {
+  "en": "Specialty: The Tea Ceremony",
+  "ja": "得意分野：茶の儀礼"
  },
  "ch_spv_wine_country": {
   "en": "The Wine Country",
@@ -10202,6 +10478,18 @@
  "ch_we_fair_name": {
   "en": "World's Fair",
   "ja": "万国博覧会"
+ },
+ "ch_we_fair_name_capital": {
+  "en": "Exposition of the New Capital",
+  "ja": "新首都博覧会"
+ },
+ "ch_we_fair_name_centennial": {
+  "en": "Centennial Exposition",
+  "ja": "百周年記念博覧会"
+ },
+ "ch_we_fair_name_coronation": {
+  "en": "Coronation Exposition",
+  "ja": "戴冠記念博覧会"
  },
  "ch_we_fair_status_bid": {
   "en": "bid placed, chance about #v [Country.MakeScope.ScriptValue('ch_we_fair_chance_now')|0]%#!",
@@ -11022,6 +11310,62 @@
  "concept_te_construction_queue_cap": {
   "en": "Queue Cap",
   "ja": "キュー上限"
+ },
+ "concept_te_ct_cause": {
+  "en": "Cause",
+  "ja": "大義"
+ },
+ "concept_te_ct_cell": {
+  "en": "Cell",
+  "ja": "テロ細胞"
+ },
+ "concept_te_ct_doctrine": {
+  "en": "Security Doctrine",
+  "ja": "治安ドクトリン"
+ },
+ "concept_te_ct_effort": {
+  "en": "Effort",
+  "ja": "注力度"
+ },
+ "concept_te_ct_fear": {
+  "en": "Public Fear",
+  "ja": "社会の恐怖"
+ },
+ "concept_te_ct_foil": {
+  "en": "Foil Chance",
+  "ja": "阻止確率"
+ },
+ "concept_te_ct_network": {
+  "en": "Networks Abroad",
+  "ja": "国外ネットワーク"
+ },
+ "concept_te_ct_readiness": {
+  "en": "Readiness",
+  "ja": "即応度"
+ },
+ "concept_te_ct_resentment": {
+  "en": "Resentment",
+  "ja": "反感"
+ },
+ "concept_te_ct_threat": {
+  "en": "Threat",
+  "ja": "脅威"
+ },
+ "concept_te_fai_alarm": {
+  "en": "Public Alarm",
+  "ja": "世間の警戒"
+ },
+ "concept_te_fai_capability": {
+  "en": "Capability",
+  "ja": "能力"
+ },
+ "concept_te_fai_control": {
+  "en": "Control",
+  "ja": "制御"
+ },
+ "concept_te_fai_control_gap": {
+  "en": "Control Gap",
+  "ja": "制御ギャップ"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -12770,6 +13114,10 @@
  "crop_failure_relief_modifier": {
   "en": "Crop Failure Relief Program",
   "ja": "凶作支援計画"
+ },
+ "crop_failure_seed_keepers_modifier": {
+  "en": "The Seed Keepers",
+  "ja": "種を守る人々"
  },
  "cultural_exchange_backlash_modifier": {
   "en": "Cultural Exchange Backlash",
@@ -20059,6 +20407,46 @@
   "en": "Green Technology Stimulus",
   "ja": "グリーンテクノロジー振興策"
  },
+ "gw_aerosol_adopt_goal_tt": {
+  "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
+  "ja": "抑える温暖化の水準を選び、今日の水準を下回るもののうち最も高い目標から始めます。上記の運用費は全力で稼働した場合のもので、実際に支払うのは飛行する航空隊の割合分だけです。煙霧により自国に適した気候より#v 0.5 °C#!以上寒くされた国々との関係は、毎年1月に悪化します。"
+ },
+ "gw_aerosol_goal_1_tt": {
+  "en": "We fly to hold warming at #v 0.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!.",
+  "ja": "温暖化を#v 0.5 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_1')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_2_tt": {
+  "en": "We fly to hold warming at #v 1.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!.",
+  "ja": "温暖化を#v 1.0 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_2')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_3_tt": {
+  "en": "We fly to hold warming at #v 1.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!.",
+  "ja": "温暖化を#v 1.5 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_3')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_4_tt": {
+  "en": "We fly to hold warming at #v 2.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!.",
+  "ja": "温暖化を#v 2.0 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_4')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_5_tt": {
+  "en": "We fly to hold warming at #v 2.5 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!.",
+  "ja": "温暖化を#v 2.5 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_5')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_6_tt": {
+  "en": "We fly to hold warming at #v 3.0 °C#!. With every other country as it is, the world would settle at #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!.",
+  "ja": "温暖化を#v 3.0 °C#!に抑えるために飛行します。他のすべての国が現状のままなら、世界は#v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_settled_if_6')|2] °C#!に落ち着きます。"
+ },
+ "gw_aerosol_goal_in_force_tt": {
+  "en": "The goal we fly for now.",
+  "ja": "現在飛行の目標としている水準です。"
+ },
+ "gw_aerosol_goal_label": {
+  "en": "Hold Warming At",
+  "ja": "抑える温暖化の水準"
+ },
+ "gw_aerosol_goal_tt": {
+  "en": "The warming our aircraft fly to hold. We fly only while the world is warmer than this. When other countries hold it cooler, we stand by, pay nothing, and fly again on our own if they stop.\\n\\nOur whole fleet can hide #v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!. The [concept_temperature_anomaly] beneath the haze is #v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!, and all the aerosols in the world hide at most #v 2 °C#! of it.\\n\\nThe climate of our capital suits a warming of #v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!.",
+  "ja": "我々の航空機が飛行して抑える温暖化の水準です。世界がこれより暖かい間だけ飛行します。他国がより低く抑えている場合は、費用を払わずに待機し、他国がやめれば自動的に再び飛行します。\\n\\n我々の全航空隊で隠せるのは#v [Country.MakeScope.ScriptValue('gw_aerosol_own_capacity')|2] °C#!です。煙霧の下の[concept_temperature_anomaly]は#v [Country.MakeScope.ScriptValue('gw_aerosol_goal_warming')|2] °C#!で、世界中のエアロゾルを合わせても、隠せるのは最大#v 2 °C#!までです。\\n\\n我が国の首都の気候に適した温暖化は#v [Country.MakeScope.ScriptValue('gw_aerosol_pref_now')|1] °C#!です。"
+ },
  "gw_aerosol_monsoon_modifier": {
   "en": "Weakened Monsoon",
   "ja": "弱まったモンスーン"
@@ -20067,9 +20455,77 @@
   "en": "Every country that objects loses #R 10#! relations with us at once, and #R 5#! more each January while we keep it up. The objectors are the countries whose monsoon it weakens and those that would not run it themselves.",
   "ja": "異議を唱える国はすべて、直ちに我が国との関係が#R 10#!低下し、我が国が続けるかぎり毎年1月にさらに#R 5#!低下します。異議を唱えるのは、モンスーンが弱まる国と、自ら散布しない国です。"
  },
+ "gw_aerosol_state_flying": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, our effort #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!に収束中、我々の稼働率#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!"
+ },
+ "gw_aerosol_state_standby": {
+  "en": "Settling at #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!, standing by",
+  "ja": "#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!に収束中、待機中"
+ },
+ "gw_aerosol_state_tt": {
+  "en": "The haze is taking the world to #v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#! of warming, over a year or two. Our effort is the share of our fleet that flies for it, #v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!. At full effort the haze costs 1% of GDP a year. At this one it costs @money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#! a week.\\n\\nA country objects while its climate is at least #v 0.5 °C#! colder than suits it. Each January it loses relations with every country that flew, up to #R 6#! for each degree. A fleet flying at low effort costs less.",
+  "ja": "煙霧により、世界の温暖化は1、2年かけて#v [Country.MakeScope.ScriptValue('gw_aerosol_settled')|2] °C#!へと向かっています。我々の稼働率は、この目的で飛行する航空隊の割合で、#v [Country.MakeScope.ScriptValue('gw_aerosol_own_effort_pct')|0]%#!です。全力稼働の場合、煙霧の費用は年間GDPの1%です。現在の稼働率では毎週@money!#v [Country.MakeScope.ScriptValue('gw_aerosol_cost_now_value')|K]#!かかります。\\n\\n自国に適した気候より#v 0.5 °C#!以上寒い間、その国は抗議します。毎年1月、飛行したすべての国との関係が悪化し、1度につき最大#R 6#!下がります。低い稼働率で飛行すれば、悪化は小さくなります。"
+ },
+ "gw_aerosol_state_winding": {
+  "en": "Winding down: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#! years left",
+  "ja": "段階的縮小中：残り#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!年"
+ },
+ "gw_aerosol_wind_down": {
+  "en": "Wind Down",
+  "ja": "段階的に縮小"
+ },
+ "gw_aerosol_wind_down_tt": {
+  "en": "From today's effort, our haze thins by equal steps for #v 20#! years, and then the policy ends. We pay for what still flies. The hidden warming returns slowly instead of within three years, so our $gw_climate_dislocation$ peaks lower. Choosing a goal calls this off.",
+  "ja": "今日の稼働率から、我々の煙霧は#v 20#!年かけて均等に薄れ、その後政策は終了します。まだ飛行している分の費用は支払います。隠れていた温暖化は3年以内ではなくゆっくりと戻るため、我々の$gw_climate_dislocation$の最大値は低くなります。目標を選ぶと、この縮小は取り消されます。"
+ },
+ "gw_ai_haze_needed": {
+  "en": "The world is too warm without the haze",
+  "ja": "煙霧がなければ世界は暑すぎる"
+ },
+ "gw_ai_haze_not_objecting": {
+  "en": "That country doesn't object to its haze",
+  "ja": "その国は自国の煙霧に抗議していない"
+ },
+ "gw_ai_haze_objector_quiet": {
+  "en": "Quiets a country that objects to its haze",
+  "ja": "自国の煙霧に抗議する国を黙らせる"
+ },
+ "gw_ai_haze_too_cold": {
+  "en": "Finds the haze too cold",
+  "ja": "煙霧が寒すぎると考えている"
+ },
+ "gw_ai_haze_winding": {
+  "en": "Already winding its haze down",
+  "ja": "すでに煙霧を段階的に縮小している"
+ },
+ "gw_ban_demander_consented_tt": {
+  "en": "The country demanding the ban has not consented to this haze by treaty",
+  "ja": "禁止を要求する国は、条約でこの煙霧に同意していない"
+ },
+ "gw_ban_source_flies_tt": {
+  "en": "The country that would end its haze runs Aerosol Injection",
+  "ja": "煙霧を終わらせることになる国がエアロゾル散布を実施している"
+ },
  "gw_btn_not_ours_tt": {
   "en": "These are the policies of #b [Country.GetName]#!, which leads this market. You can see them here, but only [Country.GetName] can adopt or repeal them.",
   "ja": "これはこの市場を主導する#b [Country.GetName]#!の政策です。ここで確認できますが、採用または廃止できるのは[Country.GetName]だけです。"
+ },
+ "gw_cond_aerosol_flying": {
+  "en": "Some of our fleet is flying",
+  "ja": "我々の航空隊の一部が飛行している"
+ },
+ "gw_cond_aerosol_no_ban": {
+  "en": "Not bound by an Aerosol Injection Ban",
+  "ja": "エアロゾル散布の禁止に拘束されていない"
+ },
+ "gw_cond_aerosol_not_winding": {
+  "en": "We are not winding our haze down already",
+  "ja": "まだ煙霧を段階的に縮小していない"
+ },
+ "gw_cond_aerosol_other_goal": {
+  "en": "This is not the goal we already fly for",
+  "ja": "これは現在飛行の目標としている水準ではない"
  },
  "gw_cond_dislocation_adapted_line": {
   "en": "This country is adapted to the climate it feels, so it takes no $gw_climate_dislocation$.",
@@ -20137,7 +20593,7 @@
  },
  "gw_cond_unmasked_warming_moderate": {
   "en": "Warming beneath any aerosol haze has reached #v 1.0 °C#!",
-  "ja": "エアロゾルの霞を除いた温暖化が#v 1.0 °C#!に達している"
+  "ja": "エアロゾルの煙霧を除いた温暖化が#v 1.0 °C#!に達している"
  },
  "gw_cond_warming_mild": {
   "en": "Global warming has reached #v 0.5 °C#!",
@@ -20146,6 +20602,10 @@
  "gw_cond_warming_moderate": {
   "en": "Global warming has reached #v 1.0 °C#!",
   "ja": "地球温暖化が#v 1.0 °C#!に達している"
+ },
+ "gw_consent_target_flies_tt": {
+  "en": "The country receiving consent runs Aerosol Injection",
+  "ja": "同意を受ける国がエアロゾル散布を実施している"
  },
  "gw_cs_set_on_climate_page_tt": {
   "en": "Set from the Mitigation Policies of the Global Warming journal entry",
@@ -20161,7 +20621,7 @@
  },
  "gw_emis_aerosol_tt": {
   "en": "#b Aerosol mask:#! the haze in the stratosphere holds the [concept_temperature_anomaly] #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_mask')|2] °C#! below the #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_unmasked_temperature')|2] °C#! emissions have caused. #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_deployers')|0]#! countries fly it, heading for #v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_target')|2] °C#!.[SelectLocalization(GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust'), '(CFixedPoint)0'), 'gw_emis_aerosol_dust_line', 'gw_emis_aerosol_dust_none')]\\n\\nThe harms of warming read the masked temperature. Unrenewed, the haze falls out within a few years. The projection above assumes it stays.",
-  "ja": "#b エアロゾルの遮蔽：#!成層圏の霞が、[concept_temperature_anomaly]を、排出が引き起こした#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_unmasked_temperature')|2] °C#!より#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_mask')|2] °C#!低く抑えています。#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_deployers')|0]#!か国が散布しており、遮蔽は#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_target')|2] °C#!に向かっています。[SelectLocalization(GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust'), '(CFixedPoint)0'), 'gw_emis_aerosol_dust_line', 'gw_emis_aerosol_dust_none')]\\n\\n温暖化の被害は、遮蔽後の気温を基準に計算されます。更新されなければ、霞は数年以内に落ちてしまいます。上の予測は、遮蔽が続くことを前提としています。"
+  "ja": "#b エアロゾルの遮蔽：#!成層圏の煙霧が、[concept_temperature_anomaly]を、排出が引き起こした#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_unmasked_temperature')|2] °C#!より#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_mask')|2] °C#!低く抑えています。#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_deployers')|0]#!か国が散布しており、遮蔽は#v [JournalEntry.GetCountry.MakeScope.ScriptValue('gw_aerosol_target')|2] °C#!に向かっています。[SelectLocalization(GreaterThan_CFixedPoint(JournalEntry.GetCountry.MakeScope.ScriptValue('gw_nuclear_dust'), '(CFixedPoint)0'), 'gw_emis_aerosol_dust_line', 'gw_emis_aerosol_dust_none')]\\n\\n温暖化の被害は、遮蔽後の気温を基準に計算されます。更新されなければ、煙霧は数年以内に落ちてしまいます。上の予測は、遮蔽が続くことを前提としています。"
  },
  "gw_emis_capture_label": {
   "en": "Carbon Captured",
@@ -20211,6 +20671,14 @@
   "en": "The world has warmed by 0.1 °C, or you hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]",
   "ja": "世界が0.1 °C温暖化している、または我が国が[GetLawType('law_fossil_expansion_moratorium').GetName]か[GetLawType('law_managed_fossil_phaseout').GetName]を施行している"
  },
+ "gw_haze_accept_tt": {
+  "en": "Stops objecting to any country's Aerosol Injection for #v 10#! years",
+  "ja": "#v 10#!年間、どの国のエアロゾル散布にも抗議しなくなる"
+ },
+ "gw_haze_send_bill_tt": {
+  "en": "[SCOPE.sCountry('gw_haze_flier').GetName] is asked to pay for the harm. If it pays, we accept the haze for #v 10#! years",
+  "ja": "[SCOPE.sCountry('gw_haze_flier').GetName]に被害の補償を求めます。支払われれば、我々は#v 10#!年間その煙霧を受け入れます"
+ },
  "gw_hist_chart_share_legend": {
   "en": "#lore Per cent of world annual emissions, one bar a year.#!",
   "ja": "#lore 世界の年間排出量に占める割合（%）、1本が1年分。#!"
@@ -20229,11 +20697,11 @@
  },
  "gw_how_aerosols_1": {
   "en": "[GetTechnology('geoengineering').GetName] unlocks Stratospheric Aerosol Injection, which needs #v 1.0 °C#! of warming beneath any haze already flying. The countries running it hold up an aerosol mask: a degree for each fifth of world GDP among them, at most #v 2 °C#!. The mask builds up over a year or two, and the temperature, the warming penalty, the tiers and the warming events read the warming less the mask. Emissions keep accumulating beneath it, and the cooling events wait for that warming to fall.",
-  "ja": "[GetTechnology('geoengineering').GetName]により、成層圏エアロゾル散布が解禁されます。これには、すでに散布されている霞を除いた温暖化が#v 1.0 °C#!必要です。散布する国々は、エアロゾルの遮蔽を維持します。それらの国で世界のGDPの5分の1を占めるごとに1度、最大で#v 2 °C#!です。遮蔽は1、2年かけて積み上がり、気温、温暖化ペナルティ、段階、温暖化イベントは、遮蔽分を差し引いた温暖化を基準とします。排出はその下で蓄積し続け、寒冷化イベントはその温暖化が下がるまで待機します。"
+  "ja": "[GetTechnology('geoengineering').GetName]により、成層圏エアロゾル散布が解禁されます。これには、すでに散布されている煙霧を除いた温暖化が#v 1.0 °C#!必要です。散布する国々は、エアロゾルの遮蔽を維持します。それらの国で世界のGDPの5分の1を占めるごとに1度、最大で#v 2 °C#!です。遮蔽は1、2年かけて積み上がり、気温、温暖化ペナルティ、段階、温暖化イベントは、遮蔽分を差し引いた温暖化を基準とします。排出はその下で蓄積し続け、寒冷化イベントはその温暖化が下がるまで待機します。"
  },
  "gw_how_aerosols_2": {
   "en": "When no country runs Aerosol Injection any more, the masked warming returns as fast as it was hidden: 63% of it within a year. Every country then suffers a termination shock, five years of worse harvests. The haze also weakens the monsoons of South and Southeast Asia, southern China and West Africa. Countries in those regions object to it, and so do countries that would not run it themselves. Each objector loses relations with a country that starts it, and loses more every January.",
-  "ja": "どの国もエアロゾル散布を行わなくなると、遮蔽されていた温暖化は、隠されたときと同じ速さで戻ります。1年以内にその63%が戻ります。その後、すべての国が終端ショックに見舞われ、5年間収穫が悪化します。また霞は、南アジア、東南アジア、中国南部、西アフリカのモンスーンを弱めます。これらの地域の国々は散布に反対し、自ら散布しない国々も反対します。反対国は、散布を始めた国との関係が低下し、毎年1月にさらに低下します。"
+  "ja": "どの国もエアロゾル散布を行わなくなると、遮蔽されていた温暖化は、隠されたときと同じ速さで戻ります。1年以内にその63%が戻ります。その後、すべての国が終端ショックに見舞われ、5年間収穫が悪化します。また煙霧は、南アジア、東南アジア、中国南部、西アフリカのモンスーンを弱めます。これらの地域の国々は散布に反対し、自ら散布しない国々も反対します。反対国は、散布を始めた国との関係が低下し、毎年1月にさらに低下します。"
  },
  "gw_how_emissions_1": {
   "en": "Each country counts the emissions of the buildings and households in its own states, then subtracts source capture, synthetic-fuel credits and atmospheric removal. Each country's own industrial policy reductions apply to its remaining industrial emissions. Markets sum the emissions of their members. The Top Emitters list ranks countries individually. A synthetic-fuel credit counts where the fuel is made, and its burning counts where the fuel is burned. Therefore, a country exporting synthetic fuels can report negative emissions.",
@@ -20257,7 +20725,7 @@
  },
  "gw_how_policies_2": {
   "en": "Every policy needs 0.5 °C of warming, except Fossil-Fuel Divestment, which needs 1.0 °C, and Aerosol Injection, which needs 1.0 °C beneath any haze. A policy that depends on something you must be able to build also needs its technology:\\n• [GetTechnology('clean_energy_technologies').GetName] for Renewable Investment and Green Building Codes\\n• [GetTechnology('pollution_control').GetName] for Emission Standards\\n• [GetTechnology('modern_urban_planning').GetName] for Public Transit\\n• [GetTechnology('carbon_capture_and_storage').GetName] for Carbon Removal Support\\n• [GetTechnology('geoengineering').GetName] for Aerosol Injection\\n\\nMost policies cost [concept_authority] for as long as they are in force. Renewable Investment also costs 0.5% of GDP a year, and Aerosol Injection costs 1%. A national policy in force calms the Environmental Movement, as its tooltip shows. Each policy you could adopt but haven't stirs the movement by #v 10%#!. A grayed control's tooltip lists each condition with a tick or a cross, then what the control would do.",
-  "ja": "すべての政策に0.5 °Cの温暖化が必要です。ただし化石燃料投資撤退は1.0 °C、エアロゾル散布はどの霞の下でも1.0 °Cが必要です。建設できるものに依存する政策には、さらに技術も必要です。\\n• 再生可能エネルギー投資とグリーン建築基準：[GetTechnology('clean_energy_technologies').GetName]\\n• 排出基準：[GetTechnology('pollution_control').GetName]\\n• 公共交通機関：[GetTechnology('modern_urban_planning').GetName]\\n• 炭素除去支援：[GetTechnology('carbon_capture_and_storage').GetName]\\n• エアロゾル散布：[GetTechnology('geoengineering').GetName]\\n\\nほとんどの政策は、発効している間[concept_authority]を消費します。再生可能エネルギー投資にはさらに年間GDPの0.5%、エアロゾル散布には1%の費用がかかります。発効中の国家政策は環境運動を鎮めます（ツールチップに示されます）。採用可能でありながら未採用の政策1つごとに、運動が#v 10%#!活発化します。グレー表示のコントロールのツールチップには、各条件がチェックマークまたはバツ印付きで一覧表示され、続いてそのコントロールが行う内容が示されます。"
+  "ja": "すべての政策に0.5 °Cの温暖化が必要です。ただし化石燃料投資撤退は1.0 °C、エアロゾル散布はどの煙霧の下でも1.0 °Cが必要です。建設できるものに依存する政策には、さらに技術も必要です。\\n• 再生可能エネルギー投資とグリーン建築基準：[GetTechnology('clean_energy_technologies').GetName]\\n• 排出基準：[GetTechnology('pollution_control').GetName]\\n• 公共交通機関：[GetTechnology('modern_urban_planning').GetName]\\n• 炭素除去支援：[GetTechnology('carbon_capture_and_storage').GetName]\\n• エアロゾル散布：[GetTechnology('geoengineering').GetName]\\n\\nほとんどの政策は、発効している間[concept_authority]を消費します。再生可能エネルギー投資にはさらに年間GDPの0.5%、エアロゾル散布には1%の費用がかかります。発効中の国家政策は環境運動を鎮めます（ツールチップに示されます）。採用可能でありながら未採用の政策1つごとに、運動が#v 10%#!活発化します。グレー表示のコントロールのツールチップには、各条件がチェックマークまたはバツ印付きで一覧表示され、続いてそのコントロールが行う内容が示されます。"
  },
  "gw_how_policies_3": {
   "en": "One country can bind another to cut its emissions with an [Concept('concept_emissions_reduction_treaty','Emissions Reduction')] treaty article, whether or not the bound country leads its market.",
@@ -20610,6 +21078,10 @@
  "hate_crime_investigation_modifier": {
   "en": "Hate Crime Investigation",
   "ja": "ヘイトクライム捜査"
+ },
+ "heir_ed_grand_tour_cost": {
+  "en": "[concept_heir] Education: Grand Tour",
+  "ja": "[concept_heir]教育：グランドツアー"
  },
  "heir_ed_ideology_focus_active": {
   "en": "[concept_heir] Education: Ideology Tutors",
@@ -27636,8 +28108,8 @@
   "ja": "植民地の自治度が#v 30#!低下し、さらに毎月#v 0.4#!ずつ低下する。特許状が有効な間、その専門分野は我が国に対して#v 80%#!の力で働く。"
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
-  "ja": "完全植民地では、守備隊とは、1年以内に艦隊が上陸させた#v 2#!個の海兵大隊を指す。月と火星では、そこにある我が国の植民地であればどこにいるものでも数える。上陸しなければ、命令は失効する。"
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
+  "ja": "完全植民地では、守備隊とは、1年以内に艦隊が上陸させた#v 2#!個の海兵大隊を指す。月、水星、金星、火星、タイタンでは、そこにある我が国の植民地であればどこにいるものでも数える。上陸しなければ、命令は失効する。"
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -27807,6 +28279,10 @@
   "en": "Orbital-First Mars Approach",
   "ja": "軌道先行型の火星アプローチ"
  },
+ "sr_choice_mars_private": {
+  "en": "Private Mars Expedition",
+  "ja": "民間の火星探検"
+ },
  "sr_choice_mars_robotic": {
   "en": "Robotic Precursor Strategy",
   "ja": "ロボット先行戦略"
@@ -27818,6 +28294,10 @@
  "sr_choice_orbital_military": {
   "en": "Military Pilot Selection",
   "ja": "軍人パイロットの選抜"
+ },
+ "sr_choice_orbital_party_hero": {
+  "en": "Party Hero Selection",
+  "ja": "党の英雄の選抜"
  },
  "sr_choice_orbital_scientist": {
   "en": "Scientist Selection",
@@ -27856,8 +28336,8 @@
   "ja": "静かの海への着陸"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
-  "ja": "他のすべての地点が領有された今、自らの選択で月に入植することにした（$te_decision_resume_solar_colonization$）"
+  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
+  "ja": "まだ空いている拠点に入植することを選んだ（$te_decision_resume_solar_colonization$）"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -27890,6 +28370,14 @@
  "sr_colony_callisto_gateway": {
   "en": "Callisto Gateway Colony",
   "ja": "カリスト玄関口植民地"
+ },
+ "sr_colony_caloris_impact": {
+  "en": "Caloris Impact Science",
+  "ja": "カロリス衝突科学"
+ },
+ "sr_colony_caloris_mining": {
+  "en": "Caloris Basin Mines",
+  "ja": "カロリス盆地鉱山"
  },
  "sr_colony_ceres_observatory": {
   "en": "Ceres Observatory",
@@ -27995,6 +28483,22 @@
   "en": "Io Volcanological Station",
   "ja": "イオ火山学観測所"
  },
+ "sr_colony_kraken_shipping": {
+  "en": "Kraken Mare Shipping",
+  "ja": "クラーケン海の海運"
+ },
+ "sr_colony_kraken_submarine": {
+  "en": "Kraken Mare Submarine Exploration",
+  "ja": "クラーケン海の潜水探査"
+ },
+ "sr_colony_maat_sulfur": {
+  "en": "Maat Mons Sulfur Chemistry",
+  "ja": "マアト山の硫黄化学"
+ },
+ "sr_colony_maat_watch": {
+  "en": "Maat Mons Volcano Watch",
+  "ja": "マアト山の火山監視"
+ },
  "sr_colony_makemake_chemistry": {
   "en": "Makemake Ice Chemistry",
   "ja": "マケマケ氷化学研究"
@@ -28010,6 +28514,14 @@
  "sr_colony_marius_lavatubes": {
   "en": "Marius Hills Lava Tube City",
   "ja": "マリウス丘陵溶岩洞窟都市"
+ },
+ "sr_colony_maxwell_frost": {
+  "en": "Maxwell Metal Frost Mining",
+  "ja": "マクスウェル金属霜の採掘"
+ },
+ "sr_colony_maxwell_laboratories": {
+  "en": "Maxwell Surface Laboratories",
+  "ja": "マクスウェル地表研究所"
  },
  "sr_colony_mercury_ice": {
   "en": "Mercury Polar Ice Extraction",
@@ -28091,6 +28603,14 @@
   "en": "Psyche Industrial Mining",
   "ja": "プシケ産業採掘"
  },
+ "sr_colony_rachmaninoff_hollows": {
+  "en": "Mercury Hollows Survey",
+  "ja": "水星のくぼ地調査"
+ },
+ "sr_colony_rachmaninoff_volcanic": {
+  "en": "Rachmaninoff Volcanic Mining",
+  "ja": "ラフマニノフ火山地帯の採掘"
+ },
  "sr_colony_rhea_observation": {
   "en": "Rhea Ring Observation",
   "ja": "レア環観測"
@@ -28125,11 +28645,11 @@
  },
  "sr_colony_titania_geophysics": {
   "en": "Titania Geophysics Station",
-  "ja": "タイタニア地球物理観測所"
+  "ja": "ティタニア地球物理観測所"
  },
  "sr_colony_titania_mining": {
   "en": "Titania Canyon Mining",
-  "ja": "タイタニア渓谷採掘"
+  "ja": "ティタニア渓谷採掘"
  },
  "sr_colony_tranquility_helium": {
   "en": "Tranquility Helium-3 Extraction",
@@ -28707,6 +29227,18 @@
   "en": "Extraplanetary Mine Room",
   "ja": "惑星外鉱山の余地"
  },
+ "sr_econ_focus_all_none_tt": {
+  "en": "We hold a colony",
+  "ja": "我々は植民地を保有している"
+ },
+ "sr_econ_focus_all_tt": {
+  "en": "Set every colony of ours to this focus.",
+  "ja": "我が国のすべての植民地をこの重点に設定します。"
+ },
+ "sr_econ_focus_step_tt": {
+  "en": "Step this colony's focus: Balanced, Export, Self-Sufficiency.",
+  "ja": "この植民地の重点を切り替えます：均衡、輸出、自給自足。"
+ },
  "sr_emig_at_lowest_tt": {
   "en": "Emigration is not already off",
   "ja": "移住はまだオフになっていない"
@@ -28900,8 +29432,8 @@
   "ja": "「海兵隊」を開き、艦隊の海兵隊をここにある我が国のどの植民地に上陸させるか、何人上陸させるかを選ぶ。"
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
-  "ja": "艦内の海兵隊のうち、指定した数がこの植民地に守備隊として上陸する。各大隊は植民地を奪われにくくし、月と火星では、そこにある我が国のすべての植民地を奪われにくくする。"
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
+  "ja": "艦内の海兵隊のうち、指定した数がこの植民地に守備隊として上陸する。各大隊は植民地を奪われにくくし、月、水星、金星、火星、タイタンでは、そこにある我が国のすべての植民地を奪われにくくする。"
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -29431,6 +29963,10 @@
   "en": "Mars Orbital-First Approach",
   "ja": "軌道先行型の火星アプローチ"
  },
+ "sr_mars_private_expedition": {
+  "en": "Private Mars Expedition",
+  "ja": "民間の火星探検"
+ },
  "sr_mars_resource_extraction": {
   "en": "Mars Resource Extraction",
   "ja": "火星の資源採掘"
@@ -29512,8 +30048,8 @@
   "ja": "文化センターをキューに入れる：稼働レベルあたり、この植民地で文化的引力が#v +3%#!、威信が#v +1%#!、[concept_sr_resort_draw]が#v +1#!ポイント。"
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
-  "ja": "防衛設備をキューに入れる（完全植民地のみ）。防衛設備は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃を加え、植民地を消耗させにくくする。月と火星では、同じ世界にある我が国の他の植民地も守る。"
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
+  "ja": "防衛設備をキューに入れる（完全植民地のみ）。防衛設備は、植民地に接近する敵の[concept_sr_space_fleet]に砲撃を加え、植民地を消耗させにくくする。月、水星、金星、火星、タイタンでは、同じ世界にある我が国の他の植民地も守る。"
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -29706,6 +30242,10 @@
  "sr_orbital_military_pilot": {
   "en": "Military Pilot Pioneer",
   "ja": "軍人パイロットの先駆者"
+ },
+ "sr_orbital_party_hero": {
+  "en": "Party Hero in Orbit",
+  "ja": "軌道上の党の英雄"
  },
  "sr_outer_system_requires_deep_space_tt": {
   "en": "Stages 3-5 (Mercury & Saturn, Uranus & Neptune, Kuiper Belt) require the Deep Space Exploration [concept_production_method].",
@@ -30095,6 +30635,10 @@
   "en": "Callisto",
   "ja": "カリスト"
  },
+ "sr_site_name_caloris": {
+  "en": "Caloris Basin",
+  "ja": "カロリス盆地"
+ },
  "sr_site_name_ceres": {
   "en": "Ceres",
   "ja": "ケレス"
@@ -30147,6 +30691,14 @@
   "en": "Io",
   "ja": "イオ"
  },
+ "sr_site_name_kraken_mare": {
+  "en": "Kraken Mare",
+  "ja": "クラーケン海"
+ },
+ "sr_site_name_maat_mons": {
+  "en": "Maat Mons",
+  "ja": "マアト山"
+ },
  "sr_site_name_makemake": {
   "en": "Makemake",
   "ja": "マケマケ"
@@ -30154,6 +30706,10 @@
  "sr_site_name_marius_hills": {
   "en": "Marius Hills",
   "ja": "マリウス丘陵"
+ },
+ "sr_site_name_maxwell_montes": {
+  "en": "Maxwell Montes",
+  "ja": "マクスウェル山"
  },
  "sr_site_name_mercury": {
   "en": "Mercury",
@@ -30199,6 +30755,10 @@
   "en": "16 Psyche",
   "ja": "16プシケ"
  },
+ "sr_site_name_rachmaninoff": {
+  "en": "Rachmaninoff Basin",
+  "ja": "ラフマニノフ盆地"
+ },
  "sr_site_name_rhea": {
   "en": "Rhea",
   "ja": "レア"
@@ -30217,7 +30777,7 @@
  },
  "sr_site_name_titania": {
   "en": "Titania",
-  "ja": "タイタニア"
+  "ja": "ティタニア"
  },
  "sr_site_name_tranquility": {
   "en": "Tranquility Base",
@@ -30258,6 +30818,10 @@
  "sr_site_short_near_earth": {
   "en": "Near-Earth",
   "ja": "地球近傍"
+ },
+ "sr_site_short_rachmaninoff": {
+  "en": "Rachmaninoff",
+  "ja": "ラフマニノフ"
  },
  "sr_site_short_shackleton": {
   "en": "Shackleton",
@@ -32263,6 +32827,10 @@
   "en": "#R We leave the Antarctic Treaty#!: free to claim Southern seabed licenses, without the treaty's research or its share of [concept_un_authority]'s target. Rejoining the UN does not bring us back in. Only a new treaty does.",
   "ja": "#R 我々は南極条約から離脱する#!：条約による研究や[concept_un_authority]の目標への分担なしで、南部の海底ライセンスを自由に請求できる。国連に再加盟しても条約には復帰しない。復帰できるのは新たな条約だけである。"
  },
+ "te_antarctic_station_heroic": {
+  "en": "Heroic-Age Station",
+  "ja": "英雄時代の基地"
+ },
  "te_antarctic_station_modifier": {
   "en": "Antarctic Research Station",
   "ja": "南極観測基地"
@@ -32278,6 +32846,10 @@
  "te_antarctic_station_upkeep_tt": {
   "en": "#R Upkeep#!: 0.1% of our GDP a year, billed by the week, and never less than @money!1,000 a week.",
   "ja": "#R 維持費#!：年間GDPの0.1%を週ごとに請求し、週あたり@money!1,000を下回ることはない。"
+ },
+ "te_antarctic_station_whalers": {
+  "en": "Whalers’ Station",
+  "ja": "捕鯨者の基地"
  },
  "te_antarctic_tt_may_denounce": {
   "en": "We are a party to the Antarctic Treaty and a UN member whose representation is not suspended",
@@ -34075,6 +34647,290 @@
   "en": "Gang War",
   "ja": "ギャング抗争"
  },
+ "te_ct_attempts_hover": {
+  "en": "At today's [concept_te_ct_threat], a cell attempts an attack in any month with a chance of #v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!. Attacks by the organizations themselves are not counted here.",
+  "ja": "現在の[concept_te_ct_threat]では、テロ細胞がある月に襲撃を企てる確率は#v [Country.MakeScope.ScriptValue('te_ct_attempt_chance')|1]%#!です。組織自体による襲撃はここには含まれません。"
+ },
+ "te_ct_attempts_label": {
+  "en": "Attempts by a [concept_te_ct_cell] in Ten Years",
+  "ja": "10年間の[concept_te_ct_cell]による企て"
+ },
+ "te_ct_authority_hover": {
+  "en": "The [concept_authority] our [concept_te_ct_doctrine] takes up while it is ready or being made ready.",
+  "ja": "即応態勢にあるか準備中の間、我々の[concept_te_ct_doctrine]が消費する[concept_authority]です。"
+ },
+ "te_ct_authority_label": {
+  "en": "[concept_authority] Held",
+  "ja": "消費中の[concept_authority]"
+ },
+ "te_ct_bill_hover": {
+  "en": "The cost follows the higher of our [concept_te_ct_effort] and what our [concept_te_ct_readiness] already supports. A hunt for a cell adds to it for a year.",
+  "ja": "費用は、我々の[concept_te_ct_effort]と、現在の[concept_te_ct_readiness]がすでに支えている水準のうち、高い方に応じます。テロ細胞の捜索は1年間費用を上乗せします。"
+ },
+ "te_ct_bill_label": {
+  "en": "Weekly Cost",
+  "ja": "週間費用"
+ },
+ "te_ct_cause_1": {
+  "en": "The Revolutionary Left",
+  "ja": "革命左派"
+ },
+ "te_ct_cause_2": {
+  "en": "The Radical Right",
+  "ja": "急進右派"
+ },
+ "te_ct_cause_3": {
+  "en": "Nationalists",
+  "ja": "民族主義者"
+ },
+ "te_ct_cause_4": {
+  "en": "Religious Militants",
+  "ja": "宗教的武闘派"
+ },
+ "te_ct_cause_5": {
+  "en": "Single Causes",
+  "ja": "単一争点派"
+ },
+ "te_ct_causes_head_abroad": {
+  "en": "#title Abroad#!",
+  "ja": "#title 国外#!"
+ },
+ "te_ct_causes_head_name": {
+  "en": "#title Cause#!",
+  "ja": "#title 大義#!"
+ },
+ "te_ct_causes_head_stage": {
+  "en": "#title Strongest Group#!",
+  "ja": "#title 最も強力な集団#!"
+ },
+ "te_ct_causes_heading": {
+  "en": "Causes at Home",
+  "ja": "国内の大義"
+ },
+ "te_ct_causes_hover": {
+  "en": "The strongest group that fights for each [concept_te_ct_cause] in our country, and the [concept_te_ct_threat] that its [concept_te_ct_network] add before our security partners are counted.",
+  "ja": "我が国で各[concept_te_ct_cause]のために戦う最も強力な集団と、その[concept_te_ct_network]が加える[concept_te_ct_threat]（治安協力の相手国を考慮する前の値）です。"
+ },
+ "te_ct_causes_none": {
+  "en": "No militant organization is at work in our country.",
+  "ja": "我が国で活動している過激派組織はありません。"
+ },
+ "te_ct_cell_0": {
+  "en": "a small cell",
+  "ja": "小規模なテロ細胞"
+ },
+ "te_ct_cell_1": {
+  "en": "a cell of the revolutionary left",
+  "ja": "革命左派のテロ細胞"
+ },
+ "te_ct_cell_2": {
+  "en": "a cell of the radical right",
+  "ja": "急進右派のテロ細胞"
+ },
+ "te_ct_cell_3": {
+  "en": "a cell of nationalists",
+  "ja": "民族主義者のテロ細胞"
+ },
+ "te_ct_cell_4": {
+  "en": "a cell of religious militants",
+  "ja": "宗教的武闘派のテロ細胞"
+ },
+ "te_ct_cell_5": {
+  "en": "a cell of single-issue extremists",
+  "ja": "単一争点の過激派のテロ細胞"
+ },
+ "te_ct_credit_won": {
+  "en": "Plain Dealing",
+  "ja": "誠実な対応"
+ },
+ "te_ct_doctrine_authority": {
+  "en": "Security Doctrine",
+  "ja": "治安ドクトリン"
+ },
+ "te_ct_doctrine_cost": {
+  "en": "Security Doctrine",
+  "ja": "治安ドクトリン"
+ },
+ "te_ct_doctrine_heading": {
+  "en": "Security Doctrine",
+  "ja": "治安ドクトリン"
+ },
+ "te_ct_doctrine_intelligence": {
+  "en": "Intelligence",
+  "ja": "情報"
+ },
+ "te_ct_doctrine_intelligence_line": {
+  "en": "+12% Foil Chance, some Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week, 15 Authority",
+  "ja": "阻止確率+12%、反感がやや増加\\n1レベルあたり：週£[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K]、権力15"
+ },
+ "te_ct_doctrine_not_in_force_tt": {
+  "en": "This is not our doctrine already",
+  "ja": "これはまだ我々のドクトリンではない"
+ },
+ "te_ct_doctrine_powers": {
+  "en": "Extraordinary Powers",
+  "ja": "非常権限"
+ },
+ "te_ct_doctrine_powers_line": {
+  "en": "−10 Threat, +6% Foil Chance, much Resentment\\nA level: 40 Authority",
+  "ja": "脅威−10、阻止確率+6%、反感が大きく増加\\n1レベルあたり：権力40"
+ },
+ "te_ct_doctrine_protection": {
+  "en": "Protection",
+  "ja": "保護"
+ },
+ "te_ct_doctrine_protection_line": {
+  "en": "+8% Foil Chance, −15% Fear from attacks\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K] a week",
+  "ja": "阻止確率+8%、襲撃による恐怖−15%\\n1レベルあたり：週£[Country.MakeScope.ScriptValue('te_ct_cost_level_week')|K]"
+ },
+ "te_ct_doctrine_reconciliation": {
+  "en": "Reconciliation",
+  "ja": "和解"
+ },
+ "te_ct_doctrine_reconciliation_line": {
+  "en": "−6 Threat, less Resentment\\nA level: £[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K] a week",
+  "ja": "脅威−6、反感が減少\\n1レベルあたり：週£[Country.MakeScope.ScriptValue('te_ct_cost_level_week_reconciliation')|K]"
+ },
+ "te_ct_doctrine_switch_tt": {
+  "en": "This becomes our [concept_te_ct_doctrine]. We keep 25% of our [concept_te_ct_readiness].",
+  "ja": "これが我々の[concept_te_ct_doctrine]になります。[concept_te_ct_readiness]は25%が維持されます。"
+ },
+ "te_ct_effort_lower_tt": {
+  "en": "Our [concept_te_ct_effort] falls by #v 1#!",
+  "ja": "我々の[concept_te_ct_effort]が#v 1#!下がる"
+ },
+ "te_ct_effort_not_full_tt": {
+  "en": "Our [concept_te_ct_effort] is below 3",
+  "ja": "我々の[concept_te_ct_effort]が3未満"
+ },
+ "te_ct_effort_not_zero_tt": {
+  "en": "Our [concept_te_ct_effort] is above 0",
+  "ja": "我々の[concept_te_ct_effort]が0より大きい"
+ },
+ "te_ct_effort_raise_tt": {
+  "en": "Our [concept_te_ct_effort] rises by #v 1#!",
+  "ja": "我々の[concept_te_ct_effort]が#v 1#!上がる"
+ },
+ "te_ct_effort_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#! of 3",
+  "ja": "3のうち#v [Country.MakeScope.ScriptValue('te_ct_v_effort')|0]#!"
+ },
+ "te_ct_entry_unlocked_tt": {
+  "en": "An extremist group in our country is in hiding or armed",
+  "ja": "我が国の過激派集団が潜伏中か武装している"
+ },
+ "te_ct_fear_bar_name": {
+  "en": "Public Fear",
+  "ja": "社会の恐怖"
+ },
+ "te_ct_fear_hover": {
+  "en": "Next month without an attack: #v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\nNow it costs us:\\n[concept_legitimacy]: #R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\nTourism: #R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!",
+  "ja": "襲撃がなければ来月：#v [Country.MakeScope.ScriptValue('te_ct_fear_next')|0]#!\\n\\n現在の代償：\\n[concept_legitimacy]：#R [Country.MakeScope.ScriptValue('te_ct_fear_legitimacy')|1]#!\\n観光：#R [Country.MakeScope.ScriptValue('te_ct_fear_tourism')|0]%#!"
+ },
+ "te_ct_foil_hover": {
+  "en": "Laws, institutions and technologies: [Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\nAnswers to events: [Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\nSecurity partners: [Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%",
+  "ja": "法律、制度、技術：[Country.MakeScope.ScriptValue('te_ct_foil_state')|+=0]%\\nドクトリン：[Country.MakeScope.ScriptValue('te_ct_foil_doctrine')|+=0]%\\nイベントでの対応：[Country.MakeScope.ScriptValue('te_ct_foil_grants')|+=0]%\\n治安協力の相手国：[Country.MakeScope.ScriptValue('te_ct_foil_partners')|+=0]%"
+ },
+ "te_ct_how_doctrine": {
+  "en": "One [concept_te_ct_doctrine] is in force at a time, at an [concept_te_ct_effort] from 0 to 3. [concept_te_ct_readiness] takes months to build, and a change of doctrine keeps only 25% of it.\\n\\n$te_ct_doctrine_protection$ and $te_ct_doctrine_intelligence$ foil more attempts. Intelligence also exposes more organizations, but its informants cause Resentment. $te_ct_doctrine_powers$ and $te_ct_doctrine_reconciliation$ lower the Threat itself. The powers are ready soonest and cause the most Resentment. Reconciliation lowers Resentment too, but some interest groups dislike it while people are afraid.",
+  "ja": "一度に効力を持つ[concept_te_ct_doctrine]は1つで、[concept_te_ct_effort]は0から3です。[concept_te_ct_readiness]の構築には数か月かかり、ドクトリンを変更すると25%しか維持されません。\\n\\n$te_ct_doctrine_protection$と$te_ct_doctrine_intelligence$は、より多くの企てを阻止します。諜報はより多くの組織を暴きますが、情報提供者が反感を招きます。$te_ct_doctrine_powers$と$te_ct_doctrine_reconciliation$は、脅威そのものを下げます。非常権限は最も早く準備が整い、反感を最も多く招きます。和解は反感も下げますが、人々が恐れている間は一部の利益集団が嫌います。"
+ },
+ "te_ct_how_header": {
+  "en": "How Political Violence Works",
+  "ja": "政治的暴力の仕組み"
+ },
+ "te_ct_how_mood": {
+  "en": "Every attack raises [concept_te_ct_fear], which costs [concept_legitimacy] and tourism. It halves in about a year.\\n\\nHarsh measures raise [concept_te_ct_resentment], which halves in about two years. Resentment raises the Threat again. Extraordinary Powers cause less of it while people are afraid, so the best time to end them is when Public Fear has gone.",
+  "ja": "襲撃のたびに[concept_te_ct_fear]が高まり、[concept_legitimacy]と観光が損なわれます。約1年で半減します。\\n\\n強硬な措置は[concept_te_ct_resentment]を高め、反感は約2年で半減します。反感は再び脅威を高めます。非常権限は人々が恐れている間は反感を招きにくいため、解除に最適なのは社会の恐怖が消えた時です。"
+ },
+ "te_ct_how_network": {
+  "en": "Groups that fight for the same [concept_te_ct_cause] help each other across borders, and those in neighboring countries count twice. A $te_security_cooperation$ treaty takes 25% off the Threat from these [concept_te_ct_network] and adds 3% to the Foil Chance. Up to three partners count.",
+  "ja": "同じ[concept_te_ct_cause]のために戦う集団は国境を越えて助け合い、隣国の集団は2倍に数えます。$te_security_cooperation$条約は、この[concept_te_ct_network]による脅威を25%減らし、阻止確率を3%高めます。数えられる相手国は最大3か国です。"
+ },
+ "te_ct_how_orgs": {
+  "en": "Under Private Actors, the organizations also carry out attacks of their own, which raise Public Fear. The measures against each organization are on the $te_window_tab_private_actors$ tab of the Timeline Extended window. Emergency Measures and Sweeps there raise Resentment.",
+  "ja": "民間勢力が有効な場合、組織は独自の襲撃も行い、社会の恐怖を高めます。各組織への対策は、Timeline Extendedウィンドウの$te_window_tab_private_actors$タブにあります。そこでの非常措置と一斉摘発は反感を高めます。"
+ },
+ "te_ct_how_sub_mood": {
+  "en": "Public Fear and Resentment",
+  "ja": "社会の恐怖と反感"
+ },
+ "te_ct_how_sub_orgs": {
+  "en": "The Organizations Themselves",
+  "ja": "組織そのもの"
+ },
+ "te_ct_how_sub_threat": {
+  "en": "Threat and Attacks",
+  "ja": "脅威と襲撃"
+ },
+ "te_ct_how_threat": {
+  "en": "The journal entry opens once an extremist organization in the country is in hiding or armed. With Private Actors off, a political movement at 50% activism opens it. From then on, a small [concept_te_ct_cell] may attempt an attack in any month. The chance is 0.12% for each point of [concept_te_ct_threat].\\n\\nThe state foils an attempt at its [concept_te_ct_foil]. Otherwise the attack strikes an incorporated state, whose taxes, tourism and arrivals fall for a year. No attack is major before [GetTechnology('dynamite').GetName] is invented.",
+  "ja": "このジャーナル記事は、国内の過激派組織が潜伏するか武装すると開きます。民間勢力が無効の場合は、活動度50%の政治運動によって開きます。それ以降、小規模な[concept_te_ct_cell]がどの月にも襲撃を企てる可能性があります。確率は[concept_te_ct_threat]1ポイントにつき0.12%です。\\n\\n国家は[concept_te_ct_foil]に応じて企てを阻止します。阻止できなければ、襲撃は編入州を襲い、その州の税収、観光、来訪者が1年間減少します。[GetTechnology('dynamite').GetName]が発明される前には、大規模な襲撃は起こりません。"
+ },
+ "te_ct_open_actors": {
+  "en": "See the Organizations",
+  "ja": "組織を見る"
+ },
+ "te_ct_open_actors_tt": {
+  "en": "Open the Private Actors tab of the Timeline Extended window. The organizations and our measures against each of them are there.",
+  "ja": "Timeline Extendedウィンドウの民間勢力タブを開きます。そこに組織と、それぞれに対する我々の対策があります。"
+ },
+ "te_ct_powers_unlawful": {
+  "en": "Powers Outside the Law",
+  "ja": "法の枠外の権限"
+ },
+ "te_ct_public_fear": {
+  "en": "Public Fear",
+  "ja": "社会の恐怖"
+ },
+ "te_ct_readiness_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\nOur [concept_te_ct_effort] takes it to: #v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!",
+  "ja": "来月：#v [Country.MakeScope.ScriptValue('te_ct_ready_next')|0]#!\\n我々の[concept_te_ct_effort]による到達値：#v [Country.MakeScope.ScriptValue('te_ct_ready_goal')|0]#!"
+ },
+ "te_ct_resent_bar_name": {
+  "en": "Resentment",
+  "ja": "反感"
+ },
+ "te_ct_resent_hover": {
+  "en": "Next month: #v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\nAdded a month by our doctrine and measures: [Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]",
+  "ja": "来月：#v [Country.MakeScope.ScriptValue('te_ct_resent_next')|0]#!\\nドクトリンと措置による月ごとの増加：[Country.MakeScope.ScriptValue('te_ct_resent_gain')|=-1]"
+ },
+ "te_ct_soft_on_violence": {
+  "en": "Talking to Extremists",
+  "ja": "過激派との対話"
+ },
+ "te_ct_stage_1": {
+  "en": "Militant",
+  "ja": "武闘派"
+ },
+ "te_ct_stage_2": {
+  "en": "In Hiding",
+  "ja": "潜伏中"
+ },
+ "te_ct_stage_3": {
+  "en": "#R Armed#!",
+  "ja": "#R 武装#!"
+ },
+ "te_ct_struck_major": {
+  "en": "Major Attack",
+  "ja": "大規模な襲撃"
+ },
+ "te_ct_struck_minor": {
+  "en": "Minor Attack",
+  "ja": "小規模な襲撃"
+ },
+ "te_ct_struck_serious": {
+  "en": "Serious Attack",
+  "ja": "深刻な襲撃"
+ },
+ "te_ct_threat_bar_name": {
+  "en": "Threat",
+  "ja": "脅威"
+ },
+ "te_ct_threat_hover": {
+  "en": "Heading for #v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!:\\nGroups in hiding or armed: [Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\nRadicals: [Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\nResentment: [Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\nMoney from abroad: [Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\nArms left from a war: [Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\nStates won in a bitter peace: [Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\nNetworks abroad: [Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\nDoctrine: [Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\nThreat closes 10% of the gap each month. Next month: #v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_ct_threat_target')|0]#!に向かっています：\\n潜伏中か武装した集団：[Country.MakeScope.ScriptValue('te_ct_t_groups')|=-0]\\n急進派：[Country.MakeScope.ScriptValue('te_ct_t_radicals')|=-0]\\n反感：[Country.MakeScope.ScriptValue('te_ct_t_resent')|=-0]\\n国外からの資金：[Country.MakeScope.ScriptValue('te_ct_t_money')|=-0]\\n戦争で残った武器：[Country.MakeScope.ScriptValue('te_ct_t_arms')|=-0]\\n遺恨を残す講和で獲得した州：[Country.MakeScope.ScriptValue('te_ct_t_bitter')|=-0]\\n国外ネットワーク：[Country.MakeScope.ScriptValue('te_ct_t_net')|=-0]\\nドクトリン：[Country.MakeScope.ScriptValue('te_ct_t_doctrine')|=-0]\\n\\n脅威は毎月、差の10%を埋めます。来月：#v [Country.MakeScope.ScriptValue('te_ct_threat_next')|0]#!"
+ },
  "te_cultural_institute_name_arabic": {
   "en": "Mutanabbi Institute",
   "ja": "ムタナッビー学院"
@@ -34364,8 +35220,8 @@
   "ja": "$je_space_race_solar_colonization$を再開"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
-  "ja": "月より先のすべての拠点が領有され、月の拠点だけがまだ空いている。そこに入植するかどうかは今や選択であり、我々の宇宙機関はそれを提案している。我々の植民地化計画は、月が埋まるまで月を対象に進められる。"
+  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
+  "ja": "太陽系をめぐる競争は終わりましたが、まだいくつかの拠点が空いています。そこに入植するかどうかは今や選択であり、我々の宇宙機関はそれを提案しています。我々の植民地化計画は、そのすべてが領有されるまで進められます。"
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -34480,8 +35336,8 @@
   "ja": "債権者との協議が始まり、債務をどれだけ減免するかを我々が選ぶか、協議を打ち切る。#b 1年間#!は再開できない。"
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "ja": "我々の$je_space_race_solar_colonization$計画が、月の空いている拠点に入植するために進められる。その資金と方針は課金され、計画が進行している間は、我々の計画が進行しているときと同じく、#b $sr_commercial_space_dividend$#!が一時停止する。月のすべての拠点が領有された時点で、自動的に停止する。すでに完了していた計画は、#b $sr_solar_system_trade$#!を維持する。"
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "ja": "我々の$je_space_race_solar_colonization$計画が、まだ空いている拠点に入植するために進められます。その資金と方針には費用がかかり、計画が進行している間は、我々の他の計画が進行しているときと同じく、#b $sr_commercial_space_dividend$#!が一時停止します。該当するすべての拠点が領有された時点で、自動的に停止します。すでに完了していた計画は、#b $sr_solar_system_trade$#!を維持します。"
  },
  "te_demog_cd_acc_tt": {
   "en": "#b [concept_health_care_access]#!\\nMedicine reaches this share of the country's people, with the states' figures weighted by their people. Each cause's treatment saves lives only this far. Each state's Demographics subtab says where its own is heading and why.",
@@ -39107,6 +39963,14 @@
   "en": "The old folk of the emptying villages have been moved into the market towns, and the countryside resents it.",
   "ja": "人口が減る村の高齢者は市場町に移され、農村はこれに憤っています。"
  },
+ "te_demog_wave_villages_revival": {
+  "en": "Village Revival",
+  "ja": "村の再生"
+ },
+ "te_demog_wave_villages_revival_desc": {
+  "en": "Empty farmhouses have become guesthouses, and the visitors keep the school, the clinic and the roads in use.",
+  "ja": "空き家だった農家は民宿となり、訪れる人々のおかげで学校も診療所も道路も使われ続けています。"
+ },
  "te_demog_wave_villages_services": {
   "en": "Schools and Clinics Closed",
   "ja": "閉鎖される学校と診療所"
@@ -39486,6 +40350,294 @@
  "te_ea_ir_propaganda_offensive_modifier": {
   "en": "Propaganda Offensive",
   "ja": "プロパガンダ攻勢"
+ },
+ "te_fai_accord_programs_tt": {
+  "en": "Both countries build AI systems of their own",
+  "ja": "両国が独自のAIシステムを構築している"
+ },
+ "te_fai_activate_advantage_tt": {
+  "en": "We gain #v 25#! infamy, and our relations with every other great power fall by #v 30#!.\\nFor fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "ja": "我々は#v 25#!の悪名を得て、他のすべての列強との関係が#v 30#!悪化します。\\n15年間、独自の超知能を持たない大国と列強は、最も深刻な$te_fai_falling_behind$の状態になります。"
+ },
+ "te_fai_activate_button": {
+  "en": "Activate the System",
+  "ja": "システムを起動"
+ },
+ "te_fai_activate_service_tt": {
+  "en": "Other countries are not affected.",
+  "ja": "他国には影響しません。"
+ },
+ "te_fai_activate_shared_tt": {
+  "en": "Every other country with $ai_agents$ gains up to #v 20#! control over its own systems, and researches 10% faster for ten years.",
+  "ja": "$ai_agents$を持つ他のすべての国は、自国のシステムの制御が最大#v 20#!上昇し、10年間研究が10%速くなります。"
+ },
+ "te_fai_activation_chance_tt": {
+  "en": "Chance that the system stays under control: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R If it does not, we lose control of it.#!\\nIf it does, the system's purpose is permanent:",
+  "ja": "システムが制御下に留まる確率：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_activation_chance')|0]%#!\\n#R 留まらなければ、我々はシステムの制御を失います。#!\\n留まった場合、システムの目的は恒久的なものになります："
+ },
+ "te_fai_advantage_abroad_tt": {
+  "en": "For fifteen years, major and great powers without a superintelligence of their own feel $te_fai_falling_behind$ at its worst.",
+  "ja": "15年間、独自の超知能を持たない大国と列強は、最も深刻な$te_fai_falling_behind$の状態になります。"
+ },
+ "te_fai_after_the_loss": {
+  "en": "After the Loss of Control",
+  "ja": "制御喪失の後"
+ },
+ "te_fai_ai_accord_alarm": {
+  "en": "from public alarm over AI",
+  "ja": "AIへの世間の警戒による"
+ },
+ "te_fai_ai_accord_gap": {
+  "en": "from our control gap",
+  "ja": "我々の制御ギャップによる"
+ },
+ "te_fai_ai_accord_law": {
+  "en": "from our law on frontier AI",
+  "ja": "最先端AIに関する我々の法律による"
+ },
+ "te_fai_ai_accord_lead": {
+  "en": "from our lead in AI",
+  "ja": "AIにおける我々の優位による"
+ },
+ "te_fai_alarm_10_tt": {
+  "en": "Public alarm over AI rises by #v 10#!.",
+  "ja": "AIへの世間の警戒が#v 10#!高まります。"
+ },
+ "te_fai_alarm_15_tt": {
+  "en": "Public alarm over AI rises by #v 15#!.",
+  "ja": "AIへの世間の警戒が#v 15#!高まります。"
+ },
+ "te_fai_alarm_30_tt": {
+  "en": "Public alarm over AI rises by #v 30#!.",
+  "ja": "AIへの世間の警戒が#v 30#!高まります。"
+ },
+ "te_fai_alarm_45_tt": {
+  "en": "Public alarm over AI rises by #v 45#!.",
+  "ja": "AIへの世間の警戒が#v 45#!高まります。"
+ },
+ "te_fai_alarm_bar_name": {
+  "en": "Public Alarm",
+  "ja": "世間の警戒"
+ },
+ "te_fai_balanced_button": {
+  "en": "Balanced",
+  "ja": "均衡"
+ },
+ "te_fai_band_controlled": {
+  "en": "controlled",
+  "ja": "制御下"
+ },
+ "te_fai_band_critical": {
+  "en": "critical",
+  "ja": "危機的"
+ },
+ "te_fai_band_slipping": {
+  "en": "slipping",
+  "ja": "制御喪失寸前"
+ },
+ "te_fai_band_strained": {
+  "en": "strained",
+  "ja": "逼迫"
+ },
+ "te_fai_called_for_help": {
+  "en": "Foreign Engineers at Work",
+  "ja": "活動する外国人技術者"
+ },
+ "te_fai_capability_bar_name": {
+  "en": "Capability",
+  "ja": "能力"
+ },
+ "te_fai_contained_tt": {
+  "en": "AI capability has been halved. Control has risen by up to #v 20#!.",
+  "ja": "AIの能力は半減しました。制御は最大#v 20#!上昇しました。"
+ },
+ "te_fai_control_3_tt": {
+  "en": "Control over our AI systems rises by #v 3#!, up to its limit.",
+  "ja": "我々のAIシステムの制御が、上限まで#v 3#!上昇します。"
+ },
+ "te_fai_control_bar_name": {
+  "en": "Control",
+  "ja": "制御"
+ },
+ "te_fai_critical_carry_on_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.\\nWe keep our posture. #R From capability 70, we may lose control of the system after six months.#!",
+  "ja": "AIへの世間の警戒が#v 20#!高まります。\\n我々は方針を維持します。#R 能力が70以上の場合、6か月後にシステムの制御を失うおそれがあります。#!"
+ },
+ "te_fai_falling_behind": {
+  "en": "Falling Behind",
+  "ja": "後れを取る"
+ },
+ "te_fai_first_superintelligence": {
+  "en": "The First Superintelligence",
+  "ja": "最初の超知能"
+ },
+ "te_fai_frontier_systems": {
+  "en": "Frontier Systems",
+  "ja": "最先端システム"
+ },
+ "te_fai_help_button": {
+  "en": "Call for Help",
+  "ja": "支援を要請"
+ },
+ "te_fai_incident_hush_tt": {
+  "en": "There is a #v 40%#! chance that the public learns of this within the year.",
+  "ja": "#v 40%#!の確率で、1年以内に世間に知られます。"
+ },
+ "te_fai_incident_repair_tt": {
+  "en": "Public alarm over AI rises by #v 20#!.",
+  "ja": "AIへの世間の警戒が#v 20#!高まります。"
+ },
+ "te_fai_incident_study_tt": {
+  "en": "AI capability falls by #v 6#!.\\nControl rises by #v 2#!, up to its limit.",
+  "ja": "AIの能力が#v 6#!下がります。\\n制御が、上限まで#v 2#!上昇します。"
+ },
+ "te_fai_law_licensing_tt": {
+  "en": "Control over frontier AI grows #v 10%#! faster.",
+  "ja": "最先端AIの制御の伸びが#v 10%#!速くなります。"
+ },
+ "te_fai_law_monopoly_tt": {
+  "en": "Frontier AI capability grows #v 10%#! faster and control #v 10%#! slower.",
+  "ja": "最先端AIの能力の伸びが#v 10%#!速くなり、制御の伸びが#v 10%#!遅くなります。"
+ },
+ "te_fai_law_open_tt": {
+  "en": "Frontier AI capability grows #v 5%#! faster and control #v 20%#! faster. While we lead the world, other countries catch up with us twice as fast.",
+  "ja": "最先端AIの能力の伸びが#v 5%#!速くなり、制御の伸びが#v 20%#!速くなります。我々が世界の先頭に立っている間、他国は2倍の速さで追いついてきます。"
+ },
+ "te_fai_law_oversight_tt": {
+  "en": "Frontier AI capability grows #v 15%#! slower and control #v 40%#! faster.",
+  "ja": "最先端AIの能力の伸びが#v 15%#!遅くなり、制御の伸びが#v 40%#!速くなります。"
+ },
+ "te_fai_law_private_tt": {
+  "en": "Frontier AI capability grows #v 20%#! faster and control #v 25%#! slower.",
+  "ja": "最先端AIの能力の伸びが#v 20%#!速くなり、制御の伸びが#v 25%#!遅くなります。"
+ },
+ "te_fai_live_with_it_tt": {
+  "en": "Our response does not change. The system stays in our offices until we bring spread to 0.",
+  "ja": "我々の対応は変わりません。拡散を0にするまで、システムは我々の政府機関に残り続けます。"
+ },
+ "te_fai_loss_abroad_tt": {
+  "en": "Control over our AI systems has risen by up to #v 10#!, and public alarm by #v 20#!.\\nIf the crisis there grows, it can lower throughput in our automated industry until our control reaches #v 60#!.",
+  "ja": "我々のAIシステムの制御は最大#v 10#!上昇し、世間の警戒は最大#v 20#!高まりました。\\n現地の危機が拡大すると、我々の制御が#v 60#!に達するまで、自動化された産業の生産量が低下するおそれがあります。"
+ },
+ "te_fai_loss_of_control": {
+  "en": "Loss of Control",
+  "ja": "制御の喪失"
+ },
+ "te_fai_machine_administration": {
+  "en": "Machine Administration",
+  "ja": "機械による行政"
+ },
+ "te_fai_not_yet_tt": {
+  "en": "The system stays switched off. We can return to this decision in the journal entry.",
+  "ja": "システムは停止したままです。この決定にはジャーナル記事からいつでも戻れます。"
+ },
+ "te_fai_open_activation_tt": {
+  "en": "Opens the decision. Nothing is activated yet.",
+  "ja": "決定画面を開きます。まだ何も起動されません。"
+ },
+ "te_fai_pause_button": {
+  "en": "Pause",
+  "ja": "一時停止"
+ },
+ "te_fai_posture_already_tt": {
+  "en": "We now have a different posture",
+  "ja": "現在は別の方針をとっている"
+ },
+ "te_fai_public_alarm": {
+  "en": "Alarm over AI",
+  "ja": "AIへの警戒"
+ },
+ "te_fai_quiet_button": {
+  "en": "Contain Quietly",
+  "ja": "密かに封じ込める"
+ },
+ "te_fai_race_accord_tt": {
+  "en": "No $te_fai_safety_accord$ binds us, and none has in the last six months",
+  "ja": "我々を拘束する$te_fai_safety_accord$がなく、過去6か月間もなかった"
+ },
+ "te_fai_race_button": {
+  "en": "Race",
+  "ja": "競争"
+ },
+ "te_fai_release_halted": {
+  "en": "Release Halted",
+  "ja": "公開の中止"
+ },
+ "te_fai_research_paused": {
+  "en": "AI Research Paused",
+  "ja": "AI研究の一時停止"
+ },
+ "te_fai_response_already_tt": {
+  "en": "We now have a different response",
+  "ja": "現在は別の対応をとっている"
+ },
+ "te_fai_safety_button": {
+  "en": "Safety First",
+  "ja": "安全第一"
+ },
+ "te_fai_send_help_tt": {
+  "en": "Our engineers slow the system's spread in [SCOPE.sCountry('te_fai_troubled').GetName] for as long as it goes on calling for help.\\nControl over our own AI systems rises by #v 3#!, up to its limit.",
+  "ja": "[SCOPE.sCountry('te_fai_troubled').GetName]が支援を求め続ける間、我々の技術者が同国でのシステムの拡散を遅らせます。\\n我々自身のAIシステムの制御が、上限まで#v 3#!上昇します。"
+ },
+ "te_fai_set_balanced_tt": {
+  "en": "Capability effort: #v 75%#!\\nControl effort: #v 50%#!",
+  "ja": "能力への注力：#v 75%#!\\n制御への注力：#v 50%#!"
+ },
+ "te_fai_set_help_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\nOur prestige is 5% lower while the response lasts.\\nEach country that sends engineers lowers it by 0.5 more, down to −3 for six. We ask those with control of 40 or more once a year.",
+  "ja": "毎月の拡散の予想変化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_help')|+1]#!\\n対応が続く間、我々の威信は5%低下します。\\n技術者を派遣する国が1つ増えるごとに低下が0.5緩和され、6か国で最大−3になります。制御が40以上の国には年に一度要請します。"
+ },
+ "te_fai_set_pause_tt": {
+  "en": "Capability effort: #v 0%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.\\nIndustrialists' approval is 2 lower while the pause lasts.",
+  "ja": "能力への注力：#v 0%#!\\n制御への注力：#v 100%#!\\n世間の警戒が2倍の速さで下がります。\\n一時停止が続く間、実業家の支持が2低下します。"
+ },
+ "te_fai_set_quiet_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!",
+  "ja": "毎月の拡散の予想変化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_quiet')|+1]#!"
+ },
+ "te_fai_set_race_tt": {
+  "en": "Capability effort: #v 100%#!\\nControl effort: #v 25%#!",
+  "ja": "能力への注力：#v 100%#!\\n制御への注力：#v 25%#!"
+ },
+ "te_fai_set_safety_tt": {
+  "en": "Capability effort: #v 55%#!\\nControl effort: #v 100%#!\\nPublic alarm falls twice as fast.",
+  "ja": "能力への注力：#v 55%#!\\n制御への注力：#v 100%#!\\n世間の警戒が2倍の速さで下がります。"
+ },
+ "te_fai_set_shut_down_tt": {
+  "en": "Expected change in spread each month: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\nThroughput is 15% lower and bureaucracy 10% lower while the response lasts.",
+  "ja": "毎月の拡散の予想変化：#v [ROOT.GetCountry.MakeScope.ScriptValue('te_fai_spread_change_shut')|+1]#!\\n対応が続く間、生産量が15%、行政力が10%低下します。"
+ },
+ "te_fai_shared_received_tt": {
+  "en": "Control over our AI systems has risen by up to #v 20#!. We research 10% faster for ten years.",
+  "ja": "我々のAIシステムの制御は最大#v 20#!上昇しました。10年間、研究が10%速くなります。"
+ },
+ "te_fai_shared_with_us": {
+  "en": "A Shared Superintelligence",
+  "ja": "共有された超知能"
+ },
+ "te_fai_shut_down_button": {
+  "en": "Shut It Down",
+  "ja": "停止させる"
+ },
+ "te_fai_shut_it_down": {
+  "en": "Data Centers Dark",
+  "ja": "データセンターの停止"
+ },
+ "te_fai_under_control_tt": {
+  "en": "The control gap is closed for good.",
+  "ja": "制御ギャップは永久に解消されます。"
+ },
+ "te_fai_use_advantage": {
+  "en": "A National Advantage",
+  "ja": "国家の優位"
+ },
+ "te_fai_use_service": {
+  "en": "Public Service",
+  "ja": "公共への奉仕"
+ },
+ "te_fai_use_shared": {
+  "en": "Shared with the World",
+  "ja": "世界との共有"
  },
  "te_fptp_major_party_crowding": {
   "en": "First Past the Post: groups joining ahead of this one",
@@ -40638,6 +41790,62 @@
  "te_inflation_wc_fired": {
   "en": "Bond fortunes have vanished: every state's [concept_inheritance_concentration] fell by #v 5#! when the crisis broke.",
   "ja": "債券の富が消え失せました。危機の発生時に、すべての州の[concept_inheritance_concentration]が#v 5#!低下しました。"
+ },
+ "te_ins_bitter_peace_modifier": {
+  "en": "Bitter Peace",
+  "ja": "遺恨を残す講和"
+ },
+ "te_ins_end_peoples_war_button_tt": {
+  "en": "The bonuses and the costs of the People's War end, and Resistance falls. The weapons already handed out still stay behind after the war. We can't call another People's War for a year.",
+  "ja": "人民戦争のボーナスと代償が終了し、レジスタンスが低下します。すでに配られた武器は、戦後も残ります。1年間は再び人民戦争を呼びかけることができません。"
+ },
+ "te_ins_garrison_button_tt": {
+  "en": "It costs nothing and does nothing against Resistance.\\nWe can't change our posture again for six months.",
+  "ja": "費用はかからず、レジスタンスへの効果もありません。\\n6か月間は再び態勢を変更できません。"
+ },
+ "te_ins_occupation_bar_name": {
+  "en": "Resistance We Face",
+  "ja": "直面するレジスタンス"
+ },
+ "te_ins_pacification_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 25#! points lower. We pay #R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#! each month, and it uses #R 100#! [concept_authority].\\nWe can't change our posture again for six months.",
+  "ja": "我々が直面するレジスタンスは、#G 25#!ポイント低い水準へと向かいます。毎月#R @money![GetPlayer.MakeScope.ScriptValue('te_ins_pacification_pay')|K]#!を支払い、[concept_authority]を#R 100#!消費します。\\n6か月間は再び態勢を変更できません。"
+ },
+ "te_ins_pacification_modifier": {
+  "en": "Pacification",
+  "ja": "宣撫"
+ },
+ "te_ins_peoples_war_button_tt": {
+  "en": "Resistance climbs higher. At Resistance 100, we lose #G 40%#! fewer provinces in a defeat, our armies gain #G +20%#! defense on our own land, and the occupation costs us less [concept_war_support]. At Resistance 50, each of these is half as large.\\nWhile it lasts, we collect #R 10%#! less tax and the effects of [concept_turmoil] are #R 20%#! worse in all our states.\\nAfter the war, the weapons stay behind. Crime and unrest rise in our capital state and the states beside it for ten years. The rise is larger the longer the People's War lasted.\\nWe can't change this choice for a year.",
+  "ja": "レジスタンスはより高まります。レジスタンスが100の場合、敗北時に失うプロヴィンスが#G 40%#!減り、自国領土での陸軍の防御が#G +20%#!され、占領による[concept_war_support]の負担が軽くなります。レジスタンスが50の場合、これらはそれぞれ半分になります。\\n継続中は、税収が#R 10%#!減少し、すべての州で[concept_turmoil]の影響が#R 20%#!悪化します。\\n戦後、武器は残ります。首都とその隣接する州で、10年間犯罪と騒乱が増加します。人民戦争が長引くほど、増加は大きくなります。\\nこの選択は1年間変更できません。"
+ },
+ "te_ins_peoples_war_cost_modifier": {
+  "en": "A Country in Arms",
+  "ja": "国を挙げての武装"
+ },
+ "te_ins_peoples_war_modifier": {
+  "en": "People’s War",
+  "ja": "人民戦争"
+ },
+ "te_ins_posture_lock_tt": {
+  "en": "We have not changed our posture in the last six months",
+  "ja": "過去6か月間、態勢を変更していない"
+ },
+ "te_ins_pw_lock_tt": {
+  "en": "We have not called or ended a People's War in the last year",
+  "ja": "過去1年間、人民戦争を呼びかけても終了してもいない"
+ },
+ "te_ins_reprisals_button_tt": {
+  "en": "The Resistance we face moves toward a level #G 35#! points lower. We gain #R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] each month: 2 under $law_humanitarian_regulations$ or $law_limited_war$, and 1 under any other law.\\nPeople remember. For every six months of reprisals, the lowest level that Resistance can fall to rises by 5.\\nWe can't change our posture again for six months.",
+  "ja": "我々が直面するレジスタンスは、#G 35#!ポイント低い水準へと向かいます。毎月#R [GetPlayer.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#!の[concept_infamy]を得ます：$law_humanitarian_regulations$か$law_limited_war$の下では2、その他の法律の下では1です。\\n人々は忘れません。報復を6か月続けるごとに、レジスタンスが下がりうる最低水準が5上がります。\\n6か月間は再び態勢を変更できません。"
+ },
+ "te_ins_resistance_bar_name": {
+  "en": "Resistance",
+  "ja": "抵抗"
+ },
+ "te_ins_strain_modifier": {
+  "en": "Fighting the Resistance",
+  "ja": "レジスタンスとの戦い"
  },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
@@ -42611,6 +43819,146 @@
   "en": "Packed Court",
   "ja": "裁判所の増員"
  },
+ "te_jud_lc_brief_against_tt": {
+  "en": "The court's lean toward the claim: #N -10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "ja": "請求に対する裁判所の傾き：#N -10#!。現在の傾きは[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]で、1年後に判決が下ります。0を超えると請求は支持されます。"
+ },
+ "te_jud_lc_brief_for_tt": {
+  "en": "The court's lean toward the claim: #P +10#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.",
+  "ja": "請求に対する裁判所の傾き：#P +10#!。現在の傾きは[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]で、1年後に判決が下ります。0を超えると請求は支持されます。"
+ },
+ "te_jud_lc_brief_lean_tt": {
+  "en": "The court's lean toward the claim: #N -25#!. It now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim. If the claim is upheld anyway, the government loses legitimacy.",
+  "ja": "請求に対する裁判所の傾き：#N -25#!。現在の傾きは[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]で、1年後に判決が下ります。0を超えると請求は支持されます。それでも請求が支持された場合、政府は正当性を失います。"
+ },
+ "te_jud_lc_brief_none_tt": {
+  "en": "The government takes no side. The court now leans [ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0], and rules in a year. Above 0 it upholds the claim.\\n[concept_judicial_independence] #P +3#!",
+  "ja": "政府はどちらの側にもつきません。裁判所の現在の傾きは[ROOT.GetCountry.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]で、1年後に判決が下ります。0を超えると請求は支持されます。\\n[concept_judicial_independence] #P +3#!"
+ },
+ "te_jud_lc_defied_tt": {
+  "en": "The government ignores the ruling. For #v 10#! years the other side has its way:",
+  "ja": "政府は判決を無視します。#v 10#!年間、反対側の主張が通ります："
+ },
+ "te_jud_lc_granted_tt": {
+  "en": "A new law gives the claimants what the court refused. For #v 10#! years they have their way:",
+  "ja": "裁判所が拒んだものを、新しい法律が請求側に与えます。#v 10#!年間、請求側の主張が通ります："
+ },
+ "te_jud_lc_leaned": {
+  "en": "Pressure on the Judges",
+  "ja": "判事への圧力"
+ },
+ "te_jud_lc_p_archive_no": {
+  "en": "Secrets Kept From Print",
+  "ja": "活字にされない秘密"
+ },
+ "te_jud_lc_p_archive_up": {
+  "en": "Presses May Not Be Stopped",
+  "ja": "印刷の差し止め禁止"
+ },
+ "te_jud_lc_p_climate_no": {
+  "en": "No Climate Duty",
+  "ja": "気候への義務なし"
+ },
+ "te_jud_lc_p_climate_up": {
+  "en": "Climate Duty of Care",
+  "ja": "気候に関する注意義務"
+ },
+ "te_jud_lc_p_dossier_no": {
+  "en": "Secret Evidence Allowed",
+  "ja": "秘密証拠の容認"
+ },
+ "te_jud_lc_p_dossier_up": {
+  "en": "Secret Evidence Barred",
+  "ja": "秘密証拠の禁止"
+ },
+ "te_jud_lc_p_formula_no": {
+  "en": "Sealed Sentencing Models",
+  "ja": "非公開の量刑モデル"
+ },
+ "te_jud_lc_p_formula_up": {
+  "en": "Open Sentencing Models",
+  "ja": "公開の量刑モデル"
+ },
+ "te_jud_lc_p_gold_no": {
+  "en": "Gold Clauses Void",
+  "ja": "金約款は無効"
+ },
+ "te_jud_lc_p_gold_up": {
+  "en": "Gold Clauses Honored",
+  "ja": "金約款の尊重"
+ },
+ "te_jud_lc_p_schools_no": {
+  "en": "Separate Schools Upheld",
+  "ja": "分離学校の容認"
+ },
+ "te_jud_lc_p_schools_up": {
+  "en": "Separate Schools Unlawful",
+  "ja": "分離学校は違法"
+ },
+ "te_jud_lc_p_seizure_no": {
+  "en": "Wartime Seizure Upheld",
+  "ja": "戦時接収の容認"
+ },
+ "te_jud_lc_p_seizure_up": {
+  "en": "Seizure Without Law Barred",
+  "ja": "法律なき接収の禁止"
+ },
+ "te_jud_lc_p_shift_no": {
+  "en": "Nothing Owed",
+  "ja": "支払義務なし"
+ },
+ "te_jud_lc_p_shift_up": {
+  "en": "A Share for the Displaced",
+  "ja": "職を失った者への分け前"
+ },
+ "te_jud_lc_p_strike_no": {
+  "en": "Strike Funds Protected",
+  "ja": "ストライキ基金の保護"
+ },
+ "te_jud_lc_p_strike_up": {
+  "en": "Strike Funds Open to Suit",
+  "ja": "ストライキ基金への訴訟容認"
+ },
+ "te_jud_lc_p_title_no": {
+  "en": "Native Title Refused",
+  "ja": "先住権原の否認"
+ },
+ "te_jud_lc_p_title_up": {
+  "en": "Native Title Recognized",
+  "ja": "先住権原の承認"
+ },
+ "te_jud_lc_p_trust_no": {
+  "en": "Size No Offense",
+  "ja": "規模は罪にあらず"
+ },
+ "te_jud_lc_p_trust_up": {
+  "en": "Trust Broken Up",
+  "ja": "解体されたトラスト"
+ },
+ "te_jud_lc_p_warrant_no": {
+  "en": "No Warrant Needed",
+  "ja": "令状不要"
+ },
+ "te_jud_lc_p_warrant_up": {
+  "en": "Warrants Required",
+  "ja": "令状が必要"
+ },
+ "te_jud_lc_packed_tt": {
+  "en": "The enlarged court sets the ruling aside, and neither side has a precedent.",
+  "ja": "増員された裁判所は判決を退け、どちらの側にも判例は残りません。"
+ },
+ "te_jud_lc_precedent_tt": {
+  "en": "The ruling is a precedent for #v 20#! years, as long as its subject lasts:",
+  "ja": "この判決は、対象となる事柄が続く限り、#v 20#!年間判例となります："
+ },
+ "te_jud_lc_statute": {
+  "en": "Ruling Answered by Statute",
+  "ja": "立法で覆された判決"
+ },
+ "te_jud_lc_statute_tt": {
+  "en": "A new law reverses the ruling. For #v 10#! years the other side has its way:",
+  "ja": "新しい法律が判決を覆します。#v 10#!年間、反対側の主張が通ります："
+ },
  "te_jud_literate_public": {
   "en": "Literate Public",
   "ja": "読み書きのできる国民"
@@ -42727,6 +44075,190 @@
   "en": "Tax rates and predicted revenue at each tax level",
   "ja": "各税率水準での税率と予測収入"
  },
+ "te_leg_amended_against": {
+  "en": "Bill Amended Against Them",
+  "ja": "不利に修正された法案"
+ },
+ "te_leg_confidence_lost": {
+  "en": "Confidence Lost",
+  "ja": "不信任"
+ },
+ "te_leg_confidence_won": {
+  "en": "Confidence Upheld",
+  "ja": "信任の維持"
+ },
+ "te_leg_cross_effect_tt": {
+  "en": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#! seats move from the [SCOPE.gsInterestGroup('te_leg_from').GetName] to the [SCOPE.gsInterestGroup('te_leg_to').GetName].",
+  "ja": "#v [SCOPE.gsInterestGroup('te_leg_from').MakeScope.ScriptValue('te_leg_crossing')|0]#!議席が[SCOPE.gsInterestGroup('te_leg_from').GetName]から[SCOPE.gsInterestGroup('te_leg_to').GetName]へ移ります。"
+ },
+ "te_leg_deal_effect_tt": {
+  "en": "The group leans #v 60#! points further toward the law.",
+  "ja": "この集団は法案の支持へさらに#v 60#!ポイント傾きます。"
+ },
+ "te_leg_deal_need_doubt_tt": {
+  "en": "The group is undecided or against the law",
+  "ja": "この集団が法案に態度未定か反対である"
+ },
+ "te_leg_deal_need_no_favor_tt": {
+  "en": "The group is not still enjoying an earlier deal",
+  "ja": "この集団が以前の取引の恩恵をまだ受けていない"
+ },
+ "te_leg_deal_need_seats_tt": {
+  "en": "The group holds a seat",
+  "ja": "この集団が議席を持っている"
+ },
+ "te_leg_debate_amended": {
+  "en": "Amended in the Chamber",
+  "ja": "議場での修正"
+ },
+ "te_leg_debate_closed": {
+  "en": "Debate Closed",
+  "ja": "審議終結"
+ },
+ "te_leg_debate_cut": {
+  "en": "Debate Closed by Force",
+  "ja": "審議の強制打ち切り"
+ },
+ "te_leg_debate_heard": {
+  "en": "Every Member Heard",
+  "ja": "全議員の発言"
+ },
+ "te_leg_motion_defied": {
+  "en": "Governing Without Confidence",
+  "ja": "信任なき統治"
+ },
+ "te_leg_need_authority_tt": {
+  "en": "We produce more than #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority]",
+  "ja": "我々の[concept_authority]の産出が#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_whip_authority')|0]#!を超えている"
+ },
+ "te_leg_need_bill_tt": {
+  "en": "A law is before the chamber",
+  "ja": "法案が議会に提出されている"
+ },
+ "te_leg_need_franchise_tt": {
+  "en": "Some of our people can vote",
+  "ja": "国民の一部が投票できる"
+ },
+ "te_leg_no_campaign_tt": {
+  "en": "No election is due within six months",
+  "ja": "6か月以内に選挙の予定がない"
+ },
+ "te_leg_once_a_bill_tt": {
+  "en": "Not done yet on this law",
+  "ja": "この法案ではまだ行っていない"
+ },
+ "te_leg_stake_effect_tt": {
+  "en": "Every group in government leans #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#! points further toward the law.\\nIf the law passes, we gain #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy], fading over 5 years. The reward is larger when the law is less likely to pass today.\\nIf the law fails or is withdrawn, we lose #v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! [concept_legitimacy], fading over 5 years, and an election follows in 6 months.",
+  "ja": "政府内のすべての集団が、法案の支持へさらに#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_lean')|0]#!ポイント傾きます。\\n法案が可決されると、我々は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_reward')|0]#!の[concept_legitimacy]を得て、これは5年かけて薄れます。現時点で可決の見込みが低いほど、報酬は大きくなります。\\n法案が否決されるか撤回されると、我々は#v [ROOT.GetCountry.MakeScope.ScriptValue('te_leg_stake_loss')|0]#!の[concept_legitimacy]を失い、これは5年かけて薄れ、6か月後に選挙が行われます。"
+ },
+ "te_leg_ui_bench_seats_tt": {
+  "en": "Seats held in the chamber",
+  "ja": "議会で保有する議席"
+ },
+ "te_leg_ui_bench_votes_tt": {
+  "en": "#header Lean on the Law: [InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\nView of the law: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\nGovernment or opposition: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\nParty line: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\nGovernment's moves: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\nSum: [InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\nThe lean stays between #v -100#!, all votes against, and #v 100#!, all votes for.",
+  "ja": "#header 法案への傾き：[InterestGroup.MakeScope.ScriptValue('te_leg_lean')|+=0]#!\\n法案への見解：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_stance')|+=0]\\n与党か野党か：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_side')|+=0]\\n[concept_approval]：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_approval')|+=0]\\n党の方針：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_party')|+=0]\\n政府の働きかけ：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_worked')|+=0]\\n合計：[InterestGroup.MakeScope.ScriptValue('te_leg_ui_sum')|+=0]\\n\\n傾きは、全票反対の#v -100#!から全票賛成の#v 100#!の間になります。"
+ },
+ "te_leg_ui_bill_row": {
+  "en": "Law: #v [Law.GetName]#!",
+  "ja": "法案：#v [Law.GetName]#!"
+ },
+ "te_leg_ui_deal_btn": {
+  "en": "Strike a Deal",
+  "ja": "取引する"
+ },
+ "te_leg_ui_deal_terms": {
+  "en": "Change to the chance to pass: [InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%",
+  "ja": "可決確率の変化：[InterestGroup.MakeScope.ScriptValue('te_leg_deal_gain')|+=1]%"
+ },
+ "te_leg_ui_dissolve_btn": {
+  "en": "Dissolve the Chamber",
+  "ja": "議会を解散"
+ },
+ "te_leg_ui_dissolve_terms": {
+  "en": "Election in 6 months, #N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#! [concept_legitimacy]",
+  "ja": "6か月後に選挙、#N -[Country.MakeScope.ScriptValue('te_leg_dissolve_cost')|0]#! [concept_legitimacy]"
+ },
+ "te_leg_ui_drift_row": {
+  "en": "Government's [concept_clout] since the Count: [Country.MakeScope.ScriptValue('te_leg_drift')|+=1] points",
+  "ja": "議席算定以降の政府の[concept_clout]：[Country.MakeScope.ScriptValue('te_leg_drift')|+=1]ポイント"
+ },
+ "te_leg_ui_drift_tt": {
+  "en": "How much [concept_clout] the groups in government have gained or lost since the seats were counted. After a gain, an election now would win them seats. After a loss, it would cost them seats.",
+  "ja": "議席が算定されてから、政府内の集団が得た、または失った[concept_clout]の量です。増えていれば、今選挙をすると議席が増えます。減っていれば、議席が減ります。"
+ },
+ "te_leg_ui_effect_row": {
+  "en": "Chance to Pass: #v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!, [Country.MakeScope.ScriptValue('te_leg_effect')|+=1]% from the chamber",
+  "ja": "可決確率：#v [Country.MakeScope.ScriptValue('te_leg_ui_chance')|0]%#!、議会の影響[Country.MakeScope.ScriptValue('te_leg_effect')|+=1]%"
+ },
+ "te_leg_ui_effect_tt": {
+  "en": "Chamber's lean, by seats: [Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\nCountry's lean, by [concept_clout]: [Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\nDifference: [Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\nEach point of difference changes the chance by #v 0.4#! percentage points, up to #v 15#!.",
+  "ja": "議席による議会の傾き：[Country.MakeScope.ScriptValue('te_leg_margin')|+=0]\\n[concept_clout]による国全体の傾き：[Country.MakeScope.ScriptValue('te_leg_country_margin')|+=0]\\n差：[Country.MakeScope.ScriptValue('te_leg_edge')|+=0]\\n\\n差が1ポイントあるごとに、確率が#v 0.4#!パーセントポイント変化し、最大#v 15#!です。"
+ },
+ "te_leg_ui_gov_row": {
+  "en": "Government: #v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#! seats (#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!)",
+  "ja": "政府：#v [Country.MakeScope.ScriptValue('te_leg_gov_seats')|0]#!議席（#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!）"
+ },
+ "te_leg_ui_gov_tt": {
+  "en": "The seats held by the groups in government. The line marks half the chamber.",
+  "ja": "政府内の集団が保有する議席です。線は議会の過半数の位置を示します。"
+ },
+ "te_leg_ui_header": {
+  "en": "Legislature",
+  "ja": "議会"
+ },
+ "te_leg_ui_no_bill": {
+  "en": "No law is being enacted.",
+  "ja": "制定実行中の法律はありません。"
+ },
+ "te_leg_ui_size_row": {
+  "en": "[concept_te_legislature]: #v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "ja": "[concept_te_legislature]：#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!議席"
+ },
+ "te_leg_ui_size_tt": {
+  "en": "Seats counted: #v [Country.MakeScope.ScriptValue('te_leg_age')|0]#! months ago\\n\\nThe seats stay as they are until the next election.",
+  "ja": "議席算定：#v [Country.MakeScope.ScriptValue('te_leg_age')|0]#!か月前\\n\\n議席は次の選挙まで変わりません。"
+ },
+ "te_leg_ui_stake_btn": {
+  "en": "Question of Confidence",
+  "ja": "信任を問う"
+ },
+ "te_leg_ui_stake_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%, #P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy] if it passes, #N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#! and an election if not",
+  "ja": "可決確率[Country.MakeScope.ScriptValue('te_leg_stake_gain')|+=1]%、可決なら#P +[Country.MakeScope.ScriptValue('te_leg_stake_reward')|0]#! [concept_legitimacy]、否決なら#N -[Country.MakeScope.ScriptValue('te_leg_stake_loss')|0]#!と選挙"
+ },
+ "te_leg_ui_sub_benches": {
+  "en": "Benches",
+  "ja": "会派"
+ },
+ "te_leg_ui_sub_bill": {
+  "en": "The Bill",
+  "ja": "請求書"
+ },
+ "te_leg_ui_votes_row": {
+  "en": "For: #v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   Against: #v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!",
+  "ja": "賛成：#v [Country.MakeScope.ScriptValue('te_leg_ayes_total')|0]#!   反対：#v [Country.MakeScope.ScriptValue('te_leg_noes_total')|0]#!"
+ },
+ "te_leg_ui_votes_tt": {
+  "en": "How the members would vote today. The bar shows the share in favor, and the line marks half the votes.",
+  "ja": "今日議員が投票した場合の結果です。バーは賛成の割合を示し、線は票の過半数の位置を示します。"
+ },
+ "te_leg_ui_whip_btn": {
+  "en": "Whip the Vote",
+  "ja": "党議拘束をかける"
+ },
+ "te_leg_ui_whip_terms": {
+  "en": "Chance to pass [Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%, #N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority] until the bill ends",
+  "ja": "可決確率[Country.MakeScope.ScriptValue('te_leg_whip_gain')|+=1]%、法案が終わるまで#N -[Country.MakeScope.ScriptValue('te_leg_whip_authority')|0]#! [concept_authority]"
+ },
+ "te_leg_whip_cost": {
+  "en": "Whipped Vote",
+  "ja": "党議拘束下の採決"
+ },
+ "te_leg_whip_effect_tt": {
+  "en": "Every group in government leans #v 40#! points further toward the law.",
+  "ja": "政府内のすべての集団が、法案の支持へさらに#v 40#!ポイント傾きます。"
+ },
  "te_lolr_already_guaranteed_tt": {
   "en": "The ward has no other $lender_of_last_resort$",
   "ja": "被保証国に他の$lender_of_last_resort$がいない"
@@ -42822,6 +44354,10 @@
  "te_lum_bar_home": {
   "en": "Appeal of Home",
   "ja": "本国の魅力"
+ },
+ "te_lum_chief_physicist": {
+  "en": "Chief Physicist",
+  "ja": "主任物理学者"
  },
  "te_lum_col_appeal": {
   "en": "Appeal",
@@ -45091,6 +46627,10 @@
   "en": "Once the country has invented Industrial Robotics, it counts its automated share each month. When buildings switch to robotic or AI-managed methods, the workers they replace join Displaced Workers. A switch counts in full at 10% unemployment and less below it. Robot Tax halves it, and Automation Dividend and Human Labor Quotas stop it. New buildings and conquered states displace nobody. Each month some of the displaced find other work, and more do under a schools law or a retraining program. Displaced Workers cost Trade Unions approval and raise radicals.",
   "ja": "国が産業用ロボット工学を発明すると、毎月、自動化の割合を集計します。施設がロボットまたはAI管理の方式に切り替わると、置き換えられた労働者は職を失った労働者に加わります。切り替えは失業率10%では全員分、それを下回ると一部だけが集計されます。ロボット税では半分になり、自動化配当と人間労働の割当では集計されません。新設施設や征服した州は誰の職も奪いません。毎月、職を奪われた人の一部は別の仕事を見つけ、学校に関する法律や再訓練計画があればその数は増えます。職を失った労働者は労働組合の支持を下げ、急進派を増やします。"
  },
+ "te_np_how_ct": {
+  "en": "This card appears once an extremist group in the country is in hiding or armed. It holds the same controls as the journal entry: the [concept_te_ct_doctrine] and its [concept_te_ct_effort]. The question mark in the card's header explains the system.",
+  "ja": "このカードは、国内の過激派集団が潜伏するか武装すると表示されます。ジャーナル記事と同じ操作ができます：[concept_te_ct_doctrine]とその[concept_te_ct_effort]です。カードの見出しにある疑問符で、システムの説明が見られます。"
+ },
  "te_np_how_div": {
   "en": "Under Private Actors, a country of four incorporated states or more counts once a year how much its states differ. It weighs farming, industry, towns and slaves, and where a state's people are mostly not of the country's primary cultures or its state religion. At 50 it costs nothing. Above 50 it is a drag on bureaucracy and on movements' radicalism, below 50 it gives cohesion, the same reversed, and states scoring over 50 collect less tax. Unitary State takes all of it, Federal System half, Devolved Administration about a third and Traditional Vassalage none, and under Federal and Devolved, cooperative regional blocs relieve up to 80% of a drag. The card's By Law rows show what each law would make of today's figure, before relief.",
   "ja": "民間勢力の下では、編入州が4つ以上ある国は、州同士の違いの大きさを年に1度集計します。農業、工業、都市、奴隷、そして州の人々の大半が国の主要文化や国教に属さない状況が考慮されます。50では何のコストもありません。50を超えると官僚制と運動の急進性への足かせとなり、50を下回ると結束力が生じます（逆の効果です）。また、スコアが50を超える州は税収が減ります。単一国家ではそのすべてを、連邦制では半分を、権限移譲行政ではおよそ3分の1を受け、伝統的な臣従制では一切受けません。連邦制と権限移譲行政の下では、協力的な地域ブロックが足かせを最大80%軽減します。カードの「法律別」の行は、軽減前の現在の数値を各法律の下で適用した場合にどうなるかを示します。"
@@ -45103,6 +46643,14 @@
   "en": "How National Politics Works",
   "ja": "国内政治の仕組み"
  },
+ "te_np_how_lc": {
+  "en": "Now and then a claim that will set the law for a generation reaches the highest court. The government chooses its brief: it can argue either side, stay out, or lean on the judges in a claim against the state. The court rules a year later. Its lean decides the ruling, with no luck involved.\\n\\nA ruling is a precedent for 20 years, or until its subject is gone. A government that dislikes a ruling can answer it with a statute. It can also defy or pack a court that strikes down laws. Each case comes once.",
+  "ja": "時折、一世代にわたる法を定めることになる請求が最高裁判所に持ち込まれます。政府は意見書の内容を選びます：どちらかの側を主張するか、静観するか、国家を相手取った請求では判事に圧力をかけることができます。裁判所は1年後に判決を下します。判決は裁判所の傾きによって決まり、運の要素はありません。\\n\\n判決は20年間、または対象がなくなるまで判例となります。判決を好まない政府は、立法で対抗できます。また、法律を無効にする裁判所を無視したり、増員したりすることもできます。各事件は一度だけ起こります。"
+ },
+ "te_np_how_leg": {
+  "en": "Hover [concept_te_legislature] for how the seats are counted and what makes a group lean. The seats stay as they are between elections, so a government that has gained [concept_clout] since the last count can hold more of the country than of the chamber.\\n\\nWhile a law is being enacted, the government can whip its members, strike a deal with a group that is undecided or opposed, or stake its existence on the law. It can also dissolve the chamber, which costs less [concept_legitimacy] the older the count is. A country without elections has no chamber.",
+  "ja": "[concept_te_legislature]にカーソルを合わせると、議席の算定方法と、集団が傾く要因が分かります。議席は選挙の間は変わらないため、前回の算定以降に[concept_clout]を増やした政府は、議会よりも国内で多くの力を握っていることがあります。\\n\\n法律の制定実行中、政府は議員に党議拘束をかけたり、態度未定や反対の集団と取引したり、その法案に政権の存続を賭けたりできます。議会を解散することもでき、算定が古いほど失う[concept_legitimacy]は少なくなります。選挙のない国には議会がありません。"
+ },
  "te_np_how_sub_auto": {
   "en": "Displaced Workers",
   "ja": "職を失った労働者"
@@ -45110,6 +46658,10 @@
  "te_np_how_sub_div": {
   "en": "Regional Diversity",
   "ja": "地域の多様性"
+ },
+ "te_np_how_sub_lc": {
+  "en": "Landmark Cases",
+  "ja": "画期的な裁判"
  },
  "te_np_how_sub_tab": {
   "en": "This Tab",
@@ -45159,6 +46711,214 @@
   "en": "The score starts at the first monthly update.",
   "ja": "スコアは最初の月次更新から始まります。"
  },
+ "te_np_lc_ask_archive": {
+  "en": "Can the government stop a newspaper from printing its secrets?",
+  "ja": "政府は新聞が政府の秘密を報じるのを差し止められるか？"
+ },
+ "te_np_lc_ask_climate": {
+  "en": "Must the government cut emissions to protect its citizens?",
+  "ja": "政府は国民を守るために排出を削減しなければならないか？"
+ },
+ "te_np_lc_ask_dossier": {
+  "en": "Can an officer be convicted on evidence the defense never saw?",
+  "ja": "弁護側が一度も見ていない証拠で、将校を有罪にできるか？"
+ },
+ "te_np_lc_ask_formula": {
+  "en": "Can a defendant be sentenced by a model no one may examine?",
+  "ja": "誰も検証できないモデルが被告に量刑を下せるか？"
+ },
+ "te_np_lc_ask_gold": {
+  "en": "Must bonds that promised gold be paid in gold?",
+  "ja": "金での支払いを約束した債券は、金で支払わなければならないか？"
+ },
+ "te_np_lc_ask_schools": {
+  "en": "Can the state send children to separate schools by descent?",
+  "ja": "国家は血統によって子供を別々の学校に通わせられるか？"
+ },
+ "te_np_lc_ask_seizure": {
+  "en": "Can the government seize steel mills for the war without a law?",
+  "ja": "政府は法律なしに、戦争のために製鉄所を接収できるか？"
+ },
+ "te_np_lc_ask_shift": {
+  "en": "Does a firm owe the workers its machines replace?",
+  "ja": "会社は、機械に取って代わられた労働者に対して義務を負うか？"
+ },
+ "te_np_lc_ask_strike": {
+  "en": "Must a union pay for what its strike cost the company?",
+  "ja": "組合は、ストライキで企業が被った損害を支払わなければならないか？"
+ },
+ "te_np_lc_ask_title": {
+  "en": "Did a people keep its land when the state's law arrived?",
+  "ja": "国家の法が及んだとき、ある民族は土地を保ち続けたのか？"
+ },
+ "te_np_lc_ask_trust": {
+  "en": "Must a company that controls its trade be broken up?",
+  "ja": "業界を支配する企業は分割されなければならないか？"
+ },
+ "te_np_lc_ask_warrant": {
+  "en": "Do the police need a warrant to learn where a phone has been?",
+  "ja": "警察が電話の所在履歴を知るには令状が必要か？"
+ },
+ "te_np_lc_brief_0": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_np_lc_brief_1": {
+  "en": "Against the claim",
+  "ja": "請求に反対"
+ },
+ "te_np_lc_brief_2": {
+  "en": "For the claim",
+  "ja": "請求を支持"
+ },
+ "te_np_lc_brief_3": {
+  "en": "Pressure on the judges",
+  "ja": "判事への圧力"
+ },
+ "te_np_lc_brief_row": {
+  "en": "Government's Brief: #v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!",
+  "ja": "政府の意見：#v [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)1' ), 'te_np_lc_brief_1', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)2' ), 'te_np_lc_brief_2', SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_brief'), '(CFixedPoint)3' ), 'te_np_lc_brief_3', 'te_np_lc_brief_0' ) ) )]#!"
+ },
+ "te_np_lc_case_row": {
+  "en": "Before the Court: #v [Country.GetCustom('te_np_lc_case_name')]#!",
+  "ja": "係争中の事件：#v [Country.GetCustom('te_np_lc_case_name')]#!"
+ },
+ "te_np_lc_due_row": {
+  "en": "Ruling: #v in [Country.MakeScope.ScriptValue('te_np_lc_months')|0] months#!",
+  "ja": "判決：#v [Country.MakeScope.ScriptValue('te_np_lc_months')|0]か月後#!"
+ },
+ "te_np_lc_due_tt": {
+  "en": "The court rules a year after a case is filed. The bar is full on the day of the ruling.",
+  "ja": "裁判所は事件が持ち込まれてから1年後に判決を下します。判決の日にバーが満杯になります。"
+ },
+ "te_np_lc_empty": {
+  "en": "No case is before the court.",
+  "ja": "裁判所に係争中の事件はありません。"
+ },
+ "te_np_lc_force_none": {
+  "en": "No precedent is in force.",
+  "ja": "効力のある判例はありません。"
+ },
+ "te_np_lc_lean_other_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.",
+  "ja": "裁判所は、判決期日の時点の傾きによって判決を下します。0を超えると請求を支持し、0以下なら却下します。"
+ },
+ "te_np_lc_lean_row": {
+  "en": "Leaning: #v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#! ([Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0])",
+  "ja": "傾き：#v [SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_jud_lc_lean'), '(CFixedPoint)0' ), 'te_np_lc_up', 'te_np_lc_no' )]#!（[Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]）"
+ },
+ "te_np_lc_lean_tt": {
+  "en": "The court rules by its lean on the day the case falls due. Above 0 it upholds the claim, and at 0 or below it refuses it.\\n\\nSettled law: [Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]: [Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\nJudiciary law: [Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\nInterest Groups: [Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\nMovement support: [Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\nWar: [Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\nGovernment's brief: [Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\nTotal: [Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]",
+  "ja": "裁判所は、判決期日の時点の傾きによって判決を下します。0を超えると請求を支持し、0以下なら却下します。\\n\\n確立した法：[Country.MakeScope.ScriptValue('te_jud_lc_t_settled')|+=0]\\n[concept_judicial_independence]：[Country.MakeScope.ScriptValue('te_jud_lc_t_score')|+=0]\\n司法の法律：[Country.MakeScope.ScriptValue('te_jud_lc_t_law')|+=0]\\n利益集団：[Country.MakeScope.ScriptValue('te_jud_lc_t_groups')|+=0]\\n政治運動の支持：[Country.MakeScope.ScriptValue('te_jud_lc_t_movement')|+=0]\\n戦争：[Country.MakeScope.ScriptValue('te_jud_lc_t_war')|+=0]\\n政府の意見：[Country.MakeScope.ScriptValue('te_jud_lc_t_brief')|+=0]\\n合計：[Country.MakeScope.ScriptValue('te_jud_lc_lean')|+=0]"
+ },
+ "te_np_lc_line_tt": {
+  "en": "Above this line, at 0, the court upholds the claim.",
+  "ja": "0のこの線を超えると、裁判所は請求を支持します。"
+ },
+ "te_np_lc_no": {
+  "en": "Refused",
+  "ja": "却下"
+ },
+ "te_np_lc_no_court": {
+  "en": "No court here can hear a landmark case. That takes Statutory Courts, Constitutional Review, Judicial Supremacy or Algorithmic Jurisprudence, and a government that cannot ignore its courts.",
+  "ja": "この国には画期的な裁判を審理できる裁判所がありません。制定法裁判所、違憲審査、司法優位、アルゴリズム法学のいずれかと、裁判所を無視できない政府が必要です。"
+ },
+ "te_np_lc_none": {
+  "en": "None",
+  "ja": "なし"
+ },
+ "te_np_lc_past_1": {
+  "en": "upheld, lapsed",
+  "ja": "支持、失効"
+ },
+ "te_np_lc_past_2": {
+  "en": "refused, lapsed",
+  "ja": "却下、失効"
+ },
+ "te_np_lc_past_3": {
+  "en": "refused, then granted by statute",
+  "ja": "却下後、立法で認可"
+ },
+ "te_np_lc_past_4": {
+  "en": "upheld, then reversed by statute",
+  "ja": "支持後、立法で覆された"
+ },
+ "te_np_lc_past_5": {
+  "en": "upheld and defied",
+  "ja": "支持されたが無視"
+ },
+ "te_np_lc_past_6": {
+  "en": "upheld, and the court packed",
+  "ja": "支持されたが裁判所を増員"
+ },
+ "te_np_lc_past_hide": {
+  "en": "Hide Past Rulings",
+  "ja": "過去の判決を隠す"
+ },
+ "te_np_lc_past_show": {
+  "en": "Show Past Rulings",
+  "ja": "過去の判決を表示"
+ },
+ "te_np_lc_row_archive": {
+  "en": "$te_np_lc_name_archive$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#! years left)",
+  "ja": "$te_np_lc_name_archive$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_archive'), '(CFixedPoint)1' ), 'te_jud_lc_p_archive_up', 'te_jud_lc_p_archive_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_archive')|0]#!年）"
+ },
+ "te_np_lc_row_climate": {
+  "en": "$te_np_lc_name_climate$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#! years left)",
+  "ja": "$te_np_lc_name_climate$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_climate'), '(CFixedPoint)1' ), 'te_jud_lc_p_climate_up', 'te_jud_lc_p_climate_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_climate')|0]#!年）"
+ },
+ "te_np_lc_row_dossier": {
+  "en": "$te_np_lc_name_dossier$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#! years left)",
+  "ja": "$te_np_lc_name_dossier$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_dossier'), '(CFixedPoint)1' ), 'te_jud_lc_p_dossier_up', 'te_jud_lc_p_dossier_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_dossier')|0]#!年）"
+ },
+ "te_np_lc_row_formula": {
+  "en": "$te_np_lc_name_formula$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#! years left)",
+  "ja": "$te_np_lc_name_formula$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_formula'), '(CFixedPoint)1' ), 'te_jud_lc_p_formula_up', 'te_jud_lc_p_formula_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_formula')|0]#!年）"
+ },
+ "te_np_lc_row_gold": {
+  "en": "$te_np_lc_name_gold$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#! years left)",
+  "ja": "$te_np_lc_name_gold$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_gold'), '(CFixedPoint)1' ), 'te_jud_lc_p_gold_up', 'te_jud_lc_p_gold_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_gold')|0]#!年）"
+ },
+ "te_np_lc_row_schools": {
+  "en": "$te_np_lc_name_schools$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#! years left)",
+  "ja": "$te_np_lc_name_schools$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_schools'), '(CFixedPoint)1' ), 'te_jud_lc_p_schools_up', 'te_jud_lc_p_schools_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_schools')|0]#!年）"
+ },
+ "te_np_lc_row_seizure": {
+  "en": "$te_np_lc_name_seizure$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#! years left)",
+  "ja": "$te_np_lc_name_seizure$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_seizure'), '(CFixedPoint)1' ), 'te_jud_lc_p_seizure_up', 'te_jud_lc_p_seizure_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_seizure')|0]#!年）"
+ },
+ "te_np_lc_row_shift": {
+  "en": "$te_np_lc_name_shift$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#! years left)",
+  "ja": "$te_np_lc_name_shift$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_shift'), '(CFixedPoint)1' ), 'te_jud_lc_p_shift_up', 'te_jud_lc_p_shift_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_shift')|0]#!年）"
+ },
+ "te_np_lc_row_strike": {
+  "en": "$te_np_lc_name_strike$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#! years left)",
+  "ja": "$te_np_lc_name_strike$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_strike'), '(CFixedPoint)1' ), 'te_jud_lc_p_strike_up', 'te_jud_lc_p_strike_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_strike')|0]#!年）"
+ },
+ "te_np_lc_row_title": {
+  "en": "$te_np_lc_name_title$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#! years left)",
+  "ja": "$te_np_lc_name_title$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_title'), '(CFixedPoint)1' ), 'te_jud_lc_p_title_up', 'te_jud_lc_p_title_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_title')|0]#!年）"
+ },
+ "te_np_lc_row_trust": {
+  "en": "$te_np_lc_name_trust$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#! years left)",
+  "ja": "$te_np_lc_name_trust$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_trust'), '(CFixedPoint)1' ), 'te_jud_lc_p_trust_up', 'te_jud_lc_p_trust_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_trust')|0]#!年）"
+ },
+ "te_np_lc_row_warrant": {
+  "en": "$te_np_lc_name_warrant$: [SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )] (#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#! years left)",
+  "ja": "$te_np_lc_name_warrant$：[SelectLocalization( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_np_lc_code_warrant'), '(CFixedPoint)1' ), 'te_jud_lc_p_warrant_up', 'te_jud_lc_p_warrant_no' )]（残り#v [Country.MakeScope.ScriptValue('te_np_lc_years_warrant')|0]#!年）"
+ },
+ "te_np_lc_ruled_row": {
+  "en": "Ruling: #v given, and waiting for the government's answer#!",
+  "ja": "判決：#v 言い渡し済み、政府の対応待ち#!"
+ },
+ "te_np_lc_sub_force": {
+  "en": "Precedents in Force",
+  "ja": "効力のある判例"
+ },
+ "te_np_lc_up": {
+  "en": "Upheld",
+  "ja": "支持"
+ },
  "te_np_ov_auto_cap": {
   "en": "Displaced",
   "ja": "職を奪われた"
@@ -45182,6 +46942,30 @@
  "te_np_ov_auto_word_some": {
   "en": "Some",
   "ja": "ある程度"
+ },
+ "te_np_ov_ct_cap": {
+  "en": "Political Violence",
+  "ja": "政治的暴力"
+ },
+ "te_np_ov_ct_fig_on": {
+  "en": "Fear #v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!",
+  "ja": "恐怖#v [Country.MakeScope.ScriptValue('te_ct_v_fear')|0]#!"
+ },
+ "te_np_ov_ct_tt_on": {
+  "en": "[concept_te_ct_threat]: $te_ct_threat_value$\\n[concept_te_ct_fear]: $te_ct_fear_value$\\n[concept_te_ct_resentment]: $te_ct_resent_value$\\nEach line shows the figure now and next month's.",
+  "ja": "[concept_te_ct_threat]：$te_ct_threat_value$\\n[concept_te_ct_fear]：$te_ct_fear_value$\\n[concept_te_ct_resentment]：$te_ct_resent_value$\\n各行は現在の値と来月の値を示します。"
+ },
+ "te_np_ov_ct_unset": {
+  "en": "These figures start once an extremist group in the country is in hiding or armed.",
+  "ja": "これらの数値は、国内の過激派集団が潜伏するか武装すると表示が始まります。"
+ },
+ "te_np_ov_ct_word_none": {
+  "en": "Calm",
+  "ja": "平穏"
+ },
+ "te_np_ov_ct_word_on": {
+  "en": "Threat #v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!",
+  "ja": "脅威#v [Country.MakeScope.ScriptValue('te_ct_v_threat')|0]#!"
  },
  "te_np_ov_div_cap": {
   "en": "Diversity",
@@ -45215,9 +46999,29 @@
   "en": "Friction",
   "ja": "摩擦"
  },
+ "te_np_ov_leg_fig_on": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#! seats",
+  "ja": "#v [Country.MakeScope.ScriptValue('te_leg_seats_held')|0]#!議席"
+ },
+ "te_np_ov_leg_unset": {
+  "en": "No chamber sits. One is counted when the country holds elections.",
+  "ja": "議会は開かれていません。国が選挙を行うと議席が算定されます。"
+ },
+ "te_np_ov_leg_word_none": {
+  "en": "No chamber",
+  "ja": "議会なし"
+ },
+ "te_np_ov_leg_word_on": {
+  "en": "Government #v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!",
+  "ja": "政府#v [Country.MakeScope.ScriptValue('te_leg_gov_share')|0]%#!"
+ },
  "te_np_sec_automation": {
   "en": "Displaced Workers",
   "ja": "職を失った労働者"
+ },
+ "te_np_sec_ct": {
+  "en": "Political Violence",
+  "ja": "政治的暴力"
  },
  "te_np_sec_diversity": {
   "en": "Regional Diversity",
@@ -45230,6 +47034,10 @@
  "te_np_sec_judiciary": {
   "en": "Judiciary",
   "ja": "司法"
+ },
+ "te_np_sec_lc": {
+  "en": "Landmark Cases",
+  "ja": "画期的な裁判"
  },
  "te_np_sub_by_law": {
   "en": "Drag or Cohesion by State-Power Law",
@@ -61847,6 +63655,358 @@
   "en": "firms",
   "ja": "会社"
  },
+ "te_party_australian_democrats": {
+  "en": "Australian Democrats",
+  "ja": "オーストラリア民主党"
+ },
+ "te_party_australian_labor": {
+  "en": "Australian Labor Party",
+  "ja": "オーストラリア労働党"
+ },
+ "te_party_austrian_peoples": {
+  "en": "Austrian People’s Party",
+  "ja": "オーストリア国民党"
+ },
+ "te_party_austrian_socialist": {
+  "en": "SPÖ",
+  "ja": "SPÖ"
+ },
+ "te_party_belgian_socialist": {
+  "en": "Belgian Socialist Party",
+  "ja": "ベルギー社会党"
+ },
+ "te_party_brazilian_labour": {
+  "en": "Brazilian Labour Party",
+  "ja": "ブラジル労働党"
+ },
+ "te_party_centre_union": {
+  "en": "Centre Union",
+  "ja": "中道連合"
+ },
+ "te_party_christian_democracy": {
+  "en": "Christian Democracy",
+  "ja": "キリスト教民主党"
+ },
+ "te_party_christian_democratic": {
+  "en": "Christian Democratic Party",
+  "ja": "キリスト教民主党"
+ },
+ "te_party_christian_democratic_appeal": {
+  "en": "Christian Democratic Appeal",
+  "ja": "キリスト教民主アピール"
+ },
+ "te_party_christian_democratic_peoples": {
+  "en": "Christian Democratic People’s Party",
+  "ja": "キリスト教民主国民党"
+ },
+ "te_party_christian_democrats": {
+  "en": "Christian Democrats",
+  "ja": "キリスト教民主党"
+ },
+ "te_party_christian_historical_union": {
+  "en": "Christian Historical Union",
+  "ja": "キリスト教歴史同盟"
+ },
+ "te_party_christian_social_peoples": {
+  "en": "Christian Social People’s Party",
+  "ja": "キリスト教社会人民党"
+ },
+ "te_party_civic_democratic": {
+  "en": "Civic Democratic Party",
+  "ja": "市民民主党"
+ },
+ "te_party_civic_platform": {
+  "en": "Civic Platform",
+  "ja": "市民プラットフォーム"
+ },
+ "te_party_communist_great_britain": {
+  "en": "Communist Party of Great Britain",
+  "ja": "イギリス共産党"
+ },
+ "te_party_communist_italian": {
+  "en": "PCI",
+  "ja": "PCI"
+ },
+ "te_party_communist_refoundation": {
+  "en": "Communist Refoundation Party",
+  "ja": "共産主義再建党"
+ },
+ "te_party_communist_russian_federation": {
+  "en": "Communist Party of the Russian Federation",
+  "ja": "ロシア連邦共産党"
+ },
+ "te_party_communist_soviet_union": {
+  "en": "Communist Party of the Soviet Union",
+  "ja": "ソビエト連邦共産党"
+ },
+ "te_party_communist_spain": {
+  "en": "PCE",
+  "ja": "PCE"
+ },
+ "te_party_communist_usa": {
+  "en": "Communist Party USA",
+  "ja": "アメリカ共産党"
+ },
+ "te_party_conservative_peoples": {
+  "en": "Conservative People’s Party",
+  "ja": "保守人民党"
+ },
+ "te_party_democrat_turkey": {
+  "en": "Democrat Party",
+  "ja": "民主党"
+ },
+ "te_party_democratic_action": {
+  "en": "Democratic Action",
+  "ja": "民主行動党"
+ },
+ "te_party_democratic_and_social_centre": {
+  "en": "Democratic and Social Centre",
+  "ja": "民主社会中道党"
+ },
+ "te_party_democratic_centre_union": {
+  "en": "Union of the Democratic Centre",
+  "ja": "民主中道連合"
+ },
+ "te_party_democratic_forum": {
+  "en": "Democratic Forum",
+  "ja": "民主フォーラム"
+ },
+ "te_party_democratic_of_japan": {
+  "en": "Democratic Party of Japan",
+  "ja": "民主党"
+ },
+ "te_party_democratic_republican_union": {
+  "en": "Democratic Republican Union",
+  "ja": "民主共和同盟"
+ },
+ "te_party_democratic_socialists": {
+  "en": "Democratic Socialists of America",
+  "ja": "アメリカ民主社会主義者"
+ },
+ "te_party_democrats_66": {
+  "en": "Democrats 66",
+  "ja": "民主66"
+ },
+ "te_party_farmer_labor": {
+  "en": "Farmer–Labor Party",
+  "ja": "農民労働党"
+ },
+ "te_party_farmers_traders_independents": {
+  "en": "Party of Farmers, Traders and Independents",
+  "ja": "農民・商工業者・独立者党"
+ },
+ "te_party_fianna_fail": {
+  "en": "Fianna Fáil",
+  "ja": "フィアナ・フォイル"
+ },
+ "te_party_fine_gael": {
+  "en": "Fine Gael",
+  "ja": "フィナ・ゲール"
+ },
+ "te_party_forza_italia": {
+  "en": "Forza Italia",
+  "ja": "フォルツァ・イタリア"
+ },
+ "te_party_free_democrats": {
+  "en": "Alliance of Free Democrats",
+  "ja": "自由民主連合"
+ },
+ "te_party_freedom_and_progress": {
+  "en": "Party for Freedom and Progress",
+  "ja": "自由進歩党"
+ },
+ "te_party_freedom_league": {
+  "en": "Freedom League",
+  "ja": "自由連盟"
+ },
+ "te_party_general_electoral_league": {
+  "en": "General Electoral League",
+  "ja": "全国選挙人連盟"
+ },
+ "te_party_german_conservative": {
+  "en": "German Conservative Party",
+  "ja": "ドイツ保守党"
+ },
+ "te_party_german_democratic": {
+  "en": "German Democratic Party",
+  "ja": "ドイツ民主党"
+ },
+ "te_party_german_peoples": {
+  "en": "German People’s Party",
+  "ja": "ドイツ人民党"
+ },
+ "te_party_independents_and_peasants": {
+  "en": "National Centre of Independents and Peasants",
+  "ja": "独立派・農民全国センター"
+ },
+ "te_party_institutional_revolutionary": {
+  "en": "Institutional Revolutionary Party",
+  "ja": "制度的革命党"
+ },
+ "te_party_italian_liberal": {
+  "en": "Italian Liberal Party",
+  "ja": "イタリア自由党"
+ },
+ "te_party_italian_peoples": {
+  "en": "Italian People’s Party",
+  "ja": "イタリア人民党"
+ },
+ "te_party_italian_social_movement": {
+  "en": "Italian Social Movement",
+  "ja": "イタリア社会運動"
+ },
+ "te_party_japan_socialist": {
+  "en": "Japan Socialist Party",
+  "ja": "日本社会党"
+ },
+ "te_party_law_and_justice": {
+  "en": "Law and Justice",
+  "ja": "法と正義"
+ },
+ "te_party_liberal_democratic": {
+  "en": "Liberal Democratic Party",
+  "ja": "自由民主党"
+ },
+ "te_party_liberal_of_australia": {
+  "en": "Liberal Party of Australia",
+  "ja": "オーストラリア自由党"
+ },
+ "te_party_liberal_peoples": {
+  "en": "Liberal People’s Party",
+  "ja": "自由人民党"
+ },
+ "te_party_liberal_unionist": {
+  "en": "Liberal Unionist Party",
+  "ja": "自由統一党"
+ },
+ "te_party_monarchist_national": {
+  "en": "Monarchist National Party",
+  "ja": "王党派国民党"
+ },
+ "te_party_national_action": {
+  "en": "National Action Party",
+  "ja": "国民行動党"
+ },
+ "te_party_national_coalition": {
+  "en": "National Coalition Party",
+  "ja": "国民連合党"
+ },
+ "te_party_national_democratic": {
+  "en": "National Democratic Party",
+  "ja": "国民民主党"
+ },
+ "te_party_national_democratic_union": {
+  "en": "National Democratic Union",
+  "ja": "国民民主同盟"
+ },
+ "te_party_national_peasants": {
+  "en": "National Peasants’ Party",
+  "ja": "国民農民党"
+ },
+ "te_party_national_radical_union": {
+  "en": "National Radical Union",
+  "ja": "国民急進同盟"
+ },
+ "te_party_national_revolutionary": {
+  "en": "National Revolutionary Party",
+  "ja": "国民革命党"
+ },
+ "te_party_new_democracy": {
+  "en": "New Democracy",
+  "ja": "新民主主義党"
+ },
+ "te_party_new_democratic": {
+  "en": "New Democratic Party",
+  "ja": "新民主党"
+ },
+ "te_party_new_liberal_club": {
+  "en": "New Liberal Club",
+  "ja": "新自由クラブ"
+ },
+ "te_party_organization_of_the_right": {
+  "en": "National Organization of the Right",
+  "ja": "右翼国民組織"
+ },
+ "te_party_polish_socialist": {
+  "en": "Polish Socialist Party",
+  "ja": "ポーランド社会党"
+ },
+ "te_party_popular_democratic": {
+  "en": "Popular Democratic Party",
+  "ja": "人民民主党"
+ },
+ "te_party_popular_liberal_action": {
+  "en": "Popular Liberal Action",
+  "ja": "人民自由行動"
+ },
+ "te_party_popular_republican_movement": {
+  "en": "Popular Republican Movement",
+  "ja": "人民共和運動"
+ },
+ "te_party_progressive_conservative": {
+  "en": "Progressive Conservative Party",
+  "ja": "進歩保守党"
+ },
+ "te_party_radical_republican": {
+  "en": "Radical Republican Party",
+  "ja": "急進共和党"
+ },
+ "te_party_rally_for_the_republic": {
+  "en": "Rally for the Republic",
+  "ja": "共和国連合"
+ },
+ "te_party_rally_of_the_french_people": {
+  "en": "Rally of the French People",
+  "ja": "フランス人民連合"
+ },
+ "te_party_republican_federation": {
+  "en": "Republican Federation",
+  "ja": "共和連盟"
+ },
+ "te_party_republican_peoples": {
+  "en": "Republican People’s Party",
+  "ja": "共和人民党"
+ },
+ "te_party_revolutionary_nationalist": {
+  "en": "Revolutionary Nationalist Movement",
+  "ja": "民族革命運動"
+ },
+ "te_party_sinn_fein": {
+  "en": "Sinn Féin",
+  "ja": "シン・フェイン党"
+ },
+ "te_party_social_democratic_federation": {
+  "en": "Social Democratic Federation",
+  "ja": "社会民主連盟"
+ },
+ "te_party_south_african": {
+  "en": "South African Party",
+  "ja": "南アフリカ党"
+ },
+ "te_party_swiss_peoples": {
+  "en": "Swiss People’s Party",
+  "ja": "スイス国民党"
+ },
+ "te_party_the_republicans": {
+  "en": "The Republicans",
+  "ja": "共和党"
+ },
+ "te_party_union_for_french_democracy": {
+  "en": "Union for French Democracy",
+  "ja": "フランス民主連合"
+ },
+ "te_party_union_popular_movement": {
+  "en": "Union for a Popular Movement",
+  "ja": "国民運動連合"
+ },
+ "te_party_united_australia": {
+  "en": "United Australia Party",
+  "ja": "統一オーストラリア党"
+ },
+ "te_party_united_russia": {
+  "en": "United Russia",
+  "ja": "統一ロシア"
+ },
  "te_pb_locked_slot_3_tt": {
   "en": "This [concept_power_bloc_principle] slot opens when the [concept_power_bloc] has #v 3#! slots. $te_pb_locked_slot_sources_tt$",
   "ja": "この[concept_power_bloc_principle]の枠は、[concept_power_bloc]の枠が #v 3#! に達すると開放される。$te_pb_locked_slot_sources_tt$"
@@ -61883,33 +64043,61 @@
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_communist$",
   "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_communist$"
  },
+ "te_pb_regime_open_corpocratic_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_corpocratic$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_corpocratic$"
+ },
  "te_pb_regime_open_fascist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_fascist$ or $ch_model_corporatist$",
   "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_fascist$または$ch_model_corporatist$"
+ },
+ "te_pb_regime_open_house_of_wisdom_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, its state religion is $sunni$, $shiite$ or $ibadi$ and it holds $STATE_BAGHDAD$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_technocratic$で、国教が$sunni$、$shiite$、$ibadi$のいずれかであり、$STATE_BAGHDAD$を保有している"
  },
  "te_pb_regime_open_liberal_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_liberal$ or $ch_model_republican$",
   "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_liberal$または$ch_model_republican$"
  },
+ "te_pb_regime_open_mandate_of_heaven_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, its state religion is $confucian$ and it holds $STATE_BEIJING$ or is China",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_royalist_absolutist$または$ch_model_royalist_constitutional$で、国教が$confucian$であり、$STATE_BEIJING$を保有しているか中国である"
+ },
  "te_pb_regime_open_monarchist_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$",
-  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_royalist_absolutist$または$ch_model_royalist_constitutional$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_royalist_absolutist$ or $ch_model_royalist_constitutional$, and it does not qualify for $principle_group_regime_mandate_of_heaven$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_royalist_absolutist$または$ch_model_royalist_constitutional$で、$principle_group_regime_mandate_of_heaven$の条件を満たしていない"
  },
  "te_pb_regime_open_socialist_tt": {
   "en": "The [concept_power_bloc_leader]'s political model is $ch_model_socialist$ or $ch_model_anarchist$",
   "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_socialist$または$ch_model_anarchist$"
  },
  "te_pb_regime_open_technocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$",
-  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_technocratic$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_technocratic$, and it does not qualify for $principle_group_regime_house_of_wisdom$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_technocratic$で、$principle_group_regime_house_of_wisdom$の条件を満たしていない"
  },
  "te_pb_regime_open_theocratic_tt": {
-  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$",
-  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_religious$"
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, and it does not qualify for $principle_group_regime_universal_see$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_religious$で、$principle_group_regime_universal_see$の条件を満たしていない"
+ },
+ "te_pb_regime_open_universal_see_tt": {
+  "en": "The [concept_power_bloc_leader]'s political model is $ch_model_religious$, its state religion is $catholic$ and it holds $STATE_LAZIO$",
+  "ja": "[concept_power_bloc_leader]の政治モデルが$ch_model_religious$で、国教が$catholic$であり、$STATE_LAZIO$を保有している"
  },
  "te_pb_regime_swap_note": {
   "en": "When the [concept_power_bloc_leader] changes its form of government, this principle is replaced by the new government's own at the same tier.",
   "ja": "[concept_power_bloc_leader]が政体を変えると、この原則は、新しい政府固有の同じ段階の原則に置き換わります。"
+ },
+ "te_pb_regime_variant_note_monarchist": {
+  "en": "This takes the place of $principle_group_regime_monarchist$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ja": "[concept_power_bloc_leader]が条件を満たしている間、同じ段階の$principle_group_regime_monarchist$に取って代わります。"
+ },
+ "te_pb_regime_variant_note_technocratic": {
+  "en": "This takes the place of $principle_group_regime_technocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ja": "[concept_power_bloc_leader]が条件を満たしている間、同じ段階の$principle_group_regime_technocratic$に取って代わります。"
+ },
+ "te_pb_regime_variant_note_theocratic": {
+  "en": "This takes the place of $principle_group_regime_theocratic$, at the same tier, while the [concept_power_bloc_leader] qualifies.",
+  "ja": "[concept_power_bloc_leader]が条件を満たしている間、同じ段階の$principle_group_regime_theocratic$に取って代わります。"
  },
  "te_pb_remove_principle_tt": {
   "en": "Remove [PowerBlocPrinciple.GetName] from the [concept_power_bloc]. The [Concept('concept_power_bloc_mandate', '$concept_power_bloc_mandates|q$')] spent on it are not refunded.",
@@ -62059,6 +64247,10 @@
   "en": "Summit: Scientific Congress",
   "ja": "サミット：科学会議"
  },
+ "te_pb_tianxia_open_tt": {
+  "en": "The [concept_power_bloc_leader]'s state religion is $confucian$, and it has at least three protectorates, no colonial [Concept('concept_subject', '$concept_subjects|q$')] and no colony being settled",
+  "ja": "[concept_power_bloc_leader]の国教が$confucian$で、保護国が3か国以上あり、植民地の[Concept('concept_subject', '$concept_subjects|q$')]がなく、入植中の植民地もない"
+ },
  "te_political_commissars_indoctrination": {
   "en": "Commissar Indoctrination",
   "ja": "政治委員による教化"
@@ -62090,6 +64282,102 @@
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "ja": "外見で人を見分けることはできない。毎月、共通の系統特性、共通の系統特性グループ、共通の系統なしによる[concept_acceptance]は、この3つのうち最も高いものに引き上げられ、すべての[concept_pop]が同じ系統の数値を持つ。$law_clade_citizenship$とは異なり、上乗せはない。この数値は、我が国の市民権の法律と技術がすでに与えているもののうち最大である"
+ },
+ "te_px_arms_action": {
+  "en": "Send Arms",
+  "ja": "武器供与"
+ },
+ "te_px_arms_action_action_break_name": {
+  "en": "Stop Sending Arms",
+  "ja": "武器供与の停止"
+ },
+ "te_px_arms_action_action_notification_break_name": {
+  "en": "Arms from Abroad Ended",
+  "ja": "国外からの武器の終了"
+ },
+ "te_px_arms_action_action_notification_name": {
+  "en": "Arms from Abroad",
+  "ja": "国外からの武器"
+ },
+ "te_px_arms_action_action_notification_third_party_break_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName] Ended",
+  "ja": "[TARGET_COUNTRY.GetName]への武器の終了"
+ },
+ "te_px_arms_action_action_notification_third_party_name": {
+  "en": "Arms for [TARGET_COUNTRY.GetName]",
+  "ja": "[TARGET_COUNTRY.GetName]への武器"
+ },
+ "te_px_arms_action_action_propose_name": {
+  "en": "Send Arms",
+  "ja": "武器供与"
+ },
+ "te_px_arms_effect_after_tt": {
+  "en": "When the war ends, a client that is still independent of its enemy remembers us. The gain in relations grows with the months we armed it, up to [GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0] months. From [GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0] months on, the client also owes us an [concept_obligation].\\nWhoever wins, the arms stay behind. Crime and unrest rise in the client's capital state and the states beside it for ten years.",
+  "ja": "戦争終結時、敵から独立を保っている支援先は我々を忘れません。関係の改善は、最大[GetPlayer.MakeScope.ScriptValue('te_px_stake_full_months')|0]か月まで、武器を供与した月数に応じて大きくなります。[GetPlayer.MakeScope.ScriptValue('te_px_stake_obligation_months')|0]か月以上の場合、支援先は我々に[concept_obligation]も負います。\\n誰が勝っても、武器は残ります。支援先の首都とその隣接する州で、10年間犯罪と騒乱が増加します。"
+ },
+ "te_px_arms_effect_client_tt": {
+  "en": "#header Foreign Arms#!\\nThe client's army gains #G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#! offense and defense from a backer whose [concept_gdp] equals that of the client's largest enemy. A larger backer adds more and a smaller one less. Several backers together add more, but each adds less than the last. The arms count [GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0] when supplies can't reach the client by land, by a nearby coast, or between two ports.",
+  "ja": "#header 外国の兵器#!\\n支援先の陸軍は、[concept_gdp]が支援先の最大の敵と等しい支援国から、攻撃と防御が#G [GetPlayer.MakeScope.ScriptValue('te_px_arms_unit')|+%0]#!されます。支援国が大きいほど効果は大きく、小さいほど小さくなります。複数の支援国を合わせると効果は増えますが、追加される分は次第に小さくなります。陸路、近くの沿岸、または港と港の間で支援先に物資が届かない場合、武器の効果は[GetPlayer.MakeScope.ScriptValue('te_px_far_factor')|%0]になります。"
+ },
+ "te_px_arms_effect_us_tt": {
+  "en": "Each month we pay the client up to #R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!, which is [GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2] of our [concept_gdp]. The payment never exceeds [GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0] of the client's own [concept_gdp].\\nOur relations with the client's largest enemy change by #R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#! each month until they reach [GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0].",
+  "ja": "毎月、支援先に最大#R £[GetPlayer.MakeScope.ScriptValue('te_px_pay_full')|K]#!を支払います。これは我々の[concept_gdp]の[GetPlayer.MakeScope.ScriptValue('te_px_pay_rate')|%2]です。支払額は支援先自身の[concept_gdp]の[GetPlayer.MakeScope.ScriptValue('te_px_pay_client_cap')|%0]を超えません。\\n支援先の最大の敵との関係は、[GetPlayer.MakeScope.ScriptValue('te_px_relations_floor')|0]になるまで、毎月#R [GetPlayer.MakeScope.ScriptValue('te_px_relations_monthly')|0]#!変化します。"
+ },
+ "te_px_break_tt": {
+  "en": "If the country sending arms breaks off, relations with the client fall by 20 and it can arm nobody for a year. The client can send the arms back at no cost.",
+  "ja": "武器を供与する国が打ち切った場合、支援先との関係は20低下し、同国は1年間どの国にも武器を供与できません。支援先は代償なしに武器を返還できます。"
+ },
+ "te_px_defied_modifier": {
+  "en": "Demand Refused",
+  "ja": "要求の拒否"
+ },
+ "te_px_foreign_arms_modifier": {
+  "en": "Foreign Arms",
+  "ja": "外国の兵器"
+ },
+ "te_px_need_client_tt": {
+  "en": "The target is at war, is not a decentralized nation, and is not a colonial power fighting to keep a colony",
+  "ja": "対象国が戦争中で、分権型国家ではなく、植民地を維持するために戦う植民地国家でもない"
+ },
+ "te_px_need_free_tt": {
+  "en": "We are arming no other country, are not in default, and have not broken off sending arms in the last year",
+  "ja": "他のどの国にも武器を供与しておらず、債務不履行でなく、過去1年間に武器供与を打ち切っていない"
+ },
+ "te_px_need_no_friend_tt": {
+  "en": "No enemy of the target is our ally, [concept_defensive_pact] partner, [concept_power_bloc] partner, subject or overlord",
+  "ja": "対象国の敵に、我々の同盟国、[concept_defensive_pact]の相手、[concept_power_bloc]の加盟仲間、従属国、宗主国がいない"
+ },
+ "te_px_need_outside_tt": {
+  "en": "We are outside the target's war: not at war with the target or its enemies, not fighting beside it, not its subject, and under no [concept_truce] with it",
+  "ja": "我々は対象国の戦争の外にいる：対象国やその敵と戦争状態になく、対象国と共に戦っておらず、その従属国でなく、対象国との[concept_truce]もない"
+ },
+ "te_px_requires_war_tt": {
+  "en": "The country receiving arms is at war",
+  "ja": "武器を受け取る国が戦争中である"
+ },
+ "te_px_yielded_modifier": {
+  "en": "Gave In to a Demand",
+  "ja": "要求への屈服"
+ },
+ "te_radio_line_communist": {
+  "en": " #i Radio Peace and Progress#!, the station we broadcast through, has gone off the air.",
+  "ja": " 放送に使っていた#i 平和と進歩放送#!は、放送を停止しました。"
+ },
+ "te_radio_line_faithful": {
+  "en": " #i Voice of the Faithful#!, the station we broadcast through, has gone off the air.",
+  "ja": " 放送に使っていた#i 信徒の声#!は、放送を停止しました。"
+ },
+ "te_radio_line_fascist": {
+  "en": " #i The Nation Calling#!, the station we broadcast through, has gone off the air.",
+  "ja": " 放送に使っていた#i 国民の呼び声#!は、放送を停止しました。"
+ },
+ "te_radio_line_free": {
+  "en": " #i Radio Free [SCOPE.sCountry('detected_by_country').GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "ja": " 放送に使っていた#i 自由[SCOPE.sCountry('detected_by_country').GetNameNoFormatting]放送#!は、放送を停止しました。"
+ },
+ "te_radio_line_other": {
+  "en": " #i Voice of [ROOT.GetCountry.GetNameNoFormatting]#!, the station we broadcast through, has gone off the air.",
+  "ja": " 放送に使っていた#i [ROOT.GetCountry.GetNameNoFormatting]の声#!は、放送を停止しました。"
  },
  "te_rb_act_ours_tt": {
   "en": "The bloc is one of this country's",
@@ -63259,6 +65547,10 @@
   "en": "The receiver has a national bank and is solvent. Neither country is a command economy",
   "ja": "管財人が国立銀行を持ち、支払い能力がある。どちらの国も指令経済ではない"
  },
+ "te_regimental_chaplains_ministry": {
+  "en": "Chaplains in the Ranks",
+  "ja": "部隊の従軍聖職者"
+ },
  "te_research_speed_boost": {
   "en": "Domestic Research Stimulus",
   "ja": "国内研究の振興策"
@@ -64282,6 +66574,26 @@
  "te_seabed_weight_tt_southern": {
   "en": "Claim weight in the Southern Ocean: #v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#! of the basin's #v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#!, as of the last sharing.\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]",
   "ja": "南極海の権利主張の重み：海盆全体の #v [Country.MakeScope.ScriptValue('te_seabed_world_w_disp_southern')|1]#! のうち #v [Country.MakeScope.ScriptValue('te_seabed_w_disp_southern')|1]#!（前回の配分時点）。\\n[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_seabed_home_disp_southern'), '(CFixedPoint)0' ), 'te_seabed_weight_home_southern', 'te_seabed_weight_far_southern' )]"
+ },
+ "te_security_cooperation_ai_enough": {
+  "en": "from the partners it already has",
+  "ja": "すでにいる協力相手による"
+ },
+ "te_security_cooperation_ai_threat": {
+  "en": "from the [concept_te_ct_threat] at home",
+  "ja": "国内の[concept_te_ct_threat]による"
+ },
+ "te_security_cooperation_on_tt": {
+  "en": "The Political Violence system is switched on",
+  "ja": "政治的暴力のシステムが有効になっている"
+ },
+ "te_security_cooperation_peace_tt": {
+  "en": "The two countries are at peace with each other",
+  "ja": "両国は互いに平和状態にある"
+ },
+ "te_security_cooperation_tt": {
+  "en": "For both countries, takes #G 25%#! off the [concept_te_ct_threat] from [concept_te_ct_network] and adds #G 3%#! to the [concept_te_ct_foil]. At most three partners count",
+  "ja": "両国について、[concept_te_ct_network]による[concept_te_ct_threat]を#G 25%#!減らし、[concept_te_ct_foil]を#G 3%#!高めます。数えられる相手国は最大3か国です"
  },
  "te_single_party_state_another_party_tt": {
   "en": "We will choose from the other parties in [concept_government] at the first later checkpoint of the enactment that does not stall.",
@@ -66239,6 +68551,10 @@
   "en": "Lingering Treasury Strain",
   "ja": "尾を引く国庫の逼迫"
  },
+ "treaty_name_ai_safety_accord": {
+  "en": "AI Safety Accord",
+  "ja": "AI安全協定"
+ },
  "treaty_name_city_commercial_concession": {
   "en": "$SIGNING_LOCATION$ Commercial Concession",
   "ja": "$SIGNING_LOCATION$通商利権協定"
@@ -66254,6 +68570,10 @@
  "treaty_name_city_development_assistance_agreement": {
   "en": "$SIGNING_LOCATION$ Development Assistance Agreement",
   "ja": "$SIGNING_LOCATION$開発援助協定"
+ },
+ "treaty_name_city_dharma_exchange": {
+  "en": "$SIGNING_LOCATION$ Dharma Exchange",
+  "ja": "$SIGNING_LOCATION$ダルマ交流協定"
  },
  "treaty_name_city_disarmament_protocol": {
   "en": "$SIGNING_LOCATION$ Disarmament Protocol",
@@ -66271,9 +68591,37 @@
   "en": "$SIGNING_LOCATION$ Missionary Accord",
   "ja": "$SIGNING_LOCATION$宣教協定"
  },
+ "treaty_name_city_missionary_convention": {
+  "en": "$SIGNING_LOCATION$ Missionary Convention",
+  "ja": "$SIGNING_LOCATION$宣教協定"
+ },
  "treaty_name_city_nationalization_agreement": {
   "en": "$SIGNING_LOCATION$ Nationalization Agreement",
   "ja": "$SIGNING_LOCATION$国有化協定"
+ },
+ "treaty_name_city_reparations_plan": {
+  "en": "$SIGNING_LOCATION$ Reparations Plan",
+  "ja": "$SIGNING_LOCATION$賠償計画"
+ },
+ "treaty_name_city_swap_arrangement": {
+  "en": "$SIGNING_LOCATION$ Swap Arrangement",
+  "ja": "$SIGNING_LOCATION$スワップ協定"
+ },
+ "treaty_name_city_treaty_of_extended_deterrence": {
+  "en": "$SIGNING_LOCATION$ Treaty of Extended Deterrence",
+  "ja": "$SIGNING_LOCATION$拡大抑止条約"
+ },
+ "treaty_name_city_treaty_of_retrocession": {
+  "en": "$SIGNING_LOCATION$ Treaty of Retrocession",
+  "ja": "$SIGNING_LOCATION$返還条約"
+ },
+ "treaty_name_city_waqf_agreement": {
+  "en": "$SIGNING_LOCATION$ Waqf Agreement",
+  "ja": "$SIGNING_LOCATION$ワクフ協定"
+ },
+ "treaty_name_continental_shelf_convention": {
+  "en": "Continental Shelf Convention",
+  "ja": "大陸棚条約"
  },
  "treaty_name_cooperation_and_development_accord": {
   "en": "Cooperation and Development Accord",
@@ -66311,6 +68659,10 @@
   "en": "Treaty of Cultural Exchange",
   "ja": "文化交流条約"
  },
+ "treaty_name_currency_board_agreement": {
+  "en": "Currency Board Agreement",
+  "ja": "カレンシーボード協定"
+ },
  "treaty_name_demilitarization_agreement": {
   "en": "Demilitarization Agreement",
   "ja": "非武装化協定"
@@ -66339,6 +68691,10 @@
   "en": "Privatization Mandate",
   "ja": "民営化委任"
  },
+ "treaty_name_protectorate_of_the_faithful": {
+  "en": "Protectorate of the Faithful",
+  "ja": "信徒の保護権"
+ },
  "treaty_name_public_health_cooperation_agreement": {
   "en": "Public Health Cooperation Agreement",
   "ja": "公衆衛生協力協定"
@@ -66347,9 +68703,25 @@
   "en": "Religious Mission Concordat",
   "ja": "宗教宣教協約"
  },
+ "treaty_name_restitution_accord": {
+  "en": "Restitution Accord",
+  "ja": "返還協定"
+ },
+ "treaty_name_security_cooperation": {
+  "en": "Security Accord of $SIGNING_LOCATION$",
+  "ja": "$SIGNING_LOCATION$治安協定"
+ },
  "treaty_name_sphere_of_cooperation_accord": {
   "en": "Accord on Cooperative Partnership",
   "ja": "協力的パートナーシップ協定"
+ },
+ "treaty_name_status_of_forces_agreement": {
+  "en": "Status of Forces Agreement",
+  "ja": "地位協定"
+ },
+ "treaty_name_strategic_arms_limitation_treaty": {
+  "en": "Strategic Arms Limitation Treaty",
+  "ja": "戦略兵器制限条約"
  },
  "treaty_name_un_mission_support": {
   "en": "Mission Support Agreement of $SIGNING_LOCATION$",

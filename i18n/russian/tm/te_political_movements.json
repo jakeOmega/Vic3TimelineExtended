@@ -15,6 +15,14 @@
   "en": "Civil Rights",
   "ru": "Гражданские права"
  },
+ "movement_corpocratic": {
+  "en": "Corpocratic Movement",
+  "ru": "Корпократическое движение"
+ },
+ "movement_corpocratic_short": {
+  "en": "Corpocratic",
+  "ru": "Корпократическое"
+ },
  "movement_crushed_assimilation_drive_modifier": {
   "en": "Assimilation Drive",
   "ru": "Кампания ассимиляции"

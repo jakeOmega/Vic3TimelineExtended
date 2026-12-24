@@ -214,9 +214,17 @@ class NetworkTest(unittest.TestCase):
 
 
 class SwitchTest(unittest.TestCase):
+    def test_the_switch_is_the_rule_and_an_older_save_has_it_on(self):
+        body = code(TRIGGERS).split("te_ct_on = {", 1)[1].split("\n}", 1)[0]
+        self.assertEqual(body.split(), "NOT = { has_game_rule = te_political_violence_disabled }".split())
+        rule = code("common/game_rules/extra_game_rules.txt").split("\nte_political_violence_rule = {", 1)[1].split("\n}", 1)[0]
+        self.assertIn("default = te_political_violence_enabled", rule)
+        self.assertIn("te_political_violence_disabled = {", rule)
+
     def test_everything_waits_on_the_switch(self):
         entry = code(ENTRY)
-        self.assertEqual(entry.count("te_ct_on = yes"), 2)
+        self.assertEqual(entry.count("te_ct_on = yes"), 3)
+        self.assertRegex(entry, r"disable_evaluation = \{\s*NOT = \{ te_ct_on = yes \}\s*\}")
         self.assertRegex(entry, r"flags = \{ hidden invalid_outcome \}[\s\S]*?te_ct_on = no")
         self.assertIn("te_ct_on = yes", code("common/on_actions/te_ct_on_actions.txt"))
         self.assertIn("te_ct_on = yes", code(TRIGGERS).split("te_ct_entry_due = {")[1].split("}")[0])

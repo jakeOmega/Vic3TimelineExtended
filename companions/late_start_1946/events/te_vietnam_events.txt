@@ -96,7 +96,10 @@ te_vietnam.2 = {
 		create_bidirectional_truce = { country = c:FRA months = 8 }
 		change_relations = { country = c:FRA value = 20 }
 		te_vietnam_hanoi_murmurs = { SHARE = 0.03 }
-		hidden_effect = { te_vietnam_add_talks_entry = yes }
+		hidden_effect = {
+			set_global_variable = te_vietnam_signed
+			te_vietnam_add_talks_entry = yes
+		}
 		ai_chance = {
 			base = 20
 		}
@@ -134,7 +137,15 @@ te_vietnam.3 = {
 	placement = ROOT
 
 	title = te_vietnam.3.t
-	desc = te_vietnam.3.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.3.d_unsigned
+				trigger = { NOT = { has_global_variable = te_vietnam_signed } }
+			}
+			desc = te_vietnam.3.d
+		}
+	}
 	flavor = te_vietnam.3.f
 
 	event_image = { texture = "gfx/event_pictures/partition_border_drawing.dds" }
@@ -204,7 +215,15 @@ te_vietnam.4 = {
 	placement = ROOT
 
 	title = te_vietnam.4.t
-	desc = te_vietnam.4.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.4.d_voted
+				trigger = { has_global_variable = te_vietnam_south_voted }
+			}
+			desc = te_vietnam.4.d
+		}
+	}
 	flavor = te_vietnam.4.f
 
 	event_image = { texture = "gfx/event_pictures/peace_conference_grand.dds" }
@@ -453,6 +472,7 @@ te_vietnam.7 = {
 
 	option = {
 		name = te_vietnam.7.c
+		trigger = { has_global_variable = te_vietnam_admiral }
 		te_vietnam_talks_up = { BY = 20 }
 		te_vietnam_recall_admiral = yes
 		te_vietnam_tell = { NEWS = 14 }
@@ -1150,7 +1170,15 @@ te_vietnam.19 = {
 	placement = ROOT
 
 	title = te_vietnam.19.t
-	desc = te_vietnam.19.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_vietnam.19.d_again
+				trigger = { has_global_variable = te_vietnam_put_off }
+			}
+			desc = te_vietnam.19.d
+		}
+	}
 	flavor = te_vietnam.19.f
 
 	event_image = { texture = "gfx/event_pictures/referendum_ballot_count.dds" }

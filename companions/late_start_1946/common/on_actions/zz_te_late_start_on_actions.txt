@@ -60,6 +60,8 @@ te_late_start_selfcheck_start = {
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
 		every_country = { trigger_event = { id = minor_events_timelineextended.1 } }
+		# and only where one country holds the whole state region. The rest get theirs a day later
+		c:USA ?= { trigger_event = { id = te_late_start_land.1 days = 1 } }
 		# Vanilla's definitions leave these outside the concert of nations in 1836. All had embassies by 1946, and most a
 		# seat at the United Nations
 		every_country = {
@@ -308,17 +310,24 @@ te_late_start_money_month = {
 	}
 }
 
-# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, and
-# each half year until the end of 1947. tools/read_census.py turns the lines into a table.
+# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, each
+# half year until the end of 1947, and each January from 1948 to 1955. tools/read_census.py turns the lines into a table.
 te_late_start_census = {
 	trigger = {
-		game_date < 1948.2.1
+		game_date < 1955.2.1
 		OR = {
 			game_date < 1946.2.15
 			AND = { game_date >= 1946.7.1 game_date < 1946.8.1 }
 			AND = { game_date >= 1947.1.1 game_date < 1947.2.1 }
 			AND = { game_date >= 1947.7.1 game_date < 1947.8.1 }
-			game_date >= 1948.1.1
+			AND = { game_date >= 1948.1.1 game_date < 1948.2.1 }
+			AND = { game_date >= 1949.1.1 game_date < 1949.2.1 }
+			AND = { game_date >= 1950.1.1 game_date < 1950.2.1 }
+			AND = { game_date >= 1951.1.1 game_date < 1951.2.1 }
+			AND = { game_date >= 1952.1.1 game_date < 1952.2.1 }
+			AND = { game_date >= 1953.1.1 game_date < 1953.2.1 }
+			AND = { game_date >= 1954.1.1 game_date < 1954.2.1 }
+			AND = { game_date >= 1955.1.1 game_date < 1955.2.1 }
 		}
 	}
 	effect = {
@@ -599,8 +608,8 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.4.20
 				NOT = { has_global_variable = te_late_start_sent_6 }
-				exists = c:USA
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }

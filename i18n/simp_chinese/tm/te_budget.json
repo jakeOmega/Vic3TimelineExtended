@@ -111,6 +111,14 @@
   "en": "Not a second charge: the $country_expenses_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under United Nations.",
   "zh": "并非额外扣费：$country_expenses_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入联合国。"
  },
+ "country_te_budget_income_colony_exports_add": {
+  "en": "Breakdown: Colony Exports",
+  "zh": "明细：殖民地出口"
+ },
+ "country_te_budget_income_colony_exports_add_desc": {
+  "en": "Not a second payment: the $country_tax_income_add$ line already includes this amount. It is repeated so the Budget panel's Breakdown tab can list it under Colony Exports.",
+  "zh": "并非额外收入：$country_tax_income_add$一项已包含这笔金额。重复列出是为了让财政面板的明细标签页能将其归入殖民地出口。"
+ },
  "country_te_budget_income_pension_reform_add": {
   "en": "Breakdown: Pension Reform",
   "zh": "明细：养老金改革"
@@ -546,6 +554,14 @@
  "te_budget_chart_source_expense_un_tt": {
   "en": "#b United Nations#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]",
   "zh": "#b 联合国#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_expense_un')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_expense_un_add')]"
+ },
+ "te_budget_chart_source_income_colony_exports": {
+  "en": "Colony Exports",
+  "zh": "殖民地出口"
+ },
+ "te_budget_chart_source_income_colony_exports_tt": {
+  "en": "#b Colony Exports#!\\nWeekly amount: @money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]",
+  "zh": "#b 殖民地出口#!\\n每周金额：@money![TopScope.ScriptValue('te_budget_income_colony_exports')|D]\\n$TOOLTIP_DELIMITER$\\n[GetPlayer.GetModifier.GetDescFor('country_te_budget_income_colony_exports_add')]"
  },
  "te_budget_chart_source_income_pension_reform": {
   "en": "Pension Reform",

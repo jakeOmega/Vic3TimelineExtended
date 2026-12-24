@@ -43,6 +43,18 @@
   "en": "Ministry of Commerce",
   "ru": "Министерство торговли"
  },
+ "institution_ministry_of_commerce_board_of_trade": {
+  "en": "Board of Trade",
+  "ru": "Совет по торговле"
+ },
+ "institution_ministry_of_commerce_commissariat": {
+  "en": "People's Commissariat of Foreign Trade",
+  "ru": "Народный комиссариат внешней торговли"
+ },
+ "institution_ministry_of_commerce_department": {
+  "en": "Department of Commerce",
+  "ru": "Департамент торговли"
+ },
  "institution_ministry_of_commerce_desc": {
   "en": "The ministry promoting the nation's trade and commercial interests at home and abroad.",
   "ru": "Министерство, продвигающее торговые и коммерческие интересы страны дома и за рубежом."
@@ -51,25 +63,61 @@
   "en": "Ministry of Consumer Protection",
   "ru": "Министерство защиты прав потребителей"
  },
+ "institution_ministry_of_consumer_protection_bureau": {
+  "en": "Consumer Protection Bureau",
+  "ru": "Бюро защиты прав потребителей"
+ },
+ "institution_ministry_of_consumer_protection_committee": {
+  "en": "State Committee for Standards",
+  "ru": "Государственный комитет по стандартам"
+ },
  "institution_ministry_of_consumer_protection_desc": {
   "en": "Safeguarding the public from unsafe goods and unscrupulous sellers.",
   "ru": "Защита населения от небезопасных товаров и недобросовестных продавцов."
+ },
+ "institution_ministry_of_consumer_protection_fair_trading": {
+  "en": "Office of Fair Trading",
+  "ru": "Управление добросовестной торговли"
  },
  "institution_ministry_of_culture": {
   "en": "Ministry of Culture",
   "ru": "Министерство культуры"
  },
+ "institution_ministry_of_culture_commissariat": {
+  "en": "People's Commissariat for Enlightenment",
+  "ru": "Народный комиссариат просвещения"
+ },
  "institution_ministry_of_culture_desc": {
   "en": "Fostering the national culture and spreading it at home and abroad.",
   "ru": "Развитие национальной культуры и её распространение в стране и за рубежом."
+ },
+ "institution_ministry_of_culture_pontifical": {
+  "en": "Pontifical Council for Culture",
+  "ru": "Папский совет по культуре"
  },
  "institution_ministry_of_foreign_affairs": {
   "en": "Ministry of Foreign Affairs",
   "ru": "Министерство иностранных дел"
  },
+ "institution_ministry_of_foreign_affairs_commissariat": {
+  "en": "People's Commissariat for Foreign Affairs",
+  "ru": "Народный комиссариат иностранных дел"
+ },
+ "institution_ministry_of_foreign_affairs_department": {
+  "en": "Department of State",
+  "ru": "Государственный департамент"
+ },
  "institution_ministry_of_foreign_affairs_desc": {
   "en": "The diplomatic corps representing the nation's interests abroad.",
   "ru": "Дипломатический корпус, представляющий интересы страны за рубежом."
+ },
+ "institution_ministry_of_foreign_affairs_foreign_office": {
+  "en": "Foreign Office",
+  "ru": "Форин-офис"
+ },
+ "institution_ministry_of_foreign_affairs_secretariat": {
+  "en": "Secretariat of State",
+  "ru": "Государственный секретариат"
  },
  "institution_ministry_of_intelligence_and_security": {
   "en": "Ministry of Intelligence and Security",
@@ -94,6 +142,14 @@
  "institution_ministry_of_international_aid": {
   "en": "Ministry of International Aid",
   "ru": "Министерство международной помощи"
+ },
+ "institution_ministry_of_international_aid_agency": {
+  "en": "Agency for International Development",
+  "ru": "Агентство по международному развитию"
+ },
+ "institution_ministry_of_international_aid_committee": {
+  "en": "Committee for Foreign Economic Relations",
+  "ru": "Комитет по внешнеэкономическим связям"
  },
  "institution_ministry_of_international_aid_desc": {
   "en": "Channeling the nation's aid and development funds to other countries.",
@@ -147,29 +203,77 @@
   "en": "Ministry of Refugee Affairs",
   "ru": "Министерство по делам беженцев"
  },
+ "institution_ministry_of_refugee_affairs_committee": {
+  "en": "Committee for Resettlement",
+  "ru": "Переселенческий комитет"
+ },
  "institution_ministry_of_refugee_affairs_desc": {
   "en": "Receiving and settling those who flee to the nation for safety.",
   "ru": "Приём и расселение тех, кто бежит в страну в поисках безопасности."
+ },
+ "institution_ministry_of_refugee_affairs_office": {
+  "en": "Office of Refugee Resettlement",
+  "ru": "Управление по переселению беженцев"
  },
  "institution_ministry_of_religion": {
   "en": "Ministry of Religion",
   "ru": "Министерство по делам религий"
  },
+ "institution_ministry_of_religion_council": {
+  "en": "Council for Religious Affairs",
+  "ru": "Совет по делам религий"
+ },
  "institution_ministry_of_religion_desc": {
   "en": "Overseeing the nation's religious life and upholding the state faith.",
   "ru": "Надзор за религиозной жизнью страны и защита государственной веры."
+ },
+ "institution_ministry_of_religion_dicastery": {
+  "en": "Dicastery for the Faith",
+  "ru": "Дикастерия вероучения"
+ },
+ "institution_ministry_of_religion_endowments": {
+  "en": "Ministry of Religious Endowments",
+  "ru": "Министерство вакуфов"
+ },
+ "institution_ministry_of_religion_synod": {
+  "en": "Holy Synod",
+  "ru": "Святейший синод"
  },
  "institution_ministry_of_science": {
   "en": "Ministry of Science",
   "ru": "Министерство науки"
  },
+ "institution_ministry_of_science_academy": {
+  "en": "Academy of Sciences",
+  "ru": "Академия наук"
+ },
+ "institution_ministry_of_science_department": {
+  "en": "Office of Scientific Research",
+  "ru": "Управление научных исследований"
+ },
  "institution_ministry_of_science_desc": {
   "en": "Funding and coordinating the nation's scientific research.",
   "ru": "Финансирование и координация научных исследований страны."
  },
+ "institution_ministry_of_science_pontifical": {
+  "en": "Pontifical Academy of Sciences",
+  "ru": "Папская академия наук"
+ },
  "institution_ministry_of_the_environment": {
   "en": "Ministry of the Environment",
   "ru": "Министерство окружающей среды"
+ },
+ "institution_ministry_of_the_environment_agency": {
+  "en": "Environmental Protection Agency",
+  "ru": "Агентство по охране окружающей среды"
+ },
+ "institution_ministry_of_the_environment_committee": {
+  "en": "State Committee for Nature Protection",
+  "ru": "Государственный комитет по охране природы"
+ },
+ "institution_ministry_of_the_environment_department": {
+  "en": "Department of the Environment",
+  "ru": "Департамент окружающей среды"
  },
  "institution_ministry_of_the_environment_desc": {
   "en": "Protecting the nation's land, air and water from the costs of industry.",
@@ -183,9 +287,25 @@
   "en": "Tasked with ensuring that no citizen thinks otherwise than the state.",
   "ru": "Обязано следить, чтобы ни один гражданин не думал иначе, чем государство."
  },
+ "institution_ministry_of_thought_control_holy_office": {
+  "en": "Holy Office",
+  "ru": "Священная канцелярия"
+ },
+ "institution_ministry_of_thought_control_ideology": {
+  "en": "Department of Ideological Work",
+  "ru": "Отдел идеологической работы"
+ },
  "institution_ministry_of_urban_planning": {
   "en": "Ministry of Urban Planning",
   "ru": "Министерство градостроительства"
+ },
+ "institution_ministry_of_urban_planning_committee": {
+  "en": "State Committee for Construction",
+  "ru": "Государственный комитет по строительству"
+ },
+ "institution_ministry_of_urban_planning_department": {
+  "en": "Department of Housing and Urban Development",
+  "ru": "Департамент жилищного строительства и городского развития"
  },
  "institution_ministry_of_urban_planning_desc": {
   "en": "Directing the growth and rebuilding of the nation's cities.",

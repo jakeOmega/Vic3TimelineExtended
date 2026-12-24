@@ -8,12 +8,13 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_CALIFORNIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_CALIFORNIA count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_CALIFORNIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_GEORGIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_GEORGIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GEORGIA count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GEORGIA count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_GEORGIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ILLINOIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ILLINOIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ILLINOIS count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ILLINOIS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ILLINOIS count = 5 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ILLINOIS count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_KENTUCKY count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_KENTUCKY count = 1 }
@@ -25,33 +26,30 @@ MILITARY_FORMATIONS = {
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MICHIGAN count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MICHIGAN count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MICHIGAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MISSOURI count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MISSOURI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MISSOURI count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MISSOURI count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MISSOURI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NEW_YORK count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NEW_YORK count = 3 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_YORK count = 6 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NEW_YORK count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NORTH_CAROLINA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_YORK count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NEW_YORK count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NORTH_CAROLINA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_CAROLINA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NORTH_CAROLINA count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NORTH_CAROLINA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_OHIO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_OHIO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OHIO count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OHIO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_OHIO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OHIO count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OHIO count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PENNSYLVANIA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PENNSYLVANIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PENNSYLVANIA count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PENNSYLVANIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PENNSYLVANIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TENNESSEE count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TENNESSEE count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TENNESSEE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_TEXAS count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_TEXAS count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_TEXAS count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TEXAS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_TEXAS count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_VIRGINIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VIRGINIA count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_VIRGINIA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_VIRGINIA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_VIRGINIA count = 2 }
 			save_scope_as = te_late_start_USA_0
 		}
 		create_character = { template = te_late_start_USA_dwight_d_eisenhower save_scope_as = te_late_start_USA_0_commander }
@@ -158,28 +156,24 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_atlantic_coast
 			name = te_late_start_european_theater
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MASSACHUSETTS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MASSACHUSETTS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MASSACHUSETTS count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MASSACHUSETTS count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MASSACHUSETTS count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_MICHIGAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_MICHIGAN count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MICHIGAN count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_MICHIGAN count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_MICHIGAN count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NEW_JERSEY count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NEW_JERSEY count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_JERSEY count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NEW_JERSEY count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NEW_YORK count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_JERSEY count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_NEW_YORK count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_NEW_YORK count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_YORK count = 7 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_NEW_YORK count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_NEW_YORK count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_OHIO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OHIO count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_OHIO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_OHIO count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_OHIO count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_PENNSYLVANIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_PENNSYLVANIA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PENNSYLVANIA count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PENNSYLVANIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_PENNSYLVANIA count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_PENNSYLVANIA count = 1 }
 			save_scope_as = te_late_start_USA_5
 		}
 		create_character = { template = te_late_start_USA_joseph_t_mcnarney save_scope_as = te_late_start_USA_5_commander }
@@ -275,7 +269,7 @@ MILITARY_FORMATIONS = {
 			name = te_late_start_canadian_army
 			combat_unit = { type = unit_type:combat_unit_type_bomber_aircraft state_region = s:STATE_ONTARIO count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_heavy_tank state_region = s:STATE_ONTARIO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ONTARIO count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_ONTARIO count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_ONTARIO count = 1 }
 			save_scope_as = te_late_start_CAN_8
 		}
@@ -312,11 +306,10 @@ MILITARY_FORMATIONS = {
 			name = te_late_start_mexican_army
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BAJIO count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_JALISCO count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MEXICO count = 4 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_RIO_GRANDE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_RIO_GRANDE count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MEXICO count = 5 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_RIO_GRANDE count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SONORA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_VERACRUZ count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_VERACRUZ count = 1 }
 			save_scope_as = te_late_start_MEX_11
 		}
 		create_character = { template = te_late_start_MEX_francisco_luis_urquizo save_scope_as = te_late_start_MEX_11_commander }
@@ -420,7 +413,6 @@ MILITARY_FORMATIONS = {
 			name = te_late_start_colombian_army
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ANTIOQUIA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CAUCA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_CUNDINAMARCA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CUNDINAMARCA count = 1 }
 			save_scope_as = te_late_start_CLM_21
 		}
@@ -440,7 +432,7 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_gran_colombia
 			name = te_late_start_venezuelan_army
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MIRANDA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ZULIA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ZULIA count = 1 }
 			save_scope_as = te_late_start_VNZ_23
 		}
 		create_character = { template = te_late_start_VNZ_carlos_delgado_chalbaud save_scope_as = te_late_start_VNZ_23_commander }
@@ -462,9 +454,9 @@ MILITARY_FORMATIONS = {
 			name = te_late_start_peruvian_army
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_AREQUIPA count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_CAJAMARCA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_ICA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ICA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LIMA count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_ICA count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_LIMA count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LIMA count = 1 }
 			save_scope_as = te_late_start_PEU_25
 		}
 		create_character = { template = te_late_start_PEU_manuel_a_odria save_scope_as = te_late_start_PEU_25_commander }
@@ -488,9 +480,8 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_andes
 			name = te_late_start_bolivian_army
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LA_PAZ count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LA_PAZ count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_POTOSI count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_SANTA_CRUZ count = 1 }
 			save_scope_as = te_late_start_BOL_27
 		}
 	}
@@ -500,9 +491,9 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_la_plata
 			name = te_late_start_chilean_army
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_ANTOFAGASTA count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_LOS_RIOS count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_LOS_RIOS count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SANTIAGO count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SANTIAGO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SANTIAGO count = 2 }
 			save_scope_as = te_late_start_CHL_28
 		}
 	}
@@ -564,7 +555,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_brazil
 			name = te_late_start_uruguayan_army
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_URUGUAY count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_URUGUAY count = 1 }
 			save_scope_as = te_late_start_URU_32
 		}
 	}
@@ -573,7 +564,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_la_plata
 			name = te_late_start_paraguayan_army
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BAJO_PARAGUAY count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BAJO_PARAGUAY count = 2 }
 			save_scope_as = te_late_start_PRG_33
 		}
 		create_character = { template = te_late_start_PRG_higinio_morinigo save_scope_as = te_late_start_PRG_33_commander }
@@ -585,15 +576,15 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_brazil
 			name = te_late_start_brazilian_army
 			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_MINAS_GERAIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_MINAS_GERAIS count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_MINAS_GERAIS count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_MINAS_GERAIS count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PARANA count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PERNAMBUCO count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_DE_JANEIRO count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_PERNAMBUCO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_PERNAMBUCO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_RIO_DE_JANEIRO count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_DE_JANEIRO count = 4 }
 			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_RIO_GRANDE_DO_SUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_GRANDE_DO_SUL count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_siege_artillery state_region = s:STATE_SAO_PAULO count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SAO_PAULO count = 3 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_RIO_GRANDE_DO_SUL count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_squad_infantry state_region = s:STATE_SAO_PAULO count = 4 }
 			save_scope_as = te_late_start_BRZ_34
 		}
 		create_character = { template = te_late_start_BRZ_pedro_aurelio_de_gois_monteiro save_scope_as = te_late_start_BRZ_34_commander }

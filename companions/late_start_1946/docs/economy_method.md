@@ -71,6 +71,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    the main mod gives for its technology. The game holds buildings to the map's own land as it sets them up, so farms are
    planned within that. It limits only a few small places (Transvaal, the Kuban, Hesse); the rest of the land goes to
    subsistence farms.
+   How many stay without work, and why states shared by two countries need an effect of their own, is in
+   [unemployment_method.md](unemployment_method.md).
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
@@ -96,6 +98,14 @@ before a test game: prices should sit near base, and few buildings should lose m
 test game a month in, the big countries' GDP came within a fifth but for Japan's, Canada's, Belgium's and Mexico's, and goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
 `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
+`--real [GOOD]...` sets each country's part of the world's cars, steel, coal, oil, electricity, ships and grain beside its
+real part in 1946 or 1947, from `data/real_output.csv` (sources in `data/sources/real_output.csv`, estimates marked), and
+lists the widest gaps. On December 24 America made half the world's cars instead of four fifths, and Britain a sixth
+instead of a thirteenth. `solve()` balances each country by itself, and only goods tied to land cross borders, so 51
+countries made cars where ten made nearly all of them. Oil had another cause: a country may leave half of what it promised to
+sell undelivered (`bearable`), and oil sold abroad counts against its real income (`t.output`), so Venezuela pumped a
+quarter of what `data/oil.csv` gives it.
+
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
 at all. A big difference is a warning, not a mistake in itself.
@@ -106,8 +116,8 @@ Rich small countries (Switzerland, Sweden, the Netherlands) come out poor in mon
 income beside America's, though their people live nearly as well as Americans do: their small markets are cheap. Better
 machines don't help, since they only leave Swedes without work.
 
-`debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month and each half year until
-1948: GDP, wealth, standard of living, idle workers. The six biggest economies also log their prices and how full their
+`debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month, each half year until
+1948 and each January from then to 1955: GDP, wealth, standard of living, idle workers. Fifteen countries also log their prices and how full their
 buildings are, which shows whether output is held back by buyers, workers or a missing good. `idle` lines name the states
 where more than an eighth of the workers have no work, and the farmland still free there. `tools/read_census.py <every debug.log>` sets them beside the real
 incomes in the tables. If a good is short everywhere, change the demand in `wants()`; if a country is too poor or too

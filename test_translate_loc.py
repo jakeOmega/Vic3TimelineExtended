@@ -620,6 +620,14 @@ class TemplateTests(unittest.TestCase):
         self.assertIsNone(t.token_mapping(entries[0].en, entries[2].en))
         self.assertEqual([[e.key for e in g] for g in t.template_groups(entries)], [["a", "b"], ["c", "d"]])
 
+    def test_a_concept_call_displaying_other_words_starts_its_own_group(self):
+        # The words are translated, so the swap can't find them: the Moon's
+        # row said "Martian Population" in five languages.
+        call = "Our [Concept('concept_sr_planetary_population','{}')]: [Country.Var('{}')]"
+        entries = [t.Entry(CM_FILE, k, call.format(words, k)) for k, words in [
+            ("mars", "Martian Population"), ("moon", "Lunar Population"), ("mars_b", "Martian Population")]]
+        self.assertEqual([[e.key for e in g] for g in t.template_groups(entries)], [["mars", "mars_b"], ["moon"]])
+
     def test_a_surviving_example_token_blocks_a_sibling(self):
         # A concept call's display text is free, so the translation may change
         # it, and merge's markup check would pass the unswapped copy.

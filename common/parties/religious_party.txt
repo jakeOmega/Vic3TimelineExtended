@@ -36,6 +36,17 @@ religious_party = {
 				}
 			}
 			triggered_desc = {
+				desc = te_party_popular_democratic
+				trigger = {
+					c:FRA ?= THIS
+					game_date >= 1924.1.1
+					NOR = {
+						has_law_or_variant = law_type:law_monarchy
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			triggered_desc = {
 				desc = te_party_popular_liberal_action
 				trigger = {
 					c:FRA ?= THIS

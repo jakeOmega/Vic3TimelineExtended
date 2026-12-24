@@ -30,9 +30,9 @@ What the twenty-third plays first:
 | The USSR made Afghanistan a protectorate in April 1950 (20th) and February 1947 (22nd) | A truce of ten years, for their treaty of 1931 |
 | Israel's 12 battalions fell to 3 in its first month with or without debt, and its debt grew again after the gifts ended (21st, 22nd) | The gifts last ten years, and three battalions are enough for the self-check |
 | Britain voted between Whigs and Tories (22nd, seen by the owner) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
-| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | Nothing yet |
+| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | From the twenty-fourth game: the census no longer raises the share of Americans who work from 30 to 34 in 100 so soon. Expect some 17% in 1954 |
 | American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
-| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st) | Nothing yet. More people look for work since the start has 30 workers to 100 people |
+| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st, by a log that read a fifth too high) | From the twenty-fourth game: states shared by two countries get the land their technology opens up, and all land is sized to leave 3% to 5% without work. Expect 3% to 7% in each, more peasants, and no state above 15% but Southern Jilin (`docs/unemployment_method.md`) |
 
 ## How to run
 
@@ -59,6 +59,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |
 | `late_start_war_damage_fades` | A month in, the Ruhr has fallen from 42 points of devastation to about 39 | At 0, the game cleared it after the start: call `te_late_start_war_damage` ten days in. Still at 42, no decay: look for battles or a modifier on `state_devastation_decay_mult` |
+| `late_start_split_land` | Two days in, British Madras, which it shares with French Pondicherry, has nearly 700 units of land, not 450 | `te_late_start_add_split_land`: `add_arable_land` refused the script value, or the land counts only from the next day |
 | `late_start_ages` | A month in, the census has about 65 Soviet men to 100 women aged 20 to 59, and about 99 American (silent with the census off) | The companion's `te_demog_start_ring.txt` did not replace the main mod's: check the load order, and that the deployed main mod has the file on its own |
 | `late_start_transfers` | In December 1946, about 300,000 Germans are left in Czechoslovakia, 1.5 million have come to the American zone and 1.2 million to the Soviet zone | Few left but few arrived: `te_demog_rf_move` lost its count. Many left: it moved nobody, or Czechoslovakia chose late. Compare with `resettle_moves_booked` |
 | `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
@@ -87,8 +88,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 in, means the table's ruler or law did not hold: look for a death or a reform first.
 
 `TE_LATE_START census` lines give each country's GDP, people, living standards, idle workers and peasants, and the
-`prices`, `levels` and `staffed` lines the markets of six big economies and four small ones. `tools/read_census.py <every debug.log>` sets them
-beside the real incomes.
+`prices`, `levels` and `staffed` lines the markets of eight big economies and seven small ones: each half year until 1948, then
+each January. `tools/read_census.py <every debug.log>` sets them beside the real incomes. Until the twenty-second game `idle`
+was the engine's rate times 4, up to a fifth too high; it now divides by the main mod's count of each state's workers.
 
 ## Look for
 

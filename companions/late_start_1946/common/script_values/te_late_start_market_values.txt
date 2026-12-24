@@ -66,10 +66,14 @@ te_late_start_staffed_manufacturing = {
 	}
 }
 
+# Without the subsistence farms, which are of the same group and mostly stand empty
 te_late_start_levels_agriculture = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_agriculture }
+		limit = {
+			is_building_group = bg_agriculture
+			is_subsistence_building = no
+		}
 		add = level
 	}
 }
@@ -77,7 +81,10 @@ te_late_start_levels_agriculture = {
 te_late_start_staffed_agriculture = {
 	value = 0
 	every_scope_building = {
-		limit = { is_building_group = bg_agriculture }
+		limit = {
+			is_building_group = bg_agriculture
+			is_subsistence_building = no
+		}
 		add = {
 			value = level
 			multiply = occupancy

@@ -8627,6 +8627,10 @@
   "en": "$te_pa_oshort_movement_technocratic$ League",
   "ru": "Лига: $te_pa_oshort_movement_technocratic$"
  },
+ "te_pa_oname_f_37_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ League",
+  "ru": "Лига: $te_pa_oshort_movement_corpocratic$"
+ },
  "te_pa_oname_f_37_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ League",
   "ru": "Лига: $te_pa_oshort_movement_civil_rights$"
@@ -8690,6 +8694,10 @@
  "te_pa_oname_f_38_46": {
   "en": "$te_pa_oshort_movement_technocratic$ Society",
   "ru": "Общество: $te_pa_oshort_movement_technocratic$"
+ },
+ "te_pa_oname_f_38_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Society",
+  "ru": "Общество: $te_pa_oshort_movement_corpocratic$"
  },
  "te_pa_oname_f_38_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Society",
@@ -8755,6 +8763,10 @@
   "en": "$te_pa_oshort_movement_technocratic$ Association",
   "ru": "Ассоциация «$te_pa_oshort_movement_technocratic$»"
  },
+ "te_pa_oname_f_39_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Association",
+  "ru": "Ассоциация «$te_pa_oshort_movement_corpocratic$»"
+ },
  "te_pa_oname_f_39_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Association",
   "ru": "Ассоциация «$te_pa_oshort_movement_civil_rights$»"
@@ -8818,6 +8830,10 @@
  "te_pa_oname_f_40_46": {
   "en": "$te_pa_oshort_movement_technocratic$ Union",
   "ru": "Союз «$te_pa_oshort_movement_technocratic$»"
+ },
+ "te_pa_oname_f_40_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Union",
+  "ru": "Союз «$te_pa_oshort_movement_corpocratic$»"
  },
  "te_pa_oname_f_40_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Union",
