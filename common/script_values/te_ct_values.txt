@@ -29,12 +29,32 @@ te_ct_v_c3 = { value = 0 if = { limit = { has_variable = te_ct_c3 } value = var:
 te_ct_v_c4 = { value = 0 if = { limit = { has_variable = te_ct_c4 } value = var:te_ct_c4 } }
 te_ct_v_c5 = { value = 0 if = { limit = { has_variable = te_ct_c5 } value = var:te_ct_c5 } }
 
+# te_ct_a1 to te_ct_a5  the Threat points of each cause's networks abroad (te_ct_read_networks); te_ct_partners  the
+# Security Cooperation partners; the globals te_ct_world1 to te_ct_world5  each cause's strength over the world
+te_ct_v_a1 = { value = 0 if = { limit = { has_variable = te_ct_a1 } value = var:te_ct_a1 } }
+te_ct_v_a2 = { value = 0 if = { limit = { has_variable = te_ct_a2 } value = var:te_ct_a2 } }
+te_ct_v_a3 = { value = 0 if = { limit = { has_variable = te_ct_a3 } value = var:te_ct_a3 } }
+te_ct_v_a4 = { value = 0 if = { limit = { has_variable = te_ct_a4 } value = var:te_ct_a4 } }
+te_ct_v_a5 = { value = 0 if = { limit = { has_variable = te_ct_a5 } value = var:te_ct_a5 } }
+te_ct_v_partners = { value = 0 if = { limit = { has_variable = te_ct_partners } value = var:te_ct_partners } }
+te_ct_w_1 = { value = 0 if = { limit = { has_global_variable = te_ct_world1 } value = global_var:te_ct_world1 } }
+te_ct_w_2 = { value = 0 if = { limit = { has_global_variable = te_ct_world2 } value = global_var:te_ct_world2 } }
+te_ct_w_3 = { value = 0 if = { limit = { has_global_variable = te_ct_world3 } value = global_var:te_ct_world3 } }
+te_ct_w_4 = { value = 0 if = { limit = { has_global_variable = te_ct_world4 } value = global_var:te_ct_world4 } }
+te_ct_w_5 = { value = 0 if = { limit = { has_global_variable = te_ct_world5 } value = global_var:te_ct_world5 } }
+
+# A cause's weight in the draw of whose cell it is: its strength at home, and a little for what stands behind it abroad.
+te_ct_weight_1 = { value = te_ct_v_a1 multiply = 0.2 add = te_ct_v_c1 }
+te_ct_weight_2 = { value = te_ct_v_a2 multiply = 0.2 add = te_ct_v_c2 }
+te_ct_weight_3 = { value = te_ct_v_a3 multiply = 0.2 add = te_ct_v_c3 }
+te_ct_weight_4 = { value = te_ct_v_a4 multiply = 0.2 add = te_ct_v_c4 }
+te_ct_weight_5 = { value = te_ct_v_a5 multiply = 0.2 add = te_ct_v_c5 }
 te_ct_v_causes = {
-	value = te_ct_v_c1
-	add = te_ct_v_c2
-	add = te_ct_v_c3
-	add = te_ct_v_c4
-	add = te_ct_v_c5
+	value = te_ct_weight_1
+	add = te_ct_weight_2
+	add = te_ct_weight_3
+	add = te_ct_weight_4
+	add = te_ct_weight_5
 }
 
 # ---------------------------------------------------------------------------
@@ -238,6 +258,52 @@ te_ct_t_money = {
 	if = { limit = { has_variable = te_ct_money } value = var:te_ct_money }
 	max = te_ct_money_max
 }
+# Networks abroad (te_ct_read_networks): how well the causes of the world reach one another, by the age's means of
+# communication; a point of a cause's strength abroad is worth 0.25 Threat at full reach.
+te_ct_connection = {
+	value = 0.25
+	if = { limit = { has_technology_researched = mass_media } add = 0.25 }
+	if = { limit = { has_technology_researched = television_broadcasting } add = 0.25 }
+	if = { limit = { has_technology_researched = social_media } add = 0.25 }
+}
+te_ct_net_rate = {
+	value = 0.25
+	multiply = te_ct_connection
+}
+te_ct_net_max = 20
+# Security Cooperation (127_security_cooperation.txt): each partner takes 25% off, and three count.
+te_ct_partners_max = 3
+te_ct_partner_count = {
+	value = te_ct_v_partners
+	max = te_ct_partners_max
+}
+te_ct_net_left = {
+	value = te_ct_partner_count
+	multiply = -0.25
+	add = 1
+}
+te_ct_t_net = {
+	value = te_ct_v_a1
+	add = te_ct_v_a2
+	add = te_ct_v_a3
+	add = te_ct_v_a4
+	add = te_ct_v_a5
+	max = te_ct_net_max
+	multiply = te_ct_net_left
+}
+te_ct_foil_partner = 3
+te_ct_foil_partners = {
+	value = te_ct_partner_count
+	multiply = te_ct_foil_partner
+}
+# The partners themselves, counted from the treaties in force.
+te_ct_partners_live = {
+	value = 0
+	every_scope_treaty = {
+		limit = { any_scope_article = { has_type = te_security_cooperation } }
+		add = 1
+	}
+}
 te_ct_powers_threat = -10
 te_ct_reconciliation_threat = -6
 te_ct_t_doctrine = {
@@ -254,6 +320,7 @@ te_ct_threat_target = {
 	add = te_ct_t_resent
 	add = te_ct_t_arms
 	add = te_ct_t_money
+	add = te_ct_t_net
 	add = te_ct_t_doctrine
 	min = 0
 	max = 100
@@ -272,7 +339,8 @@ te_ct_threat_next = {
 # Cells: an attempt, whether it is foiled, and how bad it is
 # ---------------------------------------------------------------------------
 
-# The chance of an attempt this month, in percent. None where no group hides or is armed.
+# The chance of an attempt this month, in percent. None where no group hides or is armed
+# at home and no network abroad stands behind one.
 te_ct_attempt_per_threat = 0.12
 te_ct_attempt_chance = {
 	value = 0
@@ -314,6 +382,7 @@ te_ct_foil_chance = {
 	value = te_ct_foil_state
 	add = te_ct_foil_doctrine
 	add = te_ct_foil_grants
+	add = te_ct_foil_partners
 	max = te_ct_foil_max
 }
 # How bad a strike is: major 10, serious 30, minor the rest; before Dynamite serious 10 and none major (Private
@@ -348,7 +417,7 @@ te_ct_draw_chance = {
 	multiply = 100
 	divide = {
 		value = local_var:te_ct_draw_left
-		min = 1
+		min = 0.01
 	}
 }
 

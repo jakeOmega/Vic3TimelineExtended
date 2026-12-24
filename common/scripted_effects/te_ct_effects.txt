@@ -88,6 +88,11 @@ te_ct_read_groups = {
 	set_variable = { name = te_ct_c3 value = 0 }
 	set_variable = { name = te_ct_c4 value = 0 }
 	set_variable = { name = te_ct_c5 value = 0 }
+	set_variable = { name = te_ct_h1 value = 0 }
+	set_variable = { name = te_ct_h2 value = 0 }
+	set_variable = { name = te_ct_h3 value = 0 }
+	set_variable = { name = te_ct_h4 value = 0 }
+	set_variable = { name = te_ct_h5 value = 0 }
 	save_scope_as = te_ct_home
 	every_political_movement = {
 		limit = { te_ct_mv_level >= 1 }
@@ -97,21 +102,86 @@ te_ct_read_groups = {
 			limit = { te_ct_mv_is_org = yes }
 			scope:te_ct_home = { change_variable = { name = te_ct_money add = scope:te_ct_mv.te_pa_ml_foreign_value } }
 		}
-		if = {
-			limit = { te_ct_mv_hidden = yes }
-			te_ct_read_cause = { N = 1 }
-			te_ct_read_cause = { N = 2 }
-			te_ct_read_cause = { N = 3 }
-			te_ct_read_cause = { N = 4 }
-			te_ct_read_cause = { N = 5 }
-		}
+		te_ct_read_cause = { N = 1 }
+		te_ct_read_cause = { N = 2 }
+		te_ct_read_cause = { N = 3 }
+		te_ct_read_cause = { N = 4 }
+		te_ct_read_cause = { N = 5 }
 	}
+	te_ct_read_networks = yes
 }
-# Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its own.
+# Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its
+# own, and that the cause is at home here (te_ct_h<N>).
 te_ct_read_cause = {
 	if = {
 		limit = { te_ct_mv_cause = $N$ }
-		scope:te_ct_home = { change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength } }
+		scope:te_ct_home = {
+			change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength }
+			set_variable = { name = te_ct_h$N$ value = 1 }
+		}
+	}
+}
+
+# The networks abroad, after the groups (scope:te_ct_home). A country feels a cause it has at home: the world's strength
+# of it (te_ct_world_month) less its own, and a neighbor's once more, which makes a group armed across the border, a
+# safe haven, worth two far away.
+te_ct_read_networks = {
+	set_variable = { name = te_ct_partners value = te_ct_partners_live }
+	set_local_variable = { name = te_ct_near1 value = 0 }
+	set_local_variable = { name = te_ct_near2 value = 0 }
+	set_local_variable = { name = te_ct_near3 value = 0 }
+	set_local_variable = { name = te_ct_near4 value = 0 }
+	set_local_variable = { name = te_ct_near5 value = 0 }
+	every_country = {
+		limit = {
+			has_variable = te_ct_c1
+			NOT = { this = scope:te_ct_home }
+			is_adjacent_to_country = scope:te_ct_home
+		}
+		change_local_variable = { name = te_ct_near1 add = te_ct_v_c1 }
+		change_local_variable = { name = te_ct_near2 add = te_ct_v_c2 }
+		change_local_variable = { name = te_ct_near3 add = te_ct_v_c3 }
+		change_local_variable = { name = te_ct_near4 add = te_ct_v_c4 }
+		change_local_variable = { name = te_ct_near5 add = te_ct_v_c5 }
+	}
+	te_ct_read_network = { N = 1 }
+	te_ct_read_network = { N = 2 }
+	te_ct_read_network = { N = 3 }
+	te_ct_read_network = { N = 4 }
+	te_ct_read_network = { N = 5 }
+}
+te_ct_read_network = {
+	set_variable = { name = te_ct_a$N$ value = 0 }
+	if = {
+		limit = { var:te_ct_h$N$ > 0 }
+		set_variable = {
+			name = te_ct_a$N$
+			value = {
+				value = te_ct_w_$N$
+				subtract = te_ct_v_c$N$
+				min = 0
+				add = local_var:te_ct_near$N$
+				multiply = te_ct_net_rate
+			}
+		}
+	}
+}
+
+# The world's month, no scope (te_ct_on_actions.txt): each cause's strength summed over every country with the entry,
+# from what each last read of itself.
+te_ct_world_month = {
+	set_global_variable = { name = te_ct_world1 value = 0 }
+	set_global_variable = { name = te_ct_world2 value = 0 }
+	set_global_variable = { name = te_ct_world3 value = 0 }
+	set_global_variable = { name = te_ct_world4 value = 0 }
+	set_global_variable = { name = te_ct_world5 value = 0 }
+	every_country = {
+		limit = { has_variable = te_ct_c1 }
+		change_global_variable = { name = te_ct_world1 add = te_ct_v_c1 }
+		change_global_variable = { name = te_ct_world2 add = te_ct_v_c2 }
+		change_global_variable = { name = te_ct_world3 add = te_ct_v_c3 }
+		change_global_variable = { name = te_ct_world4 add = te_ct_v_c4 }
+		change_global_variable = { name = te_ct_world5 add = te_ct_v_c5 }
 	}
 }
 
@@ -170,14 +240,14 @@ te_ct_draw_cause = {
 	if = {
 		limit = {
 			local_var:te_ct_cause = 0
-			te_ct_v_c$N$ > 0
+			te_ct_weight_$N$ > 0
 		}
-		set_local_variable = { name = te_ct_draw_c value = te_ct_v_c$N$ }
+		set_local_variable = { name = te_ct_draw_c value = te_ct_weight_$N$ }
 		random = {
 			chance = te_ct_draw_chance
 			set_local_variable = { name = te_ct_cause value = $N$ }
 		}
-		change_local_variable = { name = te_ct_draw_left subtract = te_ct_v_c$N$ }
+		change_local_variable = { name = te_ct_draw_left subtract = te_ct_weight_$N$ }
 	}
 }
 
@@ -412,6 +482,17 @@ te_ct_close = {
 	remove_variable = te_ct_c3
 	remove_variable = te_ct_c4
 	remove_variable = te_ct_c5
+	remove_variable = te_ct_h1
+	remove_variable = te_ct_a1
+	remove_variable = te_ct_h2
+	remove_variable = te_ct_a2
+	remove_variable = te_ct_h3
+	remove_variable = te_ct_a3
+	remove_variable = te_ct_h4
+	remove_variable = te_ct_a4
+	remove_variable = te_ct_h5
+	remove_variable = te_ct_a5
+	remove_variable = te_ct_partners
 	remove_variable = te_ct_seen
 	remove_variable = te_ct_ai_month
 	remove_variable = te_ct_doc_month

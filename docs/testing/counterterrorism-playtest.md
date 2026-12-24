@@ -15,3 +15,4 @@ What only the game can show of political violence and counterterrorism ([`counte
 3. A revolution's winner: the meters carry on, and the doctrine is the one the old government held.
 4. The switch turned back off in a save that had it on: within a month the entry, its modifiers and its `te_ct_*` variables are gone.
 5. An event's timed answer ends: a year after Hunt the Cell (`te_ct.1`, third option) the weekly expenses and the authority held are back to the doctrine's own.
+6. Networks abroad: with several countries holding Armed groups of one cause, the Threat hover's Networks abroad line is above 0 for a country with a Militant group of that cause, and signing Security Cooperation lowers it the next month. AI countries sign it with one another.

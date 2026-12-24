@@ -1,4 +1,4 @@
-"""Treaty articles: the AI's score by treaty length (play-test notes T1).
+﻿"""Treaty articles: the AI's score by treaty length (play-test notes T1).
 
 Owner, 2026-12-03: "Vanilla made some treaty articles AI value dependent on
 treaty length - we may want to do the same."
@@ -106,6 +106,7 @@ PATTERNS = {
     "cultural_exchange_program": ("B", "mutual"),
     "te_visa_waiver": ("B", "mutual"),
     "te_fai_safety_accord": ("B", "mutual"),
+    "te_security_cooperation": ("B", "mutual"),
     # B_long: both sides are bound, and both would rather keep it long.
     "grid_interconnection_agreement": ("B_long", GRID),
     # C: a quantity given for the treaty's length.

@@ -18,17 +18,29 @@ Country variables, 0 to 100, moved by the entry's monthly pulse (`te_ct_month`).
 | Public Fear (`te_ct_fear`) | attacks | 6% of itself a month | Legitimacy −15, tourism −40%, and Extraordinary Powers cause a third of their Resentment |
 | Resentment (`te_ct_resent`) | harsh policy | 3% of itself a month | movement activism +0.05, 25 points on the Threat target |
 
-**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
+**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), networks abroad (at most 20), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
 
 **Guarded reads.** Every variable is read through a `te_ct_v_<name>` value that answers 0 while it is unset. Private Actors' marks outlive its rule, so `te_ct_mv_is_org` asks `te_pa_on` first.
 
 ## Attacks
 
 - **An organization's own** (Private Actors' verbs) keep their effects there. The pulse counts those since the month it last read (`te_ct_seen`) and adds 10 Fear for each. It counts by month stamp because a country's pulse is 30 days, so a calendar month can hold none or two.
-- **A cell's.** With an Underground or Armed group at home, the chance of an attempt each month is Threat × 0.12%. The cause is drawn by the strength of the causes at home, then the attempt is foiled at the Foil Chance or strikes an incorporated state drawn by size and turmoil. Foiled: Fear +2. Minor, serious, major: Fear +6, +15, +30, and a year's mark on the state (`te_ct_struck_<size>`). None is major before Dynamite.
+- **A cell's.** With an Underground or Armed group at home, or networks abroad behind a Militant one, the chance of an attempt each month is Threat × 0.12%. The cause is drawn by the strength of the causes at home, then the attempt is foiled at the Foil Chance or strikes an incorporated state drawn by size and turmoil. Foiled: Fear +2. Minor, serious, major: Fear +6, +15, +30, and a year's mark on the state (`te_ct_struck_<size>`). None is major before Dynamite.
 - **Causes** 1 to 5 (`te_ct_mv_cause`): the revolutionary left, the radical right, nationalists, religious militants, single causes. The text names a cause and never whose. No file of the system reads a culture, a faith or a homeland, and `test_te_ct.py` keeps it so.
 
 Text stays at the level of newspapers and cabinets. It never describes means, materials or method.
+
+## Networks Abroad
+
+Causes cross borders. The global month (`te_ct_world_month`) sums each cause's strength over the world: 1 for an Underground group, 3 for an Armed one. A country then reads the causes it has at home, at Militant or above (`te_ct_read_networks`):
+
+points = min(20, the sum over those causes of (the world's strength − its own + its neighbors') × 0.25 × connection) × (1 − 0.25 for each partner)
+
+- A neighbor's strength counts twice, once in the world's and once by itself: the **safe haven**.
+- **Connection** is 0.25, and 0.25 more for each of `mass_media`, `television_broadcasting` and `social_media`. A wave rises out of the world's own condition, and none has a date.
+- **Partners** are the country's Security Cooperation treaties (`te_security_cooperation`), three at most. Each also adds 3 to the Foil Chance. The month's reading counts them, so the article carries no modifier.
+- With networks abroad a country can have cells while its own groups are only Militant. The draw of a cell's cause gives them a small weight (`te_ct_weight_<n>`).
+- Sponsors are not a new action: a foreign service pays a group through Private Actors' Foreign Backing or Covert Warfare, and the money shows in Threat.
 
 ## The Doctrine
 

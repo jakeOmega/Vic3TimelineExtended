@@ -23,6 +23,7 @@ OWN_FILES = (
     "common/static_modifiers/te_ct_modifiers.txt",
     "common/customizable_localization/te_ct_custom_loc.txt",
     "events/te_ct_events.txt",
+    "common/treaty_articles/127_security_cooperation.txt",
 )
 PROTECTION, INTELLIGENCE, POWERS, RECONCILIATION = 1, 2, 3, 4
 
@@ -177,6 +178,30 @@ class ThreatTest(unittest.TestCase):
         self.assertEqual(ends[RECONCILIATION][2], 0)
 
 
+class NetworkTest(unittest.TestCase):
+    def test_points(self):
+        self.assertEqual(value("te_ct_t_net", a1=4, a3=5), 9)
+        self.assertEqual(value("te_ct_t_net", a1=40, a3=5), 20)
+        self.assertEqual(value("te_ct_t_net", a1=40, partners=2), 10)
+        self.assertEqual(value("te_ct_t_net", a1=40, partners=9), 5)
+
+    def test_reach_grows_with_the_age(self):
+        reach = ["mass_media", "television_broadcasting", "social_media"]
+        for n in range(4):
+            self.assertEqual(value("te_ct_connection", techs=reach[:n]), 0.25 * (n + 1))
+
+    def test_partners_warn(self):
+        self.assertEqual(value("te_ct_foil_chance", partners=5), 19)
+
+    def test_a_militant_group_with_friends_abroad_breeds_cells(self):
+        self.assertAlmostEqual(value("te_ct_attempt_chance", threat=50, a2=3), 6)
+
+    def test_the_article_waits_on_the_switch(self):
+        article = code("common/treaty_articles/127_security_cooperation.txt")
+        self.assertRegex(article, r"visible = \{\s*te_ct_on = yes")
+        self.assertRegex(article, r"requirement_to_maintain = \{\s*trigger = \{\s*custom_tooltip = \{\s*text = \w+\s*te_ct_on = yes")
+
+
 class SwitchTest(unittest.TestCase):
     def test_everything_waits_on_the_switch(self):
         entry = code(ENTRY)
@@ -198,7 +223,7 @@ class SwitchTest(unittest.TestCase):
     def test_the_teardown_drops_every_variable(self):
         effects = code(EFFECTS)
         written = set(re.findall(r"set_variable = \{\s*name = (te_ct_\w+)\s", re.sub(r"set_local_variable", "local", effects)))
-        written |= {f"te_ct_c{n}" for n in range(1, 6)} | {f"te_ct_e{n}" for n in range(1, 8)} | {"te_ct_peak"}
+        written |= {f"te_ct_{x}{n}" for n in range(1, 6) for x in "cha"} | {f"te_ct_e{n}" for n in range(1, 8)} | {"te_ct_peak"}
         written |= {f"te_ct_{g}_until" for g in re.findall(r"te_ct_grant = \{ G = (\w+)", code("events/te_ct_events.txt"))}
         close = effects.split("te_ct_close = {", 1)[1]
         self.assertEqual(written - set(re.findall(r"remove_variable = (\w+)", close)), set())
