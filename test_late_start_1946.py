@@ -435,6 +435,23 @@ class EconomyTest(unittest.TestCase):
                          [(c.year, c.ours, round(c.expected, 6)) for c in found])
         self.assertEqual(["BRZ"], found[-1].tags)
 
+    def test_small_countries_make_what_they_sold(self):
+        """Balanced without exports, Denmark bought for a fifth of its income and sold almost nothing."""
+        rows = {r["tag"]: r for r in self.build.read_table(MOD / "data" / "exports.csv")}
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "exports.csv")}
+        self.assertEqual(keys, {k for r in rows.values() for k in self.build.tags(r["sources"])})
+        goods = {part.split("=")[0] for r in rows.values() for part in self.build.tags(r["goods"])}
+        self.assertEqual(set(), goods - set(load_state(str(REPO)).get_data("Goods")))
+        levels = Counter()
+        for _, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                name = re.search(r'building = "building_(\w+)"', part)[1]
+                levels[owner, name] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        for tag, maker in (("SWI", "tooling_workshop"), ("DEN", "livestock_ranch"), ("SWE", "paper_mill"), ("FIN", "paper_mill"),
+                           ("IRE", "livestock_ranch"), ("ICL", "fishing_wharf"), ("LUX", "steel_mill"), ("URU", "livestock_ranch")):
+            self.assertGreater(levels[tag, maker], 0, f"{tag} {maker}")
+            self.assertGreater(levels[tag, "trade_center"], 0, tag)
+
     def test_every_big_country_has_the_basic_industries(self):
         """Balanced with their overlords, Britain had no builders and Japan neither coal mines nor toolmakers."""
         built = defaultdict(set)
