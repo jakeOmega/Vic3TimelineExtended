@@ -1502,8 +1502,13 @@ class ModulesTest(unittest.TestCase):
         for n in range(1, gss.QUEUE_SLOTS + 1):
             self.assertIn(f"value = var:sr_mq_{n}_site", recount)
         drop = _block(self.effects[self.effects.index("\nsr_mq_drop_site = {"):], "sr_mq_drop_site")
-        self.assertIn("var:sr_mq_1_site = $INDEX$", drop)
-        self.assertTrue(drop.rstrip().endswith("sr_mq_recount = yes"))
+        # The world goes in a local, so the long walk is read once and not once a world.
+        self.assertEqual(drop.split(), "set_local_variable = { name = sr_mq_drop_index value = $INDEX$ } sr_mq_drop_now = yes".split())
+        now = _block(self.effects, "sr_mq_drop_now")
+        self.assertNotIn("$", now)
+        for n in range(1, gss.QUEUE_SLOTS + 1):
+            self.assertEqual(now.count(f"has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = local_var:sr_mq_drop_index }}"), 2)
+        self.assertTrue(now.rstrip().endswith("sr_mq_recount = yes"))
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertIn(f"sr_mq_drop_site = {{ INDEX = {site.index} }}", gss.UNMIRROR.body_in(self.effects, site.key))

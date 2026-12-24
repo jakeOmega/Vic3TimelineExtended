@@ -1574,7 +1574,28 @@ sr_fl_gather_at = {
 		else = {
 			sr_cb_add = { VAR = sr_cb_s3 AMOUNT = local_var:sr_cb_s }
 			sr_cb_add = { VAR = sr_cb_f3 AMOUNT = local_var:sr_cb_f }
-			sr_fl_gather_target_at = { N = $N$ }
+			set_local_variable = { name = sr_cb_target_index value = var:sr_fl_$N$_target }
+			set_local_variable = {
+				name = sr_cb_fd_base
+				value = {
+					value = sr_fl_$N$_fire_defences
+					multiply = sr_fleet_quality
+					multiply = sr_fleet_readiness
+				}
+			}
+			# what it brings to take the world: 1 its fire to destroy it, 2 its
+			# marines to seize it, 0 neither
+			set_local_variable = { name = sr_cb_means value = 0 }
+			if = {
+				limit = { has_variable = sr_fl_$N$_destroy }
+				set_local_variable = { name = sr_cb_means value = 1 }
+			}
+			else_if = {
+				limit = { sr_fl_$N$_marines_value > 0 }
+				set_local_variable = { name = sr_cb_means value = 2 }
+				set_local_variable = { name = sr_cb_marines value = sr_fl_$N$_marines_eff }
+			}
+			sr_cb_add_target_by_index = yes
 		}
 		if = {
 			limit = { NOT = { has_variable = sr_cb_present } }
@@ -1583,31 +1604,23 @@ sr_fl_gather_at = {
 	}
 }
 
-# The slot's target world KEY (it closes in on it): its strength, its fire on
-# defences (x quality, x readiness, half without a Space Command, x Survey
-# Colony Defences' edge against the holder), and its marines to seize (at the
+# A slot closing in on the world KEY, as sr_fl_gather_at read it into locals: its
+# strength (sr_cb_s), its fire on defences (sr_cb_fd_base: x quality, x readiness,
+# half without a Space Command; here x Survey Colony Defences' edge against the
+# holder), and by sr_cb_means its marines to seize (sr_cb_marines: at the
 # crewed share and our Training Grounds' weight, sr_fl_<n>_marines_eff: space
-# forces personnel design § 4; the owner, 2026-11-24) or
-# its fire to destroy.
+# forces personnel design § 4; the owner, 2026-11-24) or its fire to destroy.
 sr_cb_add_target = {
 	sr_cb_add = { VAR = sr_cb_s3_$KEY$ AMOUNT = local_var:sr_cb_s }
-	set_local_variable = {
-		name = sr_cb_fd
-		value = {
-			value = sr_fl_$N$_fire_defences
-			multiply = sr_fleet_quality
-			multiply = sr_fleet_readiness
-			multiply = sr_cb_edge_$KEY$
-		}
-	}
+	set_local_variable = { name = sr_cb_fd value = { value = local_var:sr_cb_fd_base multiply = sr_cb_edge_$KEY$ } }
 	sr_cb_add = { VAR = sr_cb_fd3_$KEY$ AMOUNT = local_var:sr_cb_fd }
 	if = {
-		limit = { has_variable = sr_fl_$N$_destroy }
+		limit = { local_var:sr_cb_means = 1 }
 		sr_cb_add = { VAR = sr_cb_dfd_$KEY$ AMOUNT = local_var:sr_cb_fd }
 	}
 	else_if = {
-		limit = { sr_fl_$N$_marines_value > 0 }
-		sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = sr_fl_$N$_marines_eff }
+		limit = { local_var:sr_cb_means = 2 }
+		sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = local_var:sr_cb_marines }
 	}
 }
 

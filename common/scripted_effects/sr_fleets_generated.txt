@@ -5238,189 +5238,192 @@ sr_fl_ai_home_at = {
 }
 
 # ===== Combat (6b; sr_fleet_combat_effects.txt's sr_combat_at) =====
-# A slot's target world (its index): gathered, its Defences' losses, checked.
-sr_fl_gather_target_at = {
+# What the slot sr_fl_gather_at read (sr_cb_target_index, its target world's index, and
+# the locals sr_cb_add_target names) goes on the world's record. No slot in the names, so
+# the game reads the chain once and not once a slot and a location.
+sr_cb_add_target_by_index = {
 	if = {
-		limit = { var:sr_fl_$N$_target = 1 }
-		sr_cb_add_target = { N = $N$ KEY = valles_marineris }
+		limit = { local_var:sr_cb_target_index = 1 }
+		sr_cb_add_target = { KEY = valles_marineris }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 2 }
-		sr_cb_add_target = { N = $N$ KEY = olympus_mons }
+		limit = { local_var:sr_cb_target_index = 2 }
+		sr_cb_add_target = { KEY = olympus_mons }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 3 }
-		sr_cb_add_target = { N = $N$ KEY = hellas_planitia }
+		limit = { local_var:sr_cb_target_index = 3 }
+		sr_cb_add_target = { KEY = hellas_planitia }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 4 }
-		sr_cb_add_target = { N = $N$ KEY = utopia_planitia }
+		limit = { local_var:sr_cb_target_index = 4 }
+		sr_cb_add_target = { KEY = utopia_planitia }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 5 }
-		sr_cb_add_target = { N = $N$ KEY = arcadia_planitia }
+		limit = { local_var:sr_cb_target_index = 5 }
+		sr_cb_add_target = { KEY = arcadia_planitia }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 6 }
-		sr_cb_add_target = { N = $N$ KEY = ceres }
+		limit = { local_var:sr_cb_target_index = 6 }
+		sr_cb_add_target = { KEY = ceres }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 7 }
-		sr_cb_add_target = { N = $N$ KEY = vesta }
+		limit = { local_var:sr_cb_target_index = 7 }
+		sr_cb_add_target = { KEY = vesta }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 8 }
-		sr_cb_add_target = { N = $N$ KEY = psyche }
+		limit = { local_var:sr_cb_target_index = 8 }
+		sr_cb_add_target = { KEY = psyche }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 9 }
-		sr_cb_add_target = { N = $N$ KEY = pallas }
+		limit = { local_var:sr_cb_target_index = 9 }
+		sr_cb_add_target = { KEY = pallas }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 10 }
-		sr_cb_add_target = { N = $N$ KEY = hygiea }
+		limit = { local_var:sr_cb_target_index = 10 }
+		sr_cb_add_target = { KEY = hygiea }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 11 }
-		sr_cb_add_target = { N = $N$ KEY = io }
+		limit = { local_var:sr_cb_target_index = 11 }
+		sr_cb_add_target = { KEY = io }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 12 }
-		sr_cb_add_target = { N = $N$ KEY = europa }
+		limit = { local_var:sr_cb_target_index = 12 }
+		sr_cb_add_target = { KEY = europa }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 13 }
-		sr_cb_add_target = { N = $N$ KEY = ganymede }
+		limit = { local_var:sr_cb_target_index = 13 }
+		sr_cb_add_target = { KEY = ganymede }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 14 }
-		sr_cb_add_target = { N = $N$ KEY = callisto }
+		limit = { local_var:sr_cb_target_index = 14 }
+		sr_cb_add_target = { KEY = callisto }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 15 }
-		sr_cb_add_target = { N = $N$ KEY = himalia }
+		limit = { local_var:sr_cb_target_index = 15 }
+		sr_cb_add_target = { KEY = himalia }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 16 }
-		sr_cb_add_target = { N = $N$ KEY = amalthea }
+		limit = { local_var:sr_cb_target_index = 16 }
+		sr_cb_add_target = { KEY = amalthea }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 17 }
-		sr_cb_add_target = { N = $N$ KEY = venus }
+		limit = { local_var:sr_cb_target_index = 17 }
+		sr_cb_add_target = { KEY = venus }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 18 }
-		sr_cb_add_target = { N = $N$ KEY = mercury }
+		limit = { local_var:sr_cb_target_index = 18 }
+		sr_cb_add_target = { KEY = mercury }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 19 }
-		sr_cb_add_target = { N = $N$ KEY = titan }
+		limit = { local_var:sr_cb_target_index = 19 }
+		sr_cb_add_target = { KEY = titan }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 20 }
-		sr_cb_add_target = { N = $N$ KEY = enceladus }
+		limit = { local_var:sr_cb_target_index = 20 }
+		sr_cb_add_target = { KEY = enceladus }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 21 }
-		sr_cb_add_target = { N = $N$ KEY = rhea }
+		limit = { local_var:sr_cb_target_index = 21 }
+		sr_cb_add_target = { KEY = rhea }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 22 }
-		sr_cb_add_target = { N = $N$ KEY = mimas }
+		limit = { local_var:sr_cb_target_index = 22 }
+		sr_cb_add_target = { KEY = mimas }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 23 }
-		sr_cb_add_target = { N = $N$ KEY = iapetus }
+		limit = { local_var:sr_cb_target_index = 23 }
+		sr_cb_add_target = { KEY = iapetus }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 24 }
-		sr_cb_add_target = { N = $N$ KEY = titania }
+		limit = { local_var:sr_cb_target_index = 24 }
+		sr_cb_add_target = { KEY = titania }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 25 }
-		sr_cb_add_target = { N = $N$ KEY = oberon }
+		limit = { local_var:sr_cb_target_index = 25 }
+		sr_cb_add_target = { KEY = oberon }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 26 }
-		sr_cb_add_target = { N = $N$ KEY = miranda }
+		limit = { local_var:sr_cb_target_index = 26 }
+		sr_cb_add_target = { KEY = miranda }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 27 }
-		sr_cb_add_target = { N = $N$ KEY = ariel }
+		limit = { local_var:sr_cb_target_index = 27 }
+		sr_cb_add_target = { KEY = ariel }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 28 }
-		sr_cb_add_target = { N = $N$ KEY = triton }
+		limit = { local_var:sr_cb_target_index = 28 }
+		sr_cb_add_target = { KEY = triton }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 29 }
-		sr_cb_add_target = { N = $N$ KEY = proteus }
+		limit = { local_var:sr_cb_target_index = 29 }
+		sr_cb_add_target = { KEY = proteus }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 30 }
-		sr_cb_add_target = { N = $N$ KEY = pluto }
+		limit = { local_var:sr_cb_target_index = 30 }
+		sr_cb_add_target = { KEY = pluto }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 31 }
-		sr_cb_add_target = { N = $N$ KEY = eris }
+		limit = { local_var:sr_cb_target_index = 31 }
+		sr_cb_add_target = { KEY = eris }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 32 }
-		sr_cb_add_target = { N = $N$ KEY = makemake }
+		limit = { local_var:sr_cb_target_index = 32 }
+		sr_cb_add_target = { KEY = makemake }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 33 }
-		sr_cb_add_target = { N = $N$ KEY = haumea }
+		limit = { local_var:sr_cb_target_index = 33 }
+		sr_cb_add_target = { KEY = haumea }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 34 }
-		sr_cb_add_target = { N = $N$ KEY = sedna }
+		limit = { local_var:sr_cb_target_index = 34 }
+		sr_cb_add_target = { KEY = sedna }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 35 }
-		sr_cb_add_target = { N = $N$ KEY = shackleton }
+		limit = { local_var:sr_cb_target_index = 35 }
+		sr_cb_add_target = { KEY = shackleton }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 36 }
-		sr_cb_add_target = { N = $N$ KEY = peary }
+		limit = { local_var:sr_cb_target_index = 36 }
+		sr_cb_add_target = { KEY = peary }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 37 }
-		sr_cb_add_target = { N = $N$ KEY = tranquility }
+		limit = { local_var:sr_cb_target_index = 37 }
+		sr_cb_add_target = { KEY = tranquility }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 38 }
-		sr_cb_add_target = { N = $N$ KEY = marius_hills }
+		limit = { local_var:sr_cb_target_index = 38 }
+		sr_cb_add_target = { KEY = marius_hills }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 39 }
-		sr_cb_add_target = { N = $N$ KEY = daedalus }
+		limit = { local_var:sr_cb_target_index = 39 }
+		sr_cb_add_target = { KEY = daedalus }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 40 }
-		sr_cb_add_target = { N = $N$ KEY = imbrium }
+		limit = { local_var:sr_cb_target_index = 40 }
+		sr_cb_add_target = { KEY = imbrium }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 41 }
-		sr_cb_add_target = { N = $N$ KEY = caloris }
+		limit = { local_var:sr_cb_target_index = 41 }
+		sr_cb_add_target = { KEY = caloris }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 42 }
-		sr_cb_add_target = { N = $N$ KEY = rachmaninoff }
+		limit = { local_var:sr_cb_target_index = 42 }
+		sr_cb_add_target = { KEY = rachmaninoff }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 43 }
-		sr_cb_add_target = { N = $N$ KEY = maat_mons }
+		limit = { local_var:sr_cb_target_index = 43 }
+		sr_cb_add_target = { KEY = maat_mons }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 44 }
-		sr_cb_add_target = { N = $N$ KEY = maxwell_montes }
+		limit = { local_var:sr_cb_target_index = 44 }
+		sr_cb_add_target = { KEY = maxwell_montes }
 	}
 	else_if = {
-		limit = { var:sr_fl_$N$_target = 45 }
-		sr_cb_add_target = { N = $N$ KEY = kraken_mare }
+		limit = { local_var:sr_cb_target_index = 45 }
+		sr_cb_add_target = { KEY = kraken_mare }
 	}
 }
+# A slot's target world (its index): its Defences' losses, checked.
 sr_fl_target_loss_at = {
 	if = {
 		limit = { var:sr_fl_$N$_target = 1 }

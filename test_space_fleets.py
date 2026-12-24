@@ -2749,15 +2749,33 @@ class ReadinessTest(unittest.TestCase):
         gather = _block(self.combat, "sr_fl_gather_at")
         self.assertIn("set_local_variable = { name = sr_cb_f value = { value = sr_fl_$N$_fire_fleets "
                       "multiply = sr_fleet_quality multiply = sr_fleet_readiness } }", gather)
-        target = _block(self.combat, "sr_cb_add_target")
-        self.assertRegex(target, r"name = sr_cb_fd\s*value = \{\s*value = sr_fl_\$N\$_fire_defences\s*"
-                                 r"multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*multiply = sr_cb_edge_\$KEY\$")
+        self.assertRegex(gather, r"name = sr_cb_fd_base\s*value = \{\s*value = sr_fl_\$N\$_fire_defences\s*"
+                                 r"multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*\}")
+        self.assertIn("name = sr_cb_fd value = { value = local_var:sr_cb_fd_base multiply = sr_cb_edge_$KEY$ }",
+                      _block(self.combat, "sr_cb_add_target"))
         # Read in the fleet's owner's scope, as sr_fleet_quality is: the gather
         # runs inside the fleet powers' walk.
         at = _block(self.combat, "sr_combat_at")
         self.assertRegex(at, r"every_in_global_list = \{\s*variable = sr_fleet_powers\s*limit = \{ is_country_alive = yes \}\s*"
                              r"sr_cb_clear = \{ LOC = \$LOC\$ \}\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
                              r"sr_fl_each_slot = \{ DO = gather \}")
+
+    def test_a_closing_in_slot_hands_its_target_over_in_locals(self):
+        """The chain over the worlds names no slot, so the game reads it once; the
+        gather sets every local it reads, for each slot anew."""
+        gather = re.sub(r"\s+", " ", _block(self.combat, "sr_fl_gather_at"))
+        tail = gather[gather.index("name = sr_cb_target_index value = var:sr_fl_$N$_target"):]
+        for line in ("name = sr_cb_means value = 0", "limit = { has_variable = sr_fl_$N$_destroy } set_local_variable = "
+                     "{ name = sr_cb_means value = 1 }", "else_if = { limit = { sr_fl_$N$_marines_value > 0 } "
+                     "set_local_variable = { name = sr_cb_means value = 2 }"):
+            self.assertIn(line, tail[:tail.index("sr_cb_add_target_by_index = yes")])
+        chain = re.sub(r"\s+", " ", _block(_raw(gsf.ROOT / "common/scripted_effects/sr_fleets_generated.txt"),
+                                           "sr_cb_add_target_by_index"))
+        self.assertNotIn("$", chain)
+        for site in gss.SITES:
+            self.assertIn(f"limit = {{ local_var:sr_cb_target_index = {site.index} }} "
+                          f"sr_cb_add_target = {{ KEY = {site.key} }}", chain)
+        self.assertNotIn("$N$", _block(self.combat, "sr_cb_add_target"))
 
     def test_only_the_fleets_fire_is_halved(self):
         """The battlestation and the batteries are buildings: their fire and
@@ -6053,8 +6071,9 @@ class TrainingGroundMarinesTest(unittest.TestCase):
         for n in range(1, gsf.SLOTS + 1):
             self.assertIn(f"sr_fl_{n}_marines_eff = {{ value = sr_fl_{n}_marines_value multiply = sr_pers_share_value "
                           "multiply = sr_marine_training_mult }", fleet_values)
+        self.assertIn("name = sr_cb_marines value = sr_fl_$N$_marines_eff }", _block(self.combat, "sr_fl_gather_at"))
         target = _block(self.combat, "sr_cb_add_target")
-        self.assertIn("sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = sr_fl_$N$_marines_eff }", target)
+        self.assertIn("sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = local_var:sr_cb_marines }", target)
         weight = _block(_strip(_raw(ROOT / "common/script_values/sr_fleet_values.txt")), "sr_marine_weight_value")
         self.assertRegex(weight, r"value = sr_pers_share_value\s*multiply = sr_marine_training_mult")
         # Pay and landing back to battalions at the share and the weight, after the
