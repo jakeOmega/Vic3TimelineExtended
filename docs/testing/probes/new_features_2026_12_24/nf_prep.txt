@@ -33,4 +33,12 @@ set_global_variable = { name = sr_site_holder_kraken_mare value = root }
 sr_site_choose_spec = { MOD = sr_colony_kraken_shipping KEY = kraken_mare N = 1 }
 sr_sites_stage_after_claim = yes
 sr_cf_debug_half_fill = yes
+# A Space Program flying Earth Orbit: with no Launch Capacity bought, colonies' trade with Earth stops
+capital = {
+	create_building = {
+		building = building_space_program
+		level = 1
+		activate_production_methods = { pm_earth_orbit }
+	}
+}
 debug_log = "TE_QA_NF prep done"

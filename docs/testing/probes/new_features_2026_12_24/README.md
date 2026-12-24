@@ -43,7 +43,8 @@ Keep `error.log` and `debug.log` of the run. **If it hung, stop here and report.
     python3 -m game_qa start --permission "<his words>" --owner-confirmed-busy --slow-load 3 --unresponsive-s 120 --capture \
       --as GBR --save te_qa_copy_laptoptrial_20261223 \
       --add-mod 'C:\vic3te-data\variants\nf_build' --add-mod 'C:\vic3te-data\variants\nf_switches' \
-      --setup nf_prep=$P/nf_prep.txt --setup nf_groups=$P/nf_groups.txt --setup nf_arms=$P/nf_arms.txt --setup nf_case=$P/nf_case.txt
+      --setup nf_prep=$P/nf_prep.txt --setup nf_groups=$P/nf_groups.txt --setup nf_arms=$P/nf_arms.txt --setup nf_case=$P/nf_case.txt \
+      --setup nf_queue=$P/nf_queue.txt --setup nf_clear=$P/nf_clear.txt
 
 Keep the reply's `gui_load_errors`. Then, paused:
 
@@ -56,6 +57,10 @@ Keep the reply's `gui_load_errors`. Then, paused:
             "has_journal_entry = je_cultural_hegemony" "sr_in_space_race = yes" "has_variable = te_px_client" \
             "any_country = { has_variable = te_ins_level }"
 
+   The colonies' trade, which the monthly refresh writes: `read "sr_econ_exports_value" "sr_econ_imports_value" "has_variable = sr_econ_exports"
+   "has_modifier = sr_offworld_exports" "has_variable = sr_econ_shipping_stopped"`. Expect yes to both middle ones if exports are above 0, and no to the last.
+   In the Budget panel, Colony Exports is an income line of about that size; the imports are in the Space Program's Launch Capacity (`sr_earth_imports` on the building).
+   The module queue: `run-setup nf_queue`, `read "has_variable = sr_mq_1_site"` (yes), `run-setup nf_clear`, the same read (no).
 4. The views. After each: `hover 0.1 0.98`, then `crop --settle --label <name>`. Scroll with `wheel`, then `click --console --input-line 0.1 0.98`.
    `W` stands for `clear:te_popup set:te_systems_window_wide=yes set:com_open_window=te_systems_window`.
 
@@ -69,7 +74,7 @@ Keep the reply's `gui_load_errors`. Then, paused:
    | `space` | `view W set:te_systems_window_tab=space_race` | the Colonies section with two colonies, its People view |
    | `colony_old` | `view set:sr_colony_focus=valles_marineris set:te_popup=sr_colony` | the colony's page with its economy: focus, births and deaths, exports |
    | `colony_new` | `view set:sr_colony_focus=kraken_mare set:te_popup=sr_colony` | the same for a new site |
-   | `map_moon`, `map_titan` | `view set:sr_surface_body=moon set:te_popup=sr_surface`, then with `titan` | the picture, a pin on each site, the row under the map after a click on a pin |
+   | `map_moon`, `map_titan` | `view set:sr_surface_body=moon set:te_popup=sr_surface`, then with `titan` | the picture, readable names, a pin on each site on `map_moon` the target's mark on Shackleton's pin and no other, the row under the map after a click on a pin |
    | `hegemony` | `view W set:te_systems_window_tab=cultural_hegemony` | the models legend: a Corpocratic row and its swatch |
 
    One hover each on a bench's votes, a doctrine and a goal: `hover X Y`, then `crop`.
@@ -82,6 +87,10 @@ Keep the reply's `gui_load_errors`. Then, paused:
 then `python3 scripts/analysis/log_triage.py`. Which copy of `formation.17` won (`New Location` should be `events/00_te_formation_overrides.txt`).
 
 ## What this can't show, and needs a late save
+
+Skipped from the space colonies' list, because each needs a second country with fleets in space and a war, or a switch change in one game:
+a fleet closing in on a colony with Defenses, fighting and seizing it; a blockaded colony going hungry; terraforming that survives the switch.
+The module queue is checked with the switch on, though it works the same with it off: the load with the switches off has nobody at the controls.
 
 Real figures for AI capability, haze and colonies; loss of control and superintelligence; what AI countries do with any of it; networks
 abroad; treaties signed; Bitter Peace; a revolution's winner; the switches turned off again; speed late in a game. Each feature's own
