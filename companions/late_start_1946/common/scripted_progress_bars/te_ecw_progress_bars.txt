@@ -1,0 +1,57 @@
+﻿# The early Cold War. Each bar shows a variable that te_ecw_effects.txt keeps and sets it to each month.
+
+te_ecw_tension_bar = {
+	name = "te_ecw_tension_bar"
+	desc = "te_ecw_tension_bar_desc"
+
+	default_bad = yes
+
+	start_value = 30
+	min_value = 0
+	max_value = 100
+}
+
+te_ecw_front_bar = {
+	name = "te_ecw_front_bar"
+	desc = "te_ecw_front_bar_desc"
+
+	default_green = yes
+
+	start_value = 50
+	min_value = 0
+	max_value = 100
+}
+
+te_ecw_recovery_bar = {
+	name = "te_ecw_recovery_bar"
+	desc = "te_ecw_recovery_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 30
+}
+
+te_ecw_stocks_bar = {
+	name = "te_ecw_stocks_bar"
+	desc = "te_ecw_stocks_bar_desc"
+
+	default_green = yes
+
+	start_value = 45
+	min_value = 0
+	max_value = 100
+}
+
+# The same stocks as Moscow sees them
+te_ecw_siege_bar = {
+	name = "te_ecw_stocks_bar"
+	desc = "te_ecw_stocks_bar_desc"
+
+	default_bad = yes
+
+	start_value = 45
+	min_value = 0
+	max_value = 100
+}

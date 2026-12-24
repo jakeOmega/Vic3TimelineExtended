@@ -1,0 +1,141 @@
+"""The 1946 companion's early Cold War chains (companions/late_start_1946/docs/cold_war_method.md)."""
+
+import re
+import unittest
+from pathlib import Path
+
+MOD = Path(__file__).resolve().parent / "companions" / "late_start_1946"
+PARTS = {
+    "events": "events/te_ecw_events.txt",
+    "pulse": "common/on_actions/zz_te_ecw_on_actions.txt",
+    "effects": "common/scripted_effects/te_ecw_effects.txt",
+    "triggers": "common/scripted_triggers/te_ecw_triggers.txt",
+    "values": "common/script_values/te_ecw_values.txt",
+    "modifiers": "common/static_modifiers/te_ecw_modifiers.txt",
+    "entries": "common/journal_entries/te_ecw_journal_entries.txt",
+    "buttons": "common/scripted_buttons/te_ecw_buttons.txt",
+    "bars": "common/scripted_progress_bars/te_ecw_progress_bars.txt",
+}
+
+
+def read(path: str) -> str:
+    return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+
+
+def names(text: str) -> set[str]:
+    """What a file defines at its top level."""
+    return set(re.findall(r"^([\w.]+) = \{", text, re.M))
+
+
+class ColdWarTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.text = {part: read(path) for part, path in PARTS.items()}
+        cls.all = "\n".join(cls.text.values())
+        loc = (MOD / "localization/english/te_ecw_l_english.yml").read_text(encoding="utf-8-sig")
+        cls.loc = dict(re.findall(r'^ ([\w.]+):0 "(.*)"(?: #.*)?$', loc, re.M))
+        cls.events = dict(re.findall(r"^(te_ecw\.\d+) = \{(.*?)^\}", cls.text["events"], re.M | re.S))
+
+    def test_every_event_is_sent(self):
+        self.assertEqual(set(self.events), set(re.findall(r"\bid = (te_ecw\.\d+)", self.all)))
+
+    def test_every_event_offers_an_option_to_whoever_gets_it(self):
+        # .27 shares four options between two outcomes and two sides
+        for name, body in self.events.items():
+            options = re.findall(r"^\toption = \{(.*?)^\t\}", body, re.M | re.S)
+            self.assertEqual(1, sum("default_option = yes" in o for o in options), name)
+            open_to_all = [o for o in options if "\t\ttrigger = {" not in re.sub(r"\t\tai_chance = \{.*", "", o, flags=re.S)]
+            self.assertTrue(open_to_all or name == "te_ecw.27", name)
+
+    def test_every_text_exists_and_is_used(self):
+        script = self.all.replace("$BY$", "5")
+        used = set(re.findall(r"\b(?:title|desc|flavor|name|text|header|effect_header|conclusion_desc|custom_tooltip) = \"?"
+                              r"((?:te_ecw|je_te_ecw)[\w.]+)", re.sub(r"variable = {\s*name = \w+", "", script)))
+        used = {key for key in used if not key.startswith("te_ecw_sent")}
+        for step in (5, 10, 15, 20):
+            used |= {f"te_ecw_tension_{way}_{step}" for way in ("up", "down")}
+        for entry in names(self.text["entries"]):
+            used |= {entry, f"{entry}_reason"}
+        for modifier in names(self.text["modifiers"]):
+            used |= {modifier, f"{modifier}_desc"}
+        used.add("je_group_te_late_start")
+        self.assertEqual(set(), used - set(self.loc))
+        self.assertEqual(set(), set(self.loc) - used)
+
+    def test_everything_called_is_defined(self):
+        defined = {part: names(text) for part, text in self.text.items()}
+        calls = re.findall(r"\b(te_ecw_\w+) = (yes|no|\{ [A-Z]+ =)", self.all)
+        self.assertEqual(set(), {name for name, _ in calls} - defined["effects"] - defined["triggers"])
+        self.assertEqual(defined["modifiers"], set(re.findall(r"add_modifier = \{ name = (te_ecw_\w+)", self.all)))
+        self.assertEqual(defined["entries"], set(re.findall(r"JE = (je_te_ecw_\w+)", self.all)))
+        self.assertEqual(defined["buttons"], set(re.findall(r"scripted_button = (\w+)", self.text["entries"])))
+        self.assertEqual(defined["bars"], set(re.findall(r"scripted_progress_bar = (\w+)", self.text["entries"])))
+
+    def test_every_variable_tested_is_set(self):
+        sets = r"set_(?:global_)?variable = (?:\{ name = )?(te_ecw_\w+)"
+        tested = set(re.findall(r"has_(?:global_)?variable = (te_ecw_\w+)|(?:global_)?var:(te_ecw_\w+)", self.all))
+        self.assertEqual(set(), {a or b for a, b in tested} - set(re.findall(sets, self.all)))
+
+    # ---- The two contests, run month by month on the script's own figures ----
+
+    def rate(self, value: str, condition: str) -> float:
+        """What the branch of a script value adds or subtracts where its limit names `condition`."""
+        body = re.search(rf"^{value} = \{{(.*?)^\}}", self.text["values"], re.M | re.S)[1]
+        branch = next(b for b in re.findall(r"^\tif = \{(.*?)^\t\}", body, re.M | re.S) if condition in b)
+        sign, amount = re.findall(r"\b(add|subtract|multiply) = ([\d.]+)", branch)[-1]
+        return -float(amount) if sign == "subtract" else float(amount)
+
+    def greek_war(self, helpers) -> tuple[str, int]:
+        """`helpers(month)` gives the names that count that month; month 1 is November 1946."""
+        hold, american = 50.0, 0
+        for month in range(1, 120):
+            now = helpers(month)
+            hold -= 1
+            hold += sum(self.rate("te_ecw_front_change", name) for name in now)
+            if "te_ecw_greece_american" in now:
+                american += 1
+                hold += self.rate("te_ecw_front_change", "te_ecw_greece_american >= 12") if american >= 12 else 0
+                hold += 6 if american % 12 == 6 else 0      # an offensive a year
+            if hold >= 100 or hold <= 0:
+                return ("won" if hold >= 100 else "lost"), month
+        return "neither", 0
+
+    def test_the_war_in_greece_goes_as_it_did_with_american_help(self):
+        neighbors = ["c:YUG", "c:ALB", "c:BUL"]
+        result, month = self.greek_war(
+            lambda m: neighbors + (["te_ecw_greece_british"] if m < 5 else ["te_ecw_greece_american"]))
+        self.assertEqual("won", result)
+        self.assertTrue(24 <= month <= 40, f"month {month}: the real war ended in October 1949, month 36")
+
+    def test_greece_falls_without_help(self):
+        result, month = self.greek_war(lambda m: ["c:YUG", "c:ALB", "c:BUL"] + (["te_ecw_greece_british"] if m < 5 else []))
+        self.assertEqual("lost", result)
+        self.assertTrue(12 <= month <= 24, month)
+
+    def berlin(self, effort) -> dict[str, int]:
+        """`effort(month)` is the American step; month 0 is July 1948."""
+        stocks, seen = 45.0, {}
+        for month in range(24):
+            stocks += -10 + 4 * effort(month) + self.rate("te_ecw_berlin_change", "te_ecw_lift_british")
+            if (6 + month) % 12 in (10, 11, 0, 1):
+                stocks += self.rate("te_ecw_berlin_change", "te_ecw_is_winter")
+            if stocks <= 0:
+                seen.setdefault("empty", month)
+            if stocks >= 80:
+                seen.setdefault("full", month)
+        return seen
+
+    def test_a_growing_airlift_outlasts_the_blockade(self):
+        self.assertIn('text = te_ecw_tt_lift_not_full', self.text["buttons"])
+        grown = self.berlin(lambda m: min(4, 1 + m // 3))
+        self.assertNotIn("empty", grown)
+        self.assertTrue(8 <= grown["full"] <= 13, f"month {grown['full']}: the real blockade ended in May 1949, month 10")
+
+    def test_an_airlift_left_as_it_began_loses_the_city(self):
+        idle = self.berlin(lambda m: 1)
+        self.assertNotIn("full", idle)
+        self.assertTrue(4 <= idle["empty"] <= 10, idle)
+
+
+if __name__ == "__main__":
+    unittest.main()
