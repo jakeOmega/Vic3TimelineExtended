@@ -1111,6 +1111,11 @@ class CanStartTest(unittest.TestCase):
                     continue
                 flat = squash(waiting)
                 counter = "te_cm_wait_years_%s" % merge.key
+                if not gen.core_waits(merge):
+                    # Only a core part's wait counts years: a read of a counter nothing sets logs an error.
+                    self.assertNotIn(counter, flat)
+                    self.assertTrue(flat.startswith("any_country = { has_journal_entry = %s }" % wait_for[0]), flat)
+                    continue
                 self.assertTrue(
                     flat.startswith("any_country = { has_journal_entry = %s } NOT = { AND = { has_variable = %s" % (wait_for[0], counter)), flat
                 )

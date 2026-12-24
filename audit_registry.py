@@ -558,6 +558,19 @@ AUDITS: tuple[Audit, ...] = (
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
     ),
     Audit(
+        "dangling_name_audit",
+        "Script that names something nothing defines, which reads as false, zero or empty: a variable or "
+        "variable list nothing sets, a `scope:x` nothing saves, or a building, law, technology, modifier, "
+        "event, country tag and so on (`bt:x`, `law_type:x`, `has_technology_researched = x`) that neither the "
+        "mod nor vanilla has. Often a misspelling, or a reader left behind by a rename.",
+        post_load=False,
+        where="trailing on the flagged line; for a name read in several places, `ELSEWHERE` in the module",
+        report=None,
+        note="Follows `$PARAM$` names through every caller. Vanilla's names come from "
+             "docs/engine/vanilla_script_names.txt. It says that no line sets a name, not that one runs "
+             "before the read. About 17 s.",
+    ),
+    Audit(
         "hidden_trigger_scope_audit",
         "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
         "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "
