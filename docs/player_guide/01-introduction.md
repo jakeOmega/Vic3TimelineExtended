@@ -309,6 +309,13 @@ Start a new campaign with the mod enabled. Don't add it to, or remove it from, a
 game already in progress. In multiplayer, every player needs the same version of
 the mod.
 
+### The Modern theme
+
+The game's Theme menu has a Modern entry from the mod. It gives panels and
+buttons flat slate colors, the paper map a plain blue sea and the table a dark
+desktop. Pick all three together or each one alone. It changes nothing but looks,
+and you can switch back at any time.
+
 ### Game rules
 
 The mod adds twenty-four game rules to the game setup screen. Each one turns a
