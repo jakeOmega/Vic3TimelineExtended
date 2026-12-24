@@ -74,17 +74,15 @@ def flat(src: str) -> str:
 
 def block(rel: str, name: str) -> str:
     """The body of a top-level `name = { ... }` in a file, braces balanced."""
-    src = no_comments(text(rel))
-    m = re.search(rf"(?m)^{re.escape(name)} = \{{", src)
-    assert m, f"{name} not in {rel}"
-    depth, i = 0, m.end() - 1
-    for j in range(i, len(src)):
-        if src[j] == "{":
-            depth += 1
-        elif src[j] == "}":
-            depth -= 1
-            if depth == 0:
-                return src[i + 1:j]
+    src = "\n" + no_comments(text(rel))
+    head = f"\n{name} = {{"      # str.find: a multi-line pattern takes 100 times as long
+    at = src.find(head)
+    assert at != -1, f"{name} not in {rel}"
+    start, depth = at + len(head), 1
+    for m in re.compile(r"[{}]").finditer(src, start):
+        depth += 1 if m.group() == "{" else -1
+        if depth == 0:
+            return src[start:m.start()]
     raise AssertionError(f"{name}: unbalanced")
 
 

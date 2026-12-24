@@ -119,11 +119,10 @@ class ModifierTest(unittest.TestCase):
     def test_only_the_rewards_and_the_funding_are_still_throughput(self):
         found = set()
         for path, text in _walk("common", "events"):
-            if path.startswith("common/modifier_type_definitions/"):
+            if not path.startswith("common/static_modifiers/") or "building_space_program_throughput_add" not in text:
                 continue
             for m in re.finditer(r"(?m)^(\w+) = \{", text):
-                if "building_space_program_throughput_add" in _block(text[m.start():], m.group(1)) \
-                        and path.startswith("common/static_modifiers/"):
+                if "building_space_program_throughput_add" in _block(text[m.start():], m.group(1)):
                     found.add(m.group(1))
         self.assertEqual(found, THROUGHPUT_KEPT)
 

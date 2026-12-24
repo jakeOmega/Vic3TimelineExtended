@@ -184,7 +184,7 @@ class TableTest(unittest.TestCase):
         everything = EFFECTS + TRIGGERS + VALUES + DISPLAY + ROWS
         for site in OTHERS:
             with self.subTest(site=site.key):
-                self.assertNotRegex(everything, rf"\w*terra\w*_{site.key}\b")
+                self.assertNotRegex(everything, rf"terra\w*_{site.key}\b")
 
     def test_the_numbers(self):
         """A share is the base room once more; three shares finish a world; a

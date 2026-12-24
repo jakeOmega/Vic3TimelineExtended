@@ -516,7 +516,7 @@ def _path_shaped(v: str) -> bool:
     low = low[1:] if low.startswith("/") else low
     if low.startswith("gfx/") or _DLC_PATH_RE.fullmatch(low):
         return True
-    return not any(c.isspace() for c in v) and low.endswith(_IMAGE_EXTENSIONS)
+    return low.endswith(_IMAGE_EXTENSIONS) and not any(c.isspace() for c in v)
 
 
 def classify(key: str | None, value: str, rel: str = "") -> tuple[str, str] | None:
