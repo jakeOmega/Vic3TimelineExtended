@@ -448,6 +448,7 @@ te_late_start_empires_and_spies = {
 		te_late_start_shake_empire = { TAG = GBR STABILITY = 45 }
 		te_late_start_shake_empire = { TAG = FRA STABILITY = 40 }
 		te_late_start_shake_empire = { TAG = NET STABILITY = 30 }
+		te_late_start_settle_american_territories = yes
 		te_late_start_open_networks = yes
 		if = {
 			limit = {
@@ -487,7 +488,7 @@ te_late_start_expectations = {
 
 # The AI's plans of conquest (common/scripted_effects/te_late_start_conquest.txt). The date is a choice
 te_late_start_quiet_borders = {
-	trigger = { game_date < 1951.1.1 }
+	trigger = { game_date < 1956.1.1 }
 	effect = { te_late_start_drop_conquests = yes }
 }
 

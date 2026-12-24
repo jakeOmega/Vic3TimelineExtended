@@ -12,7 +12,7 @@ What went wrong in the long games, each with a change that the nineteenth plays 
 | Seen | Changed |
 |---|---|
 | France stood for the Atlantic Union in May 1949 and by August the United States and four others were part of it | The AI needs ten years in a bloc with its partners, counted from 1956 |
-| Wars the AI planned from the first day: Persia, Uruguay, Czechoslovakia, Yugoslavia | "Conquests before 1951", below |
+| Wars the AI planned from the first day: Persia, Uruguay, Czechoslovakia, Yugoslavia | "Conquests before 1956", below |
 | China's truce never broke (16th); the Communists gave way twice, and the war of 1949 ended with nothing settled (18th) | "China", below |
 | Moscow expelled Yugoslavia, Mongolia and North Korea in 1947 and 1948 | "The Eastern bloc", below |
 | A Soviet civil war in 1949, begun by a movement of 2% strength (16th) | `te_late_start_stalins_order`; none in the 18th |
@@ -106,18 +106,22 @@ beside the real incomes.
   war, to 8 in June 1947. Cohesion heads for 30 plus 0.7 of the leader's legitimacy, and the 75 points that single-party
   rule brings run out on April 1, 1946. So the USSR has 25 more for as long as Stalin rules, and `te_late_start_red_army` is 45.
   Expect about 60. All the members of January 1946 should still belong in March 1948, when the quarrel with Tito may begin.
-- **Conquests before 1951.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
+- **Conquests before 1956.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
   Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
   now it drops them monthly (`TE_LATE_START conquests dropped=` says how many). If such wars still come, the plan isn't
   what decides, and guarantees or truces are the next thing to try. Between the countries of `te_late_start_may_fight` they
-  should come as before.
+  should come as before. The nineteenth, with the rule ending in 1951, had no such war, but 22 plans were back by 1954
+  (Mexico against the United States among them), so it runs to 1956.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
   In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
   The AI may not choose that before 1956 now (`te_ai_may_free_whole_empire`); it may still free colonies one at a time.
   In the fifteenth France, the Netherlands, Belgium and Portugal kept every state, but the US let Puerto Rico go in October
   1946 (`decolonization_events.13`; also in the thirteenth) and Hawaii in July 1947 (`.9`). Its AI is a fifth as likely to
-  answer `.9` that way before 1956 now, and half as likely for `.13`.
+  answer `.9` that way before 1956 now, and half as likely for `.13`. In the nineteenth the American empire's collapse in 1951
+  freed Puerto Rico and the Ryukyus, and the French one's Volta, Algeria and Mali; Belgium's AI pressed the button for the
+  Congo. From the twenty-first, `te_late_start_territories` holds the American bar and the button waits for 1956. Expect the
+  American bar at 45 or more in 1951, no rising in Hawaii, and Algeria French.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still

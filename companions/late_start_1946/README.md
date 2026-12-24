@@ -137,7 +137,7 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
   Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
   the blocs of the first day carry the years of their real founding.
-- `common/scripted_effects/te_late_start_conquest.txt`: until 1951 the AI drops its plans to conquer a neighbor once a month,
+- `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
   except where a war was on its way in fact (`te_late_start_may_fight`). In the eighteenth test game the Soviet Union had
   annexed Persia and Brazil Uruguay by 1948.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close

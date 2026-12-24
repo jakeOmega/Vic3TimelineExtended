@@ -1,6 +1,6 @@
 ﻿# As a new game opens the AI picks out neighbors to conquer: 66 pairs of countries by February 1, 1946 in the eighteenth test
 # game. The Soviet Union then annexed Persia, Brazil annexed Uruguay, and Hungary and Poland attacked Czechoslovakia, none of
-# them near a war in fact. So until 1951 the AI drops those plans once a month, as vanilla's own start has Russia drop its plan
+# them near a war in fact. So until 1956 the AI drops those plans once a month, as vanilla's own start has Russia drop its plan
 # for Persia. Plans between the countries of te_late_start_may_fight stay, and players may do as they like.
 
 # Any scope, as the campaign opens, ten days in and monthly
