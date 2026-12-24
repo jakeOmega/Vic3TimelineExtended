@@ -471,15 +471,18 @@ def hohmann_optima(key: str, jd_start: float, jd_end: float) -> list[tuple[float
 # ---------------------------------------------------------------------------
 def _stumpff(z: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Stumpff functions C(z), S(z), with a series near zero."""
-    root = np.sqrt(np.abs(z))
-    safe = np.where(np.abs(z) < 1e-6, 1.0, z)
-    safe_root = np.where(np.abs(z) < 1e-6, 1.0, root)
-    c = np.where(z > 0, (1.0 - np.cos(safe_root)) / safe, (np.cosh(safe_root) - 1.0) / -safe)
-    s = np.where(z > 0, (safe_root - np.sin(safe_root)) / safe_root ** 3,
-                 (np.sinh(safe_root) - safe_root) / safe_root ** 3)
+    c, s = np.empty_like(z), np.empty_like(z)
     near = np.abs(z) < 1e-6
-    c = np.where(near, 0.5 - z / 24.0, c)
-    s = np.where(near, 1.0 / 6.0 - z / 120.0, s)
+    c[near], s[near] = 0.5 - z[near] / 24.0, 1.0 / 6.0 - z[near] / 120.0
+    # Each side alone: cosh and sinh of every element, half of them thrown away, were a third of a run's time.
+    side = (z > 0) & ~near
+    x = z[side]
+    root = np.sqrt(x)
+    c[side], s[side] = (1.0 - np.cos(root)) / x, (root - np.sin(root)) / root ** 3
+    side = (z <= 0) & ~near
+    x = -z[side]
+    root = np.sqrt(x)
+    c[side], s[side] = (np.cosh(root) - 1.0) / x, (np.sinh(root) - root) / root ** 3
     return c, s
 
 

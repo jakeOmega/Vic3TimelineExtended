@@ -619,23 +619,25 @@ GP_READ = re.compile(r"GetPlayer\.MakeScope\.ScriptValue\('([^']+)'\)")
 
 def script_values(root: Path = ROOT):
     """{name: (body, the comment lines straight above it)} for every top-level script value of the mod."""
-    out = {}
+    out, braces = {}, re.compile(r"[{}]")
     for path in sorted((root / "common" / "script_values").glob("*.txt")):
         text = path.read_text(encoding="utf-8-sig")
         lines = text.split("\n")
+        at = line = 0      # the last name's place, and the line it is on
         for m in re.finditer(r"(?m)^(\w+)\s*=\s*", text):
             i = m.end()
             if text[i:i + 1] == "{":
-                depth, j = 0, i
-                while True:
-                    depth += {"{": 1, "}": -1}.get(text[j], 0)
-                    j += 1
+                depth = 0
+                for brace in braces.finditer(text, i):
+                    depth += 1 if brace.group() == "{" else -1
                     if depth == 0:
                         break
+                j = brace.end()
                 body = text[i:j]
             else:
                 body = text[i:text.find("\n", i)]
-            n = text.count("\n", 0, m.start()) - 1
+            line += text.count("\n", at, m.start())
+            at, n = m.start(), line - 1
             above = []
             while n >= 0 and lines[n].startswith("#"):
                 above.insert(0, lines[n])

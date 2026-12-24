@@ -213,7 +213,8 @@ class DenyListTest(unittest.TestCase):
             # the Faith flavor's [Who] is its faith alone (slice E, § 7.5): its parts render with every religion's name
             for word in (faiths if part.flavor == "faith" else words):
                 name = f"{word} {part.text}"
-                hits += [(name, " ".join(d)) for d in deny if denied(norm(name), d, generic)]
+                words_of = norm(name)
+                hits += [(name, " ".join(d)) for d in deny if denied(words_of, d, generic)]
         self.assertEqual(sorted(set(hits)), [], "a National part lands on a real organization: change the part")
 
     def test_the_rule_catches_the_cases_it_was_changed_for(self):

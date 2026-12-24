@@ -54,6 +54,9 @@ def strip_comments(text):
     """Script text less its `#` comments; a `#` inside a quoted string (GUI and loc formatting) stays."""
     out = []
     for line in text.split("\n"):
+        if "#" not in line:
+            out.append(line)
+            continue
         quoted = False
         for i, ch in enumerate(line):
             if ch == '"':
@@ -67,6 +70,8 @@ def strip_comments(text):
 
 def script_refs(text):
     """(state, kind) for every scope link and directive in a script or GUI file's text."""
+    if "STATE_" not in text:
+        return []
     text = strip_comments(text)
     return ([(m.group(1), "s:") for m in SCOPE_RE.finditer(text)]
             + [(m.group(1), "directive") for m in DIRECTIVE_RE.finditer(text)])
@@ -78,6 +83,8 @@ def list_refs(text, kind):
 
 def loc_refs(text):
     """(state, kind) in loc or translation-memory text: scope links, hub-name splices, bloc name keys."""
+    if "STATE_" not in text:
+        return []
     return ([(m.group(1), "s:") for m in SCOPE_RE.finditer(text)]
             + [(m.group(1), "HUB_NAME") for m in HUB_RE.finditer(text)]
             + [(m.group(1), "bloc name key") for m in BLOC_KEY_RE.finditer(text)])

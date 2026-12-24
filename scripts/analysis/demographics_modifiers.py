@@ -71,8 +71,17 @@ def _lines(block, types):
 
 def load_carriers(root=ROOT, types=P.DEMOG_TYPES):
     """Every line that carries one of `types`, from techs, laws, institutions and amendments (Undivided Farm
-    Succession's Late Marriage line, 2026-10-17)."""
-    types = set(types)
+    Succession's Late Marriage line, 2026-10-17). Kept for the files as they are (a harness asks dozens of times, and
+    each reading loads the whole tables); the caller gets a list of its own."""
+    root = Path(root)
+    paths = [p for d in ENTITY_TYPES.values() for p in (root / "common" / d, root / "vanilla_parsed" / "common")]
+    version = tuple((str(f), s.st_mtime_ns, s.st_size) for d in sorted(set(paths)) if d.is_dir()
+                    for f in sorted(d.iterdir()) for s in (f.stat(),))
+    return list(_carriers(str(root), frozenset(types), version))
+
+
+@functools.lru_cache(maxsize=16)
+def _carriers(root, types, version):
     ms = _state(root)
     out = []
     for key, entry in ms.get_data("Technologies").items():

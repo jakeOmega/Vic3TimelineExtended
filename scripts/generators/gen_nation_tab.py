@@ -736,7 +736,8 @@ NOT_A_ROW = {
 # ---------------------------------------------------------------------------
 
 _STRING_OR_COMMENT = re.compile(r'"[^"\n]*"|#[^\n]*')
-_OPENER = re.compile(r"([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_OPENER = re.compile(r"(?<![\w.:@$-])([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_BRACE = re.compile(r"[{}]")
 _ADD = re.compile(r"\badd_modifier\s*=\s*\{")
 # The bare form, `add_modifier = X`: no duration field, so always permanent.
 _ADD_BARE = re.compile(r"\badd_modifier\s*=\s*(?!\{)([\w$]+)")
@@ -758,13 +759,13 @@ def _strip_comments(text):
 
 def _block_end(text, open_brace):
     depth = 0
-    for i in range(open_brace, len(text)):
-        if text[i] == "{":
+    for m in _BRACE.finditer(text, open_brace):
+        if m.group() == "{":
             depth += 1
-        elif text[i] == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return i
+                return m.start()
     return len(text)
 
 
