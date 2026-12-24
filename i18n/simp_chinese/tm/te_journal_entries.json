@@ -244,8 +244,8 @@
   "zh": "技术治国"
  },
  "je_ch_ov_model_tt": {
-  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
-  "zh": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\n世界文化份额：#v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n采用该模式的国家：#v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n对外推动力：#v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
+  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
+  "zh": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\n世界文化份额：#v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n采用该模式的国家：#v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n对外推动力：#v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
  },
  "je_ch_ov_prog_funding": {
   "en": "Funding [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0] / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]",
@@ -376,8 +376,8 @@
   "zh": "#title 文化复兴#!\\n五年内，[concept_foreign_cultural_benchmark]造成的合法性损失减半，[concept_ch_establishment]上升速度翻倍。\\n花费#v 250#!点[concept_ch_soft_power]。"
  },
  "je_ch_softpower_institutes": {
-  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "zh": "海外[Concept('concept_ch_institute','文化机构')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!／#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "zh": "海外[Country.GetCustom('te_cultural_institute_name')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!／#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
  },
  "je_ch_softpower_institutes_tt": {
   "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
@@ -4096,24 +4096,24 @@
   "zh": "加速测试入轨系统。把人送入轨道的竞赛已经打响。"
  },
  "je_space_race_orbital_status_civilian": {
-  "en": "#bold Astronaut:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
-  "zh": "#bold 航天员：#! 平民志愿者\\n我们的首次轨道任务将搭载一名平民，彰显太空属于全人类。"
+  "en": "#bold Crew:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
+  "zh": "#bold 乘员：#! 平民志愿者\\n我们的首次轨道任务将搭载一名平民，彰显太空属于全人类。"
  },
  "je_space_race_orbital_status_default": {
   "en": "With suborbital flight mastered, we now set our sights on a full orbital mission.",
   "zh": "在掌握亚轨道飞行之后，我们现在把目光投向完整的轨道任务。"
  },
  "je_space_race_orbital_status_military": {
-  "en": "#bold Astronaut:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
-  "zh": "#bold 航天员：#! 军方试飞员\\n一名军方飞行员将执行我们的首次轨道任务，带来精准与纪律。"
+  "en": "#bold Crew:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
+  "zh": "#bold 乘员：#! 军方试飞员\\n一名军方飞行员将执行我们的首次轨道任务，带来精准与纪律。"
  },
  "je_space_race_orbital_status_safe": {
   "en": "Methodical testing of heat shields, life support, and orbital mechanics. Each step carefully validated.",
   "zh": "对隔热罩、生命维持和轨道力学进行周密测试。每一步都经过仔细验证。"
  },
  "je_space_race_orbital_status_scientist": {
-  "en": "#bold Astronaut:#! Scientist-Astronaut\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
-  "zh": "#bold 航天员：#! 科学家航天员\\n一名科学家将执行我们的首次轨道任务，把它变成一次科研远征。"
+  "en": "#bold Crew:#! Scientist\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
+  "zh": "#bold 乘员：#! 科学家\\n一名科学家将执行我们的首次轨道任务，把它变成一次科研远征。"
  },
  "je_space_race_orbital_subsequent_outcome_tt": {
   "en": "A second-place orbital flight is still a major engineering feat. Our scientific community gains credibility, even if the headlines have already been claimed.",
@@ -8488,8 +8488,8 @@
   "zh": "#bold 亚轨道飞行#!——[Country.GetCustom('sr_power_prog_suborbital')]"
  },
  "je_space_race_widget_programme_header": {
-  "en": "Program",
-  "zh": "计划"
+  "en": "Program of the [Country.GetCustom('te_space_agency_name')]",
+  "zh": "[Country.GetCustom('te_space_agency_name')]的计划"
  },
  "je_space_race_widget_progress_interstellar_probe": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/mo)",

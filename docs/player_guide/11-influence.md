@@ -195,9 +195,12 @@ for an English-speaking constitutional monarchy. The name has no effect.
 Hover a model in the legend for what qualifies. The tests run in a fixed
 order and a country counts as the first model it fits, so a Council Republic
 under Anarchy is Anarchist, not Communist, a monarchy with
-Universal Suffrage is Constitutional Monarchist, not Liberal, a monarchy under
-Technocracy is Technocratic, and a Single-Party State with Ancestral Citizenship
-and a Command Economy is Fascist, not Communist.
+Universal Suffrage is Constitutional Monarchist, not Liberal, and a Single-Party
+State with Ancestral Citizenship and a Command Economy is Fascist, not Communist.
+A monarchy or a republic under Technocracy is Technocratic, but a Council
+Republic, a Corporate State, a Theocracy or a country under Neocameralism is
+not: a Theocracy with State Religion stays Theocratic, and Neocameralism has no
+model of its own, so it usually counts as Mixed / Other.
 
 The hegemon's model pushes on every country that carries the Foreign Cultural
 Benchmark with the hegemon as its benchmark power (a country measured against

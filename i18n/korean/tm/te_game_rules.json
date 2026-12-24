@@ -524,16 +524,16 @@
   "ko": "거장 비활성화"
  },
  "setting_te_luminaries_disabled_desc": {
-  "en": "No scientist or artist characters appear. Turned off mid-game, those who exist return to private life within a month.",
-  "ko": "과학자나 예술가 인물이 등장하지 않습니다. 게임 도중에 끄면 이미 있는 인물은 한 달 안에 사생활로 돌아갑니다."
+  "en": "No scientist, artist, star or pioneer characters appear. Turned off mid-game, those who exist return to private life within a month.",
+  "ko": "과학자, 예술가, 스타, 선구자 인물이 등장하지 않습니다. 게임 도중에 끄면 이미 있는 인물은 한 달 안에 사생활로 돌아갑니다."
  },
  "setting_te_luminaries_enabled": {
   "en": "Luminaries Enabled",
   "ko": "거장 활성화"
  },
  "setting_te_luminaries_enabled_desc": {
-  "en": "Named scientists and artists make their names in countries with good schools. They help the country they live in, and move abroad if another suits them better.",
-  "ko": "이름난 과학자와 예술가가 좋은 학교를 갖춘 국가에서 명성을 얻습니다. 이들은 사는 나라에 도움을 주며, 다른 나라가 더 잘 맞으면 해외로 이주합니다."
+  "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
+  "ko": "이름난 과학자와 예술가가 좋은 학교를 갖춘 국가에서 명성을 얻고, 영화가 상영되는 곳에는 스타가 나타나며, 위업이 선구자를 낳습니다. 이들은 사는 나라에 도움을 주며, 다른 나라가 더 잘 맞으면 해외로 이주합니다."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

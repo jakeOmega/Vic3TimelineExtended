@@ -244,8 +244,8 @@
   "ja": "技術家政治主義"
  },
  "je_ch_ov_model_tt": {
-  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
-  "ja": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\n世界文化に占めるシェア：#v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n採用している国の数：#v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n国外への働きかけ：#v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
+  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
+  "ja": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\n世界文化に占めるシェア：#v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n採用している国の数：#v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n国外への働きかけ：#v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
  },
  "je_ch_ov_prog_funding": {
   "en": "Funding [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0] / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]",
@@ -376,8 +376,8 @@
   "ja": "#title 文化的ルネサンス#!\\n5年間、[concept_foreign_cultural_benchmark]による正当性の損失が半分になり、[concept_ch_establishment]は2倍の速さで上昇します。\\n#v 250#!の[concept_ch_soft_power]を消費します。"
  },
  "je_ch_softpower_institutes": {
-  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "ja": "海外の[Concept('concept_ch_institute','文化機関')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!（#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!枠中）"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "ja": "海外の[Country.GetCustom('te_cultural_institute_name')]：#v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#!（#v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!枠中）"
  },
  "je_ch_softpower_institutes_tt": {
   "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
@@ -4096,24 +4096,24 @@
   "ja": "軌道投入システムの加速試験。人間を軌道に送り込む競争が始まっている。"
  },
  "je_space_race_orbital_status_civilian": {
-  "en": "#bold Astronaut:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
-  "ja": "#bold 宇宙飛行士：#!民間人の志願者\\n最初の軌道ミッションは民間人を乗せ、宇宙が全人類のものであることを示す。"
+  "en": "#bold Crew:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
+  "ja": "#bold 乗員：#!民間人の志願者\\n最初の軌道ミッションは民間人を乗せ、宇宙が全人類のものであることを示す。"
  },
  "je_space_race_orbital_status_default": {
   "en": "With suborbital flight mastered, we now set our sights on a full orbital mission.",
   "ja": "サブオービタル飛行を習得した今、我々は本格的な軌道ミッションに照準を定める。"
  },
  "je_space_race_orbital_status_military": {
-  "en": "#bold Astronaut:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
-  "ja": "#bold 宇宙飛行士：#!軍のテストパイロット\\n軍のパイロットが最初の軌道ミッションを飛ぶことで、精密さと規律をもたらす。"
+  "en": "#bold Crew:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
+  "ja": "#bold 乗員：#!軍のテストパイロット\\n軍のパイロットが最初の軌道ミッションを飛ぶことで、精密さと規律をもたらす。"
  },
  "je_space_race_orbital_status_safe": {
   "en": "Methodical testing of heat shields, life support, and orbital mechanics. Each step carefully validated.",
   "ja": "耐熱シールド、生命維持、軌道力学の着実な試験。一歩ごとに慎重に検証される。"
  },
  "je_space_race_orbital_status_scientist": {
-  "en": "#bold Astronaut:#! Scientist-Astronaut\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
-  "ja": "#bold 宇宙飛行士：#!科学者宇宙飛行士\\n科学者が最初の軌道ミッションを飛び、それを研究遠征に変える。"
+  "en": "#bold Crew:#! Scientist\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
+  "ja": "#bold 乗員：#!科学者\\n科学者が最初の軌道ミッションを飛び、それを研究遠征に変える。"
  },
  "je_space_race_orbital_subsequent_outcome_tt": {
   "en": "A second-place orbital flight is still a major engineering feat. Our scientific community gains credibility, even if the headlines have already been claimed.",
@@ -8488,8 +8488,8 @@
   "ja": "#bold サブオービタル飛行#! — [Country.GetCustom('sr_power_prog_suborbital')]"
  },
  "je_space_race_widget_programme_header": {
-  "en": "Program",
-  "ja": "計画"
+  "en": "Program of the [Country.GetCustom('te_space_agency_name')]",
+  "ja": "[Country.GetCustom('te_space_agency_name')]の計画"
  },
  "je_space_race_widget_progress_interstellar_probe": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/mo)",

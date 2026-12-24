@@ -11,6 +11,42 @@
   "en": "African Union",
   "ru": "Африканский союз"
  },
+ "ARE": {
+  "en": "Greater Armenia",
+  "ru": "Великая Армения"
+ },
+ "ARE_ADJ": {
+  "en": "Armenian",
+  "ru": "армянский"
+ },
+ "ARE_DEF": {
+  "en": "Greater Armenia",
+  "ru": "Великая Армения"
+ },
+ "ATU": {
+  "en": "Atlantic Union",
+  "ru": "Атлантический союз"
+ },
+ "ATU_ADJ": {
+  "en": "Atlantic",
+  "ru": "атлантический"
+ },
+ "ATU_DEF": {
+  "en": "Atlantic Union",
+  "ru": "Атлантический союз"
+ },
+ "AZA": {
+  "en": "Azania",
+  "ru": "Азания"
+ },
+ "AZA_ADJ": {
+  "en": "Azanian",
+  "ru": "азанийский"
+ },
+ "AZA_DEF": {
+  "en": "Azania",
+  "ru": "Азания"
+ },
  "BHA": {
   "en": "India",
   "ru": "Индия"
@@ -22,6 +58,30 @@
  "BHA_DEF": {
   "en": "Union of India",
   "ru": "Союз Индии"
+ },
+ "BKF": {
+  "en": "Balkan Federation",
+  "ru": "Балканская федерация"
+ },
+ "BKF_ADJ": {
+  "en": "Balkan",
+  "ru": "балканский"
+ },
+ "BKF_DEF": {
+  "en": "Balkan Federation",
+  "ru": "Балканская федерация"
+ },
+ "CLT": {
+  "en": "Celtic Union",
+  "ru": "Кельтский союз"
+ },
+ "CLT_ADJ": {
+  "en": "Celtic",
+  "ru": "кельтский"
+ },
+ "CLT_DEF": {
+  "en": "Celtic Union",
+  "ru": "Кельтский союз"
  },
  "DAR": {
   "en": "Dar-Al-Islam",
@@ -35,6 +95,18 @@
   "en": "Union of Dar-Al-Islam",
   "ru": "Союз Дар-аль-Ислам"
  },
+ "DUR": {
+  "en": "Durrani Empire",
+  "ru": "Дурранийская Империя"
+ },
+ "DUR_ADJ": {
+  "en": "Durrani",
+  "ru": "дурранийский"
+ },
+ "DUR_DEF": {
+  "en": "Durrani Empire",
+  "ru": "Дурранийская Империя"
+ },
  "EAF": {
   "en": "East African Federation",
   "ru": "Восточноафриканская федерация"
@@ -46,6 +118,30 @@
  "EAF_DEF": {
   "en": "East African Federation",
   "ru": "Восточноафриканская федерация"
+ },
+ "EAU": {
+  "en": "East Asian Union",
+  "ru": "Восточноазиатский союз"
+ },
+ "EAU_ADJ": {
+  "en": "East Asian",
+  "ru": "восточноазиатский"
+ },
+ "EAU_DEF": {
+  "en": "East Asian Union",
+  "ru": "Восточноазиатский союз"
+ },
+ "ERN": {
+  "en": "Persian Empire",
+  "ru": "Персидская империя"
+ },
+ "ERN_ADJ": {
+  "en": "Persian",
+  "ru": "персидский"
+ },
+ "ERN_DEF": {
+  "en": "Persian Empire",
+  "ru": "Персидская империя"
  },
  "EUN": {
   "en": "European Union",
@@ -59,6 +155,54 @@
   "en": "European Union",
   "ru": "Европейский союз"
  },
+ "FRK": {
+  "en": "Frankish Empire",
+  "ru": "Франкская империя"
+ },
+ "FRK_ADJ": {
+  "en": "Frankish",
+  "ru": "франкский"
+ },
+ "FRK_DEF": {
+  "en": "Frankish Empire",
+  "ru": "Франкская империя"
+ },
+ "FUL": {
+  "en": "Fulani Empire",
+  "ru": "Империя Фулани"
+ },
+ "FUL_ADJ": {
+  "en": "Fulani",
+  "ru": "фуланийский"
+ },
+ "FUL_DEF": {
+  "en": "Fulani Empire",
+  "ru": "Империя Фулани"
+ },
+ "GKO": {
+  "en": "Greater Korea",
+  "ru": "Великая Корея"
+ },
+ "GKO_ADJ": {
+  "en": "Korean",
+  "ru": "корейский"
+ },
+ "GKO_DEF": {
+  "en": "Greater Korea",
+  "ru": "Великая Корея"
+ },
+ "HIM": {
+  "en": "Himalayan Federation",
+  "ru": "Гималайская федерация"
+ },
+ "HIM_ADJ": {
+  "en": "Himalayan",
+  "ru": "гималайский"
+ },
+ "HIM_DEF": {
+  "en": "Himalayan Federation",
+  "ru": "Гималайская федерация"
+ },
  "INM": {
   "en": "Intermarium",
   "ru": "Междуморье"
@@ -71,6 +215,30 @@
   "en": "Intermarium Federation",
   "ru": "Федерация Междуморья"
  },
+ "KGE": {
+  "en": "Kongo Empire",
+  "ru": "Империя Конго"
+ },
+ "KGE_ADJ": {
+  "en": "Kongolese",
+  "ru": "конголезский"
+ },
+ "KGE_DEF": {
+  "en": "Kongo Empire",
+  "ru": "Империя Конго"
+ },
+ "LTU": {
+  "en": "Latin Union",
+  "ru": "Латинский союз"
+ },
+ "LTU_ADJ": {
+  "en": "Latin",
+  "ru": "латинский"
+ },
+ "LTU_DEF": {
+  "en": "Latin Union",
+  "ru": "Латинский союз"
+ },
  "NUS": {
   "en": "Indonesia",
   "ru": "Индонезия"
@@ -82,6 +250,66 @@
  "NUS_DEF": {
   "en": "State of Indonesia",
   "ru": "Государство Индонезия"
+ },
+ "RME": {
+  "en": "Roman Empire",
+  "ru": "Римская империя"
+ },
+ "RME_ADJ": {
+  "en": "Roman",
+  "ru": "римский"
+ },
+ "RME_DEF": {
+  "en": "Roman Empire",
+  "ru": "Римская империя"
+ },
+ "SAM": {
+  "en": "South American Union",
+  "ru": "Южноамериканский союз"
+ },
+ "SAM_ADJ": {
+  "en": "South American",
+  "ru": "южноамериканский"
+ },
+ "SAM_DEF": {
+  "en": "South American Union",
+  "ru": "Южноамериканский союз"
+ },
+ "SEU": {
+  "en": "Southeast Asian Union",
+  "ru": "Союз Юго-Восточной Азии"
+ },
+ "SEU_ADJ": {
+  "en": "Southeast Asian",
+  "ru": "юго-восточноазиатский"
+ },
+ "SEU_DEF": {
+  "en": "Southeast Asian Union",
+  "ru": "Союз Юго-Восточной Азии"
+ },
+ "SVB": {
+  "en": "Suvarnabhumi",
+  "ru": "Суварнабхуми"
+ },
+ "SVB_ADJ": {
+  "en": "Suvarnabhumi",
+  "ru": "суварнабхумский"
+ },
+ "SVB_DEF": {
+  "en": "Suvarnabhumi",
+  "ru": "Суварнабхуми"
+ },
+ "TNU": {
+  "en": "Turan",
+  "ru": "Туран"
+ },
+ "TNU_ADJ": {
+  "en": "Turanian",
+  "ru": "туранский"
+ },
+ "TNU_DEF": {
+  "en": "Turan",
+  "ru": "Туран"
  },
  "UNA": {
   "en": "North American Union",
@@ -107,6 +335,18 @@
   "en": "United Earth",
   "ru": "Объединённая Земля"
  },
+ "WAF": {
+  "en": "West African Federation",
+  "ru": "Западноафриканская федерация"
+ },
+ "WAF_ADJ": {
+  "en": "West African",
+  "ru": "западноафриканский"
+ },
+ "WAF_DEF": {
+  "en": "West African Federation",
+  "ru": "Западноафриканская федерация"
+ },
  "ZHO": {
   "en": "China",
   "ru": "Китай"
@@ -130,6 +370,30 @@
  "dp_leadership_african_union_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] африканского [Concept('concept_unification','крупного объединения')]."
+ },
+ "dp_leadership_atlantic_union": {
+  "en": "Atlantic Leadership",
+  "ru": "Атлантическое лидерство"
+ },
+ "dp_leadership_atlantic_union_desc": {
+  "en": "Start a $dp_leadership_atlantic_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_atlantic_union$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$"
+ },
+ "dp_leadership_atlantic_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Atlantic [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] атлантического [Concept('concept_unification','крупного объединения')]."
+ },
+ "dp_leadership_balkan_federation": {
+  "en": "Balkan Leadership",
+  "ru": "Балканское лидерство"
+ },
+ "dp_leadership_balkan_federation_desc": {
+  "en": "Start a $dp_leadership_balkan_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_balkan_federation$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$"
+ },
+ "dp_leadership_balkan_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Balkan [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] балканского [Concept('concept_unification','крупного объединения')]."
  },
  "dp_leadership_bharat": {
   "en": "Indian Leadership",
@@ -179,6 +443,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] восточноафриканского [Concept('concept_unification','крупного объединения')]."
  },
+ "dp_leadership_east_asian_union": {
+  "en": "East Asian Leadership",
+  "ru": "Восточноазиатское лидерство"
+ },
+ "dp_leadership_east_asian_union_desc": {
+  "en": "Start a $dp_leadership_east_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_east_asian_union$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_east_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] восточноазиатского [Concept('concept_unification','крупного объединения')]."
+ },
  "dp_leadership_european_union": {
   "en": "European Leadership",
   "ru": "Европейское лидерство"
@@ -215,6 +491,42 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] [Concept('concept_unification','крупного объединения')] «Интермариум»."
  },
+ "dp_leadership_latin_union": {
+  "en": "Latin Leadership",
+  "ru": "Латинское лидерство"
+ },
+ "dp_leadership_latin_union_desc": {
+  "en": "Start a $dp_leadership_latin_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_latin_union$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$"
+ },
+ "dp_leadership_latin_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Latin [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] латинского [Concept('concept_unification','крупного объединения')]."
+ },
+ "dp_leadership_south_american_union": {
+  "en": "South American Leadership",
+  "ru": "Южноамериканское лидерство"
+ },
+ "dp_leadership_south_american_union_desc": {
+  "en": "Start a $dp_leadership_south_american_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_south_american_union$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$"
+ },
+ "dp_leadership_south_american_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the South American [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] южноамериканского [Concept('concept_unification','крупного объединения')]."
+ },
+ "dp_leadership_southeast_asian_union": {
+  "en": "Southeast Asian Leadership",
+  "ru": "Юго-восточноазиатское лидерство"
+ },
+ "dp_leadership_southeast_asian_union_desc": {
+  "en": "Start a $dp_leadership_southeast_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_southeast_asian_union$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_southeast_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Southeast Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] юго-восточноазиатского [Concept('concept_unification','крупного объединения')]."
+ },
  "dp_leadership_united_earth": {
   "en": "Terran Leadership",
   "ru": "Земное лидерство"
@@ -239,6 +551,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] североамериканского [Concept('concept_unification','крупного объединения')]."
  },
+ "dp_leadership_west_african_federation": {
+  "en": "West African Leadership",
+  "ru": "Западноафриканское лидерство"
+ },
+ "dp_leadership_west_african_federation_desc": {
+  "en": "Start a $dp_leadership_west_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$",
+  "ru": "Начать [Concept('concept_diplomatic_play','дипломатическую игру')]: $dp_leadership_west_african_federation$\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$"
+ },
+ "dp_leadership_west_african_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the West African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: исключить целевую [Concept('concept_country','страну')] из числа [Concept('concept_unification_candidate','кандидатов')] западноафриканского [Concept('concept_unification','крупного объединения')]."
+ },
  "dp_unify_african_union": {
   "en": "Unify the African Union",
   "ru": "Объединить Африканский союз"
@@ -246,6 +570,22 @@
  "dp_unify_african_union_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all African [concept_homeland] states held by other nations.",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области африканской [Concept('concept_homeland','исторической родины')]."
+ },
+ "dp_unify_atlantic_union": {
+  "en": "Unify the Atlantic Nations",
+  "ru": "Объединить атлантические народы"
+ },
+ "dp_unify_atlantic_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Atlantic [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области атлантической [Concept('concept_homeland','исторической родины')]."
+ },
+ "dp_unify_balkan_federation": {
+  "en": "Unify the Balkans",
+  "ru": "Объединить Балканы"
+ },
+ "dp_unify_balkan_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Balkan [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области балканской [Concept('concept_homeland','исторической родины')]."
  },
  "dp_unify_dar_al_islam": {
   "en": "Unify the Dar-Al-Islam",
@@ -263,6 +603,14 @@
   "en": "Sets the initiating [concept_war_goal] to annex all East African [concept_homeland] states held by other nations.",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области восточноафриканской [Concept('concept_homeland','исторической родины')]."
  },
+ "dp_unify_east_asian_union": {
+  "en": "Unify East Asia",
+  "ru": "Объединить Восточную Азию"
+ },
+ "dp_unify_east_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all East Asian [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области восточноазиатской [Concept('concept_homeland','исторической родины')]."
+ },
  "dp_unify_european_union": {
   "en": "Unify the European Union",
   "ru": "Объединить Европейский союз"
@@ -279,6 +627,30 @@
   "en": "Sets the initiating [concept_war_goal] to annex all Intermarium [concept_homeland] states held by other nations.",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области [Concept('concept_homeland','исторической родины')] «Интермариума»."
  },
+ "dp_unify_latin_union": {
+  "en": "Unify the Latin Nations",
+  "ru": "Объединить латинские народы"
+ },
+ "dp_unify_latin_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Latin [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области латинской [Concept('concept_homeland','исторической родины')]."
+ },
+ "dp_unify_south_american_union": {
+  "en": "Unify South America",
+  "ru": "Объединить Южную Америку"
+ },
+ "dp_unify_south_american_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all South American [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области южноамериканской [Concept('concept_homeland','исторической родины')]."
+ },
+ "dp_unify_southeast_asian_union": {
+  "en": "Unify Southeast Asia",
+  "ru": "Объединить Юго-Восточную Азию"
+ },
+ "dp_unify_southeast_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Southeast Asian [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области юго-восточноазиатской [Concept('concept_homeland','исторической родины')]."
+ },
  "dp_unify_united_earth": {
   "en": "Unify Earth",
   "ru": "Объединить Землю"
@@ -294,6 +666,14 @@
  "dp_unify_united_north_america_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all North American [concept_homeland] states held by other nations.",
   "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области североамериканской [Concept('concept_homeland','исторической родины')]."
+ },
+ "dp_unify_west_african_federation": {
+  "en": "Unify West Africa",
+  "ru": "Объединить Западную Африку"
+ },
+ "dp_unify_west_african_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all West African [concept_homeland] states held by other nations.",
+  "ru": "Задаёт [Concept('concept_war_goal','цель войны')] инициатора: аннексировать все находящиеся у других государств области западноафриканской [Concept('concept_homeland','исторической родины')]."
  },
  "dyn_c_african_empire": {
   "en": "African Empire",
@@ -339,9 +719,81 @@
   "en": "Arab",
   "ru": "Арабский"
  },
+ "dyn_c_are_armenian_empire": {
+  "en": "Armenian Empire",
+  "ru": "Армянская империя"
+ },
+ "dyn_c_are_armenian_technate": {
+  "en": "Armenian Technate",
+  "ru": "Армянский технат"
+ },
+ "dyn_c_are_greater_armenian_state": {
+  "en": "Greater Armenian State",
+  "ru": "Великоармянское государство"
+ },
+ "dyn_c_are_holy_see_of_armenia": {
+  "en": "Holy See of Armenia",
+  "ru": "Святой престол Армении"
+ },
+ "dyn_c_are_union_of_armenian_council_republics": {
+  "en": "Union of Armenian Council Republics",
+  "ru": "Союз армянских советских республик"
+ },
+ "dyn_c_are_united_armenia": {
+  "en": "United Armenia",
+  "ru": "Объединённая Армения"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "ru": "Объединённые тресты Америки"
+ },
+ "dyn_c_atu_atlantic_church_state": {
+  "en": "Atlantic Church State",
+  "ru": "Атлантическое церковное государство"
+ },
+ "dyn_c_atu_atlantic_empire": {
+  "en": "Atlantic Empire",
+  "ru": "Атлантическая империя"
+ },
+ "dyn_c_atu_atlantic_national_state": {
+  "en": "Atlantic National State",
+  "ru": "Атлантическое национальное государство"
+ },
+ "dyn_c_atu_atlantic_technate": {
+  "en": "Atlantic Technate",
+  "ru": "Атлантический технат"
+ },
+ "dyn_c_atu_atlantic_union": {
+  "en": "Atlantic Union",
+  "ru": "Атлантический союз"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics": {
+  "en": "Union of Atlantic Council Republics",
+  "ru": "Союз атлантических советских республик"
+ },
+ "dyn_c_aza_azania": {
+  "en": "Azania",
+  "ru": "Азания"
+ },
+ "dyn_c_aza_azanian_church_state": {
+  "en": "Azanian Church State",
+  "ru": "Азанийское церковное государство"
+ },
+ "dyn_c_aza_azanian_national_state": {
+  "en": "Azanian National State",
+  "ru": "Азанийское национальное государство"
+ },
+ "dyn_c_aza_azanian_technate": {
+  "en": "Azanian Technate",
+  "ru": "Азанийский технат"
+ },
+ "dyn_c_aza_kingdom_of_azania": {
+  "en": "Kingdom of Azania",
+  "ru": "Королевство Азания"
+ },
+ "dyn_c_aza_peoples_republic_of_azania": {
+  "en": "People's Republic of Azania",
+  "ru": "Народная Республика Азания"
  },
  "dyn_c_bharati_adj": {
   "en": "Bharati",
@@ -358,6 +810,30 @@
  "dyn_c_bharatiya_vigyan_sangha": {
   "en": "Bharatiya Vigyan Sangha",
   "ru": "Бхаратия Виджнан Сангх"
+ },
+ "dyn_c_bkf_balkan_empire": {
+  "en": "Balkan Empire",
+  "ru": "Балканская империя"
+ },
+ "dyn_c_bkf_balkan_federation": {
+  "en": "Balkan Federation",
+  "ru": "Балканская федерация"
+ },
+ "dyn_c_bkf_balkan_national_state": {
+  "en": "Balkan National State",
+  "ru": "Балканское национальное государство"
+ },
+ "dyn_c_bkf_balkan_socialist_federation": {
+  "en": "Balkan Socialist Federation",
+  "ru": "Балканская социалистическая федерация"
+ },
+ "dyn_c_bkf_balkan_technate": {
+  "en": "Balkan Technate",
+  "ru": "Балканский технат"
+ },
+ "dyn_c_bkf_holy_balkan_state": {
+  "en": "Holy Balkan State",
+  "ru": "Священное балканское государство"
  },
  "dyn_c_byz_adj": {
   "en": "East Roman",
@@ -479,6 +955,30 @@
   "en": "Chinese Imperial",
   "ru": "китайский имперский"
  },
+ "dyn_c_clt_celtic_church_state": {
+  "en": "Celtic Church State",
+  "ru": "Кельтское церковное государство"
+ },
+ "dyn_c_clt_celtic_national_state": {
+  "en": "Celtic National State",
+  "ru": "Кельтское национальное государство"
+ },
+ "dyn_c_clt_celtic_technate": {
+  "en": "Celtic Technate",
+  "ru": "Кельтский технат"
+ },
+ "dyn_c_clt_celtic_union": {
+  "en": "Celtic Union",
+  "ru": "Кельтский союз"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts": {
+  "en": "High Kingdom of the Celts",
+  "ru": "Верховное королевство кельтов"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics": {
+  "en": "Union of Celtic Workers' Republics",
+  "ru": "Союз кельтских рабочих республик"
+ },
  "dyn_c_continental_adj": {
   "en": "Continental",
   "ru": "континентальный"
@@ -519,6 +1019,30 @@
   "en": "Hungarian",
   "ru": "венгерский"
  },
+ "dyn_c_dur_afghan_technate": {
+  "en": "Afghan Technate",
+  "ru": "Афганский технат"
+ },
+ "dyn_c_dur_durrani_empire": {
+  "en": "Durrani Empire",
+  "ru": "Дурранийская Империя"
+ },
+ "dyn_c_dur_greater_afghan_emirate": {
+  "en": "Greater Afghan Emirate",
+  "ru": "Великоафганский эмират"
+ },
+ "dyn_c_dur_greater_afghan_republic": {
+  "en": "Greater Afghan Republic",
+  "ru": "Великоафганская республика"
+ },
+ "dyn_c_dur_greater_afghan_state": {
+  "en": "Greater Afghan State",
+  "ru": "Великоафганское государство"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics": {
+  "en": "Union of Afghan Council Republics",
+  "ru": "Союз афганских советских республик"
+ },
  "dyn_c_east_african_confederation": {
   "en": "East African Confederation",
   "ru": "Восточноафриканская конфедерация"
@@ -535,6 +1059,30 @@
   "en": "East African Technate",
   "ru": "Восточноафриканский технат"
  },
+ "dyn_c_eau_east_asian_celestial_realm": {
+  "en": "East Asian Celestial Realm",
+  "ru": "Восточноазиатское небесное царство"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "ru": "Восточноазиатская сфера сопроцветания"
+ },
+ "dyn_c_eau_east_asian_empire": {
+  "en": "East Asian Empire",
+  "ru": "Восточноазиатская империя"
+ },
+ "dyn_c_eau_east_asian_technate": {
+  "en": "East Asian Technate",
+  "ru": "Восточноазиатский технат"
+ },
+ "dyn_c_eau_east_asian_union": {
+  "en": "East Asian Union",
+  "ru": "Восточноазиатский союз"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics": {
+  "en": "Union of East Asian Council Republics",
+  "ru": "Союз восточноазиатских советских республик"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "ru": "Империя Земли"
@@ -546,6 +1094,30 @@
  "dyn_c_empire_of_the_americas": {
   "en": "Empire of the Americas",
   "ru": "Империя Америк"
+ },
+ "dyn_c_ern_eranshahr": {
+  "en": "Eranshahr",
+  "ru": "Эраншахр"
+ },
+ "dyn_c_ern_greater_iranian_state": {
+  "en": "Greater Iranian State",
+  "ru": "Великоиранское государство"
+ },
+ "dyn_c_ern_iranian_federation": {
+  "en": "Iranian Federation",
+  "ru": "Иранская федерация"
+ },
+ "dyn_c_ern_iranian_technate": {
+  "en": "Iranian Technate",
+  "ru": "Иранский технат"
+ },
+ "dyn_c_ern_sublime_state_of_iran": {
+  "en": "Sublime State of Iran",
+  "ru": "Высочайшее государство Иран"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics": {
+  "en": "Union of Iranian Council Republics",
+  "ru": "Союз иранских советских республик"
  },
  "dyn_c_european_imperial_adj": {
   "en": "European Imperial",
@@ -575,6 +1147,78 @@
   "en": "Federal District of Columbia",
   "ru": "Федеральный округ Колумбия"
  },
+ "dyn_c_frk_carolingian_church_state": {
+  "en": "Carolingian Church State",
+  "ru": "Каролингское церковное государство"
+ },
+ "dyn_c_frk_frankish_commune": {
+  "en": "Frankish Commune",
+  "ru": "Франкская коммуна"
+ },
+ "dyn_c_frk_frankish_empire": {
+  "en": "Frankish Empire",
+  "ru": "Франкская империя"
+ },
+ "dyn_c_frk_frankish_federation": {
+  "en": "Frankish Federation",
+  "ru": "Франкская федерация"
+ },
+ "dyn_c_frk_frankish_state": {
+  "en": "Frankish State",
+  "ru": "Франкское государство"
+ },
+ "dyn_c_frk_frankish_technate": {
+  "en": "Frankish Technate",
+  "ru": "Франкский технат"
+ },
+ "dyn_c_ful_fulani_empire": {
+  "en": "Fulani Empire",
+  "ru": "Империя Фулани"
+ },
+ "dyn_c_ful_sahelian_caliphate": {
+  "en": "Sahelian Caliphate",
+  "ru": "Сахельский халифат"
+ },
+ "dyn_c_ful_sahelian_federation": {
+  "en": "Sahelian Federation",
+  "ru": "Сахельская федерация"
+ },
+ "dyn_c_ful_sahelian_national_state": {
+  "en": "Sahelian National State",
+  "ru": "Сахельское национальное государство"
+ },
+ "dyn_c_ful_sahelian_technate": {
+  "en": "Sahelian Technate",
+  "ru": "Сахельский технат"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics": {
+  "en": "Union of Sahelian Council Republics",
+  "ru": "Союз сахельских советских республик"
+ },
+ "dyn_c_gko_empire_of_goguryeo": {
+  "en": "Empire of Goguryeo",
+  "ru": "Империя Когурё"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic": {
+  "en": "Greater Korean People's Republic",
+  "ru": "Великокорейская Народная Республика"
+ },
+ "dyn_c_gko_greater_korean_republic": {
+  "en": "Greater Korean Republic",
+  "ru": "Великокорейская республика"
+ },
+ "dyn_c_gko_greater_korean_state": {
+  "en": "Greater Korean State",
+  "ru": "Великокорейское государство"
+ },
+ "dyn_c_gko_heavenly_state_of_korea": {
+  "en": "Heavenly State of Korea",
+  "ru": "Небесное государство Корея"
+ },
+ "dyn_c_gko_korean_technate": {
+  "en": "Korean Technate",
+  "ru": "Корейский технат"
+ },
  "dyn_c_great_qing_empire": {
   "en": "Empire of the Great Qing",
   "ru": "Империя Великая Цин"
@@ -594,6 +1238,30 @@
  "dyn_c_greater_ethiopian_adj": {
   "en": "Ethiopian",
   "ru": "эфиопский"
+ },
+ "dyn_c_him_himalayan_dharma_realm": {
+  "en": "Himalayan Dharma Realm",
+  "ru": "Гималайское царство Дхармы"
+ },
+ "dyn_c_him_himalayan_federation": {
+  "en": "Himalayan Federation",
+  "ru": "Гималайская федерация"
+ },
+ "dyn_c_him_himalayan_kingdom": {
+  "en": "Himalayan Kingdom",
+  "ru": "Гималайское королевство"
+ },
+ "dyn_c_him_himalayan_state": {
+  "en": "Himalayan State",
+  "ru": "Гималайское государство"
+ },
+ "dyn_c_him_himalayan_technate": {
+  "en": "Himalayan Technate",
+  "ru": "Гималайский технат"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics": {
+  "en": "Himalayan Union of Council Republics",
+  "ru": "Гималайский союз советских республик"
  },
  "dyn_c_hindu_rashtra": {
   "en": "Hindu Rashtra",
@@ -666,6 +1334,54 @@
  "dyn_c_islamic_sultanate": {
   "en": "Islamic Sultanate",
   "ru": "Исламский султанат"
+ },
+ "dyn_c_kge_kongo_church_state": {
+  "en": "Kongo Church State",
+  "ru": "Конголезское церковное государство"
+ },
+ "dyn_c_kge_kongo_empire": {
+  "en": "Kongo Empire",
+  "ru": "Империя Конго"
+ },
+ "dyn_c_kge_kongo_federation": {
+  "en": "Kongo Federation",
+  "ru": "Федерация Конго"
+ },
+ "dyn_c_kge_kongo_national_state": {
+  "en": "Kongo National State",
+  "ru": "Конголезское национальное государство"
+ },
+ "dyn_c_kge_kongo_peoples_republic": {
+  "en": "Kongo People's Republic",
+  "ru": "Народная Республика Конго"
+ },
+ "dyn_c_kge_kongo_technate": {
+  "en": "Kongo Technate",
+  "ru": "Конголезский технат"
+ },
+ "dyn_c_ltu_latin_church_state": {
+  "en": "Latin Church State",
+  "ru": "Латинское церковное государство"
+ },
+ "dyn_c_ltu_latin_imperium": {
+  "en": "Latin Imperium",
+  "ru": "Латинский империум"
+ },
+ "dyn_c_ltu_latin_national_state": {
+  "en": "Latin National State",
+  "ru": "Латинское национальное государство"
+ },
+ "dyn_c_ltu_latin_technate": {
+  "en": "Latin Technate",
+  "ru": "Латинский технат"
+ },
+ "dyn_c_ltu_latin_union": {
+  "en": "Latin Union",
+  "ru": "Латинский союз"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics": {
+  "en": "Union of Latin Council Republics",
+  "ru": "Союз латинских советских республик"
  },
  "dyn_c_majapahit_revival": {
   "en": "Majapahit Revival",
@@ -799,6 +1515,30 @@
   "en": "Mondiale",
   "ru": "всемирный"
  },
+ "dyn_c_rme_holy_roman_see": {
+  "en": "Holy Roman See",
+  "ru": "Святой Римский престол"
+ },
+ "dyn_c_rme_new_roman_empire": {
+  "en": "New Roman Empire",
+  "ru": "Новая Римская империя"
+ },
+ "dyn_c_rme_roman_empire": {
+  "en": "Roman Empire",
+  "ru": "Римская империя"
+ },
+ "dyn_c_rme_roman_peoples_republic": {
+  "en": "Roman People's Republic",
+  "ru": "Римская Народная Республика"
+ },
+ "dyn_c_rme_roman_republic": {
+  "en": "Roman Republic",
+  "ru": "Римская Республика"
+ },
+ "dyn_c_rme_roman_technate": {
+  "en": "Roman Technate",
+  "ru": "Римский технат"
+ },
  "dyn_c_safavid_adj": {
   "en": "Safavid",
   "ru": "сефевидский"
@@ -807,9 +1547,73 @@
   "en": "Safavid Caliphate",
   "ru": "Сефевидский халифат"
  },
+ "dyn_c_sam_south_american_church_state": {
+  "en": "South American Church State",
+  "ru": "Южноамериканское церковное государство"
+ },
+ "dyn_c_sam_south_american_empire": {
+  "en": "South American Empire",
+  "ru": "Южноамериканская империя"
+ },
+ "dyn_c_sam_south_american_integralist_state": {
+  "en": "South American Integralist State",
+  "ru": "Южноамериканское интегралистское государство"
+ },
+ "dyn_c_sam_south_american_technate": {
+  "en": "South American Technate",
+  "ru": "Южноамериканский технат"
+ },
+ "dyn_c_sam_south_american_union": {
+  "en": "South American Union",
+  "ru": "Южноамериканский союз"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics": {
+  "en": "Union of South American Council Republics",
+  "ru": "Союз южноамериканских советских республик"
+ },
+ "dyn_c_seu_southeast_asian_empire": {
+  "en": "Southeast Asian Empire",
+  "ru": "Империя Юго-Восточной Азии"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union": {
+  "en": "Southeast Asian Sacred Union",
+  "ru": "Священный союз Юго-Восточной Азии"
+ },
+ "dyn_c_seu_southeast_asian_state": {
+  "en": "Southeast Asian State",
+  "ru": "Государство Юго-Восточной Азии"
+ },
+ "dyn_c_seu_southeast_asian_technate": {
+  "en": "Southeast Asian Technate",
+  "ru": "Технат Юго-Восточной Азии"
+ },
+ "dyn_c_seu_southeast_asian_union": {
+  "en": "Southeast Asian Union",
+  "ru": "Союз Юго-Восточной Азии"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics": {
+  "en": "Union of Southeast Asian Council Republics",
+  "ru": "Союз советских республик Юго-Восточной Азии"
+ },
  "dyn_c_sinocybernetic_adj": {
   "en": "Sinocybernetic",
   "ru": "синокибернетический"
+ },
+ "dyn_c_solar_adj": {
+  "en": "Solar",
+  "ru": "солнечный"
+ },
+ "dyn_c_solar_empire": {
+  "en": "Solar Empire",
+  "ru": "Империя Солнечной системы"
+ },
+ "dyn_c_solar_federation": {
+  "en": "Solar Federation",
+  "ru": "Федерация Солнечной системы"
+ },
+ "dyn_c_solar_socialist_federation": {
+  "en": "Solar Socialist Federation",
+  "ru": "Социалистическая федерация Солнечной системы"
  },
  "dyn_c_solomonic_african_empire": {
   "en": "Solomonic African Empire",
@@ -830,6 +1634,58 @@
  "dyn_c_sublime_union_adj": {
   "en": "Sublime",
   "ru": "Высокопортский"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "ru": "Царство Дхаммы Суварнабхуми"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi": {
+  "en": "Federation of Suvarnabhumi",
+  "ru": "Федерация Суварнабхуми"
+ },
+ "dyn_c_svb_great_vietnamese_empire": {
+  "en": "Great Vietnamese Empire",
+  "ru": "Великая Вьетнамская империя"
+ },
+ "dyn_c_svb_great_vietnamese_empire_adj": {
+  "en": "Vietnamese",
+  "ru": "вьетнамский"
+ },
+ "dyn_c_svb_indochinese_soviet_union": {
+  "en": "Indochinese Soviet Union",
+  "ru": "Индокитайский Советский Союз"
+ },
+ "dyn_c_svb_khmer_empire": {
+  "en": "Khmer Empire",
+  "ru": "Кхмерская Империя"
+ },
+ "dyn_c_svb_khmer_empire_adj": {
+  "en": "Khmer",
+  "ru": "кхмерский"
+ },
+ "dyn_c_svb_rattanakosin_empire": {
+  "en": "Rattanakosin Empire",
+  "ru": "Империя Раттанакосин"
+ },
+ "dyn_c_svb_rattanakosin_empire_adj": {
+  "en": "Siamese",
+  "ru": "сиамский"
+ },
+ "dyn_c_svb_suvarnabhumi": {
+  "en": "Suvarnabhumi",
+  "ru": "Суварнабхуми"
+ },
+ "dyn_c_svb_suvarnabhumi_technate": {
+  "en": "Suvarnabhumi Technate",
+  "ru": "Технат Суварнабхуми"
+ },
+ "dyn_c_svb_toungoo_empire": {
+  "en": "Toungoo Empire",
+  "ru": "Империя Таунгу"
+ },
+ "dyn_c_svb_toungoo_empire_adj": {
+  "en": "Burmese",
+  "ru": "бирманский"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",
@@ -875,6 +1731,30 @@
   "en": "Three Seas Technical Union",
   "ru": "Технический союз Трёх морей"
  },
+ "dyn_c_tnu_caliphate_of_turan": {
+  "en": "Caliphate of Turan",
+  "ru": "Туранский халифат"
+ },
+ "dyn_c_tnu_turanian_empire": {
+  "en": "Turanian Empire",
+  "ru": "Туранская империя"
+ },
+ "dyn_c_tnu_turanian_state": {
+  "en": "Turanian State",
+  "ru": "Туранское государство"
+ },
+ "dyn_c_tnu_turanian_technate": {
+  "en": "Turanian Technate",
+  "ru": "Туранский технат"
+ },
+ "dyn_c_tnu_turanian_union": {
+  "en": "Turanian Union",
+  "ru": "Туранский союз"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics": {
+  "en": "Union of Turkic Council Republics",
+  "ru": "Союз тюркских советских республик"
+ },
  "dyn_c_ujamaa_adj": {
   "en": "Ujamaa",
   "ru": "уджамаа"
@@ -903,6 +1783,30 @@
   "en": "Vasudhaiva",
   "ru": "васудхайва"
  },
+ "dyn_c_waf_union_of_west_african_council_republics": {
+  "en": "Union of West African Council Republics",
+  "ru": "Союз западноафриканских советских республик"
+ },
+ "dyn_c_waf_west_african_empire": {
+  "en": "West African Empire",
+  "ru": "Западноафриканская империя"
+ },
+ "dyn_c_waf_west_african_federation": {
+  "en": "West African Federation",
+  "ru": "Западноафриканская федерация"
+ },
+ "dyn_c_waf_west_african_holy_federation": {
+  "en": "West African Holy Federation",
+  "ru": "Западноафриканская священная федерация"
+ },
+ "dyn_c_waf_west_african_state": {
+  "en": "West African State",
+  "ru": "Западноафриканское государство"
+ },
+ "dyn_c_waf_west_african_technate": {
+  "en": "West African Technate",
+  "ru": "Западноафриканский технат"
+ },
  "dyn_c_weltbund": {
   "en": "Weltbund",
   "ru": "Вельтбунд"
@@ -918,5 +1822,113 @@
  "dyn_c_yuan_imperial_adj": {
   "en": "Yuan Imperial",
   "ru": "юаньский имперский"
+ },
+ "geographic_region_atlantic_union": {
+  "en": "the North Atlantic",
+  "ru": "Северная Атлантика"
+ },
+ "geographic_region_azania": {
+  "en": "South Africa",
+  "ru": "Южная Африка"
+ },
+ "geographic_region_balkan_federation": {
+  "en": "the Balkans",
+  "ru": "Балканы"
+ },
+ "geographic_region_celtic_union": {
+  "en": "the Celtic nations",
+  "ru": "Кельтские страны"
+ },
+ "geographic_region_dar_al_islam": {
+  "en": "the Islamic world",
+  "ru": "Исламский мир"
+ },
+ "geographic_region_durrani_empire": {
+  "en": "the Durrani lands",
+  "ru": "Дурранийские земли"
+ },
+ "geographic_region_east_african_federation": {
+  "en": "East Africa",
+  "ru": "Восточная Африка"
+ },
+ "geographic_region_east_asian_union": {
+  "en": "East Asia",
+  "ru": "Восточная Азия"
+ },
+ "geographic_region_frankish_empire": {
+  "en": "Charlemagne's lands",
+  "ru": "Земли Карла Великого"
+ },
+ "geographic_region_fulani_empire": {
+  "en": "the Fulani and Hausa lands",
+  "ru": "Земли фулани и хауса"
+ },
+ "geographic_region_greater_armenia": {
+  "en": "the Armenian lands",
+  "ru": "Армянские земли"
+ },
+ "geographic_region_greater_korea": {
+  "en": "Korea and Manchuria",
+  "ru": "Корея и Маньчжурия"
+ },
+ "geographic_region_himalayan_federation": {
+  "en": "the Himalayas",
+  "ru": "Гималаи"
+ },
+ "geographic_region_intermarium": {
+  "en": "the Intermarium",
+  "ru": "Междуморье"
+ },
+ "geographic_region_kongo_empire": {
+  "en": "the Kongo homelands",
+  "ru": "Исконные земли Конго"
+ },
+ "geographic_region_latin_union": {
+  "en": "Latin Europe",
+  "ru": "Латинская Европа"
+ },
+ "geographic_region_persian_empire": {
+  "en": "the lands of the Persian Empire",
+  "ru": "Земли Персидской империи"
+ },
+ "geographic_region_roman_empire": {
+  "en": "the Roman Mediterranean",
+  "ru": "Римское Средиземноморье"
+ },
+ "geographic_region_south_american_union": {
+  "en": "South America",
+  "ru": "Южная Америка"
+ },
+ "geographic_region_southeast_asian_union": {
+  "en": "Southeast Asia",
+  "ru": "Юго-Восточная Азия"
+ },
+ "geographic_region_suvarnabhumi": {
+  "en": "mainland Southeast Asia",
+  "ru": "Материковая Юго-Восточная Азия"
+ },
+ "geographic_region_turan": {
+  "en": "the Turkic lands",
+  "ru": "Тюркские земли"
+ },
+ "geographic_region_united_africa": {
+  "en": "Africa",
+  "ru": "Африка"
+ },
+ "geographic_region_united_earth": {
+  "en": "Earth",
+  "ru": "Земля"
+ },
+ "geographic_region_united_europe": {
+  "en": "Europe",
+  "ru": "Европа"
+ },
+ "geographic_region_united_north_america": {
+  "en": "North America",
+  "ru": "Северная Америка"
+ },
+ "geographic_region_west_african_federation": {
+  "en": "West Africa",
+  "ru": "Западная Африка"
  }
 }

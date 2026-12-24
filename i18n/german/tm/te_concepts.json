@@ -1023,6 +1023,22 @@
   "en": "The powerful govern as peers, and aristocrats and capitalists hold more of the country's political strength.",
   "de": "Die Mächtigen regieren als Gleiche, und Aristokraten und Kapitalisten halten einen größeren Anteil der politischen Stärke des Landes."
  },
+ "amendment_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "de": "Senatorische Republik"
+ },
+ "amendment_collective_senatorial_republic_desc": {
+  "en": "The great families govern through a senate in Rome, with the army's officers beside them. It stands while the country holds Lazio and keeps its revived Latin.",
+  "de": "Die großen Familien regieren durch einen Senat in Rom, an ihrer Seite die Offiziere der Armee. Er besteht, solange das Land Latium hält und sein wiederbelebtes Latein bewahrt."
+ },
+ "amendment_collective_serene_republic": {
+  "en": "Serene Republic",
+  "de": "Durchlauchtigste Republik"
+ },
+ "amendment_collective_serene_republic_desc": {
+  "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
+  "de": "Die Handelshäuser regieren als Gleiche und überwachen das Oberhaupt, das sie wählen, genau. Sie besteht, solange die Hauptstadt Venedig ist oder ein Hafen mit einem Handelsministerium der Stufe 5."
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "de": "Alternative Gemeinnützige Arbeit"
@@ -1126,6 +1142,10 @@
  "amendment_langreform_national_focus_desc": {
   "en": "The state language reform concentrates all resources on promoting the national language, accelerating [concept_assimilation] but fueling minority resentment.",
   "de": "Die staatliche Sprachreform konzentriert alle Ressourcen auf die Förderung der Nationalsprache, beschleunigt die [concept_assimilation], schürt aber den Unmut der Minderheiten."
+ },
+ "amendment_langreform_national_script_desc": {
+  "en": "The language is written in a new script that a child can learn in a season. The old books must be printed again, and the clergy resent it.",
+  "de": "Die Sprache wird in einer neuen Schrift geschrieben, die ein Kind in einer Jahreszeit lernen kann. Die alten Bücher müssen neu gedruckt werden, und dem Klerus missfällt das."
  },
  "amendment_langreform_powerful_academy_desc": {
   "en": "A powerful state language academy has been established with authority to regulate terminology, grammar, and orthography.",
@@ -1603,6 +1623,14 @@
   "en": "Applies the effects of the Asset Relief Program banking policy.",
   "de": "Wendet die Effekte der Bankenpolitik Vermögensentlastungsprogramm an."
  },
+ "banking_auto_label": {
+  "en": "Interventions",
+  "de": "Eingriffe"
+ },
+ "banking_auto_tt": {
+  "en": "#header Interventions#!\\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours.",
+  "de": "#header Eingriffe#!\\nSolange dies auf #b Automatisch#! steht, wählen unsere Beamten die Eingriffe so, wie es ein KI-Land tut. Jeden Monat können sie ein Instrument ein- oder ausschalten, zu den üblichen Kosten, auch mit Geld aus der Staatskasse. Sie dürfen ein Instrument aufheben, das wir selbst eingeschaltet haben. Die Aufsicht tut unterdessen nichts. Geldpolitik und Entscheidungen in Ereignissen bleiben bei uns."
+ },
  "banking_bail_in_regime_desc": {
   "en": "Applies the effects of the Bail-in Regime banking policy.",
   "de": "Wendet die Effekte der Bankenpolitik Bail-in-Regime an."
@@ -1993,7 +2021,7 @@
  },
  "ch_champion_movement_action_action_notification_desc": {
   "en": "[INITIATOR_COUNTRY.GetName] has openly championed a political movement in [TARGET_COUNTRY.GetName].",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat in [TARGET_COUNTRY.GetAltName('IN')] offen eine Protestbewegung gefördert."
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat [TARGET_COUNTRY.GetAltName('IN')] offen eine Protestbewegung gefördert."
  },
  "ch_champion_movement_action_desc": {
   "en": "Champion a Movement is a [concept_diplomatic_action] of the Cultural Hegemony system. It spends [concept_ch_soft_power] to back, openly, the movement our political model raises in the target. Relations with its government fall by 10.",
@@ -2036,12 +2064,12 @@
   "de": "Eine Offenheit gegenüber fremden Ideen fördert den geistigen Austausch und beschleunigt die Forschung."
  },
  "ch_cultural_institute_action_action_notification_break_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat sein Kulturinstitut in [TARGET_COUNTRY.GetAltName('IN')] geschlossen."
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat sein [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] [TARGET_COUNTRY.GetAltName('IN')] geschlossen."
  },
  "ch_cultural_institute_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat ein Kulturinstitut in [TARGET_COUNTRY.GetAltName('IN')] eröffnet."
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "de": "[INITIATOR_COUNTRY.GetAltName('NOM')|U] hat ein [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] [TARGET_COUNTRY.GetAltName('IN')] eröffnet."
  },
  "ch_cultural_institute_action_desc": {
   "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
@@ -2423,6 +2451,10 @@
   "en": "The running cost of funding kindred organizations abroad.",
   "de": "Die laufenden Kosten für die Finanzierung verwandter Organisationen im Ausland."
  },
+ "ch_spv_laureates": {
+  "en": "Home of Laureates",
+  "de": "Heimat der Preisträger"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "de": "Staatspropaganda"
@@ -2511,9 +2543,17 @@
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "de": "Eine [concept_te_luminary] der Künste. Sie erhöht den $building_group_bg_arts_throughput_add$ des Landes, in dem sie lebt."
  },
+ "character_role_te_pioneer_desc": {
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
+  "de": "Eine [concept_te_luminary], die durch eine große Tat entsteht: eine Expedition, einen Flug oder eine Mission ins All. Sie erhöht das [concept_prestige] des Landes, in dem sie lebt, und ihr Ruhm verblasst über zehn Jahre."
+ },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
   "de": "Eine [concept_te_luminary] der Wissenschaften. Sie erhöht das $country_tech_research_speed_mult$ des Landes, in dem sie lebt."
+ },
+ "character_role_te_star_desc": {
+  "en": "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in.",
+  "de": "Eine [concept_te_luminary] aus Film, Musik oder Sport. Sie erhöht die $country_mass_migration_attraction_mult$ und die $country_cultural_pull_mult$ des Landes, in dem sie lebt."
  },
  "cheaty": {
   "en": "Debug Boost",
@@ -3887,13 +3927,21 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "de": "Ein Staat von uns ist von der Hauptstadt getrennt, wenn er nicht auf dem Landweg mit unserer Hauptstadt verbunden ist. Die Staaten unserer direkten Klientelländer, unseres Suzeräns und dessen anderer direkter Klientelländer zählen hier als unser Land. Eine [concept_strait] verbindet zwei Staaten nur, wenn beide [Concept('concept_homeland', 'Heimatländer')] unserer Hauptkulturen sind.\\nZwei Ausnahmen verbinden weitere Staaten. Eine Insel, also ein Staat ohne Landgrenze, ist verbunden, wenn sie einen Seeknoten mit unserem verbundenen Land teilt. Ein Staat ist auch dann verbunden, wenn Staaten anderer Länder zwischen ihm und unserem verbundenen Land liegen. Wie weit jede Ausnahme reicht, hängt davon ab, wie nah die Bevölkerung des Staates der unseren steht:\\n• Nah: Das Volk teilt mit uns ein [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')]- oder [Concept('concept_language_trait','$concept_language_trait_short|q$')]-Merkmal. Eine Insel ist in jeder Region verbunden, auch von einer anderen auf diese Weise verbundenen Insel aus. Bis zu zwei Staaten dürfen im Weg liegen.\\n• Verwandt: Das Volk teilt mit uns eine [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] für Herkunft oder Sprache. Eine Insel ist in jeder Region verbunden. Ein Staat darf im Weg liegen.\\n• Fern: Das Volk teilt mit uns weder ein Merkmal noch eine Merkmalsgruppe. Eine Insel ist nur in der strategischen Region unserer Hauptstadt verbunden. Kein Staat darf im Weg liegen.\\nEin Staat gilt als so nah wie seine am wenigsten nahe Kultur mit mehr als #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! seiner Bevölkerung. Ein Staat ohne eine solche Kultur gilt als fern."
  },
+ "concept_skilled_public": {
+  "en": "Skilled Public",
+  "de": "Fachkundige Bevölkerung"
+ },
+ "concept_skilled_public_desc": {
+  "en": "A public is skilled when most people share a skill, whatever their jobs. Each of the six [concept_skills] then gives the country one bonus.\\n\\nThe bonus starts where a state's skill passes 1 and is full at 4. The country gets the average over its states, weighted by their workforce. A state above 4 counts no more than one at 4, so a few brilliant cities can't stand in for the rest.\\n\\nThe bonuses change once a year, with the census, and only under the Demographics rule's Full setting.",
+  "de": "Eine Bevölkerung ist fachkundig, wenn die meisten Menschen eine Fertigkeit teilen, egal in welchem Beruf sie arbeiten. Jede der sechs [concept_skills] gibt dem Land dann einen Bonus.\\n\\nDer Bonus beginnt, wo die Fertigkeit eines Staates über 1 liegt, und ist bei 4 voll. Das Land erhält den nach Arbeitskräften gewichteten Durchschnitt seiner Staaten. Ein Staat über 4 zählt nicht mehr als einer bei 4, sodass ein paar glänzende Städte nicht für den Rest einstehen können.\\n\\nDie Boni ändern sich einmal im Jahr mit der Volkszählung und nur unter der Demografieregel „Voll“."
+ },
  "concept_skills": {
   "en": "Skills",
   "de": "Fertigkeiten"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
-  "de": "Fertigkeiten messen, was die Menschen eines Staates können. Die Volkszählung erfasst sechs: Schriftkunde, Wissenschaft, Mechanik, Handwerk, Handel und Führung. Eine Fertigkeit von 1 erreichen akzeptierte, lesekundige, gut gestellte Menschen in gewöhnlichen Berufen.\\n\\nLese- und Schreibkenntnis und Wohlstand legen fest, auf welches Niveau jede Fertigkeit zusteuert. Schulen und Ministerien heben es an. Eine Fertigkeit bewegt sich jedes Jahr nur wenig auf dieses Niveau zu, weil Menschen meist lernen, bevor sie zu arbeiten beginnen.\\n\\nAusgebildete Menschen ziehen auch um. Wer in einen anderen Staat oder ein anderes Land geht, nimmt seine Fertigkeiten mit.\\n\\nDie Fertigkeiten eines Staates bestimmen seine [concept_trained_workforce] für jeden Beruf."
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "de": "Fertigkeiten messen, was die Menschen eines Staates können. Die Volkszählung erfasst sechs: Schriftkunde, Wissenschaft, Mechanik, Handwerk, Handel und Führung. Akzeptierte, lesekundige, gut gestellte Menschen in gewöhnlichen Berufen erreichen in den meisten davon etwa 1.\\n\\nLese- und Schreibkenntnis und Wohlstand legen fest, auf welches Niveau jede Fertigkeit zusteuert. Schulen und Ministerien heben es an. Eine Fertigkeit bewegt sich jedes Jahr nur wenig auf dieses Niveau zu, weil Menschen meist lernen, bevor sie zu arbeiten beginnen.\\n\\nAusgebildete Menschen ziehen auch um. Wer in einen anderen Staat oder ein anderes Land geht, nimmt seine Fertigkeiten mit.\\n\\nDie Fertigkeiten eines Staates bestimmen seine [concept_trained_workforce] für jeden Beruf. Fertigkeiten, die die meisten Menschen teilen, geben dem Land außerdem die Boni einer [Concept('concept_skilled_public', 'Fachkundigen Bevölkerung')]."
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4180,16 +4228,16 @@
   "de": "Jede Woche kann eine Baureihe höchstens den maximalen Wochenfortschritt für jede ihrer eingereihten Stufen nutzen. Der Einkauf der Regierung und der der privaten Investoren sind jeweils an den Wert ihrer eigenen Baureihe gebunden, sodass ein Kauf über diesen Wert hinaus nichts extra kostet und nichts gekauft wird, solange die Bauarbeiten pausiert sind."
  },
  "concept_te_lum_appeal_desc": {
-  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
-  "de": "Die Anziehungskraft gibt an, wie gut ein Land zu einer [concept_te_luminary] passt, von 0 bis 100. Sie beginnt bei 40.\\n\\nDies erhöht sie: die Stärke des Landes in ihrem Fachgebiet, ein hoher durchschnittlicher [concept_sol], eine gemeinsame Sprache und Bindungen zu dem Land, in dem sie lebt. Geringe Akzeptanz ihrer Kultur, Einschränkungen der Meinungsfreiheit und Krieg senken sie.\\n\\nDer Gewinn des [Concept('concept_te_world_prize', 'Weltpreises')] erhöht die Anziehungskraft jedes anderen Landes auf sie.\\n\\nKoryphäen beziehen bisweilen öffentlich Stellung. Zehn Jahre lang erinnern sie sich daran, wie das Land, in dem sie leben, darauf antwortete.\\n\\nEin Land, in das sie nach dessen Migrationsrecht nicht einreisen können, lockt sie nicht."
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "de": "Die Anziehungskraft gibt an, wie gut ein Land zu einer [concept_te_luminary] passt, von 0 bis 100. Sie beginnt bei 40.\\n\\nDies erhöht sie: die Stärke des Landes in ihrem Fachgebiet, ein hoher durchschnittlicher [concept_sol], eine gemeinsame Sprache und Bindungen zu dem Land, in dem sie lebt. Geringe Akzeptanz ihrer Kultur, Einschränkungen der Meinungsfreiheit und Krieg senken sie.\\n\\nBei einem Star zählen das Fachgebiet und der [concept_sol] mehr und die Meinungsfreiheit weniger. $law_proportional_taxation$ und $law_graduated_taxation$ schrecken einen Star ab. Bei einem Pionier zählen die Bindungen an die Heimat doppelt, und es gibt kein Fachgebiet zu vergleichen.\\n\\nDer Gewinn des [Concept('concept_te_world_prize', 'Weltpreises')] erhöht die Anziehungskraft jedes anderen Landes auf sie.\\n\\nKoryphäen beziehen bisweilen öffentlich Stellung. Zehn Jahre lang erinnern sie sich daran, wie das Land, in dem sie leben, darauf antwortete.\\n\\nEin Land, in das sie nach dessen Migrationsrecht nicht einreisen können, lockt sie nicht."
  },
  "concept_te_luminary": {
   "en": "Luminary",
   "de": "Koryphäe"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "de": "Eine Koryphäe ist eine Wissenschaftlerin, ein Wissenschaftler oder eine Künstlerpersönlichkeit von Rang. Die Wissenschaft gibt dem Land, in dem sie lebt, #P +5%#! $country_tech_research_speed_mult$, die Kunst #P +5%#! $building_group_bg_arts_throughput_add$. Der Gewinn des [Concept('concept_te_world_prize', 'Weltpreises')] verdoppelt dies.\\n\\nKoryphäen treten häufiger in Ländern mit guten Schulen auf. Eine Koryphäe zieht ins Ausland, sobald die [concept_te_lum_appeal] eines anderen Landes ein Jahr lang höher bleibt als die der Heimat. In den ersten zwei Jahren in einem Land beginnt sie nicht zu gehen. Der Reiter „Nation“ im Fenster von Timeline Extended führt unsere auf und zeigt, was sie halten würde."
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "de": "Eine Koryphäe ist jemand aus Wissenschaft oder Kunst, ein Star oder ein Pionier, der sich einen Namen gemacht hat. Die Wissenschaft gibt dem Land, in dem sie lebt, #P +5%#! $country_tech_research_speed_mult$, die Kunst #P +5%#! $building_group_bg_arts_throughput_add$. Der Gewinn des [Concept('concept_te_world_prize', 'Weltpreises')] verdoppelt dies. Ein Star gibt #P +3%#! $country_mass_migration_attraction_mult$ und #P +3%#! $country_cultural_pull_mult$. Ein Pionier gibt #P +5%#! [concept_prestige], das über zehn Jahre auf #P +1%#! abklingt, und ein Astronaut zudem #P +3%#! $country_space_race_progress_mult$.\\n\\nWissenschaftler und Künstler treten häufiger in Ländern mit guten Schulen auf. Filmstars, Sänger und Sportler erscheinen, sobald ein Land die Technologie $film$ hat, häufiger, wo viele Menschen gut leben. Ein Sportler tritt nach zehn Jahren zurück. Eine große Tat macht einen Pionier: eine Expedition, ein Flug oder eine bemannte Mission ins All. Eine Koryphäe zieht ins Ausland, sobald die [concept_te_lum_appeal] eines anderen Landes ein Jahr lang höher bleibt als die der Heimat. In den ersten zwei Jahren in einem Land beginnt sie nicht zu gehen. Der Reiter „Nation“ im Fenster von Timeline Extended führt unsere auf und zeigt, was sie halten würde."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -7447,6 +7495,30 @@
   "en": "A closed council of the powerful governs as equals. Its Syndic presides over its sittings but commands no one.",
   "de": "Ein geschlossener Rat der Mächtigen regiert als Gleiche. Sein Syndikus leitet die Sitzungen, befiehlt aber niemandem."
  },
+ "gov_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "de": "Senatorische Republik"
+ },
+ "gov_collective_senatorial_republic_desc": {
+  "en": "The great families sit in a senate in Rome and debate in Latin. The Consul leads the government on their behalf.",
+  "de": "Die großen Familien sitzen in einem Senat in Rom und debattieren auf Latein. Der Konsul führt in ihrem Namen die Regierung."
+ },
+ "gov_collective_serene_republic": {
+  "en": "Serene Republic",
+  "de": "Durchlauchtigste Republik"
+ },
+ "gov_collective_serene_republic_desc": {
+  "en": "The port's merchant houses govern as peers. The First Syndic they elect answers to them for every decision.",
+  "de": "Die Handelshäuser des Hafens regieren als Gleiche. Der Erste Syndikus, den sie wählen, muss sich ihnen für jede Entscheidung verantworten."
+ },
+ "gov_collective_serene_republic_venice": {
+  "en": "Serene Republic",
+  "de": "Durchlauchtigste Republik"
+ },
+ "gov_collective_serene_republic_venice_desc": {
+  "en": "The merchant houses of Venice elect a Doge, whose every letter their councils may open.",
+  "de": "Die Handelshäuser Venedigs wählen einen Dogen, dessen Briefe ihre Räte allesamt öffnen dürfen."
+ },
  "gov_corporate_state_autocracy_desc": {
   "en": "An authoritarian regime where the state is governed with the direct influence of a powerful corporate elite. The autocrat and corporate leaders work closely, with the autocrat wielding ultimate power while relying on corporations to maintain economic control and enforce social order.",
   "de": "Ein autoritäres Regime, in dem der Staat unter dem direkten Einfluss einer mächtigen Unternehmenselite regiert wird. Der Autokrat und die Unternehmensführer arbeiten eng zusammen: Der Autokrat übt die oberste Macht aus, verlässt sich dabei aber auf die Konzerne, um die wirtschaftliche Kontrolle zu wahren und die soziale Ordnung durchzusetzen."
@@ -7506,6 +7578,14 @@
  "gov_te_byz_social_basileia_fascist_desc": {
   "en": "$gov_social_monarchy_fascist_desc1$ A [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] or [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] is Head of State, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
   "de": "$gov_social_monarchy_fascist_desc1$ [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] oder [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] ist Staatsoberhaupt, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_machine_oracle_desc": {
+  "en": "The algorithm governs and the clergy tend it. The Oracle reads out its decisions, and the faithful take them as holy.",
+  "de": "Der Algorithmus regiert, und der Klerus pflegt ihn. Das Orakel verliest seine Entscheidungen, und die Gläubigen nehmen sie als heilig an."
+ },
+ "gov_te_machine_oracle_republic_desc": {
+  "en": "The algorithm governs a republic that worships it. The elected Oracle reads out its decisions to the faithful.",
+  "de": "Der Algorithmus regiert eine Republik, die ihn anbetet. Das gewählte Orakel verliest den Gläubigen seine Entscheidungen."
  },
  "government_systems_breached_modifier_desc": {
   "en": "Hackers have broken into government systems and published what they found, an embarrassment no response can undo.",
@@ -10324,8 +10404,8 @@
   "de": "Bevölkerungsgruppen [TARGET_COUNTRY.GetAdjectiveNoFormatting|l]er Kultur [SOURCE_COUNTRY.GetAltNameNoFormatting('IN')] werden [TARGET_COUNTRY.GetAltNameNoFormatting('NACH')] umgesiedelt"
  },
  "population_transfer_desc": {
-  "en": "An agreement to transfer all primary culture populations of one country currently residing in another back to their [concept_homeland], dispersed among existing states.",
-  "de": "Ein Abkommen, um alle Bevölkerungsgruppen der Hauptkultur eines Landes, die derzeit in einem anderen Land leben, zurück in ihr [concept_homeland] zu überführen, verteilt auf bestehende Staaten."
+  "en": "An agreement to transfer some or all of one country's primary culture populations currently residing in another back to their [concept_homeland], dispersed among existing states.",
+  "de": "Ein Abkommen, um einige oder alle Bevölkerungsgruppen der Hauptkultur eines Landes, die derzeit in einem anderen Land leben, zurück in ihr [concept_homeland] zu überführen, verteilt auf bestehende Staaten."
  },
  "population_transfer_disruption": {
   "en": "Population Transfer Disruption",
@@ -10336,8 +10416,8 @@
   "de": "Die Massenbewegung von Menschen im Rahmen eines Bevölkerungstransferabkommens hat die Verwaltungskapazität belastet und die Bevölkerung verunsichert."
  },
  "population_transfer_effects_desc": {
-  "en": "• Moves every pop of the target country's primary cultures from the source country to the target country, however well accepted it is there.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
-  "de": "• Verschiebt jedes Pop der Hauptkulturen des Ziellandes vom Ausgangsland ins Zielland, wie gut akzeptiert es dort auch sein mag.\\n• Kulturen, die für beide Länder Hauptkultur sind, sind ausgenommen.\\n• Beide Länder erleiden 5 Jahre lang eine abklingende Störung, skaliert nach dem Anteil ihrer verschobenen Bevölkerung: geringere [concept_bureaucracy] und [concept_legitimacy] sowie mehr [Concept('concept_radical', 'Radikale')] durch Eroberung.\\n• Ein einmaliger Effekt, der bei der Ratifizierung des Vertrags ausgeführt wird."
+  "en": "• Moves pops of the target country's primary cultures from the source country to the target country, however well accepted they are there. The treaty sets the share, from #v 10%#! to #v 100%#!.\\n• Moves at most as many people as already live in the target country.\\n• If not everyone goes, each pop sends the same share and slaves stay.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
+  "de": "• Verschiebt Pops der Hauptkulturen des Ziellandes vom Ausgangsland ins Zielland, wie gut akzeptiert sie dort auch sein mögen. Der Vertrag legt den Anteil fest, von #v 10%#! bis #v 100%#!.\\n• Verschiebt höchstens so viele Menschen, wie bereits im Zielland leben.\\n• Wenn nicht alle gehen, schickt jedes Pop den gleichen Anteil, und Sklaven bleiben.\\n• Kulturen, die für beide Länder Hauptkultur sind, sind ausgenommen.\\n• Beide Länder erleiden 5 Jahre lang eine abklingende Störung, skaliert nach dem Anteil ihrer verschobenen Bevölkerung: geringere [concept_bureaucracy] und [concept_legitimacy] sowie mehr [Concept('concept_radical', 'Radikale')] durch Eroberung.\\n• Ein einmaliger Effekt, der bei der Ratifizierung des Vertrags ausgeführt wird."
  },
  "population_transfer_neglect_modifier_desc": {
   "en": "Transferred populations have been left to fend for themselves, breeding resentment.",
@@ -11495,6 +11575,550 @@
   "en": "Slavic Union",
   "de": "Slawische Union"
  },
+ "sn_te_akula": {
+  "en": "Akula",
+  "de": "Akula"
+ },
+ "sn_te_alsace": {
+  "en": "Alsace",
+  "de": "Alsace"
+ },
+ "sn_te_amazonas": {
+  "en": "Amazonas",
+  "de": "Amazonas"
+ },
+ "sn_te_ambush": {
+  "en": "Ambush",
+  "de": "Ambush"
+ },
+ "sn_te_amethyste": {
+  "en": "Améthyste",
+  "de": "Améthyste"
+ },
+ "sn_te_anhui": {
+  "en": "Anhui",
+  "de": "Anhui"
+ },
+ "sn_te_argonauta": {
+  "en": "Argonauta",
+  "de": "Argonauta"
+ },
+ "sn_te_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "de": "Archangelsk"
+ },
+ "sn_te_arromanches": {
+  "en": "Arromanches",
+  "de": "Arromanches"
+ },
+ "sn_te_artful": {
+  "en": "Artful",
+  "de": "Artful"
+ },
+ "sn_te_astute": {
+  "en": "Astute",
+  "de": "Astute"
+ },
+ "sn_te_atlantico": {
+  "en": "Atlântico",
+  "de": "Atlântico"
+ },
+ "sn_te_bahia": {
+  "en": "Bahia",
+  "de": "Bahia"
+ },
+ "sn_te_baku": {
+  "en": "Baku",
+  "de": "Baku"
+ },
+ "sn_te_barb": {
+  "en": "Barb",
+  "de": "Barb"
+ },
+ "sn_te_barbarigo": {
+  "en": "Barbarigo",
+  "de": "Barbarigo"
+ },
+ "sn_te_barracuda": {
+  "en": "Barracuda",
+  "de": "Barracuda"
+ },
+ "sn_te_bars": {
+  "en": "Bars",
+  "de": "Bars"
+ },
+ "sn_te_bearn": {
+  "en": "Béarn",
+  "de": "Béarn"
+ },
+ "sn_te_bennington": {
+  "en": "Bennington",
+  "de": "Bennington"
+ },
+ "sn_te_bismarck": {
+  "en": "Bismarck",
+  "de": "Bismarck"
+ },
+ "sn_te_bourgogne": {
+  "en": "Bourgogne",
+  "de": "Bourgogne"
+ },
+ "sn_te_bretagne": {
+  "en": "Bretagne",
+  "de": "Bretagne"
+ },
+ "sn_te_bulwark": {
+  "en": "Bulwark",
+  "de": "Bulwark"
+ },
+ "sn_te_casabianca": {
+  "en": "Casabianca",
+  "de": "Casabianca"
+ },
+ "sn_te_charlemagne": {
+  "en": "Charlemagne",
+  "de": "Charlemagne"
+ },
+ "sn_te_colbert": {
+  "en": "Colbert",
+  "de": "Colbert"
+ },
+ "sn_te_dandolo": {
+  "en": "Dandolo",
+  "de": "Dandolo"
+ },
+ "sn_te_dauphin": {
+  "en": "Dauphin",
+  "de": "Dauphin"
+ },
+ "sn_te_dedalo": {
+  "en": "Dédalo",
+  "de": "Dédalo"
+ },
+ "sn_te_dixmude": {
+  "en": "Dixmude",
+  "de": "Dixmude"
+ },
+ "sn_te_dunkerque": {
+  "en": "Dunkerque",
+  "de": "Dunkerque"
+ },
+ "sn_te_elbe": {
+  "en": "Elbe",
+  "de": "Elbe"
+ },
+ "sn_te_emeraude": {
+  "en": "Émeraude",
+  "de": "Émeraude"
+ },
+ "sn_te_foca": {
+  "en": "Foca",
+  "de": "Foca"
+ },
+ "sn_te_fujian": {
+  "en": "Fujian",
+  "de": "Fujian"
+ },
+ "sn_te_gato": {
+  "en": "Gato",
+  "de": "Gato"
+ },
+ "sn_te_gepard": {
+  "en": "Gepard",
+  "de": "Gepard"
+ },
+ "sn_te_germania": {
+  "en": "Germania",
+  "de": "Germania"
+ },
+ "sn_te_glory": {
+  "en": "Glory",
+  "de": "Glory"
+ },
+ "sn_te_grayling": {
+  "en": "Grayling",
+  "de": "Grayling"
+ },
+ "sn_te_guangdong": {
+  "en": "Guangdong",
+  "de": "Guangdong"
+ },
+ "sn_te_guangxi": {
+  "en": "Guangxi",
+  "de": "Guangxi"
+ },
+ "sn_te_hakuryu": {
+  "en": "Hakuryū",
+  "de": "Hakuryū"
+ },
+ "sn_te_halibut": {
+  "en": "Halibut",
+  "de": "Halibut"
+ },
+ "sn_te_hancock": {
+  "en": "Hancock",
+  "de": "Hancock"
+ },
+ "sn_te_hebei": {
+  "en": "Hebei",
+  "de": "Hebei"
+ },
+ "sn_te_henan": {
+  "en": "Henan",
+  "de": "Henan"
+ },
+ "sn_te_hubei": {
+  "en": "Hubei",
+  "de": "Hubei"
+ },
+ "sn_te_hunan": {
+  "en": "Hunan",
+  "de": "Hunan"
+ },
+ "sn_te_indomitable": {
+  "en": "Indomitable",
+  "de": "Indomitable"
+ },
+ "sn_te_isoshio": {
+  "en": "Isoshio",
+  "de": "Isoshio"
+ },
+ "sn_te_jade": {
+  "en": "Jade",
+  "de": "Jade"
+ },
+ "sn_te_jalea": {
+  "en": "Jalea",
+  "de": "Jalea"
+ },
+ "sn_te_jiangsu": {
+  "en": "Jiangsu",
+  "de": "Jiangsu"
+ },
+ "sn_te_jinryu": {
+  "en": "Jinryū",
+  "de": "Jinryū"
+ },
+ "sn_te_karp": {
+  "en": "Karp",
+  "de": "Karp"
+ },
+ "sn_te_kenryu": {
+  "en": "Kenryū",
+  "de": "Kenryū"
+ },
+ "sn_te_kiev": {
+  "en": "Kiev",
+  "de": "Kiew"
+ },
+ "sn_te_kokuryu": {
+  "en": "Kokuryū",
+  "de": "Kokuryū"
+ },
+ "sn_te_lexington": {
+  "en": "Lexington",
+  "de": "Lexington"
+ },
+ "sn_te_liaoning": {
+  "en": "Liaoning",
+  "de": "Liaoning"
+ },
+ "sn_te_makishio": {
+  "en": "Makishio",
+  "de": "Makishio"
+ },
+ "sn_te_marlin": {
+  "en": "Marlin",
+  "de": "Marlin"
+ },
+ "sn_te_marsouin": {
+  "en": "Marsouin",
+  "de": "Marsouin"
+ },
+ "sn_te_minsk": {
+  "en": "Minsk",
+  "de": "Minsk"
+ },
+ "sn_te_mocenigo": {
+  "en": "Mocenigo",
+  "de": "Mocenigo"
+ },
+ "sn_te_mochishio": {
+  "en": "Mochishio",
+  "de": "Mochishio"
+ },
+ "sn_te_morosini": {
+  "en": "Morosini",
+  "de": "Morosini"
+ },
+ "sn_te_morzh": {
+  "en": "Morzh",
+  "de": "Morsch"
+ },
+ "sn_te_moskva": {
+  "en": "Moskva",
+  "de": "Moskwa"
+ },
+ "sn_te_narushio": {
+  "en": "Narushio",
+  "de": "Narushio"
+ },
+ "sn_te_narval": {
+  "en": "Narval",
+  "de": "Narval"
+ },
+ "sn_te_narvalo": {
+  "en": "Narvalo",
+  "de": "Narvalo"
+ },
+ "sn_te_normandie": {
+  "en": "Normandie",
+  "de": "Normandie"
+ },
+ "sn_te_novorossiysk": {
+  "en": "Novorossiysk",
+  "de": "Noworossijsk"
+ },
+ "sn_te_oriskany": {
+  "en": "Oriskany",
+  "de": "Oriskany"
+ },
+ "sn_te_oryu": {
+  "en": "Ōryū",
+  "de": "Ōryū"
+ },
+ "sn_te_osetr": {
+  "en": "Osetr",
+  "de": "Osetr"
+ },
+ "sn_te_otaria": {
+  "en": "Otaria",
+  "de": "Otaria"
+ },
+ "sn_te_pargo": {
+  "en": "Pargo",
+  "de": "Pargo"
+ },
+ "sn_te_pelayo": {
+  "en": "Pelayo",
+  "de": "Pelayo"
+ },
+ "sn_te_perle": {
+  "en": "Perle",
+  "de": "Perle"
+ },
+ "sn_te_permit": {
+  "en": "Permit",
+  "de": "Permit"
+ },
+ "sn_te_pernambuco": {
+  "en": "Pernambuco",
+  "de": "Pernambuco"
+ },
+ "sn_te_plunger": {
+  "en": "Plunger",
+  "de": "Plunger"
+ },
+ "sn_te_potsdam": {
+  "en": "Potsdam",
+  "de": "Potsdam"
+ },
+ "sn_te_princeton": {
+  "en": "Princeton",
+  "de": "Princeton"
+ },
+ "sn_te_provence": {
+  "en": "Provence",
+  "de": "Provence"
+ },
+ "sn_te_puma": {
+  "en": "Puma",
+  "de": "Puma"
+ },
+ "sn_te_requin": {
+  "en": "Requin",
+  "de": "Requin"
+ },
+ "sn_te_riachuelo": {
+  "en": "Riachuelo",
+  "de": "Riachuelo"
+ },
+ "sn_te_richelieu": {
+  "en": "Richelieu",
+  "de": "Richelieu"
+ },
+ "sn_te_rubis": {
+  "en": "Rubis",
+  "de": "Rubis"
+ },
+ "sn_te_rys": {
+  "en": "Rys",
+  "de": "Rys"
+ },
+ "sn_te_salpa": {
+  "en": "Salpa",
+  "de": "Salpa"
+ },
+ "sn_te_saphir": {
+  "en": "Saphir",
+  "de": "Saphir"
+ },
+ "sn_te_saratoga": {
+  "en": "Saratoga",
+  "de": "Saratoga"
+ },
+ "sn_te_seiryu": {
+  "en": "Seiryū",
+  "de": "Seiryū"
+ },
+ "sn_te_sekiryu": {
+  "en": "Sekiryū",
+  "de": "Sekiryū"
+ },
+ "sn_te_setoshio": {
+  "en": "Setoshio",
+  "de": "Setoshio"
+ },
+ "sn_te_seydlitz": {
+  "en": "Seydlitz",
+  "de": "Seydlitz"
+ },
+ "sn_te_shandong": {
+  "en": "Shandong",
+  "de": "Shandong"
+ },
+ "sn_te_shoryu": {
+  "en": "Shōryū",
+  "de": "Shōryū"
+ },
+ "sn_te_sichuan": {
+  "en": "Sichuan",
+  "de": "Sichuan"
+ },
+ "sn_te_skipjack": {
+  "en": "Skipjack",
+  "de": "Skipjack"
+ },
+ "sn_te_sovereign": {
+  "en": "Sovereign",
+  "de": "Sovereign"
+ },
+ "sn_te_squalo": {
+  "en": "Squalo",
+  "de": "Squalo"
+ },
+ "sn_te_sterlyad": {
+  "en": "Sterlyad",
+  "de": "Sterljad"
+ },
+ "sn_te_takashio": {
+  "en": "Takashio",
+  "de": "Takashio"
+ },
+ "sn_te_talent": {
+  "en": "Talent",
+  "de": "Talent"
+ },
+ "sn_te_tang": {
+  "en": "Tang",
+  "de": "Tang"
+ },
+ "sn_te_tautog": {
+  "en": "Tautog",
+  "de": "Tautog"
+ },
+ "sn_te_tbilisi": {
+  "en": "Tbilisi",
+  "de": "Tbilissi"
+ },
+ "sn_te_thresher": {
+  "en": "Thresher",
+  "de": "Thresher"
+ },
+ "sn_te_ticonderoga": {
+  "en": "Ticonderoga",
+  "de": "Ticonderoga"
+ },
+ "sn_te_tigr": {
+  "en": "Tigr",
+  "de": "Tigr"
+ },
+ "sn_te_tiradentes": {
+  "en": "Tiradentes",
+  "de": "Tiradentes"
+ },
+ "sn_te_tireless": {
+  "en": "Tireless",
+  "de": "Tireless"
+ },
+ "sn_te_toryu": {
+  "en": "Tōryū",
+  "de": "Tōryū"
+ },
+ "sn_te_tricheco": {
+  "en": "Tricheco",
+  "de": "Tricheco"
+ },
+ "sn_te_trout": {
+  "en": "Trout",
+  "de": "Trout"
+ },
+ "sn_te_uzushio": {
+  "en": "Uzushio",
+  "de": "Uzushio"
+ },
+ "sn_te_varyag": {
+  "en": "Varyag",
+  "de": "Warjag"
+ },
+ "sn_te_velella": {
+  "en": "Velella",
+  "de": "Velella"
+ },
+ "sn_te_vepr": {
+  "en": "Vepr",
+  "de": "Wepr"
+ },
+ "sn_te_vladivostok": {
+  "en": "Vladivostok",
+  "de": "Wladiwostok"
+ },
+ "sn_te_volk": {
+  "en": "Volk",
+  "de": "Wolk"
+ },
+ "sn_te_wahoo": {
+  "en": "Wahoo",
+  "de": "Wahoo"
+ },
+ "sn_te_wasp": {
+  "en": "Wasp",
+  "de": "Wasp"
+ },
+ "sn_te_weser": {
+  "en": "Weser",
+  "de": "Weser"
+ },
+ "sn_te_yaeshio": {
+  "en": "Yaeshio",
+  "de": "Yaeshio"
+ },
+ "sn_te_yorktown": {
+  "en": "Yorktown",
+  "de": "Yorktown"
+ },
+ "sn_te_yunnan": {
+  "en": "Yunnan",
+  "de": "Yunnan"
+ },
+ "sn_te_zhejiang": {
+  "en": "Zhejiang",
+  "de": "Zhejiang"
+ },
+ "sn_te_zuiryu": {
+  "en": "Zuiryū",
+  "de": "Zuiryū"
+ },
  "social_media_regulation_modifier_desc": {
   "en": "Social media regulation reduces youth mental health harm.",
   "de": "Die Regulierung sozialer Medien verringert die Beeinträchtigung der psychischen Gesundheit von Jugendlichen."
@@ -12264,8 +12888,8 @@
   "de": "Marslandung erreicht"
  },
  "sr_mars_landing_desc": {
-  "en": "Our astronauts have set foot on Mars: humanity's reach now extends to another planet.",
-  "de": "Unsere Astronauten haben den Mars betreten: Die Reichweite der Menschheit erstreckt sich nun auf einen weiteren Planeten."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have set foot on Mars: humanity's reach now extends to another planet.",
+  "de": "Unsere [GetPlayer.GetCustom('te_crew_word_plural')] haben den Mars betreten: Die Reichweite der Menschheit erstreckt sich nun auf einen weiteren Planeten."
  },
  "sr_mars_orbital_first_desc": {
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
@@ -12360,8 +12984,8 @@
   "de": "Mondlandung erreicht"
  },
  "sr_moon_landing_desc": {
-  "en": "Our astronauts have walked on the Moon.",
-  "de": "Unsere Astronauten haben den Mond betreten."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
+  "de": "Unsere [GetPlayer.GetCustom('te_crew_word_plural')] haben den Mond betreten."
  },
  "sr_offworld_population": {
   "en": "Off-World Population",
@@ -12375,25 +12999,21 @@
   "en": "Orbital Flight Achieved",
   "de": "Orbitalflug erreicht"
  },
- "sr_orbital_civilian_astronaut_desc": {
-  "en": "Our first astronaut was a civilian volunteer, inspiring the public and boosting cultural influence.",
-  "de": "Unser erster Astronaut war ein ziviler Freiwilliger, der die Öffentlichkeit inspirierte und den kulturellen Einfluss steigerte."
- },
  "sr_orbital_desc": {
   "en": "We have achieved orbital flight, marking a major step in our space program.",
   "de": "Wir haben den Orbitalflug erreicht – ein bedeutender Schritt in unserem Raumfahrtprogramm."
  },
  "sr_orbital_military_pilot_desc": {
-  "en": "Our first astronaut was a military test pilot, advancing military technology and influence.",
-  "de": "Unser erster Astronaut war ein militärischer Testpilot und fördert militärische Technologie und Einfluss."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
+  "de": "Unser erster [GetPlayer.GetCustom('te_crew_word')] war ein militärischer Testpilot und fördert militärische Technologie und Einfluss."
  },
  "sr_orbital_scientist": {
-  "en": "Scientist-Astronaut Pioneer",
-  "de": "Pionier der Wissenschaftsastronauten"
+  "en": "Scientist Pioneer",
+  "de": "Pionier der Wissenschaft"
  },
  "sr_orbital_scientist_desc": {
-  "en": "Our first astronaut was a scientist, accelerating research breakthroughs from orbit.",
-  "de": "Unser erster Astronaut war ein Wissenschaftler und beschleunigt Forschungsdurchbrüche aus dem Orbit."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a scientist, accelerating research breakthroughs from orbit.",
+  "de": "Unser erster [GetPlayer.GetCustom('te_crew_word')] war ein Wissenschaftler und beschleunigt Forschungsdurchbrüche aus dem Orbit."
  },
  "sr_orbital_superiority": {
   "en": "Orbital Superiority",
@@ -12576,8 +13196,8 @@
   "de": "Übertragung des Weltraumspaziergangs"
  },
  "sr_spacewalk_broadcast_desc": {
-  "en": "The whole country watched our astronaut walk in space.",
-  "de": "Das ganze Land sah unserem Astronauten beim Spaziergang im All zu."
+  "en": "The whole country watched our [GetPlayer.GetCustom('te_crew_word')] walk in space.",
+  "de": "Das ganze Land sah zu, wie unser [GetPlayer.GetCustom('te_crew_word')] im All spazieren ging."
  },
  "sr_spacewalk_experiments": {
   "en": "Experiments in Open Space",
@@ -13531,6 +14151,10 @@
   "en": "The new congregations answer to nobody, the government included.",
   "de": "Die neuen Gemeinden sind niemandem Rechenschaft schuldig, auch nicht der Regierung."
  },
+ "te_cr_hallowed_ground_desc": {
+  "en": "Most of the country has settled into the faith we founded, and the faith holds the land its name comes from.",
+  "de": "Der größte Teil des Landes hat sich in dem Glauben eingerichtet, den wir gestiftet haben, und der Glaube besitzt das Land, von dem sein Name stammt."
+ },
  "te_cr_hierarchy_spurned_desc": {
   "en": "The senior clergy offered us terms and we turned them down.",
   "de": "Der hohe Klerus hat uns Bedingungen angeboten, und wir haben abgelehnt."
@@ -13610,6 +14234,10 @@
  "te_cr_revelation_doubted_desc": {
   "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
   "de": "Unser Herrscher beansprucht eine Offenbarung, und große Teile des Landes glauben noch nicht daran."
+ },
+ "te_cr_royal_supremacy_desc": {
+  "en": "The crown is the head of the church, and the title passes to the heir with it.",
+  "de": "Die Krone ist das Oberhaupt der Kirche, und der Titel geht mit ihr auf den Erben über."
  },
  "te_cr_second_vision_desc": {
   "en": "Many people think this ruler’s second vision came when the government needed one.",
@@ -14263,6 +14891,10 @@
   "en": "The artists living here fill our theaters, galleries and bookshops.",
   "de": "Die hier lebenden Künstler füllen unsere Theater, Galerien und Buchläden."
  },
+ "te_lum_astronauts": {
+  "en": "Resident Astronauts",
+  "de": "Astronauten im Land"
+ },
  "te_lum_find": {
   "en": "Find Talent Abroad",
   "de": "Talente im Ausland suchen"
@@ -14291,6 +14923,10 @@
   "en": "Living Here",
   "de": "Hier ansässig"
  },
+ "te_lum_pioneers": {
+  "en": "Resident Pioneers",
+  "de": "Pioniere im Land"
+ },
  "te_lum_scientists": {
   "en": "Resident Scientists",
   "de": "Ansässige Wissenschaftler"
@@ -14298,6 +14934,10 @@
  "te_lum_scientists_desc": {
   "en": "The scientists living here teach, publish and draw students.",
   "de": "Die hier lebenden Wissenschaftler lehren, veröffentlichen und ziehen Studenten an."
+ },
+ "te_lum_stand_absent_desc": {
+  "en": "The hosts' best athlete stayed at home.",
+  "de": "Der beste Sportler des Gastgebers ist zu Hause geblieben."
  },
  "te_lum_stand_backed_desc": {
   "en": "A famous scientist has the government's backing in asking for the bomb.",
@@ -14310,6 +14950,10 @@
  "te_lum_stand_endorsed_desc": {
   "en": "A scientist who speaks for this movement holds an official post.",
   "de": "Ein Wissenschaftler, der für diese Bewegung spricht, bekleidet ein offizielles Amt."
+ },
+ "te_lum_stand_excused_desc": {
+  "en": "A star was excused from the draft.",
+  "de": "Ein Star wurde vom Wehrdienst freigestellt."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -14330,6 +14974,18 @@
  "te_lum_stand_respected_desc": {
   "en": "Someone admired for their work speaks for this movement.",
   "de": "Eine für ihr Werk bewunderte Persönlichkeit spricht für diese Bewegung."
+ },
+ "te_lum_stand_tour_desc": {
+  "en": "A star performs for the troops.",
+  "de": "Ein Star tritt vor den Truppen auf."
+ },
+ "te_lum_stars": {
+  "en": "Resident Stars",
+  "de": "Stars im Land"
+ },
+ "te_lum_stars_desc": {
+  "en": "The film stars, singers and athletes who live here are known abroad.",
+  "de": "Die Filmstars, Sänger und Sportler, die hier leben, sind im Ausland bekannt."
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",

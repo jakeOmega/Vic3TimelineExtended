@@ -532,12 +532,13 @@ ch_effect_disable_cultural_protectionism = {
 # only when fascists run it, so a left-wing planner and an absolute monarchy
 # that keep it are Communist or Socialist and Absolutist Monarchist (Ancestral
 # Citizenship makes any of them Fascist); a Technocracy under a monarch is
-# Technocratic; a junta with State Religion is Reactionary; a constitutional
+# Technocratic, but a theocracy with State Religion under Technocracy is
+# Theocratic; a junta with State Religion is Reactionary; a constitutional
 # monarchy with universal suffrage is Constitutional Monarchist, not Liberal.
 # Every law test is has_law_or_variant, so Bakufu and Neo-Absolutism count as
 # Autocracy.
 # Neocameralism is deliberately absent: it is not corporatism in Victoria 3's
-# sense, and it resolves on the country's other laws.
+# sense, and it resolves on the country's other laws, Technocracy excepted.
 # The journal entry's legend hovers restate these tests in words
 # (ch_model_<model>_tt and ch_model_order_tt in te_miscellaneous_l_english.yml);
 # a change here needs the matching change there. country_is_fascist
@@ -617,9 +618,26 @@ ch_set_political_model = {
 		}
 		set_variable = { name = ch_model value = 5 }
 	}
-	# Technocratic: rule by experts, or by the mod's algorithmic successor
+	# Theocratic / Religious: before Technocratic, since experts (or machines)
+	# under a theocracy only administer it
 	else_if = {
 		limit = {
+			has_law_or_variant = law_type:law_theocracy
+			has_law_or_variant = law_type:law_state_religion
+		}
+		set_variable = { name = ch_model value = 8 }
+	}
+	# Technocratic: rule by experts, or by the mod's algorithmic successor. The
+	# governance principles that say whose the state is keep their identity
+	# (owner, 2026-12-24): Council Republic and Corporate State are taken above;
+	# a Theocracy or a Neocameralist state is never Technocratic, and one no
+	# other branch takes is Mixed / Other.
+	else_if = {
+		limit = {
+			NOR = {
+				has_law_or_variant = law_type:law_theocracy
+				has_law_or_variant = law_type:law_neocameralism
+			}
 			OR = {
 				has_law_or_variant = law_type:law_technocracy
 				has_law_or_variant = law_type:law_algorithmic_governance
@@ -650,14 +668,6 @@ ch_set_political_model = {
 			}
 		}
 		set_variable = { name = ch_model value = 7 }
-	}
-	# Theocratic / Religious
-	else_if = {
-		limit = {
-			has_law_or_variant = law_type:law_theocracy
-			has_law_or_variant = law_type:law_state_religion
-		}
-		set_variable = { name = ch_model value = 8 }
 	}
 	# Reactionary / Authoritarian (autocracy + state religion outside a monarchy)
 	else_if = {
