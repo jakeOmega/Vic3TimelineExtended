@@ -41,6 +41,7 @@ NO_TAB = {
     "je_world_climate": "no tab (the world's climate entry; its scaled global_warming modifier)",
     "je_create_new_religion": "no tab; the entry is the founding's only panel",
     "je_research_commons": "no tab; the entry is the Research Commons' only panel (power_blocs.md § Research Commons)",
+    "je_frontier_ai": "no tab yet; the entry is the Frontier AI Race's only panel (frontier_ai.md)",
 }
 
 # A parameterized `je:je_<prefix>$X$` site: the entries it can name.
