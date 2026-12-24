@@ -175,6 +175,8 @@ te_fai_law_ctl = {
 # A follower learns from the leader: 1 plus a hundredth for each point behind
 # the world's most capable system, doubled while its country publishes the
 # weights (Open Weights).
+# An industrial espionage operation adds our distance from its target a second
+# time (te_fai_spy_month). It steals systems, never the control over them.
 te_fai_catch_up_cap = {
 	value = 0
 	if = {
@@ -188,7 +190,23 @@ te_fai_catch_up_cap = {
 			multiply = 2
 		}
 	}
+	if = {
+		limit = { has_variable = te_fai_spy_lead }
+		add = {
+			value = var:te_fai_spy_lead
+			divide = 100
+		}
+	}
 	add = 1
+}
+
+# The capability a further espionage target has to beat (te_fai_spy_month).
+te_fai_spy_reach = {
+	value = te_fai_cap_value
+	if = {
+		limit = { has_variable = te_fai_spy_lead }
+		add = var:te_fai_spy_lead
+	}
 }
 
 # Safety research is published: the same toward the world's best control.
@@ -200,8 +218,29 @@ te_fai_catch_up_ctl = {
 		subtract = te_fai_ctl_value
 		min = 0
 		divide = 100
+		if = {
+			limit = { has_variable = te_fai_accord }
+			multiply = 2
+		}
 	}
 	add = 1
+}
+
+# The AI Safety Accord. te_fai_safety_accord_effects_desc quotes these.
+te_fai_accord_cap = {
+	value = 1
+	if = {
+		limit = { has_variable = te_fai_accord }
+		value = 0.9
+	}
+}
+
+te_fai_accord_ctl = {
+	value = 1
+	if = {
+		limit = { has_variable = te_fai_accord }
+		value = 1.25
+	}
 }
 
 # A stronger system teaches more about its control.
@@ -232,6 +271,7 @@ te_fai_cap_gain = {
 	multiply = te_fai_effort_cap
 	multiply = te_fai_law_cap
 	multiply = te_fai_catch_up_cap
+	multiply = te_fai_accord_cap
 }
 
 te_fai_ctl_gain = {
@@ -240,6 +280,7 @@ te_fai_ctl_gain = {
 	multiply = te_fai_effort_ctl
 	multiply = te_fai_law_ctl
 	multiply = te_fai_catch_up_ctl
+	multiply = te_fai_accord_ctl
 	multiply = te_fai_learning
 }
 
@@ -263,7 +304,7 @@ te_fai_ctl_next = {
 }
 
 # Public alarm: a gap over 10 adds a tenth of the excess a month. It fades by 2,
-# and by 4 under Safety First or Pause.
+# and by 4 under Safety First, Pause or an accord.
 te_fai_alarm_next = {
 	value = te_fai_gap
 	subtract = 10
@@ -282,6 +323,7 @@ te_fai_alarm_fade = {
 			OR = {
 				var:te_fai_posture ?= 2
 				var:te_fai_posture ?= 3
+				has_variable = te_fai_accord
 			}
 		}
 		value = 4
@@ -391,6 +433,23 @@ te_fai_administration_scale = {
 te_fai_crisis_scale = {
 	value = te_fai_spread_value
 	divide = 100
+}
+
+# Another country's crisis reaches us through our own automated share, unless we
+# know how to keep it out.
+te_fai_spillover_scale = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = te_fai_w_spill
+			has_variable = te_automation_share
+			NOT = { has_variable = te_fai_spread }
+			te_fai_ctl_value < 60
+		}
+		value = global_var:te_fai_w_spill
+		multiply = var:te_automation_share
+	}
+	max = 1
 }
 
 te_fai_help_scale = {
@@ -506,6 +565,14 @@ te_fai_spread_change_quiet = {
 te_fai_spread_change_help = {
 	value = te_fai_spread_pressure
 	subtract = 3
+	if = {
+		limit = { has_variable = te_fai_helpers }
+		subtract = {
+			value = var:te_fai_helpers
+			multiply = 0.5
+			max = 3
+		}
+	}
 }
 
 te_fai_spread_change_shut = {
@@ -536,4 +603,19 @@ te_fai_spread_next = {
 te_fai_repair_cost = {
 	value = sv_treasury_event_small
 	multiply = -1
+}
+
+# --- The accord, as a computer country weighs it --------------------------------
+# Scope: country (the one deciding)
+
+te_fai_accord_ai_gap = {
+	value = te_fai_gap
+	divide = 2
+	max = 25
+}
+
+te_fai_accord_ai_alarm = {
+	value = te_fai_alarm_value
+	divide = 4
+	max = 20
 }

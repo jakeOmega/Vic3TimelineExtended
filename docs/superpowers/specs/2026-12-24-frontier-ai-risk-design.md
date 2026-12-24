@@ -189,7 +189,8 @@ studies the wreck) and 20 alarm. While any country's spread is 50 or more, the
 others with automated industry lose up to 5% throughput by their own automated
 share, scaled by the troubled country's compute factor, and not at all once their
 own control is 60. Countries with control 40 or more are asked to help, at most
-once a year.
+once a year while the response is Call for Help; helping costs money and gives
+3 control and +15 relations. A computer country helps from neutral relations up.
 
 ## 7. Between countries
 

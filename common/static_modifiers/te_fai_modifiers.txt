@@ -115,3 +115,9 @@ te_fai_release_halted = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	interest_group_ig_industrialists_approval_add = -2
 }
+
+# Another country's loss of control, at its compute x our automated share.
+te_fai_spillover = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.05
+}

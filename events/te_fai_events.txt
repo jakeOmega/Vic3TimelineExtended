@@ -7,6 +7,8 @@
 #   .6, .7     the evaluators' warnings, at a gap of 30 and of 45
 #   .10, .11   activating a superintelligence, and one under control
 #   .20 to .22 a loss of control, its end, and Machine Administration
+#   .30 to .32 news from abroad: a loss of control, a call for help, and
+#              another country's superintelligence
 # All are sent by te_fai_effects.txt, to players only: a computer country's
 # monthly count takes its answer without an event.
 # ======================================================================
@@ -517,6 +519,118 @@ te_fai_events.22 = {
 	option = { # Live with it
 		name = te_fai_events.22.b # REVIEWED 2026-12-24 (no_effect_option): living with it is the choice; the entry's buttons answer it later
 		custom_tooltip = te_fai_live_with_it_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+# Another country has lost control
+te_fai_events.30 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.30.t
+	desc = te_fai_events.30.d
+	flavor = te_fai_events.30.f
+
+	event_image = { texture = "gfx/event_pictures/cyber_attack_infrastructure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Safety First
+		name = te_fai_events.30.a
+		trigger = { te_fai_can_set_posture = yes }
+		custom_tooltip = te_fai_loss_abroad_tt
+		custom_tooltip = {
+			text = te_fai_events_safety_tt
+			te_fai_set_posture = { P = 2 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Note it
+		name = te_fai_events.30.b
+		default_option = yes
+		custom_tooltip = te_fai_loss_abroad_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+# A country in crisis asks for our engineers
+te_fai_events.31 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.31.t
+	desc = te_fai_events.31.d
+	flavor = te_fai_events.31.f
+
+	event_image = { texture = "gfx/event_pictures/quantum_materials_lab.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Send them
+		name = te_fai_events.31.a
+		custom_tooltip = te_fai_send_help_tt
+		te_fai_send_help = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Refuse
+		name = te_fai_events.31.b
+		default_option = yes
+		change_relations = { country = scope:te_fai_troubled value = -10 }
+		ai_chance = { base = 1 }
+	}
+}
+
+# Another country has a superintelligence under control
+te_fai_events.32 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.32.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_fai_events.32.d_shared
+				trigger = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
+			}
+			triggered_desc = {
+				desc = te_fai_events.32.d_advantage
+				trigger = { scope:te_fai_holder ?= { var:te_fai_use ?= 2 } }
+			}
+			triggered_desc = {
+				desc = te_fai_events.32.d_service
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_fai_events.32.f
+
+	event_image = { texture = "gfx/event_pictures/ai_governance_system.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Note it
+		name = te_fai_events.32.a
+		default_option = yes
+		if = {
+			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 1 } }
+			custom_tooltip = te_fai_shared_received_tt
+		}
+		else_if = {
+			limit = { scope:te_fai_holder ?= { var:te_fai_use ?= 2 } }
+			custom_tooltip = te_fai_advantage_abroad_tt
+		}
+		else = {
+			custom_tooltip = te_fai_activate_service_tt
+		}
 		ai_chance = { base = 1 }
 	}
 }

@@ -120,6 +120,12 @@ je_frontier_ai = {
 		}
 	}
 	scaling_modifiers_while_active = {
+		modifier = te_fai_spillover
+		value = {
+			value = te_fai_spillover_scale
+		}
+	}
+	scaling_modifiers_while_active = {
 		modifier = te_fai_after_the_loss
 		value = {
 			value = te_fai_scar_scale

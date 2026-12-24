@@ -28,6 +28,10 @@ te_fai_race_button = {
 			text = te_fai_posture_already_tt
 			NOT = { var:te_fai_posture ?= 0 }
 		}
+		custom_tooltip = {
+			text = te_fai_race_accord_tt
+			NOT = { te_fai_race_is_closed = yes }
+		}
 	}
 
 	effect = {

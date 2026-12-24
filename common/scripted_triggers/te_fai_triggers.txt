@@ -44,6 +44,35 @@ te_fai_entry_due = {
 	NOT = { has_inactive_journal_entry = je_frontier_ai }
 }
 
+# Bound by an AI Safety Accord (common/treaty_articles/127_ai_safety_accord.txt),
+# with anyone. One accord counts as much as several.
+# Scope: country
+te_fai_has_accord = {
+	any_scope_treaty = {
+		any_scope_article = { has_type = te_fai_safety_accord }
+	}
+}
+
+# Race is closed under an accord and for six months after the last one ends.
+# Scope: country
+te_fai_race_is_closed = {
+	OR = {
+		has_variable = te_fai_accord_months
+		te_fai_has_accord = yes
+	}
+}
+
+# Able to send engineers to scope:te_fai_troubled.
+# Scope: country
+te_fai_can_send_help = {
+	te_fai_runs = yes
+	te_fai_has_program = yes
+	te_fai_ctl_value >= 40
+	NOT = { has_variable = te_fai_spread }
+	NOT = { this = scope:te_fai_troubled }
+	NOT = { has_war_with = scope:te_fai_troubled }
+}
+
 # A computer country's three readings (design section 8).
 # Scope: country
 te_fai_ai_wants_safety = {
@@ -60,6 +89,7 @@ te_fai_ai_wants_safety = {
 
 te_fai_ai_wants_race = {
 	country_rank >= rank_value:major_power
+	NOT = { te_fai_race_is_closed = yes }
 	te_fai_gap < 15
 	OR = {
 		te_fai_lag >= 15

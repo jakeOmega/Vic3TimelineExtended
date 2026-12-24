@@ -1158,7 +1158,7 @@ IMAGES = {
     "ai_governance_system": {
         "prompt": "A government control room where AI systems display policy decisions.",
         "style": "digital painting, clean light, speculative future",
-        "events": ["post_scarcity_events.3", "te_fai_events.10"],
+        "events": ["post_scarcity_events.3", "te_fai_events.10", "te_fai_events.32"],
     },
     # Pending (#982): the first render's storefront signs came out as gibberish
     # lettering, so the .dds was deleted and the event shows interim art.
@@ -1230,7 +1230,7 @@ IMAGES = {
     "cyber_attack_infrastructure": {
         "prompt": "City infrastructure failing under a cyberattack in a dark control room.",
         "style": "oil painting, contemporary realism, emergency light",
-        "events": ["repeatable_events.50", "te_fai_events.3", "te_fai_events.20"],
+        "events": ["repeatable_events.50", "te_fai_events.3", "te_fai_events.20", "te_fai_events.30"],
     },
     "space_debris_collision": {
         "prompt": "A satellite colliding with space debris, fragmenting in orbit.",
@@ -1241,7 +1241,7 @@ IMAGES = {
     "quantum_materials_lab": {
         "prompt": "Researchers examining a levitating quantum sample in a lab.",
         "style": "oil painting, cool clinical light, scientific",
-        "events": ["repeatable_events.90"],
+        "events": ["repeatable_events.90", "te_fai_events.31"],
     },
     "ai_ethics_debate": {
         "prompt": "An auditorium debate on AI ethics with a robot panelist.",

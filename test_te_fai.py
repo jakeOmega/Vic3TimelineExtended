@@ -225,6 +225,46 @@ def crisis_months(gap: float, ctl: float, automation: float, answer: str) -> int
     return None
 
 
+class AbroadTest(unittest.TestCase):
+    ARTICLE = ROOT / "common/treaty_articles/127_ai_safety_accord.txt"
+
+    def test_the_accord_quotes_the_script(self):
+        text, line = code(VALUES), loc_line("te_fai_safety_accord_effects_desc")
+        for name, quoted in (("te_fai_accord_cap", "10% slower"), ("te_fai_accord_ctl", "25% faster")):
+            factor = float(re.findall(r"value = ([\d.]+)", block(text, name))[-1])
+            self.assertEqual(round(abs(factor - 1) * 100), int(quoted.split("%")[0]))
+            self.assertIn(quoted, line)
+
+    def test_an_accord_is_safer_and_slower(self):
+        text = code(VALUES)
+        for name in ("te_fai_cap_gain", "te_fai_ctl_gain"):
+            self.assertIn("multiply = te_fai_accord_" + name[7:10], block(text, name))
+
+    def test_the_accord_closes_race(self):
+        self.assertIn("NOT = { te_fai_race_is_closed = yes }", block(code(BUTTONS_FILE), "te_fai_race_button"))
+        self.assertIn("NOT = { te_fai_race_is_closed = yes }", block(code(TRIGGERS), "te_fai_ai_wants_race"))
+        self.assertRegex(block(code(EFFECTS), "te_fai_accord_month"), r"te_fai_accord_months value = 6")
+
+    def test_the_article_is_behind_the_switch(self):
+        article = block(code(self.ARTICLE), "te_fai_safety_accord")
+        self.assertRegex(article, r"visible = \{\s*te_fai_on = yes")
+        self.assertRegex(article, r"requirement_to_maintain = \{\s*trigger = \{[^}]*te_fai_on = yes")
+
+    def test_help_figures(self):
+        effect = block(code(EFFECTS), "te_fai_send_help")
+        self.assertIn("var:te_fai_helpers < 6", effect)
+        self.assertIn("te_fai_grant_control = { A = 3 }", effect)
+        self.assertIn("rises by #v 3#!", loc_line("te_fai_send_help_tt"))
+
+
+def loc_line(key: str) -> str:
+    for path in LOC_DIR.glob("*_l_english.yml"):
+        match = re.search(r'^ %s:\d* "(.*)"' % re.escape(key), path.read_text(encoding="utf-8-sig"), re.M)
+        if match:
+            return match.group(1)
+    raise AssertionError("no text for %s" % key)
+
+
 class CrisisTest(unittest.TestCase):
     def test_the_twin_reads_like_the_script(self):
         text = code(VALUES)

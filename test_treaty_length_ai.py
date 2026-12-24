@@ -103,6 +103,7 @@ PATTERNS = {
     "nuclear_arms_limitation": ("B", "mutual"),
     "cultural_exchange_program": ("B", "mutual"),
     "te_visa_waiver": ("B", "mutual"),
+    "te_fai_safety_accord": ("B", "mutual"),
     # B_long: both sides are bound, and both would rather keep it long.
     "grid_interconnection_agreement": ("B_long", GRID),
     # C: a quantity given for the treaty's length.
