@@ -210,7 +210,7 @@ REPLACE:agrarian_party = {
 				desc = te_party_centre
 				trigger = {
 					c:SWE ?= THIS
-					game_date >= 1957.1.1
+					game_date >= 1958.1.1
 				}
 			}
 			triggered_desc = {
@@ -2957,7 +2957,7 @@ REPLACE:conservative_party = {
 				desc = te_party_conservative_peoples
 				trigger = {
 					c:DEN ?= THIS
-					game_date >= 1915.1.1
+					game_date >= 1916.1.1
 				}
 			}
 			triggered_desc = {
@@ -2972,6 +2972,17 @@ REPLACE:conservative_party = {
 				trigger = {
 					c:FRA ?= THIS
 					game_date >= 2015.1.1
+					NOR = {
+						has_law_or_variant = law_type:law_monarchy
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_party_union_popular_movement
+				trigger = {
+					c:FRA ?= THIS
+					game_date >= 2002.1.1
 					NOR = {
 						has_law_or_variant = law_type:law_monarchy
 						has_law_or_variant = law_type:law_theocracy
@@ -3088,7 +3099,7 @@ REPLACE:conservative_party = {
 				desc = te_party_democratic_forum
 				trigger = {
 					c:HUN ?= THIS
-					game_date >= 1988.1.1
+					game_date >= 1987.1.1
 					NOT = {
 						has_law_or_variant = law_type:law_single_party_state
 					}
@@ -6827,7 +6838,7 @@ REPLACE:liberal_party = {
 				desc = party_liberal_democrats
 				trigger = {
 					c:GBR ?= THIS
-					game_date >= 1988.1.1
+					game_date >= 1989.1.1
 				}
 			}
 			triggered_desc = {
@@ -6989,7 +7000,7 @@ REPLACE:liberal_party = {
 				desc = party_social_democrats
 				trigger = {
 					c:POR ?= THIS
-					game_date >= 1974.1.1
+					game_date >= 1976.1.1
 					NOT = {
 						has_law_or_variant = law_type:law_single_party_state
 					}
@@ -10342,6 +10353,17 @@ REPLACE:religious_party = {
 				}
 			}
 			triggered_desc = {
+				desc = te_party_popular_democratic
+				trigger = {
+					c:FRA ?= THIS
+					game_date >= 1924.1.1
+					NOR = {
+						has_law_or_variant = law_type:law_monarchy
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			triggered_desc = {
 				desc = te_party_popular_liberal_action
 				trigger = {
 					c:FRA ?= THIS
@@ -11556,7 +11578,7 @@ REPLACE:socialist_party = {
 				desc = te_party_social_democratic_federation
 				trigger = {
 					c:GBR ?= THIS
-					game_date >= 1881.1.1
+					game_date >= 1884.1.1
 					NOT = {
 						any_interest_group = {
 							is_interest_group_type = ig_trade_unions
