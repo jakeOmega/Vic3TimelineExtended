@@ -854,6 +854,12 @@ class SystemsTest(unittest.TestCase):
         cls.known = {tag: nations.nation_techs(row) for tag, row in cls.rows.items()}
         cls.laws = {tag: nations.nation_laws(row) for tag, row in cls.rows.items()}
 
+    def test_replaced_vanilla_events_are_read_after_vanillas(self):
+        """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
+        stubs = [p for p in (MOD / "events").rglob("*.txt") if "retired_events" in p.name]
+        self.assertEqual([MOD / "events/00_te_late_start_retired_events.txt"], stubs)
+        self.assertEqual(20, stubs[0].read_text(encoding="utf-8-sig").count("always = no"))
+
     def test_remembered_living_standards_follow_the_incomes(self):
         with (MOD / "data" / "prewar_incomes.csv").open(encoding="utf-8") as f:
             wanted = {r["tag"]: round(0.6 * 17 * math.log(float(r["income_1938"]) / float(r["income_after"])) / math.log(23), 1)

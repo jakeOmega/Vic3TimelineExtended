@@ -22,8 +22,11 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    What armies and fleets use, from `data/forces/`, is part of that, so rerun this after a change there.
    A country's buildings may add no more value than its real income allows, less what its peasants grow
    (`Territory.output`), so jobs give way where the game's methods make too much for the workers a poor country had. The
-   rest work their own land. `data/measured.csv` corrects that by what the last test game made of the same files against
-   the calculator below: Japan came out a quarter richer than it said and China a sixth poorer. Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
+   rest work their own land. `data/measured.csv` corrects that by how rich the last test game showed each country beside
+   the United States, a month in and in July 1947: after the eighth, China and India build less and Canada more
+   (`measured`). In the table, `used` is the correction that game's files were built with, so replace all three
+   columns together. A country's companies get at least the works they need to stay open, and countries over 30 million
+   people have cotton mills whatever the balance says (`floors`). Countries under $7,000 a head (1990 dollars) may also run farms, mines and factories a step
    behind their newest method, which gives more people work for the same output.
    The balance is struck twice. The first shows how many buildings of a kind stand together in each state, and the
    second counts what economies of scale add to them (1% for each level past the first, up to 20 to 50) and what war
@@ -84,9 +87,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
 
 `tools/estimate_economy.py [TAG]...` works out from the written files what each market makes and uses, its prices, each
 country's GDP, and what each building earns over its costs at a wage tied to GDP per person. Run it after a change and
-before a test game: prices should sit near base, and few buildings should lose money. Set beside the seventh
-test game a month in, the big countries' GDP came within a fifth but for Japan's and Mexico's (`data/measured.csv`), and
-goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
+before a test game: prices should sit near base, and few buildings should lose money. Set beside the eighth
+test game a month in, the big countries' GDP came within a fifth but for Japan's, Canada's, Belgium's and Mexico's, and goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
 `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
@@ -94,6 +96,10 @@ stage, farms and food moderately, power little, and steel, engines, textiles, fu
 at all. A big difference is a warning, not a mistake in itself.
 
 ## Tuning after a test
+
+Rich small countries (Switzerland, Sweden, the Netherlands) come out poor in money, at half to four fifths of their real
+income beside America's, though their people live nearly as well as Americans do: their small markets are cheap. Better
+machines don't help, since they only leave Swedes without work.
 
 `debug.log` has a `TE_LATE_START census` line for every country on the first day, after a month and each half year until
 1948: GDP, wealth, standard of living, idle workers. The six biggest economies also log their prices and how full their

@@ -215,6 +215,15 @@ def places_in(text: str) -> list[Place]:
     return found
 
 
+def needed() -> Counter:
+    """{(country, building): the levels it needs for the companies that own nothing else to stay open}."""
+    found = Counter()
+    for c in picks():
+        if len(c.holdings) == 1 and c.holdings[0][0] == c.country:
+            found[c.holdings[0][:2]] += LEAST
+    return found
+
+
 def share_out(places: list[Place]) -> dict[str, Company]:
     """{type: company} for those that get enough levels to stay open: each picks in turn, from the highest score, first
     in its home state and then where most are."""

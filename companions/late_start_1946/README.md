@@ -123,9 +123,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
   the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
-- The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
-  on_actions file and more flags do the same for 116 of vanilla's 2,407 events, from
-  [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
+- `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
+  the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 
 The main mod's audits don't read this folder. To run them, copy `common/`, `events/` and `localization/` over a scratch
 copy of the repository and run `scripts/run_audits.py` there.

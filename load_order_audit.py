@@ -874,7 +874,7 @@ def render_report(result: AuditResult) -> str:
                    + "): one the mod's file leaves out is gone in game while ModState keeps it. "
                    "The snapshot doesn't list these files' keys, so only those the mod defines "
                    "are checked; with the game files all of them are.")
-    out.append("- `events/`: a duplicated event id keeps the copy read first, in an order of its "
+    out.append("- `events/`: a duplicated event id keeps the copy read last, in an order of its "
                "own (fact 6).")
     for folder, reason in result.not_covered:
         out.append(f"- `{folder}`: {reason}.")

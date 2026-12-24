@@ -1,9 +1,9 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Seven test games had run by December 23, 2026, none with a
-crash: the first through 1946, the others to August 1947. In the seventh, all late start self-checks were OK but
-`late_start_treasuries` and `late_start_monuments`. Both have been fixed since, and every country's buildings resized, which
-no game has shown yet. Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
+What only the game can show about `companions/late_start_1946`. Eight test games had run by December 24, 2026, none with a
+crash: the first through 1946, the others to August 1947. In the eighth, all 29 late start self-checks were OK. Since
+then buildings have been resized again, vanilla's retired events moved to one file, and three rulers kept from an early
+end, which no game has shown yet. Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
 
 ## How to run
 
@@ -44,8 +44,8 @@ beside the real incomes.
 
 - **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
   Peasants rise in every big country's first year as its subsistence farms fill.
-- **Incomes against the US.** The buildings were resized after the seventh game (`data/measured.csv`). China, India and
-  Japan should come out no more than about one and a half times too rich.
+- **Incomes against the US.** The buildings were resized after the eighth game (`data/measured.csv`). In February 1946
+  China should come out about 1.3 times too rich, India 1.15 and Japan 1.2 (1.46, 1.30 and 1.32 in the eighth game).
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
@@ -55,7 +55,7 @@ beside the real incomes.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
   India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
   the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
-- **Idle workers.** Half of Java's, and a quarter in the British zone and Kantō, had no work in the seventh game. Factories
+- **Idle workers.** In July 1947 of the eighth game, 11% in China, 18% in Indonesia and 14% in the British zone. Factories
   now go where people are left over, and `te_late_start_add_farmland` gives land for the rest. The `TE_LATE_START idle` lines
   say where any are left, and whether they have free farmland.
 - **Gold mines.** The Rand's are made by using up vanilla's gold fields (`force_resource_depletion`), which no game has tried.
@@ -70,9 +70,12 @@ beside the real incomes.
   the building model missed a demand.
 - **Vanilla's old events.** None of the technology firsts (`technology_events`, elevators, dynamite) in the first two years:
   the companion adds a false trigger to eight of vanilla's pools. None of the replaced events either (`marx_events.1`,
-  `technology_events.40`); the logs should have a `Duplicated event ID` line for each of the 20, with a
-  `zz_te_late_start_retired_events.txt` as the previous location. The other way round, vanilla's copy won, as 8 did in
-  the second test, before their stubs moved into vanilla's folders.
+  `technology_events.40`); the logs should have a `Duplicated event ID` line for each of the 20, with
+  `00_te_late_start_retired_events.txt` as the **new** location. The other way round, vanilla's copy won, as all 20 did
+  in games three to eight, and Hungary got a king.
+- **Companies.** Volkswagen, Pirelli, Pemex and the China Textile Industries Corporation exist, and none closes in the
+  first year.
+- **Leaders.** Stalin, Tildy and Ho still rule after a month: no `ruler lost` line for `RUS`, `HUN` or `VNM`.
 - **Canals.** Suez, Panama and Kiel are open to ships from the first day.
 - **Java.** No `demog_runaway` line for it: `te_late_start_add_farmland` gave it land.
 - **Armies.** `TE_LATE_START barracks OK` for the ten largest garrisons. In the first test they came out double (Henan 128

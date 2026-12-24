@@ -85,7 +85,7 @@ restates vanilla's, it is dead script in a first-wins folder.
 ## Not covered
 
 - Checked among the mod's own files only, since neither ModState nor the snapshot holds vanilla's keys there (with the game files a mod copy of a vanilla key is checked too): `common/scripted_effects`, `common/scripted_guis`, `common/scripted_triggers`.
-- `events/`: a duplicated event id keeps the copy read first, in an order of its own (fact 6).
+- `events/`: a duplicated event id keeps the copy read last, in an order of its own (fact 6).
 - `common/defines`: per-key values, not entries.
 - `common/history`: history blocks are effects that all run; ModState doesn't parse them.
 - `common/named_colors`: entries sit inside a wrapper block every file repeats; ModState doesn't parse it.
