@@ -419,17 +419,16 @@ class Mod:
                                     for n, d in self.defs[kind].items() if pat.match(n)]
         return hit
 
-    def summary(self, d: Def) -> tuple[frozenset, frozenset, frozenset, frozenset]:
-        """(reads, writes, guards, scopes): the variable names `d` could read,
-        write and test with `has_variable` / `exists`, and the saved scopes it
-        names, through what it calls, as written (a name may hold `$PARAM$`s).
+    def summary(self, d: Def) -> tuple[frozenset, frozenset, frozenset]:
+        """(reads, writes, guards): the variable names `d` could read, write
+        and test with `has_variable` / `exists`, through what it calls, as
+        written (a name may hold `$PARAM$`s).
         A call through a parameterised name adds `$`, which matches anything."""
         memo = self.__dict__.setdefault("_summary", {})
         key = (d.kind, d.name)
         if key in memo:
             return memo[key]
-        memo[key] = (frozenset(),) * 4  # a cycle adds nothing more
-        scopes: set[str] = set()
+        memo[key] = (frozenset(),) * 3  # a cycle adds nothing more
         reads: set[str] = set()
         writes: set[str] = set()
         guards: set[str] = set()
@@ -455,8 +454,6 @@ class Mod:
                 for t in toks:
                     if not t:
                         continue
-                    if "scope:" in t:
-                        scopes.update(m.group(1) for m in re.finditer(r"scope:([A-Za-z0-9_$]+)", t))
                     if "var:" in t:
                         names = [m.group(1) for m in re.finditer(r"var:([A-Za-z0-9_$\-]+)", t)]
                         reads.update(names)
@@ -464,7 +461,6 @@ class Mod:
                             guards.update(names)
                     if "$" in t:
                         if "var:" not in t:
-                            scopes.add("$")
                             if t != toks[0]:
                                 # A value: whatever the argument is (a `var:`,
                                 # a script value), kept as written.
@@ -474,11 +470,10 @@ class Mod:
                                 # name's pattern fits.
                                 for sub in self._fitting(t):
                                     if sub is not d:
-                                        r, w, g, sc = self.summary(sub)
+                                        r, w, g = self.summary(sub)
                                         reads |= r
                                         writes |= w
                                         guards |= g
-                                        scopes |= sc
                             elif c[0] == "scalar":
                                 # `$EFFECT$ = yes`: whatever a caller names.
                                 reads.add("$")
@@ -490,12 +485,11 @@ class Mod:
                     for kind in ("effect", "trigger", "value"):
                         sub = self.defs[kind].get(t)
                         if sub is not None and sub is not d:
-                            r, w, g, sc = self.summary(sub)
+                            r, w, g = self.summary(sub)
                             reads |= r
                             writes |= w
                             guards |= g
-                            scopes |= sc
-        res = (frozenset(reads), frozenset(writes), frozenset(guards), frozenset(scopes))
+        res = (frozenset(reads), frozenset(writes), frozenset(guards))
         memo[key] = res
         return res
 
@@ -937,6 +931,68 @@ class _Read:
     kept: bool = False  # other code keeps the name set (the kept pass only)
 
 
+class _Aliases:
+    """The saved scopes a walk has named so far: name -> scope id.
+
+    Each open call records which names it looked up before setting them itself (`reads`: name -> what it found, None
+    when unset) and which it set (`writes`). A finished call's walk then holds for any later one that finds the same
+    under the names it read, whatever other scopes that caller has saved."""
+
+    __slots__ = ("now", "frames")
+
+    def __init__(self):
+        self.now: dict[str, str] = {}
+        self.frames: list[tuple[dict, dict]] = [({}, {})]
+
+    def get(self, name: str, default=None):
+        found = self.now.get(name)
+        reads, writes = self.frames[-1]
+        if name not in writes and name not in reads:
+            reads[name] = found
+        return default if found is None else found
+
+    def __setitem__(self, name: str, sid: str) -> None:
+        self.now[name] = sid
+        self.frames[-1][1][name] = sid
+
+    def open(self) -> None:
+        self.frames.append(({}, {}))
+
+    def close(self) -> tuple[dict, dict]:
+        """End the innermost call. Returns its (reads, writes); `replay` hands them to the caller."""
+        return self.frames.pop()
+
+    def replay(self, reads: dict, writes: dict) -> None:
+        """Do to the open call what a finished one did: its lookups are the caller's too, and so are its scopes."""
+        mine, set_here = self.frames[-1]
+        for name, found in reads.items():
+            if name not in set_here and name not in mine:
+                mine[name] = found
+        self.now.update(writes)
+        set_here.update(writes)
+
+
+class _Walks:
+    """The finished walks of one call (same definition, arguments and scope), told apart by the saved scopes each
+    looked up: {names read: {what they held: walk}}. A call has few distinct sets of names, so a lookup is short."""
+
+    __slots__ = ("by_names",)
+
+    def __init__(self):
+        self.by_names: dict[tuple, dict[tuple, tuple]] = {}
+
+    def find(self, aliases: _Aliases):
+        for names, walks in self.by_names.items():
+            hit = walks.get(tuple(map(aliases.now.get, names)))
+            if hit is not None:
+                return hit
+        return None
+
+    def add(self, reads: dict, walk: tuple) -> None:
+        names = tuple(sorted(reads))
+        self.by_names.setdefault(names, {})[tuple(reads[n] for n in names)] = walk
+
+
 class Walker:
     """One root's ordered walk. `include_kept` walks the names other code
     keeps set as if nothing kept them, marking their reads `kept`: `--root`'s
@@ -1112,27 +1168,27 @@ class Walker:
             return None
         rkey = ("relevant", d.kind, d.name, ctx, tuple(sorted((k, v[0]) for k, v in params.items())))
         relevant = self.cache.get(rkey)
-        reads, writes, guards, named = self.mod.summary(d)
+        reads, writes, guards = self.mod.summary(d)
         if relevant is None:
             relevant = self.cache[rkey] = self._relevant(
                 reads, writes, guards if ctx != "effect" else (), params)
         if not relevant:
             return None  # it can neither read, write nor test a name nothing keeps
-        # The call is walked once for its arguments, scope and the scopes named
-        # so far, from an empty frame, across roots (a refresh many options
-        # call is walked once). What it reads but did not write itself is
-        # checked here against what the caller wrote before the call.
-        if any("$" in n for n in named):
-            aliases = frozenset(st["aliases"].items())
-        else:
-            aliases = frozenset((k, v) for k, v in st["aliases"].items() if k in named)
-        key = (d.kind, d.name, ctx, tuple(sorted(params.items())), st["scopes"], aliases,
+        # The call is walked once for its arguments, scope and the saved scopes
+        # it looks up, from an empty frame, across roots (a refresh many
+        # options call is walked once). What it reads but did not write itself
+        # is checked here against what the caller wrote before the call.
+        aliases = st["aliases"]
+        key = (d.kind, d.name, ctx, tuple(sorted(params.items())), st["scopes"],
                st.get("read_kind"), bool(st.get("creating")), bool(st.get("no_guard")))
-        hit = self.cache.get(key)
+        walks = self.cache.get(key)
+        if walks is None:
+            walks = self.cache[key] = _Walks()
+        hit = walks.find(aliases)
         base_chain = st["chain"]
         if hit is None:
             n_reads = len(self.reads)
-            before_alias = dict(st["aliases"])
+            aliases.open()
             sub = self._fork(st)
             sub.update(params=params, stack=st["stack"] + (d.name,), chain=(d.name,), file=d.file,
                        sets={}, removed=set(), ext=[], guarded=set())
@@ -1143,14 +1199,14 @@ class Walker:
                 result = None
             else:
                 result = self.trigger_and(d.node.children, sub)
-            alias_delta = {k: v for k, v in st["aliases"].items() if before_alias.get(k) != v}
+            looked_up, saved = aliases.close()
             inner = self.reads[n_reads:]
             del self.reads[n_reads:]
             # A scripted trigger's own guards hold for the caller's block too.
             guards = frozenset(sub["guarded"]) if ctx != "effect" else frozenset()
-            hit = (inner, sub["ext"], sub["sets"], sub["removed"], alias_delta, result, guards)
-            self.cache[key] = hit
-        inner, ext, added, removed, alias_delta, result, guards = hit
+            hit = (inner, sub["ext"], sub["sets"], sub["removed"], looked_up, saved, result, guards)
+            walks.add(looked_up, hit)
+        inner, ext, added, removed, looked_up, saved, result, guards = hit
         # A read inside a script value is reported where the value is named:
         # the one place a guard or a review can go (the value's own lines are
         # shared, and often generated).
@@ -1169,7 +1225,7 @@ class Walker:
                 new.setdefault(k, v)
             st["sets"] = new
             st["removed"] = (st["removed"] - set(added)) | removed
-        st["aliases"].update(alias_delta)
+        aliases.replay(looked_up, saved)
         if guards and not st.get("no_guard"):
             st["guarded"] |= guards
         return result
@@ -1201,7 +1257,7 @@ class Walker:
             if n in pool:
                 return True
             d = self.mod.defs["value"].get(n)
-            if d is not None and n not in seen and self._relevant(*self.mod.summary(d)[:3], {}, seen | {n}):
+            if d is not None and n not in seen and self._relevant(*self.mod.summary(d), {}, seen | {n}):
                 return True
         return False
 
@@ -1215,7 +1271,9 @@ class Walker:
                     out[c[1]] = st["params"][m.group(1)]  # forwarded: keep the first origin
                 else:
                     v, _o = self._sub(val, st["params"])
-                    out[c[1]] = (v, st["file"], c[4])
+                    # Where it was passed only matters for a variable read (`_sub`'s origin). Left out otherwise, so
+                    # calls that pass the same values share one walk wherever they stand.
+                    out[c[1]] = (v, st["file"], c[4]) if v is not None and "var:" in v else (v, None, None)
         return out
 
     def _value_names(self, value, line, st) -> None:
@@ -1482,7 +1540,7 @@ class Walker:
         no read in its walk can follow a write, so it needs no walk."""
         node = vga.Node(None, None, root.line)
         node.children = list(root.node.children) + (list(root.after.children) if root.after else [])
-        _r, writes, _g, _s = self.mod.summary(Def("root", f"{root.file}:{root.line}", root.file, node))
+        _r, writes, _g = self.mod.summary(Def("root", f"{root.file}:{root.line}", root.file, node))
         pool = self.pool
         for n in writes:
             if n == "$" or ("$" in n and self._fits_pool(n)) or n in pool:
@@ -1491,7 +1549,7 @@ class Walker:
 
     def walk(self, root: Root) -> None:
         st = {
-            "sets": {}, "scopes": (ROOT_SCOPE,), "aliases": {}, "params": {},
+            "sets": {}, "scopes": (ROOT_SCOPE,), "aliases": _Aliases(), "params": {},
             "stack": (), "chain": (), "file": root.file, "removed": set(), "ext": None,
             "guarded": set(),
         }

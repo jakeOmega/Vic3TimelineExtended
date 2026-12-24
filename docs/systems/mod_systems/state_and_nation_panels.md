@@ -126,7 +126,7 @@ Names with no effect, picked by law, language or faith, each with a neutral defa
 | `te_space_agency_name` | The Space Race tab's Program row, Found a Space Program, the station proposal |
 | `te_crew_word`, `te_crew_word_plural` | The space events and modifier descriptions. The Astronaut kind of Luminary keeps its word |
 | `te_cultural_institute_name` | The institute's notifications and the Soft Power section. Every name must follow "a"; the diplomatic action itself stays Cultural Institute |
-| `ch_exported_model_style`, `ch_country_model_style` | The leading power's model tooltip; `cultural_hegemony.17` to `.20`. The fifteen model codes don't change |
+| `ch_exported_model_style`, `ch_country_model_style` | The leading power's model tooltip; `cultural_hegemony.17` to `.20`. The model codes don't change |
 | `te_radio_line` | `covert_warfare.1`, for an exposed Influence Campaign only: the station's name, by the operator's political model |
 | `ch_we_event_name`, `ch_we_fair_this_name` (`ch_world_event_custom_loc.txt`) | A World's Fair's own name, from `ch_we_fair_kind` ([Cultural Hegemony](cultural_hegemony.md)) |
 | `te_imperial_summit_name` | `te_pb_summit.1`'s Sovereign Empire option; the modifier stays Imperial Conference |

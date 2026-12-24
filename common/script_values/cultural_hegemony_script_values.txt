@@ -1866,6 +1866,14 @@ ch_model_share_developmentalist_junta_display = {
 	}
 }
 
+ch_model_share_corpocratic_display = {
+	value = 0
+	if = {
+		limit = { has_global_variable = ch_ideology_corpocratic_share }
+		add = global_var:ch_ideology_corpocratic_share
+	}
+}
+
 ch_model_share_fascist_display = {
 	value = 0
 	if = {
@@ -1967,9 +1975,15 @@ ch_model_pie_cum_14_display = {
 }
 
 ch_model_pie_cum_15_display = {
-	value = ch_model_share_fascist_display
+	value = ch_model_share_corpocratic_display
 	divide = 100
 	add = ch_model_pie_cum_14_display
+}
+
+ch_model_pie_cum_16_display = {
+	value = ch_model_share_fascist_display
+	divide = 100
+	add = ch_model_pie_cum_15_display
 }
 
 

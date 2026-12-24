@@ -1,0 +1,19 @@
+# Legislature: play-test
+
+The elected chamber (`docs/systems/mod_systems/legislature.md`). It is off: set `te_leg_on` in `common/scripted_triggers/te_legislature_triggers.txt` to `always = yes` first. Nothing here was run in game before merging.
+
+## Self-checks
+
+| Line in `debug.log` | When | OK means | BROKEN means | Fallback |
+|---|---|---|---|---|
+| `TE_SELF_CHECK … legislature_seats` | the first chamber counted, in the first month | the groups' seats add up to within 8 of the target | the weights or the cube root don't compute | read the two numbers on the line; store the size before the groups' seats |
+| `TE_SELF_CHECK … legislature_early_election` | a fortnight after the feature first calls an election | the call opened a campaign | `call_election = { months = 6 }` doesn't start one | call it with fewer months |
+
+No second line means nobody called an early election: dissolve a chamber to see it.
+
+## Look for
+
+- **A staked bill that passes.** The country should gain Confidence Upheld and keep its government. Confidence Lost, or an election six months later, means the end hook ran before the pass hook.
+- **One division at a time.** Whip, strike a deal and stake confidence on one paused day: the country's modifiers should list Division in the Chamber once.
+- **A civil war's winner.** Its chamber should have seats on the groups within a month.
+- **The switch off again.** Load a save with a chamber after setting `te_leg_on` back to `no`: a month later no `te_leg_` modifier is left.

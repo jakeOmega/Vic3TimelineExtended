@@ -1,6 +1,6 @@
 """Generate the Cultural Hegemony political-model pie-chart textures.
 
-The journal entry's "Political models" section draws its pie as fifteen stacked
+The journal entry's "Political models" section draws its pie as sixteen stacked
 `progresspie` widgets, one per model, each filled to that model's cumulative
 share. A progresspie paints frame 1 of its texture as the unfilled background
 and frame 2 as the fill, and vanilla colours a pie by baking the colour into
@@ -17,7 +17,7 @@ The colours were chosen with the dataviz skill's palette validator against the
 dark journal-entry panel, and the ORDER is the pie's clockwise slice order
 (`MODELS` below, mirrored in cultural_hegemony_script_values.txt): every pair of
 neighbouring slices, including the wrap-around, clears CVD dE 8 and
-normal-vision dE 15. "Other" is grey on purpose. Fifteen categories are too
+normal-vision dE 15. "Other" is grey on purpose. Sixteen categories are too
 many for colour alone, so the legend's names and percentages carry identity.
 
 The UN overview's member-share pies use a pair of their own in the same
@@ -71,6 +71,7 @@ MODELS: tuple[tuple[str, str], ...] = (
     ("liberal", "#b68b16"),
     ("reactionary", "#2460a8"),
     ("developmentalist_junta", "#4ea253"),
+    ("corpocratic", "#8ae6c5"),
     ("fascist", "#8e4c2c"),
 )
 

@@ -11,6 +11,7 @@ the variables set already, is left alone. `python3 -m unittest` does not read
 this file: set the variables yourself there, or use `scripts/preflight.py`.
 """
 import functools
+import gc
 import os
 import shutil
 import tempfile
@@ -31,6 +32,15 @@ _DUMMY_ENV = {
 if not os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "paths.local.json")):
     for _key, _value in _DUMMY_ENV.items():
         os.environ.setdefault(_key, _value)
+
+
+# --- the garbage collector runs less often ----------------------------------------------------------------------------
+#
+# Tests build trees of the mod's script, and at Python's own threshold (a pass every 700 to 2,000 new objects) the
+# collector's passes over them were about an eighth of the suite's time (2026-12-24: eight large files, 238 s before,
+# 211 s after). A full pass still comes, so a file's dropped trees, which hold cycles, are still freed.
+
+gc.set_threshold(200_000, 10, 10)
 
 
 # --- a test class's, and a test file's, state goes when its last test is done -----------------------------------------

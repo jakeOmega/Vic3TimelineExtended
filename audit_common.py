@@ -24,6 +24,8 @@ Stdlib only, like `audit_registry`.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import gc
 import os
 import re
 from dataclasses import dataclass, field
@@ -260,6 +262,19 @@ def summary(result: AuditResult, **extra) -> dict:
     return out
 
 
+@contextlib.contextmanager
+def _no_gc():
+    """The cyclic garbage collector off for one audit, and back as it was. An audit builds large trees and keeps them,
+    and the collector's passes over them were up to half of a run (loc_coverage_audit: 34 s with it, 13 s without)."""
+    was_on = gc.isenabled()
+    gc.disable()
+    try:
+        yield
+    finally:
+        if was_on:
+            gc.enable()
+
+
 def cli_main(
     audit_fn: Callable[[argparse.Namespace], AuditResult],
     render: Callable[[AuditResult, argparse.Namespace], str | None] | None = None,
@@ -290,7 +305,8 @@ def cli_main(
         add_arguments(parser)
     args = parser.parse_args(argv)
     args.strict = args.strict or always_strict
-    result = audit_fn(args)
+    with _no_gc():
+        result = audit_fn(args)
     if render is not None:
         text = render(result, args)
         if text is not None:
