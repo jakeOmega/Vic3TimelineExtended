@@ -484,6 +484,10 @@ gui_state_hidden_modifier_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = te_pa_local_movement_corpocratic }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = te_pa_local_movement_transhumanist }
 		add = 1
 	}

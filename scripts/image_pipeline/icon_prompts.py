@@ -2053,6 +2053,9 @@ ICONS: dict[str, dict[str, dict]] = {
         "principle_regime_authoritarian_3": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
         "principle_regime_authoritarian_4": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
         "principle_regime_authoritarian_5": {"use": f"{_GI}/principles_icons/principle_regime_authoritarian_1.dds"},
+        # Shareholder Compact (2026-12-24): not rendered yet; the script uses vanilla's Companies icon.
+        # Prompt for the next render: "a stack of ornate engraved share certificates under a heavy gold seal
+        # stamp, a few gold coins beside it, no letters".
     },
     # The nine new basic industries, on vanilla basic_* icons until now (spec, mod placeholders audit).
     "company": {

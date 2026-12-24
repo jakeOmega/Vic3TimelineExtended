@@ -1,0 +1,44 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): on actions
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# Root = Country.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_jud_lc_pulse
+	}
+}
+
+te_jud_lc_pulse = {
+	effect = {
+		te_jud_lc_monthly = yes
+	}
+}
+
+on_yearly_pulse_country = {
+	on_actions = {
+		te_jud_lc_yearly
+	}
+}
+
+# 15% a year that a case is filed, where one can be (te_jud_lc_can_file, in every
+# event's trigger). The Gold Clause Case and The Seized Mills come only in a short
+# window, so they weigh more.
+te_jud_lc_yearly = {
+	random_events = {
+		chance_to_happen = 15
+		10 = te_jud_docket_events.1
+		10 = te_jud_docket_events.2
+		10 = te_jud_docket_events.3
+		40 = te_jud_docket_events.4
+		40 = te_jud_docket_events.5
+		10 = te_jud_docket_events.6
+		10 = te_jud_docket_events.7
+		10 = te_jud_docket_events.8
+		10 = te_jud_docket_events.9
+		10 = te_jud_docket_events.10
+		10 = te_jud_docket_events.11
+		10 = te_jud_docket_events.12
+	}
+}

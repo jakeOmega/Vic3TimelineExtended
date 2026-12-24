@@ -104,13 +104,21 @@ te_pa_fb_model_match = {
 				is_political_movement_type = movement_labor
 			}
 		}
+		AND = {
+			$WHO$ = { var:ch_model = 16 }
+			OR = {
+				is_political_movement_type = movement_corpocratic
+				is_political_movement_type = movement_anti_communist
+			}
+		}
 	}
 }
 
 # Political movement scope (PR 2). Its movement is one root's political model stands against (te_pa_fb_model_match's
-# families: the left against the authoritarian right and the crown; the authoritarian right and the crown against the
-# left and the liberals; the liberals against the authoritarian right and absolute monarchy). The technocratic and
-# developmental models stand against none.
+# families: the left against the authoritarian right, the crown and
+# the corpocratic; the authoritarian right and the crown against the
+# left and the liberals; the liberals against the authoritarian right and absolute monarchy; the corpocratic model
+# against the left). The technocratic and developmental models stand against none.
 te_pa_ub_model_clash = {
 	root = { has_variable = ch_model }
 	OR = {
@@ -121,6 +129,7 @@ te_pa_ub_model_clash = {
 				is_political_movement_type = movement_reactionary
 				is_political_movement_type = movement_corporatist
 				is_political_movement_type = movement_royalist_absolutist
+				is_political_movement_type = movement_corpocratic
 			}
 		}
 		AND = {
@@ -139,6 +148,15 @@ te_pa_ub_model_clash = {
 				is_political_movement_type = movement_fascist
 				is_political_movement_type = movement_reactionary
 				is_political_movement_type = movement_royalist_absolutist
+			}
+		}
+		AND = {
+			root = { var:ch_model = 16 }
+			OR = {
+				is_political_movement_type = movement_communist
+				is_political_movement_type = movement_anarchist
+				is_political_movement_type = movement_socialist
+				is_political_movement_type = movement_labor
 			}
 		}
 	}

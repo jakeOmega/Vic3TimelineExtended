@@ -950,6 +950,10 @@ te_jmap_lc_reform_str = {
 		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
 		min = var:te_pa_st_lc_movement_technocratic_str
 	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corpocratic } }
+		min = var:te_pa_st_lc_movement_corpocratic_str
+	}
 }
 te_jmap_lc_reform_n = {
 	value = 0
@@ -1011,6 +1015,10 @@ te_jmap_lc_reform_n = {
 	}
 	if = {
 		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
+		add = 1
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corpocratic } }
 		add = 1
 	}
 }
@@ -1093,6 +1101,10 @@ te_jmap_lc_stage = {
 	if = {
 		limit = { te_jmap_lc_here = { MV = movement_technocratic } }
 		if = { limit = { has_variable = te_pa_st_lc_movement_technocratic_stg } min = var:te_pa_st_lc_movement_technocratic_stg }
+	}
+	if = {
+		limit = { te_jmap_lc_here = { MV = movement_corpocratic } }
+		if = { limit = { has_variable = te_pa_st_lc_movement_corpocratic_stg } min = var:te_pa_st_lc_movement_corpocratic_stg }
 	}
 	if = {
 		limit = { te_jmap_lc_here = { MV = movement_transhumanist } }

@@ -42,7 +42,7 @@ from paradox_file_parser import ParadoxFileParser  # noqa: E402
 
 STANCE = {"strongly_approve": 2, "approve": 1, "neutral": 0, "disapprove": -1, "strongly_disapprove": -2}
 MOD_MOVEMENTS = ("movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_environmental",
-                 "movement_technocratic")
+                 "movement_technocratic", "movement_corpocratic")
 
 # Vanilla 1.15.1, game/common/ai_strategies/03_political_strategies.txt.
 AGENDAS = {

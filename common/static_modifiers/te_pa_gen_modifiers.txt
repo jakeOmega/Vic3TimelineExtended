@@ -20404,6 +20404,11 @@ te_pa_mvmoney_movement_technocratic = {
 	state_pop_support_movement_technocratic_mult = 0.25
 }
 
+te_pa_mvmoney_movement_corpocratic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_pop_support_movement_corpocratic_mult = 0.25
+}
+
 # Organizations' local branches (holding requests step 4, te_pa_lc_effects.txt): one state modifier a key,
 # te_pa_local_<key> (gen_private_actors.lc_keys), at strength 100 while its organization is Moderate or Militant: its
 # state's radicals from political movements lower and its movement's support there higher (private_actors_config.NUMBERS
@@ -20504,4 +20509,10 @@ te_pa_local_movement_technocratic = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_radicals_from_political_movements_mult = -0.1
 	state_pop_support_movement_technocratic_mult = 0.2
+}
+
+te_pa_local_movement_corpocratic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	state_radicals_from_political_movements_mult = -0.1
+	state_pop_support_movement_corpocratic_mult = 0.2
 }

@@ -1,0 +1,44 @@
+﻿namespace = te_legislature_events
+
+# The count, ten days after an election. No trigger: a delayed event whose
+# trigger is false when queued or when due is dropped.
+te_legislature_events.1 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { te_leg_should_sit = yes }
+			te_leg_count = yes
+			remove_variable = te_leg_called
+			if = {
+				limit = { enacting_any_law = yes }
+				te_leg_refresh = yes
+			}
+		}
+	}
+}
+
+# Self-check, once a game, a fortnight after the feature first called an
+# election: call_election six months out opens a campaign.
+te_legislature_events.5 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_leg_check_call }
+				te_holds_elections = yes
+			}
+			set_global_variable = te_leg_check_call
+			if = {
+				limit = { in_election_campaign = yes }
+				debug_log = "TE_SELF_CHECK OK legislature_early_election ([THIS.GetCountry.GetNameNoFormatting])"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN legislature_early_election ([THIS.GetCountry.GetNameNoFormatting]: no campaign a fortnight after call_election; docs/testing/legislature-playtest.md)"
+			}
+		}
+	}
+}

@@ -1,0 +1,76 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: on actions
+#  Design: docs/superpowers/specs/2026-12-24-legislature-design.md
+#  ROOT = the country in every hook here (te_ai_probe_on_actions.txt has the
+#  enactment hooks' order: the pass hook runs just before the end hook).
+# ======================================================================
+
+on_monthly_pulse_country = {
+	on_actions = { te_leg_monthly_on_action }
+}
+
+te_leg_monthly_on_action = {
+	trigger = {
+		OR = {
+			te_leg_on = yes
+			has_variable = te_leg_size
+		}
+	}
+	effect = { te_leg_monthly = yes }
+}
+
+on_yearly_pulse_country = {
+	on_actions = { te_leg_yearly_on_action }
+}
+
+te_leg_yearly_on_action = {
+	trigger = { te_leg_sits = yes }
+	effect = { te_leg_ai_consider_dissolving = yes }
+}
+
+# The count waits ten days for clout to take the votes in. The hidden event
+# has no trigger, so the queue can't drop it.
+on_election_campaign_end = {
+	on_actions = { te_leg_election_on_action }
+}
+
+te_leg_election_on_action = {
+	trigger = { te_leg_should_sit = yes }
+	effect = {
+		trigger_event = { id = te_legislature_events.1 days = 10 }
+	}
+}
+
+on_law_enactment_started = {
+	on_actions = { te_leg_bill_started_on_action }
+}
+
+te_leg_bill_started_on_action = {
+	trigger = { te_leg_sits = yes }
+	effect = {
+		# A mark left from an earlier bill (a civil war's winner inherits them).
+		if = {
+			limit = { has_variable = te_leg_bill }
+			te_leg_clear_marks = yes
+		}
+		te_leg_refresh = yes
+	}
+}
+
+on_law_enactment_pass = {
+	on_actions = { te_leg_bill_passed_on_action }
+}
+
+te_leg_bill_passed_on_action = {
+	trigger = { te_leg_sits = yes }
+	effect = { te_leg_bill_passed = yes }
+}
+
+on_law_enactment_ended = {
+	on_actions = { te_leg_bill_ended_on_action }
+}
+
+te_leg_bill_ended_on_action = {
+	trigger = { te_leg_sits = yes }
+	effect = { te_leg_bill_ended = yes }
+}

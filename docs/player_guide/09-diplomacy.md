@@ -401,7 +401,7 @@ absorbs at most one such nation a year.
 
 ## Power bloc principles and identities
 
-The mod adds three identities, thirty principle groups, and tiers IV and V to
+The mod adds three identities, thirty-one principle groups, and tiers IV and V to
 every base-game group. A bloc can hold five mandates instead of three.
 
 Each tier's effects are the complete list for that tier: tier V replaces tier IV
@@ -558,6 +558,7 @@ has.
 | Concert of Crowns | Absolutist or Constitutional Monarchist | Legitimacy, a legitimacy floor, prestige, influence. | Prestige. |
 | Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. | Influence. |
 | Order and Stability | Reactionary / Authoritarian, either junta | Milder turmoil, cheaper suppression, fewer radicals and agitators, a legitimacy floor. | Extra bloc cohesion. |
+| Shareholder Compact | Corpocratic | Industrialists' clout, capitalists invest a little more of their income, trade advantage. People gain and lose loyalty faster as living standards change. | Company throughput, slightly cheaper Favor requests to firms. |
 
 Three rare leaders get a special form of their group instead. The bloc moves
 to it, and back, by itself.
@@ -570,8 +571,9 @@ to it, and back, by itself.
 
 From tier III every group also adds bloc cohesion, and the leader can impose
 its Governance Principles on members, and at tier V its Distribution of Power,
-rights an Ideological Union already has. National Rebirth adds Citizenship and
-Community of the Faithful adds Church and State. National Rebirth's support for
+rights an Ideological Union already has. National Rebirth and
+Shareholder Compact add Citizenship and Community of the Faithful adds Church and
+State. National Rebirth's support for
 the fascist movement reaches every member, so it pulls members that are not yet
 fascist toward it.
 
@@ -580,7 +582,7 @@ fascist toward it.
 Every base-game group, from Construction to Maritime Supremacy, gains tiers IV
 and V, and the new groups' last tiers work the same way. Each needs the bloc
 leader to have researched a particular technology, all but one of them from the
-mod's eras. Mass Media opens tier IV of eighteen groups, Combined Arms of the four
+mod's eras. Mass Media opens tier IV of nineteen groups, Combined Arms of the four
 military ones, Globalization tier V of six. The principle's tooltip names its
 technology.
 

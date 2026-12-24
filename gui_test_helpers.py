@@ -712,19 +712,10 @@ def _rendered(text):
     return "".join(out) + text[last:]
 
 
-def printed_keys(text, calls, _seen=None):
-    """The loc keys a script block's tooltip may print: each
-    `custom_tooltip = <key>`, `custom_tooltip_no_bullet = <key>` and
-    `text = <key>` it renders (_rendered), and those of the scripted effects
-    and triggers it calls (calls: name -> body; `= yes`, `= no`, whose lines
-    print negated, or `= { ... }`), all the way down, a call's `$X$`
-    arguments filled in. It errs wide otherwise: a line under an `if`
-    whose `limit` never holds counts, and so does a call in a `limit`. A key
-    that still holds a `$X$` (a call that leaves the argument out) is kept as
-    written: loc_keys_of matches it against the loc."""
-    seen = set() if _seen is None else _seen
+def _printed_here(text, calls):
+    """What one block prints itself, and the calls it makes: (its keys, {(name, args)}), args a sorted tuple."""
     text = _rendered(text)
-    out = set(_PRINTS.findall(text))
+    made = set()
     for m in _SCRIPT_CALL.finditer(text):
         name = m.group(1)
         if name not in calls:
@@ -733,13 +724,38 @@ def printed_keys(text, calls, _seen=None):
         if m.group(2) == "{":
             inner = text[m.end():_close(text, m.end() - 1)]
             args = tuple(sorted((k, v.strip('"')) for k, v in _SCRIPT_ARG.findall(own_props(inner))))
-        if (name, args) in seen:
-            continue
-        seen.add((name, args))
-        callee = calls[name]
-        for k, v in args:
-            callee = callee.replace(f"${k}$", v)
-        out |= printed_keys(callee, calls, seen)
+        made.add((name, args))
+    return frozenset(_PRINTS.findall(text)), frozenset(made)
+
+
+def printed_keys(text, calls, known=None):
+    """The loc keys a script block's tooltip may print: each
+    `custom_tooltip = <key>`, `custom_tooltip_no_bullet = <key>` and
+    `text = <key>` it renders (_rendered), and those of the scripted effects
+    and triggers it calls (calls: name -> body; `= yes`, `= no`, whose lines
+    print negated, or `= { ... }`), all the way down, a call's `$X$`
+    arguments filled in. It errs wide otherwise: a line under an `if`
+    whose `limit` never holds counts, and so does a call in a `limit`. A key
+    that still holds a `$X$` (a call that leaves the argument out) is kept as
+    written: loc_keys_of matches it against the loc.
+
+    known: a dict the caller keeps for the same `calls`, where each call's own
+    keys and calls are remembered ((name, args) -> _printed_here), so many
+    blocks that share helpers read each once."""
+    known = {} if known is None else known
+    keys, todo = _printed_here(text, calls)
+    out, seen, todo = set(keys), set(todo), list(todo)
+    while todo:
+        name, args = call = todo.pop()
+        if call not in known:
+            callee = calls[name]
+            for k, v in args:
+                callee = callee.replace(f"${k}$", v)
+            known[call] = _printed_here(callee, calls)
+        keys, made = known[call]
+        out |= keys
+        todo += made - seen
+        seen |= made
     return out
 
 
@@ -767,7 +783,7 @@ class ScriptedGuis:
         self.calls = dict(_script_blocks(root, "scripted_triggers")) if root else {}
         for name, body in (_script_blocks(root, "scripted_effects") if root else {}).items():
             self.calls[name] = self.calls[name] + "\n" + body if name in self.calls else body
-        self._printed, self._keys = {}, {}
+        self._printed, self._keys, self._known = {}, {}, {}
 
     def part(self, name, method):
         """The text of the block a tooltip function renders (SCRIPTED_TOOLTIP):
@@ -784,7 +800,8 @@ class ScriptedGuis:
     def printed(self, name, method="ExecuteTooltip"):
         """What scripted GUI `name`'s tooltip prints (printed_keys of its part)."""
         if (name, method) not in self._printed:
-            self._printed[(name, method)] = frozenset(printed_keys(self.part(name, method), self.calls))
+            self._printed[(name, method)] = frozenset(printed_keys(self.part(name, method), self.calls,
+                                                                    self._known))
         return self._printed[(name, method)]
 
     def keys(self, name, method, loc):
