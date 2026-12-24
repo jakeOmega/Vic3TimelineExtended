@@ -242,6 +242,8 @@ KEEP_IN_LIST = {
     "covert_*": "a foreign operation's effect, while it runs: All Modifiers, among the timed ones, is where a "
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
                 "with the timed covert_destabilization_general",
+    "te_jud_lc_*": "the landmark docket: each precedent's effects are on the National Politics tab's Landmark Cases "
+                   "section, and it is switched off (te_jud_landmark_docket_on)",
     "gm_name_carrier_slot": "transient: while a monument's naming box is open",
     "cheaty": "debug",
     "ch_debug_funding_cap": "debug",

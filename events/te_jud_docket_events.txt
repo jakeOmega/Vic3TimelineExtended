@@ -1,0 +1,1498 @@
+﻿namespace = te_jud_docket_events
+
+# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): events
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# .1-.12, a case is filed. The court will rule in a year (te_jud_lc_monthly), by
+# te_jud_lc_lean and not by the player's choice: the options are the government's
+# brief. Each case comes once per country: te_jud_lc_side_<key> is kept for good.
+# A case that became moot was never ruled on, and may be filed again, so there is no
+# fire_only_once. .20 and .21 are the ruling, for every case.
+
+te_jud_docket_events.1 = { # strike
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.1.t
+	desc = te_jud_docket_events.1.d
+	flavor = te_jud_docket_events.1.f
+
+	event_image = { video = "asia_union_leader" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_strike }
+		te_jud_lc_subject_strike = yes
+		has_technology_researched = railways
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 1 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.1.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_trade_unions ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.1.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.2 = { # dossier
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.2.t
+	desc = te_jud_docket_events.2.d
+	flavor = te_jud_docket_events.2.f
+
+	event_image = { video = "unspecific_military_parade" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_dossier }
+		te_jud_lc_subject_dossier = yes
+		ig:ig_armed_forces ?= { is_marginal = no }
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 2 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.2.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.2.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.2.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.3 = { # trust
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.3.t
+	desc = te_jud_docket_events.3.d
+	flavor = te_jud_docket_events.3.f
+
+	event_image = { texture = "gfx/event_pictures/industrial_monopoly.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_trust }
+		te_jud_lc_subject_trust = yes
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 3 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.3.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.3.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.4 = { # gold
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.4.t
+	desc = te_jud_docket_events.4.d
+	flavor = te_jud_docket_events.4.f
+
+	event_image = { texture = "gfx/event_pictures/banking_boardroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_gold }
+		te_jud_lc_subject_gold = yes
+		has_variable = te_jud_lc_metal
+		te_jud_lc_metal_months <= 120
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 4 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.4.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_rural_folk ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.4.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_rural_folk ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.4.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.5 = { # seizure
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.5.t
+	desc = te_jud_docket_events.5.d
+	flavor = te_jud_docket_events.5.f
+
+	event_image = { texture = "gfx/event_pictures/home_front_factory.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_seizure }
+		te_jud_lc_subject_seizure = yes
+		is_at_war = yes
+		NOT = { has_law = law_type:law_command_economy }
+		NOT = { has_law = law_type:law_cooperative_ownership }
+		any_scope_building = { is_building_type = building_steel_mill }
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 5 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.5.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.5.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.5.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.6 = { # schools
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.6.t
+	desc = te_jud_docket_events.6.d
+	flavor = te_jud_docket_events.6.f
+
+	event_image = { video = "ip3_village_school" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_schools }
+		te_jud_lc_subject_schools = yes
+		te_jud_court_can_strike_laws = yes
+		has_technology_researched = civil_rights_movement
+		has_law = law_type:law_public_schools
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 6 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.6.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.6.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_petty_bourgeoisie ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.6.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_petty_bourgeoisie ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.6.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.7 = { # archive
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.7.t
+	desc = te_jud_docket_events.7.d
+	flavor = te_jud_docket_events.7.f
+
+	event_image = { texture = "gfx/event_pictures/program_scandal_newsroom.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_archive }
+		te_jud_lc_subject_archive = yes
+		has_technology_researched = mass_media
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 7 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.7.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.7.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.7.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.7.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.8 = { # title
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.8.t
+	desc = te_jud_docket_events.8.d
+	flavor = te_jud_docket_events.8.f
+
+	event_image = { video = "africa_prosperous_farm" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_map.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_title }
+		te_jud_lc_subject_title = yes
+		has_technology_researched = civil_rights_movement
+		any_scope_state = {
+			is_incorporated = yes
+			save_temporary_scope_as = te_jud_lc_land
+			any_scope_pop = {
+				pop_acceptance < acceptance_status_4
+				culture = {
+					NOT = { is_primary_culture_of = ROOT }
+					has_homeland = scope:te_jud_lc_land
+				}
+			}
+		}
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 8 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.8.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.8.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.8.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.8.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.9 = { # climate
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.9.t
+	desc = te_jud_docket_events.9.d
+	flavor = te_jud_docket_events.9.f
+
+	event_image = { texture = "gfx/event_pictures/climate_flooding_city.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_climate }
+		te_jud_lc_subject_climate = yes
+		has_technology_researched = environmental_movement
+		gw_felt_temperature_signed >= 1
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 9 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.9.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.9.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.9.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.9.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.10 = { # warrant
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.10.t
+	desc = te_jud_docket_events.10.d
+	flavor = te_jud_docket_events.10.f
+
+	event_image = { texture = "gfx/event_pictures/surveillance_cameras_cityscape.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_warrant }
+		te_jud_lc_subject_warrant = yes
+		has_technology_researched = cellular_networks
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 10 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.10.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.10.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_armed_forces ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.10.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_armed_forces ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.10.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.11 = { # formula
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.11.t
+	desc = te_jud_docket_events.11.d
+	flavor = te_jud_docket_events.11.f
+
+	event_image = { texture = "gfx/event_pictures/algorithmic_governance_office.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_formula }
+		te_jud_lc_subject_formula = yes
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 11 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.11.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.11.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.11.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_intelligentsia ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Lean on the judges
+		name = te_jud_docket_events.11.e
+		custom_tooltip = {
+			text = te_jud_lc_brief_lean_tt
+			set_variable = { name = te_jud_lc_brief value = 3 }
+		}
+		custom_tooltip = {
+			text = te_jud_spend_medium_tt
+			te_jud_spend = { AMOUNT = 10 }
+		}
+		ig:ig_intelligentsia ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+te_jud_docket_events.12 = { # shift
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.12.t
+	desc = te_jud_docket_events.12.d
+	flavor = te_jud_docket_events.12.f
+
+	event_image = { texture = "gfx/event_pictures/automation_displacement.dds" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	trigger = {
+		te_jud_lc_can_file = yes
+		NOT = { has_variable = te_jud_lc_side_shift }
+		te_jud_lc_subject_shift = yes
+		has_variable = te_ap_disp_pool
+		var:te_ap_disp_pool > 0
+	}
+
+	immediate = {
+		te_jud_lc_file = { ID = 12 }
+	}
+
+	option = { # Leave it to the judges
+		name = te_jud_docket_events.12.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_jud_lc_brief_none_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 1
+			}
+		}
+	}
+
+	option = { # Argue against the claim
+		name = te_jud_docket_events.12.b
+		custom_tooltip = {
+			text = te_jud_lc_brief_against_tt
+			set_variable = { name = te_jud_lc_brief value = 1 }
+		}
+		ig:ig_trade_unions ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { ig:ig_industrialists ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Argue for the claim
+		name = te_jud_docket_events.12.c
+		custom_tooltip = {
+			text = te_jud_lc_brief_for_tt
+			set_variable = { name = te_jud_lc_brief value = 2 }
+		}
+		ig:ig_industrialists ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { ig:ig_trade_unions ?= { is_in_government = yes } }
+				add = 3
+			}
+		}
+	}
+}
+
+# The claim is upheld. A court that can strike down laws can be defied (a claim
+# against the state) or packed; a statute can answer a court that can't, or a
+# ruling between private parties. The other side of a ruling answered by statute or
+# defied is in force for ten years, a precedent for twenty.
+te_jud_docket_events.20 = {
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.20.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 2 }
+				desc = te_jud_docket_events.20.d_dossier
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 3 }
+				desc = te_jud_docket_events.20.d_trust
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 4 }
+				desc = te_jud_docket_events.20.d_gold
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 5 }
+				desc = te_jud_docket_events.20.d_seizure
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 6 }
+				desc = te_jud_docket_events.20.d_schools
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 7 }
+				desc = te_jud_docket_events.20.d_archive
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 8 }
+				desc = te_jud_docket_events.20.d_title
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 9 }
+				desc = te_jud_docket_events.20.d_climate
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 10 }
+				desc = te_jud_docket_events.20.d_warrant
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 11 }
+				desc = te_jud_docket_events.20.d_formula
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 12 }
+				desc = te_jud_docket_events.20.d_shift
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_jud_docket_events.20.d_strike
+			}
+		}
+	}
+	flavor = te_jud_docket_events.20.f
+
+	event_image = { video = "middleeast_courtroom_upheaval" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_jud_lc_case
+		var:te_jud_lc_ruled ?= 1
+	}
+
+	immediate = {
+		te_jud_lc_save_groups = yes
+	}
+
+	option = { # We will abide by the ruling
+		name = te_jud_docket_events.20.a
+		default_option = yes
+		custom_tooltip = te_jud_lc_precedent_tt
+		te_jud_lc_preview = { SIDE = up }
+		custom_tooltip = {
+			text = te_jud_gain_3_tt
+			te_jud_gain = { AMOUNT = 3 }
+		}
+		te_jud_lc_leaned_price = yes
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 1 MONTHS = 240 }
+		}
+		ai_chance = {
+			base = 5
+			modifier = {
+				trigger = { te_holds_elections = yes }
+				add = 3
+			}
+		}
+	}
+
+	option = { # Change the law the court applied
+		name = te_jud_docket_events.20.b
+		trigger = {
+			OR = {
+				NOT = { te_jud_lc_state_case = yes }
+				NOT = { te_jud_court_can_strike_laws = yes }
+			}
+		}
+		custom_tooltip = te_jud_lc_statute_tt
+		te_jud_lc_preview = { SIDE = no }
+		if = {
+			limit = { has_modifier = te_jud_lc_statute }
+			remove_modifier = te_jud_lc_statute
+		}
+		add_modifier = { name = te_jud_lc_statute years = 5 is_decaying = yes }
+		scope:te_jud_lc_for ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		te_jud_lc_leaned_price = yes
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 4 MONTHS = 120 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					authority > 500
+					scope:te_jud_lc_against ?= { is_in_government = yes }
+				}
+				add = 4
+			}
+		}
+	}
+
+	option = { # Defy the court
+		name = te_jud_docket_events.20.c
+		trigger = {
+			te_jud_lc_state_case = yes
+			te_jud_court_can_strike_laws = yes
+		}
+		custom_tooltip = te_jud_lc_defied_tt
+		te_jud_lc_preview = { SIDE = no }
+		custom_tooltip = {
+			text = te_jud_spend_large_tt
+			te_jud_spend = { AMOUNT = 20 }
+		}
+		if = {
+			limit = { has_modifier = te_jud_ruling_defied }
+			remove_modifier = te_jud_ruling_defied
+		}
+		add_modifier = { name = te_jud_ruling_defied years = 5 is_decaying = yes }
+		te_jud_lc_leaned_price = yes
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 5 MONTHS = 120 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { NOT = { te_holds_elections = yes } }
+				add = 3
+			}
+			modifier = {
+				trigger = { te_jud_display >= 80 }
+				factor = 0.5
+			}
+		}
+	}
+
+	option = { # Pack the court
+		name = te_jud_docket_events.20.e
+		trigger = { te_jud_court_can_strike_laws = yes }
+		custom_tooltip = te_jud_lc_packed_tt
+		custom_tooltip = {
+			text = te_jud_spend_pack_tt
+			te_jud_spend = { AMOUNT = 15 }
+		}
+		te_jud_pack_court = yes
+		te_jud_lc_leaned_price = yes
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 6 MONTHS = 0 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { authority > 1000 }
+				add = 1
+			}
+		}
+	}
+}
+
+# The claim is refused. The ruling stands, or a statute grants what the court would not.
+te_jud_docket_events.21 = {
+	type = country_event
+	placement = root
+
+	title = te_jud_docket_events.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 2 }
+				desc = te_jud_docket_events.21.d_dossier
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 3 }
+				desc = te_jud_docket_events.21.d_trust
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 4 }
+				desc = te_jud_docket_events.21.d_gold
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 5 }
+				desc = te_jud_docket_events.21.d_seizure
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 6 }
+				desc = te_jud_docket_events.21.d_schools
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 7 }
+				desc = te_jud_docket_events.21.d_archive
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 8 }
+				desc = te_jud_docket_events.21.d_title
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 9 }
+				desc = te_jud_docket_events.21.d_climate
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 10 }
+				desc = te_jud_docket_events.21.d_warrant
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 11 }
+				desc = te_jud_docket_events.21.d_formula
+			}
+			triggered_desc = {
+				trigger = { var:te_jud_lc_case ?= 12 }
+				desc = te_jud_docket_events.21.d_shift
+			}
+			triggered_desc = {
+				trigger = { always = yes }
+				desc = te_jud_docket_events.21.d_strike
+			}
+		}
+	}
+	flavor = te_jud_docket_events.21.f
+
+	event_image = { video = "unspecific_signed_contract" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = {
+		has_variable = te_jud_lc_case
+		var:te_jud_lc_ruled ?= 2
+	}
+
+	immediate = {
+		te_jud_lc_save_groups = yes
+	}
+
+	option = { # The ruling stands
+		name = te_jud_docket_events.21.a
+		default_option = yes
+		custom_tooltip = te_jud_lc_precedent_tt
+		te_jud_lc_preview = { SIDE = no }
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 2 MONTHS = 240 }
+		}
+		ai_chance = {
+			base = 5
+		}
+	}
+
+	option = { # Grant by statute what the court refused
+		name = te_jud_docket_events.21.b
+		custom_tooltip = te_jud_lc_granted_tt
+		te_jud_lc_preview = { SIDE = up }
+		if = {
+			limit = { has_modifier = te_jud_lc_statute }
+			remove_modifier = te_jud_lc_statute
+		}
+		add_modifier = { name = te_jud_lc_statute years = 5 is_decaying = yes }
+		scope:te_jud_lc_against ?= {
+			add_modifier = { name = ig_approval_negative_modifier days = normal_modifier_time is_decaying = yes }
+		}
+		hidden_effect = {
+			te_jud_lc_decide = { SIDE = 3 MONTHS = 120 }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = {
+					authority > 500
+					scope:te_jud_lc_for ?= { is_in_government = yes }
+				}
+				add = 4
+			}
+		}
+	}
+}

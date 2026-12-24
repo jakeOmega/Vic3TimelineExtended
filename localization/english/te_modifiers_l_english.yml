@@ -107,6 +107,8 @@
  country_enactment_success_chance_law_ministry_of_the_environment_add_desc:0 "A flat percentage point increase to the likelihood of enacting this specific law"
  country_enactment_success_chance_law_ministry_of_war_add:0 "[concept_enactment_success] chance for [GetLawType('law_ministry_of_war').GetName]"
  country_enactment_success_chance_law_ministry_of_war_add_desc:0 "A flat percentage point increase to the likelihood of enacting this specific law"
+ country_enactment_success_chance_law_minority_rights_protection_add:0 "[concept_enactment_success] chance for [GetLawType('law_minority_rights_protection').GetName]"
+ country_enactment_success_chance_law_minority_rights_protection_add_desc:0 "A flat percentage point increase to the likelihood of enacting this specific law"
  country_enactment_success_chance_law_national_bank_add:0 "[concept_enactment_success] chance for [GetLawType('law_national_bank').GetName]"
  country_enactment_success_chance_law_national_bank_add_desc:0 "A flat percentage point increase to the likelihood of enacting this specific law"
  country_enactment_success_chance_law_slavery_banned_add:0 "[concept_enactment_success] chance for [GetLawType('law_slavery_banned').GetName]"
