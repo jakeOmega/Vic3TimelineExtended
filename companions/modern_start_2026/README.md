@@ -20,6 +20,8 @@ What is in it:
 - **UN, climate, space and expectations:** the UN with its members, permanent five and conventions, 1.4 °C of warming, who did what
   in space, no collapse of today's overseas territories, and people who expect the living standards they have. Defense treaties
   outside NATO, Russia's alliance among them ([docs/systems_method.md](docs/systems_method.md)).
+- **Disputes in motion** as events: Venezuela's claim on Guyana, the Nile dam, and the treaty of Armenia and Azerbaijan
+  ([docs/disputes_method.md](docs/disputes_method.md)).
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
   Turkestan, and `common/defines/` keeps members from leaving a bloc over trifles
