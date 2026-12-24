@@ -571,6 +571,19 @@ AUDITS: tuple[Audit, ...] = (
              "before the read. About 17 s.",
     ),
     Audit(
+        "vanilla_override_audit",
+        "A line of vanilla's that a `REPLACE:`, an `INJECT:` over a field the engine doesn't add up, or a bare "
+        "copy leaves out of the game, and an event with vanilla's id in a file read after vanilla's (the first "
+        "copy wins). Nothing logs either: an INJECT into a script value took every AI country's army target away "
+        "(PR 2980).",
+        post_load=False,
+        where="none in script: `python3 vanilla_override_audit.py --accept` records the drops as looked at, in "
+              "`docs/engine/vanilla_override_drops.txt`",
+        report=None,
+        note="`--show KEY` lists what one vanilla entry loses. After a vanilla patch the new flags are what "
+             "vanilla added to entries the mod copies. A changed value is no drop. About 8 s.",
+    ),
+    Audit(
         "hidden_trigger_scope_audit",
         "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
         "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "

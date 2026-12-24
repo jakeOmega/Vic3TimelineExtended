@@ -379,7 +379,7 @@ REPLACE:mobilization_option_truck_transport = {
 		}
 		market ?= {
 			mg:automobiles ?= {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 		}
 	}
@@ -436,7 +436,7 @@ REPLACE:mobilization_option_rail_transport = {
 		}
 		market ?= {
 			mg:engines ?= {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 		}
 	}
@@ -470,6 +470,7 @@ REPLACE:mobilization_option_rail_transport = {
 	}
 	unit_modifier = {
 		military_formation_army_movement_speed_mult = 0.2
+		military_formation_mobilization_speed_mult = 0.3
 	}
 	ai_weight = {
 		value = 1
@@ -1135,10 +1136,10 @@ REPLACE:mobilization_option_first_aid = {
 		}
 		market ?= {
 			mg:fabric = {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 			mg:liquor = {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 		}
 	}
@@ -1201,13 +1202,13 @@ REPLACE:mobilization_option_field_hospitals = {
 		}
 		market ?= {
 			mg:fabric = {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 			mg:opium = {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 			mg:tools = {
-				market_goods_sell_orders > 0
+				has_potential_supply = yes
 			}
 		}
 	}
