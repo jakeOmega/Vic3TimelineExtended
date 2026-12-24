@@ -6,10 +6,8 @@
 # writes all the state it shows. It holds none itself and has no `immediate`, so a
 # revolution's winner that inherits it needs no repair.
 #
-# NO disable_evaluation while te_fai_on is a constant: a pruned inactive record is
-# gone for good, and a save made while the switch is off would never show the
-# entry after it is switched on. When te_fai_on comes to read a game rule, add the
-# prune; te_entry_net (te_fai_monthly) already puts the entry back.
+# The rule off prunes the inactive record; te_entry_net (te_fai_monthly) puts the
+# entry back once the rule is on again.
 # ============================================================================
 
 je_frontier_ai = {
@@ -22,6 +20,10 @@ je_frontier_ai = {
 
 	is_shown_when_inactive = {
 		te_fai_has_program = yes
+	}
+
+	disable_evaluation = {
+		NOT = { te_fai_on = yes }
 	}
 
 	possible = {

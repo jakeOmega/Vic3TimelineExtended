@@ -5,11 +5,11 @@
 
 # Scope: any
 # The one switch for the whole system: Send Arms, its events and its pulse, and
-# Resistance. Off (always = no) while it waits for the owner's play-test; set
-# it to always = yes to turn the system on. A save that ran with it on and is
-# then loaded with it off ends every pact and record at the next monthly pulse.
+# Resistance. On since 2026-12-24; always = no turns the system off. A save that
+# ran with it on and is then loaded with it off ends every pact and record at the
+# next monthly pulse.
 te_proxy_war_on = {
-	always = no
+	always = yes
 }
 
 # ---------------------------------------------------------------------------

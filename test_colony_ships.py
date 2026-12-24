@@ -944,7 +944,8 @@ class UnclaimedRuleTest(Texts):
                 on = World(gvars=claimed, over=_readings({"te_solar_expansion_on": True}))
                 self.assertTrue(on.call_trigger("sr_any_site_unclaimed"))
                 # One of the solar expansion's sites counts only while it is on.
-                self.assertEqual(World(gvars=claimed).call_trigger("sr_any_site_unclaimed"), not gss.in_expansion(site))
+                off = World(gvars=claimed, over=_readings({"te_solar_expansion_on": False}))
+                self.assertEqual(off.call_trigger("sr_any_site_unclaimed"), not gss.in_expansion(site))
         self.assertFalse(World(gvars={f"sr_colony_{s.key}": 1 for s in gss.SITES}).call_trigger("sr_any_site_unclaimed"))
 
 

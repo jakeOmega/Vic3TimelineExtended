@@ -453,9 +453,9 @@ No self-checks: each reads variables the mod already reads elsewhere. What only 
    Moon" fires once, its picture draws, and the site names read as names, not keys. Each option's modifier shows ten
    years. Cede one away and take it back: no second event.
 
-## The colony economy (2026-12-24, switched off)
+## The colony economy (2026-12-24)
 
-Set `te_solar_expansion_on` to `always = yes` first (`common/scripted_triggers/sr_site_triggers.txt`). Only what neither
+On since 2026-12-24 (`te_solar_expansion_on`). Only what neither
 the panel nor the log would show failing:
 
 1. **Exports reach the budget.** Hold a peopled colony with a Space Program. After a month the Budget panel's income shows
@@ -463,5 +463,5 @@ the panel nor the log would show failing:
 2. **The imports are billed.** The Space Program's Launch Capacity use rises by "Colonies' Launch Capacity a week".
 3. **A blockaded colony goes hungry.** Under Full Colonies, blockade a new colony at low Self-Sufficiency: exports and
    imports read 0 and "Cut off", and its people fall month by month. Lift it: both come back within a month.
-4. **Terraforming survives the new sites.** Load a save with Mercury, Venus or Titan part or fully terraformed, with the
-   switch on. After a month the world reads the same percentage as before, and a finished one is still finished.
+4. **Terraforming survives the new sites.** Load a save with Mercury, Venus or Titan part or fully terraformed, from
+   before the switch went on. After a month the world reads the same percentage as before, and a finished one is still finished.
