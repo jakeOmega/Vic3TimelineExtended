@@ -280,6 +280,13 @@ class PulseTest(unittest.TestCase):
         month = block(EFFECTS, "te_lum_world_month")
         self.assertLess(month.index("te_lum_one_month = yes"), month.index("te_lum_rows_write = yes"))
 
+    def test_the_ranking_counts_each_country_once(self):
+        """The rank compares every pair of countries, so each total is stored before the comparison and gone after it."""
+        rank = block(EFFECTS, "te_lum_world_month").split("te_lum_ranking value = te_lum_all_kinds", 1)[1]
+        self.assertNotIn("te_lum_all_kinds", rank)
+        self.assertIn("var:te_lum_ranking > scope:te_lum_ranked.var:te_lum_ranking", rank)
+        self.assertLess(rank.index("te_lum_rank add = 1"), rank.index("remove_variable = te_lum_ranking"))
+
     def test_the_home_state_is_set_after_the_creation(self):
         create = block(EFFECTS, "te_lum_create")
         self.assertGreater(create.index("set_home_state"), create.index("te_lum_all target = this"))
