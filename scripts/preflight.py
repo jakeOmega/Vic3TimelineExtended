@@ -412,41 +412,111 @@ def daily_left_out(tests, diff):
     return files, nodes
 
 
-# --------------------------------------------------------------------------- the pull request's two test jobs
+# --------------------------------------------------------------------------- CI's test jobs
 
 # Seconds a test file took, for splitting the files between CI's parts in about equal time (--shard). Only the balance
 # rests on these figures, never which tests run: a file not listed counts SHARD_DEFAULT_SECONDS, and a stale figure
 # only makes one part a little longer. Refresh them from a CI log's "slowest 40 files" (--file-durations).
 SHARD_WEIGHTS: dict[str, float] = {
-    # 2026-12-15: the 25 slowest files of the 2026-12-14 daily run's Python 3.12 job (its "slowest 40 files"; 815
-    # files, 6,962 s in all). The suite's other 790 files averaged about 4.6 s there.
-    "test_nation_tab.py": 60.0,         # 411 s before #2364 read the tree once; scaled by the local 263 s -> 38 s
-    "test_pa_actor_reach.py": 306.0,
-    "test_econ_growth_sim.py": 176.0,
-    "test_launch_windows.py": 164.0,
-    "test_colony_ships.py": 146.0,
-    "test_loc_root_context_audit.py": 137.0,
-    "test_seabed_allocation.py": 125.0,
-    "test_te_rebind_country.py": 115.0,
-    "test_demographics_harness.py": 113.0,
-    "test_pa_identity_audit.py": 109.0,
-    "test_space_fleets.py": 108.0,
-    "test_private_actors_giants.py": 105.0,
-    "test_journal_map_scales.py": 105.0,
-    "test_journal_map_modes.py": 26.0,  # 104 s before #2364; scaled by the local 68 s -> 17 s
-    "test_culture_merge_entries.py": 98.0,
-    "test_gen_non_english_loc.py": 96.0,
-    "test_demographics_fixed_point.py": 88.0,
-    "test_release_census_inputs.py": 87.0,
-    "test_demographics_registry.py": 85.0,
-    "test_culture_merge_census.py": 79.0,
+    # 2026-12-24: the files among the 40 slowest of each part in two pull requests' runs that morning, averaged, the
+    # slower runner's part scaled to the other's (913 files, about 6,300 s in all; the files not listed averaged 3 s).
+    "test_banking_overdraft_shed.py": 282.6,
+    "test_pa_actor_reach.py": 271.0,
+    "test_culture_merge_entries.py": 191.5,
+    "test_pa_price_level.py": 123.0,
+    "test_pa_identity_audit.py": 106.7,
+    "test_colony_ships.py": 104.3,
+    "test_gen_non_english_loc.py": 102.3,
+    "test_space_fleets.py": 98.6,
+    "test_demographics_fixed_point.py": 96.9,
+    "test_te_rebind_country.py": 96.5,
+    "test_demographics_harness.py": 95.9,
+    "test_demographics_registry.py": 94.8,
+    "test_check_gui_lint.py": 91.4,
+    "test_seabed_allocation.py": 83.8,
+    "test_private_actors_giants.py": 81.7,
     "test_grand_monument_registry.py": 79.0,
-    "test_script_argument_audit.py": 73.0,
-    "test_private_actors_favor.py": 69.0,
+    "test_launch_windows.py": 70.2,
     "test_pa_privileges.py": 68.0,
-    "test_banking_overdraft_shed.py": 68.0,
+    "test_nation_tab.py": 59.5,
+    "test_gen_culture_merges.py": 58.7,
+    "test_private_actors_trust.py": 54.9,
+    "test_un_layout.py": 54.8,
+    "test_delayed_event_trigger_audit.py": 54.6,
+    "test_banking_points_live.py": 53.4,
+    "test_private_actors_favor.py": 50.8,
+    "test_on_action_index.py": 49.8,
+    "test_gen_private_actors.py": 49.3,
+    "test_event_guarantees.py": 49.0,
+    "test_private_actors_politics.py": 47.6,
+    "test_flatten_scripted_effects.py": 45.5,
+    "test_nuclear_deterrence.py": 43.1,
+    "test_tax_code_ai.py": 40.9,
+    "test_batch_investment.py": 39.8,
+    "test_culture_merge_mod_refs.py": 39.3,
+    "test_colonial_empire_layout.py": 36.1,
+    "test_private_actors_rivals.py": 35.5,
+    "test_culture_merge_switch.py": 35.5,
+    "test_banking_sim_extensions.py": 35.4,
+    "test_construction_market_ai_purchase.py": 35.2,
+    "test_solar_sites.py": 34.5,
+    "test_tax_code_generated.py": 33.1,
+    "test_gen_covert_tech_theft.py": 30.7,
+    "test_private_actors_tech.py": 29.1,
+    "test_construction_retooling.py": 27.5,
+    "test_banking_crash_no_raise.py": 27.5,
+    "test_gen_demographics.py": 27.2,
+    "test_journal_entry_shape.py": 26.9,
+    "test_journal_map_modes.py": 26.9,
+    "test_demographics_late.py": 26.6,
+    "test_market_capital_guard.py": 26.1,
+    "test_debug_log_scope_audit.py": 26.0,
+    "test_gen_assimilation_cultures.py": 26.0,
+    "test_ebase_assignment.py": 25.5,
+    "test_loc_ai_tells_recall.py": 25.2,
+    "test_pa_container_actor.py": 25.2,
+    "test_loc_style_rules.py": 25.1,
+    "test_space_race_layout.py": 25.0,
+    "test_check_localization_files.py": 24.5,
+    "test_terraforming.py": 24.5,
+    "test_private_actors_workforce.py": 24.3,
+    "test_culture_merge_census.py": 24.0,
+    "test_te_system_tab_bodies.py": 23.9,
+    "test_nuclear_layout.py": 23.6,
+    "test_state_references.py": 23.5,
+    "test_private_actors_holding_requests.py": 23.1,
+    "test_private_actors_privilege.py": 22.5,
+    "test_pa_org_tech_gates.py": 22.2,
+    "test_private_actors_relief.py": 21.7,
+    "test_un_state_mirror.py": 21.7,
+    "test_culture_merge_notices.py": 21.7,
+    "test_pa_od_best.py": 21.2,
+    "test_building_emissions.py": 21.1,
+    "test_colony_costs.py": 20.9,
+    "test_demographics_family_census.py": 20.9,
+    "test_assimilation_cultures_pass.py": 20.8,
+    "test_tax_code_customs.py": 20.8,
+    "test_hidden_state_modifiers.py": 20.4,
+    "test_preflight.py": 20.4,
+    "test_rb_politics.py": 20.1,
+    "test_check_loc_style.py": 19.9,
+    "test_private_actors_holding_records.py": 19.4,
+    "test_button_reason_audit.py": 19.1,
+    "test_tax_code_estimates.py": 18.7,
+    "test_local_climate_comfort.py": 18.6,
+    # The daily tier, which those runs left out (the 2026-12-14 daily run).
+    "test_econ_growth_sim.py": 176.0,
+    "test_loc_root_context_audit.py": 137.0,
+    "test_journal_map_scales.py": 105.0,
+    "test_release_census_inputs.py": 87.0,
+    "test_script_argument_audit.py": 73.0,
 }
-SHARD_DEFAULT_SECONDS = 4.0
+SHARD_DEFAULT_SECONDS = 3.0
+
+
+def heaviest_first(tests):
+    """The test files by their SHARD_WEIGHTS seconds, slowest first, ties by name."""
+    return sorted(tests, key=lambda t: (-SHARD_WEIGHTS.get(t, SHARD_DEFAULT_SECONDS), t))
 
 
 def shard_files(tests, parts):
@@ -454,7 +524,7 @@ def shard_files(tests, parts):
     by name, so files of one family alternate). The same list always splits the same way."""
     split = [[] for _ in range(parts)]
     load = [0.0] * parts
-    for test in sorted(tests, key=lambda t: (-SHARD_WEIGHTS.get(t, SHARD_DEFAULT_SECONDS), t)):
+    for test in heaviest_first(tests):
         lightest = load.index(min(load))
         split[lightest].append(test)
         load[lightest] += SHARD_WEIGHTS.get(test, SHARD_DEFAULT_SECONDS)
@@ -523,7 +593,11 @@ def check_tests(ctx: Ctx) -> Result:
     # --dist loadfile runs each file whole on one worker, as unittest does;
     # under loadscope a file's classes are split and tearDownModule runs early.
     workers = str(ctx.jobs) if ctx.jobs else "auto"
-    argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "-p", "no:cacheprovider", "-q", "-rfE"]
+    # The slowest files first, and xdist told to keep that order (its own is by number of tests): a six-minute file
+    # started last leaves the other workers idle to the end.
+    tests = heaviest_first(tests)
+    argv = [PY, "-m", "pytest", "-n", workers, "--dist", "loadfile", "--no-loadscope-reorder",
+            "-p", "no:cacheprovider", "-q", "-rfE"]
     # A test still running after this long has stalled (the slowest take a few minutes): pytest's faulthandler then
     # prints every thread's traceback while the job is alive, and an xdist worker's reaches the log. Twice a CI job hit
     # its 45-minute limit and was cancelled with no log at all, so nothing showed which test hung (#2227).
@@ -745,7 +819,7 @@ def main(argv=None) -> int:
                         help="Run only what the diff against --base can affect.")
     parser.add_argument("--shard", type=parse_shard, default=None, metavar="K/N",
                         help="Run only part K of N of the test files, split in about equal time (CI runs a pull "
-                             "request's tests as 1/2 and 2/2).")
+                             "request's tests as 1/4 to 4/4).")
     parser.add_argument("--base", default="origin/main",
                         help="Ref the branch's diff is taken against, for --changed, the daily tier and "
                              "the new-kept-vars check.")
