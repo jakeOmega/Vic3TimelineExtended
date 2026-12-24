@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the tables in data/ into the 1946 start's political map. The method is in docs/map_method.md.
+"""Turn the tables in data/ into the 2026 start's political map. The method is in docs/map_method.md.
 
     build_map.py                    write the game files
     build_map.py --check            list what is wrong in the tables, and any game file that is out of date
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -35,7 +36,7 @@ GROUPS = {
     "east_asia": ("east_asia",),
 }
 
-# Vanilla's valid_subject_country_types (common/subject_types, 1.15.3), for the types a 1946 start can use
+# Vanilla's valid_subject_country_types (common/subject_types, 1.15.3), for the types a 2026 start can use
 SUBJECT_COUNTRY_TYPES = {
     "protectorate": {"recognized", "unrecognized"},
     "puppet": {"recognized", "unrecognized"},
@@ -45,7 +46,7 @@ SUBJECT_COUNTRY_TYPES = {
     "colony": {"colonial"},
 }
 
-# How far a change in pending_changes/ had come by January 1, 1946
+# How far a change in pending_changes/ had come by January 1, 2026
 STAGES = ("scheduled", "negotiating", "demanded")
 
 LON = (-179.544923, 0.0438607025)
@@ -97,6 +98,11 @@ def _term(term: str, provinces: dict[str, str], centers: dict[str, Point]) -> se
     kind, sep, value = term.partition(":")
     if sep and kind == "old":
         return {p for p, old in provinces.items() if old == value}
+    if sep and kind == "p":  # named one by one, as draft_states.py writes them
+        named = set(value.split(","))
+        if named - set(provinces):
+            raise ValueError(f"no province {sorted(named - set(provinces))} in this state")
+        return named
     if sep and kind == "near":
         lon, lat = map(float, value.split(","))
         return {min(provinces, key=lambda p: (centers[p][0] - lon) ** 2 + (centers[p][1] - lat) ** 2)}
@@ -185,11 +191,11 @@ def outputs() -> dict[Path, str]:
     history = ROOT / "common" / "history"
     out = {}
     for group, areas in GROUPS.items():
-        out[ROOT / "common" / "country_definitions" / f"zz_te_late_start_{group}.txt"] = render_countries(group)
-        out[ROOT / "localization" / "english" / f"te_late_start_{group}_l_english.yml"] = render_names(group)
-        out[history / "diplomacy" / f"te_late_start_subjects_{group}.txt"] = render_subjects(group)
+        out[ROOT / "common" / "country_definitions" / f"zz_te_modern_start_{group}.txt"] = render_countries(group)
+        out[ROOT / "localization" / "english" / f"te_modern_start_{group}_l_english.yml"] = render_names(group)
+        out[history / "diplomacy" / f"te_modern_start_subjects_{group}.txt"] = render_subjects(group)
         for area in areas:
-            out[history / "states" / f"te_late_start_{area}.txt"] = render_states(area)
+            out[history / "states" / f"te_modern_start_{area}.txt"] = render_states(area)
     return out
 
 
@@ -321,7 +327,8 @@ def write_centers(png: str) -> None:
 
 def country_colors() -> dict[str, tuple[int, int, int]]:
     colors = {}
-    for folder in (REPO.parent / "vic3" / "game", REPO, ROOT):
+    game = Path(os.environ.get("VIC3_BASE_GAME") or REPO.parent / "vic3")
+    for folder in (game / "game", REPO, ROOT):
         for path in sorted((folder / "common" / "country_definitions").glob("*.txt")):
             for m in re.finditer(r"^(?:\w+:)?([A-Z][A-Z0-9]{2})\s*=\s*\{(.*?)^\}", path.read_text(encoding="utf-8-sig"),
                                  re.M | re.S):
