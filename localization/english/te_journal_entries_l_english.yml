@@ -3276,7 +3276,7 @@
  je_te_pa_pledge_invalid_conclusion_desc:0 "The pledge no longer stands."
  je_te_pa_pledge_kept_conclusion_desc:0 "We kept our pledge."
  je_te_political_violence:0 "Political Violence"
- je_te_political_violence_invalid_conclusion_desc:0 "The $concept_journal_entry$ ended with the Political Violence system switched off"
+ je_te_political_violence_invalid_conclusion_desc:0 "The $concept_journal_entry$ ended with the Political Violence game rule switched off"
  je_te_political_violence_reason:0 "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it."
  je_te_political_violence_status_inactive:0 "This opens once an extremist group in our country is in hiding or armed."
  je_te_political_violence_status_none:0 ""
