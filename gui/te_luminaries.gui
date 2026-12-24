@@ -94,19 +94,19 @@ types te_luminaries_types
 				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)31' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+				texture = "gfx/interface/icons/luminaries_icons/explorer.dds"
 			}
 			icon = {
 				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)32' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/goods_icons/aeroplanes.dds"
+				texture = "gfx/interface/icons/luminaries_icons/aviator.dds"
 			}
 			icon = {
 				visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
 				size = { 24 24 }
 				position = { 432 0 }
-				texture = "gfx/interface/icons/ch_icons/specialty_space.dds"
+				texture = "gfx/interface/icons/luminaries_icons/astronaut.dds"
 			}
 			textbox = {
 				position = { 94 22 }
@@ -155,15 +155,15 @@ types te_luminaries_types
 			textbox = {
 				position = { 0 0 }
 				autoresize = yes
-				max_width = 190
+				max_width = 230
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_lum_bar_home"
 			}
 			widget = {
-				size = { 200 10 }
-				position = { 196 6 }
+				size = { 160 10 }
+				position = { 236 6 }
 				default_progressbar_horizontal = {
 					size = { 100% 100% }
 					blockoverride "values" {
@@ -188,15 +188,15 @@ types te_luminaries_types
 			textbox = {
 				position = { 0 0 }
 				autoresize = yes
-				max_width = 190
+				max_width = 230
 				elide = right
 				align = left|nobaseline
 				using = te_nation_fontsize_row
 				text = "te_lum_bar_best"
 			}
 			widget = {
-				size = { 200 10 }
-				position = { 196 6 }
+				size = { 160 10 }
+				position = { 236 6 }
 				default_progressbar_horizontal = {
 					size = { 100% 100% }
 					blockoverride "values" {
@@ -486,7 +486,7 @@ types te_luminaries_types
 				te_nation_ov_cell = {
 					tooltip = "te_lum_ov_pio_tt"
 					blockoverride "icon" {
-						texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+						texture = "gfx/interface/icons/luminaries_icons/explorer.dds"
 					}
 					blockoverride "caption" {
 						fontsize_min = 11
@@ -812,19 +812,19 @@ types te_luminaries_types
 					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)31' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/character_trait_icons/explorer.dds"
+					texture = "gfx/interface/icons/luminaries_icons/explorer.dds"
 				}
 				icon = {
 					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)32' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/goods_icons/aeroplanes.dds"
+					texture = "gfx/interface/icons/luminaries_icons/aviator.dds"
 				}
 				icon = {
 					visible = "[EqualTo_CFixedPoint( Character.MakeScope.Var('te_lum_job').GetValue, '(CFixedPoint)33' )]"
 					size = { 20 20 }
 					position = { 58 32 }
-					texture = "gfx/interface/icons/ch_icons/specialty_space.dds"
+					texture = "gfx/interface/icons/luminaries_icons/astronaut.dds"
 				}
 				textbox = {
 					position = { 82 32 }

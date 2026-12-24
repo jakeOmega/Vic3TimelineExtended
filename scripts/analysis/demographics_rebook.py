@@ -251,7 +251,7 @@ def walk(saves, booked=True):
                     inputs(rec, prev, country, year, known), census_year, v["te_dg_people"])
             elif census_year == ring.year + 1 and v.get("te_dg_stepped", 1) > 0:
                 M.step(ring, inputs(rec, prev, country, year, known), census_year, engine_pop=v["te_dg_people"],
-                       migration=booked_residual(v))
+                       migration=booked_residual(v), land="te_dg_land_net" in v)
             elif census_year != ring.year:
                 ring = M.seed(inputs(rec, prev, country, year, known), census_year, v["te_dg_people"])
             res[year] = figures(ring)

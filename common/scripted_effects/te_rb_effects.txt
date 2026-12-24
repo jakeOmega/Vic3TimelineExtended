@@ -3920,7 +3920,8 @@ te_rb_ent_refuse = {
 # fallbacks", and the country's own word for its units). A bloc is named for what most holds it together:
 #   te_rb_nm      what it is named for: 1-4, 7, 8 a defining trait (te_rb_tr1/_tr2's codes: Agrarian, Industrial,
 #                 Urban, Slaveholding, Rural, Free; 5 and 6, "less" of a share, name nothing); 11-18 the compass point
-#                 of its people's centre from its country's (N, NE, E, SE, S, SW, W, NW), 19 Central; 21 its faith,
+#                 of its people's centre from its country's (N, NE, E, SE, S, SW, W, NW; a diagonal only where another
+#                 bloc has the better claim to both its sides, te_rb_nm_dir_prefer), 19 Central; 21 its faith,
 #                 22 its people (te_rb_nm_s, the stored te_rb_religion or te_rb_culture, named only where the page's
 #                 heritage label names it, te_rb_hr_*_on: a label read from the data, never a mechanic, spec § 2.3);
 #                 0 its seat, the anchor's name, which no other bloc can share
@@ -3962,6 +3963,17 @@ te_rb_name_all = {
 	}
 	if = {
 		limit = { has_variable_list = te_pa_cas }
+		# every bloc's own compass point first: a diagonal one reads the others' (te_rb_nm_dir_prefer)
+		every_in_list = {
+			variable = te_pa_cas
+			limit = {
+				has_tag = te_pa_ca
+				var:te_pa_ca_type ?= 2
+				has_variable = te_rb_anchor
+			}
+			te_rb_nm_dir_read = yes
+			set_variable = { name = te_rb_nm_oct value = local_var:te_rb_nm_dir }
+		}
 		ordered_in_list = {
 			variable = te_pa_cas
 			limit = {
@@ -4046,6 +4058,7 @@ te_rb_nm_dedupe = {
 te_rb_name_one = {
 	te_rb_nm_ub = yes
 	te_rb_nm_dir_read = yes
+	te_rb_nm_dir_prefer = yes
 	set_local_variable = { name = te_rb_nm_got value = 0 }
 	# the current name, while it fits and no heavier bloc took it
 	if = {
@@ -4132,7 +4145,7 @@ te_rb_nm_try_trait = {
 	}
 }
 
-# Bloc scope, te_rb_name_one: the compass point of its people's centre (te_rb_nm_dir_read) as a candidate.
+# Bloc scope, te_rb_name_one: the compass point of its people's centre (te_rb_nm_dir_read, _prefer) as a candidate.
 te_rb_nm_try_dir = {
 	if = {
 		limit = {
@@ -4202,7 +4215,7 @@ te_rb_nm_try_people = {
 	}
 }
 
-# Bloc scope, te_rb_name_one: local_var:te_rb_nm_dir, the compass point of its people's centre (te_rb_gy, _gx) from
+# Bloc scope, te_rb_name_all and te_rb_name_one: local_var:te_rb_nm_dir, the compass point of its people's centre (te_rb_gy, _gx) from
 # its country's (local_var:te_rb_nc_*): 19 Central within te_rb_nm_central degrees, else the octant, a diagonal unless
 # one axis is te_rb_nm_diag times the other. A degree of longitude counts at the cosine of the country's latitude. 0
 # where either centre is unknown.
@@ -4276,6 +4289,71 @@ te_rb_nm_dir_read = {
 		else = {
 			set_local_variable = { name = te_rb_nm_dir value = 16 }
 		}
+	}
+}
+
+# Bloc scope, te_rb_name_one after te_rb_nm_dir_read: a diagonal gives way to one of its sides (owner, 2026-12-23: the
+# north of Italy is Northern, though it lies northwest, as Americans say the North and the South). A side is the
+# bloc's where no other bloc lies further that way or squarely that way (te_rb_nm_most, te_rb_nm_least). North or
+# south comes first, unless the bloc lies more than te_rb_nm_lean times as far east or west. With neither side its
+# own, it keeps the diagonal. scripts/analysis/rb_bloc_model.py's compass() is the same rule offline.
+te_rb_nm_dir_prefer = {
+	if = {
+		limit = {
+			OR = {
+				local_var:te_rb_nm_dir = 12
+				local_var:te_rb_nm_dir = 14
+				local_var:te_rb_nm_dir = 16
+				local_var:te_rb_nm_dir = 18
+			}
+		}
+		save_scope_as = te_rb_nm_dm
+		set_local_variable = { name = te_rb_nm_ns value = 0 }
+		set_local_variable = { name = te_rb_nm_ew value = 0 }
+		if = {
+			limit = {
+				local_var:te_rb_nm_dy > 0
+				te_rb_nm_most = { AXIS = te_rb_gy POINT = 11 }
+			}
+			set_local_variable = { name = te_rb_nm_ns value = 11 }
+		}
+		else_if = {
+			limit = {
+				local_var:te_rb_nm_dy < 0
+				te_rb_nm_least = { AXIS = te_rb_gy POINT = 15 }
+			}
+			set_local_variable = { name = te_rb_nm_ns value = 15 }
+		}
+		if = {
+			limit = {
+				local_var:te_rb_nm_dx > 0
+				te_rb_nm_most = { AXIS = te_rb_gx POINT = 13 }
+			}
+			set_local_variable = { name = te_rb_nm_ew value = 13 }
+		}
+		else_if = {
+			limit = {
+				local_var:te_rb_nm_dx < 0
+				te_rb_nm_least = { AXIS = te_rb_gx POINT = 17 }
+			}
+			set_local_variable = { name = te_rb_nm_ew value = 17 }
+		}
+		set_local_variable = { name = te_rb_nm_ayl value = { value = local_var:te_rb_nm_ay multiply = te_rb_nm_lean } }
+		if = {
+			limit = {
+				local_var:te_rb_nm_ns > 0
+				OR = {
+					local_var:te_rb_nm_ew = 0
+					local_var:te_rb_nm_ax <= local_var:te_rb_nm_ayl
+				}
+			}
+			set_local_variable = { name = te_rb_nm_dir value = local_var:te_rb_nm_ns }
+		}
+		else_if = {
+			limit = { local_var:te_rb_nm_ew > 0 }
+			set_local_variable = { name = te_rb_nm_dir value = local_var:te_rb_nm_ew }
+		}
+		clear_saved_scope = te_rb_nm_dm
 	}
 }
 

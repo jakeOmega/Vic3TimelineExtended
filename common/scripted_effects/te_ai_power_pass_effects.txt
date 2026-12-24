@@ -18,9 +18,10 @@
 #   3. switches to electric street lights the urban centers of each state whose reach's plants could make a quarter
 #      of what the reach would use with them on (te_ai_power_light_site);
 #   4. where the country may queue (te_ai_power_pass_may_queue: under a year of government construction queued,
-#      fewer than TE_AI_POWER_MAX_PENDING batches of the pass's waiting, not in default), queues one batch a month of
+#      fewer than TE_AI_POWER_MAX_PENDING batches of the pass's waiting, not in default, money to finish another level
+#      within the follow's 36 months), queues one batch a month of
 #      vanilla's coal and oil plant, sized to light at a quarter every urban center its reach serves
-#      (te_ai_power_levels_wanted, at most TE_AI_POWER_MAX_BATCH levels), in the state of a reach that already holds
+#      (te_ai_power_levels_wanted, at most TE_AI_POWER_MAX_BATCH levels and what the country can finish), in the state of a reach that already holds
 #      its plants, else in the largest unlit city that no grid with plants borders (te_ai_power_pass_site,
 #      te_ai_power_site_rank). Government construction, the country's own treasury: the owner, 2026-11-28,
 #      "Government construction is the natural way to do it.";
@@ -100,10 +101,10 @@ te_ai_power_pass_effect = {
 				min = 0
 				max = 1
 				check_range_bounds = no
-				# State scope. Queues te_ai_power_levels_wanted levels of the coal and oil plant as government construction, and
+				# State scope. Queues te_ai_power_batch_levels levels of the coal and oil plant as government construction, and
 				# starts following them: te_ai_power_base is the plant levels the state held then, te_ai_power_want the levels
 				# asked for.
-				set_variable = { name = te_ai_power_want value = te_ai_power_levels_wanted }
+				set_variable = { name = te_ai_power_want value = te_ai_power_batch_levels }
 				set_variable = { name = te_ai_power_base value = te_ai_power_plant_levels }
 				set_variable = { name = te_ai_power_months value = 0 }
 				set_variable = { name = te_ai_power_queued value = 0 }

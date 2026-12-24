@@ -160,7 +160,8 @@
 #                       step or seed without them; te_demog_resettle_effects.txt), so tools can take them out
 #   te_dg_land_net      state: the people the last step's change of borders brought or took (signed): the whole residual of
 #                       a step whose provinces changed (local te_dg_land), kept out of te_dg_net_migration; no variable
-#                       when none did. The ring still books them as it books migrants
+#                       when none did. The ring still books them as it books migrants, and the step's births
+#                       and deaths are scaled to the people now (te_demog_land_events)
 #   te_dg_mig_rate      state and country: te_dg_net_migration per 1,000 people (issue #1029, the overview's
 #                       Net Migration); a country's from its states' sums
 #   te_dg_mig_raw       state: the whole residual before the noise band, known moves included; the country's sum of it
@@ -1349,7 +1350,7 @@ te_demog_work_slot_step2 = {
 	}
 }
 
-# After the sweep and the step's newborns (local_var:te_dg_wk_born: a step's births, 0 in a seed), with local_var:te_dg_raw
+# After the sweep and the step's newborns (local_var:te_dg_wk_born: a step's te_dg_born, 0 in a seed), with local_var:te_dg_raw
 # whole (D4): the pool (age 300, at the last biological band) and the newborns (health need only) join the sums, then
 # the figures. The pool is past the end of the working ages where a pension law ends them; with none they have no end
 # (D10), so it counts in the working ages, as demographics_model.work_figures has it.
@@ -2302,8 +2303,61 @@ te_demog_fold_slot = {
 		change_variable = { name = te_dg_pf subtract = { value = var:te_dg_pf multiply = local_var:te_dg_qf divide = 100000 } }
 		change_variable = { name = te_dg_pm subtract = { value = var:te_dg_pm multiply = local_var:te_dg_qm divide = 100000 } }
 	}
-	set_variable = { name = te_dg_f$S$ value = { value = local_var:te_dg_births multiply = local_var:te_dg_nb_f divide = 100000 } }
-	set_variable = { name = te_dg_m$S$ value = { value = local_var:te_dg_births multiply = local_var:te_dg_nb_m divide = 100000 } }
+	te_demog_land_events = yes
+	set_variable = { name = te_dg_f$S$ value = { value = local_var:te_dg_born multiply = local_var:te_dg_nb_f divide = 100000 } }
+	set_variable = { name = te_dg_m$S$ value = { value = local_var:te_dg_born multiply = local_var:te_dg_nb_m divide = 100000 } }
+}
+
+# THIS = a state at the end of its sweep, before the newborns are stored (te_demog_fold_slot). The sweep counts births and
+# deaths from the people at the last count (te_dg_people, until te_demog_set_scale), and every rate after it divides them
+# by the people now. Where land came or went (te_dg_land_net, te_demog_flows) those are different people: a piece of
+# 28,000 that took in the other 1.26 million of Guatemala read a fiftieth of its births, the census's terms aimed at that,
+# and two years on it had no births and more deaths than people (1930-32, the long run of 2026-12-22). A move of most of a
+# state's people does the same with no land: a Population Transfer treaty left Syria reading 763 births per 1,000 (1880).
+# So in a year with land, or one that at least doubled or halved the people, those who came take the state's own rates
+# and those who left take their events with them: the year's events x the people now / the people then. The local
+# te_dg_land_k is that factor, 1 in any other year. te_dg_born is the newborns the ring stores, in the ring's own count
+# before its new scale: the births, except in such a year, when that count can be far from the people (the sweep takes at
+# most half of any cohort for migrants, so a state that lost nine tenths still holds half) and the newborns are the share
+# of it that the births are of the people. demographics_model.step's land_k and MOVED_FACTOR.
+te_demog_land_events = {
+	set_local_variable = { name = te_dg_land_k value = 1 }
+	set_local_variable = { name = te_dg_born value = local_var:te_dg_births }
+	if = {
+		limit = { var:te_dg_people > 0 }
+		set_local_variable = { name = te_dg_land_k value = { value = state_population divide = { value = var:te_dg_people min = 1 } } }
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_dg_land_net
+					local_var:te_dg_land_k >= 2
+					local_var:te_dg_land_k <= 0.5
+				}
+			}
+			change_local_variable = { name = te_dg_births multiply = local_var:te_dg_land_k }
+			change_local_variable = { name = te_dg_deaths multiply = local_var:te_dg_land_k }
+			change_local_variable = { name = te_dg_mat multiply = local_var:te_dg_land_k }
+			change_local_variable = { name = te_dg_bage multiply = local_var:te_dg_land_k }
+			if = {
+				limit = { local_var:te_dg_lx_on > 0 }
+				change_local_variable = { name = te_dg_lx_b50 multiply = local_var:te_dg_land_k }
+			}
+			# the ring's count over the people without the newborns first: births x the count could pass the fixed-point range
+			set_local_variable = {
+				name = te_dg_born
+				value = {
+					value = local_var:te_dg_raw
+					add = var:te_dg_pf
+					add = var:te_dg_pm
+					divide = { value = state_population subtract = local_var:te_dg_births min = 1 }
+					multiply = local_var:te_dg_births
+				}
+			}
+		}
+		else = {
+			set_local_variable = { name = te_dg_land_k value = 1 }
+		}
+	}
 }
 
 # After the sweep (demographics_model.step's tail): newborns into band 0 and
@@ -2311,15 +2365,15 @@ te_demog_fold_slot = {
 # people this year (the cohorts were scaled to last year's population first).
 te_demog_step_finish = {
 	te_demog_close_accumulators = yes
-	set_local_variable = { name = te_dg_bf_new value = { value = local_var:te_dg_births multiply = local_var:te_dg_nb_f divide = 100000 } }
-	set_local_variable = { name = te_dg_bm_new value = { value = local_var:te_dg_births multiply = local_var:te_dg_nb_m divide = 100000 } }
+	set_local_variable = { name = te_dg_bf_new value = { value = local_var:te_dg_born multiply = local_var:te_dg_nb_f divide = 100000 } }
+	set_local_variable = { name = te_dg_bm_new value = { value = local_var:te_dg_born multiply = local_var:te_dg_nb_m divide = 100000 } }
 	change_variable = { name = te_dg_bf0 add = local_var:te_dg_bf_new }
 	change_variable = { name = te_dg_bm0 add = local_var:te_dg_bm_new }
 	change_variable = { name = te_dg_cf0 add = local_var:te_dg_bf_new }
 	change_variable = { name = te_dg_cm0 add = local_var:te_dg_bm_new }
-	change_local_variable = { name = te_dg_raw add = local_var:te_dg_births }
+	change_local_variable = { name = te_dg_raw add = local_var:te_dg_born }
 	# phase 2 step 1's figures, now that te_dg_raw holds the newborns (D4)
-	set_local_variable = { name = te_dg_wk_born value = local_var:te_dg_births }
+	set_local_variable = { name = te_dg_wk_born value = local_var:te_dg_born }
 	te_demog_work_finish = yes
 	set_variable = { name = te_dg_births value = local_var:te_dg_births }
 	set_variable = { name = te_dg_deaths value = local_var:te_dg_deaths }
@@ -2451,7 +2505,8 @@ te_demog_cause_deaths_store = {
 	set_variable = { name = te_dg_dc_war value = { value = var:te_dg_dc_war_top min = 0 add = local_var:te_dg_war } }
 	set_variable = { name = te_dg_dc_kill value = local_var:te_dg_kills }
 	te_demog_cause_deaths_total = yes
-	set_variable = { name = te_dg_dc_fit value = { value = local_var:te_dg_dc_est divide = { value = local_var:te_dg_dc_nat min = 1 } } }
+	# (the estimate counts the people at the last count, so it takes the land's factor too)
+	set_variable = { name = te_dg_dc_fit value = { value = local_var:te_dg_dc_est multiply = local_var:te_dg_land_k divide = { value = local_var:te_dg_dc_nat min = 1 } } }
 	# once a game: the estimate against the sweep (te_debug_demog_effects.txt)
 	te_debug_demog_cause_deaths_selfcheck = yes
 }

@@ -242,6 +242,22 @@ class PublicStandTest(unittest.TestCase):
 
 
 class PulseTest(unittest.TestCase):
+    def test_a_new_luminary_is_finished_inside_the_branch_that_makes_them(self):
+        """After a random_list the scope saved in it is gone: stars and aviators had no job (2026-12-23)."""
+        for name in ("te_lum_birth", "te_lum_star_birth", "te_lum_pioneer_birth"):
+            self.assertNotIn("te_lum_new", block(EFFECTS, name), name)
+        for name in ("te_lum_birth_kind", "te_lum_star_make", "te_lum_pioneer_make"):
+            body = block(EFFECTS, name)
+            self.assertLess(body.index("te_lum_create"), body.index("te_lum_appears = yes"), name)
+            self.assertNotRegex(body[:body.index("te_lum_create")], "random_list", name)
+
+    def test_one_made_without_a_job_is_given_one(self):
+        month = block(EFFECTS, "te_lum_one_month")
+        self.assertLess(month.index("te_lum_job_check = yes"), month.index("te_lum_read"))
+        check = block(EFFECTS, "te_lum_job_check")
+        self.assertIn("te_lum_star_job = yes", check)
+        self.assertIn("name = te_lum_fame value = var:te_lum_since", check)
+
     def test_the_exile_options_trigger_has_its_home_country(self):
         """te_lum_takes reads scope:te_lum_home_c, and the option's trigger runs before its effects."""
         body = block(EFFECTS, "te_lum_stand")
@@ -292,10 +308,7 @@ class PulseTest(unittest.TestCase):
 class TextTest(unittest.TestCase):
     def test_every_job_has_a_word_and_a_kind(self):
         jobs = {int(n) for n in re.findall(r"name = te_lum_job value = (\d+)", EFFECTS)}
-        self.assertEqual(jobs, set(range(1, 7)) | set(range(11, 18)) | {31})
-        stars = {int(n) for n in re.findall(r"name = te_lum_roll value = (\d+)", block(EFFECTS, "te_lum_star_birth"))}
-        self.assertEqual(stars, {21, 22, 23})
-        jobs |= stars
+        self.assertEqual(jobs, set(range(1, 7)) | set(range(11, 18)) | {21, 22, 23, 31, 32})
         pioneers = {int(n) for n in re.findall(r"te_lum_pioneer_birth = \{ JOB = (\d+)", EFFECTS)}
         self.assertEqual(pioneers, {32, 33})
         self.assertIn("name = te_lum_job value = 31", block(EFFECTS, "te_lum_explorer"))

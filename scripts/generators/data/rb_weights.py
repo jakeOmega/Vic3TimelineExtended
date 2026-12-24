@@ -232,6 +232,7 @@ WEIGHTS = {
     # --- the name (te_rb_name_all): what most holds a bloc together names it ---
     "nm_central": (2.5, "a bloc whose people's centre lies within this many degrees of its country's is named Central"),
     "nm_diag": (2.414, "a bloc is named for a diagonal (Northeastern) unless one axis is this many times the other"),
+    "nm_lean": (2, "a diagonal bloc takes north or south before east or west, up to this many times as far east or west"),
     # --- the actor ---
     "income_share": (0.0002, "a bloc's income a year as a share of its member states' GDP (under the Funds cap)"),
 }

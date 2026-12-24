@@ -225,15 +225,18 @@ one of its rivals, and almost never with a rival.
 Population Transfer takes effect once, on ratification. Every pop in the
 conceding country whose culture is primary for the receiving country, and not
 for the conceding one, moves to the receiving country, mostly to its most
-populous states. Both countries then take a five-year Population Transfer
-Disruption to bureaucracy and legitimacy, with more radicals from conquest. It
-fades over time, and its strength grows with the share of each country's
-population that moved, never falling below a quarter.
+populous states. The draft sets how many of them go, from 10% to 100%, and at
+most as many people move as already live in the receiving country. If not
+everyone goes, every pop sends the same share and slaves stay behind. Both countries
+then take a five-year Population Transfer Disruption to bureaucracy and
+legitimacy, with more radicals from conquest. It fades over time, and its
+strength grows with the share of each country's population that moved, never
+falling below a quarter.
 
 The draft blocks the article when the receiving (demanding) country has
 Universal Citizenship. It also needs at least one community of the receiving
 country's primary cultures inside the conceding country with acceptance below
-60. The transfer then moves every such pop, well-accepted communities included.
+60. The transfer then draws on every such pop, well-accepted communities included.
 
 The AI demands a Population Transfer, in a treaty or as a war goal, only when
 it would move at least 100,000 people. You can still demand smaller ones.

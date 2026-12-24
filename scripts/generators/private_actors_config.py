@@ -1182,7 +1182,7 @@ ORG_DEMAND_LAWS: tuple = (
     "law_compulsory_secondary_education",
     # Sectoral Bargaining (2026-12-22, issue #632): the labor and state socialist movements strongly approve it.
     "law_sectoral_bargaining",
-    # Confessional Citizenship (2026-12-22): the Carlist, Miguelist, integralist and absolutist movements want it.
+    # Confessional Citizenship (2026-12-22): the Carlist, Miguelist and integralist movements want it.
     "law_confessional_citizenship",
     # Service Citizenship (2026-12-22): the Cossack movement wants it.
     "law_service_citizenship",

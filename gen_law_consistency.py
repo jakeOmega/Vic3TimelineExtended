@@ -303,6 +303,11 @@ VARIANT_CANDIDATE_GATES = {
 # candidates, never count as a group's fallback, and never trigger a cascade.
 CARRIER_LAW_DENYLIST = {"law_te_probe_carrier", "law_te_tax_code"}
 
+# Real laws the sweep never hands out, though it still moves a country off them when they turn invalid. Confessional
+# Citizenship is meant to be rare (owner, 2026-12-23), and most groups oppose it, but its progressiveness ties it with
+# Subjecthood and Proprietary Citizenship, so a country losing either was given it.
+NEVER_REPLACEMENT = {"law_confessional_citizenship"}
+
 OUTPUT_PATH = os.path.join(
     mod_path, "common", "scripted_effects", "extra_law_consistency_generated.txt"
 )
@@ -634,7 +639,7 @@ def candidate_order(active_law_id, group_law_ids, laws, attitudes):
     """Return list of candidate replacement law_ids (excluding active_law_id),
     ordered by progressiveness distance, then ideology distance, then file order.
 
-    Laws in CARRIER_LAW_DENYLIST are never candidates.
+    Laws in CARRIER_LAW_DENYLIST and NEVER_REPLACEMENT are never candidates.
 
     Variant laws (`parent = law_X`) are included only if listed in
     VARIANT_CANDIDATE_GATES. Their gate clauses are added to the validity check
@@ -652,7 +657,7 @@ def candidate_order(active_law_id, group_law_ids, laws, attitudes):
     candidates = [
         lid for lid in group_law_ids
         if lid != active_law_id
-        and lid not in CARRIER_LAW_DENYLIST
+        and lid not in CARRIER_LAW_DENYLIST | NEVER_REPLACEMENT
         and (laws[lid].get("parent") is None or lid in VARIANT_CANDIDATE_GATES)
     ]
     candidates.sort(key=sort_key)

@@ -1505,10 +1505,17 @@ nuclear_incident.30 = {
 					any_scope_state = { is_incorporated = yes }
 				}
 			}
+			# Drawn first and sited below: a scope saved inside a random_list is
+			# gone after it, which lost the host and the state (2026-12-23).
 			random_list = {
-				1 = { nd_accident_site_abroad = yes }
-				2 = { nd_accident_site_home = yes }
+				1 = { set_variable = nd_accident_drawn_abroad }
+				2 = { }
 			}
+		}
+		if = {
+			limit = { has_variable = nd_accident_drawn_abroad }
+			remove_variable = nd_accident_drawn_abroad
+			nd_accident_site_abroad = yes
 		}
 		else = { nd_accident_site_home = yes }
 		if = {

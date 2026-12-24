@@ -14,8 +14,9 @@
 # queued, in the state it queued it in, until it is built or gone (te_ai_build_pass_follow) and queues nothing more
 # until then, and no level of a kind for a year after one of that kind was lost, or was built and gone again within
 # two years (te_ai_build_pass_watch). The weekly purchase pays for the
-# level (te_construction_market_ai_purchase_target). The numbers and their reasons:
-# common/script_values/te_construction_market_ai_values.txt, THE RATE and THE PASS.
+# level (te_construction_market_ai_purchase_target). A university alone it also queues behind what the engine has queued,
+# where the surplus pays for both within two years (te_ai_build_pass_may_queue_university_behind). The numbers and their
+# reasons: common/script_values/te_construction_market_ai_values.txt, THE RATE and THE PASS.
 #
 # Where a building has a `possible` or a can_build_government (the university's Polish closure, the power plant's
 # banned-industry law and Resource Transition rule), the entry's trigger carries a copy, since whether
@@ -56,6 +57,13 @@ te_ai_build_pass_effect = {
 			}
 			remove_variable = te_ai_build_pass_industry
 		}
+	}
+	# Behind the engine's own queue, a university alone.
+	else_if = {
+		limit = {
+			te_ai_build_pass_may_queue_university_behind = yes
+		}
+		te_ai_build_pass_queue_university = yes
 	}
 	# Next month's "already empty a month".
 	if = {
@@ -188,8 +196,8 @@ te_ai_build_pass_queue = {
 
 # Country scope, just before the pass queues: what it follows until the level is built or gone. The base is the
 # levels of that kind built in the site (te_ai_build_pass_pending_state, set just before); the government queue is
-# empty (the pass queues into none other). While it is followed the pass queues nothing (te_ai_build_pass_may_queue),
-# and the reserve gate's self-check leaves the country out. A level for a country the engine would not queue for
+# empty, or for a university may hold the engine's levels. While it is followed the pass queues nothing
+# (te_ai_build_pass_can_pay), and the reserve gate's self-check leaves the country out. A level for a country the engine would not queue for
 # (te_ai_build_pass_in_sample), of any kind but an administration, joins the self-check's cohort while it has room
 # (te_ai_build_pass_cohort_size): an administration is what the engine itself queues below its reserve gate while
 # bureaucracy is short, so its fate says least about a level only the pass would queue, and at 100 points it would
@@ -254,8 +262,8 @@ te_ai_build_pass_down_start = {
 # Country scope, monthly: what became of the level the pass queued, after the watch on the levels it built
 # (te_ai_build_pass_watch). Built: its state holds more levels of the kind than the base; it is then watched for two
 # years. Lost: unbuilt, and either none of the kind is queued there or the government queue is empty (dropped from
-# the queue, or the state lost). The pass queued into an empty government queue and adds nothing while it follows, so
-# an empty one means its level is gone even where an investor's level of the kind is queued in the same state, which
+# the queue, or the state lost). The pass adds nothing while it follows, so an empty queue means its level is gone even
+# where an investor's level of the kind is queued in the same state, which
 # would otherwise hold the follow, and the pass, for as long as the investor's build takes. The pass then queues no
 # level of that kind for the country for a year (THE PASS's BACKOFF_DAYS, written here as the literal a timed variable
 # takes). A level of the kind taken down there lowers the base, so it reads as neither.

@@ -3,6 +3,7 @@
 No game and no Windows program is needed: every test builds a user-data folder in a temp dir.
 """
 
+import errno
 import hashlib
 import json
 import os
@@ -710,6 +711,57 @@ class LogFoldersTests(SnapshotTestCase):
                 loaded = snapshot.load(snap.dir)
                 self.assertIsNone(loaded.log_folders)
                 self.assertEqual((loaded.files, loaded.listing), (snap.files, snap.listing))
+
+
+class UnreadLogTests(SnapshotTestCase):
+    """A log kept only in OneDrive's cloud, with OneDrive not running, answers a read with EIO (Jake's laptop,
+    2026-12-23): it is named and passed over. A save or a settings file that cannot be read still stops the take."""
+
+    def take_with(self, bad: str, code: int = errno.EIO) -> snapshot.Snapshot:
+        real = snapshot._store_file
+
+        def store_file(path, store):
+            if path == self.user / bad:
+                raise OSError(code, os.strerror(code))
+            return real(path, store)
+
+        with mock.patch.object(snapshot, "_store_file", side_effect=store_file):
+            return snapshot.take(self.user, self.backups)
+
+    def setUp(self):
+        super().setUp()
+        (self.user / "logs").mkdir(exist_ok=True)
+        (self.user / "logs" / "gui-pickle-12.log").write_text("old", encoding="utf-8")
+
+    def test_the_log_is_named_not_copied_and_load_reads_it_back(self):
+        rel = "logs/gui-pickle-12.log"
+        snap = self.take_with(rel)
+        st = os.lstat(self.user / rel)
+        self.assertNotIn(rel, snap.files)
+        self.assertIn(rel, snap.listing)
+        self.assertEqual(snap.unread, {rel: (st.st_size, st.st_mtime_ns)})
+        self.assertEqual(snapshot.load(snap.dir).unread, snap.unread)
+
+    def test_any_other_file_or_error_still_raises(self):
+        (self.user / "pdx_settings.json").write_text("{}", encoding="utf-8")
+        for bad, code in (("pdx_settings.json", errno.EIO), ("logs/gui-pickle-12.log", errno.EACCES)):
+            with self.subTest(bad=bad, code=code), self.assertRaises(OSError):
+                self.take_with(bad, code)
+
+    def test_a_manifest_without_one_or_with_one_that_does_not_read_loads_whole(self):
+        snap = snapshot.take(self.user, self.backups)
+        path = snap.dir / snapshot.MANIFEST_NAME
+        good = {"size": 3, "mtime_ns": 1}
+        for value in ("gone", None, [], {"logs/not-listed.log": good}, {"pdx_settings.json": good},
+                      {"logs/gui-pickle-12.log": {"size": "3", "mtime_ns": 1}}):
+            with self.subTest(value=value):
+                manifest = json.loads(path.read_text("utf-8"))
+                manifest.pop("unread", None)
+                if value != "gone":
+                    manifest["unread"] = value
+                path.write_text(json.dumps(manifest), "utf-8")
+                loaded = snapshot.load(snap.dir)
+                self.assertEqual((loaded.unread, loaded.files), ({}, snap.files))
 
 
 class UnlistedSaveTests(SnapshotTestCase):

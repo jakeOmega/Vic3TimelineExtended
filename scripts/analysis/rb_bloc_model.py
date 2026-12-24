@@ -25,7 +25,9 @@ puts the boundaries where the script will if the stand-ins rank the states as th
 """
 
 import argparse
+import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -606,6 +608,66 @@ class Country:
             lines.append(f"  The {b.anchor.replace('STATE_', '').replace('_', ' ').title()} Bloc "
                          f"({b.weight / self.total_w:.0%} of weight, {len(b.members)} states; {b.culture}, {b.religion}): " + ", ".join(names))
         return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# The compass point a bloc may be named for (te_rb_nm_dir_read, te_rb_nm_dir_prefer)
+# ---------------------------------------------------------------------------
+
+def places():
+    """{state region: (latitude, longitude, cosine of the latitude)}, as te_rb_geo_read has them."""
+    out = {}
+    with (Path(__file__).resolve().parent / "local_climate_sun_coords.csv").open(encoding="utf-8") as f:
+        for row in csv.reader(line for line in f if line.startswith("STATE_")):
+            lat, lon = float(row[2]), float(row[3])
+            out[row[0]] = (lat, lon + 360 if lon < -169 else lon, math.cos(math.radians(lat)))
+    return out
+
+
+def octant(dy, dx):
+    """te_rb_nm_dir_read: C within nm_central degrees, else N, NE, E, SE, S, SW, W or NW."""
+    if dy * dy + dx * dx < W("nm_central") ** 2:
+        return "C"
+    ns, ew = "N" if dy > 0 else "S", "E" if dx > 0 else "W"
+    if abs(dy) > abs(dx) * W("nm_diag"):
+        return ns
+    if abs(dx) > abs(dy) * W("nm_diag"):
+        return ew
+    return ns + ew
+
+
+def compass(offsets):
+    """te_rb_nm_dir_prefer: each bloc's point, from every bloc's (degrees north, degrees east) of the centre."""
+    own = {k: octant(*v) for k, v in offsets.items()}
+    along = {"N": lambda v: v[0], "S": lambda v: -v[0], "E": lambda v: v[1], "W": lambda v: -v[1]}
+    out = {}
+    for k, (dy, dx) in offsets.items():
+        out[k] = own[k]
+        if len(own[k]) == 2:
+            sides = own[k] if abs(dx) <= abs(dy) * W("nm_lean") else own[k][::-1]
+            for side in sides:
+                if not any(own[j] == side or along[side](v) > along[side](offsets[k])
+                           for j, v in offsets.items() if j != k and own[j] != "C"):
+                    out[k] = side
+                    break
+    return out
+
+
+def bloc_compass(c):
+    """{a bloc's anchor: its compass point} for a refreshed country."""
+    at = places()
+
+    def centre(states):
+        known = [s for s in states if s in at]
+        w = sum(c.s[s]["w"] for s in known)
+        return [sum(c.s[s]["w"] * at[s][i] for s in known) / w for i in range(3)]
+
+    home = centre([s for s in c.s if c.slot[s]])
+    offsets = {}
+    for b in c.blocs.values():
+        lat, lon, _ = centre(b.members)
+        offsets[b.anchor] = (lat - home[0], (lon - home[1]) * home[2])
+    return compass(offsets)
 
 
 def countries(snapshot=None, adjacency=None):

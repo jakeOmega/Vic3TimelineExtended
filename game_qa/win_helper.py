@@ -51,6 +51,12 @@ thread, in seconds) with the helper's tick (milliseconds), for a process this
 helper started or adopted, read on the handle that proves its creation time.
 It sends nothing: the session reads a rate from two readings, to tell a paused
 game rendering from one inside a long tick (#1963).
+
+`desk` says what may keep the game's window from the front: the program whose
+window is there (its file name alone), whether a screen saver runs, and the
+name of the desktop that takes the input (`Default`, unless a saver, the lock
+screen or an elevation prompt has its own). With `keep_awake` it also asks
+Windows to keep the display on until this helper ends; no setting is changed.
 """
 from __future__ import annotations
 
@@ -635,6 +641,13 @@ def _op_presence(req, backend, state):
             "helper_cursor": None if mine is None else list(mine)}
 
 
+def _op_desk(req, backend, state):
+    if req.get("keep_awake") is True:
+        backend.keep_awake()
+    return {"front": backend.front_program(), "screensaver": backend.screensaver_running(),
+            "desktop": backend.input_desktop()}
+
+
 def _op_cpu(req, backend, state):
     pid = _pid(req)
     recorded = state.ours.get(pid)
@@ -745,7 +758,7 @@ def _op_tcp_close(req, backend, state):
 _OPS = {
     "ping": _op_ping, "launch": _op_launch, "adopt": _op_adopt, "window": _op_window,
     "idle_ms": _op_idle_ms, "focus": _op_focus, "keys": _op_keys, "click": _op_click, "presence": _op_presence,
-    "wheel": _op_wheel, "drag": _op_drag, "move": _op_move,
+    "desk": _op_desk, "wheel": _op_wheel, "drag": _op_drag, "move": _op_move,
     "cpu": _op_cpu, "screenshot": _op_screenshot, "kill": _op_kill, "tcp_open": _op_tcp_open, "tcp_send": _op_tcp_send,
     "tcp_recv": _op_tcp_recv, "tcp_close": _op_tcp_close,
 }
@@ -826,6 +839,10 @@ class WindowsBackend:
     VK_MENU = 0x12
     SRCCOPY = 0x00CC0020
     CAPTUREBLT = 0x40000000
+    SPI_GETSCREENSAVERRUNNING = 0x0072
+    DESKTOP_READOBJECTS = 0x0001
+    UOI_NAME = 2
+    ES_AWAKE = 0x80000003                   # ES_CONTINUOUS | ES_DISPLAY_REQUIRED | ES_SYSTEM_REQUIRED
 
     def __init__(self) -> None:
         self._user32 = ctypes.WinDLL("user32", use_last_error=True)
@@ -856,6 +873,11 @@ class WindowsBackend:
         sig(u.IsHungAppWindow, i32, ptr)
         sig(u.GetForegroundWindow, ptr)
         sig(u.SetForegroundWindow, i32, ptr)
+        sig(u.SwitchToThisWindow, None, ptr, i32)
+        sig(u.SystemParametersInfoW, i32, uint, uint, ptr, uint)
+        sig(u.OpenInputDesktop, ptr, u32, i32, u32)
+        sig(u.GetUserObjectInformationW, i32, ptr, i32, ptr, u32, c.POINTER(u32))
+        sig(u.CloseDesktop, i32, ptr)
         sig(u.ShowWindow, i32, ptr, i32)
         sig(u.IsIconic, i32, ptr)
         sig(u.SendInput, uint, uint, c.POINTER(INPUT), i32)
@@ -869,6 +891,8 @@ class WindowsBackend:
         sig(u.ReleaseDC, i32, ptr, ptr)
         sig(k.OpenProcess, ptr, u32, i32, u32)
         sig(k.CloseHandle, i32, ptr)
+        sig(k.QueryFullProcessImageNameW, i32, ptr, u32, c.c_wchar_p, c.POINTER(u32))
+        sig(k.SetThreadExecutionState, u32, u32)
         sig(k.GetProcessTimes, i32, ptr, *([c.POINTER(FILETIME)] * 4))
         sig(k.GetExitCodeProcess, i32, ptr, c.POINTER(u32))
         sig(k.TerminateProcess, i32, ptr, uint)
@@ -991,6 +1015,7 @@ class WindowsBackend:
         Plain `SetForegroundWindow` first: it works when the helper may take the foreground, and sends no
         input. Only if the window is still not in front is ALT tapped (the trick the probe used, which lets
         a second attempt through); a bare ALT lands in whatever window is in front, so it is the exception.
+        Where that fails too, `SwitchToThisWindow` asks as Alt+Tab would.
         """
         user32 = self._user32
         if user32.IsIconic(hwnd):
@@ -1004,7 +1029,51 @@ class WindowsBackend:
         tapped_at = self.tick()
         user32.SetForegroundWindow(hwnd)
         time.sleep(0.3)
+        if self.foreground_hwnd() != hwnd:
+            user32.SwitchToThisWindow(hwnd, 1)
+            time.sleep(0.3)
         return self.foreground_hwnd() == hwnd, tapped_at
+
+    # -- what is in the way
+
+    def front_program(self) -> str | None:
+        """The file name of the program whose window is in front; None if there is none or it may not be read."""
+        pid = ctypes.c_uint32(0)
+        self._user32.GetWindowThreadProcessId(self._user32.GetForegroundWindow(), ctypes.byref(pid))
+        handle = self._kernel32.OpenProcess(self.PROCESS_QUERY_LIMITED_INFORMATION, 0, pid.value) if pid.value else None
+        if not handle:
+            return None
+        try:
+            size = ctypes.c_uint32(1024)
+            name = ctypes.create_unicode_buffer(size.value)
+            if not self._kernel32.QueryFullProcessImageNameW(handle, 0, name, ctypes.byref(size)):
+                return None
+            return name.value.rsplit("\\", 1)[-1]
+        finally:
+            self._kernel32.CloseHandle(handle)
+
+    def screensaver_running(self) -> bool:
+        running = ctypes.c_int32(0)
+        self._user32.SystemParametersInfoW(self.SPI_GETSCREENSAVERRUNNING, 0, ctypes.byref(running), 0)
+        return bool(running.value)
+
+    def input_desktop(self) -> str | None:
+        """The name of the desktop that takes the input; None if it may not be opened (the lock screen's)."""
+        desktop = self._user32.OpenInputDesktop(0, 0, self.DESKTOP_READOBJECTS)
+        if not desktop:
+            return None
+        try:
+            name, needed = ctypes.create_unicode_buffer(256), ctypes.c_uint32(0)
+            if not self._user32.GetUserObjectInformationW(desktop, self.UOI_NAME, name, ctypes.sizeof(name),
+                                                          ctypes.byref(needed)):
+                return None
+            return name.value
+        finally:
+            self._user32.CloseDesktop(desktop)
+
+    def keep_awake(self) -> None:
+        """Keep the display on for as long as this thread, the helper's only one, lives."""
+        self._kernel32.SetThreadExecutionState(self.ES_AWAKE)
 
     # -- input
 

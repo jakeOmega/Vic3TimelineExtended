@@ -14,7 +14,7 @@ from typing import Sequence
 
 from game_qa import win_helper
 from game_qa.gate import ProcId
-from game_qa.helper import CpuReading, HelperError, Presence, Window
+from game_qa.helper import CpuReading, Desk, HelperError, Presence, Window
 
 GAME_HWND = 70                              # the handle of the game's window in both fakes
 GAME_PID = 7                                # the game's process in both fakes
@@ -113,6 +113,8 @@ class FakeBackend:
         self.on_sleep = None                    # called with the milliseconds after each sleep
         self.lose_focus_after: int | None = None        # the game loses the foreground after this many keys
         self.lose_focus_after_sleep = False
+        self.desk = ("other.exe", False, "Default")     # the program in front, a screen saver, the input desktop
+        self.awake = 0                          # the times the display was asked to stay on
         self.focus_succeeds = True
         self.needs_alt = True                   # the plain SetForegroundWindow fails until ALT has been tapped
         self.alt_taps = 0
@@ -170,6 +172,18 @@ class FakeBackend:
         if self.on_foreground_check is not None:
             self.on_foreground_check()
         return self.foreground
+
+    def front_program(self) -> str | None:
+        return self.desk[0]
+
+    def screensaver_running(self) -> bool:
+        return self.desk[1]
+
+    def input_desktop(self) -> str | None:
+        return self.desk[2]
+
+    def keep_awake(self) -> None:
+        self.awake += 1
 
     def set_foreground(self, hwnd: int) -> tuple[bool, int | None]:
         """Like the real one: a plain attempt, then (only if needed) an ALT tap and a second attempt.
@@ -342,6 +356,8 @@ class FakeHelper:
         self.busy_while_late = False            # the window does not respond while a key is waiting
         self._inbox: list[tuple[float, dict]] = []      # keys sent and not yet taken: (due time, step)
         self.typed = ""                         # text typed since the last Enter
+        self.desk_is = Desk("other.exe", False, "Default")
+        self.awake = False                      # the display was asked to stay on
         self.click_takes_keyboard = False       # a click (not at input_line) gives the keyboard to a tool window
         self.input_line: tuple[int, int] | None = None  # client pixels: a click here gives it back to the console
         self.keyboard_elsewhere = False         # the keys go to a tool window, not the console
@@ -487,6 +503,10 @@ class FakeHelper:
         self.drags.append((x1, y1, x2, y2))
         left, top, _width, _height = self.client
         self.cursor = self.helper_cursor = (left + x2, top + y2)
+
+    def desk(self, keep_awake: bool = False) -> Desk:
+        self.awake = self.awake or keep_awake
+        return self.desk_is
 
     def presence(self) -> Presence:
         self.presence_calls += 1

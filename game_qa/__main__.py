@@ -266,6 +266,8 @@ def _outcome(out: restore.Outcome) -> dict:
         result["manual_saves"] = out.manual_saves
     if out.left_behind:     # folders in logs/ the snapshot did not name, left in place (restore.left_behind, #1758)
         result["left_behind"] = out.left_behind
+    if out.not_put_back:    # logs the snapshot could not read, so has no copy of, that the run changed
+        result["not_put_back"] = out.not_put_back
     return result
 
 
@@ -358,7 +360,8 @@ def cmd_snapshot(args) -> tuple[dict, int]:
     snapshot.record(snap, "armed")
     pruned = restore.prune(backups, keep=KEEP_SNAPSHOTS, current=snap.id)
     return {"id": snap.id, "files": len(snap.files), "pruned": pruned,
-            "held": [s.id for s in restore.held(backups)]}, 0
+            "held": [s.id for s in restore.held(backups)],
+            **({"unread": sorted(snap.unread)} if snap.unread else {})}, 0  # logs with no copy (Snapshot.unread)
 
 
 def _game_running(games: list[gate.ProcId], why: str) -> _Refused:

@@ -319,7 +319,8 @@ TE_CONSTRUCTION_MARKET_AI_CREDIT_SERVICE_SHARE = 0.33333
 #   costs: while the pass keeps the queue full such a debt is paid down only
 #   by the surplus term's debt pull (1 - debt), slowly, and the engine queues
 #   nothing of its own until it is gone.
-#   MAX_WEEKS 104, two years. The pass queues into an empty queue, so its level
+#   MAX_WEEKS 104, two years. The pass queues into an empty queue (a university
+#   also behind the engine's, whose levels then count in the weeks), so its level
 #   is first in line (the engine fills the government queue first come, first
 #   served: docs/vanilla/vanilla_economy_reference.md 9.3). A level that takes
 #   longer than two years of the surplus holds back what the engine queues

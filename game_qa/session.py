@@ -53,7 +53,7 @@ from typing import Any
 
 from game_qa import (addmod, capture_gui, effects, fixture, gui_preview, loadlog, loadwatch, overlay, pixels, profiling,
                      rules, script_docs, snapshot)
-from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
+from game_qa.console import (KEYBOARD_AWAY, LEFT_FRONT, WONT_FRONT, MAX_TEXT, MAX_UNRESPONSIVE_S, MENU_PROBE_COMMAND,
                              PROBE_COMMAND, UNRESPONSIVE_S, Console, ConsoleError, Reply)
 from game_qa.dap import Debugger, DebuggerError
 from game_qa.fixture import RunCli
@@ -135,6 +135,7 @@ LOAD_WATCH_ENV = "VIC3_QA_LOAD_WATCH"            # "off": no load watch (#2193's
 EFFECT_CEILING_ENV = "VIC3_QA_EFFECT_CEILING"    # "off": count, report, never refuse (#2193, #2237: a measure)
 CONSOLE_READY_S = 180.0                 # the first round trip: a save took about 2 minutes to a usable console
 LOAD_WAIT_S = 600.0                     # from the first answering window to a console that takes commands, retrying
+MAX_SLOW_LOAD = 4.0                     # `start --slow-load N`: how many times over the load's waits may be stretched
                                         # while a late save's load keeps the window from responding (a guess, generous)
 STOP_WAIT_S = 15.0                      # from typing the read event to the debugger's stop (real seconds: dap's clock)
 DATE_WAIT_S = 5.0                       # from the resume to the read event's line in the log
@@ -513,6 +514,7 @@ class Session:
         self._dated: dict | None = None     # a dated fixture loaded: its save's own game_date, and whether it matches
         self._game_args: list[str] = []     # `start --game-arg`s, checked against GAME_ARGS
         self._unresponsive_s = UNRESPONSIVE_S   # `start --unresponsive-s` (#1905): the console's game_gone limit
+        self._slow_load = 1.0                   # `start --slow-load`: the load's waits, times this
         self._pops_folders: list[str] = []                # the logs/ folders `profile pops` made the game write (#1758)
         self._gui_invalid: dict[str, str] = {}             # gui-show: "'X' is not a valid widget/type/property", by X
         self._gui_from: tuple[str, dict[str, bytes]] | None = None   # `start --gui-from`: the checkout and its files
@@ -538,7 +540,7 @@ class Session:
               switch_rules: Mapping[str, str] | None = None, game_args: Sequence[str] | None = None,
               add_mods: Sequence[str] | None = None, fixture_date: str | None = None,
               unresponsive_s: float | None = None, capture: bool = False, gui_from: str | None = None,
-              tick_settle_s: float | None = None) -> dict:
+              tick_settle_s: float | None = None, slow_load: float | None = None) -> dict:
         """Get a game up on the fixture (made first if missing) or on `save`, played as `as_tag`.
 
         `gui_from` (#1989) is a checkout whose branch's changed `.gui` files go into the overlay before the launch,
@@ -564,6 +566,12 @@ class Session:
         then answered `left_running`. A longer wait only delays the verdict: `watch` still proves the game alive or
         gone, and every verb looks at it first. It holds for every verb of the session; `start`'s reply gives it
         when it is not the default.
+
+        `slow_load` (1 to MAX_SLOW_LOAD) stretches every wait on the game's load that many times over, for a PC that
+        loads slowly: the load watch's silence and its own end, the fresh-save run's limit, the window and the
+        console's first answer. A 16 GB laptop short of memory was still loading 8.5 minutes in, and went 122 s
+        without a log line, when the watch ended it `load_hung` (2026-12-23). `start`'s reply gives it when it is
+        not 1.
 
         `fixture_date` ("1900.1.1", or a year) loads the dated fixture of this build instead (#1602): it is never
         made here, since its run takes hours that need the owner's own grant (`make_fixture`). Missing, it is
@@ -625,6 +633,7 @@ class Session:
         self._game_args = _check_game_args(game_args)
         self._unresponsive_s = _check_unresponsive(unresponsive_s)
         self._tick_settle_s = _check_tick_settle(tick_settle_s)
+        self._slow_load = _check_slow_load(slow_load)
         self._add_mods = self._check_add_mods(add_mods, playset)
         date = self._check_fixture_date(fixture_date, save, playset)
         if capture is not False and capture is not True:
@@ -641,6 +650,7 @@ class Session:
         self._starting = True                   # from `held` on, a stop() is left to this
         try:
             self._refuse_if_held()
+            self._refuse_if_screen_away()
         except BaseException:
             # Nothing was begun, so a stop asked meanwhile has nothing to stop: it is forgotten with the start.
             self._starting = self._abort = False
@@ -748,6 +758,8 @@ class Session:
             result["unresponsive_s"] = self._unresponsive_s
         if self._tick_settle_s != TICK_SETTLE_S:
             result["tick_settle_s"] = self._tick_settle_s
+        if self._slow_load != 1.0:
+            result["slow_load"] = self._slow_load
         if self._add_mods:
             result["add_mods"] = [asdict(mod) for mod in self._add_mods]
         if self._gui_from_reply is not None:
@@ -757,6 +769,19 @@ class Session:
         result.update(self._load_report())
         self._record("start", outcome="ok", **result)
         return result
+
+    def _refuse_if_screen_away(self) -> None:
+        """Refuse `screen_away` while a screen saver, the lock screen or a prompt has the screen: no window can come to
+        the front there, so the start would fail at its first key. The display is kept on from here until the helper
+        ends. A look that fails is noted and refuses nothing."""
+        try:
+            desk = self._helper.desk(keep_awake=True)
+        except HelperError as e:
+            self._notes.append("the screen could not be looked at before the launch (%s)" % e.code)
+            return
+        if desk.away:
+            raise SessionError("screen_away", "the game's window could not come to the front (%s): end the screen saver "
+                               "or unlock the PC, then start again. Nothing was done" % desk)
 
     def _take_snapshot(self, argv: list[str]) -> str:
         """`snapshot` (`argv`, its arguments included), the run's folder opened under its id; the id. A refusal
@@ -1570,7 +1595,7 @@ class Session:
             made = fixture.make(run_cli, user, key, self._paths.overlay_windows_path, permission, playset,
                                 owner_confirmed_busy=busy, sleep=self._sleep, spawn_watch=spawn_watch,
                                 clock=self._clock, started=self._journaled_proc, keep_lines=keep, date=date,
-                                limit_s=limit_s, follow=follow if dated else None, long_run=long_run, facts=facts,
+                                limit_s=limit_s * self._slow_load, follow=follow if dated else None, long_run=long_run, facts=facts,
                                 add_mods=[mod.windows for mod in self._add_mods], mark=self._mark,
                                 load_watch=self._fixture_load_watch)
         except fixture.FixtureError as e:
@@ -1617,7 +1642,12 @@ class Session:
         LOAD_WATCH_ENV=off."""
         if os.environ.get(LOAD_WATCH_ENV) == "off":
             return None
-        return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap_id, tries=1), clock=self._clock)
+        return self._load_watch_on(snap_id)
+
+    def _load_watch_on(self, snap_id: str) -> loadwatch.LoadWatch:
+        return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap_id, tries=1), clock=self._clock,
+                                   hung_s=loadwatch.LOAD_HUNG_S * self._slow_load,
+                                   armed_max_s=loadwatch.ARMED_MAX_S * self._slow_load)
 
     def _mark(self, snap_id: str, event: str, **fields) -> None:
         """Journal `event` in the snapshot `snap_id` (fixture.make's `mark`: a hold it asks of the run's restore)."""
@@ -1751,7 +1781,7 @@ class Session:
             self._notes.append("%s=off: no load watch, so a hung load was left to the time limits" % LOAD_WATCH_ENV)
             return None
         try:
-            return loadwatch.LoadWatch(self._paths.logs, self._found_logs(snap, tries=1), clock=self._clock)
+            return self._load_watch_on(snap)
         except Exception as e:
             self._notes.append("the load watch could not be made (%s): a hung load was left to the time limits"
                                % _describe(e))
@@ -1823,12 +1853,14 @@ class Session:
         """Wait for the console to take commands once the window has first answered: `ensure_open` is tried
         every ENTER_RETRY_S while it refuses game_gone, until LOAD_WAIT_S has passed, once more after a
         no_ack (LOAD_NO_ACK_TRIES), and up to LOAD_LEFT_FRONT_TRIES times while the keys lose the front (LEFT_FRONT,
-        the probe's text cleared from the line first when part of it went out); any other error is raised at once, and `watch` (and a stop asked meanwhile) is looked at
+        the probe's text cleared from the line first when part of it went out). A window that will not come to the front
+        with nobody at the machine (WONT_FRONT) is tried for as long, and what was in the way is recorded and named in
+        the refusal: on a slow laptop the first refusal ended a healthy load (2026-12-23). Any other error is raised at once, and `watch` (and a stop asked meanwhile) is looked at
         before each retry, so a game that ended stops the tries. A save from late in a game keeps the window from responding for
         longer than UNRESPONSIVE_S while it loads (live 2026-11-12: a 47 MB save of 1931 ended the first start
         `game_gone` 75 s after the launch), which one `ensure_open` takes for a game that has gone. Recorded as
         the step `console_ready`, with the tries made."""
-        deadline = self._clock() + LOAD_WAIT_S
+        deadline = self._clock() + LOAD_WAIT_S * self._slow_load
         with self._step("console_ready") as out:
             tries = no_acks = left_fronts = 0
             while True:
@@ -1840,7 +1872,7 @@ class Session:
                         # below): empty it before the next try, which ensure_open would refuse stranded_text.
                         self._console.clear_line()
                         out["cleared"] = out.get("cleared", 0) + 1
-                    self._console.ensure_open(max(1.0, min(CONSOLE_READY_S, deadline - self._clock())))
+                    self._console.ensure_open(max(1.0, min(CONSOLE_READY_S * self._slow_load, deadline - self._clock())))
                     return
                 except ConsoleError as e:
                     no_acks += e.code == "no_ack"
@@ -1848,7 +1880,16 @@ class Session:
                     left_fronts += left_front
                     retried = ((e.code in ENTER_RETRIED and no_acks < LOAD_NO_ACK_TRIES)
                                or (left_front and left_fronts < LOAD_LEFT_FRONT_TRIES))
-                    if not retried or self._clock() + ENTER_RETRY_S > deadline:
+                    wont_front = e.code == "not_foreground" and e.detail == WONT_FRONT
+                    if wont_front:
+                        try:
+                            out["in_the_way"] = str(self._helper.desk())
+                        except HelperError as failed:
+                            out["in_the_way"] = "not known (%s)" % failed.code
+                    if not (retried or wont_front) or self._clock() + ENTER_RETRY_S > deadline:
+                        if wont_front:
+                            raise ConsoleError(e.code, "%s (%s)" % (e.detail, out["in_the_way"]),
+                                               entered=e.entered) from e
                         raise
                     out["last_refusal"] = e.code
                 self._sleep(ENTER_RETRY_S)
@@ -1857,7 +1898,8 @@ class Session:
                 self._check_load()
 
     def _await_window(self) -> None:
-        deadline = self._clock() + WINDOW_WAIT_S
+        wait = WINDOW_WAIT_S * self._slow_load
+        deadline = self._clock() + wait
         while True:
             self._check_abort()
             self._check_load()
@@ -1868,7 +1910,7 @@ class Session:
             if self._watch_returned():
                 raise SessionError("game_gone", "`watch` returned before the game's window answered: the game ended")
             if self._clock() >= deadline:
-                raise SessionError("no_window", "no responding window within %g s of the launch" % WINDOW_WAIT_S)
+                raise SessionError("no_window", "no responding window within %g s of the launch" % wait)
             self._sleep(WINDOW_POLL_S)
 
     def _attach(self, step: str = "debugger") -> None:
@@ -4705,6 +4747,15 @@ def _check_tick_settle(value) -> float:
         raise SessionError("bad_argument", "--tick-settle-s takes 0 (off) or %g to %g seconds, not %r"
                            % (MIN_TICK_SETTLE_S, MAX_TICK_SETTLE_S, value))
     return seconds
+
+
+def _check_slow_load(value) -> float:
+    """`start`'s slow_load: None for 1, else a number from 1 to MAX_SLOW_LOAD."""
+    if value is None:
+        return 1.0
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not 1 <= value <= MAX_SLOW_LOAD:
+        raise SessionError("bad_argument", "--slow-load takes a number from 1 to %g, not %r" % (MAX_SLOW_LOAD, value))
+    return float(value)
 
 
 def _check_unresponsive(value) -> float:

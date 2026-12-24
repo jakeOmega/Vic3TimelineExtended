@@ -3465,11 +3465,31 @@ solar_receiver_slots_remaining = {
 # Players are not bound by it.
 population_transfer_ai_min_pops = 100000
 
-# People a Population Transfer would move: every pop in the source country
-# whose culture is primary for the target and not for the source, the same
-# set population_transfer_effect moves.
+# People a Population Transfer would move (population_transfer_effect): those
+# who can go x the treaty's percentage, at most as many as already live in the
+# target (owner, 2026-12-23: one sent 3.6 million Ottoman Arabs into a country
+# of 0.8 million).
 # Evaluated with scope:source_country and scope:target_country available
 population_transfer_number = {
+	value = population_transfer_eligible
+	multiply = te_ta_pop_transfer_pct
+	divide = 100
+	max = scope:target_country.te_demog_total_population
+}
+
+# The share of each pop that goes: 1 where everyone does.
+population_transfer_share = {
+	value = 1
+	if = {
+		limit = { population_transfer_number < population_transfer_eligible }
+		value = population_transfer_number
+		divide = { value = population_transfer_eligible min = 1 }
+	}
+}
+
+# People a Population Transfer could move: every pop in the source country
+# whose culture is primary for the target and not for the source.
+population_transfer_eligible = {
 	value = 0
 	scope:source_country = {
 		every_scope_state = {

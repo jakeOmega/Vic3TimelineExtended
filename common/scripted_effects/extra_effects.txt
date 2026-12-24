@@ -1153,9 +1153,12 @@ trigger_mass_migration = {
 			}
 			if = {
 				limit = { local_var:te_dg_expelled >= 5000 }
+				# the state they went to, from a variable: a saved scope prints as NULL_STATE here though script reads it
 				set_variable = { name = te_dg_expelled_log value = local_var:te_dg_expelled }
-				debug_log = "TE_INFO expulsion state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] culture=[SCOPE.sCulture('curr_culture').GetName] people=[THIS.Var('te_dg_expelled_log').GetValue|0] to=[SCOPE.sState('migration_target').GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
+				set_variable = { name = te_dg_expelled_to value = scope:migration_target }
+				debug_log = "TE_INFO expulsion state=[THIS.GetState.GetNameNoFormatting] owner=[THIS.GetState.GetOwner.GetTagName] culture=[SCOPE.sCulture('curr_culture').GetNameNoFormatting] people=[THIS.Var('te_dg_expelled_log').GetValue|0] to=[THIS.Var('te_dg_expelled_to').GetState.GetNameNoFormatting] date=[TimeKeeper.GetCurrentDate.GetString]"
 				remove_variable = te_dg_expelled_log
+				remove_variable = te_dg_expelled_to
 			}
 		}
 
@@ -1603,6 +1606,10 @@ population_transfer_effect = {
 		set_variable = { name = pop_transfer_count value = 0 }
 	}
 
+	# The share of each pop that goes, fixed before anyone moves: under 1 where the target takes only as many people as it
+	# already has (population_transfer_number)
+	set_local_variable = { name = te_pt_share value = population_transfer_share }
+
 	# For each primary culture of the receiving country (target), move matching pops from source
 	scope:target_country = {
 		every_primary_culture = {
@@ -1614,19 +1621,24 @@ population_transfer_effect = {
 							culture = { this = scope:transfer_culture }
 							# Don't transfer pops whose culture is also primary in the source country
 							NOT = { culture = { is_primary_culture_of = scope:source_country } }
+							# part of a pop moves with move_partial_pop, which would free slaves: they stay
+							OR = {
+								local_var:te_pt_share >= 1
+								NOT = { is_pop_type = slaves }
+							}
 						}
-						save_scope_as = moving_pop
+						set_local_variable = { name = te_dg_expelled value = { value = total_size multiply = local_var:te_pt_share floor = yes } }
 						# Track how many people are moving
 						scope:source_country = {
 							change_variable = {
 								name = pop_transfer_count
-								add = scope:moving_pop.total_size
+								add = local_var:te_dg_expelled
 							}
 						}
 						scope:target_country = {
 							change_variable = {
 								name = pop_transfer_count
-								add = scope:moving_pop.total_size
+								add = local_var:te_dg_expelled
 							}
 						}
 						# Move to a random state in target, weighted by population
@@ -1655,8 +1667,23 @@ population_transfer_effect = {
 							}
 						}
 						if = {
-							limit = { exists = scope:destination_state }
-							move_pop = scope:destination_state
+							limit = {
+								exists = scope:destination_state
+								local_var:te_dg_expelled >= 1
+							}
+							# the census books them as driven across a border, at both ends (te_demog_resettle_effects.txt)
+							state = { te_demog_note_expelled = { SIDE = o NAME = te_dg_rs_out } }
+							scope:destination_state = { te_demog_note_expelled = { SIDE = i NAME = te_dg_rs_in } }
+							if = {
+								limit = { local_var:te_pt_share >= 1 }
+								move_pop = scope:destination_state
+							}
+							else = {
+								move_partial_pop = {
+									state = scope:destination_state
+									population = { value = local_var:te_dg_expelled }
+								}
+							}
 						}
 					}
 				}

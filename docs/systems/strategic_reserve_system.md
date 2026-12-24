@@ -196,6 +196,8 @@ Each good's `st_res_row_<good>_decay` key picks its own decimals to match that g
 
 ### 4.5 Hub-flow safeguards
 
+**A new hub starts idle.** With no flow modifiers a hub makes and uses its method's base unit of every good, so `st_res_on_building_built` ([st_res_on_actions.txt](../../common/on_actions/st_res_on_actions.txt)) applies the −100% pair for each good the day it is built (`st_res_idle_hub_flow_modifiers_effect`). Before that, a new hub traded a little of everything until its first weekly pulse, and Greece led the world in antimatter in 1845. A hub the weekly pulse raises in a new capital is skipped (`st_res_hub_flow_by_pulse`), since that pulse sets its flow in the same effect.
+
 `st_res_rebuild_hub_flow_modifiers_effect` is the bridge from country-owned reserve vars back into the hub building. `st_res_startup_good_setup_effect` computes `st_res_<good>_can_store_local` and `st_res_<good>_can_withdraw_local` for each good; the effect then hops once into the hub's building scope, removes that good's previous flow modifiers, and re-applies one of three combinations:
 
 | State | `st_res_<good>_store_flow` | `st_res_<good>_withdraw_flow` |

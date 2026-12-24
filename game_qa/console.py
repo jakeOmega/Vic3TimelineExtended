@@ -128,6 +128,7 @@ KEYBOARD_AWAY = ("a click since the console last answered may have given the key
 # clicking elsewhere does it, and so does a late save's load: each time the game stops responding, Windows puts its
 # "not responding" stand-in window in front of it (live 2026-11-26: the 2050 copy's start ended so 71 s after the
 # launch, mid-load). `Session._console_when_loaded` retries it while nothing was typed.
+WONT_FRONT = "the game's window would not come to the front"      # tried, with nobody at the machine
 LEFT_FRONT = "the game's window left the front while typing"
 
 
@@ -491,7 +492,7 @@ class Console:
             if quiet >= QUIET_GAPS:
                 if self._call(self._helper.focus, self._proc.pid):
                     return
-                raise ConsoleError("not_foreground", "the game's window would not come to the front")
+                raise ConsoleError("not_foreground", WONT_FRONT)
             if now - started >= FOREGROUND_WAIT_S:
                 raise ConsoleError("not_foreground", "someone has used the machine for %g s" % FOREGROUND_WAIT_S)
             previous = reading
