@@ -16,6 +16,9 @@ What is in it:
 - **EU and NATO:** a trade league of 27 led by Germany, whose euro members adopt the shared currency in February, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
+- **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
+  Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
+  Turkestan, and `common/defines/` keeps members from leaving a bloc over trifles. Players may form them at any time.
 - **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
   content of the 1800s, with `common/journal_entries/`.
 

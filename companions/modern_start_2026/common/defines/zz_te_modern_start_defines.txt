@@ -3,3 +3,15 @@
 NGame = {
 	START_DATE = "2026.1.1"
 }
+
+# In a block of their own: the game refuses a value outside its range as it loads, and whether it still reads what follows in
+# the same block is unknown. Both are the 1946 start's, whose test games showed the need.
+NAI = {
+	# An AI member leaves once its view of the bloc falls below this, and that view starts at -100, so in vanilla any reason
+	# to leave at all is enough. The EU dates from 1993, so no member is held by a first few months. Hostility alone costs
+	# 1000, so an enemy still goes
+	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -600		# vanilla -100
+
+	# A leader still throws out a hostile member of a bloc that is falling apart
+	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
+}

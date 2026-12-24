@@ -107,6 +107,20 @@ class ModernStartTest(unittest.TestCase):
     def test_no_law_comes_before_its_technology(self):
         self.assertEqual([], self.tools["build_people"].early_laws())
 
+    def test_start_date_triggers_cover_the_main_mods(self):
+        """This mod's file replaces the main mod's, so a trigger only the main mod has would be gone."""
+        name = Path("common/scripted_triggers/te_start_date_triggers.txt")
+        ours, theirs = (set(re.findall(r"^(\w+) = \{", (root / name).read_text(encoding="utf-8-sig"), re.M)) for root in (MOD, REPO))
+        self.assertEqual(theirs, ours)
+
+    def test_the_ai_waits_with_every_union(self):
+        """In the second test game an Atlantic Union had swallowed nine countries by February 1, 2026."""
+        text = (REPO / "common/country_formation/te_formable_countries.txt").read_text(encoding="utf-8-sig")
+        text += (MOD / "common/country_formation/zz_te_modern_start_formations.txt").read_text(encoding="utf-8-sig")
+        for tag, body in re.findall(r"^(?:REPLACE:)?([A-Z]{3}) = \{(.*?)^\}", text, re.M | re.S):
+            if "is_major_formation = yes" in body and tag != "UNE":  # needs technology of eras 11 and 12
+                self.assertRegex(body, r"te_ai_may_found_unions|te_union_ai_long_partners", tag)
+
     def test_vanilla_history_is_dropped(self):
         meta = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8-sig"))
         dropped = set(meta["game_custom_data"]["replace_paths"])

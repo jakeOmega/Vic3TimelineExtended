@@ -111,7 +111,7 @@ POPULATION = {
 		region_state:MOR = { te_modern_start_people = { WEALTH = 18 LITERACY = 0.89 } }
 	}
 	s:STATE_GREATER_CAUCASUS = {
-		region_state:GRG = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
+		region_state:GEO = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
 		region_state:ABK = { te_modern_start_people = { WEALTH = 16 LITERACY = 0.82 } }
 	}
 	s:STATE_HAIL = {
@@ -153,7 +153,7 @@ POPULATION = {
 	}
 	s:STATE_KARS = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 26 LITERACY = 0.98 } }
-		region_state:GRG = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
+		region_state:GEO = { te_modern_start_people = { WEALTH = 23 LITERACY = 0.98 } }
 	}
 	s:STATE_KASTAMONU = {
 		region_state:TUR = { te_modern_start_people = { WEALTH = 26 LITERACY = 0.98 } }

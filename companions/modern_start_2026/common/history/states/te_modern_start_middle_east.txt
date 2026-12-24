@@ -388,7 +388,7 @@ STATES = {
 			owned_provinces = { x467F92 xB8481F x009000 x8A9689 x327755 xC09080 }
 		}
 		create_state = {
-			country = c:GRG
+			country = c:GEO
 			owned_provinces = { x809001 }
 		}
 		add_homeland = cu:turkish

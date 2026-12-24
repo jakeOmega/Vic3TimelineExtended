@@ -1252,7 +1252,7 @@ COUNTRIES = {
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 	}
-	c:GRG ?= {
+	c:GEO ?= {
 		set_country_type = recognized
 		set_capital = STATE_GREATER_CAUCASUS
 		add_era_researched = era_1

@@ -29,7 +29,7 @@ NEP,Armed Forces,army,HIMALAYAS,95,artillery=15,,HIMALAYAS=10,,,"Men under arms 
 AFG,Armed Forces,army,KABUL,170,artillery=15,,KABUL=10;BALKH=5;CENTRAL_HIGHLANDS=3;KANDAHAR=3;HERAT=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
 AZB,Armed Forces,army,AZERBAIJAN,65,armor=12;artillery=18;aircraft=8,,AZERBAIJAN=10;ELIZAVETPOL=6;ARMENIA=1,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
 ARM,Armed Forces,army,ARMENIA,42,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
-GRG,Armed Forces,army,GREATER_CAUCASUS,20,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+GEO,Armed Forces,army,GREATER_CAUCASUS,20,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
 HOU,Armed Forces,army,YEMEN,200,artillery=15,,YEMEN=10,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
 SYE,Armed Forces,army,YEMEN,60,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
 YEM,Armed Forces,army,YEMEN,50,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"

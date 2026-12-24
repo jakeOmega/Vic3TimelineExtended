@@ -463,14 +463,14 @@ MILITARY_FORMATIONS = {
 			save_scope_as = te_modern_start_ARM_29
 		}
 	}
-	c:GRG ?= {
+	c:GEO ?= {
 		create_military_formation = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_modern_start_armed_forces
 			combat_unit = { type = unit_type:combat_unit_type_mechanized_infantry state_region = s:STATE_GREATER_CAUCASUS count = 3 }
 			combat_unit = { type = unit_type:combat_unit_type_motorized_artillery state_region = s:STATE_GREATER_CAUCASUS count = 1 }
-			save_scope_as = te_modern_start_GRG_30
+			save_scope_as = te_modern_start_GEO_30
 		}
 	}
 	c:HOU ?= {

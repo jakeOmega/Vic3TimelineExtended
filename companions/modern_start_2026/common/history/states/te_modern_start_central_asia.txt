@@ -36,7 +36,7 @@ STATES = {
 	}
 	s:STATE_GREATER_CAUCASUS = {
 		create_state = {
-			country = c:GRG
+			country = c:GEO
 			owned_provinces = { x011141 x801000 x85DCE4 xC9B445 x3537D5 x4A4DF9 x74A861 x9BC69B xC0CF80 xC27075 xD15CBD xD62036 xF0E0DF xFB38B0 xFB53B8 xD1A8AF xD65AC8 }
 		}
 		create_state = {
@@ -46,7 +46,7 @@ STATES = {
 		add_homeland = cu:georgian
 		add_homeland = cu:armenian
 		add_homeland = cu:abkhazian
-		add_claim = c:GRG
+		add_claim = c:GEO
 	}
 	s:STATE_SAMARA = {
 		create_state = {

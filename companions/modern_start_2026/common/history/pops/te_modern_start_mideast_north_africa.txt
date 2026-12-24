@@ -441,7 +441,7 @@ POPS = {
 		}
 	}
 	s:STATE_GREATER_CAUCASUS = {
-		region_state:GRG = {
+		region_state:GEO = {
 			create_pop = { culture = georgian size = 2091789 }
 			create_pop = { culture = armenian size = 398436 }
 			create_pop = { culture = russian size = 332030 }
@@ -611,7 +611,7 @@ POPS = {
 			create_pop = { culture = kurdish size = 175815 }
 			create_pop = { culture = turkish size = 487481 }
 		}
-		region_state:GRG = {
+		region_state:GEO = {
 			create_pop = { culture = georgian size = 24765 }
 			create_pop = { culture = russian size = 5218 }
 			create_pop = { culture = armenian size = 15579 }
