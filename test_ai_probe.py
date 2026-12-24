@@ -1042,7 +1042,7 @@ class PrivateActorsTest(unittest.TestCase):
                 self.assertEqual(chain_tier(chain, code), want)
 
     def test_every_tier_is_counted_and_every_counter_reset(self):
-        hook = block("te_aip_pa_ledger", self.effects)
+        hook = block("te_aip_pa_ledger_count", self.effects)
         counted = set(re.findall(r"te_aip_pa_count = \{ N = ([a-z_]+) \}", hook))
         # the actor chassis S4: the movement host's three lines, by code, beside their tier (Z3)
         # Organizations A1a: the stage and uprising lines, by code (Z4); A1b: the state's actions against an
@@ -1075,7 +1075,8 @@ class PrivateActorsTest(unittest.TestCase):
         self.assertIn("\tif = {\n\t\tlimit = { has_global_variable = te_aip_on }\n"
                       "\t\tte_aip_pa_ledger = { VERB = $VERB$ KNOWN = $KNOWN$ }\n\t}", writer)
         # It runs before the entry's scopes are cleared: the hook reads scope:te_pa_l_actor.
-        self.assertLess(writer.index("te_aip_pa_ledger"), writer.index("clear_saved_scope = te_pa_l_actor"))
+        self.assertLess(writer.index("te_aip_pa_ledger"), writer.index("te_pa_ledger_write = yes"))
+        self.assertIn("clear_saved_scope = te_pa_l_actor", block("te_pa_ledger_write", text(LEDGER_EFFECTS)))
         callers = []
         for folder in ("common", "events", "gui"):
             for path in (ROOT / folder).rglob("*"):
@@ -1131,7 +1132,7 @@ class PrivateActorsTest(unittest.TestCase):
         declare = block("te_pa_move_declare", text(PA_MOVES_EFFECTS))
         self.assertLess(declare.index("set_variable = { name = te_pa_move_kind"),
                         declare.index("te_pa_move_log_from = { VERB = 30"))
-        hook = block("te_aip_pa_ledger", self.effects)
+        hook = block("te_aip_pa_ledger_count", self.effects)
         answer, state, declared = (gen_ai_probe.PA_TIERS.index(t) + 1 for t in ("answer", "state", "declared"))
         branch = hook[hook.index(f"limit = {{ te_aip_pa_tier_now = {answer} }}"):
                       hook.index(f"limit = {{ te_aip_pa_tier_now = {declared} }}")]

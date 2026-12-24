@@ -2533,6 +2533,12 @@ def pa_effects() -> str:
         "te_aip_pa_ledger = {\n"
         "\tte_aip_ensure_id = yes\n"
         "\tset_variable = { name = te_aip_pa_verb value = $VERB$ }\n"
+        "\tset_variable = { name = te_aip_pa_known value = $KNOWN$ }\n"
+        "\tte_aip_pa_ledger_count = yes\n"
+        "}\n\n"
+        "# te_aip_pa_ledger's count, by te_aip_pa_verb and te_aip_pa_known. It takes no parameter, so the engine reads it\n"
+        "# once at load rather than once a call of the ledger's.\n"
+        "te_aip_pa_ledger_count = {\n"
         "\tset_variable = { name = te_aip_pa_tier value = te_aip_pa_tier_of }\n"
         "\tif = {\n"
         f"\t\tlimit = {{ te_aip_pa_tier_now = {answer} }}\n"
@@ -2594,7 +2600,6 @@ def pa_effects() -> str:
     )
     out.extend(count)
     out.append(
-        "\tset_variable = { name = te_aip_pa_known value = $KNOWN$ }\n"
         "\tif = {\n"
         "\t\tlimit = { var:te_aip_pa_known ?= 0 }\n"
         "\t\tte_aip_pa_count = { N = secret }\n"

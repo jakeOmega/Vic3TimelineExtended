@@ -133,7 +133,7 @@ class SurfacesTest(unittest.TestCase):
             self.assertIn(f"localization_key = te_pa_ledger_verb_{v}", custom)
 
     def test_the_brief_counts_them(self):
-        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note")
+        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note_count")
         self.assertIn("local_var:te_pa_br_v >= 454", note)
         self.assertIn("local_var:te_pa_br_v <= 456", note)
         self.assertIn("te_pa_brief_count = { K = nuke }", note)

@@ -604,7 +604,9 @@ class RowsTest(unittest.TestCase):
         self.assertEqual(self.sync.count("te_pa_is_ma = yes"), 1)
         mirror = self.sync.index("limit = { te_pa_is_ma = yes }")
         self.assertLess(self.sync.index("TO = te_pa_r_fv_fade"), mirror)
-        self.assertIn("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }", self.sync[mirror:])
+        self.assertIn("te_pa_ma_mirror_save = yes", self.sync[mirror:])
+        self.assertIn("te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }",
+                      block(MA_EFFECTS, "te_pa_ma_mirror_save"))
         # Market Power and its parts, the secret holdings' figures, the concessions, the firm holdings' trend and the
         # rivals' part: the firm's side only (§ 7.6)
         for firms in ("te_pa_rv_row_prep", "TO = te_pa_r_power", "te_pa_reg_shown", "TO = te_pa_r_cn_n",
@@ -709,7 +711,7 @@ class LedgerKindTest(unittest.TestCase):
     """The chassis S3 (§ 7.6): a movement actor's ledger entry carries its kind, and its turn writes its own lines."""
 
     def test_an_entry_by_a_movement_actor_carries_its_kind(self):
-        add = block(LEDGER_EFFECTS, "te_pa_ledger_add")
+        add = block(LEDGER_EFFECTS, "te_pa_ledger_write")
         # the actor's fields are written by te_pa_ledger_actor_fields (the Year in Brief's leaders share it), called
         # inside the new entry, after its actor: a rewritten entry keeps the field its actor gave it
         call = add.index("te_pa_ledger_actor_fields = yes")

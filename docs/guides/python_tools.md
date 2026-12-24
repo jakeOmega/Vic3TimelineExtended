@@ -266,7 +266,10 @@ inside the braces). And `line-endings` fails when one of the four CRLF docs has 
 each one-caller effect into its caller, `scripts/flatten_scripted_effects.py`) against its budget, the line at
 which a player's game hangs on load (8,189 with vanilla's 1,383, on 1.15.2 and 1.15.3 alike) less a reserve for a
 player's other mods. CI cannot see the line, and a QA harness load past it proves nothing (#2554). Past the lower
-`WARN_LINE` (5,250) it passes with a note, never a failure. `new-kept-vars`, in the audits group, runs
+`WARN_LINE` (5,250) it passes with a note, never a failure. `script-size` runs `scripts/analysis/expansion_cost.py
+--check`: the tokens the engine expands at load once every parameterized effect is copied where it is reached, on the
+deployed files, against a budget of 210 M (222.8 M is the largest seen to load, 229.7 M hung a launch; that a hang
+follows this figure is a working theory). `--top 20` lists what it is made of. `new-kept-vars`, in the audits group, runs
 `tooltip_walk_variable_audit.py --base <--base> --strict`: the one audit that needs the branch's base, so it is not
 one of `run_audits.py`'s (#2404; the audit's paragraph above says what it flags). It skips with no merge base.
 

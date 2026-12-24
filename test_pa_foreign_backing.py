@@ -370,7 +370,7 @@ class MarkCostTest(unittest.TestCase):
         self.assertIn("has_war_with = scope:te_pa_home", t)
 
     def test_the_brief(self):
-        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note")
+        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note_count")
         self.assertIn("te_pa_brief_count = { K = fb }", note)
         self.assertIn("te_pa_brief_roll_one = { K = fb CODE = 14 }",
                       read("common/scripted_effects/te_pa_brief_effects.txt"))

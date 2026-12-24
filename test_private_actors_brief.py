@@ -59,7 +59,7 @@ class BriefTableTest(unittest.TestCase):
         self.assertGreaterEqual(len(TABLE), 9)
 
     def test_every_kind_is_written_in_each_place(self):
-        note = _body(EFFECTS, "te_pa_brief_note")
+        note = _body(EFFECTS, "te_pa_brief_note_count")
         roll = _body(EFFECTS, "te_pa_brief_roll")
         reset = _body(EFFECTS, "te_pa_brief_add")
         line = _body(CUSTOM, "te_pa_brief_line")
@@ -76,7 +76,7 @@ class BriefTableTest(unittest.TestCase):
         self.assertEqual(set(re.findall(r"te_pa_br_(\w+?)_a \}", reset)), kinds)
 
     def test_every_verb_is_a_ledger_line_counted_once(self):
-        note = _body(EFFECTS, "te_pa_brief_note")
+        note = _body(EFFECTS, "te_pa_brief_note_count")
         seen = {}
         for _, k, spec in TABLE:
             for v in _verbs(spec):
@@ -102,7 +102,7 @@ class BriefHooksTest(unittest.TestCase):
         ledger = _read("common", "scripted_effects", "te_pa_ledger_effects.txt")
         self.assertIn("te_pa_brief_note = { VERB = $VERB$ KNOWN = $KNOWN$ }", _body(ledger, "te_pa_ledger_add"))
         # a brief's leader is named with the ledger's own fields
-        self.assertIn("te_pa_ledger_actor_fields = yes", _body(ledger, "te_pa_ledger_add"))
+        self.assertIn("te_pa_ledger_actor_fields = yes", _body(ledger, "te_pa_ledger_write"))
         self.assertIn("te_pa_ledger_actor_fields = yes", _body(EFFECTS, "te_pa_brief_roll_one"))
 
     def test_the_month_runs_in_the_pulse(self):

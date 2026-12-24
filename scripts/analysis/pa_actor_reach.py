@@ -1160,7 +1160,7 @@ class Reach:
         self.reads: dict = {}                # variable read on the actor -> first chain
         self.writes: set = set()             # variables written in the reach
         self.loc_keys: dict = {}             # a loc field's key (LOC_FIELDS) in the reach -> first chain
-        self.verbs: dict = {}                # a ledger verb the reach writes (te_pa_l_verb = N) -> first chain
+        self.verbs: dict = {}                # a ledger verb the reach writes (te_pa_l_verb_new = N) -> first chain
         # THIS at a root (a root's scope is the side's engine type), and the scopes that may be the actor: for an engine
         # read the side's actor lacks, for a variable read (the data-bound rule) and for a timed mark
         self.root_type = CONTAINER if side == "container" else MOVEMENT
@@ -1494,13 +1494,14 @@ class Reach:
             return
         name = next((self.subst(c.val, args) for c in v if c.key == "name" and isinstance(c.val, str)), None)
         timed = [c.key for c in v if c.key in TIMED]
+        if name == "te_pa_l_verb_new" and write:
+            # te_pa_ledger_add hands its literal to the plain writer (te_pa_ledger_write) in this local
+            verb = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
+            if NUM.match(verb):
+                self.verbs.setdefault(int(verb), chain)
         if name and not glob:
             if write:
                 self.writes.add(name)
-                if name == "te_pa_l_verb":
-                    verb = next((self.subst(c.val, args) for c in v if c.key == "value" and isinstance(c.val, str)), "")
-                    if NUM.match(verb):
-                        self.verbs.setdefault(int(verb), chain)
                 if timed and scope in self.marked:
                     self.add("timed", f"{name} ({timed[0]})", chain,
                              "a timed mark on a container: days/months/years never expire on one (scripting_best_"
