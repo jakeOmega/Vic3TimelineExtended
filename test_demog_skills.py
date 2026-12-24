@@ -3,8 +3,9 @@
 Holds common/script_values/te_demog_skills_values.txt and common/scripted_effects/te_demog_skills_effects.txt to the
 design in docs/superpowers/specs/2026-12-21-skill-areas-design.md and to vanilla:
 
-- each profession's potential is vanilla's own qualifications formula (vanilla_parsed pop_types), whole, with only the
-  two recorded changes (clergymen's religion test reads the pop through PREV; aristocrats' wealth gate 10, not 15);
+- each profession's potential (te_demog_sk_pop_pots, which works the eleven out together) equals vanilla's own
+  qualifications formula (vanilla_parsed pop_types) floored at 0, over pops of every type, literacy, wealth, acceptance
+  and set of laws, with one recorded change (aristocrats' wealth gate 10, not 15);
 - every coefficient and weight has exactly one call that reads it, and every call a constant;
 - the caste, Edo and citizenship modifiers it reads exist, and each class's share is vanilla's roster's;
 - step 2's eleven pop type overrides (common/pop_types/) are vanilla's files with only the qualifications formula
@@ -16,8 +17,10 @@ design in docs/superpowers/specs/2026-12-21-skill-areas-design.md and to vanilla
 Run: python3 -m pytest test_demog_skills.py -q
 """
 import json
+import random
 import re
 import unittest
+from decimal import ROUND_DOWN, Decimal
 from pathlib import Path
 
 from paradox_file_parser import ParadoxFileParser
@@ -50,8 +53,7 @@ class TestPotentials(unittest.TestCase):
         self.assertEqual(len(PROFESSIONS), 11)
         values = _values()
         for p in PROFESSIONS:
-            for name in (f"te_demog_k_sk_l_{p}", f"te_demog_sk_pot_{p}"):
-                self.assertIn(name, values, name)
+            self.assertIn(f"te_demog_k_sk_l_{p}", values, p)
         text = EFFECTS.read_text(encoding="utf-8-sig")
         for call, times in (("te_demog_sk_init_prof", 2), ("te_demog_sk_pop_prof", 2), ("te_demog_sk_prof", 1),
                             ("te_demog_sk_country_prof", 1), ("te_demog_sk_sum_prof", 1), ("te_demog_sk_fin_prof", 1),
@@ -59,17 +61,202 @@ class TestPotentials(unittest.TestCase):
             self.assertEqual(sorted(re.findall(rf"{call} = \{{ P = (\w+) \}}", text)), sorted(PROFESSIONS * times), call)
 
     def test_potentials_are_vanillas_formulas(self):
-        values = _values()
+        """Every pop's eleven te_sk_pot_<p> are what vanilla's formulas give it, to the engine's last decimal."""
+        formulas = {}
         for p in PROFESSIONS:
-            vanilla = json.dumps(POP_TYPES[p][1]["qualifications"])
-            if p == "clergymen":
-                self.assertEqual(vanilla.count("ROOT.religion"), 1)
-                vanilla = vanilla.replace("ROOT.religion", "PREV.religion")
+            text = json.dumps(POP_TYPES[p][1]["qualifications"][1])
+            if p == "clergymen":        # ROOT is the pop there and the state here, where the pop is PREV of its state
+                self.assertEqual(text.count("ROOT.religion"), 1)
+                text = text.replace("ROOT.religion", "PREV.religion")
             if p == "aristocrats":
                 for old, new in (('">=", "15"', '">=", "10"'), ('"subtract": ["=", "14"]', '"subtract": ["=", "9"]')):
-                    self.assertEqual(vanilla.count(old), 1, old)
-                    vanilla = vanilla.replace(old, new)
-            self.assertEqual(json.dumps(values[f"te_demog_sk_pot_{p}"]), vanilla, p)
+                    self.assertEqual(text.count(old), 1, old)
+                    text = text.replace(old, new)
+            formulas[p] = json.loads(text)
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        init, pots = _ordered(_body(text, "te_demog_sk_pots_init")), _ordered(_body(text, "te_demog_sk_pop_pots"))
+        rng = random.Random(1)
+        reached = set()
+        for n in range(6000):
+            pop = _some_pop(rng, sorted(POP_TYPES)[n % len(POP_TYPES)])
+            local = {}
+            _run(init, pop, local)
+            _run(pots, pop, local)
+            for p in PROFESSIONS:
+                if p == pop["type"]:        # the hand-out gives a pop nothing for its own profession
+                    self.assertLess(local[f"te_sk_pot_{p}"], 0, pop)
+                    continue
+                want = max(_formula(formulas[p], pop), Decimal(0))
+                self.assertEqual(local[f"te_sk_pot_{p}"], want, (p, pop))
+                reached.add((p, pop["type"], want > 0))
+        for p in PROFESSIONS:       # the sample reaches both sides of every profession's gates
+            self.assertTrue(any(q == p and above for q, _, above in reached), p)
+            self.assertTrue(any(q == p and not above for q, _, above in reached), p)
+
+    def test_the_handout_reads_the_potentials_it_worked_out(self):
+        text = EFFECTS.read_text(encoding="utf-8-sig")
+        handout = _body(text, "te_demog_sk_handout")
+        self.assertEqual(handout.count("te_demog_sk_pots_init = yes"), 1)
+        self.assertEqual(handout.count("te_demog_sk_pop_pots = yes"), 2)
+        self.assertLess(handout.index("te_demog_sk_pots_init"), handout.index("every_scope_pop"))
+        first, second = handout.split("every_scope_pop")[1:]
+        for walk, call in ((first, "te_demog_sk_sum_prof"), (second, "te_demog_sk_give_prof")):
+            self.assertLess(walk.index("te_demog_sk_pop_pots"), walk.index(call), call)
+            self.assertIn("local_var:te_sk_pot_$P$", _body(text, call))
+        self.assertGreater(_constants()["te_demog_k_sk_half"], 0)       # P / (P + K) never divides by 0
+        # the types the walk skips when it counts the professions' own workers have no profession
+        skipped = re.search(r"NOR = \{([^}]*)\}", first).group(1)
+        self.assertEqual(sorted(re.findall(r"is_pop_type = (\w+)", skipped)),
+                         sorted(set(POP_TYPES) - set(PROFESSIONS) - {"slaves"}))
+
+
+# ---- A small reader of the potentials: vanilla's formulas (vanilla_parsed) and te_demog_sk_pop_pots ------------------
+# Numbers are the engine's fixed point, five decimals, cut off after each step.
+
+_VANILLA_VALUES = json.loads((VANILLA / "script_values.json").read_text(encoding="utf-8"))
+STATUS = {k: Decimal(_VANILLA_VALUES[k][1]) for k in ("acceptance_status_4", "acceptance_status_5", "religious_acceptance_medium")}
+COMPARE = {"=": lambda a, b: a == b, "<": lambda a, b: a < b, ">": lambda a, b: a > b, "<=": lambda a, b: a <= b, ">=": lambda a, b: a >= b}
+
+
+def _cut(x):
+    return Decimal(x).quantize(Decimal("0.00001"), ROUND_DOWN)
+
+
+def _some_pop(rng, kind):
+    pick = rng.choice
+    return {
+        "type": kind, "strata": pick(["lower", "middle", "upper"]),
+        "literacy_rate": _cut(pick(["0", "0.05", "0.1", "0.15", "0.2", "0.20001", "0.33333", "0.61803", "0.98765", "1"])),
+        "wealth": Decimal(pick([0, 1, 4, 5, 6, 9, 10, 11, 14, 15, 19, 20, 21, 30, 31, 47, 80])),
+        "serf": kind == "peasants" and rng.random() < 0.5,
+        "culture_acceptance": pick([Decimal(20), Decimal(60), Decimal(61), Decimal(90)]),
+        "pop_acceptance": pick([Decimal(20), Decimal(60), Decimal(79), Decimal(80), Decimal(95)]),
+        "religion_acceptance": pick([Decimal(5), Decimal(15), Decimal(100)]), "atheist": rng.random() < 0.2,
+        "laws": {x for x in ("law_total_separation", "law_peasant_levies", "law_warrior_caste") if rng.random() < 0.3},
+        "war": rng.random() < 0.5, "employed": rng.random() < 0.7, "deployed": rng.random() < 0.6,
+    }
+
+
+def _ordered(text):
+    """Paradox script as [(key, operator, text or list)], in order and with repeated keys (the parser merges them)."""
+    tokens = re.findall(r'"[^"]*"|[{}]|[<>]=?|=|[^\s{}<>=]+', re.sub(r"#.*", "", text[text.index("{") + 1:]))
+
+    def block(i):
+        out = []
+        while i < len(tokens) and tokens[i] != "}":
+            key, op, value = tokens[i:i + 3]
+            i += 3
+            if value == "{":
+                value, i = block(i)
+            out.append((key, op, value))
+        return out, i + 1
+    return block(0)[0]
+
+
+def _entries(block):
+    """vanilla_parsed's dict as _ordered's list. It keeps a repeated key's values in one list, so the order between keys is
+    lost: the formulas' sums come before their `if`s, and an `else_if` or `else` belongs to the last `if`."""
+    rows = []
+    for key, value in block.items():
+        for op, v in (value if isinstance(value[0], list) else [value]):
+            rows.append((key, op, _entries(v) if isinstance(v, dict) else v))
+    return sorted(rows, key=lambda r: ("if", "else_if", "else").index(r[0]) + 1 if r[0] in ("if", "else_if", "else") else 0)
+
+
+def _formula(block, pop):
+    return _value(_entries(block), pop, {})
+
+
+def _number(token, pop, local):
+    if token.startswith("local_var:"):
+        return local[token[10:]]
+    if token in STATUS:
+        return STATUS[token]
+    return pop[token] if token in ("literacy_rate", "wealth", "pop_acceptance") else _cut(token)
+
+
+def _value(v, pop, local):
+    if isinstance(v, str):
+        return _number(v, pop, local)
+    total, done = Decimal(0), False
+    for key, _, x in v:
+        if key in ("if", "else_if", "else"):
+            done = done and key != "if"
+            if not done and (key == "else" or _holds(dict((k, c) for k, _, c in x)["limit"], pop, local)):
+                done = True
+                total = _apply(total, [r for r in x if r[0] != "limit"], pop, local)
+        else:
+            total = _apply(total, [(key, "=", x)], pop, local)
+    return total
+
+
+def _apply(total, rows, pop, local):
+    if any(k in ("if", "else_if", "else") for k, _, _ in rows):
+        # a branch with branches of its own: its sums first, then the inner ones on the running total
+        done = False
+        for key, op, x in rows:
+            if key not in ("if", "else_if", "else"):
+                total = _apply(total, [(key, op, x)], pop, local)
+                continue
+            done = done and key != "if"
+            if not done and (key == "else" or _holds(dict((k, c) for k, _, c in x)["limit"], pop, local)):
+                done = True
+                total = _apply(total, [r for r in x if r[0] != "limit"], pop, local)
+        return total
+    for key, _, x in rows:
+        if key == "desc":
+            continue
+        n = _value(x, pop, local)
+        total = _cut({"value": lambda: n, "add": lambda: total + n, "subtract": lambda: total - n, "multiply": lambda: total * n,
+                      "divide": lambda: total / n, "min": lambda: max(total, n), "max": lambda: min(total, n)}[key]())
+    return total
+
+
+def _holds(rows, pop, local):
+    return all(_test(*row, pop, local) for row in rows)
+
+
+def _test(key, op, x, pop, local):
+    if key in ("OR", "NOT"):
+        found = any(_test(*row, pop, local) for row in x)
+        return found if key == "OR" else not found
+    if key in ("AND", "state", "owner", "workplace"):
+        return _holds(x, pop, local)
+    if key in ("state_cultural_acceptance", "state_religious_acceptance"):
+        (_, _, target), (_, compare, bar) = x
+        which = {"PREV.culture": "culture_acceptance", "PREV.religion": "religion_acceptance"}[target]
+        return COMPARE[compare](pop[which], STATUS[bar])
+    if key in ("has_law", "has_law_or_variant"):
+        return x.removeprefix("law_type:") in pop["laws"]
+    if key == "religion":
+        return {"rel:atheist": pop["atheist"]}[x]
+    if key in ("is_pop_type", "strata"):
+        return x == pop["type" if key == "is_pop_type" else "strata"]
+    flags = {"is_peasant_under_serfdom": "serf", "is_at_war": "war", "is_employed": "employed", "has_deployed_units": "deployed"}
+    if key in flags:
+        return pop[flags[key]] == (x == "yes")
+    return COMPARE[op](_number(key, pop, local), _number(x, pop, local))
+
+
+def _run(rows, pop, local):
+    done = False
+    for key, _, x in rows:
+        if key in ("if", "else_if", "else"):
+            done = done and key != "if"
+            if not done and (key == "else" or _holds(dict((k, c) for k, _, c in x)["limit"], pop, local)):
+                done = True
+                _run([r for r in x if r[0] != "limit"], pop, local)
+        elif key == "owner":
+            _run(x, pop, local)
+        else:
+            args = {k: v for k, _, v in x}
+            name = args.pop("name")
+            if key == "set_local_variable":
+                local[name] = _value(args.pop("value"), pop, local)
+            elif key == "change_local_variable":
+                local[name] = _apply(local[name], [(k, "=", v) for k, v in args.items()], pop, local)
+            else:
+                raise AssertionError(f"{key}: teach this reader the new effect")
 
 
 class TestNames(unittest.TestCase):

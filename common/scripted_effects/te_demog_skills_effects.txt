@@ -876,6 +876,7 @@ te_demog_sk_handout = {
 			te_demog_effects_run = yes
 			has_variable = te_dg_sk_w
 		}
+		te_demog_sk_pots_init = yes
 		set_local_variable = { name = te_sk_w value = 0 }
 		te_demog_sk_init_prof = { P = academics }
 		te_demog_sk_init_prof = { P = aristocrats }
@@ -891,17 +892,27 @@ te_demog_sk_handout = {
 		every_scope_pop = {
 			limit = { NOT = { is_pop_type = slaves } }
 			change_local_variable = { name = te_sk_w add = workforce }
-			te_demog_sk_pop_prof = { P = academics }
-			te_demog_sk_pop_prof = { P = aristocrats }
-			te_demog_sk_pop_prof = { P = bureaucrats }
-			te_demog_sk_pop_prof = { P = capitalists }
-			te_demog_sk_pop_prof = { P = clergymen }
-			te_demog_sk_pop_prof = { P = clerks }
-			te_demog_sk_pop_prof = { P = engineers }
-			te_demog_sk_pop_prof = { P = farmers }
-			te_demog_sk_pop_prof = { P = machinists }
-			te_demog_sk_pop_prof = { P = officers }
-			te_demog_sk_pop_prof = { P = shopkeepers }
+			if = {
+				limit = {
+					NOR = {
+						is_pop_type = laborers
+						is_pop_type = peasants
+						is_pop_type = soldiers
+					}
+				}
+				te_demog_sk_pop_prof = { P = academics }
+				te_demog_sk_pop_prof = { P = aristocrats }
+				te_demog_sk_pop_prof = { P = bureaucrats }
+				te_demog_sk_pop_prof = { P = capitalists }
+				te_demog_sk_pop_prof = { P = clergymen }
+				te_demog_sk_pop_prof = { P = clerks }
+				te_demog_sk_pop_prof = { P = engineers }
+				te_demog_sk_pop_prof = { P = farmers }
+				te_demog_sk_pop_prof = { P = machinists }
+				te_demog_sk_pop_prof = { P = officers }
+				te_demog_sk_pop_prof = { P = shopkeepers }
+			}
+			te_demog_sk_pop_pots = yes
 			te_demog_sk_sum_prof = { P = academics }
 			te_demog_sk_sum_prof = { P = aristocrats }
 			te_demog_sk_sum_prof = { P = bureaucrats }
@@ -927,6 +938,7 @@ te_demog_sk_handout = {
 		te_demog_sk_fin_prof = { P = shopkeepers }
 		every_scope_pop = {
 			limit = { NOT = { is_pop_type = slaves } }
+			te_demog_sk_pop_pots = yes
 			te_demog_sk_give_prof = { P = academics }
 			te_demog_sk_give_prof = { P = aristocrats }
 			te_demog_sk_give_prof = { P = bureaucrats }
@@ -944,17 +956,285 @@ te_demog_sk_handout = {
 	}
 }
 
-# Pop scope, from te_demog_sk_handout's first pass: a pop not of type $P$ adds its workforce x P / (P + K).
+# THIS = a state, from te_demog_sk_handout, before its two walks: what te_demog_sk_pop_pots reads of the owner, once for all
+# the state's pops.
+te_demog_sk_pots_init = {
+	set_local_variable = { name = te_sk_o_separation value = 0 }
+	set_local_variable = { name = te_sk_o_levies value = 0 }
+	set_local_variable = { name = te_sk_o_caste value = 0 }
+	set_local_variable = { name = te_sk_o_war value = 0 }
+	owner = {
+		if = {
+			limit = { has_law_or_variant = law_type:law_total_separation }
+			set_local_variable = { name = te_sk_o_separation value = 1 }
+		}
+		if = {
+			limit = { has_law = law_type:law_peasant_levies }
+			set_local_variable = { name = te_sk_o_levies value = 1 }
+		}
+		if = {
+			limit = { has_law = law_type:law_warrior_caste }
+			set_local_variable = { name = te_sk_o_caste value = 1 }
+		}
+		if = {
+			limit = { is_at_war = yes }
+			set_local_variable = { name = te_sk_o_war value = 1 }
+		}
+	}
+}
+
+# Pop scope, from both of te_demog_sk_handout's walks: the pop's potential for each profession, te_sk_pot_<p>, by which the
+# spare is shared: vanilla's qualifications formula from common/pop_types (the engine's growth a month is this x 0.0003 x
+# workforce), floored at 0, or below 0 for the profession the pop is already in, with one change: aristocrats' wealth gate is 10, not 15 (the twin: at 15 almost nobody qualifies
+# before 1900).
+#
+# The eleven formulas are worked out together because this runs twice for every pop in the world each quarter, the mod's most
+# frequent work by far: what they share (the literacy and serfdom gates, the cultural acceptance test, the pop's type) is
+# asked once a pop, and the owner's laws once a state. The multipliers come in vanilla's order wherever the order could
+# change the rounding (whole numbers first, fractions after). test_demog_skills.py works both this and vanilla's formulas
+# (vanilla_parsed) out over every kind of pop and holds them equal: after a vanilla patch, change what it reports.
+te_demog_sk_pop_pots = {
+	set_local_variable = { name = te_sk_pot_clerks value = { value = literacy_rate multiply = 20 } }
+	set_local_variable = { name = te_sk_pot_farmers value = { value = wealth max = 30 divide = 2 } }
+	set_local_variable = { name = te_sk_pot_machinists value = { value = literacy_rate subtract = 0.1 min = 0 multiply = 20 } }
+	set_local_variable = { name = te_sk_pot_shopkeepers value = { value = wealth subtract = 5 min = 0 } }
+	if = {
+		limit = { literacy_rate > 0.2 }
+		set_local_variable = { name = te_sk_pot_clergymen value = { value = literacy_rate subtract = 0.2 multiply = 20 } }
+	}
+	else = {
+		set_local_variable = { name = te_sk_pot_clergymen value = 0 }
+	}
+
+	if = {
+		limit = { is_peasant_under_serfdom = yes }
+		# a peasant, so of what vanilla favors each type for, only farmers
+		change_local_variable = { name = te_sk_pot_farmers multiply = 2 }
+		change_local_variable = { name = te_sk_pot_clerks multiply = 0.1 }
+		change_local_variable = { name = te_sk_pot_farmers multiply = 0.2 }
+		change_local_variable = { name = te_sk_pot_machinists multiply = 0.05 }
+		set_local_variable = { name = te_sk_pot_shopkeepers value = 0 }
+		set_local_variable = { name = te_sk_pot_academics value = 0 }
+		set_local_variable = { name = te_sk_pot_aristocrats value = 0 }
+		set_local_variable = { name = te_sk_pot_bureaucrats value = 0 }
+		set_local_variable = { name = te_sk_pot_capitalists value = 0 }
+		set_local_variable = { name = te_sk_pot_engineers value = 0 }
+		set_local_variable = { name = te_sk_pot_officers value = 0 }
+	}
+	else = {
+		# 1 where the state's acceptance of the pop's culture is under the fourth status
+		set_local_variable = { name = te_sk_disc value = 0 }
+		if = {
+			limit = { state = { state_cultural_acceptance = { target = PREV.culture value < acceptance_status_4 } } }
+			set_local_variable = { name = te_sk_disc value = 1 }
+		}
+		if = {
+			limit = { literacy_rate > 0.2 }
+			set_local_variable = { name = te_sk_pot_academics value = { value = literacy_rate subtract = 0.2 multiply = 20 add = { value = wealth divide = 10 } } }
+			set_local_variable = { name = te_sk_pot_bureaucrats value = local_var:te_sk_pot_clergymen }
+			set_local_variable = { name = te_sk_pot_engineers value = { value = literacy_rate subtract = 0.2 multiply = 10 add = { value = wealth divide = 20 } } }
+			if = {
+				limit = {
+					OR = {
+						is_pop_type = soldiers
+						AND = {
+							local_var:te_sk_disc = 0
+							state = { state_cultural_acceptance = { target = PREV.culture value > acceptance_status_4 } }
+						}
+					}
+				}
+				set_local_variable = { name = te_sk_pot_officers value = { value = literacy_rate subtract = 0.2 multiply = 10 } }
+			}
+			else = {
+				set_local_variable = { name = te_sk_pot_officers value = 0 }
+			}
+		}
+		else = {
+			set_local_variable = { name = te_sk_pot_academics value = 0 }
+			set_local_variable = { name = te_sk_pot_bureaucrats value = 0 }
+			set_local_variable = { name = te_sk_pot_engineers value = 0 }
+			set_local_variable = { name = te_sk_pot_officers value = 0 }
+		}
+		if = {
+			limit = { wealth >= 10 }
+			set_local_variable = {
+				name = te_sk_pot_aristocrats
+				value = {
+					value = wealth
+					subtract = 9
+					divide = 20
+					add = { value = wealth subtract = 20 divide = 5 min = 0 }
+					multiply = { value = 0.5 add = { value = literacy_rate divide = 2 } }
+				}
+			}
+			if = {
+				limit = { wealth > 10 }
+				set_local_variable = { name = te_sk_pot_capitalists value = { value = wealth subtract = 10 divide = 5 add = { value = literacy_rate multiply = 2 } } }
+			}
+			else = {
+				set_local_variable = { name = te_sk_pot_capitalists value = 0 }
+			}
+		}
+		else = {
+			set_local_variable = { name = te_sk_pot_aristocrats value = 0 }
+			set_local_variable = { name = te_sk_pot_capitalists value = 0 }
+		}
+
+		# Its own profession, which it gets nothing for, and the ones vanilla favors its type for. A pop has one type, so the
+		# first match is the only one.
+		if = {
+			limit = { is_pop_type = laborers }
+			change_local_variable = { name = te_sk_pot_clerks multiply = 2 }
+			change_local_variable = { name = te_sk_pot_farmers multiply = 2 }
+			change_local_variable = { name = te_sk_pot_machinists multiply = 2 }
+		}
+		else_if = {
+			limit = { is_pop_type = peasants }
+			change_local_variable = { name = te_sk_pot_farmers multiply = 2 }
+		}
+		else_if = {
+			limit = { is_pop_type = machinists }
+			set_local_variable = { name = te_sk_pot_machinists value = -1 }
+			change_local_variable = { name = te_sk_pot_engineers multiply = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = clerks }
+			set_local_variable = { name = te_sk_pot_clerks value = -1 }
+			change_local_variable = { name = te_sk_pot_academics multiply = 5 }
+			change_local_variable = { name = te_sk_pot_bureaucrats multiply = 5 }
+			change_local_variable = { name = te_sk_pot_engineers multiply = 4 }
+			change_local_variable = { name = te_sk_pot_shopkeepers multiply = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = soldiers }
+			if = {
+				limit = {
+					local_var:te_sk_o_war = 1
+					is_employed = yes
+					workplace = { has_deployed_units = yes }
+				}
+				change_local_variable = { name = te_sk_pot_officers multiply = 5 }
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = shopkeepers }
+			set_local_variable = { name = te_sk_pot_shopkeepers value = -1 }
+			change_local_variable = { name = te_sk_pot_capitalists multiply = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = engineers }
+			set_local_variable = { name = te_sk_pot_engineers value = -1 }
+			change_local_variable = { name = te_sk_pot_capitalists multiply = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = farmers }
+			set_local_variable = { name = te_sk_pot_farmers value = -1 }
+			change_local_variable = { name = te_sk_pot_shopkeepers multiply = 4 }
+			if = {
+				limit = { local_var:te_sk_disc = 0 }
+				change_local_variable = { name = te_sk_pot_aristocrats multiply = 5 }
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = academics }
+			set_local_variable = { name = te_sk_pot_academics value = -1 }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 5 }
+		}
+		else_if = {
+			limit = { is_pop_type = clergymen }
+			set_local_variable = { name = te_sk_pot_clergymen value = -1 }
+			change_local_variable = { name = te_sk_pot_bureaucrats multiply = 5 }
+			if = {
+				limit = { local_var:te_sk_disc = 0 }
+				change_local_variable = { name = te_sk_pot_aristocrats multiply = 5 }
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = bureaucrats }
+			set_local_variable = { name = te_sk_pot_bureaucrats value = -1 }
+			change_local_variable = { name = te_sk_pot_aristocrats multiply = 2 }
+		}
+		else_if = {
+			limit = { is_pop_type = officers }
+			set_local_variable = { name = te_sk_pot_officers value = -1 }
+			if = {
+				limit = { local_var:te_sk_disc = 0 }
+				change_local_variable = { name = te_sk_pot_aristocrats multiply = 3 }
+			}
+		}
+		else_if = {
+			limit = { is_pop_type = capitalists }
+			set_local_variable = { name = te_sk_pot_capitalists value = -1 }
+		}
+		else_if = {
+			limit = { is_pop_type = aristocrats }
+			set_local_variable = { name = te_sk_pot_aristocrats value = -1 }
+			change_local_variable = { name = te_sk_pot_academics multiply = 5 }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 5 }
+			change_local_variable = { name = te_sk_pot_officers multiply = 5 }
+		}
+
+		if = {
+			limit = { pop_acceptance >= acceptance_status_5 }
+			change_local_variable = { name = te_sk_pot_bureaucrats multiply = 2 }
+		}
+		if = {
+			limit = { local_var:te_sk_disc = 1 }
+			change_local_variable = { name = te_sk_pot_academics multiply = 0.1 }
+			change_local_variable = { name = te_sk_pot_aristocrats multiply = 0.1 }
+			change_local_variable = { name = te_sk_pot_bureaucrats multiply = 0.1 }
+			change_local_variable = { name = te_sk_pot_capitalists multiply = 0.1 }
+		}
+		else_if = {
+			limit = { pop_acceptance >= acceptance_status_4 }
+			change_local_variable = { name = te_sk_pot_bureaucrats multiply = 1.5 }
+		}
+		if = {
+			limit = {
+				local_var:te_sk_o_levies = 1
+				NOT = { is_pop_type = aristocrats }
+			}
+			change_local_variable = { name = te_sk_pot_officers multiply = 0.1 }
+		}
+		if = {
+			limit = {
+				local_var:te_sk_o_caste = 1
+				local_var:te_sk_pot_officers > 0
+				NOT = { strata = upper }
+			}
+			set_local_variable = { name = te_sk_pot_officers value = 0 }
+		}
+	}
+
+	if = {
+		limit = { local_var:te_sk_pot_clergymen > 0 }
+		if = {
+			limit = { state = { state_religious_acceptance = { target = PREV.religion value < religious_acceptance_medium } } }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 0.2 }
+		}
+		if = {
+			limit = { local_var:te_sk_o_separation = 1 }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 0.5 }
+		}
+		if = {
+			limit = { is_peasant_under_serfdom = yes }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 0.1 }
+		}
+		if = {
+			limit = { religion = rel:atheist }
+			change_local_variable = { name = te_sk_pot_clergymen multiply = 0.1 }
+		}
+	}
+}
+
+# Pop scope, from te_demog_sk_handout's first walk, after te_demog_sk_pop_pots: a pop not of type $P$ adds its workforce x
+# P / (P + K).
 te_demog_sk_sum_prof = {
 	if = {
-		limit = { NOT = { is_pop_type = $P$ } }
-		set_local_variable = { name = te_sk_pot value = { value = te_demog_sk_pot_$P$ min = 0 } }
-		if = {
-			limit = { local_var:te_sk_pot > 0 }
-			change_local_variable = {
-				name = te_sk_d_$P$
-				add = { value = local_var:te_sk_pot divide = { value = local_var:te_sk_pot add = te_demog_k_sk_half min = 1 } multiply = workforce }
-			}
+		limit = { local_var:te_sk_pot_$P$ > 0 }
+		change_local_variable = {
+			name = te_sk_d_$P$
+			add = { value = local_var:te_sk_pot_$P$ divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half } multiply = workforce }
 		}
 	}
 }
@@ -981,13 +1261,12 @@ te_demog_sk_fin_prof = {
 # Pop scope, from te_demog_sk_handout: a pop not of type $P$ gets its share of $P$'s spare people.
 te_demog_sk_give_prof = {
 	if = {
-		limit = { NOT = { is_pop_type = $P$ } }
-		set_local_variable = { name = te_sk_pot value = { value = te_demog_sk_pot_$P$ min = 0 } }
+		limit = { local_var:te_sk_pot_$P$ >= 0 }
 		set_pop_qualifications = {
 			pop_type = $P$
 			qualifications = {	# REVIEWED 2026-12-21: a set_pop_qualifications parameter (effects.log: a script value, the share of the workforce), read in the qualifications probes, not an effect
-				value = local_var:te_sk_pot
-				divide = { value = local_var:te_sk_pot add = te_demog_k_sk_half min = 1 }
+				value = local_var:te_sk_pot_$P$
+				divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half }
 				multiply = local_var:te_sk_hb_$P$
 				max = 1
 			}
