@@ -45,9 +45,12 @@ The game's `provinces.png` is Paradox's: read it from the installed game, and ne
 ## Where the first draft stands (December 24, 2026)
 
 202 countries. Undisputed borders are Natural Earth's. The lines inside Ukraine, Sudan, Yemen, Syria, Libya, Somalia, Congo
-and Myanmar were placed by hand, province by province, from general knowledge and a few sources, so each is a guess to
-check. Rows with no source say so by leaving `sources` empty, and that is most of them. Two of the cited pages show dates
-some months away from January 1, 2026. No claim has a source of its own yet.
+and Myanmar were placed by hand, province by province. Rows for disputed states now cite sources, many of them Wikipedia
+pages read in part through a summary, and few give a holder for January 1, 2026 itself. Where no dated source was found, the
+row's note says so: Marib, Taiz and Mokha; Sirte, Ghadames, Sabha and Ghat; Uvira. A row with no source is an undisputed
+border, except Palestine and Israel, whose claims still need one.
+
+`localization/english/replace` gives existing countries their present names, such as Iran and Thailand.
 
 Left out so far: Kachin and the smaller armed groups of Myanmar, Transnistria and South Ossetia (no whole province), Gaza
 (smaller than a province), Iraqi Kurdistan and Puntland (part of a recognized state's own system).

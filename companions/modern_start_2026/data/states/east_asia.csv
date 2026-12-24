@@ -32,7 +32,7 @@ NORTHERN_ANHUI,CHI,,,,
 WESTERN_HUBEI,CHI,,,,
 EASTERN_HUBEI,CHI,,,,
 HUNAN,CHI,,,,
-FORMOSA,TWN,,CHI,,China claims Taiwan
+FORMOSA,TWN,,CHI,wp_taiwan,China claims Taiwan
 SHANDONG,CHI,,,,
 SUZHOU,CHI,,,,
 ULIASTAI,MGL,,,,
@@ -45,7 +45,7 @@ MEKONG,VNM,,,,
 LAOS,LAO,,,,
 CHIANG_MAI,SIA,,,,
 NAKHON_RATCHASIMA,SIA,,,,
-SAKHALIN,RUS,,JAP,,"Japan claims the southern Kurils, not Sakhalin"
+SAKHALIN,RUS,,JAP,wp_kurils,"Japan claims the four southernmost Kurils, not Sakhalin"
 HOKKAIDO,JAP,,,,
 TOHOKU,JAP,,,,
 KANTO,JAP,,,,
@@ -61,4 +61,4 @@ SEOUL,SKO,"p:x709080,xE0D3E4>NKO",,,
 BUSAN,SKO,,,,
 YANGHO,SKO,,,,
 SARIWON,NKO,,,,
-PYONGYANG,NKO,,SKO,,South Korea’s constitution claims the whole peninsula
+PYONGYANG,NKO,,SKO,wp_rok_constitution,South Korea’s constitution claims the whole peninsula
