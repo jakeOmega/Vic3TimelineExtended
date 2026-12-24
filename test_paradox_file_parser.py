@@ -695,18 +695,13 @@ class ParserSemanticsTests(unittest.TestCase):
     def _branch(flag, amount):
         return ("=", {"limit": ("=", {flag: ("=", "yes")}), "add": ("=", amount)})
 
-    def test_inject_into_a_script_value_appends_its_steps(self):
-        """A script value runs every step in turn, an INJECT's after the
-        entity's own, so each repeated step is appended: one onto one
-        (`value`), several onto one (`if`), one onto several (`multiply`),
-        identical steps both kept. Merged, `value` summed to 6, a single
-        injected `if` fused into vanilla's (ai_power_bloc_identity_score)
-        and several replaced it (war_support_from_journal_entries)."""
+    def test_inject_into_a_script_value_replaces_it(self):
+        """The engine keeps the INJECT's block alone: vanilla's wanted army
+        size read 0 under an INJECT that held one false `if` (2026-12-23)."""
         expected = ("=", {
-            "value": [("=", "1"), ("=", "5")],
-            "multiply": [("=", "2"), ("=", "3"), ("=", "4")],
-            "if": [self._branch("a", "2"), self._branch("c", "4"), self._branch("c", "4")],
-            "else_if": self._branch("b", "3"),
+            "value": ("=", "5"),
+            "multiply": ("=", "4"),
+            "if": [self._branch("c", "4"), self._branch("c", "4")],
             "add": ("=", {"value": ("=", "6"), "desc": ("=", "X")}),
         })
         for mod_state_flow in (False, True):
@@ -717,8 +712,8 @@ class ParserSemanticsTests(unittest.TestCase):
                 )
                 self.assertEqual(data["sv_x"], expected)
 
-    def test_mod_state_appends_script_value_steps(self):
-        """ModState gives Script Values the step rule on a full load, on
+    def test_mod_state_replaces_an_injected_script_value(self):
+        """ModState gives Script Values the replace rule on a full load, on
         reload_mod, and in parse_mod_file's fold of a file that injects the
         same script value twice. Other types keep the field rule."""
         with tempfile.TemporaryDirectory() as tmp:
@@ -731,9 +726,7 @@ class ParserSemanticsTests(unittest.TestCase):
                 "INJECT:sv_x = { if = { limit = { c = yes } add = 4 } }\n"
                 "INJECT:sv_x = { if = { limit = { d = yes } add = 5 } }\n"
             ))
-            expected = ("=", {"if": [
-                self._branch("a", "2"), self._branch("c", "4"), self._branch("d", "5"),
-            ]})
+            expected = ("=", {"if": self._branch("d", "5")})
             ms = ModState({"Script Values": vanilla_dir}, {"Script Values": mod_dir})
             self.assertEqual(ms.get_data("Script Values")["sv_x"], expected)
             ms.reload_mod({"Script Values": mod_dir})

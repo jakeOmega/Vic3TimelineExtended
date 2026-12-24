@@ -503,50 +503,14 @@ class ParadoxFileParser:
 
         The engine appends the block's keys to the entity, and each entity
         type reads a repeated key its own way: modifier blocks sum, a
-        script-value field is read once (the later copy replaces it), and a
-        script value runs every step in turn. A script value therefore keeps
-        its own steps and gains the block's after them (_append_steps). Any
-        other entity merges, with its script-value fields replaced
-        (_inject_value with entity=True)."""
+        script-value field is read once (the later copy replaces it). A whole
+        script value is replaced too: with an INJECT that held one false `if`,
+        wanted_army_size_script_value read 0 (in game, 2026-12-23). Any other
+        entity merges, with its script-value fields replaced (_inject_value
+        with entity=True)."""
         if self.script_values:
-            return self._append_steps(base_value, injected_value)
+            return self._normalize_fully(injected_value)
         return self._inject_value(base_value, injected_value, entity=True)
-
-    def _append_steps(self, base_value, injected_value):
-        """INJECT into a script value: every step the block repeats from the
-        entity runs after the entity's own, so it is appended as another
-        entry, never merged, summed or dropped as a duplicate (identical
-        steps both run). `REPLACE:`/`INJECT:` keys inside the block keep
-        their usual meaning.
-
-        The AST keeps order only among entries of one key, so a step's place
-        relative to steps of other keys is lost: an `if` the INJECT adds
-        after vanilla's `else_if` chain reads as `if = [vanilla's, the
-        INJECT's]` beside that chain."""
-        base = self._normalize_fully(base_value)
-        injected = self._normalize_fully(injected_value)
-        if not (
-            isinstance(base, tuple) and isinstance(base[1], dict)
-            and isinstance(injected, tuple) and isinstance(injected[1], dict)
-        ):
-            # A one-line script value (`x = 0.5`) has no steps to add to.
-            return self._inject_value(base_value, injected_value)
-        merged = dict(base[1])  # _normalize_fully built it fresh
-        for raw_key, injected_child in injected[1].items():
-            directive, key = self._split_directive(raw_key)
-            if key not in merged and directive in TRY_DIRECTIVES:
-                continue
-            if directive in REPLACE_DIRECTIVES or key not in merged:
-                merged[key] = injected_child
-            elif directive in INJECT_DIRECTIVES:
-                merged[key] = self._inject_value(merged[key], injected_child)
-            else:
-                # A bare list here is a repeated key's entries (see parse_object).
-                merged[key] = [
-                    *(merged[key] if isinstance(merged[key], list) else [merged[key]]),
-                    *(injected_child if isinstance(injected_child, list) else [injected_child]),
-                ]
-        return (base[0], merged, *base[2:])
 
     def _inject_value(self, base_value, injected_value, entity=False):
         """Merge `injected_value` into `base_value` the way an INJECT does.
@@ -661,8 +625,8 @@ class ParadoxFileParser:
         `value = 1`). Merged instead, the two `value` lines summed and the
         branches the INJECT restates from vanilla were dropped as
         duplicates. A bare number still sums, as a static modifier's
-        flat key does. Only an entity's fields are tested: inside a script
-        value the same keys are steps (see _append_steps)."""
+        flat key does. Only an entity's fields are tested: a whole
+        script value is replaced by _inject_entity."""
         return any(
             ParadoxFileParser._has_value_line(side)
             for side in (base_value, injected_value)
