@@ -87,6 +87,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:LIB ?= {
 		set_capital = STATE_LIBERIA
@@ -184,6 +186,8 @@ COUNTRIES = {
 		set_next_election_date = 1951.5.1
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:RHS ?= {
 		set_country_type = colonial
@@ -291,6 +295,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.4.25
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:SAF ?= {
 		set_country_type = colonial
@@ -385,5 +391,7 @@ COUNTRIES = {
 		set_next_election_date = 1948.5.26
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 }

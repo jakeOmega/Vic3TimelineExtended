@@ -26,6 +26,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
+| `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |

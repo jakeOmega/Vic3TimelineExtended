@@ -43,7 +43,6 @@ te_late_start_selfcheck_start = {
 		te_late_start_all_controls = yes
 		te_late_start_check_war_damage = yes
 		te_late_start_study_rockets = yes
-		te_late_start_note_cabinets = yes
 		# Vanilla's election_contextual_events.4 kills a party leader over 60 during a campaign, the ruler too: Stalin was gone
 		# within a month in five test games of seven. Its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }

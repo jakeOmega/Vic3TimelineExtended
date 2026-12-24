@@ -75,6 +75,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.11.2
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:CAN ?= {
 		set_country_type = colonial
@@ -178,6 +180,8 @@ COUNTRIES = {
 		set_next_election_date = 1949.6.27
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:NEW ?= {
 		set_country_type = colonial
@@ -267,6 +271,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:MEX ?= {
 		set_capital = STATE_MEXICO
@@ -351,6 +357,9 @@ COUNTRIES = {
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:GUA ?= {
 		set_capital = STATE_GUATEMALA
@@ -440,6 +449,9 @@ COUNTRIES = {
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:ELS ?= {
 		set_capital = STATE_SAN_SALVADOR
@@ -530,6 +542,8 @@ COUNTRIES = {
 		set_next_election_date = 1950.3.26
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:HON ?= {
 		set_capital = STATE_HONDURAS
@@ -603,6 +617,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.10.10
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:NIC ?= {
 		set_capital = STATE_NICARAGUA
@@ -684,6 +700,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.2.2
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:COS ?= {
 		set_capital = STATE_COSTA_RICA
@@ -782,6 +800,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.2.8
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:PNM ?= {
 		set_capital = STATE_PANAMA
@@ -877,6 +897,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.5.27
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
 	}
 	c:CUB ?= {
 		set_capital = STATE_WESTERN_CUBA
@@ -991,6 +1013,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.6.1
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:DOM ?= {
 		set_capital = STATE_SANTO_DOMINGO
@@ -1080,6 +1104,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.5.16
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:HAI ?= {
 		set_capital = STATE_HAITI
@@ -1182,6 +1208,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.5.12
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:CLM ?= {
 		set_capital = STATE_CUNDINAMARCA
@@ -1295,6 +1323,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.5.5
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
 	}
 	c:VNZ ?= {
 		set_capital = STATE_MIRANDA
@@ -1405,6 +1435,9 @@ COUNTRIES = {
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:ECU ?= {
 		set_capital = STATE_ECUADOR
@@ -1494,6 +1527,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.6.6
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:PEU ?= {
 		set_capital = STATE_LIMA
@@ -1569,6 +1604,9 @@ COUNTRIES = {
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:BOL ?= {
 		set_capital = STATE_LA_PAZ
@@ -1658,6 +1696,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.1.5
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:CHL ?= {
 		set_capital = STATE_SANTIAGO
@@ -1750,6 +1790,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.9.4
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:ARG ?= {
 		set_capital = STATE_BUENOS_AIRES
@@ -1850,6 +1892,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.2.24
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:URU ?= {
 		set_capital = STATE_URUGUAY
@@ -1941,6 +1985,9 @@ COUNTRIES = {
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:PRG ?= {
 		set_capital = STATE_BAJO_PARAGUAY
@@ -2022,6 +2069,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 1948.2.14
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:BRZ ?= {
 		set_capital = STATE_RIO_DE_JANEIRO
@@ -2111,5 +2159,7 @@ COUNTRIES = {
 		set_next_election_date = 1950.10.3
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 }

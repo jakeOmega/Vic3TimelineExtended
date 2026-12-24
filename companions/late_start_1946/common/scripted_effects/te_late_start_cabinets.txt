@@ -1,23 +1,8 @@
-﻿# The AI may form another cabinet in the first days, before anything has happened. In three test games out of three the Soviet AI
-# put out the three groups the start seats and ruled with the rural folk alone, for a year in one of them, and began to
-# replace the laws of 1946 on January 4. So each AI country gets its cabinet back ten days in, and the law it had begun
-# is dropped. It waits months before it may change again, and after that it is free to.
-
-# Any scope, as the game opens: who governs where
-te_late_start_note_cabinets = {
-	every_country = {
-		every_interest_group = {
-			limit = { is_in_government = yes }
-			save_temporary_scope_as = te_late_start_minister
-			owner = {
-				add_to_variable_list = {
-					name = te_late_start_cabinet
-					target = scope:te_late_start_minister
-				}
-			}
-		}
-	}
-}
+﻿# As a new game opens, before any script of ours runs, the engine forms other cabinets than the history files seat: in the
+# eighteenth test game 19 countries of 20 had another one on February 1. The Soviet Union was ruled by the rural folk alone,
+# in one game for a year, and began to replace the laws of 1946 on January 4. So each AI country gets the cabinet of
+# data/nations/ back ten days in, and the law it had begun is dropped. After that it is free to change.
+# common/history/countries notes who belongs in it, in the country's variable list te_late_start_cabinet.
 
 # Any scope, ten days in
 te_late_start_seat_cabinets = {
@@ -30,13 +15,7 @@ te_late_start_seat_cabinets = {
 				any_interest_group = {
 					is_in_government = no
 					is_marginal = no
-					save_temporary_scope_as = te_late_start_minister
-					owner = {
-						is_target_in_variable_list = {
-							name = te_late_start_cabinet
-							target = scope:te_late_start_minister
-						}
-					}
+					te_late_start_is_minister = yes
 				}
 			}
 			debug_log = "TE_LATE_START cabinet put back: [THIS.GetCountry.GetTagName]"
@@ -44,26 +23,18 @@ te_late_start_seat_cabinets = {
 				limit = {
 					is_in_government = no
 					is_marginal = no
-					save_temporary_scope_as = te_late_start_minister
-					owner = {
-						is_target_in_variable_list = {
-							name = te_late_start_cabinet
-							target = scope:te_late_start_minister
-						}
-					}
+					te_late_start_is_minister = yes
 				}
 				add_ruling_interest_group = yes
 			}
+			# A party governs whole, so the partners of those who belong stay
 			every_interest_group = {
 				limit = {
 					is_in_government = yes
-					save_temporary_scope_as = te_late_start_minister
-					owner = {
-						NOT = {
-							is_target_in_variable_list = {
-								name = te_late_start_cabinet
-								target = scope:te_late_start_minister
-							}
+					te_late_start_is_minister = no
+					NOT = {
+						party ?= {
+							any_member = { te_late_start_is_minister = yes }
 						}
 					}
 				}
@@ -75,5 +46,24 @@ te_late_start_seat_cabinets = {
 			}
 		}
 		clear_variable_list = te_late_start_cabinet
+	}
+}
+
+# Any scope, on January 28: self-check late_start_cabinets
+te_late_start_check_cabinets = {
+	c:RUS ?= {
+		if = {
+			limit = { is_player = no }
+			if = {
+				limit = {
+					ig:ig_trade_unions ?= { is_in_government = yes }
+					ig:ig_rural_folk ?= { is_in_government = no }
+				}
+				debug_log = "TE_SELF_CHECK OK late_start_cabinets the Soviet cabinet of 1946 governs"
+			}
+			else = {
+				debug_log = "TE_SELF_CHECK BROKEN late_start_cabinets the Soviet Union is not governed by the cabinet of data/nations (trade unions, armed forces, intelligentsia)"
+			}
+		}
 	}
 }

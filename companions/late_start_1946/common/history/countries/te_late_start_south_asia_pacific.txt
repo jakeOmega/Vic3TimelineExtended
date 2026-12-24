@@ -92,6 +92,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.9.28
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:NZL ?= {
 		set_country_type = colonial
@@ -178,6 +180,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.11.27
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:HND ?= {
 		set_country_type = colonial
@@ -262,6 +266,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.7.25
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
 	}
 	c:BUR ?= {
 		set_country_type = colonial
@@ -347,6 +353,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:CEY ?= {
 		set_country_type = colonial
@@ -446,6 +454,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.8.23
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:MLD ?= {
 		set_country_type = unrecognized
@@ -525,6 +535,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:DEI ?= {
 		set_country_type = colonial
@@ -625,6 +637,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:IDN ?= {
 		set_capital = STATE_WEST_JAVA
@@ -712,6 +726,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:PHI ?= {
 		set_country_type = colonial
@@ -822,6 +838,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.4.23
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:TNG ?= {
 		set_country_type = unrecognized
@@ -920,5 +938,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 }
