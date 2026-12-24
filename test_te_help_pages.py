@@ -130,11 +130,14 @@ PAGES = [
                   ("construction_panel.gui", "te_direct_construction_section")),
          popup_title="text = \"[SelectLocalization( GetScriptedGui('te_construction_market_rule_on_sgui').IsShown( "
                      "GuiScope.SetRoot( GetPlayer.MakeScope ).End ), 'TE_CM_HOW_IT_WORKS', 'TE_DC_HOW_IT_WORKS' )]\""),
+    # a card on the National Politics tab, not a tab of its own
+    Page("political_violence", "te_ct_how_header", (), (), ("je_te_political_violence",)),
 ]
 
-# The pages of systems with no Timeline Extended window tab: their one host is
-# a vanilla panel's section (Page.headers).
-NO_TAB = {"construction_market"}
+# The pages of systems with no Timeline Extended window tab of their own: a vanilla
+# panel's section hosts the "?" (Page.headers), or the system's journal entry does
+# (Page.entries; Political Violence's card on the National Politics tab has one too).
+NO_TAB = {"construction_market", "political_violence"}
 
 # Each section that hosts a "?" in its header, and the gate it shows under: the
 # "?" shows only where the section does. The construction market's section
@@ -274,6 +277,13 @@ TOPICS = {
         "je_space_race_widget_howc_autonomy", "je_space_race_widget_howc_sub_space_command",
         "je_space_race_widget_howc_space_command", "je_space_race_widget_howc_sub_defences",
         "je_space_race_widget_howc_defences",
+    ],
+    "political_violence": [
+        "te_ct_how_sub_threat", "te_ct_how_threat",
+        "te_ct_how_sub_mood", "te_ct_how_mood",
+        "te_ct_how_sub_doctrine", "te_ct_how_doctrine",
+        "te_ct_how_sub_network", "te_ct_how_network",
+        "te_ct_how_sub_orgs", "te_ct_how_orgs",
     ],
     # the section's intro, then the old How section's five numbered topics
     "construction_market": [
@@ -548,12 +558,12 @@ class PageTest(unittest.TestCase):
         self.assertEqual(sorted(page.key for page in PAGES if page.key not in NO_TAB),
                          sorted(tab.key for tab in gen.TABS))
         self.assertEqual(len(PAGES), len({page.key for page in PAGES}))
-        # a page with no tab has a host of its own: a section's header
+        # a page with no tab has a host of its own: a section's header or a journal entry
         for page in PAGES:
             if page.key in NO_TAB:
                 with self.subTest(page=page.key):
                     self.assertFalse(page.tabs)
-                    self.assertTrue(page.headers)
+                    self.assertTrue(page.headers or page.entries)
 
     def test_every_page_opens(self):
         """Something opens each page (its link at least), and nothing opens a
@@ -710,9 +720,7 @@ class PageTest(unittest.TestCase):
         listed = {entry for page in PAGES for entry in page.entries}
         # every entry with an overview root is a page's, but the Map Room: its widget is a row of map picks on a
         # contextless page the map buttons open, not a system's overview (journal_map_modes.md)
-        # nor has Political Violence a page yet: it gets one with a window tab of its own
-        # (counterterrorism.md § The Panel)
-        self.assertEqual(set(overview) - {"je_te_map_room", "je_te_political_violence"}, listed)
+        self.assertEqual(set(overview) - {"je_te_map_room"}, listed)
         self.assertIn("je_te_map_room", overview, "the Map Room's exemption is still needed")
         for page in PAGES:
             for entry in page.entries:
