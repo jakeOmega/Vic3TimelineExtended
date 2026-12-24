@@ -4,7 +4,7 @@ Part of the [mod systems reference](../mod_systems.md), which indexes every syst
 
 The country's side of political violence: how likely an attack is, how frightened people are, how the state fights it and what that costs in trust. Private Actors' organizations ([`private_actors.md`](private_actors.md)) are the groups; this system reads them and never founds one, sets a militancy or picks a victim. Design, with the reasoning and the simulated outcomes: [`2026-12-24-counterterrorism-design.md`](../../superpowers/specs/2026-12-24-counterterrorism-design.md).
 
-**The switch** is the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), `always = yes` since 2026-12-24. There is no game rule. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
+**The switch** is the Political Violence game rule (`te_political_violence_rule`, on by default), read only through the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), which tests for the disabled setting, so a game begun before the rule runs the system. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
 
 Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, the panel's scripted GUIs, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
 
