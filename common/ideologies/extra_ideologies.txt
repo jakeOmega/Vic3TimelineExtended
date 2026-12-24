@@ -734,6 +734,45 @@ ideology_technocratic_movement = {
 	}
 }
 
+# The Corpocratic Movement's ideology (movement_corpocratic,
+# new_ideological_movements.txt; 2026-12-24). It wants the state owned by its
+# shareholders: Neocameralism and Proprietary Citizenship. Republics are neutral:
+# with Proprietary Citizenship and a vote that goes with money, one is
+# Corpocratic already (ch_is_corpocratic). It wants no throne, church or council
+# over the owners, and no Corporate State, where companies serve the nation.
+# Presidential Republic answers every governance law it disapproves of
+# (test_movement_stance_guard.py). The two citizenship laws it disapproves of
+# earn membership by faith or by service. Icon: the corporate leader ideology's,
+# shared until it has art of its own (duplicate_image_allowlist.yml).
+ideology_corpocratic_movement = {
+	icon = "gfx/interface/icons/ideology_icons/ideology_leader/ideology_corporate.dds"
+
+	lawgroup_governance_principles = {
+		law_neocameralism = strongly_approve
+		law_presidential_republic = neutral
+		law_parliamentary_republic = neutral
+		law_corporate_state = disapprove
+		law_monarchy = disapprove
+		law_social_monarchy = disapprove
+		law_direct_democracy = disapprove
+		law_chiefdom = disapprove
+		law_theocracy = disapprove
+		law_council_republic = strongly_disapprove
+	}
+
+	lawgroup_citizenship = {
+		law_proprietary_citizenship = strongly_approve
+		law_subjecthood = neutral
+		law_ethnostate = neutral
+		law_national_supremacy = neutral
+		law_racial_segregation = neutral
+		law_cultural_exclusion = neutral
+		law_multicultural = neutral
+		law_confessional_citizenship = disapprove
+		law_service_citizenship = disapprove
+	}
+}
+
 # The pan-religious movement's (Private Actors organizations slice E,
 # common/political_movements/te_pan_religious_movement.txt): a faith's place in
 # the law, the same for every faith. Theocracy and State Religion approve,

@@ -31739,6 +31739,7 @@ te_pa_gen_mv_n = {
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } value = 45 }
 	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 46 }
 	else_if = { limit = { is_political_movement_type = movement_pan_religious } value = 47 }
+	else_if = { limit = { is_political_movement_type = movement_corpocratic } value = 48 }
 }
 
 # Scope: a state. The pop-support modifier (modifier:state_pop_support_<type>_mult) of the movement type
@@ -31780,6 +31781,7 @@ te_pa_gen_mv_state_support = {
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 44 } value = modifier:state_pop_support_movement_utilitarian_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 45 } value = modifier:state_pop_support_movement_yugoslav_national_mult }
 	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 46 } value = modifier:state_pop_support_movement_technocratic_mult }
+	else_if = { limit = { global_var:te_pa_sc_cmm_n ?= 48 } value = modifier:state_pop_support_movement_corpocratic_mult }
 }
 
 # Scope: a political movement, a movement actor, inside its turn (the chassis design § 7.2,
@@ -32127,7 +32129,7 @@ te_pa_gen_org_arch = {
 	if = { limit = { is_political_movement_type = movement_labor } value = 1 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_anarchist is_political_movement_type = movement_anti_communist is_political_movement_type = movement_bonapartist is_political_movement_type = movement_carlist is_political_movement_type = movement_communist is_political_movement_type = movement_cultural_majority is_political_movement_type = movement_fascist is_political_movement_type = movement_legitimist is_political_movement_type = movement_meiji_restorationist is_political_movement_type = movement_miguelist is_political_movement_type = movement_nihilist is_political_movement_type = movement_orleanist is_political_movement_type = movement_pro_slavery is_political_movement_type = movement_reactionary is_political_movement_type = movement_royalist_absolutist is_political_movement_type = movement_socialist is_political_movement_type = movement_tokugawa_loyalist } } value = 2 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_cossack is_political_movement_type = movement_cultural_minority is_political_movement_type = movement_dominican_national is_political_movement_type = movement_german_national is_political_movement_type = movement_hindu_nationalist is_political_movement_type = movement_india_pan_national is_political_movement_type = movement_italian_national is_political_movement_type = movement_muslim_nationalist is_political_movement_type = movement_pan_religious is_political_movement_type = movement_religious_minority is_political_movement_type = movement_slave_revolt is_political_movement_type = movement_yugoslav_national } } value = 3 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_anti_slavery is_political_movement_type = movement_anti_war is_political_movement_type = movement_civil_rights is_political_movement_type = movement_corpocratic is_political_movement_type = movement_corporatist is_political_movement_type = movement_environmental is_political_movement_type = movement_feminist is_political_movement_type = movement_land_reform is_political_movement_type = movement_liberal is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer is_political_movement_type = movement_positivist is_political_movement_type = movement_radical is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 4 }
 }
 
 # Scope: a political movement. Whom its organization speaks for (the organizations design § 21.10, slice C): 1
@@ -32185,7 +32187,7 @@ te_pa_gen_org_base = {
 	else_if = { limit = { is_political_movement_type = movement_feminist } value = 6 }
 	else_if = { limit = { OR = { is_political_movement_type = movement_civil_rights is_political_movement_type = movement_environmental is_political_movement_type = movement_minority_rights is_political_movement_type = movement_modernizer } } value = 5 }
 	else_if = { limit = { is_political_movement_type = movement_liberal } value = 4 }
-	else_if = { limit = { OR = { is_political_movement_type = movement_positivist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 3 }
+	else_if = { limit = { OR = { is_political_movement_type = movement_corpocratic is_political_movement_type = movement_positivist is_political_movement_type = movement_royalist_constitutional is_political_movement_type = movement_technocratic is_political_movement_type = movement_transhumanist is_political_movement_type = movement_utilitarian } } value = 3 }
 	else_if = { limit = { is_political_movement_type = movement_anti_war } value = 0 }
 }
 
@@ -32493,6 +32495,8 @@ te_pa_gen_od_law_n = {
 		else_if = { limit = { this = law_type:law_sectoral_bargaining } add = 209 }
 		else_if = { limit = { this = law_type:law_confessional_citizenship } add = 210 }
 		else_if = { limit = { this = law_type:law_service_citizenship } add = 211 }
+		else_if = { limit = { this = law_type:law_neocameralism } add = 212 }
+		else_if = { limit = { this = law_type:law_proprietary_citizenship } add = 213 }
 	}
 }
 
@@ -39890,6 +39894,76 @@ te_pa_gen_od_gov_stance = {
 			}
 		}
 	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 212 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_neocameralism value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_neocameralism value > neutral }
+					law_stance = { law = law_type:law_neocameralism value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_neocameralism value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_neocameralism value < neutral }
+					law_stance = { law = law_type:law_neocameralism value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
+	if = {
+		limit = { var:te_pa_org_pt_law ?= 213 }
+		owner = {
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_proprietary_citizenship value > approve }
+				}
+				add = 2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_proprietary_citizenship value > neutral }
+					law_stance = { law = law_type:law_proprietary_citizenship value <= approve }
+				}
+				add = 1
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_proprietary_citizenship value < disapprove }
+				}
+				add = -2
+			}
+			every_interest_group = {
+				limit = {
+					is_in_government = yes
+					law_stance = { law = law_type:law_proprietary_citizenship value < neutral }
+					law_stance = { law = law_type:law_proprietary_citizenship value >= disapprove }
+				}
+				add = -1
+			}
+		}
+	}
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_bureaucracy that
@@ -39917,6 +39991,7 @@ te_pa_gen_odb_absolutist_movement_citizenship = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_racial_segregation } } } } value = 3141 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_confessional_citizenship } any_law = { type = law_type:law_confessional_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_confessional_citizenship } } } } value = 3210 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_service_citizenship } any_law = { type = law_type:law_service_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_service_citizenship } } } } value = 3211 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 3213 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_distribution_of_power that
@@ -40060,6 +40135,7 @@ te_pa_gen_odb_anti_communist_movement_governance_principles = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_corporate_state } any_law = { type = law_type:law_corporate_state law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_corporate_state } } } } value = 3055 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_social_monarchy } any_law = { type = law_type:law_social_monarchy law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_social_monarchy } } } } value = 3066 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_monarchy } any_law = { type = law_type:law_monarchy law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_monarchy } } } } value = 3086 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_neocameralism } any_law = { type = law_type:law_neocameralism law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_neocameralism } } } } value = 3212 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_labour_associations that
@@ -40285,6 +40361,33 @@ te_pa_gen_odb_communist_movement_ministry_of_labor = {
 	if = { limit = { owner = { te_pa_gen_law_open_law_pro_labor_ministry_of_labor = yes NOT = { OR = { has_law = law_type:law_pro_labor_ministry_of_labor } } NOT = { te_pa_said_no = { LAW = law_pro_labor_ministry_of_labor } } } } value = 5005 }
 }
 
+# Scope: a political movement, an organization. The law of lawgroup_citizenship that
+# ideology_corpocratic_movement rates highest above the law in force, one its country could move to, as its
+# level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
+# (od_best_candidates).
+te_pa_gen_odb_corpocratic_movement_citizenship = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_proprietary_citizenship } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 5213 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_multicultural } any_law = { type = law_type:law_multicultural law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_multicultural } } } NOT = { AND = { is_political_movement_type = movement_civil_rights owner = { has_journal_entry = je_civil_rights } } } } value = 3132 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_cultural_exclusion } } } } value = 3133 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_ethnostate } } } } value = 3138 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_national_supremacy } any_law = { type = law_type:law_national_supremacy law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_national_supremacy } } } } value = 3140 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_racial_segregation } } } } value = 3141 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_subjecthood } } } } value = 3143 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_official_nationality } } } } value = 3172 }
+}
+
+# Scope: a political movement, an organization. The law of lawgroup_governance_principles that
+# ideology_corpocratic_movement rates highest above the law in force, one its country could move to, as its
+# level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
+# (od_best_candidates).
+te_pa_gen_odb_corpocratic_movement_governance_principles = {
+	value = 0
+	if = { limit = { owner = { NOT = { has_law = law_type:law_neocameralism } any_law = { type = law_type:law_neocameralism law_is_available = yes } NOT = { OR = { has_law = law_type:law_neocameralism } } NOT = { te_pa_said_no = { LAW = law_neocameralism } } } } value = 5212 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_presidential_republic } any_law = { type = law_type:law_presidential_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic } } NOT = { te_pa_said_no = { LAW = law_presidential_republic } } } } value = 3071 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_parliamentary_republic } any_law = { type = law_type:law_parliamentary_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic } } NOT = { te_pa_said_no = { LAW = law_parliamentary_republic } } } } value = 3072 }
+}
+
 # Scope: a political movement, an organization. The law of lawgroup_governance_principles that
 # ideology_corporatist_movement rates highest above the law in force, one its country could move to, as its
 # level x 1000 + its number in ORG_DEMAND_LAWS (level 3 neutral, 4 approve, 5 strongly approve); 0 with none
@@ -40298,6 +40401,7 @@ te_pa_gen_odb_corporatist_movement_governance_principles = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_parliamentary_republic } any_law = { type = law_type:law_parliamentary_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_direct_democracy has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_parliamentary_republic } } } } value = 3072 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_monarchy } any_law = { type = law_type:law_monarchy law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_direct_democracy has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_monarchy } } } } value = 3086 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_theocracy } any_law = { type = law_type:law_theocracy law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_direct_democracy has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_theocracy } } } } value = 3087 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_neocameralism } any_law = { type = law_type:law_neocameralism law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_direct_democracy has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_neocameralism } } } } value = 3212 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_labor_rights that
@@ -40455,6 +40559,7 @@ te_pa_gen_odb_fascist_movement_governance_principles = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_presidential_republic } any_law = { type = law_type:law_presidential_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_presidential_republic } } } } value = 3071 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_parliamentary_republic } any_law = { type = law_type:law_parliamentary_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_parliamentary_republic } } } } value = 3072 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_monarchy } any_law = { type = law_type:law_monarchy law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_monarchy } } } } value = 3086 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_neocameralism } any_law = { type = law_type:law_neocameralism law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy } } NOT = { te_pa_said_no = { LAW = law_neocameralism } } } } value = 3212 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_language_policy that
@@ -41768,6 +41873,7 @@ te_pa_gen_odb_reactionary_movement_citizenship = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_subjecthood } } } } value = 3143 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_official_nationality } } } } value = 3172 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_confessional_citizenship } any_law = { type = law_type:law_confessional_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_confessional_citizenship } } } } value = 3210 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 3213 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_governance_principles that
@@ -41782,6 +41888,7 @@ te_pa_gen_odb_reactionary_movement_governance_principles = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_corporate_state } any_law = { type = law_type:law_corporate_state law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_corporate_state } } } } value = 3055 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_presidential_republic } any_law = { type = law_type:law_presidential_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_presidential_republic } } } } value = 3071 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_parliamentary_republic } any_law = { type = law_type:law_parliamentary_republic law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_parliamentary_republic } } } } value = 3072 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_neocameralism } any_law = { type = law_type:law_neocameralism law_is_available = yes } NOT = { OR = { has_law = law_type:law_chiefdom has_law = law_type:law_colonial_administration has_law = law_type:law_corporate_state has_law = law_type:law_monarchy has_law = law_type:law_neocameralism has_law = law_type:law_parliamentary_republic has_law = law_type:law_presidential_republic has_law = law_type:law_social_monarchy has_law = law_type:law_theocracy } } NOT = { te_pa_said_no = { LAW = law_neocameralism } } } } value = 3212 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_migration that
@@ -42162,6 +42269,7 @@ te_pa_gen_odb_traditionalist_minoritarian_movement_citizenship_widen = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_subjecthood } } } } value = 3143 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_official_nationality } } } } value = 3172 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_confessional_citizenship } any_law = { type = law_type:law_confessional_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_confessional_citizenship } } } } value = 3210 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 3213 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship } } NOT = { te_pa_said_no = { LAW = law_racial_segregation } } } } value = 3141 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_service_citizenship } any_law = { type = law_type:law_service_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship } } NOT = { te_pa_said_no = { LAW = law_service_citizenship } } } } value = 3211 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_cultural_exclusion } any_law = { type = law_type:law_cultural_exclusion law_is_available = yes } NOT = { OR = { has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural } } NOT = { te_pa_said_no = { LAW = law_cultural_exclusion } } } } value = 3133 }
@@ -42259,6 +42367,7 @@ te_pa_gen_odb_tsarist_movement_citizenship = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_racial_segregation } any_law = { type = law_type:law_racial_segregation law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_racial_segregation } } } } value = 3141 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_confessional_citizenship } any_law = { type = law_type:law_confessional_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_confessional_citizenship } } } } value = 3210 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_service_citizenship } any_law = { type = law_type:law_service_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_service_citizenship } } } } value = 3211 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_ethnostate has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 3213 }
 }
 
 # Scope: a political movement, an organization. The law of lawgroup_distribution_of_power that
@@ -42914,6 +43023,13 @@ te_pa_gen_od_best = {
 		else_if = { limit = { te_pa_gen_odb_technocratic_movement_distribution_of_power >= 3000 } value = te_pa_gen_odb_technocratic_movement_distribution_of_power }
 	}
 	else_if = {
+		limit = { is_political_movement_type = movement_corpocratic }
+		if = { limit = { te_pa_gen_odb_corpocratic_movement_governance_principles >= 4000 } value = te_pa_gen_odb_corpocratic_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_corpocratic_movement_citizenship >= 4000 } value = te_pa_gen_odb_corpocratic_movement_citizenship }
+		else_if = { limit = { te_pa_gen_odb_corpocratic_movement_governance_principles >= 3000 } value = te_pa_gen_odb_corpocratic_movement_governance_principles }
+		else_if = { limit = { te_pa_gen_odb_corpocratic_movement_citizenship >= 3000 } value = te_pa_gen_odb_corpocratic_movement_citizenship }
+	}
+	else_if = {
 		limit = { is_political_movement_type = movement_pan_religious }
 		if = { limit = { te_pa_gen_odb_pan_religious_movement_church_and_state >= 4000 } value = te_pa_gen_odb_pan_religious_movement_church_and_state }
 		else_if = { limit = { te_pa_gen_odb_pan_religious_movement_education_system >= 4000 } value = te_pa_gen_odb_pan_religious_movement_education_system }
@@ -43114,6 +43230,7 @@ te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen = {
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_subjecthood } any_law = { type = law_type:law_subjecthood law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_subjecthood } } } } value = 143 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_official_nationality } any_law = { type = law_type:law_official_nationality law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_official_nationality } } } } value = 172 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_confessional_citizenship } any_law = { type = law_type:law_confessional_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_confessional_citizenship } } } } value = 210 }
+	else_if = { limit = { owner = { NOT = { has_law = law_type:law_proprietary_citizenship } any_law = { type = law_type:law_proprietary_citizenship law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_proprietary_citizenship } } } } value = 213 }
 	else_if = { limit = { owner = { NOT = { has_law = law_type:law_ethnostate } any_law = { type = law_type:law_ethnostate law_is_available = yes } NOT = { OR = { has_law = law_type:law_confessional_citizenship has_law = law_type:law_cultural_exclusion has_law = law_type:law_ethnostate has_law = law_type:law_multicultural has_law = law_type:law_national_supremacy has_law = law_type:law_official_nationality has_law = law_type:law_proprietary_citizenship has_law = law_type:law_racial_segregation has_law = law_type:law_service_citizenship has_law = law_type:law_subjecthood } } NOT = { te_pa_said_no = { LAW = law_ethnostate } } } } value = 138 }
 }
 
@@ -43149,17 +43266,17 @@ te_pa_gen_od_far = {
 		limit = { is_political_movement_type = movement_fascist }
 		if = {
 			limit = { has_core_ideology = ideology:ideology_integralist_movement }
-			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_integralist_movement_citizenship_narrow }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_integralist_movement_citizenship_narrow }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_integralist_movement_minority_rights_narrow }
 		}
 		else = {
-			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_fascist_movement_citizenship_narrow }
+			if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_fascist_movement_citizenship_narrow }
 			else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_fascist_movement_minority_rights_narrow }
 		}
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_cultural_majority }
-		if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow }
+		if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_ethno_nationalist_movement_citizenship_narrow }
 		else_if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_ethno_nationalist_movement_minority_rights_narrow }
 	}
 	else_if = {
@@ -43167,37 +43284,37 @@ te_pa_gen_od_far = {
 		if = {
 			limit = { has_core_ideology = ideology:ideology_pluralist_movement_2 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_2_minority_rights_widen }
-			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_pluralist_movement_2_citizenship_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_pluralist_movement_2_citizenship_widen }
 		}
 		else_if = {
 			limit = { has_core_ideology = ideology:ideology_pluralist_movement_3 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_3_minority_rights_widen }
-			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
 		}
 		else_if = {
 			limit = { has_core_ideology = ideology:ideology_pluralist_movement_4 }
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_4_minority_rights_widen }
-			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_pluralist_movement_4_citizenship_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_pluralist_movement_4_citizenship_widen }
 		}
 		else = {
 			if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_1_minority_rights_widen }
-			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_pluralist_movement_1_citizenship_widen }
+			else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_pluralist_movement_1_citizenship_widen }
 		}
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_religious_minority }
 		if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_minority_rights_widen }
-		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_traditionalist_minoritarian_movement_citizenship_widen }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_minority_rights }
 		if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_pluralist_movement_3_minority_rights_widen }
-		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_pluralist_movement_3_citizenship_widen }
 	}
 	else_if = {
 		limit = { is_political_movement_type = movement_civil_rights }
 		if = { limit = { OR = { var:te_pa_org_demand ?= 125 var:te_pa_org_demand ?= 128 var:te_pa_org_demand ?= 137 var:te_pa_org_demand ?= 139 var:te_pa_org_demand ?= 144 var:te_pa_org_demand ?= 146 var:te_pa_org_demand ?= 155 } } value = te_pa_gen_odf_multicultural_minority_rights_widen }
-		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 } } value = te_pa_gen_odf_multicultural_citizenship_widen }
+		else_if = { limit = { OR = { var:te_pa_org_demand ?= 132 var:te_pa_org_demand ?= 133 var:te_pa_org_demand ?= 138 var:te_pa_org_demand ?= 140 var:te_pa_org_demand ?= 141 var:te_pa_org_demand ?= 143 var:te_pa_org_demand ?= 172 var:te_pa_org_demand ?= 210 var:te_pa_org_demand ?= 211 var:te_pa_org_demand ?= 213 } } value = te_pa_gen_odf_multicultural_citizenship_widen }
 	}
 }
 
@@ -43418,6 +43535,8 @@ te_pa_gen_od_hostile_n = {
 	else_if = { limit = { var:te_pa_org_demand ?= 209 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_sectoral_bargaining value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 210 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_confessional_citizenship value < neutral } } add = 1 } } }
 	else_if = { limit = { var:te_pa_org_demand ?= 211 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_service_citizenship value < neutral } } add = 1 } } }
+	else_if = { limit = { var:te_pa_org_demand ?= 212 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_neocameralism value < neutral } } add = 1 } } }
+	else_if = { limit = { var:te_pa_org_demand ?= 213 } owner = { every_interest_group = { limit = { is_in_government = yes law_stance = { law = law_type:law_proprietary_citizenship value < neutral } } add = 1 } } }
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS; the privileges spec, docs/superpowers/specs/

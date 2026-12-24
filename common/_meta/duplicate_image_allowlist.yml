@@ -237,6 +237,11 @@ ideologies:
   - ideology_socialist_movement
   - ideology_state_socialist_movement
   reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11
+- image: gfx/interface/icons/ideology_icons/ideology_leader/ideology_corporate.dds
+  entities:
+  - ideology_corpocratic_movement
+  - ideology_corporate
+  reason: the Corpocratic Movement's ideology borrows its leaders' icon until it has art of its own (2026-12-24)
 - image: gfx/interface/icons/ideology_icons/technocratic.dds
   entities:
   - ideology_custom_religion_technocratic_governance

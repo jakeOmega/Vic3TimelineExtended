@@ -101275,6 +101275,13 @@ te_pa_gen_mvm_quarter = {
 		limit = { has_variable = te_pa_mvx_movement_technocratic }
 		add_modifier = { name = te_pa_mvmoney_movement_technocratic multiplier = var:te_pa_mvx_movement_technocratic }
 	}
+	te_pa_mvm_quarter_one = { MV = movement_corpocratic }
+	remove_modifier = te_pa_mvmoney_movement_corpocratic
+	te_pa_debug_camp_mv_arm = { MV = movement_corpocratic N = 48 }
+	if = {
+		limit = { has_variable = te_pa_mvx_movement_corpocratic }
+		add_modifier = { name = te_pa_mvmoney_movement_corpocratic multiplier = var:te_pa_mvx_movement_corpocratic }
+	}
 }
 
 # Scope: a country. Every type's movement money modifier off: the teardown (the rule switched off).
@@ -101313,6 +101320,7 @@ te_pa_gen_mvm_remove_all = {
 	remove_modifier = te_pa_mvmoney_movement_utilitarian
 	remove_modifier = te_pa_mvmoney_movement_yugoslav_national
 	remove_modifier = te_pa_mvmoney_movement_technocratic
+	remove_modifier = te_pa_mvmoney_movement_corpocratic
 }
 
 # Scope: a country, scope:te_pa_cm_mv the movement a firm's campaign money went to or against: the money
@@ -101453,6 +101461,10 @@ te_pa_gen_mvm_add = {
 	else_if = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_technocratic } }
 		te_pa_mvm_add_one = { MV = movement_technocratic }
+	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corpocratic } }
+		te_pa_mvm_add_one = { MV = movement_corpocratic }
 	}
 }
 
@@ -101596,6 +101608,10 @@ te_pa_gen_cmv_add = {
 		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_technocratic } }
 		te_pa_cmv_add_one = { MV = movement_technocratic }
 	}
+	else_if = {
+		limit = { scope:te_pa_cm_mv ?= { is_political_movement_type = movement_corpocratic } }
+		te_pa_cmv_add_one = { MV = movement_corpocratic }
+	}
 }
 
 # Scope: a company whose secret campaign money was exposed (scope:te_pa_home its country): what it bought
@@ -101635,6 +101651,7 @@ te_pa_gen_cmv_take = {
 	te_pa_cmv_take_one = { MV = movement_utilitarian }
 	te_pa_cmv_take_one = { MV = movement_yugoslav_national }
 	te_pa_cmv_take_one = { MV = movement_technocratic }
+	te_pa_cmv_take_one = { MV = movement_corpocratic }
 }
 
 # Scope: a company, the quarter: what its secret money bought each movement fades with the total.
@@ -101673,6 +101690,7 @@ te_pa_gen_cmv_quarter = {
 	te_pa_cmv_quarter_one = { MV = movement_utilitarian }
 	te_pa_cmv_quarter_one = { MV = movement_yugoslav_national }
 	te_pa_cmv_quarter_one = { MV = movement_technocratic }
+	te_pa_cmv_quarter_one = { MV = movement_corpocratic }
 }
 
 # Scope: a company: its records of secret movement money go (the money faded below the floor, the clear).
@@ -101711,6 +101729,7 @@ te_pa_gen_cmv_clear = {
 	te_pa_cmv_clear_one = { MV = movement_utilitarian }
 	te_pa_cmv_clear_one = { MV = movement_yugoslav_national }
 	te_pa_cmv_clear_one = { MV = movement_technocratic }
+	te_pa_cmv_clear_one = { MV = movement_corpocratic }
 }
 
 # Scope: a country (scope:te_pa_pv_home): the Politics section's movement rows, one a type with money on it.
@@ -101749,6 +101768,7 @@ te_pa_gen_mv_view_rebuild = {
 	te_pa_mv_view_one = { MV = movement_utilitarian N = 44 }
 	te_pa_mv_view_one = { MV = movement_yugoslav_national N = 45 }
 	te_pa_mv_view_one = { MV = movement_technocratic N = 46 }
+	te_pa_mv_view_one = { MV = movement_corpocratic N = 48 }
 }
 
 # Scope: a company (te_pa_do_expand, Dominance's verb below the cartel's share, § 6.1 stage 1: the firm builds in
@@ -116666,6 +116686,8 @@ te_pa_gen_od_no = {
 	else_if = { limit = { var:$VAR$ ?= 209 } te_pa_no_law = { LAW = law_sectoral_bargaining } te_pa_no_firms = { LAW = law_sectoral_bargaining } te_pa_no_orgs = { LAW = law_sectoral_bargaining } }
 	else_if = { limit = { var:$VAR$ ?= 210 } te_pa_no_law = { LAW = law_confessional_citizenship } te_pa_no_orgs = { LAW = law_confessional_citizenship } }
 	else_if = { limit = { var:$VAR$ ?= 211 } te_pa_no_law = { LAW = law_service_citizenship } te_pa_no_orgs = { LAW = law_service_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 212 } te_pa_no_law = { LAW = law_neocameralism } te_pa_no_orgs = { LAW = law_neocameralism } }
+	else_if = { limit = { var:$VAR$ ?= 213 } te_pa_no_law = { LAW = law_proprietary_citizenship } te_pa_no_orgs = { LAW = law_proprietary_citizenship } }
 }
 
 # Scope: a country (scope:te_pa_home; the petitioner marked, te_pa_no_mark_asker). Its variable VAR holds a
@@ -116883,6 +116905,8 @@ te_pa_gen_od_not_now = {
 	else_if = { limit = { var:$VAR$ ?= 209 } te_pa_nn_law_asker = { LAW = law_sectoral_bargaining } te_pa_nn_firms = { LAW = law_sectoral_bargaining } te_pa_nn_orgs = { LAW = law_sectoral_bargaining } te_pa_nn_law_step = { LAW = law_sectoral_bargaining } }
 	else_if = { limit = { var:$VAR$ ?= 210 } te_pa_nn_law_asker = { LAW = law_confessional_citizenship } te_pa_nn_orgs = { LAW = law_confessional_citizenship } te_pa_nn_law_step = { LAW = law_confessional_citizenship } }
 	else_if = { limit = { var:$VAR$ ?= 211 } te_pa_nn_law_asker = { LAW = law_service_citizenship } te_pa_nn_orgs = { LAW = law_service_citizenship } te_pa_nn_law_step = { LAW = law_service_citizenship } }
+	else_if = { limit = { var:$VAR$ ?= 212 } te_pa_nn_law_asker = { LAW = law_neocameralism } te_pa_nn_orgs = { LAW = law_neocameralism } te_pa_nn_law_step = { LAW = law_neocameralism } }
+	else_if = { limit = { var:$VAR$ ?= 213 } te_pa_nn_law_asker = { LAW = law_proprietary_citizenship } te_pa_nn_orgs = { LAW = law_proprietary_citizenship } te_pa_nn_law_step = { LAW = law_proprietary_citizenship } }
 }
 
 # Scope: a country, te_pa_actions_resume (the rule on again; scope:te_pa_home saved, te_pa_off_gap the months
@@ -117347,6 +117371,10 @@ te_pa_gen_no_resume = {
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_confessional_citizenship }
 	te_pa_month_shift = { VAR = te_pa_lawbar_law_service_citizenship }
 	te_pa_month_shift = { VAR = te_pa_putoff_until_law_service_citizenship }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_neocameralism }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_neocameralism }
+	te_pa_month_shift = { VAR = te_pa_lawbar_law_proprietary_citizenship }
+	te_pa_month_shift = { VAR = te_pa_putoff_until_law_proprietary_citizenship }
 }
 
 # Technology (Task 7, spec §§ 10.1-10.3; te_pa_tech_effects.txt calls these). add_technology_progress takes a literal
@@ -155126,6 +155154,7 @@ te_pa_gen_ma_type_do = {
 	else_if = { limit = { is_political_movement_type = movement_utilitarian } $DO$ = { MV = movement_utilitarian } }
 	else_if = { limit = { is_political_movement_type = movement_yugoslav_national } $DO$ = { MV = movement_yugoslav_national } }
 	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
+	else_if = { limit = { is_political_movement_type = movement_corpocratic } $DO$ = { MV = movement_corpocratic } }
 	else_if = {
 		limit = { te_pa_gen_ma_slot_type = yes }
 		if = { limit = { var:te_pa_org_slot ?= 1 } $DO$ = { MV = i1 } }
@@ -155178,6 +155207,7 @@ te_pa_gen_ma_each_type = {
 	$DO$ = { MV = movement_utilitarian }
 	$DO$ = { MV = movement_yugoslav_national }
 	$DO$ = { MV = movement_technocratic }
+	$DO$ = { MV = movement_corpocratic }
 	$DO$ = { MV = i1 }
 	$DO$ = { MV = i2 }
 	$DO$ = { MV = i3 }
@@ -156465,6 +156495,7 @@ te_pa_gen_lc_do = {
 	else_if = { limit = { is_political_movement_type = movement_anti_war } $DO$ = { MV = movement_anti_war } }
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } $DO$ = { MV = movement_transhumanist } }
 	else_if = { limit = { is_political_movement_type = movement_technocratic } $DO$ = { MV = movement_technocratic } }
+	else_if = { limit = { is_political_movement_type = movement_corpocratic } $DO$ = { MV = movement_corpocratic } }
 }
 
 # Any scope (the state pulse, the teardown, a revolution's winner). DO = { MV = <key> } for every key a local
@@ -156486,6 +156517,7 @@ te_pa_gen_lc_each = {
 	$DO$ = { MV = movement_anti_war }
 	$DO$ = { MV = movement_transhumanist }
 	$DO$ = { MV = movement_technocratic }
+	$DO$ = { MV = movement_corpocratic }
 }
 
 # State scope, the state pulse (te_pa_lc_state_monthly): the one refresh site of each key's local modifier,
@@ -156572,6 +156604,11 @@ te_pa_gen_lc_refresh = {
 		limit = { te_pa_lc_on = { MV = movement_technocratic } }
 		add_modifier = { name = te_pa_local_movement_technocratic multiplier = var:te_pa_st_lc_movement_technocratic_mult }
 	}
+	remove_modifier = te_pa_local_movement_corpocratic
+	if = {
+		limit = { te_pa_lc_on = { MV = movement_corpocratic } }
+		add_modifier = { name = te_pa_local_movement_corpocratic multiplier = var:te_pa_st_lc_movement_corpocratic_mult }
+	}
 }
 
 # State scope (te_pa_lc_teardown, the rule off): every key's local modifier off; the locals stay.
@@ -156592,6 +156629,7 @@ te_pa_gen_lc_remove_all = {
 	remove_modifier = te_pa_local_movement_anti_war
 	remove_modifier = te_pa_local_movement_transhumanist
 	remove_modifier = te_pa_local_movement_technocratic
+	remove_modifier = te_pa_local_movement_corpocratic
 }
 
 # Privileges and Liabilities (private_actors_config.PV_GRANTS). Country scope, ROOT this country
