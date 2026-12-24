@@ -7407,7 +7407,7 @@ BUILDINGS = {
 					building = { type = "building_financial_district" country = "c:AST" levels = 2 region = "STATE_NEW_SOUTH_WALES" }
 				}
 				reserves = 1
-				activate_production_methods = { "pm_brine_electrolysis" "pm_manual_batch_processing" "pm_maintenance" "pm_carbon_capture_na_explosives_building_chemical_plant" }
+				activate_production_methods = { "pm_brine_electrolysis" "pm_continuous_processing" "pm_maintenance" "pm_carbon_capture_na_explosives_building_chemical_plant" }
 			}
 			create_building = {
 				building = "building_food_industry"

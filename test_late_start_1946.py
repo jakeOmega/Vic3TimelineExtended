@@ -605,6 +605,15 @@ class PeopleTest(unittest.TestCase):
         self.assertEqual([], self.people.ruler_problems([king]))
         self.assertTrue(self.people.ruler_problems([king | {"roles": "ruler;ig_leader"}]))
 
+    def test_the_african_national_congress_agitates_from_outside_the_parties(self):
+        rows = [r for r in self.people.build_nations.read_rows("leaders", "africa") if r["roles"] == "agitator"]
+        self.assertEqual({"SAF"}, {r["tag"] for r in rows})
+        text = (MOD / "common" / "character_templates" / "te_late_start_africa.txt").read_text(encoding="utf-8-sig")
+        for row in rows:
+            block = text.split(f"te_late_start_SAF_{self.people.key(row['first'] + ' ' + row['last'])} = {{")[1].split("\n}")[0]
+            self.assertIn("is_agitator = yes", block)
+            self.assertNotIn("ig_leader", block)
+
     def test_the_army_law_limits_a_states_barracks(self):
         self.assertEqual((5, 100), (self.people.barracks_limit("LAO"), self.people.barracks_limit("CHI")))
 

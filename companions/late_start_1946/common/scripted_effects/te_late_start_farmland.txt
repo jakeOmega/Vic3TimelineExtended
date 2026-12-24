@@ -103,7 +103,7 @@ te_late_start_add_farmland = {
 	s:STATE_KANTO = { add_arable_land = 60 }
 	s:STATE_KARS = { add_arable_land = 31 }
 	s:STATE_KASAI = { add_arable_land = 6 }
-	s:STATE_KIEV = { add_arable_land = 24 }
+	s:STATE_KIEV = { add_arable_land = 25 }
 	s:STATE_KOLA = { add_arable_land = 2 }
 	s:STATE_KONYA = { add_arable_land = 24 }
 	s:STATE_KORDOFAN = { add_arable_land = 12 }
