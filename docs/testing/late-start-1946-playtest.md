@@ -1,26 +1,34 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Twenty test games had run by December 24, 2026, none with a
-crash: the first through 1946, most to August 1947, the sixteenth to February 1952 and the last three to January 1954.
+What only the game can show about `companions/late_start_1946`. Twenty-one test games had run by December 24, 2026, none
+with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth to
+January 1954 and the twenty-first to January 1948.
 
-Holding in every game since the tenth: India divided on June 1, 1947, and since the fourteenth no empire freed whole. In all
-four long games the Marshall Plan, the airlift, NATO, the two Koreas and the Soviet bomb came near their dates. Fixed and seen to work in the
-nineteenth and twentieth: no wars the AI planned from the first day before 1951, no Atlantic Union, no Soviet civil war, starting
-cabinets back in office, private construction, America solvent after March 1948 (an exponent in `te_ecw.35` had taken five times its GDP), and
-war in China whenever the truce breaks. Korea had its war in the twentieth (June 1951 to April 1952).
+Holding since the fourteenth: no empire freed whole before 1951. India divided on June 1, 1947 in all but two games since the
+tenth; in those Britain's AI chose a dominion (21st) or refused (20th), and three such answers in 23 are the odds it is
+given. In all four long games the Marshall Plan, the airlift, NATO, the two Koreas and the Soviet bomb came near their dates.
+Fixed and seen to work in the nineteenth and twentieth: no wars the AI planned from the first day before 1951, no Atlantic
+Union, no Soviet civil war, starting cabinets back in office, private construction, America solvent after March 1948 (an
+exponent in `te_ecw.35` had taken five times its GDP), and war in China whenever the truce breaks. Korea had its war in the
+twentieth (June 1951 to April 1952).
 
-What the twenty-first plays first:
+Seen to work in the twenty-first: American peasants steady at 18.6% (they had grown), GDP and living standards higher
+nearly everywhere, Soviet towns 72% full in January 1947 (46% before) with half the centers, no American territory lost,
+the Eastern bloc whole at a cohesion of 45 and without Norway, no `TE_CM_PRIVATE_CAP` line.
 
-| Seen in the nineteenth and twentieth | Changed |
+What the twenty-second plays first:
+
+| Seen before | Changed |
 |---|---|
-| Peasants: 9% to 18% of Americans by 1951 and more before, 63% to 72% of the Soviet Union's | "The workforce" and "Soviet towns", below |
-| The American empire fell apart in 1951 or 1952 after Hawaii rose, and in the nineteenth the French one after it | "Colonies freed early", below |
-| Eastern bloc cohesion fell to 8 by June 1947 (19th); 44 in January 1948 (20th) with more Soviet legitimacy | "The Eastern bloc", below. Norway joined it (20th), so its invitations count 100 points less |
+| China's Nationalists won in 11, 14 and 12 months. In the twenty-first the front hardly moved, but the Communists ran out of war support | They regain 10 a month while less than a quarter of their land is occupied. "China", below |
+| Israel opened with 2.9 million of Britain's debt, defaulted, and closed all but 3 of its 12 battalions (21st) | The debt is cleared and gifts from abroad bring in 7,500 a week for five years. Self-check `late_start_israel` |
+| France's stability fell to 17 by January 1948 (21st) | An AI empire's stops at 20 until 1956. "Colonies freed early", below |
+| Britain refused India a date, and the AI's yearly review freed it whole a month later (20th) | A refusal puts the question off for a year |
 | Britain, France, Italy and Portugal joined NATO in 1949 and were out by January 1950 (20th) | The AI leaves a bloc at -400, not -200. Expect all four still in at the end of 1950 |
-| Stalin gone in the election campaign of September 1949, both times | Vanilla's `election_contextual_events.4` is held off in the USSR until 1953 |
-| Israel had no army in any game, and Syria annexed it in 1949 and 1950 (20th) | It gets 12 battalions as it is founded. Self-check `late_start_israel` |
-| China's Nationalists won in 11 and 14 months | "China", below |
+| Stalin gone in the election campaign of September 1949, twice | Vanilla's `election_contextual_events.4` is held off in the USSR until 1953 |
 | The USSR opened a play to annex its own zone of Germany in 1952 (20th) | Nothing yet: once in four long games |
+| American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
+| Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st) | Nothing yet. More people look for work since the start has 30 workers to 100 people |
 
 ## How to run
 
@@ -53,7 +61,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
-| `late_start_israel` | A month after it is founded Israel has five battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused |
+| `late_start_israel` | A month after it is founded Israel has five battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -130,12 +138,12 @@ beside the real incomes.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
   has a notch at the men of the war.
 - **The workforce.** From the twenty-first game people open with 30 workers to 100, not 25, and a fifth more buildings to
-  match. American peasants should stay under 15% to 1948, and every country's idle and peasants grow less than before. World
-  GDP opens about a sixth higher.
+  match. American peasants held at 18% to 19% in the twenty-first to January 1948. Britain's (with its colonies) and France's still
+  grew from 48% to 54%.
 - **Soviet towns.** In the nineteenth game services cost £0.03 in Moscow, Kiev and Kharkov against a base of 30, town
   laborers spent twice what they earned until their wealth had fallen from 13 to 6, and the town centers went from 79% full to 48%
-  during 1946. From the twenty-first there should be about half as many (some 700 levels, not 1,400), still more than two
-  thirds full in January 1947, with services in Moscow above £10. As many levels as before means that `te_late_start_few_shops`, set in history,
+  during 1946. From the twenty-first there are half as many (707 levels), 72% full in January 1947 and 64% a year
+  later, with services in Moscow at £7 to £10. As many levels as before means that `te_late_start_few_shops`, set in history,
   came after the game had sized the towns.
 - **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
   is headed.
@@ -191,7 +199,8 @@ beside the real incomes.
   as well, their war support fell by two thirds, and the AI made peace. `TE_LATE_START China ending=N` says how it ended (the numbers are
   in `te_late_start_china.txt`). When it comes to war: does it last one to four years, who wins, and does the United States join it? The strengths in
   `common/static_modifiers/te_late_start_china.txt` are guesses. If the Nationalists still win every game, raise Armed
-  Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
+  Villages. From the twenty-second the Communists' war support should stay near 100 while they hold most of their land; if it
+  still falls, `te_china_1946_villages_hold` is not reached. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
   `event te_china_1946.10`, second option, should carry the player over to China. As China during the war,
   `event te_china_1946.25`, second option, should stop the war and leave each side what it occupies.
   In the nineteenth and twentieth the Nationalists, with three times the army, won in April 1949 and September 1947, after 11 and 14

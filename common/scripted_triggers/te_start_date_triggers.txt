@@ -33,7 +33,8 @@ te_ai_may_count_bloc_years = {
 
 # Any scope. May the AI set out to free all its colonies (ce_planned_decolonization)? A campaign that begins with that
 # technology says no for its first years. The AI may still free one colony at a time, though less often when an event asks it
-# (decolonization_events.9 and .13), and players may do as they like.
+# (decolonization_events.9 and .13), its Colonial Stability doesn't fall under 20 (colonial_stability_drift_floor), and
+# players may do as they like.
 te_ai_may_free_whole_empire = {
 	always = yes
 }

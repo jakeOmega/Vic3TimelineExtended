@@ -8,7 +8,7 @@ lacks, so the build copies the English into the ten other languages every time. 
 commit another language's folder. A translation waits until the events are settled.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. Twenty test games (December 23 and 24, 2026)
+events for the settlements that were still open and for NATO. Twenty-one test games (December 23 and 24, 2026)
 played it without a crash, the longest to January 1954.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.

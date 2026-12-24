@@ -384,6 +384,7 @@ te_china_1946_war_month = {
 			clamp_global_variable = { name = te_china_1946_overstretch min = 0 max = 10 }
 		}
 		te_china_1946_war_modifiers = yes
+		te_china_1946_villages_hold = yes
 		te_china_1946_war_events = yes
 	}
 	# Peace, and nobody has won
@@ -391,6 +392,24 @@ te_china_1946_war_month = {
 		te_china_1946_end = { ENDING = 3 }
 		c:CHI ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
 		c:PCN ?= { trigger_event = { id = te_china_1946.37 days = 1 popup = yes } }
+	}
+}
+
+# Any scope, monthly: the Communists don't lose heart while they hold most of their land. An enemy who only advances takes 9 to
+# 12 war support a month from them, since his goal is their whole country. In the twenty-first test game the front hardly
+# moved in a year of war, and the AI's Communists still gave in at a war support of 41
+te_china_1946_villages_hold = {
+	c:PCN ?= {
+		if = {
+			limit = { enemy_occupation < 0.25 }
+			every_scope_war = {
+				limit = {
+					is_war_participant = c:CHI
+					is_war_participant = c:PCN
+				}
+				add_war_war_support = { target = c:PCN value = 10 }
+			}
+		}
 	}
 }
 

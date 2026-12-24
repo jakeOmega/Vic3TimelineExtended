@@ -57,7 +57,7 @@
  te_late_start.3.c:0 "Yugoslavia fought on our side. Let them have it."
  te_late_start_india_partition:0 "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India."
  te_late_start_india_dominion:0 "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical." # REVIEWED 2026-12-23 (faith_scene): names the people the event is about, not the reader's faith
- te_late_start_india_wait:0 "India stays under the viceroy, and a large part of the country turns against us."
+ te_late_start_india_wait:0 "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year."
  te_late_start.4.t:0 "A Date for India"
  te_late_start.4.d:0 "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab." # REVIEWED 2026-12-23 (faith_scene): names the people the event is about, not the reader's faith
  te_late_start.4.f:0 "Rules for the division of a district office's property, sent to all collectors:\n\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\nLand records stay with the land, and copies are to be made before either side removes a page.\nBooks go as sets, since half an encyclopedia is of use to nobody.\nStaff may choose which government they will serve, and must say so in writing by the end of the month."
@@ -198,6 +198,8 @@
  te_late_start_red_army:0 "The Red Army Stays"
  te_late_start_red_army_desc:0 "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power."
  te_late_start_haganah:0 "Haganah"
+ te_late_start_gifts_from_abroad:0 "Gifts from Abroad"
+ te_late_start_gifts_from_abroad_desc:0 "Jewish communities, most of all in the United States, raise money to house our new arrivals and to equip our army."
  te_late_start_few_shops:0 "Few Shops"
  te_late_start_few_shops_desc:0 "Private trade has been banned since the early 1930s, and the plan puts steel before shops, cafés and repairs."
  te_late_start_territories:0 "Territories Asking to Stay"

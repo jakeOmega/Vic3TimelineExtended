@@ -177,6 +177,11 @@ te_late_start_selfcheck_systems = {
 	else = {
 		debug_log = "TE_SELF_CHECK BROKEN late_start_rockets (the United States and the Soviet Union should be part of the way to Inertial Navigation Systems and occupied Germany should have no Rocketry)"
 	}
+}
+
+# Any scope, in October 1946. Not earlier: living standards jump in the first months, and the twenty-first test game, with
+# more people at work, had Americans 4 points above what they expected in April, before the second correction in July
+te_late_start_selfcheck_expectations = {
 	if = {
 		limit = {
 			c:USA ?= {

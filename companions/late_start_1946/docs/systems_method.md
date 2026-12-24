@@ -26,6 +26,11 @@ March 1952. So the American territories are held, which should hold the rest.
 The AI doesn't press the main mod's button to free a colony before 1956 (`te_ai_may_free_whole_empire`): Belgium gave up the
 Congo with it within weeks of getting the entry. Its events still can, and so can a colony's own declaration below 40.
 
+Until 1956 an AI empire's stability doesn't fall under 20 either (`colonial_stability_drift_floor`), so none falls apart
+whole. In the twenty-first test game (to January 1948) France's fell from 31 to 17 during 1947 and would have reached 0 in early 1949:
+the United States and Britain had not spoken up for the empires, as they did in the twentieth, and the French AI had dropped
+its assimilation program for want of authority or bureaucracy. A player's empire can still fall at any time.
+
 Belgium, Portugal and Spain don't get the technology. From 50 they would collapse in 1948 too, and the Congo
 went in 1960 and Portugal's colonies in 1975. Their entry opens when they research it.
 

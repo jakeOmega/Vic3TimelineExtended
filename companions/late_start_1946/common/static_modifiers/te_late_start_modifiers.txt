@@ -68,3 +68,11 @@ te_late_start_trade_clerks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	building_job_attractiveness_mult = 2
 }
+
+# On Israel for its first five years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951
+# (Jewish Virtual Library, American Jewish Contributions to Israel): some 104 million a year. A pound here is about 260
+# dollars, since the United States opens at 841 million against 222 billion, so that is 400,000 a year
+te_late_start_gifts_from_abroad = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 7500
+}

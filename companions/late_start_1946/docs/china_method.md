@@ -67,7 +67,10 @@ wins China for nothing: the truce comes back for a year. The same happens if the
 - The Communists get Armed Villages for as long as the war lasts, and Land for the Tillers if they divided the land. They
   start with under half the men and older weapons. With 3% every six months, and 20% on defense from Armed Villages, the
   Nationalists won both wars played so far, within 11 and 14 months (the nineteenth and twentieth test games). Armed Villages
-  now gives 50% on defense and 15% on attack. Aim: the Communists win about as often as not, after two years or more.
+  gives 50% on defense and 15% on attack since. In the twenty-first game the front then hardly moved, but the Communists'
+  war support still fell by 9 to 12 a month, because the enemy's goal is their whole country, and the AI gave in after 12
+  months at 41. They now regain 10 a month while less than a quarter of their land is occupied. Aim: the Communists win
+  about as often as not, after two years or more.
 - Both lose war support 60% more slowly to casualties and lost battles (`te_china_1946_no_terms`). In the eighteenth game it
   was gone within a year, while both also fought revolts, and the AI made a peace that settled nothing.
 - Events wait on the war: Soviet arms from month 3, American aid once the Nationalists have lost 10% of their land and

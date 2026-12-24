@@ -149,6 +149,8 @@ te_late_start_partition_palestine = {
 			name = te_late_start_haganah
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
 		}
+		add_modifier = { name = te_late_start_gifts_from_abroad months = 60 }
+		trigger_event = { id = te_late_start.34 days = 1 }
 		trigger_event = { id = te_late_start.33 days = 30 }
 	}
 	if = {
@@ -198,6 +200,7 @@ te_late_start_one_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		trigger_event = { id = te_late_start.34 days = 1 }
 	}
 }
 
