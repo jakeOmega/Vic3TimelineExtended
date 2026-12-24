@@ -57,6 +57,14 @@ class HiredCarriersTest(unittest.TestCase):
         self.assertIn("te_market_has_no_merchant_marine = yes", yearly[:move])
         self.assertLess(yearly.index("remove_variable = te_tc_hired"), move)
 
+    def test_one_bad_year_does_not_move_a_center(self):
+        yearly = block(text("common/on_actions/te_trade_center_on_actions.txt"), "te_tc_hired_carriers_yearly")
+        move = yearly.index(f"PM = {NAME}")
+        self.assertIn("occupancy < 0.25", yearly[:move])
+        self.assertIn("limit = { has_variable = te_tc_empty_last_year }", yearly[:move])
+        days = int(re.search(r"name = te_tc_empty_last_year days = (\d+)", yearly).group(1))
+        self.assertTrue(365 < days < 730)
+
 
 if __name__ == "__main__":
     unittest.main()

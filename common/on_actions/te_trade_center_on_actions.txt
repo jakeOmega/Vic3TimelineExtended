@@ -3,8 +3,10 @@
 # its capacity and sheds its staff. Left alone, the AI keeps such centers on Regular Trading for decades (saves of 1838
 # to 1935), and once on a method without ships it would not leave it, since it marks a method whose input its market
 # lacks down to a hundredth.
-#   On: under half staffed, and no Merchant Marine for sale in the market. Not in a state of 50,000 people or fewer,
-#   where the engine always picks vanilla's Small-Scale Trading.
+#   On: under a quarter staffed at two yearly passes in a row, with no Merchant Marine for sale in the market at either.
+#   Later methods move so much that even without ships they trade more than this one (Mass-Scale Trading keeps half of
+#   Regular Trading's full quantity), so a center that still finds staff, or that has only slumped, stays on its method.
+#   Not in a state of 50,000 people or fewer, where the engine always picks vanilla's Small-Scale Trading.
 #   Off: the market sells enough Merchant Marine for the center, or the center is at least 10 levels and 90% staffed,
 #   which is big enough to use the ships a trade slot brings. A center moved off for its size isn't moved back for five
 #   years.
@@ -72,15 +74,23 @@ te_tc_hired_carriers_yearly = {
 					state_population > 50000
 					te_market_has_no_merchant_marine = yes
 					b:building_trade_center = {
-						occupancy < 0.5
+						occupancy < 0.25
 						NOT = { has_active_production_method = pm_trade_center_trade_quantity_hired_carriers }
 					}
 				}
-				te_activate_production_method = {
-					BUILDING = building_trade_center
-					PM = pm_trade_center_trade_quantity_hired_carriers
+				if = {
+					limit = { has_variable = te_tc_empty_last_year }
+					remove_variable = te_tc_empty_last_year
+					te_activate_production_method = {
+						BUILDING = building_trade_center
+						PM = pm_trade_center_trade_quantity_hired_carriers
+					}
+					set_variable = te_tc_hired
 				}
-				set_variable = te_tc_hired
+				else = {
+					# Gone before the pass after next, so only two passes in a row count.
+					set_variable = { name = te_tc_empty_last_year days = 500 }
+				}
 			}
 			else_if = {
 				limit = {
@@ -122,7 +132,7 @@ te_tc_hired_carriers_selfcheck = {
 		random_country = {
 			if = {
 				limit = { te_tc_hired_kept_share >= 0.75 }
-				debug_log = "TE_SELF_CHECK OK hired_carriers kept=[SCOPE.ScriptValue('te_tc_hired_kept_g')|0]/[SCOPE.ScriptValue('te_tc_hired_n_g')|0] staffed=[SCOPE.ScriptValue('te_tc_hired_staffed_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI Trade Centers moved onto Hired Carriers were still on it a year later; staffed= are at least half staffed, all were under half before)"
+				debug_log = "TE_SELF_CHECK OK hired_carriers kept=[SCOPE.ScriptValue('te_tc_hired_kept_g')|0]/[SCOPE.ScriptValue('te_tc_hired_n_g')|0] staffed=[SCOPE.ScriptValue('te_tc_hired_staffed_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (AI Trade Centers moved onto Hired Carriers were still on it a year later; staffed= are at least half staffed, all were under a quarter before)"
 			}
 			else_if = {
 				limit = { te_tc_hired_kept_share < 0.5 }

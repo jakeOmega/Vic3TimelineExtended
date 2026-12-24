@@ -6,9 +6,9 @@ The Trade Center method that needs no Merchant Marine, and the AI's yearly move 
 
 | Line in `debug.log` | When | OK means | BROKEN means | Fallback |
 |---|---|---|---|---|
-| `TE_SELF_CHECK … hired_carriers` | once a game, when 20 AI Trade Centers moved onto Hired Carriers have each been read at their country's next yearly pass | three quarters or more are still on it. `staffed=` counts those at least half staffed; all were under half when moved | under half are: the switch doesn't take, or the AI undoes it | run the move monthly |
+| `TE_SELF_CHECK … hired_carriers` | once a game, when 20 AI Trade Centers moved onto Hired Carriers have each been read at their country's next yearly pass | three quarters or more are still on it. `staffed=` counts those at least half staffed; all were under a quarter when moved | under half are: the switch doesn't take, or the AI undoes it | run the move monthly |
 
-No line means fewer than 20 centers were moved and read. An 1836 game should pass 20 in its third year: 92 Trade Centers in markets without a port were under half staffed in 1838.
+No line means fewer than 20 centers were moved and read. An 1836 game should pass 20 in its fourth year: in 1838 the median Trade Center in a market without a port was 8% staffed, and there were 94.
 
 ## Look for
 
