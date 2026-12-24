@@ -19,6 +19,40 @@ ch_we_event_name = {
 		localization_key = ch_we_cup_name
 	}
 	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 1 }
+		localization_key = ch_we_fair_name_centennial
+	}
+	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 2 }
+		localization_key = ch_we_fair_name_coronation
+	}
+	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 3 }
+		localization_key = ch_we_fair_name_capital
+	}
+	text = {
+		localization_key = ch_we_fair_name
+	}
+}
+
+# This World's Fair by name, for a notice about the Fair alone.
+ch_we_fair_this_name = {
+	type = country
+	random_valid = no
+
+	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 1 }
+		localization_key = ch_we_fair_name_centennial
+	}
+	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 2 }
+		localization_key = ch_we_fair_name_coronation
+	}
+	text = {
+		trigger = { global_var:ch_we_fair_kind ?= 3 }
+		localization_key = ch_we_fair_name_capital
+	}
+	text = {
 		localization_key = ch_we_fair_name
 	}
 }

@@ -252,6 +252,18 @@ class HostingTests(unittest.TestCase):
             for part in ("name", "desc", "tooltip"):
                 self.assertIn(f"notification_ch_we_held_{key}_{part}", text)
 
+    def test_a_fair_named_for_its_occasion(self):
+        effect = block(read(EFFECTS), "ch_we_name_the_fair")
+        self.assertLess(effect.index("remove_global_variable = ch_we_fair_kind"), effect.index("set_global_variable"))
+        self.assertIn("scope:ch_we_winner = { ch_we_name_the_fair = yes }", block(read(EFFECTS), "ch_we_tick"))
+        names = read(ROOT / "common/customizable_localization/ch_world_event_custom_loc.txt")
+        for kind, key in ((1, "centennial"), (2, "coronation"), (3, "capital")):
+            self.assertIn(f"name = ch_we_fair_kind value = {kind}", effect)
+            self.assertIn(f"ch_we_fair_name_{key}", loc())
+            for name in ("ch_we_event_name", "ch_we_fair_this_name"):
+                self.assertRegex(block(names, name),
+                                 rf"global_var:ch_we_fair_kind \?= {kind} \}}\s*localization_key = ch_we_fair_name_{key}\b")
+
     def test_only_the_games_and_the_cup_have_teams(self):
         tick = block(read(EFFECTS), "ch_we_tick")
         self.assertRegex(tick, r"(?s)limit = \{ global_var:ch_we_code_now > 1 \}\s*every_country = \{\s*limit = \{\s*"

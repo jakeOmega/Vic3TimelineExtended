@@ -520,3 +520,15 @@ ch_we_no_bid_weight = {
 		multiply = 0.005
 	}
 }
+
+# How old the country will be when a World's Fair it is chosen for today opens,
+# four years on; 0 without a founding year (gm_founded_year).
+ch_we_fair_host_age = {
+	value = 0
+	if = {
+		limit = { has_variable = gm_founded_year }
+		value = year
+		add = 4
+		subtract = var:gm_founded_year
+	}
+}

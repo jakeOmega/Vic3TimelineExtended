@@ -762,7 +762,7 @@ included, from 5 levels to 9.
 | Ministry of Religion | Mass Media | State Religion (or a variant) or Freedom of Conscience | +20% conversion, clergy political strength, acceptance of the state religion |
 | Ministry of International Aid | Intergovernmental Organizations | | Strengthens the Ministry of Foreign Affairs, which also costs more; +0.15 UN Authority Target a level (see [What counts toward Policy](10-united-nations.md#what-counts-toward-policy)) |
 
-Five ministries take another name where it fits. The Ministry of War becomes
+Ministries take another name where it fits. The Ministry of War becomes
 the Ministry of Defense once you have Combined Arms, and a Department of War or
 of Defense in a presidential republic. The National Bank is a State Bank under
 State-Owned Banking, and otherwise the Bank of England, the Bank of France, the
@@ -774,7 +774,11 @@ corporate state a Ministry of Corporations, a Directorate of State Security and
 a Ministry of Popular Culture; a presidential republic a Department of Labor
 and a National Intelligence Agency. Propaganda is the Ministry of Guidance in a
 theocracy and the Ministry of Information in a parliamentary or presidential
-republic. The laws keep their names.
+republic. The other ministries do the same by government, faith or country: a
+council republic's Ministry of Science is an Academy of Sciences, an Orthodox
+monarchy's Ministry of Religion a Holy Synod, and Britain's Ministry of Foreign
+Affairs the Foreign Office. The laws keep their names, and a name changes no
+figure.
 
 The Environmental Movement radicalizes while your Ministry of the Environment is
 funded below its cap, or missing once you have researched the Environmental
