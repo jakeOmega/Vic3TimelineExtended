@@ -1,0 +1,7 @@
+# Landmark cases: a court that hears them, a score, and the second case (its subject always stands)
+if = {
+	limit = { te_jud_lc_court_hears = no }
+	activate_law = law_type:law_statutory_courts
+}
+set_variable = { name = te_judicial_independence value = 60 }
+debug_log = "TE_QA_NF case ready"

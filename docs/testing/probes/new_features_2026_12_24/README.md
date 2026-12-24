@@ -1,0 +1,87 @@
+# The features of 24 December 2026, looked at in game
+
+One check on the owner's laptop, about 40 minutes with two loads. It answers:
+
+1. **Does `main` load for a player?** Its script is 220.8 M tokens (`expansion_cost.py --deployed`); 222.8 M loaded and 229.7 M hung.
+2. **With the seven switches on, do the new panels draw, and is the log clean?**
+
+Nothing is deployed. The build is a variant folder over the installed mod, and the switches a second one.
+
+**Before:** the owner's go-ahead, the laptop free (three projects share it), no game open, the wall charger in, and Steam
+signed in. Read `.claude/skills/game-qa/SKILL.md` first. Any `held` or refusal the reply's `next` does not settle: stop and report.
+
+## 0. Prepare (no game)
+
+In the QA checkout, clean and on this branch or newer `main`:
+
+    .venv/bin/python scripts/analysis/qa_build_variant.py /mnt/c/vic3te-data/variants/nf_build \
+      --switches /mnt/c/vic3te-data/variants/nf_switches --on te_leg_on --on te_ct_on --on te_proxy_war_on --on te_fai_on \
+      --on te_geoengineering_politics_on --on te_jud_landmark_docket_on --on te_solar_expansion_on
+    cp docs/testing/probes/new_features_2026_12_24/te_qa_open_je.gui gui/
+    python3 -m game_qa doctor
+
+It prints how many files differ and which old ones it emptied. On a laptop mod of `db40442`: 269 and 2.
+
+## 1. The load, as a player's (no debug mode, no switches, no harness overlay)
+
+A harness session runs in debug mode, which has loaded builds that hung for a player (#2658), so this one goes without:
+
+    python3 -m game_qa snapshot
+    python3 -m game_qa launch <id> --permission "<his words>" --owner-confirmed-busy --playset mod_only \
+      --add-mod 'C:\vic3te-data\variants\nf_build' -- -gdpr-compliant -handsoff -run_until=1836.1.4
+    python3 -m game_qa watch <id>        # at once, in the same long-lived shell
+    python3 -m game_qa restore <id>
+
+It starts a new game by itself and quits on 4 January. **Loaded:** the game ends by itself and its log has game dates.
+**Hung:** the logs stop at the game-rules line (`Duplicated key free_construction`) for three minutes and more, then `stop --force`.
+On this laptop a load takes about 5 minutes: judge by the log, not the clock. Note the time from launch to the first date.
+Keep `error.log` and `debug.log` of the run. **If it hung, stop here and report.**
+
+## 2. The panels
+
+    P=docs/testing/probes/new_features_2026_12_24
+    python3 -m game_qa start --permission "<his words>" --owner-confirmed-busy --slow-load 3 --unresponsive-s 120 --capture \
+      --as GBR --save te_qa_copy_laptoptrial_20261223 \
+      --add-mod 'C:\vic3te-data\variants\nf_build' --add-mod 'C:\vic3te-data\variants\nf_switches' \
+      --setup nf_prep=$P/nf_prep.txt --setup nf_groups=$P/nf_groups.txt --setup nf_arms=$P/nf_arms.txt --setup nf_case=$P/nf_case.txt
+
+Keep the reply's `gui_load_errors`. Then, paused:
+
+1. `run-setup nf_prep`, `run-setup nf_case`, `run-setup nf_groups`, `run-setup nf_arms`, then `console "event te_jud_docket_events.2"` and `pick 0`.
+2. `advance 35`. If an event window is up, `events` and `pick 0`. Then `run-setup nf_groups` again: Private Actors may have founded the organizations only now. `advance 35` once more.
+3. `read` these. All but the last two should be yes or above 0:
+
+       read "te_leg_ui_state" "te_np_lc_on" "te_np_lc_state" "has_journal_entry = je_frontier_ai" \
+            "has_journal_entry = je_te_political_violence" "has_journal_entry = je_global_warming" \
+            "has_journal_entry = je_cultural_hegemony" "sr_in_space_race = yes" "has_variable = te_px_client" \
+            "any_country = { has_variable = te_ins_level }"
+
+4. The views. After each: `hover 0.1 0.98`, then `crop --settle --label <name>`. Scroll with `wheel`, then `click --console --input-line 0.1 0.98`.
+   `W` stands for `clear:te_popup set:te_systems_window_wide=yes set:com_open_window=te_systems_window`.
+
+   | Label | Open with | Look for |
+   |---|---|---|
+   | `politics` | `view W set:te_systems_window_tab=national_politics` | Legislature card: seats, benches, the bill, four moves with figures. Landmark Cases: the case and the lean bar from -50 to 50 |
+   | `politics_side` | the same with `clear:te_systems_window_wide` | the same cards at 480 wide: long group names fit |
+   | `violence` | `gui-show te_qa_open_je --context je:je_te_political_violence` | three meters, four doctrines, the Effort stepper, a row for each cause |
+   | `ai_race` | `gui-show te_qa_open_je --context je:je_frontier_ai` | three bars, the posture buttons, the status line |
+   | `warming` | `view W set:te_systems_window_tab=global_warming` | Aerosol Injection's row: the goals, the effort line, the wind-down |
+   | `space` | `view W set:te_systems_window_tab=space_race` | the Colonies section with two colonies, its People view |
+   | `colony_old` | `view set:sr_colony_focus=valles_marineris set:te_popup=sr_colony` | the colony's page with its economy: focus, births and deaths, exports |
+   | `colony_new` | `view set:sr_colony_focus=kraken_mare set:te_popup=sr_colony` | the same for a new site |
+   | `hegemony` | `view W set:te_systems_window_tab=cultural_hegemony` | the models legend: a Corpocratic row and its swatch |
+
+   One hover each on a bench's votes, a doctrine and a goal: `hover X Y`, then `crop`.
+5. Shareholder Compact: from a `shot`, click the power bloc button in the sidebar and open the principle picker. The group is listed, named, and gives its reason for being closed. Skip it after five minutes.
+6. If a country holds Resistance (`TE_QA_NF resistance` in `debug.log` names it): `run-setup nf_arms` for a fresh list, `tag` to it, and open `je_te_resistance` as above.
+7. `selfchecks`, then `stop`. Remove `gui/te_qa_open_je.gui`.
+
+**In the log**, from launch and again after the views: every `te_leg`, `te_ct`, `te_px`, `te_ins`, `te_fai`, `gw_aerosol`, `te_jud_lc`,
+`sr_econ`, `corpocratic` and `kraken` line in `error.log`; `FetchData failed`, `Unlocalized text` and `is not a valid widget` in any log;
+then `python3 scripts/analysis/log_triage.py`. Which copy of `formation.17` won (`New Location` should be `events/00_te_formation_overrides.txt`).
+
+## What this can't show, and needs a late save
+
+Real figures for AI capability, haze and colonies; loss of control and superintelligence; what AI countries do with any of it; networks
+abroad; treaties signed; Bitter Peace; a revolution's winner; the switches turned off again; speed late in a game. Each feature's own
+list in `docs/testing/` has the steps.
