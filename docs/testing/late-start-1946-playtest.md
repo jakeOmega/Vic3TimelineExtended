@@ -1,8 +1,9 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Four test games have run on December 23, 2026, none with a
-crash: the first through 1946, the others to August 1947. All seven late start self-checks were OK in the third and fourth.
-Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
+What only the game can show about `companions/late_start_1946`. Seven test games had run by December 23, 2026, none with a
+crash: the first through 1946, the others to August 1947. In the seventh, all late start self-checks were OK but
+`late_start_treasuries` and `late_start_monuments`. Both have been fixed since, and every country's buildings resized, which
+no game has shown yet. Pakistan is founded in June 1947, and the AI no longer forms Bharat or Scandinavia.
 
 ## How to run
 
@@ -41,10 +42,10 @@ beside the real incomes.
 
 ## Look for
 
-- **Growth in the first year.** In the third and fourth games American GDP nearly tripled in 18 months (273M to 760M), living
-  standards sank from the second month, and peasants rose in every big country (3% to 18% in the US). The market lines are
-  new since: gluts would mean too few buyers, shortages a good the building model missed, and half-empty buildings with
-  normal prices too few workers.
+- **Growth in the first year.** In the seventh game American GDP rose from 688M in February 1946 to 939M in July 1947.
+  Peasants rise in every big country's first year as its subsistence farms fill.
+- **Incomes against the US.** The buildings were resized after the seventh game (`data/measured.csv`). China, India and
+  Japan should come out no more than about one and a half times too rich.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
@@ -54,8 +55,11 @@ beside the real incomes.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
   India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
   the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
-- **Idle workers in China.** 17% there in every game, while farms stand partly empty. The `TE_LATE_START idle` lines say in
-  which states, and whether they have free farmland.
+- **Idle workers.** Half of Java's, and a quarter in the British zone and Kantō, had no work in the seventh game. Factories
+  now go where people are left over, and `te_late_start_add_farmland` gives land for the rest. The `TE_LATE_START idle` lines
+  say where any are left, and whether they have free farmland.
+- **Gold mines.** The Rand's are made by using up vanilla's gold fields (`force_resource_depletion`), which no game has tried.
+  South Africa should have 36 levels of gold mine, in Transvaal, the Free State and the Northern Cape.
 - **Fleets.** Run `tools/read_fleets.py` on a save of 1946 and one of 1947. Each country's `#1` designs should have the
   modules of `data/ship_designs.csv`. If they are all medium, the engine doesn't take `default_modifications` from an
   INJECT, and the types need a REPLACE. 174 ships should carry a name from the table. Britain and the USSR should keep
