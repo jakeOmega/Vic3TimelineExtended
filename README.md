@@ -59,7 +59,7 @@ The toggleable subset of these (banking cycle, world war, etc.) is gated on per-
 
 ## Game rules (toggleable systems)
 
-The mod's twenty-nine rules turn its systems on or off at game setup, and can be changed mid-game from the change-country screen. Defaults below; full list in `common/game_rules/extra_game_rules.txt`. Disabled systems hide their journal entry, bypass their on-actions, and skip their events — but baseline content (laws, techs, buildings, modifiers) still applies.
+The mod's thirty rules turn its systems on or off at game setup, and can be changed mid-game from the change-country screen. Defaults below; full list in `common/game_rules/extra_game_rules.txt`. Disabled systems hide their journal entry, bypass their on-actions, and skip their events — but baseline content (laws, techs, buildings, modifiers) still applies.
 
 | Rule | Default | What it gates |
 |---|---|---|
@@ -91,6 +91,7 @@ The mod's twenty-nine rules turn its systems on or off at game setup, and can be
 | `cultural_friction_rule` | enabled | A yearly figure of how strongly a country's primary cultures react to newcomers: how many arrive, how many have not yet settled in, and how unlike them they are in heritage, language and religion, with the heritage part fading with two late social technologies and Cultural Plurality. It raises support for the cultural majority and fascist movements, adds to their organizations' militancy and can bring on the nativist backlash event. *Disabled*: none of it; switched off in a running game, it ends at each country's and state's next yearly update |
 | `te_luminaries_rule` | enabled | Named scientists and artists make their names in countries with good schools, and film stars, singers and athletes from Film on, and explorers, aviators and astronauts after great deeds. Each speeds research, raises the output of the arts, draws migrants and cultural pull or adds prestige where they live, and leaves for a country that suits them better, unless home gives them a reason to stay. *Disabled*: none appear |
 | `te_frontier_ai_rule` | enabled | The Frontier AI Race: from AI Agents on, a journal entry that weighs how capable a country's AI systems are against how well it controls them, up to a superintelligence and the crisis of losing control of one |
+| `te_political_violence_rule` | enabled | Political violence: once an extremist group hides or is armed, a journal entry with Threat, Public Fear and Resentment, attacks by small cells, four security doctrines to answer them and the Security Cooperation treaty article. *Disabled*: organizations and their own attacks stay |
 | `te_batch_investment_rule` | enabled | A late-game speed measure. Once a country's investors queue hundreds of building levels a week, each building they pick at home is queued as a batch (a tenth of its size, a hundred levels at most; a fiftieth and ten for a building that makes a local good), so the engine's weekly investment pass makes a small fraction of its decisions. Investment abroad stays a level at a time, so less of it goes abroad. Disabled: one level at a time, as in the base game |
 
 Every rule but `banking_system_rule`, `free_market_construction_rule`,

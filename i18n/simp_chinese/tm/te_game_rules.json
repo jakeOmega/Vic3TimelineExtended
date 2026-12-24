@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "zh": "批量民间投资"
  },
+ "rule_te_frontier_ai_rule": {
+  "en": "Frontier AI Race",
+  "zh": "前沿人工智能竞赛"
+ },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "zh": "名家"
@@ -518,6 +522,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "zh": "每年，国家都会统计有多少与其主流文化不同的外来者迁入并定居。这种摩擦会提高对文化多数派和法西斯运动的支持，以及其组织的激进程度。激进的情绪和艰难时世同样会提高这种支持。"
+ },
+ "setting_te_frontier_ai_disabled": {
+  "en": "Frontier AI Race Disabled",
+  "zh": "禁用前沿人工智能竞赛"
+ },
+ "setting_te_frontier_ai_disabled_desc": {
+  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
+  "zh": "前沿人工智能竞赛[concept_journal_entry]被禁用。人工智能科技和$lawgroup_frontier_ai_control$法律保留其原有效果。若在游戏中途关闭，该条目结束，其加成与损害也随之消失。"
+ },
+ "setting_te_frontier_ai_enabled": {
+  "en": "Frontier AI Race Enabled",
+  "zh": "启用前沿人工智能竞赛"
+ },
+ "setting_te_frontier_ai_enabled_desc": {
+  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
+  "zh": "自$ai_agents$起，每个国家都会获得一个[concept_journal_entry]，权衡其人工智能系统的能力与对它们的控制力。能力强大而失控的系统会给国家造成长达数年的严重损害。"
  },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",

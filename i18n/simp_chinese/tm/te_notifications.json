@@ -452,8 +452,8 @@
   "zh": "$ch_we_cup_name$"
  },
  "notification_ch_we_held_fair_desc": {
-  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the $ch_we_fair_name$.",
-  "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了$ch_we_fair_name$。"
+  "en": "[SCOPE.sCountry('ch_we_host').GetName] has held the [GetPlayer.GetCustom('ch_we_fair_this_name')].",
+  "zh": "[SCOPE.sCountry('ch_we_host').GetName]举办了[GetPlayer.GetCustom('ch_we_fair_this_name')]。"
  },
  "notification_ch_we_held_fair_name": {
   "en": "The $ch_we_fair_name$",
@@ -938,6 +938,30 @@
  "notification_gp_support_declined_notice_name": {
   "en": "A Colonial Power Keeps Its Distance",
   "zh": "殖民国家保持距离"
+ },
+ "notification_gw_aerosol_flying_again_notice_desc": {
+  "en": "The world is warmer than the goal we hold, and the countries that were hiding that warming no longer hide enough of it. Our aircraft have taken off again, and we are paying for them.",
+  "zh": "世界已比我们所守的目标更暖，而此前掩盖这部分升温的国家掩盖得不再足够。我们的飞机已重新起飞，费用由我们承担。"
+ },
+ "notification_gw_aerosol_flying_again_notice_name": {
+  "en": "Our Aerosol Fleet Is Flying Again",
+  "zh": "我们的气溶胶机队重新出动"
+ },
+ "notification_gw_haze_bill_paid_notice_desc": {
+  "en": "The country flying the largest haze has paid what we asked for the harm. In return we accept the haze for ten years.",
+  "zh": "施放最大雾霾的国家已支付我们就损害提出的索赔。作为交换，我们接受雾霾十年。"
+ },
+ "notification_gw_haze_bill_paid_notice_name": {
+  "en": "Our Claim Over the Haze Is Paid",
+  "zh": "我们的雾霾索赔已获赔付"
+ },
+ "notification_gw_haze_bill_refused_notice_desc": {
+  "en": "The country flying the largest haze refuses to pay for the harm we say it has done us.",
+  "zh": "施放最大雾霾的国家拒绝为我们所称的损害付费。"
+ },
+ "notification_gw_haze_bill_refused_notice_name": {
+  "en": "Our Claim Over the Haze Is Refused",
+  "zh": "我们的雾霾索赔遭拒"
  },
  "notification_headlines_nd_icbms_fielded_desc": {
   "en": "[SCOPE.sCountry('nd_leg_fielder').GetName] has put the world's first intercontinental missiles in silos. A nuclear warhead launched from one can reach any country in the world.",
@@ -2831,6 +2855,46 @@
   "en": "A Culture Merge Begins in Our Sphere",
   "zh": "文化融合在我们的势力范围内开始"
  },
+ "notification_te_ct_file_out_desc": {
+  "en": "The public has learned that our own informant helped to plan the crime they reported, and that we kept it from the court. [concept_te_ct_resentment] rises by 20.",
+  "zh": "公众得知，我们自己的线人参与策划了他们所举报的罪行，而我们对法院隐瞒了此事。[concept_te_ct_resentment]提高20。"
+ },
+ "notification_te_ct_file_out_name": {
+  "en": "The File Comes Out",
+  "zh": "档案曝光"
+ },
+ "notification_te_ct_foiled_desc": {
+  "en": "The police have arrested [GetPlayer.GetCustom('te_ct_cause_cell')] before it could act.",
+  "zh": "警方在[GetPlayer.GetCustom('te_ct_cause_cell')]采取行动前将其成员逮捕。"
+ },
+ "notification_te_ct_foiled_name": {
+  "en": "Attack Foiled",
+  "zh": "袭击图谋被挫败"
+ },
+ "notification_te_ct_strike_major_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed many people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen sharply.",
+  "zh": "警方认定，[SCOPE.sState('te_ct_state').GetName]一起造成大量人员死亡的袭击系[GetPlayer.GetCustom('te_ct_cause_cell')]所为。当地税收和迁入人口在一年内下降，[concept_te_ct_fear]急剧上升。"
+ },
+ "notification_te_ct_strike_major_name": {
+  "en": "Major Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "zh": "[SCOPE.sState('te_ct_state').GetName]发生重大袭击"
+ },
+ "notification_te_ct_strike_minor_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack in [SCOPE.sState('te_ct_state').GetName]. The damage is small. Taxes and arrivals there fall for a year.",
+  "zh": "警方认定，[SCOPE.sState('te_ct_state').GetName]的一起袭击系[GetPlayer.GetCustom('te_ct_cause_cell')]所为。损失轻微。当地税收和迁入人口在一年内下降。"
+ },
+ "notification_te_ct_strike_minor_name": {
+  "en": "Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "zh": "[SCOPE.sState('te_ct_state').GetName]遇袭"
+ },
+ "notification_te_ct_strike_serious_desc": {
+  "en": "The police blame [GetPlayer.GetCustom('te_ct_cause_cell')] for an attack that has killed and injured people in [SCOPE.sState('te_ct_state').GetName]. Taxes and arrivals there fall for a year, and [concept_te_ct_fear] has risen.",
+  "zh": "警方认定，[SCOPE.sState('te_ct_state').GetName]一起造成人员伤亡的袭击系[GetPlayer.GetCustom('te_ct_cause_cell')]所为。当地税收和迁入人口在一年内下降，[concept_te_ct_fear]上升。"
+ },
+ "notification_te_ct_strike_serious_name": {
+  "en": "Serious Attack in [SCOPE.sState('te_ct_state').GetName]",
+  "zh": "[SCOPE.sState('te_ct_state').GetName]发生严重袭击"
+ },
  "notification_te_demog_ms_crash_campaign_over_desc": {
   "en": "The Crash Campaign has run its five years and ended. It can't return for ten years.",
   "zh": "突击运动已持续五年并告结束。十年内无法再次开展。"
@@ -3482,6 +3546,46 @@
  "notification_te_pb_regime_swapped_name": {
   "en": "Bloc Principle Follows the New Government",
   "zh": "集团原则随新政府而变"
+ },
+ "notification_te_px_client_fell_notice_desc": {
+  "en": "The country we armed has lost its war and its independence. The arms we sent are still there.",
+  "zh": "我们提供武器的国家输掉了战争，也丧失了独立。我们送去的武器仍留在那里。"
+ },
+ "notification_te_px_client_fell_notice_name": {
+  "en": "Our Client Is Gone",
+  "zh": "我们的扶持对象覆灭了"
+ },
+ "notification_te_px_client_stands_notice_desc": {
+  "en": "The war is over and [SCOPE.sCountry('te_px_c').GetName] still stands. It will remember who armed it.",
+  "zh": "战争已经结束，[SCOPE.sCountry('te_px_c').GetName]依然屹立。它会记得是谁为它提供了武器。"
+ },
+ "notification_te_px_client_stands_notice_name": {
+  "en": "Our Client Came Through",
+  "zh": "我们的扶持对象挺过来了"
+ },
+ "notification_te_px_demand_met_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] has stopped sending arms to [SCOPE.sCountry('te_px_c').GetName], as we demanded.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]已按我们的要求停止向[SCOPE.sCountry('te_px_c').GetName]输送武器。"
+ },
+ "notification_te_px_demand_met_notice_name": {
+  "en": "The Arms Have Stopped",
+  "zh": "军援已经停止"
+ },
+ "notification_te_px_demand_refused_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] will go on arming [SCOPE.sCountry('te_px_c').GetName]. For six months, [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]将继续为[SCOPE.sCountry('te_px_c').GetName]提供武器。在六个月内，我们对[SCOPE.sCountry('te_px_c').GetName]战争的[concept_war_support]上升得更快。"
+ },
+ "notification_te_px_demand_refused_notice_name": {
+  "en": "Our Demand Was Refused",
+  "zh": "我们的要求遭到拒绝"
+ },
+ "notification_te_px_enemy_armed_notice_desc": {
+  "en": "[SCOPE.sCountry('te_px_backer').GetName] is sending arms and money to [SCOPE.sCountry('te_px_c').GetName], which is at war with us.",
+  "zh": "[SCOPE.sCountry('te_px_backer').GetName]正向与我们交战的[SCOPE.sCountry('te_px_c').GetName]输送武器和资金。"
+ },
+ "notification_te_px_enemy_armed_notice_name": {
+  "en": "Our Enemy Is Being Armed",
+  "zh": "敌人正在获得军援"
  },
  "notification_te_seabed_basin_full_notice_arctic_desc": {
   "en": "Every [concept_seabed_licence] in the $te_seabed_basin_arctic$ Ocean is held by a $building_ocean_mine$ level, built or queued. No one has a [concept_seabed_claim] left there until a level is downsized or destroyed. A new $building_ocean_mine$ of ours on the ocean's coasts takes a license from another basin where we have claims, at reduced throughput. See the Seabed tab of the $te_systems_window_title$ window.",

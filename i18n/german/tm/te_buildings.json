@@ -2235,6 +2235,14 @@
   "en": "The colony on $sr_site_name_callisto$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "de": "Die Kolonie auf $sr_site_name_callisto$, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
  },
+ "building_sr_site_caloris": {
+  "en": "$sr_site_name_caloris$ Colony",
+  "de": "Kolonie $sr_site_name_caloris$"
+ },
+ "building_sr_site_caloris_desc": {
+  "en": "The colony at $sr_site_name_caloris$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "de": "Die Kolonie auf $sr_site_name_caloris$ auf dem Merkur, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
+ },
  "building_sr_site_ceres": {
   "en": "$sr_site_name_ceres$ Colony",
   "de": "Kolonie $sr_site_name_ceres$"
@@ -2339,6 +2347,22 @@
   "en": "The colony on $sr_site_name_io$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "de": "Die Kolonie auf $sr_site_name_io$, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
  },
+ "building_sr_site_kraken_mare": {
+  "en": "$sr_site_name_kraken_mare$ Colony",
+  "de": "Kolonie $sr_site_name_kraken_mare$"
+ },
+ "building_sr_site_kraken_mare_desc": {
+  "en": "The colony at $sr_site_name_kraken_mare$ on Titan, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "de": "Die Kolonie auf $sr_site_name_kraken_mare$ auf dem Titan, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
+ },
+ "building_sr_site_maat_mons": {
+  "en": "$sr_site_name_maat_mons$ Colony",
+  "de": "Kolonie $sr_site_name_maat_mons$"
+ },
+ "building_sr_site_maat_mons_desc": {
+  "en": "The colony at $sr_site_name_maat_mons$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "de": "Die Kolonie auf $sr_site_name_maat_mons$ auf der Venus, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
+ },
  "building_sr_site_makemake": {
   "en": "$sr_site_name_makemake$ Colony",
   "de": "Kolonie $sr_site_name_makemake$"
@@ -2354,6 +2378,14 @@
  "building_sr_site_marius_hills_desc": {
   "en": "The colony at $sr_site_name_marius_hills$ on the Moon, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "de": "Die Kolonie bei $sr_site_name_marius_hills$ auf dem Mond, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land auf ein anderes übertragen kann. Sie wird nie gebaut."
+ },
+ "building_sr_site_maxwell_montes": {
+  "en": "$sr_site_name_maxwell_montes$ Colony",
+  "de": "Kolonie $sr_site_name_maxwell_montes$"
+ },
+ "building_sr_site_maxwell_montes_desc": {
+  "en": "The colony at $sr_site_name_maxwell_montes$ on Venus, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "de": "Die Kolonie auf $sr_site_name_maxwell_montes$ auf der Venus, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
  },
  "building_sr_site_mercury": {
   "en": "$sr_site_name_mercury$ Colony",
@@ -2434,6 +2466,14 @@
  "building_sr_site_psyche_desc": {
   "en": "The colony on $sr_site_name_psyche$, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
   "de": "Die Kolonie auf $sr_site_name_psyche$, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
+ },
+ "building_sr_site_rachmaninoff": {
+  "en": "$sr_site_name_rachmaninoff$ Colony",
+  "de": "Kolonie $sr_site_name_rachmaninoff$"
+ },
+ "building_sr_site_rachmaninoff_desc": {
+  "en": "The colony at $sr_site_name_rachmaninoff$ on Mercury, named here so that the Cede Colony treaty article can move it from one country to another. It is never built.",
+  "de": "Die Kolonie auf $sr_site_name_rachmaninoff$ auf dem Merkur, hier benannt, damit der Vertragsartikel „Kolonie abtreten“ sie von einem Land an ein anderes übergeben kann. Sie wird nie gebaut."
  },
  "building_sr_site_rhea": {
   "en": "$sr_site_name_rhea$ Colony",
