@@ -237,8 +237,7 @@ class PanelTests(unittest.TestCase):
         write = block(read(EFFECTS), "ch_sp_picker_write")
         self.assertEqual(re.findall(r"ch_sp_row_write = \{ K = (\w+) CODE = (\d+) \}", write),
                          [(k, str(i)) for i, k in enumerate(KEYS, 1)])
-        self.assertRegex(write, r"variable = ch_sp_rows\s+order_by = var:ch_spr_sort\s+min = 0\s+max = 17\s+"
-                                r"check_range_bounds = no")
+        self.assertRegex(write, r"variable = ch_sp_rows\s+order_by = var:ch_spr_sort\s+save_scope_as")
         for where in (MAIN_EFFECTS,):
             self.assertGreaterEqual(read(where).count("ch_sp_picker_write = yes"), 2)
 

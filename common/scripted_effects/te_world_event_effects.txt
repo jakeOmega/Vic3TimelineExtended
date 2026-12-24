@@ -218,7 +218,7 @@ te_wp_shortlist = {
 		variable = te_wp_pool
 		order_by = var:te_wp_sum  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
 		min = 0
-		max = 4
+		max = 5
 		check_range_bounds = no
 		add_to_global_variable_list = { name = te_wp_short target = this }
 		change_global_variable = { name = te_wp_total add = var:te_wp_sum }  # REVIEWED 2026-12-22 (tooltip_walk_new): the button shows no effect tooltip, and is valid only once this list has been drawn up
@@ -317,7 +317,7 @@ te_wp_rows_write = {
 			variable = te_wp_short
 			order_by = var:te_wp_sum
 			min = 0
-			max = 2
+			max = 3
 			check_range_bounds = no
 			save_scope_as = te_wp_one
 			scope:te_wp_viewer = {
@@ -1077,7 +1077,7 @@ te_we_past_write = {
 		limit = { var:te_wr_grp = $GRP$ }
 		order_by = te_we_log_order
 		min = 0
-		max = 2
+		max = 3
 		check_range_bounds = no
 		save_scope_as = te_we_l_one
 		global_var:te_we_store = {

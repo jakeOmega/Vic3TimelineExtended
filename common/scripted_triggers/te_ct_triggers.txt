@@ -1,11 +1,10 @@
 ﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md). Values: te_ct_values.txt;
 # effects: te_ct_effects.txt. The groups are Private Actors' organizations: this system reads them and never writes one.
 
-# THE SWITCH for the whole system (2026-12-24): off until the owner has seen it. While it is off no entry opens, no
-# pulse computes, and the two older terror events (social_tensions_events.1, society_technology_events.11) fire as
-# before. Change `no` to `yes` to turn it on; nothing else needs editing.
+# THE SWITCH for the whole system, on since 2026-12-24. With `no` in place of `yes` no entry opens, no pulse computes,
+# and the two older terror events (social_tensions_events.1, society_technology_events.11) fire as before.
 te_ct_on = {
-	always = no
+	always = yes
 }
 
 # Country scope: the entry's gate, read by its possible and by the net (te_ct_entry_due). A group that hides or is

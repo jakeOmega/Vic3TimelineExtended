@@ -55,6 +55,8 @@ NOT_MOVED = {
     # a ledger entry's month, and the month a firm began to keep a concession quietly, which its exposure's ledger
     # line carries: dates in the record, not waits
     "te_pa_l_month": "a date in the record",
+    # the self-check rb_ig_share's last low read: only told apart from the present month, so a pause changes nothing
+    "te_rb_sc_ig_month": "a self-check's last read, compared for sameness and not for time passed",
     # Build Works: the yearly roll of the pool's spending through works (a roll due while the rule was off comes at the
     # first quarter back), and a works' end month (the teardown stops every works, te_pa_wk_end_now)
     "te_pa_wk_roll_at": "the yearly roll of a tally, taken at the first quarter back",
