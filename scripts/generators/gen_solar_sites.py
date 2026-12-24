@@ -3992,18 +3992,24 @@ def render_module_queue() -> list[str]:
             "}"]
     out += ["",
             "# Every entry for the world INDEX leaves the queue (its row's clear button; the",
-            "# unmirror, when the world leaves THIS), then the counts.",
+            "# unmirror, when the world leaves THIS), then the counts. The walk reads the world",
+            "# from a local and not from $INDEX$, so the game reads it once and not once a world.",
             "sr_mq_drop_site = {",
+            "\tset_local_variable = { name = sr_mq_drop_index value = $INDEX$ }",
+            "\tsr_mq_drop_now = yes",
+            "}",
+            "# The entries for the world local_var:sr_mq_drop_index (sr_mq_drop_site's).",
+            "sr_mq_drop_now = {",
             "\tset_local_variable = { name = sr_mq_passes value = 0 }",
             "\twhile = {",
             "\t\tlimit = {",
             f"\t\t\tlocal_var:sr_mq_passes < {q}",
             "\t\t\tOR = {"]
-    out += [f"\t\t\t\tAND = {{ has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = $INDEX$ }}" for n in range(1, q + 1)]
+    out += [f"\t\t\t\tAND = {{ has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = local_var:sr_mq_drop_index }}" for n in range(1, q + 1)]
     out += ["\t\t\t}", "\t\t}", "\t\tchange_local_variable = { name = sr_mq_passes add = 1 }"]
     for n in range(1, q + 1):
         out += ["\t\tif = {" if n == 1 else "\t\telse_if = {",
-                f"\t\t\tlimit = {{ has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = $INDEX$ }}",
+                f"\t\t\tlimit = {{ has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = local_var:sr_mq_drop_index }}",
                 *mq_remove_lines(n, "\t\t\t"),
                 "\t\t}"]
     out += ["\t}", "\tsr_mq_recount = yes", "}", "",

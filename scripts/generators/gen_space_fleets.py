@@ -2216,10 +2216,13 @@ def render_ai_effects() -> list[str]:
 def render_combat() -> list[str]:
     """6b: the combat step's per-location and per-world passes (design § 7)."""
     out = ["# ===== Combat (6b; sr_fleet_combat_effects.txt's sr_combat_at) =====",
-           "# A slot's target world (its index): gathered, its Defences' losses, checked.",
-           "sr_fl_gather_target_at = {"]
-    out += _chain([(f"var:sr_fl_$N$_target = {w.index}", [f"sr_cb_add_target = {{ N = $N$ KEY = {w.key} }}"]) for w in gss.SITES])
-    out += ["}", "sr_fl_target_loss_at = {"]
+           "# What the slot sr_fl_gather_at read (sr_cb_target_index, its target world's index, and",
+           "# the locals sr_cb_add_target names) goes on the world's record. No slot in the names, so",
+           "# the game reads the chain once and not once a slot and a location.",
+           "sr_cb_add_target_by_index = {"]
+    out += _chain([(f"local_var:sr_cb_target_index = {w.index}", [f"sr_cb_add_target = {{ KEY = {w.key} }}"])
+                   for w in gss.SITES])
+    out += ["}", "# A slot's target world (its index): its Defences' losses, checked.", "sr_fl_target_loss_at = {"]
     out += _chain([(f"var:sr_fl_$N$_target = {w.index}", [f"sr_cb_add_target_loss = {{ N = $N$ KEY = {w.key} }}"])
                    for w in gss.SITES])
     out += ["}", "sr_fl_check_target_at = {"]
