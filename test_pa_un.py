@@ -86,7 +86,7 @@ class BallotTest(unittest.TestCase):
         for k in ("te_pa_ledger_verb_457", "te_pa_ledger_verb_458", "te_pa_brief_line_un", "te_pa_un_sys_tail",
                   "je_un_chamber_position_domestic", "je_un_res_why_yes_domestic", "je_un_res_why_no_domestic"):
             self.assertIn(k, keys)
-        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note")
+        note = body("common/scripted_effects/te_pa_brief_effects.txt", "te_pa_brief_note_count")
         self.assertIn("te_pa_brief_count = { K = un }", note)
 
 

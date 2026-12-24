@@ -359,7 +359,7 @@ class StructureTest(unittest.TestCase):
         self.assertIn("visible = \"[GetVariableSystem.Exists('te_pa_ledger_open')]\"", panel)
         self.assertIn("datamodel = \"[Country.MakeScope.GetList('te_pa_ledger_view')]\"", panel)
         # the view is rebuilt newest first after each line, past the eviction
-        add = _txt_block(_read(LEDGER_EFFECTS), "te_pa_ledger_add")
+        add = _txt_block(_read(LEDGER_EFFECTS), "te_pa_ledger_write")
         self.assertLess(add.index("destroy_container = yes"), add.index("te_pa_ledger_view_rebuild = yes"))
         view = _txt_block(_read(LEDGER_EFFECTS), "te_pa_ledger_view_rebuild")
         self.assertIn("order_by = te_pa_ledger_recency_order", view)

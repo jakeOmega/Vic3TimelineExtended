@@ -402,7 +402,8 @@ class LedgerReplaceTest(unittest.TestCase):
         # The one writer rewrites the found entry in place of a new one: the month to now, the size added, a new
         # sequence number; the probe counts it (a move the firm made), the view is rebuilt, scope:te_pa_l_new is left.
         add = block(LEDGER_EFFECTS, "te_pa_ledger_add")
-        self.assertLess(add.index("te_aip_pa_ledger"), add.index("exists = scope:te_pa_l_replace"))
+        self.assertLess(add.index("te_aip_pa_ledger"), add.index("te_pa_ledger_write = yes"))
+        add = block(LEDGER_EFFECTS, "te_pa_ledger_write")
         self.assertIn("\tif = {\n\t\tlimit = { NOT = { exists = scope:te_pa_l_replace } }\n\t\tcreate_container", add)
         m = re.search(r"\n\telse = \{\n(.*?)\n\t\}\n\tclear_saved_scope = te_pa_l_replace", add, re.S)
         self.assertIsNotNone(m, "the rewrite is its own branch beside the new entry's")

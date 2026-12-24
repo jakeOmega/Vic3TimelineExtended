@@ -3289,7 +3289,7 @@ te_pa_row_sync = {
 	# disbanding. A firm's record is on the company and needs none.
 	if = {
 		limit = { te_pa_is_ma = yes }
-		te_pa_gen_ma_type_do = { DO = te_pa_gen_ma_mirror_write }
+		te_pa_ma_mirror_save = yes
 	}
 }
 

@@ -116,6 +116,14 @@ te_pa_ledger_add = {
 		limit = { has_global_variable = te_aip_on }
 		te_aip_pa_ledger = { VERB = $VERB$ KNOWN = $KNOWN$ }
 	}
+	set_local_variable = { name = te_pa_l_verb_new value = $VERB$ }
+	set_local_variable = { name = te_pa_l_known_new value = $KNOWN$ }
+	te_pa_ledger_write = yes
+}
+
+# Country scope, te_pa_ledger_add's entry, its verb and known in local_var:te_pa_l_verb_new and te_pa_l_known_new;
+# from te_pa_ledger_add only. It takes no parameter, so the engine reads it once at load rather than once a call.
+te_pa_ledger_write = {
 	if = {
 		limit = { NOT = { has_variable = te_pa_ledger_seq } }
 		set_variable = { name = te_pa_ledger_seq value = 0 }
@@ -133,8 +141,8 @@ te_pa_ledger_add = {
 			limit = { exists = scope:te_pa_l_new }
 			scope:te_pa_l_new = {
 				set_variable = { name = te_pa_l_seq value = scope:te_pa_l_home.var:te_pa_ledger_seq }
-				set_variable = { name = te_pa_l_verb value = $VERB$ }
-				set_variable = { name = te_pa_l_known value = $KNOWN$ }
+				set_variable = { name = te_pa_l_verb value = local_var:te_pa_l_verb_new }
+				set_variable = { name = te_pa_l_known value = local_var:te_pa_l_known_new }
 				set_variable = { name = te_pa_l_month value = te_history_month_index }
 				if = {
 					limit = { exists = scope:te_pa_l_actor }

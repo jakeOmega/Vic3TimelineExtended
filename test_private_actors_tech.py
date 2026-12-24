@@ -112,7 +112,7 @@ class ResearchLadderTest(unittest.TestCase):
 
     def rungs(self, era: int) -> list[tuple[int, int]]:
         body = block(self.text, f"te_pa_gen_research_era_{era}")
-        steps = [int(s) for s in re.findall(r"var:te_pa_rs_steps >= (\d+)", body)]
+        steps = [int(s) for s in re.findall(r"(?m)^\t\t\tlimit = \{ var:te_pa_rs_steps >= (\d+)", body)]
         amounts = [int(a) for a in re.findall(r"add_technology_progress = \{ technology = \$TECH\$ progress = (\d+) \}",
                                               body)]
         self.assertEqual(len(steps), len(amounts))
@@ -632,11 +632,25 @@ class ChecksTest(unittest.TestCase):
             self.assertIn(value, thresholds)
         for when in ("before", "after"):
             self.assertIn(f"te_pa_debug_research_ladder = {{ TECH = $TECH$ WHEN = {when} }}", debug)
-        for verdict in ("OK firm_research tech=$TECH$ amount=$AMT$ scale=points",
-                        "OK firm_research tech=$TECH$ amount=$AMT$ scale=share",
-                        "BROKEN firm_research tech=$TECH$ amount=$AMT$ landed=no",
-                        "BROKEN firm_research tech=$TECH$ amount=$AMT$ threshold_ignored"):
+        amount = "amount=[GetGlobalVariable('te_pa_sc_rs_given').GetValue|0]"
+        for verdict in (f"OK firm_research tech=$TECH$ {amount} scale=points",
+                        f"OK firm_research tech=$TECH$ {amount} scale=share",
+                        f"BROKEN firm_research tech=$TECH$ {amount} landed=no",
+                        f"BROKEN firm_research tech=$TECH$ {amount} threshold_ignored"):
             self.assertIn(f"TE_SELF_CHECK {verdict}", debug)
+
+    def test_the_research_check_goes_once_around_the_rungs(self):
+        """The ladders before and after the grant and the verdict stand outside the rungs, so the engine expands them
+        once a technology at load; each rung reads its own literals just before and just after its grant."""
+        body = block(generated_text(), "te_pa_gen_research_era_7")
+        for name, n in (("arm", 1), ("read", 1), ("low", body.count("add_technology_progress")),
+                        ("hit", body.count("add_technology_progress"))):
+            self.assertEqual(body.count(f"te_pa_debug_research_{name} = {{"), n, name)
+        steps = [int(s) for s in re.findall(r"var:te_pa_rs_steps >= (\d+)", body)]
+        self.assertEqual(steps[0], min(steps[1:]), "the check covers every rung")
+        order = [body.index(s) for s in ("research_arm", "research_low", "add_technology_progress", "research_hit")]
+        self.assertEqual(order, sorted(order))
+        self.assertLess(body.rindex("research_hit"), body.index("research_read"))
 
     def test_the_generator_is_current(self):
         self.assertEqual(gen.main(["--check"]), 0)

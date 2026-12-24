@@ -7042,6 +7042,16 @@ follows expanded size rather than the effect count is a working theory: the corp
 effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (a few minutes); check it before adding a
 parameterized effect that calls large plain ones.
 
+**Keep a big body out of an effect that takes parameters (2026-12-24).** By the same model a parameterized effect's
+whole body is counted at every place it is reached, and that multiplies down a chain of them. `main` had grown to
+220.8 M tokens, 2 M under the largest build seen to load, and 42.6 M of it came from three small calls in Private
+Actors: a movement's record written for each of 45 types from inside an effect with 52 callers, the ledger's counters
+inside its one writer (1,482 copies), and a self-check's ladders inside each of 20 rungs of 370 technologies. The cure
+keeps behavior the same: pass the literals on in a local variable and move the body to an effect with no parameter
+(`te_pa_ledger_add` and `te_pa_ledger_write`), wrap a fixed-argument call in one (`te_pa_ma_mirror_save`), or move what
+doesn't vary outside the ladder (`te_pa_debug_research_arm`). Of the 178.3 M left, 130.2 M is Directed Privatization's
+count ladders (`gen_pa_privatize.py`, `F_MAX`), whose literals can't be shared. The figure is counted, not timed.
+
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 
 Corporate colonies (#2658) hung a player's load the same way as § "The Game Hangs on Load Once Vanilla and Its Mods

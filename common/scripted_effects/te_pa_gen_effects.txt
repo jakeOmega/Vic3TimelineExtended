@@ -117386,7 +117386,7 @@ te_pa_gen_no_resume = {
 # Scope: a company, its turn (te_pa_do_research), with te_pa_rs_tech the technology and te_pa_rs_steps the grant in
 # research_steps-ths of its base (te_pa_rs_steps_value). Each era's ladder gives the rung's literal progress to the
 # home country, never more than research_share of the era's cost times the laboratory's and the open laws' most
-# (private_actors_config.NUMBERS), and records it in te_pa_rs_amt; te_pa_debug_research_arm / _read are the
+# (private_actors_config.NUMBERS), and records it in te_pa_rs_amt; te_pa_debug_research_arm, _low, _hit and _read are the
 # firm_research self-check's (te_pa_debug_effects.txt), which read has_technology_progress at a quarter and three
 # quarters of the rung.
 te_pa_gen_research_grant = {
@@ -118875,1872 +118875,1937 @@ te_pa_gen_research_grant = {
 # Era 1: research_share of 7500 is 375 at 8 steps.
 te_pa_gen_research_era_1 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
-		set_variable = { name = te_pa_rs_amt value = 937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 937 HIT = 702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 222 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 890 } }
-		set_variable = { name = te_pa_rs_amt value = 890 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 890 HIT = 667 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 210 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 843 } }
-		set_variable = { name = te_pa_rs_amt value = 843 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 843 HIT = 632 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 199 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 796 } }
-		set_variable = { name = te_pa_rs_amt value = 796 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 796 HIT = 597 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
-		set_variable = { name = te_pa_rs_amt value = 750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 750 HIT = 562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 175 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 703 } }
-		set_variable = { name = te_pa_rs_amt value = 703 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 703 HIT = 527 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 164 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
-		set_variable = { name = te_pa_rs_amt value = 656 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 656 HIT = 492 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 152 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 609 } }
-		set_variable = { name = te_pa_rs_amt value = 609 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 609 HIT = 456 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 140 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
-		set_variable = { name = te_pa_rs_amt value = 562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 562 HIT = 421 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 128 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 515 } }
-		set_variable = { name = te_pa_rs_amt value = 515 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 515 HIT = 386 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 117 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
-		set_variable = { name = te_pa_rs_amt value = 468 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 468 HIT = 351 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 105 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 421 } }
-		set_variable = { name = te_pa_rs_amt value = 421 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 421 HIT = 315 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 93 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
-		set_variable = { name = te_pa_rs_amt value = 375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 375 HIT = 281 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 82 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 328 } }
-		set_variable = { name = te_pa_rs_amt value = 328 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 328 HIT = 246 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 70 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 281 } }
-		set_variable = { name = te_pa_rs_amt value = 281 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 281 HIT = 210 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 58 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 234 } }
-		set_variable = { name = te_pa_rs_amt value = 234 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 234 HIT = 175 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 46 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
-		set_variable = { name = te_pa_rs_amt value = 187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 187 HIT = 140 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 35 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 140 } }
-		set_variable = { name = te_pa_rs_amt value = 140 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 140 HIT = 105 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 23 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 93 } }
-		set_variable = { name = te_pa_rs_amt value = 93 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 93 HIT = 69 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 11 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 46 } }
-		set_variable = { name = te_pa_rs_amt value = 46 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 46 HIT = 34 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
+			set_variable = { name = te_pa_rs_amt value = 937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 937 HIT = 702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 222 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 890 } }
+			set_variable = { name = te_pa_rs_amt value = 890 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 890 HIT = 667 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 210 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 843 } }
+			set_variable = { name = te_pa_rs_amt value = 843 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 843 HIT = 632 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 199 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 796 } }
+			set_variable = { name = te_pa_rs_amt value = 796 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 796 HIT = 597 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
+			set_variable = { name = te_pa_rs_amt value = 750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 750 HIT = 562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 175 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 703 } }
+			set_variable = { name = te_pa_rs_amt value = 703 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 703 HIT = 527 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 164 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
+			set_variable = { name = te_pa_rs_amt value = 656 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 656 HIT = 492 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 152 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 609 } }
+			set_variable = { name = te_pa_rs_amt value = 609 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 609 HIT = 456 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 140 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
+			set_variable = { name = te_pa_rs_amt value = 562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 562 HIT = 421 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 128 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 515 } }
+			set_variable = { name = te_pa_rs_amt value = 515 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 515 HIT = 386 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 117 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
+			set_variable = { name = te_pa_rs_amt value = 468 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 468 HIT = 351 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 105 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 421 } }
+			set_variable = { name = te_pa_rs_amt value = 421 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 421 HIT = 315 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 93 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
+			set_variable = { name = te_pa_rs_amt value = 375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 375 HIT = 281 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 82 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 328 } }
+			set_variable = { name = te_pa_rs_amt value = 328 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 328 HIT = 246 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 70 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 281 } }
+			set_variable = { name = te_pa_rs_amt value = 281 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 281 HIT = 210 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 58 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 234 } }
+			set_variable = { name = te_pa_rs_amt value = 234 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 234 HIT = 175 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 46 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
+			set_variable = { name = te_pa_rs_amt value = 187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 187 HIT = 140 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 35 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 140 } }
+			set_variable = { name = te_pa_rs_amt value = 140 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 140 HIT = 105 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 23 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 93 } }
+			set_variable = { name = te_pa_rs_amt value = 93 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 93 HIT = 69 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 11 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 46 } }
+			set_variable = { name = te_pa_rs_amt value = 46 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 46 HIT = 34 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 2: research_share of 10000 is 500 at 8 steps.
 te_pa_gen_research_era_2 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 312 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
-		set_variable = { name = te_pa_rs_amt value = 1250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1250 HIT = 937 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 296 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1187 } }
-		set_variable = { name = te_pa_rs_amt value = 1187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1187 HIT = 890 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 281 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
-		set_variable = { name = te_pa_rs_amt value = 1125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1125 HIT = 843 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 265 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1062 } }
-		set_variable = { name = te_pa_rs_amt value = 1062 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1062 HIT = 796 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1000 } }
-		set_variable = { name = te_pa_rs_amt value = 1000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1000 HIT = 750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
-		set_variable = { name = te_pa_rs_amt value = 937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 937 HIT = 702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 218 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
-		set_variable = { name = te_pa_rs_amt value = 875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 875 HIT = 656 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 203 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 812 } }
-		set_variable = { name = te_pa_rs_amt value = 812 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 812 HIT = 609 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
-		set_variable = { name = te_pa_rs_amt value = 750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 750 HIT = 562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 171 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 687 } }
-		set_variable = { name = te_pa_rs_amt value = 687 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 687 HIT = 515 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 156 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
-		set_variable = { name = te_pa_rs_amt value = 625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 625 HIT = 468 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 140 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
-		set_variable = { name = te_pa_rs_amt value = 562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 562 HIT = 421 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 125 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 500 } }
-		set_variable = { name = te_pa_rs_amt value = 500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 500 HIT = 375 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 109 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 437 } }
-		set_variable = { name = te_pa_rs_amt value = 437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 437 HIT = 327 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 93 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
-		set_variable = { name = te_pa_rs_amt value = 375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 375 HIT = 281 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 78 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 312 } }
-		set_variable = { name = te_pa_rs_amt value = 312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 312 HIT = 234 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 62 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 250 } }
-		set_variable = { name = te_pa_rs_amt value = 250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 250 HIT = 187 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 46 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
-		set_variable = { name = te_pa_rs_amt value = 187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 187 HIT = 140 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 31 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 125 } }
-		set_variable = { name = te_pa_rs_amt value = 125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 125 HIT = 93 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 15 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 62 } }
-		set_variable = { name = te_pa_rs_amt value = 62 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 62 HIT = 46 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 312 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
+			set_variable = { name = te_pa_rs_amt value = 1250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1250 HIT = 937 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 296 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1187 } }
+			set_variable = { name = te_pa_rs_amt value = 1187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1187 HIT = 890 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 281 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
+			set_variable = { name = te_pa_rs_amt value = 1125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1125 HIT = 843 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 265 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1062 } }
+			set_variable = { name = te_pa_rs_amt value = 1062 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1062 HIT = 796 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1000 } }
+			set_variable = { name = te_pa_rs_amt value = 1000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1000 HIT = 750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
+			set_variable = { name = te_pa_rs_amt value = 937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 937 HIT = 702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 218 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
+			set_variable = { name = te_pa_rs_amt value = 875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 875 HIT = 656 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 203 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 812 } }
+			set_variable = { name = te_pa_rs_amt value = 812 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 812 HIT = 609 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
+			set_variable = { name = te_pa_rs_amt value = 750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 750 HIT = 562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 171 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 687 } }
+			set_variable = { name = te_pa_rs_amt value = 687 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 687 HIT = 515 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 156 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
+			set_variable = { name = te_pa_rs_amt value = 625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 625 HIT = 468 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 140 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
+			set_variable = { name = te_pa_rs_amt value = 562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 562 HIT = 421 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 125 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 500 } }
+			set_variable = { name = te_pa_rs_amt value = 500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 500 HIT = 375 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 109 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 437 } }
+			set_variable = { name = te_pa_rs_amt value = 437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 437 HIT = 327 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 93 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
+			set_variable = { name = te_pa_rs_amt value = 375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 375 HIT = 281 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 78 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 312 } }
+			set_variable = { name = te_pa_rs_amt value = 312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 312 HIT = 234 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 62 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 250 } }
+			set_variable = { name = te_pa_rs_amt value = 250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 250 HIT = 187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 46 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
+			set_variable = { name = te_pa_rs_amt value = 187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 187 HIT = 140 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 31 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 125 } }
+			set_variable = { name = te_pa_rs_amt value = 125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 125 HIT = 93 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 15 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 62 } }
+			set_variable = { name = te_pa_rs_amt value = 62 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 62 HIT = 46 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 3: research_share of 12500 is 625 at 8 steps.
 te_pa_gen_research_era_3 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 390 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1562 } }
-		set_variable = { name = te_pa_rs_amt value = 1562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1562 HIT = 1171 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 371 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1484 } }
-		set_variable = { name = te_pa_rs_amt value = 1484 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1484 HIT = 1113 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 351 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1406 } }
-		set_variable = { name = te_pa_rs_amt value = 1406 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1406 HIT = 1054 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 332 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1328 } }
-		set_variable = { name = te_pa_rs_amt value = 1328 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1328 HIT = 996 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 312 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
-		set_variable = { name = te_pa_rs_amt value = 1250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1250 HIT = 937 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 292 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1171 } }
-		set_variable = { name = te_pa_rs_amt value = 1171 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1171 HIT = 878 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 273 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1093 } }
-		set_variable = { name = te_pa_rs_amt value = 1093 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1093 HIT = 819 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 253 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1015 } }
-		set_variable = { name = te_pa_rs_amt value = 1015 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1015 HIT = 761 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
-		set_variable = { name = te_pa_rs_amt value = 937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 937 HIT = 702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 214 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 859 } }
-		set_variable = { name = te_pa_rs_amt value = 859 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 859 HIT = 644 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 195 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 781 } }
-		set_variable = { name = te_pa_rs_amt value = 781 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 781 HIT = 585 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 175 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 703 } }
-		set_variable = { name = te_pa_rs_amt value = 703 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 703 HIT = 527 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 156 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
-		set_variable = { name = te_pa_rs_amt value = 625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 625 HIT = 468 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 136 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 546 } }
-		set_variable = { name = te_pa_rs_amt value = 546 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 546 HIT = 409 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 117 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
-		set_variable = { name = te_pa_rs_amt value = 468 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 468 HIT = 351 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 97 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 390 } }
-		set_variable = { name = te_pa_rs_amt value = 390 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 390 HIT = 292 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 78 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 312 } }
-		set_variable = { name = te_pa_rs_amt value = 312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 312 HIT = 234 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 58 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 234 } }
-		set_variable = { name = te_pa_rs_amt value = 234 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 234 HIT = 175 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 39 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 156 } }
-		set_variable = { name = te_pa_rs_amt value = 156 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 156 HIT = 117 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 19 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 78 } }
-		set_variable = { name = te_pa_rs_amt value = 78 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 78 HIT = 58 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 390 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1562 } }
+			set_variable = { name = te_pa_rs_amt value = 1562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1562 HIT = 1171 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 371 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1484 } }
+			set_variable = { name = te_pa_rs_amt value = 1484 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1484 HIT = 1113 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 351 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1406 } }
+			set_variable = { name = te_pa_rs_amt value = 1406 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1406 HIT = 1054 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 332 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1328 } }
+			set_variable = { name = te_pa_rs_amt value = 1328 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1328 HIT = 996 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 312 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
+			set_variable = { name = te_pa_rs_amt value = 1250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1250 HIT = 937 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 292 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1171 } }
+			set_variable = { name = te_pa_rs_amt value = 1171 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1171 HIT = 878 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 273 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1093 } }
+			set_variable = { name = te_pa_rs_amt value = 1093 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1093 HIT = 819 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 253 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1015 } }
+			set_variable = { name = te_pa_rs_amt value = 1015 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1015 HIT = 761 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
+			set_variable = { name = te_pa_rs_amt value = 937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 937 HIT = 702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 214 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 859 } }
+			set_variable = { name = te_pa_rs_amt value = 859 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 859 HIT = 644 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 195 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 781 } }
+			set_variable = { name = te_pa_rs_amt value = 781 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 781 HIT = 585 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 175 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 703 } }
+			set_variable = { name = te_pa_rs_amt value = 703 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 703 HIT = 527 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 156 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
+			set_variable = { name = te_pa_rs_amt value = 625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 625 HIT = 468 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 136 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 546 } }
+			set_variable = { name = te_pa_rs_amt value = 546 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 546 HIT = 409 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 117 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
+			set_variable = { name = te_pa_rs_amt value = 468 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 468 HIT = 351 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 97 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 390 } }
+			set_variable = { name = te_pa_rs_amt value = 390 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 390 HIT = 292 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 78 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 312 } }
+			set_variable = { name = te_pa_rs_amt value = 312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 312 HIT = 234 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 58 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 234 } }
+			set_variable = { name = te_pa_rs_amt value = 234 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 234 HIT = 175 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 39 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 156 } }
+			set_variable = { name = te_pa_rs_amt value = 156 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 156 HIT = 117 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 19 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 78 } }
+			set_variable = { name = te_pa_rs_amt value = 78 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 78 HIT = 58 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 4: research_share of 15000 is 750 at 8 steps.
 te_pa_gen_research_era_4 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 468 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1875 } }
-		set_variable = { name = te_pa_rs_amt value = 1875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1875 HIT = 1406 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 445 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1781 } }
-		set_variable = { name = te_pa_rs_amt value = 1781 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1781 HIT = 1335 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 421 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1687 } }
-		set_variable = { name = te_pa_rs_amt value = 1687 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1687 HIT = 1265 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 398 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1593 } }
-		set_variable = { name = te_pa_rs_amt value = 1593 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1593 HIT = 1194 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 375 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1500 } }
-		set_variable = { name = te_pa_rs_amt value = 1500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1500 HIT = 1125 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 351 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1406 } }
-		set_variable = { name = te_pa_rs_amt value = 1406 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1406 HIT = 1054 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 328 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
-		set_variable = { name = te_pa_rs_amt value = 1312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1312 HIT = 984 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 304 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1218 } }
-		set_variable = { name = te_pa_rs_amt value = 1218 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1218 HIT = 913 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 281 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
-		set_variable = { name = te_pa_rs_amt value = 1125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1125 HIT = 843 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 257 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1031 } }
-		set_variable = { name = te_pa_rs_amt value = 1031 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1031 HIT = 773 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
-		set_variable = { name = te_pa_rs_amt value = 937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 937 HIT = 702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 210 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 843 } }
-		set_variable = { name = te_pa_rs_amt value = 843 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 843 HIT = 632 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
-		set_variable = { name = te_pa_rs_amt value = 750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 750 HIT = 562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 164 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
-		set_variable = { name = te_pa_rs_amt value = 656 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 656 HIT = 492 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 140 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
-		set_variable = { name = te_pa_rs_amt value = 562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 562 HIT = 421 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 117 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
-		set_variable = { name = te_pa_rs_amt value = 468 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 468 HIT = 351 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 93 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
-		set_variable = { name = te_pa_rs_amt value = 375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 375 HIT = 281 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 70 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 281 } }
-		set_variable = { name = te_pa_rs_amt value = 281 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 281 HIT = 210 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 46 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
-		set_variable = { name = te_pa_rs_amt value = 187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 187 HIT = 140 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 23 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 93 } }
-		set_variable = { name = te_pa_rs_amt value = 93 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 93 HIT = 69 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 468 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1875 } }
+			set_variable = { name = te_pa_rs_amt value = 1875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1875 HIT = 1406 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 445 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1781 } }
+			set_variable = { name = te_pa_rs_amt value = 1781 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1781 HIT = 1335 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 421 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1687 } }
+			set_variable = { name = te_pa_rs_amt value = 1687 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1687 HIT = 1265 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 398 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1593 } }
+			set_variable = { name = te_pa_rs_amt value = 1593 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1593 HIT = 1194 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 375 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1500 } }
+			set_variable = { name = te_pa_rs_amt value = 1500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1500 HIT = 1125 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 351 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1406 } }
+			set_variable = { name = te_pa_rs_amt value = 1406 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1406 HIT = 1054 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 328 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
+			set_variable = { name = te_pa_rs_amt value = 1312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1312 HIT = 984 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 304 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1218 } }
+			set_variable = { name = te_pa_rs_amt value = 1218 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1218 HIT = 913 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 281 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
+			set_variable = { name = te_pa_rs_amt value = 1125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1125 HIT = 843 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 257 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1031 } }
+			set_variable = { name = te_pa_rs_amt value = 1031 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1031 HIT = 773 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 937 } }
+			set_variable = { name = te_pa_rs_amt value = 937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 937 HIT = 702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 210 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 843 } }
+			set_variable = { name = te_pa_rs_amt value = 843 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 843 HIT = 632 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
+			set_variable = { name = te_pa_rs_amt value = 750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 750 HIT = 562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 164 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
+			set_variable = { name = te_pa_rs_amt value = 656 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 656 HIT = 492 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 140 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 562 } }
+			set_variable = { name = te_pa_rs_amt value = 562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 562 HIT = 421 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 117 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 468 } }
+			set_variable = { name = te_pa_rs_amt value = 468 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 468 HIT = 351 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 93 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
+			set_variable = { name = te_pa_rs_amt value = 375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 375 HIT = 281 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 70 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 281 } }
+			set_variable = { name = te_pa_rs_amt value = 281 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 281 HIT = 210 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 46 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 187 } }
+			set_variable = { name = te_pa_rs_amt value = 187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 187 HIT = 140 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 23 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 93 } }
+			set_variable = { name = te_pa_rs_amt value = 93 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 93 HIT = 69 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 5: research_share of 17500 is 875 at 8 steps.
 te_pa_gen_research_era_5 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 546 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2187 } }
-		set_variable = { name = te_pa_rs_amt value = 2187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2187 HIT = 1640 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 519 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2078 } }
-		set_variable = { name = te_pa_rs_amt value = 2078 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2078 HIT = 1558 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 492 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1968 } }
-		set_variable = { name = te_pa_rs_amt value = 1968 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1968 HIT = 1476 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 464 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1859 } }
-		set_variable = { name = te_pa_rs_amt value = 1859 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1859 HIT = 1394 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1750 } }
-		set_variable = { name = te_pa_rs_amt value = 1750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1750 HIT = 1312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 410 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1640 } }
-		set_variable = { name = te_pa_rs_amt value = 1640 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1640 HIT = 1230 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 382 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1531 } }
-		set_variable = { name = te_pa_rs_amt value = 1531 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1531 HIT = 1148 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 355 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1421 } }
-		set_variable = { name = te_pa_rs_amt value = 1421 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1421 HIT = 1065 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 328 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
-		set_variable = { name = te_pa_rs_amt value = 1312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1312 HIT = 984 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 300 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1203 } }
-		set_variable = { name = te_pa_rs_amt value = 1203 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1203 HIT = 902 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 273 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1093 } }
-		set_variable = { name = te_pa_rs_amt value = 1093 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1093 HIT = 819 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 246 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 984 } }
-		set_variable = { name = te_pa_rs_amt value = 984 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 984 HIT = 738 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 218 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
-		set_variable = { name = te_pa_rs_amt value = 875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 875 HIT = 656 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 191 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 765 } }
-		set_variable = { name = te_pa_rs_amt value = 765 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 765 HIT = 573 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 164 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
-		set_variable = { name = te_pa_rs_amt value = 656 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 656 HIT = 492 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 136 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 546 } }
-		set_variable = { name = te_pa_rs_amt value = 546 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 546 HIT = 409 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 109 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 437 } }
-		set_variable = { name = te_pa_rs_amt value = 437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 437 HIT = 327 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 82 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 328 } }
-		set_variable = { name = te_pa_rs_amt value = 328 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 328 HIT = 246 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 54 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 218 } }
-		set_variable = { name = te_pa_rs_amt value = 218 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 218 HIT = 163 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 27 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 109 } }
-		set_variable = { name = te_pa_rs_amt value = 109 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 109 HIT = 81 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 546 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2187 } }
+			set_variable = { name = te_pa_rs_amt value = 2187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2187 HIT = 1640 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 519 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2078 } }
+			set_variable = { name = te_pa_rs_amt value = 2078 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2078 HIT = 1558 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 492 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1968 } }
+			set_variable = { name = te_pa_rs_amt value = 1968 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1968 HIT = 1476 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 464 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1859 } }
+			set_variable = { name = te_pa_rs_amt value = 1859 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1859 HIT = 1394 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1750 } }
+			set_variable = { name = te_pa_rs_amt value = 1750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1750 HIT = 1312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 410 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1640 } }
+			set_variable = { name = te_pa_rs_amt value = 1640 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1640 HIT = 1230 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 382 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1531 } }
+			set_variable = { name = te_pa_rs_amt value = 1531 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1531 HIT = 1148 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 355 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1421 } }
+			set_variable = { name = te_pa_rs_amt value = 1421 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1421 HIT = 1065 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 328 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
+			set_variable = { name = te_pa_rs_amt value = 1312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1312 HIT = 984 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 300 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1203 } }
+			set_variable = { name = te_pa_rs_amt value = 1203 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1203 HIT = 902 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 273 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1093 } }
+			set_variable = { name = te_pa_rs_amt value = 1093 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1093 HIT = 819 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 246 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 984 } }
+			set_variable = { name = te_pa_rs_amt value = 984 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 984 HIT = 738 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 218 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
+			set_variable = { name = te_pa_rs_amt value = 875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 875 HIT = 656 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 191 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 765 } }
+			set_variable = { name = te_pa_rs_amt value = 765 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 765 HIT = 573 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 164 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 656 } }
+			set_variable = { name = te_pa_rs_amt value = 656 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 656 HIT = 492 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 136 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 546 } }
+			set_variable = { name = te_pa_rs_amt value = 546 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 546 HIT = 409 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 109 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 437 } }
+			set_variable = { name = te_pa_rs_amt value = 437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 437 HIT = 327 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 82 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 328 } }
+			set_variable = { name = te_pa_rs_amt value = 328 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 328 HIT = 246 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 54 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 218 } }
+			set_variable = { name = te_pa_rs_amt value = 218 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 218 HIT = 163 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 27 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 109 } }
+			set_variable = { name = te_pa_rs_amt value = 109 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 109 HIT = 81 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 6: research_share of 20000 is 1000 at 8 steps.
 te_pa_gen_research_era_6 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 625 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2500 } }
-		set_variable = { name = te_pa_rs_amt value = 2500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2500 HIT = 1875 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 593 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2375 } }
-		set_variable = { name = te_pa_rs_amt value = 2375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2375 HIT = 1781 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 562 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2250 } }
-		set_variable = { name = te_pa_rs_amt value = 2250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2250 HIT = 1687 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 531 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2125 } }
-		set_variable = { name = te_pa_rs_amt value = 2125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2125 HIT = 1593 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2000 } }
-		set_variable = { name = te_pa_rs_amt value = 2000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2000 HIT = 1500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 468 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1875 } }
-		set_variable = { name = te_pa_rs_amt value = 1875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1875 HIT = 1406 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1750 } }
-		set_variable = { name = te_pa_rs_amt value = 1750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1750 HIT = 1312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 406 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1625 } }
-		set_variable = { name = te_pa_rs_amt value = 1625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1625 HIT = 1218 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 375 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1500 } }
-		set_variable = { name = te_pa_rs_amt value = 1500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1500 HIT = 1125 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 343 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1375 } }
-		set_variable = { name = te_pa_rs_amt value = 1375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1375 HIT = 1031 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 312 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
-		set_variable = { name = te_pa_rs_amt value = 1250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1250 HIT = 937 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 281 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
-		set_variable = { name = te_pa_rs_amt value = 1125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1125 HIT = 843 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1000 } }
-		set_variable = { name = te_pa_rs_amt value = 1000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1000 HIT = 750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 218 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
-		set_variable = { name = te_pa_rs_amt value = 875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 875 HIT = 656 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
-		set_variable = { name = te_pa_rs_amt value = 750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 750 HIT = 562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 156 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
-		set_variable = { name = te_pa_rs_amt value = 625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 625 HIT = 468 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 125 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 500 } }
-		set_variable = { name = te_pa_rs_amt value = 500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 500 HIT = 375 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 93 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
-		set_variable = { name = te_pa_rs_amt value = 375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 375 HIT = 281 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 62 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 250 } }
-		set_variable = { name = te_pa_rs_amt value = 250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 250 HIT = 187 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 31 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 125 } }
-		set_variable = { name = te_pa_rs_amt value = 125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 125 HIT = 93 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 625 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2500 } }
+			set_variable = { name = te_pa_rs_amt value = 2500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2500 HIT = 1875 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 593 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2375 } }
+			set_variable = { name = te_pa_rs_amt value = 2375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2375 HIT = 1781 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 562 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2250 } }
+			set_variable = { name = te_pa_rs_amt value = 2250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2250 HIT = 1687 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 531 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2125 } }
+			set_variable = { name = te_pa_rs_amt value = 2125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2125 HIT = 1593 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2000 } }
+			set_variable = { name = te_pa_rs_amt value = 2000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2000 HIT = 1500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 468 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1875 } }
+			set_variable = { name = te_pa_rs_amt value = 1875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1875 HIT = 1406 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1750 } }
+			set_variable = { name = te_pa_rs_amt value = 1750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1750 HIT = 1312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 406 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1625 } }
+			set_variable = { name = te_pa_rs_amt value = 1625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1625 HIT = 1218 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 375 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1500 } }
+			set_variable = { name = te_pa_rs_amt value = 1500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1500 HIT = 1125 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 343 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1375 } }
+			set_variable = { name = te_pa_rs_amt value = 1375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1375 HIT = 1031 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 312 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1250 } }
+			set_variable = { name = te_pa_rs_amt value = 1250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1250 HIT = 937 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 281 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1125 } }
+			set_variable = { name = te_pa_rs_amt value = 1125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1125 HIT = 843 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1000 } }
+			set_variable = { name = te_pa_rs_amt value = 1000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1000 HIT = 750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 218 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 875 } }
+			set_variable = { name = te_pa_rs_amt value = 875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 875 HIT = 656 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 750 } }
+			set_variable = { name = te_pa_rs_amt value = 750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 750 HIT = 562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 156 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 625 } }
+			set_variable = { name = te_pa_rs_amt value = 625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 625 HIT = 468 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 125 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 500 } }
+			set_variable = { name = te_pa_rs_amt value = 500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 500 HIT = 375 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 93 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 375 } }
+			set_variable = { name = te_pa_rs_amt value = 375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 375 HIT = 281 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 62 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 250 } }
+			set_variable = { name = te_pa_rs_amt value = 250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 250 HIT = 187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 31 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 125 } }
+			set_variable = { name = te_pa_rs_amt value = 125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 125 HIT = 93 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 7: research_share of 65000 is 3250 at 8 steps.
 te_pa_gen_research_era_7 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2031 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 8125 } }
-		set_variable = { name = te_pa_rs_amt value = 8125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 8125 HIT = 6093 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1929 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 7718 } }
-		set_variable = { name = te_pa_rs_amt value = 7718 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 7718 HIT = 5788 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1828 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 7312 } }
-		set_variable = { name = te_pa_rs_amt value = 7312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 7312 HIT = 5484 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1726 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 6906 } }
-		set_variable = { name = te_pa_rs_amt value = 6906 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 6906 HIT = 5179 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1625 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 6500 } }
-		set_variable = { name = te_pa_rs_amt value = 6500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 6500 HIT = 4875 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1523 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 6093 } }
-		set_variable = { name = te_pa_rs_amt value = 6093 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 6093 HIT = 4569 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1421 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5687 } }
-		set_variable = { name = te_pa_rs_amt value = 5687 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5687 HIT = 4265 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1320 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5281 } }
-		set_variable = { name = te_pa_rs_amt value = 5281 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5281 HIT = 3960 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1218 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 4875 } }
-		set_variable = { name = te_pa_rs_amt value = 4875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 4875 HIT = 3656 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1117 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 4468 } }
-		set_variable = { name = te_pa_rs_amt value = 4468 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 4468 HIT = 3351 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1015 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 4062 } }
-		set_variable = { name = te_pa_rs_amt value = 4062 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 4062 HIT = 3046 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 914 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 3656 } }
-		set_variable = { name = te_pa_rs_amt value = 3656 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 3656 HIT = 2742 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 812 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 3250 } }
-		set_variable = { name = te_pa_rs_amt value = 3250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 3250 HIT = 2437 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 710 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2843 } }
-		set_variable = { name = te_pa_rs_amt value = 2843 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2843 HIT = 2132 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 609 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2437 } }
-		set_variable = { name = te_pa_rs_amt value = 2437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2437 HIT = 1827 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 507 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2031 } }
-		set_variable = { name = te_pa_rs_amt value = 2031 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2031 HIT = 1523 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 406 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1625 } }
-		set_variable = { name = te_pa_rs_amt value = 1625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1625 HIT = 1218 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 304 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1218 } }
-		set_variable = { name = te_pa_rs_amt value = 1218 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1218 HIT = 913 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 203 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 812 } }
-		set_variable = { name = te_pa_rs_amt value = 812 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 812 HIT = 609 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 101 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 406 } }
-		set_variable = { name = te_pa_rs_amt value = 406 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 406 HIT = 304 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2031 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 8125 } }
+			set_variable = { name = te_pa_rs_amt value = 8125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 8125 HIT = 6093 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1929 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 7718 } }
+			set_variable = { name = te_pa_rs_amt value = 7718 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 7718 HIT = 5788 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1828 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 7312 } }
+			set_variable = { name = te_pa_rs_amt value = 7312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 7312 HIT = 5484 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1726 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 6906 } }
+			set_variable = { name = te_pa_rs_amt value = 6906 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 6906 HIT = 5179 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1625 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 6500 } }
+			set_variable = { name = te_pa_rs_amt value = 6500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 6500 HIT = 4875 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1523 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 6093 } }
+			set_variable = { name = te_pa_rs_amt value = 6093 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 6093 HIT = 4569 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1421 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5687 } }
+			set_variable = { name = te_pa_rs_amt value = 5687 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5687 HIT = 4265 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1320 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5281 } }
+			set_variable = { name = te_pa_rs_amt value = 5281 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5281 HIT = 3960 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1218 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 4875 } }
+			set_variable = { name = te_pa_rs_amt value = 4875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 4875 HIT = 3656 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1117 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 4468 } }
+			set_variable = { name = te_pa_rs_amt value = 4468 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 4468 HIT = 3351 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1015 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 4062 } }
+			set_variable = { name = te_pa_rs_amt value = 4062 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 4062 HIT = 3046 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 914 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 3656 } }
+			set_variable = { name = te_pa_rs_amt value = 3656 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 3656 HIT = 2742 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 812 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 3250 } }
+			set_variable = { name = te_pa_rs_amt value = 3250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 3250 HIT = 2437 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 710 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2843 } }
+			set_variable = { name = te_pa_rs_amt value = 2843 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2843 HIT = 2132 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 609 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2437 } }
+			set_variable = { name = te_pa_rs_amt value = 2437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2437 HIT = 1827 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 507 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2031 } }
+			set_variable = { name = te_pa_rs_amt value = 2031 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2031 HIT = 1523 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 406 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1625 } }
+			set_variable = { name = te_pa_rs_amt value = 1625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1625 HIT = 1218 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 304 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1218 } }
+			set_variable = { name = te_pa_rs_amt value = 1218 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1218 HIT = 913 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 203 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 812 } }
+			set_variable = { name = te_pa_rs_amt value = 812 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 812 HIT = 609 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 101 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 406 } }
+			set_variable = { name = te_pa_rs_amt value = 406 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 406 HIT = 304 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 8: research_share of 115000 is 5750 at 8 steps.
 te_pa_gen_research_era_8 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3593 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 14375 } }
-		set_variable = { name = te_pa_rs_amt value = 14375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 14375 HIT = 10781 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3414 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 13656 } }
-		set_variable = { name = te_pa_rs_amt value = 13656 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 13656 HIT = 10242 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 12937 } }
-		set_variable = { name = te_pa_rs_amt value = 12937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 12937 HIT = 9702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3054 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 12218 } }
-		set_variable = { name = te_pa_rs_amt value = 12218 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 12218 HIT = 9163 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2875 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 11500 } }
-		set_variable = { name = te_pa_rs_amt value = 11500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 11500 HIT = 8625 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2695 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 10781 } }
-		set_variable = { name = te_pa_rs_amt value = 10781 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 10781 HIT = 8085 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2515 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 10062 } }
-		set_variable = { name = te_pa_rs_amt value = 10062 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 10062 HIT = 7546 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2335 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 9343 } }
-		set_variable = { name = te_pa_rs_amt value = 9343 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 9343 HIT = 7007 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2156 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 8625 } }
-		set_variable = { name = te_pa_rs_amt value = 8625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 8625 HIT = 6468 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1976 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 7906 } }
-		set_variable = { name = te_pa_rs_amt value = 7906 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 7906 HIT = 5929 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1796 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 7187 } }
-		set_variable = { name = te_pa_rs_amt value = 7187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 7187 HIT = 5390 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1617 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 6468 } }
-		set_variable = { name = te_pa_rs_amt value = 6468 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 6468 HIT = 4851 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5750 } }
-		set_variable = { name = te_pa_rs_amt value = 5750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5750 HIT = 4312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1257 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5031 } }
-		set_variable = { name = te_pa_rs_amt value = 5031 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5031 HIT = 3773 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1078 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 4312 } }
-		set_variable = { name = te_pa_rs_amt value = 4312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 4312 HIT = 3234 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 898 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 3593 } }
-		set_variable = { name = te_pa_rs_amt value = 3593 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 3593 HIT = 2694 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 718 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2875 } }
-		set_variable = { name = te_pa_rs_amt value = 2875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2875 HIT = 2156 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 539 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2156 } }
-		set_variable = { name = te_pa_rs_amt value = 2156 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2156 HIT = 1617 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 359 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1437 } }
-		set_variable = { name = te_pa_rs_amt value = 1437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1437 HIT = 1077 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 179 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 718 } }
-		set_variable = { name = te_pa_rs_amt value = 718 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 718 HIT = 538 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3593 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 14375 } }
+			set_variable = { name = te_pa_rs_amt value = 14375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 14375 HIT = 10781 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3414 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 13656 } }
+			set_variable = { name = te_pa_rs_amt value = 13656 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 13656 HIT = 10242 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 12937 } }
+			set_variable = { name = te_pa_rs_amt value = 12937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 12937 HIT = 9702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3054 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 12218 } }
+			set_variable = { name = te_pa_rs_amt value = 12218 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 12218 HIT = 9163 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2875 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 11500 } }
+			set_variable = { name = te_pa_rs_amt value = 11500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 11500 HIT = 8625 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2695 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 10781 } }
+			set_variable = { name = te_pa_rs_amt value = 10781 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 10781 HIT = 8085 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2515 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 10062 } }
+			set_variable = { name = te_pa_rs_amt value = 10062 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 10062 HIT = 7546 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2335 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 9343 } }
+			set_variable = { name = te_pa_rs_amt value = 9343 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 9343 HIT = 7007 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2156 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 8625 } }
+			set_variable = { name = te_pa_rs_amt value = 8625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 8625 HIT = 6468 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1976 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 7906 } }
+			set_variable = { name = te_pa_rs_amt value = 7906 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 7906 HIT = 5929 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1796 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 7187 } }
+			set_variable = { name = te_pa_rs_amt value = 7187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 7187 HIT = 5390 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1617 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 6468 } }
+			set_variable = { name = te_pa_rs_amt value = 6468 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 6468 HIT = 4851 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5750 } }
+			set_variable = { name = te_pa_rs_amt value = 5750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5750 HIT = 4312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1257 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5031 } }
+			set_variable = { name = te_pa_rs_amt value = 5031 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5031 HIT = 3773 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1078 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 4312 } }
+			set_variable = { name = te_pa_rs_amt value = 4312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 4312 HIT = 3234 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 898 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 3593 } }
+			set_variable = { name = te_pa_rs_amt value = 3593 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 3593 HIT = 2694 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 718 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2875 } }
+			set_variable = { name = te_pa_rs_amt value = 2875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2875 HIT = 2156 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 539 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2156 } }
+			set_variable = { name = te_pa_rs_amt value = 2156 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2156 HIT = 1617 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 359 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1437 } }
+			set_variable = { name = te_pa_rs_amt value = 1437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1437 HIT = 1077 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 179 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 718 } }
+			set_variable = { name = te_pa_rs_amt value = 718 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 718 HIT = 538 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 9: research_share of 210000 is 10500 at 8 steps.
 te_pa_gen_research_era_9 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 6562 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 26250 } }
-		set_variable = { name = te_pa_rs_amt value = 26250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 26250 HIT = 19687 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 6234 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 24937 } }
-		set_variable = { name = te_pa_rs_amt value = 24937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 24937 HIT = 18702 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 5906 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 23625 } }
-		set_variable = { name = te_pa_rs_amt value = 23625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 23625 HIT = 17718 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 5578 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 22312 } }
-		set_variable = { name = te_pa_rs_amt value = 22312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 22312 HIT = 16734 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 5250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 21000 } }
-		set_variable = { name = te_pa_rs_amt value = 21000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 21000 HIT = 15750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4921 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 19687 } }
-		set_variable = { name = te_pa_rs_amt value = 19687 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 19687 HIT = 14765 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4593 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 18375 } }
-		set_variable = { name = te_pa_rs_amt value = 18375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 18375 HIT = 13781 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4265 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 17062 } }
-		set_variable = { name = te_pa_rs_amt value = 17062 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 17062 HIT = 12796 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3937 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 15750 } }
-		set_variable = { name = te_pa_rs_amt value = 15750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 15750 HIT = 11812 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3609 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 14437 } }
-		set_variable = { name = te_pa_rs_amt value = 14437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 14437 HIT = 10827 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3281 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 13125 } }
-		set_variable = { name = te_pa_rs_amt value = 13125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 13125 HIT = 9843 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2953 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 11812 } }
-		set_variable = { name = te_pa_rs_amt value = 11812 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 11812 HIT = 8859 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2625 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 10500 } }
-		set_variable = { name = te_pa_rs_amt value = 10500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 10500 HIT = 7875 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2296 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 9187 } }
-		set_variable = { name = te_pa_rs_amt value = 9187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 9187 HIT = 6890 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1968 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 7875 } }
-		set_variable = { name = te_pa_rs_amt value = 7875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 7875 HIT = 5906 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1640 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 6562 } }
-		set_variable = { name = te_pa_rs_amt value = 6562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 6562 HIT = 4921 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1312 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5250 } }
-		set_variable = { name = te_pa_rs_amt value = 5250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5250 HIT = 3937 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 984 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 3937 } }
-		set_variable = { name = te_pa_rs_amt value = 3937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 3937 HIT = 2952 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 656 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2625 } }
-		set_variable = { name = te_pa_rs_amt value = 2625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2625 HIT = 1968 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 328 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
-		set_variable = { name = te_pa_rs_amt value = 1312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 1312 HIT = 984 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 6562 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 26250 } }
+			set_variable = { name = te_pa_rs_amt value = 26250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 26250 HIT = 19687 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 6234 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 24937 } }
+			set_variable = { name = te_pa_rs_amt value = 24937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 24937 HIT = 18702 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 5906 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 23625 } }
+			set_variable = { name = te_pa_rs_amt value = 23625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 23625 HIT = 17718 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 5578 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 22312 } }
+			set_variable = { name = te_pa_rs_amt value = 22312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 22312 HIT = 16734 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 5250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 21000 } }
+			set_variable = { name = te_pa_rs_amt value = 21000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 21000 HIT = 15750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4921 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 19687 } }
+			set_variable = { name = te_pa_rs_amt value = 19687 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 19687 HIT = 14765 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4593 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 18375 } }
+			set_variable = { name = te_pa_rs_amt value = 18375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 18375 HIT = 13781 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4265 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 17062 } }
+			set_variable = { name = te_pa_rs_amt value = 17062 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 17062 HIT = 12796 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3937 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 15750 } }
+			set_variable = { name = te_pa_rs_amt value = 15750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 15750 HIT = 11812 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3609 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 14437 } }
+			set_variable = { name = te_pa_rs_amt value = 14437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 14437 HIT = 10827 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3281 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 13125 } }
+			set_variable = { name = te_pa_rs_amt value = 13125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 13125 HIT = 9843 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2953 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 11812 } }
+			set_variable = { name = te_pa_rs_amt value = 11812 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 11812 HIT = 8859 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2625 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 10500 } }
+			set_variable = { name = te_pa_rs_amt value = 10500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 10500 HIT = 7875 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2296 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 9187 } }
+			set_variable = { name = te_pa_rs_amt value = 9187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 9187 HIT = 6890 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1968 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 7875 } }
+			set_variable = { name = te_pa_rs_amt value = 7875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 7875 HIT = 5906 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1640 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 6562 } }
+			set_variable = { name = te_pa_rs_amt value = 6562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 6562 HIT = 4921 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1312 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5250 } }
+			set_variable = { name = te_pa_rs_amt value = 5250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5250 HIT = 3937 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 984 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 3937 } }
+			set_variable = { name = te_pa_rs_amt value = 3937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 3937 HIT = 2952 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 656 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2625 } }
+			set_variable = { name = te_pa_rs_amt value = 2625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2625 HIT = 1968 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 328 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 1312 } }
+			set_variable = { name = te_pa_rs_amt value = 1312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 1312 HIT = 984 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 10: research_share of 450000 is 22500 at 8 steps.
 te_pa_gen_research_era_10 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 14062 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
-		set_variable = { name = te_pa_rs_amt value = 56250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 13359 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 53437 } }
-		set_variable = { name = te_pa_rs_amt value = 53437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 53437 HIT = 40077 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 12656 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 50625 } }
-		set_variable = { name = te_pa_rs_amt value = 50625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 50625 HIT = 37968 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 11953 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 47812 } }
-		set_variable = { name = te_pa_rs_amt value = 47812 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 47812 HIT = 35859 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 11250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 45000 } }
-		set_variable = { name = te_pa_rs_amt value = 45000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 45000 HIT = 33750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 10546 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 42187 } }
-		set_variable = { name = te_pa_rs_amt value = 42187 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 42187 HIT = 31640 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 9843 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 39375 } }
-		set_variable = { name = te_pa_rs_amt value = 39375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 39375 HIT = 29531 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 9140 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 36562 } }
-		set_variable = { name = te_pa_rs_amt value = 36562 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 36562 HIT = 27421 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 8437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 33750 } }
-		set_variable = { name = te_pa_rs_amt value = 33750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 33750 HIT = 25312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 7734 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 30937 } }
-		set_variable = { name = te_pa_rs_amt value = 30937 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 30937 HIT = 23202 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 7031 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 28125 } }
-		set_variable = { name = te_pa_rs_amt value = 28125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 28125 HIT = 21093 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 6328 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 25312 } }
-		set_variable = { name = te_pa_rs_amt value = 25312 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 25312 HIT = 18984 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 5625 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 22500 } }
-		set_variable = { name = te_pa_rs_amt value = 22500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 22500 HIT = 16875 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4921 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 19687 } }
-		set_variable = { name = te_pa_rs_amt value = 19687 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 19687 HIT = 14765 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4218 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 16875 } }
-		set_variable = { name = te_pa_rs_amt value = 16875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 16875 HIT = 12656 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3515 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 14062 } }
-		set_variable = { name = te_pa_rs_amt value = 14062 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 14062 HIT = 10546 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2812 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 11250 } }
-		set_variable = { name = te_pa_rs_amt value = 11250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 11250 HIT = 8437 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2109 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 8437 } }
-		set_variable = { name = te_pa_rs_amt value = 8437 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 8437 HIT = 6327 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1406 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5625 } }
-		set_variable = { name = te_pa_rs_amt value = 5625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5625 HIT = 4218 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 703 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 2812 } }
-		set_variable = { name = te_pa_rs_amt value = 2812 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 2812 HIT = 2109 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 14062 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
+			set_variable = { name = te_pa_rs_amt value = 56250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 13359 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 53437 } }
+			set_variable = { name = te_pa_rs_amt value = 53437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 53437 HIT = 40077 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 12656 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 50625 } }
+			set_variable = { name = te_pa_rs_amt value = 50625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 50625 HIT = 37968 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 11953 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 47812 } }
+			set_variable = { name = te_pa_rs_amt value = 47812 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 47812 HIT = 35859 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 11250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 45000 } }
+			set_variable = { name = te_pa_rs_amt value = 45000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 45000 HIT = 33750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 10546 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 42187 } }
+			set_variable = { name = te_pa_rs_amt value = 42187 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 42187 HIT = 31640 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 9843 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 39375 } }
+			set_variable = { name = te_pa_rs_amt value = 39375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 39375 HIT = 29531 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 9140 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 36562 } }
+			set_variable = { name = te_pa_rs_amt value = 36562 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 36562 HIT = 27421 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 8437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 33750 } }
+			set_variable = { name = te_pa_rs_amt value = 33750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 33750 HIT = 25312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 7734 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 30937 } }
+			set_variable = { name = te_pa_rs_amt value = 30937 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 30937 HIT = 23202 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 7031 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 28125 } }
+			set_variable = { name = te_pa_rs_amt value = 28125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 28125 HIT = 21093 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 6328 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 25312 } }
+			set_variable = { name = te_pa_rs_amt value = 25312 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 25312 HIT = 18984 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 5625 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 22500 } }
+			set_variable = { name = te_pa_rs_amt value = 22500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 22500 HIT = 16875 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4921 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 19687 } }
+			set_variable = { name = te_pa_rs_amt value = 19687 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 19687 HIT = 14765 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4218 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 16875 } }
+			set_variable = { name = te_pa_rs_amt value = 16875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 16875 HIT = 12656 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3515 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 14062 } }
+			set_variable = { name = te_pa_rs_amt value = 14062 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 14062 HIT = 10546 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2812 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 11250 } }
+			set_variable = { name = te_pa_rs_amt value = 11250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 11250 HIT = 8437 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2109 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 8437 } }
+			set_variable = { name = te_pa_rs_amt value = 8437 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 8437 HIT = 6327 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1406 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5625 } }
+			set_variable = { name = te_pa_rs_amt value = 5625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5625 HIT = 4218 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 703 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 2812 } }
+			set_variable = { name = te_pa_rs_amt value = 2812 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 2812 HIT = 2109 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 11: research_share of 800000 is 40000 at 8 steps.
 te_pa_gen_research_era_11 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 25000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 100000 } }
-		set_variable = { name = te_pa_rs_amt value = 100000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 100000 HIT = 75000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 23750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 95000 } }
-		set_variable = { name = te_pa_rs_amt value = 95000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 95000 HIT = 71250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 22500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 90000 } }
-		set_variable = { name = te_pa_rs_amt value = 90000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 90000 HIT = 67500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 21250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 85000 } }
-		set_variable = { name = te_pa_rs_amt value = 85000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 85000 HIT = 63750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 20000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 80000 } }
-		set_variable = { name = te_pa_rs_amt value = 80000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 80000 HIT = 60000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 18750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
-		set_variable = { name = te_pa_rs_amt value = 75000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 17500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 70000 } }
-		set_variable = { name = te_pa_rs_amt value = 70000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 70000 HIT = 52500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 16250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 65000 } }
-		set_variable = { name = te_pa_rs_amt value = 65000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 65000 HIT = 48750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 15000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 60000 } }
-		set_variable = { name = te_pa_rs_amt value = 60000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 60000 HIT = 45000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 13750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 55000 } }
-		set_variable = { name = te_pa_rs_amt value = 55000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 55000 HIT = 41250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 12500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 50000 } }
-		set_variable = { name = te_pa_rs_amt value = 50000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 50000 HIT = 37500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 11250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 45000 } }
-		set_variable = { name = te_pa_rs_amt value = 45000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 45000 HIT = 33750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 10000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 40000 } }
-		set_variable = { name = te_pa_rs_amt value = 40000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 40000 HIT = 30000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 8750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 35000 } }
-		set_variable = { name = te_pa_rs_amt value = 35000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 35000 HIT = 26250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 7500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 30000 } }
-		set_variable = { name = te_pa_rs_amt value = 30000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 30000 HIT = 22500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 6250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 25000 } }
-		set_variable = { name = te_pa_rs_amt value = 25000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 25000 HIT = 18750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 5000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 20000 } }
-		set_variable = { name = te_pa_rs_amt value = 20000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 20000 HIT = 15000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 3750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 15000 } }
-		set_variable = { name = te_pa_rs_amt value = 15000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 15000 HIT = 11250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 10000 } }
-		set_variable = { name = te_pa_rs_amt value = 10000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 10000 HIT = 7500 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 1250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 5000 } }
-		set_variable = { name = te_pa_rs_amt value = 5000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 5000 HIT = 3750 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 25000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 100000 } }
+			set_variable = { name = te_pa_rs_amt value = 100000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 100000 HIT = 75000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 23750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 95000 } }
+			set_variable = { name = te_pa_rs_amt value = 95000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 95000 HIT = 71250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 22500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 90000 } }
+			set_variable = { name = te_pa_rs_amt value = 90000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 90000 HIT = 67500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 21250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 85000 } }
+			set_variable = { name = te_pa_rs_amt value = 85000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 85000 HIT = 63750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 20000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 80000 } }
+			set_variable = { name = te_pa_rs_amt value = 80000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 80000 HIT = 60000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 18750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
+			set_variable = { name = te_pa_rs_amt value = 75000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 17500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 70000 } }
+			set_variable = { name = te_pa_rs_amt value = 70000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 70000 HIT = 52500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 16250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 65000 } }
+			set_variable = { name = te_pa_rs_amt value = 65000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 65000 HIT = 48750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 15000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 60000 } }
+			set_variable = { name = te_pa_rs_amt value = 60000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 60000 HIT = 45000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 13750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 55000 } }
+			set_variable = { name = te_pa_rs_amt value = 55000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 55000 HIT = 41250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 12500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 50000 } }
+			set_variable = { name = te_pa_rs_amt value = 50000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 50000 HIT = 37500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 11250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 45000 } }
+			set_variable = { name = te_pa_rs_amt value = 45000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 45000 HIT = 33750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 10000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 40000 } }
+			set_variable = { name = te_pa_rs_amt value = 40000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 40000 HIT = 30000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 8750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 35000 } }
+			set_variable = { name = te_pa_rs_amt value = 35000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 35000 HIT = 26250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 7500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 30000 } }
+			set_variable = { name = te_pa_rs_amt value = 30000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 30000 HIT = 22500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 6250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 25000 } }
+			set_variable = { name = te_pa_rs_amt value = 25000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 25000 HIT = 18750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 5000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 20000 } }
+			set_variable = { name = te_pa_rs_amt value = 20000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 20000 HIT = 15000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 3750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 15000 } }
+			set_variable = { name = te_pa_rs_amt value = 15000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 15000 HIT = 11250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 10000 } }
+			set_variable = { name = te_pa_rs_amt value = 10000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 10000 HIT = 7500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 1250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 5000 } }
+			set_variable = { name = te_pa_rs_amt value = 5000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 5000 HIT = 3750 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 12: research_share of 1500000 is 75000 at 8 steps.
 te_pa_gen_research_era_12 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 46875 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 187500 } }
-		set_variable = { name = te_pa_rs_amt value = 187500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 187500 HIT = 140625 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 44531 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 178125 } }
-		set_variable = { name = te_pa_rs_amt value = 178125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 178125 HIT = 133593 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 42187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 168750 } }
-		set_variable = { name = te_pa_rs_amt value = 168750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 168750 HIT = 126562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 39843 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 159375 } }
-		set_variable = { name = te_pa_rs_amt value = 159375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 159375 HIT = 119531 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 37500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 150000 } }
-		set_variable = { name = te_pa_rs_amt value = 150000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 150000 HIT = 112500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 35156 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 140625 } }
-		set_variable = { name = te_pa_rs_amt value = 140625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 140625 HIT = 105468 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 32812 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 131250 } }
-		set_variable = { name = te_pa_rs_amt value = 131250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 131250 HIT = 98437 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 30468 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 121875 } }
-		set_variable = { name = te_pa_rs_amt value = 121875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 121875 HIT = 91406 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 28125 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 112500 } }
-		set_variable = { name = te_pa_rs_amt value = 112500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 112500 HIT = 84375 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 25781 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 103125 } }
-		set_variable = { name = te_pa_rs_amt value = 103125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 103125 HIT = 77343 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 23437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 93750 } }
-		set_variable = { name = te_pa_rs_amt value = 93750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 93750 HIT = 70312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 21093 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 84375 } }
-		set_variable = { name = te_pa_rs_amt value = 84375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 84375 HIT = 63281 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 18750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
-		set_variable = { name = te_pa_rs_amt value = 75000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 16406 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 65625 } }
-		set_variable = { name = te_pa_rs_amt value = 65625 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 65625 HIT = 49218 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 14062 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
-		set_variable = { name = te_pa_rs_amt value = 56250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 11718 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 46875 } }
-		set_variable = { name = te_pa_rs_amt value = 46875 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 46875 HIT = 35156 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 9375 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 37500 } }
-		set_variable = { name = te_pa_rs_amt value = 37500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 37500 HIT = 28125 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 7031 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 28125 } }
-		set_variable = { name = te_pa_rs_amt value = 28125 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 28125 HIT = 21093 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4687 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 18750 } }
-		set_variable = { name = te_pa_rs_amt value = 18750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 18750 HIT = 14062 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 2343 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 9375 } }
-		set_variable = { name = te_pa_rs_amt value = 9375 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 9375 HIT = 7031 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 46875 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 187500 } }
+			set_variable = { name = te_pa_rs_amt value = 187500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 187500 HIT = 140625 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 44531 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 178125 } }
+			set_variable = { name = te_pa_rs_amt value = 178125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 178125 HIT = 133593 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 42187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 168750 } }
+			set_variable = { name = te_pa_rs_amt value = 168750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 168750 HIT = 126562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 39843 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 159375 } }
+			set_variable = { name = te_pa_rs_amt value = 159375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 159375 HIT = 119531 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 37500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 150000 } }
+			set_variable = { name = te_pa_rs_amt value = 150000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 150000 HIT = 112500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 35156 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 140625 } }
+			set_variable = { name = te_pa_rs_amt value = 140625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 140625 HIT = 105468 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 32812 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 131250 } }
+			set_variable = { name = te_pa_rs_amt value = 131250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 131250 HIT = 98437 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 30468 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 121875 } }
+			set_variable = { name = te_pa_rs_amt value = 121875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 121875 HIT = 91406 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 28125 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 112500 } }
+			set_variable = { name = te_pa_rs_amt value = 112500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 112500 HIT = 84375 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 25781 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 103125 } }
+			set_variable = { name = te_pa_rs_amt value = 103125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 103125 HIT = 77343 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 23437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 93750 } }
+			set_variable = { name = te_pa_rs_amt value = 93750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 93750 HIT = 70312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 21093 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 84375 } }
+			set_variable = { name = te_pa_rs_amt value = 84375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 84375 HIT = 63281 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 18750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
+			set_variable = { name = te_pa_rs_amt value = 75000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 16406 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 65625 } }
+			set_variable = { name = te_pa_rs_amt value = 65625 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 65625 HIT = 49218 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 14062 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
+			set_variable = { name = te_pa_rs_amt value = 56250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 11718 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 46875 } }
+			set_variable = { name = te_pa_rs_amt value = 46875 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 46875 HIT = 35156 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 9375 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 37500 } }
+			set_variable = { name = te_pa_rs_amt value = 37500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 37500 HIT = 28125 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 7031 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 28125 } }
+			set_variable = { name = te_pa_rs_amt value = 28125 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 28125 HIT = 21093 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4687 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 18750 } }
+			set_variable = { name = te_pa_rs_amt value = 18750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 18750 HIT = 14062 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 2343 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 9375 } }
+			set_variable = { name = te_pa_rs_amt value = 9375 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 9375 HIT = 7031 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
 # Era 13: research_share of 3000000 is 150000 at 8 steps.
 te_pa_gen_research_era_13 = {
 	if = {
-		limit = { var:te_pa_rs_steps >= 20 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 93750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 375000 } }
-		set_variable = { name = te_pa_rs_amt value = 375000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 375000 HIT = 281250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 19 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 89062 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 356250 } }
-		set_variable = { name = te_pa_rs_amt value = 356250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 356250 HIT = 267187 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 18 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 84375 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 337500 } }
-		set_variable = { name = te_pa_rs_amt value = 337500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 337500 HIT = 253125 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 17 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 79687 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 318750 } }
-		set_variable = { name = te_pa_rs_amt value = 318750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 318750 HIT = 239062 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 16 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 75000 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 300000 } }
-		set_variable = { name = te_pa_rs_amt value = 300000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 300000 HIT = 225000 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 15 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 70312 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 281250 } }
-		set_variable = { name = te_pa_rs_amt value = 281250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 281250 HIT = 210937 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 14 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 65625 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 262500 } }
-		set_variable = { name = te_pa_rs_amt value = 262500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 262500 HIT = 196875 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 13 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 60937 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 243750 } }
-		set_variable = { name = te_pa_rs_amt value = 243750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 243750 HIT = 182812 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 12 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 56250 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 225000 } }
-		set_variable = { name = te_pa_rs_amt value = 225000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 225000 HIT = 168750 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 11 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 51562 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 206250 } }
-		set_variable = { name = te_pa_rs_amt value = 206250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 206250 HIT = 154687 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 10 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 46875 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 187500 } }
-		set_variable = { name = te_pa_rs_amt value = 187500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 187500 HIT = 140625 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 9 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 42187 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 168750 } }
-		set_variable = { name = te_pa_rs_amt value = 168750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 168750 HIT = 126562 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 8 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 37500 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 150000 } }
-		set_variable = { name = te_pa_rs_amt value = 150000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 150000 HIT = 112500 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 7 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 32812 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 131250 } }
-		set_variable = { name = te_pa_rs_amt value = 131250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 131250 HIT = 98437 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 6 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 28125 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 112500 } }
-		set_variable = { name = te_pa_rs_amt value = 112500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 112500 HIT = 84375 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 5 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 23437 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 93750 } }
-		set_variable = { name = te_pa_rs_amt value = 93750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 93750 HIT = 70312 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 4 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 18750 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
-		set_variable = { name = te_pa_rs_amt value = 75000 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 3 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 14062 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
-		set_variable = { name = te_pa_rs_amt value = 56250 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
-	}
-	else_if = {
-		limit = { var:te_pa_rs_steps >= 2 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 9375 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 37500 } }
-		set_variable = { name = te_pa_rs_amt value = 37500 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 37500 HIT = 28125 }
-	}
-	else_if = {
 		limit = { var:te_pa_rs_steps >= 1 }
-		te_pa_debug_research_arm = { TECH = $TECH$ LOW = 4687 }
-		owner = { add_technology_progress = { technology = $TECH$ progress = 18750 } }
-		set_variable = { name = te_pa_rs_amt value = 18750 }
-		te_pa_debug_research_read = { TECH = $TECH$ AMT = 18750 HIT = 14062 }
+		te_pa_debug_research_arm = { TECH = $TECH$ }
+		if = {
+			limit = { var:te_pa_rs_steps >= 20 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 93750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 375000 } }
+			set_variable = { name = te_pa_rs_amt value = 375000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 375000 HIT = 281250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 19 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 89062 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 356250 } }
+			set_variable = { name = te_pa_rs_amt value = 356250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 356250 HIT = 267187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 18 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 84375 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 337500 } }
+			set_variable = { name = te_pa_rs_amt value = 337500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 337500 HIT = 253125 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 17 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 79687 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 318750 } }
+			set_variable = { name = te_pa_rs_amt value = 318750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 318750 HIT = 239062 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 16 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 75000 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 300000 } }
+			set_variable = { name = te_pa_rs_amt value = 300000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 300000 HIT = 225000 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 15 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 70312 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 281250 } }
+			set_variable = { name = te_pa_rs_amt value = 281250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 281250 HIT = 210937 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 14 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 65625 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 262500 } }
+			set_variable = { name = te_pa_rs_amt value = 262500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 262500 HIT = 196875 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 13 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 60937 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 243750 } }
+			set_variable = { name = te_pa_rs_amt value = 243750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 243750 HIT = 182812 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 12 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 56250 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 225000 } }
+			set_variable = { name = te_pa_rs_amt value = 225000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 225000 HIT = 168750 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 11 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 51562 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 206250 } }
+			set_variable = { name = te_pa_rs_amt value = 206250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 206250 HIT = 154687 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 10 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 46875 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 187500 } }
+			set_variable = { name = te_pa_rs_amt value = 187500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 187500 HIT = 140625 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 9 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 42187 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 168750 } }
+			set_variable = { name = te_pa_rs_amt value = 168750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 168750 HIT = 126562 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 8 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 37500 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 150000 } }
+			set_variable = { name = te_pa_rs_amt value = 150000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 150000 HIT = 112500 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 7 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 32812 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 131250 } }
+			set_variable = { name = te_pa_rs_amt value = 131250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 131250 HIT = 98437 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 6 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 28125 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 112500 } }
+			set_variable = { name = te_pa_rs_amt value = 112500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 112500 HIT = 84375 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 5 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 23437 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 93750 } }
+			set_variable = { name = te_pa_rs_amt value = 93750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 93750 HIT = 70312 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 4 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 18750 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 75000 } }
+			set_variable = { name = te_pa_rs_amt value = 75000 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 75000 HIT = 56250 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 3 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 14062 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 56250 } }
+			set_variable = { name = te_pa_rs_amt value = 56250 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 56250 HIT = 42187 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 2 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 9375 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 37500 } }
+			set_variable = { name = te_pa_rs_amt value = 37500 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 37500 HIT = 28125 }
+		}
+		else_if = {
+			limit = { var:te_pa_rs_steps >= 1 }
+			te_pa_debug_research_low = { TECH = $TECH$ LOW = 4687 }
+			owner = { add_technology_progress = { technology = $TECH$ progress = 18750 } }
+			set_variable = { name = te_pa_rs_amt value = 18750 }
+			te_pa_debug_research_hit = { TECH = $TECH$ AMT = 18750 HIT = 14062 }
+		}
+		te_pa_debug_research_read = { TECH = $TECH$ }
 	}
 }
 
