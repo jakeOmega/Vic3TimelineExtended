@@ -37,8 +37,8 @@
 
 # Every system: Banking, the Tax Code, the Strategic Reserve, Global Warming and World
 # Climate, the Space Race, Nuclear Weapons, the United Nations, Covert Warfare, Cultural
-# Hegemony, the Colonial Empire, Monuments, Heir Education and the culture merges
-# (gen_culture_merges.py). The picture: a city at dusk watching a rocket rise.
+# Hegemony, the Colonial Empire, Monuments, Heir Education, Resistance and the culture
+# merges (gen_culture_merges.py). The picture: a city at dusk watching a rocket rise.
 je_group_te_systems = {
 	context = country
 	illustration = "gfx/interface/illustrations/journal/je_group_te_systems.dds"

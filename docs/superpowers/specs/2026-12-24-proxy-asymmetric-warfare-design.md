@@ -150,7 +150,7 @@ switch goes on.
 |---|---|---|
 | `px_pact_on_rebels` | Does a pact made by script to a revolutionary country stand the month after? | Keep the record alone and drop the pact, as `decol_iw_arming` |
 | `px_pact_stands` | Logged BROKEN only: is the pact gone in the backer's first month, with the war still on? | As above |
-| `ins_occupation_reads` | Is Resistance above 0 three months into an occupation? | Count provinces, as `gm_state_tr_who_province_share` |
+| none: play-test item 4 | Do a state's variables survive its change of owner? | Mark the state region |
 
 ## 7. For the owner
 

@@ -20,3 +20,9 @@ Each logs once a game to `debug.log`.
    small backers, or none in fifty years, means the AI's tests need tuning.
 3. **A client's revolution.** Arm a government in a civil war and let the rebels win: the backer's record ends, and the winner
    keeps no Foreign Arms after two months.
+4. **Bitter Peace.** As an occupier facing Resistance of 40 or more, take a state in the peace. Within a month it should
+   carry Bitter Peace. If it doesn't, the marks were lost when the state changed hands; the fallback is to mark the state region.
+5. **After a civil war**, no state of the winner carries Bitter Peace.
+6. **The switch, turned off mid-war**: both entries and all their modifiers are gone within a month.
+7. **What the AI chooses.** Over a few occupations in an unattended run, count the postures and the People's Wars. All of one
+   kind means the tests need tuning.

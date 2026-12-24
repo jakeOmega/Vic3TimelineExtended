@@ -240,6 +240,35 @@ war_support_from_journal_entries = {
 		}
 	}
 
+	# ---- Resistance (te_resistance_effects.txt) ----
+	# The occupier pays for the highest Resistance it faces in this war, flat, so a
+	# small country can tire a large one.
+	if = {
+		limit = {
+			var:te_ins_worst_in ?= { save_temporary_scope_as = te_ins_ws_occupied }
+			has_war_with = scope:te_ins_ws_occupied
+			scope:war = { is_war_participant = scope:te_ins_ws_occupied }
+			te_ins_worst_level > 0
+		}
+		add = {
+			value = te_ins_war_support_cost
+			desc = "WAR_SUPPORT_TE_INS_OCCUPATION"
+		}
+	}
+	# The occupied country, once it has called a People's War.
+	if = {
+		limit = {
+			has_variable = te_ins_peoples_war
+			var:te_ins_occupier ?= { save_temporary_scope_as = te_ins_ws_occupier }
+			has_war_with = scope:te_ins_ws_occupier
+			scope:war = { is_war_participant = scope:te_ins_ws_occupier }
+		}
+		add = {
+			value = te_ins_fighting_on
+			desc = "WAR_SUPPORT_TE_INS_FIGHTING_ON"
+		}
+	}
+
 	# ---- Wars of independence (decolonization_war_effects.txt) ----
 	# A colony fighting us for its independence: a territory's rebels, a
 	# colonial subject or a secession, each holding var:decol_iw_metropole (us)
