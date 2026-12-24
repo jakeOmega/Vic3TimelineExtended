@@ -813,6 +813,12 @@ CHECKS: tuple[Check, ...] = (
               "(`python3 scripts/analysis/scripted_effect_budget.py --families` lists them), or drop a wrapper "
               "whose whole body is one call. Past about 8,190 with vanilla's, a player's game never finishes "
               "loading, and neither CI nor the QA harness can see it."),
+    Check("script-size", "content", "The script the game expands at load stays well under the size seen to hang it",
+          command(PY, "scripts/analysis/expansion_cost.py", "--check"),
+          ("common/*", "events/*", "scripts/analysis/expansion_cost.py", "scripts/flatten_scripted_effects.py"),
+          fix="Find the copies with `python3 scripts/analysis/expansion_cost.py --deployed --top 20`, and move the part of "
+              "a big parameterized effect that uses no $PARAM$ to an effect of its own. Don't raise the budget: past "
+              "about 223 M tokens a player's game has hung on load, and neither CI nor the QA harness can see it."),
     # --- audits ---------------------------------------------------------------
     Check("audits", "audits", "The offline audits (audit_registry.py), in parallel",
           check_audits, MOD_CONTENT + PYTHON + ("docs/engine/*", "vanilla_parsed/*"),

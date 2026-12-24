@@ -7039,8 +7039,8 @@ expansion (each parameterized effect expanded once per distinct argument set, a 
 *parameterized* caller expands it once per argument set the caller is called with, where as its own effect it was read
 once. The flattener now skips those, which leaves the model at 217.67 M with 1,106 effects gone. That a hang on load
 follows expanded size rather than the effect count is a working theory: the corporate-colonies hang below, at 8,004
-effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (a few minutes); check it before adding a
-parameterized effect that calls large plain ones.
+effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (half a minute; preflight's `script-size` holds it to
+210 M, and `--top 20` lists the biggest pieces); check it before adding a parameterized effect that calls large plain ones.
 
 **Keep a big body out of an effect that takes parameters (2026-12-24).** By the same model a parameterized effect's
 whole body is counted at every place it is reached, and that multiplies down a chain of them. `main` had grown to
