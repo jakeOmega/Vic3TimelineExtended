@@ -1,0 +1,43 @@
+﻿# The Frontier AI Race: names for the posture and the band of the control gap.
+
+te_fai_posture_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_fai_posture ?= 0 }
+		localization_key = te_fai_race_button
+	}
+	text = {
+		trigger = { var:te_fai_posture ?= 2 }
+		localization_key = te_fai_safety_button
+	}
+	text = {
+		trigger = { var:te_fai_posture ?= 3 }
+		localization_key = te_fai_pause_button
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_fai_balanced_button
+	}
+}
+
+te_fai_band_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { te_fai_gap >= 45 }
+		localization_key = te_fai_band_critical
+	}
+	text = {
+		trigger = { te_fai_gap >= 30 }
+		localization_key = te_fai_band_slipping
+	}
+	text = {
+		trigger = { te_fai_gap >= 10 }
+		localization_key = te_fai_band_strained
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_fai_band_controlled
+	}
+}

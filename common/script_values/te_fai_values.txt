@@ -1,0 +1,312 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: values
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Every tunable figure of the monthly count. test_te_fai.py holds a Python twin of
+# the count, reads these figures and checks the pace the design states.
+#
+# Readings are guarded: 0 before a country's first count.
+# ============================================================================
+
+# --- Readings (country) ------------------------------------------------------
+
+te_fai_cap_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_cap }
+		value = var:te_fai_cap
+	}
+}
+
+te_fai_ctl_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_ctl }
+		value = var:te_fai_ctl
+	}
+}
+
+te_fai_alarm_value = {
+	value = 0
+	if = {
+		limit = { has_variable = te_fai_alarm }
+		value = var:te_fai_alarm
+	}
+}
+
+# The control gap: capability less control, never below 0.
+te_fai_gap = {
+	value = te_fai_cap_value
+	subtract = te_fai_ctl_value
+	min = 0
+}
+
+# How far the leader among major powers and greater is ahead of us. 0 for the
+# leader itself.
+te_fai_lag = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_cap_major }
+		value = global_var:te_fai_w_cap_major
+		subtract = te_fai_cap_value
+	}
+	min = 0
+}
+
+# --- The monthly count -------------------------------------------------------
+
+# Points a month at full compute, full effort, factors of 1.
+te_fai_rate = 0.6
+
+# Software Industry levels, stored on the country at each count.
+te_fai_software_levels = {
+	value = "country_has_building_type_levels(bt:building_software_industry)"
+}
+
+# Compute: a country with no Software Industry still takes part at 0.3, and the
+# country with the most levels works at 1.
+te_fai_compute_floor = 0.3
+te_fai_compute = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_fai_software
+			has_global_variable = te_fai_w_software
+		}
+		value = var:te_fai_software
+		divide = {
+			value = global_var:te_fai_w_software
+			min = 1
+		}
+	}
+	max = 1
+	multiply = 0.7	# 1 less te_fai_compute_floor
+	add = te_fai_compute_floor
+}
+
+# The posture's effort: 0 Race, 1 Balanced (the default), 2 Safety First, 3 Pause.
+te_fai_effort_cap = {
+	value = 0.75
+	if = {
+		limit = { var:te_fai_posture ?= 0 }
+		value = 1
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 2 }
+		value = 0.55
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 3 }
+		value = 0
+	}
+}
+
+te_fai_effort_ctl = {
+	value = 0.5
+	if = {
+		limit = { var:te_fai_posture ?= 0 }
+		value = 0.25
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 2 }
+		value = 1
+	}
+	if = {
+		limit = { var:te_fai_posture ?= 3 }
+		value = 1
+	}
+}
+
+# The Frontier AI Control law. te_fai_law_*_tt quote these.
+te_fai_law_cap = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_private_ai_labs }
+		value = 1.2
+	}
+	if = {
+		limit = { has_law = law_type:law_state_ai_monopoly }
+		value = 1.1
+	}
+	if = {
+		limit = { has_law = law_type:law_international_ai_oversight }
+		value = 0.85
+	}
+	if = {
+		limit = { has_law = law_type:law_open_weights }
+		value = 1.05
+	}
+}
+
+te_fai_law_ctl = {
+	value = 1
+	if = {
+		limit = { has_law = law_type:law_private_ai_labs }
+		value = 0.75
+	}
+	if = {
+		limit = { has_law = law_type:law_national_ai_licensing }
+		value = 1.1
+	}
+	if = {
+		limit = { has_law = law_type:law_state_ai_monopoly }
+		value = 0.9
+	}
+	if = {
+		limit = { has_law = law_type:law_international_ai_oversight }
+		value = 1.4
+	}
+	if = {
+		limit = { has_law = law_type:law_open_weights }
+		value = 1.2
+	}
+}
+
+# A follower learns from the leader: 1 plus a hundredth for each point behind
+# the world's most capable system, doubled while its country publishes the
+# weights (Open Weights).
+te_fai_catch_up_cap = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_cap }
+		value = global_var:te_fai_w_cap
+		subtract = te_fai_cap_value
+		min = 0
+		divide = 100
+		if = {
+			limit = { has_global_variable = te_fai_w_open }
+			multiply = 2
+		}
+	}
+	add = 1
+}
+
+# Safety research is published: the same toward the world's best control.
+te_fai_catch_up_ctl = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_fai_w_ctl }
+		value = global_var:te_fai_w_ctl
+		subtract = te_fai_ctl_value
+		min = 0
+		divide = 100
+	}
+	add = 1
+}
+
+# A stronger system teaches more about its control.
+te_fai_learning = {
+	value = te_fai_cap_value
+	divide = 100
+	add = 0.5
+}
+
+te_fai_cap_ceiling = {
+	value = 40
+	if = {
+		limit = { has_technology_researched = artificial_intelligence }
+		value = 100
+	}
+}
+
+# Control can't pass capability by more than 5.
+te_fai_ctl_ceiling = {
+	value = te_fai_cap_value
+	add = 5
+	max = 100
+}
+
+te_fai_cap_gain = {
+	value = te_fai_rate
+	multiply = te_fai_compute
+	multiply = te_fai_effort_cap
+	multiply = te_fai_law_cap
+	multiply = te_fai_catch_up_cap
+}
+
+te_fai_ctl_gain = {
+	value = te_fai_rate
+	multiply = te_fai_compute
+	multiply = te_fai_effort_ctl
+	multiply = te_fai_law_ctl
+	multiply = te_fai_catch_up_ctl
+	multiply = te_fai_learning
+}
+
+# Next month's figures. A ceiling stops a rise and never lowers a figure.
+te_fai_cap_next = {
+	value = te_fai_cap_value
+	if = {
+		limit = { te_fai_cap_value < te_fai_cap_ceiling }
+		add = te_fai_cap_gain
+		max = te_fai_cap_ceiling
+	}
+}
+
+te_fai_ctl_next = {
+	value = te_fai_ctl_value
+	if = {
+		limit = { te_fai_ctl_value < te_fai_ctl_ceiling }
+		add = te_fai_ctl_gain
+		max = te_fai_ctl_ceiling
+	}
+}
+
+# Public alarm: a gap over 10 adds a tenth of the excess a month. It fades by 2,
+# and by 4 under Safety First or Pause.
+te_fai_alarm_next = {
+	value = te_fai_gap
+	subtract = 10
+	min = 0
+	divide = 10
+	add = te_fai_alarm_value
+	subtract = te_fai_alarm_fade
+	min = 0
+	max = 100
+}
+
+te_fai_alarm_fade = {
+	value = 2
+	if = {
+		limit = {
+			OR = {
+				var:te_fai_posture ?= 2
+				var:te_fai_posture ?= 3
+			}
+		}
+		value = 4
+	}
+}
+
+# --- The entry's scaling modifiers (te_fai_modifiers.txt) --------------------
+
+te_fai_frontier_scale = {
+	value = te_fai_cap_value
+	divide = 100
+}
+
+# From 10 points behind to 50, major powers and greater only.
+te_fai_behind_scale = {
+	value = 0
+	if = {
+		limit = { country_rank >= rank_value:major_power }
+		value = te_fai_lag
+		subtract = 10
+		divide = 40
+	}
+	min = 0
+	max = 1
+}
+
+te_fai_alarm_scale = {
+	value = te_fai_alarm_value
+	divide = 100
+}
+
+te_fai_pause_scale = {
+	value = 0
+	if = {
+		limit = { var:te_fai_posture ?= 3 }
+		value = 1
+	}
+}

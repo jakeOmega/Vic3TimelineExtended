@@ -1,0 +1,34 @@
+﻿# The Frontier AI Race (je_frontier_ai sets them each month from the country's variables).
+
+te_fai_capability_bar = {
+	name = "te_fai_capability_bar_name"
+	desc = "te_fai_capability_bar_desc"
+
+	default = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_fai_control_bar = {
+	name = "te_fai_control_bar_name"
+	desc = "te_fai_control_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_fai_alarm_bar = {
+	name = "te_fai_alarm_bar_name"
+	desc = "te_fai_alarm_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

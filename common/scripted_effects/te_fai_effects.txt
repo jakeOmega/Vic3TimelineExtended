@@ -1,0 +1,175 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: effects
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Country variables, all of the system's state:
+#   te_fai_cap        capability, 0 to 100
+#   te_fai_ctl        control, 0 to 100
+#   te_fai_posture    0 Race, 1 Balanced, 2 Safety First, 3 Pause
+#   te_fai_alarm      public alarm, 0 to 100
+#   te_fai_software   Software Industry levels at the last count
+#   te_fai_ai_wait    a computer country's posture is settled until it expires
+# Global variables, written by te_fai_world_update alone:
+#   te_fai_w_software, te_fai_w_cap, te_fai_w_ctl, te_fai_w_cap_major
+#   te_fai_w_leader   the country with the most capable system
+#   te_fai_w_open     set while that country holds Open Weights
+# No modifier is added anywhere: je_frontier_ai declares them all.
+# ============================================================================
+
+# The world's figures, once a month from the global pulse. Country pulses fall on
+# different days, so a figure raised inside them would never fall again.
+# Scope: any
+te_fai_world_update = {
+	if = {
+		limit = { te_fai_on = yes }
+		set_global_variable = { name = te_fai_w_software value = 1 }
+		set_global_variable = { name = te_fai_w_cap value = 0 }
+		set_global_variable = { name = te_fai_w_ctl value = 0 }
+		set_global_variable = { name = te_fai_w_cap_major value = 0 }
+		remove_global_variable = te_fai_w_leader
+		remove_global_variable = te_fai_w_open
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				te_fai_runs = yes
+				te_fai_has_program = yes
+			}
+			if = {
+				limit = {
+					has_variable = te_fai_software
+					var:te_fai_software > global_var:te_fai_w_software
+				}
+				set_global_variable = { name = te_fai_w_software value = var:te_fai_software }
+			}
+			if = {
+				limit = { var:te_fai_cap > global_var:te_fai_w_cap }
+				set_global_variable = { name = te_fai_w_cap value = var:te_fai_cap }
+				set_global_variable = { name = te_fai_w_leader value = this }
+			}
+			if = {
+				limit = { var:te_fai_ctl > global_var:te_fai_w_ctl }
+				set_global_variable = { name = te_fai_w_ctl value = var:te_fai_ctl }
+			}
+			if = {
+				limit = {
+					country_rank >= rank_value:major_power
+					var:te_fai_cap > global_var:te_fai_w_cap_major
+				}
+				set_global_variable = { name = te_fai_w_cap_major value = var:te_fai_cap }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_fai_w_leader ?= { has_law = law_type:law_open_weights }
+			}
+			set_global_variable = te_fai_w_open
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_fai_w_cap }
+		remove_global_variable = te_fai_w_software
+		remove_global_variable = te_fai_w_cap
+		remove_global_variable = te_fai_w_ctl
+		remove_global_variable = te_fai_w_cap_major
+		remove_global_variable = te_fai_w_leader
+		remove_global_variable = te_fai_w_open
+	}
+}
+
+# One country's month, from on_monthly_pulse_country.
+# Scope: country
+te_fai_monthly = {
+	if = {
+		limit = { te_fai_runs = yes }
+		te_fai_seed = yes
+		set_variable = { name = te_fai_software value = te_fai_software_levels }
+		# Both read last month's figures before either is written.
+		set_variable = { name = te_fai_cap_new value = te_fai_cap_next }
+		set_variable = { name = te_fai_ctl_new value = te_fai_ctl_next }
+		set_variable = { name = te_fai_cap value = var:te_fai_cap_new }
+		set_variable = { name = te_fai_ctl value = var:te_fai_ctl_new }
+		remove_variable = te_fai_cap_new
+		remove_variable = te_fai_ctl_new
+		set_variable = { name = te_fai_alarm value = te_fai_alarm_next }
+		te_fai_ai_posture = yes
+		te_entry_net = {
+			JE = je_frontier_ai
+			NET = te_fai_entry_net
+			DUE = te_fai_entry_due
+			CHECK = te_fai_entry_return
+		}
+	}
+	# Outside the switch's own gate, so switching it off cleans up. The entry
+	# ends itself and takes its modifiers along.
+	else_if = {
+		limit = {
+			has_variable = te_fai_cap
+			NOT = { te_fai_on = yes }
+		}
+		te_fai_clear = yes
+	}
+}
+
+# Scope: country
+te_fai_seed = {
+	if = {
+		limit = { NOT = { has_variable = te_fai_cap } }
+		set_variable = { name = te_fai_cap value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_ctl } }
+		set_variable = { name = te_fai_ctl value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_posture } }
+		set_variable = { name = te_fai_posture value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_alarm } }
+		set_variable = { name = te_fai_alarm value = 0 }
+	}
+}
+
+# Scope: country
+te_fai_clear = {
+	remove_variable = te_fai_cap
+	remove_variable = te_fai_ctl
+	remove_variable = te_fai_posture
+	remove_variable = te_fai_alarm
+	remove_variable = te_fai_software
+	remove_variable = te_fai_ai_wait
+}
+
+# A computer country picks its posture at most once a year (design section 8).
+# A wide gap or an alarmed public is answered at once.
+# Scope: country
+te_fai_ai_posture = {
+	if = {
+		limit = {
+			is_player = no
+			te_fai_ai_wants_safety = yes
+		}
+		set_variable = { name = te_fai_posture value = 2 }
+		set_variable = { name = te_fai_ai_wait value = yes days = 365 }
+	}
+	else_if = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = te_fai_ai_wait }
+		}
+		set_variable = { name = te_fai_ai_wait value = yes days = 365 }
+		if = {
+			limit = { te_fai_ai_wants_race = yes }
+			set_variable = { name = te_fai_posture value = 0 }
+		}
+		else = {
+			set_variable = { name = te_fai_posture value = 1 }
+		}
+	}
+}
+
+# A posture button. P is the posture's number.
+# Scope: country
+te_fai_set_posture = {
+	set_variable = { name = te_fai_posture value = $P$ }
+}

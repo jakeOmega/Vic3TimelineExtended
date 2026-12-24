@@ -1,0 +1,4 @@
+﻿# The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md)
+concept_te_fai_capability = {}
+concept_te_fai_control = {}
+concept_te_fai_control_gap = {}

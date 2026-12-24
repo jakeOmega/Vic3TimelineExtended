@@ -1,0 +1,138 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: the four postures
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# te_fai_set_<posture>_tt quote te_fai_effort_cap and te_fai_effort_ctl.
+# ============================================================================
+
+te_fai_race_button = {
+	name = "te_fai_race_button"
+	desc = "te_fai_race_button_desc"
+
+	visible = {
+		is_player = yes
+		te_fai_has_program = yes
+	}
+
+	selected = {
+		var:te_fai_posture ?= 0
+	}
+
+	# A computer country's posture is set by its monthly count (te_fai_ai_posture).
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_fai_posture_already_tt
+			NOT = { var:te_fai_posture ?= 0 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_fai_set_race_tt
+			te_fai_set_posture = { P = 0 }
+		}
+	}
+}
+
+te_fai_balanced_button = {
+	name = "te_fai_balanced_button"
+	desc = "te_fai_balanced_button_desc"
+
+	visible = {
+		is_player = yes
+		te_fai_has_program = yes
+	}
+
+	selected = {
+		var:te_fai_posture ?= 1
+	}
+
+	# A computer country's posture is set by its monthly count (te_fai_ai_posture).
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_fai_posture_already_tt
+			NOT = { var:te_fai_posture ?= 1 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_fai_set_balanced_tt
+			te_fai_set_posture = { P = 1 }
+		}
+	}
+}
+
+te_fai_safety_button = {
+	name = "te_fai_safety_button"
+	desc = "te_fai_safety_button_desc"
+
+	visible = {
+		is_player = yes
+		te_fai_has_program = yes
+	}
+
+	selected = {
+		var:te_fai_posture ?= 2
+	}
+
+	# A computer country's posture is set by its monthly count (te_fai_ai_posture).
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_fai_posture_already_tt
+			NOT = { var:te_fai_posture ?= 2 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_fai_set_safety_tt
+			te_fai_set_posture = { P = 2 }
+		}
+	}
+}
+
+te_fai_pause_button = {
+	name = "te_fai_pause_button"
+	desc = "te_fai_pause_button_desc"
+
+	visible = {
+		is_player = yes
+		te_fai_has_program = yes
+	}
+
+	selected = {
+		var:te_fai_posture ?= 3
+	}
+
+	# A computer country's posture is set by its monthly count (te_fai_ai_posture).
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_fai_posture_already_tt
+			NOT = { var:te_fai_posture ?= 3 }
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_fai_set_pause_tt
+			te_fai_set_posture = { P = 3 }
+		}
+	}
+}

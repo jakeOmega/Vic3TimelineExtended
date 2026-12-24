@@ -1,0 +1,37 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: static modifiers
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Each is written at full strength. je_frontier_ai declares it with
+# scaling_modifiers_while_active and a value from te_fai_values.txt, so nothing
+# adds or removes one.
+# ============================================================================
+
+# At capability / 100.
+te_fai_frontier_systems = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_production_tech_research_speed_mult = 0.1
+	country_military_tech_research_speed_mult = 0.1
+	country_prestige_mult = 0.05
+}
+
+# The pressure to race: at (points behind - 10) / 40, for major powers and greater.
+te_fai_falling_behind = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	interest_group_ig_armed_forces_approval_add = -3
+	interest_group_ig_industrialists_approval_add = -3
+}
+
+# The pressure to slow down: at public alarm / 100.
+te_fai_public_alarm = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	interest_group_ig_trade_unions_approval_add = -3
+	interest_group_ig_intelligentsia_approval_add = -3
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+# While the posture is Pause.
+te_fai_research_paused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_industrialists_approval_add = -2
+}
