@@ -38,3 +38,15 @@ are not in the table keep vanilla's names.
 - **All this ends on January 1, 1956.** The names stay, and the groups choose for themselves. Under First Past the Post the
   two largest parties hold on to most of theirs.
 - Ten days in, `te_late_start_join_parties` moves any group that is in the wrong party, before the cabinets are put back.
+
+## What was checked, December 24, 2026
+
+- **Names and dates** against English Wikipedia: Britain, America, Canada, Australia, New Zealand, South Africa, Ireland,
+  France, Germany, Italy, Japan, China, India, the Low Countries, the Nordic countries, Austria, Switzerland, Greece,
+  Hungary, Czechoslovakia, Romania, Poland, Turkey, Siam, the Philippines, Argentina, Brazil, Bolivia, Peru and Cuba.
+- **Groups** mostly follow the leaders in `data/leaders/`, whose parties are known. Voters were looked up for America
+  (Gallup, 1948), South Africa, Brazil, Japan, Romania, Italy and the Punjab. Sources seldom say how a class voted, so the rest is
+  judgment.
+- **Not checked**: the smaller countries of Asia, the Middle East, Africa and Latin America.
+- **Left out on purpose**, though their leaders had a party: India's industrialists (Birla backed Congress, but they sit
+  in the Viceroy's cabinet and would bring Congress in) and Colombia's unions (Gaitán ran against his party in 1946).

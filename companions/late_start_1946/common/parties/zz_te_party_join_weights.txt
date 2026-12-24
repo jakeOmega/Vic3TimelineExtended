@@ -5872,12 +5872,6 @@ REPLACE:liberal_party = {
 				}
 			}
 			triggered_desc = {
-				desc = te_ls_party_gus_liberal
-				trigger = {
-					c:GUS ?= THIS
-				}
-			}
-			triggered_desc = {
 				desc = te_ls_party_gfr_liberal
 				trigger = {
 					c:GFR ?= THIS
@@ -5887,6 +5881,12 @@ REPLACE:liberal_party = {
 				desc = te_ls_party_ger_liberal
 				trigger = {
 					c:GER ?= THIS
+				}
+			}
+			triggered_desc = {
+				desc = te_ls_party_gus_liberal
+				trigger = {
+					c:GUS ?= THIS
 				}
 			}
 			triggered_desc = {
@@ -10004,15 +10004,15 @@ REPLACE:socialist_party = {
 				}
 			}
 			triggered_desc = {
-				desc = te_ls_party_gfr_socialist
-				trigger = {
-					c:GFR ?= THIS
-				}
-			}
-			triggered_desc = {
 				desc = te_ls_party_ger_socialist
 				trigger = {
 					c:GER ?= THIS
+				}
+			}
+			triggered_desc = {
+				desc = te_ls_party_gfr_socialist
+				trigger = {
+					c:GFR ?= THIS
 				}
 			}
 			triggered_desc = {

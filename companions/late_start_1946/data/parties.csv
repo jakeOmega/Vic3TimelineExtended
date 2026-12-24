@@ -117,8 +117,10 @@ ROM,conservative,National Peasants' Party,intelligentsia,Maniu's party
 ROM,liberal,National Liberal Party,industrialists;petty_bourgeoisie,
 ROM,socialist,Social Democratic Party,,
 GUK;GUS;GFR;GER,conservative,Christian Democratic Union,devout;landowners;industrialists;rural_folk,"With the CSU in Bavaria. The zones have a vote once the law allows one"
-GUK;GUS;GFR;GER,socialist,Social Democratic Party,trade_unions,
-GUK;GUS;GFR;GER,liberal,Free Democratic Party,petty_bourgeoisie,Founded in 1948 out of the zones' liberal parties
+GUK;GUS;GER,socialist,Social Democratic Party,trade_unions,
+GFR,socialist,Social Democratic Party,trade_unions;intelligentsia,Carlo Schmid led it in the French zone
+GUK;GFR;GER,liberal,Free Democratic Party,petty_bourgeoisie,Founded in 1948 out of the zones' liberal parties
+GUS,liberal,Free Democratic Party,petty_bourgeoisie;intelligentsia,Maier's Democratic People's Party until 1948
 GUK;GUS;GFR;GER,communist,Communist Party of Germany,,
 GSV,communist,Socialist Unity Party,trade_unions;intelligentsia;rural_folk,The Communists and Social Democrats merged in April 1946
 GSV,socialist,Social Democratic Party,,
@@ -162,13 +164,13 @@ SKO,military,Korea Independence Party,armed_forces,Kim Ku's party
 VNM,communist,Viet Minh,intelligentsia;rural_folk;armed_forces;trade_unions,
 VNM,conservative,Nationalist Party,petty_bourgeoisie,The VNQDD
 VNM,socialist,Socialist Party,,
-SIA,conservative,Democrat Party,landowners,Khuang and Seni founded it in April 1946
+SIA,conservative,Democrat Party,landowners;petty_bourgeoisie,"Khuang founded it in April 1946, with Seni beside him"
 SIA,liberal,Constitutional Front,intelligentsia,Pridi's supporters
 SIA,socialist,Cooperative Party,,
 PHI,conservative,Nacionalista Party,intelligentsia,Osmeña's party
 PHI,liberal,Liberal Party,landowners;industrialists,Roxas broke away with it in January 1946
 PHI,communist,Democratic Alliance,rural_folk,"The Huk veterans' party, with the Communists"
-HND,liberal,Indian National Congress,intelligentsia;rural_folk;petty_bourgeoisie,
+HND,liberal,Indian National Congress,intelligentsia;rural_folk;petty_bourgeoisie,"Birla paid for much of it, but his industrialists sit in the Viceroy's cabinet and would bring Congress in with them"
 HND,religious,All-India Muslim League,devout,Its lands leave with Pakistan
 HND,communist,Communist Party of India,trade_unions,
 HND,conservative,Unionists,landowners,The landlords' party of the Punjab stands for the princes and landlords
@@ -227,7 +229,7 @@ CUB,liberal,Auténtico Party,intelligentsia,
 CUB,communist,Popular Socialist Party,trade_unions,
 CUB,radical,Ortodoxo Party,petty_bourgeoisie,Chibás broke away with it in 1947
 CUB,conservative,Republican Party,landowners;industrialists,
-CLM,liberal,Liberal Party,intelligentsia;industrialists,
+CLM,liberal,Liberal Party,intelligentsia;industrialists,"Gaitán's unions stay out: he ran against the party in 1946, and led it from 1947"
 CLM,conservative,Conservative Party,devout;landowners,
 VNZ,socialist,Democratic Action,trade_unions;intelligentsia,Has a vote once the law allows one
 VNZ,religious,COPEI,devout,Founded in January 1946
@@ -252,7 +254,7 @@ ARG,conservative,National Democratic Party,landowners;industrialists,
 ARG,communist,Communist Party of Argentina,,
 URU,liberal,Colorado Party,intelligentsia;petty_bourgeoisie;trade_unions,
 URU,conservative,National Party,rural_folk;landowners,
-BRZ,conservative,Social Democratic Party,landowners;armed_forces,"The PSD, Dutra's party of Vargas's old governors"
+BRZ,conservative,Social Democratic Party,landowners;industrialists;armed_forces,"The PSD, Dutra's party of Vargas's old governors and of the industry that grew under Vargas"
 BRZ,socialist,Brazilian Labour Party,trade_unions,
-BRZ,liberal,National Democratic Union,petty_bourgeoisie;industrialists,
+BRZ,liberal,National Democratic Union,petty_bourgeoisie,"The UDN, against Vargas"
 BRZ,communist,Brazilian Communist Party,intelligentsia,Legal until 1947

@@ -164,6 +164,7 @@ te_ls_home_conservative_party = {
 					c:PEU ?= this
 					c:BOL ?= this
 					c:ARG ?= this
+					c:BRZ ?= this
 				}
 			}
 		}
@@ -242,6 +243,7 @@ te_ls_home_conservative_party = {
 					c:CZH ?= this
 					c:SKO ?= this
 					c:VNM ?= this
+					c:SIA ?= this
 					c:PAK ?= this
 					c:SYR ?= this
 					c:LEB ?= this
@@ -308,7 +310,6 @@ te_ls_home_liberal_party = {
 					c:CLM ?= this
 					c:ECU ?= this
 					c:CHL ?= this
-					c:BRZ ?= this
 				}
 			}
 		}
@@ -323,6 +324,7 @@ te_ls_home_liberal_party = {
 					c:FIN ?= this
 					c:GRE ?= this
 					c:CZH ?= this
+					c:GUS ?= this
 					c:SIA ?= this
 					c:HND ?= this
 					c:SYR ?= this
@@ -360,9 +362,9 @@ te_ls_home_liberal_party = {
 					c:SWE ?= this
 					c:ROM ?= this
 					c:GUK ?= this
-					c:GUS ?= this
 					c:GFR ?= this
 					c:GER ?= this
+					c:GUS ?= this
 					c:GSV ?= this
 					c:JAP ?= this
 					c:HND ?= this
@@ -610,6 +612,7 @@ te_ls_home_socialist_party = {
 					c:AUS ?= this
 					c:HUN ?= this
 					c:POL ?= this
+					c:GFR ?= this
 					c:SKO ?= this
 					c:IDN ?= this
 					c:ISR ?= this
@@ -653,8 +656,8 @@ te_ls_home_socialist_party = {
 					c:AUS ?= this
 					c:GUK ?= this
 					c:GUS ?= this
-					c:GFR ?= this
 					c:GER ?= this
+					c:GFR ?= this
 					c:JAP ?= this
 					c:CEY ?= this
 					c:IDN ?= this
