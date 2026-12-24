@@ -41,6 +41,8 @@ POWER_BLOCS = {
 			add_cohesion_number = 25
 			add_modifier = { name = te_late_start_red_army days = 5479 }
 		}
+		# For as long as Stalin rules, and fading over five years after that (te_ecw_stalin_rules_no_more)
+		add_modifier = { name = te_late_start_stalins_order }
 	}
 	c:USA ?= {
 		if = {

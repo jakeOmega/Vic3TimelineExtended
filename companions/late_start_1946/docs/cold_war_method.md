@@ -92,6 +92,8 @@ is alive and his party governs. A coup works three times in five, and a failed o
 **Stalin.** Sending for doctors saves him three times in ten. Whoever follows him is a real person made for it, and matters:
 Beria may offer East Germany for sale. Either Korea offers and takes an armistice more readily once he is dead. The
 Eastern bloc's hold of 1946 (`te_late_start_red_army`) ends when he stops ruling, and at the end of 1960 at the latest.
+The quiet inside the Soviet Union (`te_late_start_stalins_order`, 0.4 off every movement's anger) begins to fade then, over
+five years. Without it the sixteenth test game had a Soviet civil war in 1949.
 
 **1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through
 the start's own invitation, unless France refused.
