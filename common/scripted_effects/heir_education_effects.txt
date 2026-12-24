@@ -76,6 +76,53 @@ heir_ed_gain_diplo = {
 	add_modifier = { name = heir_education_innovation_cost days = 30 }
 }
 
+# The special courses (var:heir_ed_method, heir_education_buttons.txt). The Grand
+# Tour's lesson costs no innovation: its price is the influence it takes while it runs.
+heir_ed_gain_tour = {
+	heir_ed_gain_base = { VAR = heir_ed_diplo TRAIT = diplo }
+}
+
+# A lesson in the Cadet Corps is a military lesson that also counts toward the
+# Armed Forces when the heir's interest group is decided.
+heir_ed_gain_cadet = {
+	heir_ed_gain_military = yes
+	if = {
+		limit = { NOT = { has_variable = heir_ed_cadet_lessons } }
+		set_variable = { name = heir_ed_cadet_lessons value = 0 }
+	}
+	change_variable = { name = heir_ed_cadet_lessons add = 1 }
+}
+
+# The Classical Examiners drill a slow heir until the lesson sticks, so the 25%
+# wasted opportunity never happens.
+heir_ed_gain_examiners = {
+	if = {
+		limit = { var:heir_ed_intelligence <= 2 }
+		change_variable = { name = heir_ed_admin add = 1 }
+		change_variable = { name = heir_ed_total add = 1 }
+		scope:journal_entry = {
+			set_bar_progress = { name = heir_education_progress_bar value = root.var:heir_ed_total }
+		}
+		heir_education_examiners_ig_reaction = yes
+	}
+	else = {
+		heir_ed_gain_base = { VAR = heir_ed_admin TRAIT = examiners }
+	}
+	add_modifier = { name = heir_education_innovation_cost days = 30 }
+}
+
+# Country scope: ends a special course, whichever is running.
+heir_ed_clear_method = {
+	if = {
+		limit = { has_variable = heir_ed_method }
+		remove_variable = heir_ed_method
+	}
+	if = {
+		limit = { has_modifier = heir_ed_grand_tour_cost }
+		remove_modifier = heir_ed_grand_tour_cost
+	}
+}
+
 heir_ed_gain_military = {
 	heir_ed_gain_base = { VAR = heir_ed_military TRAIT = military }
 	add_modifier = { name = heir_education_innovation_cost days = 30 }
@@ -587,6 +634,22 @@ heir_education_resolve_effect = {
 		}
 	}
 
+	# ─── Cadet Corps ───
+	# An heir raised in uniform turns to the Armed Forces half the time, whatever
+	# the mentors had decided.
+	if = {
+		limit = {
+			has_variable = heir_ed_cadet_lessons
+			exists = ig:ig_armed_forces
+		}
+		heir ?= {
+			random = {
+				chance = 50
+				set_interest_group = ig:ig_armed_forces
+			}
+		}
+	}
+
 	# ─── Mark heir as educated ───
 	heir ?= {
 		set_variable = received_education
@@ -624,6 +687,11 @@ set_aptitude_trait_vars_effect = {
 
 heir_education_admin_ig_reaction = {
 	ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+}
+
+heir_education_examiners_ig_reaction = {
+	ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
 	ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
 }
 
@@ -694,6 +762,8 @@ heir_education_cleanup_effect = {
 	if = { limit = { has_variable = heir_ed_focus_radical } remove_variable = heir_ed_focus_radical }
 	if = { limit = { has_variable = heir_ed_focus_moderate } remove_variable = heir_ed_focus_moderate }
 	if = { limit = { has_variable = heir_ed_focus_regressive } remove_variable = heir_ed_focus_regressive }
+	if = { limit = { has_variable = heir_ed_cadet_lessons } remove_variable = heir_ed_cadet_lessons }
+	heir_ed_clear_method = yes
 	# Modifiers
 	if = { limit = { has_modifier = heir_education_innovation_cost } remove_modifier = heir_education_innovation_cost }
 	if = { limit = { has_modifier = heir_education_grace_period } remove_modifier = heir_education_grace_period }

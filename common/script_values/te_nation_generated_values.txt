@@ -116,6 +116,10 @@ te_nation_src_nuclear_order_count = {
 te_nation_src_governance_count = {
 	value = 0
 	if = {
+		limit = { has_modifier = heir_ed_grand_tour_cost }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = heir_ed_ideology_focus_active }
 		add = 1
 	}
@@ -4938,6 +4942,10 @@ te_nation_types_international_count = {
 		add = 1
 	}
 	if = {
+		limit = { has_modifier = heir_ed_grand_tour_cost }
+		add = 1
+	}
+	if = {
 		limit = { has_modifier = imperial_federation_modifier }
 		add = 1
 	}
@@ -5164,6 +5172,10 @@ te_nation_group_standing_count = {
 	}
 	if = {
 		limit = { has_modifier = gp_pro_colonial_policy_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = heir_ed_grand_tour_cost }
 		add = 1
 	}
 	if = {
@@ -5634,6 +5646,10 @@ te_nation_type_country_influence_cost_add_count = {
 	}
 	if = {
 		limit = { has_modifier = gp_pro_colonial_policy_modifier }
+		add = 1
+	}
+	if = {
+		limit = { has_modifier = heir_ed_grand_tour_cost }
 		add = 1
 	}
 	if = {

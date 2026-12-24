@@ -2385,6 +2385,11 @@ algorithmic_mandate_value = {
 	multiply = 5
 	min = -40
 	max = 40
+	# Crown and Algorithm: half, so 2.5 a point up to 20.
+	if = {
+		limit = { te_law_variant_crown_and_algorithm = yes }
+		multiply = 0.5
+	}
 }
 
 # Clamped shift value. Applied after convergence calculation.
