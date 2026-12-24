@@ -83,9 +83,9 @@ DIPLOMACY = {
 		set_relations = { country = c:CZH value = 60 }
 		set_relations = { country = c:YUG value = 70 }
 		set_relations = { country = c:BUL value = 50 }
-		set_relations = { country = c:ROM value = 20 }
+		set_relations = { country = c:ROM value = 50 }
 		set_relations = { country = c:HUN value = 10 }
-		set_relations = { country = c:ALB value = 40 }
+		set_relations = { country = c:ALB value = 55 }
 		set_relations = { country = c:MGL value = 80 }
 		set_relations = { country = c:FIN value = -10 }
 		set_relations = { country = c:TUR value = -60 }

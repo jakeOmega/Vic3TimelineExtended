@@ -1,11 +1,11 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Thirteen test games had run by December 24, 2026, none with a
-crash: the first through 1946, the others to August 1947. In the tenth Britain was asked about India and divided it on
-June 1, 1947 (71 million people in Pakistan), but the AI's United States had formed the North American Union by September
-1946. The AI left such unions alone in the next four, under a block until 1966. The main mod's stricter rules (PR 2992)
-have replaced the block for the regional unions since, so the next game should again end with none. No game has shown yet that Switzerland keeps its
-trade, or that the Eastern bloc holds together.
+What only the game can show about `companions/late_start_1946`. Fourteen test games had run by December 24, 2026, none with a
+crash: the first through 1946, the others to August 1947. India was divided on June 1, 1947 in every game from the tenth
+on. In the tenth the AI's United States formed the North American Union by September 1946; in the next four a block until
+1966 stopped such unions. The main mod's stricter rules (PR 2992) have replaced the block for the regional unions since, so
+the next game should again end with none. In the fourteenth the Eastern bloc held but for Romania and Albania, and no
+empire was freed whole. Switzerland still lost its trade.
 
 ## How to run
 
@@ -56,9 +56,11 @@ beside the real incomes.
 - **Switzerland's trade center** lost its staff in all three games from the eleventh to the thirteenth, even with no need for
   ships, and its GDP in July 1947 was 7M to 12M. It had more jobs than people, so its buildings took each other's workers. The
   build leaves a tenth of the workers free since (`IDLE`); its `staffed` line's `trade` should stay near 8.
-- **The Eastern bloc.** In the same three games the USSR expelled Poland by May 1946 and Mongolia in April, and Romania left:
-  the bloc's cohesion was about 40, below which the AI expels members. `te_late_start_red_army` adds 25 until March 1953.
-  Poland, Romania, Bulgaria and Mongolia should still be members in August 1947.
+- **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
+  the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
+  between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
+  with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. Poland, Romania, Bulgaria, Albania and
+  Mongolia should still be members in August 1947.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
   In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
