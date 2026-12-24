@@ -12,7 +12,7 @@ load order under each combination of the unknowns, `simulate()` says what
 each one does (created, dropped_duplicate, redefined, replaced, injected,
 skipped), and this module replays those steps with the parsed values,
 merging an INJECT the way ModState does (`ParadoxFileParser.merge_data`, so a
-script value appends its steps). With the probed settings that is one ASCII
+script value is replaced). With the probed settings that is one ASCII
 file order with vanilla's files interleaved, bare definitions first (which
 one wins per folder is BARE_DUPLICATE_RULES), then the directives in the
 order `order_for_reading()` gives them. Nothing here restates the order, so
