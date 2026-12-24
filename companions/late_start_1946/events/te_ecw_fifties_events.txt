@@ -102,7 +102,7 @@ te_ecw.65 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if it changed in the days between
 		c:USA ?= this
 		exists = c:RUS
 	}
@@ -372,7 +372,7 @@ te_ecw.69 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [4 calls] holds when queued; cancels if it changed in the days between
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
 		c:FRA ?= { has_variable = te_ecw_pool }
 	}
 
@@ -685,7 +685,7 @@ te_ecw.74 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [3 calls] holds when queued; cancels if it changed in the days between
 		c:PER ?= this
 		is_subject = no
 		te_ecw_oil_is_open = yes
@@ -1059,7 +1059,7 @@ te_ecw.79 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] sent only by the effects that have just seen Stalin dead; cancels if the party no longer rules
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent only by the effects that have just seen Stalin dead; cancels if the party no longer rules
 		c:RUS ?= this
 		is_revolutionary = no
 		OR = {

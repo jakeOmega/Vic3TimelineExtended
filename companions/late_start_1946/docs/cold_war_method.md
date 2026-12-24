@@ -4,8 +4,9 @@ The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockad
 brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
 railroading, sanity checks and alternatives throughout, journal entries where they fit.
 
-Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.63`): the first three chains in
-`te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*` and Korea in `te_ecw_korea_*`. The header of each file in
+Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.90`): the first three chains in
+`te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*`, Korea in
+`te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. The header of each file in
 `common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
 sent, each text exists, and that both contests below run as history did on the script's own figures.
 
@@ -36,6 +37,13 @@ the side ahead gets some prestige.
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |
 | Tito and Stalin (`.40` to `.44`) | March 1948 to 1952, Yugoslavia in the Soviet bloc, **both men alive and ruling** | Yugoslavia or the bloc is gone |
 | Korea (`.45` to `.63`) | April 1948 to 1950, the south an American subject and the north a Soviet one | either Korea is gone, or a subject again |
+| The Soviet bomb (`.64` to `.66`) | **the month after the Soviet program's first device**, on no date at all, if the Americans have one and the two are at peace | each answer |
+| Coal and steel (`.67` to `.71`) | May 1950 to 1953, France free and West Germany (or one Germany) in the west | West Germany says no |
+| Iran's oil (`.72` to `.77`) | March 1951 to 1954, Iran independent and at peace, and the British company still there with wells in Khuzestan | Iran or Britain is a subject or gone, or they are at war; or after four and a half years |
+| Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |
+| The Berlin rising (`.81` to `.83`) | a hundred days after his death, whenever that was, from 1950, with East Germany a Soviet subject | each answer |
+| West Germany's army (`.84` to `.86`) | October 1954 to 1957, NATO standing, West Germany still under American protection | West Germany is no subject, or there is one Germany |
+| Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
@@ -76,8 +84,23 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
   days. A player can offer one from the entry after six months. Each side keeps the states that it holds.
 - Whoever wins takes in the other and becomes Korea (`KOR`). A player of the loser carries on as Korea.
 
+**Iran.** The state's name goes on the wells of Khuzestan, which are taken down and built again because the engine has no
+effect that nationalizes a building; a field of more than 12 levels keeps its owners. The boycott takes 70% of the oil until
+the quarrel is settled. Iran is asked again after ten months, and the United States about a coup after 26, only if Mosaddegh
+is alive and his party governs. A coup works three times in five, and a failed one can make Iran a republic.
+
+**Stalin.** Sending for doctors saves him three times in ten. Whoever follows him is a real person made for it, and matters:
+Beria may offer East Germany for sale. Either Korea offers and takes an armistice more readily once he is dead. The
+Eastern bloc's hold of 1946 (`te_late_start_red_army`) ends when he stops ruling, and at the end of 1960 at the latest.
+
+**1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through
+the start's own invitation, unless France refused.
+
 ## Defaults picked for Jake to change
 
+- The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.
+- The Warsaw Pact is 10 cohesion and a modifier on the bloc that already exists, not a new bloc.
+- Austria's neutrality is a promise with a modifier. Nothing in the engine stops it from joining a bloc later.
 - The Soviet Union takes no land in the Straits quarrel: its worst outcome for Turkey is a treaty of military access.
 - A Czechoslovakia that turns the Communists out may be threatened with a play to change its government. The AI hardly ever
   does it.
@@ -89,7 +112,7 @@ Americans signed a pact with the south. So war comes in most games, and not alwa
 Wikipedia, read on December 24, 2026: [Greek Civil War](https://en.wikipedia.org/wiki/Greek_Civil_War),
 [Marshall Plan](https://en.wikipedia.org/wiki/Marshall_Plan),
 [Berlin Blockade](https://en.wikipedia.org/wiki/Berlin_Blockade). The chains after Berlin are
-written from memory, dates included: the Straits, Prague, Italy, Tito and Korea. Tito's line about loving one's own country
+written from memory, dates included: the Straits, Prague, Italy, Tito, Korea and everything after. Tito's line about loving one's own country
 no less is quoted. Also from memory: the British note of February 21, 1947, the
 $400 million of March 12, and the details of the Long Telegram. The people who speak in the flavor texts are invented, apart from
 Churchill's and Marshall's lines, which are quoted.
@@ -103,3 +126,5 @@ Churchill's and Marshall's lines, which are quoted.
 - Whether the play that opens the Korean War becomes one (`late_start_korea_war`), whether `join_war` brings in the United
   States and China on the right side, and whether `end_play` stops the war for the armistice (`late_start_korea_peace`).
 - Whether `leave_power_bloc` frees Yugoslavia at once, so that `te_ecw.42` and `.43` find it outside.
+- Whether wells built again by effect belong to Iran (`late_start_iran_oil`), and whether the man chosen in `te_ecw.79` rules
+  after `create_character` (`late_start_stalins_heir`).

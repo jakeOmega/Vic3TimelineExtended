@@ -156,6 +156,16 @@ class ColdWarTest(unittest.TestCase):
             weights.append(int(base) + sum(int(n) for limit, n in tilts if any(fact in limit for fact in facts)))
         return weights[1] / sum(weights)
 
+    def test_the_soviet_bomb_follows_the_program(self):
+        before, _ = self.text["pulse"].split("set_global_variable = te_ecw_sent_64")
+        gate = before[before.rindex("limit = {"):]
+        self.assertIn("c:RUS ?= { te_ecw_has_bomb = yes }", gate)
+        self.assertNotIn("game_date", gate)
+
+    def test_stalin_dies_only_if_he_rules(self):
+        self.assertIn("ruler ?= { has_template = te_late_start_RUS_joseph_stalin }", self.events["te_ecw.78"])
+        self.assertIn("kill_character", self.text["effects"].split("te_ecw_stalin_dies = {")[1].split("\n}")[0])
+
     def test_the_italian_vote_follows_the_campaign(self):
         real = self.front_wins("italy_american", "italy_soviet", "campaign ?= 1", "te_ecw_prague", "te_ecw_joined")
         alone = self.front_wins("campaign ?= 3")

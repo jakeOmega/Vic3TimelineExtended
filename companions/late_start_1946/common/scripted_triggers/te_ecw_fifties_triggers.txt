@@ -142,9 +142,3 @@ te_ecw_austria_waits = {
 	NOT = { has_variable = te_ecw_neutral }
 	NOT = { is_in_same_power_bloc = c:USA }
 }
-
-# Any scope
-te_ecw_is_calm = {
-	has_global_variable = te_ecw_tension
-	global_var:te_ecw_tension < 25
-}

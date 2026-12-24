@@ -96,7 +96,6 @@ te_ecw_rebuild_rig = {
 			country = { country = c:PER levels = $N$ }
 		}
 		reserves = 1
-		activate_production_methods = { "pm_combustion_derricks" "pm_medium_well" }
 	}
 }
 
@@ -264,6 +263,17 @@ te_ecw_oil_month = {
 				}
 			}
 			debug_log = "TE_SELF_CHECK OK late_start_iran_oil"
+			# The wells work as they did in 1946: a building made by script starts on its oldest methods
+			c:PER = {
+				every_scope_state = {
+					limit = {
+						state_region = s:STATE_KHUZESTAN
+						has_building = building_oil_rig
+					}
+					te_activate_production_method = { BUILDING = building_oil_rig PM = pm_combustion_derricks }
+					te_activate_production_method = { BUILDING = building_oil_rig PM = pm_medium_well }
+				}
+			}
 		}
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN late_start_iran_oil (the wells of Khuzestan should be the state's)"
