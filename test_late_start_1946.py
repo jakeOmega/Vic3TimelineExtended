@@ -44,6 +44,9 @@ BY_HAND = (
     "common/character_templates/te_meaf46_characters.txt",
     "common/country_definitions/zz_te_meaf46_countries.txt",
     "localization/english/te_meaf46_l_english.yml",
+    "common/character_templates/te_asia46_characters.txt",
+    "common/country_definitions/te_asia46_countries.txt",
+    "localization/english/te_asia46_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (

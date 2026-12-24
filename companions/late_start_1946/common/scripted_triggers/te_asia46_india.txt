@@ -1,0 +1,93 @@
+﻿# India and Pakistan, 1947 to 1949 (docs/asia_method.md)
+
+# Any scope: both govern themselves and are at peace with each other
+te_asia46_two_dominions = {
+	c:HND ?= { te_ls_indep_governs_itself = yes }
+	c:PAK ?= {
+		te_ls_indep_governs_itself = yes
+		NOT = { has_war_with = c:HND }
+	}
+}
+
+te_asia46_dominions_fight = {
+	exists = c:HND
+	c:PAK ?= { has_war_with = c:HND }
+}
+
+# Any scope: the two are at peace, and Kashmir is all India's or shared between them
+te_asia46_kashmir_stands = {
+	te_asia46_two_dominions = yes
+	c:HND ?= { any_scope_state = { state_region = s:STATE_KASHMIR } }
+}
+
+# Any scope: nothing has begun yet
+te_asia46_kashmir_is_open = {
+	te_asia46_kashmir_stands = yes
+	NOT = { has_global_variable = te_asia46_kashmir }
+}
+
+te_asia46_kashmir_contested = {
+	global_var:te_asia46_kashmir ?= 1
+	te_asia46_kashmir_stands = yes
+}
+
+# Any scope: a line can be drawn through it
+te_asia46_kashmir_whole = {
+	exists = c:PAK
+	c:HND ?= { any_scope_state = { state_region = s:STATE_KASHMIR } }
+	c:PAK ?= {
+		NOT = { any_scope_state = { state_region = s:STATE_KASHMIR } }
+	}
+}
+
+# Country scope
+te_asia46_kashmir_party = {
+	OR = {
+		c:HND ?= this
+		c:PAK ?= this
+	}
+}
+
+# Country scope, one of the two: Kashmir has gone to this one, or to the other
+te_asia46_kashmir_is_ours = {
+	OR = {
+		AND = {
+			c:HND ?= this
+			OR = {
+				global_var:te_asia46_kashmir_result ?= 1
+				global_var:te_asia46_kashmir_result ?= 4
+			}
+		}
+		AND = {
+			c:PAK ?= this
+			OR = {
+				global_var:te_asia46_kashmir_result ?= 2
+				global_var:te_asia46_kashmir_result ?= 5
+			}
+		}
+	}
+}
+
+te_asia46_kashmir_is_theirs = {
+	has_global_variable = te_asia46_kashmir_result
+	NOR = {
+		te_asia46_kashmir_is_ours = yes
+		global_var:te_asia46_kashmir_result ?= 3
+		global_var:te_asia46_kashmir_result ?= 6
+	}
+}
+
+# Scope: India
+te_asia46_has_gandhi = {
+	any_scope_character = { has_template = te_late_start_HND_mahatma_gandhi }
+}
+
+te_asia46_india_has_gandhi = {
+	c:HND ?= { te_asia46_has_gandhi = yes }
+}
+
+# Scope: India
+te_asia46_india_holds_hyderabad = {
+	te_ls_indep_governs_itself = yes
+	any_scope_state = { state_region = s:STATE_HYDERABAD }
+}

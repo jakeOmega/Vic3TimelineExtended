@@ -1,0 +1,292 @@
+﻿# Asia, 1946 to 1955 (docs/asia_method.md). Every one is added for a set time
+
+te_asia46_april_election = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_asia46_army_in_the_passes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+}
+
+te_asia46_army_on_the_line = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	building_training_rate_mult = 0.1
+}
+
+te_asia46_balanced_budget = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.2
+	state_tax_collection_mult = 0.05
+	state_construction_mult = -0.05
+	state_lower_strata_standard_of_living_add = -1
+}
+
+te_asia46_budget_by_steps = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.1
+	state_construction_mult = -0.03
+}
+
+te_asia46_camps_and_seed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	state_turmoil_effects_mult = -0.2
+}
+
+te_asia46_constitution_with_a_door = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_asia46_easy_credit = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_loan_interest_rate_mult = 0.25
+	state_construction_mult = 0.05
+}
+
+te_asia46_emergency_powers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 50
+}
+
+te_asia46_emperor_accused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_legitimacy_base_add = -15
+}
+
+te_asia46_end_in_sight = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_asia46_estates_attacked = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	building_group_bg_plantations_throughput_add = -0.1
+	building_group_bg_mining_throughput_add = -0.05
+}
+
+te_asia46_farmers_go_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+	country_military_goods_cost_mult = -0.05
+}
+
+te_asia46_friend_of_neutral_japan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_asia46_general_strike = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.2
+	building_group_bg_manufacturing_throughput_add = -0.1
+}
+
+te_asia46_holiday_for_peace = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+te_asia46_home_guard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	state_conscription_rate_mult = 0.1
+	building_training_rate_mult = 0.1
+}
+
+te_asia46_imposed_constitution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+te_asia46_jungle_brigades = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+}
+
+te_asia46_land_to_the_tiller = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = 0.05
+	state_lower_strata_standard_of_living_add = 1
+}
+
+te_asia46_malay_places = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_asia46_men_out_of_the_jungle = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+
+te_asia46_nation_in_mourning = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+}
+
+te_asia46_new_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.35
+	country_military_goods_cost_mult = 0.1
+}
+
+te_asia46_nizams_writ = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_tax_collection_mult = -0.5
+}
+
+te_asia46_no_soldiers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_military_goods_cost_mult = -0.05
+	country_legitimacy_base_add = 5
+}
+
+te_asia46_old_constitution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = 5
+	state_radicals_from_political_movements_mult = 0.15
+}
+
+te_asia46_one_man_in_charge = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 25
+}
+
+te_asia46_open_for_trade = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.1
+}
+
+te_asia46_orders_shared_out = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+	state_middle_strata_standard_of_living_add = 1
+}
+
+te_asia46_peace_constitution = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 10
+	unit_army_offense_mult = -0.25
+}
+
+te_asia46_peace_in_delhi = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_turmoil_effects_mult = -0.2
+	country_authority_cost_add = 50
+}
+
+te_asia46_plaza_cleared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_asia46_police_reserve = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	building_training_rate_mult = 0.1
+	state_turmoil_effects_mult = -0.1
+}
+
+te_asia46_powers_returned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_authority_add = 25
+}
+
+te_asia46_purged_men_return = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_authority_add = 50
+}
+
+te_asia46_quiet_yards = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+te_asia46_rents_capped = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+	building_group_bg_agriculture_throughput_add = -0.03
+}
+
+te_asia46_roads_closed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_mortality_mult = 0.05
+	state_standard_of_living_add = -1
+}
+
+te_asia46_searches_in_delhi = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_cost_add = 50
+}
+
+te_asia46_soldiers_in_the_villages = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+	state_turmoil_effects_mult = -0.1
+}
+
+te_asia46_special_orders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.1
+	building_group_bg_heavy_industry_throughput_add = 0.1
+}
+
+te_asia46_subversion_law = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	country_authority_add = 50
+	state_radicals_from_political_movements_mult = 0.1
+}
+
+te_asia46_three_parties = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	building_group_bg_plantations_throughput_add = 0.05
+}
+
+te_asia46_troops_come_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.05
+}
+
+te_asia46_trucks_and_blankets = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+te_asia46_trusts_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_middle_strata_standard_of_living_add = 1
+	building_group_bg_heavy_industry_throughput_add = -0.03
+}
+
+te_asia46_volunteers_banned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_cost_add = 50
+	state_turmoil_effects_mult = -0.1
+}
+
+te_asia46_wages_raised = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_lower_strata_standard_of_living_add = 1
+}
+
+te_asia46_watching_the_polls = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 50
+}
+
+te_asia46_works_councils = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_radicals_from_political_movements_mult = -0.15
+	state_construction_mult = -0.03
+}
+
+te_asia46_workshop_of_asia = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.05
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
