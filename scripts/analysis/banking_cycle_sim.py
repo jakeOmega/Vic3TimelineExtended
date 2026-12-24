@@ -3286,9 +3286,10 @@ def advance_exogenous(cfg: Config, state: State, rng: random.Random, month: int)
     # goods prices, an AR(1) log walk feeding cost-push
     state.basket_index *= math.exp(rng.gauss(0, 0.012 / math.sqrt(12)))
 
-    # the optional aggregate stand-in for banking_cycle_events.txt
-    if cfg.event_channel and rng.random() < 1 / 18.0:
-        state.bubble_pressure = max(0.0, min(100.0, state.bubble_pressure + rng.gauss(2, 6)))
+    # the optional aggregate stand-in for banking_cycle_events.txt: a third as
+    # often with twice the bubble since 2026-12-24 (study §31)
+    if cfg.event_channel and rng.random() < 1 / 54.0:
+        state.bubble_pressure = max(0.0, min(100.0, state.bubble_pressure + rng.gauss(4, 12)))
         state.finance_cycle_momentum += rng.gauss(0, 1.0)
 
 
