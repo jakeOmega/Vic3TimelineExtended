@@ -260,6 +260,7 @@ STATES = {
 		add_homeland = cu:platinean
 		add_homeland = cu:sulista
 		add_homeland = cu:guarani
+		add_homeland = cu:brazilian
 	}
 	s:STATE_TUCUMAN = {
 		create_state = {

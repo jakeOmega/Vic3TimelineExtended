@@ -4,7 +4,7 @@ SRN = { # Suriname
 	color = { 103 229 98 }
 	country_type = recognized
 	tier = principality
-	cultures = { amazonian afro_antillean afro_caribbean }
+	cultures = { afro_caribbean hindustani javan cariban }
 	capital = STATE_GUAYANA
 }
 
@@ -12,7 +12,7 @@ GUY = { # Guyana
 	color = { 140 42 75 }
 	country_type = recognized
 	tier = kingdom
-	cultures = { amazonian afro_antillean afro_caribbean }
+	cultures = { afro_caribbean hindustani cariban }
 	capital = STATE_GUAYANA
 }
 
@@ -20,7 +20,7 @@ BLZ = { # Belize
 	color = { 106 42 140 }
 	country_type = recognized
 	tier = principality
-	cultures = { mayan central_american }
+	cultures = { central_american afro_caribbean mayan }
 	capital = STATE_GUATEMALA
 }
 
@@ -28,7 +28,7 @@ TTO = { # Trinidad and Tobago
 	color = { 85 200 150 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean hindustani }
 	capital = STATE_WEST_INDIES
 }
 
@@ -36,7 +36,7 @@ BRB = { # Barbados
 	color = { 229 113 69 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }
 
@@ -44,7 +44,7 @@ KNA = { # Saint Kitts and Nevis
 	color = { 77 78 140 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }
 
@@ -52,7 +52,7 @@ ATG = { # Antigua and Barbuda
 	color = { 102 170 72 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }
 
@@ -60,7 +60,7 @@ DMA = { # Dominica
 	color = { 200 60 144 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean cariban }
 	capital = STATE_WEST_INDIES
 }
 
@@ -68,7 +68,7 @@ LCA = { # Saint Lucia
 	color = { 126 218 229 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }
 
@@ -76,7 +76,7 @@ VCT = { # Saint Vincent and the Grenadines
 	color = { 140 125 60 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }
 
@@ -84,6 +84,6 @@ GRD = { # Grenada
 	color = { 113 51 170 }
 	country_type = recognized
 	tier = city_state
-	cultures = { afro_antillean afro_caribbean }
+	cultures = { afro_caribbean }
 	capital = STATE_WEST_INDIES
 }

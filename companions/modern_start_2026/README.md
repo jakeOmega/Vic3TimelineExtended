@@ -10,8 +10,10 @@ What is in it:
 - **Governments, laws, technology:** `data/nations/`, drafted from nine kinds of government in `data/law_profiles.csv`, with
   technology by income. From memory, to be checked country by country. The game's "unrecognized" type goes to eleven governments
   that few others recognize or that fight for the capital; every other country is recognized.
-- **People and buildings:** `data/economy/`. Country totals are the UN's for 2026 and incomes the IMF's; how people spread
-  within a country follows the 1946 start. Oil and gold are from memory.
+- **People:** `data/people/`, by province from censuses and Eurostat, held to the UN's totals for January 1, 2026, with their
+  cultures and faiths ([docs/population_method.md](docs/population_method.md)) and the UN's ages and sexes for the main mod's
+  census ([docs/ages_method.md](docs/ages_method.md)).
+- **Buildings:** `data/economy/`, from those people and the IMF's incomes. Oil and gold are from memory.
 - **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.
 - **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
   whose euro members adopt the shared currency in February, and a
@@ -29,8 +31,8 @@ as the campaign opens, one in February, three in April 2026) and a census of eve
 (`TE_MODERN_START census`).
 
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
-`build_map.py`, `build_nations.py`, `build_people.py`, `build_economy.py` (about four minutes, on eight processes).
-`VIC3_BASE_GAME` names the game's folder. The tools for companies, services, money, ages and war damage are still copies of the
+`build_map.py`, `build_nations.py`, `build_people.py`, `build_population.py`, `build_ages.py`, `build_economy.py` (about four minutes, on eight processes).
+`VIC3_BASE_GAME` names the game's folder. The tools for companies, services, money and war damage are still copies of the
 1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
