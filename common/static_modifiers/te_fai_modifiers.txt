@@ -4,7 +4,8 @@
 # docs/systems/mod_systems/frontier_ai.md
 # Each is written at full strength. je_frontier_ai declares it with
 # scaling_modifiers_while_active and a value from te_fai_values.txt, so nothing
-# adds or removes one.
+# adds or removes one. te_fai_release_halted alone is timed, from an incident's
+# option.
 # ============================================================================
 
 # At capability / 100.
@@ -32,6 +33,85 @@ te_fai_public_alarm = {
 
 # While the posture is Pause.
 te_fai_research_paused = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_ig_industrialists_approval_add = -2
+}
+
+# A superintelligence under control, shared with the world. Lasting.
+te_fai_use_shared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_research_speed_mult = 0.15
+	country_prestige_mult = 0.15
+	country_diplomatic_reputation_add = 5
+}
+
+# The same, kept as a national advantage. Lasting.
+te_fai_use_advantage = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_research_speed_mult = 0.25
+	country_military_tech_research_speed_mult = 0.25
+	country_prestige_mult = 0.25
+	country_infamy_decay_mult = -0.25
+}
+
+# The same, put to public service. Lasting.
+te_fai_use_service = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_research_speed_mult = 0.15
+	state_standard_of_living_add = 1
+	country_bureaucracy_mult = 0.1
+}
+
+# The first country to do it, for twenty years.
+te_fai_first_superintelligence = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.1
+}
+
+# Another country shares its superintelligence, for ten years.
+te_fai_shared_with_us = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_tech_research_speed_mult = 0.1
+}
+
+# A loss of control under way, at spread / 100.
+te_fai_loss_of_control = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_tax_collection_mult = -0.15
+	state_radicals_from_political_movements_mult = 0.25
+	country_authority_cost_add = 300
+}
+
+# Spread has reached 100: dearer than two years of shutting down.
+te_fai_machine_administration = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.2
+	country_legitimacy_base_add = -15
+	country_tech_research_speed_mult = -0.15
+}
+
+# While the response is Call for Help.
+te_fai_called_for_help = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+
+# While the response is Shut It Down.
+te_fai_shut_it_down = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	building_throughput_add = -0.15
+	country_bureaucracy_mult = -0.1
+}
+
+# Five years after a crisis is contained.
+te_fai_after_the_loss = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_production_tech_research_speed_mult = -0.1
+	country_prestige_mult = -0.05
+}
+
+# Two years after stopping a release to study an incident.
+te_fai_release_halted = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	interest_group_ig_industrialists_approval_add = -2
 }

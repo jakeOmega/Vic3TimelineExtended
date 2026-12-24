@@ -36,6 +36,10 @@ je_frontier_ai = {
 	scripted_button = te_fai_balanced_button
 	scripted_button = te_fai_safety_button
 	scripted_button = te_fai_pause_button
+	scripted_button = te_fai_activate_button
+	scripted_button = te_fai_quiet_button
+	scripted_button = te_fai_help_button
+	scripted_button = te_fai_shut_down_button
 
 	scaling_modifiers_while_active = {
 		modifier = te_fai_frontier_systems
@@ -61,6 +65,66 @@ je_frontier_ai = {
 			value = te_fai_pause_scale
 		}
 	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_use_shared
+		value = {
+			value = te_fai_use_shared_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_use_advantage
+		value = {
+			value = te_fai_use_advantage_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_use_service
+		value = {
+			value = te_fai_use_service_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_first_superintelligence
+		value = {
+			value = te_fai_first_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_shared_with_us
+		value = {
+			value = te_fai_received_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_loss_of_control
+		value = {
+			value = te_fai_crisis_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_machine_administration
+		value = {
+			value = te_fai_administration_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_called_for_help
+		value = {
+			value = te_fai_help_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_shut_it_down
+		value = {
+			value = te_fai_shut_down_scale
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_fai_after_the_loss
+		value = {
+			value = te_fai_scar_scale
+		}
+	}
 
 	on_monthly_pulse = {
 		effect = {
@@ -77,6 +141,39 @@ je_frontier_ai = {
 
 	status_desc = {
 		first_valid = {
+			triggered_desc = {
+				desc = je_frontier_ai_status_administration
+				trigger = {
+					has_variable = te_fai_spread
+					has_variable = te_fai_administration
+				}
+			}
+			triggered_desc = {
+				desc = je_frontier_ai_status_crisis
+				trigger = {
+					has_variable = te_fai_spread
+				}
+			}
+			triggered_desc = {
+				desc = je_frontier_ai_status_in_use
+				trigger = {
+					has_variable = te_fai_use
+				}
+			}
+			triggered_desc = {
+				desc = je_frontier_ai_status_ready
+				trigger = {
+					te_fai_can_activate = yes
+				}
+			}
+			triggered_desc = {
+				desc = je_frontier_ai_status_danger
+				trigger = {
+					te_fai_can_set_posture = yes
+					te_fai_cap_value >= 70
+					te_fai_gap > 45
+				}
+			}
 			triggered_desc = {
 				desc = je_frontier_ai_status_leader
 				trigger = {

@@ -17,7 +17,7 @@ back), merge the player guide text, and work through the in-game checks.
 
 **Files:** `te_fai_*` in `common/` (`scripted_triggers`, `script_values`, `scripted_effects`, `on_actions`,
 `static_modifiers`, `scripted_buttons`, `scripted_progress_bars`, `customizable_localization`, `game_concepts`),
-`common/journal_entries/je_frontier_ai.txt` and `test_te_fai.py`. Every variable is listed at the head of
+`common/journal_entries/je_frontier_ai.txt`, `events/te_fai_events.txt` and `test_te_fai.py`. Every variable is listed at the head of
 `te_fai_effects.txt`.
 
 ## The Monthly Count
@@ -43,6 +43,48 @@ Race, Balanced, Safety First and Pause are the entry's four buttons. A player ch
 country's count picks one (`te_fai_ai_posture`), at most once a year except that a gap of 25 or an alarm of 50 sends it
 to Safety First at once.
 
-The entry declares four scaling modifiers, so nothing adds or removes one: Frontier Systems (at capability ÷ 100),
+The entry declares every modifier but one as a scaling modifier, so nothing adds or removes them. Four are the race's own: Frontier Systems (at capability ÷ 100),
 Falling Behind (from 10 to 50 points behind the best major or great power), Alarm over AI (at alarm ÷ 100) and AI
 Research Paused. Falling Behind is the pressure to race, and alarm is the pressure to slow down.
+
+## Incidents and Warnings
+
+`te_fai_risk_month` runs the month's risks after the count. Events go to players only. A computer country takes its
+answer in the same effect without one.
+
+- **Incidents** (`te_fai_events.1` to `.4`, one drawn at even odds): gap × capability ÷ 1,000 percent a month from
+  capability 20 and a gap of 10, half as much again under Open Weights. Study it (capability −6, control +2, two years of
+  Release Halted), repair it (money, alarm +20) or say nothing (a 40% chance of `.5` within the year, alarm +30 or +45).
+  No answer pays, so an incident is never worth having.
+- **Warnings:** `.6` when the gap reaches 30, `.7` at 45, each once until the gap has been under 25. `te_fai_warned`
+  holds 1 or 2. `.7` also sets `te_fai_grace`, six months in which control can't be lost.
+- **Loss of control** without an activation needs capability 70, a gap over 45, `te_fai_warned` at 2 and the grace
+  over: (gap − 45) ÷ 30 percent a month. The status line quotes the chance.
+- `random` may cut a fraction off a chance, so each roll is 10% outside and ten times the chance inside.
+- `society_technology_events.26` (The Alignment Problem) also moves control or alarm in a country with a program.
+
+## Superintelligence
+
+At capability 100 `te_fai_events.10` asks a player whether to activate the system and for what. It can be put off and
+opened again from the entry's button. The chance that it stays under control is 100 − 2.5 × (gap − 10), so it is certain
+at a gap of 10. If it fails, control is lost.
+
+`te_fai_use` keeps the purpose (1 Shared with the World, 2 A National Advantage, 3 Public Service) and control goes to
+100, which ends every risk. Shared gives each other program 20 control and ten years of A Shared Superintelligence.
+National Advantage costs 25 infamy and 30 relations with each great power, and holds Falling Behind at full for fifteen
+years in major powers without a superintelligence. The first country gets twenty years of prestige. Timed effects are
+kept as months left (`te_fai_tick`), because a revolution's winner inherits variables and no timed modifiers.
+
+A computer country waits for certainty, and takes 70% only while nobody has activated and another stands ready.
+
+## Loss of Control
+
+`te_fai_spread` exists while a crisis runs. It starts at 30 + gap ÷ 2, at most 60, and changes each month by
+2 + 3 × the automated share − control ÷ 50, less 2.5 (Contain Quietly), 3 (Call for Help) or 7 (Shut It Down). Capability
+stops and all effort goes to control. The buttons and the status line show the projected change.
+
+- **At 0** (`te_fai_contained`): capability is halved, control rises by up to 20 and a scar lasts five years.
+- **At 100:** Machine Administration, until spread is 0 again. It is a state and never a game over: Shut It Down brings
+  spread down from any height. The worst case ends within two years.
+- **A computer country** shuts the system down from spread 40, or when a call for help wouldn't bring it down, and keeps
+  it shut to the end.

@@ -17,9 +17,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 VALUES = ROOT / "common/script_values/te_fai_values.txt"
 TRIGGERS = ROOT / "common/scripted_triggers/te_fai_triggers.txt"
+EVENTS = ROOT / "events/te_fai_events.txt"
 EFFECTS = ROOT / "common/scripted_effects/te_fai_effects.txt"
 ENTRY = ROOT / "common/journal_entries/je_frontier_ai.txt"
 MODIFIERS = ROOT / "common/static_modifiers/te_fai_modifiers.txt"
+BUTTONS_FILE = ROOT / "common/scripted_buttons/te_fai_buttons.txt"
 LAWS = ROOT / "common/laws/te_frontier_ai_laws.txt"
 LOC_DIR = ROOT / "localization/english"
 
@@ -177,11 +179,70 @@ class ScriptTest(unittest.TestCase):
         effects = code(EFFECTS)
         cleared = set(re.findall(r"remove_variable = (\w+)", block(effects, "te_fai_clear")))
         written = set(re.findall(r"set_variable = \{ name = (te_fai_\w+)", effects))
-        self.assertEqual(written - cleared - {"te_fai_cap_new", "te_fai_ctl_new"}, set())
+        self.assertEqual(written - cleared - {"te_fai_cap_new", "te_fai_ctl_new", "te_fai_roll"}, set())
 
     def test_the_entry_declares_every_modifier(self):
+        """All but the one an incident's option adds for two years."""
         declared = set(re.findall(r"modifier = (te_fai_\w+)", code(ENTRY)))
-        self.assertEqual(declared, set(re.findall(r"^(te_fai_\w+) = \{", code(MODIFIERS), re.M)))
+        self.assertEqual(declared | {"te_fai_release_halted"},
+                         set(re.findall(r"^(te_fai_\w+) = \{", code(MODIFIERS), re.M)))
+
+    def test_nobody_loses_control_unwarned(self):
+        """The critical warning comes first, then six months, and the month's roll precedes the warnings."""
+        may_lose = block(code(TRIGGERS), "te_fai_can_lose_control")
+        self.assertIn("var:te_fai_warned ?= 2", may_lose)
+        self.assertIn("NOT = { has_variable = te_fai_grace }", may_lose)
+        effects = code(EFFECTS)
+        month = block(effects, "te_fai_risk_month")
+        self.assertLess(month.index("te_fai_lose_control = yes"), month.index("te_fai_warnings = yes"))
+        self.assertRegex(block(effects, "te_fai_warnings"), r"te_fai_grace value = yes days = 180")
+
+    def test_events_go_to_players_only(self):
+        """Every send outside the button and the cover-up's follow-up sits behind is_player."""
+        text = code(EFFECTS)
+        sent = set(re.findall(r"id = (te_fai_events\.\d+)", text + code(BUTTONS_FILE)))
+        self.assertEqual(sent, set(re.findall(r"^(te_fai_events\.\d+) = \{", code(EVENTS), re.M)))
+        for match in re.finditer(r"trigger_event = \{ id = (te_fai_events\.\d+)", text):
+            if match.group(1) == "te_fai_events.5":
+                continue
+            with self.subTest(event=match.group(1)):
+                self.assertIn("is_player = yes", text[:match.start()][-420:])
+
+
+def crisis_months(gap: float, ctl: float, automation: float, answer: str) -> int | None:
+    """Months until spread is 0, or None if it reaches 100 or lasts twenty years."""
+    text = code(VALUES)
+    pressure = 2 + 3 * automation
+    change = -float(re.search(r"subtract = ([\d.]+)", block(text, "te_fai_spread_change_%s" % answer)).group(1))
+    spread, cap = min(60.0, 30 + gap / 2), ctl + gap
+    for month in range(1, 241):
+        spread += pressure - ctl / 50 + change
+        if spread <= 0:
+            return month
+        if spread >= 100:
+            return None
+        ctl = min(100.0, cap + 5, ctl + 0.6 * (0.5 + cap / 100))
+    return None
+
+
+class CrisisTest(unittest.TestCase):
+    def test_the_twin_reads_like_the_script(self):
+        text = code(VALUES)
+        self.assertRegex(block(text, "te_fai_spread_start"), r"te_fai_gap\s+divide = 2\s+add = 30\s+max = 60")
+        self.assertRegex(block(text, "te_fai_spread_pressure"), r"value = 2\s[\s\S]*multiply = 3[\s\S]*divide = 50")
+
+    def test_shutting_down_always_ends_it(self):
+        self.assertLessEqual(crisis_months(72, 28, 1.0, "shut"), 24)
+        self.assertLessEqual(crisis_months(72, 28, 0.0, "shut"), 12)
+
+    def test_calling_for_help_beats_containing_quietly(self):
+        quiet, helped = (crisis_months(50, 50, 0.1, answer) for answer in ("quiet", "help"))
+        self.assertIsNotNone(helped)
+        self.assertTrue(quiet is None or quiet > helped)
+
+    def test_the_activation_chance(self):
+        body = " ".join(block(code(VALUES), "te_fai_activation_chance").split())
+        self.assertEqual(body, "value = te_fai_gap subtract = 10 multiply = -2.5 add = 100 min = 0 max = 100")
 
 
 class TextTest(unittest.TestCase):
@@ -197,6 +258,19 @@ class TextTest(unittest.TestCase):
             line = self.loc["te_fai_set_%s_tt" % name]
             self.assertIn("Capability effort: #v %d%%#!" % round(cap[posture] * 100), line)
             self.assertIn("Control effort: #v %d%%#!" % round(ctl[posture] * 100), line)
+
+    def test_event_lines_quote_the_script(self):
+        effects = code(EFFECTS)
+        study = block(effects, "te_fai_incident_study")
+        self.assertIn("subtract = 6", study)
+        self.assertIn("te_fai_grant_control = { A = 2 }", study)
+        self.assertIn("falls by #v 6#!", self.loc["te_fai_incident_study_tt"])
+        self.assertIn("rises by #v 2#!", self.loc["te_fai_incident_study_tt"])
+        self.assertIn("chance = 40", block(effects, "te_fai_incident_hush"))
+        self.assertIn("#v 40%#!", self.loc["te_fai_incident_hush_tt"])
+        for key, points in re.findall(r"text = (te_fai_\w+_tt)\s+te_fai_add_alarm = \{ A = (\d+) \}", code(EVENTS)):
+            with self.subTest(key=key):
+                self.assertIn("rises by #v %s#!" % points, self.loc[key])
 
     def test_law_lines_quote_the_script(self):
         cap, ctl = law_table(self.values, "te_fai_law_cap"), law_table(self.values, "te_fai_law_ctl")

@@ -72,3 +72,48 @@ te_fai_ai_wants_race = {
 		}
 	}
 }
+
+# --- Risk, activation and the crisis ------------------------------------------
+
+# The postures mean nothing in a crisis or once a superintelligence is at work.
+te_fai_can_set_posture = {
+	te_fai_has_program = yes
+	NOT = { has_variable = te_fai_spread }
+	NOT = { has_variable = te_fai_use }
+}
+
+te_fai_can_have_incident = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 20
+	te_fai_gap >= 10
+}
+
+# Nobody loses control unwarned: the critical warning (te_fai_events.7) sets
+# te_fai_warned to 2 and te_fai_grace for six months.
+te_fai_can_lose_control = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 70
+	te_fai_gap > 45
+	var:te_fai_warned ?= 2
+	NOT = { has_variable = te_fai_grace }
+}
+
+te_fai_can_activate = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 100
+}
+
+# A computer country waits for certainty, and takes a chance of 70% only while
+# nobody has activated one and another country stands ready too.
+te_fai_ai_would_activate = {
+	te_fai_can_activate = yes
+	OR = {
+		te_fai_activation_chance >= 100
+		AND = {
+			te_fai_activation_chance >= 70
+			NOT = { has_global_variable = te_fai_w_first }
+			has_global_variable = te_fai_w_ready
+			global_var:te_fai_w_ready >= 2
+		}
+	}
+}

@@ -88,7 +88,7 @@ twin of the month and checks these figures and their order.
 
 ## 3. What capability and the gap do at home
 
-Four scaled modifiers, each removed and re-added by the pulse, the only site:
+Four scaled modifiers, declared on the journal entry:
 
 - **Frontier Systems**, at capability ÷ 100: production research speed +10%,
   military research speed +10%, prestige +5%.
@@ -120,9 +120,11 @@ No country loses control without having been told, by name, what to change.
    and 49% a year at gap 60 and capability 90. Every incident offers three kinds of
    answer: stop and study (capability −6, control +2), repair it and go on
    (money and alarm +20), or say nothing (free, but a 40% chance it comes out
-   with alarm +45). No answer is worth having an incident for.
+   with alarm +30 to +45). Studying also halts releases for two years (Industrialists −2). No answer is worth having an incident for.
 2. **The Evaluators' Warning**, once each time the gap enters Slipping, and a
    stronger one on entering Critical. An option sets Safety First at once.
+   Carrying on costs alarm: +10, then +20. After the Critical one, control
+   can't be lost for six months.
 3. The journal entry's status line names the band, and at Critical the monthly
    chance of a loss of control.
 
@@ -148,8 +150,8 @@ cost of waiting is that a rival may arrive first.
 | Public Service | technology research speed +15%, standard of living +1, bureaucracy +10% | nothing |
 
 The first country to do it gets a further one-time prize: +10% prestige for
-twenty years. Later ones get the use alone. The capability race is over for a
-country that has activated: its gap no longer grows and it has no incidents.
+twenty years. Later ones get the use alone. The race is over for a
+country that has activated: control goes to 100, so it has no gap and no incidents.
 
 **Loss of control** begins in one of two ways: an activation that fails, or, at
 capability 70 or more with a Critical gap, a monthly chance of (gap − 45) ÷ 30
@@ -163,8 +165,8 @@ the gap, at most 60. Each month it changes by:
 - +2, and up to +3 more by the automated share (Automation Policy's own count),
 - −control ÷ 50,
 - the response, one at a time: **Contain Quietly** −2.5; **Call for Help** −3
-  and a further −0.5 for each helper, up to 6 helpers (it costs prestige and
-  raises alarm); **Shut It Down** −7 (throughput −15%, bureaucracy −10%).
+  and a further −0.5 for each helper, up to 6 helpers (prestige −5%
+  while it is in force); **Shut It Down** −7 (throughput −15%, bureaucracy −10%).
   The entry shows the month's expected change under the response in force.
 
 While it runs, a scaled modifier at spread ÷ 100 takes up to 15% of tax

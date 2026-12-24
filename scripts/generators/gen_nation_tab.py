@@ -379,6 +379,8 @@ NOT_ON_COUNTRY = {
     "sr_ebase_mix_*": "an Extraplanetary Base building",
     # The state's share taken back off each Resort Colony (#1953, sr_resort_state_refresh).
     "sr_resort_state_*": "a Resort Colony building",
+    # Previewed by the activation event's options (te_fai_events.10); the entry declares them.
+    "te_fai_use_*": "je_frontier_ai",
     "te_seabed_long_haul": "a Deep-Sea Mine building (Long-Haul Seabed Operations)",
     "te_seabed_disturbance": "a coastal state (seabed mining disturbance)",
     "te_seabed_sediment_carbon": "a state with a Deep-Sea Mine (sediment carbon)",

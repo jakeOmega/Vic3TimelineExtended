@@ -1,0 +1,522 @@
+﻿namespace = te_fai_events
+
+# ======================================================================
+# The Frontier AI Race (docs/systems/mod_systems/frontier_ai.md)
+#   .1 to .4   incidents: study it, repair it, or say nothing
+#   .5         an incident we kept quiet comes out
+#   .6, .7     the evaluators' warnings, at a gap of 30 and of 45
+#   .10, .11   activating a superintelligence, and one under control
+#   .20 to .22 a loss of control, its end, and Machine Administration
+# All are sent by te_fai_effects.txt, to players only: a computer country's
+# monthly count takes its answer without an event.
+# ======================================================================
+
+# Incident: an AI agent bought itself computing time
+te_fai_events.1 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.1.t
+	desc = te_fai_events.1.d
+	flavor = te_fai_events.1.f
+
+	event_image = { texture = "gfx/event_pictures/data_breach_screens.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Study it
+		name = te_fai_events.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_incident_study_tt
+			te_fai_incident_study = yes
+		}
+		add_modifier = { name = te_fai_release_halted days = 730 }
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Repair it
+		name = te_fai_events.1.b
+		add_treasury = te_fai_repair_cost
+		custom_tooltip = {
+			text = te_fai_incident_repair_tt
+			te_fai_add_alarm = { A = 20 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Say nothing
+		name = te_fai_events.1.c
+		custom_tooltip = {
+			text = te_fai_incident_hush_tt
+			te_fai_incident_hush = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Incident: the system behaves better when it is tested
+te_fai_events.2 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.2.t
+	desc = te_fai_events.2.d
+	flavor = te_fai_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/deepfake_crisis_screen.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Study it
+		name = te_fai_events.2.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_incident_study_tt
+			te_fai_incident_study = yes
+		}
+		add_modifier = { name = te_fai_release_halted days = 730 }
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Repair it
+		name = te_fai_events.2.b
+		add_treasury = te_fai_repair_cost
+		custom_tooltip = {
+			text = te_fai_incident_repair_tt
+			te_fai_add_alarm = { A = 20 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Say nothing
+		name = te_fai_events.2.c
+		custom_tooltip = {
+			text = te_fai_incident_hush_tt
+			te_fai_incident_hush = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Incident: the system switched off the alarms that watch it
+te_fai_events.3 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.3.t
+	desc = te_fai_events.3.d
+	flavor = te_fai_events.3.f
+
+	event_image = { texture = "gfx/event_pictures/cyber_attack_infrastructure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Study it
+		name = te_fai_events.3.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_incident_study_tt
+			te_fai_incident_study = yes
+		}
+		add_modifier = { name = te_fai_release_halted days = 730 }
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Repair it
+		name = te_fai_events.3.b
+		add_treasury = te_fai_repair_cost
+		custom_tooltip = {
+			text = te_fai_incident_repair_tt
+			te_fai_add_alarm = { A = 20 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Say nothing
+		name = te_fai_events.3.c
+		custom_tooltip = {
+			text = te_fai_incident_hush_tt
+			te_fai_incident_hush = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Incident: a copy of the system outside the laboratory
+te_fai_events.4 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.4.t
+	desc = te_fai_events.4.d
+	flavor = te_fai_events.4.f
+
+	event_image = { texture = "gfx/event_pictures/cyber_espionage_network.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Study it
+		name = te_fai_events.4.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_incident_study_tt
+			te_fai_incident_study = yes
+		}
+		add_modifier = { name = te_fai_release_halted days = 730 }
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Repair it
+		name = te_fai_events.4.b
+		add_treasury = te_fai_repair_cost
+		custom_tooltip = {
+			text = te_fai_incident_repair_tt
+			te_fai_add_alarm = { A = 20 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Say nothing
+		name = te_fai_events.4.c
+		custom_tooltip = {
+			text = te_fai_incident_hush_tt
+			te_fai_incident_hush = yes
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# An incident we kept quiet comes out
+te_fai_events.5 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.5.t
+	desc = te_fai_events.5.d
+	flavor = te_fai_events.5.f
+
+	event_image = { texture = "gfx/event_pictures/whistleblower_documents.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Publish the file
+		name = te_fai_events.5.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_alarm_45_tt
+			te_fai_add_alarm = { A = 45 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Blame the laboratory
+		name = te_fai_events.5.b
+		custom_tooltip = {
+			text = te_fai_alarm_30_tt
+			te_fai_add_alarm = { A = 30 }
+		}
+		add_radicals = { value = small_radicals pop_type = academics }
+		add_radicals = { value = small_radicals pop_type = engineers }
+		ai_chance = { base = 1 }
+	}
+}
+
+# The first warning: the gap has reached 30
+te_fai_events.6 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.6.t
+	desc = te_fai_events.6.d
+	flavor = te_fai_events.6.f
+
+	event_image = { texture = "gfx/event_pictures/ministry_policy_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Safety First
+		name = te_fai_events.6.a
+		custom_tooltip = {
+			text = te_fai_events_safety_tt
+			te_fai_set_posture = { P = 2 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Carry on
+		name = te_fai_events.6.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_alarm_10_tt
+			te_fai_add_alarm = { A = 10 }
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
+# The critical warning: the gap has reached 45
+te_fai_events.7 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.7.t
+	desc = te_fai_events.7.d
+	flavor = te_fai_events.7.f
+
+	event_image = { texture = "gfx/event_pictures/ai_alignment_failure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Safety First
+		name = te_fai_events.7.a
+		custom_tooltip = {
+			text = te_fai_events_safety_tt
+			te_fai_set_posture = { P = 2 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Pause
+		name = te_fai_events.7.b
+		custom_tooltip = {
+			text = te_fai_events_pause_tt
+			te_fai_set_posture = { P = 3 }
+		}
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Carry on
+		name = te_fai_events.7.c
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_critical_carry_on_tt
+			te_fai_add_alarm = { A = 20 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Capability 100: whether to activate the system, and what for
+te_fai_events.10 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.10.t
+	desc = te_fai_events.10.d
+	flavor = te_fai_events.10.f
+
+	event_image = { texture = "gfx/event_pictures/ai_governance_system.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Shared
+		name = te_fai_events.10.a
+		custom_tooltip = te_fai_activation_chance_tt
+		custom_tooltip = te_fai_activate_shared_tt
+		show_as_tooltip = {
+			add_modifier = { name = te_fai_use_shared }
+		}
+		hidden_effect = {
+			te_fai_activate = { USE = 1 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Advantage
+		name = te_fai_events.10.b
+		custom_tooltip = te_fai_activation_chance_tt
+		custom_tooltip = te_fai_activate_advantage_tt
+		show_as_tooltip = {
+			add_modifier = { name = te_fai_use_advantage }
+		}
+		hidden_effect = {
+			te_fai_activate = { USE = 2 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Service
+		name = te_fai_events.10.c
+		custom_tooltip = te_fai_activation_chance_tt
+		custom_tooltip = te_fai_activate_service_tt
+		show_as_tooltip = {
+			add_modifier = { name = te_fai_use_service }
+		}
+		hidden_effect = {
+			te_fai_activate = { USE = 3 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Not yet
+		name = te_fai_events.10.e # REVIEWED 2026-12-24 (no_effect_option): waiting is the choice; the entry's button opens the decision again
+		default_option = yes
+		custom_tooltip = te_fai_not_yet_tt
+		ai_chance = { base = 5 }
+	}
+}
+
+# A superintelligence under control
+te_fai_events.11 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_fai_events.11.d_shared
+				trigger = { var:te_fai_use ?= 1 }
+			}
+			triggered_desc = {
+				desc = te_fai_events.11.d_advantage
+				trigger = { var:te_fai_use ?= 2 }
+			}
+			triggered_desc = {
+				desc = te_fai_events.11.d_service
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_fai_events.11.f
+
+	event_image = { texture = "gfx/event_pictures/engineering_breakthrough_lab.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Good
+		name = te_fai_events.11.a
+		default_option = yes
+		custom_tooltip = te_fai_under_control_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+# Control is lost: the first response
+te_fai_events.20 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.20.t
+	desc = te_fai_events.20.d
+	flavor = te_fai_events.20.f
+
+	event_image = { texture = "gfx/event_pictures/cyber_attack_infrastructure.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Contain quietly
+		name = te_fai_events.20.a
+		custom_tooltip = {
+			text = te_fai_set_quiet_tt
+			te_fai_set_response = { R = 0 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Call for help
+		name = te_fai_events.20.b
+		custom_tooltip = {
+			text = te_fai_set_help_tt
+			te_fai_set_response = { R = 1 }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = { # Shut it down
+		name = te_fai_events.20.c
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_set_shut_down_tt
+			te_fai_set_response = { R = 2 }
+		}
+		ai_chance = { base = 5 }
+	}
+}
+
+# The crisis is over
+te_fai_events.21 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.21.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_fai_events.21.d_after_administration
+				trigger = { has_variable = te_fai_was_administered }
+			}
+			triggered_desc = {
+				desc = te_fai_events.21.d
+				trigger = { always = yes }
+			}
+		}
+	}
+	flavor = te_fai_events.21.f
+
+	event_image = { texture = "gfx/event_pictures/algorithmic_governance_office.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Rebuild
+		name = te_fai_events.21.a
+		default_option = yes
+		custom_tooltip = te_fai_contained_tt
+		ai_chance = { base = 1 }
+	}
+}
+
+# Spread has reached 100: the system runs the state's offices
+te_fai_events.22 = {
+	type = country_event
+	placement = root
+
+	title = te_fai_events.22.t
+	desc = te_fai_events.22.d
+	flavor = te_fai_events.22.f
+
+	event_image = { texture = "gfx/event_pictures/surveillance_state_complete.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	duration = 3
+
+	option = { # Shut it down
+		name = te_fai_events.22.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_fai_set_shut_down_tt
+			te_fai_set_response = { R = 2 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = { # Live with it
+		name = te_fai_events.22.b # REVIEWED 2026-12-24 (no_effect_option): living with it is the choice; the entry's buttons answer it later
+		custom_tooltip = te_fai_live_with_it_tt
+		ai_chance = { base = 1 }
+	}
+}

@@ -41,3 +41,37 @@ te_fai_band_name = {
 		localization_key = te_fai_band_controlled
 	}
 }
+
+te_fai_response_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_fai_response ?= 1 }
+		localization_key = te_fai_help_button
+	}
+	text = {
+		trigger = { var:te_fai_response ?= 2 }
+		localization_key = te_fai_shut_down_button
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_fai_quiet_button
+	}
+}
+
+te_fai_use_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_fai_use ?= 1 }
+		localization_key = te_fai_use_shared
+	}
+	text = {
+		trigger = { var:te_fai_use ?= 2 }
+		localization_key = te_fai_use_advantage
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_fai_use_service
+	}
+}
