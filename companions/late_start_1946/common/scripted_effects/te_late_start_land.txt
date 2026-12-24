@@ -1,0 +1,63 @@
+﻿# Land and work as the campaign opens (docs/unemployment_method.md).
+
+# Any scope: the land its owners' technology opens up, for every state region that two or more countries share. The main mod
+# gives a region its land only once one country holds all of it (minor_events_timelineextended.1), because land is added to
+# the whole region at once. In the twenty-first and twenty-second test games Madras, Bombay, Sichuan, Henan, Hamburg's state
+# and some thirty more therefore had a third too little, and between a quarter and two fifths of their workers stood idle.
+# Each part adds what its own land and its owner's technology ask for, noted in the main mod's own variable: when one
+# country comes to hold the region, the main mod starts from the land without it and doesn't add it twice.
+te_late_start_add_split_land = {
+	every_country = {
+		save_scope_as = te_late_start_land_owner
+		every_scope_state = {
+			limit = {
+				NOT = { has_variable = arable_land_added }
+				state_region = {
+					any_scope_state = {
+						NOT = { owner = scope:te_late_start_land_owner }
+					}
+				}
+			}
+			set_variable = {
+				name = te_late_start_land_due
+				value = te_late_start_split_land
+			}
+		}
+	}
+	# After all are worked out, since what one part adds the others share
+	every_country = {
+		every_scope_state = {
+			limit = { has_variable = te_late_start_land_due }
+			if = {
+				limit = { var:te_late_start_land_due > 0 }
+				state_region = { add_arable_land = PREV.te_late_start_split_land_due }
+			}
+			set_variable = {
+				name = arable_land_added
+				value = var:te_late_start_land_due
+			}
+			remove_variable = te_late_start_land_due
+		}
+	}
+}
+
+# A day later. Madras, shared with French Pondicherry, had 413 in the twenty-second test game, without this
+te_late_start_check_split_land = {
+	s:STATE_MADRAS.region_state:HND ?= {
+		if = {
+			limit = { arable_land > 550 }
+			debug_log = "TE_SELF_CHECK OK late_start_split_land madras=[THIS.ScriptValue('te_late_start_state_land')|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_split_land (te_late_start_add_split_land should have brought British Madras from about 450 units of land to nearly 700) madras=[THIS.ScriptValue('te_late_start_state_land')|0]"
+		}
+	}
+}
+
+# The share of Americans at work or in uniform fell a little from 1946 to 1954, but the main mod's census would raise it from
+# 30 to 34 in 100 within a few years, faster than jobs are made, and the rest become peasants
+te_late_start_hold_american_workforce = {
+	c:USA ?= {
+		add_modifier = { name = te_late_start_home_and_college months = 240 is_decaying = yes }
+	}
+}

@@ -95,7 +95,7 @@ conservative_party = {
 				desc = te_party_conservative_peoples
 				trigger = {
 					c:DEN ?= THIS
-					game_date >= 1915.1.1
+					game_date >= 1916.1.1
 				}
 			}
 			triggered_desc = {
@@ -110,6 +110,17 @@ conservative_party = {
 				trigger = {
 					c:FRA ?= THIS
 					game_date >= 2015.1.1
+					NOR = {
+						has_law_or_variant = law_type:law_monarchy
+						has_law_or_variant = law_type:law_theocracy
+					}
+				}
+			}
+			triggered_desc = {
+				desc = te_party_union_popular_movement
+				trigger = {
+					c:FRA ?= THIS
+					game_date >= 2002.1.1
 					NOR = {
 						has_law_or_variant = law_type:law_monarchy
 						has_law_or_variant = law_type:law_theocracy
@@ -222,7 +233,7 @@ conservative_party = {
 				desc = te_party_democratic_forum
 				trigger = {
 					c:HUN ?= THIS
-					game_date >= 1988.1.1
+					game_date >= 1987.1.1
 					NOT = { has_law_or_variant = law_type:law_single_party_state }
 				}
 			}
