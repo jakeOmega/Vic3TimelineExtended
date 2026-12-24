@@ -71,7 +71,7 @@ agrarian_party = {
 				desc = te_party_centre
 				trigger = {
 					c:SWE ?= THIS
-					game_date >= 1957.1.1
+					game_date >= 1958.1.1
 				}
 			}
 			triggered_desc = {
