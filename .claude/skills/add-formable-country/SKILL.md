@@ -152,7 +152,7 @@ Each play needs five loc keys: `<name>:0`, `<name>_tooltip:0`, `<name>_desc:0`, 
 - Indent each entry with one leading space, format `key:0 "Value"`.
 - Adjective for short tags: `TAG_ADJ:0 "Adjective"`.
 - Long flavored names: `dyn_c_<snake_case>:0` and matching `dyn_c_<snake_case>_adj:0`.
-- A new regional union needs no gating triggers of its own: `te_union_*` and `te_is_major_union_power` in `formable_gating_triggers.txt` take the geographic region's short key as `REGION`. Put `te_union_ai_outranked` in its `ai_will_do` and, for AI initiators, in its unification play, and set its share above what the region's largest country and its small neighbors hold (`test_regional_union_gates.py`). A minor formation needs `capital ?= { is_in_geographic_region = … }` in `potential`, since merged cultures let countries elsewhere qualify, and every region needs a `geographic_region_<x>` loc key for the tooltip.
+- A new regional union needs no gating triggers of its own: `te_union_*` and `te_is_major_union_power` in `formable_gating_triggers.txt` take the geographic region's short key as `REGION`. Put `te_union_ai_outranked` and `te_union_ai_long_partners` in its `ai_will_do` and, for AI initiators, in its unification play, and set its share above what the region's largest country and its small neighbors hold (`test_regional_union_gates.py`). A minor formation needs `capital ?= { is_in_geographic_region = … }` in `potential`, since merged cultures let countries elsewhere qualify, and every region needs a `geographic_region_<x>` loc key for the tooltip.
 - Don't hand-edit `te_formable_countries_l_english.yml` after `organize_loc.py` runs — it sorts alphabetically. Add keys in the file then re-run organize_loc.
 
 ## Standard workflow (do these in order)
