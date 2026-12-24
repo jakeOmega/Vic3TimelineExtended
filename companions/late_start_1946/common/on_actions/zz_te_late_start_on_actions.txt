@@ -608,8 +608,8 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1949.4.20
 				NOT = { has_global_variable = te_late_start_sent_6 }
-				exists = c:USA
 				NOT = { c:RUS ?= { has_war_with = c:USA } }
+				te_late_start_zones_can_join = yes
 			}
 			set_global_variable = te_late_start_sent_6
 			c:USA = { trigger_event = { id = te_late_start.6 popup = yes } }
