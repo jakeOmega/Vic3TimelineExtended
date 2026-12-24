@@ -93,6 +93,12 @@ big ships and flagships, and `data/ship_designs.csv` holds the design each type 
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
 `tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
 
+## Parties
+
+`data/parties.csv` names the parties of 1946 and the interest groups in each, and `tools/build_parties.py` writes them.
+[docs/parties_method.md](docs/parties_method.md) has the rules. Run it again when the main mod's
+`common/parties/zz_te_party_join_weights.txt` changes, because ours replaces it.
+
 ## Culture and famous people
 
 `data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`

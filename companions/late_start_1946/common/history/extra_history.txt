@@ -111,7 +111,7 @@ GLOBAL = {
 	# Russia's in 1917: until a workers' revolution, vanilla lets nobody have a council republic
 	add_to_global_variable_map = { name = first_proletarian_revolution key = s:STATE_INGRIA value = 1917 }
 	set_global_variable = alaska_sold
-	# Only names the parties: without it the Republicans are the Whigs
+	# Vanilla names the American parties by it. Ours come from data/parties.csv
 	set_global_variable = american_civil_war
 	set_global_variable = schleswig_holstein_question_solved
 	set_global_variable = trans_siberian_done

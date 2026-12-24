@@ -28,6 +28,7 @@ What the twenty-second plays first:
 | Stalin gone in the election campaign of September 1949, twice | Vanilla's `election_contextual_events.4` is held off in the USSR until 1953 |
 | The USSR opened a play to annex its own zone of Germany in 1952 (20th) | Nothing yet: once in four long games |
 | American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
+| Britain voted between Whigs and Tories (22nd, seen by Jake) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
 | Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st) | Nothing yet. More people look for work since the start has 30 workers to 100 people |
 
 ## How to run
@@ -50,6 +51,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
+| `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
 | `late_start_power` | The methods that need electricity, which the game turns off as a new game opens, came back ten days in (electric sewing machines in ten American states or more) | Wood, arms and explosives dear, electricity cheap; send `te_late_start.20` again in the first monthly pulse |
 | `late_start_war_damage` | As the campaign opens, the Ruhr, Hiroshima's state and Nagasaki's still have the damage set in history | It is set again on the spot. If `late_start_war_damage_fades` is OK after that, only the message matters |

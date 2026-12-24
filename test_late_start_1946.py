@@ -76,7 +76,8 @@ class MapTablesTest(unittest.TestCase):
 
     def test_game_files_are_current(self):
         outputs = self.build.outputs()
-        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money"):
+        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money",
+                     "build_parties"):
             outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")

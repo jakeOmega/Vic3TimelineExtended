@@ -146,7 +146,8 @@ SPA,Juan,Yagüe,general,1891.11.19,,spanish,,armed_forces,fascist,ruthless;exper
 SWE,King,Gustaf V,ruler,1858.6.16,,swedish,,landowners,moderate,honorable;elder,SVEALAND,state_leaders_1946,King since 1907
 SWE,Crown Prince,Gustaf Adolf,heir,1882.11.11,,swedish,,landowners,moderate,tolerant;erudite,SVEALAND,,
 SWE,Per Albin,Hansson,ig_leader,1885.10.28,,swedish,,trade_unions,reformer,tactful;expert_political_operator,SCANIA,,Social Democratic prime minister
-SWE,Bertil,Ohlin,ig_leader,1899.4.23,,swedish,,intelligentsia,liberal_leader,innovative;erudite,SCANIA,,Economist and leader of the Liberals
+SWE,Östen,Undén,ig_leader,1886.8.25,,swedish,,intelligentsia,reformer,erudite;experienced_diplomat,SVEALAND,,"Foreign minister, a Social Democrat and professor of law"
+SWE,Bertil,Ohlin,ig_leader,1899.4.23,,swedish,,petty_bourgeoisie,liberal_leader,innovative;erudite,SCANIA,,Economist and leader of the Liberals
 SWE,Helge,Jung,general,1886.3.23,,swedish,,armed_forces,moderate,innovative;experienced_defensive_strategist,SCANIA,,Supreme commander
 SWI,Karl,Kobelt,ruler;ig_leader,1891.8.1,,alemannic,,industrialists,moderate,meticulous;engineer,EAST_SWITZERLAND,state_leaders_1946,"President of the Confederation for 1946 and head of the military department, a Radical"
 SWI,Ernst,Nobs,ig_leader,1886.7.14,,alemannic,,trade_unions,reformer,honorable;basic_political_operator,WEST_SWITZERLAND,,First Social Democrat in the Federal Council

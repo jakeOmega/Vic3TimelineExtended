@@ -165,6 +165,7 @@ CHARACTERS = {
 		create_character = { template = te_late_start_SWE_king_gustaf_v }
 		create_character = { template = te_late_start_SWE_crown_prince_gustaf_adolf }
 		create_character = { template = te_late_start_SWE_per_albin_hansson }
+		create_character = { template = te_late_start_SWE_osten_unden }
 		create_character = { template = te_late_start_SWE_bertil_ohlin }
 	}
 	c:SWI ?= {
