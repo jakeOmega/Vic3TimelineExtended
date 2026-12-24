@@ -523,17 +523,19 @@ ch_effect_disable_cultural_protectionism = {
 #
 # The ORDER of the checks is part of the classification: a country that fits
 # several families is the first one it reaches. A council republic under
-# Anarchy is Anarchist. A Corporate State that is also
-# an Ethnostate is Fascist, and so is a one-party Ethnostate with a Command
+# Anarchy is Anarchist, and one that votes and has no Command Economy is
+# Socialist. A Corporate State that is also
+# an autocratic Ethnostate is Fascist, and so is a one-party Ethnostate with a Command
 # Economy (Communist splits round Fascist: council republics before it, one-party
 # command economies run by communists after; a Command Economy run by the rest
 # of the left is Socialist). Cultural Citizenship, a common starting law, is
 # Fascist in a one-party state unless the left runs it, and under Autocracy
 # only when fascists run it, so a left-wing planner and an absolute monarchy
 # that keep it are Communist or Socialist and Absolutist Monarchist (Ancestral
-# Citizenship makes any of them Fascist); a Technocracy under a monarch is
-# Technocratic, but a theocracy with State Religion under Technocracy is
-# Theocratic; a junta with State Religion is Reactionary; a constitutional
+# Citizenship under Autocracy, one party or fascists makes any of them Fascist,
+# and an elected government that keeps it is not); a Technocracy under a
+# monarch is Technocratic, but a theocracy under Technocracy is
+# Theocratic; a one-party or autocratic republic is Reactionary; a junta with State Religion is Reactionary; a constitutional
 # monarchy with universal suffrage is Constitutional Monarchist, not Liberal.
 # Every law test is has_law_or_variant, so Bakufu and Neo-Absolutism count as
 # Autocracy.
@@ -555,7 +557,18 @@ ch_set_political_model = {
 		limit = { has_law_or_variant = law_type:law_anarchy }
 		set_variable = { name = ch_model value = 2 }
 	}
-	# Communist / Vanguardist: a council republic not under Anarchy. A one-party
+	# Socialist / Cooperative, first branch: a council republic that votes
+	# (te_holds_elections; Anarchy is taken above) and does not plan its economy
+	# (owner, 2026-12-24). Before Fascist, as a council republic is never that.
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_council_republic
+			te_holds_elections = yes
+			NOT = { has_law_or_variant = law_type:law_command_economy }
+		}
+		set_variable = { name = ch_model value = 5 }
+	}
+	# Communist / Vanguardist: any other council republic. A one-party
 	# command economy is the second Communist branch, after Fascist, so an
 	# Ethnostate one-party state that also plans its economy stays Fascist, and
 	# so does a National Supremacy one that the left does not run.
@@ -563,7 +576,9 @@ ch_set_political_model = {
 		limit = { has_law_or_variant = law_type:law_council_republic }
 		set_variable = { name = ch_model value = 1 }
 	}
-	# Fascist / Ethnonationalist: Ancestral Citizenship (Ethnostate), or Cultural
+	# Fascist / Ethnonationalist: Ancestral Citizenship (Ethnostate) under
+	# Autocracy, in a one-party state or run by fascists (the law alone is not
+	# enough: owner, 2026-12-24), or Cultural
 	# Citizenship (National Supremacy) in a one-party state not run by the
 	# left (ch_government_led_by_the_left), or Cultural Citizenship under
 	# Autocracy run by fascists (ch_government_led_by_fascists). The rest fall
@@ -572,7 +587,14 @@ ch_set_political_model = {
 	else_if = {
 		limit = {
 			OR = {
-				has_law_or_variant = law_type:law_ethnostate
+				AND = {
+					has_law_or_variant = law_type:law_ethnostate
+					OR = {
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_single_party_state
+						ch_government_led_by_fascists = yes
+					}
+				}
 				AND = {
 					has_law_or_variant = law_type:law_national_supremacy
 					has_law_or_variant = law_type:law_single_party_state
@@ -619,25 +641,20 @@ ch_set_political_model = {
 		set_variable = { name = ch_model value = 5 }
 	}
 	# Theocratic / Religious: before Technocratic, since experts (or machines)
-	# under a theocracy only administer it
+	# under a theocracy only administer it. No State Religion test: the law
+	# consistency walk leaves no Theocracy without it.
 	else_if = {
-		limit = {
-			has_law_or_variant = law_type:law_theocracy
-			has_law_or_variant = law_type:law_state_religion
-		}
+		limit = { has_law_or_variant = law_type:law_theocracy }
 		set_variable = { name = ch_model value = 8 }
 	}
 	# Technocratic: rule by experts, or by the mod's algorithmic successor. The
 	# governance principles that say whose the state is keep their identity
-	# (owner, 2026-12-24): Council Republic and Corporate State are taken above;
-	# a Theocracy or a Neocameralist state is never Technocratic, and one no
+	# (owner, 2026-12-24): Council Republic, Corporate State and Theocracy are
+	# taken above; a Neocameralist state is never Technocratic, and one no
 	# other branch takes is Mixed / Other.
 	else_if = {
 		limit = {
-			NOR = {
-				has_law_or_variant = law_type:law_theocracy
-				has_law_or_variant = law_type:law_neocameralism
-			}
+			NOT = { has_law_or_variant = law_type:law_neocameralism }
 			OR = {
 				has_law_or_variant = law_type:law_technocracy
 				has_law_or_variant = law_type:law_algorithmic_governance
@@ -722,6 +739,23 @@ ch_set_political_model = {
 			}
 		}
 		set_variable = { name = ch_model value = 11 }
+	}
+	# Reactionary / Authoritarian, second branch: a one-party or autocratic
+	# republic no earlier branch took (owner, 2026-12-24). After the juntas, so
+	# a military government of a republic stays a junta.
+	else_if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_direct_democracy
+			}
+			OR = {
+				has_law_or_variant = law_type:law_autocracy
+				has_law_or_variant = law_type:law_single_party_state
+			}
+		}
+		set_variable = { name = ch_model value = 9 }
 	}
 	# Republican: a republic that is not (yet) a liberal democracy
 	else_if = {

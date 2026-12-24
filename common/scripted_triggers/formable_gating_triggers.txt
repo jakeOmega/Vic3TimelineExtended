@@ -8,18 +8,25 @@
 # below replace the rank gate with world-state conditions so the unification
 # only fires when it would feel earned, not whenever the rank check passes.
 #
-# Three load-bearing conditions per regional union (EU/AFU/UNA/INM/EAF/DAR):
-#   1. External rank pressure — at least one external great power that is
-#      globally top-3, i.e. a real outside force the region would unify
-#      *against*. (A rank-8 external GP is not real pressure.)
-#   2. Bloc / alliance saturation — every major regional constituent is
-#      already in ROOT's power bloc, alliance, defensive pact, or customs
-#      union. Rivals don't unify; aligned partners do.
-#   3. Absence of intra-region rivalry / active war between ROOT and any
-#      major regional constituent.
+# Load-bearing conditions of the twelve regional unions (te_union_*, by REGION):
+#   1. External rank pressure: at least one great power from outside the region
+#      is globally top-3, i.e. a real outside force the region would unify
+#      *against*. (A rank-8 external GP is not real pressure.) The AI asks more:
+#      an outside great power with more prestige than its own
+#      (te_union_ai_outranked), so the world's first power doesn't merge with
+#      its neighbors. Players aren't held to that.
+#   2. Bloc / alliance saturation: every regional constituent is already in
+#      ROOT's power bloc, alliance, defensive pact, or customs union. Rivals
+#      don't unify; aligned partners do.
+#   3. No rivalry or war between ROOT and any regional constituent.
 #
-# `is_major_<region>_power` is dynamic (capital state in the region +
-# country_rank >= major_power), so the trigger composition survives
+# A constituent (te_is_union_constituent) is a major power, or an independent
+# minor power, with its capital in the region. Counting major powers alone left
+# 2 and 3 with nobody to check around a lone regional giant: the AI's United
+# States absorbed Mexico and Central America as soon as it had the technology
+# (owner, 2026-12-24). Another country's minor subject is left out, since it
+# has no diplomacy of its own to align. Candidates need major power rank
+# (te_is_major_union_power). Both read the capital and rank, so they survive
 # formed countries and shifting borders.
 #
 # UNE (United Earth) gates differently — there is no external bloc to be
@@ -28,38 +35,6 @@
 # leads a power bloc that contains essentially all great powers (≤1 GP
 # remains outside), plus alignment / no-rivalry checks against all other
 # great powers.
-
-# === Constituency: "major <region> power" =====================================
-
-is_major_european_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_united_europe }
-}
-
-is_major_african_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_united_africa }
-}
-
-is_major_north_american_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_united_north_america }
-}
-
-is_major_intermarium_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_intermarium }
-}
-
-is_major_east_african_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_east_african_federation }
-}
-
-is_major_dar_al_islam_power = {
-	country_rank >= rank_value:major_power
-	capital = { is_in_geographic_region = geographic_region_dar_al_islam }
-}
 
 # === Shared helpers ============================================================
 
@@ -89,180 +64,6 @@ is_at_friction_with_root = {
 # same as a bare any_country and may make the engine count every country
 # instead of stopping at the first match, and the external-pressure tests
 # check the global top 3 before great-power rank.
-
-# === EU (European Union) ======================================================
-
-eu_formation_external_pressure = {
-	# At least one non-European great power sits in the global top-3.
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_european_power = yes }
-	}
-}
-
-eu_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_european_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-eu_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_european_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
-
-# === AFU (African Union) ======================================================
-
-afu_formation_external_pressure = {
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_african_power = yes }
-	}
-}
-
-afu_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_african_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-afu_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_african_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
-
-# === UNA (United North America) ==============================================
-
-una_formation_external_pressure = {
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_north_american_power = yes }
-	}
-}
-
-una_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_north_american_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-una_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_north_american_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
-
-# === INM (Intermarium) ========================================================
-
-inm_formation_external_pressure = {
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_intermarium_power = yes }
-	}
-}
-
-inm_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_intermarium_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-inm_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_intermarium_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
-
-# === EAF (East African Federation) ============================================
-
-eaf_formation_external_pressure = {
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_east_african_power = yes }
-	}
-}
-
-eaf_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_east_african_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-eaf_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_east_african_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
-
-# === DAR (Dar-Al-Islam / Caliphate) ===========================================
-# Pan-Islamic union. The Islamic-state-religion requirement (in country_formation
-# `possible`) decides eligibility; these three decide whether world conditions
-# warrant unification — same shape as EU/AFU. Internal-rivalry friction is the
-# load-bearing one here (Sunni-Shia, Arab-Persian, Turkish-Arab tensions all
-# read as rivalry/war between major Muslim powers).
-
-dar_formation_external_pressure = {
-	any_country = {
-		global_country_ranking <= 3
-		country_rank >= rank_value:great_power
-		NOT = { is_major_dar_al_islam_power = yes }
-	}
-}
-
-dar_formation_bloc_aligned = {
-	NOT = {
-		any_country = {
-			is_major_dar_al_islam_power = yes
-			NOT = { is_aligned_with_root = yes }
-		}
-	}
-}
-
-dar_formation_no_internal_rivalry = {
-	NOT = {
-		any_country = {
-			is_major_dar_al_islam_power = yes
-			is_at_friction_with_root = yes
-		}
-	}
-}
 
 # === UNE (United Earth) =======================================================
 # WW3 not used as a gate (optional content per user). The supermajority gate
@@ -426,13 +227,24 @@ te_is_north_american_capable_union = {
 	}
 }
 
-# === Later regional unions (SAM, SEU, LTU, WAF, EAU, ATU) =====================
+# === The regional unions (AFU, EUN, UNA, INM, EAF, DAR, SAM, SEU, LTU, WAF, EAU, ATU) ===
 #
-# The three conditions above, for any region. REGION is the geographic region's
-# short key, so a new union needs no triggers of its own.
+# REGION is the geographic region's short key, so a new union needs no triggers
+# of its own.
 
+# Who may be a candidate.
 te_is_major_union_power = {
 	country_rank >= rank_value:major_power
+	capital = { is_in_geographic_region = geographic_region_$REGION$ }
+}
+
+# Whose alignment and friendship a union needs.
+te_is_union_constituent = {
+	country_rank >= rank_value:minor_power
+	OR = {
+		country_rank >= rank_value:major_power
+		is_subject = no
+	}
 	capital = { is_in_geographic_region = geographic_region_$REGION$ }
 }
 
@@ -444,10 +256,19 @@ te_union_external_pressure = {
 	}
 }
 
+# AI only: used in ai_will_do, and by the unification plays for AI initiators.
+te_union_ai_outranked = {
+	any_country = {
+		country_rank >= rank_value:great_power
+		prestige > ROOT.prestige
+		NOT = { te_is_major_union_power = { REGION = $REGION$ } }
+	}
+}
+
 te_union_bloc_aligned = {
 	NOT = {
 		any_country = {
-			te_is_major_union_power = { REGION = $REGION$ }
+			te_is_union_constituent = { REGION = $REGION$ }
 			NOT = { is_aligned_with_root = yes }
 		}
 	}
@@ -456,7 +277,7 @@ te_union_bloc_aligned = {
 te_union_no_internal_rivalry = {
 	NOT = {
 		any_country = {
-			te_is_major_union_power = { REGION = $REGION$ }
+			te_is_union_constituent = { REGION = $REGION$ }
 			is_at_friction_with_root = yes
 		}
 	}

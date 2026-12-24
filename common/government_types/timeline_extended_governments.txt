@@ -67,6 +67,26 @@ gov_collective_serene_republic = {
 	}
 }
 
+gov_collective_golden_liberty = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_MARSHAL"
+	female_ruler = "RULER_TITLE_MARSHAL"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_golden = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
 gov_collective_noble_commonwealth = {
 	transfer_of_power = parliamentary_elective
 	new_leader_on_reform_government = yes
@@ -108,6 +128,26 @@ gov_collective_patrician_council = {
 	}
 }
 
+gov_collective_leadership_communist = {
+	transfer_of_power = presidential_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_FIRST_SECRETARY"
+	female_ruler = "RULER_TITLE_TE_FIRST_SECRETARY"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_communist_party = yes
+	}
+
+	on_government_type_change = {
+		change_to_presidential_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_presidential_elective = yes
+	}
+}
+
 gov_direct_democracy_single_party_state = {
 	transfer_of_power = presidential_elective
 	new_leader_on_reform_government = yes
@@ -125,6 +165,27 @@ gov_direct_democracy_single_party_state = {
 	}
 	on_post_government_type_change = {
 		post_change_to_presidential_elective = yes
+	}
+}
+
+gov_collective_administration_greek = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_ARCHON"
+	female_ruler = "RULER_TITLE_TE_ARCHON"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_technocratic = yes
+		te_heritage_greek = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
 	}
 }
 
@@ -158,6 +219,68 @@ gov_collective_free_federation = {
 	possible = {
 		has_law = law_type:law_direct_democracy
 		collective_governance_is_anarchic = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_collective_cantonal_assembly_helvetic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_LANDAMMANN"
+	female_ruler = "RULER_TITLE_TE_LANDAMMANN"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_cantonal = yes
+		collective_governance_is_helvetic = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_collective_cantonal_assembly = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_SPEAKER"
+	female_ruler = "RULER_TITLE_SPEAKER"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_cantonal = yes
+	}
+
+	on_government_type_change = {
+		change_to_parliamentary_elective = yes
+	}
+	on_post_government_type_change = {
+		post_change_to_parliamentary_elective = yes
+	}
+}
+
+gov_direct_democracy_nordic = {
+	transfer_of_power = parliamentary_elective
+	new_leader_on_reform_government = yes
+
+	male_ruler = "RULER_TITLE_TE_LAWSPEAKER"
+	female_ruler = "RULER_TITLE_TE_LAWSPEAKER"
+
+	possible = {
+		has_law = law_type:law_direct_democracy
+		collective_governance_is_popular = yes
+		te_heritage_norse = yes
 	}
 
 	on_government_type_change = {

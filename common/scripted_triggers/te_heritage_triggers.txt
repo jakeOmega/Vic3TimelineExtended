@@ -100,7 +100,8 @@ te_heritage_aramaic = {
 	any_primary_culture = { has_discrimination_trait = language_aramaic }
 }
 
-# Country scope. True if any of the eighteen holds. The generic revival option
+# Country scope. True if any of the eighteen holds, or one of the four revivals without
+# a monument skin (te_langreform_revival_triggers.txt). The generic revival option
 # offers itself only when none does.
 te_heritage_any = {
 	OR = {
@@ -122,5 +123,9 @@ te_heritage_any = {
 		te_heritage_mayan = yes
 		te_heritage_prussian = yes
 		te_heritage_aramaic = yes
+		te_revival_quechua = yes
+		te_revival_polynesian = yes
+		te_revival_tibetan = yes
+		te_revival_northern = yes
 	}
 }

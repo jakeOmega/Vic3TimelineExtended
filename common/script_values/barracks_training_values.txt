@@ -24,6 +24,16 @@ te_commissar_battalion_share_value = {
 	max = 1
 }
 
+# Scope: country. Battalions with chaplains as a share of regular battalions.
+te_chaplain_battalion_share_value = {
+	value = modifier:country_chaplain_battalions_add
+	divide = {
+		value = army_size
+		min = 1
+	}
+	max = 1
+}
+
 # Scope: state. Reserve battalions, for te_reserve_cadre_capacity.
 te_reserve_battalions_value = {
 	value = modifier:state_reserve_battalions_add

@@ -97,7 +97,7 @@ State-Led Language Reform starts a chain of choices. On enactment an event asks
 whether to revive a classical language, build a constructed one or simplify the
 existing tongue. Revival offers the classical language that fits your primary
 culture or state religion (Latin for Romance speakers, Sanskrit for Indo-Aryan
-ones and so on, 18 in all), each with a small bonus of its own. A country with a
+ones and so on, 22 in all), each with a small bonus of its own. A country with a
 Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten years
 under Civic Monolingualism, can also adopt a national script: cheaper schools,
 better access to education and faster assimilation, resented by the Devout. Later
@@ -296,6 +296,13 @@ War.
 | Humanitarian Regulations | Nuclear Weapons | Allies and treaties. +6 diplomatic reputation, the most of any law, so other countries sign treaties with you and back your plays more readily; 10% more of your wounded survive; half the devastation. | Kill rate −0.05; no strategic nuclear strikes |
 | Limited War | Intercontinental Ballistic Missiles | Small wars for limited aims. You gain 25% less infamy, plays escalate 30% slower, battles move war support 20% less either way, the anti-war movement is weaker and devastation falls by three quarters. | War goals in plays you start cost twice the maneuvers, so each play takes fewer states; kill rate −0.05; no nuclear strikes at all |
 
+A monarchy with powerful Landowners or Warrior Caste, and a culture whose warriors
+kept a code, fights by it under Traditional Rules of War: Bushidō (Japanese),
+Kshatriya Dharma (Rajput, Marathi or Nepali), Furusiyya (Turkish, Misri, Mashriqi or
+Bedouin), Pashtunwali (Pashtun) or Adyghe Khabze (Circassian). Armies then lose 10%
+less morale and gain experience only 10% faster, and conquest makes 5% fewer
+radicals. The amendment comes and goes by itself.
+
 Patriotic, Militarist, Fascist and Vanguardist groups and Jingoist leaders favor Total War,
 Traditionalists and Theocrats Traditional Rules of War, Reformers and the Pious
 War Crimes Forbidden, Liberals, Market Liberals and Humanitarians both
@@ -484,7 +491,8 @@ enact no other Bureaucracy law. It dissolves your parties and makes a republic
 an Algorithmic Directorate, or an Algorithmic Commons under [Collective
 Governance](#collective-governance). A theocracy, or a republic that founded the
 Church of the Sacred Machine, becomes a Machine Oracle; a monarchy keeps its own
-government type and succession. Laws pass 50% faster, research runs 10%
+government type and succession, and its crown halves both the Algorithmic Mandate
+and the extra radicals and loyalists described below (Crown and Algorithm). Laws pass 50% faster, research runs 10%
 faster, decrees cost a quarter less and you can run two more companies. It has
 no clout or votes to draw legitimacy from, so it gives 70 legitimacy flat and
 the rest comes from results: the Algorithmic Mandate adds legitimacy while
@@ -762,7 +770,7 @@ included, from 5 levels to 9.
 | Ministry of Religion | Mass Media | State Religion (or a variant) or Freedom of Conscience | +20% conversion, clergy political strength, acceptance of the state religion |
 | Ministry of International Aid | Intergovernmental Organizations | | Strengthens the Ministry of Foreign Affairs, which also costs more; +0.15 UN Authority Target a level (see [What counts toward Policy](10-united-nations.md#what-counts-toward-policy)) |
 
-Five ministries take another name where it fits. The Ministry of War becomes
+Ministries take another name where it fits. The Ministry of War becomes
 the Ministry of Defense once you have Combined Arms, and a Department of War or
 of Defense in a presidential republic. The National Bank is a State Bank under
 State-Owned Banking, and otherwise the Bank of England, the Bank of France, the
@@ -774,7 +782,11 @@ corporate state a Ministry of Corporations, a Directorate of State Security and
 a Ministry of Popular Culture; a presidential republic a Department of Labor
 and a National Intelligence Agency. Propaganda is the Ministry of Guidance in a
 theocracy and the Ministry of Information in a parliamentary or presidential
-republic. The laws keep their names.
+republic. The other ministries do the same by government, faith or country: a
+council republic's Ministry of Science is an Academy of Sciences, an Orthodox
+monarchy's Ministry of Religion a Holy Synod, and Britain's Ministry of Foreign
+Affairs the Foreign Office. The laws keep their names, and a name changes no
+figure.
 
 The Environmental Movement radicalizes while your Ministry of the Environment is
 funded below its cap, or missing once you have researched the Environmental
@@ -900,6 +912,8 @@ repeal it, and the law's tooltip names it before you enact.
 | Oligarchy or Organic Regulation | Patrician Council | Aristocrats and capitalists gain 15% political strength |
 | The same, holding Lazio with Latin revived by State-Led Language Reform | Senatorial Republic | Aristocrats gain 20% political strength and officers 10%; 5% more prestige |
 | The same, with your capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Serene Republic | Capitalists gain 20% political strength and aristocrats 5%; 5% more trade advantage |
+| Oligarchy with Traditional Vassalage, Polish or Lithuanian or holding Mazovia and Lithuania | Golden Liberty | Aristocrats gain 30% political strength; 5 more legitimacy; −5% enactment success |
+| Any voting franchise, with a Federal System or Devolved Administration and Multilingual Federalism | Cantonal Assembly | As Direct Democracy, but movements draw half as much extra support and activity, with no agitator slot; −15% enactment success; 10% more resistance to foreign support for separatists |
 | Algorithmic Governance | Algorithmic Commons | Wealth brings 25% less political strength; political movements are 10% less active |
 
 Under Direct Democracy and Free Federation, a law needs a political movement
@@ -1041,6 +1055,14 @@ authority.
 | Skills | Administrative Focus, Diplomatic Focus, Military Focus | Industrialists, Intelligentsia or Armed Forces approve their own focus; another group objects |
 | Ideology | Progressive Tutors, Conservative Tutors | Intelligentsia and Trade Unions against Devout and Landowners |
 | Faction | Radical Mentors, Moderate Mentors, Regressive Mentors | Radical: Intelligentsia, Rural Folk and Trade Unions against Landowners and Devout; Regressive: Landowners, Devout and Rural Folk against Intelligentsia and Trade Unions; Moderate: Industrialists, Petite Bourgeoisie and Armed Forces, and nobody objects |
+
+Three special courses open to a few monarchies, in place of a skill focus:
+
+| Course | Needs | What differs |
+|---|---|---|
+| Grand Tour (diplomacy) | Ministry of Foreign Affairs, amicable relations with two great powers | Lessons cost no innovation, but the tour takes 50 influence while it lasts |
+| Cadet Corps (command) | Professional Army and the Ministry of War | After one lesson, an even chance that the heir joins the Armed Forces |
+| Classical Examiners (administration) | Confucian state religion or a Sinosphere culture | A slow heir never wastes a lesson; the Intelligentsia approve |
 
 Each successful skill lesson also lowers innovation by 10% for 30 days. Every
 heir has a hidden intelligence from 1 to 5: a bright heir sometimes gains two
