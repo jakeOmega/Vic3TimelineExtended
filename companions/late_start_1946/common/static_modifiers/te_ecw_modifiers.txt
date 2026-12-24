@@ -1,0 +1,248 @@
+﻿# The early Cold War (docs/cold_war_method.md). All are timed but
+# te_ecw_arms_over_the_border, which ends with the war in Greece or with the sender's place in Moscow's camp.
+
+te_ecw_firm_line = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_old_allies = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.05
+}
+
+te_ecw_soldiers_home = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_military_goods_cost_mult = -0.1
+	country_prestige_mult = -0.05
+}
+
+te_ecw_camp_besieged = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_party_unsure = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_turned_inward = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_ecw_talks = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_ecw_parade = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_prestige_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_ahead = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+}
+
+te_ecw_behind = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_ecw_quarrel_settled = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_military_goods_cost_mult = -0.05
+}
+
+te_ecw_army_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.15
+	country_prestige_mult = 0.05
+}
+
+te_ecw_arms_over_the_border = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.1
+	country_prestige_mult = 0.05
+}
+
+te_ecw_burden_put_down = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.03
+}
+
+te_ecw_burden_kept = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_construction_mult = -0.03
+	country_prestige_mult = 0.05
+}
+
+te_ecw_doctrine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_turkish_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.05
+	building_training_rate_mult = 0.1
+}
+
+te_ecw_own_counsel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_ecw_offensive = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.25
+}
+
+te_ecw_greek_coalition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+	state_construction_mult = 0.05
+}
+
+te_ecw_no_terms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_greek_amnesty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.2
+	state_construction_mult = 0.05
+}
+
+te_ecw_greek_camps = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = 10
+	state_turmoil_effects_mult = 0.1
+}
+
+te_ecw_stands_apart = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+}
+
+te_ecw_crete = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	country_prestige_mult = -0.25
+	country_legitimacy_base_add = -10
+}
+
+te_ecw_taxpayers_spared = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_aid_orders = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_manufacturing_throughput_add = 0.02
+}
+
+te_ecw_books_opened = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -10
+}
+
+te_ecw_turned_it_down = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.05
+}
+
+te_ecw_eastern_trade_cut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.1
+}
+
+te_ecw_aid_to_industry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.05
+	building_group_bg_manufacturing_throughput_add = 0.03
+}
+
+te_ecw_aid_to_homes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_standard_of_living_add = 1
+	state_mortality_mult = -0.05
+}
+
+te_ecw_aid_to_debts = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_loan_interest_rate_mult = -0.2
+	country_prestige_mult = 0.05
+}
+
+te_ecw_aid_as_arms = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.05
+	building_training_rate_mult = 0.2
+}
+
+te_ecw_recovered = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	country_prestige_mult = 0.05
+	state_construction_mult = 0.03
+}
+
+te_ecw_new_money = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.1
+	building_group_bg_manufacturing_throughput_add = 0.05
+}
+
+te_ecw_old_money = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.05
+}
+
+te_ecw_eastern_mark = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+}
+
+te_ecw_goods_stopped = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_negative.dds
+	state_trade_capacity_mult = -0.15
+	building_group_bg_manufacturing_throughput_add = -0.05
+}
+
+te_ecw_berlin_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_influence_mult = 0.05
+}
+
+te_ecw_berlin_left = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.1
+}
+
+te_ecw_siege_failed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_ecw_berlin_won = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+}
+
+te_ecw_convoy_turned = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_ecw_lean_winter = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_standard_of_living_add = -1
+}

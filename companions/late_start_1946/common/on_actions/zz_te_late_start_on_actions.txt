@@ -674,6 +674,8 @@ te_late_start_settlements = {
 				NOT = { has_global_variable = te_late_start_sent_10 }
 				has_dlc_feature = power_bloc_features
 				# Nobody founds it against a friend, and after ten years the world has gone its own way
+				# In a world as calm as this it waits until the two powers fall out (te_ecw_effects.txt)
+				te_ecw_is_calm = no
 				game_date < 1956.1.1
 				c:USA ?= {
 					is_subject = no

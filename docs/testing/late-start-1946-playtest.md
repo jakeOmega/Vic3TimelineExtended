@@ -36,6 +36,10 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_rivalry` | In April 1946 the US and the USSR both have the entry "Two Powers", and tension has a level to move toward | `te_ecw_open_rivalry`: the two countries' entries, or `te_ecw_tension_target`, which reads `relations(c:RUS)` in American scope |
+| `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
+| `late_start_aid` | Two months into the Marshall Plan, money has been paid and a member has the entry | Nothing spent: `te_ecw_pay_aid`. No entry: event `te_ecw.16` didn't reach the members |
+| `late_start_berlin` | The airlift has begun, the US has its entry and the USSR the blockade's | `te_ecw_add_entry` |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -117,3 +121,12 @@ beside the real incomes.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.
+- **The early Cold War** (a game to 1952). `TE_LATE_START Greek war`, `American aid begins` and `Berlin` lines give the course.
+  Expect the war in Greece won in 1949, aid in ten countries or more from April 1948, the blockade from June or July 1948
+  to about May 1949, and NATO in between. If the AI's airlift runs dry, raise the weights of `te_ecw_more_aircraft_button`.
+- **Who gets the aid.** Money moves between treasuries every month without a message. The American treasury should fall by
+  about 1.5% of its GDP a year, and the zones should be paid too. Nobody should be paid after February 1952.
+- **The bars.** Each entry's bar should follow its variable from month to month (`te_ecw_show_bar`).
+- **A country gone in the middle.** Greece a subject, one Germany during the blockade, or war between the two powers should
+  each end the entry it concerns, with no more event of that chain.
+- **The armed convoy** (`te_ecw.26`, as the US, pushing on): does the diplomatic play open under the truce of 1946?

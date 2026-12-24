@@ -420,7 +420,13 @@ te_late_start.6 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -10 }
 		}
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 20
+			}
+		}
 	}
 
 	option = {
@@ -486,7 +492,13 @@ te_late_start.7 = {
 			limit = { exists = c:POL }
 			change_relations = { country = c:POL value = -20 }
 		}
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 15
+			}
+		}
 	}
 }
 
@@ -667,7 +679,13 @@ te_late_start.10 = {
 		}
 		te_late_start_offer_pact = { TAG = GBR }
 		te_late_start_offer_pact = { TAG = FRA }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ecw_berlin_result ?= 2 }
+				add = 8
+			}
+		}
 	}
 
 	option = {
@@ -685,7 +703,13 @@ te_late_start.10 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -20 }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 8
+			}
+		}
 	}
 }
 

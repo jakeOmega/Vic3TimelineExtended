@@ -1,0 +1,296 @@
+﻿# The early Cold War (docs/cold_war_method.md). Each wait is a timed variable, which starts with the click.
+
+# ---- The rivalry, for the United States and the Soviet Union ----
+
+te_ecw_talks_button = {
+	name = "te_ecw_talks_button"
+	desc = "te_ecw_talks_button_desc"
+
+	visible = { te_ecw_is_rival = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_talks_wait
+			NOT = { has_variable = te_ecw_talks_held }
+		}
+	}
+
+	ai_chance = {
+		value = 1
+		if = {
+			limit = { te_ecw_tension_at_least = { N = 60 } }
+			add = 10
+		}
+		if = {
+			limit = { var:te_ecw_us_line ?= 2 }
+			add = 10
+		}
+		if = {
+			limit = { has_global_variable = te_ecw_berlin }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_talks_held days = 730 }
+		te_ecw_lower_tension = { BY = 10 }
+		if = {
+			limit = {
+				c:USA ?= this
+				exists = c:RUS
+			}
+			change_relations = { country = c:RUS value = 10 }
+		}
+		else_if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = 10 }
+		}
+		add_modifier = { name = te_ecw_talks months = 12 }
+	}
+}
+
+te_ecw_parade_button = {
+	name = "te_ecw_parade_button"
+	desc = "te_ecw_parade_button_desc"
+
+	visible = { te_ecw_is_rival = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_parade_wait
+			NOT = { has_variable = te_ecw_parade_held }
+		}
+	}
+
+	ai_chance = {
+		value = 2
+		if = {
+			limit = { te_ecw_tension_at_least = { N = 60 } }
+			multiply = 0
+		}
+		if = {
+			limit = { var:te_ecw_us_line ?= 2 }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_parade_held days = 730 }
+		te_ecw_raise_tension = { BY = 5 }
+		if = {
+			limit = {
+				c:USA ?= this
+				exists = c:RUS
+			}
+			change_relations = { country = c:RUS value = -10 }
+		}
+		else_if = {
+			limit = { exists = c:USA }
+			change_relations = { country = c:USA value = -10 }
+		}
+		add_modifier = { name = te_ecw_parade months = 24 }
+	}
+}
+
+# ---- The war in Greece ----
+
+te_ecw_offensive_button = {
+	name = "te_ecw_offensive_button"
+	desc = "te_ecw_offensive_button_desc"
+
+	visible = { te_ecw_greek_war_runs = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_offensive_wait
+			NOT = { has_variable = te_ecw_offensive_held }
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		# The army is ready for one once somebody pays for it
+		if = {
+			limit = { has_global_variable = te_ecw_greece_american }
+			add = 20
+		}
+		if = {
+			limit = { in_default = yes }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_offensive_held days = 365 }
+		custom_tooltip = {
+			text = te_ecw_tt_hold_rises_6
+			change_global_variable = { name = te_ecw_front add = 6 }
+			clamp_global_variable = { name = te_ecw_front min = 0 max = 100 }
+		}
+		add_modifier = { name = te_ecw_offensive months = 6 }
+	}
+}
+
+te_ecw_greek_talks_button = {
+	name = "te_ecw_greek_talks_button"
+	desc = "te_ecw_greek_talks_button_desc"
+
+	visible = { te_ecw_greek_war_runs = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_greek_talks_wait
+			NOT = { has_variable = te_ecw_greek_talks_held }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_war_a_year_old
+			has_global_variable = te_ecw_greek_months
+			global_var:te_ecw_greek_months >= 12
+		}
+		# Neither side talks while it expects to win
+		custom_tooltip = {
+			text = te_ecw_tt_neither_winning
+			has_global_variable = te_ecw_front
+			global_var:te_ecw_front >= 30
+			global_var:te_ecw_front <= 70
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_ecw_greece_american }
+				NOT = { has_global_variable = te_ecw_greece_british }
+			}
+			add = 10
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_greek_talks_held days = 365 }
+		custom_tooltip = te_ecw_tt_greek_talks_open
+		trigger_event = { id = te_ecw.8 days = 7 popup = yes }
+	}
+}
+
+# ---- Berlin ----
+
+te_ecw_more_aircraft_button = {
+	name = "te_ecw_more_aircraft_button"
+	desc = "te_ecw_more_aircraft_button_desc"
+
+	visible = { has_global_variable = te_ecw_lift }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_aircraft_wait
+			NOT = { has_variable = te_ecw_aircraft_sent }
+		}
+		custom_tooltip = {
+			text = te_ecw_tt_lift_not_full
+			has_global_variable = te_ecw_lift
+			global_var:te_ecw_lift < 4
+		}
+	}
+
+	ai_chance = {
+		value = 20
+		if = {
+			limit = {
+				has_global_variable = te_ecw_berlin
+				global_var:te_ecw_berlin < 60
+			}
+			add = 60
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_aircraft_sent days = 75 }
+		custom_tooltip = {
+			text = te_ecw_tt_lift_rises
+			change_global_variable = { name = te_ecw_lift add = 1 }
+		}
+	}
+}
+
+te_ecw_counter_blockade_button = {
+	name = "te_ecw_counter_blockade_button"
+	desc = "te_ecw_counter_blockade_button_desc"
+
+	visible = { has_global_variable = te_ecw_berlin }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_goods_still_cross
+			NOT = { has_global_variable = te_ecw_counter_blockade }
+		}
+	}
+
+	ai_chance = {
+		value = 20
+	}
+
+	effect = {
+		set_global_variable = te_ecw_counter_blockade
+		custom_tooltip = {
+			text = te_ecw_tt_goods_stopped
+			c:GSV ?= { add_modifier = { name = te_ecw_goods_stopped months = 36 } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+	}
+}
+
+te_ecw_harass_button = {
+	name = "te_ecw_harass_button"
+	desc = "te_ecw_harass_button_desc"
+
+	visible = { has_global_variable = te_ecw_lift }
+
+	possible = {
+		custom_tooltip = {
+			text = te_ecw_tt_harass_wait
+			NOT = { has_variable = te_ecw_harass_sent }
+		}
+	}
+
+	ai_chance = {
+		value = 5
+		if = {
+			limit = { te_ecw_tension_at_least = { N = 75 } }
+			multiply = 0
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_ecw_harass_sent days = 270 }
+		custom_tooltip = {
+			text = te_ecw_tt_harass
+			set_global_variable = { name = te_ecw_harass days = 180 }
+			c:USA ?= { trigger_event = { id = te_ecw.23 days = 2 popup = yes } }
+		}
+		te_ecw_raise_tension = { BY = 5 }
+	}
+}
+
+# The AI waits to be asked (te_ecw.24)
+te_ecw_lift_blockade_button = {
+	name = "te_ecw_lift_blockade_button"
+	desc = "te_ecw_lift_blockade_button_desc"
+
+	visible = { has_global_variable = te_ecw_berlin }
+
+	possible = { always = yes }
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = te_ecw_tt_lift_blockade
+			te_ecw_lift_blockade = yes
+		}
+		te_ecw_lower_tension = { BY = 10 }
+	}
+}

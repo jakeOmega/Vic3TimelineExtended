@@ -33,6 +33,7 @@ BY_HAND = (
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
     "localization/english/te_late_start_l_english.yml",
+    "localization/english/te_ecw_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
@@ -81,7 +82,9 @@ class MapTablesTest(unittest.TestCase):
 
     def test_history_written_by_hand_names_countries_on_the_map(self):
         on_map = {tag.rstrip("*") for owners in self.build.ownership().values() for tag in owners}
-        for name in BY_HAND[:-1]:
+        for name in BY_HAND:
+            if name.startswith("localization/"):
+                continue
             text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
             self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
             self.assertEqual(text.count("{"), text.count("}"), name)
