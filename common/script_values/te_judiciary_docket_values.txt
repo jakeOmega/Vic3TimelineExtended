@@ -29,6 +29,8 @@ te_jud_lc_lean = {
 	add = te_jud_lc_t_movement
 	add = te_jud_lc_t_war
 	add = te_jud_lc_t_brief
+	# A whole number, as the card shows it: a lean of -0.3 read "Refused (-0)".
+	round = yes
 }
 
 # The law as it was settled before the case.

@@ -2,7 +2,7 @@
 
 One check on the owner's laptop, about 40 minutes with two loads. It answers:
 
-1. **Does `main` load for a player?** Take the figure with `expansion_cost.py --deployed` (220.8 M tokens at `be103b8`); 222.8 M loaded and 229.7 M hung.
+1. **Does `main` load for a player?** Take the figure with `expansion_cost.py --deployed` (172.0 M tokens at `faae28c`); 222.8 M loaded and 229.7 M hung.
 2. **With the seven switches on, do the new panels draw, and is the log clean?**
 
 Nothing is deployed. The build is a variant folder over the installed mod, and the switches a second one.
@@ -20,7 +20,7 @@ In the QA checkout, clean and on this branch or newer `main`:
     cp docs/testing/probes/new_features_2026_12_24/te_qa_open_je.gui gui/
     python3 -m game_qa doctor
 
-It prints how many files differ and which old ones it emptied. On a laptop mod of `db40442`: 269 and 2.
+It prints how many files differ and which old ones it emptied. On a laptop mod of `db40442` and `main` at `faae28c`: 280 and 2.
 
 ## 1. The load, as a player's (no debug mode, no switches, no harness overlay)
 
@@ -41,10 +41,14 @@ Keep `error.log` and `debug.log` of the run. **If it hung, stop here and report.
 
     P=docs/testing/probes/new_features_2026_12_24
     python3 -m game_qa start --permission "<his words>" --owner-confirmed-busy --slow-load 3 --unresponsive-s 120 --capture \
-      --as GBR --save te_qa_copy_laptoptrial_20261223 \
+      --as GBR \
       --add-mod 'C:\vic3te-data\variants\nf_build' --add-mod 'C:\vic3te-data\variants\nf_switches' \
       --setup nf_prep=$P/nf_prep.txt --setup nf_groups=$P/nf_groups.txt --setup nf_arms=$P/nf_arms.txt --setup nf_case=$P/nf_case.txt \
       --setup nf_queue=$P/nf_queue.txt --setup nf_clear=$P/nf_clear.txt
+
+Without `--save` it makes a new game on the default rules first, so it is two loads. The laptop's old copy
+(`te_qa_copy_laptoptrial_20261223`) is one load, but its rules have no contested colonies and no Private Actors.
+On the laptop's 1920x1200 screen `gui-show` clicks beside the console: open those three entries from the journal instead.
 
 Keep the reply's `gui_load_errors`. Then, paused:
 
@@ -95,3 +99,14 @@ The module queue is checked with the switch on, though it works the same with it
 Real figures for AI capability, haze and colonies; loss of control and superintelligence; what AI countries do with any of it; networks
 abroad; treaties signed; Bitter Peace; a revolution's winner; the switches turned off again; speed late in a game. Each feature's own
 list in `docs/testing/` has the steps.
+
+## Results
+
+**2026-12-24, the laptop, `main` at `2a0c1e3`, on the old copy.** Load 1 reached 1 January 1836 in 7 min 39 s without debug mode
+and quit by itself. Load 2 had no GUI load errors and no new error from the seven features. Drew as they should: the Legislature
+card at both widths, Landmark Cases, Political Violence with one cause, the AI race, Aerosol Injection, the Colonies section, the
+Moon and Titan maps, Resistance. The module queue filled and cleared.
+Mended after it: a lean of "-0", five "-0.0%" lines on the Nation tab, and a self-check (`hc_redirect`) that judged too early.
+Not seen, for want of the rules: the colonies' economy, Colony Exports in the budget, Cultural Hegemony, organizations' causes.
+The principle picker did not open (the bloc has no mandate), so the Shareholder Compact is unseen too.
+Global Warming's 194 nations with a Carbon Tax are the AI answering the 3.2 degrees `nf_prep` sets.

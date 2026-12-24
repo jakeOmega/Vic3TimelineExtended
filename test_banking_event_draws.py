@@ -9,6 +9,7 @@ Banking "Predatory Lending Scandal" was drawn in any phase from the first
 month of the cycle. The engine has nothing to say about any of this, so these
 checks read the script.
 """
+import re
 import unittest
 from pathlib import Path
 
@@ -161,6 +162,38 @@ class BankingVariantModifierTests(unittest.TestCase):
             name = self.loc.split("\n %s:0 \"" % variant, 1)[1].split('"', 1)[0]
             market_name = self.loc.split("\n %s:0 \"" % market, 1)[1].split('"', 1)[0]
             self.assertNotEqual(name, market_name)
+
+
+class BankingFigureTests(unittest.TestCase):
+    """`banking_change_*` hides its number from the tooltip and prints TEXT
+    instead, so a figure changed without its text misinforms the player."""
+
+    SITES = (EVENTS, "events/banking_debt_events.txt", "events/society_technology_events.txt")
+    PREFIX = {"cycle_value": "CYCLE_VALUE", "bubble_pressure": "BUBBLE_PRESSURE", "momentum": "MOMENTUM"}
+
+    def test_the_text_states_the_figure(self):
+        loc = "\n".join(path.read_text(encoding="utf-8-sig")
+                        for path in (ROOT / "localization/english").glob("*.yml"))
+        found = 0
+        for site in self.SITES:
+            script = (ROOT / site).read_text(encoding="utf-8-sig")
+            for kind, add, text in re.findall(
+                    r"banking_change_(cycle_value|bubble_pressure|momentum) = \{ ADD = (\S+) TEXT = (\S+) \}", script):
+                found += 1
+                value = int(add)
+                sign = "MINUS_" if value < 0 else ""
+                self.assertEqual(text, "%s_%s%d_DESC" % (self.PREFIX[kind], sign, abs(value)), site)
+                line = re.search(r"^ %s:0 .*$" % text, loc, re.M)
+                self.assertIsNotNone(line, text)
+                self.assertIn(" %+d#!" % value, line.group(0))
+        self.assertGreater(found, 400)
+
+    def test_events_stay_rare(self):
+        """Doubled figures go with the long cooldown (owner, 2026-12-24)."""
+        script = (ROOT / EFFECTS).read_text(encoding="utf-8-sig")
+        cooldowns = [int(n) for n in re.findall(r"name = banking_event_cooldown value = (\d+)", script)]
+        self.assertGreater(len(cooldowns), 60)
+        self.assertGreaterEqual(min(cooldowns), 54)
 
 
 if __name__ == "__main__":
