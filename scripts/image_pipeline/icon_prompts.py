@@ -1874,6 +1874,9 @@ ICONS: dict[str, dict[str, dict]] = {
         "je_colonial_empire": {"subject": "an empty tan pith helmet resting on a rolled sepia-brown map tied with red cord", "seed": 0},
         "je_covert_warfare": {"subject": "a black-handled dagger lying across a folded dark grey fedora hat", "seed": 0},
         "je_cultural_hegemony": {"subject": "a pair of gold and deep-blue theatre masks, one smiling and one sad, side by side", "seed": 1},
+        # On Covert Warfare's icon until rendered.
+        "je_te_political_violence": {"subject": "a cracked grey stone police shield standing upright behind a single lit red hand lantern", "seed": None,
+                                     "now": f"{_GI}/event_icons/je_covert_warfare.dds"},
         "je_digital_rights": {"subject": "a grey box security camera on a metal wall bracket, beside a closed brass padlock", "seed": 1},
         "je_global_warming": {"subject": "a tall glass thermometer with a bright red liquid column rising to its top and plain unlabelled tick marks, beside a small melting block of pale blue ice", "seed": 0},
         "je_grand_monuments": {"subject": "a tall grey stone obelisk with a golden pyramid tip on a stepped stone base", "seed": 0},
