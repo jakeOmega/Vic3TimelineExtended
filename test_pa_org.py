@@ -103,7 +103,7 @@ DESIGN_BASE = {
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3,
     "movement_positivist": 3, "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
-    "movement_technocratic": 3,
+    "movement_technocratic": 3, "movement_corpocratic": 3,
     "movement_pan_religious": 17,
 }
 DESIGN_LINES = {("union", None): (30, 55, 80), ("vanguard", "vanguard"): (25, 45, 70),
@@ -114,7 +114,7 @@ DESIGN_LINES = {("union", None): (30, 55, 80), ("vanguard", "vanguard"): (25, 45
 class MappingTest(unittest.TestCase):
     def test_every_type_is_mapped_both_ways(self):
         self.assertEqual(set(plan().movements), set(cfg.ORG_ARCHETYPE))
-        self.assertEqual(len(cfg.ORG_ARCHETYPE), 47)
+        self.assertEqual(len(cfg.ORG_ARCHETYPE), 48)
 
     def test_the_state_church_has_none_and_is_never_hosted(self):
         self.assertIsNone(cfg.ORG_ARCHETYPE["movement_religious_majority"])
@@ -172,17 +172,17 @@ class MappingTest(unittest.TestCase):
         self.assertLessEqual(set(cfg.ORG_VOICE_IDEOLOGY), set(plan().ideologies))
         self.assertTrue(all(-5 <= v <= 5 for v in cfg.ORG_VOICE_IDEOLOGY.values()))
 
-    def test_the_debug_host_holds_40(self):
+    def test_the_debug_host_holds_41(self):
         # slice C: the debug host's types keyed by type, and the five slot types, keyed by identity slot (§ 14); slice
         # B2: the cultural majority's joins the first, 38 to 39 (MA_HOST_WAITS empty); the Technocratic Movement,
-        # 39 to 40 (2026-12-04); slice E: the pan-religious type, a sixth slot type (it picks a religion for each
-        # movement)
-        self.assertEqual(len(gen.ma_type_keys(plan())), 40)
+        # 39 to 40 (2026-12-04); the Corpocratic Movement, 40 to 41 (2026-12-24); slice E: the pan-religious type, a
+        # sixth slot type (it picks a religion for each movement)
+        self.assertEqual(len(gen.ma_type_keys(plan())), 41)
         self.assertIn("movement_cultural_majority", gen.ma_type_keys(plan()))
         self.assertIn("movement_technocratic", gen.ma_type_keys(plan()))
         self.assertEqual(len(gen.ma_slot_types(plan())), 6)
         self.assertNotIn("movement_pan_religious", gen.ma_type_keys(plan()))
-        self.assertEqual(len(gen.ma_debug_hosted(plan())), 46)
+        self.assertEqual(len(gen.ma_debug_hosted(plan())), 47)
 
 
 # The movement types' numbers on 2026-12-04, before MOVEMENT_NUMBER_ORDER (the types in key order). A saved ledger line
@@ -216,6 +216,7 @@ class MovementNumberTest(unittest.TestCase):
         self.assertEqual(len(order), len(set(order)), "a type listed twice")
         self.assertEqual(order[45], "movement_technocratic")
         self.assertEqual(order[46], "movement_pan_religious")
+        self.assertEqual(order[47], "movement_corpocratic")
         self.assertLessEqual(set(order), set(plan().movements),
                              "a listed type is gone from the data, which renumbers the types after it")
         self.assertEqual(plan().movements[:len(order)], tuple(order))
@@ -308,8 +309,8 @@ READS = {"te_pa_org_may_found", "te_pa_org_dues_halved", "te_pa_org_upk_sum",
 class GateTest(unittest.TestCase):
     def test_org_built_is_labor_and_the_vanguard_and_the_gate_names_them_alone(self):
         # slice B1: the Union and the Vanguard or paramilitary's sixteen types; slice B2: the seventeenth, the cultural
-        # majority's; slice C: and the National organization's eleven; slice D: and the Reform league's sixteen, the
-        # design's fifteen and the Technocratic Movement (§ 7.1); slice E: the pan-religious type (§ 7.5)
+        # majority's; slice C: and the National organization's eleven; slice D: and the Reform league's seventeen, the
+        # design's fifteen, the Technocratic Movement and the Corpocratic one (§ 7.1); slice E: the pan-religious type (§ 7.5)
         self.assertEqual(cfg.ORG_BUILT, ("movement_labor", *cfg.ORG_VANGUARD_B1, *cfg.ORG_VANGUARD_B2,
                                          *cfg.ORG_NATIONAL_C, *cfg.ORG_REFORM_D, *cfg.ORG_FAITH_E))
         self.assertEqual(cfg.ORG_FAITH_E, ("movement_pan_religious",))
@@ -319,7 +320,7 @@ class GateTest(unittest.TestCase):
         self.assertEqual(len(cfg.ORG_NATIONAL_C), 11)
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "national" for m in cfg.ORG_NATIONAL_C))
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "vanguard" for m in cfg.ORG_VANGUARD_B1))
-        self.assertEqual(len(cfg.ORG_REFORM_D), 16)
+        self.assertEqual(len(cfg.ORG_REFORM_D), 17)
         self.assertTrue(all(cfg.ORG_ARCHETYPE[m][0] == "reform" for m in cfg.ORG_REFORM_D))
         # every type with an organization is built (the state church's has none, § 7.3)
         self.assertEqual(sorted(cfg.ORG_BUILT), sorted(m for m, row in cfg.ORG_ARCHETYPE.items() if row is not None))
