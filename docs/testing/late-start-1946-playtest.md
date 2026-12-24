@@ -145,8 +145,9 @@ beside the real incomes.
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they
   stand empty? If empty, raise `te_late_start_empty_farms`, or move Poles there by script.
-- **China.** `TE_LATE_START China ending=N` says how it ended (the numbers are in `te_late_start_china.txt`). When it comes to
-  war: does it last one to four years, who wins, and does the United States join it? The strengths in
+- **China.** Expect a civil war in about four games of five, mostly by the end of 1948 (`tools/estimate_china.py`); the first
+  version never broke in the sixteenth game. `TE_LATE_START China ending=N` says how it ended (the numbers are
+  in `te_late_start_china.txt`). When it comes to war: does it last one to four years, who wins, and does the United States join it? The strengths in
   `common/static_modifiers/te_late_start_china.txt` are guesses. If the Nationalists still win every game, raise Armed
   Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
   `event te_china_1946.10`, second option, should carry the player over to China. As China during the war,

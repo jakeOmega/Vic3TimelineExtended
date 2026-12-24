@@ -3,6 +3,7 @@
 # te_china_1946_phase         1 the truce, 2 an attack has been ordered, 3 the civil war, 4 over
 # te_china_1946_strain        0 to 100; at 100 the truce fails
 # te_china_1946_truce_months  months until the truce runs out
+# te_china_1946_renewals      how often the truce was given more time
 # te_china_1946_overstretch   0 to 10, how thinly the Nationalist armies are spread
 # te_china_1946_war_months    months of civil war
 # te_china_1946_result        what te_china_1946.30 is to settle: 1 Communists win, 2 Nationalists win, 3 the line held
@@ -20,6 +21,7 @@ te_china_1946_start = {
 		set_global_variable = { name = te_china_1946_phase value = 1 }
 		set_global_variable = { name = te_china_1946_strain value = 30 }
 		set_global_variable = { name = te_china_1946_truce_months value = 6 }
+		set_global_variable = { name = te_china_1946_renewals value = 0 }
 		set_global_variable = { name = te_china_1946_overstretch value = 1 }
 		set_global_variable = { name = te_china_1946_war_months value = 0 }
 		add_contextless_journal_entry = je_te_china_1946_truce
@@ -94,6 +96,7 @@ te_china_1946_ask_other = {
 te_china_1946_renew = {
 	set_global_variable = { name = te_china_1946_phase value = 1 }
 	set_global_variable = { name = te_china_1946_truce_months value = $MONTHS$ }
+	change_global_variable = { name = te_china_1946_renewals add = 1 }
 	remove_global_variable = te_china_1946_asked
 	c:CHI ?= {
 		if = {

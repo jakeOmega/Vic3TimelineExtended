@@ -42,6 +42,20 @@ te_china_1946_is_party = {
 	}
 }
 
+# Country scope, a party
+te_china_1946_is_weaker_party = {
+	OR = {
+		AND = {
+			c:CHI ?= this
+			army_power_projection < c:PCN.army_power_projection
+		}
+		AND = {
+			c:PCN ?= this
+			army_power_projection < c:CHI.army_power_projection
+		}
+	}
+}
+
 # Any scope: the enemy holds at least SHARE of TAG's land, and more of it than TAG holds of OTHER's
 te_china_1946_side_loses = {
 	c:$OTHER$ ?= {
