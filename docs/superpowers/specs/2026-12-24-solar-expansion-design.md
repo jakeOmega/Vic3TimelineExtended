@@ -36,17 +36,26 @@ At base prices the two meet at a freight of about 69%: nearer, Export pays best;
 |---|---|---|---|
 | Caloris Basin | Mercury | 3 | Basin mines / impact science |
 | Rachmaninoff Basin | Mercury | 3 | Volcanic mining / hollows survey |
-| Maat Mons | Venus | 2 | Volcano watch / sulfur chemistry, from a tethered station |
-| Maxwell Montes | Venus | 3 | Metal frost mining / surface laboratories |
+| Maat Mons | Venus | 2 | Volcano watch / sulfur chemistry, from a powered station in the clouds |
+| Maxwell Montes | Venus | 2 | Metal frost mining / surface laboratories |
 | Kraken Mare | Titan | 3 | Shipping / submarine exploration |
 
-Appended to `SITES` as 41 to 45, since saves store the index. Mercury, Venus and Titan become shared worlds as the Moon and Mars are: Defenses, marines and Orbital Yards cover every colony there. No confederations there: two or three sites are too few.
+Appended to `SITES` as 41 to 45, since saves store the index. Both Venus sites are stage 2, as the first is, because a body's launch windows open at one stage. Mercury, Venus and Titan become shared worlds as the Moon and Mars are: Defenses, marines and Orbital Yards cover every colony there. No confederations there: two or three sites are too few.
 
 While off, a dormant site is never drawn, targetable, listed or counted, and holds nothing open. Terraforming's job counts a world's sites in play, and the work done is scaled once when the switch first runs, or finished worlds would lose room. A finished race can be resumed for the new sites, as for the Moon.
+
+When switched on, these texts need the further sites (they state today's 40, or name a world as having one site):
+
+- `concept_solar_colonization`, `space_race_events.158.f` and `je_space_race_widget_reward_solar_colonization`: "forty", "all 40".
+- The Yard Reach concept: it lists Mercury and Venus as places alone, and Kraken Mare belongs with Saturn's. `test_solar_sites.py` fails until it does.
+- `sr_colonization_by_choice_tt` and the Resume Solar Colonization decision's two texts: they give the Moon as the only place left.
+- Events 41 to 45 show the pictures of the first colonies on Mercury, Venus and Titan; own pictures would be better.
 
 ## C. Surface maps
 
 A Surface Maps button under the system map opens a popup: Moon, Mercury, Venus, Mars or Titan over a 960 x 480 map, each site pinned at its real latitude and longitude. A click on a pin fills a strip below with the site's figures and a Target button, which says why when it can't be used; our own colonies open their page. The maps are USGS and NASA mosaics, public domain. Only the shown body's pins are visible.
+
+Built with these choices: the strip is the colony target popup's own row, and the site's hover carries its specializations. Three pins aren't at a feature of their site's name: Mercury's polar base is at Prokofiev, a crater with ice; Titan's first colony is where Huygens landed; the Venus habitat drifts, so its place on the equator is nominal. The first sites on Mercury and Titan are named only "Mercury" and "Titan", which reads oddly beside their neighbors on the map: worth a name each when this is switched on.
 
 ## Not in this
 

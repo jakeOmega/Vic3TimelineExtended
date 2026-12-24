@@ -385,6 +385,8 @@ NOT_ON_COUNTRY = {
     "sr_ebase_mix_*": "an Extraplanetary Base building",
     # The state's share taken back off each Resort Colony (#1953, sr_resort_state_refresh).
     "sr_resort_state_*": "a Resort Colony building",
+    # Previewed by the activation event's options (te_fai_events.10); the entry declares them.
+    "te_fai_use_*": "je_frontier_ai",
     "te_seabed_long_haul": "a Deep-Sea Mine building (Long-Haul Seabed Operations)",
     "te_seabed_disturbance": "a coastal state (seabed mining disturbance)",
     "te_seabed_sediment_carbon": "a state with a Deep-Sea Mine (sediment carbon)",
@@ -736,7 +738,8 @@ NOT_A_ROW = {
 # ---------------------------------------------------------------------------
 
 _STRING_OR_COMMENT = re.compile(r'"[^"\n]*"|#[^\n]*')
-_OPENER = re.compile(r"([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_OPENER = re.compile(r"(?<![\w.:@$-])([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_BRACE = re.compile(r"[{}]")
 _ADD = re.compile(r"\badd_modifier\s*=\s*\{")
 # The bare form, `add_modifier = X`: no duration field, so always permanent.
 _ADD_BARE = re.compile(r"\badd_modifier\s*=\s*(?!\{)([\w$]+)")
@@ -758,13 +761,13 @@ def _strip_comments(text):
 
 def _block_end(text, open_brace):
     depth = 0
-    for i in range(open_brace, len(text)):
-        if text[i] == "{":
+    for m in _BRACE.finditer(text, open_brace):
+        if m.group() == "{":
             depth += 1
-        elif text[i] == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return i
+                return m.start()
     return len(text)
 
 

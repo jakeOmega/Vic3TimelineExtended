@@ -1795,3 +1795,188 @@ space_race_colony_events.40 = {
 		add_loyalists = { value = small_radicals }
 	}
 }
+
+# Colony 41: Mercury - Caloris Basin (the solar expansion)
+space_race_colony_events.41 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_mercury.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_colony_events.41.t
+	desc = space_race_colony_events.41.d
+	flavor = space_race_colony_events.41.f
+
+	duration = 3
+	trigger = { }
+
+	option = {
+		name = space_race_colony_events.41.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Mines across the basin floor
+		sr_site_choose_spec = { MOD = sr_colony_caloris_mining KEY = caloris N = 1 }
+		add_loyalists = { value = small_radicals pop_type = machinists }
+		add_loyalists = { value = small_radicals pop_type = capitalists }
+		add_loyalists = { value = small_radicals }
+	}
+
+	option = {
+		name = space_race_colony_events.41.b
+		ai_chance = { base = 5 }
+		# Drill cores and seismic stations
+		sr_site_choose_spec = { MOD = sr_colony_caloris_impact KEY = caloris N = 2 }
+		add_loyalists = { value = medium_radicals pop_type = academics }
+		add_loyalists = { value = small_radicals }
+	}
+}
+
+# Colony 42: Mercury - Rachmaninoff Basin (the solar expansion)
+space_race_colony_events.42 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_mercury.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_colony_events.42.t
+	desc = space_race_colony_events.42.d
+	flavor = space_race_colony_events.42.f
+
+	duration = 3
+	trigger = { }
+
+	option = {
+		name = space_race_colony_events.42.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Mines in the ash and lava
+		sr_site_choose_spec = { MOD = sr_colony_rachmaninoff_volcanic KEY = rachmaninoff N = 1 }
+		add_loyalists = { value = small_radicals pop_type = machinists }
+		add_loyalists = { value = small_radicals pop_type = capitalists }
+		add_loyalists = { value = small_radicals }
+	}
+
+	option = {
+		name = space_race_colony_events.42.b
+		ai_chance = { base = 5 }
+		# Rovers to the hollows
+		sr_site_choose_spec = { MOD = sr_colony_rachmaninoff_hollows KEY = rachmaninoff N = 2 }
+		add_loyalists = { value = medium_radicals pop_type = academics }
+		add_loyalists = { value = small_radicals }
+	}
+}
+
+# Colony 43: Venus - Maat Mons (the solar expansion)
+space_race_colony_events.43 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_venus_cloud.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_colony_events.43.t
+	desc = space_race_colony_events.43.d
+	flavor = space_race_colony_events.43.f
+
+	duration = 3
+	trigger = { }
+
+	option = {
+		name = space_race_colony_events.43.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Volcano watch
+		sr_site_choose_spec = { MOD = sr_colony_maat_watch KEY = maat_mons N = 1 }
+		add_loyalists = { value = medium_radicals pop_type = academics }
+		add_loyalists = { value = small_radicals }
+	}
+
+	option = {
+		name = space_race_colony_events.43.b
+		ai_chance = { base = 5 }
+		# Chemistry from the sulfur in the clouds
+		sr_site_choose_spec = { MOD = sr_colony_maat_sulfur KEY = maat_mons N = 2 }
+		add_loyalists = { value = small_radicals pop_type = machinists }
+		add_loyalists = { value = small_radicals pop_type = capitalists }
+		add_loyalists = { value = small_radicals }
+	}
+}
+
+# Colony 44: Venus - Maxwell Montes (the solar expansion)
+space_race_colony_events.44 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_venus_cloud.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_colony_events.44.t
+	desc = space_race_colony_events.44.d
+	flavor = space_race_colony_events.44.f
+
+	duration = 3
+	trigger = { }
+
+	option = {
+		name = space_race_colony_events.44.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Mining the metallic frost
+		sr_site_choose_spec = { MOD = sr_colony_maxwell_frost KEY = maxwell_montes N = 1 }
+		add_loyalists = { value = small_radicals pop_type = machinists }
+		add_loyalists = { value = small_radicals pop_type = capitalists }
+		add_loyalists = { value = small_radicals }
+	}
+
+	option = {
+		name = space_race_colony_events.44.b
+		ai_chance = { base = 5 }
+		# Laboratories in the surface's heat and pressure
+		sr_site_choose_spec = { MOD = sr_colony_maxwell_laboratories KEY = maxwell_montes N = 2 }
+		add_loyalists = { value = medium_radicals pop_type = academics }
+		add_loyalists = { value = small_radicals }
+	}
+}
+
+# Colony 45: Titan - Kraken Mare (the solar expansion)
+space_race_colony_events.45 = {
+	type = country_event
+	placement = root
+
+	event_image = { texture = "gfx/event_pictures/colony_titan.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+
+	title = space_race_colony_events.45.t
+	desc = space_race_colony_events.45.d
+	flavor = space_race_colony_events.45.f
+
+	duration = 3
+	trigger = { }
+
+	option = {
+		name = space_race_colony_events.45.a
+		default_option = yes
+		ai_chance = { base = 5 }
+		# Shipping on the sea
+		sr_site_choose_spec = { MOD = sr_colony_kraken_shipping KEY = kraken_mare N = 1 }
+		add_loyalists = { value = small_radicals pop_type = machinists }
+		add_loyalists = { value = small_radicals pop_type = capitalists }
+		add_loyalists = { value = small_radicals }
+	}
+
+	option = {
+		name = space_race_colony_events.45.b
+		ai_chance = { base = 5 }
+		# Submarines under it
+		sr_site_choose_spec = { MOD = sr_colony_kraken_submarine KEY = kraken_mare N = 2 }
+		add_loyalists = { value = medium_radicals pop_type = academics }
+		add_loyalists = { value = small_radicals }
+	}
+}

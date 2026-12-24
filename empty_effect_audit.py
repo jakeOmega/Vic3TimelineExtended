@@ -188,10 +188,12 @@ def parse_tree(text: str) -> tuple[list[Node], dict[int, str]]:
                 continue
             stack.pop()
             node.end_line = _line_of(m.start(), starts)
-            own = list(clean[body_start:m.start()])
-            for a, b in spans:
-                own[a - body_start:b - body_start] = " " * (b - a)
-            own_text = "".join(own)
+            own_text = clean[body_start:m.start()]
+            if "$" in own_text or "[[" in own_text:      # else blanking its blocks can't leave one
+                own = list(own_text)
+                for a, b in spans:
+                    own[a - body_start:b - body_start] = " " * (b - a)
+                own_text = "".join(own)
             node.param = "$" in own_text or "[[" in own_text
             stack[-1][2].append((body_start - 1, m.end()))
             continue

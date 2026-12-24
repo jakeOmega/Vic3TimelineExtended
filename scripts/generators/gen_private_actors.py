@@ -5779,7 +5779,7 @@ TECH_PREAMBLE = """\
 # Scope: a company, its turn (te_pa_do_research), with te_pa_rs_tech the technology and te_pa_rs_steps the grant in
 # research_steps-ths of its base (te_pa_rs_steps_value). Each era's ladder gives the rung's literal progress to the
 # home country, never more than research_share of the era's cost times the laboratory's and the open laws' most
-# (private_actors_config.NUMBERS), and records it in te_pa_rs_amt; te_pa_debug_research_arm / _read are the
+# (private_actors_config.NUMBERS), and records it in te_pa_rs_amt; te_pa_debug_research_arm, _low, _hit and _read are the
 # firm_research self-check's (te_pa_debug_effects.txt), which read has_technology_progress at a quarter and three
 # quarters of the rung.
 """
@@ -5797,20 +5797,24 @@ def render_research(plan: Plan) -> str:
         lines = [f"# Era {era}: research_share of {plan.era_costs[era]} is {_fmt(float(plan.research_base(era)))} "
                  f"at {cfg.NUMBERS['research_steps']} steps.",
                  f"te_pa_gen_research_era_{era} = {{"]
-        for position, steps in enumerate(range(top, 0, -1)):
+        rungs = [(steps, plan.research_amount(era, steps)) for steps in range(top, 0, -1)]
+        rungs = [(steps, amount) for steps, amount in rungs if amount > 0]
+        # The self-check's ladders and verdict go once around the rungs: inside them, each technology's copy of this
+        # effect carried them once a rung.
+        lines += ["\tif = {", f"\t\tlimit = {{ var:te_pa_rs_steps >= {rungs[-1][0]} }}",
+                  "\t\tte_pa_debug_research_arm = { TECH = $TECH$ }"]
+        for position, (steps, amount) in enumerate(rungs):
             keyword = "if" if position == 0 else "else_if"
-            amount = plan.research_amount(era, steps)
-            if amount <= 0:
-                continue
             lines += [
-                f"\t{keyword} = {{",
-                f"\t\tlimit = {{ var:te_pa_rs_steps >= {steps} }}",
-                f"\t\tte_pa_debug_research_arm = {{ TECH = $TECH$ LOW = {amount // 4} }}",
-                f"\t\towner = {{ add_technology_progress = {{ technology = $TECH$ progress = {amount} }} }}",
-                f"\t\tset_variable = {{ name = te_pa_rs_amt value = {amount} }}",
-                f"\t\tte_pa_debug_research_read = {{ TECH = $TECH$ AMT = {amount} HIT = {amount * 3 // 4} }}",
-                "\t}",
+                f"\t\t{keyword} = {{",
+                f"\t\t\tlimit = {{ var:te_pa_rs_steps >= {steps} }}",
+                f"\t\t\tte_pa_debug_research_low = {{ TECH = $TECH$ LOW = {amount // 4} }}",
+                f"\t\t\towner = {{ add_technology_progress = {{ technology = $TECH$ progress = {amount} }} }}",
+                f"\t\t\tset_variable = {{ name = te_pa_rs_amt value = {amount} }}",
+                f"\t\t\tte_pa_debug_research_hit = {{ TECH = $TECH$ AMT = {amount} HIT = {amount * 3 // 4} }}",
+                "\t\t}",
             ]
+        lines += ["\t\tte_pa_debug_research_read = { TECH = $TECH$ }", "\t}"]
         parts.append(_block(lines + ["}"]))
     sector_techs = [plan.research_tech(key) for key in plan.techs]
     find = [

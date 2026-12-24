@@ -1,0 +1,109 @@
+﻿# Political violence: the panel's controls (gui/journal_entry_widgets/te_political_violence_widget.gui;
+# docs/systems/mod_systems/counterterrorism.md). A player's alone: the AI sets both from the entry's pulse
+# (te_ct_ai_look).
+
+te_ct_doctrine_protection_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_ct_doctrine_not_in_force_tt
+			te_ct_is_protection = no
+		}
+	}
+	effect = {
+		custom_tooltip = te_ct_doctrine_protection_desc
+		custom_tooltip = {
+			text = te_ct_doctrine_switch_tt
+			te_ct_set_doctrine = { N = 1 }
+		}
+	}
+}
+
+te_ct_doctrine_intelligence_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_ct_doctrine_not_in_force_tt
+			te_ct_is_intelligence = no
+		}
+	}
+	effect = {
+		custom_tooltip = te_ct_doctrine_intelligence_desc
+		custom_tooltip = {
+			text = te_ct_doctrine_switch_tt
+			te_ct_set_doctrine = { N = 2 }
+		}
+	}
+}
+
+te_ct_doctrine_powers_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_ct_doctrine_not_in_force_tt
+			te_ct_is_powers = no
+		}
+	}
+	effect = {
+		custom_tooltip = te_ct_doctrine_powers_desc
+		custom_tooltip = {
+			text = te_ct_doctrine_switch_tt
+			te_ct_set_doctrine = { N = 3 }
+		}
+	}
+}
+
+te_ct_doctrine_reconciliation_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		custom_tooltip = {
+			text = te_ct_doctrine_not_in_force_tt
+			te_ct_is_reconciliation = no
+		}
+	}
+	effect = {
+		custom_tooltip = te_ct_doctrine_reconciliation_desc
+		custom_tooltip = {
+			text = te_ct_doctrine_switch_tt
+			te_ct_set_doctrine = { N = 4 }
+		}
+	}
+}
+
+te_ct_effort_raise_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_ct_can_raise = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_ct_effort_raise_tt
+			change_variable = { name = te_ct_effort add = 1 }
+		}
+	}
+}
+
+te_ct_effort_lower_sgui = {
+	scope = country
+	is_shown = { always = yes }
+	ai_is_valid = { always = no }
+	is_valid = {
+		te_ct_can_lower = yes
+	}
+	effect = {
+		custom_tooltip = {
+			text = te_ct_effort_lower_tt
+			change_variable = { name = te_ct_effort subtract = 1 }
+		}
+	}
+}

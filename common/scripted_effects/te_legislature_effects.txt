@@ -8,6 +8,7 @@
 #    te_leg_called        an early election was called (200 days)
 #    te_leg_bill          a bill is before the chamber
 #    te_leg_whip, te_leg_stake, te_leg_deals   what was done on this bill
+#    te_leg_debated       The Long Debate has come up on this bill
 #    te_leg_reward, te_leg_loss   the staked confidence's terms, set when staked
 #  Interest-group variables:
 #    te_leg_seats, te_leg_clout   the count's
@@ -45,6 +46,7 @@ te_leg_monthly = {
 				te_leg_ai_work_bill = yes
 			}
 			te_leg_refresh = yes
+			te_leg_roll_debate = yes
 		}
 		else_if = {
 			limit = { has_variable = te_leg_bill }
@@ -159,6 +161,7 @@ te_leg_clear_marks = {
 	remove_variable = te_leg_whip
 	remove_variable = te_leg_stake
 	remove_variable = te_leg_deals
+	remove_variable = te_leg_debated
 	remove_variable = te_leg_reward
 	remove_variable = te_leg_loss
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_whip_cost }
@@ -186,7 +189,11 @@ te_leg_clear_timed = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_debate_cut }
 	every_interest_group = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_threatened }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_amended_against }
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_whipped }
 		remove_modifier_if_exists_effect = { MODIFIER = te_leg_favor }
 	}
@@ -386,6 +393,64 @@ te_leg_ai_consider_dissolving = {
 		random = {
 			chance = 25
 			te_leg_dissolve = yes
+		}
+	}
+}
+
+# ---- The chamber's own events ----
+
+# Country scope, yearly. At most one of the two in a year.
+te_leg_yearly_events = {
+	if = {
+		limit = { te_leg_motion_due = yes }
+		random = {
+			chance = te_leg_motion_chance
+			trigger_event = { id = te_legislature_events.2 popup = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			any_interest_group = { te_leg_restless = yes }
+			any_interest_group = { te_leg_takes_defectors = yes }
+		}
+		random = {
+			chance = 20
+			trigger_event = { id = te_legislature_events.3 }
+		}
+	}
+}
+
+# Country scope, monthly, after the division is refreshed. Once a bill at most.
+te_leg_roll_debate = {
+	if = {
+		limit = { te_leg_debate_due = yes }
+		random = {
+			chance = 5
+			set_variable = te_leg_debated
+			trigger_event = { id = te_legislature_events.4 }
+		}
+	}
+}
+
+# Country scope; scope:te_leg_from and scope:te_leg_to, the two benches.
+te_leg_cross_the_floor = {
+	custom_tooltip = {
+		text = te_leg_cross_effect_tt
+		save_scope_value_as = {
+			name = te_leg_moved
+			value = scope:te_leg_from.te_leg_crossing
+		}
+		scope:te_leg_from = {
+			change_variable = { name = te_leg_seats subtract = scope:te_leg_moved }
+		}
+		scope:te_leg_to = {
+			change_variable = { name = te_leg_seats add = scope:te_leg_moved }
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { te_leg_has_bill = yes }
+			te_leg_refresh = yes
 		}
 	}
 }

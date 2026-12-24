@@ -365,7 +365,7 @@ class LedgerTest(unittest.TestCase):
                     self.assertEqual(files, {"te_rb_effects.txt"}, n)
 
     def test_an_entry_carries_the_actors_kind_and_type(self):
-        self.assertIn("te_pa_ledger_actor_fields = yes", blocks(read(LEDGER_EFFECTS))["te_pa_ledger_add"])
+        self.assertIn("te_pa_ledger_actor_fields = yes", blocks(read(LEDGER_EFFECTS))["te_pa_ledger_write"])
         add = blocks(read(LEDGER_EFFECTS))["te_pa_ledger_actor_fields"]
         self.assertRegex(add, r"else_if = \{\s*limit = \{ scope:te_pa_l_actor \?= \{ te_pa_is_ca = yes \} \}\s*"
                               r"set_variable = \{ name = te_pa_l_akind value = 3 \}\s*"

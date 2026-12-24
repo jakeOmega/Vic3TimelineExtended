@@ -574,7 +574,7 @@ class ValuesTest(unittest.TestCase):
                 self.assertEqual(_block(VALUES, f"sr_eb_grade_{k}").strip(), f"value = {ge.grade_pct(k)}")
                 self.assertIn(f"value = sr_eb_margin_{eg.GROUND[k]} multiply = {100 + ge.grade_pct(k)} divide = 100",
                               _block(VALUES, f"sr_eb_profit_{k}"))
-        self.assertEqual(len(ge.places()), 41)
+        self.assertEqual(len(ge.places()), 46)
         self.assertEqual(ge.serves("near_earth"), f"has_technology_researched = {gss.NEAR_EARTH_TECH}")
         self.assertEqual(ge.room_value("near_earth"), str(gss.NEAR_EARTH_ROOM))
         for s in gss.SITES:
@@ -1334,7 +1334,7 @@ class MonthStructureTest(unittest.TestCase):
         limit = _block(_block(moves, "while"), "limit")
         self.assertIn("local_var:sr_ebm_left > 0", limit)
         self.assertIn(f"local_var:sr_ebm_pass < {ge.MONTH_PASSES}", limit)
-        self.assertEqual(ge.MONTH_PASSES, 42)
+        self.assertEqual(ge.MONTH_PASSES, 47)
         move = _block(EFFECTS, "sr_eb_move_pass")
         self.assertIn("set_local_variable = { name = sr_ebm_n value = { value = local_var:sr_ebm_srcn "
                       "max = local_var:sr_ebm_dstn max = local_var:sr_ebm_left } }", move)
@@ -2235,7 +2235,7 @@ class CustomLocTest(unittest.TestCase):
                          [f"sr_ground_{eg.GROUND[k]}" for k in eg.PLACES])
         self.assertEqual([k for _, i, k in _entries("sr_eb_notice_good_name") if i is not None], list(eg.GOODS))
         self.assertEqual(eg.PLACES[0], "near_earth")
-        self.assertEqual([s.index for s in sorted(gss.SITES, key=lambda s: s.index)], list(range(1, 41)))
+        self.assertEqual([s.index for s in sorted(gss.SITES, key=lambda s: s.index)], list(range(1, 46)))
 
     def test_every_key_the_custom_loc_names_has_loc(self):
         """The mod's loc or vanilla's (Gold is vanilla's name)."""

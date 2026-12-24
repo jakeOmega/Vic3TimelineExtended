@@ -2730,6 +2730,8 @@ types space_race_widget_types
 				elide = right
 				block "page_place" {}
 			}
+			### To its place on its world's map, where the world has one.
+			block "page_map" {}
 			divider_clean = {
 				parentanchor = bottom|left
 				blockoverride "size" {
@@ -6747,6 +6749,168 @@ types space_race_widget_types
 		}
 	}
 
+	### Opens the Surface Maps window (te_sr_surface_popup; solar expansion
+	### design § C): under the system map, and on the page of a colony whose
+	### world has a map. Hidden while te_solar_expansion_on is off.
+	type te_sr_surface_open_button = button {
+		using = default_button
+		size = { 160 28 }
+		tooltip = "je_space_race_widget_surface_open_tt"
+		block "surface_open" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+		}
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 152
+			elide = right
+			using = te_sr_fontsize_row
+			text = "je_space_race_widget_surface_open"
+		}
+	}
+
+	### A world's tab over the map: its icon and name, framed while it is the
+	### one shown.
+	type te_sr_surface_tab = widget {
+		size = { 150 36 }
+
+		button = {
+			using = default_button
+			size = { 100% 100% }
+			block "tab_click" {}
+		}
+		icon = {
+			size = { 24 24 }
+			position = { 10 6 }
+			alwaystransparent = yes
+			block "tab_icon" {}
+		}
+		textbox = {
+			position = { 40 8 }
+			size = { 104 20 }
+			align = left|nobaseline
+			using = te_sr_fontsize_row
+			elide = right
+			alwaystransparent = yes
+			block "tab_label" {}
+		}
+		widget = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+			block "tab_shown_visible" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+		}
+	}
+
+	### A site on a surface map: the system map's marker (te_sr_map_pip, its
+	### blocks filled by the instance) with the site's name beside it on a dark
+	### strip, right of the marker or left of it near the map's right edge.
+	type te_sr_surface_pin = widget {
+		size = { 20 20 }
+		block "pin_place" {}
+
+		widget = {
+			size = { 28 28 }
+			parentanchor = center
+			block "pin_picked_visible" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+		}
+		textbox = {
+			autoresize = yes
+			max_width = 150
+			align = left|nobaseline
+			using = te_sr_fontsize_overview
+			elide = right
+			alwaystransparent = yes
+			block "pin_label" {}
+
+			background = {
+				using = dark_area
+				alpha = 0.6
+			}
+		}
+		te_sr_map_pip = {}
+	}
+
+	### The Surface Maps window's content: a tab a world, the world's map with
+	### its sites (te_sr_surface_maps), and under it the picked site's row, the
+	### colony target popup's own (te_sr_site_row), with its Target button and,
+	### on ours, the arrow to its page. The tabs are 5 x 150 + 4 x 8 = 782.
+	type te_sr_surface_popup_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		minimumsize = { 960 -1 }
+		spacing = 8
+
+		te_sr_surface_tabs = {
+			parentanchor = hcenter
+		}
+		te_sr_surface_maps = {}
+		### One height, whether or not a site is picked.
+		widget = {
+			size = { 960 66 }
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = top|hcenter
+				minimumsize = { 632 -1 }
+
+				te_sr_note = {
+					visible = "[Not( GetVariableSystem.Exists('sr_surface_site') )]"
+					text = "je_space_race_widget_surface_none"
+				}
+				te_sr_surface_site_rows = {}
+			}
+		}
+	}
+
+	### Surface Maps (te_popup = sr_surface; solar expansion design § C): the
+	### Moon, Mercury, Venus, Mars and Titan, each with its sites where they
+	### are. The world shown and the site picked are client-side keys,
+	### sr_surface_body and sr_surface_site, kept when the window closes, so it
+	### opens again where it was. The map's 960, the window's margins (2 x 35),
+	### the list's (2 x 10) and a scrollbar: 1070. Its height holds the tabs,
+	### the map and the row without a scroll.
+	type te_sr_surface_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'sr_surface')]"
+		}
+		blockoverride "popup_title" {
+			text = "je_space_race_widget_surface_open"
+		}
+		blockoverride "popup_size" {
+			size = { 1070 760 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_space_race_solar_colonization_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datacontext = "[GetPlayerJournalEntry('je_space_race_solar_colonization')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					te_sr_surface_popup_body = {}
+				}
+			}
+			te_sr_note = {
+				visible = "[Not( GetScriptedGui('te_window_space_race_solar_colonization_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				text = "je_space_race_widget_tp_gone"
+			}
+		}
+	}
+
 	### One site on the map (te_sr_system_map): a marker by its state, as the
 	### list's row words it (sr_disp_site_<key>: unclaimed, ours, another
 	### power's as its flag, or a red marker while we don't know whose, free,
@@ -6852,7 +7016,7 @@ types space_race_widget_types
 	### 58), and neighbours never share a line. 142 high: icon 4 to 38, names
 	### 40 to 76, markers from 80 (three rows of 20).
 	type te_sr_map_location = widget {
-		size = { 50 142 }
+		size = { 50 145 }
 
 		widget = {
 			size = { 42 42 }
@@ -7014,6 +7178,10 @@ types space_race_widget_types
 					text = "je_space_race_widget_map_key_inbound"
 				}
 			}
+		}
+		te_sr_surface_open_button = {
+			visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+			parentanchor = hcenter
 		}
 	}
 

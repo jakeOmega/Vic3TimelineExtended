@@ -99,7 +99,7 @@ class OsaEval(Eval):
         # and a Criminal Network's Informant Network (Phase 3 step 4a) and a Domestic Investigation add nothing unless
         # the reading says otherwise
         super().__init__(values(), {"te_pa_gen_pv_entr_value": 0, "te_pa_osa_expose_crim_inf_term": 0,
-                                   "te_pa_di_org_term": 0, **env})
+                                   "te_pa_di_org_term": 0, "te_ct_expose_term": 0, **env})
         self.laws = set(laws)
 
     def holds(self, limit) -> bool:

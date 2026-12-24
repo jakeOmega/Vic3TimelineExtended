@@ -117,3 +117,44 @@ te_leg_ai_bill_in_doubt = {
 	enactment_chance > 0.1
 	enactment_chance < 0.5
 }
+
+# Scope: country. The chamber can move no confidence: the government holds under
+# 40% of the seats, six months or more after the count, with no early election
+# already called.
+te_leg_motion_due = {
+	te_leg_sits = yes
+	te_leg_gov_share < 40
+	te_leg_age >= 6
+	in_election_campaign = no
+	NOT = { has_variable = te_leg_called }
+}
+
+# Scope: party. It could take over the government: it has seats, and none of its
+# groups governs now.
+te_leg_can_succeed = {
+	NOT = { is_party_type = revolutionary_party }
+	te_leg_party_seats > 0
+	NOT = { any_member = { is_in_government = yes } }
+}
+
+# Scope: interest group. Some of its members are ready to cross the floor: an
+# unhappy group in government, with 5% of the seats.
+te_leg_restless = {
+	is_in_government = yes
+	ig_approval <= -5
+	te_leg_seat_share >= 5
+}
+
+# Scope: interest group. A bench the crossing members could join.
+te_leg_takes_defectors = {
+	is_in_government = no
+	is_insurrectionary = no
+	var:te_leg_seats ?= { this >= 1 }
+}
+
+# Scope: country. A bill the members could talk to a standstill.
+te_leg_debate_due = {
+	te_leg_has_bill = yes
+	NOT = { has_variable = te_leg_debated }
+	te_leg_noe_share >= 40
+}

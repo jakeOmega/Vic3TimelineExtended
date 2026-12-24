@@ -195,9 +195,13 @@ class MapLayoutTest(unittest.TestCase):
             with self.subTest(site=site.key):
                 usual = (f"EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
                          f"'sr_disp_ss_shown_{site.key}'), '(CFixedPoint)1' )")
-                self.assertIn(f"visible = \"[Or( GetVariableSystem.HasValue('sr_ss_loc', '{site.location}'), And( Not( "
-                              f"GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists("
-                              f"'sr_panel_solar_system_all_open'), {usual} ) ) )]\"", by_key[site.key])
+                listed = (f"Or( GetVariableSystem.HasValue('sr_ss_loc', '{site.location}'), And( Not( "
+                          f"GetVariableSystem.Exists('sr_ss_loc') ), Or( GetVariableSystem.Exists("
+                          f"'sr_panel_solar_system_all_open'), {usual} ) ) )")
+                if gss.in_expansion(site):  # one of the solar expansion's: only while it is on
+                    listed = ("And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue("
+                              f"'sr_disp_expansion_on'), '(CFixedPoint)1' ), {listed} )")
+                self.assertIn(f'visible = "[{listed}]"', by_key[site.key])
         self.assertEqual(system.count("GetVariableSystem.HasValue('sr_ss_loc', "), len(gss.SITES) + len(gss.LOCATIONS))
         self.assertNotIn("sr_ss_loc", _type_body(self.rows, "te_sr_target_picker_rows"))
         section = _type_body(self.gui, "te_sr_sec_solar_system")
@@ -342,7 +346,7 @@ class WorldPeopleTest(unittest.TestCase):
         return m.group(1)
 
     def test_a_world_s_people_are_ours_and_not_occupied(self):
-        self.assertEqual(set(gss.SHARED_WORLDS), {"moon", "mars"})
+        self.assertEqual(set(gss.SHARED_WORLDS), {"moon", "mars", "mercury", "venus", "titan"})
         for w in gss.SHARED_WORLDS:
             with self.subTest(world=w):
                 start = self.values.index(f"\nsr_world_people_{w} = {{") + 1
@@ -371,7 +375,8 @@ class WorldPeopleTest(unittest.TestCase):
                                   self._loc(self.loc, f"je_space_race_widget_world_people_{fmt.lower() if fmt == 'K' else 'n'}_{w}"))
                 # "Our Lunar Population", linking the concept that says what it counts
                 # (the owner, 2026-12-04: no parenthesis in the label)
-                adj = {"moon": "Lunar", "mars": "Martian"}[w]
+                adj = {"moon": "Lunar", "mars": "Martian", "mercury": "Mercurian", "venus": "Venusian",
+                       "titan": "Titanian"}[w]
                 link = f"Our [Concept('concept_sr_planetary_population','{adj} Population')]"
                 self.assertEqual(self._loc(self.loc, f"je_space_race_widget_world_people_label_{w}"), link)
                 self.assertTrue(self._loc(self.loc, f"je_space_race_widget_world_people_{w}").startswith(link))

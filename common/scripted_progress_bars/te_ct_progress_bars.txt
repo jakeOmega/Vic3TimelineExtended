@@ -1,0 +1,35 @@
+﻿# Political violence's three meters (docs/systems/mod_systems/counterterrorism.md), set each month from the country's
+# variables (je_te_political_violence).
+
+te_ct_threat_bar = {
+	name = "te_ct_threat_bar_name"
+	desc = "te_ct_threat_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_ct_fear_bar = {
+	name = "te_ct_fear_bar_name"
+	desc = "te_ct_fear_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_ct_resent_bar = {
+	name = "te_ct_resent_bar_name"
+	desc = "te_ct_resent_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}

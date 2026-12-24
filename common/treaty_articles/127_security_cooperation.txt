@@ -1,0 +1,177 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_security_cooperation (counterterrorism.md)
+# Two police forces pass on what they learn of extremists who work
+# across borders. Historical: the anti-anarchist conference in Rome
+# (1898), the International Criminal Police Commission (1923), the
+# TREVI group of European interior ministers (1976).
+#
+# Each partner takes 25% off the Threat that networks abroad add and
+# adds 3 to the Foil Chance; three partners count. It hands nobody
+# over: that needs identities the system does not keep. Behind
+# te_ct_on, as the whole system is.
+# =================================================================
+te_security_cooperation = {
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/intelligence_sharing_pact.dds"
+	kind = mutual
+	cost = 50
+
+	relations_progress_per_day = 0.5
+	relations_improvement_max = 40
+	max_target_involvement = 1000
+	target_involvement_applies_to = mutual
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	usage_limit = once_per_treaty
+
+	mutual_exclusions = {
+		te_security_cooperation
+	}
+
+	unlocked_by_technologies = {
+		international_relations
+	}
+
+	visible = {
+		te_ct_on = yes
+	}
+
+	possible = {
+		has_diplomatic_relevance = scope:other_country
+		NOT = { is_country_type = decentralized }
+		scope:other_country = {
+			NOT = { is_country_type = decentralized }
+		}
+		NOT = { has_war_with = scope:other_country }
+	}
+
+	# The system switched off: nothing would read the article, so it ends.
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_security_cooperation_on_tt
+				te_ct_on = yes
+			}
+		}
+	}
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_security_cooperation_peace_tt
+				scope:first_country = { NOT = { has_war_with = scope:second_country } }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			NOT = {
+				scope:first_country = {
+					any_scope_treaty = {
+						binds = scope:second_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = te_security_cooperation
+						}
+					}
+				}
+			}
+		}
+	}
+
+	# No modifier and no refresh: the month's reading counts the partners (te_ct_partners_live).
+	on_entry_into_force = {
+		custom_tooltip_no_bullet = te_security_cooperation_tt
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0
+			if = {
+				limit = { te_ct_v_threat >= 15 }
+				value = 0.05
+			}
+		}
+
+		inherent_accept_score = {
+			value = -10
+
+			# Mutual articles bind first/second, not other_country, here.
+			if = {
+				limit = { root = scope:first_country }
+				scope:second_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -1000
+				}
+			}
+			# What it stands to gain: its own Threat, 1 for each 4 points.
+			add = {
+				desc = "te_security_cooperation_ai_threat"
+				value = te_ct_v_threat
+				divide = 4
+				max = 20
+			}
+			# Three partners are all that count.
+			if = {
+				limit = { te_ct_partners_live >= te_ct_partners_max }
+				add = {
+					desc = "te_security_cooperation_ai_enough"
+					value = -20
+				}
+			}
+			if = {
+				limit = { is_in_same_power_bloc = scope:te_treaty_partner }
+				add = {
+					desc = "AI_SAME_POWER_BLOC"
+					value = 15
+				}
+			}
+			add = {
+				desc = "AI_CORDIAL_RELATIONS"
+				value = "relations(scope:te_treaty_partner)"
+				divide = 5
+				min = -30
+				max = 20
+			}
+		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
+			}
+		}
+	}
+}

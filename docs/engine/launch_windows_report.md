@@ -14,8 +14,8 @@ Computed by `scripts/generators/gen_launch_windows.py` (Global Commons spec § 5
 | Pallas | 1 | 1 | 187 | 15.3 | 13.45–23.00 |
 | Hygiea | 1 | 1 | 196 | 14.6 | 10.42–12.35 |
 | Jupiter system | 2 | 6 | 219 | 13.1 | 7.96–8.51 |
-| Venus | 2 | 1 | 150 | 19.2 | 4.21–5.01 |
-| Saturn system | 3 | 5 | 230 | 12.4 | 8.52–9.38 |
+| Venus | 2 | 3 | 150 | 19.2 | 4.21–5.01 |
+| Saturn system | 3 | 6 | 230 | 12.4 | 8.52–9.38 |
 | Uranus system | 4 | 4 | 236 | 12.1 | 8.96–9.41 |
 | Neptune system | 4 | 2 | 237 | 12.1 | 9.10–9.90 |
 | Pluto | 5 | 1 | 237 | 12.0 | 11.93–19.30 |

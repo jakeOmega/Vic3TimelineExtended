@@ -379,6 +379,19 @@ class TestStep(unittest.TestCase):
                            body.index("has_variable = te_dg_f$S$"))
 
 
+_BRACE = re.compile(r"[{}]")
+
+
+def _past_close(text, start):
+    """Just past the brace that closes the block whose body begins at `start`."""
+    depth = 1
+    for m in _BRACE.finditer(text, start):
+        depth += 1 if m.group() == "{" else -1
+        if not depth:
+            return m.end()
+    raise IndexError("a block is left open")
+
+
 _RAW_BLOCKS_CACHE = {}
 
 
@@ -395,10 +408,7 @@ def _raw_blocks(paths):
             blocks = {}
             text = re.sub(r"#[^\n]*", "", _text(path))
             for m in re.finditer(r"^([\w.]+) = \{", text, re.M):
-                depth, i = 1, m.end()
-                while depth:
-                    depth += {"{": 1, "}": -1}.get(text[i], 0)
-                    i += 1
+                i = _past_close(text, m.end())
                 blocks[m.group(1)] = text[m.end():i - 1]
             _RAW_BLOCKS_CACHE[key] = blocks
         out.update(_RAW_BLOCKS_CACHE[key])
@@ -410,11 +420,7 @@ def _inner(body, key):
     m = re.search(rf"(?<![\w.]){re.escape(key)} = \{{", body)
     if not m:
         return None
-    depth, i = 1, m.end()
-    while depth:
-        depth += {"{": 1, "}": -1}.get(body[i], 0)
-        i += 1
-    return body[m.end():i - 1]
+    return body[m.end():_past_close(body, m.end()) - 1]
 
 
 def _entry_blocks():

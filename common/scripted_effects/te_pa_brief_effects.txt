@@ -41,6 +41,13 @@ te_pa_brief_note = {
 	te_pa_brief_init = yes
 	set_local_variable = { name = te_pa_br_v value = $VERB$ }
 	set_local_variable = { name = te_pa_br_known value = $KNOWN$ }
+	te_pa_brief_note_count = yes
+}
+
+# Country scope, te_pa_brief_note's count, by local_var:te_pa_br_v and te_pa_br_known. It takes no parameter, so the
+# engine reads it once at load rather than once a call of the ledger's (scripting_best_practices.md, § "Keep a big body
+# out of an effect that takes parameters").
+te_pa_brief_note_count = {
 	if = {
 		limit = {
 			OR = {

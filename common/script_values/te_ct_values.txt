@@ -1,0 +1,685 @@
+﻿# Political violence and counterterrorism: every figure (docs/systems/mod_systems/counterterrorism.md; the design is
+# docs/superpowers/specs/2026-12-24-counterterrorism-design.md). Every number is a first guess, tuned in a simulation
+# (test_te_ct.py holds a model of it) and not yet seen in play. Country scope unless a line says otherwise.
+
+# ---------------------------------------------------------------------------
+# What is stored, read guarded
+# ---------------------------------------------------------------------------
+# te_ct_threat, te_ct_fear, te_ct_resent   the three meters, 0 to 100
+# te_ct_doctrine  1 Protection, 2 Intelligence, 3 Extraordinary Powers, 4 Reconciliation
+# te_ct_effort    0 to 3; te_ct_ready  Readiness, 0 to 100
+# te_ct_groups    the Threat points of the groups at home; te_ct_c1 to te_ct_c5 the strength of each cause at home
+# te_ct_seen      the month index up to which organizations' attacks have been counted
+# te_ct_<grant>_until  the month index an event's grant runs to (te_ct_granted); te_ct_e1 to te_ct_e7, te_ct_ev_month
+#                 the months the events last came
+# te_ct_ai_month, te_ct_doc_month   the AI's last look, and the month the doctrine last changed
+te_ct_v_threat = { value = 0 if = { limit = { has_variable = te_ct_threat } value = var:te_ct_threat } }
+te_ct_v_fear = { value = 0 if = { limit = { has_variable = te_ct_fear } value = var:te_ct_fear } }
+te_ct_v_resent = { value = 0 if = { limit = { has_variable = te_ct_resent } value = var:te_ct_resent } }
+te_ct_v_doctrine = { value = 1 if = { limit = { has_variable = te_ct_doctrine } value = var:te_ct_doctrine } }
+te_ct_v_effort = { value = 0 if = { limit = { has_variable = te_ct_effort } value = var:te_ct_effort } }
+te_ct_v_ready = { value = 0 if = { limit = { has_variable = te_ct_ready } value = var:te_ct_ready } }
+te_ct_v_groups = { value = 0 if = { limit = { has_variable = te_ct_groups } value = var:te_ct_groups } }
+te_ct_v_seen = { value = -1000 if = { limit = { has_variable = te_ct_seen } value = var:te_ct_seen } }
+te_ct_v_ai_month = { value = -1000 if = { limit = { has_variable = te_ct_ai_month } value = var:te_ct_ai_month } }
+te_ct_v_doc_month = { value = -1000 if = { limit = { has_variable = te_ct_doc_month } value = var:te_ct_doc_month } }
+te_ct_v_c1 = { value = 0 if = { limit = { has_variable = te_ct_c1 } value = var:te_ct_c1 } }
+te_ct_v_c2 = { value = 0 if = { limit = { has_variable = te_ct_c2 } value = var:te_ct_c2 } }
+te_ct_v_c3 = { value = 0 if = { limit = { has_variable = te_ct_c3 } value = var:te_ct_c3 } }
+te_ct_v_c4 = { value = 0 if = { limit = { has_variable = te_ct_c4 } value = var:te_ct_c4 } }
+te_ct_v_c5 = { value = 0 if = { limit = { has_variable = te_ct_c5 } value = var:te_ct_c5 } }
+
+# te_ct_a1 to te_ct_a5  the Threat points of each cause's networks abroad (te_ct_read_networks); te_ct_partners  the
+# Security Cooperation partners; the globals te_ct_world1 to te_ct_world5  each cause's strength over the world
+te_ct_v_a1 = { value = 0 if = { limit = { has_variable = te_ct_a1 } value = var:te_ct_a1 } }
+te_ct_v_a2 = { value = 0 if = { limit = { has_variable = te_ct_a2 } value = var:te_ct_a2 } }
+te_ct_v_a3 = { value = 0 if = { limit = { has_variable = te_ct_a3 } value = var:te_ct_a3 } }
+te_ct_v_a4 = { value = 0 if = { limit = { has_variable = te_ct_a4 } value = var:te_ct_a4 } }
+te_ct_v_a5 = { value = 0 if = { limit = { has_variable = te_ct_a5 } value = var:te_ct_a5 } }
+te_ct_v_partners = { value = 0 if = { limit = { has_variable = te_ct_partners } value = var:te_ct_partners } }
+te_ct_w_1 = { value = 0 if = { limit = { has_global_variable = te_ct_world1 } value = global_var:te_ct_world1 } }
+te_ct_w_2 = { value = 0 if = { limit = { has_global_variable = te_ct_world2 } value = global_var:te_ct_world2 } }
+te_ct_w_3 = { value = 0 if = { limit = { has_global_variable = te_ct_world3 } value = global_var:te_ct_world3 } }
+te_ct_w_4 = { value = 0 if = { limit = { has_global_variable = te_ct_world4 } value = global_var:te_ct_world4 } }
+te_ct_w_5 = { value = 0 if = { limit = { has_global_variable = te_ct_world5 } value = global_var:te_ct_world5 } }
+
+# A cause's weight in the draw of whose cell it is: its strength at home, and a little for what stands behind it abroad.
+te_ct_weight_1 = { value = te_ct_v_a1 multiply = 0.2 add = te_ct_v_c1 }
+te_ct_weight_2 = { value = te_ct_v_a2 multiply = 0.2 add = te_ct_v_c2 }
+te_ct_weight_3 = { value = te_ct_v_a3 multiply = 0.2 add = te_ct_v_c3 }
+te_ct_weight_4 = { value = te_ct_v_a4 multiply = 0.2 add = te_ct_v_c4 }
+te_ct_weight_5 = { value = te_ct_v_a5 multiply = 0.2 add = te_ct_v_c5 }
+te_ct_v_causes = {
+	value = te_ct_weight_1
+	add = te_ct_weight_2
+	add = te_ct_weight_3
+	add = te_ct_weight_4
+	add = te_ct_weight_5
+}
+
+# ---------------------------------------------------------------------------
+# The groups (political movement scope)
+# ---------------------------------------------------------------------------
+
+# 0 none, 1 Militant, 2 Underground, 3 Armed. With Private Actors off, by the movement's activism (0 to 1).
+te_ct_mv_level = {
+	value = 0
+	if = {
+		limit = { te_pa_on = yes }
+		if = {
+			limit = { te_ct_mv_is_org = yes }
+			value = te_pa_v_stage
+			subtract = 1
+		}
+	}
+	else_if = {
+		limit = { political_movement_radicalism >= 0.75 }
+		value = 3
+	}
+	else_if = {
+		limit = { political_movement_radicalism >= 0.5 }
+		value = 2
+	}
+}
+# Its points on the Threat.
+te_ct_mv_points = {
+	value = 0
+	if = { limit = { te_ct_mv_level >= 3 } value = 15 }
+	else_if = { limit = { te_ct_mv_level >= 2 } value = 7 }
+	else_if = { limit = { te_ct_mv_level >= 1 } value = 2 }
+}
+# Its weight in its cause: only a group that hides or is armed breeds cells.
+te_ct_mv_strength = {
+	value = 0
+	if = { limit = { te_ct_mv_level >= 3 } value = 3 }
+	else_if = { limit = { te_ct_mv_level >= 2 } value = 1 }
+}
+# Its cause, from its organization's kind: 1 the revolutionary left (the Union, the Vanguard), 2 the radical right (the
+# Paramilitary, the Legitimists), 3 nationalists, 4 religious militants (it speaks for a faith), 5 a single cause (the
+# Reform league). A slave revolt is an uprising of the enslaved and has none. A cause is a kind of politics: never a
+# people, a culture or a faith by name.
+te_ct_mv_cause = {
+	value = 0
+	if = { limit = { is_political_movement_type = movement_slave_revolt } value = 0 }
+	else_if = { limit = { te_pa_gen_org_people = 2 } value = 4 }
+	else_if = { limit = { te_pa_gen_org_arch = 3 } value = 3 }
+	else_if = { limit = { te_pa_gen_org_arch = 4 } value = 5 }
+	else_if = { limit = { te_pa_gen_org_flavor >= 2 } value = 2 }
+	else_if = { limit = { te_pa_gen_org_arch >= 1 } value = 1 }
+}
+
+# ---------------------------------------------------------------------------
+# Doctrine and Effort
+# ---------------------------------------------------------------------------
+
+te_ct_effort_max = 3
+te_ct_ready_step = 4
+te_ct_ready_step_powers = 10
+te_ct_level_ready = 33.333
+te_ct_switch_keep = 0.25
+# Strength, 0 to 3: what the doctrine does scales with it.
+te_ct_strength = {
+	value = te_ct_v_ready
+	divide = te_ct_level_ready
+	max = te_ct_effort_max
+}
+# The level the bill is charged on: the higher of Effort and strength.
+te_ct_bill_level = {
+	value = te_ct_v_effort
+	min = te_ct_strength
+}
+te_ct_ready_goal = {
+	value = te_ct_v_effort
+	multiply = te_ct_level_ready
+}
+te_ct_ready_up = {
+	value = te_ct_ready_step
+	if = { limit = { te_ct_is_powers = yes } value = te_ct_ready_step_powers }
+}
+# Readiness a month on.
+te_ct_ready_next = {
+	value = te_ct_v_ready
+	if = {
+		limit = { te_ct_v_ready < te_ct_ready_goal }
+		add = te_ct_ready_up
+		max = te_ct_ready_goal
+	}
+	else = {
+		subtract = te_ct_ready_step
+		min = te_ct_ready_goal
+	}
+}
+# Strength under one doctrine alone, 0 under the others.
+te_ct_s_protection = { value = 0 if = { limit = { te_ct_is_protection = yes } value = te_ct_strength } }
+te_ct_s_intelligence = { value = 0 if = { limit = { te_ct_is_intelligence = yes } value = te_ct_strength } }
+te_ct_s_powers = { value = 0 if = { limit = { te_ct_is_powers = yes } value = te_ct_strength } }
+te_ct_s_reconciliation = { value = 0 if = { limit = { te_ct_is_reconciliation = yes } value = te_ct_strength } }
+
+# The bill, declared on the entry. Money, pounds a week: a share of yearly GDP over 52 weeks, a level.
+te_ct_cost_share = 0.001
+te_ct_cost_share_reconciliation = 0.0015
+te_ct_cost_share_now = {
+	value = te_ct_cost_share
+	if = { limit = { te_ct_is_powers = yes } value = 0 }
+	else_if = { limit = { te_ct_is_reconciliation = yes } value = te_ct_cost_share_reconciliation }
+}
+te_ct_cost_week = {
+	value = gdp
+	multiply = te_ct_cost_share_now
+	divide = 52
+	multiply = te_ct_bill_level
+	if = {
+		limit = { te_ct_granted = { G = hunt } }
+		add = te_ct_cost_level_week
+	}
+}
+te_ct_auth_hunt = 20
+te_ct_auth_intelligence = 15
+te_ct_auth_powers = 40
+te_ct_authority_held = {
+	value = 0
+	if = { limit = { te_ct_is_intelligence = yes } value = te_ct_auth_intelligence }
+	else_if = { limit = { te_ct_is_powers = yes } value = te_ct_auth_powers }
+	multiply = te_ct_bill_level
+	if = {
+		limit = { te_ct_granted = { G = hunt } }
+		add = te_ct_auth_hunt
+	}
+}
+# Extraordinary Powers where the law protects assembly or speech: Legitimacy, a level.
+te_ct_powers_legitimacy = 3
+te_ct_powers_legit_now = {
+	value = 0
+	if = {
+		limit = {
+			te_ct_is_powers = yes
+			te_ct_liberal_speech = yes
+		}
+		value = te_ct_powers_legitimacy
+		multiply = te_ct_bill_level
+	}
+}
+# Reconciliation while people are afraid: the groups that want a firm hand, 1 approval a level.
+te_ct_soft_fear = 30
+te_ct_soft_now = {
+	value = 0
+	if = {
+		limit = {
+			te_ct_is_reconciliation = yes
+			te_ct_v_fear >= te_ct_soft_fear
+		}
+		value = te_ct_bill_level
+	}
+	if = {
+		limit = { te_ct_granted = { G = soft } }
+		add = te_ct_soft_grant
+	}
+}
+# An event's grants: approval lost for a year to a government that asks why, and Legitimacy won by candor.
+te_ct_soft_grant = 2
+te_ct_credit = 5
+te_ct_credit_now = {
+	value = 0
+	if = {
+		limit = { te_ct_granted = { G = credit } }
+		value = te_ct_credit
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Threat
+# ---------------------------------------------------------------------------
+
+te_ct_groups_max = 55
+te_ct_t_groups = { value = te_ct_v_groups max = te_ct_groups_max }
+te_ct_radicals_max = 15
+te_ct_t_radicals = {
+	value = radical_fraction
+	multiply = 50
+	max = te_ct_radicals_max
+}
+te_ct_t_resent = {
+	value = te_ct_v_resent
+	multiply = 0.25
+}
+# Arms a war of independence left behind (decolonization_events.24).
+te_ct_arms_max = 10
+te_ct_t_arms = {
+	value = 0
+	if = { limit = { has_variable = decol_arms_leak } value = var:decol_arms_leak }
+	min = 0
+	max = te_ct_arms_max
+}
+# States won in a bitter peace (te_ins_bitter_peace_modifier, proxy_war.md): 2 points each while it lasts.
+te_ct_bitter_state = 2
+te_ct_bitter_max = 10
+te_ct_t_bitter = {
+	value = 0
+	if = {
+		limit = { te_proxy_war_on = yes }
+		every_scope_state = {
+			limit = { has_modifier = te_ins_bitter_peace_modifier }
+			add = te_ct_bitter_state
+		}
+	}
+	max = te_ct_bitter_max
+}
+# Money from abroad, for the organizations a foreign service funds (Private Actors, § Foreign Backing), counted with
+# the groups at the month's pass (te_ct_money).
+te_ct_money_max = 10
+te_ct_t_money = {
+	value = 0
+	if = { limit = { has_variable = te_ct_money } value = var:te_ct_money }
+	max = te_ct_money_max
+}
+# Networks abroad (te_ct_read_networks): how well the causes of the world reach one another, by the age's means of
+# communication; a point of a cause's strength abroad is worth 0.25 Threat at full reach.
+te_ct_connection = {
+	value = 0.25
+	if = { limit = { has_technology_researched = mass_media } add = 0.25 }
+	if = { limit = { has_technology_researched = television_broadcasting } add = 0.25 }
+	if = { limit = { has_technology_researched = social_media } add = 0.25 }
+}
+te_ct_net_rate = {
+	value = 0.25
+	multiply = te_ct_connection
+}
+te_ct_net_max = 20
+# Security Cooperation (127_security_cooperation.txt): each partner takes 25% off, and three count.
+te_ct_partners_max = 3
+te_ct_partner_count = {
+	value = te_ct_v_partners
+	max = te_ct_partners_max
+}
+te_ct_net_left = {
+	value = te_ct_partner_count
+	multiply = -0.25
+	add = 1
+}
+te_ct_t_net = {
+	value = te_ct_v_a1
+	add = te_ct_v_a2
+	add = te_ct_v_a3
+	add = te_ct_v_a4
+	add = te_ct_v_a5
+	max = te_ct_net_max
+	multiply = te_ct_net_left
+}
+te_ct_foil_partner = 3
+te_ct_foil_partners = {
+	value = te_ct_partner_count
+	multiply = te_ct_foil_partner
+}
+# The partners themselves, counted from the treaties in force.
+te_ct_partners_live = {
+	value = 0
+	every_scope_treaty = {
+		limit = { any_scope_article = { has_type = te_security_cooperation } }
+		add = 1
+	}
+}
+te_ct_powers_threat = -10
+te_ct_reconciliation_threat = -6
+te_ct_t_doctrine = {
+	value = te_ct_s_powers
+	multiply = te_ct_powers_threat
+	add = {
+		value = te_ct_s_reconciliation
+		multiply = te_ct_reconciliation_threat
+	}
+}
+te_ct_threat_target = {
+	value = te_ct_t_groups
+	add = te_ct_t_radicals
+	add = te_ct_t_resent
+	add = te_ct_t_arms
+	add = te_ct_t_bitter
+	add = te_ct_t_money
+	add = te_ct_t_net
+	add = te_ct_t_doctrine
+	min = 0
+	max = 100
+}
+te_ct_threat_pace = 0.1
+te_ct_threat_next = {
+	value = te_ct_threat_target
+	subtract = te_ct_v_threat
+	multiply = te_ct_threat_pace
+	add = te_ct_v_threat
+	min = 0
+	max = 100
+}
+
+# ---------------------------------------------------------------------------
+# Cells: an attempt, whether it is foiled, and how bad it is
+# ---------------------------------------------------------------------------
+
+# The chance of an attempt this month, in percent. None where no group hides or is armed
+# at home and no network abroad stands behind one.
+te_ct_attempt_per_threat = 0.12
+te_ct_attempt_chance = {
+	value = 0
+	if = {
+		limit = { te_ct_v_causes > 0 }
+		value = te_ct_v_threat
+		multiply = te_ct_attempt_per_threat
+	}
+}
+# The chance to foil one, in percent: what the laws, institutions and technologies already give the state's exposure of
+# hidden groups (country_org_exposure_add), then the doctrine.
+te_ct_foil_base = 10
+te_ct_foil_base_max = 30
+te_ct_foil_max = 80
+te_ct_foil_state = {
+	value = te_ct_foil_base
+	add = modifier:country_org_exposure_add
+	min = 0
+	max = te_ct_foil_base_max
+}
+te_ct_foil_protection = 8
+te_ct_foil_intelligence = 12
+te_ct_foil_powers = 6
+te_ct_foil_doctrine = {
+	value = te_ct_s_protection
+	multiply = te_ct_foil_protection
+	add = { value = te_ct_s_intelligence multiply = te_ct_foil_intelligence }
+	add = { value = te_ct_s_powers multiply = te_ct_foil_powers }
+}
+# What an event's answer adds for a time: a hunt for the cell, and methods kept quiet.
+te_ct_foil_hunt = 10
+te_ct_foil_quiet = 5
+te_ct_foil_grants = {
+	value = 0
+	if = { limit = { te_ct_granted = { G = hunt } } add = te_ct_foil_hunt }
+	if = { limit = { te_ct_granted = { G = quiet } } add = te_ct_foil_quiet }
+}
+te_ct_foil_chance = {
+	value = te_ct_foil_state
+	add = te_ct_foil_doctrine
+	add = te_ct_foil_grants
+	add = te_ct_foil_partners
+	max = te_ct_foil_max
+}
+# How bad a strike is: major 10, serious 30, minor the rest; before Dynamite serious 10 and none major (Private
+# Actors' own gate on bombings). Each point of Protection's strength takes a third of 5 off major and two thirds off
+# serious. te_ct_serious_roll is serious's chance once major has been ruled out.
+te_ct_major_chance = {
+	value = 0
+	if = {
+		limit = { has_technology_researched = dynamite }
+		value = 10
+		subtract = { value = te_ct_s_protection multiply = 1.667 }
+	}
+	min = 0
+}
+te_ct_serious_chance = {
+	value = 10
+	if = { limit = { has_technology_researched = dynamite } value = 30 }
+	subtract = { value = te_ct_s_protection multiply = 3.333 }
+	min = 0
+}
+te_ct_serious_roll = {
+	value = te_ct_serious_chance
+	multiply = 100
+	divide = {
+		value = 100
+		subtract = te_ct_major_chance
+	}
+}
+# A cause's chance in the draw, of the strength not yet passed over (te_ct_draw_cause's locals).
+te_ct_draw_chance = {
+	value = local_var:te_ct_draw_c
+	multiply = 100
+	divide = {
+		value = local_var:te_ct_draw_left
+		min = 0.01
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Public Fear and Resentment
+# ---------------------------------------------------------------------------
+
+te_ct_fear_org = 10
+te_ct_fear_foiled = 2
+te_ct_fear_minor = 6
+te_ct_fear_serious = 15
+te_ct_fear_major = 30
+# What is left of an attack's Fear under Protection (15% less a point of strength) and Intelligence (5%).
+te_ct_fear_cut = {
+	value = 1
+	subtract = { value = te_ct_s_protection multiply = 0.15 }
+	subtract = { value = te_ct_s_intelligence multiply = 0.05 }
+	# a government that said it was in hand is believed less the next time
+	if = { limit = { te_ct_granted = { G = vow } } multiply = 1.25 }
+}
+te_ct_fear_fade = {
+	value = 0.06
+	add = { value = te_ct_s_powers multiply = 0.02 }
+}
+te_ct_fear_next = {
+	value = 1
+	subtract = te_ct_fear_fade
+	multiply = te_ct_v_fear
+	min = 0
+	max = 100
+}
+
+te_ct_resent_fade = {
+	value = 0.03
+	add = { value = te_ct_s_reconciliation multiply = 0.01 }
+}
+# What the doctrine adds a month.
+te_ct_resent_intelligence = {
+	value = te_ct_s_intelligence
+	multiply = 0.3
+	if = { limit = { te_ct_liberal_watch = yes } multiply = 2 }
+	else_if = { limit = { has_law_or_variant = law_type:law_intrusive_surveillance } multiply = 0.5 }
+}
+# Fear makes harshness cheap: at 100 it breeds a third of the Resentment it does at 0.
+te_ct_resent_powers = {
+	value = te_ct_v_fear
+	divide = -150
+	add = 1
+	multiply = te_ct_s_powers
+}
+te_ct_resent_reconciliation = {
+	value = te_ct_s_reconciliation
+	multiply = -0.3
+}
+# The answers Private Actors already has: Emergency Measures, and each Sweep running.
+te_ct_resent_pa = {
+	value = 0
+	if = {
+		limit = { te_pa_on = yes }
+		if = {
+			limit = { te_pa_osa_em_in_force = yes }
+			add = 0.8
+		}
+		add = {
+			value = te_pa_osa_sweeps_running
+			multiply = 0.4
+		}
+	}
+}
+te_ct_resent_gain = {
+	value = te_ct_resent_intelligence
+	add = te_ct_resent_powers
+	add = te_ct_resent_reconciliation
+	add = te_ct_resent_pa
+}
+te_ct_resent_next = {
+	value = 1
+	subtract = te_ct_resent_fade
+	multiply = te_ct_v_resent
+	add = te_ct_resent_gain
+	min = 0
+	max = 100
+}
+
+# Organizations that struck in the months not yet counted: from the month last read to last month. A country's pulse
+# comes every 30 days, so a calendar month can hold none or two, and this one is not over.
+te_ct_org_strikes = {
+	value = 0
+	if = {
+		limit = { te_pa_on = yes }
+		every_political_movement = {
+			limit = {
+				te_pa_osa_is_org = yes
+				te_pa_osa_v_attack >= owner.var:te_ct_seen
+				te_pa_osa_v_attack < te_history_month_index
+			}
+			add = 1
+		}
+	}
+}
+
+# Political movement scope: Intelligence's part of its organization's chance of exposure (te_pa_org_expose_value).
+te_ct_expose_per_strength = 4
+te_ct_expose_term = {
+	value = 0
+	if = {
+		limit = { te_ct_on = yes }
+		owner ?= { add = te_ct_s_intelligence }
+		multiply = te_ct_expose_per_strength
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The AI
+# ---------------------------------------------------------------------------
+
+te_ct_ai_wait = 6
+te_ct_ai_doctrine_wait = 24
+te_ct_ai_since_look = { value = te_history_month_index subtract = te_ct_v_ai_month }
+te_ct_ai_since_doctrine = { value = te_history_month_index subtract = te_ct_v_doc_month }
+# The Effort it wants: by Threat, one less in debt or short of authority under a doctrine that holds some, none in
+# default.
+te_ct_ai_effort = {
+	value = 0
+	if = { limit = { in_default = yes } value = 0 }
+	else = {
+		if = { limit = { te_ct_v_threat >= 60 } value = 3 }
+		else_if = { limit = { te_ct_v_threat >= 35 } value = 2 }
+		else_if = { limit = { te_ct_v_threat >= 15 } value = 1 }
+		if = {
+			limit = {
+				OR = {
+					scaled_debt >= 0.5
+					AND = {
+						te_ct_authority_held > 0
+						te_pa_free_authority < 0
+					}
+				}
+			}
+			subtract = 1
+		}
+	}
+	min = 0
+}
+# The doctrine it wants.
+te_ct_ai_doctrine = {
+	value = 2
+	if = {
+		limit = {
+			te_ct_is_powers = yes
+			te_ct_v_resent > 50
+		}
+		value = 4
+		if = { limit = { te_ct_ai_hard = yes } value = 2 }
+	}
+	else_if = {
+		limit = { te_ct_ai_hard = yes }
+		if = {
+			limit = {
+				te_ct_v_fear >= 30
+				te_ct_v_threat >= 35
+				te_ct_v_resent <= 50
+			}
+			value = 3
+		}
+	}
+	else_if = {
+		limit = { te_ct_ai_liberal = yes }
+		value = 4
+		if = { limit = { te_ct_v_fear >= 30 } value = 1 }
+	}
+	else_if = {
+		limit = {
+			te_ct_v_fear >= 50
+			te_ct_v_resent <= 50
+		}
+		value = 3
+	}
+}
+
+# ---------------------------------------------------------------------------
+# For the text
+# ---------------------------------------------------------------------------
+
+te_ct_attempts_a_decade = {
+	value = te_ct_attempt_chance
+	multiply = 1.2
+}
+te_ct_fear_saved = {
+	value = 1
+	subtract = te_ct_fear_cut
+	multiply = 100
+}
+te_ct_cost_level_week = {
+	value = gdp
+	multiply = te_ct_cost_share
+	divide = 52
+}
+te_ct_cost_level_week_reconciliation = {
+	value = gdp
+	multiply = te_ct_cost_share_reconciliation
+	divide = 52
+}
+
+# ---------------------------------------------------------------------------
+# The events (events/te_ct_events.txt)
+# ---------------------------------------------------------------------------
+
+# Legitimacy's share in what standing firm does: at 100 it takes 40% off Fear, at 50 it takes 20%.
+te_ct_firm_fear = {
+	value = government_legitimacy
+	max = 100
+	multiply = -0.004
+	multiply = te_ct_v_fear
+}
+te_ct_event_wait = 12
+te_ct_event_again = 120
+te_ct_event_draw = 25
+# The chance a month that a buried file comes out.
+te_ct_leak_chance = 3
+te_ct_since_event = {
+	value = te_history_month_index
+	if = { limit = { has_variable = te_ct_ev_month } subtract = var:te_ct_ev_month }
+	else = { add = te_ct_event_again }
+}
+
+# ---------------------------------------------------------------------------
+# The panel (gui/journal_entry_widgets/te_political_violence_widget.gui)
+# ---------------------------------------------------------------------------
+
+# A bar's solid part: the lower of today's figure and next month's.
+te_ct_threat_low = { value = te_ct_v_threat max = te_ct_threat_next }
+te_ct_fear_low = { value = te_ct_v_fear max = te_ct_fear_next }
+te_ct_resent_low = { value = te_ct_v_resent max = te_ct_resent_next }
+# How far the strongest organization of each cause at home has gone: 1 Militant, 2 in hiding, 3 armed.
+te_ct_v_h1 = { value = 0 if = { limit = { has_variable = te_ct_h1 } value = var:te_ct_h1 } }
+te_ct_v_h2 = { value = 0 if = { limit = { has_variable = te_ct_h2 } value = var:te_ct_h2 } }
+te_ct_v_h3 = { value = 0 if = { limit = { has_variable = te_ct_h3 } value = var:te_ct_h3 } }
+te_ct_v_h4 = { value = 0 if = { limit = { has_variable = te_ct_h4 } value = var:te_ct_h4 } }
+te_ct_v_h5 = { value = 0 if = { limit = { has_variable = te_ct_h5 } value = var:te_ct_h5 } }
+te_ct_causes_home = {
+	value = te_ct_v_h1
+	add = te_ct_v_h2
+	add = te_ct_v_h3
+	add = te_ct_v_h4
+	add = te_ct_v_h5
+}
+# What Fear costs now, for its hover (te_ct_public_fear's figures).
+te_ct_fear_legitimacy = { value = te_ct_v_fear multiply = -0.15 }
+te_ct_fear_tourism = { value = te_ct_v_fear multiply = -0.4 }

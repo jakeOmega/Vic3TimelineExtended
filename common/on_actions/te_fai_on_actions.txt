@@ -1,0 +1,31 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: pulses
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# The engine unions same-name on_action declarations across files. Both effects do
+# nothing while te_fai_on is off, except clean up after it.
+# ============================================================================
+
+on_monthly_pulse = {
+	on_actions = {
+		te_fai_world_monthly_on_action
+	}
+}
+
+te_fai_world_monthly_on_action = {
+	effect = {
+		te_fai_world_update = yes
+	}
+}
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_fai_country_monthly_on_action
+	}
+}
+
+te_fai_country_monthly_on_action = {
+	effect = {
+		te_fai_monthly = yes
+	}
+}

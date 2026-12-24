@@ -1265,6 +1265,58 @@ sr_colony_imbrium_kreep = {
 	goods_output_advanced_materials_mult = 0.02
 }
 
+# The solar expansion's sites (gen_solar_sites.EXPANSION_SITES), out of play while te_solar_expansion_on is off
+sr_colony_caloris_mining = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_mine_throughput_add = 0.07
+	goods_output_advanced_materials_mult = 0.02
+}
+sr_colony_caloris_impact = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.03
+	country_space_race_progress_add = 0.3
+}
+sr_colony_rachmaninoff_volcanic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_mine_throughput_add = 0.06
+	goods_output_launch_capacity_mult = 0.02
+}
+sr_colony_rachmaninoff_hollows = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.03
+	country_space_race_progress_add = 0.3
+}
+sr_colony_maat_watch = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.03
+	country_space_race_progress_add = 0.3
+}
+sr_colony_maat_sulfur = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_mine_throughput_add = 0.05
+	goods_output_sulfur_mult = 0.05
+}
+sr_colony_maxwell_frost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_mine_throughput_add = 0.07
+	goods_output_advanced_materials_mult = 0.02
+}
+sr_colony_maxwell_laboratories = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.04
+	country_space_race_progress_add = 0.2
+}
+sr_colony_kraken_shipping = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_space_mine_throughput_add = 0.05
+	goods_output_launch_capacity_mult = 0.03
+}
+sr_colony_kraken_submarine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.04
+	country_space_race_progress_add = 0.4
+}
+
 # ======= Colony sets (space_race_events.150 to .158; gen_solar_sites.COLONY_SETS)
 # A country holding every world of a set for the first time picks one: a
 # celebration, or running the set as one network. Ten years (.158, the whole

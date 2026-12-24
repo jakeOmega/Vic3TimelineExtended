@@ -17,6 +17,7 @@ from test_ai_space_mission_budget import blocks, cut, field, parse
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
+import gen_launch_windows as glw  # noqa: E402
 import gen_solar_sites as gss  # noqa: E402
 
 GEN_VALUES = ROOT / gss.VALUES_OUT
@@ -313,6 +314,138 @@ class SwitchTest(unittest.TestCase):
     def test_the_panel_hides_whole_boxes(self):
         gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
         self.assertEqual(gui.count("sr_disp_econ_on"), 2)
+
+
+class SitesTest(unittest.TestCase):
+    """The five further sites are out of play while the switch is off."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = blocks(read(ROOT / gss.TRIGGERS_OUT))
+        cls.sites = [s for s in gss.SITES if gss.in_expansion(s)]
+
+    def test_they_close_the_table(self):
+        """A save stores a site's index, so the table only grows at its end."""
+        self.assertEqual([s.key for s in gss.SITES[40:]], [s.key for s in self.sites])
+        self.assertEqual({s.key for s in self.sites}, set(gss.EXPANSION_SITES))
+
+    def test_nothing_founds_or_targets_one(self):
+        for s in self.sites:
+            with self.subTest(site=s.key):
+                self.assertIn(f"{SWITCH} = yes", self.triggers[f"sr_cf_targetable_{s.key}"])
+                self.assertIn(f"{SWITCH} = yes", self.triggers[f"sr_site_unclaimed_{s.key}"])
+                self.assertEqual(gss.unclaimed(s), f"AND = {{ {SWITCH} = yes NOT = {{ has_global_variable = sr_colony_{s.key} }} }}")
+        for s in gss.SITES[:40]:
+            self.assertNotIn(SWITCH, self.triggers[f"sr_cf_targetable_{s.key}"])
+
+    def test_none_holds_the_race_or_a_set_open(self):
+        self.assertIn(f"{SWITCH} = yes", self.triggers["sr_sites_expansion_open"])
+        for name, body in self.triggers.items():
+            if not name.startswith("sr_holds_set_"):
+                continue
+            for s in self.sites:
+                for line in body.splitlines():
+                    if f"sr_site_holder_{s.key} " in line:
+                        self.assertIn(f"NOT = {{ {SWITCH} = yes }}", line, name)
+
+    def test_the_counts_leave_them_out(self):
+        values = blocks(read(GEN_VALUES))
+        self.assertEqual(flat(values["sr_sites_world_count"]),
+                         f"value = 40 if = {{ limit = {{ {SWITCH} = yes }} add = 5 }}")
+        for world, before, added in (("mercury", 1, 2), ("venus", 1, 2), ("titan", 1, 1)):
+            self.assertEqual(flat(values[f"sr_world_sites_{world}"]),
+                             f"value = {before} if = {{ limit = {{ {SWITCH} = yes }} add = {added} }}")
+
+    def test_the_launch_windows_gate_the_same_sites(self):
+        self.assertEqual(set(glw.EXPANSION_SITES), set(gss.EXPANSION_SITES))
+
+    def test_only_the_moon_and_mars_confederate(self):
+        self.assertEqual(set(gss.CONFED_WORLDS), {"moon", "mars"})
+        self.assertEqual(set(gss.SHARED_WORLDS), {"moon", "mars", "mercury", "venus", "titan"})
+
+    def test_terraforming_is_scaled_once(self):
+        """A finished world stays finished when the switch adds sites to it."""
+        calls = [flat(body) for name, body in blocks(read(ROOT / "common/scripted_effects/sr_site_effects.txt")).items()
+                 if "sr_expansion_sites_begin = yes" in body]
+        self.assertEqual(len(calls), 1)
+        begin = flat(calls[0])
+        at = begin.index("sr_expansion_sites_begin = yes")
+        self.assertIn(f"{SWITCH} = yes", begin[max(0, at - 160):at])
+        self.assertRegex(begin[max(0, at - 160):at], r"NOT = \{ has_global_variable = \w+ \}")
+
+
+def gui_type(text, name):
+    """The body of a GUI type, comments dropped."""
+    text = bare(text)
+    start = text.index(f"type {name} = ")
+    at, depth = text.index("{", start), 0
+    for i in range(at, len(text)):
+        depth += {"{": 1, "}": -1}.get(text[i], 0)
+        if not depth:
+            return text[at + 1:i]
+    raise AssertionError(name)
+
+
+class SurfaceMapsTest(unittest.TestCase):
+    """The Surface Maps window (design § C)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = read(ROOT / "gui/journal_entry_widgets/sr_sites_generated_rows.gui")
+        cls.gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        cls.maps = gui_type(cls.rows, "te_sr_surface_maps")
+        cls.sites = [s for w in gss.SURFACE_BODIES for s in gss.world_sites(w)]
+
+    def test_every_site_of_a_mapped_world_has_a_place(self):
+        self.assertEqual(set(gss.SURFACE_BODIES), set(gss.SHARED_WORLDS))
+        self.assertEqual({s.key for s in self.sites}, set(gss.SURFACE_COORDS))
+        self.assertEqual(self.maps.count("te_sr_surface_pin = {"), len(self.sites))
+
+    def test_the_markers_and_names_stay_on_the_map_and_apart(self):
+        """Names at test_space_race_labels.py's budget for the overview's 16."""
+        for world in gss.SURFACE_BODIES:
+            boxes = []
+            for s in gss.world_sites(world):
+                x, y = gss.surface_position(s)
+                need = len(loc(gss.overview_name_key(s))) * 8.6 * 1.1
+                self.assertLessEqual(need, 154 * 1.1)
+                span = min(need, gss.SURFACE_LABEL_W) + 12
+                left, right = (x - span, x + 10) if gss.surface_label_left(s) else (x - 10, x + span)
+                self.assertTrue(0 <= left and right <= gss.SURFACE_W and 10 <= y <= gss.SURFACE_H - 10, s.key)
+                for other, (l2, r2, y2) in boxes:
+                    self.assertTrue(right <= l2 or r2 <= left or abs(y - y2) >= 20, f"{s.key} meets {other}")
+                boxes.append((s.key, (left, right, y)))
+
+    def test_known_places_land_where_the_mosaics_show_them(self):
+        by_key = {s.key: s for s in self.sites}
+        self.assertEqual(gss.surface_position(by_key["hellas_planitia"]), (668, 353))   # the bright basin
+        self.assertEqual(gss.surface_position(by_key["imbrium"]), (438, 153))
+        self.assertEqual(gss.surface_position(by_key["kraken_mare"])[0], 133)           # Titan's mosaic is centered on 180
+
+    def test_the_dormant_sites_and_the_ways_in_are_hidden_while_off(self):
+        on = "ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]\""
+        pins = self.maps.split("te_sr_surface_pin = {")[1:]
+        for s, pin in zip(self.sites, pins):
+            place = pin[:pin.index("pin_picked_visible")]
+            self.assertEqual(on in place, gss.in_expansion(s), s.key)
+        for text in (self.gui, self.rows):
+            for m in re.finditer(r"te_sr_surface_open_button = \{(?=\s*visible)", text):
+                self.assertIn(on, text[m.start():m.start() + 260])
+        self.assertEqual(self.gui.count("te_sr_surface_open_button = {"), 1)
+        self.assertEqual(self.rows.count("te_sr_surface_open_button = {"), len(self.sites))
+
+    def test_one_world_is_drawn_at_a_time(self):
+        self.assertEqual(self.maps.count("Not( GetVariableSystem.Exists('sr_surface_body') )"), 1)
+        for world in gss.SURFACE_BODIES:
+            self.assertEqual(self.maps.count(f"HasValue('sr_surface_body', '{world}')"), 1)
+            # That the file is there is texture_reference_audit's: a test checkout has no gfx/.
+            self.assertIn(f'"gfx/interface/illustrations/space_race/surface_{world}.dds"', self.maps)
+
+    def test_a_target_picked_on_the_map_leaves_it_open(self):
+        rows = gui_type(self.rows, "te_sr_surface_site_rows")
+        self.assertEqual(rows.count("te_sr_site_row = {"), len(self.sites))
+        self.assertIn("sr_colony_target_sgui", rows)
+        self.assertNotIn("GetVariableSystem.Clear('te_popup')", rows)
 
 
 class RecordTest(unittest.TestCase):

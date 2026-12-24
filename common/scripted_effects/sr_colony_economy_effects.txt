@@ -61,8 +61,8 @@ sr_site_econ_step = {
 			remove_global_variable = sr_site_focus_$KEY$
 		}
 	}
-	set_local_variable = { name = sr_econ_births value = sr_site_births_$KEY$ }
-	set_local_variable = { name = sr_econ_deaths value = sr_site_deaths_$KEY$ }
+	set_local_variable = { name = sr_econ_births value = sr_site_births_$KEY$ } # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
+	set_local_variable = { name = sr_econ_deaths value = sr_site_deaths_$KEY$ } # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	# No one is born past the room (sr_site_room_held_<key>).
 	if = {
 		limit = {

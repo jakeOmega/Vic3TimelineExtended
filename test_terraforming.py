@@ -147,6 +147,11 @@ class TechnologyTest(unittest.TestCase):
         self.assertNotIn("has_technology_researched = terraforming", EFFECTS + TRIGGERS + VALUES + SGUIS)
 
 
+def _sites(w):
+    """What counts a world's sites: a value where the solar expansion adds some."""
+    return f"sr_world_sites_{w}" if gss.expansion_world(w) else str(len(gss.world_sites(w)))
+
+
 class TableTest(unittest.TestCase):
     def test_the_worlds_that_take_it(self):
         """The worlds with the gravity to hold an air and a way to get one, each
@@ -155,11 +160,12 @@ class TableTest(unittest.TestCase):
                                             "moon": 3, "venus": 4, "mercury": 5})
         self.assertEqual(set(WORLDS), set(gss.TERRA_WORLDS))
         self.assertEqual({s.key for s in gss.SITES if s.kind in ("mars", "moon")}
-                         | {"venus", "mercury", "titan", "europa", "ganymede", "callisto"},
+                         | {"venus", "mercury", "titan", "europa", "ganymede", "callisto"} | gss.EXPANSION_SITES,
                          gss.TERRAFORMABLE)
         for key in ("io", "ceres", "enceladus", "triton", "pluto"):
             self.assertNotIn(key, gss.TERRAFORMABLE)
-        self.assertEqual([len(gss.world_sites(w)) for w in ("mars", "moon")], [5, 6])
+        self.assertEqual([len(gss.world_sites(w)) for w in ("mars", "moon", "mercury", "venus", "titan")],
+                         [5, 6, 3, 3, 2])
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertEqual(gss.terraformable(site), _w(site) in gss.TERRA_WORLDS)
@@ -184,7 +190,7 @@ class TableTest(unittest.TestCase):
         everything = EFFECTS + TRIGGERS + VALUES + DISPLAY + ROWS
         for site in OTHERS:
             with self.subTest(site=site.key):
-                self.assertNotRegex(everything, rf"\w*terra\w*_{site.key}\b")
+                self.assertNotRegex(everything, rf"terra\w*_{site.key}\b")
 
     def test_the_numbers(self):
         """A share is the base room once more; three shares finish a world; a
@@ -208,7 +214,7 @@ class TableTest(unittest.TestCase):
                 self.assertEqual(gss.terra_per_share(w), 300 * d * n)
                 self.assertEqual(gss.terra_full(w) / gss.terra_cap(w) / 12, 25)
                 self.assertIn(f"sr_terra_difficulty_{w} = {{ value = {d} }}", VALUES)
-                times = "" if n == 1 else f" multiply = {n}"
+                times = "" if n == 1 else f" multiply = {_sites(w)}"
                 self.assertEqual(_squash(_def(VALUES, f"sr_world_terra_full_{w}")),
                                  f"value = sr_terra_full_months multiply = sr_terra_difficulty_{w}{times}")
                 self.assertEqual(_squash(_def(VALUES, f"sr_world_terra_cap_{w}")),
@@ -263,7 +269,7 @@ class RoomTest(unittest.TestCase):
         for w in WORLDS:
             n = len(gss.world_sites(w))
             with self.subTest(world=w):
-                per_site = "" if n == 1 else f" divide = {n}"
+                per_site = "" if n == 1 else f" divide = {_sites(w)}"
                 self.assertEqual(_squash(_def(VALUES, f"sr_world_terra_share_{w}")),
                                  f"value = sr_world_terra_done_value_{w} divide = sr_terra_level_months "
                                  f"divide = sr_terra_difficulty_{w}{per_site}")
@@ -361,8 +367,8 @@ class MonthTest(unittest.TestCase):
                 self.assertEqual(run(w, cap, 1, 300), (3, 0))
                 self.assertEqual(run(w, cap, 1, 299)[1], cap)
         self.assertAlmostEqual(run("mars", 3, 1, 300)[0], 0.6)
-        self.assertAlmostEqual(run("venus", 3, 1, 300)[0], 0.75)
-        self.assertAlmostEqual(run("titan", 2, 0.5, 120)[0], 0.4 / 3)
+        self.assertAlmostEqual(run("venus", 3, 1, 300)[0], 0.25)
+        self.assertAlmostEqual(run("titan", 2, 0.5, 120)[0], 0.2 / 3)
 
 
 class QueueTest(unittest.TestCase):

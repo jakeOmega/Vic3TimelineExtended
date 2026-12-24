@@ -5054,7 +5054,10 @@ class LevelsApartTests(unittest.TestCase):
             rel = path.relative_to(ROOT).as_posix()
             if rel == DEBUG_EVENTS:
                 continue
-            for name, body in top_level_blocks(read(rel)):
+            src = read(rel)
+            if "gm_state_level" not in src and "building_grand_monument.level" not in src:
+                continue
+            for name, body in top_level_blocks(src):
                 if re.search(r"(?<![\w:.])gm_state_level\b|building_grand_monument\.level", body) \
                         or (name == "gm_state_level" and rel == VALUES):
                     found.add((rel, name))
@@ -6877,7 +6880,8 @@ class MergeRecordTests(unittest.TestCase):
     def test_the_shadow_is_written_only_by_the_pass_and_a_raise(self):
         writers = set()
         for path in sorted(ROOT.glob("common/**/*.txt")) + sorted(ROOT.glob("events/*.txt")):
-            for name, body in top_level_blocks(read(path.relative_to(ROOT).as_posix())):
+            src = read(path.relative_to(ROOT).as_posix())
+            for name, body in top_level_blocks(src) if "gm_state_write_shadow" in src else ():
                 if re.search(r"\bgm_state_write_shadow = yes", body):
                     writers.add(name)
         self.assertEqual(writers, {"gm_shadow_monthly", "gm_state_raise_orphan"})
@@ -7159,8 +7163,8 @@ class UpkeepTests(unittest.TestCase):
                       monthly)
         for old in ("add_modifier = { name = gm_policy_upkeep_open }", "add_modifier = { name = gm_policy_upkeep_mothballed }"):
             self.assertNotIn(old, monthly)
-        callers = [name for path in sorted(ROOT.glob("common/**/*.txt"))
-                   for name, body in top_level_blocks(read(path.relative_to(ROOT).as_posix()))
+        sources = (read(path.relative_to(ROOT).as_posix()) for path in sorted(ROOT.glob("common/**/*.txt")))
+        callers = [name for src in sources if "gm_upkeep" in src for name, body in top_level_blocks(src)
                    if "name = gm_upkeep " in squash(body)]
         self.assertEqual(callers, ["gm_state_monthly"])
         remove = squash(block(read(EFFECTS), "gm_remove_local_modifiers"))

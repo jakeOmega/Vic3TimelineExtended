@@ -66,7 +66,7 @@ FUNDING_CEILING = 99      # sr_funding_<m> and sr_max_funding_level: 3 plus ever
 FUNDING_PAST_CAP = sum(1 / (j + 1) for j in range(1, 7))  # sr_funding_<m>_past_cap_effective: 1/2 + ... + 1/7, "+1.6"
 STAGE_CEILING = 5         # sr_current_colonization_stage, "Stage: 5 of 5"
 TRANSIT_MONTHS = 132      # sr_interstellar_transit_value, pinned by the waiting entry's goal
-WORLDS = 40               # sr_total_global_colonies, the 40 worlds; sr_disp_colonies_held is a share of them
+WORLDS = 45               # sr_total_global_colonies, the 45 sites; sr_disp_colonies_held is a share of them
 SECTION_HEADER_WIDTH = 400  # the text of the 520-wide section_header_button, less its arrow
 FLEET_SLOTS = 6           # sr_disp_cf_in_flight, "6 of 6": gen_solar_sites.FLEET_SLOTS
 SETTLERS_SENT = 4_096_000  # sr_disp_emig_last_sent: the step at or past the open room (every world's, ~3.4 million at the cap)
@@ -312,7 +312,7 @@ def _longest_figure(name):
         return FLEET_STRENGTH
     if re.fullmatch(r"sr_disp_hold_months_\w+", name):  # a hold's months, capped at sr_hold_months_none
         return 999
-    if re.fullmatch(r"sr_world_people_(moon|mars)", name):  # a shared world's people, ours: all of them at most
+    if re.fullmatch(r"sr_world_people_(moon|mars|mercury|venus|titan)", name):  # a shared world's people, ours: all of them at most
         return OFFWORLD_PEOPLE
     if m := re.fullmatch(r"sr_disp_ss_people_room_(\w+)", name):
         return _site_room(m.group(1)) * _room_factor_ceiling()
@@ -464,15 +464,15 @@ BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bound
                  "je_space_race_widget_ovc_resort_word_split": _resort_split_bounds,
                  "je_space_race_widget_ovc_resort_word_split_past": _resort_split_bounds,
                  # shown under 1,000 only (the |K key takes the rest)
-                 "je_space_race_widget_world_people_n_moon": lambda: {"sr_world_people_moon": 999},
-                 "je_space_race_widget_world_people_n_mars": lambda: {"sr_world_people_mars": 999}}
+                 **{f"je_space_race_widget_world_people_n_{w}": (lambda w=w: {f"sr_world_people_{w}": 999})
+                    for w in ("moon", "mars", "mercury", "venus", "titan")}}
 
 # Every loc key the panel shows, by the cell it shows in. Keys in more than one
 # cell are measured against each.
 MULTILINE = (r"je_space_race_widget_(how_\w+|profile_\w+|colonies_(?:brief_)?empty|solar_system_note"
              r"|powers_(?:more|pending|none)|free_empty|sc_blockaded_note|sc_site_lost_note|space_fleets_empty|space_fleets_no_sc|space_fleets_short"
              r"|howc_(?!sub_)\w+|win_none|win_beyond|tp_intro|tp_none|tp_gone|xf_intro|xf_gone|dp_why_\w+|dp_gone|ft_intro"
-             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro|fw_\d_disband_ledger)")
+             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro|surface_none|fw_\d_disband_ledger)")
 CELLS = {
     # (type, marker picking the textbox): patterns of the keys it shows
     "state, risk, first and stage (te_sr_ov_icon_label)": (
@@ -643,7 +643,7 @@ CELLS = {
     # 2026-12-04): "Our Lunar Population", linking the planetary population concept.
     "the planetary population's caption on a colony's page (te_sr_page_tile_wide)": (
         ("te_sr_page_tile_wide", 'block "tile_caption"'),
-        r"je_space_race_widget_world_people_label_(moon|mars)"),
+        r"je_space_race_widget_world_people_label_(moon|mars|mercury|venus|titan)"),
     # The marines a colony needs, beside its status in the Defenses view (the owner, 2026-12-04).
     "the marines needed's label (te_sr_colony_row)": (
         ("te_sr_colony_row", 'text = "je_space_race_widget_def_need_label"'),
@@ -660,6 +660,12 @@ CELLS = {
     "the colony views (te_sr_colony_view_button)": (
         ("te_sr_colony_view_button", 'block "view_label"'),
         r"je_space_race_widget_cv_(people|modules|autonomy|defences|bases|back)"),
+    "the Surface Maps window's tabs (te_sr_surface_tab)": (
+        ("te_sr_surface_tab", 'block "tab_label"'),
+        r"je_space_race_widget_surface_(moon|mercury|venus|mars|titan)"),
+    "the Surface Maps button (te_sr_surface_open_button)": (
+        ("te_sr_surface_open_button", 'text = "je_space_race_widget_surface_open"'),
+        r"je_space_race_widget_surface_open"),
     # The Bases view (Extraplanetary Base ground types design § 9.1): the
     # checkbox, a box's words, the totals' rows, and the move area's lines
     # that name no place (MOVE_PLACES has those).
@@ -1046,7 +1052,7 @@ class LabelBudgetTest(unittest.TestCase):
         width, font = _cell(self.gui, "te_banking_ov_word", None)
         self.assertEqual(width, 154)
         names = [_render(_loc(k)) for k in _custom_options("sr_eb_place_next_short")]
-        self.assertEqual(len(names), 41 + 2)   # the places, past the room, the fallback
+        self.assertEqual(len(names), 46 + 2)   # the places, past the room, the fallback
         longest = max(names, key=len)
         self.assertEqual(len(longest), 16)
         self.assertEqual(_render(_loc("je_space_race_widget_ovc_ebase_fig")), longest)
@@ -1236,7 +1242,7 @@ class FigureBudgetTest(unittest.TestCase):
         as each generated row prints it (the owner, 2026-10-30)."""
         box = _textbox_with(_type_body(_read(GUI), "te_sr_site_row"), 'block "site_bases"')
         figures = re.findall(r'blockoverride "site_bases" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 80)   # Solar System's and the colony target popup's
+        self.assertEqual(len(figures), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for figure in figures:
             with self.subTest(figure=figure):
                 text = _render(figure)
@@ -1258,7 +1264,7 @@ class FigureBudgetTest(unittest.TestCase):
         (2026-11-28)."""
         box = _textbox_with(_type_body(_read(GUI), "te_sr_site_row"), 'block "site_resorts"')
         figures = re.findall(r'blockoverride "site_resorts" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 80)   # Solar System's and the colony target popup's
+        self.assertEqual(len(figures), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for figure in figures:
             with self.subTest(figure=figure):
                 # The draw's "|+0" (sign first) is a form _render doesn't read: put in its longest.
@@ -1273,7 +1279,7 @@ class FigureBudgetTest(unittest.TestCase):
         body = _type_body(_read(GUI), "te_sr_site_row")
         box = _textbox_with(body, 'block "site_ground"')
         words = re.findall(r'blockoverride "site_ground" \{\s*text = "(sr_ground_\w+)"', _read(ROWS))
-        self.assertEqual(len(words), 80)   # Solar System's and the colony target popup's
+        self.assertEqual(len(words), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for key in sorted(set(words)):
             with self.subTest(key=key):
                 text = _render(_loc(key))
@@ -1313,7 +1319,7 @@ class FigureBudgetTest(unittest.TestCase):
         cell = _type_body(gui, "te_sr_site_people_cell")
         box = _textbox_with(cell, 'block "people_room"')
         figures = re.findall(r'blockoverride "people_room" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 40)   # the popup's rows; Solar System's line has no width for it
+        self.assertEqual(len(figures), 64)   # the popup's rows and the Surface Maps window's; Solar System's line has no width for it
         for figure in figures:
             with self.subTest(figure=figure):
                 text = _render(figure)
@@ -1353,7 +1359,7 @@ class FigureBudgetTest(unittest.TestCase):
         gui, rows = _read(GUI), _read(ROWS)
         box = _textbox_with(_type_body(gui, "te_sr_eb_ground_part"), 'block "ebg_ground"')
         words = re.findall(r'blockoverride "eb_ground" \{\s*text = "(sr_ground_\w+)"', rows)
-        self.assertEqual(len(words), 81)   # the 40 colonies' rows, their pages and the near-Earth box
+        self.assertEqual(len(words), 91)   # the 45 colonies' rows, their pages and the near-Earth box
         for key in sorted(set(words)):
             with self.subTest(key=key):
                 self.assertLessEqual(len(_loc(key)) * UNITS_PER_CHAR[_font(box)] * MARGIN, _width(box), _loc(key))
@@ -1469,7 +1475,7 @@ class FigureBudgetTest(unittest.TestCase):
         gui = _read(GUI)
         box = _textbox_with(_type_body(gui, "te_sr_ftarget_row"), 'block "fr_name"')
         names = set(re.findall(r'text = "(sr_site_name_\w+)"', _read(FLEET_ROWS)))
-        self.assertEqual(len(names), 40)
+        self.assertEqual(len(names), 45)
         for key in names:
             with self.subTest(key=key):
                 self.assertLessEqual(len(_render(_loc(key))) * UNITS_PER_CHAR[_font(box)] * MARGIN, _width(box), key)
@@ -1482,7 +1488,7 @@ class FigureBudgetTest(unittest.TestCase):
         row = _type_body(gui, "te_sr_land_row")
         box = _textbox_with(row, 'block "lr_name"')
         names = set(re.findall(r'text = "(sr_site_name_\w+)"', _type_body(_read(FLEET_ROWS), "te_sr_land_popup_body")))
-        self.assertEqual(len(names), 40)
+        self.assertEqual(len(names), 45)
         for key in names:
             with self.subTest(key=key):
                 self.assertLessEqual(len(_render(_loc(key))) * UNITS_PER_CHAR[_font(box)] * MARGIN, _width(box), key)

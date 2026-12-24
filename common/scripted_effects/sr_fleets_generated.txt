@@ -2106,10 +2106,14 @@ sr_fl_arrival_contact_at = {
 		if = {
 			limit = { var:sr_fl_$N$_loc = 18 }
 			if = { limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } NOT = { has_global_variable = sr_site_blockaded_mercury } } set_global_variable = { name = sr_site_contact_mercury value = te_history_month_index } }
+			if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } NOT = { has_global_variable = sr_site_blockaded_caloris } } set_global_variable = { name = sr_site_contact_caloris value = te_history_month_index } }
+			if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } NOT = { has_global_variable = sr_site_blockaded_rachmaninoff } } set_global_variable = { name = sr_site_contact_rachmaninoff value = te_history_month_index } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 2 }
 			if = { limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } NOT = { has_global_variable = sr_site_blockaded_venus } } set_global_variable = { name = sr_site_contact_venus value = te_history_month_index } }
+			if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } NOT = { has_global_variable = sr_site_blockaded_maat_mons } } set_global_variable = { name = sr_site_contact_maat_mons value = te_history_month_index } }
+			if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } NOT = { has_global_variable = sr_site_blockaded_maxwell_montes } } set_global_variable = { name = sr_site_contact_maxwell_montes value = te_history_month_index } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 3 }
@@ -2155,6 +2159,7 @@ sr_fl_arrival_contact_at = {
 			if = { limit = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } NOT = { has_global_variable = sr_site_blockaded_rhea } } set_global_variable = { name = sr_site_contact_rhea value = te_history_month_index } }
 			if = { limit = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } NOT = { has_global_variable = sr_site_blockaded_mimas } } set_global_variable = { name = sr_site_contact_mimas value = te_history_month_index } }
 			if = { limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } NOT = { has_global_variable = sr_site_blockaded_iapetus } } set_global_variable = { name = sr_site_contact_iapetus value = te_history_month_index } }
+			if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } NOT = { has_global_variable = sr_site_blockaded_kraken_mare } } set_global_variable = { name = sr_site_contact_kraken_mare value = te_history_month_index } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 7 }
@@ -2690,12 +2695,36 @@ sr_fl_land_at = {
 			sr_fl_land_marines = { N = $N$ KEY = mercury }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_resisting_caloris sr_site_hold_months_caloris < sr_hold_ai_reinforce_months }
+			sr_fl_land_marines = { N = $N$ KEY = caloris }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_resisting_rachmaninoff sr_site_hold_months_rachmaninoff < sr_hold_ai_reinforce_months }
+			sr_fl_land_marines = { N = $N$ KEY = rachmaninoff }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } has_global_variable = sr_site_garrison_due_mercury }
 			sr_fl_land_marines = { N = $N$ KEY = mercury }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_garrison_due_caloris }
+			sr_fl_land_marines = { N = $N$ KEY = caloris }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_garrison_due_rachmaninoff }
+			sr_fl_land_marines = { N = $N$ KEY = rachmaninoff }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } }
 			sr_fl_land_marines = { N = $N$ KEY = mercury }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } }
+			sr_fl_land_marines = { N = $N$ KEY = caloris }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } }
+			sr_fl_land_marines = { N = $N$ KEY = rachmaninoff }
 		}
 	}
 	else_if = {
@@ -2705,12 +2734,36 @@ sr_fl_land_at = {
 			sr_fl_land_marines = { N = $N$ KEY = venus }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_resisting_maat_mons sr_site_hold_months_maat_mons < sr_hold_ai_reinforce_months }
+			sr_fl_land_marines = { N = $N$ KEY = maat_mons }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_resisting_maxwell_montes sr_site_hold_months_maxwell_montes < sr_hold_ai_reinforce_months }
+			sr_fl_land_marines = { N = $N$ KEY = maxwell_montes }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } has_global_variable = sr_site_garrison_due_venus }
 			sr_fl_land_marines = { N = $N$ KEY = venus }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_garrison_due_maat_mons }
+			sr_fl_land_marines = { N = $N$ KEY = maat_mons }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_garrison_due_maxwell_montes }
+			sr_fl_land_marines = { N = $N$ KEY = maxwell_montes }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } }
 			sr_fl_land_marines = { N = $N$ KEY = venus }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } }
+			sr_fl_land_marines = { N = $N$ KEY = maat_mons }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } }
+			sr_fl_land_marines = { N = $N$ KEY = maxwell_montes }
 		}
 	}
 	else_if = {
@@ -2949,6 +3002,10 @@ sr_fl_land_at = {
 			sr_fl_land_marines = { N = $N$ KEY = iapetus }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_resisting_kraken_mare sr_site_hold_months_kraken_mare < sr_hold_ai_reinforce_months }
+			sr_fl_land_marines = { N = $N$ KEY = kraken_mare }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_titan ?= this NOT = { has_global_variable = sr_site_occupier_titan } has_global_variable = sr_site_garrison_due_titan }
 			sr_fl_land_marines = { N = $N$ KEY = titan }
 		}
@@ -2969,6 +3026,10 @@ sr_fl_land_at = {
 			sr_fl_land_marines = { N = $N$ KEY = iapetus }
 		}
 		else_if = {
+			limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_garrison_due_kraken_mare }
+			sr_fl_land_marines = { N = $N$ KEY = kraken_mare }
+		}
+		else_if = {
 			limit = { global_var:sr_site_holder_titan ?= this NOT = { has_global_variable = sr_site_occupier_titan } }
 			sr_fl_land_marines = { N = $N$ KEY = titan }
 		}
@@ -2987,6 +3048,10 @@ sr_fl_land_at = {
 		else_if = {
 			limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } }
 			sr_fl_land_marines = { N = $N$ KEY = iapetus }
+		}
+		else_if = {
+			limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } }
+			sr_fl_land_marines = { N = $N$ KEY = kraken_mare }
 		}
 	}
 	else_if = {
@@ -3308,6 +3373,26 @@ sr_fl_land_pick_at = {
 		limit = { scope:pick = 40 var:sr_fl_$N$_loc = 1 global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } }
 		sr_fl_land_some = { N = $N$ KEY = imbrium }
 	}
+	else_if = {
+		limit = { scope:pick = 41 var:sr_fl_$N$_loc = 18 global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } }
+		sr_fl_land_some = { N = $N$ KEY = caloris }
+	}
+	else_if = {
+		limit = { scope:pick = 42 var:sr_fl_$N$_loc = 18 global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } }
+		sr_fl_land_some = { N = $N$ KEY = rachmaninoff }
+	}
+	else_if = {
+		limit = { scope:pick = 43 var:sr_fl_$N$_loc = 2 global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } }
+		sr_fl_land_some = { N = $N$ KEY = maat_mons }
+	}
+	else_if = {
+		limit = { scope:pick = 44 var:sr_fl_$N$_loc = 2 global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } }
+		sr_fl_land_some = { N = $N$ KEY = maxwell_montes }
+	}
+	else_if = {
+		limit = { scope:pick = 45 var:sr_fl_$N$_loc = 6 global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } }
+		sr_fl_land_some = { N = $N$ KEY = kraken_mare }
+	}
 }
 sr_fl_embark_pick_at = {
 	if = {
@@ -3469,6 +3554,26 @@ sr_fl_embark_pick_at = {
 	else_if = {
 		limit = { scope:pick = 40 var:sr_fl_$N$_loc = 1 global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } }
 		sr_fl_embark_some = { N = $N$ KEY = imbrium }
+	}
+	else_if = {
+		limit = { scope:pick = 41 var:sr_fl_$N$_loc = 18 global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } }
+		sr_fl_embark_some = { N = $N$ KEY = caloris }
+	}
+	else_if = {
+		limit = { scope:pick = 42 var:sr_fl_$N$_loc = 18 global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } }
+		sr_fl_embark_some = { N = $N$ KEY = rachmaninoff }
+	}
+	else_if = {
+		limit = { scope:pick = 43 var:sr_fl_$N$_loc = 2 global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } }
+		sr_fl_embark_some = { N = $N$ KEY = maat_mons }
+	}
+	else_if = {
+		limit = { scope:pick = 44 var:sr_fl_$N$_loc = 2 global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } }
+		sr_fl_embark_some = { N = $N$ KEY = maxwell_montes }
+	}
+	else_if = {
+		limit = { scope:pick = 45 var:sr_fl_$N$_loc = 6 global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } }
+		sr_fl_embark_some = { N = $N$ KEY = kraken_mare }
 	}
 }
 # Opening the popup: Land sets the amount to every marine aboard, Embark to
@@ -5295,6 +5400,26 @@ sr_fl_gather_target_at = {
 		limit = { var:sr_fl_$N$_target = 40 }
 		sr_cb_add_target = { N = $N$ KEY = imbrium }
 	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 41 }
+		sr_cb_add_target = { N = $N$ KEY = caloris }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 42 }
+		sr_cb_add_target = { N = $N$ KEY = rachmaninoff }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 43 }
+		sr_cb_add_target = { N = $N$ KEY = maat_mons }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 44 }
+		sr_cb_add_target = { N = $N$ KEY = maxwell_montes }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 45 }
+		sr_cb_add_target = { N = $N$ KEY = kraken_mare }
+	}
 }
 sr_fl_target_loss_at = {
 	if = {
@@ -5456,6 +5581,26 @@ sr_fl_target_loss_at = {
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 40 }
 		sr_cb_add_target_loss = { N = $N$ KEY = imbrium }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 41 }
+		sr_cb_add_target_loss = { N = $N$ KEY = caloris }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 42 }
+		sr_cb_add_target_loss = { N = $N$ KEY = rachmaninoff }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 43 }
+		sr_cb_add_target_loss = { N = $N$ KEY = maat_mons }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 44 }
+		sr_cb_add_target_loss = { N = $N$ KEY = maxwell_montes }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 45 }
+		sr_cb_add_target_loss = { N = $N$ KEY = kraken_mare }
 	}
 }
 sr_fl_check_target_at = {
@@ -5623,6 +5768,26 @@ sr_fl_check_target_at = {
 		limit = { var:sr_fl_$N$_target = 40 }
 		sr_cb_check_target = { N = $N$ KEY = imbrium LOC = 1 }
 	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 41 }
+		sr_cb_check_target = { N = $N$ KEY = caloris LOC = 18 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 42 }
+		sr_cb_check_target = { N = $N$ KEY = rachmaninoff LOC = 18 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 43 }
+		sr_cb_check_target = { N = $N$ KEY = maat_mons LOC = 2 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 44 }
+		sr_cb_check_target = { N = $N$ KEY = maxwell_montes LOC = 2 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 45 }
+		sr_cb_check_target = { N = $N$ KEY = kraken_mare LOC = 6 }
+	}
 }
 
 # Closing in on a free colony begins its price (sr_cb_charge_free).
@@ -5786,6 +5951,26 @@ sr_fl_charge_free_at = {
 	else_if = {
 		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 40 }
 		sr_cb_charge_free = { N = $N$ KEY = imbrium INDEX = 40 }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 41 }
+		sr_cb_charge_free = { N = $N$ KEY = caloris INDEX = 41 }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 42 }
+		sr_cb_charge_free = { N = $N$ KEY = rachmaninoff INDEX = 42 }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 43 }
+		sr_cb_charge_free = { N = $N$ KEY = maat_mons INDEX = 43 }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 44 }
+		sr_cb_charge_free = { N = $N$ KEY = maxwell_montes INDEX = 44 }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 45 }
+		sr_cb_charge_free = { N = $N$ KEY = kraken_mare INDEX = 45 }
 	}
 }
 
@@ -5955,6 +6140,26 @@ sr_fl_set_target_at = {
 		limit = { scope:pick = 40 }
 		set_variable = { name = sr_fl_$N$_target value = 40 }
 	}
+	else_if = {
+		limit = { scope:pick = 41 }
+		set_variable = { name = sr_fl_$N$_target value = 41 }
+	}
+	else_if = {
+		limit = { scope:pick = 42 }
+		set_variable = { name = sr_fl_$N$_target value = 42 }
+	}
+	else_if = {
+		limit = { scope:pick = 43 }
+		set_variable = { name = sr_fl_$N$_target value = 43 }
+	}
+	else_if = {
+		limit = { scope:pick = 44 }
+		set_variable = { name = sr_fl_$N$_target value = 44 }
+	}
+	else_if = {
+		limit = { scope:pick = 45 }
+		set_variable = { name = sr_fl_$N$_target value = 45 }
+	}
 	if = {
 		limit = { sr_fl_$N$_posture_value = 4 }
 		sr_fl_charge_icpt_at = { N = $N$ }
@@ -5994,12 +6199,20 @@ sr_fl_step_hostile_target_at = {
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 18 }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 18 sr_site_hostile_target = { KEY = mercury } } set_local_variable = { name = sr_fl_next value = 18 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 41 sr_site_hostile_target = { KEY = caloris } } set_local_variable = { name = sr_fl_next value = 41 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 42 sr_site_hostile_target = { KEY = rachmaninoff } } set_local_variable = { name = sr_fl_next value = 42 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = mercury } } set_local_variable = { name = sr_fl_next value = 18 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = caloris } } set_local_variable = { name = sr_fl_next value = 41 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = rachmaninoff } } set_local_variable = { name = sr_fl_next value = 42 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 2 }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 17 sr_site_hostile_target = { KEY = venus } } set_local_variable = { name = sr_fl_next value = 17 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 43 sr_site_hostile_target = { KEY = maat_mons } } set_local_variable = { name = sr_fl_next value = 43 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 44 sr_site_hostile_target = { KEY = maxwell_montes } } set_local_variable = { name = sr_fl_next value = 44 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = venus } } set_local_variable = { name = sr_fl_next value = 17 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = maat_mons } } set_local_variable = { name = sr_fl_next value = 43 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = maxwell_montes } } set_local_variable = { name = sr_fl_next value = 44 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 3 }
@@ -6061,11 +6274,13 @@ sr_fl_step_hostile_target_at = {
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 21 sr_site_hostile_target = { KEY = rhea } } set_local_variable = { name = sr_fl_next value = 21 } }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 22 sr_site_hostile_target = { KEY = mimas } } set_local_variable = { name = sr_fl_next value = 22 } }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 23 sr_site_hostile_target = { KEY = iapetus } } set_local_variable = { name = sr_fl_next value = 23 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 45 sr_site_hostile_target = { KEY = kraken_mare } } set_local_variable = { name = sr_fl_next value = 45 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = titan } } set_local_variable = { name = sr_fl_next value = 19 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = enceladus } } set_local_variable = { name = sr_fl_next value = 20 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = rhea } } set_local_variable = { name = sr_fl_next value = 21 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = mimas } } set_local_variable = { name = sr_fl_next value = 22 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = iapetus } } set_local_variable = { name = sr_fl_next value = 23 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_hostile_target = { KEY = kraken_mare } } set_local_variable = { name = sr_fl_next value = 45 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 7 }
@@ -6135,12 +6350,20 @@ sr_fl_step_icpt_target_at = {
 		if = {
 			limit = { var:sr_fl_$N$_loc = 18 }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 18 sr_site_interdict_target = { KEY = mercury } } set_local_variable = { name = sr_fl_next value = 18 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 41 sr_site_interdict_target = { KEY = caloris } } set_local_variable = { name = sr_fl_next value = 41 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 42 sr_site_interdict_target = { KEY = rachmaninoff } } set_local_variable = { name = sr_fl_next value = 42 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = mercury } } set_local_variable = { name = sr_fl_next value = 18 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = caloris } } set_local_variable = { name = sr_fl_next value = 41 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = rachmaninoff } } set_local_variable = { name = sr_fl_next value = 42 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 2 }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 17 sr_site_interdict_target = { KEY = venus } } set_local_variable = { name = sr_fl_next value = 17 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 43 sr_site_interdict_target = { KEY = maat_mons } } set_local_variable = { name = sr_fl_next value = 43 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 44 sr_site_interdict_target = { KEY = maxwell_montes } } set_local_variable = { name = sr_fl_next value = 44 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = venus } } set_local_variable = { name = sr_fl_next value = 17 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = maat_mons } } set_local_variable = { name = sr_fl_next value = 43 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = maxwell_montes } } set_local_variable = { name = sr_fl_next value = 44 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 3 }
@@ -6202,11 +6425,13 @@ sr_fl_step_icpt_target_at = {
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 21 sr_site_interdict_target = { KEY = rhea } } set_local_variable = { name = sr_fl_next value = 21 } }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 22 sr_site_interdict_target = { KEY = mimas } } set_local_variable = { name = sr_fl_next value = 22 } }
 			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 23 sr_site_interdict_target = { KEY = iapetus } } set_local_variable = { name = sr_fl_next value = 23 } }
+			if = { limit = { local_var:sr_fl_next = 0 local_var:sr_fl_tgt < 45 sr_site_interdict_target = { KEY = kraken_mare } } set_local_variable = { name = sr_fl_next value = 45 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = titan } } set_local_variable = { name = sr_fl_next value = 19 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = enceladus } } set_local_variable = { name = sr_fl_next value = 20 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = rhea } } set_local_variable = { name = sr_fl_next value = 21 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = mimas } } set_local_variable = { name = sr_fl_next value = 22 } }
 			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = iapetus } } set_local_variable = { name = sr_fl_next value = 23 } }
+			if = { limit = { local_var:sr_fl_next = 0 sr_site_interdict_target = { KEY = kraken_mare } } set_local_variable = { name = sr_fl_next value = 45 } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 7 }
@@ -6425,8 +6650,30 @@ sr_fl_charge_icpt_at = {
 		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 40 }
 		sr_cb_charge_interdict = { N = $N$ KEY = imbrium }
 	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 41 }
+		sr_cb_charge_interdict = { N = $N$ KEY = caloris }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 42 }
+		sr_cb_charge_interdict = { N = $N$ KEY = rachmaninoff }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 43 }
+		sr_cb_charge_interdict = { N = $N$ KEY = maat_mons }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 44 }
+		sr_cb_charge_interdict = { N = $N$ KEY = maxwell_montes }
+	}
+	else_if = {
+		limit = { has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = 45 }
+		sr_cb_charge_interdict = { N = $N$ KEY = kraken_mare }
+	}
 }
+# What a world's check says (sr_cb_check_icpt) is done after the chain.
 sr_fl_check_icpt_at = {
+	set_local_variable = { name = sr_icpt_check value = 0 }
 	if = {
 		limit = { NOT = { has_variable = sr_fl_$N$_target } }
 		sr_fl_end_icpt = { N = $N$ }
@@ -6591,6 +6838,34 @@ sr_fl_check_icpt_at = {
 		limit = { var:sr_fl_$N$_target = 40 }
 		sr_cb_check_icpt = { N = $N$ KEY = imbrium LOC = 1 }
 	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 41 }
+		sr_cb_check_icpt = { N = $N$ KEY = caloris LOC = 18 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 42 }
+		sr_cb_check_icpt = { N = $N$ KEY = rachmaninoff LOC = 18 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 43 }
+		sr_cb_check_icpt = { N = $N$ KEY = maat_mons LOC = 2 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 44 }
+		sr_cb_check_icpt = { N = $N$ KEY = maxwell_montes LOC = 2 }
+	}
+	else_if = {
+		limit = { var:sr_fl_$N$_target = 45 }
+		sr_cb_check_icpt = { N = $N$ KEY = kraken_mare LOC = 6 }
+	}
+	if = {
+		limit = { local_var:sr_icpt_check = 1 }
+		sr_fl_end_icpt = { N = $N$ }
+	}
+	else_if = {
+		limit = { local_var:sr_icpt_check = 2 }
+		sr_cb_charge_icpt_target = { N = $N$ }
+	}
 }
 
 # Country scope: our interdiction lists (sr_icpt_<loc>, the countries our
@@ -6752,6 +7027,26 @@ sr_icpt_rebuild = {
 			limit = { var:sr_fl_1_loc = 17 var:sr_fl_1_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
 		}
+		else_if = {
+			limit = { var:sr_fl_1_loc = 18 var:sr_fl_1_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_1_loc = 18 var:sr_fl_1_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_1_loc = 2 var:sr_fl_1_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_1_loc = 2 var:sr_fl_1_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_1_loc = 6 var:sr_fl_1_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
+		}
 	}
 	if = {
 		limit = { has_variable = sr_fl_2_loc has_variable = sr_fl_2_target sr_fl_2_posture_value = 4 }
@@ -6890,6 +7185,26 @@ sr_icpt_rebuild = {
 		else_if = {
 			limit = { var:sr_fl_2_loc = 17 var:sr_fl_2_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
+		}
+		else_if = {
+			limit = { var:sr_fl_2_loc = 18 var:sr_fl_2_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_2_loc = 18 var:sr_fl_2_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_2_loc = 2 var:sr_fl_2_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_2_loc = 2 var:sr_fl_2_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_2_loc = 6 var:sr_fl_2_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
 		}
 	}
 	if = {
@@ -7030,6 +7345,26 @@ sr_icpt_rebuild = {
 			limit = { var:sr_fl_3_loc = 17 var:sr_fl_3_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
 		}
+		else_if = {
+			limit = { var:sr_fl_3_loc = 18 var:sr_fl_3_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_3_loc = 18 var:sr_fl_3_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_3_loc = 2 var:sr_fl_3_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_3_loc = 2 var:sr_fl_3_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_3_loc = 6 var:sr_fl_3_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
+		}
 	}
 	if = {
 		limit = { has_variable = sr_fl_4_loc has_variable = sr_fl_4_target sr_fl_4_posture_value = 4 }
@@ -7168,6 +7503,26 @@ sr_icpt_rebuild = {
 		else_if = {
 			limit = { var:sr_fl_4_loc = 17 var:sr_fl_4_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
+		}
+		else_if = {
+			limit = { var:sr_fl_4_loc = 18 var:sr_fl_4_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_4_loc = 18 var:sr_fl_4_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_4_loc = 2 var:sr_fl_4_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_4_loc = 2 var:sr_fl_4_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_4_loc = 6 var:sr_fl_4_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
 		}
 	}
 	if = {
@@ -7308,6 +7663,26 @@ sr_icpt_rebuild = {
 			limit = { var:sr_fl_5_loc = 17 var:sr_fl_5_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
 		}
+		else_if = {
+			limit = { var:sr_fl_5_loc = 18 var:sr_fl_5_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_5_loc = 18 var:sr_fl_5_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_5_loc = 2 var:sr_fl_5_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_5_loc = 2 var:sr_fl_5_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_5_loc = 6 var:sr_fl_5_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
+		}
 	}
 	if = {
 		limit = { has_variable = sr_fl_6_loc has_variable = sr_fl_6_target sr_fl_6_posture_value = 4 }
@@ -7446,6 +7821,26 @@ sr_icpt_rebuild = {
 		else_if = {
 			limit = { var:sr_fl_6_loc = 17 var:sr_fl_6_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
+		}
+		else_if = {
+			limit = { var:sr_fl_6_loc = 18 var:sr_fl_6_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_6_loc = 18 var:sr_fl_6_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_6_loc = 2 var:sr_fl_6_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_6_loc = 2 var:sr_fl_6_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_6_loc = 6 var:sr_fl_6_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
 		}
 	}
 	if = {
@@ -7586,6 +7981,26 @@ sr_icpt_rebuild = {
 			limit = { var:sr_fl_7_loc = 17 var:sr_fl_7_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
 		}
+		else_if = {
+			limit = { var:sr_fl_7_loc = 18 var:sr_fl_7_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_7_loc = 18 var:sr_fl_7_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_7_loc = 2 var:sr_fl_7_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_7_loc = 2 var:sr_fl_7_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_7_loc = 6 var:sr_fl_7_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
+		}
 	}
 	if = {
 		limit = { has_variable = sr_fl_8_loc has_variable = sr_fl_8_target sr_fl_8_posture_value = 4 }
@@ -7724,6 +8139,26 @@ sr_icpt_rebuild = {
 		else_if = {
 			limit = { var:sr_fl_8_loc = 17 var:sr_fl_8_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
+		}
+		else_if = {
+			limit = { var:sr_fl_8_loc = 18 var:sr_fl_8_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_8_loc = 18 var:sr_fl_8_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_8_loc = 2 var:sr_fl_8_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_8_loc = 2 var:sr_fl_8_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_8_loc = 6 var:sr_fl_8_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
 		}
 	}
 	if = {
@@ -7864,6 +8299,26 @@ sr_icpt_rebuild = {
 			limit = { var:sr_fl_9_loc = 17 var:sr_fl_9_target = 34 }
 			sr_icpt_note = { KEY = sedna LOC = sedna }
 		}
+		else_if = {
+			limit = { var:sr_fl_9_loc = 18 var:sr_fl_9_target = 41 }
+			sr_icpt_note = { KEY = caloris LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_9_loc = 18 var:sr_fl_9_target = 42 }
+			sr_icpt_note = { KEY = rachmaninoff LOC = mercury }
+		}
+		else_if = {
+			limit = { var:sr_fl_9_loc = 2 var:sr_fl_9_target = 43 }
+			sr_icpt_note = { KEY = maat_mons LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_9_loc = 2 var:sr_fl_9_target = 44 }
+			sr_icpt_note = { KEY = maxwell_montes LOC = venus }
+		}
+		else_if = {
+			limit = { var:sr_fl_9_loc = 6 var:sr_fl_9_target = 45 }
+			sr_icpt_note = { KEY = kraken_mare LOC = saturn }
+		}
 	}
 }
 
@@ -7895,9 +8350,13 @@ sr_cb_each_world_earth = {
 }
 sr_cb_each_world_mercury = {
 	sr_cb_$DO$_world = { KEY = mercury }
+	sr_cb_$DO$_world = { KEY = caloris }
+	sr_cb_$DO$_world = { KEY = rachmaninoff }
 }
 sr_cb_each_world_venus = {
 	sr_cb_$DO$_world = { KEY = venus }
+	sr_cb_$DO$_world = { KEY = maat_mons }
+	sr_cb_$DO$_world = { KEY = maxwell_montes }
 }
 sr_cb_each_world_mars = {
 	sr_cb_$DO$_world = { KEY = valles_marineris }
@@ -7935,6 +8394,7 @@ sr_cb_each_world_saturn = {
 	sr_cb_$DO$_world = { KEY = rhea }
 	sr_cb_$DO$_world = { KEY = mimas }
 	sr_cb_$DO$_world = { KEY = iapetus }
+	sr_cb_$DO$_world = { KEY = kraken_mare }
 }
 sr_cb_each_world_uranus = {
 	sr_cb_$DO$_world = { KEY = titania }
@@ -8003,12 +8463,20 @@ sr_cb_worlds_after_earth = {
 	sr_site_lunar_blockade_step = { KEY = imbrium }
 }
 sr_cb_worlds_after_mercury = {
-	sr_site_assault_step = { KEY = mercury INDEX = 18 SHARE = none }
+	sr_site_assault_step = { KEY = mercury INDEX = 18 SHARE = mercury }
 	sr_site_blockade_step = { KEY = mercury LOC = mercury }
+	sr_site_assault_step = { KEY = caloris INDEX = 41 SHARE = caloris }
+	sr_site_blockade_step = { KEY = caloris LOC = mercury }
+	sr_site_assault_step = { KEY = rachmaninoff INDEX = 42 SHARE = rachmaninoff }
+	sr_site_blockade_step = { KEY = rachmaninoff LOC = mercury }
 }
 sr_cb_worlds_after_venus = {
-	sr_site_assault_step = { KEY = venus INDEX = 17 SHARE = none }
+	sr_site_assault_step = { KEY = venus INDEX = 17 SHARE = venus }
 	sr_site_blockade_step = { KEY = venus LOC = venus }
+	sr_site_assault_step = { KEY = maat_mons INDEX = 43 SHARE = maat_mons }
+	sr_site_blockade_step = { KEY = maat_mons LOC = venus }
+	sr_site_assault_step = { KEY = maxwell_montes INDEX = 44 SHARE = maxwell_montes }
+	sr_site_blockade_step = { KEY = maxwell_montes LOC = venus }
 }
 sr_cb_worlds_after_mars = {
 	sr_site_assault_step = { KEY = valles_marineris INDEX = 1 SHARE = valles_marineris }
@@ -8057,7 +8525,7 @@ sr_cb_worlds_after_jupiter = {
 	sr_site_blockade_step = { KEY = amalthea LOC = jupiter }
 }
 sr_cb_worlds_after_saturn = {
-	sr_site_assault_step = { KEY = titan INDEX = 19 SHARE = none }
+	sr_site_assault_step = { KEY = titan INDEX = 19 SHARE = titan }
 	sr_site_blockade_step = { KEY = titan LOC = saturn }
 	sr_site_assault_step = { KEY = enceladus INDEX = 20 SHARE = none }
 	sr_site_blockade_step = { KEY = enceladus LOC = saturn }
@@ -8067,6 +8535,8 @@ sr_cb_worlds_after_saturn = {
 	sr_site_blockade_step = { KEY = mimas LOC = saturn }
 	sr_site_assault_step = { KEY = iapetus INDEX = 23 SHARE = none }
 	sr_site_blockade_step = { KEY = iapetus LOC = saturn }
+	sr_site_assault_step = { KEY = kraken_mare INDEX = 45 SHARE = kraken_mare }
+	sr_site_blockade_step = { KEY = kraken_mare LOC = saturn }
 }
 sr_cb_worlds_after_uranus = {
 	sr_site_assault_step = { KEY = titania INDEX = 24 SHARE = none }
@@ -8207,6 +8677,20 @@ sr_site_lose_shared_marines_arcadia_planitia = {
 	if = { limit = { has_global_variable = sr_site_marines_utopia_planitia sr_site_shares = { A = $KEY$ B = utopia_planitia } } remove_global_variable = sr_site_marines_utopia_planitia }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 }
+sr_site_lose_shared_marines_venus = {
+	if = { limit = { has_global_variable = sr_site_marines_maat_mons sr_site_shares = { A = $KEY$ B = maat_mons } } remove_global_variable = sr_site_marines_maat_mons }
+	if = { limit = { has_global_variable = sr_site_marines_maxwell_montes sr_site_shares = { A = $KEY$ B = maxwell_montes } } remove_global_variable = sr_site_marines_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_mercury = {
+	if = { limit = { has_global_variable = sr_site_marines_caloris sr_site_shares = { A = $KEY$ B = caloris } } remove_global_variable = sr_site_marines_caloris }
+	if = { limit = { has_global_variable = sr_site_marines_rachmaninoff sr_site_shares = { A = $KEY$ B = rachmaninoff } } remove_global_variable = sr_site_marines_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_titan = {
+	if = { limit = { has_global_variable = sr_site_marines_kraken_mare sr_site_shares = { A = $KEY$ B = kraken_mare } } remove_global_variable = sr_site_marines_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
 sr_site_lose_shared_marines_shackleton = {
 	if = { limit = { has_global_variable = sr_site_marines_peary sr_site_shares = { A = $KEY$ B = peary } } remove_global_variable = sr_site_marines_peary }
 	if = { limit = { has_global_variable = sr_site_marines_tranquility sr_site_shares = { A = $KEY$ B = tranquility } } remove_global_variable = sr_site_marines_tranquility }
@@ -8253,6 +8737,30 @@ sr_site_lose_shared_marines_imbrium = {
 	if = { limit = { has_global_variable = sr_site_marines_tranquility sr_site_shares = { A = $KEY$ B = tranquility } } remove_global_variable = sr_site_marines_tranquility }
 	if = { limit = { has_global_variable = sr_site_marines_marius_hills sr_site_shares = { A = $KEY$ B = marius_hills } } remove_global_variable = sr_site_marines_marius_hills }
 	if = { limit = { has_global_variable = sr_site_marines_daedalus sr_site_shares = { A = $KEY$ B = daedalus } } remove_global_variable = sr_site_marines_daedalus }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_caloris = {
+	if = { limit = { has_global_variable = sr_site_marines_mercury sr_site_shares = { A = $KEY$ B = mercury } } remove_global_variable = sr_site_marines_mercury }
+	if = { limit = { has_global_variable = sr_site_marines_rachmaninoff sr_site_shares = { A = $KEY$ B = rachmaninoff } } remove_global_variable = sr_site_marines_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_rachmaninoff = {
+	if = { limit = { has_global_variable = sr_site_marines_mercury sr_site_shares = { A = $KEY$ B = mercury } } remove_global_variable = sr_site_marines_mercury }
+	if = { limit = { has_global_variable = sr_site_marines_caloris sr_site_shares = { A = $KEY$ B = caloris } } remove_global_variable = sr_site_marines_caloris }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_maat_mons = {
+	if = { limit = { has_global_variable = sr_site_marines_venus sr_site_shares = { A = $KEY$ B = venus } } remove_global_variable = sr_site_marines_venus }
+	if = { limit = { has_global_variable = sr_site_marines_maxwell_montes sr_site_shares = { A = $KEY$ B = maxwell_montes } } remove_global_variable = sr_site_marines_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_maxwell_montes = {
+	if = { limit = { has_global_variable = sr_site_marines_venus sr_site_shares = { A = $KEY$ B = venus } } remove_global_variable = sr_site_marines_venus }
+	if = { limit = { has_global_variable = sr_site_marines_maat_mons sr_site_shares = { A = $KEY$ B = maat_mons } } remove_global_variable = sr_site_marines_maat_mons }
+	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
+}
+sr_site_lose_shared_marines_kraken_mare = {
+	if = { limit = { has_global_variable = sr_site_marines_titan sr_site_shares = { A = $KEY$ B = titan } } remove_global_variable = sr_site_marines_titan }
 	if = { limit = { has_global_variable = sr_site_marines_$KEY$ } remove_global_variable = sr_site_marines_$KEY$ }
 }
 
@@ -10856,10 +11364,14 @@ sr_fl_ai_assault_at = {
 		if = {
 			limit = { var:sr_fl_$N$_loc = 18 NOT = { sr_fl_ai_threatened_mercury = yes } }
 			if = { limit = { sr_site_ai_attack_target = { KEY = mercury } sr_site_ai_worth_mercury > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_mercury } set_local_variable = { name = sr_ai_tgt value = 18 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_mercury } }
+			if = { limit = { sr_site_ai_attack_target = { KEY = caloris } sr_site_ai_worth_caloris > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_caloris } set_local_variable = { name = sr_ai_tgt value = 41 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_caloris } }
+			if = { limit = { sr_site_ai_attack_target = { KEY = rachmaninoff } sr_site_ai_worth_rachmaninoff > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_rachmaninoff } set_local_variable = { name = sr_ai_tgt value = 42 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_rachmaninoff } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 2 NOT = { sr_fl_ai_threatened_venus = yes } }
 			if = { limit = { sr_site_ai_attack_target = { KEY = venus } sr_site_ai_worth_venus > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_venus } set_local_variable = { name = sr_ai_tgt value = 17 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_venus } }
+			if = { limit = { sr_site_ai_attack_target = { KEY = maat_mons } sr_site_ai_worth_maat_mons > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_maat_mons } set_local_variable = { name = sr_ai_tgt value = 43 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_maat_mons } }
+			if = { limit = { sr_site_ai_attack_target = { KEY = maxwell_montes } sr_site_ai_worth_maxwell_montes > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_maxwell_montes } set_local_variable = { name = sr_ai_tgt value = 44 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_maxwell_montes } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 3 NOT = { sr_fl_ai_threatened_mars = yes } }
@@ -10905,6 +11417,7 @@ sr_fl_ai_assault_at = {
 			if = { limit = { sr_site_ai_attack_target = { KEY = rhea } sr_site_ai_worth_rhea > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_rhea } set_local_variable = { name = sr_ai_tgt value = 21 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_rhea } }
 			if = { limit = { sr_site_ai_attack_target = { KEY = mimas } sr_site_ai_worth_mimas > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_mimas } set_local_variable = { name = sr_ai_tgt value = 22 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_mimas } }
 			if = { limit = { sr_site_ai_attack_target = { KEY = iapetus } sr_site_ai_worth_iapetus > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_iapetus } set_local_variable = { name = sr_ai_tgt value = 23 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_iapetus } }
+			if = { limit = { sr_site_ai_attack_target = { KEY = kraken_mare } sr_site_ai_worth_kraken_mare > local_var:sr_ai_best } set_local_variable = { name = sr_ai_best value = sr_site_ai_worth_kraken_mare } set_local_variable = { name = sr_ai_tgt value = 45 } set_local_variable = { name = sr_ai_need value = sr_site_assault_need_kraken_mare } }
 		}
 		else_if = {
 			limit = { var:sr_fl_$N$_loc = 7 NOT = { sr_fl_ai_threatened_uranus = yes } }
@@ -11161,6 +11674,10 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_occupier_imbrium }
 				AND = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_occupier_venus }
 				AND = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_occupier_mercury }
+				AND = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_occupier_caloris }
+				AND = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_occupier_rachmaninoff }
+				AND = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_occupier_maat_mons }
+				AND = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_occupier_maxwell_montes }
 				AND = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_occupier_valles_marineris }
 				AND = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_occupier_olympus_mons }
 				AND = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_occupier_hellas_planitia }
@@ -11182,6 +11699,7 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_occupier_rhea }
 				AND = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_occupier_mimas }
 				AND = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_occupier_iapetus }
+				AND = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_occupier_kraken_mare }
 				AND = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_occupier_titania }
 				AND = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_occupier_oberon }
 				AND = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_occupier_miranda }
@@ -11204,6 +11722,10 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_occupier_imbrium } custom_tooltip = sr_site_name_imbrium }
 		if = { limit = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_occupier_venus } custom_tooltip = sr_site_name_venus }
 		if = { limit = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_occupier_mercury } custom_tooltip = sr_site_name_mercury }
+		if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_occupier_caloris } custom_tooltip = sr_site_name_caloris }
+		if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_occupier_rachmaninoff } custom_tooltip = sr_site_name_rachmaninoff }
+		if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_occupier_maat_mons } custom_tooltip = sr_site_name_maat_mons }
+		if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_occupier_maxwell_montes } custom_tooltip = sr_site_name_maxwell_montes }
 		if = { limit = { global_var:sr_site_holder_valles_marineris ?= this has_global_variable = sr_site_occupier_valles_marineris } custom_tooltip = sr_site_name_valles_marineris }
 		if = { limit = { global_var:sr_site_holder_olympus_mons ?= this has_global_variable = sr_site_occupier_olympus_mons } custom_tooltip = sr_site_name_olympus_mons }
 		if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this has_global_variable = sr_site_occupier_hellas_planitia } custom_tooltip = sr_site_name_hellas_planitia }
@@ -11225,6 +11747,7 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_occupier_rhea } custom_tooltip = sr_site_name_rhea }
 		if = { limit = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_occupier_mimas } custom_tooltip = sr_site_name_mimas }
 		if = { limit = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_occupier_iapetus } custom_tooltip = sr_site_name_iapetus }
+		if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_occupier_kraken_mare } custom_tooltip = sr_site_name_kraken_mare }
 		if = { limit = { global_var:sr_site_holder_titania ?= this has_global_variable = sr_site_occupier_titania } custom_tooltip = sr_site_name_titania }
 		if = { limit = { global_var:sr_site_holder_oberon ?= this has_global_variable = sr_site_occupier_oberon } custom_tooltip = sr_site_name_oberon }
 		if = { limit = { global_var:sr_site_holder_miranda ?= this has_global_variable = sr_site_occupier_miranda } custom_tooltip = sr_site_name_miranda }
@@ -11248,6 +11771,10 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_under_assault_imbrium global_var:sr_site_under_assault_imbrium >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } has_global_variable = sr_site_under_assault_venus global_var:sr_site_under_assault_venus >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } has_global_variable = sr_site_under_assault_mercury global_var:sr_site_under_assault_mercury >= { value = te_history_month_index subtract = 1 } }
+				AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_under_assault_caloris global_var:sr_site_under_assault_caloris >= { value = te_history_month_index subtract = 1 } }
+				AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_under_assault_rachmaninoff global_var:sr_site_under_assault_rachmaninoff >= { value = te_history_month_index subtract = 1 } }
+				AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_under_assault_maat_mons global_var:sr_site_under_assault_maat_mons >= { value = te_history_month_index subtract = 1 } }
+				AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_under_assault_maxwell_montes global_var:sr_site_under_assault_maxwell_montes >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_under_assault_valles_marineris global_var:sr_site_under_assault_valles_marineris >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_under_assault_olympus_mons global_var:sr_site_under_assault_olympus_mons >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_under_assault_hellas_planitia global_var:sr_site_under_assault_hellas_planitia >= { value = te_history_month_index subtract = 1 } }
@@ -11269,6 +11796,7 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } has_global_variable = sr_site_under_assault_rhea global_var:sr_site_under_assault_rhea >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } has_global_variable = sr_site_under_assault_mimas global_var:sr_site_under_assault_mimas >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } has_global_variable = sr_site_under_assault_iapetus global_var:sr_site_under_assault_iapetus >= { value = te_history_month_index subtract = 1 } }
+				AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_under_assault_kraken_mare global_var:sr_site_under_assault_kraken_mare >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } has_global_variable = sr_site_under_assault_titania global_var:sr_site_under_assault_titania >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } has_global_variable = sr_site_under_assault_oberon global_var:sr_site_under_assault_oberon >= { value = te_history_month_index subtract = 1 } }
 				AND = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } has_global_variable = sr_site_under_assault_miranda global_var:sr_site_under_assault_miranda >= { value = te_history_month_index subtract = 1 } }
@@ -11291,6 +11819,10 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_under_assault_imbrium global_var:sr_site_under_assault_imbrium >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_imbrium }
 		if = { limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } has_global_variable = sr_site_under_assault_venus global_var:sr_site_under_assault_venus >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_venus }
 		if = { limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } has_global_variable = sr_site_under_assault_mercury global_var:sr_site_under_assault_mercury >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_mercury }
+		if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_under_assault_caloris global_var:sr_site_under_assault_caloris >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_caloris }
+		if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_under_assault_rachmaninoff global_var:sr_site_under_assault_rachmaninoff >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_rachmaninoff }
+		if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_under_assault_maat_mons global_var:sr_site_under_assault_maat_mons >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_maat_mons }
+		if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_under_assault_maxwell_montes global_var:sr_site_under_assault_maxwell_montes >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_maxwell_montes }
 		if = { limit = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_under_assault_valles_marineris global_var:sr_site_under_assault_valles_marineris >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_valles_marineris }
 		if = { limit = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_under_assault_olympus_mons global_var:sr_site_under_assault_olympus_mons >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_olympus_mons }
 		if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_under_assault_hellas_planitia global_var:sr_site_under_assault_hellas_planitia >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_hellas_planitia }
@@ -11312,6 +11844,7 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } has_global_variable = sr_site_under_assault_rhea global_var:sr_site_under_assault_rhea >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_rhea }
 		if = { limit = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } has_global_variable = sr_site_under_assault_mimas global_var:sr_site_under_assault_mimas >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_mimas }
 		if = { limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } has_global_variable = sr_site_under_assault_iapetus global_var:sr_site_under_assault_iapetus >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_iapetus }
+		if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_under_assault_kraken_mare global_var:sr_site_under_assault_kraken_mare >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_kraken_mare }
 		if = { limit = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } has_global_variable = sr_site_under_assault_titania global_var:sr_site_under_assault_titania >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_titania }
 		if = { limit = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } has_global_variable = sr_site_under_assault_oberon global_var:sr_site_under_assault_oberon >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_oberon }
 		if = { limit = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } has_global_variable = sr_site_under_assault_miranda global_var:sr_site_under_assault_miranda >= { value = te_history_month_index subtract = 1 } } custom_tooltip = sr_site_name_miranda }
@@ -11335,6 +11868,10 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_blockaded_imbrium }
 				AND = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } NOT = { has_global_variable = sr_site_interdicted_venus } has_global_variable = sr_site_blockaded_venus }
 				AND = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } NOT = { has_global_variable = sr_site_interdicted_mercury } has_global_variable = sr_site_blockaded_mercury }
+				AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } NOT = { has_global_variable = sr_site_interdicted_caloris } has_global_variable = sr_site_blockaded_caloris }
+				AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } NOT = { has_global_variable = sr_site_interdicted_rachmaninoff } has_global_variable = sr_site_blockaded_rachmaninoff }
+				AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } NOT = { has_global_variable = sr_site_interdicted_maat_mons } has_global_variable = sr_site_blockaded_maat_mons }
+				AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } NOT = { has_global_variable = sr_site_interdicted_maxwell_montes } has_global_variable = sr_site_blockaded_maxwell_montes }
 				AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } NOT = { has_global_variable = sr_site_interdicted_valles_marineris } has_global_variable = sr_site_blockaded_valles_marineris }
 				AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } NOT = { has_global_variable = sr_site_interdicted_olympus_mons } has_global_variable = sr_site_blockaded_olympus_mons }
 				AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } NOT = { has_global_variable = sr_site_interdicted_hellas_planitia } has_global_variable = sr_site_blockaded_hellas_planitia }
@@ -11356,6 +11893,7 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } NOT = { has_global_variable = sr_site_interdicted_rhea } has_global_variable = sr_site_blockaded_rhea }
 				AND = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } NOT = { has_global_variable = sr_site_interdicted_mimas } has_global_variable = sr_site_blockaded_mimas }
 				AND = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } NOT = { has_global_variable = sr_site_interdicted_iapetus } has_global_variable = sr_site_blockaded_iapetus }
+				AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } NOT = { has_global_variable = sr_site_interdicted_kraken_mare } has_global_variable = sr_site_blockaded_kraken_mare }
 				AND = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } NOT = { has_global_variable = sr_site_interdicted_titania } has_global_variable = sr_site_blockaded_titania }
 				AND = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } NOT = { has_global_variable = sr_site_interdicted_oberon } has_global_variable = sr_site_blockaded_oberon }
 				AND = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } NOT = { has_global_variable = sr_site_interdicted_miranda } has_global_variable = sr_site_blockaded_miranda }
@@ -11378,6 +11916,10 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_blockaded_imbrium } custom_tooltip = sr_site_name_imbrium }
 		if = { limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } NOT = { has_global_variable = sr_site_interdicted_venus } has_global_variable = sr_site_blockaded_venus } custom_tooltip = sr_site_name_venus }
 		if = { limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } NOT = { has_global_variable = sr_site_interdicted_mercury } has_global_variable = sr_site_blockaded_mercury } custom_tooltip = sr_site_name_mercury }
+		if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } NOT = { has_global_variable = sr_site_interdicted_caloris } has_global_variable = sr_site_blockaded_caloris } custom_tooltip = sr_site_name_caloris }
+		if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } NOT = { has_global_variable = sr_site_interdicted_rachmaninoff } has_global_variable = sr_site_blockaded_rachmaninoff } custom_tooltip = sr_site_name_rachmaninoff }
+		if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } NOT = { has_global_variable = sr_site_interdicted_maat_mons } has_global_variable = sr_site_blockaded_maat_mons } custom_tooltip = sr_site_name_maat_mons }
+		if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } NOT = { has_global_variable = sr_site_interdicted_maxwell_montes } has_global_variable = sr_site_blockaded_maxwell_montes } custom_tooltip = sr_site_name_maxwell_montes }
 		if = { limit = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } NOT = { has_global_variable = sr_site_interdicted_valles_marineris } has_global_variable = sr_site_blockaded_valles_marineris } custom_tooltip = sr_site_name_valles_marineris }
 		if = { limit = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } NOT = { has_global_variable = sr_site_interdicted_olympus_mons } has_global_variable = sr_site_blockaded_olympus_mons } custom_tooltip = sr_site_name_olympus_mons }
 		if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } NOT = { has_global_variable = sr_site_interdicted_hellas_planitia } has_global_variable = sr_site_blockaded_hellas_planitia } custom_tooltip = sr_site_name_hellas_planitia }
@@ -11399,6 +11941,7 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } NOT = { has_global_variable = sr_site_interdicted_rhea } has_global_variable = sr_site_blockaded_rhea } custom_tooltip = sr_site_name_rhea }
 		if = { limit = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } NOT = { has_global_variable = sr_site_interdicted_mimas } has_global_variable = sr_site_blockaded_mimas } custom_tooltip = sr_site_name_mimas }
 		if = { limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } NOT = { has_global_variable = sr_site_interdicted_iapetus } has_global_variable = sr_site_blockaded_iapetus } custom_tooltip = sr_site_name_iapetus }
+		if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } NOT = { has_global_variable = sr_site_interdicted_kraken_mare } has_global_variable = sr_site_blockaded_kraken_mare } custom_tooltip = sr_site_name_kraken_mare }
 		if = { limit = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } NOT = { has_global_variable = sr_site_interdicted_titania } has_global_variable = sr_site_blockaded_titania } custom_tooltip = sr_site_name_titania }
 		if = { limit = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } NOT = { has_global_variable = sr_site_interdicted_oberon } has_global_variable = sr_site_blockaded_oberon } custom_tooltip = sr_site_name_oberon }
 		if = { limit = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } NOT = { has_global_variable = sr_site_interdicted_miranda } has_global_variable = sr_site_blockaded_miranda } custom_tooltip = sr_site_name_miranda }
@@ -11416,6 +11959,10 @@ sr_ov_list_defense = {
 			OR = {
 				AND = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } has_global_variable = sr_site_interdicted_venus }
 				AND = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } has_global_variable = sr_site_interdicted_mercury }
+				AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_interdicted_caloris }
+				AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_interdicted_rachmaninoff }
+				AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_interdicted_maat_mons }
+				AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_interdicted_maxwell_montes }
 				AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_interdicted_valles_marineris }
 				AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_interdicted_olympus_mons }
 				AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_interdicted_hellas_planitia }
@@ -11437,6 +11984,7 @@ sr_ov_list_defense = {
 				AND = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } has_global_variable = sr_site_interdicted_rhea }
 				AND = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } has_global_variable = sr_site_interdicted_mimas }
 				AND = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } has_global_variable = sr_site_interdicted_iapetus }
+				AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_interdicted_kraken_mare }
 				AND = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } has_global_variable = sr_site_interdicted_titania }
 				AND = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } has_global_variable = sr_site_interdicted_oberon }
 				AND = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } has_global_variable = sr_site_interdicted_miranda }
@@ -11453,6 +12001,10 @@ sr_ov_list_defense = {
 		custom_tooltip_no_bullet = je_space_race_widget_ovc_def_head_interdicted
 		if = { limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } has_global_variable = sr_site_interdicted_venus } custom_tooltip = sr_site_name_venus }
 		if = { limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } has_global_variable = sr_site_interdicted_mercury } custom_tooltip = sr_site_name_mercury }
+		if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_interdicted_caloris } custom_tooltip = sr_site_name_caloris }
+		if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_interdicted_rachmaninoff } custom_tooltip = sr_site_name_rachmaninoff }
+		if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_interdicted_maat_mons } custom_tooltip = sr_site_name_maat_mons }
+		if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_interdicted_maxwell_montes } custom_tooltip = sr_site_name_maxwell_montes }
 		if = { limit = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_interdicted_valles_marineris } custom_tooltip = sr_site_name_valles_marineris }
 		if = { limit = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_interdicted_olympus_mons } custom_tooltip = sr_site_name_olympus_mons }
 		if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_interdicted_hellas_planitia } custom_tooltip = sr_site_name_hellas_planitia }
@@ -11474,6 +12026,7 @@ sr_ov_list_defense = {
 		if = { limit = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } has_global_variable = sr_site_interdicted_rhea } custom_tooltip = sr_site_name_rhea }
 		if = { limit = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } has_global_variable = sr_site_interdicted_mimas } custom_tooltip = sr_site_name_mimas }
 		if = { limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } has_global_variable = sr_site_interdicted_iapetus } custom_tooltip = sr_site_name_iapetus }
+		if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_interdicted_kraken_mare } custom_tooltip = sr_site_name_kraken_mare }
 		if = { limit = { global_var:sr_site_holder_titania ?= this NOT = { has_global_variable = sr_site_occupier_titania } has_global_variable = sr_site_interdicted_titania } custom_tooltip = sr_site_name_titania }
 		if = { limit = { global_var:sr_site_holder_oberon ?= this NOT = { has_global_variable = sr_site_occupier_oberon } has_global_variable = sr_site_interdicted_oberon } custom_tooltip = sr_site_name_oberon }
 		if = { limit = { global_var:sr_site_holder_miranda ?= this NOT = { has_global_variable = sr_site_occupier_miranda } has_global_variable = sr_site_interdicted_miranda } custom_tooltip = sr_site_name_miranda }
@@ -11532,6 +12085,11 @@ sr_ov_list_defense = {
 					AND = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_occupier_marius_hills }
 					AND = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_occupier_daedalus }
 					AND = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_occupier_imbrium }
+					AND = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_occupier_caloris }
+					AND = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_occupier_rachmaninoff }
+					AND = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_occupier_maat_mons }
+					AND = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_occupier_maxwell_montes }
+					AND = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_occupier_kraken_mare }
 					AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_under_assault_valles_marineris global_var:sr_site_under_assault_valles_marineris >= { value = te_history_month_index subtract = 1 } }
 					AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_under_assault_olympus_mons global_var:sr_site_under_assault_olympus_mons >= { value = te_history_month_index subtract = 1 } }
 					AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_under_assault_hellas_planitia global_var:sr_site_under_assault_hellas_planitia >= { value = te_history_month_index subtract = 1 } }
@@ -11572,6 +12130,11 @@ sr_ov_list_defense = {
 					AND = { global_var:sr_site_holder_marius_hills ?= this NOT = { has_global_variable = sr_site_occupier_marius_hills } has_global_variable = sr_site_under_assault_marius_hills global_var:sr_site_under_assault_marius_hills >= { value = te_history_month_index subtract = 1 } }
 					AND = { global_var:sr_site_holder_daedalus ?= this NOT = { has_global_variable = sr_site_occupier_daedalus } has_global_variable = sr_site_under_assault_daedalus global_var:sr_site_under_assault_daedalus >= { value = te_history_month_index subtract = 1 } }
 					AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_under_assault_imbrium global_var:sr_site_under_assault_imbrium >= { value = te_history_month_index subtract = 1 } }
+					AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_under_assault_caloris global_var:sr_site_under_assault_caloris >= { value = te_history_month_index subtract = 1 } }
+					AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_under_assault_rachmaninoff global_var:sr_site_under_assault_rachmaninoff >= { value = te_history_month_index subtract = 1 } }
+					AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_under_assault_maat_mons global_var:sr_site_under_assault_maat_mons >= { value = te_history_month_index subtract = 1 } }
+					AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_under_assault_maxwell_montes global_var:sr_site_under_assault_maxwell_montes >= { value = te_history_month_index subtract = 1 } }
+					AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_under_assault_kraken_mare global_var:sr_site_under_assault_kraken_mare >= { value = te_history_month_index subtract = 1 } }
 					AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } NOT = { has_global_variable = sr_site_interdicted_valles_marineris } has_global_variable = sr_site_blockaded_valles_marineris }
 					AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } NOT = { has_global_variable = sr_site_interdicted_olympus_mons } has_global_variable = sr_site_blockaded_olympus_mons }
 					AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } NOT = { has_global_variable = sr_site_interdicted_hellas_planitia } has_global_variable = sr_site_blockaded_hellas_planitia }
@@ -11612,6 +12175,11 @@ sr_ov_list_defense = {
 					AND = { global_var:sr_site_holder_marius_hills ?= this NOT = { has_global_variable = sr_site_occupier_marius_hills } has_global_variable = sr_site_blockaded_marius_hills }
 					AND = { global_var:sr_site_holder_daedalus ?= this NOT = { has_global_variable = sr_site_occupier_daedalus } has_global_variable = sr_site_blockaded_daedalus }
 					AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } has_global_variable = sr_site_blockaded_imbrium }
+					AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } NOT = { has_global_variable = sr_site_interdicted_caloris } has_global_variable = sr_site_blockaded_caloris }
+					AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } NOT = { has_global_variable = sr_site_interdicted_rachmaninoff } has_global_variable = sr_site_blockaded_rachmaninoff }
+					AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } NOT = { has_global_variable = sr_site_interdicted_maat_mons } has_global_variable = sr_site_blockaded_maat_mons }
+					AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } NOT = { has_global_variable = sr_site_interdicted_maxwell_montes } has_global_variable = sr_site_blockaded_maxwell_montes }
+					AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } NOT = { has_global_variable = sr_site_interdicted_kraken_mare } has_global_variable = sr_site_blockaded_kraken_mare }
 					AND = { global_var:sr_site_holder_valles_marineris ?= this NOT = { has_global_variable = sr_site_occupier_valles_marineris } has_global_variable = sr_site_interdicted_valles_marineris }
 					AND = { global_var:sr_site_holder_olympus_mons ?= this NOT = { has_global_variable = sr_site_occupier_olympus_mons } has_global_variable = sr_site_interdicted_olympus_mons }
 					AND = { global_var:sr_site_holder_hellas_planitia ?= this NOT = { has_global_variable = sr_site_occupier_hellas_planitia } has_global_variable = sr_site_interdicted_hellas_planitia }
@@ -11646,6 +12214,11 @@ sr_ov_list_defense = {
 					AND = { global_var:sr_site_holder_makemake ?= this NOT = { has_global_variable = sr_site_occupier_makemake } has_global_variable = sr_site_interdicted_makemake }
 					AND = { global_var:sr_site_holder_haumea ?= this NOT = { has_global_variable = sr_site_occupier_haumea } has_global_variable = sr_site_interdicted_haumea }
 					AND = { global_var:sr_site_holder_sedna ?= this NOT = { has_global_variable = sr_site_occupier_sedna } has_global_variable = sr_site_interdicted_sedna }
+					AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } has_global_variable = sr_site_interdicted_caloris }
+					AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } has_global_variable = sr_site_interdicted_rachmaninoff }
+					AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } has_global_variable = sr_site_interdicted_maat_mons }
+					AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } has_global_variable = sr_site_interdicted_maxwell_montes }
+					AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } has_global_variable = sr_site_interdicted_kraken_mare }
 				}
 			}
 		}
@@ -12127,379 +12700,424 @@ sr_fl_strip_military_at = {
 # first, else the first there it may found and can afford (§ 14), in table
 # order. The caller has checked sr_fl_<n>_can_found.
 sr_fl_cf_found_here_at = {
+	set_local_variable = { name = sr_cf_founded value = 0 }
 	if = {
 		limit = { var:sr_fl_$N$_loc = 1 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 35 sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
-			sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = shackleton INDEX = 35 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 36 sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
-			sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = peary INDEX = 36 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 37 sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
-			sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = tranquility INDEX = 37 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 38 sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
-			sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = marius_hills INDEX = 38 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 39 sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
-			sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = daedalus INDEX = 39 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 40 sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
-			sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = imbrium INDEX = 40 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
-			sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = shackleton INDEX = 35 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
-			sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = peary INDEX = 36 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
-			sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = tranquility INDEX = 37 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
-			sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = marius_hills INDEX = 38 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
-			sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = daedalus INDEX = 39 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
-			sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = imbrium INDEX = 40 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 18 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 18 sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
-			sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mercury INDEX = 18 }
+		}
+		else_if = {
+			limit = { sr_fl_$N$_colony_site_value = 41 sr_cf_targetable_caloris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_caloris }
+			sr_fl_cf_found_claim = { N = $N$ KEY = caloris INDEX = 41 }
+		}
+		else_if = {
+			limit = { sr_fl_$N$_colony_site_value = 42 sr_cf_targetable_rachmaninoff = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rachmaninoff }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rachmaninoff INDEX = 42 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
-			sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mercury INDEX = 18 }
+		}
+		else_if = {
+			limit = { sr_cf_targetable_caloris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_caloris }
+			sr_fl_cf_found_claim = { N = $N$ KEY = caloris INDEX = 41 }
+		}
+		else_if = {
+			limit = { sr_cf_targetable_rachmaninoff = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rachmaninoff }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rachmaninoff INDEX = 42 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 2 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 17 sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
-			sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = venus INDEX = 17 }
+		}
+		else_if = {
+			limit = { sr_fl_$N$_colony_site_value = 43 sr_cf_targetable_maat_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maat_mons }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maat_mons INDEX = 43 }
+		}
+		else_if = {
+			limit = { sr_fl_$N$_colony_site_value = 44 sr_cf_targetable_maxwell_montes = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maxwell_montes }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maxwell_montes INDEX = 44 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
-			sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = venus INDEX = 17 }
+		}
+		else_if = {
+			limit = { sr_cf_targetable_maat_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maat_mons }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maat_mons INDEX = 43 }
+		}
+		else_if = {
+			limit = { sr_cf_targetable_maxwell_montes = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maxwell_montes }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maxwell_montes INDEX = 44 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 3 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 1 sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
-			sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = valles_marineris INDEX = 1 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 2 sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = olympus_mons INDEX = 2 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 3 sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 4 sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 5 sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
-			sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = valles_marineris INDEX = 1 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = olympus_mons INDEX = 2 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 4 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 6 sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
-			sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ceres INDEX = 6 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
-			sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ceres INDEX = 6 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 10 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 7 sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
-			sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = vesta INDEX = 7 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
-			sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = vesta INDEX = 7 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 11 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 8 sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
-			sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = psyche INDEX = 8 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
-			sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = psyche INDEX = 8 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 12 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 9 sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
-			sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pallas INDEX = 9 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
-			sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pallas INDEX = 9 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 13 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 10 sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
-			sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hygiea INDEX = 10 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
-			sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hygiea INDEX = 10 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 5 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 11 sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
-			sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = io INDEX = 11 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 12 sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
-			sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = europa INDEX = 12 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 13 sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
-			sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ganymede INDEX = 13 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 14 sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
-			sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = callisto INDEX = 14 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 15 sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
-			sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = himalia INDEX = 15 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 16 sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
-			sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = amalthea INDEX = 16 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
-			sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = io INDEX = 11 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
-			sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = europa INDEX = 12 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
-			sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ganymede INDEX = 13 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
-			sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = callisto INDEX = 14 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
-			sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = himalia INDEX = 15 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
-			sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = amalthea INDEX = 16 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 6 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 19 sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
-			sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titan INDEX = 19 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 20 sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
-			sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = enceladus INDEX = 20 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 21 sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
-			sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rhea INDEX = 21 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 22 sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
-			sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mimas INDEX = 22 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 23 sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
-			sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = iapetus INDEX = 23 }
+		}
+		else_if = {
+			limit = { sr_fl_$N$_colony_site_value = 45 sr_cf_targetable_kraken_mare = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_kraken_mare }
+			sr_fl_cf_found_claim = { N = $N$ KEY = kraken_mare INDEX = 45 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
-			sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titan INDEX = 19 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
-			sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = enceladus INDEX = 20 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
-			sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rhea INDEX = 21 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
-			sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mimas INDEX = 22 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
-			sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = iapetus INDEX = 23 }
+		}
+		else_if = {
+			limit = { sr_cf_targetable_kraken_mare = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_kraken_mare }
+			sr_fl_cf_found_claim = { N = $N$ KEY = kraken_mare INDEX = 45 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 7 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 24 sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
-			sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titania INDEX = 24 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 25 sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
-			sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = oberon INDEX = 25 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 26 sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
-			sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = miranda INDEX = 26 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 27 sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
-			sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ariel INDEX = 27 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
-			sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titania INDEX = 24 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
-			sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = oberon INDEX = 25 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
-			sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = miranda INDEX = 26 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
-			sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ariel INDEX = 27 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 8 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 28 sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
-			sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = triton INDEX = 28 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 29 sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
-			sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = proteus INDEX = 29 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
-			sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = triton INDEX = 28 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
-			sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = proteus INDEX = 29 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 9 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 30 sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
-			sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pluto INDEX = 30 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
-			sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pluto INDEX = 30 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 14 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 31 sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
-			sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = eris INDEX = 31 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
-			sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = eris INDEX = 31 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 15 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 32 sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
-			sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = makemake INDEX = 32 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
-			sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = makemake INDEX = 32 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 16 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 33 sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
-			sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = haumea INDEX = 33 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
-			sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = haumea INDEX = 33 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 17 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 34 sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
-			sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = sedna INDEX = 34 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
-			sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = sedna INDEX = 34 }
 		}
+	}
+	if = {
+		limit = { local_var:sr_cf_founded = 1 }
+		sr_fl_cf_found_settle = { N = $N$ }
 	}
 }
 
@@ -12666,6 +13284,26 @@ sr_fl_found_pick_at = {
 	else_if = {
 		limit = { scope:pick = 40 }
 		sr_fl_cf_found_by_hand = { N = $N$ KEY = imbrium INDEX = 40 CODE = 1 }
+	}
+	else_if = {
+		limit = { scope:pick = 41 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = caloris INDEX = 41 CODE = 18 }
+	}
+	else_if = {
+		limit = { scope:pick = 42 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = rachmaninoff INDEX = 42 CODE = 18 }
+	}
+	else_if = {
+		limit = { scope:pick = 43 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = maat_mons INDEX = 43 CODE = 2 }
+	}
+	else_if = {
+		limit = { scope:pick = 44 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = maxwell_montes INDEX = 44 CODE = 2 }
+	}
+	else_if = {
+		limit = { scope:pick = 45 }
+		sr_fl_cf_found_by_hand = { N = $N$ KEY = kraken_mare INDEX = 45 CODE = 6 }
 	}
 }
 
