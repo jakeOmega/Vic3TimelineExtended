@@ -10,6 +10,7 @@ test_space_race_layout.py.
 Run: python3 -m unittest test_space_fleets -v
 """
 
+import functools
 import math
 import random
 import re
@@ -59,17 +60,23 @@ def _strip(text):
     return re.sub(r"#[^\n]*", "", text)
 
 
+_BRACE = re.compile(r"[{}]")
+
+
+@functools.lru_cache(maxsize=4096)
 def _block(text, name):
-    m = re.search(rf"(?m)^{re.escape(name)}\s*=\s*\{{", text)
+    head, at = re.compile(rf"{re.escape(name)}\s*=\s*\{{"), text.find(name)
+    m = None
+    while at != -1 and m is None:
+        if at == 0 or text[at - 1] == "\n":
+            m = head.match(text, at)
+        at = text.find(name, at + 1)
     assert m, f"no block {name}"
     depth = 0
-    for i in range(m.end() - 1, len(text)):
-        if text[i] == "{":
-            depth += 1
-        elif text[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[m.end():i]
+    for brace in _BRACE.finditer(text, m.end() - 1):
+        depth += 1 if brace.group() == "{" else -1
+        if depth == 0:
+            return text[m.end():brace.start()]
     raise AssertionError(f"unclosed {name}")
 
 
@@ -268,24 +275,26 @@ class OccupiedStateTest(unittest.TestCase):
         self.assertIn("sr_state_held_by_owner = yes", _block(_strip(_raw(FLEET_TRIGGERS)), "sr_battlestation_held"))
 
 
+_LIMIT = re.compile(r"\s*(limit = \{)")
+
+
 def _enclosing_limits(text, i):
     """The limit = { } of every block enclosing position i, innermost first."""
     stack = []
-    for j, ch in enumerate(text[:i]):
-        if ch == "{":
-            stack.append(j)
-        elif ch == "}" and stack:
+    for m in _BRACE.finditer(text, 0, i):
+        if m.group() == "{":
+            stack.append(m.start())
+        elif stack:
             stack.pop()
     limits = []
     for j in reversed(stack):
-        body = text[j + 1:].lstrip()
-        if body.startswith("limit = {"):
+        m = _LIMIT.match(text, j + 1)
+        if m:
             depth = 0
-            for k, ch in enumerate(body):
-                depth += ch == "{"
-                depth -= ch == "}"
-                if ch == "}" and depth == 0:
-                    limits.append(body[:k + 1])
+            for brace in _BRACE.finditer(text, m.end() - 1):
+                depth += 1 if brace.group() == "{" else -1
+                if depth == 0:
+                    limits.append(text[m.start(1):brace.start() + 1])
                     break
     return limits
 
@@ -293,10 +302,10 @@ def _enclosing_limits(text, i):
 def _block_around(text, i, up):
     """The block `up` levels out from position i (1: the innermost), braces included."""
     stack = []
-    for j, ch in enumerate(text[:i]):
-        if ch == "{":
-            stack.append(j)
-        elif ch == "}" and stack:
+    for m in _BRACE.finditer(text, 0, i):
+        if m.group() == "{":
+            stack.append(m.start())
+        elif stack:
             stack.pop()
     start, depth = stack[-up], 0
     for k in range(start, len(text)):

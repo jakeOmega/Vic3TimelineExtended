@@ -2569,6 +2569,22 @@ je_space_race_solar_colonization = {
 			}
 		}
 	}
+	# The colonies' exports to Earth, in pounds a week (solar expansion design § A),
+	# as sr_econ_refresh last stored them; none while te_solar_expansion_on is off.
+	scaling_modifiers_while_active = {
+		modifier = sr_offworld_exports
+		value = {
+			value = 0
+			if = {
+				limit = {
+					te_solar_expansion_on = yes
+					sr_colonies_contested_enabled = yes
+					has_variable = sr_econ_exports
+				}
+				add = var:sr_econ_exports
+			}
+		}
+	}
 
 	weight = 85
 	should_be_pinned_by_default_uninvolved_or_context = yes

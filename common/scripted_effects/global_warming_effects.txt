@@ -229,6 +229,7 @@ gw_refresh_global_counts_effect = {
 		set_global_variable = { name = gw_g_n_green_building_codes value = 0 }
 		set_global_variable = { name = gw_g_n_aerosol_injection value = 0 }
 		set_global_variable = { name = gw_g_aerosol_gdp value = 0 }
+		gw_aerosol_reset_goal_counts_effect = yes
 		set_global_variable = { name = gw_g_gdp_sum value = 0 }
 		set_global_variable = { name = gw_g_sol_sum value = 0 }
 		set_global_variable = { name = gw_g_sol_n value = 0 }
@@ -287,7 +288,9 @@ gw_refresh_global_counts_effect = {
 				limit = { gw_policy_aerosol_injection_active = yes }
 				change_global_variable = { name = gw_g_n_aerosol_injection add = 1 }
 				change_global_variable = { name = gw_g_aerosol_gdp add = gdp }
+				gw_aerosol_count_goal_effect = yes
 			}
+			gw_aerosol_refresh_pref_effect = yes
 		}
 		if = {
 			limit = { global_var:gw_g_sol_n > 0 }
@@ -575,15 +578,24 @@ gw_effect_aerosol_injection = {
 			multiplier = gw_aerosol_injection_cost_value
 		}
 	}
-	custom_tooltip = {
-		text = gw_aerosol_objection_tt
-		save_scope_as = gw_aerosol_deployer
-		every_country = {
-			limit = {
-				NOT = { THIS = scope:gw_aerosol_deployer }
-				gw_aerosol_objects = yes
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		custom_tooltip = {
+			text = gw_aerosol_adopt_goal_tt
+			gw_aerosol_start_goal_effect = yes
+		}
+	}
+	else = {
+		custom_tooltip = {
+			text = gw_aerosol_objection_tt
+			save_scope_as = gw_aerosol_deployer
+			every_country = {
+				limit = {
+					NOT = { THIS = scope:gw_aerosol_deployer }
+					gw_aerosol_objects = yes
+				}
+				change_relations = { country = scope:gw_aerosol_deployer value = gw_aerosol_objection_at_start }
 			}
-			change_relations = { country = scope:gw_aerosol_deployer value = gw_aerosol_objection_at_start }
 		}
 	}
 }
@@ -591,7 +603,10 @@ gw_effect_aerosol_injection = {
 gw_effect_remove_aerosol_injection = {
 	custom_tooltip = {
 		text = "GW_REMOVE_AEROSOL_INJECTION_DESC"
-		hidden_effect = { remove_variable = gw_aerosol_injection_policy }
+		hidden_effect = {
+			remove_variable = gw_aerosol_injection_policy
+			gw_aerosol_clear_goal_effect = yes
+		}
 	}
 }
 
@@ -612,6 +627,7 @@ gw_aerosol_update_mask_effect = {
 		}
 		set_global_variable = { name = gw_g_aerosol_target value = gw_aerosol_target_value }
 		set_global_variable = { name = gw_g_aerosol_mask value = gw_aerosol_mask_next }
+		gw_aerosol_goal_step_effect = yes
 		# The dust's part: last month's, less its decay, plus the inflow, held
 		# under the mask just written. The inflow is emptied only after.
 		if = {
@@ -647,6 +663,7 @@ gw_aerosol_update_mask_effect = {
 			limit = {
 				month = 0
 				gw_aerosol_deployers > 0
+				te_geoengineering_politics_on = no
 			}
 			every_country = {
 				limit = { gw_policy_aerosol_injection_active = yes }
@@ -660,6 +677,293 @@ gw_aerosol_update_mask_effect = {
 				}
 			}
 		}
+	}
+}
+
+# ---- The temperature to hold (te_geoengineering_politics_on) ----------------
+# gw_aerosol_goal_values.txt has the rule. All of it is inert with the switch
+# off.
+#
+#   country  gw_aerosol_goal          1 to 6, the goal in half degrees
+#            gw_aerosol_wind          the share of its capacity a wind-down has left
+#            gw_aerosol_wind_step     what each month takes off that
+#            gw_aerosol_flown         effort summed over the year's months, for January
+#            gw_aerosol_counted_*     its part of the last count (the goal hovers)
+#            gw_aerosol_wind_bound    the wind-down is a treaty's, at the treaty's pace
+#            gw_aerosol_standing_by   it flew nothing at the last step
+#            gw_aerosol_pref          the warming its climate suits (every country)
+#   global   gw_g_aerosol_gdp_<n>     the GDP behind each goal, wind-downs scaled
+#            gw_g_aerosol_settled, gw_g_aerosol_effort_<n>   the last step's result
+
+# Scope: any (gw_refresh_global_counts_effect, before the sweep)
+gw_aerosol_reset_goal_counts_effect = {
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		set_global_variable = { name = gw_g_aerosol_gdp_1 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_gdp_2 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_gdp_3 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_gdp_4 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_gdp_5 value = 0 }
+		set_global_variable = { name = gw_g_aerosol_gdp_6 value = 0 }
+	}
+}
+
+# A deployer joins its goal's count. One from before the switch gets its goal
+# here. Scope: country (the sweep)
+gw_aerosol_count_goal_effect = {
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		if = {
+			limit = { NOT = { has_variable = gw_aerosol_goal } }
+			set_variable = { name = gw_aerosol_goal value = gw_aerosol_seed_class }
+		}
+		if = {
+			limit = { has_variable = gw_aerosol_goal }
+			set_variable = { name = gw_aerosol_counted_class value = var:gw_aerosol_goal }
+		}
+		set_variable = {
+			name = gw_aerosol_counted_gdp
+			value = {
+				value = gdp
+				multiply = gw_aerosol_weight
+			}
+		}
+		gw_aerosol_add_to_goal_effect = { N = 1 }
+		gw_aerosol_add_to_goal_effect = { N = 2 }
+		gw_aerosol_add_to_goal_effect = { N = 3 }
+		gw_aerosol_add_to_goal_effect = { N = 4 }
+		gw_aerosol_add_to_goal_effect = { N = 5 }
+		gw_aerosol_add_to_goal_effect = { N = 6 }
+	}
+}
+
+gw_aerosol_add_to_goal_effect = {
+	if = {
+		limit = {
+			has_variable = gw_aerosol_counted_gdp
+			var:gw_aerosol_goal ?= $N$
+		}
+		change_global_variable = { name = gw_g_aerosol_gdp_$N$ add = var:gw_aerosol_counted_gdp }
+	}
+}
+
+# The warming each country's climate suits, once a year: two reads of the
+# climate record. Scope: country (the sweep)
+gw_aerosol_refresh_pref_effect = {
+	if = {
+		limit = {
+			te_geoengineering_politics_on = yes
+			exists = capital
+			OR = {
+				month = 0
+				NOT = { has_variable = gw_aerosol_pref }
+			}
+		}
+		set_variable = { name = gw_aerosol_pref value = gw_aerosol_pref_value }
+	}
+}
+
+# After the target is stored: where the world settles, each class's effort, and
+# then every deployer's month. Scope: any (gw_aerosol_update_mask_effect)
+gw_aerosol_goal_step_effect = {
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		set_global_variable = { name = gw_g_aerosol_settled value = gw_aerosol_settled_value }
+		gw_aerosol_store_effort_effect = { N = 1 ABOVE = 0.506 AT = 0.494 }
+		gw_aerosol_store_effort_effect = { N = 2 ABOVE = 1.006 AT = 0.994 }
+		gw_aerosol_store_effort_effect = { N = 3 ABOVE = 1.506 AT = 1.494 }
+		gw_aerosol_store_effort_effect = { N = 4 ABOVE = 2.006 AT = 1.994 }
+		gw_aerosol_store_effort_effect = { N = 5 ABOVE = 2.506 AT = 2.494 }
+		gw_aerosol_store_effort_effect = { N = 6 ABOVE = 3.006 AT = 2.994 }
+		if = {
+			limit = { month = 0 }
+			gw_aerosol_objections_year_effect = yes
+		}
+		every_country = {
+			limit = { gw_policy_aerosol_injection_active = yes }
+			gw_aerosol_deployer_month_effect = yes
+		}
+	}
+}
+
+# One class's effort. ABOVE and AT are its goal give or take 0.006: over ABOVE
+# the class is short of its goal, between the two the world settles at it.
+gw_aerosol_store_effort_effect = {
+	set_global_variable = {
+		name = gw_g_aerosol_effort_$N$
+		value = {
+			value = 0
+			if = {
+				limit = {
+					gw_aerosol_class_$N$ > 0
+					gw_aerosol_settled > $ABOVE$
+				}
+				add = gw_aerosol_target
+				divide = gw_aerosol_short_capacity
+			}
+			else_if = {
+				limit = {
+					gw_aerosol_class_$N$ > 0
+					gw_aerosol_settled > $AT$
+				}
+				add = gw_aerosol_target
+				subtract = gw_aerosol_short_capacity
+				divide = gw_aerosol_class_$N$
+			}
+			min = 0
+			max = 1
+		}
+	}
+}
+
+# A deployer's month, after the efforts: what it flew, whether it stands by,
+# its wind-down, and each January the AI's goal. Scope: country
+gw_aerosol_deployer_month_effect = {
+	if = {
+		limit = { NOT = { has_variable = gw_aerosol_flown } }
+		set_variable = { name = gw_aerosol_flown value = 0 }
+	}
+	change_variable = { name = gw_aerosol_flown add = gw_aerosol_own_effort }
+	if = {
+		limit = { gw_aerosol_own_effort <= 0 }
+		set_variable = { name = gw_aerosol_standing_by value = yes }
+	}
+	else_if = {
+		limit = { has_variable = gw_aerosol_standing_by }
+		remove_variable = gw_aerosol_standing_by
+		if = {
+			limit = { is_player = yes }
+			post_notification = gw_aerosol_flying_again_notice
+		}
+	}
+	# An AI whose will has come back calls its wind-down off.
+	if = {
+		limit = {
+			is_ai = yes
+			gw_aerosol_winding = yes
+			gw_aerosol_bound_to_end = no
+			in_default = no
+			gw_ai_adopt_margin_aerosol_injection >= 0
+		}
+		gw_aerosol_stop_winding_effect = yes
+	}
+	# A treaty to end the haze: down over gw_aerosol_ban_years, once. The step
+	# first, as in gw_effect_aerosol_wind_down.
+	if = {
+		limit = {
+			NOT = { has_variable = gw_aerosol_wind_bound }
+			gw_aerosol_bound_to_end = yes
+		}
+		set_variable = { name = gw_aerosol_wind_step value = gw_aerosol_ban_step_value }
+		set_variable = { name = gw_aerosol_wind value = gw_aerosol_own_effort }
+		set_variable = { name = gw_aerosol_wind_bound value = yes }
+	}
+	if = {
+		limit = {
+			has_variable = gw_aerosol_wind
+			has_variable = gw_aerosol_wind_step
+		}
+		change_variable = { name = gw_aerosol_wind subtract = var:gw_aerosol_wind_step }
+		if = {
+			limit = { var:gw_aerosol_wind <= 0 }
+			gw_effect_remove_aerosol_injection = yes
+		}
+	}
+	else_if = {
+		limit = {
+			is_ai = yes
+			month = 0
+		}
+		set_variable = { name = gw_aerosol_goal value = gw_aerosol_ai_class }
+	}
+}
+
+# January: every country that finds the felt climate too cold loses relations
+# with each country that flew in the past year, by the gap and by how hard it
+# flew (one that has since stopped included). Scope: any
+gw_aerosol_objections_year_effect = {
+	every_country = {
+		limit = { has_variable = gw_aerosol_flown }
+		save_scope_as = gw_aerosol_deployer
+		every_country = {
+			limit = {
+				NOT = { THIS = scope:gw_aerosol_deployer }
+				gw_aerosol_objects_to_haze = yes
+				gw_aerosol_objection_loss < 0
+				NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_aerosol_deployer } }
+			}
+			change_relations = { country = scope:gw_aerosol_deployer value = gw_aerosol_objection_loss }
+		}
+		remove_variable = gw_aerosol_flown
+	}
+}
+
+# Adopting: the AI takes the goal it prefers, a player the warmest one below
+# the warming there is. Scope: country
+gw_aerosol_start_goal_effect = {
+	gw_aerosol_stop_winding_effect = yes
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { name = gw_aerosol_goal value = gw_aerosol_ai_class }
+	}
+	else = {
+		set_variable = { name = gw_aerosol_goal value = gw_aerosol_default_class }
+	}
+}
+
+# Scope: country. N is the class.
+gw_effect_aerosol_goal = {
+	custom_tooltip = {
+		text = gw_aerosol_goal_$N$_tt
+		gw_aerosol_stop_winding_effect = yes
+		set_variable = { name = gw_aerosol_goal value = $N$ }
+	}
+}
+
+# From today's effort, down in even monthly steps over gw_aerosol_wind_years,
+# then the policy ends. The step first: both read the effort, which reads the
+# wind-down. Scope: country
+gw_effect_aerosol_wind_down = {
+	custom_tooltip = {
+		text = gw_aerosol_wind_down_tt
+		set_variable = { name = gw_aerosol_wind_step value = gw_aerosol_wind_step_value }
+		set_variable = { name = gw_aerosol_wind value = gw_aerosol_own_effort }
+	}
+}
+
+gw_aerosol_stop_winding_effect = {
+	if = {
+		limit = { has_variable = gw_aerosol_wind }
+		remove_variable = gw_aerosol_wind
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_wind_step }
+		remove_variable = gw_aerosol_wind_step
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_wind_bound }
+		remove_variable = gw_aerosol_wind_bound
+	}
+}
+
+# The policy has ended. gw_aerosol_flown stays for January's objections.
+gw_aerosol_clear_goal_effect = {
+	gw_aerosol_stop_winding_effect = yes
+	if = {
+		limit = { has_variable = gw_aerosol_goal }
+		remove_variable = gw_aerosol_goal
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_counted_class }
+		remove_variable = gw_aerosol_counted_class
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_counted_gdp }
+		remove_variable = gw_aerosol_counted_gdp
+	}
+	if = {
+		limit = { has_variable = gw_aerosol_standing_by }
+		remove_variable = gw_aerosol_standing_by
 	}
 }
 
@@ -681,6 +985,24 @@ gw_aerosol_clear_mask_effect = {
 	if = {
 		limit = { has_global_variable = gw_g_reflector_nuclear }
 		remove_global_variable = gw_g_reflector_nuclear
+	}
+	if = {
+		limit = { has_global_variable = gw_g_aerosol_settled }
+		remove_global_variable = gw_g_aerosol_settled
+		gw_aerosol_clear_effort_effect = { N = 1 }
+		gw_aerosol_clear_effort_effect = { N = 2 }
+		gw_aerosol_clear_effort_effect = { N = 3 }
+		gw_aerosol_clear_effort_effect = { N = 4 }
+		gw_aerosol_clear_effort_effect = { N = 5 }
+		gw_aerosol_clear_effort_effect = { N = 6 }
+	}
+}
+
+# Scope: any (gw_aerosol_clear_mask_effect)
+gw_aerosol_clear_effort_effect = {
+	if = {
+		limit = { has_global_variable = gw_g_aerosol_effort_$N$ }
+		remove_global_variable = gw_g_aerosol_effort_$N$
 	}
 }
 

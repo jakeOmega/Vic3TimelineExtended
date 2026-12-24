@@ -376,6 +376,7 @@ NOT_ON_COUNTRY = {
     "sr_colonial_garrisons": "the Space Program building",
     "sr_strike_settlement": "the Space Program building",
     "sr_dome_breach_repairs": "the Space Program building",
+    "sr_earth_imports": "the Space Program building",
     # A colony held by force: on the interest groups that oppose colonial exploitation.
     "sr_hold_by_force_ig": "interest groups",
     # The Military Garrison's anger, on the groups that oppose colonial exploitation (#2060, colonial_garrison_ig_refresh).

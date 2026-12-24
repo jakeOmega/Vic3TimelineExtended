@@ -97,6 +97,11 @@ _ESCAPED_QUOTE_RE = re.compile(r'(?<!\\)(?:\\\\)*\\"')
 _SPLICE_RE = re.compile(r"\$([^$\s|]+)(?:\|([^$\s]*))?\$")
 
 
+# What opens and closes a data expression or a quoted argument of one.
+_QUOTING_RE = re.compile(r"[\[\]']")
+_BRACKET_RE = re.compile(r"[\[\]]")
+
+
 def quoted_arg_splices(value: str) -> list[tuple[int, int, str, str]]:
     """(start, end, key, flags) of every splice inside a single-quoted
     argument of a `[...]` data expression in one loc value.
@@ -106,9 +111,12 @@ def quoted_arg_splices(value: str) -> list[tuple[int, int, str, str]]:
     `'[concept_x]'` neither opens nor closes an expression. An argument left
     unclosed at the end of the value is ignored."""
     out: list[tuple[int, int, str, str]] = []
+    if "$" not in value or "[" not in value:
+        return out
     depth = 0
     start = -1
-    for i, ch in enumerate(value):
+    for mark in _QUOTING_RE.finditer(value):
+        i, ch = mark.start(), mark.group()
         if start >= 0:
             if ch == "'":
                 for m in _SPLICE_RE.finditer(value, start, i):
@@ -162,13 +170,13 @@ def bracket_problem(value: str) -> str | None:
     """Check 11: what is wrong with the square brackets of one loc value, or
     None. Brackets are counted in order, so `]x[` fails though its counts match."""
     depth = 0
-    for position, ch in enumerate(value):
-        if ch == "[":
+    for mark in _BRACKET_RE.finditer(value):
+        if mark.group() == "[":
             depth += 1
-        elif ch == "]":
+        else:
             depth -= 1
             if depth < 0:
-                return f"an extra `]` at position {position}"
+                return f"an extra `]` at position {mark.start()}"
     return f"{depth} `[` left open" if depth else None
 
 
@@ -299,7 +307,8 @@ def check_file(path: str) -> list[str]:
         brackets = bracket_problem(value)
         if brackets:
             problems.append(_bracket_message(f"{rel}:{index}", key, brackets))
-        if re.search(rf"\${re.escape(key)}(\|[^$]*)?\$", value):
+        # The plain test first: a compiled pattern for each of 100,000 keys took most of this check's time.
+        if f"${key}" in value and re.search(rf"\${re.escape(key)}(\|[^$]*)?\$", value):
             problems.append(
                 f"{rel}:{index}: '{key}' splices itself (`${key}$`): the text never resolves; "
                 f"give the key its own words"

@@ -1,0 +1,209 @@
+﻿# ============================================================================
+# SOLAR SYSTEM COLONIZATION — the colony economy
+# ============================================================================
+# Design: docs/superpowers/specs/2026-12-24-solar-expansion-design.md § A. The
+# numbers: common/script_values/sr_colony_economy_values.txt; the per-world values
+# are generated (sr_sites_generated.txt). A world's economy is four globals:
+# sr_site_ind_<key> its local industry, sr_site_native_<key> its native-born,
+# sr_site_econ_pop_<key> its people at the end of the last step, and
+# sr_site_focus_<key> its focus (1 Self-Sufficiency, 3 Export; absent, Balanced).
+# ============================================================================
+
+# Any scope, monthly from the world's step (sr_site_monthly and its kin), for a
+# world with people, in place of the flat growth: births, deaths, then local
+# industry. Called only while te_solar_expansion_on.
+sr_site_econ_step = {
+	# The first step of a colony: one that had people before the economy ever ran
+	# has a Balanced colony's industry; one founded since has none.
+	if = {
+		limit = { NOT = { has_global_variable = sr_site_ind_$KEY$ } }
+		if = {
+			limit = { NOT = { has_global_variable = sr_econ_begun } }
+			set_global_variable = {
+				name = sr_site_ind_$KEY$
+				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_target_balanced }
+			}
+			set_global_variable = {
+				name = sr_site_native_$KEY$
+				value = { value = global_var:sr_site_pop_$KEY$ multiply = sr_econ_first_native }
+			}
+		}
+		else = {
+			set_global_variable = { name = sr_site_ind_$KEY$ value = 0 }
+			set_global_variable = { name = sr_site_native_$KEY$ value = 0 }
+		}
+	}
+	# People lost since the last step (sabotage, a breach, a bombardment) were the
+	# native-born's in proportion; people gained are settlers.
+	else_if = {
+		limit = {
+			has_global_variable = sr_site_econ_pop_$KEY$
+			global_var:sr_site_pop_$KEY$ < global_var:sr_site_econ_pop_$KEY$
+		}
+		set_global_variable = {
+			name = sr_site_native_$KEY$
+			value = {
+				value = global_var:sr_site_pop_$KEY$
+				divide = global_var:sr_site_econ_pop_$KEY$
+				multiply = sr_site_native_value_$KEY$
+			}
+		}
+	}
+	# The AI's focus: a colony too far to feed at a profit looks after itself.
+	if = {
+		limit = { global_var:sr_site_holder_$KEY$ ?= { is_ai = yes } }
+		if = {
+			limit = { global_var:sr_site_holder_$KEY$ = { sr_site_freight_$KEY$ < sr_econ_ai_self_freight } }
+			set_global_variable = { name = sr_site_focus_$KEY$ value = 1 }
+		}
+		else_if = {
+			limit = { has_global_variable = sr_site_focus_$KEY$ }
+			remove_global_variable = sr_site_focus_$KEY$
+		}
+	}
+	set_local_variable = { name = sr_econ_births value = sr_site_births_$KEY$ }
+	set_local_variable = { name = sr_econ_deaths value = sr_site_deaths_$KEY$ }
+	# No one is born past the room (sr_site_room_held_<key>).
+	if = {
+		limit = {
+			local_var:sr_econ_births > {
+				value = sr_site_free_room_$KEY$
+				add = local_var:sr_econ_deaths
+			}
+		}
+		set_local_variable = {
+			name = sr_econ_births
+			value = { value = sr_site_free_room_$KEY$ add = local_var:sr_econ_deaths }
+		}
+	}
+	# The dead are the native-born's in proportion.
+	set_global_variable = {
+		name = sr_site_native_$KEY$
+		value = {
+			value = sr_site_native_value_$KEY$
+			divide = global_var:sr_site_pop_$KEY$
+			multiply = local_var:sr_econ_deaths
+			multiply = -1
+			add = sr_site_native_value_$KEY$
+			add = local_var:sr_econ_births
+			min = 0
+		}
+	}
+	# Children grow up into its industry: only settlers dilute it.
+	set_global_variable = {
+		name = sr_site_ind_$KEY$
+		value = {
+			value = local_var:sr_econ_births
+			subtract = local_var:sr_econ_deaths
+			divide = global_var:sr_site_pop_$KEY$
+			multiply = sr_site_ind_value_$KEY$
+			add = sr_site_ind_value_$KEY$
+			min = 0
+		}
+	}
+	set_global_variable = {
+		name = sr_site_pop_$KEY$
+		value = {
+			value = global_var:sr_site_pop_$KEY$
+			add = local_var:sr_econ_births
+			subtract = local_var:sr_econ_deaths
+			min = 0
+			max = sr_site_room_held_$KEY$
+		}
+	}
+	set_global_variable = { name = sr_site_econ_pop_$KEY$ value = global_var:sr_site_pop_$KEY$ }
+	# Local industry closes part of the gap to its target.
+	set_global_variable = {
+		name = sr_site_ind_$KEY$
+		value = {
+			value = sr_site_ind_target_$KEY$
+			multiply = global_var:sr_site_pop_$KEY$
+			subtract = sr_site_ind_value_$KEY$
+			multiply = sr_site_ind_pace_$KEY$
+			add = sr_site_ind_value_$KEY$
+			min = 0
+		}
+	}
+}
+
+# Country scope, monthly ahead of the colonies' costs (sr_ccost_refresh): whether
+# THIS can ship at all, then what its colonies' exports pay it
+# (var:sr_econ_exports, pounds a week, which the entry declares as income) and the
+# thousands of their people it feeds (var:sr_econ_imports, billed with the
+# colonies' costs). Stored, so the budget, the bill and the panel say the same.
+sr_econ_refresh = {
+	set_local_variable = { name = sr_econ_out value = 0 }
+	set_local_variable = { name = sr_econ_in value = 0 }
+	if = {
+		limit = {
+			te_solar_expansion_on = yes
+			sr_colonies_contested_enabled = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					sr_launches_barred = yes
+					sr_emig_lc_base <= 0
+				}
+			}
+			set_variable = { name = sr_econ_shipping_stopped value = yes }
+		}
+		else_if = {
+			limit = { has_variable = sr_econ_shipping_stopped }
+			remove_variable = sr_econ_shipping_stopped
+		}
+		set_local_variable = { name = sr_econ_out value = sr_econ_exports_value }
+		set_local_variable = { name = sr_econ_in value = sr_econ_imports_value }
+	}
+	if = {
+		limit = { local_var:sr_econ_out > 0 }
+		set_variable = { name = sr_econ_exports value = local_var:sr_econ_out }
+	}
+	else_if = {
+		limit = { has_variable = sr_econ_exports }
+		remove_variable = sr_econ_exports
+	}
+	if = {
+		limit = { local_var:sr_econ_in > 0 }
+		set_variable = { name = sr_econ_imports value = local_var:sr_econ_in }
+	}
+	else_if = {
+		limit = { has_variable = sr_econ_imports }
+		remove_variable = sr_econ_imports
+	}
+}
+
+# A colony's focus button (sr_colony_focus_sgui through sr_site_by_scope): country
+# scope, the world KEY steps Balanced, Export, Self-Sufficiency. Balanced is no
+# record.
+sr_site_focus_step_at = {
+	if = {
+		limit = { NOT = { has_global_variable = sr_site_focus_$KEY$ } }
+		set_global_variable = { name = sr_site_focus_$KEY$ value = 3 }
+	}
+	else_if = {
+		limit = { global_var:sr_site_focus_$KEY$ = 3 }
+		set_global_variable = { name = sr_site_focus_$KEY$ value = 1 }
+	}
+	else = {
+		remove_global_variable = sr_site_focus_$KEY$
+	}
+}
+
+# The set-all buttons (sr_site_focus_set_all): country scope, the world KEY, if THIS
+# holds it, takes the focus scope:op.
+sr_site_focus_set_at = {
+	if = {
+		limit = { global_var:sr_site_holder_$KEY$ ?= this }
+		if = {
+			limit = { scope:op = 2 }
+			if = {
+				limit = { has_global_variable = sr_site_focus_$KEY$ }
+				remove_global_variable = sr_site_focus_$KEY$
+			}
+		}
+		else = {
+			set_global_variable = { name = sr_site_focus_$KEY$ value = scope:op }
+		}
+	}
+}

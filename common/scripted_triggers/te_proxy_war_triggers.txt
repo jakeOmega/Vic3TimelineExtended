@@ -1,0 +1,182 @@
+﻿# ============================================================================
+# PROXY AND ASYMMETRIC WARFARE - triggers
+# docs/systems/mod_systems/proxy_war.md
+# ============================================================================
+
+# Scope: any
+# The one switch for the whole system: Send Arms, its events and its pulse, and
+# Resistance. Off (always = no) while it waits for the owner's play-test; set
+# it to always = yes to turn the system on. A save that ran with it on and is
+# then loaded with it off ends every pact and record at the next monthly pulse.
+te_proxy_war_on = {
+	always = no
+}
+
+# ---------------------------------------------------------------------------
+# Send Arms: who may arm whom
+# ---------------------------------------------------------------------------
+
+# Scope: a country at war (an enemy of the client). It and $US$ stand together:
+# subject and overlord either way, alliance, defensive pact or power bloc.
+te_px_stands_with = {
+	OR = {
+		is_subject_of = $US$
+		any_subject_or_below = { this = $US$ }
+		has_treaty_alliance_with = { TARGET = $US$ }
+		has_treaty_defensive_pact_with = { TARGET = $US$ }
+		is_in_same_power_bloc = $US$
+	}
+}
+
+# Scope: country. A client the arms can go to: alive, at war, a state. Not the
+# colonial power in a war of independence, whose arms come from .79.
+te_px_can_be_client = {
+	is_country_alive = yes
+	is_at_war = yes
+	NOT = { is_country_type = decentralized }
+	save_temporary_scope_as = te_px_t_client
+	NOT = {
+		any_enemy_in_war = { var:decol_iw_metropole ?= scope:te_px_t_client }
+	}
+}
+
+# Scope: country, the backer. Free to arm someone: no client, no arming of a
+# colony's rebels (decolonization_events.74), and no pact broken this year.
+te_px_free_to_arm = {
+	is_revolutionary = no
+	in_default = no
+	NOT = { has_variable = te_px_client }
+	NOT = { has_variable = te_px_barred }
+	NOT = { has_variable = decol_iw_arming }
+}
+
+# Scope: country, the backer. Outside $CLIENT$'s war: not at war with it, beside
+# it, or against its enemies; not its subject; no truce with it.
+te_px_outside_war_of = {
+	NOT = { this = $CLIENT$ }
+	NOT = { has_war_with = $CLIENT$ }
+	NOT = { is_in_war_together = $CLIENT$ }
+	NOT = { is_subject_of = $CLIENT$ }
+	NOT = { has_truce_with = $CLIENT$ }
+	save_temporary_scope_as = te_px_t_backer
+	$CLIENT$ = {
+		NOT = {
+			any_enemy_in_war = { has_war_with = scope:te_px_t_backer }
+		}
+	}
+}
+
+# Scope: country, the backer. No enemy of $CLIENT$ stands with us.
+te_px_no_friend_against = {
+	save_temporary_scope_as = te_px_t_backer
+	$CLIENT$ = {
+		NOT = {
+			any_enemy_in_war = { te_px_stands_with = { US = scope:te_px_t_backer } }
+		}
+	}
+}
+
+# Scope: country, the backer. Everything Send Arms asks, for the event options.
+te_px_may_arm = {
+	te_proxy_war_on = yes
+	te_px_free_to_arm = yes
+	$CLIENT$ = { te_px_can_be_client = yes }
+	te_px_outside_war_of = { CLIENT = $CLIENT$ }
+	te_px_no_friend_against = { CLIENT = $CLIENT$ }
+}
+
+# Scope: country, the backer. Supplies reach $CLIENT$ well: a border, a coast
+# facing it or military access, or a port at both ends. Otherwise the arms
+# count half (te_px_far_factor).
+te_px_supplies_reach = {
+	OR = {
+		has_strategic_adjacency = $CLIENT$
+		AND = {
+			any_scope_state = { has_building = building_port }
+			$CLIENT$ = {
+				any_scope_state = { has_building = building_port }
+			}
+		}
+	}
+}
+
+# The recorded war still runs. Scope: the backer; scope:te_px_c and
+# scope:te_px_e, its client and the enemy named when the arms began.
+te_px_war_runs = {
+	exists = scope:te_px_c
+	exists = scope:te_px_e
+	scope:te_px_c = {
+		is_country_alive = yes
+		has_war_with = scope:te_px_e
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Send Arms: the AI
+# ---------------------------------------------------------------------------
+
+# Scope: country, an AI backer; $CLIENT$ its possible client. An enemy of the
+# client is ours too, near enough our size that the arms would count; two
+# backers are enough; the client isn't already much the stronger army; and we
+# can pay for a year.
+te_px_ai_wants_to_arm = {
+	is_at_war = no
+	net_fixed_income > 0
+	gold_reserves > te_px_ai_reserve
+	save_temporary_scope_as = te_px_t_ai
+	NOR = {
+		has_attitude = { who = $CLIENT$ attitude = antagonistic }
+		has_attitude = { who = $CLIENT$ attitude = belligerent }
+	}
+	$CLIENT$ = {
+		trigger_if = {
+			limit = { has_variable = te_px_backers }
+			var:te_px_backers < te_px_ai_max_backers
+		}
+		save_temporary_scope_as = te_px_t_ai_client
+		any_enemy_in_war = {
+			save_temporary_scope_as = te_px_t_ai_enemy
+			scope:te_px_t_ai = {
+				te_px_ai_hostile_to = { WHO = scope:te_px_t_ai_enemy }
+				gdp > {
+					value = scope:te_px_t_ai_enemy.gdp
+					multiply = te_px_ai_min_weight
+				}
+			}
+			scope:te_px_t_ai_client = {
+				army_power_projection < {
+					value = scope:te_px_t_ai_enemy.army_power_projection
+					multiply = te_px_ai_client_strong
+				}
+			}
+		}
+	}
+}
+
+# Scope: an AI country.
+te_px_ai_hostile_to = {
+	OR = {
+		has_diplomatic_pact = { who = $WHO$ type = rivalry }
+		has_attitude = { who = $WHO$ attitude = antagonistic }
+		has_attitude = { who = $WHO$ attitude = belligerent }
+	}
+}
+
+# ---------------------------------------------------------------------------
+# Whose War Is It? (te_px.1)
+# ---------------------------------------------------------------------------
+
+# Scope: a great power; $ORIGIN$ the government in a civil war. It has a stake:
+# rival, friend, or opposed politics, in a country that matters to it.
+te_px_has_stake_in = {
+	country_rank >= rank_value:great_power
+	NOT = { this = $ORIGIN$ }
+	has_diplomatic_relevance = $ORIGIN$
+	te_px_free_to_arm = yes
+	te_px_outside_war_of = { CLIENT = $ORIGIN$ }
+	OR = {
+		has_diplomatic_pact = { who = $ORIGIN$ type = rivalry }
+		te_px_stands_with = { US = $ORIGIN$ }
+		country_has_opposed_ideology = { TARGET = $ORIGIN$ }
+	}
+}

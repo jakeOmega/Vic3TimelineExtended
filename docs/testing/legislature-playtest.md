@@ -16,4 +16,5 @@ No second line means nobody called an early election: dissolve a chamber to see 
 - **A staked bill that passes.** The country should gain Confidence Upheld and keep its government. Confidence Lost, or an election six months later, means the end hook ran before the pass hook.
 - **One division at a time.** Whip, strike a deal and stake confidence on one paused day: the country's modifiers should list Division in the Chamber once.
 - **A civil war's winner.** Its chamber should have seats on the groups within a month.
+- **The card.** National Politics tab, on a country with a chamber and a law under debate: the longest group names fit, a greyed button gives its reason on hover, and a bench's hover adds up to its lean. Open National Info on another country with elections: no benches and no buttons.
 - **The switch off again.** Load a save with a chamber after setting `te_leg_on` back to `no`: a month later no `te_leg_` modifier is left.

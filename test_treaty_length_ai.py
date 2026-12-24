@@ -93,6 +93,8 @@ PATTERNS = {
     "debt_receivership": ("A", RESTRICTION),
     "nuclear_disarmament": ("A", RESTRICTION),
     "nuclear_program_pause": ("A", RESTRICTION),
+    "end_aerosol_injection": ("A", RESTRICTION),
+    "consent_aerosol_injection": ("A", "the consenting source gives up its objection"),
     # A_target: the target commits.
     "extend_influence": ("A_target", "the target is leaned on while the source pays"),
     "join_united_nations": ("A_target", "the target must join the United Nations while the treaty stands"),

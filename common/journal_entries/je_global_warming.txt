@@ -217,7 +217,7 @@
 			value = 0
 			if = {
 				limit = { has_variable = gw_aerosol_injection_policy }
-				add = gw_aerosol_injection_cost_value
+				add = gw_aerosol_cost_now_value
 			}
 		}
 	}

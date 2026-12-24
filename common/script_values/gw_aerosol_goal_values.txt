@@ -1,0 +1,723 @@
+﻿# ============================================================================
+# GEOENGINEERING — the temperature to hold (te_geoengineering_politics_on)
+# ============================================================================
+# Design: docs/superpowers/specs/2026-12-24-geoengineering-politics-design.md § 3.
+# A country running Aerosol Injection flies to hold a chosen warming, its goal:
+# class 1 to 6, 0.5 to 3.0 °C (var:gw_aerosol_goal, the goal in half degrees).
+# It flies only while the world is warmer than that. Read only with the switch
+# on; test_gw_aerosol_goal.py runs this file against a Python model.
+#
+#   warming T       what emissions have caused, less any nuclear dust aloft
+#   cum <i>         the capacity, in degrees, of the countries of class i or lower
+#   reach <i>       what those can and want to hide: at most T less goal i
+#   target          the largest reach, at most gw_aerosol_max_mask
+#   settled         T less the target: where the haze is taking the world
+#   effort <i>      the share of its capacity class i flies: the classes still
+#                   short of their goal share the target, the class whose goal
+#                   the world settles at makes up the rest, the others stand by
+#
+# None of it reads the mask, so the target can't chase its own effect. The
+# monthly step (gw_aerosol_goal_step_effect) stores the settled temperature and
+# the six efforts, and the bill, the panel and the objections read those.
+# ============================================================================
+
+# Years a country's own wind-down takes.
+gw_aerosol_wind_years = 20
+
+# The same under a treaty to end the haze (end_aerosol_injection).
+gw_aerosol_ban_years = 5
+
+# How much colder than it prefers the felt climate must be before a country
+# objects, in degrees, and the relations it loses a year per degree with a
+# country flying at full effort all year.
+gw_aerosol_objection_min_gap = 0.5
+gw_aerosol_objection_per_degree = -6
+
+# The preferred warming, from the capital's climate record (gw_aerosol_pref_value).
+gw_aerosol_pref_hot = 1.0
+gw_aerosol_pref_warm = 1.5
+gw_aerosol_pref_mild = 2.0
+gw_aerosol_pref_cold = 2.5
+gw_aerosol_pref_monsoon_add = 0.5
+
+# ----------------------------------------------------------------------------
+# The world. Scope: any
+# ----------------------------------------------------------------------------
+
+gw_aerosol_goal_warming = {
+	value = gw_unmasked_temperature
+	subtract = gw_nuclear_dust
+	min = 0
+}
+
+gw_aerosol_class_1 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_1
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_1
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_class_2 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_2
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_2
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_class_3 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_3
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_3
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_class_4 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_4
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_4
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_class_5 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_5
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_5
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_class_6 = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_aerosol_gdp_6
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = global_var:gw_g_aerosol_gdp_6
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_cum_1 = {
+	value = gw_aerosol_class_1
+}
+gw_aerosol_need_1 = {
+	value = gw_aerosol_goal_warming
+	subtract = 0.5
+}
+gw_aerosol_reach_1 = {
+	value = gw_aerosol_cum_1
+	max = gw_aerosol_need_1
+}
+
+gw_aerosol_cum_2 = {
+	value = gw_aerosol_class_2
+	add = gw_aerosol_cum_1
+}
+gw_aerosol_need_2 = {
+	value = gw_aerosol_goal_warming
+	subtract = 1.0
+}
+gw_aerosol_reach_2 = {
+	value = gw_aerosol_cum_2
+	max = gw_aerosol_need_2
+}
+
+gw_aerosol_cum_3 = {
+	value = gw_aerosol_class_3
+	add = gw_aerosol_cum_2
+}
+gw_aerosol_need_3 = {
+	value = gw_aerosol_goal_warming
+	subtract = 1.5
+}
+gw_aerosol_reach_3 = {
+	value = gw_aerosol_cum_3
+	max = gw_aerosol_need_3
+}
+
+gw_aerosol_cum_4 = {
+	value = gw_aerosol_class_4
+	add = gw_aerosol_cum_3
+}
+gw_aerosol_need_4 = {
+	value = gw_aerosol_goal_warming
+	subtract = 2.0
+}
+gw_aerosol_reach_4 = {
+	value = gw_aerosol_cum_4
+	max = gw_aerosol_need_4
+}
+
+gw_aerosol_cum_5 = {
+	value = gw_aerosol_class_5
+	add = gw_aerosol_cum_4
+}
+gw_aerosol_need_5 = {
+	value = gw_aerosol_goal_warming
+	subtract = 2.5
+}
+gw_aerosol_reach_5 = {
+	value = gw_aerosol_cum_5
+	max = gw_aerosol_need_5
+}
+
+gw_aerosol_cum_6 = {
+	value = gw_aerosol_class_6
+	add = gw_aerosol_cum_5
+}
+gw_aerosol_need_6 = {
+	value = gw_aerosol_goal_warming
+	subtract = 3.0
+}
+gw_aerosol_reach_6 = {
+	value = gw_aerosol_cum_6
+	max = gw_aerosol_need_6
+}
+
+# To the nearest hundredth, as the mask and the warming are held. `min` is a
+# floor, so the chain takes the largest.
+gw_aerosol_goal_target_value = {
+	value = 0
+	min = gw_aerosol_reach_1
+	min = gw_aerosol_reach_2
+	min = gw_aerosol_reach_3
+	min = gw_aerosol_reach_4
+	min = gw_aerosol_reach_5
+	min = gw_aerosol_reach_6
+	max = gw_aerosol_max_mask
+	multiply = 100
+	round = yes
+	divide = 100
+}
+
+# Where the world settles, before it is stored: this month's target is.
+gw_aerosol_settled_value = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_target
+	min = 0
+}
+
+# The same as last stored; today's warming before the first step.
+gw_aerosol_settled = {
+	value = 0
+	if = {
+		limit = { has_global_variable = gw_g_aerosol_settled }
+		add = global_var:gw_g_aerosol_settled
+	}
+	else = {
+		add = gw_aerosol_goal_warming
+	}
+}
+
+# The capacity of every class whose goal lies below the settled temperature
+# (0.006: both are held in hundredths).
+gw_aerosol_short_capacity = {
+	value = 0
+	if = { limit = { gw_aerosol_settled > 0.506 } add = gw_aerosol_class_1 }
+	if = { limit = { gw_aerosol_settled > 1.006 } add = gw_aerosol_class_2 }
+	if = { limit = { gw_aerosol_settled > 1.506 } add = gw_aerosol_class_3 }
+	if = { limit = { gw_aerosol_settled > 2.006 } add = gw_aerosol_class_4 }
+	if = { limit = { gw_aerosol_settled > 2.506 } add = gw_aerosol_class_5 }
+	if = { limit = { gw_aerosol_settled > 3.006 } add = gw_aerosol_class_6 }
+}
+
+# The felt anomaly with any nuclear dust taken out: what the haze is
+# answerable for. Every objection reads it.
+gw_aerosol_felt = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_mask
+	add = gw_nuclear_dust
+	min = 0
+}
+
+# ----------------------------------------------------------------------------
+# A country. Scope: country
+# ----------------------------------------------------------------------------
+
+gw_aerosol_goal_now = {
+	value = 0
+	if = {
+		limit = { has_variable = gw_aerosol_goal }
+		add = var:gw_aerosol_goal
+	}
+}
+
+# The part of its capacity it still offers: all of it, or what its wind-down
+# has left.
+gw_aerosol_weight = {
+	value = 1
+	if = {
+		limit = { has_variable = gw_aerosol_wind }
+		value = var:gw_aerosol_wind
+	}
+	min = 0
+	max = 1
+}
+
+# The share of its whole capacity it flies, 0 while it stands by.
+gw_aerosol_own_effort = {
+	value = 0
+	if = {
+		limit = { gw_aerosol_goal_now = 1 has_global_variable = gw_g_aerosol_effort_1 }
+		add = global_var:gw_g_aerosol_effort_1
+	}
+	else_if = {
+		limit = { gw_aerosol_goal_now = 2 has_global_variable = gw_g_aerosol_effort_2 }
+		add = global_var:gw_g_aerosol_effort_2
+	}
+	else_if = {
+		limit = { gw_aerosol_goal_now = 3 has_global_variable = gw_g_aerosol_effort_3 }
+		add = global_var:gw_g_aerosol_effort_3
+	}
+	else_if = {
+		limit = { gw_aerosol_goal_now = 4 has_global_variable = gw_g_aerosol_effort_4 }
+		add = global_var:gw_g_aerosol_effort_4
+	}
+	else_if = {
+		limit = { gw_aerosol_goal_now = 5 has_global_variable = gw_g_aerosol_effort_5 }
+		add = global_var:gw_g_aerosol_effort_5
+	}
+	else_if = {
+		limit = { gw_aerosol_goal_now = 6 has_global_variable = gw_g_aerosol_effort_6 }
+		add = global_var:gw_g_aerosol_effort_6
+	}
+	multiply = gw_aerosol_weight
+}
+
+gw_aerosol_own_effort_pct = {
+	value = gw_aerosol_own_effort
+	multiply = 100
+}
+
+# What the policy costs a week now: 1% of GDP a year times the effort. With the
+# switch off, all of it.
+gw_aerosol_cost_now_value = {
+	value = gw_aerosol_injection_cost_value
+	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		multiply = gw_aerosol_own_effort
+	}
+}
+
+# Years left of a wind-down, rounded up.
+gw_aerosol_wind_years_left = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = gw_aerosol_wind
+			has_variable = gw_aerosol_wind_step
+			var:gw_aerosol_wind_step > 0
+		}
+		add = var:gw_aerosol_wind
+		divide = var:gw_aerosol_wind_step
+		divide = 12
+		ceiling = yes
+	}
+}
+
+# A month's step of a wind-down that starts from today's effort.
+gw_aerosol_wind_step_value = {
+	value = gw_aerosol_own_effort
+	divide = gw_aerosol_wind_years
+	divide = 12
+	min = 0.0001
+}
+
+# The same under a treaty to end it.
+gw_aerosol_ban_step_value = {
+	value = gw_aerosol_own_effort
+	divide = gw_aerosol_ban_years
+	divide = 12
+	min = 0.0001
+}
+
+# The warmest goal below the warming there is: what Adopt picks.
+gw_aerosol_default_class = {
+	value = gw_aerosol_goal_warming
+	multiply = 2
+	ceiling = yes
+	subtract = 1
+	min = 1
+	max = 6
+}
+
+# A deployer from before the switch: the goal at or under the temperature its
+# haze is settling the world at, so the haze stays about as it is.
+gw_aerosol_seed_class = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_target
+	multiply = 2
+	floor = yes
+	min = 1
+	max = 6
+}
+
+# The goal the AI picks: the one it prefers, or a colder one if the world is
+# not that warm yet.
+gw_aerosol_ai_class = {
+	value = gw_aerosol_default_class
+	if = {
+		limit = { has_variable = gw_aerosol_pref }
+		value = var:gw_aerosol_pref
+		multiply = 2
+		max = gw_aerosol_default_class
+	}
+}
+
+# The warming the country's climate suits, from its capital's record: the raw
+# record, never the climate as warming or the haze has left it. Cached in
+# gw_aerosol_pref each January.
+gw_aerosol_pref_value = {
+	value = gw_aerosol_pref_mild
+	if = {
+		limit = { capital = { te_climate_heat_index >= 30 } }
+		value = gw_aerosol_pref_hot
+	}
+	else_if = {
+		limit = { capital = { te_climate_heat_index >= 27.5 } }
+		value = gw_aerosol_pref_warm
+	}
+	else_if = {
+		limit = { capital = { te_climate_winter_mean <= -5 } }
+		value = gw_aerosol_pref_cold
+	}
+	if = {
+		limit = { gw_country_in_monsoon_region = yes }
+		add = gw_aerosol_pref_monsoon_add
+	}
+}
+
+# The goal drawn as chosen: none while the haze is wound down, so any of the
+# six calls it off.
+gw_aerosol_goal_shown = {
+	value = gw_aerosol_goal_now
+	if = {
+		limit = { has_variable = gw_aerosol_wind }
+		value = 0
+	}
+}
+
+gw_aerosol_pref_now = {
+	value = 0
+	if = {
+		limit = { has_variable = gw_aerosol_pref }
+		add = var:gw_aerosol_pref
+	}
+}
+
+# The AI joins a haze only while the world settles this much warmer than it
+# prefers.
+gw_aerosol_ai_joins_above = {
+	value = gw_aerosol_pref_now
+	add = 0.1
+}
+
+# How much colder than it prefers the country finds the felt climate.
+gw_aerosol_cold_gap = {
+	value = 0
+	if = {
+		limit = { has_variable = gw_aerosol_pref }
+		add = var:gw_aerosol_pref
+		subtract = gw_aerosol_felt
+	}
+	min = 0
+}
+
+# The year's relations loss with one flier, scope:gw_aerosol_deployer: the gap,
+# times its average effort over the year. A whole number.
+gw_aerosol_objection_loss = {
+	value = gw_aerosol_cold_gap
+	multiply = gw_aerosol_objection_per_degree
+	if = {
+		limit = { scope:gw_aerosol_deployer ?= { has_variable = gw_aerosol_flown } }
+		multiply = scope:gw_aerosol_deployer.var:gw_aerosol_flown
+	}
+	else = {
+		multiply = 0
+	}
+	divide = 12
+	round = yes
+}
+
+# ----------------------------------------------------------------------------
+# The goal buttons' hovers: where the world would settle if this country chose
+# class k, everyone else as they are. Its own part of the counts comes out (as
+# last counted) and goes back in at class k. Scope: country
+# ----------------------------------------------------------------------------
+
+gw_aerosol_own_counted = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = gw_aerosol_counted_gdp
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = var:gw_aerosol_counted_gdp
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_own_capacity = {
+	value = 0
+	if = {
+		limit = {
+			has_global_variable = gw_g_gdp_sum
+			global_var:gw_g_gdp_sum > 0
+		}
+		add = gdp
+		divide = global_var:gw_g_gdp_sum
+		multiply = gw_aerosol_degrees_per_world_gdp
+	}
+}
+
+gw_aerosol_counted_class_now = {
+	value = 99
+	if = {
+		limit = { has_variable = gw_aerosol_counted_class }
+		value = var:gw_aerosol_counted_class
+	}
+}
+
+gw_aerosol_others_1 = {
+	value = gw_aerosol_cum_1
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 1 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_1
+}
+gw_aerosol_joined_1 = {
+	value = gw_aerosol_cum_1
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 1 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_1
+}
+gw_aerosol_others_2 = {
+	value = gw_aerosol_cum_2
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 2 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_2
+}
+gw_aerosol_joined_2 = {
+	value = gw_aerosol_cum_2
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 2 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_2
+}
+gw_aerosol_others_3 = {
+	value = gw_aerosol_cum_3
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 3 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_3
+}
+gw_aerosol_joined_3 = {
+	value = gw_aerosol_cum_3
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 3 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_3
+}
+gw_aerosol_others_4 = {
+	value = gw_aerosol_cum_4
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 4 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_4
+}
+gw_aerosol_joined_4 = {
+	value = gw_aerosol_cum_4
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 4 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_4
+}
+gw_aerosol_others_5 = {
+	value = gw_aerosol_cum_5
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 5 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_5
+}
+gw_aerosol_joined_5 = {
+	value = gw_aerosol_cum_5
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 5 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_5
+}
+gw_aerosol_others_6 = {
+	value = gw_aerosol_cum_6
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 6 }
+		subtract = gw_aerosol_own_counted
+	}
+	max = gw_aerosol_need_6
+}
+gw_aerosol_joined_6 = {
+	value = gw_aerosol_cum_6
+	if = {
+		limit = { gw_aerosol_counted_class_now <= 6 }
+		subtract = gw_aerosol_own_counted
+	}
+	add = gw_aerosol_own_capacity
+	max = gw_aerosol_need_6
+}
+
+gw_aerosol_hidden_if_1 = {
+	value = 0
+	min = gw_aerosol_joined_1
+	min = gw_aerosol_joined_2
+	min = gw_aerosol_joined_3
+	min = gw_aerosol_joined_4
+	min = gw_aerosol_joined_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_1 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_1
+	min = 0
+}
+
+gw_aerosol_hidden_if_2 = {
+	value = 0
+	min = gw_aerosol_others_1
+	min = gw_aerosol_joined_2
+	min = gw_aerosol_joined_3
+	min = gw_aerosol_joined_4
+	min = gw_aerosol_joined_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_2 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_2
+	min = 0
+}
+
+gw_aerosol_hidden_if_3 = {
+	value = 0
+	min = gw_aerosol_others_1
+	min = gw_aerosol_others_2
+	min = gw_aerosol_joined_3
+	min = gw_aerosol_joined_4
+	min = gw_aerosol_joined_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_3 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_3
+	min = 0
+}
+
+gw_aerosol_hidden_if_4 = {
+	value = 0
+	min = gw_aerosol_others_1
+	min = gw_aerosol_others_2
+	min = gw_aerosol_others_3
+	min = gw_aerosol_joined_4
+	min = gw_aerosol_joined_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_4 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_4
+	min = 0
+}
+
+gw_aerosol_hidden_if_5 = {
+	value = 0
+	min = gw_aerosol_others_1
+	min = gw_aerosol_others_2
+	min = gw_aerosol_others_3
+	min = gw_aerosol_others_4
+	min = gw_aerosol_joined_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_5 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_5
+	min = 0
+}
+
+gw_aerosol_hidden_if_6 = {
+	value = 0
+	min = gw_aerosol_others_1
+	min = gw_aerosol_others_2
+	min = gw_aerosol_others_3
+	min = gw_aerosol_others_4
+	min = gw_aerosol_others_5
+	min = gw_aerosol_joined_6
+	max = gw_aerosol_max_mask
+}
+gw_aerosol_settled_if_6 = {
+	value = gw_aerosol_goal_warming
+	subtract = gw_aerosol_hidden_if_6
+	min = 0
+}
+
+# How much warmer than it prefers the world would be with no haze at all.
+gw_aerosol_warmth_beneath = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_pref_now
+}

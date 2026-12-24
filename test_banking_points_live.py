@@ -156,11 +156,14 @@ class HeldTest(unittest.TestCase):
     def test_no_other_helper_is_handed_a_modifier_that_holds_points(self):
         # adds() sees an add that names the modifier; one behind a helper's $NAME$ would pass it by.
         names = "|".join(sorted(point_holders()))
+        held = re.compile(rf"[A-Z_]\s*=\s*(?:{names})\b")
+        call = re.compile(rf"(\w+)\s*=\s*\{{[^{{}}]*\b[A-Z_]+\s*=\s*(?:{names})\b")
         handed = set()
         for folder in ("common", "events"):
             for path in sorted((ROOT / folder).rglob("*.txt")):
                 text = re.sub(r"#.*", "", path.read_text(encoding="utf-8-sig"))
-                handed |= set(re.findall(rf"(\w+)\s*=\s*\{{[^{{}}]*\b[A-Z_]+\s*=\s*(?:{names})\b", text))
+                if held.search(text):      # the next search is slow, and finds nothing in a file that names none
+                    handed |= set(call.findall(text))
         effects = Index("common/scripted_effects")
 
         def can_add(name, seen):
