@@ -292,7 +292,7 @@ IMAGES = {
             "banking_cycle_events.60", "banking_cycle_events.62",
             "banking_cycle_events.66", "banking_cycle_events.67",
             "banking_cycle_events.166",
-            "amendment_petition_events.5",
+            "amendment_petition_events.5", "te_legislature_events.2",
         ],
     },
     "cooperative_strain": {
@@ -555,7 +555,8 @@ IMAGES = {
         "prompt": "A grand parliament chamber in heated session.",
         "style": "oil painting, academic art, warm interior light",
         "events": [
-            "cultural_hegemony.19", "extra_law_events.1", "extra_law_events.2",
+            "cultural_hegemony.19", "te_legislature_events.4",
+            "extra_law_events.1", "extra_law_events.2",
             "extra_law_events.3", "extra_law_events.4", "extra_law_events.5",
             "extra_law_events.9", "extra_law_events.10", "extra_law_events.14",
             "extra_law_events.15", "extra_law_events.20", "extra_law_events.21",

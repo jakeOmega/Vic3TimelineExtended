@@ -559,3 +559,74 @@ te_leg_stake_loss = {
 	value = te_leg_dissolve_cost
 	min = 15
 }
+
+# ---- The chamber's own events ----
+
+# Interest-group scope. Its share of the seats, in percent.
+te_leg_seat_share = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_leg_seats
+			owner = { has_variable = te_leg_size }
+		}
+		add = var:te_leg_seats
+		multiply = 100
+		divide = owner.var:te_leg_size
+	}
+}
+
+# Country scope. The noes' share of the votes, in percent.
+te_leg_noe_share = {
+	value = te_leg_noes_total
+	multiply = 100
+	divide = {
+		value = te_leg_seats_held
+		min = 1
+	}
+}
+
+# Country scope, yearly, percent: twice the points the government is short of
+# 40% of the seats, a quarter of that where it doesn't answer to the chamber.
+te_leg_motion_chance = {
+	value = 40
+	subtract = te_leg_gov_share
+	multiply = 2
+	if = {
+		limit = { te_leg_presidential = yes }
+		multiply = 0.25
+	}
+	min = 0
+	max = 80
+}
+
+# Country scope. The legitimacy it costs to stay on after a motion carries.
+te_leg_motion_cost = {
+	value = 15
+	if = {
+		limit = { te_leg_presidential = yes }
+		value = 5
+	}
+}
+
+# Interest-group scope. The members who would cross: a quarter of the bench.
+te_leg_crossing = {
+	value = 0
+	if = {
+		limit = { has_variable = te_leg_seats }
+		add = var:te_leg_seats
+		multiply = 0.25
+	}
+	min = 1
+	round = yes
+}
+
+# Interest-group scope. What keeping them costs: a deal's price for the seats
+# at stake.
+te_leg_keep_price = {
+	value = owner.gdp
+	multiply = 0.02
+	multiply = te_leg_seat_share
+	divide = 100
+	multiply = 0.25
+}

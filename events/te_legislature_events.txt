@@ -19,6 +19,219 @@ te_legislature_events.1 = {
 	}
 }
 
+# Motion of No Confidence: the government holds under 40% of the seats
+# (te_leg_yearly_events).
+te_legislature_events.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_legislature_events.2.t
+	desc = te_legislature_events.2.d
+	flavor = te_legislature_events.2.f
+
+	event_image = { texture = "gfx/event_pictures/cooperative_assembly_hall.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_election.dds"
+
+	duration = 3
+
+	trigger = { te_leg_motion_due = yes }
+
+	immediate = {
+		ordered_active_party = {
+			limit = { te_leg_can_succeed = yes }
+			order_by = te_leg_party_seats
+			max = 1
+			save_scope_as = te_leg_successor
+		}
+	}
+
+	option = { # Go to the country
+		name = te_legislature_events.2.a
+		trigger = { te_leg_can_call_election = yes }
+		te_leg_call_election = yes
+		ai_chance = { base = 3 }
+	}
+
+	option = { # Hand over the government
+		name = te_legislature_events.2.b
+		trigger = { exists = scope:te_leg_successor }
+		scope:te_leg_successor = { set_ruling_party = yes }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Stay on
+		name = te_legislature_events.2.c
+		default_option = yes
+		hidden_effect = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
+		}
+		add_modifier = {
+			name = te_leg_motion_defied
+			multiplier = te_leg_motion_cost
+			years = 3
+			is_decaying = yes
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_leg_presidential = yes }
+				add = 6
+			}
+		}
+	}
+}
+
+# Crossing the Floor: a quarter of an unhappy government group's bench is ready
+# to join the largest opposition bench (te_leg_yearly_events).
+te_legislature_events.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_legislature_events.3.t
+	desc = te_legislature_events.3.d
+	flavor = te_legislature_events.3.f
+
+	event_image = { video = "unspecific_politicians_arguing" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_portrait.dds"
+
+	duration = 3
+
+	trigger = {
+		te_leg_sits = yes
+		any_interest_group = { te_leg_restless = yes }
+		any_interest_group = { te_leg_takes_defectors = yes }
+	}
+
+	immediate = {
+		ordered_interest_group = {
+			limit = { te_leg_restless = yes }
+			order_by = var:te_leg_seats
+			max = 1
+			save_scope_as = te_leg_from
+		}
+		ordered_interest_group = {
+			limit = { te_leg_takes_defectors = yes }
+			order_by = var:te_leg_seats
+			max = 1
+			save_scope_as = te_leg_to
+		}
+	}
+
+	option = { # Let them go
+		name = te_legislature_events.3.a
+		default_option = yes
+		te_leg_cross_the_floor = yes
+		ai_chance = { base = 2 }
+	}
+
+	option = { # Pay for what they ask
+		name = te_legislature_events.3.b
+		add_treasury = {
+			value = scope:te_leg_from.te_leg_keep_price
+			multiply = -1
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						gold_reserves <= 0
+					}
+				}
+				add = -2
+			}
+		}
+	}
+
+	option = { # Threaten them
+		name = te_legislature_events.3.c
+		scope:te_leg_from = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_leg_threatened }
+			add_modifier = {
+				name = te_leg_threatened
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The Long Debate: 40% of the votes are against the bill (te_leg_roll_debate).
+te_legislature_events.4 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_legislature_events.4.t
+	desc = te_legislature_events.4.d
+	flavor = te_legislature_events.4.f
+
+	category = enactment
+
+	event_image = { texture = "gfx/event_pictures/parliamentary_debate_heated.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	duration = 3
+
+	trigger = { te_leg_has_bill = yes }
+
+	immediate = {
+		currently_enacting_law = { save_scope_as = current_law_scope }
+		ordered_interest_group = {
+			limit = {
+				is_in_government = yes
+				te_leg_stance > 0
+				var:te_leg_seats ?= { this >= 1 }
+			}
+			order_by = var:te_leg_seats
+			max = 1
+			save_scope_as = te_leg_backer
+		}
+	}
+
+	cancellation_trigger = {
+		NOT = { currently_enacting_law = scope:current_law_scope }
+	}
+
+	option = { # Hear them out
+		name = te_legislature_events.4.a
+		default_option = yes
+		add_enactment_modifier = { name = te_leg_debate_heard }
+		ai_chance = { base = 1 }
+	}
+
+	option = { # Close the debate
+		name = te_legislature_events.4.b
+		add_enactment_modifier = { name = te_leg_debate_closed }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_debate_cut }
+		add_modifier = {
+			name = te_leg_debate_cut
+			years = 3
+			is_decaying = yes
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = { # Accept amendments
+		name = te_legislature_events.4.c
+		trigger = { exists = scope:te_leg_backer }
+		add_enactment_modifier = { name = te_leg_debate_amended }
+		scope:te_leg_backer = {
+			remove_modifier_if_exists_effect = { MODIFIER = te_leg_amended_against }
+			add_modifier = {
+				name = te_leg_amended_against
+				years = 3
+				is_decaying = yes
+			}
+		}
+		ai_chance = { base = 2 }
+	}
+}
+
 # Self-check, once a game, a fortnight after the feature first called an
 # election: call_election six months out opens a campaign.
 te_legislature_events.5 = {
