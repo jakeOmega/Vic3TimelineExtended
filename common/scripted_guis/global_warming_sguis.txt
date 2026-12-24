@@ -689,6 +689,81 @@ gw_active_aerosol_injection_sgui = {
 	effect = { }
 }
 
+# The temperature to hold (te_geoengineering_politics_on): op 1 to 6 set the
+# goal, op 7 winds the haze down. Shown while the policy is in force.
+gw_aerosol_goal_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		te_geoengineering_politics_on = yes
+		gw_policy_aerosol_injection_active = yes
+	}
+
+	ai_is_valid = { always = no }
+
+	is_valid = {
+		trigger_if = {
+			limit = { scope:op = 1 }
+			gw_possible_aerosol_goal = { N = 1 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 2 }
+			gw_possible_aerosol_goal = { N = 2 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 3 }
+			gw_possible_aerosol_goal = { N = 3 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 4 }
+			gw_possible_aerosol_goal = { N = 4 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 5 }
+			gw_possible_aerosol_goal = { N = 5 }
+		}
+		trigger_else_if = {
+			limit = { scope:op = 6 }
+			gw_possible_aerosol_goal = { N = 6 }
+		}
+		trigger_else = {
+			gw_possible_aerosol_wind_down = yes
+		}
+	}
+
+	effect = {
+		if = {
+			limit = { scope:op = 1 is_player = yes }
+			gw_effect_aerosol_goal = { N = 1 }
+		}
+		else_if = {
+			limit = { scope:op = 2 is_player = yes }
+			gw_effect_aerosol_goal = { N = 2 }
+		}
+		else_if = {
+			limit = { scope:op = 3 is_player = yes }
+			gw_effect_aerosol_goal = { N = 3 }
+		}
+		else_if = {
+			limit = { scope:op = 4 is_player = yes }
+			gw_effect_aerosol_goal = { N = 4 }
+		}
+		else_if = {
+			limit = { scope:op = 5 is_player = yes }
+			gw_effect_aerosol_goal = { N = 5 }
+		}
+		else_if = {
+			limit = { scope:op = 6 is_player = yes }
+			gw_effect_aerosol_goal = { N = 6 }
+		}
+		else_if = {
+			limit = { scope:op = 7 is_player = yes }
+			gw_effect_aerosol_wind_down = yes
+		}
+	}
+}
+
 # Is there an aerosol mask, or one on its way? The overview's Aerosol Mask line
 # shows only then. The mask is the world's, so any country scope answers it.
 gw_aerosol_shown_sgui = {

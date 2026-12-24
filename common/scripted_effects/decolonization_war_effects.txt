@@ -928,6 +928,52 @@ decol_iw_begin_arming = {
 	scope:decol_iw_gp_metropole = { decol_iw_count_backers = yes }
 }
 
+# The arms a war leaves: decol_arms_leak_modifier on the state and those beside
+# it, whoever holds them, and te_crim's Opportunity term on their owners, both x
+# the scale. From a backer's stake (decolonization_events.24) and the proxy war's
+# (te_px_settle). Scope: the state; scope:decol_stake_backer holds
+# var:decol_iw_stake_scale (0 to 1).
+decol_leave_arms_behind = {
+	remove_modifier = decol_arms_leak_modifier
+	add_modifier = {
+		name = decol_arms_leak_modifier
+		multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
+		days = decol_stake_leak_days
+		is_decaying = yes
+	}
+	owner = {
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = decol_arms_leak }
+					var:decol_arms_leak < decol_stake_leak_now
+				}
+			}
+			set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
+		}
+	}
+	every_neighbouring_state = {
+		remove_modifier = decol_arms_leak_modifier
+		add_modifier = {
+			name = decol_arms_leak_modifier
+			multiplier = scope:decol_stake_backer.var:decol_iw_stake_scale
+			days = decol_stake_leak_days
+			is_decaying = yes
+		}
+		owner = {
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = decol_arms_leak }
+						var:decol_arms_leak < decol_stake_leak_now
+					}
+				}
+				set_variable = { name = decol_arms_leak value = decol_stake_leak_now days = decol_stake_leak_days }
+			}
+		}
+	}
+}
+
 # A great power that backs colonial rule arms the colonial power (.79.a): its
 # arms for decol_iw_allied_arms_months, fading. Scope: the great power;
 # scope:decol_iw_gp_metropole.

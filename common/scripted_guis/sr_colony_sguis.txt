@@ -178,6 +178,67 @@ sr_colony_priority_sgui = {
 	}
 }
 
+# The colony economy (solar expansion design § A): a colony's focus steps Balanced,
+# Export, Self-Sufficiency.
+sr_colony_focus_sgui = {
+	scope = country
+	saved_scopes = { site }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_contested_enabled = yes
+		te_solar_expansion_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_cf_req_held_tt
+			sr_cf_scope_site_held = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = sr_econ_focus_step_tt
+			sr_site_by_scope = { DO = focus_step }
+		}
+	}
+}
+
+# ... and every colony's at once: op 1 Self-Sufficiency, 2 Balanced, 3 Export.
+sr_colony_focus_all_sgui = {
+	scope = country
+	saved_scopes = { op }
+
+	is_shown = {
+		has_journal_entry = je_space_race_solar_colonization
+		sr_colonies_contested_enabled = yes
+		te_solar_expansion_on = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = sr_econ_focus_all_none_tt
+			sr_has_space_colony = yes
+		}
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = sr_econ_focus_all_tt
+			sr_site_focus_set_all = yes
+		}
+	}
+}
+
 # Settlers: the emigration programme's level, op 0 down and op 1 up.
 sr_settlers_sgui = {
 	scope = country

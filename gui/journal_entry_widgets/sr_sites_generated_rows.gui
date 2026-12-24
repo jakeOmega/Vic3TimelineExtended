@@ -25975,6 +25975,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_shackleton'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_shackleton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_shackleton')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_shackleton'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_shackleton'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_shackleton'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_shackleton')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_shackleton')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_shackleton')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_shackleton')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_shackleton')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_shackleton')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_shackleton')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_shackleton'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_shackleton')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_shackleton'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_shackleton'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_shackleton')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_shackleton')|0]"
@@ -26740,6 +26776,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_peary'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_peary')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_peary')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_peary'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_peary'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_peary'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_peary')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_peary')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_peary')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_peary')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_peary')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_peary')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_peary')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_peary'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_peary')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_peary'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_peary'), '(CFixedPoint)0' )]"
@@ -27507,6 +27579,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_tranquility'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_tranquility')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_tranquility')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_tranquility'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_tranquility'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_tranquility'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_tranquility')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_tranquility')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_tranquility')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_tranquility')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_tranquility')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_tranquility')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_tranquility')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_tranquility'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_tranquility')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_tranquility'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_tranquility'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_tranquility')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_tranquility')|0]"
@@ -28272,6 +28380,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_marius_hills'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_marius_hills')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_marius_hills')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_marius_hills'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_marius_hills'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_marius_hills'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_marius_hills')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_marius_hills')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_marius_hills')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_marius_hills')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_marius_hills')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_marius_hills')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_marius_hills')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_marius_hills'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_marius_hills')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_marius_hills'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_marius_hills'), '(CFixedPoint)0' )]"
@@ -29039,6 +29183,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_daedalus'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_daedalus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_daedalus')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_daedalus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_daedalus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_daedalus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_daedalus')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_daedalus')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_daedalus')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_daedalus')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_daedalus')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_daedalus')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_daedalus')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_daedalus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_daedalus')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_daedalus'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_daedalus'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_daedalus')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_daedalus')|0]"
@@ -29805,6 +29985,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_imbrium'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_imbrium')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_imbrium')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_imbrium'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_imbrium'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_imbrium'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_imbrium')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_imbrium')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_imbrium')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_imbrium')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_imbrium')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_imbrium')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_imbrium')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_imbrium'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_imbrium')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_imbrium'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_imbrium'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_imbrium')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_imbrium')|0]"
@@ -30570,6 +30786,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_venus'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_venus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_venus')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_venus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_venus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_venus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_venus')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_venus')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_venus')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_venus')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_venus')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_venus')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_venus')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_venus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_venus')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_venus'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_venus'), '(CFixedPoint)0' )]"
@@ -31353,6 +31605,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mercury'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mercury')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mercury')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mercury'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mercury'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mercury'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_mercury')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_mercury')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_mercury')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_mercury')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_mercury')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_mercury')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_mercury')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_mercury'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_mercury')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_mercury'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_mercury'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_mercury')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_mercury')|0]"
@@ -32135,6 +32423,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_valles_marineris'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_valles_marineris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_valles_marineris')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_valles_marineris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_valles_marineris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_valles_marineris'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_valles_marineris')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_valles_marineris')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_valles_marineris')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_valles_marineris')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_valles_marineris')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_valles_marineris')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_valles_marineris')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_valles_marineris'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_valles_marineris')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_valles_marineris'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_valles_marineris'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_valles_marineris')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_valles_marineris')|0]"
@@ -32915,6 +33239,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_olympus_mons'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_olympus_mons')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_olympus_mons')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_olympus_mons'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_olympus_mons'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_olympus_mons'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_olympus_mons')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_olympus_mons')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_olympus_mons')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_olympus_mons')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_olympus_mons')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_olympus_mons')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_olympus_mons')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_olympus_mons'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_olympus_mons')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_olympus_mons'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_olympus_mons'), '(CFixedPoint)0' )]"
@@ -33713,6 +34073,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hellas_planitia'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hellas_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hellas_planitia')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hellas_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hellas_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hellas_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_hellas_planitia')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_hellas_planitia')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_hellas_planitia')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_hellas_planitia')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_hellas_planitia')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_hellas_planitia')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_hellas_planitia')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_hellas_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_hellas_planitia')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_hellas_planitia'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_hellas_planitia'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_hellas_planitia')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_hellas_planitia')|0]"
@@ -34509,6 +34905,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_utopia_planitia'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_utopia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_utopia_planitia')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_utopia_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_utopia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_utopia_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_utopia_planitia')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_utopia_planitia')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_utopia_planitia')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_utopia_planitia')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_utopia_planitia')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_utopia_planitia')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_utopia_planitia')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_utopia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_utopia_planitia')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_utopia_planitia'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_utopia_planitia'), '(CFixedPoint)0' )]"
@@ -35307,6 +35739,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_arcadia_planitia'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_arcadia_planitia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_arcadia_planitia')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_arcadia_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_arcadia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_arcadia_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_arcadia_planitia')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_arcadia_planitia')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_arcadia_planitia')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_arcadia_planitia')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_arcadia_planitia')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_arcadia_planitia')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_arcadia_planitia')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_arcadia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_arcadia_planitia')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_arcadia_planitia'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_arcadia_planitia'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_arcadia_planitia')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_arcadia_planitia')|0]"
@@ -36104,6 +36572,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ceres'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ceres')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ceres')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ceres'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ceres'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ceres'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_ceres')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_ceres')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_ceres')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_ceres')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_ceres')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_ceres')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_ceres')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ceres'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_ceres')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ceres'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ceres'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_ceres')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_ceres')|0]"
@@ -36836,6 +37340,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_vesta'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_vesta')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_vesta')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_vesta'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_vesta'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_vesta'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_vesta')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_vesta')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_vesta')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_vesta')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_vesta')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_vesta')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_vesta')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_vesta'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_vesta')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_vesta'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_vesta'), '(CFixedPoint)0' )]"
@@ -37570,6 +38110,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_psyche'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_psyche')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_psyche')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)8' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_psyche'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_psyche'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_psyche'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_psyche')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_psyche')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_psyche')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_psyche')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_psyche')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_psyche')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_psyche')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_psyche'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_psyche')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_psyche'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_psyche'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_psyche')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_psyche')|0]"
@@ -38302,6 +38878,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pallas'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pallas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pallas')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)9' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pallas'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pallas'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pallas'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_pallas')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_pallas')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_pallas')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_pallas')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_pallas')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_pallas')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_pallas')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_pallas'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_pallas')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_pallas'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_pallas'), '(CFixedPoint)0' )]"
@@ -39036,6 +39648,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_hygiea'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_hygiea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_hygiea')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)10' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hygiea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hygiea'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_hygiea'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_hygiea')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_hygiea')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_hygiea')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_hygiea')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_hygiea')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_hygiea')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_hygiea')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_hygiea'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_hygiea')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_hygiea'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_hygiea'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_hygiea')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_hygiea')|0]"
@@ -39752,6 +40400,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_io'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_io')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_io')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)11' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_io'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_io'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_io'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_io')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_io')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_io')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_io')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_io')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_io')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_io')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_io'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_io')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_io'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_io'), '(CFixedPoint)0' )]"
@@ -40485,6 +41169,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_europa'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_europa')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_europa')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)12' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_europa'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_europa'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_europa'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_europa')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_europa')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_europa')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_europa')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_europa')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_europa')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_europa')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_europa'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_europa')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_europa'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_europa'), '(CFixedPoint)0' )]"
@@ -41281,6 +42001,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ganymede'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ganymede')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ganymede')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)13' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ganymede'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ganymede'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ganymede'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_ganymede')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_ganymede')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_ganymede')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_ganymede')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_ganymede')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_ganymede')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_ganymede')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ganymede'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_ganymede')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ganymede'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ganymede'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_ganymede')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_ganymede')|0]"
@@ -42062,6 +42818,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_callisto'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_callisto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_callisto')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)14' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_callisto'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_callisto'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_callisto'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_callisto')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_callisto')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_callisto')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_callisto')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_callisto')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_callisto')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_callisto')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_callisto'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_callisto')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_callisto'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_callisto'), '(CFixedPoint)0' )]"
@@ -42845,6 +43637,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_himalia'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_himalia')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_himalia')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)15' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_himalia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_himalia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_himalia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_himalia')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_himalia')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_himalia')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_himalia')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_himalia')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_himalia')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_himalia')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_himalia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_himalia')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_himalia'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_himalia'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_himalia')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_himalia')|0]"
@@ -43562,6 +44390,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_amalthea'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_amalthea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_amalthea')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)16' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_amalthea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_amalthea'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_amalthea'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_amalthea')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_amalthea')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_amalthea')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_amalthea')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_amalthea')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_amalthea')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_amalthea')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_amalthea'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_amalthea')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_amalthea'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_amalthea'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_amalthea')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_amalthea')|0]"
@@ -44278,6 +45142,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titan'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titan')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titan')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titan'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titan'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titan'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_titan')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_titan')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_titan')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_titan')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_titan')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_titan')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_titan')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_titan'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_titan')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_titan'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_titan'), '(CFixedPoint)0' )]"
@@ -45061,6 +45961,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_enceladus'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_enceladus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_enceladus')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)20' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_enceladus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_enceladus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_enceladus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_enceladus')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_enceladus')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_enceladus')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_enceladus')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_enceladus')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_enceladus')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_enceladus')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_enceladus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_enceladus')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_enceladus'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_enceladus'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_enceladus')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_enceladus')|0]"
@@ -45794,6 +46730,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_rhea'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_rhea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_rhea')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)21' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_rhea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_rhea'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_rhea'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_rhea')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_rhea')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_rhea')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_rhea')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_rhea')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_rhea')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_rhea')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_rhea'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_rhea')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_rhea'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_rhea'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_rhea')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_rhea')|0]"
@@ -46510,6 +47482,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_mimas'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_mimas')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_mimas')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)22' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mimas'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mimas'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_mimas'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_mimas')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_mimas')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_mimas')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_mimas')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_mimas')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_mimas')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_mimas')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_mimas'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_mimas')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_mimas'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_mimas'), '(CFixedPoint)0' )]"
@@ -47228,6 +48236,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_iapetus'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_iapetus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_iapetus')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)23' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_iapetus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_iapetus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_iapetus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_iapetus')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_iapetus')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_iapetus')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_iapetus')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_iapetus')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_iapetus')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_iapetus')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_iapetus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_iapetus')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_iapetus'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_iapetus'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_iapetus')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_iapetus')|0]"
@@ -47944,6 +48988,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_titania'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_titania')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_titania')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)24' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titania'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titania'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_titania'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_titania')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_titania')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_titania')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_titania')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_titania')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_titania')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_titania')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_titania'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_titania')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_titania'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_titania'), '(CFixedPoint)0' )]"
@@ -48678,6 +49758,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_oberon'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_oberon')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_oberon')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)25' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_oberon'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_oberon'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_oberon'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_oberon')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_oberon')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_oberon')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_oberon')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_oberon')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_oberon')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_oberon')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_oberon'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_oberon')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_oberon'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_oberon'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_oberon')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_oberon')|0]"
@@ -49394,6 +50510,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_miranda'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_miranda')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_miranda')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)26' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_miranda'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_miranda'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_miranda'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_miranda')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_miranda')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_miranda')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_miranda')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_miranda')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_miranda')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_miranda')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_miranda'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_miranda')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_miranda'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_miranda'), '(CFixedPoint)0' )]"
@@ -50112,6 +51264,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_ariel'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_ariel')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_ariel')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)27' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ariel'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ariel'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_ariel'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_ariel')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_ariel')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_ariel')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_ariel')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_ariel')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_ariel')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_ariel')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ariel'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_ariel')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_ariel'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_ariel'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_ariel')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_ariel')|0]"
@@ -50828,6 +52016,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_triton'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_triton')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_triton')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)28' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_triton'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_triton'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_triton'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_triton')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_triton')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_triton')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_triton')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_triton')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_triton')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_triton')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_triton'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_triton')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_triton'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_triton'), '(CFixedPoint)0' )]"
@@ -51562,6 +52786,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_proteus'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_proteus')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_proteus')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)29' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_proteus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_proteus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_proteus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_proteus')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_proteus')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_proteus')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_proteus')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_proteus')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_proteus')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_proteus')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_proteus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_proteus')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_proteus'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_proteus'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_proteus')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_proteus')|0]"
@@ -52278,6 +53538,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_pluto'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_pluto')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_pluto')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)30' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pluto'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pluto'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_pluto'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_pluto')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_pluto')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_pluto')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_pluto')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_pluto')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_pluto')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_pluto')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_pluto'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_pluto')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_pluto'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_pluto'), '(CFixedPoint)0' )]"
@@ -53012,6 +54308,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_eris'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_eris')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_eris')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)31' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_eris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_eris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_eris'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_eris')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_eris')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_eris')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_eris')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_eris')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_eris')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_eris')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_eris'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_eris')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_eris'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_eris'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_eris')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_eris')|0]"
@@ -53728,6 +55060,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_makemake'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_makemake')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_makemake')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)32' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_makemake'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_makemake'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_makemake'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_makemake')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_makemake')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_makemake')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_makemake')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_makemake')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_makemake')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_makemake')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_makemake'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_makemake')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_makemake'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_makemake'), '(CFixedPoint)0' )]"
@@ -54446,6 +55814,42 @@ types sr_sites_generated_rows_types
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_haumea'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_haumea')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_haumea')|K]#!"
 			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)33' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_haumea'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_haumea'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_haumea'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_haumea')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_haumea')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_haumea')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_haumea')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_haumea')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_haumea')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_haumea')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_haumea'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_haumea')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_haumea'), '(CFixedPoint)1' )]"
+			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_haumea'), '(CFixedPoint)0' )]"
 				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_needed_haumea')|0]/[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_haumea')|0]"
@@ -55162,6 +56566,42 @@ types sr_sites_generated_rows_types
 			blockoverride "settler_people_full" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_fill_sedna'), '(CFixedPoint)2' )]"
 				raw_text = "#bold;yellow [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_pop_sedna')|K] / [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_room_sedna')|K]#!"
+			}
+			blockoverride "econ_focus_button" {
+				enabled = "[GetScriptedGui('sr_colony_focus_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_focus_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)34' ) ).End ) ) )]"
+			}
+			blockoverride "econ_focus_1_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_sedna'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "econ_focus_2_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_sedna'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "econ_focus_3_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_focus_value_sedna'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "econ_living" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_living_sedna')|1]"
+			}
+			blockoverride "econ_growth" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_growth_sedna')|+=0]"
+			}
+			blockoverride "econ_suff" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_suff_sedna')|0]% → [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_target_sedna')|0]%"
+			}
+			blockoverride "econ_native" {
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_native_sedna')|0]%"
+			}
+			blockoverride "econ_exports" {
+				raw_text = "@money![JournalEntry.GetCountry.MakeScope.ScriptValue('sr_site_exports_sedna')|D] ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_freight_sedna')|0]%)"
+			}
+			blockoverride "econ_imports" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_sedna'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_imports_sedna')|D]"
+			}
+			blockoverride "econ_cut_off" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_cut_sedna'), '(CFixedPoint)1' )]"
 			}
 			blockoverride "module_crews" {
 				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_crews_short_sedna'), '(CFixedPoint)0' )]"

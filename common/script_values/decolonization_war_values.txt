@@ -127,6 +127,12 @@ decol_iw_arms_weight_sum = {
 		limit = { var:decol_iw_arming ?= scope:decol_iw_arms_recipient }
 		add = decol_iw_backer_weight
 	}
+	# Any country arming them by pact (Send Arms, te_proxy_war_effects.txt), at the
+	# weight its own month recorded, so the two kinds of arms share one root.
+	every_country = {
+		limit = { var:te_px_client ?= scope:decol_iw_arms_recipient }
+		add = var:te_px_weight
+	}
 }
 
 # A pro-colonial great power's arms (.79.a) last this many months, fading.

@@ -911,8 +911,7 @@ class ReachTest(unittest.TestCase):
         """The data-bound rule (reach_findings) passes a read only when the reach itself writes the variable, not when
         it entered a definition that writes it somewhere (the chassis S3, S2's review): te_pa_row_sync is entered on a
         movement's path, and the fields only its firm branch writes are not written there."""
-        r = reach.Reach(self.m, "movement")
-        r.run(MA_ROOTS)
+        r = reach.walked(self.m, MA_ROOTS, "movement")
         self.assertIn("te_pa_row_sync", r.reached)
         self.assertIn("te_pa_r_inc_dues", r.writes)
         for firms in ("te_pa_r_power", "te_pa_r_goal", "te_pa_r_cn_n"):
@@ -960,8 +959,7 @@ class ContainerReachTest(unittest.TestCase):
                                                             "its body on one: add its root to CA_ROOTS")
 
     def test_the_reach_runs_the_container_hosts_steps(self):
-        r = reach.Reach(self.m, "container")
-        r.run(CA_ROOTS)
+        r = reach.walked(self.m, CA_ROOTS, "container")
         for name in ("te_pa_ca_turn", "te_pa_row_sync", "te_pa_ca_row_copy", "te_pa_ledger_add", "te_pa_fv_turn",
                      "te_pa_ai_posture", "te_pa_ca_income_year", "te_pa_ca_stand_neutral", *reach.CA_SHARED_MA):
             with self.subTest(reached=name):
@@ -1043,7 +1041,7 @@ class ContainerReachTest(unittest.TestCase):
         te_pa_is_ca = yes, in a walk over the container actors, or (a country's step) in a country's scope."""
         def enters(text: str) -> set:
             m = reach.planted(self.m, {PLANT: text})
-            return {(f.where, f.what) for f in reach.enters_ca_findings(m) if f.where == "te_pa_planted"}
+            return {(f.where, f.what) for f in reach.enters_ca_findings(m, {"te_pa_planted"})}
         self.assertEqual(enters("te_pa_planted = {\n\tte_pa_ca_turn = yes\n}\n"), {("te_pa_planted", "te_pa_ca_turn")})
         self.assertEqual(enters("# Country scope.\nte_pa_planted = {\n\tte_pa_ca_turn = yes\n}\n"),
                          {("te_pa_planted", "te_pa_ca_turn")})
@@ -1069,8 +1067,7 @@ class RecordFieldTest(unittest.TestCase):
         self.assertEqual([str(f) for f in found], [])
 
     def test_the_rule_sees_the_record_and_fails_on_an_unlisted_or_unremoved_field(self):
-        r = reach._FieldReach(self.m)
-        r.run(MA_ROOTS)
+        r = reach.walked(self.m, MA_ROOTS, kind=reach._FieldReach)
         written = {n for n in r.field_writes if n.startswith("te_pa_")}
         self.assertGreater(len(written), 80)
         for field in ("te_pa_funds", "te_pa_init", "te_pa_kind", "te_pa_ma_born", "te_pa_exec",
@@ -1120,8 +1117,7 @@ class KindTableTest(unittest.TestCase):
 
     def test_every_place_a_movement_actor_is_stored_is_in_the_table(self):
         self.assertEqual([str(f) for f in reach.actor_store_findings(self.m, MA_ROOTS, REF_KINDS)], [])
-        r = reach._StoreReach(self.m)
-        r.run(MA_ROOTS)
+        r = reach.walked(self.m, MA_ROOTS, kind=reach._StoreReach)
         self.assertLessEqual({"te_pa_firm", "te_pa_sync_firm", "te_pa_row_firm", "te_pa_l_actor", "te_pa_ma_gone",
                               "te_pa_mam_actor"}, set(r.saved_actor))
         self.assertLessEqual({"te_pa_l_actor", "te_pa_r_firm"}, set(r.var_actor))
@@ -1134,8 +1130,7 @@ class KindTableTest(unittest.TestCase):
         left, unused = reach.allowed(found, KIND_ALLOW)
         self.assertEqual([str(f) for f in left], [])
         self.assertEqual(unused, [], "a KIND_ALLOW row no finding uses: drop it")
-        r = reach.Reach(self.m, "movement")
-        r.run(MA_ROOTS)
+        r = reach.walked(self.m, MA_ROOTS, "movement")
         for _kind, where, _what in KIND_ALLOW:
             with self.subTest(allowed=where):
                 self.assertNotIn(where, r.reached, "an allowed comparison the movement roots reach")
@@ -1177,8 +1172,7 @@ class KindTableTest(unittest.TestCase):
         """The container host: the kind table holds each saved scope and variable a container actor's path stores it
         in, as "container" or "either"; one it lacks, or calls another kind, fails."""
         self.assertEqual([str(f) for f in reach.actor_store_findings(self.m, CA_ROOTS, REF_KINDS, CA)], [])
-        r = reach._StoreReach(self.m, CA)
-        r.run(CA_ROOTS)
+        r = reach.walked(self.m, CA_ROOTS, CA, reach._StoreReach)
         self.assertLessEqual({"te_pa_ca_gone", "te_pa_firm", "te_pa_sync_firm", "te_pa_row_firm", "te_pa_l_actor"},
                              set(r.saved_actor))
         self.assertLessEqual({"te_pa_l_actor", "te_pa_r_firm"}, set(r.var_actor))
@@ -1197,8 +1191,7 @@ class KindTableTest(unittest.TestCase):
         found = reach.kind_compare_table_findings(self.m, CA_ROOTS, REF_KINDS, side=CA)
         left, _unused = reach.allowed(found, KIND_ALLOW)
         self.assertEqual([str(f) for f in left], [])
-        r = reach.Reach(self.m, CA)
-        r.run(CA_ROOTS)
+        r = reach.walked(self.m, CA_ROOTS, CA)
         for _kind, where, _what in KIND_ALLOW:
             with self.subTest(allowed=where):
                 self.assertNotIn(where, r.reached, "an allowed comparison the container roots reach")

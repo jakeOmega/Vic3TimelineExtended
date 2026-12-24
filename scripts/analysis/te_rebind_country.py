@@ -328,25 +328,25 @@ def _gui_keys(text, loc, custom):
     return h.gui_keys(text, loc, own=False, custom=custom)
 
 
-def _script_keys(root, loc, types, custom):
-    """Each loc key something other than a mod panel renders, with what renders it:
-    a journal entry's own text, a scripted progress bar, other script, or a
-    vanilla-copied panel, reached through its splices. A customizable
-    localization entry's keys are not script's: they render in the context of
-    the text that calls GetCustom."""
+def _script_tokens(root):
+    """{word: where it first stands} over the script under `root`, comments left out: a journal entry's own text keys
+    first, then its file's words, the progress bars', the rest of common/'s and the events'. Kept for the last
+    version of the files, since every tab's survey asks for the same words."""
+    paths = [p for sub in ("common", "events") for p in glob.glob(os.path.join(root, sub, "**", "*.txt"), recursive=True)]
+    version = tuple((p, s.st_mtime_ns, s.st_size) for p in sorted(paths) for s in (os.stat(p),))
+    return _tokens_of(root, version)
+
+
+@functools.lru_cache(maxsize=1)
+def _tokens_of(root, version):
     custom_dir = os.path.join(root, "common", "customizable_localization")
-    roots = {}
-
-    def name(key, source):
-        if key in loc:
-            roots.setdefault(key, source)
-
+    found = {}
     for path in sorted(glob.glob(os.path.join(root, "common", "journal_entries", "*.txt"))):
         rel = os.path.relpath(path, root)
         text = h._read(path)
         for m in _JE_TOP.finditer(text):
             for suffix in ("", "_reason", "_goal", "_desc"):
-                name(m.group(1) + suffix, f"journal entry text ({rel}:{text.count(chr(10), 0, m.start()) + 1})")
+                found.setdefault(m.group(1) + suffix, f"journal entry text ({rel}:{text.count(chr(10), 0, m.start()) + 1})")
     for sub, label in (("common/journal_entries", "journal entry text"),
                        ("common/scripted_progress_bars", "scripted progress bar"),
                        ("common", "script"), ("events", "event")):
@@ -358,7 +358,23 @@ def _script_keys(root, loc, types, custom):
                 code = line.split("#", 1)[0]
                 if code.strip():
                     for tok in _TOKEN.findall(code):
-                        name(tok, f"{label} ({rel}:{n})")
+                        if tok not in found:
+                            found[tok] = f"{label} ({rel}:{n})"
+    return found
+
+
+def _script_keys(root, loc, types, custom):
+    """Each loc key something other than a mod panel renders, with what renders it:
+    a journal entry's own text, a scripted progress bar, other script, or a
+    vanilla-copied panel, reached through its splices. A customizable
+    localization entry's keys are not script's: they render in the context of
+    the text that calls GetCustom."""
+    roots = {tok: source for tok, source in _script_tokens(root).items() if tok in loc}
+
+    def name(key, source):
+        if key in loc:
+            roots.setdefault(key, source)
+
     mod, named = set(h.mod_gui_paths(root)), {}
     for path in sorted(glob.glob(os.path.join(root, "gui", "**", "*.gui"), recursive=True)):
         rel = os.path.relpath(path, root)

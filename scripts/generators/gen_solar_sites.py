@@ -196,6 +196,13 @@ SITES: tuple[Site, ...] = (
 PROPELLANT_WORLDS = frozenset({"utopia_planitia", "ceres", "europa", "ganymede", "callisto", "titan",
                                "enceladus", "rhea", "triton", "pluto"})
 
+# The sites with neither water nor volatiles at hand (solar expansion design § A):
+# everywhere else a colony's local industry grows faster (sr_econ_pace_water). Not
+# PROPELLANT_WORLDS turned round, which is about filling a fleet's tanks: the polar
+# craters' ice and Mars's buried ice keep a colony, not a fleet.
+DRY_SITES = frozenset({"valles_marineris", "olympus_mons", "vesta", "psyche", "io", "himalia", "amalthea", "venus",
+                       "tranquility", "marius_hills", "daedalus", "imbrium"})
+
 # The specializations that ship goods to Earth (slice 6 design § 8), (first,
 # second) in option order: those whose goods and throughput terms
 # (building_*_throughput_add, goods_output_*_mult) outnumber their research
@@ -426,6 +433,8 @@ AI_CREW_PER_LEVEL = 5000
 PEOPLE_ROOMY_BELOW = 0.75
 PEOPLE_FULL_FROM = 0.95
 AI_CREW_TECH = "artificial_intelligence"
+# Local industry grows faster under a holder with it (solar expansion design § A).
+ECON_PACE_TECH = "molecular_assemblers"
 PRIORITY_WEIGHTS = (0, 1, 2, 4)
 
 # Modules (slice 4 design §§ 2-8). The two specializations share SPEC_BUDGET
@@ -1588,7 +1597,7 @@ def _release_body(site: Site, a: dict[str, object]) -> list[str]:
                 f"\tif = {{ limit = {{ has_global_variable = sr_site_disc_{d}_pending }} remove_global_variable = sr_site_disc_{d}_pending }}"]
     # Slice 5: a released world is free of autonomy, freedom and ties too.
     out += [f"\tif = {{ limit = {{ has_global_variable = {var} }} remove_global_variable = {var} }}"
-            for var in slice5_vars(site, k)]
+            for var in (*slice5_vars(site, k), *economy_vars(k))]
     out += [f"\t{clear_ties_call(k)}"]
     # Slice 6: its marines are lost, its integrity, occupation and blockade cleared
     # (a ruin is set after the release, by the destruction itself).
@@ -1699,6 +1708,10 @@ def _terra_step() -> list[str]:
     ]
 
 
+# The solar expansion's one switch (sr_site_triggers.txt; solar expansion design).
+EXPANSION_ON = "te_solar_expansion_on"
+
+
 def _monthly_body(site: Site, args: dict[str, object]) -> list[str]:
     k, i = args["KEY"], args["INDEX"]
     a, b = args["A"], args["B"]
@@ -1798,6 +1811,7 @@ def _monthly_body(site: Site, args: dict[str, object]) -> list[str]:
         "\tif = {",
         "\t\tlimit = {",
         "\t\t\tsr_colonies_contested_enabled = yes",
+        f"\t\t\tNOT = {{ {EXPANSION_ON} = yes }}",
         f"\t\t\thas_global_variable = sr_site_pop_{k}",
         f"\t\t\tglobal_var:sr_site_pop_{k} > 0",
         "\t\t\tOR = {",
@@ -1822,6 +1836,17 @@ def _monthly_body(site: Site, args: dict[str, object]) -> list[str]:
         f"\t\t\tglobal_var:sr_site_holder_{k} ?= {{ var:sr_cov_push_sabotage_site ?= {i} }}",
         "\t\t}",
         f"\t\tglobal_var:sr_site_holder_{k} = {{ sr_site_sabotage_at = {{ KEY = {k} }} }}",
+        "\t}",
+        "\t# 6c. Its economy (solar expansion design § A): births and deaths in growth's",
+        "\t# place, then its local industry. After the sabotage, whose losses it reads.",
+        "\tif = {",
+        "\t\tlimit = {",
+        "\t\t\tsr_colonies_contested_enabled = yes",
+        f"\t\t\t{EXPANSION_ON} = yes",
+        f"\t\t\thas_global_variable = sr_site_pop_{k}",
+        f"\t\t\tglobal_var:sr_site_pop_{k} > 0",
+        "\t\t}",
+        f"\t\tsr_site_econ_step = {{ KEY = {k} }}",
         "\t}",
         "\t# 7. A held colony's autonomy (simple and full; slice 5 design § 2).",
         "\tif = {",
@@ -2463,7 +2488,7 @@ def render_effects() -> str:
     parts += ["", *render_dispatcher(), "", *render_monthly_list(), "",
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
-              "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_overview_effects(),
+              "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_economy_effects(), "", *render_overview_effects(),
               "", *render_autonomy_alert_effects(), "", *render_group_effects()]
     return "\n".join(parts) + "\n"
 
@@ -2682,7 +2707,7 @@ def render_triggers() -> str:
     out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES]
     out += ["\t}", "}", ""]
     out += (render_fleet_triggers() + [""] + render_module_triggers() + [""] + render_dismantle_triggers()
-            + [""] + render_autonomy_triggers() + [""] + render_group_triggers())
+            + [""] + render_economy_triggers() + [""] + render_autonomy_triggers() + [""] + render_group_triggers())
     out += ["", "# ===== The room buildings' build gates (#1951; ROOM_BUILDINGS) ====="]
     for b in ROOM_BUILDINGS:
         out += ["", *render_room_gates(b)]
@@ -2978,7 +3003,7 @@ def render_values() -> str:
             for s in SITES]
     out += [""]
     out += (render_fleet_values() + [""] + render_population_values() + [""] + render_module_values()
-            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values()
+            + [""] + render_terra_values() + [""] + render_dismantle_values() + [""] + render_economy_values() + [""] + render_autonomy_values() + [""] + render_slice6_values() + [""] + render_window_values()
             + [""] + render_group_values())
     return "\n".join(out) + "\n"
 
@@ -4717,7 +4742,7 @@ def render_dismantle_display() -> list[str]:
 # { KEY = <key> } (hand-written in sr_colony_autonomy_effects.txt). Each names
 # $KEY$, so every one takes the dispatcher's one argument (script_argument_audit).
 SITE_ACTIONS = ("aut_add", "charter", "revoke", "garrison", "let_go", "abandon_home", "abandon_free",
-                "rejoin", "decline", "breach", "toggle_supply", "debug_aut",
+                "rejoin", "decline", "breach", "toggle_supply", "focus_step", "debug_aut",
                 "debug_integrity", "debug_occupy")
 
 
@@ -4728,6 +4753,12 @@ def slice5_vars(site: Site, k: str | None = None) -> list[str]:
     return [f"sr_site_free_{k}", f"sr_site_autonomy_{k}", f"sr_site_charter_{k}", f"sr_site_garrison_{k}",
             f"sr_site_aut_asked_{k}", f"sr_site_contact_{k}", f"sr_site_suppliers_{k}", f"sr_site_born_{k}",
             f"sr_site_petition_{k}", f"sr_site_self_{k}", f"sr_site_resisting_{k}"]
+
+
+def economy_vars(k: str) -> list[str]:
+    """The colony economy's globals at the world `k`, cleared by a release (solar
+    expansion design § A). A cession keeps them; freedom clears the focus alone."""
+    return [f"sr_site_ind_{k}", f"sr_site_native_{k}", f"sr_site_econ_pop_{k}", f"sr_site_focus_{k}"]
 
 
 def slice6_vars(site: Site, k: str | None = None) -> list[str]:
@@ -4757,7 +4788,7 @@ def _set_free_body(site: Site, a: dict[str, object]) -> list[str]:
         f"\t{sync_call(k)}",
         *[f"\tif = {{ limit = {{ has_global_variable = {v} }} remove_global_variable = {v} }}"
           for v in (f"sr_site_autonomy_{k}", f"sr_site_charter_{k}", f"sr_site_garrison_{k}", f"sr_site_aut_asked_{k}",
-                    f"sr_site_self_{k}", f"sr_site_resisting_{k}", *slice6_vars(site, k))],
+                    f"sr_site_self_{k}", f"sr_site_resisting_{k}", f"sr_site_focus_{k}", *slice6_vars(site, k))],
         "\tsr_sites_refresh_players = yes",
         f'\tdebug_log = "TE_SR_SITES {k} is a free colony"',
     ]
@@ -5302,6 +5333,193 @@ def render_autonomy_triggers() -> list[str]:
     return out
 
 
+# ---------------------------------------------------------------------------
+# The colony economy (docs/superpowers/specs/2026-12-24-solar-expansion-design.md § A)
+# ---------------------------------------------------------------------------
+
+
+def supplied_trigger(site: Site) -> list[str]:
+    """Any scope: Earth still ships to the world and buys from it."""
+    k = site.key
+    return [f"sr_site_supplied_{k} = {{",
+            "\tOR = {",
+            f"\t\tAND = {{ has_global_variable = sr_site_free_{k} sr_site_suppliers_value_{k} >= 1 }}",
+            "\t\tAND = {",
+            f"\t\t\tNOT = {{ has_global_variable = sr_site_blockaded_{k} }}",
+            f"\t\t\tNOT = {{ has_global_variable = sr_site_occupier_{k} }}",
+            f"\t\t\tglobal_var:sr_site_holder_{k} ?= {{ NOT = {{ has_variable = sr_econ_shipping_stopped }} }}",
+            "\t\t}",
+            "\t}",
+            "}"]
+
+
+def render_economy_triggers() -> list[str]:
+    out = ["# ===== The colony economy (solar expansion design § A) =====",
+           "# Any scope: ships still run between Earth and the world: a free colony with a",
+           "# supplier, or a held one neither blockaded nor occupied, whose holder can launch",
+           "# (sr_econ_shipping_stopped, sr_econ_refresh)."]
+    for site in SITES:
+        out += supplied_trigger(site)
+    return out
+
+
+def render_economy_values() -> list[str]:
+    out = ["# ===== The colony economy (solar expansion design § A) =====",
+           "# Per world; the numbers are sr_colony_economy_values.txt's. Any scope:",
+           "#   sr_site_ind_value_<key>     its local industry, in people whose needs it meets",
+           "#   sr_site_native_value_<key>  its people born there",
+           "#   sr_site_focus_value_<key>   its focus: 1 Self-Sufficiency, 2 Balanced, 3 Export",
+           "#   sr_site_suff_<key>          its self-sufficiency, 0 to 1",
+           "#   sr_site_ind_target_<key>    where that heads; sr_site_ind_pace_<key> how fast",
+           "#   sr_site_living_<key>        its living standard",
+           "#   sr_site_births_<key>, sr_site_deaths_<key>  people a month",
+           "#   sr_site_workers_<key>       its people at work on exports",
+           "#   sr_site_imports_<key>       thousands of its people fed from Earth",
+           "#   sr_site_aut_econ_<key>      its native-born's and living standard's autonomy a month",
+           "# Holder scope: sr_site_freight_<key>, the share of its exports' worth left after the",
+           "# haul by THIS's drive, and sr_site_exports_<key>, what they pay THIS a week."]
+    for site in SITES:
+        k = site.key
+        out += _opt_var(f"sr_site_ind_value_{k}", f"sr_site_ind_{k}")
+        out += _opt_var(f"sr_site_native_value_{k}", f"sr_site_native_{k}")
+        out += [f"sr_site_focus_value_{k} = {{",
+                "\tvalue = 2",
+                f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{k} }} value = 1 }}",
+                f"\telse_if = {{ limit = {{ has_global_variable = sr_site_focus_{k} }} value = global_var:sr_site_focus_{k} }}",
+                "}",
+                f"sr_site_suff_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ sr_site_pop_value_{k} > 0 }} value = sr_site_ind_value_{k} divide = sr_site_pop_value_{k} max = 1 }}",
+                "}",
+                f"sr_site_ind_target_{k} = {{",
+                "\tvalue = sr_econ_target_balanced",
+                f"\tif = {{ limit = {{ sr_site_focus_value_{k} = 1 }} value = sr_econ_target_self }}",
+                f"\telse_if = {{ limit = {{ sr_site_focus_value_{k} = 3 }} value = sr_econ_target_export }}",
+                "}",
+                f"sr_site_ind_pace_{k} = {{",
+                "\tvalue = 1",
+                *(["\tadd = sr_econ_pace_water"] if k not in DRY_SITES else []),
+                f"\tif = {{ limit = {{ global_var:sr_site_holder_{k} ?= {{ has_technology_researched = {ECON_PACE_TECH} }} }} "
+                "add = sr_econ_pace_tech }",
+                "\tmultiply = sr_econ_pace",
+                "}",
+                f"sr_site_living_{k} = {{",
+                f"\tvalue = sr_site_suff_{k}",
+                "\tmultiply = sr_econ_living_per_suff",
+                "\tadd = sr_econ_living_base",
+                f"\tsubtract = {{ value = sr_site_fill_{k} subtract = 0.8 multiply = 15 min = 0 max = 3 }}",
+                f"\tadd = {{ value = sr_site_culture_staffed_{k} max = sr_econ_living_culture_max }}",
+                f"\tif = {{ limit = {{ NOT = {{ sr_site_supplied_{k} = yes }} }} "
+                f"subtract = {{ value = 1 subtract = sr_site_suff_{k} multiply = sr_econ_living_cut_off }} }}",
+                "\tmin = 1",
+                "\tmax = 25",
+                "}",
+                "# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.",
+                f"sr_site_births_{k} = {{",
+                f"\tvalue = sr_site_living_{k}",
+                "\tsubtract = 15",
+                "\tmultiply = sr_econ_births_per_living",
+                "\tadd = sr_econ_births",
+                f"\tmultiply = sr_site_pop_value_{k}",
+                "\tdivide = 12000",
+                "\t# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.",
+                f"\tadd = {{ value = sr_site_growth_{k} subtract = {1 + GROWTH_PER_MONTH} multiply = sr_site_pop_value_{k} }}",
+                "\tmin = 0",
+                "}",
+                f"sr_site_deaths_{k} = {{",
+                f"\tvalue = sr_site_living_{k}",
+                "\tsubtract = 15",
+                "\tmultiply = sr_econ_deaths_per_living",
+                "\tadd = sr_econ_deaths",
+                f"\tadd = {{ value = 10 subtract = sr_site_living_{k} min = 0 multiply = sr_econ_deaths_want }}",
+                "\tmin = sr_econ_deaths_least",
+                f"\tmultiply = sr_site_pop_value_{k}",
+                "\tdivide = 12000",
+                "}",
+                f"sr_site_workers_{k} = {{",
+                f"\tvalue = sr_site_levels_{k}",
+                "\tsubtract = 1",
+                "\tmin = 0",
+                f"\tmultiply = sr_site_crew_per_level_{k}",
+                f"\tmax = sr_site_pop_value_{k}",
+                "\tmultiply = -0.5",
+                f"\tadd = sr_site_pop_value_{k}",
+                "}",
+                f"sr_site_imports_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ sr_site_supplied_{k} = yes }} value = 1 subtract = sr_site_suff_{k} "
+                f"multiply = sr_site_pop_value_{k} divide = 1000 }}",
+                "}",
+                f"sr_site_aut_native_{k} = {{",
+                "\tvalue = 0",
+                f"\tif = {{ limit = {{ sr_site_pop_value_{k} > 0 }} value = sr_site_native_value_{k} divide = sr_site_pop_value_{k} "
+                "max = 1 multiply = sr_aut_native_born }",
+                "}",
+                f"sr_site_aut_living_{k} = {{",
+                f"\tvalue = sr_site_living_{k}",
+                "\tsubtract = 15",
+                "\tmultiply = sr_aut_per_living",
+                "\tmin = -0.15",
+                "\tmax = 0.15",
+                "}",
+                f"sr_site_aut_econ_{k} = {{ value = sr_site_aut_native_{k} add = sr_site_aut_living_{k} }}",
+                f"sr_site_freight_{k} = {{",
+                f"\tvalue = sr_transit_months_{transit_body(site)}",
+                "\tmultiply = sr_econ_freight_per_month",
+                "\tadd = 1",
+                "\tmin = sr_econ_freight_least",
+                "}",
+                f"sr_site_exports_{k} = {{",
+                "\tvalue = 0",
+                "\tif = {",
+                f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= this sr_site_supplied_{k} = yes sr_site_pop_value_{k} > 0 }}",
+                f"\t\tvalue = sr_site_suff_{k}",
+                "\t\tmultiply = sr_econ_export_kept",
+                "\t\tadd = 1",
+                f"\t\tmultiply = sr_site_freight_{k}",
+                f"\t\tmultiply = sr_site_charter_factor_{k}",
+                "\t\tmultiply = sr_econ_export_per_worker",
+                f"\t\tmultiply = sr_site_workers_{k}",
+                "\t}",
+                "}"]
+    out += ["", "# Country scope: what THIS's colonies' exports pay it a week, and the thousands of",
+            "# their people it feeds from Earth. Read monthly by sr_econ_refresh, which stores them.",
+            "sr_econ_exports_value = {", "\tvalue = 0"]
+    out += [f"\tadd = sr_site_exports_{s.key}" for s in SITES]
+    out += ["}", "sr_econ_imports_value = {", "\tvalue = 0"]
+    out += [f"\tif = {{ limit = {{ global_var:sr_site_holder_{s.key} ?= this }} add = sr_site_imports_{s.key} }}"
+            for s in SITES]
+    out.append("}")
+    return out
+
+
+def render_economy_effects() -> list[str]:
+    out = ["# ===== The colony economy (solar expansion design § A) =====",
+           "# The set-all buttons (sr_colony_focus_all_sgui): every colony THIS holds takes",
+           "# the focus scope:op.",
+           "sr_site_focus_set_all = {"]
+    out += [f"\tsr_site_focus_set_at = {{ KEY = {s.key} }}" for s in SITES]
+    out.append("}")
+    return out
+
+
+def render_economy_display() -> list[str]:
+    out = ["", "# The colony economy, on a colony's page (solar expansion design § A). 0 while the",
+           "# expansion is off; the boxes are hidden then (sr_disp_econ_on)."]
+    for site in SITES:
+        k = site.key
+        out += [f"sr_disp_econ_suff_{k} = {{ value = sr_site_suff_{k} multiply = 100 }}",
+                f"sr_disp_econ_target_{k} = {{ value = sr_site_ind_target_{k} multiply = 100 }}",
+                f"sr_disp_econ_native_{k} = {{ value = 0 if = {{ limit = {{ sr_site_pop_value_{k} > 0 }} "
+                f"value = sr_site_native_value_{k} divide = sr_site_pop_value_{k} max = 1 multiply = 100 }} }}",
+                f"sr_disp_econ_growth_{k} = {{ value = sr_site_births_{k} subtract = sr_site_deaths_{k} "
+                f"max = sr_site_free_room_{k} }}",
+                f"sr_disp_econ_freight_{k} = {{ value = sr_site_freight_{k} multiply = 100 }}",
+                f"sr_disp_econ_imports_{k} = {{ value = sr_site_imports_{k} multiply = sr_ccost_imports_lc }}",
+                f"sr_disp_econ_cut_{k} = {{ value = 0 if = {{ limit = {{ NOT = {{ sr_site_supplied_{k} = yes }} }} value = 1 }} }}"]
+    return out
+
+
 def render_autonomy_values() -> list[str]:
     out = ["# ===== Autonomy and free colonies (slice 5 design §§ 2-3) =====",
            "# Per world, any scope: its autonomy (0 absent), the months since contact from",
@@ -5332,6 +5550,8 @@ def render_autonomy_values() -> list[str]:
                 "\tif = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } "
                 "add = sr_aut_destroyed_colony }",
                 f"\tadd = {{ value = sr_site_admin_staffed_{k} multiply = sr_aut_per_admin_level }}",
+                "\t# Its native-born and its living standard (solar expansion design § A).",
+                f"\tif = {{ limit = {{ {EXPANSION_ON} = yes }} add = sr_site_aut_econ_{k} }}",
                 "\t# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every",
                 "\t# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).",
                 "\tif = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }",
@@ -5789,7 +6009,8 @@ def render_autonomy_display() -> list[str]:
             "# sr_disp_aut_destroyed; the flat ones are constants."]
     for site in SITES:
         k = site.key
-        out += [f"sr_disp_aut_people_{k} = {{ value = sr_site_pop_value_{k} divide = 10000 multiply = sr_aut_per_10k_people }}",
+        out += [f"sr_disp_aut_people_{k} = {{ value = sr_site_pop_value_{k} divide = 10000 multiply = sr_aut_per_10k_people "
+                f"if = {{ limit = {{ {EXPANSION_ON} = yes }} add = sr_site_aut_econ_{k} }} }}",
                 f"sr_disp_aut_distance_{k} = {{ value = sr_transit_months_{transit_body(site)} multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }}",
                 f"sr_disp_aut_nocontact_{k} = {{",
                 "\tvalue = 0",
@@ -6091,6 +6312,7 @@ def render_display() -> str:
     out += render_terra_display()
     out += render_dismantle_display()
     out += render_autonomy_display()
+    out += render_economy_display()
     out += render_overview_display()
     out += render_window_display()
     out += [""] + render_confed_display()
@@ -6577,7 +6799,7 @@ def _switch_row(site: Site) -> list[str]:
 # specializations' full names are the page's; the crews cell in its three colors
 # is the list's.
 _PAGE_ONLY = re.compile(r"mod_\w+_dismantl\w+|mod_\w+_boons|aut_revoke_button|module_(?:draw|resorts|resorts_tooltip)|page_name_[ab]"
-                        r"|aut_held_(?:steady|months)_visible|world_people(?:_visible|_tt|_caption)?")
+                        r"|aut_held_(?:steady|months)_visible|world_people(?:_visible|_tt|_caption)?|econ_\w+")
 _ROW_ONLY = re.compile(r"settler_crews(?:_exact|_short)?|aut_held_visible|def_need_visible")
 
 
@@ -6639,6 +6861,22 @@ def _colony_blocks(site: Site) -> list[str]:
     for block, value, color in (("settler_people_roomy", 0, "G"), ("settler_people", 1, "v"),
                                 ("settler_people_full", 2, "bold;yellow")):
         out += _override(block, f'visible = "[{_eq(fill, value)}]"', f'raw_text = "#{color} {people}#!"')
+    # The colony economy (solar expansion design § A), on the page.
+    focus = f"sr_site_focus_value_{k}"
+    out += _override("econ_focus_button",
+                     f'enabled = "{_sgui_call("sr_colony_focus_sgui", "IsValid", site)}"',
+                     f'onclick = "{_sgui_call("sr_colony_focus_sgui", "Execute", site)}"',
+                     f'tooltip = "{_reasoned("sr_colony_focus_sgui", _site_scope(site))}"')
+    for option in (1, 2, 3):
+        out += _override(f"econ_focus_{option}_visible", f'visible = "[{_eq(focus, option)}]"')
+    out += _override("econ_living", f'raw_text = "[{_sv(f"sr_site_living_{k}")}|1]"')
+    out += _override("econ_growth", f'raw_text = "[{_sv(f"sr_disp_econ_growth_{k}")}|+=0]"')
+    out += _override("econ_suff", f'raw_text = "[{_sv(f"sr_disp_econ_suff_{k}")}|0]% → [{_sv(f"sr_disp_econ_target_{k}")}|0]%"')
+    out += _override("econ_native", f'raw_text = "[{_sv(f"sr_disp_econ_native_{k}")}|0]%"')
+    out += _override("econ_exports", f'raw_text = "@money![{_sv(f"sr_site_exports_{k}")}|D] ([{_sv(f"sr_disp_econ_freight_{k}")}|0]%)"')
+    out += _override("econ_imports", f'visible = "[{_eq(f"sr_disp_econ_cut_{k}", 0)}]"',
+                     f'raw_text = "[{_sv(f"sr_disp_econ_imports_{k}")}|D]"')
+    out += _override("econ_cut_off", f'visible = "[{_eq(f"sr_disp_econ_cut_{k}", 1)}]"')
     # Crews used / available (the owner, 2026-11-23): green with crews to spare
     # once the queue and every shipment land, yellow with exactly enough, red short.
     # Yellow is `bold;yellow`: `Y` is vanilla's zero-value format and draws white,

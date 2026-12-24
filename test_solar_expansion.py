@@ -1,0 +1,353 @@
+# -*- coding: utf-8 -*-
+"""The solar expansion (docs/superpowers/specs/2026-12-24-solar-expansion-design.md).
+
+The colony economy's script runs here in a small twin of the engine's script math
+(fixed point, five decimals): births, deaths, native-born, local industry, exports
+and imports, against the design's figures. And while its one switch,
+te_solar_expansion_on, is off, the game reads nothing of it.
+"""
+
+import re
+import sys
+import unittest
+from pathlib import Path
+
+from test_ai_space_mission_budget import blocks, cut, field, parse
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "scripts" / "generators"))
+
+import gen_solar_sites as gss  # noqa: E402
+
+GEN_VALUES = ROOT / gss.VALUES_OUT
+ECON_VALUES = ROOT / "common/script_values/sr_colony_economy_values.txt"
+ECON_EFFECTS = ROOT / "common/scripted_effects/sr_colony_economy_effects.txt"
+COSTS = ROOT / "common/script_values/sr_colony_cost_values.txt"
+SITE_TRIGGERS = ROOT / "common/scripted_triggers/sr_site_triggers.txt"
+SWITCH = "te_solar_expansion_on"
+
+
+def read(path):
+    return Path(path).read_text(encoding="utf-8-sig")
+
+
+def bare(text):
+    return re.sub(r"#[^\n]*", "", text)
+
+
+def flat(text):
+    return " ".join(bare(text).split())
+
+
+def loc(key):
+    for path in sorted((ROOT / "localization/english").glob("*.yml")):
+        m = re.search(rf'(?m)^ {re.escape(key)}:\d+ "(.*)"$', read(path))
+        if m:
+            return m.group(1)
+    raise AssertionError(f"no loc {key}")
+
+
+class World:
+    """One colony and its holder, run by the script itself; what the economy reads
+    of other systems is given (GIVEN). A construct it doesn't know fails the test."""
+
+    values = {**blocks(read(GEN_VALUES)), **blocks(read(ECON_VALUES))}
+    values["sr_ccost_imports_lc"] = blocks(read(COSTS))["sr_ccost_imports_lc"]
+    triggers = blocks(read(ROOT / gss.TRIGGERS_OUT))
+    step = parse(blocks(read(ECON_EFFECTS))["sr_site_econ_step"].replace("$KEY$", "ceres"))
+    cache = {}
+
+    def __init__(self, people, *, room=1e6, transit=0.0, levels=1, culture=0.0, key="ceres", begun=True, ai=False,
+                 assemblers=False, clade=0.0):
+        self.key = key
+        self.g = {f"sr_site_pop_{key}": float(people), f"sr_site_holder_{key}": "us"}
+        if begun:
+            self.g["sr_econ_begun"] = "yes"
+        self.vars, self.ai, self.assemblers = {}, ai, assemblers
+        body = next(s for s in gss.SITES if s.key == key)
+        self.given = {f"sr_site_room_{key}": room, f"sr_site_room_held_{key}": room, f"sr_site_levels_{key}": levels,
+                      f"sr_site_culture_staffed_{key}": culture, f"sr_transit_months_{gss.transit_body(body)}": transit,
+                      f"sr_site_growth_{key}": 1.002 + clade, f"sr_site_charter_factor_{key}": 1.0,
+                      f"sr_site_suppliers_value_{key}": 0.0, f"sr_site_crew_per_level_{key}": gss.CREW_PER_LEVEL}
+        self.local = {}
+
+    def value(self, stem):
+        return self.number(f"{stem}_{self.key}")
+
+    @property
+    def people(self):
+        return self.g[f"sr_site_pop_{self.key}"]
+
+    def number(self, token):
+        if isinstance(token, list):
+            return self.evaluate(token)
+        try:
+            return float(token)
+        except ValueError:
+            pass
+        if token.startswith("global_var:"):
+            return self.g[token[11:]]
+        if token.startswith("local_var:"):
+            return self.local[token[10:]]
+        if token in self.given:
+            return float(self.given[token])
+        if token not in self.cache:
+            self.cache[token] = parse(self.values[token])
+        return self.evaluate(self.cache[token])
+
+    def evaluate(self, body, result=0.0):
+        done = False
+        for key, _, value in body:
+            if key in ("if", "else_if", "else"):
+                done = done and key != "if"
+                if not done and (key == "else" or self.check(field(value, "limit"))):
+                    done = True
+                    result = self.evaluate([p for p in value if p[0] != "limit"], result)
+                continue
+            x = self.number(value)
+            result = {"value": lambda: x, "add": lambda: result + x, "subtract": lambda: result - x,
+                      "multiply": lambda: result * x, "divide": lambda: result / x,
+                      "min": lambda: max(result, x), "max": lambda: min(result, x)}[key]()
+            result = cut(result)
+        return result
+
+    def check(self, body):
+        return all(self.condition(*item) for item in body)
+
+    def condition(self, key, op, value):
+        if key in ("AND", "OR", "NOT"):
+            found = [self.condition(*item) for item in value]
+            return {"AND": all, "OR": any, "NOT": lambda f: not all(f)}[key](found)
+        if key == "has_global_variable":
+            return value in self.g
+        if key == "has_variable":
+            return value in self.vars
+        if key == "is_ai":
+            return self.ai == (value == "yes")
+        if key == "has_technology_researched":
+            self_has = value == "molecular_assemblers" and self.assemblers
+            return self_has
+        if key.startswith("global_var:sr_site_holder_"):
+            if key[11:] not in self.g:
+                return False
+            return value == "this" or self.check(value)
+        if key in self.triggers:
+            return self.check(parse(self.triggers[key])) == (value == "yes")
+        a, b = self.number(key), self.number(value)
+        return {"<": a < b, ">": a > b, "<=": a <= b, ">=": a >= b, "=": abs(a - b) < 1e-9}[op]
+
+    def month(self, n=1):
+        for _ in range(n):
+            self.local = {}
+            self.run(self.step)
+        return self
+
+    def run(self, body):
+        done = False
+        for key, _, value in body:
+            if key in ("if", "else_if", "else"):
+                done = done and key != "if"
+                if not done and (key == "else" or self.check(field(value, "limit"))):
+                    done = True
+                    self.run([p for p in value if p[0] != "limit"])
+            elif key in ("set_global_variable", "set_local_variable"):
+                store = self.g if key == "set_global_variable" else self.local
+                store[field(value, "name")] = self.number(field(value, "value"))
+            elif key == "remove_global_variable":
+                del self.g[value]
+            else:
+                raise AssertionError(f"unsupported effect {key}")
+
+
+class EconomyTest(unittest.TestCase):
+    def test_at_a_living_standard_of_15_it_grows_as_every_colony_did(self):
+        w = World(100_000)
+        w.g["sr_site_ind_ceres"], w.g["sr_site_native_ceres"] = 50_000.0, 0.0
+        self.assertAlmostEqual(w.value("sr_site_living"), 15)
+        self.assertAlmostEqual(w.value("sr_site_births") - w.value("sr_site_deaths"),
+                               100_000 * gss.GROWTH_PER_MONTH, delta=0.1)
+
+    def test_a_colony_from_before_starts_balanced_and_half_native(self):
+        w = World(100_000, begun=False).month()
+        self.assertAlmostEqual(w.value("sr_site_suff"), 0.7, delta=0.003)
+        self.assertAlmostEqual(w.g["sr_site_native_ceres"] / w.people, 0.5, delta=0.003)
+
+    def test_a_new_colony_starts_with_nothing_and_climbs_to_its_focus(self):
+        # The founding people live off Earth; half the way to the target in under six years.
+        for focus, target in ((1, 1.0), (None, 0.7), (3, 0.4)):
+            with self.subTest(focus=focus):
+                w = World(5_000, key="ceres")
+                if focus:
+                    w.g["sr_site_focus_ceres"] = focus
+                w.month()
+                self.assertLess(w.value("sr_site_suff"), 0.02)
+                w.month(71)
+                self.assertGreater(w.value("sr_site_suff"), target / 2)
+                w.month(600)
+                self.assertAlmostEqual(w.value("sr_site_suff"), target, delta=0.005)
+
+    def test_a_century_keeps_every_figure_in_bounds(self):
+        w = World(5_000, room=200_000, levels=6, culture=2)
+        last = 0
+        for _ in range(100):
+            w.month(12)
+            self.assertGreater(w.people, last)
+            last = w.people
+            self.assertLessEqual(w.people, 200_000)
+            self.assertTrue(0 <= w.g["sr_site_native_ceres"] <= w.people + 1)
+            self.assertTrue(1 <= w.value("sr_site_living") <= 25)
+        self.assertTrue(40_000 < last < 80_000, last)
+        self.assertGreater(w.g["sr_site_native_ceres"] / last, 0.8)
+
+    def test_growth_stops_at_the_room(self):
+        w = World(99_990, room=100_000).month(24)
+        self.assertLessEqual(w.people, 100_000)
+        self.assertGreater(w.people, 99_900)
+        self.assertLessEqual(w.g["sr_site_native_ceres"], w.people)
+
+    def test_a_blockade_starves_a_colony_that_lives_off_earth(self):
+        fed, alone = World(50_000), World(50_000)
+        for w, share in ((fed, 0.1), (alone, 1.0)):
+            w.g.update(sr_site_ind_ceres=50_000 * share, sr_site_native_ceres=0.0, sr_site_blockaded_ceres="yes")
+            self.assertEqual(w.value("sr_site_imports"), 0)
+            self.assertEqual(w.value("sr_site_exports"), 0)
+            w.month(24)
+        self.assertLess(fed.people, 50_000)
+        self.assertGreater(alone.people, 50_000)
+
+    def test_each_of_the_ways_a_colony_is_cut_off(self):
+        for record in ("sr_site_blockaded_ceres", "sr_site_occupier_ceres"):
+            w = World(50_000)
+            self.assertGreater(w.value("sr_site_imports"), 0)
+            w.g[record] = "yes"
+            self.assertEqual(w.value("sr_site_imports"), 0)
+        w.g.pop(record)
+        w.vars["sr_econ_shipping_stopped"] = "yes"
+        self.assertEqual(w.value("sr_site_imports"), 0)
+        free = World(50_000)
+        del free.g["sr_site_holder_ceres"]
+        free.g["sr_site_free_ceres"] = "yes"
+        self.assertEqual(free.value("sr_site_ind_target"), 1)
+        self.assertEqual(free.value("sr_site_imports"), 0)
+        free.given["sr_site_suppliers_value_ceres"] = 1
+        self.assertGreater(free.value("sr_site_imports"), 0)
+
+    def test_losses_take_the_native_born_in_proportion_and_settlers_add_none(self):
+        w = World(100_000)
+        w.g.update(sr_site_ind_ceres=70_000.0, sr_site_native_ceres=60_000.0, sr_site_econ_pop_ceres=100_000.0)
+        w.g["sr_site_pop_ceres"] = 50_000.0
+        w.month()
+        self.assertAlmostEqual(w.g["sr_site_native_ceres"], 30_000, delta=200)
+        native = w.g["sr_site_native_ceres"]
+        w.g["sr_site_pop_ceres"] += 50_000
+        w.month()
+        self.assertAlmostEqual(w.g["sr_site_native_ceres"], native, delta=400)
+
+    def test_trade_pays_near_earth_and_costs_far_from_it(self):
+        def net(suff, transit):
+            w = World(100_000, transit=transit)
+            w.g.update(sr_site_ind_ceres=100_000 * suff)
+            bill = w.value("sr_site_imports") * w.number("sr_ccost_imports_lc") * 200
+            return w.value("sr_site_exports") - bill
+        self.assertGreater(net(0.4, 3), net(0.7, 3))
+        self.assertGreater(net(0.7, 3), net(1.0, 3))
+        self.assertGreater(net(1.0, 40), net(0.4, 40))
+        self.assertLess(net(0.4, 40), 0)
+        # Switching focus gains nothing at once: the trade follows self-sufficiency.
+        w = World(100_000)
+        w.g.update(sr_site_ind_ceres=70_000.0)
+        before = w.value("sr_site_exports")
+        w.g["sr_site_focus_ceres"] = 3
+        self.assertEqual(w.value("sr_site_exports"), before)
+
+    def test_the_ai_turns_a_far_colony_to_itself(self):
+        w = World(50_000, transit=20, ai=True).month()
+        self.assertEqual(w.g["sr_site_focus_ceres"], 1)
+        w.given["sr_transit_months_ceres"] = 5
+        w.month()
+        self.assertNotIn("sr_site_focus_ceres", w.g)
+        player = World(50_000, transit=20).month()
+        self.assertNotIn("sr_site_focus_ceres", player.g)
+
+    def test_water_and_assemblers_quicken_the_pace(self):
+        self.assertAlmostEqual(World(1, key="vesta").value("sr_site_ind_pace"), 0.01)
+        self.assertAlmostEqual(World(1).value("sr_site_ind_pace"), 0.015)
+        self.assertAlmostEqual(World(1, assemblers=True).value("sr_site_ind_pace"), 0.02)
+        self.assertLessEqual(gss.DRY_SITES, {s.key for s in gss.SITES})
+        self.assertFalse(gss.DRY_SITES & gss.PROPELLANT_WORLDS)
+
+
+class SwitchTest(unittest.TestCase):
+    """Off, the game is as it was."""
+
+    def test_it_is_off(self):
+        self.assertEqual(flat(blocks(read(SITE_TRIGGERS))[SWITCH]), "always = no")
+
+    def test_growth_runs_one_way_or_the_other(self):
+        for site in gss.SITES[:1]:
+            body = flat("\n".join(gss._monthly_body(site, gss.MONTHLY.args(site))))
+            self.assertIn(f"NOT = {{ {SWITCH} = yes }} has_global_variable = sr_site_pop_{site.key}", body)
+            self.assertIn(f"{SWITCH} = yes has_global_variable = sr_site_pop_{site.key}", body)
+            self.assertLess(body.index("sr_site_sabotage_at"), body.index("sr_site_econ_step"))
+
+    def test_the_income_the_bill_and_the_autonomy_are_behind_it(self):
+        entry = flat(read(ROOT / "common/journal_entries/je_space_race.txt"))
+        self.assertIn("modifier = sr_offworld_exports value = { value = 0 if = { limit = { "
+                      f"{SWITCH} = yes sr_colonies_contested_enabled = yes has_variable = sr_econ_exports }} "
+                      "add = var:sr_econ_exports } }", entry)
+        costs = blocks(read(COSTS))
+        self.assertIn(f"{SWITCH} = yes", costs["sr_ccost_imports_units"])
+        generated = bare(read(GEN_VALUES)) + bare(read(ROOT / gss.DISPLAY_OUT))
+        for site in gss.SITES:
+            uses = re.findall(rf"[^\n]*add = sr_site_aut_econ_{site.key}\b[^\n]*", generated)
+            self.assertEqual(len(uses), 2)
+            for line in uses:
+                self.assertIn(f"limit = {{ {SWITCH} = yes }}", line)
+
+    def test_the_stored_trade_is_zero_while_off(self):
+        refresh = flat(blocks(read(ECON_EFFECTS))["sr_econ_refresh"])
+        gate = refresh.index(f"if = {{ limit = {{ {SWITCH} = yes sr_colonies_contested_enabled = yes }}")
+        self.assertLess(gate, refresh.index("sr_econ_exports_value"))
+        self.assertLess(gate, refresh.index("sr_econ_shipping_stopped"))
+
+    def test_the_panel_hides_whole_boxes(self):
+        gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
+        self.assertEqual(gui.count("sr_disp_econ_on"), 2)
+
+
+class RecordTest(unittest.TestCase):
+    def test_a_release_clears_the_economy_and_freedom_the_focus(self):
+        for site in gss.SITES[:2]:
+            release = "\n".join(gss.RELEASE.body(site, gss.RELEASE.args(site)))
+            for var in gss.economy_vars(site.key):
+                self.assertIn(f"remove_global_variable = {var} ", release)
+            free = "\n".join(gss.SET_FREE.body(site, gss.SET_FREE.args(site)))
+            self.assertIn(f"remove_global_variable = sr_site_focus_{site.key} ", free)
+            self.assertNotIn(f"sr_site_ind_{site.key}", free)
+
+
+class TextTest(unittest.TestCase):
+    def test_the_hovers_state_the_scripts_figures(self):
+        n = World(1).number
+        costs = blocks(read(COSTS))
+        lc = re.search(r"\d+", costs["sr_ccost_imports_lc"]).group()
+        want = {
+            "living": [f"#v {n('sr_econ_living_base'):.0f}#!", f"#v +{n('sr_econ_living_per_suff'):.0f}#!",
+                       f"at most #v +{n('sr_econ_living_culture_max'):.0f}#!", f"#v -{n('sr_econ_living_cut_off'):.0f}#!"],
+            "suff": [f"#v {100 * n(f'sr_econ_target_{t}'):.0f}%#!" for t in ("self", "balanced", "export")]
+            + [f"#v {100 * n('sr_econ_pace'):.0f}%#! of the gap"],
+            "native": [f"#v {n('sr_aut_native_born')}#!"],
+            "exports": [f"@money!{n('sr_econ_export_per_worker')}#!", f"#v {-100 * n('sr_econ_freight_per_month'):.0f}%#!",
+                        f"#v {100 * n('sr_econ_freight_least'):.0f}%#!"],
+            "imports": [f"#v {lc}#! for each 1,000 people"], "imports_total": [f"#v {lc}#! for each 1,000 people"],
+        }
+        for tile, figures in want.items():
+            text = loc(f"je_space_race_widget_econ_{tile}_tt")
+            for figure in figures:
+                with self.subTest(tile=tile, figure=figure):
+                    self.assertIn(figure, text)
+        self.assertIn(f"#v {lc}#! Launch Capacity a week", loc("sr_earth_imports_desc"))
+
+
+if __name__ == "__main__":
+    unittest.main()

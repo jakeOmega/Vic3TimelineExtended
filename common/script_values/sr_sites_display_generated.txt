@@ -10121,7 +10121,7 @@ sr_disp_site_self_rate_imbrium = {
 # while it has too few people for any of them to count (sr_disp_aut_unpeopled). The
 # country's terms (a war, a colony we destroyed) are sr_disp_aut_war and
 # sr_disp_aut_destroyed; the flat ones are constants.
-sr_disp_aut_people_valles_marineris = { value = sr_site_pop_value_valles_marineris divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_valles_marineris = { value = sr_site_pop_value_valles_marineris divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_valles_marineris } }
 sr_disp_aut_distance_valles_marineris = { value = sr_transit_months_mars multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_valles_marineris = {
 	value = 0
@@ -10140,7 +10140,7 @@ sr_disp_aut_target_valles_marineris = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_olympus_mons = { value = sr_site_pop_value_olympus_mons divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_olympus_mons = { value = sr_site_pop_value_olympus_mons divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_olympus_mons } }
 sr_disp_aut_distance_olympus_mons = { value = sr_transit_months_mars multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_olympus_mons = {
 	value = 0
@@ -10159,7 +10159,7 @@ sr_disp_aut_target_olympus_mons = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_hellas_planitia = { value = sr_site_pop_value_hellas_planitia divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_hellas_planitia = { value = sr_site_pop_value_hellas_planitia divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_hellas_planitia } }
 sr_disp_aut_distance_hellas_planitia = { value = sr_transit_months_mars multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_hellas_planitia = {
 	value = 0
@@ -10178,7 +10178,7 @@ sr_disp_aut_target_hellas_planitia = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_utopia_planitia = { value = sr_site_pop_value_utopia_planitia divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_utopia_planitia = { value = sr_site_pop_value_utopia_planitia divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_utopia_planitia } }
 sr_disp_aut_distance_utopia_planitia = { value = sr_transit_months_mars multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_utopia_planitia = {
 	value = 0
@@ -10197,7 +10197,7 @@ sr_disp_aut_target_utopia_planitia = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_arcadia_planitia = { value = sr_site_pop_value_arcadia_planitia divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_arcadia_planitia = { value = sr_site_pop_value_arcadia_planitia divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_arcadia_planitia } }
 sr_disp_aut_distance_arcadia_planitia = { value = sr_transit_months_mars multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_arcadia_planitia = {
 	value = 0
@@ -10216,7 +10216,7 @@ sr_disp_aut_target_arcadia_planitia = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_ceres = { value = sr_site_pop_value_ceres divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_ceres = { value = sr_site_pop_value_ceres divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ceres } }
 sr_disp_aut_distance_ceres = { value = sr_transit_months_ceres multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_ceres = {
 	value = 0
@@ -10235,7 +10235,7 @@ sr_disp_aut_target_ceres = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_vesta = { value = sr_site_pop_value_vesta divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_vesta = { value = sr_site_pop_value_vesta divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_vesta } }
 sr_disp_aut_distance_vesta = { value = sr_transit_months_vesta multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_vesta = {
 	value = 0
@@ -10254,7 +10254,7 @@ sr_disp_aut_target_vesta = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_psyche = { value = sr_site_pop_value_psyche divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_psyche = { value = sr_site_pop_value_psyche divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_psyche } }
 sr_disp_aut_distance_psyche = { value = sr_transit_months_psyche multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_psyche = {
 	value = 0
@@ -10273,7 +10273,7 @@ sr_disp_aut_target_psyche = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_pallas = { value = sr_site_pop_value_pallas divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_pallas = { value = sr_site_pop_value_pallas divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_pallas } }
 sr_disp_aut_distance_pallas = { value = sr_transit_months_pallas multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_pallas = {
 	value = 0
@@ -10292,7 +10292,7 @@ sr_disp_aut_target_pallas = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_hygiea = { value = sr_site_pop_value_hygiea divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_hygiea = { value = sr_site_pop_value_hygiea divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_hygiea } }
 sr_disp_aut_distance_hygiea = { value = sr_transit_months_hygiea multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_hygiea = {
 	value = 0
@@ -10311,7 +10311,7 @@ sr_disp_aut_target_hygiea = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_io = { value = sr_site_pop_value_io divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_io = { value = sr_site_pop_value_io divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_io } }
 sr_disp_aut_distance_io = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_io = {
 	value = 0
@@ -10330,7 +10330,7 @@ sr_disp_aut_target_io = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_europa = { value = sr_site_pop_value_europa divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_europa = { value = sr_site_pop_value_europa divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_europa } }
 sr_disp_aut_distance_europa = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_europa = {
 	value = 0
@@ -10349,7 +10349,7 @@ sr_disp_aut_target_europa = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_ganymede = { value = sr_site_pop_value_ganymede divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_ganymede = { value = sr_site_pop_value_ganymede divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ganymede } }
 sr_disp_aut_distance_ganymede = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_ganymede = {
 	value = 0
@@ -10368,7 +10368,7 @@ sr_disp_aut_target_ganymede = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_callisto = { value = sr_site_pop_value_callisto divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_callisto = { value = sr_site_pop_value_callisto divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_callisto } }
 sr_disp_aut_distance_callisto = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_callisto = {
 	value = 0
@@ -10387,7 +10387,7 @@ sr_disp_aut_target_callisto = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_himalia = { value = sr_site_pop_value_himalia divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_himalia = { value = sr_site_pop_value_himalia divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_himalia } }
 sr_disp_aut_distance_himalia = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_himalia = {
 	value = 0
@@ -10406,7 +10406,7 @@ sr_disp_aut_target_himalia = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_amalthea = { value = sr_site_pop_value_amalthea divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_amalthea = { value = sr_site_pop_value_amalthea divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_amalthea } }
 sr_disp_aut_distance_amalthea = { value = sr_transit_months_jupiter multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_amalthea = {
 	value = 0
@@ -10425,7 +10425,7 @@ sr_disp_aut_target_amalthea = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_venus = { value = sr_site_pop_value_venus divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_venus = { value = sr_site_pop_value_venus divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_venus } }
 sr_disp_aut_distance_venus = { value = sr_transit_months_venus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_venus = {
 	value = 0
@@ -10444,7 +10444,7 @@ sr_disp_aut_target_venus = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_mercury = { value = sr_site_pop_value_mercury divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_mercury = { value = sr_site_pop_value_mercury divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_mercury } }
 sr_disp_aut_distance_mercury = { value = sr_transit_months_mercury multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_mercury = {
 	value = 0
@@ -10463,7 +10463,7 @@ sr_disp_aut_target_mercury = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_titan = { value = sr_site_pop_value_titan divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_titan = { value = sr_site_pop_value_titan divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_titan } }
 sr_disp_aut_distance_titan = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_titan = {
 	value = 0
@@ -10482,7 +10482,7 @@ sr_disp_aut_target_titan = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_enceladus = { value = sr_site_pop_value_enceladus divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_enceladus = { value = sr_site_pop_value_enceladus divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_enceladus } }
 sr_disp_aut_distance_enceladus = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_enceladus = {
 	value = 0
@@ -10501,7 +10501,7 @@ sr_disp_aut_target_enceladus = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_rhea = { value = sr_site_pop_value_rhea divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_rhea = { value = sr_site_pop_value_rhea divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_rhea } }
 sr_disp_aut_distance_rhea = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_rhea = {
 	value = 0
@@ -10520,7 +10520,7 @@ sr_disp_aut_target_rhea = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_mimas = { value = sr_site_pop_value_mimas divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_mimas = { value = sr_site_pop_value_mimas divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_mimas } }
 sr_disp_aut_distance_mimas = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_mimas = {
 	value = 0
@@ -10539,7 +10539,7 @@ sr_disp_aut_target_mimas = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_iapetus = { value = sr_site_pop_value_iapetus divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_iapetus = { value = sr_site_pop_value_iapetus divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_iapetus } }
 sr_disp_aut_distance_iapetus = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_iapetus = {
 	value = 0
@@ -10558,7 +10558,7 @@ sr_disp_aut_target_iapetus = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_titania = { value = sr_site_pop_value_titania divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_titania = { value = sr_site_pop_value_titania divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_titania } }
 sr_disp_aut_distance_titania = { value = sr_transit_months_uranus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_titania = {
 	value = 0
@@ -10577,7 +10577,7 @@ sr_disp_aut_target_titania = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_oberon = { value = sr_site_pop_value_oberon divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_oberon = { value = sr_site_pop_value_oberon divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_oberon } }
 sr_disp_aut_distance_oberon = { value = sr_transit_months_uranus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_oberon = {
 	value = 0
@@ -10596,7 +10596,7 @@ sr_disp_aut_target_oberon = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_miranda = { value = sr_site_pop_value_miranda divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_miranda = { value = sr_site_pop_value_miranda divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_miranda } }
 sr_disp_aut_distance_miranda = { value = sr_transit_months_uranus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_miranda = {
 	value = 0
@@ -10615,7 +10615,7 @@ sr_disp_aut_target_miranda = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_ariel = { value = sr_site_pop_value_ariel divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_ariel = { value = sr_site_pop_value_ariel divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ariel } }
 sr_disp_aut_distance_ariel = { value = sr_transit_months_uranus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_ariel = {
 	value = 0
@@ -10634,7 +10634,7 @@ sr_disp_aut_target_ariel = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_triton = { value = sr_site_pop_value_triton divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_triton = { value = sr_site_pop_value_triton divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_triton } }
 sr_disp_aut_distance_triton = { value = sr_transit_months_neptune multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_triton = {
 	value = 0
@@ -10653,7 +10653,7 @@ sr_disp_aut_target_triton = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_proteus = { value = sr_site_pop_value_proteus divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_proteus = { value = sr_site_pop_value_proteus divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_proteus } }
 sr_disp_aut_distance_proteus = { value = sr_transit_months_neptune multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_proteus = {
 	value = 0
@@ -10672,7 +10672,7 @@ sr_disp_aut_target_proteus = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_pluto = { value = sr_site_pop_value_pluto divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_pluto = { value = sr_site_pop_value_pluto divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_pluto } }
 sr_disp_aut_distance_pluto = { value = sr_transit_months_pluto multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_pluto = {
 	value = 0
@@ -10691,7 +10691,7 @@ sr_disp_aut_target_pluto = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_eris = { value = sr_site_pop_value_eris divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_eris = { value = sr_site_pop_value_eris divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_eris } }
 sr_disp_aut_distance_eris = { value = sr_transit_months_eris multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_eris = {
 	value = 0
@@ -10710,7 +10710,7 @@ sr_disp_aut_target_eris = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_makemake = { value = sr_site_pop_value_makemake divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_makemake = { value = sr_site_pop_value_makemake divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_makemake } }
 sr_disp_aut_distance_makemake = { value = sr_transit_months_makemake multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_makemake = {
 	value = 0
@@ -10729,7 +10729,7 @@ sr_disp_aut_target_makemake = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_haumea = { value = sr_site_pop_value_haumea divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_haumea = { value = sr_site_pop_value_haumea divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_haumea } }
 sr_disp_aut_distance_haumea = { value = sr_transit_months_haumea multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_haumea = {
 	value = 0
@@ -10748,7 +10748,7 @@ sr_disp_aut_target_haumea = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_sedna = { value = sr_site_pop_value_sedna divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_sedna = { value = sr_site_pop_value_sedna divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_sedna } }
 sr_disp_aut_distance_sedna = { value = sr_transit_months_sedna multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_sedna = {
 	value = 0
@@ -10767,7 +10767,7 @@ sr_disp_aut_target_sedna = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_shackleton = { value = sr_site_pop_value_shackleton divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_shackleton = { value = sr_site_pop_value_shackleton divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_shackleton } }
 sr_disp_aut_distance_shackleton = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_shackleton = {
 	value = 0
@@ -10786,7 +10786,7 @@ sr_disp_aut_target_shackleton = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_peary = { value = sr_site_pop_value_peary divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_peary = { value = sr_site_pop_value_peary divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_peary } }
 sr_disp_aut_distance_peary = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_peary = {
 	value = 0
@@ -10805,7 +10805,7 @@ sr_disp_aut_target_peary = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_tranquility = { value = sr_site_pop_value_tranquility divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_tranquility = { value = sr_site_pop_value_tranquility divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_tranquility } }
 sr_disp_aut_distance_tranquility = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_tranquility = {
 	value = 0
@@ -10824,7 +10824,7 @@ sr_disp_aut_target_tranquility = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_marius_hills = { value = sr_site_pop_value_marius_hills divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_marius_hills = { value = sr_site_pop_value_marius_hills divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_marius_hills } }
 sr_disp_aut_distance_marius_hills = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_marius_hills = {
 	value = 0
@@ -10843,7 +10843,7 @@ sr_disp_aut_target_marius_hills = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_daedalus = { value = sr_site_pop_value_daedalus divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_daedalus = { value = sr_site_pop_value_daedalus divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_daedalus } }
 sr_disp_aut_distance_daedalus = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_daedalus = {
 	value = 0
@@ -10862,7 +10862,7 @@ sr_disp_aut_target_daedalus = {
 	max = sr_aut_break_level
 	floor = yes
 }
-sr_disp_aut_people_imbrium = { value = sr_site_pop_value_imbrium divide = 10000 multiply = sr_aut_per_10k_people }
+sr_disp_aut_people_imbrium = { value = sr_site_pop_value_imbrium divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_imbrium } }
 sr_disp_aut_distance_imbrium = { value = sr_transit_months_moon multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
 sr_disp_aut_nocontact_imbrium = {
 	value = 0
@@ -11801,6 +11801,289 @@ sr_disp_free_count = {
 	if = { limit = { has_global_variable = sr_site_free_daedalus } add = 1 }
 	if = { limit = { has_global_variable = sr_site_free_imbrium } add = 1 }
 }
+
+# The colony economy, on a colony's page (solar expansion design § A). 0 while the
+# expansion is off; the boxes are hidden then (sr_disp_econ_on).
+sr_disp_econ_suff_valles_marineris = { value = sr_site_suff_valles_marineris multiply = 100 }
+sr_disp_econ_target_valles_marineris = { value = sr_site_ind_target_valles_marineris multiply = 100 }
+sr_disp_econ_native_valles_marineris = { value = 0 if = { limit = { sr_site_pop_value_valles_marineris > 0 } value = sr_site_native_value_valles_marineris divide = sr_site_pop_value_valles_marineris max = 1 multiply = 100 } }
+sr_disp_econ_growth_valles_marineris = { value = sr_site_births_valles_marineris subtract = sr_site_deaths_valles_marineris max = sr_site_free_room_valles_marineris }
+sr_disp_econ_freight_valles_marineris = { value = sr_site_freight_valles_marineris multiply = 100 }
+sr_disp_econ_imports_valles_marineris = { value = sr_site_imports_valles_marineris multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_valles_marineris = { value = 0 if = { limit = { NOT = { sr_site_supplied_valles_marineris = yes } } value = 1 } }
+sr_disp_econ_suff_olympus_mons = { value = sr_site_suff_olympus_mons multiply = 100 }
+sr_disp_econ_target_olympus_mons = { value = sr_site_ind_target_olympus_mons multiply = 100 }
+sr_disp_econ_native_olympus_mons = { value = 0 if = { limit = { sr_site_pop_value_olympus_mons > 0 } value = sr_site_native_value_olympus_mons divide = sr_site_pop_value_olympus_mons max = 1 multiply = 100 } }
+sr_disp_econ_growth_olympus_mons = { value = sr_site_births_olympus_mons subtract = sr_site_deaths_olympus_mons max = sr_site_free_room_olympus_mons }
+sr_disp_econ_freight_olympus_mons = { value = sr_site_freight_olympus_mons multiply = 100 }
+sr_disp_econ_imports_olympus_mons = { value = sr_site_imports_olympus_mons multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_olympus_mons = { value = 0 if = { limit = { NOT = { sr_site_supplied_olympus_mons = yes } } value = 1 } }
+sr_disp_econ_suff_hellas_planitia = { value = sr_site_suff_hellas_planitia multiply = 100 }
+sr_disp_econ_target_hellas_planitia = { value = sr_site_ind_target_hellas_planitia multiply = 100 }
+sr_disp_econ_native_hellas_planitia = { value = 0 if = { limit = { sr_site_pop_value_hellas_planitia > 0 } value = sr_site_native_value_hellas_planitia divide = sr_site_pop_value_hellas_planitia max = 1 multiply = 100 } }
+sr_disp_econ_growth_hellas_planitia = { value = sr_site_births_hellas_planitia subtract = sr_site_deaths_hellas_planitia max = sr_site_free_room_hellas_planitia }
+sr_disp_econ_freight_hellas_planitia = { value = sr_site_freight_hellas_planitia multiply = 100 }
+sr_disp_econ_imports_hellas_planitia = { value = sr_site_imports_hellas_planitia multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_hellas_planitia = { value = 0 if = { limit = { NOT = { sr_site_supplied_hellas_planitia = yes } } value = 1 } }
+sr_disp_econ_suff_utopia_planitia = { value = sr_site_suff_utopia_planitia multiply = 100 }
+sr_disp_econ_target_utopia_planitia = { value = sr_site_ind_target_utopia_planitia multiply = 100 }
+sr_disp_econ_native_utopia_planitia = { value = 0 if = { limit = { sr_site_pop_value_utopia_planitia > 0 } value = sr_site_native_value_utopia_planitia divide = sr_site_pop_value_utopia_planitia max = 1 multiply = 100 } }
+sr_disp_econ_growth_utopia_planitia = { value = sr_site_births_utopia_planitia subtract = sr_site_deaths_utopia_planitia max = sr_site_free_room_utopia_planitia }
+sr_disp_econ_freight_utopia_planitia = { value = sr_site_freight_utopia_planitia multiply = 100 }
+sr_disp_econ_imports_utopia_planitia = { value = sr_site_imports_utopia_planitia multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_utopia_planitia = { value = 0 if = { limit = { NOT = { sr_site_supplied_utopia_planitia = yes } } value = 1 } }
+sr_disp_econ_suff_arcadia_planitia = { value = sr_site_suff_arcadia_planitia multiply = 100 }
+sr_disp_econ_target_arcadia_planitia = { value = sr_site_ind_target_arcadia_planitia multiply = 100 }
+sr_disp_econ_native_arcadia_planitia = { value = 0 if = { limit = { sr_site_pop_value_arcadia_planitia > 0 } value = sr_site_native_value_arcadia_planitia divide = sr_site_pop_value_arcadia_planitia max = 1 multiply = 100 } }
+sr_disp_econ_growth_arcadia_planitia = { value = sr_site_births_arcadia_planitia subtract = sr_site_deaths_arcadia_planitia max = sr_site_free_room_arcadia_planitia }
+sr_disp_econ_freight_arcadia_planitia = { value = sr_site_freight_arcadia_planitia multiply = 100 }
+sr_disp_econ_imports_arcadia_planitia = { value = sr_site_imports_arcadia_planitia multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_arcadia_planitia = { value = 0 if = { limit = { NOT = { sr_site_supplied_arcadia_planitia = yes } } value = 1 } }
+sr_disp_econ_suff_ceres = { value = sr_site_suff_ceres multiply = 100 }
+sr_disp_econ_target_ceres = { value = sr_site_ind_target_ceres multiply = 100 }
+sr_disp_econ_native_ceres = { value = 0 if = { limit = { sr_site_pop_value_ceres > 0 } value = sr_site_native_value_ceres divide = sr_site_pop_value_ceres max = 1 multiply = 100 } }
+sr_disp_econ_growth_ceres = { value = sr_site_births_ceres subtract = sr_site_deaths_ceres max = sr_site_free_room_ceres }
+sr_disp_econ_freight_ceres = { value = sr_site_freight_ceres multiply = 100 }
+sr_disp_econ_imports_ceres = { value = sr_site_imports_ceres multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_ceres = { value = 0 if = { limit = { NOT = { sr_site_supplied_ceres = yes } } value = 1 } }
+sr_disp_econ_suff_vesta = { value = sr_site_suff_vesta multiply = 100 }
+sr_disp_econ_target_vesta = { value = sr_site_ind_target_vesta multiply = 100 }
+sr_disp_econ_native_vesta = { value = 0 if = { limit = { sr_site_pop_value_vesta > 0 } value = sr_site_native_value_vesta divide = sr_site_pop_value_vesta max = 1 multiply = 100 } }
+sr_disp_econ_growth_vesta = { value = sr_site_births_vesta subtract = sr_site_deaths_vesta max = sr_site_free_room_vesta }
+sr_disp_econ_freight_vesta = { value = sr_site_freight_vesta multiply = 100 }
+sr_disp_econ_imports_vesta = { value = sr_site_imports_vesta multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_vesta = { value = 0 if = { limit = { NOT = { sr_site_supplied_vesta = yes } } value = 1 } }
+sr_disp_econ_suff_psyche = { value = sr_site_suff_psyche multiply = 100 }
+sr_disp_econ_target_psyche = { value = sr_site_ind_target_psyche multiply = 100 }
+sr_disp_econ_native_psyche = { value = 0 if = { limit = { sr_site_pop_value_psyche > 0 } value = sr_site_native_value_psyche divide = sr_site_pop_value_psyche max = 1 multiply = 100 } }
+sr_disp_econ_growth_psyche = { value = sr_site_births_psyche subtract = sr_site_deaths_psyche max = sr_site_free_room_psyche }
+sr_disp_econ_freight_psyche = { value = sr_site_freight_psyche multiply = 100 }
+sr_disp_econ_imports_psyche = { value = sr_site_imports_psyche multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_psyche = { value = 0 if = { limit = { NOT = { sr_site_supplied_psyche = yes } } value = 1 } }
+sr_disp_econ_suff_pallas = { value = sr_site_suff_pallas multiply = 100 }
+sr_disp_econ_target_pallas = { value = sr_site_ind_target_pallas multiply = 100 }
+sr_disp_econ_native_pallas = { value = 0 if = { limit = { sr_site_pop_value_pallas > 0 } value = sr_site_native_value_pallas divide = sr_site_pop_value_pallas max = 1 multiply = 100 } }
+sr_disp_econ_growth_pallas = { value = sr_site_births_pallas subtract = sr_site_deaths_pallas max = sr_site_free_room_pallas }
+sr_disp_econ_freight_pallas = { value = sr_site_freight_pallas multiply = 100 }
+sr_disp_econ_imports_pallas = { value = sr_site_imports_pallas multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_pallas = { value = 0 if = { limit = { NOT = { sr_site_supplied_pallas = yes } } value = 1 } }
+sr_disp_econ_suff_hygiea = { value = sr_site_suff_hygiea multiply = 100 }
+sr_disp_econ_target_hygiea = { value = sr_site_ind_target_hygiea multiply = 100 }
+sr_disp_econ_native_hygiea = { value = 0 if = { limit = { sr_site_pop_value_hygiea > 0 } value = sr_site_native_value_hygiea divide = sr_site_pop_value_hygiea max = 1 multiply = 100 } }
+sr_disp_econ_growth_hygiea = { value = sr_site_births_hygiea subtract = sr_site_deaths_hygiea max = sr_site_free_room_hygiea }
+sr_disp_econ_freight_hygiea = { value = sr_site_freight_hygiea multiply = 100 }
+sr_disp_econ_imports_hygiea = { value = sr_site_imports_hygiea multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_hygiea = { value = 0 if = { limit = { NOT = { sr_site_supplied_hygiea = yes } } value = 1 } }
+sr_disp_econ_suff_io = { value = sr_site_suff_io multiply = 100 }
+sr_disp_econ_target_io = { value = sr_site_ind_target_io multiply = 100 }
+sr_disp_econ_native_io = { value = 0 if = { limit = { sr_site_pop_value_io > 0 } value = sr_site_native_value_io divide = sr_site_pop_value_io max = 1 multiply = 100 } }
+sr_disp_econ_growth_io = { value = sr_site_births_io subtract = sr_site_deaths_io max = sr_site_free_room_io }
+sr_disp_econ_freight_io = { value = sr_site_freight_io multiply = 100 }
+sr_disp_econ_imports_io = { value = sr_site_imports_io multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_io = { value = 0 if = { limit = { NOT = { sr_site_supplied_io = yes } } value = 1 } }
+sr_disp_econ_suff_europa = { value = sr_site_suff_europa multiply = 100 }
+sr_disp_econ_target_europa = { value = sr_site_ind_target_europa multiply = 100 }
+sr_disp_econ_native_europa = { value = 0 if = { limit = { sr_site_pop_value_europa > 0 } value = sr_site_native_value_europa divide = sr_site_pop_value_europa max = 1 multiply = 100 } }
+sr_disp_econ_growth_europa = { value = sr_site_births_europa subtract = sr_site_deaths_europa max = sr_site_free_room_europa }
+sr_disp_econ_freight_europa = { value = sr_site_freight_europa multiply = 100 }
+sr_disp_econ_imports_europa = { value = sr_site_imports_europa multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_europa = { value = 0 if = { limit = { NOT = { sr_site_supplied_europa = yes } } value = 1 } }
+sr_disp_econ_suff_ganymede = { value = sr_site_suff_ganymede multiply = 100 }
+sr_disp_econ_target_ganymede = { value = sr_site_ind_target_ganymede multiply = 100 }
+sr_disp_econ_native_ganymede = { value = 0 if = { limit = { sr_site_pop_value_ganymede > 0 } value = sr_site_native_value_ganymede divide = sr_site_pop_value_ganymede max = 1 multiply = 100 } }
+sr_disp_econ_growth_ganymede = { value = sr_site_births_ganymede subtract = sr_site_deaths_ganymede max = sr_site_free_room_ganymede }
+sr_disp_econ_freight_ganymede = { value = sr_site_freight_ganymede multiply = 100 }
+sr_disp_econ_imports_ganymede = { value = sr_site_imports_ganymede multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_ganymede = { value = 0 if = { limit = { NOT = { sr_site_supplied_ganymede = yes } } value = 1 } }
+sr_disp_econ_suff_callisto = { value = sr_site_suff_callisto multiply = 100 }
+sr_disp_econ_target_callisto = { value = sr_site_ind_target_callisto multiply = 100 }
+sr_disp_econ_native_callisto = { value = 0 if = { limit = { sr_site_pop_value_callisto > 0 } value = sr_site_native_value_callisto divide = sr_site_pop_value_callisto max = 1 multiply = 100 } }
+sr_disp_econ_growth_callisto = { value = sr_site_births_callisto subtract = sr_site_deaths_callisto max = sr_site_free_room_callisto }
+sr_disp_econ_freight_callisto = { value = sr_site_freight_callisto multiply = 100 }
+sr_disp_econ_imports_callisto = { value = sr_site_imports_callisto multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_callisto = { value = 0 if = { limit = { NOT = { sr_site_supplied_callisto = yes } } value = 1 } }
+sr_disp_econ_suff_himalia = { value = sr_site_suff_himalia multiply = 100 }
+sr_disp_econ_target_himalia = { value = sr_site_ind_target_himalia multiply = 100 }
+sr_disp_econ_native_himalia = { value = 0 if = { limit = { sr_site_pop_value_himalia > 0 } value = sr_site_native_value_himalia divide = sr_site_pop_value_himalia max = 1 multiply = 100 } }
+sr_disp_econ_growth_himalia = { value = sr_site_births_himalia subtract = sr_site_deaths_himalia max = sr_site_free_room_himalia }
+sr_disp_econ_freight_himalia = { value = sr_site_freight_himalia multiply = 100 }
+sr_disp_econ_imports_himalia = { value = sr_site_imports_himalia multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_himalia = { value = 0 if = { limit = { NOT = { sr_site_supplied_himalia = yes } } value = 1 } }
+sr_disp_econ_suff_amalthea = { value = sr_site_suff_amalthea multiply = 100 }
+sr_disp_econ_target_amalthea = { value = sr_site_ind_target_amalthea multiply = 100 }
+sr_disp_econ_native_amalthea = { value = 0 if = { limit = { sr_site_pop_value_amalthea > 0 } value = sr_site_native_value_amalthea divide = sr_site_pop_value_amalthea max = 1 multiply = 100 } }
+sr_disp_econ_growth_amalthea = { value = sr_site_births_amalthea subtract = sr_site_deaths_amalthea max = sr_site_free_room_amalthea }
+sr_disp_econ_freight_amalthea = { value = sr_site_freight_amalthea multiply = 100 }
+sr_disp_econ_imports_amalthea = { value = sr_site_imports_amalthea multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_amalthea = { value = 0 if = { limit = { NOT = { sr_site_supplied_amalthea = yes } } value = 1 } }
+sr_disp_econ_suff_venus = { value = sr_site_suff_venus multiply = 100 }
+sr_disp_econ_target_venus = { value = sr_site_ind_target_venus multiply = 100 }
+sr_disp_econ_native_venus = { value = 0 if = { limit = { sr_site_pop_value_venus > 0 } value = sr_site_native_value_venus divide = sr_site_pop_value_venus max = 1 multiply = 100 } }
+sr_disp_econ_growth_venus = { value = sr_site_births_venus subtract = sr_site_deaths_venus max = sr_site_free_room_venus }
+sr_disp_econ_freight_venus = { value = sr_site_freight_venus multiply = 100 }
+sr_disp_econ_imports_venus = { value = sr_site_imports_venus multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_venus = { value = 0 if = { limit = { NOT = { sr_site_supplied_venus = yes } } value = 1 } }
+sr_disp_econ_suff_mercury = { value = sr_site_suff_mercury multiply = 100 }
+sr_disp_econ_target_mercury = { value = sr_site_ind_target_mercury multiply = 100 }
+sr_disp_econ_native_mercury = { value = 0 if = { limit = { sr_site_pop_value_mercury > 0 } value = sr_site_native_value_mercury divide = sr_site_pop_value_mercury max = 1 multiply = 100 } }
+sr_disp_econ_growth_mercury = { value = sr_site_births_mercury subtract = sr_site_deaths_mercury max = sr_site_free_room_mercury }
+sr_disp_econ_freight_mercury = { value = sr_site_freight_mercury multiply = 100 }
+sr_disp_econ_imports_mercury = { value = sr_site_imports_mercury multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_mercury = { value = 0 if = { limit = { NOT = { sr_site_supplied_mercury = yes } } value = 1 } }
+sr_disp_econ_suff_titan = { value = sr_site_suff_titan multiply = 100 }
+sr_disp_econ_target_titan = { value = sr_site_ind_target_titan multiply = 100 }
+sr_disp_econ_native_titan = { value = 0 if = { limit = { sr_site_pop_value_titan > 0 } value = sr_site_native_value_titan divide = sr_site_pop_value_titan max = 1 multiply = 100 } }
+sr_disp_econ_growth_titan = { value = sr_site_births_titan subtract = sr_site_deaths_titan max = sr_site_free_room_titan }
+sr_disp_econ_freight_titan = { value = sr_site_freight_titan multiply = 100 }
+sr_disp_econ_imports_titan = { value = sr_site_imports_titan multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_titan = { value = 0 if = { limit = { NOT = { sr_site_supplied_titan = yes } } value = 1 } }
+sr_disp_econ_suff_enceladus = { value = sr_site_suff_enceladus multiply = 100 }
+sr_disp_econ_target_enceladus = { value = sr_site_ind_target_enceladus multiply = 100 }
+sr_disp_econ_native_enceladus = { value = 0 if = { limit = { sr_site_pop_value_enceladus > 0 } value = sr_site_native_value_enceladus divide = sr_site_pop_value_enceladus max = 1 multiply = 100 } }
+sr_disp_econ_growth_enceladus = { value = sr_site_births_enceladus subtract = sr_site_deaths_enceladus max = sr_site_free_room_enceladus }
+sr_disp_econ_freight_enceladus = { value = sr_site_freight_enceladus multiply = 100 }
+sr_disp_econ_imports_enceladus = { value = sr_site_imports_enceladus multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_enceladus = { value = 0 if = { limit = { NOT = { sr_site_supplied_enceladus = yes } } value = 1 } }
+sr_disp_econ_suff_rhea = { value = sr_site_suff_rhea multiply = 100 }
+sr_disp_econ_target_rhea = { value = sr_site_ind_target_rhea multiply = 100 }
+sr_disp_econ_native_rhea = { value = 0 if = { limit = { sr_site_pop_value_rhea > 0 } value = sr_site_native_value_rhea divide = sr_site_pop_value_rhea max = 1 multiply = 100 } }
+sr_disp_econ_growth_rhea = { value = sr_site_births_rhea subtract = sr_site_deaths_rhea max = sr_site_free_room_rhea }
+sr_disp_econ_freight_rhea = { value = sr_site_freight_rhea multiply = 100 }
+sr_disp_econ_imports_rhea = { value = sr_site_imports_rhea multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_rhea = { value = 0 if = { limit = { NOT = { sr_site_supplied_rhea = yes } } value = 1 } }
+sr_disp_econ_suff_mimas = { value = sr_site_suff_mimas multiply = 100 }
+sr_disp_econ_target_mimas = { value = sr_site_ind_target_mimas multiply = 100 }
+sr_disp_econ_native_mimas = { value = 0 if = { limit = { sr_site_pop_value_mimas > 0 } value = sr_site_native_value_mimas divide = sr_site_pop_value_mimas max = 1 multiply = 100 } }
+sr_disp_econ_growth_mimas = { value = sr_site_births_mimas subtract = sr_site_deaths_mimas max = sr_site_free_room_mimas }
+sr_disp_econ_freight_mimas = { value = sr_site_freight_mimas multiply = 100 }
+sr_disp_econ_imports_mimas = { value = sr_site_imports_mimas multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_mimas = { value = 0 if = { limit = { NOT = { sr_site_supplied_mimas = yes } } value = 1 } }
+sr_disp_econ_suff_iapetus = { value = sr_site_suff_iapetus multiply = 100 }
+sr_disp_econ_target_iapetus = { value = sr_site_ind_target_iapetus multiply = 100 }
+sr_disp_econ_native_iapetus = { value = 0 if = { limit = { sr_site_pop_value_iapetus > 0 } value = sr_site_native_value_iapetus divide = sr_site_pop_value_iapetus max = 1 multiply = 100 } }
+sr_disp_econ_growth_iapetus = { value = sr_site_births_iapetus subtract = sr_site_deaths_iapetus max = sr_site_free_room_iapetus }
+sr_disp_econ_freight_iapetus = { value = sr_site_freight_iapetus multiply = 100 }
+sr_disp_econ_imports_iapetus = { value = sr_site_imports_iapetus multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_iapetus = { value = 0 if = { limit = { NOT = { sr_site_supplied_iapetus = yes } } value = 1 } }
+sr_disp_econ_suff_titania = { value = sr_site_suff_titania multiply = 100 }
+sr_disp_econ_target_titania = { value = sr_site_ind_target_titania multiply = 100 }
+sr_disp_econ_native_titania = { value = 0 if = { limit = { sr_site_pop_value_titania > 0 } value = sr_site_native_value_titania divide = sr_site_pop_value_titania max = 1 multiply = 100 } }
+sr_disp_econ_growth_titania = { value = sr_site_births_titania subtract = sr_site_deaths_titania max = sr_site_free_room_titania }
+sr_disp_econ_freight_titania = { value = sr_site_freight_titania multiply = 100 }
+sr_disp_econ_imports_titania = { value = sr_site_imports_titania multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_titania = { value = 0 if = { limit = { NOT = { sr_site_supplied_titania = yes } } value = 1 } }
+sr_disp_econ_suff_oberon = { value = sr_site_suff_oberon multiply = 100 }
+sr_disp_econ_target_oberon = { value = sr_site_ind_target_oberon multiply = 100 }
+sr_disp_econ_native_oberon = { value = 0 if = { limit = { sr_site_pop_value_oberon > 0 } value = sr_site_native_value_oberon divide = sr_site_pop_value_oberon max = 1 multiply = 100 } }
+sr_disp_econ_growth_oberon = { value = sr_site_births_oberon subtract = sr_site_deaths_oberon max = sr_site_free_room_oberon }
+sr_disp_econ_freight_oberon = { value = sr_site_freight_oberon multiply = 100 }
+sr_disp_econ_imports_oberon = { value = sr_site_imports_oberon multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_oberon = { value = 0 if = { limit = { NOT = { sr_site_supplied_oberon = yes } } value = 1 } }
+sr_disp_econ_suff_miranda = { value = sr_site_suff_miranda multiply = 100 }
+sr_disp_econ_target_miranda = { value = sr_site_ind_target_miranda multiply = 100 }
+sr_disp_econ_native_miranda = { value = 0 if = { limit = { sr_site_pop_value_miranda > 0 } value = sr_site_native_value_miranda divide = sr_site_pop_value_miranda max = 1 multiply = 100 } }
+sr_disp_econ_growth_miranda = { value = sr_site_births_miranda subtract = sr_site_deaths_miranda max = sr_site_free_room_miranda }
+sr_disp_econ_freight_miranda = { value = sr_site_freight_miranda multiply = 100 }
+sr_disp_econ_imports_miranda = { value = sr_site_imports_miranda multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_miranda = { value = 0 if = { limit = { NOT = { sr_site_supplied_miranda = yes } } value = 1 } }
+sr_disp_econ_suff_ariel = { value = sr_site_suff_ariel multiply = 100 }
+sr_disp_econ_target_ariel = { value = sr_site_ind_target_ariel multiply = 100 }
+sr_disp_econ_native_ariel = { value = 0 if = { limit = { sr_site_pop_value_ariel > 0 } value = sr_site_native_value_ariel divide = sr_site_pop_value_ariel max = 1 multiply = 100 } }
+sr_disp_econ_growth_ariel = { value = sr_site_births_ariel subtract = sr_site_deaths_ariel max = sr_site_free_room_ariel }
+sr_disp_econ_freight_ariel = { value = sr_site_freight_ariel multiply = 100 }
+sr_disp_econ_imports_ariel = { value = sr_site_imports_ariel multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_ariel = { value = 0 if = { limit = { NOT = { sr_site_supplied_ariel = yes } } value = 1 } }
+sr_disp_econ_suff_triton = { value = sr_site_suff_triton multiply = 100 }
+sr_disp_econ_target_triton = { value = sr_site_ind_target_triton multiply = 100 }
+sr_disp_econ_native_triton = { value = 0 if = { limit = { sr_site_pop_value_triton > 0 } value = sr_site_native_value_triton divide = sr_site_pop_value_triton max = 1 multiply = 100 } }
+sr_disp_econ_growth_triton = { value = sr_site_births_triton subtract = sr_site_deaths_triton max = sr_site_free_room_triton }
+sr_disp_econ_freight_triton = { value = sr_site_freight_triton multiply = 100 }
+sr_disp_econ_imports_triton = { value = sr_site_imports_triton multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_triton = { value = 0 if = { limit = { NOT = { sr_site_supplied_triton = yes } } value = 1 } }
+sr_disp_econ_suff_proteus = { value = sr_site_suff_proteus multiply = 100 }
+sr_disp_econ_target_proteus = { value = sr_site_ind_target_proteus multiply = 100 }
+sr_disp_econ_native_proteus = { value = 0 if = { limit = { sr_site_pop_value_proteus > 0 } value = sr_site_native_value_proteus divide = sr_site_pop_value_proteus max = 1 multiply = 100 } }
+sr_disp_econ_growth_proteus = { value = sr_site_births_proteus subtract = sr_site_deaths_proteus max = sr_site_free_room_proteus }
+sr_disp_econ_freight_proteus = { value = sr_site_freight_proteus multiply = 100 }
+sr_disp_econ_imports_proteus = { value = sr_site_imports_proteus multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_proteus = { value = 0 if = { limit = { NOT = { sr_site_supplied_proteus = yes } } value = 1 } }
+sr_disp_econ_suff_pluto = { value = sr_site_suff_pluto multiply = 100 }
+sr_disp_econ_target_pluto = { value = sr_site_ind_target_pluto multiply = 100 }
+sr_disp_econ_native_pluto = { value = 0 if = { limit = { sr_site_pop_value_pluto > 0 } value = sr_site_native_value_pluto divide = sr_site_pop_value_pluto max = 1 multiply = 100 } }
+sr_disp_econ_growth_pluto = { value = sr_site_births_pluto subtract = sr_site_deaths_pluto max = sr_site_free_room_pluto }
+sr_disp_econ_freight_pluto = { value = sr_site_freight_pluto multiply = 100 }
+sr_disp_econ_imports_pluto = { value = sr_site_imports_pluto multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_pluto = { value = 0 if = { limit = { NOT = { sr_site_supplied_pluto = yes } } value = 1 } }
+sr_disp_econ_suff_eris = { value = sr_site_suff_eris multiply = 100 }
+sr_disp_econ_target_eris = { value = sr_site_ind_target_eris multiply = 100 }
+sr_disp_econ_native_eris = { value = 0 if = { limit = { sr_site_pop_value_eris > 0 } value = sr_site_native_value_eris divide = sr_site_pop_value_eris max = 1 multiply = 100 } }
+sr_disp_econ_growth_eris = { value = sr_site_births_eris subtract = sr_site_deaths_eris max = sr_site_free_room_eris }
+sr_disp_econ_freight_eris = { value = sr_site_freight_eris multiply = 100 }
+sr_disp_econ_imports_eris = { value = sr_site_imports_eris multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_eris = { value = 0 if = { limit = { NOT = { sr_site_supplied_eris = yes } } value = 1 } }
+sr_disp_econ_suff_makemake = { value = sr_site_suff_makemake multiply = 100 }
+sr_disp_econ_target_makemake = { value = sr_site_ind_target_makemake multiply = 100 }
+sr_disp_econ_native_makemake = { value = 0 if = { limit = { sr_site_pop_value_makemake > 0 } value = sr_site_native_value_makemake divide = sr_site_pop_value_makemake max = 1 multiply = 100 } }
+sr_disp_econ_growth_makemake = { value = sr_site_births_makemake subtract = sr_site_deaths_makemake max = sr_site_free_room_makemake }
+sr_disp_econ_freight_makemake = { value = sr_site_freight_makemake multiply = 100 }
+sr_disp_econ_imports_makemake = { value = sr_site_imports_makemake multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_makemake = { value = 0 if = { limit = { NOT = { sr_site_supplied_makemake = yes } } value = 1 } }
+sr_disp_econ_suff_haumea = { value = sr_site_suff_haumea multiply = 100 }
+sr_disp_econ_target_haumea = { value = sr_site_ind_target_haumea multiply = 100 }
+sr_disp_econ_native_haumea = { value = 0 if = { limit = { sr_site_pop_value_haumea > 0 } value = sr_site_native_value_haumea divide = sr_site_pop_value_haumea max = 1 multiply = 100 } }
+sr_disp_econ_growth_haumea = { value = sr_site_births_haumea subtract = sr_site_deaths_haumea max = sr_site_free_room_haumea }
+sr_disp_econ_freight_haumea = { value = sr_site_freight_haumea multiply = 100 }
+sr_disp_econ_imports_haumea = { value = sr_site_imports_haumea multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_haumea = { value = 0 if = { limit = { NOT = { sr_site_supplied_haumea = yes } } value = 1 } }
+sr_disp_econ_suff_sedna = { value = sr_site_suff_sedna multiply = 100 }
+sr_disp_econ_target_sedna = { value = sr_site_ind_target_sedna multiply = 100 }
+sr_disp_econ_native_sedna = { value = 0 if = { limit = { sr_site_pop_value_sedna > 0 } value = sr_site_native_value_sedna divide = sr_site_pop_value_sedna max = 1 multiply = 100 } }
+sr_disp_econ_growth_sedna = { value = sr_site_births_sedna subtract = sr_site_deaths_sedna max = sr_site_free_room_sedna }
+sr_disp_econ_freight_sedna = { value = sr_site_freight_sedna multiply = 100 }
+sr_disp_econ_imports_sedna = { value = sr_site_imports_sedna multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_sedna = { value = 0 if = { limit = { NOT = { sr_site_supplied_sedna = yes } } value = 1 } }
+sr_disp_econ_suff_shackleton = { value = sr_site_suff_shackleton multiply = 100 }
+sr_disp_econ_target_shackleton = { value = sr_site_ind_target_shackleton multiply = 100 }
+sr_disp_econ_native_shackleton = { value = 0 if = { limit = { sr_site_pop_value_shackleton > 0 } value = sr_site_native_value_shackleton divide = sr_site_pop_value_shackleton max = 1 multiply = 100 } }
+sr_disp_econ_growth_shackleton = { value = sr_site_births_shackleton subtract = sr_site_deaths_shackleton max = sr_site_free_room_shackleton }
+sr_disp_econ_freight_shackleton = { value = sr_site_freight_shackleton multiply = 100 }
+sr_disp_econ_imports_shackleton = { value = sr_site_imports_shackleton multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_shackleton = { value = 0 if = { limit = { NOT = { sr_site_supplied_shackleton = yes } } value = 1 } }
+sr_disp_econ_suff_peary = { value = sr_site_suff_peary multiply = 100 }
+sr_disp_econ_target_peary = { value = sr_site_ind_target_peary multiply = 100 }
+sr_disp_econ_native_peary = { value = 0 if = { limit = { sr_site_pop_value_peary > 0 } value = sr_site_native_value_peary divide = sr_site_pop_value_peary max = 1 multiply = 100 } }
+sr_disp_econ_growth_peary = { value = sr_site_births_peary subtract = sr_site_deaths_peary max = sr_site_free_room_peary }
+sr_disp_econ_freight_peary = { value = sr_site_freight_peary multiply = 100 }
+sr_disp_econ_imports_peary = { value = sr_site_imports_peary multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_peary = { value = 0 if = { limit = { NOT = { sr_site_supplied_peary = yes } } value = 1 } }
+sr_disp_econ_suff_tranquility = { value = sr_site_suff_tranquility multiply = 100 }
+sr_disp_econ_target_tranquility = { value = sr_site_ind_target_tranquility multiply = 100 }
+sr_disp_econ_native_tranquility = { value = 0 if = { limit = { sr_site_pop_value_tranquility > 0 } value = sr_site_native_value_tranquility divide = sr_site_pop_value_tranquility max = 1 multiply = 100 } }
+sr_disp_econ_growth_tranquility = { value = sr_site_births_tranquility subtract = sr_site_deaths_tranquility max = sr_site_free_room_tranquility }
+sr_disp_econ_freight_tranquility = { value = sr_site_freight_tranquility multiply = 100 }
+sr_disp_econ_imports_tranquility = { value = sr_site_imports_tranquility multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_tranquility = { value = 0 if = { limit = { NOT = { sr_site_supplied_tranquility = yes } } value = 1 } }
+sr_disp_econ_suff_marius_hills = { value = sr_site_suff_marius_hills multiply = 100 }
+sr_disp_econ_target_marius_hills = { value = sr_site_ind_target_marius_hills multiply = 100 }
+sr_disp_econ_native_marius_hills = { value = 0 if = { limit = { sr_site_pop_value_marius_hills > 0 } value = sr_site_native_value_marius_hills divide = sr_site_pop_value_marius_hills max = 1 multiply = 100 } }
+sr_disp_econ_growth_marius_hills = { value = sr_site_births_marius_hills subtract = sr_site_deaths_marius_hills max = sr_site_free_room_marius_hills }
+sr_disp_econ_freight_marius_hills = { value = sr_site_freight_marius_hills multiply = 100 }
+sr_disp_econ_imports_marius_hills = { value = sr_site_imports_marius_hills multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_marius_hills = { value = 0 if = { limit = { NOT = { sr_site_supplied_marius_hills = yes } } value = 1 } }
+sr_disp_econ_suff_daedalus = { value = sr_site_suff_daedalus multiply = 100 }
+sr_disp_econ_target_daedalus = { value = sr_site_ind_target_daedalus multiply = 100 }
+sr_disp_econ_native_daedalus = { value = 0 if = { limit = { sr_site_pop_value_daedalus > 0 } value = sr_site_native_value_daedalus divide = sr_site_pop_value_daedalus max = 1 multiply = 100 } }
+sr_disp_econ_growth_daedalus = { value = sr_site_births_daedalus subtract = sr_site_deaths_daedalus max = sr_site_free_room_daedalus }
+sr_disp_econ_freight_daedalus = { value = sr_site_freight_daedalus multiply = 100 }
+sr_disp_econ_imports_daedalus = { value = sr_site_imports_daedalus multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_daedalus = { value = 0 if = { limit = { NOT = { sr_site_supplied_daedalus = yes } } value = 1 } }
+sr_disp_econ_suff_imbrium = { value = sr_site_suff_imbrium multiply = 100 }
+sr_disp_econ_target_imbrium = { value = sr_site_ind_target_imbrium multiply = 100 }
+sr_disp_econ_native_imbrium = { value = 0 if = { limit = { sr_site_pop_value_imbrium > 0 } value = sr_site_native_value_imbrium divide = sr_site_pop_value_imbrium max = 1 multiply = 100 } }
+sr_disp_econ_growth_imbrium = { value = sr_site_births_imbrium subtract = sr_site_deaths_imbrium max = sr_site_free_room_imbrium }
+sr_disp_econ_freight_imbrium = { value = sr_site_freight_imbrium multiply = 100 }
+sr_disp_econ_imports_imbrium = { value = sr_site_imports_imbrium multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_imbrium = { value = 0 if = { limit = { NOT = { sr_site_supplied_imbrium = yes } } value = 1 } }
 
 # The Solar System list's filter (audit SPC-7): 1 while the world is one our
 # next colony fleet can go to (or our target), ours, or one a fleet is bound for;

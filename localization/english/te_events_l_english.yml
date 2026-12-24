@@ -7594,6 +7594,32 @@
  te_peg.3.t:0 "The Suspension Lapses"
 
 #
+# TE_PX
+#
+ te_px.1.a:0 "Arm the government. We know who we are dealing with."
+ te_px.1.b:0 "Arm the rebels. They will need friends."
+ te_px.1.c:0 "Give both envoys dinner and nothing else."
+ te_px.1.c_tt:0 "We stay out of the war. We can still send arms to either side later through the $te_px_arms_action$ [concept_diplomatic_action]."
+ te_px.1.d:0 "[SCOPE.sCountry('te_px_rebels').GetName] has risen against the government of [SCOPE.sCountry('te_px_origin').GetName], and the two are at war. Both sides have sent envoys to us. Each asks for weapons and money, and each says the other is already buying abroad. We can supply one of them without sending a single soldier, but there will be no hiding whose crates they are."
+ te_px.1.f:0 "The two envoys had been given rooms at opposite ends of the same corridor, and the clerk who carried the papers between them kept a list of what each had asked for.\n\nThe government's envoy wanted rifle ammunition, boots and a loan. The envoy from [SCOPE.sCountry('te_px_rebels').GetName] wanted rifle ammunition, boots and a loan, and medical stores.\n\n\"Did you tell him that the other one asked for the same things?\" the head of section said.\n\n\"He asked me what the other one had asked for. I said I carried the papers and did not read them.\"\n\nThe head of section laid the two lists side by side and began to add up the cost of one of them."
+ te_px.1.t:0 "Whose War Is It?"
+ te_px.2.a:0 "Send a protest and publish the serial numbers."
+ te_px.2.b:0 "Tell them to stop."
+ te_px.2.b_tt:0 "[SCOPE.sCountry('te_px_backer').GetName] must answer in public. If it gives in, the arms stop and it loses some [concept_prestige]. If it refuses, our relations fall by 30 and we lose 3% [concept_prestige] for a year, but [concept_war_support] for our war with [SCOPE.sCountry('te_px_c').GetName] rises faster for six months."
+ te_px.2.c:0 "Stop the shipments on the way."
+ te_px.2.c_tt:0 "For a year, only [GetPlayer.MakeScope.ScriptValue('te_px_hunted_factor')|%0] of the Foreign Arms sent to [SCOPE.sCountry('te_px_c').GetName] arrive, whoever sends them. The patrols cost us #R £[GetPlayer.MakeScope.ScriptValue('te_px_hunt_monthly')|K]#! a month while the war lasts."
+ te_px.2.d:0 "[SCOPE.sCountry('te_px_backer').GetName] is arming [SCOPE.sCountry('te_px_c').GetName] against us. Weapons taken from the enemy carry its makers' marks, and prisoners say that instructors came with the crates. The government of [SCOPE.sCountry('te_px_backer').GetName] calls the shipments ordinary trade. The army asks what we mean to do about it."
+ te_px.2.f:0 "The officer had set out what his men brought back along a trestle table: nine rifles, a case of fuses, a tin of grease and a printed booklet.\n\n\"The rifles are all from [SCOPE.sCountry('te_px_backer').GetName],\" he said. \"So is the grease. The numbers on these six run in order, so nobody bought them secondhand. They came out of one crate.\"\n\nThe visitor from the government picked up the booklet. It explained, with drawings, how to strip and clean the rifle.\n\n\"Two languages,\" she said.\n\n\"Theirs, and the language of the people we are fighting. Somebody had that translated and printed before the crate was packed.\"\n\nShe asked for one rifle and the booklet to take back with her, and signed for both."
+ te_px.2.t:0 "Foreign Arms"
+ te_px.3.a:0 "Call the shipments back."
+ te_px.3.a_tt:0 "We stop arming [SCOPE.sCountry('te_px_c').GetName] and can arm nobody for a year."
+ te_px.3.b:0 "What we sell, and to whom, is our own affair."
+ te_px.3.b_tt:0 "The arms go on. For six months, [concept_war_support] in [SCOPE.sCountry('te_px_e').GetName] for its war with [SCOPE.sCountry('te_px_c').GetName] rises faster."
+ te_px.3.d:0 "The government of [SCOPE.sCountry('te_px_e').GetName] has demanded that we stop arming [SCOPE.sCountry('te_px_c').GetName]. It has made the demand in public, and the other powers are waiting to see how we answer."
+ te_px.3.f:0 "The note from [SCOPE.sCountry('te_px_e').GetName] was one page long. The ambassador read it aloud, then handed it over.\n\n\"You will see that there is no date by which we expect an answer,\" the ambassador said.\n\n\"I noticed. What should I tell my government that means?\"\n\n\"That we expect one before the next shipment leaves.\"\n\n\"And if a shipment has already left?\"\n\n\"Then I would advise your government to call it back.\"\n\nThe official wrote down the last sentence as it was spoken, read it back, and asked whether it could be quoted. The ambassador said that it could."
+ te_px.3.t:0 "Told to Stop"
+
+#
 # TE_SCHOOLING_EVENTS
 #
  te_schooling_events.1.a:0 "The state will pay for those who can do the work."
