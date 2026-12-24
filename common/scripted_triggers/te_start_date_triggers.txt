@@ -18,6 +18,13 @@ te_awaits_scripted_settlement = {
 	always = no
 }
 
+# State scope (land its owner governs directly). True while a later start tells this land's own way out of its empire, such as
+# the war in Algeria from 1954, so that the general rules don't raise a second rising there meanwhile (decol_iw_can_declare,
+# decol_wave_candidate, decolonization_events.9 and .13). A player may still release it. Only a companion mod has any.
+te_state_awaits_scripted_settlement = {
+	always = no
+}
+
 # Any scope. May the AI unite India, Indonesia, China or the Balkans (common/country_formation/te_formable_countries.txt)?
 # A campaign that begins with that technology says no for its first years.
 te_ai_may_found_unions = {

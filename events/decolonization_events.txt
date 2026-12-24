@@ -1148,6 +1148,7 @@ decolonization_events.9 = {
 		has_technology_researched = decolonization
 		any_scope_state = {
 			is_overseas_colonial_state = yes
+			te_state_awaits_scripted_settlement = no
 			any_scope_pop = {
 				pop_acceptance < 20
 			}
@@ -1158,6 +1159,7 @@ decolonization_events.9 = {
 		random_scope_state = {
 			limit = {
 				is_overseas_colonial_state = yes
+				te_state_awaits_scripted_settlement = no
 				any_scope_pop = {
 					pop_acceptance < 20
 				}
@@ -1641,6 +1643,7 @@ decolonization_events.13 = {
 		}
 		any_scope_state = {
 			is_overseas_colonial_state = yes
+			te_state_awaits_scripted_settlement = no
 			any_scope_pop = {
 				pop_acceptance < 20
 			}
@@ -1651,6 +1654,7 @@ decolonization_events.13 = {
 		random_scope_state = {
 			limit = {
 				is_overseas_colonial_state = yes
+				te_state_awaits_scripted_settlement = no
 				any_scope_pop = {
 					pop_acceptance < 20
 				}

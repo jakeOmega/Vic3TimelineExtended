@@ -1345,3 +1345,40 @@ te_meaf46.105 = {
 		}
 	}
 }
+
+# Self-check late_start_algeria, a month after independence
+te_meaf46.140 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				is_subject = no
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				te_meaf46_holds = { STATE = STATE_EAST_SAHARA }
+			}
+			debug_log = "TE_SELF_CHECK OK late_start_algeria date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_algeria (Algeria has no Constantine or no part of the Sahara, or is a subject, a month after independence: te_meaf46_found_algeria) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# France, days after the new constitution: the law puts the strongest ruling group's leader in office first
+te_meaf46.141 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		te_meaf46_seat_de_gaulle = yes
+		if = {
+			limit = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+			debug_log = "TE_SELF_CHECK OK late_start_de_gaulle_returns"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_de_gaulle_returns (France called de Gaulle and he doesn't rule: te_meaf46_seat_de_gaulle)"
+		}
+	}
+}

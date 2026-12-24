@@ -1,5 +1,6 @@
 ﻿# The Middle East and Africa (docs/middle_east_africa_method.md). Timed, but for te_meaf46_no_single_command and te_meaf46_war_of_survival,
-# which te_meaf46_do_settle takes away, and te_meaf46_emergency, which te_meaf46_end_emergency does
+# which te_meaf46_do_settle takes away, te_meaf46_emergency, which te_meaf46_end_emergency does, and
+# te_meaf46_war_without_a_name and te_meaf46_called_up, which te_meaf46_end_algeria does
 
 te_meaf46_raided = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
@@ -704,4 +705,224 @@ te_meaf46_own_flag = {
 te_meaf46_un_debate = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
 	country_influence_mult = -0.05
+}
+
+te_meaf46_statute_of_algeria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.02
+}
+
+te_meaf46_one_list = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_legitimacy_base_add = -5
+}
+
+te_meaf46_ready_made_result = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.03
+}
+
+te_meaf46_abbas_in_opposition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_legitimacy_base_add = -2
+}
+
+te_meaf46_republic_beside_ours = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = -0.03
+}
+
+te_meaf46_war_without_a_name = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_turmoil_effects_mult = 0.2
+	state_construction_mult = -0.1
+	state_trade_capacity_mult = -0.1
+}
+
+te_meaf46_soustelles_plan = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	state_construction_mult = 0.1
+	state_lower_strata_standard_of_living_add = 1
+}
+
+te_meaf46_called_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_legitimacy_base_add = -3
+	country_military_goods_cost_mult = 0.05
+	building_group_bg_manufacturing_throughput_add = -0.03
+}
+
+te_meaf46_catroux_stays = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -5
+	country_influence_mult = 0.05
+}
+
+te_meaf46_regulars_only = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.03
+	country_legitimacy_base_add = 3
+}
+
+te_meaf46_back_channel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_meaf46_open_frontier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.03
+}
+
+te_meaf46_guests_with_rifles = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_legitimacy_base_add = 5
+	state_turmoil_effects_mult = 0.1
+	country_prestige_mult = 0.03
+}
+
+te_meaf46_beds_and_bread = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_influence_mult = 0.03
+	state_tax_collection_mult = -0.02
+}
+
+te_meaf46_voice_of_the_arabs = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.05
+	country_prestige_mult = 0.03
+}
+
+te_meaf46_call_from_colombey = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	country_authority_add = 100
+}
+
+te_meaf46_republic_defended = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = -5
+	country_influence_mult = 0.03
+}
+
+te_meaf46_public_safety = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_authority_add = 150
+	country_legitimacy_base_add = -15
+	country_influence_mult = -0.1
+}
+
+te_meaf46_war_given_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.1
+	country_legitimacy_base_add = -10
+}
+
+te_meaf46_transistor_victory = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_meaf46_generals_obeyed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_legitimacy_base_add = -10
+	country_prestige_mult = -0.05
+}
+
+te_meaf46_algiers_blockaded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_trade_capacity_mult = -0.03
+	country_legitimacy_base_add = 2
+}
+
+te_meaf46_mers_el_kebir = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.02
+}
+
+te_meaf46_oil_of_the_sahara = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.05
+	country_influence_mult = 0.03
+}
+
+te_meaf46_army_of_the_frontiers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_authority_add = 100
+	country_prestige_mult = 0.05
+	state_construction_mult = -0.05
+}
+
+te_meaf46_government_from_tunis = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = 0.05
+}
+
+te_meaf46_assembly_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_legitimacy_base_add = 5
+	country_authority_add = -50
+	state_construction_mult = 0.05
+}
+
+te_meaf46_harkis_left = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_prestige_mult = -0.03
+	unit_morale_recovery_mult = -0.05
+}
+
+te_meaf46_harkis_brought = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	country_legitimacy_base_add = -2
+	unit_morale_recovery_mult = 0.05
+}
+
+te_meaf46_one_law = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_turmoil_effects_mult = -0.15
+	state_lower_strata_standard_of_living_add = 1
+}
+
+te_meaf46_deputies_from_algeria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -3
+	country_influence_mult = 0.03
+}
+
+te_meaf46_as_before = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	state_turmoil_effects_mult = 0.1
+	state_construction_mult = -0.05
+}
+
+te_meaf46_seized_editions = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_negative.dds
+	country_influence_mult = -0.05
+	country_authority_add = 25
+}
+
+te_meaf46_inquiry_at_el_biar = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.03
+	country_legitimacy_base_add = -2
+}
+
+te_meaf46_terms_in_algeria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_meaf46_good_offices = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.05
+}
+
+te_meaf46_seven_years_over = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_military_goods_cost_mult = -0.05
+	country_influence_mult = 0.05
 }

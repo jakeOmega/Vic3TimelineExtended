@@ -188,3 +188,103 @@ te_meaf46_waits = {
 		}
 	}
 }
+
+# State scope
+te_meaf46_is_algeria = {
+	OR = {
+		state_region = s:STATE_ALGIERS
+		state_region = s:STATE_ORAN
+		state_region = s:STATE_CONSTANTINE
+		state_region = s:STATE_SAHARA
+		state_region = s:STATE_EAST_SAHARA
+	}
+}
+
+# State scope, French land: part of the new Algeria
+te_meaf46_goes_to_algeria = {
+	te_meaf46_is_algeria = yes
+	OR = {
+		NOT = { global_var:te_meaf46_algeria_result ?= 2 }
+		state_region = s:STATE_CONSTANTINE
+		state_region = s:STATE_EAST_SAHARA
+	}
+}
+
+# Any scope: the war runs and France holds Algiers
+te_meaf46_algeria_war = {
+	has_global_variable = te_meaf46_algeria
+	NOT = { has_global_variable = te_meaf46_algeria_result }
+	c:FRA ?= { te_meaf46_holds = { STATE = STATE_ALGIERS } }
+}
+
+# Any scope: the FLN has camps beyond a frontier
+te_meaf46_sheltered = {
+	OR = {
+		c:TUN ?= { has_variable = te_meaf46_shelters }
+		c:MOR ?= { has_variable = te_meaf46_shelters }
+	}
+}
+
+# Any scope, in the war: the settlers and the generals no longer trust Paris. Below 50 it can break in May 1958, below 25 at any time
+te_meaf46_patience_low = {
+	OR = {
+		global_var:te_meaf46_algeria_patience <= 25
+		AND = {
+			game_date >= 1958.4.20
+			global_var:te_meaf46_algeria_patience <= 50
+		}
+	}
+}
+
+# Any scope, in the war: nothing is left to wait for, or the Algerians were promised the choice and it is 1962
+te_meaf46_talks_due = {
+	NOT = { has_global_variable = te_meaf46_sent_124 }
+	NOT = { has_global_variable = te_meaf46_alg_talks_off }
+	OR = {
+		global_var:te_meaf46_algeria_patience <= 5
+		AND = {
+			has_global_variable = te_meaf46_alg_choice
+			game_date >= 1962.2.20
+		}
+	}
+}
+
+# State scope: te_state_awaits_scripted_settlement keeps the main mod's wars of independence out of these while their own story runs
+te_meaf46_state_waits = {
+	OR = {
+		AND = {
+			te_meaf46_is_algeria = yes
+			owner = c:FRA
+			NOT = { has_global_variable = te_meaf46_algeria_result }
+			OR = {
+				game_date < 1958.1.1
+				te_meaf46_algeria_war = yes
+			}
+		}
+		AND = {
+			te_meaf46_is_kenya = yes
+			owner = c:GBR
+			NOT = { has_global_variable = te_meaf46_kenya_result }
+			OR = {
+				game_date < 1955.1.1
+				te_meaf46_forest_war = yes
+			}
+		}
+		AND = {
+			OR = {
+				state_region = s:STATE_GOLD_COAST
+				state_region = s:STATE_TOGO
+			}
+			owner = c:GBR
+			game_date < 1954.1.1
+		}
+		AND = {
+			OR = {
+				state_region = s:STATE_TRIPOLI
+				state_region = s:STATE_LIBYA
+				state_region = s:STATE_LIBYAN_DESERT
+			}
+			game_date < 1952.6.1
+		}
+	}
+}

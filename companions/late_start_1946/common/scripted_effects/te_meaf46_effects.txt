@@ -1,4 +1,4 @@
-﻿# The Middle East and Africa, 1946 to 1957 (docs/middle_east_africa_method.md). Global variables, all te_meaf46_*:
+﻿# The Middle East and Africa, 1946 to 1962 (docs/middle_east_africa_method.md). Global variables, all te_meaf46_*:
 #   sent_N                  event N went out
 #   palestine               1 asked, 2 Egypt has opened its play, 3 war, 4 closed
 #   palestine_result        1 the Arab states won, 2 Israel won, 3 the line held
@@ -15,7 +15,12 @@
 #   forest                  the strength of Kenya's forest fighters, 0 to 100; kenya_result 1 beaten, 2 talks
 #   home_guard, anvil, villages, land_heard, kenyatta           what Britain did there
 #   tunis                   1 refused, 3 home rule; morocco 1 the Sultan exiled, 2 back
-# Countries: te_meaf46_side (1 with Egypt, 2 Israel), te_meaf46_beaten, te_meaf46_citadel. States: te_meaf46_held
+#   two_colleges, one_list, honest_count, alg_grievance         how Algeria votes, and whether its young men have given up on it
+#   algeria, algeria_patience                                   the FLN's strength and France's patience, 0 to 100
+#   algeria_result          1 independent, 2 divided, 3 the FLN beaten, 4 home rule, 5 another way, 6 independent without a war
+#   alg_reforms, _conscripts, _paras, _line, _offensive_runs, _choice, _de_gaulle, _talks_off; egypt_arms; ben_bella_jailed
+# Countries: te_meaf46_shelters (Tunisia and Morocco: the FLN has camps),
+#   te_meaf46_side (1 with Egypt, 2 Israel), te_meaf46_beaten, te_meaf46_citadel. States: te_meaf46_held
 
 # ---- Small helpers ----
 
@@ -1743,6 +1748,517 @@ te_meaf46_return_sultan = {
 			else = {
 				debug_log = "TE_SELF_CHECK BROKEN late_start_sultan_returns (Mohammed V was brought back and doesn't rule Morocco)"
 			}
+		}
+	}
+}
+
+# ---- Algeria. FLN: algeria is its strength, algeria_patience France's, both 0 to 100 ----
+
+# Any scope, each month
+te_meaf46_algeria_month = {
+	if = {
+		limit = {
+			game_date >= 1947.8.25
+			game_date < 1950.1.1
+			NOT = { has_global_variable = te_meaf46_sent_110 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+			}
+		}
+		te_meaf46_send = { N = 110 EVENT = te_meaf46.110 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1948.3.20
+			game_date < 1951.1.1
+			NOT = { has_global_variable = te_meaf46_sent_111 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				has_global_variable = te_meaf46_two_colleges
+			}
+		}
+		te_meaf46_send = { N = 111 EVENT = te_meaf46.111 TAG = FRA DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.10.18
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_112 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				has_global_variable = te_meaf46_alg_grievance
+			}
+		}
+		te_meaf46_send = { N = 112 EVENT = te_meaf46.112 TAG = FRA DAYS = 12 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.10.18
+			game_date < 1958.1.1
+			NOT = { has_global_variable = te_meaf46_sent_113 }
+			c:FRA ?= {
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+				te_meaf46_holds = { STATE = STATE_CONSTANTINE }
+				is_revolutionary = no
+				NOT = { has_global_variable = te_meaf46_algeria }
+				NOT = { has_global_variable = te_meaf46_algeria_result }
+				NOT = { has_global_variable = te_meaf46_alg_grievance }
+				OR = {
+					has_global_variable = te_meaf46_honest_count
+					has_global_variable = te_meaf46_one_list
+				}
+			}
+		}
+		te_meaf46_send = { N = 113 EVENT = te_meaf46.113 TAG = FRA DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.7.20
+			game_date < 1956.7.1
+			NOT = { has_global_variable = te_meaf46_sent_114 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 114 EVENT = te_meaf46.114 TAG = FRA DAYS = 6 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.1.20
+			game_date < 1957.6.1
+			NOT = { has_global_variable = te_meaf46_sent_115 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 115 EVENT = te_meaf46.115 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.10.10
+			game_date < 1957.12.1
+			NOT = { has_global_variable = te_meaf46_sent_116 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				c:MOR ?= { is_subject = no }
+				c:TUN ?= { is_subject = no }
+			}
+		}
+		te_meaf46_send = { N = 116 EVENT = te_meaf46.116 TAG = FRA DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.12.28
+			game_date < 1958.4.1
+			NOT = { has_global_variable = te_meaf46_sent_117 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				global_var:te_meaf46_algeria >= 20
+			}
+		}
+		te_meaf46_send = { N = 117 EVENT = te_meaf46.117 TAG = FRA DAYS = 7 }
+	}
+	if = {
+		limit = {
+			game_date >= 1957.6.1
+			game_date < 1961.1.1
+			NOT = { has_global_variable = te_meaf46_sent_118 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				te_meaf46_sheltered = yes
+			}
+		}
+		te_meaf46_send = { N = 118 EVENT = te_meaf46.118 TAG = FRA DAYS = 16 }
+	}
+	if = {
+		limit = {
+			game_date >= 1954.12.1
+			game_date < 1960.1.1
+			NOT = { has_global_variable = te_meaf46_sent_121 }
+			c:EGY ?= {
+				te_meaf46_algeria_war = yes
+				is_subject = no
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 121 EVENT = te_meaf46.121 TAG = EGY DAYS = 20 }
+	}
+	if = {
+		limit = {
+			game_date >= 1956.6.1
+			game_date < 1963.1.1
+			NOT = { has_global_variable = te_meaf46_sent_120 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				NOT = { ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle } }
+				te_meaf46_patience_low = yes
+			}
+		}
+		te_meaf46_send = { N = 120 EVENT = te_meaf46.120 TAG = FRA DAYS = 8 }
+	}
+	if = {
+		limit = {
+			game_date >= 1959.8.20
+			game_date < 1962.1.1
+			NOT = { has_global_variable = te_meaf46_sent_122 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 122 EVENT = te_meaf46.122 TAG = FRA DAYS = 14 }
+	}
+	if = {
+		limit = {
+			game_date >= 1961.4.1
+			game_date < 1963.1.1
+			NOT = { has_global_variable = te_meaf46_sent_123 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_alg_choice
+				ruler ?= { has_template = te_late_start_FRA_charles_de_gaulle }
+			}
+		}
+		te_meaf46_send = { N = 123 EVENT = te_meaf46.123 TAG = FRA DAYS = 2 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.1.1
+			game_date < 1967.1.1
+			NOT = { has_global_variable = te_meaf46_sent_125 }
+			global_var:te_meaf46_algeria_result ?= 1
+			c:ALD ?= {
+				is_subject = no
+				is_revolutionary = no
+				te_meaf46_holds = { STATE = STATE_ALGIERS }
+			}
+		}
+		te_meaf46_send = { N = 125 EVENT = te_meaf46.125 TAG = ALD DAYS = 60 }
+	}
+	if = {
+		limit = {
+			game_date >= 1955.1.1
+			game_date < 1967.1.1
+			NOT = { has_global_variable = te_meaf46_sent_126 }
+			global_var:te_meaf46_algeria_result ?= 1
+			c:FRA ?= {
+				c:ALD ?= { is_subject = no }
+				is_revolutionary = no
+			}
+		}
+		te_meaf46_send = { N = 126 EVENT = te_meaf46.126 TAG = FRA DAYS = 25 }
+	}
+	if = {
+		limit = {
+			game_date >= 1958.2.20
+			game_date < 1959.6.1
+			NOT = { has_global_variable = te_meaf46_sent_128 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				has_global_variable = te_meaf46_alg_paras
+			}
+		}
+		te_meaf46_send = { N = 128 EVENT = te_meaf46.128 TAG = FRA DAYS = 9 }
+	}
+	if = {
+		limit = {
+			game_date >= 1958.1.20
+			game_date < 1960.6.1
+			NOT = { has_global_variable = te_meaf46_sent_130 }
+			c:FRA ?= {
+				te_meaf46_algeria_war = yes
+				is_revolutionary = no
+				c:TUN ?= {
+					is_subject = no
+					has_variable = te_meaf46_shelters
+				}
+			}
+		}
+		te_meaf46_send = { N = 130 EVENT = te_meaf46.130 TAG = FRA DAYS = 9 }
+	}
+	if = {
+		limit = { te_meaf46_algeria_war = yes }
+		c:FRA = { add_treasury = { value = gdp multiply = te_meaf46_algeria_cost } }
+		change_global_variable = { name = te_meaf46_algeria add = te_meaf46_algeria_change }
+		clamp_global_variable = { name = te_meaf46_algeria min = 0 max = 100 }
+		change_global_variable = { name = te_meaf46_algeria_patience add = te_meaf46_patience_change }
+		clamp_global_variable = { name = te_meaf46_algeria_patience min = 0 max = 100 }
+		c:FRA = {
+			te_ecw_show_bar = { JE = je_te_meaf46_algeria BAR = te_meaf46_algeria_bar VALUE = te_meaf46_algeria }
+			te_ecw_show_bar = { JE = je_te_meaf46_algeria BAR = te_meaf46_patience_bar VALUE = te_meaf46_algeria_patience }
+		}
+		debug_log = "TE_LATE_START Algeria strength=[GetGlobalVariable('te_meaf46_algeria').GetValue|1] patience=[GetGlobalVariable('te_meaf46_algeria_patience').GetValue|1] [TimeKeeper.GetCurrentDate.GetString]"
+		te_meaf46_ask_neighbor = { TAG = TUN }
+		te_meaf46_ask_neighbor = { TAG = MOR }
+		if = {
+			limit = { global_var:te_meaf46_algeria <= 0 }
+			te_meaf46_end_algeria = { RESULT = 3 }
+			te_meaf46_send = { N = 127 EVENT = te_meaf46.127 TAG = FRA DAYS = 10 }
+		}
+		else_if = {
+			limit = {
+				global_var:te_meaf46_algeria >= 95
+				NOT = { has_global_variable = te_meaf46_sent_129 }
+				NOT = { has_global_variable = te_meaf46_sent_124 }
+			}
+			te_meaf46_send = { N = 129 EVENT = te_meaf46.129 TAG = FRA DAYS = 5 }
+		}
+		else_if = {
+			limit = { te_meaf46_talks_due = yes }
+			te_meaf46_ask_about_algeria = yes
+		}
+	}
+	# France lost Algeria another way, or a player released it
+	else_if = {
+		limit = {
+			has_global_variable = te_meaf46_algeria
+			NOT = { has_global_variable = te_meaf46_algeria_result }
+		}
+		te_meaf46_end_algeria = { RESULT = 5 }
+	}
+}
+
+# Any scope
+te_meaf46_fln_by = {
+	change_global_variable = { name = te_meaf46_algeria add = $BY$ }
+	clamp_global_variable = { name = te_meaf46_algeria min = 1 max = 100 }
+}
+
+# Any scope
+te_meaf46_patience_by = {
+	change_global_variable = { name = te_meaf46_algeria_patience add = $BY$ }
+	clamp_global_variable = { name = te_meaf46_algeria_patience min = 0 max = 100 }
+}
+
+# Scope: France. A country tired by the war in Indochina has less patience for the next one
+te_meaf46_begin_algeria = {
+	set_global_variable = { name = te_meaf46_algeria value = $STRENGTH$ }
+	set_global_variable = { name = te_meaf46_algeria_patience value = 100 }
+	if = {
+		limit = { NOT = { has_global_variable = te_vietnam_end } }
+		set_global_variable = { name = te_meaf46_algeria_patience value = 85 }
+	}
+	set_global_variable = { name = te_meaf46_algeria_young value = 1 days = 365 }
+	te_ecw_add_entry = { JE = je_te_meaf46_algeria }
+	every_scope_state = {
+		limit = { te_meaf46_is_algeria = yes }
+		add_modifier = { name = te_meaf46_war_without_a_name }
+	}
+}
+
+# Any scope. RESULT 1 independent, 2 divided, 3 the FLN beaten, 4 home rule, 5 another way, 6 independent without a war
+te_meaf46_end_algeria = {
+	set_global_variable = { name = te_meaf46_algeria_result value = $RESULT$ }
+	s:STATE_ALGIERS = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_ORAN = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_CONSTANTINE = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_SAHARA = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	s:STATE_EAST_SAHARA = {
+		every_scope_state = { te_ecw_drop_modifier = { NAME = te_meaf46_war_without_a_name } }
+	}
+	c:FRA ?= { te_ecw_drop_modifier = { NAME = te_meaf46_called_up } }
+	debug_log = "TE_LATE_START Algeria closed result=$RESULT$ [TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# Any scope: the FLN's army asks TAG, once it is independent, for camps
+te_meaf46_ask_neighbor = {
+	if = {
+		limit = {
+			game_date >= 1956.4.1
+			NOT = { has_global_variable = te_meaf46_sent_119_$TAG$ }
+			c:$TAG$ ?= {
+				is_subject = no
+				is_revolutionary = no
+			}
+		}
+		set_global_variable = te_meaf46_sent_119_$TAG$
+		c:$TAG$ = { trigger_event = { id = te_meaf46.119 days = 20 popup = yes } }
+	}
+}
+
+# Scope: Tunisia or Morocco
+te_meaf46_shelter = {
+	set_variable = te_meaf46_shelters
+}
+
+# Any scope. France's great offensives, planned by General Challe, ran from February 1959 to the spring of 1960
+te_meaf46_alg_offensive = {
+	set_global_variable = { name = te_meaf46_alg_offensive_runs value = 1 days = 660 }
+}
+
+# Scope: France. te_meaf46.141 seats him again once the law has picked a president of its own
+te_meaf46_call_de_gaulle = {
+	hidden_effect = {
+		te_meaf46_seat_de_gaulle = yes
+		trigger_event = { id = te_meaf46.141 days = 3 }
+	}
+}
+
+# Scope: France
+te_meaf46_seat_de_gaulle = {
+	if = {
+		limit = { any_scope_character = { has_template = te_late_start_FRA_charles_de_gaulle } }
+		te_ecw_seat_ruler = { WHO = te_late_start_FRA_charles_de_gaulle }
+	}
+	else = {
+		te_meaf46_seat_new = { WHO = te_late_start_FRA_charles_de_gaulle }
+	}
+}
+
+# Any scope: the talks, sooner or later
+te_meaf46_ask_about_algeria = {
+	te_meaf46_send = { N = 124 EVENT = te_meaf46.124 TAG = FRA DAYS = 10 }
+}
+
+# Any scope: no talks for 400 days
+te_meaf46_break_off_talks = {
+	te_ecw_forget = { NAME = te_meaf46_sent_124 }
+	set_global_variable = { name = te_meaf46_alg_talks_off value = 1 days = 400 }
+}
+
+# Scope: France. The base at Mers el-Kébir for fifteen years, and the oil if the FLN is not too strong to refuse it
+te_meaf46_evian_terms = {
+	add_modifier = { name = te_meaf46_mers_el_kebir months = 120 }
+	if = {
+		limit = { global_var:te_meaf46_algeria < 60 }
+		add_modifier = { name = te_meaf46_oil_of_the_sahara months = 108 }
+	}
+}
+
+# Scope: France. Algeria becomes a country, from the state SEAT and whatever te_meaf46_goes_to_algeria names
+te_meaf46_found_algeria = {
+	if = {
+		limit = { NOT = { exists = c:ALD } }
+		create_country = {
+			tag = ALD
+			origin = ROOT
+			state = s:$SEAT$.region_state:FRA
+			on_created = { set_country_type = recognized }
+		}
+	}
+	hidden_effect = {
+		every_scope_state = {
+			limit = { te_meaf46_goes_to_algeria = yes }
+			set_state_owner = c:ALD
+		}
+		c:ALD ?= {
+			every_scope_state = { set_state_type = incorporated }
+			trigger_event = { id = te_late_start.34 days = 1 }
+		}
+	}
+}
+
+# Scope: France. SHARE of the settlers goes to France within weeks (the main mod's decol_settler_exodus), and the rest
+# may follow (decolonization_events.23). RESULT as in te_meaf46_end_algeria
+te_meaf46_algeria_leaves = {
+	te_meaf46_end_algeria = { RESULT = $RESULT$ }
+	te_meaf46_found_algeria = { SEAT = STATE_ALGIERS }
+	te_meaf46_algeria_free = { SHARE = $SHARE$ }
+	te_meaf46_houses = { STATE = STATE_ALGIERS TAG = ALD LEVELS = 5 }
+}
+
+# Scope: France. The coast from Oran to Algiers and the Sahara behind it stay French
+te_meaf46_algeria_divided = {
+	te_meaf46_end_algeria = { RESULT = 2 }
+	te_meaf46_found_algeria = { SEAT = STATE_CONSTANTINE }
+	te_meaf46_algeria_free = { SHARE = te_meaf46_exodus_share }
+	te_meaf46_houses = { STATE = STATE_CONSTANTINE TAG = ALD LEVELS = 2 }
+	c:ALD ?= { te_meaf46_seat_new = { WHO = te_meaf46_ALD_benyoucef_ben_khedda } }
+	every_scope_state = {
+		limit = { te_meaf46_is_algeria = yes }
+		add_radicals_in_state = { value = 0.4 }
+	}
+}
+
+# Scope: France. A republic of its own under our protection, as the main mod's home rule is (decol_home_rule)
+te_meaf46_algeria_home_rule = {
+	te_meaf46_end_algeria = { RESULT = 4 }
+	te_meaf46_found_algeria = { SEAT = STATE_ALGIERS }
+	if = {
+		limit = { c:ALD ?= { is_subject = no } }
+		create_diplomatic_pact = {
+			country = c:ALD
+			type = protectorate
+		}
+	}
+	c:ALD ?= { te_meaf46_seat_new = { WHO = te_meaf46_ALD_ferhat_abbas } }
+}
+
+# Scope: France
+te_meaf46_algeria_free = {
+	hidden_effect = {
+		save_scope_as = decolonizing_parent
+		c:ALD ?= {
+			save_scope_as = decolonized_new_country
+			if = {
+				limit = { is_subject = yes }
+				make_independent = yes
+			}
+			decol_mark_former_colony = { OVERLORD = c:FRA }
+			decol_settler_exodus = { SHARE = $SHARE$ }
+			if = {
+				limit = {
+					OR = {
+						global_var:te_meaf46_algeria_result ?= 1
+						global_var:te_meaf46_algeria_result ?= 2
+					}
+				}
+				te_meaf46_others_leave = { CULTURE = sephardic }
+				te_meaf46_others_leave = { CULTURE = spanish }
+			}
+			trigger_event = { id = te_meaf46.140 days = 30 }
+		}
+		debug_log = "TE_LATE_START ALD independent [TimeKeeper.GetCurrentDate.GetString]"
+	}
+}
+
+# Scope: Algeria. Its Jews and Spaniards had been French citizens for generations and left with the settlers
+te_meaf46_others_leave = {
+	every_scope_state = {
+		cu:$CULTURE$ = { save_temporary_scope_as = curr_culture }
+		set_local_variable = { name = te_rf_have value = te_meaf46_people_here }
+		if = {
+			limit = { local_var:te_rf_have >= 1000 }
+			te_meaf46_move = { WHERE = c:FRA.capital PEOPLE = te_meaf46_most_of_them }
+		}
+	}
+}
+
+# Scope: France. Families counted in
+te_meaf46_harkis_come = {
+	hidden_effect = {
+		cu:maghrebi = { save_temporary_scope_as = curr_culture }
+		s:STATE_ALGIERS.region_state:ALD ?= {
+			set_local_variable = { name = te_rf_have value = te_meaf46_people_here }
+			te_meaf46_move = { WHERE = c:FRA.capital PEOPLE = $PEOPLE$ }
 		}
 	}
 }

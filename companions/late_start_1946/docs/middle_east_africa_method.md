@@ -1,7 +1,7 @@
-# The Middle East and Africa, 1946 to 1957
+# The Middle East and Africa, 1946 to 1962
 
-Seven stories, 69 events, four journal entries. In each the AI's likeliest answer is what happened, and every event has two
-to four answers. The events are in `events/te_meaf46_{palestine,egypt,africa,maghreb}_events.txt`, the rules in
+Eight stories, 90 events, five journal entries. In each the AI's likeliest answer is what happened, and every event has two
+to four answers. The events are in `events/te_meaf46_{palestine,egypt,africa,maghreb,algeria}_events.txt`, the rules in
 `common/scripted_effects/te_meaf46_effects.txt` and `common/scripted_triggers/te_meaf46_triggers.txt`, the text in
 `localization/english/te_meaf46_l_english.yml`. **None of it has been tried in the game.**
 
@@ -110,28 +110,83 @@ them station troops ends with them.
 | `.97` The Sultan's return | November 1955 | He returns 14; a throne council 3; troops 3 |
 | `.98` Both protectorates | March 1956, or by the button | Both free 15; put off for 400 days 4 (+3 while Vietnam's war goes on); never 1 |
 
+## Algeria
+
+| Event | When | Answers, history first |
+|---|---|---|
+| `.110` The statute | September 1947 | Two colleges 14; one person, one vote 2; no assembly 3 |
+| `.111` The Assembly's election | April 1948, after two colleges | Rigged 13; an honest count 4 |
+| `.112` All Saints' Day | November 1954, if the election was rigged, there was no assembly, or `.113` refused | Police 14 (strength 20); the statute in full 4 (15, reforms); a division 3 (12) |
+| `.113` Abbas's motion | November 1954 instead, if the votes were honest | Home rule 11; refused 4; independence 2 |
+| `.114` Philippeville | August 1955 | A free hand 12; courts 4; Soustelle's reforms 3 |
+| `.115` Tomatoes in Algiers | February 1956 | Conscripts 14; Catroux stays 3; regulars only 3 |
+| `.116` Ben Bella's airplane | October 1956, once Morocco and Tunisia are independent | Brought down 14; let fly 4; met in Tunis 2 |
+| `.117` The Casbah | January 1957 | Massu 13; the police 4; a truce 2 (works 2 times in 5) |
+| `.118` The Morice Line | June 1957, if a neighbor shelters the FLN | Built 13; over the frontier 3; no fence 2 |
+| `.119` Guests with rifles | Tunisia and Morocco, each from April 1956 once independent | Camps 14; beds only 4; disarmed 1 |
+| `.120` The balcony | May 1958 with patience at 50 or less, or any time from June 1956 at 25 or less; not if de Gaulle rules | De Gaulle 14; the generals dismissed 3; they govern 1; independence now 2 |
+| `.121` Cairo | December 1954, Egypt | Rifles 13; the radio 4; neither 2 |
+| `.122` Three choices | September 1959 | Self-determination 14; one summer more 4; partition 1 |
+| `.123` Four generals | April 1961, if the choice was promised and de Gaulle rules | To the soldiers by radio 14; a blockade 4; give way 1 |
+| `.124` Évian | March 1962 if the choice was promised, any time once patience is at 5, or by the button | Independence 15; partition 2; broken off 2, and asked again after 400 days |
+| `.125` Two governments | Summer after independence, Algeria | Ben Bella 14; Ben Khedda 4; an assembly under Abbas 3 |
+| `.126` The harkis | The month after independence | Left 12 (90,000 people come all the same); brought over 4 (250,000) |
+| `.127` Quiet in the mountains | Strength 0 | One vote each 8; home rule 7; as before 4 |
+| `.128` *La Question* | March 1958, if Massu had the city | Seized 12; left on sale, with an inquiry 4 |
+| `.129` The countryside is lost | Strength 95, once | Talks 9; more men 8 |
+| `.130` Sakiet | February 1958, if Tunisia shelters the FLN | Mediation 12; an apology 4; no mediators 3 |
+
+The war is two figures, not a war of the game's own. Both have a bar in France's journal entry.
+
+- **The FLN's strength**, 0 to 100, grows by 1.25 a month, by 0.5 more under 20. Tunisia's camps add 0.4, Morocco's 0.3, Egypt's
+  rifles 0.25. Reforms take off 0.4, conscripts 1, the line 0.8 and the offensives 1.25 (for 22 months).
+- **France's patience** starts at 100, or 85 while the war in Indochina goes on. A month takes 0.6, 0.01 for each point of the
+  FLN's strength and 0.4 with conscripts there. De Gaulle's return gives back 55.
+- **The real course** in these figures: strength 50 in the summer of 1956, 44 after the battle of Algiers, 54 in May 1958, when
+  patience is 27 and the generals rise, 33 after the offensives and 42 in March 1962.
+- **How it ends** if every AI answers by the weights, in 20,000 runs of the same sums outside the game: independent as at Évian 69%
+  of the time, independent in the crisis of 1958 10%, divided 14%, the FLN beaten 7%. Half of the wars end in 1962, one in five
+  before 1960.
+- **Independence** makes the vanilla tag `ALD`, with all five states or, divided, with Constantine and the eastern Sahara. 85% of
+  the French, Spanish and Jewish population leaves for France at once after a war, and a quarter of the French after an agreement
+  without one. The main mod's `decolonization_events.23` then asks Algeria about those who stayed. Home rule is a protectorate, as
+  in the main mod.
+- **A player** as France has three buttons: an offer to fighters who give up, a sweep (either, once a year), and the talks, after
+  a year of war. Releasing Algeria from the Colonial Holdings panel ends the entry without an outcome.
+
 ## Other rules it touches
+
+- `te_state_awaits_scripted_settlement`, a new hook in the main mod, keeps the main mod's own wars of independence
+  (`decolonization_events.9`, `.13`, `.70` and a collapse's wave) out of land whose story is told here: Algeria until 1958 or while
+  its war runs, Kenya until 1955 or while its emergency runs, the Gold Coast to 1954, Libya to June 1952. Without it Algeria could
+  have had two wars at once.
 
 - `te_awaits_scripted_settlement` holds the AI's own review of its colonies back for the Sudan (to 1958), the Gold Coast (to
   June 1958), Morocco and Tunisia (to 1959), or until the question is answered for good. Libya, Kenya and the Gold Coast before
   1951 are land that Britain owns directly, which that review doesn't look at.
-- Freed countries that leave a large market get trade centers: Libya 1, the Sudan 3, Tunisia 2, Morocco 2, Ghana 5.
+- Freed countries that leave a large market get trade centers: Libya 1, the Sudan 3, Tunisia 2, Morocco 2, Ghana 5, Algeria 5
+  (2 if divided).
   `tools/estimate_economy.py` with the three subjects apart gives Tunisia the GDP it has now, Morocco 5% more and the Sudan 13%
-  less; more trade centers didn't help the Sudan. It can't work out Libya and Ghana, which are no countries at the start.
-- Four journal entries, each with buttons for a player that the AI leaves alone: the war (offer an armistice), the canal (raid
-  the base; talk early), Kenya (an amnesty or a battalion, once a year), the protectorates (settle early; the United Nations).
+  less; more trade centers didn't help the Sudan. It can't work out Libya, Ghana and Algeria, which are no countries at the start.
+- Five journal entries, each with buttons for a player that the AI leaves alone: the war (offer an armistice), the canal (raid
+  the base; talk early), Kenya (an amnesty or a battalion, once a year), the protectorates (settle early; the United Nations),
+  Algeria (above).
 
 ## Self-checks and log lines
 
 `TE_SELF_CHECK` names: `late_start_palestine_war`, `late_start_palestine_peace`, `late_start_libya`, `late_start_gold_coast`,
-`late_start_sultan_returns`. `TE_LATE_START Palestine month=` gives the armies and the land lost each month of the war. Other
-lines report independence, the British leaving Egypt and the end of Kenya's emergency.
+`late_start_sultan_returns`, `late_start_algeria`, `late_start_de_gaulle_returns`. `TE_LATE_START Palestine month=` gives the armies and the land lost each month of the war. `TE_LATE_START
+Algeria strength=` gives the two figures each month of that war. Other lines report independence, the British leaving Egypt and the end of Kenya's emergency.
 
 ## Choices and simplifications
 
 - The war's modifiers, the grants (Libya 0.04% of Britain's yearly output, Germany's payment 4% of Israel's) and Kenya's figures
   are estimates chosen by hand.
-- Algeria's war from November 1954 isn't here. Stories that ended in 1956 or 1957 run to their end.
+- Stories that ended in 1956 or later run to their end, Algeria's to 1962.
+- Algeria's figures are chosen so that the real answers give roughly the real dates. Its cost is 0.02% of France's yearly output a
+  month, 0.06% with conscripts.
+- Left out of Algeria's story: Messali Hadj's own fighters, the settlers' week of barricades in January 1960, the terror of the OAS
+  beyond a mention at Évian, and the killings of October 17, 1961 in Paris.
 - The Mufti's government in Gaza, the Sinai landings of late 1948 and each country's separate armistice are left out.
 - Hashim al-Atassi, Danquah, Ben Arafa and the others who weren't leaders in 1946 are made by the event that seats them.
 
@@ -149,6 +204,11 @@ English Wikipedia unless named otherwise, read December 24, 2026.
 - Kenya: Mau Mau rebellion
 - Tunisia and Morocco: Tunisian independence, Mohammed V of Morocco, Revolution of the King and the People. The declaration of
   La Celle-Saint-Cloud is from memory
+- Algeria: Algerian War, Toussaint Rouge, 1948 Algerian Assembly election, Organic Statute of Algeria, Battle of Algiers (1956–1957),
+  La Question, May 1958 crisis in France, Algiers putsch of 1961, Évian Accords, Harki, Ahmed Ben Bella, 1962 Algerian crisis;
+  [the military aspects of the war](https://www.cheminsdememoire.gouv.fr/en/node/8647);
+  [Mollet in Algiers](https://www.historytoday.com/archive/france-1956-decisive-moment). From memory: the airplanes and the
+  seventy dead at Sakiet, the 5,000 volts, the shots at Batna, Khenchela and Arris, Abbas's trade, the shouts of "enough" in 1962
 
-The scenes, letters and remarks in the flavor texts are invented, except for four signed quotations: el-Nahas, Malan, the
-Freedom Charter and Mendès France.
+The scenes, letters and remarks in the flavor texts are invented, except for six signed quotations: el-Nahas, Malan, the
+Freedom Charter, Mendès France and two by de Gaulle.
