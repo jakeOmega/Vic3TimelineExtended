@@ -4,7 +4,7 @@ The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockad
 brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
 railroading, sanity checks and alternatives throughout, journal entries where they fit.
 
-Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.90`): the first three chains in
+Everything is in files whose names start with `te_ecw_` (events `te_ecw.1` to `.92`): the first three chains in
 `te_ecw_*`, then the shorter quarrels in `te_ecw_quarrels_*`, Korea in
 `te_ecw_korea_*` and the last five chains in `te_ecw_fifties_*`. The header of each file in
 `common/scripted_effects/` lists its variables. `test_late_start_cold_war.py` checks that each event is
@@ -30,7 +30,7 @@ the side ahead gets some prestige.
 |---|---|---|
 | Greece (`.3` to `.11`) | October 1946 to 1947, Greece independent and not Communist | Greece is a subject, gone or Communist by another road |
 | American help to Greece (`.5`, `.6`) | the war runs. The US is asked only if Britain isn't paying | the helper is at war with Greece |
-| The aid program (`.12` to `.18`) | June 1947 to 1949, four countries in Europe free to answer | the US is gone. A member leaves on war with the US or on losing its independence |
+| The aid program (`.12` to `.18`) | June 1947 to 1949, four countries in Europe free to answer | the US is gone. A member leaves on war with the US or on losing its independence. The first that turns Communist brings the US one question (`.92`): stop paying such members, pay those outside Moscow's camp, or pay all |
 | Berlin (`.19` to `.27`) | June 1948 to 1949, three western zones, a Soviet zone, no war between the powers | the powers go to war, or Germany is no longer split |
 | The Straits (`.28` to `.31`) | August 1946 to July 1947, Turkey independent and outside Moscow's camp, no war between them | each answer |
 | Prague (`.32` to `.34`) | February 1948 to 1949, Czechoslovakia at peace, voting, not Communist, with the left in its government | each answer |
@@ -42,8 +42,14 @@ the side ahead gets some prestige.
 | Iran's oil (`.72` to `.77`) | March 1951 to 1954, Iran independent and at peace, and the British company still there with wells in Khuzestan | Iran or Britain is a subject or gone, or they are at war; or after four and a half years |
 | Stalin's death (`.78` to `.80`) | March 1953 **while he is alive and rules**, and again each March if he recovers; or the month after he dies of anything else | he is overthrown (no event: he is somebody else's prisoner) |
 | The Berlin rising (`.81` to `.83`) | a hundred days after his death, whenever that was, from 1950, with East Germany a Soviet subject | each answer |
-| West Germany's army (`.84` to `.86`) | October 1954 to 1957, NATO standing, West Germany still under American protection | West Germany is no subject, or there is one Germany |
+| West Germany's army (`.84` to `.86`, `.91`) | October 1954 to 1957, West Germany still under American protection. Without NATO the choice is an American pact or an unarmed Germany | West Germany is no subject, or there is one Germany |
 | Austria (`.87`, `.88`) | April 1955 to 1957, or any time from June 1947 while tension is below 25; Austria free, not Communist and not in NATO | each answer |
+
+**Asked once more.** Five refusals come back once, two years on, if the same checks still hold: Palestine
+(`te_late_start.5`), the German zones (`.6`), a South Korean state (`te_ecw.45`), West Germany's sovereignty (`.84`) and
+Austria (`.87`). The second refusal is final, and the option says which of the two it is. `te_late_start_ask_once_more` in
+`te_late_start_settlements.txt` does it, and the second question ignores the last date in the table above. Two years is a
+choice, as is asking only twice.
 
 A country is never told it did something it didn't choose: Britain, Yugoslavia, Albania, Bulgaria, Turkey, Czechoslovakia
 and each member of the program all answer for themselves. A neighbor arms the partisans only while it stays in Moscow's
@@ -99,7 +105,8 @@ game. Until March 1953 he is put back within the month, unless the Soviet Union 
 council republic or single-party rule.
 
 **1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through
-the start's own invitation, unless France refused.
+the start's own invitation, unless France refused, or made it wait on the British staying on the Rhine and Britain
+refused (`.91`). Without NATO it can be freed with an American defensive pact, signed the day after.
 
 ## Defaults picked for the owner to change
 

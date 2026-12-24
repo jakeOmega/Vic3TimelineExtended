@@ -1,0 +1,43 @@
+﻿# People whom the Asian events bring into office (docs/asia_method.md)
+
+# The Nizam of Hyderabad, 1911 to 1948
+te_asia46_HYD_osman_ali_khan = {
+	first_name = te_asia46_name_osman_ali
+	last_name = te_asia46_name_khan
+	historical = yes
+	birth_date = 1886.4.6
+	culture = cu:deccani
+	religion = rel:sunni
+	interest_group = ig_landowners
+	ideology = ideology_royalist
+	home_region = STATE_HYDERABAD
+	traits = { reserved experienced_political_operator }
+}
+
+# Malaya's first prime minister
+te_asia46_MLY_tunku_abdul_rahman = {
+	first_name = te_asia46_name_tunku
+	last_name = te_asia46_name_abdul_rahman
+	historical = yes
+	birth_date = 1903.2.8
+	culture = cu:malay
+	religion = rel:sunni
+	interest_group = ig_landowners
+	ideology = ideology_moderate
+	home_region = STATE_MALAYA
+	traits = { charismatic tactful }
+}
+
+# Secretary of the Malayan Communist Party since 1947
+te_asia46_MLY_chin_peng = {
+	first_name = te_asia46_name_peng
+	last_name = te_asia46_name_chin
+	historical = yes
+	birth_date = 1924.10.21
+	culture = cu:min
+	religion = rel:atheist
+	interest_group = ig_trade_unions
+	ideology = ideology_communist_leader
+	home_region = STATE_MALAYA
+	traits = { persistent reserved }
+}

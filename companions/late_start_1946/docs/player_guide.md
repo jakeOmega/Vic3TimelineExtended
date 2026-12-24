@@ -80,7 +80,7 @@ Three power blocs stand on the first day.
 | Bloc | Leader | Members |
 |---|---|---|
 | The Eastern Bloc | Soviet Union | Poland, Romania, Bulgaria, Yugoslavia, Albania and Mongolia, with strong leverage on Czechoslovakia and Hungary |
-| The British Commonwealth and Empire | Britain | Britain's subjects |
+| The British Commonwealth | Britain | Britain's subjects |
 | The Pan-American Union | United States | Nineteen countries of Latin America. Argentina stays out |
 
 While Stalin rules, the Red Army's presence holds the Eastern Bloc together
@@ -412,7 +412,8 @@ a recovery program, an airlift, a NATO and a West Germany.
 | July 1948 | The New Mark, then Two Million People | A new currency for western Germany, and an airlift if Berlin is cut off |
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
 | April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
-| May 1949 | Three Zones or One Germany | West Germany, or an offer of one neutral Germany |
+| May 1949 | West Germany or One Germany | West Germany, or an offer of one neutral Germany |
+| When a member turns Communist | Milk for the Comrades | Whether the recovery program still pays it. Asked once |
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
 | If the north attacks | War in Korea | Fight, send arms, or stay out |
@@ -422,6 +423,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
+
+If you leave the German zones, South Korea or West Germany as they are, you're asked
+once more two years later, and a second refusal is final.
 
 Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose members
 can call each other to war when they are attacked, and it opens with two free
@@ -488,12 +492,13 @@ Meanwhile the empire asks its questions one after another.
 | July 1948 | Dakotas to Gatow | Whether the RAF joins the airlift |
 | April 1949 | Our Own Bloc or Theirs | Join NATO and wind up your bloc, take a pact, or decline |
 | May 1950 | The French Plan | Whether to join the coal and steel pool |
+| Late 1954 | Four Divisions on the Rhine | Whether your army stays in Germany, if France asks for it |
 | If the Americans fight in Korea | A Brigade for Korea | Soldiers, a hospital, or nothing |
 | Spring 1951 | The Flag over Abadan | A boycott, a payment, or half the profits, if Iran takes the oil |
 
 Partition gives Pakistan Sindh, the northwest frontier, Baluchistan, the western
 Punjab and eastern Bengal. If you answer "not yet", much of India turns against you
-and the question returns in a year. If you join NATO, your subjects join with you.
+and the question returns in a year. If you stay in Palestine, it returns once, after two years. If you join NATO, your subjects join with you.
 
 ### France
 
@@ -550,6 +555,7 @@ In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
 Germany. If the Americans agree in October 1954, West Germany is independent the
 next spring under Adenauer, and NATO invites it the day after unless France objected.
+Without NATO, they may free it unarmed or with a defensive pact of their own.
 
 ### Eastern Europe and the Balkans
 
@@ -603,6 +609,7 @@ Four countries here have been promised a date, and Vietnam has to win one.
 | Philippines | From March 1947 | Equal Rights | American bases and business rights |
 | Burma | February 1947 | The Hill Leaders at Panglong | A union, one country, or let the Shan states stay British |
 | Burma | July 1947 | Two Hundred Bren Guns | How well to guard Aung San |
+| Burma | August 1947 | The Soldiers on the Gate | What to do with U Saw, if a guard stopped his men |
 | Burma | January 1948 | Before Sunrise | A republic or a dominion |
 | Burma | January 1949 | The Karen Want a State | Fight, share power, or let them go |
 | Ceylon | August 1948 | Who Is a Citizen | The status of the Tamils who work the estates |

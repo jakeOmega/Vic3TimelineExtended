@@ -125,7 +125,6 @@ te_ecw_germany_can_be_one = {
 
 # Any scope: West Germany is still a protectorate, and there is a NATO for it to join
 te_ecw_west_germany_waits = {
-	te_late_start_nato_stands = yes
 	te_ecw_powers_at_war = no
 	c:GUS ?= {
 		is_subject_of = c:USA

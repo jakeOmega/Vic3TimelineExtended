@@ -111,8 +111,12 @@ te_ecw_quarrels_month = {
 		if = {
 			limit = {
 				game_date >= 1948.4.1
-				game_date < 1951.1.1
+				OR = {
+					game_date < 1951.1.1
+					has_global_variable = te_late_start_refused_korea
+				}
 				NOT = { has_global_variable = te_ecw_sent_45 }
+				NOT = { has_global_variable = te_late_start_later_korea }
 				te_ecw_korea_is_split = yes
 			}
 			set_global_variable = te_ecw_sent_45

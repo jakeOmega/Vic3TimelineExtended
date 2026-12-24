@@ -82,6 +82,8 @@ IDLE = 0.10                 # the part of them the buildings leave free: about 4
 OUT = 0.04                  # and the part the land leaves without work, where data/unemployment.csv has no figure
 SCALE = 0.01                # what each level past the first in a state adds to the output of all of them (vanilla)
 FREIGHT = 150               # what a level of a trade center carries a week
+CLERKS = 1000               # the jobs in it
+SELLERS = 0.8               # the part of its trade a country in data/exports.csv gets centers for: more could not pay their staff
 GRID = "building_grid_transfer_station"
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
 URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms,
@@ -301,6 +303,7 @@ class Territory:
     recipes: list[Recipe] = field(default_factory=list)
     levels: np.ndarray | None = None
     soldiers: float = 0.0
+    clerks: float = 0.0                 # the workers in its trade centers, counted for the countries in data/exports.csv
     living: float = 1.0                 # what it can afford, against what its income suggests
     rich: float = 0.0                   # the landowners and capitalists in its manor houses and financial districts
 
@@ -679,7 +682,7 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     # The workers left once soldiers, officials and teachers have theirs
     staff, workers = lil_matrix((m, n)), np.zeros(m)
     for j, t in enumerate(members):
-        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - sum(x * r.jobs for _, x, r in offices(t)))
+        workers[j] = max(0.3 * t.workforce, (1 - IDLE) * t.workforce - t.soldiers - t.clerks - sum(x * r.jobs for _, x, r in offices(t)))
         for i, r in enumerate(t.recipes, starts[j]):
             staff[j, i] = r.jobs + staff_of_owners(r.building, t.laws)
     acres = np.array([sum(round(land_of(s) * t.share[s]) for s in t.people) for t in members])
@@ -792,13 +795,35 @@ def trade(found: dict[str, list[Territory]], books: dict[str, dict[str, tuple[fl
     return flows
 
 
+@cache
+def specialties() -> dict[str, dict[str, float]]:
+    """{country: {good: its share of what the country sold abroad}}, from data/exports.csv."""
+    found = {}
+    for r in build_map.read_table(DATA / "exports.csv"):
+        parts = {good: float(n) for good, n in (part.split("=") for part in build_map.tags(r["goods"]))}
+        found[r["tag"]] = {good: n / sum(parts.values()) for good, n in parts.items()}
+    return found
+
+
+def paid_for(flows: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
+    """The flows, with the countries in data/exports.csv selling enough of what they sold in fact to pay for all they buy.
+    Nobody is made to buy it: beside what the world uses it is little."""
+    found = {tag: defaultdict(float, flow) for tag, flow in flows.items()}
+    for tag, shares in specialties().items():
+        flow = found.setdefault(tag, defaultdict(float))
+        bill = max(0.0, sum(price(good) * n for good, n in flow.items()))
+        for good, share in shares.items():
+            flow[good] -= bill * share / price(good)
+    return found
+
+
 def traders(flows: dict[str, dict[str, float]], within: dict[str, str]) -> dict[str, float]:
     """{overlord or independent country: the trade centers that carry what its whole market buys and sells abroad}."""
     net: dict[str, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     for tag, flow in flows.items():
         for good, amount in flow.items():
             net[within[tag]][good] += amount
-    return {tag: sum(map(abs, flow.values())) / FREIGHT for tag, flow in net.items()}
+    return {tag: sum(map(abs, flow.values())) / FREIGHT * (SELLERS if tag in specialties() else 1) for tag, flow in net.items()}
 
 
 def arms() -> dict[str, dict[str, float]]:
@@ -860,7 +885,10 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         jobs = []
         for tag, members in found.items():
             flow, need = flows.get(tag, {}), dict(needs_of[tag])
-            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * traders(flows, within).get(tag, 0)
+            houses = traders(flows, within).get(tag, 0)
+            need["merchant_marine"] = need.get("merchant_marine", 0) - 6 * houses
+            for t in members if tag in specialties() else ():
+                t.clerks = CLERKS * houses * t.population / people[tag]
             jobs.append((members, {good: flow.get(good, 0) + need.get(good, 0) for good in flow.keys() | need.keys()}))
         books = {}
         for (tag, members), (book, answers) in zip(found.items(), pool.map(solved, jobs)):
@@ -876,7 +904,10 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
         for t in places:
             at_scale(t)
         books = balance({})
-        flows = trade(found, books)
+        first = trade(found, books)
+        # The materials for what they sell come from abroad too, so trade is settled again with that on order
+        ordered = {tag: {good: n - first.get(tag, {}).get(good, 0.0) for good, n in flow.items()} for tag, flow in paid_for(first).items()}
+        flows = paid_for(trade(found, balance(ordered)))
         books = balance(flows)
         # A market short of what it promised to sell sells less, and the buyers get that much less
         for good in {good for flow in flows.values() for good in flow}:

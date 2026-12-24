@@ -886,9 +886,9 @@ te_late_start_BEL_prince_baudouin = {
 	heir = yes
 	culture = cu:flemish
 	interest_group = ig_landowners
-	ideology = ideology_moderate
+	ideology = ideology_child
 	home_region = STATE_FLANDERS
-	traits = { reserved pious }
+	traits = { trait_child }
 }
 te_late_start_BEL_achille_van_acker = {
 	first_name = te_late_start_achille
@@ -949,8 +949,9 @@ te_late_start_BUL_tsar_simeon_ii = {
 	ruler = yes
 	culture = cu:bulgarian
 	interest_group = ig_landowners
-	ideology = ideology_moderate
+	ideology = ideology_child
 	home_region = STATE_BULGARIA
+	traits = { trait_child }
 }
 te_late_start_BUL_kimon_georgiev = {
 	first_name = te_late_start_kimon
@@ -1410,8 +1411,9 @@ te_late_start_ITA_prince_vittorio_emanuele = {
 	heir = yes
 	culture = cu:cm_italian
 	interest_group = ig_landowners
-	ideology = ideology_moderate
+	ideology = ideology_child
 	home_region = STATE_CAMPANIA
+	traits = { trait_child }
 }
 te_late_start_ITA_alcide_de_gasperi = {
 	first_name = te_late_start_alcide

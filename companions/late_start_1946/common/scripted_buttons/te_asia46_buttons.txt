@@ -1,0 +1,398 @@
+﻿# Asia, 1946 to 1955 (docs/asia_method.md). Each wait is a timed variable, which starts with the click. The AI leaves the peace
+# with Japan to its date.
+
+# ---- The occupation of Japan ----
+
+te_asia46_open_talks_button = {
+	name = "te_asia46_open_talks_button"
+	desc = "te_asia46_open_talks_button_desc"
+
+	visible = {
+		c:USA ?= this
+		te_asia46_peace_open = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_from_1947
+			game_date >= 1947.3.1
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_not_asked
+			NOT = { has_global_variable = te_asia46_japan_asked }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = te_asia46_tt_talks_begin
+		hidden_effect = {
+			te_asia46_ask_peace = { DAYS = 5 }
+		}
+	}
+}
+
+te_asia46_press_for_peace_button = {
+	name = "te_asia46_press_for_peace_button"
+	desc = "te_asia46_press_for_peace_button_desc"
+
+	visible = {
+		c:JAP ?= this
+		te_asia46_peace_open = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_from_1947
+			game_date >= 1947.3.1
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_not_asked
+			NOT = { has_global_variable = te_asia46_japan_asked }
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_pressed_lately
+			NOT = { has_variable = te_asia46_pressed }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_pressed value = 1 days = 365 }
+		custom_tooltip = te_asia46_tt_note_to_washington
+		hidden_effect = {
+			c:USA ?= { trigger_event = { id = te_asia46.18 days = 10 popup = yes } }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	}
+}
+
+# ---- Kashmir ----
+
+te_asia46_kashmir_more_button = {
+	name = "te_asia46_kashmir_more_button"
+	desc = "te_asia46_kashmir_more_button_desc"
+
+	visible = {
+		te_asia46_kashmir_party = yes
+		te_asia46_kashmir_contested = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_effort_most
+			OR = {
+				AND = {
+					c:HND ?= this
+					global_var:te_asia46_kashmir_india < 4
+				}
+				AND = {
+					c:PAK ?= this
+					global_var:te_asia46_kashmir_pakistan < 4
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_button_wait
+			NOT = { has_variable = te_asia46_kashmir_moved }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				c:HND ?= this
+				global_var:te_asia46_kashmir_hold < 40
+				global_var:te_asia46_kashmir_india <= global_var:te_asia46_kashmir_pakistan
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				c:PAK ?= this
+				global_var:te_asia46_kashmir_hold > 70
+				global_var:te_asia46_kashmir_pakistan <= global_var:te_asia46_kashmir_india
+			}
+			add = 15
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_kashmir_moved value = 1 days = 150 }
+		if = {
+			limit = { c:HND ?= this }
+			custom_tooltip = {
+				text = te_asia46_tt_india_effort_up
+				te_asia46_kashmir_effort_up = { SIDE = india }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_asia46_tt_pakistan_effort_up
+				te_asia46_kashmir_effort_up = { SIDE = pakistan }
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	}
+}
+
+te_asia46_kashmir_less_button = {
+	name = "te_asia46_kashmir_less_button"
+	desc = "te_asia46_kashmir_less_button_desc"
+
+	visible = {
+		te_asia46_kashmir_party = yes
+		te_asia46_kashmir_contested = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_effort_least
+			OR = {
+				AND = {
+					c:HND ?= this
+					global_var:te_asia46_kashmir_india > 1
+				}
+				AND = {
+					c:PAK ?= this
+					global_var:te_asia46_kashmir_pakistan > 1
+				}
+			}
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_button_wait
+			NOT = { has_variable = te_asia46_kashmir_moved }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { in_default = yes }
+			add = 10
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_kashmir_moved value = 1 days = 150 }
+		if = {
+			limit = { c:HND ?= this }
+			custom_tooltip = {
+				text = te_asia46_tt_india_effort_down
+				te_asia46_kashmir_effort_down = { SIDE = india }
+			}
+		}
+		else = {
+			custom_tooltip = {
+				text = te_asia46_tt_pakistan_effort_down
+				te_asia46_kashmir_effort_down = { SIDE = pakistan }
+			}
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+te_asia46_kashmir_talks_button = {
+	name = "te_asia46_kashmir_talks_button"
+	desc = "te_asia46_kashmir_talks_button_desc"
+
+	visible = {
+		te_asia46_kashmir_party = yes
+		te_asia46_kashmir_contested = yes
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_six_months
+			has_global_variable = te_asia46_kashmir_months
+			global_var:te_asia46_kashmir_months >= 6
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_kashmir_asked
+			NOT = { has_global_variable = te_asia46_kashmir_asked }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		if = {
+			limit = { c:HND ?= this }
+			custom_tooltip = te_asia46_tt_offer_to_pakistan
+			hidden_effect = { te_asia46_kashmir_ask = { TAG = PAK EVENT = te_asia46.30 } }
+		}
+		else = {
+			custom_tooltip = te_asia46_tt_offer_to_india
+			hidden_effect = { te_asia46_kashmir_ask = { TAG = HND EVENT = te_asia46.29 } }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+# ---- Malaya ----
+
+te_asia46_malaya_more_button = {
+	name = "te_asia46_malaya_more_button"
+	desc = "te_asia46_malaya_more_button_desc"
+
+	visible = {
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_effort_most
+			global_var:te_asia46_malaya_effort < 3
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_button_wait
+			NOT = { has_variable = te_asia46_malaya_moved }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				global_var:te_asia46_malaya_hold < 25
+				is_at_war = no
+			}
+			add = 10
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_malaya_moved value = 1 days = 240 }
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_effort_up
+			te_asia46_malaya_effort_up = yes
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}
+
+te_asia46_malaya_less_button = {
+	name = "te_asia46_malaya_less_button"
+	desc = "te_asia46_malaya_less_button_desc"
+
+	visible = {
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_effort_least
+			global_var:te_asia46_malaya_effort > 1
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_button_wait
+			NOT = { has_variable = te_asia46_malaya_moved }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				global_var:te_asia46_malaya_hold >= 80
+				global_var:te_asia46_malaya_effort > 2
+			}
+			add = 5
+		}
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_malaya_moved value = 1 days = 240 }
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_effort_down
+			te_asia46_malaya_effort_down = yes
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	}
+}
+
+te_asia46_malaya_amnesty_button = {
+	name = "te_asia46_malaya_amnesty_button"
+	desc = "te_asia46_malaya_amnesty_button_desc"
+
+	visible = {
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_malaya_year
+			has_global_variable = te_asia46_malaya_months
+			global_var:te_asia46_malaya_months >= 12
+		}
+		custom_tooltip = {
+			text = te_asia46_tt_amnesty_wait
+			NOT = { has_variable = te_asia46_amnesty }
+		}
+	}
+
+	ai_chance = {
+		value = 1
+	}
+
+	effect = {
+		set_variable = { name = te_asia46_amnesty value = 1 days = 720 }
+		custom_tooltip = te_asia46_tt_malaya_up_2
+		hidden_effect = {
+			change_global_variable = { name = te_asia46_malaya_hold add = 2 }
+		}
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_trade_unions MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+	}
+}
+
+te_asia46_malaya_promise_button = {
+	name = "te_asia46_malaya_promise_button"
+	desc = "te_asia46_malaya_promise_button_desc"
+
+	visible = {
+		c:GBR ?= this
+		te_asia46_malaya_holder = yes
+		global_var:te_asia46_malaya ?= 1
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_asia46_tt_no_date_yet
+			NOT = { has_global_variable = te_asia46_malaya_date }
+		}
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	effect = {
+		custom_tooltip = te_asia46_tt_date_promised
+		hidden_effect = {
+			set_global_variable = { name = te_asia46_malaya_date value = 1 }
+		}
+		random_scope_state = {
+			limit = { state_region = s:STATE_MALAYA }
+			add_loyalists_in_state = { value = 0.1 }
+		}
+		ig_approval_effect = { IG = ig_intelligentsia MODIFIER = ig_approval_positive_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_industrialists MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = short_modifier_time }
+	}
+}

@@ -1113,6 +1113,7 @@ te_ecw.41 = {
 						text = te_ecw_tt_tito_expelled
 						leave_power_bloc = yes
 						set_global_variable = { name = te_ecw_tito value = 1 }
+						c:RUS ?= { trigger_event = { id = te_ecw.42 days = 20 popup = yes } }
 						c:USA ?= { trigger_event = { id = te_ecw.43 days = 150 popup = yes } }
 					}
 				}
@@ -1142,7 +1143,7 @@ te_ecw.42 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): [2 calls] holds when queued; cancels if it changed in the days between
 		c:RUS ?= this
 		c:YUG ?= { te_ecw_in_moscows_camp = no }
 	}
