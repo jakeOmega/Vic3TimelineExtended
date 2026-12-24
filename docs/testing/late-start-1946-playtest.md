@@ -36,6 +36,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, which is about half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so. The fallback is a truce and `end=7` |
+| `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
+| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Removed goals and exhausted war support don't end a war. The map changes anyway after nine months; end the war with a capitulation instead |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -117,3 +120,6 @@ beside the real incomes.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.
+- **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
+  5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's
+  land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.

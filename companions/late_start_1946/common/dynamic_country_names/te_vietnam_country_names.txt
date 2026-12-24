@@ -1,0 +1,45 @@
+﻿DAI = {
+	dynamic_country_name = {
+		name = te_vietnam_name_south
+		adjective = te_vietnam_name_south_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_divided }
+		}
+	}
+	dynamic_country_name = {
+		name = te_vietnam_name_state
+		adjective = te_vietnam_name_state_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_state }
+		}
+	}
+}
+
+VNM = {
+	dynamic_country_name = {
+		name = te_vietnam_name_north
+		adjective = te_vietnam_name_north_adj
+		is_main_tag_only = yes
+		priority = 20
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_divided }
+		}
+	}
+}
+
+# What is left of French Indochina once the south has joined Vietnam
+INC = {
+	dynamic_country_name = {
+		name = te_vietnam_name_cambodia
+		adjective = te_vietnam_name_cambodia_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_vietnam_cambodia_only }
+		}
+	}
+}
