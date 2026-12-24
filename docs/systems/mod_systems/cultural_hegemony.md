@@ -129,6 +129,9 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
   | Variant | Specialty | Condition | At full fit |
   |---|---|---|---|
   | The Wine Country | Cuisine | a company makes Champagne, Port Wine or Sherry, or first in wine output | tourism +10%, wine +30%, groceries +10% |
+  | The Tea Ceremony | Cuisine | a company makes Assam or China Tea, or `te_heritage_chinese` and among the top three in tea output | tea +25%, tourism +10%, porcelain +10%, loyalists from legitimacy +5% |
+  | The Coffeehouse | Cuisine | capital in Austria, Eastern Thrace or Lower Egypt, Right of Assembly or Protected Speech | coffee +25%, tourism +10%, society research +5% |
+  | The Spice Table | Cuisine | `te_heritage_sanskrit` or `te_heritage_arabic`, among the top three in groceries | groceries +25%, tea and coffee +10%, migration pull +5% |
   | The Classical Revival | Language | one of the 18 `amendment_langreform_revived_*` | assimilation +15%, Soft Power +1 |
   | The New Tongue | Language | `amendment_langreform_constructed` | assimilation +10%, cross-heritage assimilation +25%, relations speed +10% |
   | The Holy See | Faith | Catholic, Theocracy, holds Lazio with the Vatican | conversion +10%, influence +5%, relations speed +25% |
@@ -136,6 +139,8 @@ Slice 2 of `docs/superpowers/specs/2026-12-18-cultural-hegemony-specialties-desi
   | A New Revelation | Faith | founded a custom religion (`te_cr_broke`) and keeps one | conversion +50% |
   | Home of Laureates | Science | three accepted World Prizes in Science (`var:te_wp_science_won`, counted from this version on) | technology spread +10%, research +5%, Soft Power +1 |
   | Haute Couture | Fashion | a company makes the prestige good (needs Charters of Commerce) | prestige +6%, luxury clothes +15% |
+  | The Opera Season | Music | the landmark La Scala or Teatro di San Carlo, or two monuments of the opera house form | prestige +3%, Soft Power +1, Intelligentsia approval +1 |
+  | Carnival Republic | Music | Right of Assembly or Protected Speech, and Rio de Janeiro, Louisiana or Venetia holds 20% of our `bg_arts` levels (`ch_spv_arts_fifth`) | tourism +15%, loyalists from legitimacy +5% |
 
 - **Foremost** (`global_var:ch_sp_<k>_first`): the largest weight among those that slot it. A title only.
 - **The Signature** (`ch_signature`, `ch_sp_<k>_sig`): every other slot empties; the specialty's scale counts as at least `ch_sp_sig_standin` (5% under a 2% cultural share, fading to 0 at 10%); its cut is multiplied by `ch_sp_sig_dependence` (0.5 + 0.5 × the leader's reach, capped at 1); the benchmark is ×`ch_sp_sig_benchmark_mult`; it and Cultural Protectionism exclude each other. Each country's `ch_sp_<k>_would` and `_sigwould` are what it would win slotted or as a Signature at full establishment; the panel's figures and warnings read them.

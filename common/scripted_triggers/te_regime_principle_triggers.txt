@@ -30,11 +30,13 @@ te_pb_regime_is_fascist = {
 # Scope: country.
 te_pb_regime_is_technocratic = {
 	var:ch_model ?= 13
+	NOT = { te_pb_regime_is_house_of_wisdom = yes }
 }
 
 # Scope: country.
 te_pb_regime_is_theocratic = {
 	var:ch_model ?= 8
+	NOT = { te_pb_regime_is_universal_see = yes }
 }
 
 # Scope: country.
@@ -43,6 +45,7 @@ te_pb_regime_is_monarchist = {
 		var:ch_model ?= 6
 		var:ch_model ?= 7
 	}
+	NOT = { te_pb_regime_is_mandate_of_heaven = yes }
 }
 
 # Scope: country.
@@ -60,6 +63,40 @@ te_pb_regime_is_authoritarian = {
 		var:ch_model ?= 10
 		var:ch_model ?= 15
 	}
+}
+
+# Variants. Each takes the place of its family's own group, so the family's
+# trigger excludes it.
+
+# Scope: country. A Catholic theocracy that holds Rome.
+te_pb_regime_is_universal_see = {
+	var:ch_model ?= 8
+	country_has_state_religion = rel:catholic
+	any_scope_state = { state_region = s:STATE_LAZIO }
+}
+
+# Scope: country. A Confucian monarchy that holds Beijing or is China.
+te_pb_regime_is_mandate_of_heaven = {
+	OR = {
+		var:ch_model ?= 6
+		var:ch_model ?= 7
+	}
+	country_has_state_religion = rel:confucian
+	OR = {
+		c:CHI ?= this
+		any_scope_state = { state_region = s:STATE_BEIJING }
+	}
+}
+
+# Scope: country. A Muslim technocracy that holds Baghdad.
+te_pb_regime_is_house_of_wisdom = {
+	var:ch_model ?= 13
+	OR = {
+		country_has_state_religion = rel:sunni
+		country_has_state_religion = rel:shiite
+		country_has_state_religion = rel:ibadi
+	}
+	any_scope_state = { state_region = s:STATE_BAGHDAD }
 }
 
 # Scope: country (a principle's possible: the bloc's leader or its founder).
@@ -169,6 +206,45 @@ te_pb_regime_open_authoritarian = {
 	}
 }
 
+te_pb_regime_open_universal_see = {
+	custom_tooltip = {
+		text = te_pb_regime_open_universal_see_tt
+		OR = {
+			te_pb_regime_is_universal_see = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_universal_see }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_mandate_of_heaven = {
+	custom_tooltip = {
+		text = te_pb_regime_open_mandate_of_heaven_tt
+		OR = {
+			te_pb_regime_is_mandate_of_heaven = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_mandate_of_heaven }
+			}
+		}
+	}
+}
+
+te_pb_regime_open_house_of_wisdom = {
+	custom_tooltip = {
+		text = te_pb_regime_open_house_of_wisdom_tt
+		OR = {
+			te_pb_regime_is_house_of_wisdom = yes
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_regime_house_of_wisdom }
+			}
+		}
+	}
+}
+
 # Scope: country, a bloc leader. Its bloc holds the group of its own family.
 # Read by the regime_principle_swap self-check alone.
 te_pb_regime_bloc_matches_leader = {
@@ -204,6 +280,49 @@ te_pb_regime_bloc_matches_leader = {
 		AND = {
 			te_pb_regime_is_authoritarian = yes
 			power_bloc = { has_principle_group = principle_group:principle_group_regime_authoritarian }
+		}
+		AND = {
+			te_pb_regime_is_universal_see = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_universal_see }
+		}
+		AND = {
+			te_pb_regime_is_mandate_of_heaven = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_mandate_of_heaven }
+		}
+		AND = {
+			te_pb_regime_is_house_of_wisdom = yes
+			power_bloc = { has_principle_group = principle_group:principle_group_regime_house_of_wisdom }
+		}
+	}
+}
+
+# Scope: country. Tianxia (common/power_bloc_principles/te_tianxia_principles.txt):
+# a Confucian leader with three protectorates and no colonial subjects or colonies
+# under way, or a bloc that holds the group already.
+te_pb_tianxia_open = {
+	custom_tooltip = {
+		text = te_pb_tianxia_open_tt
+		OR = {
+			AND = {
+				country_has_state_religion = rel:confucian
+				any_direct_subject = {
+					count >= 3
+					is_subject_type = subject_type_protectorate
+				}
+				NOT = {
+					any_direct_subject = {
+						OR = {
+							is_subject_type = subject_type_colony
+							is_subject_type = subject_type_chartered_company
+						}
+					}
+				}
+				NOT = { any_scope_state = { is_under_colonization = yes } }
+			}
+			AND = {
+				is_in_power_bloc = yes
+				power_bloc = { has_principle_group = principle_group:principle_group_tianxia }
+			}
 		}
 	}
 }

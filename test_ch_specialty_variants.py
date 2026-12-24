@@ -18,11 +18,12 @@ PRIZES = ROOT / "common/scripted_effects/te_world_event_effects.txt"
 
 # specialty -> its variants, first match first
 VARIANTS = {
-    "cuisine": ("wine_country",),
+    "cuisine": ("wine_country", "tea_ceremony", "coffeehouse", "spice_table"),
     "language": ("classical_revival", "new_tongue"),
     "faith": ("holy_see", "holy_places", "new_revelation"),
     "science": ("laureates",),
     "fashion": ("haute_couture",),
+    "music": ("opera_season", "carnival_republic"),
 }
 ALL = [(k, i, v) for k, variants in VARIANTS.items() for i, v in enumerate(variants, 1)]
 
@@ -87,6 +88,14 @@ class VariantTests(unittest.TestCase):
         """The generic revival and the constructed language are not classical ones."""
         every = set(re.findall(r"amendment_langreform_revived_\w+", read(ROOT / "common/scripted_triggers/misc_triggers.txt")))
         self.assertEqual(set(re.findall(r"amendment_langreform_\w+", block(read(TRIGGERS), "ch_spv_is_classical_revival"))), every)
+
+    def test_the_carnival_city_is_a_fifth_of_our_arts(self):
+        """Art academies and the tourism industry are all of bg_arts; the state's share is asked as five times its levels."""
+        values = read(VALUES)
+        self.assertIn("multiply = 5\n\tsubtract = owner.ch_spv_arts_total", block(values, "ch_spv_arts_fifth"))
+        levels = set(re.findall(r"b:(building_\w+)\.level", block(values, "ch_spv_arts_levels")))
+        self.assertEqual(levels, {"building_art_academy", "building_tourism_industry"})
+        self.assertIn("ch_spv_arts_fifth >= 0", block(read(TRIGGERS), "ch_spv_is_carnival_republic"))
 
     def test_an_accepted_science_prize_is_counted(self):
         accept = block(read(PRIZES), "te_wp_accept")
