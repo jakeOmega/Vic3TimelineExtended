@@ -41,6 +41,7 @@ diplomatic_plays/dp_unify_indonesia: possible > scope:target_country (2 lines)
 diplomatic_plays/dp_unify_indonesia: selectable_in_lens > can_form_nation = IDN
 game_rules/free_construction: free_construction_scaled_all = {}
 game_rules/free_construction: free_construction_unscaled (1 line)
+ideologies/ideology_market_liberal: country_trigger > trigger_if > limit > game_date > 1836.1.1
 interest_groups/ig_petty_bourgeoisie: pop_weight > add > if > add = standard_of_living
 journal_entries/je_egalitarian_society: outcome > trigger > OR > NOT > has_law_or_variant = law_type:law_compulsory_primary_school
 journal_entries/je_great_reforms_bureaucratic: outcome > trigger > OR (3 lines)
