@@ -63,6 +63,34 @@ class NationalNamesTest(unittest.TestCase):
         self.assertEqual(exported, own)
 
 
+class TreatyNamesTest(unittest.TestCase):
+    """Names for treaties; the engine logs neither a missing text nor an article type that doesn't exist."""
+
+    @classmethod
+    def setUpClass(cls):
+        text = (ROOT / "common/dynamic_treaty_names/te_dynamic_treaty_names.txt").read_text(encoding="utf-8-sig")
+        cls.names = dict(re.findall(r"^(treaty_name_\w+) = \{(.*?)^\}", text, re.M | re.S))
+
+    def test_every_name_has_text_and_a_real_article(self):
+        keys, articles = loc(), set()
+        for path in (ROOT / "common/treaty_articles").glob("*.txt"):
+            articles |= set(re.findall(r"^(?:\w+:)?(\w+) = \{", path.read_text(encoding="utf-8-sig"), re.M))
+        for name, body in self.names.items():
+            self.assertIn(name, keys)
+            types = set(re.findall(r"has_type = (\w+)", body))
+            self.assertTrue(types and types <= articles, f"{name}: {types - articles}")
+
+    def test_a_mission_is_named_for_the_one_faith_that_sends_it(self):
+        missions = {n: b for n, b in self.names.items() if "religious_mission_rights" in b}
+        named, other = [], []
+        for body in missions.values():
+            self.assertIn("target_country = {", body)
+            (other if "NOR = {" in body else named).extend(re.findall(r"rel:(\w+)", body))
+        self.assertEqual(len(missions), 6)
+        self.assertEqual(len(named), len(set(named)))
+        self.assertEqual(sorted(named), sorted(other))
+
+
 class NationalShipNamesTest(unittest.TestCase):
     def test_every_ship_name_has_text(self):
         vanilla = (ROOT / "vanilla_parsed/localization_english.json").read_text(encoding="utf-8")

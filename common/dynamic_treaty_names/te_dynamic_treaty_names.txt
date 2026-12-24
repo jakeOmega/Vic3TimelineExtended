@@ -193,10 +193,78 @@ treaty_name_country_adj_country_adj_power_pool = {
 	}
 }
 
+# Religious Mission Rights: named for the faith of the side that sends the
+# missionaries, the article's target_country. Any other faith keeps the accord.
 treaty_name_religious_mission_concordat = {
 	trigger = {
 		any_scope_article_option = {
 			has_type = religious_mission_rights
+			target_country = { country_has_state_religion = rel:catholic }
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_protectorate_of_the_faithful = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = religious_mission_rights
+			target_country = {
+				OR = {
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+				}
+			}
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_missionary_convention = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = religious_mission_rights
+			target_country = { country_has_state_religion = rel:protestant }
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_waqf_agreement = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = religious_mission_rights
+			target_country = {
+				OR = {
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+				}
+			}
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_dharma_exchange = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = religious_mission_rights
+			target_country = {
+				OR = {
+					country_has_state_religion = rel:mahayana
+					country_has_state_religion = rel:theravada
+					country_has_state_religion = rel:gelugpa
+				}
+			}
 		}
 	}
 	weight = {
@@ -208,6 +276,20 @@ treaty_name_city_missionary_accord = {
 	trigger = {
 		any_scope_article_option = {
 			has_type = religious_mission_rights
+			target_country = {
+				NOR = {
+					country_has_state_religion = rel:catholic
+					country_has_state_religion = rel:orthodox
+					country_has_state_religion = rel:oriental_orthodox
+					country_has_state_religion = rel:protestant
+					country_has_state_religion = rel:sunni
+					country_has_state_religion = rel:shiite
+					country_has_state_religion = rel:ibadi
+					country_has_state_religion = rel:mahayana
+					country_has_state_religion = rel:theravada
+					country_has_state_religion = rel:gelugpa
+				}
+			}
 		}
 	}
 	weight = {
@@ -382,5 +464,115 @@ treaty_name_un_mission_support = {
 	}
 	weight = {
 		value = 100
+	}
+}
+
+### Treaties remembered by one article
+
+treaty_name_strategic_arms_limitation_treaty = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = nuclear_arms_limitation
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_treaty_of_extended_deterrence = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = nuclear_guarantee
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_status_of_forces_agreement = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = nuclear_basing
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_swap_arrangement = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = swap_line
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_currency_board_agreement = {
+	trigger = {
+		any_scope_article_option = {
+			OR = {
+				has_type = currency_peg
+				has_type = imposed_currency_peg
+			}
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_treaty_of_retrocession = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_cede_colony
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_restitution_accord = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = return_cultural_property
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_city_reparations_plan = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_reparations
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
+treaty_name_continental_shelf_convention = {
+	trigger = {
+		any_scope_article_option = {
+			OR = {
+				has_type = te_seabed_lease_pacific
+				has_type = te_seabed_lease_atlantic
+				has_type = te_seabed_lease_indian
+				has_type = te_seabed_lease_arctic
+				has_type = te_seabed_lease_southern
+			}
+		}
+	}
+	weight = {
+		value = 120
 	}
 }

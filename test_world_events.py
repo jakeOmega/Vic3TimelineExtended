@@ -98,6 +98,8 @@ class PrizeTest(unittest.TestCase):
     def test_one_place_tells_the_players_of_an_award(self):
         """So that a setting for how often it shows, if play asks for one, has one line to change."""
         self.assertEqual(len(re.findall(r"post_notification = te_wp_awarded", EFFECTS)), 1)
+        # posted from the world's monthly pulse, whose ROOT is no country: a ROOT read prints nothing
+        self.assertNotIn("ROOT.", LOC["notification_te_wp_awarded_desc"])
         for number in (2, 3, 4):
             self.assertEqual(EFFECTS.count(f"trigger_event = {{ id = te_world_prize_events.{number} }}"), 1)
 

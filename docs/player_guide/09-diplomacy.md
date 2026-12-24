@@ -401,7 +401,7 @@ absorbs at most one such nation a year.
 
 ## Power bloc principles and identities
 
-The mod adds three identities, twenty-six principle groups, and tiers IV and V to
+The mod adds three identities, thirty principle groups, and tiers IV and V to
 every base-game group. A bloc can hold five mandates instead of three.
 
 Each tier's effects are the complete list for that tier: tier V replaces tier IV
@@ -529,6 +529,7 @@ other.
 | Urban Planning | Urbanization | More room in crowded cities, better urban services. |
 | Rural Development | Nothing | Arable land, farm throughput. |
 | Monetary Union | Central Banking | A shared currency. Once members adopt it the leader earns seigniorage, borrows more cheaply and can run more banking interventions at once; see [Banking and monetary policy](04-banking.md). |
+| Tianxia | A Confucian leader with three protectorates and no colonies | The leader's influence and prestige, calmer subjects. |
 | Conditionality | Central Banking | A Creditors' Consortium's rescue terms: more terms per rescue (two to four, where a bloc without it sets one), a larger monthly remittance from a member in receivership (0.1% to 0.25% of its GDP), one to three monopolies for each term spent on concessions, and a longer receivership (12 to 36 months out of default). |
 | Development Lending | Central Banking | Each month members above the bloc's GDP per head pay 5% to 15% of their investment pool's income to the members below it, by population; from tier II the poorer members also build 5% to 20% faster. In return the bloc gains 5 to 40 cohesion, the leader 10% to 30% more influence, and countries poorer than its average accept its invitations more readily. |
 | Technology Controls | Nuclear Weapons | No Modernization Aid to countries outside the bloc, and members' research better guarded against espionage. From tier III the leader can place a Technology Embargo. |
@@ -557,6 +558,15 @@ has.
 | Concert of Crowns | Absolutist or Constitutional Monarchist | Legitimacy, a legitimacy floor, prestige, influence. | Prestige. |
 | Liberal Order | Liberal / Progressive Democratic, Republican | Migration pull, more loyalists and fewer radicals, technology spread. | Influence. |
 | Order and Stability | Reactionary / Authoritarian, either junta | Milder turmoil, cheaper suppression, fewer radicals and agitators, a legitimacy floor. | Extra bloc cohesion. |
+
+Three rare leaders get a special form of their group instead. The bloc moves
+to it, and back, by itself.
+
+| Special group | In place of | Leader | What differs |
+|---|---|---|---|
+| The Universal See | Community of the Faithful | A Catholic theocracy that holds Lazio | No clout for the devout; countries of the same faith accept proposals more readily and its subjects of that faith are calmer. |
+| Mandate of Heaven | Concert of Crowns | A Confucian monarchy that holds Beijing or is China | More legitimacy but no floor under it; bureaucracy and authority from subjects in place of influence. |
+| House of Wisdom | Rule of Experts | A Muslim technocracy that holds Baghdad | Society research and technology spread in place of production research, approval from the devout, half the clout and bureaucracy, nothing extra for the leader. |
 
 From tier III every group also adds bloc cohesion, and the leader can impose
 its Governance Principles on members, and at tier V its Distribution of Power,

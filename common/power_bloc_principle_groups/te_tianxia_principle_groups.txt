@@ -1,0 +1,20 @@
+﻿# Tianxia (common/power_bloc_principles/te_tianxia_principles.txt). Open to the
+# identities that can hold Colonial Offices.
+
+principle_group_tianxia = {
+	unlocking_identity = identity_sovereign_empire
+	unlocking_identity = identity_military_treaty_organization
+	unlocking_identity = identity_trade_league
+	unlocking_identity = identity_ideological_union
+	unlocking_identity = identity_cultural
+	unlocking_identity = identity_religious
+	unlocking_identity = identity_creditors_consortium
+
+	levels = {
+		principle_tianxia_1
+		principle_tianxia_2
+		principle_tianxia_3
+		principle_tianxia_4
+		principle_tianxia_5
+	}
+}
