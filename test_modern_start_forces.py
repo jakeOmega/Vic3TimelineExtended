@@ -1,9 +1,11 @@
 """companions/modern_start_2026: armies, navies and nuclear weapons fit the map, the tables and the main mod."""
 import re
 import unittest
+from unittest import mock
 
 import conftest  # noqa: F401  (stands in for the game's paths)
-from test_modern_start_2026 import MOD, REPO, load_tools
+import test_modern_start_2026 as shared
+from test_modern_start_2026 import MOD, REPO
 
 SIPRI_2026 = {"USA": 3700, "RUS": 4400, "GBR": 225, "FRA": 290, "CHI": 620, "BHT": 190, "PAK": 170, "ISR": 90, "NKO": 60}
 LAUNCHERS = {"USA": 400, "RUS": 330, "CHI": 470, "NKO": 10}
@@ -17,7 +19,9 @@ def read(path):
 class ModernStartForcesTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tools = load_tools()
+        # Not build_economy, which needs SciPy: CI has none
+        with mock.patch.object(shared, "TOOLS", ("build_map", "build_nations", "build_people")):
+            cls.tools = shared.load_tools()
         cls.script = read(MOD / "common" / "scripted_effects" / "te_modern_start_forces.txt")
         cls.values = read(MOD / "common" / "script_values" / "zz_te_modern_start_forces_values.txt")
         cls.fields = re.findall(r"te_modern_start_missile_field = \{ TAG = (\w+) STATE = (\w+) LEVELS = (\d+) \}", cls.script)
