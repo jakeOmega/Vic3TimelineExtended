@@ -378,3 +378,16 @@ te_np_div_relieved = {
 		add = 1
 	}
 }
+
+# Political Violence's card: 1 once the country's journal entry has opened, which sets the meters (te_ct_open), and
+# until te_ct_close clears them.
+te_np_ct_state = {
+	value = 0
+	if = {
+		limit = {
+			te_ct_on = yes
+			has_variable = te_ct_threat
+		}
+		value = 1
+	}
+}

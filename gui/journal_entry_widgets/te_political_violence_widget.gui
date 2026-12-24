@@ -13,7 +13,12 @@
 ### The entry has no scripted buttons: the AI sets both choices in the month's
 ### pulse, a player here (te_ct_sguis.txt). The entry's own bars are hidden by
 ### the bars-on-top marker, since the overview draws them.
-### Not yet seen in game. No Help page or window tab while the system is off.
+### The panel is also the player's own half of the Political Violence card on the
+### National Politics tab (te_np_card_violence, gui/te_national_politics_tab.gui),
+### so it reads Country alone. The three meters are types of their own
+### (te_ct_meter_<name>), which that card draws bare for another country.
+### The explanation is the Help page, te_political_violence_help_popup, opened by
+### the "?" on the entry and on the card.
 
 types te_ct_widget_types
 {
@@ -119,6 +124,80 @@ types te_ct_widget_types
 			minimumsize = { 116 -1 }
 			maximumsize = { 116 -1 }
 			block "meter_value" {}
+		}
+	}
+
+	### The three meters, each heading for next month's figure. The panel gives the
+	### hover.
+	type te_ct_meter_threat = te_ct_meter {
+		blockoverride "meter_name" {
+			text = "te_ct_threat_label"
+		}
+		blockoverride "meter_rising" {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
+		}
+		blockoverride "meter_falling" {
+			visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') ) )]"
+		}
+		blockoverride "meter_next" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_next') )]"
+		}
+		blockoverride "meter_now" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
+		}
+		blockoverride "meter_low" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_low') )]"
+		}
+		blockoverride "meter_value" {
+			text = "te_ct_threat_value"
+		}
+	}
+
+	type te_ct_meter_fear = te_ct_meter {
+		blockoverride "meter_name" {
+			text = "te_ct_fear_label"
+		}
+		blockoverride "meter_rising" {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
+		}
+		blockoverride "meter_falling" {
+			visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') ) )]"
+		}
+		blockoverride "meter_next" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_next') )]"
+		}
+		blockoverride "meter_now" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
+		}
+		blockoverride "meter_low" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_low') )]"
+		}
+		blockoverride "meter_value" {
+			text = "te_ct_fear_value"
+		}
+	}
+
+	type te_ct_meter_resent = te_ct_meter {
+		blockoverride "meter_name" {
+			text = "te_ct_resent_label"
+		}
+		blockoverride "meter_rising" {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
+		}
+		blockoverride "meter_falling" {
+			visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') ) )]"
+		}
+		blockoverride "meter_next" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_next') )]"
+		}
+		blockoverride "meter_now" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
+		}
+		blockoverride "meter_low" {
+			value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_low') )]"
+		}
+		blockoverride "meter_value" {
+			text = "te_ct_resent_value"
 		}
 	}
 
@@ -250,77 +329,14 @@ types te_ct_widget_types
 			alpha = 0.5
 		}
 
-		te_ct_meter = {
+		te_ct_meter_threat = {
 			tooltip = "te_ct_threat_hover"
-			blockoverride "meter_name" {
-				text = "te_ct_threat_label"
-			}
-			blockoverride "meter_rising" {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
-			}
-			blockoverride "meter_falling" {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') ) )]"
-			}
-			blockoverride "meter_next" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_next') )]"
-			}
-			blockoverride "meter_now" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
-			}
-			blockoverride "meter_low" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_low') )]"
-			}
-			blockoverride "meter_value" {
-				text = "te_ct_threat_value"
-			}
 		}
-		te_ct_meter = {
+		te_ct_meter_fear = {
 			tooltip = "te_ct_fear_hover"
-			blockoverride "meter_name" {
-				text = "te_ct_fear_label"
-			}
-			blockoverride "meter_rising" {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
-			}
-			blockoverride "meter_falling" {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') ) )]"
-			}
-			blockoverride "meter_next" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_next') )]"
-			}
-			blockoverride "meter_now" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
-			}
-			blockoverride "meter_low" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_low') )]"
-			}
-			blockoverride "meter_value" {
-				text = "te_ct_fear_value"
-			}
 		}
-		te_ct_meter = {
+		te_ct_meter_resent = {
 			tooltip = "te_ct_resent_hover"
-			blockoverride "meter_name" {
-				text = "te_ct_resent_label"
-			}
-			blockoverride "meter_rising" {
-				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
-			}
-			blockoverride "meter_falling" {
-				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') ) )]"
-			}
-			blockoverride "meter_next" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_next') )]"
-			}
-			blockoverride "meter_now" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
-			}
-			blockoverride "meter_low" {
-				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_low') )]"
-			}
-			blockoverride "meter_value" {
-				text = "te_ct_resent_value"
-			}
 		}
 		te_ct_figure = {
 			tooltip = "te_ct_foil_hover"
@@ -603,6 +619,67 @@ types te_ct_widget_types
 			}
 		}
 	}
+
+	### The Help page, in te_popups (gui/te_popups.gui). Reads no country, so it
+	### opens from any host (test_te_help_pages.py).
+	type te_political_violence_help_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 4
+
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ct_how_sub_threat"
+			}
+		}
+		te_nation_note = {
+			text = "te_ct_how_threat"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ct_how_sub_mood"
+			}
+		}
+		te_nation_note = {
+			text = "te_ct_how_mood"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ct_how_sub_doctrine"
+			}
+		}
+		te_nation_note = {
+			text = "te_ct_how_doctrine"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ct_how_sub_network"
+			}
+		}
+		te_nation_note = {
+			text = "te_ct_how_network"
+		}
+		te_nation_subheader = {
+			blockoverride "subheader_text" {
+				text = "te_ct_how_sub_orgs"
+			}
+		}
+		te_nation_note = {
+			text = "te_ct_how_orgs"
+		}
+	}
+
+	type te_political_violence_help_popup = te_ui_help_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'help_political_violence')]"
+		}
+		blockoverride "popup_title" {
+			text = "te_ct_how_header"
+		}
+		blockoverride "popup_list" {
+			te_political_violence_help_body = {}
+		}
+	}
 }
 
 flowcontainer = {
@@ -611,6 +688,13 @@ flowcontainer = {
 	direction = vertical
 	parentanchor = hcenter
 	ignoreinvisible = yes
+
+	### The "?" to the Help page, at the top of the entry (te_help_row).
+	te_help_row = {
+		blockoverride "help_onclick" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'help_political_violence')]"
+		}
+	}
 
 	te_je_country = {
 		te_ct_panel = {}
