@@ -89,12 +89,12 @@ POPS = {
 	}
 	s:STATE_AL_RIF = {
 		region_state:MOR = {
-			create_pop = { culture = berber size = 2450734 }
-			create_pop = { culture = maghrebi size = 1723722 }
-			create_pop = { culture = spanish size = 993192 }
-			create_pop = { culture = sephardic size = 90290 }
-			create_pop = { culture = french size = 9381 }
-			create_pop = { culture = british size = 9381 }
+			create_pop = { culture = berber size = 2426304 }
+			create_pop = { culture = maghrebi size = 1706539 }
+			create_pop = { culture = spanish size = 983292 }
+			create_pop = { culture = sephardic size = 89390 }
+			create_pop = { culture = french size = 9287 }
+			create_pop = { culture = british size = 9287 }
 		}
 	}
 	s:STATE_ANKARA = {
@@ -186,10 +186,10 @@ POPS = {
 	}
 	s:STATE_BALUCHISTAN = {
 		region_state:PAK = {
-			create_pop = { culture = baluchi size = 4284232 }
-			create_pop = { culture = bedouin size = 682 }
-			create_pop = { culture = lacustrine_bantu size = 155160 }
-			create_pop = { culture = pashtun size = 144927 }
+			create_pop = { culture = baluchi size = 4417104 }
+			create_pop = { culture = bedouin size = 703 }
+			create_pop = { culture = lacustrine_bantu size = 159972 }
+			create_pop = { culture = pashtun size = 149421 }
 		}
 	}
 	s:STATE_BASRA = {
@@ -334,9 +334,9 @@ POPS = {
 	}
 	s:STATE_DONGOLA = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 103156 }
-			create_pop = { culture = beja size = 80673 }
-			create_pop = { culture = sudanese size = 56871 }
+			create_pop = { culture = bedouin size = 12857 }
+			create_pop = { culture = beja size = 10055 }
+			create_pop = { culture = sudanese size = 7088 }
 		}
 		region_state:SUD = {
 			create_pop = { culture = bedouin size = 4288241 }
@@ -346,11 +346,11 @@ POPS = {
 	}
 	s:STATE_EASTERN_HIMALAYAS = {
 		region_state:BHT = {
-			create_pop = { culture = assamese size = 55938 }
-			create_pop = { culture = kachin size = 167703 }
-			create_pop = { culture = naga size = 160362 }
-			create_pop = { culture = nepali size = 319858 }
-			create_pop = { culture = tibetan size = 2414840 }
+			create_pop = { culture = assamese size = 55892 }
+			create_pop = { culture = kachin size = 167563 }
+			create_pop = { culture = naga size = 160228 }
+			create_pop = { culture = nepali size = 319591 }
+			create_pop = { culture = tibetan size = 2412826 }
 		}
 		region_state:BHU = {
 			create_pop = { culture = assamese size = 14338 }
@@ -379,10 +379,10 @@ POPS = {
 	}
 	s:STATE_EGYPTIAN_DESERT = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 68544 }
-			create_pop = { culture = misri size = 82679 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 13671 }
-			create_pop = { culture = sudanese size = 60805 }
+			create_pop = { culture = bedouin size = 68665 }
+			create_pop = { culture = misri size = 82826 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 13696 }
+			create_pop = { culture = sudanese size = 60913 }
 		}
 	}
 	s:STATE_ERITREA = {
@@ -434,10 +434,10 @@ POPS = {
 	}
 	s:STATE_FEZ = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 7387416 }
-			create_pop = { culture = berber size = 5472160 }
-			create_pop = { culture = french size = 547216 }
-			create_pop = { culture = sephardic size = 273608 }
+			create_pop = { culture = maghrebi size = 7313760 }
+			create_pop = { culture = berber size = 5417600 }
+			create_pop = { culture = french size = 541760 }
+			create_pop = { culture = sephardic size = 270880 }
 		}
 	}
 	s:STATE_GREATER_CAUCASUS = {
@@ -543,14 +543,14 @@ POPS = {
 	}
 	s:STATE_INNER_MOROCCO = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 2715191 }
-			create_pop = { culture = berber size = 2069090 }
-			create_pop = { culture = french size = 195433 }
-			create_pop = { culture = sephardic size = 97716 }
-			create_pop = { culture = bambara size = 8294 }
-			create_pop = { culture = bedouin size = 9334 }
-			create_pop = { culture = bidan size = 5050 }
-			create_pop = { culture = haratin size = 692 }
+			create_pop = { culture = maghrebi size = 2688096 }
+			create_pop = { culture = berber size = 2048443 }
+			create_pop = { culture = french size = 193483 }
+			create_pop = { culture = sephardic size = 96741 }
+			create_pop = { culture = bambara size = 8211 }
+			create_pop = { culture = bedouin size = 9241 }
+			create_pop = { culture = bidan size = 5000 }
+			create_pop = { culture = haratin size = 685 }
 		}
 	}
 	s:STATE_IRAKAJEMI = {
@@ -765,16 +765,16 @@ POPS = {
 	}
 	s:STATE_LOWER_EGYPT = {
 		region_state:EGY = {
-			create_pop = { culture = armenian size = 77781 }
-			create_pop = { culture = bedouin size = 313736 }
-			create_pop = { culture = circassian size = 811250 }
-			create_pop = { culture = greek size = 584286 }
-			create_pop = { culture = mashriqi size = 202218 }
-			create_pop = { culture = misri size = 65788354 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 3747217 }
-			create_pop = { culture = sephardic size = 749445 }
-			create_pop = { culture = sudanese size = 2688177 }
-			create_pop = { culture = turkish size = 819138 }
+			create_pop = { culture = armenian size = 77919 }
+			create_pop = { culture = bedouin size = 314291 }
+			create_pop = { culture = circassian size = 812687 }
+			create_pop = { culture = greek size = 585321 }
+			create_pop = { culture = mashriqi size = 202576 }
+			create_pop = { culture = misri size = 65904857 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 3753852 }
+			create_pop = { culture = sephardic size = 750772 }
+			create_pop = { culture = sudanese size = 2692937 }
+			create_pop = { culture = turkish size = 820588 }
 		}
 	}
 	s:STATE_LURISTAN = {
@@ -790,18 +790,18 @@ POPS = {
 	}
 	s:STATE_MARRAKECH = {
 		region_state:MOR = {
-			create_pop = { culture = maghrebi size = 7809534 }
-			create_pop = { culture = berber size = 5784840 }
-			create_pop = { culture = french size = 578484 }
-			create_pop = { culture = sephardic size = 289242 }
+			create_pop = { culture = maghrebi size = 7731666 }
+			create_pop = { culture = berber size = 5727160 }
+			create_pop = { culture = french size = 572716 }
+			create_pop = { culture = sephardic size = 286358 }
 		}
 	}
 	s:STATE_MATRUH = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 125486 }
-			create_pop = { culture = berber size = 34825 }
-			create_pop = { culture = misri size = 176660 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 17729 }
+			create_pop = { culture = bedouin size = 125699 }
+			create_pop = { culture = berber size = 34884 }
+			create_pop = { culture = misri size = 176959 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 17759 }
 		}
 	}
 	s:STATE_MAURITANIA = {
@@ -826,12 +826,12 @@ POPS = {
 	}
 	s:STATE_MIDDLE_EGYPT = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 262527 }
-			create_pop = { culture = misri size = 19012761 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 3548767 }
-			create_pop = { culture = sephardic size = 52467 }
-			create_pop = { culture = sudanese size = 379295 }
-			create_pop = { culture = turkish size = 91383 }
+			create_pop = { culture = bedouin size = 262991 }
+			create_pop = { culture = misri size = 19046394 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 3555045 }
+			create_pop = { culture = sephardic size = 52560 }
+			create_pop = { culture = sudanese size = 379966 }
+			create_pop = { culture = turkish size = 91545 }
 		}
 	}
 	s:STATE_MOSUL = {
@@ -907,12 +907,12 @@ POPS = {
 	}
 	s:STATE_PASHTUNISTAN = {
 		region_state:PAK = {
-			create_pop = { culture = kho religion = animist size = 206194 }
-			create_pop = { culture = kho religion = sunni size = 1135947 }
-			create_pop = { culture = panjabi religion = hindu size = 2319310 }
-			create_pop = { culture = panjabi religion = sikh size = 363512 }
-			create_pop = { culture = panjabi religion = sunni size = 12210927 }
-			create_pop = { culture = pashtun size = 30425410 }
+			create_pop = { culture = kho religion = animist size = 212588 }
+			create_pop = { culture = kho religion = sunni size = 1171168 }
+			create_pop = { culture = panjabi religion = hindu size = 2391223 }
+			create_pop = { culture = panjabi religion = sikh size = 374783 }
+			create_pop = { culture = panjabi religion = sunni size = 12589545 }
+			create_pop = { culture = pashtun size = 31368793 }
 		}
 	}
 	s:STATE_PERSIAN_KURDISTAN = {
@@ -928,12 +928,12 @@ POPS = {
 	}
 	s:STATE_QUETTA = {
 		region_state:PAK = {
-			create_pop = { culture = baluchi size = 645258 }
-			create_pop = { culture = lacustrine_bantu size = 317626 }
-			create_pop = { culture = panjabi size = 55053 }
-			create_pop = { culture = panjabi religion = hindu size = 295383 }
-			create_pop = { culture = pashtun size = 1135233 }
-			create_pop = { culture = sindi size = 229447 }
+			create_pop = { culture = baluchi size = 665257 }
+			create_pop = { culture = lacustrine_bantu size = 327470 }
+			create_pop = { culture = panjabi size = 56759 }
+			create_pop = { culture = panjabi religion = hindu size = 304537 }
+			create_pop = { culture = pashtun size = 1170418 }
+			create_pop = { culture = sindi size = 236558 }
 		}
 	}
 	s:STATE_SAHARA = {
@@ -976,11 +976,11 @@ POPS = {
 	}
 	s:STATE_SINAI = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 1321929 }
-			create_pop = { culture = mashriqi size = 60864 }
-			create_pop = { culture = misri size = 952452 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 103546 }
-			create_pop = { culture = sudanese size = 12009 }
+			create_pop = { culture = bedouin size = 1324249 }
+			create_pop = { culture = mashriqi size = 60970 }
+			create_pop = { culture = misri size = 954123 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 103728 }
+			create_pop = { culture = sudanese size = 12030 }
 		}
 	}
 	s:STATE_SISTAN = {
@@ -1097,11 +1097,11 @@ POPS = {
 	}
 	s:STATE_UPPER_EGYPT = {
 		region_state:EGY = {
-			create_pop = { culture = bedouin size = 1202981 }
-			create_pop = { culture = misri size = 13750679 }
-			create_pop = { culture = misri religion = oriental_orthodox size = 1599122 }
-			create_pop = { culture = sudanese size = 220134 }
-			create_pop = { culture = turkish size = 60284 }
+			create_pop = { culture = bedouin size = 1205111 }
+			create_pop = { culture = misri size = 13775022 }
+			create_pop = { culture = misri religion = oriental_orthodox size = 1601953 }
+			create_pop = { culture = sudanese size = 220524 }
+			create_pop = { culture = turkish size = 60390 }
 		}
 	}
 	s:STATE_URMIA = {
@@ -1141,9 +1141,9 @@ POPS = {
 	}
 	s:STATE_WEST_SAHARA = {
 		region_state:MOR = {
-			create_pop = { culture = berber size = 17419 }
-			create_pop = { culture = bidan size = 84873 }
-			create_pop = { culture = haratin size = 13707 }
+			create_pop = { culture = berber size = 75083 }
+			create_pop = { culture = bidan size = 365833 }
+			create_pop = { culture = haratin size = 59083 }
 		}
 		region_state:SAH = {
 			create_pop = { culture = berber size = 15017 }

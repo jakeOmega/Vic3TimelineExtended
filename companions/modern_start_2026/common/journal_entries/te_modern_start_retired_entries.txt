@@ -757,3 +757,17 @@ REPLACE:je_canada = {
 		always = no
 	}
 }
+
+# Whether socialism comes by reform or revolution. In the first test game it filled the error log: its sums divide by nothing
+REPLACE:je_reform_or_revolution = {
+	icon = "gfx/interface/icons/event_icons/event_revolutionary_flag.dds"
+	group = je_group_socialism
+
+	is_shown_when_inactive = {
+		always = no
+	}
+
+	possible = {
+		always = no
+	}
+}

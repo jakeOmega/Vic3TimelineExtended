@@ -140,3 +140,17 @@ te_modern_start_log_census = {
 		debug_log = "TE_MODERN_START census [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] gdp=[THIS.ScriptValue('te_modern_start_census_gdp')|0] pop=[THIS.ScriptValue('te_modern_start_census_people')|0] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2] wealth=[THIS.ScriptValue('te_modern_start_census_wealth')|2] idle=[THIS.ScriptValue('te_modern_start_census_idle')|3] peasants=[THIS.ScriptValue('te_modern_start_census_peasants')|3] literacy=[THIS.ScriptValue('te_modern_start_census_literacy')|3] poor=[GetTrendValue(THIS.GetCountry.GetAverageSoLLowerTrend)|1] middle=[GetTrendValue(THIS.GetCountry.GetAverageSoLMiddleTrend)|1] rich=[GetTrendValue(THIS.GetCountry.GetAverageSoLUpperTrend)|1]"
 	}
 }
+
+# Any scope: one-party states get their party. The law names it as it is activated, but history activates laws before there are
+# parties or rulers
+te_modern_start_only_party = {
+	every_country = {
+		limit = {
+			has_law = law_type:law_single_party_state
+			NOT = { has_variable = te_modern_start_party_named }
+			ruler ?= { interest_group ?= { has_party = yes } }
+		}
+		set_only_legal_party_from_ig = ruler.interest_group
+		set_variable = te_modern_start_party_named
+	}
+}

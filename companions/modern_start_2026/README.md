@@ -8,7 +8,8 @@ What is in it:
 
 - **Map:** 202 countries by who controlled the land that day, with claims ([docs/map_method.md](docs/map_method.md)).
 - **Governments, laws, technology:** `data/nations/`, drafted from nine kinds of government in `data/law_profiles.csv`, with
-  technology by income. From memory, to be checked country by country.
+  technology by income. From memory, to be checked country by country. The game's "unrecognized" type goes to eleven governments
+  that few others recognize or that fight for the capital; every other country is recognized.
 - **People and buildings:** `data/economy/`. Country totals are the UN's for 2026 and incomes the IMF's; how people spread
   within a country follows the 1946 start. Oil and gold are from memory.
 - **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.

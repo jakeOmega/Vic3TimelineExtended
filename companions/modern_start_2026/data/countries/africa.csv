@@ -26,8 +26,8 @@ GNB,Guinea-Bissau,Bissau-Guinean,recognized,principality,fulbe mande dyula,GUINE
 MRT,Mauritania,Mauritanian,recognized,kingdom,bidan haratin mande,MAURITANIA,94 170 121,,
 GNQ,Equatorial Guinea,Equatorial Guinean,recognized,principality,fang equatorial_bantu bakongo,GABON,200 93 85,,
 GMB,Gambia,Gambian,recognized,city_state,fulbe wolof mande,SENEGAL,69 104 229,,
-MUS,Mauritius,Mauritian,recognized,city_state,,INDIAN_OCEAN_TERRITORY,170 72 151,,
-SYC,Seychelles,Seychellois,recognized,city_state,,INDIAN_OCEAN_TERRITORY,60 200 186,,
+MUS,Mauritius,Mauritian,recognized,city_state,bihari afro_antillean,INDIAN_OCEAN_TERRITORY,170 72 151,,The nearest cultures the game has to Indo-Mauritians and Creoles
+SYC,Seychelles,Seychellois,recognized,city_state,afro_antillean,INDIAN_OCEAN_TERRITORY,60 200 186,,The nearest culture the game has to the Creoles
 CMO,Comoros,Comorian,recognized,city_state,malagasy,SOUTH_MADAGASCAR,85 60 140,,
 CPV,Cape Verde,Cape Verdean,recognized,principality,afro_brazilian,CAPE_VERDE,51 170 54,,
 STP,São Tomé and Príncipe,São Toméan,recognized,city_state,fang equatorial_bantu,SOUTH_CAMEROON,200 110 134,,

@@ -97,8 +97,16 @@ def profiles() -> dict[str, dict[str, str]]:
     return {p: {f"lawgroup_{r['group']}": f"law_{r[p]}" for r in rows} for p in rows[0] if p != "group"}
 
 
+# What a country holds in place of a profile's law whose technology it lacks. The first test game warned of each
+WITHOUT_TECH = {"law_intrusive_surveillance": "law_minimal_privacy_protection", "law_state_controlled_internet": "law_no_internet_policy",
+                "law_unregulated_internet": "law_no_internet_policy",
+                "law_state_sponsored_family_planning": "law_traditional_family_structure"}
+
+
 def nation_laws(row: dict[str, str]) -> dict[str, str]:
-    held = dict(profiles()[row["profile"]])
+    known = nation_techs(row)
+    held = {g: law if set(laws()[law]["unlocking_technologies"]) <= known else WITHOUT_TECH.get(law, law)
+            for g, law in profiles()[row["profile"]].items()}
     for name in build_map.tags(row["laws"]):
         held[laws()[f"law_{name}"]["group"]] = f"law_{name}"
     return held
@@ -176,6 +184,8 @@ def nation_problems(row: dict[str, str]) -> list[str]:
         if missing:
             found.append(f"{tech} needs {', '.join(missing)}")
     found += [f"no interest group {i!r}" for i in build_map.tags(row["ruling"]) if i not in INTEREST_GROUPS]
+    if row["type"] not in ("recognized", "unrecognized"):
+        found.append(f"type {row['type']!r} is not recognized or unrecognized")
     if not row["ruling"]:
         found.append("no ruling interest group")
     if row["election"] and not re.fullmatch(r"20(2[6-9]|3\d)\.\d+\.\d+", row["election"]):
@@ -270,8 +280,8 @@ def render(group: str) -> str:
     lines = [STAMP, "COUNTRIES = {"]
     for row in read_rows("nations", group):
         lines.append(f"\tc:{row['tag']} ?= {{")
-        if row["tag"] in types:
-            lines.append(f"\t\tset_country_type = {types[row['tag']]}")
+        # Vanilla's definitions are those of 1836: colonies, and China and Japan outside the concert of nations
+        lines.append(f"\t\tset_country_type = {types.get(row['tag'], row['type'])}")
         if row["tag"] in capitals():
             lines.append(f"\t\tset_capital = STATE_{capitals()[row['tag']]}")
         known = nation_techs(row)

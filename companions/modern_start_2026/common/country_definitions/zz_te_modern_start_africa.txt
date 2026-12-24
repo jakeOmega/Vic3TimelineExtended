@@ -220,7 +220,7 @@ MUS = { # Mauritius
 	color = { 170 72 151 }
 	country_type = recognized
 	tier = city_state
-	cultures = {  }
+	cultures = { bihari afro_antillean }
 	capital = STATE_INDIAN_OCEAN_TERRITORY
 }
 
@@ -228,7 +228,7 @@ SYC = { # Seychelles
 	color = { 60 200 186 }
 	country_type = recognized
 	tier = city_state
-	cultures = {  }
+	cultures = { afro_antillean }
 	capital = STATE_INDIAN_OCEAN_TERRITORY
 }
 

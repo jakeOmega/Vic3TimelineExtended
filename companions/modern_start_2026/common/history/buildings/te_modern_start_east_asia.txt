@@ -5549,7 +5549,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tea_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 148 region = "STATE_JIANGXI" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 149 region = "STATE_JIANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tea_plantation" "default_labour" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -5557,7 +5557,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_tobacco_plantation"
 				add_ownership = {
-					building = { type = "building_manor_house" country = "c:CHI" levels = 33 region = "STATE_JIANGXI" }
+					building = { type = "building_manor_house" country = "c:CHI" levels = 32 region = "STATE_JIANGXI" }
 				}
 				reserves = 1
 				activate_production_methods = { "automatic_irrigation_building_tobacco_plantation" "electric_rollers" "radio_stations_tobacco" "pm_steam_rail_transport" "pm_hand_harvesting" }
@@ -7633,7 +7633,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:SIA" levels = 200 region = "STATE_NAKHON_RATCHASIMA" }
+					building = { type = "building_financial_district" country = "c:SIA" levels = 199 region = "STATE_NAKHON_RATCHASIMA" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_very_high" "pm_maintenance_light" }
@@ -10254,7 +10254,7 @@ BUILDINGS = {
 			create_building = {
 				building = "building_trade_center"
 				add_ownership = {
-					building = { type = "building_financial_district" country = "c:CHI" levels = 4262 region = "STATE_SHANDONG" }
+					building = { type = "building_financial_district" country = "c:CHI" levels = 4261 region = "STATE_SHANDONG" }
 				}
 				reserves = 1
 				activate_production_methods = { "pm_trade_center" "pm_trade_center_trade_quantity_very_high" "pm_maintenance_light" }

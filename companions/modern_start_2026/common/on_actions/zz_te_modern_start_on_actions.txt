@@ -17,6 +17,7 @@ te_modern_start_opening = {
 		te_modern_start_log_census = yes
 		te_modern_start_people_again = yes
 		te_modern_start_skills_again = yes
+		te_modern_start_only_party = yes
 		# Vanilla's election_contextual_events.4 kills party leaders over 60; its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
@@ -60,11 +61,14 @@ te_modern_start_opening = {
 			limit = {
 				c:USA ?= { has_technology_researched = world_wide_web has_law = law_type:law_private_health_insurance }
 				c:NOR ?= { has_law = law_type:law_monarchy }
+				c:CHI ?= { is_country_type = recognized has_law = law_type:law_council_republic }
+				c:PPU ?= { is_country_type = recognized }
+				any_country = { count >= 202 }
 			}
 			debug_log = "TE_SELF_CHECK OK modern_start_countries date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN modern_start_countries (technology or laws did not load: history/countries failed)"
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_countries (technology, laws or country types did not load, or fewer than 202 countries exist)"
 		}
 		if = {
 			limit = {
@@ -113,6 +117,7 @@ te_modern_start_month = {
 			}
 			set_global_variable = { name = te_modern_start_adopted value = 1 }
 			te_modern_start_power_on = yes
+			te_modern_start_only_party = yes
 			c:AUS ?= { te_mon_effect_union_adopt = yes }
 			c:BEL ?= { te_mon_effect_union_adopt = yes }
 			c:BUL ?= { te_mon_effect_union_adopt = yes }

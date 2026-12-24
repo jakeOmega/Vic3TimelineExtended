@@ -178,7 +178,6 @@ te_modern_start_power_on = {
 	}
 	c:AST ?= {
 		te_activate_production_method = { BUILDING = building_urban_center PM = pm_electric_streetlights }
-		te_activate_production_method = { BUILDING = building_urban_center PM = pm_arcades }
 		te_activate_production_method = { BUILDING = building_arms_industry PM = pm_assembly_lines_building_arms_industry }
 		te_activate_production_method = { BUILDING = building_arms_industry PM = pm_semiautomatic_rifles }
 		te_activate_production_method = { BUILDING = building_art_academy PM = pm_sound_film }
@@ -191,8 +190,6 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_furniture_manufactory PM = pm_assembly_lines_building_furniture_manufactory }
 		te_activate_production_method = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
 		te_activate_production_method = { BUILDING = building_glassworks PM = pm_glassworks_closed_loop_recycling }
-		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
-		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_activate_production_method = { BUILDING = building_logging_camp PM = pm_electric_saw_mills }
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_assembly_lines_building_motor_industry }
 		te_activate_production_method = { BUILDING = building_textile_mill PM = pm_automatic_power_looms }
@@ -1156,7 +1153,6 @@ te_modern_start_power_on = {
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 		te_activate_production_method = { BUILDING = building_railway PM = pm_electric_trains }
-		te_activate_production_method = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:HON ?= {
 		te_activate_production_method = { BUILDING = building_art_academy PM = pm_sound_film }

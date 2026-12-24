@@ -139,8 +139,8 @@ POPS = {
 	}
 	s:STATE_BAHAMAS = {
 		region_state:GBR = {
-			create_pop = { culture = afro_caribbean size = 40420 }
-			create_pop = { culture = british size = 6580 }
+			create_pop = { culture = afro_caribbean size = 40850 }
+			create_pop = { culture = british size = 6650 }
 		}
 		region_state:BAH = {
 			create_pop = { culture = afro_caribbean size = 347354 }
@@ -181,9 +181,9 @@ POPS = {
 	}
 	s:STATE_BERMUDA = {
 		region_state:GBR = {
-			create_pop = { culture = afro_caribbean size = 31752 }
-			create_pop = { culture = british size = 17136 }
-			create_pop = { culture = portuguese size = 1512 }
+			create_pop = { culture = afro_caribbean size = 32130 }
+			create_pop = { culture = british size = 17340 }
+			create_pop = { culture = portuguese size = 1530 }
 		}
 	}
 	s:STATE_BOLIVAR = {
@@ -454,16 +454,16 @@ POPS = {
 	}
 	s:STATE_GUAYANA = {
 		region_state:FRA = {
-			create_pop = { culture = bihari size = 59174 }
-			create_pop = { culture = afro_caribbean size = 73384 }
-			create_pop = { culture = amazonian size = 6092 }
-			create_pop = { culture = portuguese size = 2559 }
-			create_pop = { culture = han size = 1687 }
-			create_pop = { culture = british size = 1024 }
-			create_pop = { culture = afro_antillean size = 6730 }
-			create_pop = { culture = french size = 554 }
-			create_pop = { culture = javan size = 9091 }
-			create_pop = { culture = dutch size = 505 }
+			create_pop = { culture = bihari size = 114079 }
+			create_pop = { culture = afro_caribbean size = 141474 }
+			create_pop = { culture = amazonian size = 11745 }
+			create_pop = { culture = portuguese size = 4934 }
+			create_pop = { culture = han size = 3253 }
+			create_pop = { culture = british size = 1974 }
+			create_pop = { culture = afro_antillean size = 12974 }
+			create_pop = { culture = french size = 1068 }
+			create_pop = { culture = javan size = 17526 }
+			create_pop = { culture = dutch size = 974 }
 		}
 		region_state:GUY = {
 			create_pop = { culture = bihari size = 308528 }
@@ -590,11 +590,11 @@ POPS = {
 	}
 	s:STATE_JAMAICA = {
 		region_state:GBR = {
-			create_pop = { culture = afro_caribbean size = 72675 }
-			create_pop = { culture = bihari size = 1530 }
-			create_pop = { culture = british size = 1148 }
-			create_pop = { culture = han size = 765 }
-			create_pop = { culture = mashriqi size = 382 }
+			create_pop = { culture = afro_caribbean size = 73435 }
+			create_pop = { culture = bihari size = 1546 }
+			create_pop = { culture = british size = 1160 }
+			create_pop = { culture = han size = 773 }
+			create_pop = { culture = mashriqi size = 386 }
 		}
 		region_state:JAM = {
 			create_pop = { culture = afro_caribbean size = 2693820 }
@@ -1258,8 +1258,8 @@ POPS = {
 	}
 	s:STATE_SOUTH_ATLANTIC_ISLANDS = {
 		region_state:GBR = {
-			create_pop = { culture = british size = 4360 }
-			create_pop = { culture = afro_caribbean size = 6540 }
+			create_pop = { culture = british size = 4400 }
+			create_pop = { culture = afro_caribbean size = 6600 }
 		}
 	}
 	s:STATE_SOUTH_CAROLINA = {
@@ -1378,67 +1378,67 @@ POPS = {
 	}
 	s:STATE_WEST_INDIES = {
 		region_state:GBR = {
-			create_pop = { culture = afro_caribbean size = 92126 }
-			create_pop = { culture = bihari size = 22148 }
-			create_pop = { culture = british size = 2837 }
-			create_pop = { culture = portuguese size = 855 }
-			create_pop = { culture = han size = 1135 }
-			create_pop = { culture = afro_antillean size = 39675 }
-			create_pop = { culture = french size = 1725 }
-			create_pop = { culture = caribeno size = 267 }
-			create_pop = { culture = cm_american size = 133 }
-			create_pop = { culture = danish size = 80 }
-			create_pop = { culture = north_andean size = 5946 }
-			create_pop = { culture = afro_caribeno size = 11861 }
-			create_pop = { culture = spanish size = 69 }
-			create_pop = { culture = amazonian size = 69 }
-			create_pop = { culture = cariban size = 69 }
-			create_pop = { culture = guajiro size = 69 }
-			create_pop = { culture = dutch size = 1150 }
-			create_pop = { culture = sephardic size = 144 }
-			create_pop = { culture = javan size = 144 }
+			create_pop = { culture = afro_caribbean size = 28072 }
+			create_pop = { culture = bihari size = 6749 }
+			create_pop = { culture = british size = 864 }
+			create_pop = { culture = portuguese size = 260 }
+			create_pop = { culture = han size = 346 }
+			create_pop = { culture = afro_antillean size = 12089 }
+			create_pop = { culture = french size = 526 }
+			create_pop = { culture = caribeno size = 81 }
+			create_pop = { culture = cm_american size = 41 }
+			create_pop = { culture = danish size = 24 }
+			create_pop = { culture = north_andean size = 1812 }
+			create_pop = { culture = afro_caribeno size = 3614 }
+			create_pop = { culture = spanish size = 21 }
+			create_pop = { culture = amazonian size = 21 }
+			create_pop = { culture = cariban size = 21 }
+			create_pop = { culture = guajiro size = 21 }
+			create_pop = { culture = dutch size = 350 }
+			create_pop = { culture = sephardic size = 44 }
+			create_pop = { culture = javan size = 44 }
 		}
 		region_state:FRA = {
-			create_pop = { culture = afro_caribbean size = 163326 }
-			create_pop = { culture = bihari size = 39265 }
-			create_pop = { culture = british size = 5029 }
-			create_pop = { culture = portuguese size = 1515 }
-			create_pop = { culture = han size = 2011 }
-			create_pop = { culture = afro_antillean size = 70338 }
-			create_pop = { culture = french size = 3058 }
-			create_pop = { culture = caribeno size = 473 }
-			create_pop = { culture = cm_american size = 237 }
-			create_pop = { culture = danish size = 142 }
-			create_pop = { culture = north_andean size = 10541 }
-			create_pop = { culture = afro_caribeno size = 21028 }
-			create_pop = { culture = spanish size = 122 }
-			create_pop = { culture = amazonian size = 122 }
-			create_pop = { culture = cariban size = 122 }
-			create_pop = { culture = guajiro size = 122 }
-			create_pop = { culture = dutch size = 2039 }
-			create_pop = { culture = sephardic size = 255 }
-			create_pop = { culture = javan size = 255 }
+			create_pop = { culture = afro_caribbean size = 372587 }
+			create_pop = { culture = bihari size = 89573 }
+			create_pop = { culture = british size = 11472 }
+			create_pop = { culture = portuguese size = 3457 }
+			create_pop = { culture = han size = 4589 }
+			create_pop = { culture = afro_antillean size = 160460 }
+			create_pop = { culture = french size = 6977 }
+			create_pop = { culture = caribeno size = 1080 }
+			create_pop = { culture = cm_american size = 540 }
+			create_pop = { culture = danish size = 324 }
+			create_pop = { culture = north_andean size = 24047 }
+			create_pop = { culture = afro_caribeno size = 47971 }
+			create_pop = { culture = spanish size = 278 }
+			create_pop = { culture = amazonian size = 278 }
+			create_pop = { culture = cariban size = 278 }
+			create_pop = { culture = guajiro size = 278 }
+			create_pop = { culture = dutch size = 4651 }
+			create_pop = { culture = sephardic size = 581 }
+			create_pop = { culture = javan size = 581 }
 		}
 		region_state:NET = {
-			create_pop = { culture = afro_caribbean size = 247490 }
-			create_pop = { culture = bihari size = 59499 }
-			create_pop = { culture = british size = 7620 }
-			create_pop = { culture = portuguese size = 2296 }
-			create_pop = { culture = han size = 3048 }
-			create_pop = { culture = afro_antillean size = 106585 }
-			create_pop = { culture = french size = 4634 }
-			create_pop = { culture = caribeno size = 717 }
-			create_pop = { culture = cm_american size = 359 }
-			create_pop = { culture = danish size = 215 }
-			create_pop = { culture = north_andean size = 15973 }
-			create_pop = { culture = afro_caribeno size = 31865 }
-			create_pop = { culture = spanish size = 185 }
-			create_pop = { culture = amazonian size = 185 }
-			create_pop = { culture = cariban size = 185 }
-			create_pop = { culture = guajiro size = 185 }
-			create_pop = { culture = dutch size = 3089 }
-			create_pop = { culture = sephardic size = 386 }
-			create_pop = { culture = javan size = 386 }
+			create_pop = { culture = afro_caribbean size = 176086 }
+			create_pop = { culture = bihari size = 42333 }
+			create_pop = { culture = british size = 5422 }
+			create_pop = { culture = portuguese size = 1634 }
+			create_pop = { culture = han size = 2169 }
+			create_pop = { culture = afro_antillean size = 75834 }
+			create_pop = { culture = french size = 3297 }
+			create_pop = { culture = caribeno size = 510 }
+			create_pop = { culture = cm_american size = 255 }
+			create_pop = { culture = danish size = 153 }
+			create_pop = { culture = north_andean size = 11364 }
+			create_pop = { culture = afro_caribeno size = 22671 }
+			create_pop = { culture = spanish size = 131 }
+			create_pop = { culture = amazonian size = 131 }
+			create_pop = { culture = cariban size = 131 }
+			create_pop = { culture = guajiro size = 131 }
+			create_pop = { culture = dutch size = 2198 }
+			create_pop = { culture = sephardic size = 275 }
+			create_pop = { culture = javan size = 275 }
 		}
 		region_state:USA = {
 			create_pop = { culture = afro_caribbean size = 42771 }

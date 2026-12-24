@@ -93,6 +93,20 @@ class ModernStartTest(unittest.TestCase):
         for state, tag in re.findall(r"s:STATE_(\w+)\.region_state:(\w+)", text):
             self.assertIn(tag, self.owners[state])
 
+    def test_no_country_is_left_a_decentralized_nation(self):
+        """The first test game left nine out of every_country, because vanilla's definitions made them tribes."""
+        kinds = {}
+        for path in sorted((MOD / "common" / "country_definitions").glob("*.txt")):
+            for tag, body in re.findall(r"^(?:REPLACE:)?([A-Z0-9]{3}) = \{(.*?)^\}", path.read_text(encoding="utf-8-sig"), re.M | re.S):
+                kinds[tag] = re.search(r"country_type = (\w+)", body)[1]
+                self.assertRegex(body, r"cultures = \{ \w", tag)
+        for tag in ("FJI", "MCR", "MOS", "NRU", "PPU", "SAH", "TNG", "TSW", "VNT"):
+            self.assertEqual("recognized", kinds.get(tag), tag)
+        self.assertNotIn("decentralized", kinds.values())
+
+    def test_no_law_comes_before_its_technology(self):
+        self.assertEqual([], self.tools["build_people"].early_laws())
+
     def test_vanilla_history_is_dropped(self):
         meta = json.loads((MOD / ".metadata" / "metadata.json").read_text(encoding="utf-8-sig"))
         dropped = set(meta["game_custom_data"]["replace_paths"])
