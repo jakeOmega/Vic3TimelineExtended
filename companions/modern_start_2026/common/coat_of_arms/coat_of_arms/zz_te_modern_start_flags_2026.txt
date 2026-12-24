@@ -24,7 +24,7 @@ AFC = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_cd.dds"
+		texture = "te_modern_start_flag_cd_marked.dds"
 	}
 }
 
@@ -636,7 +636,7 @@ HOU = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_ye.dds"
+		texture = "te_modern_start_flag_ye_marked.dds"
 	}
 }
 
@@ -708,7 +708,7 @@ LBE = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_ly.dds"
+		texture = "te_modern_start_flag_ly_marked.dds"
 	}
 }
 
@@ -1050,7 +1050,7 @@ RSF = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_sd.dds"
+		texture = "te_modern_start_flag_sd_marked.dds"
 	}
 }
 
@@ -1086,7 +1086,7 @@ SDF = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_sy.dds"
+		texture = "te_modern_start_flag_north_east_syria.dds"
 	}
 }
 
@@ -1401,7 +1401,7 @@ UWS = {
 	color1 = "white"
 
 	textured_emblem = {
-		texture = "te_modern_start_flag_mm.dds"
+		texture = "te_modern_start_flag_mm_marked.dds"
 	}
 }
 

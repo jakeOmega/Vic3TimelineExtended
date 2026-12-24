@@ -2,7 +2,8 @@
 
 `data/flags/flags.csv` says, for each country, which coats of arms to write and which picture they show. A picture is a
 two-letter country code of the flag-icons package (MIT license, https://github.com/lipis/flag-icons) or an .svg file in
-`data/flags/`, drawn for this mod. The countries that aren't in the table keep vanilla's flag, which is today's.
+`data/flags/`, drawn for this mod. `+marked` after a code puts a purple border around the flag, for a government whose
+rival flies the same one. The countries that aren't in the table keep vanilla's flag, which is today's.
 
 Usage, from anywhere in the repository:
     python3 companions/modern_start_2026/tools/build_flags.py                 # the coats of arms only
@@ -24,6 +25,7 @@ MOD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(MOD, "data", "flags")
 TEXTURES = os.path.join(MOD, "gfx", "coat_of_arms", "textured_emblems")
 SCRIPT = os.path.join(MOD, "common", "coat_of_arms", "coat_of_arms", "zz_te_modern_start_flags_2026.txt")
+BORDER = ("#7b2d8e", 0.11), ("white", 0.02)  # color and width, as a share of the height; no flag of 2026 has the purple
 SIZE = (384, 256)  # two to three, like vanilla's textured emblems, at half their size
 
 
@@ -33,7 +35,7 @@ def read_flags() -> list[dict[str, str]]:
 
 
 def texture(picture: str) -> str:
-    return f"te_modern_start_flag_{picture.removesuffix('.svg')}.dds"
+    return f"te_modern_start_flag_{picture.removesuffix('.svg').replace('+', '_')}.dds"
 
 
 def script(rows: list[dict[str, str]]) -> str:
@@ -46,7 +48,7 @@ def script(rows: list[dict[str, str]]) -> str:
     return "\n".join(out) + "\n"
 
 
-def draw(source: str) -> bytes:
+def draw(source: str, marked: bool = False) -> bytes:
     """The picture as a DXT5 texture with every smaller size after it, laid out like vanilla's."""
     import resvg_py
     from PIL import Image
@@ -61,6 +63,13 @@ def draw(source: str) -> bytes:
     png = bytes(resvg_py.svg_to_bytes(svg_string=svg.replace(root, stretched, 1)))
     image = Image.open(io.BytesIO(png)).convert("RGBA")
     image = Image.alpha_composite(Image.new("RGBA", image.size, "white"), image)
+    if marked:
+        frame, inset = Image.new("RGBA", image.size), 0
+        for color, share in BORDER:
+            frame.paste(color, (inset, inset, size[0] - inset, size[1] - inset))
+            inset += round(share * size[1])
+        frame.paste(image.resize((size[0] - 2 * inset, size[1] - 2 * inset), Image.Resampling.LANCZOS), (inset, inset))
+        image = frame
     header, levels = b"", []
     width, height = SIZE
     while True:
@@ -96,10 +105,11 @@ def main() -> None:
         os.makedirs(TEXTURES, exist_ok=True)
         wanted = {row["picture"] for row in rows}
         for picture in sorted(wanted):
-            source = (os.path.join(DATA, picture) if picture.endswith(".svg")
-                      else os.path.join(args.icons, "flags", "4x3", f"{picture}.svg"))
+            name, _, mark = picture.partition("+")
+            source = (os.path.join(DATA, name) if name.endswith(".svg")
+                      else os.path.join(args.icons, "flags", "4x3", f"{name}.svg"))
             with open(os.path.join(TEXTURES, texture(picture)), "wb") as fh:
-                fh.write(draw(source))
+                fh.write(draw(source, mark == "marked"))
         for name in set(os.listdir(TEXTURES)) - {texture(picture) for picture in wanted}:
             os.remove(os.path.join(TEXTURES, name))
     print(f"{len(rows)} countries, {sum(len(row['coats_of_arms'].split()) for row in rows)} coats of arms")
