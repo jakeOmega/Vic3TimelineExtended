@@ -54,16 +54,18 @@ def mask(text: str) -> str:
     return "".join(out)
 
 
+_BRACE = re.compile(r"[{}]")
+
+
 def close_brace(masked: str, open_pos: int) -> int:
     depth = 0
-    for i in range(open_pos, len(masked)):
-        ch = masked[i]
-        if ch == "{":
+    for m in _BRACE.finditer(masked, open_pos):
+        if m.group() == "{":
             depth += 1
-        elif ch == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return i
+                return m.start()
     raise ValueError("unbalanced braces")
 
 

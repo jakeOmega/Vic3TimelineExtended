@@ -355,8 +355,8 @@ day or something"):
 | Event | Python | Jobs | Tests |
 |---|---|---|---|
 | A pull request | 3.12, and 3.11 to byte-compile (`compile311`) | Checks (python, content, audits, docs) and the unit tests in four parts, side by side | The daily tier only where the pull request's diff (`--base HEAD^1`) reaches it |
-| A push to `main`, a run started by hand | 3.11 and 3.12 | Checks, one job per version, and the unit tests in two parts per version | Everything (`--daily`) |
-| The daily run, 10:23 UTC on `main` | 3.11 and 3.12 | The same, and on a failure or a timeout a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
+| A push to `main` | 3.12, and 3.11 to byte-compile | Checks, and the unit tests in two parts | Everything (`--daily`) |
+| The daily run, 10:23 UTC on `main`, and a run started by hand | 3.11 and 3.12 | The same for each version, and, when the daily run fails or times out, a job that opens the issue "CI: the daily run failed", or comments on the open one | Everything (`--daily`) |
 
 **The daily tier** is `scripts/preflight.py`'s `DAILY_TESTS`: test files, or single tests (`test_x.py::Class::test_y`),
 that are slow and that ordinary pull requests rarely break. Each entry says why and names the paths it reads (`reads`).
@@ -366,8 +366,8 @@ that guards what the engine accepts in silence and content commonly gets wrong (
 scope errors) never belongs there: that is the audits' and the pull request's work. `test_preflight.py` fails on an
 entry whose file, class or test is gone, since `--deselect` ignores an unknown id.
 
-What a pull request can now break without its CI noticing, until the next push to `main` or the daily run: a daily-tier
-test, through a file its `reads` don't name; and what Python 3.11 rejects only at run time (a 3.12-only library call,
+What a pull request can now break without its CI noticing, until the next push to `main`: a daily-tier
+test, through a file its `reads` don't name; and until the daily run: what Python 3.11 rejects only at run time (a 3.12-only library call,
 a float that differs in its last place). 3.11's syntax errors fail the pull request's `compile311`. A failure there reads as a failure of `main`,
 not of the pull request that caused it: find the cause in the commits since the last green run.
 
@@ -401,6 +401,14 @@ Cache what a test helper parses when tests call it in a loop. `test_demographics
 about 2 MB of script for every `_Engine`, and some tests build one per loop pass: about 700 s of the Demographics
 tests' 900, two fifths of the suite. Its cache keys each file's parse on (path, mtime, size) and hands each caller a new
 dict (2026-10-27).
+
+What made a dozen other files slow (2026-12-24, about 2,000 s of the suite's 8,000), each a line or two to avoid:
+- a slow search run over every script file when a plain `if "te_pa_world_factor_value" in text` rules out nearly all;
+- a failure message (`f"{path.relative_to(ROOT)}:{n}"`) built for each of a million lines rather than on a hit;
+- arguments put into a callee's body before looking in the memo that already had the answer;
+- `re.search(rf"...{re.escape(key)}...")` in a loop over names: compile one alternation, or test with `in` first;
+- braces matched character by character: `re.compile(r"[{}]").finditer` is about ten times as fast.
+`.venv/bin/python -m cProfile -o out.p -m pytest -q test_x.py` shows which it is.
 
 **The garbage collector runs less often in tests, and not at all inside an audit** (`conftest.py`'s `gc.set_threshold`,
 `audit_common.cli_main`): its passes over the parsed trees were an eighth of the suite's time and half of

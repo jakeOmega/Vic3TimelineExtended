@@ -384,8 +384,8 @@ class DiversifyTest(unittest.TestCase):
         for folder in ("common", "events"):
             for path in sorted((ROOT / folder).rglob("*.txt")):
                 for n, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
-                    code = line.split("#", 1)[0]
-                    self.assertIsNone(call.search(code), f"{path.relative_to(ROOT)}:{n}: {line.strip()}")
+                    if call.search(line.split("#", 1)[0]):
+                        self.fail(f"{path.relative_to(ROOT)}:{n}: {line.strip()}")
 
     def test_full_means_every_funds_holding(self):
         full = block(self.triggers, "te_pa_dv_full")
