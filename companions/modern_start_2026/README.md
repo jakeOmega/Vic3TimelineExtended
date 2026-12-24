@@ -1,15 +1,18 @@
 # 2026 start (companion mod): phase 2, a rough world
 
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. It opens the campaign on January 1, 2026. This is
-a skeleton to load and test, not yet a start to play: nobody holds office by name, most laws and technology are first drafts,
-and the economy has not been tuned in the game.
+a skeleton to load and test, not yet a start to play: technology is a first draft and the economy has not been tuned in the game.
 
 What is in it:
 
 - **Map:** 202 countries by who controlled the land that day, with claims ([docs/map_method.md](docs/map_method.md)).
-- **Governments, laws, technology:** `data/nations/`, drafted from nine kinds of government in `data/law_profiles.csv`, with
-  technology by income. From memory, to be checked country by country. The game's "unrecognized" type goes to eleven governments
-  that few others recognize or that fight for the capital; every other country is recognized.
+- **Governments, laws, technology:** `data/nations/`, from nine kinds of government in `data/law_profiles.csv` and published
+  ratings, by one rule for every country ([docs/governments_method.md](docs/governments_method.md)), with technology by income.
+  The game's "unrecognized" type goes to eleven governments that few others recognize or that fight for the capital; every other
+  country is recognized.
+- **Leaders:** `data/leaders/`, the 369 people who were head of state, head of government or heir that day, by one written rule
+  ([docs/leaders_method.md](docs/leaders_method.md)). No event says or does anything in their name.
+- **Flags:** `data/flags/`, 135 flags that vanilla lacks or has in an older version, drawn by `tools/build_flags.py`.
 - **People and buildings:** `data/economy/`. Country totals are the UN's for 2026 and incomes the IMF's; how people spread
   within a country follows the 1946 start. Oil and gold are from memory.
 - **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.

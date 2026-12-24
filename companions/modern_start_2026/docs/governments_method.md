@@ -1,0 +1,48 @@
+# How the 2026 governments and laws are set
+
+The rules behind the `profile`, `laws`, `ruling`, `election` and `sources` columns of `data/nations/`. One rule decides each law
+for every country, from published ratings rather than anyone's view of it. `data/government_ratings.csv` holds the ratings and
+`data/sources/` the links. The `military` column belongs to the armed forces work and isn't covered here.
+
+## Kind of government
+
+| Profile | Who gets it |
+|---|---|
+| `liberal_democracy` | V-Dem calls it a liberal democracy, or an electoral democracy that is in the EU or an advanced economy (IMF) |
+| `dominant_party` | Freedom House rates it Not Free, unless the last election changed who governs (Iraq, Thailand) |
+| `developing_democracy` | Every other elected government |
+| One-party profiles | The constitution names a leading party: China, Laos and Vietnam with a market economy; Eritrea, Cuba and North Korea with a planned one |
+| `military_rule` | A coup or an army government with no national election since: Mali, Niger, Sudan, Guinea, Burkina Faso, Myanmar, Libya's Benghazi government, Madagascar, Guinea-Bissau |
+| `ruling_monarchy`, `theocracy`, `breakaway` | The monarch or the clergy govern; or an armed movement governs land it holds |
+
+Governments with no national vote behind them (Haiti, the Tripoli government of Libya, South Sudan, Somalia, Syria, Yemen, Palestine) have
+an oligarchy.
+
+## Laws
+
+| Law | Rule |
+|---|---|
+| Republic or monarchy | As the constitution says. Parliamentary republics follow Wikipedia's list, plus those whose president is chosen by parliament (Botswana, Kiribati and South Africa among them). Semi-presidential states count as presidential |
+| Religion | Secular state: total separation. State atheism: China, Vietnam, North Korea. Official Islam under a monarchy that isn't Free: People of the Book. Theocracies: state religion. Otherwise freedom of conscience |
+| Regions | Federations are federal; Spain and the United Kingdom are devolved |
+| Army | Conscription in force: mass conscription. Otherwise a professional army |
+| Speech | V-Dem's freedom of expression: 0.70 and Freedom House's Free, protected speech; 0.50, right of assembly; 0.25, censorship; lower, outlawed dissent. Small states that V-Dem leaves out go by Freedom House |
+| Women | The World Bank's Women, Business and the Law score: 80, protected class; 45, women's suffrage; 10, women own property; lower, no women's rights |
+| LGBTQ people | Criminalized: active persecution. Marriage, adoption, full protection from discrimination and gender recognition: full equality. Marriage, or a civil union with full protection: comprehensive protections. One of the two, or EU employment law: basic protections. Otherwise legal limbo. A country without the technology gets the nearest law it can have |
+| Next election | The next national vote that decides who governs, on its real date. A date known only by month is set to the 15th. Blank where no vote is due |
+
+`ruling` names the interest group of the person who governs, from the leaders' table, and a partner. Parties and party leaders
+wait for the main mod's new party setup.
+
+# Flags and names
+
+`data/flags/flags.csv` lists the 135 countries whose flag vanilla lacks (74 of them) or has in another or older version.
+`tools/build_flags.py` draws them. Most come from [flag-icons](https://github.com/lipis/flag-icons) 7.9.0, under the MIT license
+(`data/flags/LICENSE-flag-icons`), stretched slightly to the shape of the game's flags. Five are drawn for this mod.
+
+- **The flag is the one the government flew that day.** Governments that claim a whole country fly its flag, so Yemen, Libya,
+  Sudan, Syria and the Democratic Republic of the Congo each share theirs with a rival. Wa State has Myanmar's, because no description of its own flag was
+  found.
+- **A change of law keeps today's flag** for a republic, a dictatorship or an oligarchy. A communist, fascist or restored royal
+  government still gets vanilla's flag.
+- Names that vanilla ties to a form of government read as the country is called today (`te_modern_start_nations_names_l_english.yml`).
