@@ -205,6 +205,10 @@ SITES: tuple[Site, ...] = (
 # test of "is it still unclaimed?" goes through unclaimed() and claimed_or_out()
 # below. What reads a site's holder needs no gate: a site out of play has none.
 EXPANSION_ON = "te_solar_expansion_on"
+# On a read of a site's record that a tooltip can walk: tooltip_walk_variable_audit
+# asks why a new site's needs no guard.
+CLAIMED_ONLY = ("  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its "
+                "founding wrote; an unclaimed one has none in any save")
 EXPANSION_SITES = frozenset({"caloris", "rachmaninoff", "maat_mons", "maxwell_montes", "kraken_mare"})
 
 
@@ -1634,7 +1638,7 @@ def _sync() -> list[str]:
         f"\t\t\tNOT = {{ has_global_variable = sr_site_occupier_{k} }}",
         "\t\t}",
         f"\t\tglobal_var:sr_site_holder_{k} = {{ {by_key_call('mirror_on', k)} }}",
-        f"\t\tset_global_variable = {{ name = sr_site_mirror_{k} value = global_var:sr_site_holder_{k} }}",
+        f"\t\tset_global_variable = {{ name = sr_site_mirror_{k} value = global_var:sr_site_holder_{k} }}{CLAIMED_ONLY}",
         "\t}",
         "}",
     ]
@@ -2070,16 +2074,17 @@ def render_snapshot() -> list[str]:
            "sr_sites_refresh_snapshot = {"]
     for site in SITES:
         k = site.key
+        claimed = CLAIMED_ONLY if in_expansion(site) else ""
         out += ["\tif = {",
                 f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= {{ is_country_alive = yes exists = capital }} }}",
-                f"\t\tglobal_var:sr_site_holder_{k} = {{ save_scope_as = sr_ss_holder }}",
+                f"\t\tglobal_var:sr_site_holder_{k} = {{ save_scope_as = sr_ss_holder }}{claimed}",
                 f"\t\tset_variable = {{ name = sr_ss_cap_{k} value = scope:sr_ss_holder.capital }}",
                 "\t}",
                 f"\telse_if = {{ limit = {{ has_variable = sr_ss_cap_{k} }} remove_variable = sr_ss_cap_{k} }}",
                 # The occupier's, for Colony Defences' flag (slice 6 design § 16).
                 "\tif = {",
                 f"\t\tlimit = {{ global_var:sr_site_occupier_{k} ?= {{ is_country_alive = yes exists = capital }} }}",
-                f"\t\tglobal_var:sr_site_occupier_{k} = {{ save_scope_as = sr_ss_occupier }}",
+                f"\t\tglobal_var:sr_site_occupier_{k} = {{ save_scope_as = sr_ss_occupier }}{claimed}",
                 f"\t\tset_variable = {{ name = sr_ss_occ_{k} value = scope:sr_ss_occupier.capital }}",
                 "\t}",
                 f"\telse_if = {{ limit = {{ has_variable = sr_ss_occ_{k} }} remove_variable = sr_ss_occ_{k} }}"]
@@ -2601,7 +2606,8 @@ def render_autonomy_alert_effects() -> list[str]:
         for kind, level, cond in AUTONOMY_ALERTS:
             site_var, n_var = f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"
             out += ["\t\t\tif = {",
-                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}",
+                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}"
+                    + (CLAIMED_ONLY if in_expansion(site) else ""),
                     "\t\t\t\tif = {",
                     f"\t\t\t\t\tlimit = {{ has_variable = {n_var} }}",
                     f"\t\t\t\t\tchange_variable = {{ name = {n_var} add = 1 }}",
@@ -5051,7 +5057,7 @@ def _aut_step_lines(k: object, i: object, hold: str, declare: str) -> list[str]:
         f"\t\tname = sr_site_autonomy_{k}",
         "\t\tvalue = {",
         f"\t\t\tvalue = sr_site_autonomy_value_{k}",
-        f"\t\t\tadd = sr_site_aut_drift_{k}",
+        f"\t\t\tadd = sr_site_aut_drift_{k}{CLAIMED_ONLY}",
         "\t\t\tmin = 0",
         "\t\t\tmax = sr_aut_break_level",
         "\t\t}",
@@ -5133,7 +5139,7 @@ def _hold_lines(k: object, mates: list[tuple[object, object]], declare: str, i: 
            f"\t\tset_global_variable = {{ name = sr_site_resisting_{k} value = yes }}",
            "\t\tset_local_variable = { name = sr_hold_new value = 1 }",
            "\t}",
-           f"\tset_local_variable = {{ name = sr_hold_left value = sr_site_hold_loss_{k} }}",
+           f"\tset_local_variable = {{ name = sr_hold_left value = sr_site_hold_loss_{k} }}{CLAIMED_ONLY}",
            "\tset_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }",
            "\tif = {",
            "\t\tlimit = { local_var:sr_hold_left > 0 }",

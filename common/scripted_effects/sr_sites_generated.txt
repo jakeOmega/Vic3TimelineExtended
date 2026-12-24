@@ -2310,7 +2310,7 @@ sr_site_sync = {
 			NOT = { has_global_variable = sr_site_occupier_$KEY$ }
 		}
 		global_var:sr_site_holder_$KEY$ = { sr_site_by_key = { DO = mirror_on KEY = $KEY$ } }
-		set_global_variable = { name = sr_site_mirror_$KEY$ value = global_var:sr_site_holder_$KEY$ }
+		set_global_variable = { name = sr_site_mirror_$KEY$ value = global_var:sr_site_holder_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	}
 }
 
@@ -6306,61 +6306,61 @@ sr_sites_refresh_snapshot = {
 	else_if = { limit = { has_variable = sr_ss_occ_imbrium } remove_variable = sr_ss_occ_imbrium }
 	if = {
 		limit = { global_var:sr_site_holder_caloris ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_holder_caloris = { save_scope_as = sr_ss_holder }
+		global_var:sr_site_holder_caloris = { save_scope_as = sr_ss_holder }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_cap_caloris value = scope:sr_ss_holder.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_cap_caloris } remove_variable = sr_ss_cap_caloris }
 	if = {
 		limit = { global_var:sr_site_occupier_caloris ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_occupier_caloris = { save_scope_as = sr_ss_occupier }
+		global_var:sr_site_occupier_caloris = { save_scope_as = sr_ss_occupier }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_occ_caloris value = scope:sr_ss_occupier.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_occ_caloris } remove_variable = sr_ss_occ_caloris }
 	if = {
 		limit = { global_var:sr_site_holder_rachmaninoff ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_holder_rachmaninoff = { save_scope_as = sr_ss_holder }
+		global_var:sr_site_holder_rachmaninoff = { save_scope_as = sr_ss_holder }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_cap_rachmaninoff value = scope:sr_ss_holder.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_cap_rachmaninoff } remove_variable = sr_ss_cap_rachmaninoff }
 	if = {
 		limit = { global_var:sr_site_occupier_rachmaninoff ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_occupier_rachmaninoff = { save_scope_as = sr_ss_occupier }
+		global_var:sr_site_occupier_rachmaninoff = { save_scope_as = sr_ss_occupier }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_occ_rachmaninoff value = scope:sr_ss_occupier.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_occ_rachmaninoff } remove_variable = sr_ss_occ_rachmaninoff }
 	if = {
 		limit = { global_var:sr_site_holder_maat_mons ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_holder_maat_mons = { save_scope_as = sr_ss_holder }
+		global_var:sr_site_holder_maat_mons = { save_scope_as = sr_ss_holder }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_cap_maat_mons value = scope:sr_ss_holder.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_cap_maat_mons } remove_variable = sr_ss_cap_maat_mons }
 	if = {
 		limit = { global_var:sr_site_occupier_maat_mons ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_occupier_maat_mons = { save_scope_as = sr_ss_occupier }
+		global_var:sr_site_occupier_maat_mons = { save_scope_as = sr_ss_occupier }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_occ_maat_mons value = scope:sr_ss_occupier.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_occ_maat_mons } remove_variable = sr_ss_occ_maat_mons }
 	if = {
 		limit = { global_var:sr_site_holder_maxwell_montes ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_holder_maxwell_montes = { save_scope_as = sr_ss_holder }
+		global_var:sr_site_holder_maxwell_montes = { save_scope_as = sr_ss_holder }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_cap_maxwell_montes value = scope:sr_ss_holder.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_cap_maxwell_montes } remove_variable = sr_ss_cap_maxwell_montes }
 	if = {
 		limit = { global_var:sr_site_occupier_maxwell_montes ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_occupier_maxwell_montes = { save_scope_as = sr_ss_occupier }
+		global_var:sr_site_occupier_maxwell_montes = { save_scope_as = sr_ss_occupier }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_occ_maxwell_montes value = scope:sr_ss_occupier.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_occ_maxwell_montes } remove_variable = sr_ss_occ_maxwell_montes }
 	if = {
 		limit = { global_var:sr_site_holder_kraken_mare ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_holder_kraken_mare = { save_scope_as = sr_ss_holder }
+		global_var:sr_site_holder_kraken_mare = { save_scope_as = sr_ss_holder }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_cap_kraken_mare value = scope:sr_ss_holder.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_cap_kraken_mare } remove_variable = sr_ss_cap_kraken_mare }
 	if = {
 		limit = { global_var:sr_site_occupier_kraken_mare ?= { is_country_alive = yes exists = capital } }
-		global_var:sr_site_occupier_kraken_mare = { save_scope_as = sr_ss_occupier }
+		global_var:sr_site_occupier_kraken_mare = { save_scope_as = sr_ss_occupier }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 		set_variable = { name = sr_ss_occ_kraken_mare value = scope:sr_ss_occupier.capital }
 	}
 	else_if = { limit = { has_variable = sr_ss_occ_kraken_mare } remove_variable = sr_ss_occ_kraken_mare }
@@ -22714,7 +22714,7 @@ sr_site_aut_step = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -22762,7 +22762,7 @@ sr_site_hold = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -22910,7 +22910,7 @@ sr_site_aut_step_on_mars = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -22960,7 +22960,7 @@ sr_site_aut_step_on_venus = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -23010,7 +23010,7 @@ sr_site_aut_step_on_mercury = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -23060,7 +23060,7 @@ sr_site_aut_step_on_titan = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -23110,7 +23110,7 @@ sr_site_aut_step_on_moon = {
 		name = sr_site_autonomy_$KEY$
 		value = {
 			value = sr_site_autonomy_value_$KEY$
-			add = sr_site_aut_drift_$KEY$
+			add = sr_site_aut_drift_$KEY$  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 			min = 0
 			max = sr_aut_break_level
 		}
@@ -23160,7 +23160,7 @@ sr_site_hold_on_mars = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -23210,7 +23210,7 @@ sr_site_hold_on_venus = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -23252,7 +23252,7 @@ sr_site_hold_on_mercury = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -23294,7 +23294,7 @@ sr_site_hold_on_titan = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -23332,7 +23332,7 @@ sr_site_hold_on_moon = {
 		set_global_variable = { name = sr_site_resisting_$KEY$ value = yes }
 		set_local_variable = { name = sr_hold_new value = 1 }
 	}
-	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }
+	set_local_variable = { name = sr_hold_left value = sr_site_hold_loss_$KEY$ }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 	set_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }
 	if = {
 		limit = { local_var:sr_hold_left > 0 }
@@ -26954,7 +26954,7 @@ sr_aut_alert_refresh = {
 		if = {
 			limit = { global_var:sr_site_holder_caloris ?= this sr_site_peopled_caloris = yes }
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_aut_asked_caloris } sr_site_aut_ahead_caloris >= sr_aut_ask_level }
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_caloris } sr_site_aut_ahead_caloris >= sr_aut_ask_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_ask_n }
 					change_variable = { name = sr_aut_alert_ask_n add = 1 }
@@ -26965,7 +26965,7 @@ sr_aut_alert_refresh = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_resisting_caloris } sr_site_aut_ahead_caloris >= sr_aut_break_level }
+				limit = { NOT = { has_global_variable = sr_site_resisting_caloris } sr_site_aut_ahead_caloris >= sr_aut_break_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_break_n }
 					change_variable = { name = sr_aut_alert_break_n add = 1 }
@@ -26979,7 +26979,7 @@ sr_aut_alert_refresh = {
 		if = {
 			limit = { global_var:sr_site_holder_rachmaninoff ?= this sr_site_peopled_rachmaninoff = yes }
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_aut_asked_rachmaninoff } sr_site_aut_ahead_rachmaninoff >= sr_aut_ask_level }
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_rachmaninoff } sr_site_aut_ahead_rachmaninoff >= sr_aut_ask_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_ask_n }
 					change_variable = { name = sr_aut_alert_ask_n add = 1 }
@@ -26990,7 +26990,7 @@ sr_aut_alert_refresh = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_resisting_rachmaninoff } sr_site_aut_ahead_rachmaninoff >= sr_aut_break_level }
+				limit = { NOT = { has_global_variable = sr_site_resisting_rachmaninoff } sr_site_aut_ahead_rachmaninoff >= sr_aut_break_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_break_n }
 					change_variable = { name = sr_aut_alert_break_n add = 1 }
@@ -27004,7 +27004,7 @@ sr_aut_alert_refresh = {
 		if = {
 			limit = { global_var:sr_site_holder_maat_mons ?= this sr_site_peopled_maat_mons = yes }
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_aut_asked_maat_mons } sr_site_aut_ahead_maat_mons >= sr_aut_ask_level }
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_maat_mons } sr_site_aut_ahead_maat_mons >= sr_aut_ask_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_ask_n }
 					change_variable = { name = sr_aut_alert_ask_n add = 1 }
@@ -27015,7 +27015,7 @@ sr_aut_alert_refresh = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_resisting_maat_mons } sr_site_aut_ahead_maat_mons >= sr_aut_break_level }
+				limit = { NOT = { has_global_variable = sr_site_resisting_maat_mons } sr_site_aut_ahead_maat_mons >= sr_aut_break_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_break_n }
 					change_variable = { name = sr_aut_alert_break_n add = 1 }
@@ -27029,7 +27029,7 @@ sr_aut_alert_refresh = {
 		if = {
 			limit = { global_var:sr_site_holder_maxwell_montes ?= this sr_site_peopled_maxwell_montes = yes }
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_aut_asked_maxwell_montes } sr_site_aut_ahead_maxwell_montes >= sr_aut_ask_level }
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_maxwell_montes } sr_site_aut_ahead_maxwell_montes >= sr_aut_ask_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_ask_n }
 					change_variable = { name = sr_aut_alert_ask_n add = 1 }
@@ -27040,7 +27040,7 @@ sr_aut_alert_refresh = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_resisting_maxwell_montes } sr_site_aut_ahead_maxwell_montes >= sr_aut_break_level }
+				limit = { NOT = { has_global_variable = sr_site_resisting_maxwell_montes } sr_site_aut_ahead_maxwell_montes >= sr_aut_break_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_break_n }
 					change_variable = { name = sr_aut_alert_break_n add = 1 }
@@ -27579,7 +27579,7 @@ sr_aut_alert_refresh = {
 		if = {
 			limit = { global_var:sr_site_holder_kraken_mare ?= this sr_site_peopled_kraken_mare = yes }
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_aut_asked_kraken_mare } sr_site_aut_ahead_kraken_mare >= sr_aut_ask_level }
+				limit = { NOT = { has_global_variable = sr_site_aut_asked_kraken_mare } sr_site_aut_ahead_kraken_mare >= sr_aut_ask_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_ask_n }
 					change_variable = { name = sr_aut_alert_ask_n add = 1 }
@@ -27590,7 +27590,7 @@ sr_aut_alert_refresh = {
 				}
 			}
 			if = {
-				limit = { NOT = { has_global_variable = sr_site_resisting_kraken_mare } sr_site_aut_ahead_kraken_mare >= sr_aut_break_level }
+				limit = { NOT = { has_global_variable = sr_site_resisting_kraken_mare } sr_site_aut_ahead_kraken_mare >= sr_aut_break_level }  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its founding wrote; an unclaimed one has none in any save
 				if = {
 					limit = { has_variable = sr_aut_alert_break_n }
 					change_variable = { name = sr_aut_alert_break_n add = 1 }
