@@ -274,6 +274,12 @@ ALLOWLIST: list[str] = [
     "Kenyatta International Convention Centre",  # the wonder (Nairobi's KICC)
     "UN Environment Programme",                  # UNEP's own name
     "United Nations Environment Programme",
+    "Brazilian Labour Party",                    # parties, as English writes their names
+    "Centre Party",
+    "Centre Union",
+    "Democratic and Social Centre",
+    "National Centre of Independents and Peasants",
+    "Union of the Democratic Centre",
     "Tyre",                                      # the Lebanese city; the product is lower case
     "my dear",                                   # affectionate, not "expensive" (UN flavor text)
     "Dear Mother",                               # a letter's salutation (flavor in the document form)

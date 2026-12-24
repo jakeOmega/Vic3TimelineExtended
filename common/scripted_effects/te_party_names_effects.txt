@@ -1,0 +1,29 @@
+﻿# Party names (common/parties/, written by scripts/generators/gen_party_names.py).
+
+# The United States' two old parties trade names once the Trade Unions side with the
+# liberals, as the New Deal's coalition did: the liberal party, Republican since the
+# Civil War, becomes the Democratic Party and the conservative one the Republican
+# Party. Decided when a campaign starts, not in the names' own triggers, so that a
+# group that changes sides between elections doesn't change the names back.
+# From 1964 the unions no longer have to be there.
+#
+# Country scope. Called from te_party_names_campaign_start (te_party_names_on_actions.txt).
+te_party_names_campaign_effect = {
+	if = {
+		limit = {
+			c:USA ?= this
+			NOT = { has_variable = te_party_us_realigned }
+			OR = {
+				game_date >= 1964.1.1
+				AND = {
+					game_date >= 1932.1.1
+					any_interest_group = {
+						is_interest_group_type = ig_trade_unions
+						party ?= { is_party_type = liberal_party }
+					}
+				}
+			}
+		}
+		set_variable = te_party_us_realigned
+	}
+}

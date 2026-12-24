@@ -50,16 +50,24 @@ def _norm(value):
     return json.dumps(vanilla_parsed.encode(value), sort_keys=True)
 
 
+def _vanilla_parties():
+    with open(os.path.join(ROOT, "vanilla_parsed", "common", "parties.json"), encoding="utf-8") as file:
+        return set(json.load(file))
+
+
 def _mod_parties():
     """Party type -> file text, for the parties the mod defines (not the
-    generated INJECT file, which restates vanilla's)."""
+    generated INJECT file, which restates vanilla's, nor gen_party_names.py's
+    copies of vanilla's files)."""
+    vanilla = _vanilla_parties()
     parties = {}
     for name in sorted(os.listdir(PARTIES_DIR)):
         if not name.endswith(".txt"):
             continue
         text = _read(os.path.join(PARTIES_DIR, name))
         for match in re.finditer(r"^([a-z_]+_party) = \{", _strip_comments(text), re.M):
-            parties[match.group(1)] = text
+            if match.group(1) not in vanilla:
+                parties[match.group(1)] = text
     return parties
 
 
