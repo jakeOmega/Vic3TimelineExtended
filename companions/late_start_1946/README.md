@@ -42,6 +42,10 @@ played it without a crash, the longest to January 1954.
 [docs/economy_method.md](docs/economy_method.md) says how, and what is still rough. Run it after any edit to `data/`.
 `tools/estimate_economy.py` then works out prices, GDP and each building's profit from the files, without the game.
 
+`data/unemployment.csv` says how many of a country's workers were without work, and the farmland is sized by it.
+[docs/unemployment_method.md](docs/unemployment_method.md) has the sources, the land that states shared by two countries get
+from `te_late_start_add_split_land`, and what holds America's workforce near its size of 1946.
+
 ## Public services, debt and gold
 
 `data/services.csv` gives each country's schools, hospitals, police, pensions and ministries, and its debt or gold.

@@ -71,6 +71,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    the main mod gives for its technology. The game holds buildings to the map's own land as it sets them up, so farms are
    planned within that. It limits only a few small places (Transvaal, the Kuban, Hesse); the rest of the land goes to
    subsistence farms.
+   How many stay without work, and why states shared by two countries need an effect of their own, is in
+   [unemployment_method.md](unemployment_method.md).
 8. **Power.** As a new game opens no power plant has run, so the game puts every building whose method needs electricity
    back on the first method of its group: in the fifth test game wood stood at 99% over its base price, small arms at 87%
    and explosives at 51% for want of it. `te_late_start_power_on` puts the methods back ten days in.
