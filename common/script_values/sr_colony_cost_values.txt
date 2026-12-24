@@ -1,7 +1,7 @@
 ﻿# ============================================================================
 # SOLAR SYSTEM COLONIZATION — the colonies' costs on the Space Program
 # ============================================================================
-# Country scope. Five costs of holding and serving colonies, each a flat amount
+# Country scope. Six costs of holding and serving colonies, each a flat amount
 # of Launch Capacity a week a unit, taken as more Launch Capacity input on the
 # Space Program and nothing else (owner, 2026-11-25). Until then each was a
 # share of the programme's Launch Capacity at base (its active methods' Launch
@@ -44,6 +44,8 @@ sr_ccost_supply_lc = { value = 300 }
 sr_ccost_garrison_lc = { value = 200 }
 sr_ccost_strike_lc = { value = 500 }
 sr_ccost_breach_lc = { value = 1000 }
+# A unit a thousand people fed from Earth (solar expansion design § A).
+sr_ccost_imports_lc = { value = 20 }
 
 # The strike's and the breach's terms, in months (space_race_events.96, .97).
 sr_strike_settlement_term = 36
@@ -113,6 +115,20 @@ sr_ccost_breach_units = {
 	}
 }
 
+# The thousands of our colonies' people fed from Earth, stored by sr_econ_refresh;
+# none while the solar expansion is off.
+sr_ccost_imports_units = {
+	value = 0
+	if = {
+		limit = {
+			te_solar_expansion_on = yes
+			sr_colonies_contested_enabled = yes
+			has_variable = sr_econ_imports
+		}
+		add = var:sr_econ_imports
+	}
+}
+
 # ---- Each modifier's multiplier on the building --------------------------------
 # 100 x its Launch Capacity a week / the building's Launch Capacity as billed: a
 # unit of the modifier is 1% of that (sr_emig_bill_units_value, the same).
@@ -146,9 +162,17 @@ sr_ccost_breach_mult = {
 	multiply = 100
 	divide = sr_emig_bill_divisor
 }
+sr_ccost_imports_mult = {
+	value = sr_ccost_imports_units
+	multiply = sr_ccost_imports_lc
+	multiply = 100
+	divide = sr_emig_bill_divisor
+}
 
 # ---- The Launch Capacity in all ---------------------------------------------------
-# The Launch Capacity a week the five take together. sr_ccost_refresh stores it
+# The Launch Capacity a week the six take together, the imports only past what the
+# colonies' exports pay for (at 200 a unit, its base price): a colony that pays its
+# way is no reason for the AI to hold back a mission. sr_ccost_refresh stores it
 # as var:sr_ccost_lc, which the AI's mission budget adds to every mission's bill
 # (sr_ai_mission_bill_*): whatever the mission, the program buys it too.
 sr_ccost_lc_value = {
@@ -172,6 +196,15 @@ sr_ccost_lc_value = {
 	add = {
 		value = sr_ccost_breach_units
 		multiply = sr_ccost_breach_lc
+	}
+	if = {
+		limit = { sr_ccost_imports_units > 0 }
+		add = {
+			value = sr_econ_exports_now
+			divide = -200
+			add = { value = sr_ccost_imports_units multiply = sr_ccost_imports_lc }
+			min = 0
+		}
 	}
 }
 # The Launch Capacity as last billed: 0 before the first refresh, and with

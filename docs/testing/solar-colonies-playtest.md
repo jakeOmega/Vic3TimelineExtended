@@ -452,3 +452,14 @@ No self-checks: each reads variables the mod already reads elsewhere. What only 
 4. **Colony sets.** Hold all six lunar sites (Cede Colony from an AI, or found them): within a month "One Flag on the
    Moon" fires once, its picture draws, and the site names read as names, not keys. Each option's modifier shows ten
    years. Cede one away and take it back: no second event.
+
+## The colony economy (2026-12-24, switched off)
+
+Set `te_solar_expansion_on` to `always = yes` first (`common/scripted_triggers/sr_site_triggers.txt`). Only what neither
+the panel nor the log would show failing:
+
+1. **Exports reach the budget.** Hold a peopled colony with a Space Program. After a month the Budget panel's income shows
+   Colony Exports, the same sum as "Colony exports a week" in the Colonies section's People view.
+2. **The imports are billed.** The Space Program's Launch Capacity use rises by "Colonies' Launch Capacity a week".
+3. **A blockaded colony goes hungry.** Under Full Colonies, blockade a new colony at low Self-Sufficiency: exports and
+   imports read 0 and "Cut off", and its people fall month by month. Lift it: both come back within a month.

@@ -2881,6 +2881,186 @@ types space_race_widget_types
 					}
 				}
 
+				### The colony economy (solar expansion design § A): its focus beside the
+				### heading, as the settlers' priority is, and six readings. Hidden
+				### whole while the expansion is off.
+				flowcontainer = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_on'), '(CFixedPoint)1' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					te_sr_page_heading = {
+						blockoverride "heading_text" {
+							text = "je_space_race_widget_econ_heading"
+						}
+						blockoverride "heading_controls" {
+							te_sr_page_value = {
+								text = "je_space_race_widget_econ_focus"
+							}
+							button = {
+								using = default_button_action
+								size = { 156 24 }
+								parentanchor = vcenter
+								block "econ_focus_button" {}
+
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_1"
+									block "econ_focus_1_visible" {}
+								}
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_2"
+									block "econ_focus_2_visible" {}
+								}
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_3"
+									block "econ_focus_3_visible" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_living_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/pops_icons/sol_middle_icon.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_living"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_living" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_growth_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/population.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_growth"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_growth" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_suff_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/state_status_icons/has_construction.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_suff"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_suff" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_native_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/population.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_native"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_native" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_exports_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/lens_toolbar_icons/trade_route_export_lens_option.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_exports"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_exports" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_imports_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/lens_toolbar_icons/trade_route_import_lens_option.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_imports"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_imports" {}
+								}
+								te_sr_page_value = {
+									default_format = "#v"
+									text = "je_space_race_widget_econ_cut_off"
+									block "econ_cut_off" {}
+								}
+							}
+						}
+					}
+				}
+
 				te_sr_page_heading = {
 					blockoverride "heading_text" {
 						text = "je_space_race_widget_cv_autonomy"
@@ -5339,6 +5519,101 @@ types space_race_widget_types
 					}
 					blockoverride "row_value" {
 						text = "je_space_race_widget_offworld_figure"
+					}
+				}
+				### Their trade with Earth, and every colony's focus at once (solar
+				### expansion design § A); hidden whole while the expansion is off.
+				flowcontainer = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_on'), '(CFixedPoint)1' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					te_sr_value_row = {
+						tooltip = "je_space_race_widget_econ_exports_total_tt"
+						blockoverride "row_label" {
+							text = "je_space_race_widget_econ_exports_total_label"
+						}
+						blockoverride "row_value" {
+							text = "je_space_race_widget_econ_exports_total_figure"
+						}
+					}
+					te_sr_value_row = {
+						tooltip = "je_space_race_widget_econ_imports_total_tt"
+						blockoverride "row_label" {
+							text = "je_space_race_widget_econ_imports_total_label"
+						}
+						blockoverride "row_value" {
+							text = "je_space_race_widget_econ_imports_total_figure"
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						margin = { 4 1 }
+
+						textbox = {
+							text = "je_space_race_widget_econ_all_label"
+							size = { 70 26 }
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							parentanchor = vcenter
+							elide = right
+						}
+						button = {
+							using = default_button_action
+							size = { 156 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_1"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 116 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 110
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_2"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 116 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 110
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_3"
+							}
+						}
 					}
 				}
 			}

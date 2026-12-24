@@ -329,6 +329,20 @@ sr_dome_breach_repairs = {
 	goods_input_launch_capacity_mult = 0.01
 }
 
+# What our colonies can't make for themselves (solar expansion design § A).
+sr_earth_imports = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	goods_input_launch_capacity_mult = 0.01
+}
+
+# Not on the building: declared on the solar colonization entry at
+# var:sr_econ_exports, what the colonies' exports pay in pounds a week.
+sr_offworld_exports = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 1
+	country_te_budget_income_colony_exports_add = 1
+}
+
 # ======= Solar System Colonization - a colony held by force (full colonies)
 # A colony held by force (owner, 2026-11-25): on each interest group that
 # opposes colonial exploitation, at multiplier = the approval it loses

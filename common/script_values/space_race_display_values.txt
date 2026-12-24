@@ -1531,3 +1531,16 @@ sr_disp_cf_landing_site = {
 		value = 1
 	}
 }
+
+# The colony economy (solar expansion design § A): 1 while it is on; what our
+# colonies' exports pay us a week and the Launch Capacity that feeds them, as last
+# billed (sr_econ_refresh).
+sr_disp_econ_on = {
+	value = 0
+	if = { limit = { te_solar_expansion_on = yes sr_colonies_contested_enabled = yes } value = 1 }
+}
+sr_disp_econ_exports = { value = sr_econ_exports_now }
+sr_disp_econ_imports = {
+	value = sr_ccost_imports_units
+	multiply = sr_ccost_imports_lc
+}

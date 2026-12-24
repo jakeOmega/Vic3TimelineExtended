@@ -16837,6 +16837,4258 @@ sr_site_room_held_imbrium = {
 	if = { limit = { global_var:sr_site_holder_imbrium ?= { has_variable = sr_md_type_imbrium var:sr_md_type_imbrium = 3 } } value = sr_md_room_less_hab_imbrium }
 }
 
+# ===== The colony economy (solar expansion design § A) =====
+# Per world; the numbers are sr_colony_economy_values.txt's. Any scope:
+#   sr_site_ind_value_<key>     its local industry, in people whose needs it meets
+#   sr_site_native_value_<key>  its people born there
+#   sr_site_focus_value_<key>   its focus: 1 Self-Sufficiency, 2 Balanced, 3 Export
+#   sr_site_suff_<key>          its self-sufficiency, 0 to 1
+#   sr_site_ind_target_<key>    where that heads; sr_site_ind_pace_<key> how fast
+#   sr_site_living_<key>        its living standard
+#   sr_site_births_<key>, sr_site_deaths_<key>  people a month
+#   sr_site_workers_<key>       its people at work on exports
+#   sr_site_imports_<key>       thousands of its people fed from Earth
+#   sr_site_aut_econ_<key>      its native-born's and living standard's autonomy a month
+# Holder scope: sr_site_freight_<key>, the share of its exports' worth left after the
+# haul by THIS's drive, and sr_site_exports_<key>, what they pay THIS a week.
+sr_site_ind_value_valles_marineris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_valles_marineris } value = global_var:sr_site_ind_valles_marineris }
+}
+sr_site_native_value_valles_marineris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_valles_marineris } value = global_var:sr_site_native_valles_marineris }
+}
+sr_site_focus_value_valles_marineris = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_valles_marineris } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_valles_marineris } value = global_var:sr_site_focus_valles_marineris }
+}
+sr_site_suff_valles_marineris = {
+	value = 0
+	if = { limit = { sr_site_pop_value_valles_marineris > 0 } value = sr_site_ind_value_valles_marineris divide = sr_site_pop_value_valles_marineris max = 1 }
+}
+sr_site_ind_target_valles_marineris = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_valles_marineris = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_valles_marineris = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_valles_marineris = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_valles_marineris = {
+	value = sr_site_suff_valles_marineris
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_valles_marineris subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_valles_marineris max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_valles_marineris = yes } } subtract = { value = 1 subtract = sr_site_suff_valles_marineris multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_valles_marineris = {
+	value = sr_site_living_valles_marineris
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_valles_marineris
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_valles_marineris subtract = 1.002 multiply = sr_site_pop_value_valles_marineris }
+	min = 0
+}
+sr_site_deaths_valles_marineris = {
+	value = sr_site_living_valles_marineris
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_valles_marineris min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_valles_marineris
+	divide = 12000
+}
+sr_site_workers_valles_marineris = {
+	value = sr_site_levels_valles_marineris
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_valles_marineris
+	max = sr_site_pop_value_valles_marineris
+	multiply = -0.5
+	add = sr_site_pop_value_valles_marineris
+}
+sr_site_imports_valles_marineris = {
+	value = 0
+	if = { limit = { sr_site_supplied_valles_marineris = yes } value = 1 subtract = sr_site_suff_valles_marineris multiply = sr_site_pop_value_valles_marineris divide = 1000 }
+}
+sr_site_aut_native_valles_marineris = {
+	value = 0
+	if = { limit = { sr_site_pop_value_valles_marineris > 0 } value = sr_site_native_value_valles_marineris divide = sr_site_pop_value_valles_marineris max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_valles_marineris = {
+	value = sr_site_living_valles_marineris
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_valles_marineris = { value = sr_site_aut_native_valles_marineris add = sr_site_aut_living_valles_marineris }
+sr_site_freight_valles_marineris = {
+	value = sr_transit_months_mars
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_valles_marineris = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_valles_marineris ?= this sr_site_supplied_valles_marineris = yes sr_site_pop_value_valles_marineris > 0 }
+		value = sr_site_suff_valles_marineris
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_valles_marineris
+		multiply = sr_site_charter_factor_valles_marineris
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_valles_marineris
+	}
+}
+sr_site_ind_value_olympus_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_olympus_mons } value = global_var:sr_site_ind_olympus_mons }
+}
+sr_site_native_value_olympus_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_olympus_mons } value = global_var:sr_site_native_olympus_mons }
+}
+sr_site_focus_value_olympus_mons = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_olympus_mons } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_olympus_mons } value = global_var:sr_site_focus_olympus_mons }
+}
+sr_site_suff_olympus_mons = {
+	value = 0
+	if = { limit = { sr_site_pop_value_olympus_mons > 0 } value = sr_site_ind_value_olympus_mons divide = sr_site_pop_value_olympus_mons max = 1 }
+}
+sr_site_ind_target_olympus_mons = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_olympus_mons = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_olympus_mons = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_olympus_mons = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_olympus_mons = {
+	value = sr_site_suff_olympus_mons
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_olympus_mons subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_olympus_mons max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_olympus_mons = yes } } subtract = { value = 1 subtract = sr_site_suff_olympus_mons multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_olympus_mons = {
+	value = sr_site_living_olympus_mons
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_olympus_mons
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_olympus_mons subtract = 1.002 multiply = sr_site_pop_value_olympus_mons }
+	min = 0
+}
+sr_site_deaths_olympus_mons = {
+	value = sr_site_living_olympus_mons
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_olympus_mons min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_olympus_mons
+	divide = 12000
+}
+sr_site_workers_olympus_mons = {
+	value = sr_site_levels_olympus_mons
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_olympus_mons
+	max = sr_site_pop_value_olympus_mons
+	multiply = -0.5
+	add = sr_site_pop_value_olympus_mons
+}
+sr_site_imports_olympus_mons = {
+	value = 0
+	if = { limit = { sr_site_supplied_olympus_mons = yes } value = 1 subtract = sr_site_suff_olympus_mons multiply = sr_site_pop_value_olympus_mons divide = 1000 }
+}
+sr_site_aut_native_olympus_mons = {
+	value = 0
+	if = { limit = { sr_site_pop_value_olympus_mons > 0 } value = sr_site_native_value_olympus_mons divide = sr_site_pop_value_olympus_mons max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_olympus_mons = {
+	value = sr_site_living_olympus_mons
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_olympus_mons = { value = sr_site_aut_native_olympus_mons add = sr_site_aut_living_olympus_mons }
+sr_site_freight_olympus_mons = {
+	value = sr_transit_months_mars
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_olympus_mons = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_olympus_mons ?= this sr_site_supplied_olympus_mons = yes sr_site_pop_value_olympus_mons > 0 }
+		value = sr_site_suff_olympus_mons
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_olympus_mons
+		multiply = sr_site_charter_factor_olympus_mons
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_olympus_mons
+	}
+}
+sr_site_ind_value_hellas_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_hellas_planitia } value = global_var:sr_site_ind_hellas_planitia }
+}
+sr_site_native_value_hellas_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_hellas_planitia } value = global_var:sr_site_native_hellas_planitia }
+}
+sr_site_focus_value_hellas_planitia = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_hellas_planitia } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_hellas_planitia } value = global_var:sr_site_focus_hellas_planitia }
+}
+sr_site_suff_hellas_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_hellas_planitia > 0 } value = sr_site_ind_value_hellas_planitia divide = sr_site_pop_value_hellas_planitia max = 1 }
+}
+sr_site_ind_target_hellas_planitia = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_hellas_planitia = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_hellas_planitia = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_hellas_planitia = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_hellas_planitia = {
+	value = sr_site_suff_hellas_planitia
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_hellas_planitia subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_hellas_planitia max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_hellas_planitia = yes } } subtract = { value = 1 subtract = sr_site_suff_hellas_planitia multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_hellas_planitia = {
+	value = sr_site_living_hellas_planitia
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_hellas_planitia
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_hellas_planitia subtract = 1.002 multiply = sr_site_pop_value_hellas_planitia }
+	min = 0
+}
+sr_site_deaths_hellas_planitia = {
+	value = sr_site_living_hellas_planitia
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_hellas_planitia min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_hellas_planitia
+	divide = 12000
+}
+sr_site_workers_hellas_planitia = {
+	value = sr_site_levels_hellas_planitia
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_hellas_planitia
+	max = sr_site_pop_value_hellas_planitia
+	multiply = -0.5
+	add = sr_site_pop_value_hellas_planitia
+}
+sr_site_imports_hellas_planitia = {
+	value = 0
+	if = { limit = { sr_site_supplied_hellas_planitia = yes } value = 1 subtract = sr_site_suff_hellas_planitia multiply = sr_site_pop_value_hellas_planitia divide = 1000 }
+}
+sr_site_aut_native_hellas_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_hellas_planitia > 0 } value = sr_site_native_value_hellas_planitia divide = sr_site_pop_value_hellas_planitia max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_hellas_planitia = {
+	value = sr_site_living_hellas_planitia
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_hellas_planitia = { value = sr_site_aut_native_hellas_planitia add = sr_site_aut_living_hellas_planitia }
+sr_site_freight_hellas_planitia = {
+	value = sr_transit_months_mars
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_hellas_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_hellas_planitia ?= this sr_site_supplied_hellas_planitia = yes sr_site_pop_value_hellas_planitia > 0 }
+		value = sr_site_suff_hellas_planitia
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_hellas_planitia
+		multiply = sr_site_charter_factor_hellas_planitia
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_hellas_planitia
+	}
+}
+sr_site_ind_value_utopia_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_utopia_planitia } value = global_var:sr_site_ind_utopia_planitia }
+}
+sr_site_native_value_utopia_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_utopia_planitia } value = global_var:sr_site_native_utopia_planitia }
+}
+sr_site_focus_value_utopia_planitia = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_utopia_planitia } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_utopia_planitia } value = global_var:sr_site_focus_utopia_planitia }
+}
+sr_site_suff_utopia_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_utopia_planitia > 0 } value = sr_site_ind_value_utopia_planitia divide = sr_site_pop_value_utopia_planitia max = 1 }
+}
+sr_site_ind_target_utopia_planitia = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_utopia_planitia = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_utopia_planitia = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_utopia_planitia = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_utopia_planitia = {
+	value = sr_site_suff_utopia_planitia
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_utopia_planitia subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_utopia_planitia max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_utopia_planitia = yes } } subtract = { value = 1 subtract = sr_site_suff_utopia_planitia multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_utopia_planitia = {
+	value = sr_site_living_utopia_planitia
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_utopia_planitia
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_utopia_planitia subtract = 1.002 multiply = sr_site_pop_value_utopia_planitia }
+	min = 0
+}
+sr_site_deaths_utopia_planitia = {
+	value = sr_site_living_utopia_planitia
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_utopia_planitia min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_utopia_planitia
+	divide = 12000
+}
+sr_site_workers_utopia_planitia = {
+	value = sr_site_levels_utopia_planitia
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_utopia_planitia
+	max = sr_site_pop_value_utopia_planitia
+	multiply = -0.5
+	add = sr_site_pop_value_utopia_planitia
+}
+sr_site_imports_utopia_planitia = {
+	value = 0
+	if = { limit = { sr_site_supplied_utopia_planitia = yes } value = 1 subtract = sr_site_suff_utopia_planitia multiply = sr_site_pop_value_utopia_planitia divide = 1000 }
+}
+sr_site_aut_native_utopia_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_utopia_planitia > 0 } value = sr_site_native_value_utopia_planitia divide = sr_site_pop_value_utopia_planitia max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_utopia_planitia = {
+	value = sr_site_living_utopia_planitia
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_utopia_planitia = { value = sr_site_aut_native_utopia_planitia add = sr_site_aut_living_utopia_planitia }
+sr_site_freight_utopia_planitia = {
+	value = sr_transit_months_mars
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_utopia_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_utopia_planitia ?= this sr_site_supplied_utopia_planitia = yes sr_site_pop_value_utopia_planitia > 0 }
+		value = sr_site_suff_utopia_planitia
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_utopia_planitia
+		multiply = sr_site_charter_factor_utopia_planitia
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_utopia_planitia
+	}
+}
+sr_site_ind_value_arcadia_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_arcadia_planitia } value = global_var:sr_site_ind_arcadia_planitia }
+}
+sr_site_native_value_arcadia_planitia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_arcadia_planitia } value = global_var:sr_site_native_arcadia_planitia }
+}
+sr_site_focus_value_arcadia_planitia = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_arcadia_planitia } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_arcadia_planitia } value = global_var:sr_site_focus_arcadia_planitia }
+}
+sr_site_suff_arcadia_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_arcadia_planitia > 0 } value = sr_site_ind_value_arcadia_planitia divide = sr_site_pop_value_arcadia_planitia max = 1 }
+}
+sr_site_ind_target_arcadia_planitia = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_arcadia_planitia = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_arcadia_planitia = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_arcadia_planitia = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_arcadia_planitia = {
+	value = sr_site_suff_arcadia_planitia
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_arcadia_planitia subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_arcadia_planitia max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_arcadia_planitia = yes } } subtract = { value = 1 subtract = sr_site_suff_arcadia_planitia multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_arcadia_planitia = {
+	value = sr_site_living_arcadia_planitia
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_arcadia_planitia
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_arcadia_planitia subtract = 1.002 multiply = sr_site_pop_value_arcadia_planitia }
+	min = 0
+}
+sr_site_deaths_arcadia_planitia = {
+	value = sr_site_living_arcadia_planitia
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_arcadia_planitia min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_arcadia_planitia
+	divide = 12000
+}
+sr_site_workers_arcadia_planitia = {
+	value = sr_site_levels_arcadia_planitia
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_arcadia_planitia
+	max = sr_site_pop_value_arcadia_planitia
+	multiply = -0.5
+	add = sr_site_pop_value_arcadia_planitia
+}
+sr_site_imports_arcadia_planitia = {
+	value = 0
+	if = { limit = { sr_site_supplied_arcadia_planitia = yes } value = 1 subtract = sr_site_suff_arcadia_planitia multiply = sr_site_pop_value_arcadia_planitia divide = 1000 }
+}
+sr_site_aut_native_arcadia_planitia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_arcadia_planitia > 0 } value = sr_site_native_value_arcadia_planitia divide = sr_site_pop_value_arcadia_planitia max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_arcadia_planitia = {
+	value = sr_site_living_arcadia_planitia
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_arcadia_planitia = { value = sr_site_aut_native_arcadia_planitia add = sr_site_aut_living_arcadia_planitia }
+sr_site_freight_arcadia_planitia = {
+	value = sr_transit_months_mars
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_arcadia_planitia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_arcadia_planitia ?= this sr_site_supplied_arcadia_planitia = yes sr_site_pop_value_arcadia_planitia > 0 }
+		value = sr_site_suff_arcadia_planitia
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_arcadia_planitia
+		multiply = sr_site_charter_factor_arcadia_planitia
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_arcadia_planitia
+	}
+}
+sr_site_ind_value_ceres = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_ceres } value = global_var:sr_site_ind_ceres }
+}
+sr_site_native_value_ceres = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_ceres } value = global_var:sr_site_native_ceres }
+}
+sr_site_focus_value_ceres = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_ceres } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_ceres } value = global_var:sr_site_focus_ceres }
+}
+sr_site_suff_ceres = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ceres > 0 } value = sr_site_ind_value_ceres divide = sr_site_pop_value_ceres max = 1 }
+}
+sr_site_ind_target_ceres = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_ceres = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_ceres = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_ceres = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_ceres ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_ceres = {
+	value = sr_site_suff_ceres
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_ceres subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_ceres max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_ceres = yes } } subtract = { value = 1 subtract = sr_site_suff_ceres multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_ceres = {
+	value = sr_site_living_ceres
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_ceres
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_ceres subtract = 1.002 multiply = sr_site_pop_value_ceres }
+	min = 0
+}
+sr_site_deaths_ceres = {
+	value = sr_site_living_ceres
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_ceres min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_ceres
+	divide = 12000
+}
+sr_site_workers_ceres = {
+	value = sr_site_levels_ceres
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_ceres
+	max = sr_site_pop_value_ceres
+	multiply = -0.5
+	add = sr_site_pop_value_ceres
+}
+sr_site_imports_ceres = {
+	value = 0
+	if = { limit = { sr_site_supplied_ceres = yes } value = 1 subtract = sr_site_suff_ceres multiply = sr_site_pop_value_ceres divide = 1000 }
+}
+sr_site_aut_native_ceres = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ceres > 0 } value = sr_site_native_value_ceres divide = sr_site_pop_value_ceres max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_ceres = {
+	value = sr_site_living_ceres
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_ceres = { value = sr_site_aut_native_ceres add = sr_site_aut_living_ceres }
+sr_site_freight_ceres = {
+	value = sr_transit_months_ceres
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_ceres = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ceres ?= this sr_site_supplied_ceres = yes sr_site_pop_value_ceres > 0 }
+		value = sr_site_suff_ceres
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_ceres
+		multiply = sr_site_charter_factor_ceres
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_ceres
+	}
+}
+sr_site_ind_value_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_vesta } value = global_var:sr_site_ind_vesta }
+}
+sr_site_native_value_vesta = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_vesta } value = global_var:sr_site_native_vesta }
+}
+sr_site_focus_value_vesta = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_vesta } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_vesta } value = global_var:sr_site_focus_vesta }
+}
+sr_site_suff_vesta = {
+	value = 0
+	if = { limit = { sr_site_pop_value_vesta > 0 } value = sr_site_ind_value_vesta divide = sr_site_pop_value_vesta max = 1 }
+}
+sr_site_ind_target_vesta = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_vesta = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_vesta = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_vesta = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_vesta ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_vesta = {
+	value = sr_site_suff_vesta
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_vesta subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_vesta max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_vesta = yes } } subtract = { value = 1 subtract = sr_site_suff_vesta multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_vesta = {
+	value = sr_site_living_vesta
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_vesta
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_vesta subtract = 1.002 multiply = sr_site_pop_value_vesta }
+	min = 0
+}
+sr_site_deaths_vesta = {
+	value = sr_site_living_vesta
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_vesta min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_vesta
+	divide = 12000
+}
+sr_site_workers_vesta = {
+	value = sr_site_levels_vesta
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_vesta
+	max = sr_site_pop_value_vesta
+	multiply = -0.5
+	add = sr_site_pop_value_vesta
+}
+sr_site_imports_vesta = {
+	value = 0
+	if = { limit = { sr_site_supplied_vesta = yes } value = 1 subtract = sr_site_suff_vesta multiply = sr_site_pop_value_vesta divide = 1000 }
+}
+sr_site_aut_native_vesta = {
+	value = 0
+	if = { limit = { sr_site_pop_value_vesta > 0 } value = sr_site_native_value_vesta divide = sr_site_pop_value_vesta max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_vesta = {
+	value = sr_site_living_vesta
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_vesta = { value = sr_site_aut_native_vesta add = sr_site_aut_living_vesta }
+sr_site_freight_vesta = {
+	value = sr_transit_months_vesta
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_vesta = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_vesta ?= this sr_site_supplied_vesta = yes sr_site_pop_value_vesta > 0 }
+		value = sr_site_suff_vesta
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_vesta
+		multiply = sr_site_charter_factor_vesta
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_vesta
+	}
+}
+sr_site_ind_value_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_psyche } value = global_var:sr_site_ind_psyche }
+}
+sr_site_native_value_psyche = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_psyche } value = global_var:sr_site_native_psyche }
+}
+sr_site_focus_value_psyche = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_psyche } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_psyche } value = global_var:sr_site_focus_psyche }
+}
+sr_site_suff_psyche = {
+	value = 0
+	if = { limit = { sr_site_pop_value_psyche > 0 } value = sr_site_ind_value_psyche divide = sr_site_pop_value_psyche max = 1 }
+}
+sr_site_ind_target_psyche = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_psyche = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_psyche = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_psyche = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_psyche ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_psyche = {
+	value = sr_site_suff_psyche
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_psyche subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_psyche max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_psyche = yes } } subtract = { value = 1 subtract = sr_site_suff_psyche multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_psyche = {
+	value = sr_site_living_psyche
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_psyche
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_psyche subtract = 1.002 multiply = sr_site_pop_value_psyche }
+	min = 0
+}
+sr_site_deaths_psyche = {
+	value = sr_site_living_psyche
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_psyche min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_psyche
+	divide = 12000
+}
+sr_site_workers_psyche = {
+	value = sr_site_levels_psyche
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_psyche
+	max = sr_site_pop_value_psyche
+	multiply = -0.5
+	add = sr_site_pop_value_psyche
+}
+sr_site_imports_psyche = {
+	value = 0
+	if = { limit = { sr_site_supplied_psyche = yes } value = 1 subtract = sr_site_suff_psyche multiply = sr_site_pop_value_psyche divide = 1000 }
+}
+sr_site_aut_native_psyche = {
+	value = 0
+	if = { limit = { sr_site_pop_value_psyche > 0 } value = sr_site_native_value_psyche divide = sr_site_pop_value_psyche max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_psyche = {
+	value = sr_site_living_psyche
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_psyche = { value = sr_site_aut_native_psyche add = sr_site_aut_living_psyche }
+sr_site_freight_psyche = {
+	value = sr_transit_months_psyche
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_psyche = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_psyche ?= this sr_site_supplied_psyche = yes sr_site_pop_value_psyche > 0 }
+		value = sr_site_suff_psyche
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_psyche
+		multiply = sr_site_charter_factor_psyche
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_psyche
+	}
+}
+sr_site_ind_value_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_pallas } value = global_var:sr_site_ind_pallas }
+}
+sr_site_native_value_pallas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_pallas } value = global_var:sr_site_native_pallas }
+}
+sr_site_focus_value_pallas = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_pallas } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_pallas } value = global_var:sr_site_focus_pallas }
+}
+sr_site_suff_pallas = {
+	value = 0
+	if = { limit = { sr_site_pop_value_pallas > 0 } value = sr_site_ind_value_pallas divide = sr_site_pop_value_pallas max = 1 }
+}
+sr_site_ind_target_pallas = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_pallas = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_pallas = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_pallas = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_pallas ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_pallas = {
+	value = sr_site_suff_pallas
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_pallas subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_pallas max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_pallas = yes } } subtract = { value = 1 subtract = sr_site_suff_pallas multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_pallas = {
+	value = sr_site_living_pallas
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_pallas
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_pallas subtract = 1.002 multiply = sr_site_pop_value_pallas }
+	min = 0
+}
+sr_site_deaths_pallas = {
+	value = sr_site_living_pallas
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_pallas min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_pallas
+	divide = 12000
+}
+sr_site_workers_pallas = {
+	value = sr_site_levels_pallas
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_pallas
+	max = sr_site_pop_value_pallas
+	multiply = -0.5
+	add = sr_site_pop_value_pallas
+}
+sr_site_imports_pallas = {
+	value = 0
+	if = { limit = { sr_site_supplied_pallas = yes } value = 1 subtract = sr_site_suff_pallas multiply = sr_site_pop_value_pallas divide = 1000 }
+}
+sr_site_aut_native_pallas = {
+	value = 0
+	if = { limit = { sr_site_pop_value_pallas > 0 } value = sr_site_native_value_pallas divide = sr_site_pop_value_pallas max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_pallas = {
+	value = sr_site_living_pallas
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_pallas = { value = sr_site_aut_native_pallas add = sr_site_aut_living_pallas }
+sr_site_freight_pallas = {
+	value = sr_transit_months_pallas
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_pallas = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_pallas ?= this sr_site_supplied_pallas = yes sr_site_pop_value_pallas > 0 }
+		value = sr_site_suff_pallas
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_pallas
+		multiply = sr_site_charter_factor_pallas
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_pallas
+	}
+}
+sr_site_ind_value_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_hygiea } value = global_var:sr_site_ind_hygiea }
+}
+sr_site_native_value_hygiea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_hygiea } value = global_var:sr_site_native_hygiea }
+}
+sr_site_focus_value_hygiea = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_hygiea } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_hygiea } value = global_var:sr_site_focus_hygiea }
+}
+sr_site_suff_hygiea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_hygiea > 0 } value = sr_site_ind_value_hygiea divide = sr_site_pop_value_hygiea max = 1 }
+}
+sr_site_ind_target_hygiea = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_hygiea = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_hygiea = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_hygiea = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_hygiea ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_hygiea = {
+	value = sr_site_suff_hygiea
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_hygiea subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_hygiea max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_hygiea = yes } } subtract = { value = 1 subtract = sr_site_suff_hygiea multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_hygiea = {
+	value = sr_site_living_hygiea
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_hygiea
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_hygiea subtract = 1.002 multiply = sr_site_pop_value_hygiea }
+	min = 0
+}
+sr_site_deaths_hygiea = {
+	value = sr_site_living_hygiea
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_hygiea min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_hygiea
+	divide = 12000
+}
+sr_site_workers_hygiea = {
+	value = sr_site_levels_hygiea
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_hygiea
+	max = sr_site_pop_value_hygiea
+	multiply = -0.5
+	add = sr_site_pop_value_hygiea
+}
+sr_site_imports_hygiea = {
+	value = 0
+	if = { limit = { sr_site_supplied_hygiea = yes } value = 1 subtract = sr_site_suff_hygiea multiply = sr_site_pop_value_hygiea divide = 1000 }
+}
+sr_site_aut_native_hygiea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_hygiea > 0 } value = sr_site_native_value_hygiea divide = sr_site_pop_value_hygiea max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_hygiea = {
+	value = sr_site_living_hygiea
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_hygiea = { value = sr_site_aut_native_hygiea add = sr_site_aut_living_hygiea }
+sr_site_freight_hygiea = {
+	value = sr_transit_months_hygiea
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_hygiea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_hygiea ?= this sr_site_supplied_hygiea = yes sr_site_pop_value_hygiea > 0 }
+		value = sr_site_suff_hygiea
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_hygiea
+		multiply = sr_site_charter_factor_hygiea
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_hygiea
+	}
+}
+sr_site_ind_value_io = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_io } value = global_var:sr_site_ind_io }
+}
+sr_site_native_value_io = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_io } value = global_var:sr_site_native_io }
+}
+sr_site_focus_value_io = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_io } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_io } value = global_var:sr_site_focus_io }
+}
+sr_site_suff_io = {
+	value = 0
+	if = { limit = { sr_site_pop_value_io > 0 } value = sr_site_ind_value_io divide = sr_site_pop_value_io max = 1 }
+}
+sr_site_ind_target_io = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_io = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_io = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_io = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_io ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_io = {
+	value = sr_site_suff_io
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_io subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_io max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_io = yes } } subtract = { value = 1 subtract = sr_site_suff_io multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_io = {
+	value = sr_site_living_io
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_io
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_io subtract = 1.002 multiply = sr_site_pop_value_io }
+	min = 0
+}
+sr_site_deaths_io = {
+	value = sr_site_living_io
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_io min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_io
+	divide = 12000
+}
+sr_site_workers_io = {
+	value = sr_site_levels_io
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_io
+	max = sr_site_pop_value_io
+	multiply = -0.5
+	add = sr_site_pop_value_io
+}
+sr_site_imports_io = {
+	value = 0
+	if = { limit = { sr_site_supplied_io = yes } value = 1 subtract = sr_site_suff_io multiply = sr_site_pop_value_io divide = 1000 }
+}
+sr_site_aut_native_io = {
+	value = 0
+	if = { limit = { sr_site_pop_value_io > 0 } value = sr_site_native_value_io divide = sr_site_pop_value_io max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_io = {
+	value = sr_site_living_io
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_io = { value = sr_site_aut_native_io add = sr_site_aut_living_io }
+sr_site_freight_io = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_io = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_io ?= this sr_site_supplied_io = yes sr_site_pop_value_io > 0 }
+		value = sr_site_suff_io
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_io
+		multiply = sr_site_charter_factor_io
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_io
+	}
+}
+sr_site_ind_value_europa = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_europa } value = global_var:sr_site_ind_europa }
+}
+sr_site_native_value_europa = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_europa } value = global_var:sr_site_native_europa }
+}
+sr_site_focus_value_europa = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_europa } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_europa } value = global_var:sr_site_focus_europa }
+}
+sr_site_suff_europa = {
+	value = 0
+	if = { limit = { sr_site_pop_value_europa > 0 } value = sr_site_ind_value_europa divide = sr_site_pop_value_europa max = 1 }
+}
+sr_site_ind_target_europa = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_europa = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_europa = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_europa = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_europa ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_europa = {
+	value = sr_site_suff_europa
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_europa subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_europa max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_europa = yes } } subtract = { value = 1 subtract = sr_site_suff_europa multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_europa = {
+	value = sr_site_living_europa
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_europa
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_europa subtract = 1.002 multiply = sr_site_pop_value_europa }
+	min = 0
+}
+sr_site_deaths_europa = {
+	value = sr_site_living_europa
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_europa min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_europa
+	divide = 12000
+}
+sr_site_workers_europa = {
+	value = sr_site_levels_europa
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_europa
+	max = sr_site_pop_value_europa
+	multiply = -0.5
+	add = sr_site_pop_value_europa
+}
+sr_site_imports_europa = {
+	value = 0
+	if = { limit = { sr_site_supplied_europa = yes } value = 1 subtract = sr_site_suff_europa multiply = sr_site_pop_value_europa divide = 1000 }
+}
+sr_site_aut_native_europa = {
+	value = 0
+	if = { limit = { sr_site_pop_value_europa > 0 } value = sr_site_native_value_europa divide = sr_site_pop_value_europa max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_europa = {
+	value = sr_site_living_europa
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_europa = { value = sr_site_aut_native_europa add = sr_site_aut_living_europa }
+sr_site_freight_europa = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_europa = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_europa ?= this sr_site_supplied_europa = yes sr_site_pop_value_europa > 0 }
+		value = sr_site_suff_europa
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_europa
+		multiply = sr_site_charter_factor_europa
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_europa
+	}
+}
+sr_site_ind_value_ganymede = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_ganymede } value = global_var:sr_site_ind_ganymede }
+}
+sr_site_native_value_ganymede = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_ganymede } value = global_var:sr_site_native_ganymede }
+}
+sr_site_focus_value_ganymede = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_ganymede } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_ganymede } value = global_var:sr_site_focus_ganymede }
+}
+sr_site_suff_ganymede = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ganymede > 0 } value = sr_site_ind_value_ganymede divide = sr_site_pop_value_ganymede max = 1 }
+}
+sr_site_ind_target_ganymede = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_ganymede = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_ganymede = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_ganymede = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_ganymede ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_ganymede = {
+	value = sr_site_suff_ganymede
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_ganymede subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_ganymede max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_ganymede = yes } } subtract = { value = 1 subtract = sr_site_suff_ganymede multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_ganymede = {
+	value = sr_site_living_ganymede
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_ganymede
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_ganymede subtract = 1.002 multiply = sr_site_pop_value_ganymede }
+	min = 0
+}
+sr_site_deaths_ganymede = {
+	value = sr_site_living_ganymede
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_ganymede min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_ganymede
+	divide = 12000
+}
+sr_site_workers_ganymede = {
+	value = sr_site_levels_ganymede
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_ganymede
+	max = sr_site_pop_value_ganymede
+	multiply = -0.5
+	add = sr_site_pop_value_ganymede
+}
+sr_site_imports_ganymede = {
+	value = 0
+	if = { limit = { sr_site_supplied_ganymede = yes } value = 1 subtract = sr_site_suff_ganymede multiply = sr_site_pop_value_ganymede divide = 1000 }
+}
+sr_site_aut_native_ganymede = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ganymede > 0 } value = sr_site_native_value_ganymede divide = sr_site_pop_value_ganymede max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_ganymede = {
+	value = sr_site_living_ganymede
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_ganymede = { value = sr_site_aut_native_ganymede add = sr_site_aut_living_ganymede }
+sr_site_freight_ganymede = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_ganymede = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ganymede ?= this sr_site_supplied_ganymede = yes sr_site_pop_value_ganymede > 0 }
+		value = sr_site_suff_ganymede
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_ganymede
+		multiply = sr_site_charter_factor_ganymede
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_ganymede
+	}
+}
+sr_site_ind_value_callisto = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_callisto } value = global_var:sr_site_ind_callisto }
+}
+sr_site_native_value_callisto = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_callisto } value = global_var:sr_site_native_callisto }
+}
+sr_site_focus_value_callisto = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_callisto } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_callisto } value = global_var:sr_site_focus_callisto }
+}
+sr_site_suff_callisto = {
+	value = 0
+	if = { limit = { sr_site_pop_value_callisto > 0 } value = sr_site_ind_value_callisto divide = sr_site_pop_value_callisto max = 1 }
+}
+sr_site_ind_target_callisto = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_callisto = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_callisto = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_callisto = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_callisto ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_callisto = {
+	value = sr_site_suff_callisto
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_callisto subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_callisto max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_callisto = yes } } subtract = { value = 1 subtract = sr_site_suff_callisto multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_callisto = {
+	value = sr_site_living_callisto
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_callisto
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_callisto subtract = 1.002 multiply = sr_site_pop_value_callisto }
+	min = 0
+}
+sr_site_deaths_callisto = {
+	value = sr_site_living_callisto
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_callisto min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_callisto
+	divide = 12000
+}
+sr_site_workers_callisto = {
+	value = sr_site_levels_callisto
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_callisto
+	max = sr_site_pop_value_callisto
+	multiply = -0.5
+	add = sr_site_pop_value_callisto
+}
+sr_site_imports_callisto = {
+	value = 0
+	if = { limit = { sr_site_supplied_callisto = yes } value = 1 subtract = sr_site_suff_callisto multiply = sr_site_pop_value_callisto divide = 1000 }
+}
+sr_site_aut_native_callisto = {
+	value = 0
+	if = { limit = { sr_site_pop_value_callisto > 0 } value = sr_site_native_value_callisto divide = sr_site_pop_value_callisto max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_callisto = {
+	value = sr_site_living_callisto
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_callisto = { value = sr_site_aut_native_callisto add = sr_site_aut_living_callisto }
+sr_site_freight_callisto = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_callisto = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_callisto ?= this sr_site_supplied_callisto = yes sr_site_pop_value_callisto > 0 }
+		value = sr_site_suff_callisto
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_callisto
+		multiply = sr_site_charter_factor_callisto
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_callisto
+	}
+}
+sr_site_ind_value_himalia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_himalia } value = global_var:sr_site_ind_himalia }
+}
+sr_site_native_value_himalia = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_himalia } value = global_var:sr_site_native_himalia }
+}
+sr_site_focus_value_himalia = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_himalia } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_himalia } value = global_var:sr_site_focus_himalia }
+}
+sr_site_suff_himalia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_himalia > 0 } value = sr_site_ind_value_himalia divide = sr_site_pop_value_himalia max = 1 }
+}
+sr_site_ind_target_himalia = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_himalia = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_himalia = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_himalia = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_himalia ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_himalia = {
+	value = sr_site_suff_himalia
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_himalia subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_himalia max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_himalia = yes } } subtract = { value = 1 subtract = sr_site_suff_himalia multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_himalia = {
+	value = sr_site_living_himalia
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_himalia
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_himalia subtract = 1.002 multiply = sr_site_pop_value_himalia }
+	min = 0
+}
+sr_site_deaths_himalia = {
+	value = sr_site_living_himalia
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_himalia min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_himalia
+	divide = 12000
+}
+sr_site_workers_himalia = {
+	value = sr_site_levels_himalia
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_himalia
+	max = sr_site_pop_value_himalia
+	multiply = -0.5
+	add = sr_site_pop_value_himalia
+}
+sr_site_imports_himalia = {
+	value = 0
+	if = { limit = { sr_site_supplied_himalia = yes } value = 1 subtract = sr_site_suff_himalia multiply = sr_site_pop_value_himalia divide = 1000 }
+}
+sr_site_aut_native_himalia = {
+	value = 0
+	if = { limit = { sr_site_pop_value_himalia > 0 } value = sr_site_native_value_himalia divide = sr_site_pop_value_himalia max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_himalia = {
+	value = sr_site_living_himalia
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_himalia = { value = sr_site_aut_native_himalia add = sr_site_aut_living_himalia }
+sr_site_freight_himalia = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_himalia = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_himalia ?= this sr_site_supplied_himalia = yes sr_site_pop_value_himalia > 0 }
+		value = sr_site_suff_himalia
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_himalia
+		multiply = sr_site_charter_factor_himalia
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_himalia
+	}
+}
+sr_site_ind_value_amalthea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_amalthea } value = global_var:sr_site_ind_amalthea }
+}
+sr_site_native_value_amalthea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_amalthea } value = global_var:sr_site_native_amalthea }
+}
+sr_site_focus_value_amalthea = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_amalthea } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_amalthea } value = global_var:sr_site_focus_amalthea }
+}
+sr_site_suff_amalthea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_amalthea > 0 } value = sr_site_ind_value_amalthea divide = sr_site_pop_value_amalthea max = 1 }
+}
+sr_site_ind_target_amalthea = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_amalthea = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_amalthea = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_amalthea = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_amalthea ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_amalthea = {
+	value = sr_site_suff_amalthea
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_amalthea subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_amalthea max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_amalthea = yes } } subtract = { value = 1 subtract = sr_site_suff_amalthea multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_amalthea = {
+	value = sr_site_living_amalthea
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_amalthea
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_amalthea subtract = 1.002 multiply = sr_site_pop_value_amalthea }
+	min = 0
+}
+sr_site_deaths_amalthea = {
+	value = sr_site_living_amalthea
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_amalthea min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_amalthea
+	divide = 12000
+}
+sr_site_workers_amalthea = {
+	value = sr_site_levels_amalthea
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_amalthea
+	max = sr_site_pop_value_amalthea
+	multiply = -0.5
+	add = sr_site_pop_value_amalthea
+}
+sr_site_imports_amalthea = {
+	value = 0
+	if = { limit = { sr_site_supplied_amalthea = yes } value = 1 subtract = sr_site_suff_amalthea multiply = sr_site_pop_value_amalthea divide = 1000 }
+}
+sr_site_aut_native_amalthea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_amalthea > 0 } value = sr_site_native_value_amalthea divide = sr_site_pop_value_amalthea max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_amalthea = {
+	value = sr_site_living_amalthea
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_amalthea = { value = sr_site_aut_native_amalthea add = sr_site_aut_living_amalthea }
+sr_site_freight_amalthea = {
+	value = sr_transit_months_jupiter
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_amalthea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_amalthea ?= this sr_site_supplied_amalthea = yes sr_site_pop_value_amalthea > 0 }
+		value = sr_site_suff_amalthea
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_amalthea
+		multiply = sr_site_charter_factor_amalthea
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_amalthea
+	}
+}
+sr_site_ind_value_venus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_venus } value = global_var:sr_site_ind_venus }
+}
+sr_site_native_value_venus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_venus } value = global_var:sr_site_native_venus }
+}
+sr_site_focus_value_venus = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_venus } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_venus } value = global_var:sr_site_focus_venus }
+}
+sr_site_suff_venus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_venus > 0 } value = sr_site_ind_value_venus divide = sr_site_pop_value_venus max = 1 }
+}
+sr_site_ind_target_venus = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_venus = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_venus = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_venus = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_venus ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_venus = {
+	value = sr_site_suff_venus
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_venus subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_venus max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_venus = yes } } subtract = { value = 1 subtract = sr_site_suff_venus multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_venus = {
+	value = sr_site_living_venus
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_venus
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_venus subtract = 1.002 multiply = sr_site_pop_value_venus }
+	min = 0
+}
+sr_site_deaths_venus = {
+	value = sr_site_living_venus
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_venus min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_venus
+	divide = 12000
+}
+sr_site_workers_venus = {
+	value = sr_site_levels_venus
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_venus
+	max = sr_site_pop_value_venus
+	multiply = -0.5
+	add = sr_site_pop_value_venus
+}
+sr_site_imports_venus = {
+	value = 0
+	if = { limit = { sr_site_supplied_venus = yes } value = 1 subtract = sr_site_suff_venus multiply = sr_site_pop_value_venus divide = 1000 }
+}
+sr_site_aut_native_venus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_venus > 0 } value = sr_site_native_value_venus divide = sr_site_pop_value_venus max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_venus = {
+	value = sr_site_living_venus
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_venus = { value = sr_site_aut_native_venus add = sr_site_aut_living_venus }
+sr_site_freight_venus = {
+	value = sr_transit_months_venus
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_venus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_venus ?= this sr_site_supplied_venus = yes sr_site_pop_value_venus > 0 }
+		value = sr_site_suff_venus
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_venus
+		multiply = sr_site_charter_factor_venus
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_venus
+	}
+}
+sr_site_ind_value_mercury = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_mercury } value = global_var:sr_site_ind_mercury }
+}
+sr_site_native_value_mercury = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_mercury } value = global_var:sr_site_native_mercury }
+}
+sr_site_focus_value_mercury = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_mercury } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_mercury } value = global_var:sr_site_focus_mercury }
+}
+sr_site_suff_mercury = {
+	value = 0
+	if = { limit = { sr_site_pop_value_mercury > 0 } value = sr_site_ind_value_mercury divide = sr_site_pop_value_mercury max = 1 }
+}
+sr_site_ind_target_mercury = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_mercury = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_mercury = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_mercury = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_mercury ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_mercury = {
+	value = sr_site_suff_mercury
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_mercury subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_mercury max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_mercury = yes } } subtract = { value = 1 subtract = sr_site_suff_mercury multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_mercury = {
+	value = sr_site_living_mercury
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_mercury
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_mercury subtract = 1.002 multiply = sr_site_pop_value_mercury }
+	min = 0
+}
+sr_site_deaths_mercury = {
+	value = sr_site_living_mercury
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_mercury min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_mercury
+	divide = 12000
+}
+sr_site_workers_mercury = {
+	value = sr_site_levels_mercury
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_mercury
+	max = sr_site_pop_value_mercury
+	multiply = -0.5
+	add = sr_site_pop_value_mercury
+}
+sr_site_imports_mercury = {
+	value = 0
+	if = { limit = { sr_site_supplied_mercury = yes } value = 1 subtract = sr_site_suff_mercury multiply = sr_site_pop_value_mercury divide = 1000 }
+}
+sr_site_aut_native_mercury = {
+	value = 0
+	if = { limit = { sr_site_pop_value_mercury > 0 } value = sr_site_native_value_mercury divide = sr_site_pop_value_mercury max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_mercury = {
+	value = sr_site_living_mercury
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_mercury = { value = sr_site_aut_native_mercury add = sr_site_aut_living_mercury }
+sr_site_freight_mercury = {
+	value = sr_transit_months_mercury
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_mercury = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_mercury ?= this sr_site_supplied_mercury = yes sr_site_pop_value_mercury > 0 }
+		value = sr_site_suff_mercury
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_mercury
+		multiply = sr_site_charter_factor_mercury
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_mercury
+	}
+}
+sr_site_ind_value_titan = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_titan } value = global_var:sr_site_ind_titan }
+}
+sr_site_native_value_titan = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_titan } value = global_var:sr_site_native_titan }
+}
+sr_site_focus_value_titan = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_titan } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_titan } value = global_var:sr_site_focus_titan }
+}
+sr_site_suff_titan = {
+	value = 0
+	if = { limit = { sr_site_pop_value_titan > 0 } value = sr_site_ind_value_titan divide = sr_site_pop_value_titan max = 1 }
+}
+sr_site_ind_target_titan = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_titan = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_titan = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_titan = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_titan ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_titan = {
+	value = sr_site_suff_titan
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_titan subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_titan max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_titan = yes } } subtract = { value = 1 subtract = sr_site_suff_titan multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_titan = {
+	value = sr_site_living_titan
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_titan
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_titan subtract = 1.002 multiply = sr_site_pop_value_titan }
+	min = 0
+}
+sr_site_deaths_titan = {
+	value = sr_site_living_titan
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_titan min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_titan
+	divide = 12000
+}
+sr_site_workers_titan = {
+	value = sr_site_levels_titan
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_titan
+	max = sr_site_pop_value_titan
+	multiply = -0.5
+	add = sr_site_pop_value_titan
+}
+sr_site_imports_titan = {
+	value = 0
+	if = { limit = { sr_site_supplied_titan = yes } value = 1 subtract = sr_site_suff_titan multiply = sr_site_pop_value_titan divide = 1000 }
+}
+sr_site_aut_native_titan = {
+	value = 0
+	if = { limit = { sr_site_pop_value_titan > 0 } value = sr_site_native_value_titan divide = sr_site_pop_value_titan max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_titan = {
+	value = sr_site_living_titan
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_titan = { value = sr_site_aut_native_titan add = sr_site_aut_living_titan }
+sr_site_freight_titan = {
+	value = sr_transit_months_saturn
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_titan = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_titan ?= this sr_site_supplied_titan = yes sr_site_pop_value_titan > 0 }
+		value = sr_site_suff_titan
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_titan
+		multiply = sr_site_charter_factor_titan
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_titan
+	}
+}
+sr_site_ind_value_enceladus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_enceladus } value = global_var:sr_site_ind_enceladus }
+}
+sr_site_native_value_enceladus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_enceladus } value = global_var:sr_site_native_enceladus }
+}
+sr_site_focus_value_enceladus = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_enceladus } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_enceladus } value = global_var:sr_site_focus_enceladus }
+}
+sr_site_suff_enceladus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_enceladus > 0 } value = sr_site_ind_value_enceladus divide = sr_site_pop_value_enceladus max = 1 }
+}
+sr_site_ind_target_enceladus = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_enceladus = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_enceladus = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_enceladus = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_enceladus ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_enceladus = {
+	value = sr_site_suff_enceladus
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_enceladus subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_enceladus max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_enceladus = yes } } subtract = { value = 1 subtract = sr_site_suff_enceladus multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_enceladus = {
+	value = sr_site_living_enceladus
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_enceladus
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_enceladus subtract = 1.002 multiply = sr_site_pop_value_enceladus }
+	min = 0
+}
+sr_site_deaths_enceladus = {
+	value = sr_site_living_enceladus
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_enceladus min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_enceladus
+	divide = 12000
+}
+sr_site_workers_enceladus = {
+	value = sr_site_levels_enceladus
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_enceladus
+	max = sr_site_pop_value_enceladus
+	multiply = -0.5
+	add = sr_site_pop_value_enceladus
+}
+sr_site_imports_enceladus = {
+	value = 0
+	if = { limit = { sr_site_supplied_enceladus = yes } value = 1 subtract = sr_site_suff_enceladus multiply = sr_site_pop_value_enceladus divide = 1000 }
+}
+sr_site_aut_native_enceladus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_enceladus > 0 } value = sr_site_native_value_enceladus divide = sr_site_pop_value_enceladus max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_enceladus = {
+	value = sr_site_living_enceladus
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_enceladus = { value = sr_site_aut_native_enceladus add = sr_site_aut_living_enceladus }
+sr_site_freight_enceladus = {
+	value = sr_transit_months_saturn
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_enceladus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_enceladus ?= this sr_site_supplied_enceladus = yes sr_site_pop_value_enceladus > 0 }
+		value = sr_site_suff_enceladus
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_enceladus
+		multiply = sr_site_charter_factor_enceladus
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_enceladus
+	}
+}
+sr_site_ind_value_rhea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_rhea } value = global_var:sr_site_ind_rhea }
+}
+sr_site_native_value_rhea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_rhea } value = global_var:sr_site_native_rhea }
+}
+sr_site_focus_value_rhea = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_rhea } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_rhea } value = global_var:sr_site_focus_rhea }
+}
+sr_site_suff_rhea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_rhea > 0 } value = sr_site_ind_value_rhea divide = sr_site_pop_value_rhea max = 1 }
+}
+sr_site_ind_target_rhea = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_rhea = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_rhea = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_rhea = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_rhea ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_rhea = {
+	value = sr_site_suff_rhea
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_rhea subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_rhea max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_rhea = yes } } subtract = { value = 1 subtract = sr_site_suff_rhea multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_rhea = {
+	value = sr_site_living_rhea
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_rhea
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_rhea subtract = 1.002 multiply = sr_site_pop_value_rhea }
+	min = 0
+}
+sr_site_deaths_rhea = {
+	value = sr_site_living_rhea
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_rhea min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_rhea
+	divide = 12000
+}
+sr_site_workers_rhea = {
+	value = sr_site_levels_rhea
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_rhea
+	max = sr_site_pop_value_rhea
+	multiply = -0.5
+	add = sr_site_pop_value_rhea
+}
+sr_site_imports_rhea = {
+	value = 0
+	if = { limit = { sr_site_supplied_rhea = yes } value = 1 subtract = sr_site_suff_rhea multiply = sr_site_pop_value_rhea divide = 1000 }
+}
+sr_site_aut_native_rhea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_rhea > 0 } value = sr_site_native_value_rhea divide = sr_site_pop_value_rhea max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_rhea = {
+	value = sr_site_living_rhea
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_rhea = { value = sr_site_aut_native_rhea add = sr_site_aut_living_rhea }
+sr_site_freight_rhea = {
+	value = sr_transit_months_saturn
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_rhea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_rhea ?= this sr_site_supplied_rhea = yes sr_site_pop_value_rhea > 0 }
+		value = sr_site_suff_rhea
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_rhea
+		multiply = sr_site_charter_factor_rhea
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_rhea
+	}
+}
+sr_site_ind_value_mimas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_mimas } value = global_var:sr_site_ind_mimas }
+}
+sr_site_native_value_mimas = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_mimas } value = global_var:sr_site_native_mimas }
+}
+sr_site_focus_value_mimas = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_mimas } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_mimas } value = global_var:sr_site_focus_mimas }
+}
+sr_site_suff_mimas = {
+	value = 0
+	if = { limit = { sr_site_pop_value_mimas > 0 } value = sr_site_ind_value_mimas divide = sr_site_pop_value_mimas max = 1 }
+}
+sr_site_ind_target_mimas = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_mimas = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_mimas = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_mimas = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_mimas ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_mimas = {
+	value = sr_site_suff_mimas
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_mimas subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_mimas max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_mimas = yes } } subtract = { value = 1 subtract = sr_site_suff_mimas multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_mimas = {
+	value = sr_site_living_mimas
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_mimas
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_mimas subtract = 1.002 multiply = sr_site_pop_value_mimas }
+	min = 0
+}
+sr_site_deaths_mimas = {
+	value = sr_site_living_mimas
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_mimas min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_mimas
+	divide = 12000
+}
+sr_site_workers_mimas = {
+	value = sr_site_levels_mimas
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_mimas
+	max = sr_site_pop_value_mimas
+	multiply = -0.5
+	add = sr_site_pop_value_mimas
+}
+sr_site_imports_mimas = {
+	value = 0
+	if = { limit = { sr_site_supplied_mimas = yes } value = 1 subtract = sr_site_suff_mimas multiply = sr_site_pop_value_mimas divide = 1000 }
+}
+sr_site_aut_native_mimas = {
+	value = 0
+	if = { limit = { sr_site_pop_value_mimas > 0 } value = sr_site_native_value_mimas divide = sr_site_pop_value_mimas max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_mimas = {
+	value = sr_site_living_mimas
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_mimas = { value = sr_site_aut_native_mimas add = sr_site_aut_living_mimas }
+sr_site_freight_mimas = {
+	value = sr_transit_months_saturn
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_mimas = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_mimas ?= this sr_site_supplied_mimas = yes sr_site_pop_value_mimas > 0 }
+		value = sr_site_suff_mimas
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_mimas
+		multiply = sr_site_charter_factor_mimas
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_mimas
+	}
+}
+sr_site_ind_value_iapetus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_iapetus } value = global_var:sr_site_ind_iapetus }
+}
+sr_site_native_value_iapetus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_iapetus } value = global_var:sr_site_native_iapetus }
+}
+sr_site_focus_value_iapetus = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_iapetus } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_iapetus } value = global_var:sr_site_focus_iapetus }
+}
+sr_site_suff_iapetus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_iapetus > 0 } value = sr_site_ind_value_iapetus divide = sr_site_pop_value_iapetus max = 1 }
+}
+sr_site_ind_target_iapetus = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_iapetus = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_iapetus = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_iapetus = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_iapetus ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_iapetus = {
+	value = sr_site_suff_iapetus
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_iapetus subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_iapetus max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_iapetus = yes } } subtract = { value = 1 subtract = sr_site_suff_iapetus multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_iapetus = {
+	value = sr_site_living_iapetus
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_iapetus
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_iapetus subtract = 1.002 multiply = sr_site_pop_value_iapetus }
+	min = 0
+}
+sr_site_deaths_iapetus = {
+	value = sr_site_living_iapetus
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_iapetus min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_iapetus
+	divide = 12000
+}
+sr_site_workers_iapetus = {
+	value = sr_site_levels_iapetus
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_iapetus
+	max = sr_site_pop_value_iapetus
+	multiply = -0.5
+	add = sr_site_pop_value_iapetus
+}
+sr_site_imports_iapetus = {
+	value = 0
+	if = { limit = { sr_site_supplied_iapetus = yes } value = 1 subtract = sr_site_suff_iapetus multiply = sr_site_pop_value_iapetus divide = 1000 }
+}
+sr_site_aut_native_iapetus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_iapetus > 0 } value = sr_site_native_value_iapetus divide = sr_site_pop_value_iapetus max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_iapetus = {
+	value = sr_site_living_iapetus
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_iapetus = { value = sr_site_aut_native_iapetus add = sr_site_aut_living_iapetus }
+sr_site_freight_iapetus = {
+	value = sr_transit_months_saturn
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_iapetus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_iapetus ?= this sr_site_supplied_iapetus = yes sr_site_pop_value_iapetus > 0 }
+		value = sr_site_suff_iapetus
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_iapetus
+		multiply = sr_site_charter_factor_iapetus
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_iapetus
+	}
+}
+sr_site_ind_value_titania = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_titania } value = global_var:sr_site_ind_titania }
+}
+sr_site_native_value_titania = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_titania } value = global_var:sr_site_native_titania }
+}
+sr_site_focus_value_titania = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_titania } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_titania } value = global_var:sr_site_focus_titania }
+}
+sr_site_suff_titania = {
+	value = 0
+	if = { limit = { sr_site_pop_value_titania > 0 } value = sr_site_ind_value_titania divide = sr_site_pop_value_titania max = 1 }
+}
+sr_site_ind_target_titania = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_titania = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_titania = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_titania = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_titania ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_titania = {
+	value = sr_site_suff_titania
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_titania subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_titania max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_titania = yes } } subtract = { value = 1 subtract = sr_site_suff_titania multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_titania = {
+	value = sr_site_living_titania
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_titania
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_titania subtract = 1.002 multiply = sr_site_pop_value_titania }
+	min = 0
+}
+sr_site_deaths_titania = {
+	value = sr_site_living_titania
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_titania min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_titania
+	divide = 12000
+}
+sr_site_workers_titania = {
+	value = sr_site_levels_titania
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_titania
+	max = sr_site_pop_value_titania
+	multiply = -0.5
+	add = sr_site_pop_value_titania
+}
+sr_site_imports_titania = {
+	value = 0
+	if = { limit = { sr_site_supplied_titania = yes } value = 1 subtract = sr_site_suff_titania multiply = sr_site_pop_value_titania divide = 1000 }
+}
+sr_site_aut_native_titania = {
+	value = 0
+	if = { limit = { sr_site_pop_value_titania > 0 } value = sr_site_native_value_titania divide = sr_site_pop_value_titania max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_titania = {
+	value = sr_site_living_titania
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_titania = { value = sr_site_aut_native_titania add = sr_site_aut_living_titania }
+sr_site_freight_titania = {
+	value = sr_transit_months_uranus
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_titania = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_titania ?= this sr_site_supplied_titania = yes sr_site_pop_value_titania > 0 }
+		value = sr_site_suff_titania
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_titania
+		multiply = sr_site_charter_factor_titania
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_titania
+	}
+}
+sr_site_ind_value_oberon = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_oberon } value = global_var:sr_site_ind_oberon }
+}
+sr_site_native_value_oberon = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_oberon } value = global_var:sr_site_native_oberon }
+}
+sr_site_focus_value_oberon = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_oberon } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_oberon } value = global_var:sr_site_focus_oberon }
+}
+sr_site_suff_oberon = {
+	value = 0
+	if = { limit = { sr_site_pop_value_oberon > 0 } value = sr_site_ind_value_oberon divide = sr_site_pop_value_oberon max = 1 }
+}
+sr_site_ind_target_oberon = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_oberon = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_oberon = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_oberon = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_oberon ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_oberon = {
+	value = sr_site_suff_oberon
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_oberon subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_oberon max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_oberon = yes } } subtract = { value = 1 subtract = sr_site_suff_oberon multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_oberon = {
+	value = sr_site_living_oberon
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_oberon
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_oberon subtract = 1.002 multiply = sr_site_pop_value_oberon }
+	min = 0
+}
+sr_site_deaths_oberon = {
+	value = sr_site_living_oberon
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_oberon min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_oberon
+	divide = 12000
+}
+sr_site_workers_oberon = {
+	value = sr_site_levels_oberon
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_oberon
+	max = sr_site_pop_value_oberon
+	multiply = -0.5
+	add = sr_site_pop_value_oberon
+}
+sr_site_imports_oberon = {
+	value = 0
+	if = { limit = { sr_site_supplied_oberon = yes } value = 1 subtract = sr_site_suff_oberon multiply = sr_site_pop_value_oberon divide = 1000 }
+}
+sr_site_aut_native_oberon = {
+	value = 0
+	if = { limit = { sr_site_pop_value_oberon > 0 } value = sr_site_native_value_oberon divide = sr_site_pop_value_oberon max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_oberon = {
+	value = sr_site_living_oberon
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_oberon = { value = sr_site_aut_native_oberon add = sr_site_aut_living_oberon }
+sr_site_freight_oberon = {
+	value = sr_transit_months_uranus
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_oberon = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_oberon ?= this sr_site_supplied_oberon = yes sr_site_pop_value_oberon > 0 }
+		value = sr_site_suff_oberon
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_oberon
+		multiply = sr_site_charter_factor_oberon
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_oberon
+	}
+}
+sr_site_ind_value_miranda = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_miranda } value = global_var:sr_site_ind_miranda }
+}
+sr_site_native_value_miranda = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_miranda } value = global_var:sr_site_native_miranda }
+}
+sr_site_focus_value_miranda = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_miranda } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_miranda } value = global_var:sr_site_focus_miranda }
+}
+sr_site_suff_miranda = {
+	value = 0
+	if = { limit = { sr_site_pop_value_miranda > 0 } value = sr_site_ind_value_miranda divide = sr_site_pop_value_miranda max = 1 }
+}
+sr_site_ind_target_miranda = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_miranda = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_miranda = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_miranda = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_miranda ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_miranda = {
+	value = sr_site_suff_miranda
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_miranda subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_miranda max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_miranda = yes } } subtract = { value = 1 subtract = sr_site_suff_miranda multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_miranda = {
+	value = sr_site_living_miranda
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_miranda
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_miranda subtract = 1.002 multiply = sr_site_pop_value_miranda }
+	min = 0
+}
+sr_site_deaths_miranda = {
+	value = sr_site_living_miranda
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_miranda min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_miranda
+	divide = 12000
+}
+sr_site_workers_miranda = {
+	value = sr_site_levels_miranda
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_miranda
+	max = sr_site_pop_value_miranda
+	multiply = -0.5
+	add = sr_site_pop_value_miranda
+}
+sr_site_imports_miranda = {
+	value = 0
+	if = { limit = { sr_site_supplied_miranda = yes } value = 1 subtract = sr_site_suff_miranda multiply = sr_site_pop_value_miranda divide = 1000 }
+}
+sr_site_aut_native_miranda = {
+	value = 0
+	if = { limit = { sr_site_pop_value_miranda > 0 } value = sr_site_native_value_miranda divide = sr_site_pop_value_miranda max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_miranda = {
+	value = sr_site_living_miranda
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_miranda = { value = sr_site_aut_native_miranda add = sr_site_aut_living_miranda }
+sr_site_freight_miranda = {
+	value = sr_transit_months_uranus
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_miranda = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_miranda ?= this sr_site_supplied_miranda = yes sr_site_pop_value_miranda > 0 }
+		value = sr_site_suff_miranda
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_miranda
+		multiply = sr_site_charter_factor_miranda
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_miranda
+	}
+}
+sr_site_ind_value_ariel = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_ariel } value = global_var:sr_site_ind_ariel }
+}
+sr_site_native_value_ariel = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_ariel } value = global_var:sr_site_native_ariel }
+}
+sr_site_focus_value_ariel = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_ariel } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_ariel } value = global_var:sr_site_focus_ariel }
+}
+sr_site_suff_ariel = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ariel > 0 } value = sr_site_ind_value_ariel divide = sr_site_pop_value_ariel max = 1 }
+}
+sr_site_ind_target_ariel = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_ariel = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_ariel = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_ariel = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_ariel ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_ariel = {
+	value = sr_site_suff_ariel
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_ariel subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_ariel max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_ariel = yes } } subtract = { value = 1 subtract = sr_site_suff_ariel multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_ariel = {
+	value = sr_site_living_ariel
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_ariel
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_ariel subtract = 1.002 multiply = sr_site_pop_value_ariel }
+	min = 0
+}
+sr_site_deaths_ariel = {
+	value = sr_site_living_ariel
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_ariel min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_ariel
+	divide = 12000
+}
+sr_site_workers_ariel = {
+	value = sr_site_levels_ariel
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_ariel
+	max = sr_site_pop_value_ariel
+	multiply = -0.5
+	add = sr_site_pop_value_ariel
+}
+sr_site_imports_ariel = {
+	value = 0
+	if = { limit = { sr_site_supplied_ariel = yes } value = 1 subtract = sr_site_suff_ariel multiply = sr_site_pop_value_ariel divide = 1000 }
+}
+sr_site_aut_native_ariel = {
+	value = 0
+	if = { limit = { sr_site_pop_value_ariel > 0 } value = sr_site_native_value_ariel divide = sr_site_pop_value_ariel max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_ariel = {
+	value = sr_site_living_ariel
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_ariel = { value = sr_site_aut_native_ariel add = sr_site_aut_living_ariel }
+sr_site_freight_ariel = {
+	value = sr_transit_months_uranus
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_ariel = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_ariel ?= this sr_site_supplied_ariel = yes sr_site_pop_value_ariel > 0 }
+		value = sr_site_suff_ariel
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_ariel
+		multiply = sr_site_charter_factor_ariel
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_ariel
+	}
+}
+sr_site_ind_value_triton = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_triton } value = global_var:sr_site_ind_triton }
+}
+sr_site_native_value_triton = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_triton } value = global_var:sr_site_native_triton }
+}
+sr_site_focus_value_triton = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_triton } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_triton } value = global_var:sr_site_focus_triton }
+}
+sr_site_suff_triton = {
+	value = 0
+	if = { limit = { sr_site_pop_value_triton > 0 } value = sr_site_ind_value_triton divide = sr_site_pop_value_triton max = 1 }
+}
+sr_site_ind_target_triton = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_triton = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_triton = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_triton = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_triton ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_triton = {
+	value = sr_site_suff_triton
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_triton subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_triton max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_triton = yes } } subtract = { value = 1 subtract = sr_site_suff_triton multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_triton = {
+	value = sr_site_living_triton
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_triton
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_triton subtract = 1.002 multiply = sr_site_pop_value_triton }
+	min = 0
+}
+sr_site_deaths_triton = {
+	value = sr_site_living_triton
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_triton min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_triton
+	divide = 12000
+}
+sr_site_workers_triton = {
+	value = sr_site_levels_triton
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_triton
+	max = sr_site_pop_value_triton
+	multiply = -0.5
+	add = sr_site_pop_value_triton
+}
+sr_site_imports_triton = {
+	value = 0
+	if = { limit = { sr_site_supplied_triton = yes } value = 1 subtract = sr_site_suff_triton multiply = sr_site_pop_value_triton divide = 1000 }
+}
+sr_site_aut_native_triton = {
+	value = 0
+	if = { limit = { sr_site_pop_value_triton > 0 } value = sr_site_native_value_triton divide = sr_site_pop_value_triton max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_triton = {
+	value = sr_site_living_triton
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_triton = { value = sr_site_aut_native_triton add = sr_site_aut_living_triton }
+sr_site_freight_triton = {
+	value = sr_transit_months_neptune
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_triton = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_triton ?= this sr_site_supplied_triton = yes sr_site_pop_value_triton > 0 }
+		value = sr_site_suff_triton
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_triton
+		multiply = sr_site_charter_factor_triton
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_triton
+	}
+}
+sr_site_ind_value_proteus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_proteus } value = global_var:sr_site_ind_proteus }
+}
+sr_site_native_value_proteus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_proteus } value = global_var:sr_site_native_proteus }
+}
+sr_site_focus_value_proteus = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_proteus } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_proteus } value = global_var:sr_site_focus_proteus }
+}
+sr_site_suff_proteus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_proteus > 0 } value = sr_site_ind_value_proteus divide = sr_site_pop_value_proteus max = 1 }
+}
+sr_site_ind_target_proteus = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_proteus = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_proteus = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_proteus = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_proteus ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_proteus = {
+	value = sr_site_suff_proteus
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_proteus subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_proteus max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_proteus = yes } } subtract = { value = 1 subtract = sr_site_suff_proteus multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_proteus = {
+	value = sr_site_living_proteus
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_proteus
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_proteus subtract = 1.002 multiply = sr_site_pop_value_proteus }
+	min = 0
+}
+sr_site_deaths_proteus = {
+	value = sr_site_living_proteus
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_proteus min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_proteus
+	divide = 12000
+}
+sr_site_workers_proteus = {
+	value = sr_site_levels_proteus
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_proteus
+	max = sr_site_pop_value_proteus
+	multiply = -0.5
+	add = sr_site_pop_value_proteus
+}
+sr_site_imports_proteus = {
+	value = 0
+	if = { limit = { sr_site_supplied_proteus = yes } value = 1 subtract = sr_site_suff_proteus multiply = sr_site_pop_value_proteus divide = 1000 }
+}
+sr_site_aut_native_proteus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_proteus > 0 } value = sr_site_native_value_proteus divide = sr_site_pop_value_proteus max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_proteus = {
+	value = sr_site_living_proteus
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_proteus = { value = sr_site_aut_native_proteus add = sr_site_aut_living_proteus }
+sr_site_freight_proteus = {
+	value = sr_transit_months_neptune
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_proteus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_proteus ?= this sr_site_supplied_proteus = yes sr_site_pop_value_proteus > 0 }
+		value = sr_site_suff_proteus
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_proteus
+		multiply = sr_site_charter_factor_proteus
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_proteus
+	}
+}
+sr_site_ind_value_pluto = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_pluto } value = global_var:sr_site_ind_pluto }
+}
+sr_site_native_value_pluto = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_pluto } value = global_var:sr_site_native_pluto }
+}
+sr_site_focus_value_pluto = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_pluto } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_pluto } value = global_var:sr_site_focus_pluto }
+}
+sr_site_suff_pluto = {
+	value = 0
+	if = { limit = { sr_site_pop_value_pluto > 0 } value = sr_site_ind_value_pluto divide = sr_site_pop_value_pluto max = 1 }
+}
+sr_site_ind_target_pluto = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_pluto = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_pluto = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_pluto = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_pluto ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_pluto = {
+	value = sr_site_suff_pluto
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_pluto subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_pluto max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_pluto = yes } } subtract = { value = 1 subtract = sr_site_suff_pluto multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_pluto = {
+	value = sr_site_living_pluto
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_pluto
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_pluto subtract = 1.002 multiply = sr_site_pop_value_pluto }
+	min = 0
+}
+sr_site_deaths_pluto = {
+	value = sr_site_living_pluto
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_pluto min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_pluto
+	divide = 12000
+}
+sr_site_workers_pluto = {
+	value = sr_site_levels_pluto
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_pluto
+	max = sr_site_pop_value_pluto
+	multiply = -0.5
+	add = sr_site_pop_value_pluto
+}
+sr_site_imports_pluto = {
+	value = 0
+	if = { limit = { sr_site_supplied_pluto = yes } value = 1 subtract = sr_site_suff_pluto multiply = sr_site_pop_value_pluto divide = 1000 }
+}
+sr_site_aut_native_pluto = {
+	value = 0
+	if = { limit = { sr_site_pop_value_pluto > 0 } value = sr_site_native_value_pluto divide = sr_site_pop_value_pluto max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_pluto = {
+	value = sr_site_living_pluto
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_pluto = { value = sr_site_aut_native_pluto add = sr_site_aut_living_pluto }
+sr_site_freight_pluto = {
+	value = sr_transit_months_pluto
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_pluto = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_pluto ?= this sr_site_supplied_pluto = yes sr_site_pop_value_pluto > 0 }
+		value = sr_site_suff_pluto
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_pluto
+		multiply = sr_site_charter_factor_pluto
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_pluto
+	}
+}
+sr_site_ind_value_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_eris } value = global_var:sr_site_ind_eris }
+}
+sr_site_native_value_eris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_eris } value = global_var:sr_site_native_eris }
+}
+sr_site_focus_value_eris = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_eris } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_eris } value = global_var:sr_site_focus_eris }
+}
+sr_site_suff_eris = {
+	value = 0
+	if = { limit = { sr_site_pop_value_eris > 0 } value = sr_site_ind_value_eris divide = sr_site_pop_value_eris max = 1 }
+}
+sr_site_ind_target_eris = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_eris = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_eris = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_eris = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_eris ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_eris = {
+	value = sr_site_suff_eris
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_eris subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_eris max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_eris = yes } } subtract = { value = 1 subtract = sr_site_suff_eris multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_eris = {
+	value = sr_site_living_eris
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_eris
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_eris subtract = 1.002 multiply = sr_site_pop_value_eris }
+	min = 0
+}
+sr_site_deaths_eris = {
+	value = sr_site_living_eris
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_eris min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_eris
+	divide = 12000
+}
+sr_site_workers_eris = {
+	value = sr_site_levels_eris
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_eris
+	max = sr_site_pop_value_eris
+	multiply = -0.5
+	add = sr_site_pop_value_eris
+}
+sr_site_imports_eris = {
+	value = 0
+	if = { limit = { sr_site_supplied_eris = yes } value = 1 subtract = sr_site_suff_eris multiply = sr_site_pop_value_eris divide = 1000 }
+}
+sr_site_aut_native_eris = {
+	value = 0
+	if = { limit = { sr_site_pop_value_eris > 0 } value = sr_site_native_value_eris divide = sr_site_pop_value_eris max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_eris = {
+	value = sr_site_living_eris
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_eris = { value = sr_site_aut_native_eris add = sr_site_aut_living_eris }
+sr_site_freight_eris = {
+	value = sr_transit_months_eris
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_eris = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_eris ?= this sr_site_supplied_eris = yes sr_site_pop_value_eris > 0 }
+		value = sr_site_suff_eris
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_eris
+		multiply = sr_site_charter_factor_eris
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_eris
+	}
+}
+sr_site_ind_value_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_makemake } value = global_var:sr_site_ind_makemake }
+}
+sr_site_native_value_makemake = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_makemake } value = global_var:sr_site_native_makemake }
+}
+sr_site_focus_value_makemake = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_makemake } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_makemake } value = global_var:sr_site_focus_makemake }
+}
+sr_site_suff_makemake = {
+	value = 0
+	if = { limit = { sr_site_pop_value_makemake > 0 } value = sr_site_ind_value_makemake divide = sr_site_pop_value_makemake max = 1 }
+}
+sr_site_ind_target_makemake = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_makemake = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_makemake = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_makemake = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_makemake ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_makemake = {
+	value = sr_site_suff_makemake
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_makemake subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_makemake max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_makemake = yes } } subtract = { value = 1 subtract = sr_site_suff_makemake multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_makemake = {
+	value = sr_site_living_makemake
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_makemake
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_makemake subtract = 1.002 multiply = sr_site_pop_value_makemake }
+	min = 0
+}
+sr_site_deaths_makemake = {
+	value = sr_site_living_makemake
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_makemake min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_makemake
+	divide = 12000
+}
+sr_site_workers_makemake = {
+	value = sr_site_levels_makemake
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_makemake
+	max = sr_site_pop_value_makemake
+	multiply = -0.5
+	add = sr_site_pop_value_makemake
+}
+sr_site_imports_makemake = {
+	value = 0
+	if = { limit = { sr_site_supplied_makemake = yes } value = 1 subtract = sr_site_suff_makemake multiply = sr_site_pop_value_makemake divide = 1000 }
+}
+sr_site_aut_native_makemake = {
+	value = 0
+	if = { limit = { sr_site_pop_value_makemake > 0 } value = sr_site_native_value_makemake divide = sr_site_pop_value_makemake max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_makemake = {
+	value = sr_site_living_makemake
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_makemake = { value = sr_site_aut_native_makemake add = sr_site_aut_living_makemake }
+sr_site_freight_makemake = {
+	value = sr_transit_months_makemake
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_makemake = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_makemake ?= this sr_site_supplied_makemake = yes sr_site_pop_value_makemake > 0 }
+		value = sr_site_suff_makemake
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_makemake
+		multiply = sr_site_charter_factor_makemake
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_makemake
+	}
+}
+sr_site_ind_value_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_haumea } value = global_var:sr_site_ind_haumea }
+}
+sr_site_native_value_haumea = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_haumea } value = global_var:sr_site_native_haumea }
+}
+sr_site_focus_value_haumea = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_haumea } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_haumea } value = global_var:sr_site_focus_haumea }
+}
+sr_site_suff_haumea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_haumea > 0 } value = sr_site_ind_value_haumea divide = sr_site_pop_value_haumea max = 1 }
+}
+sr_site_ind_target_haumea = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_haumea = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_haumea = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_haumea = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_haumea ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_haumea = {
+	value = sr_site_suff_haumea
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_haumea subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_haumea max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_haumea = yes } } subtract = { value = 1 subtract = sr_site_suff_haumea multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_haumea = {
+	value = sr_site_living_haumea
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_haumea
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_haumea subtract = 1.002 multiply = sr_site_pop_value_haumea }
+	min = 0
+}
+sr_site_deaths_haumea = {
+	value = sr_site_living_haumea
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_haumea min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_haumea
+	divide = 12000
+}
+sr_site_workers_haumea = {
+	value = sr_site_levels_haumea
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_haumea
+	max = sr_site_pop_value_haumea
+	multiply = -0.5
+	add = sr_site_pop_value_haumea
+}
+sr_site_imports_haumea = {
+	value = 0
+	if = { limit = { sr_site_supplied_haumea = yes } value = 1 subtract = sr_site_suff_haumea multiply = sr_site_pop_value_haumea divide = 1000 }
+}
+sr_site_aut_native_haumea = {
+	value = 0
+	if = { limit = { sr_site_pop_value_haumea > 0 } value = sr_site_native_value_haumea divide = sr_site_pop_value_haumea max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_haumea = {
+	value = sr_site_living_haumea
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_haumea = { value = sr_site_aut_native_haumea add = sr_site_aut_living_haumea }
+sr_site_freight_haumea = {
+	value = sr_transit_months_haumea
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_haumea = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_haumea ?= this sr_site_supplied_haumea = yes sr_site_pop_value_haumea > 0 }
+		value = sr_site_suff_haumea
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_haumea
+		multiply = sr_site_charter_factor_haumea
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_haumea
+	}
+}
+sr_site_ind_value_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_sedna } value = global_var:sr_site_ind_sedna }
+}
+sr_site_native_value_sedna = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_sedna } value = global_var:sr_site_native_sedna }
+}
+sr_site_focus_value_sedna = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_sedna } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_sedna } value = global_var:sr_site_focus_sedna }
+}
+sr_site_suff_sedna = {
+	value = 0
+	if = { limit = { sr_site_pop_value_sedna > 0 } value = sr_site_ind_value_sedna divide = sr_site_pop_value_sedna max = 1 }
+}
+sr_site_ind_target_sedna = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_sedna = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_sedna = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_sedna = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_sedna ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_sedna = {
+	value = sr_site_suff_sedna
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_sedna subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_sedna max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_sedna = yes } } subtract = { value = 1 subtract = sr_site_suff_sedna multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_sedna = {
+	value = sr_site_living_sedna
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_sedna
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_sedna subtract = 1.002 multiply = sr_site_pop_value_sedna }
+	min = 0
+}
+sr_site_deaths_sedna = {
+	value = sr_site_living_sedna
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_sedna min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_sedna
+	divide = 12000
+}
+sr_site_workers_sedna = {
+	value = sr_site_levels_sedna
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_sedna
+	max = sr_site_pop_value_sedna
+	multiply = -0.5
+	add = sr_site_pop_value_sedna
+}
+sr_site_imports_sedna = {
+	value = 0
+	if = { limit = { sr_site_supplied_sedna = yes } value = 1 subtract = sr_site_suff_sedna multiply = sr_site_pop_value_sedna divide = 1000 }
+}
+sr_site_aut_native_sedna = {
+	value = 0
+	if = { limit = { sr_site_pop_value_sedna > 0 } value = sr_site_native_value_sedna divide = sr_site_pop_value_sedna max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_sedna = {
+	value = sr_site_living_sedna
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_sedna = { value = sr_site_aut_native_sedna add = sr_site_aut_living_sedna }
+sr_site_freight_sedna = {
+	value = sr_transit_months_sedna
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_sedna = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_sedna ?= this sr_site_supplied_sedna = yes sr_site_pop_value_sedna > 0 }
+		value = sr_site_suff_sedna
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_sedna
+		multiply = sr_site_charter_factor_sedna
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_sedna
+	}
+}
+sr_site_ind_value_shackleton = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_shackleton } value = global_var:sr_site_ind_shackleton }
+}
+sr_site_native_value_shackleton = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_shackleton } value = global_var:sr_site_native_shackleton }
+}
+sr_site_focus_value_shackleton = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_shackleton } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_shackleton } value = global_var:sr_site_focus_shackleton }
+}
+sr_site_suff_shackleton = {
+	value = 0
+	if = { limit = { sr_site_pop_value_shackleton > 0 } value = sr_site_ind_value_shackleton divide = sr_site_pop_value_shackleton max = 1 }
+}
+sr_site_ind_target_shackleton = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_shackleton = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_shackleton = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_shackleton = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_shackleton ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_shackleton = {
+	value = sr_site_suff_shackleton
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_shackleton subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_shackleton max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_shackleton = yes } } subtract = { value = 1 subtract = sr_site_suff_shackleton multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_shackleton = {
+	value = sr_site_living_shackleton
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_shackleton
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_shackleton subtract = 1.002 multiply = sr_site_pop_value_shackleton }
+	min = 0
+}
+sr_site_deaths_shackleton = {
+	value = sr_site_living_shackleton
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_shackleton min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_shackleton
+	divide = 12000
+}
+sr_site_workers_shackleton = {
+	value = sr_site_levels_shackleton
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_shackleton
+	max = sr_site_pop_value_shackleton
+	multiply = -0.5
+	add = sr_site_pop_value_shackleton
+}
+sr_site_imports_shackleton = {
+	value = 0
+	if = { limit = { sr_site_supplied_shackleton = yes } value = 1 subtract = sr_site_suff_shackleton multiply = sr_site_pop_value_shackleton divide = 1000 }
+}
+sr_site_aut_native_shackleton = {
+	value = 0
+	if = { limit = { sr_site_pop_value_shackleton > 0 } value = sr_site_native_value_shackleton divide = sr_site_pop_value_shackleton max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_shackleton = {
+	value = sr_site_living_shackleton
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_shackleton = { value = sr_site_aut_native_shackleton add = sr_site_aut_living_shackleton }
+sr_site_freight_shackleton = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_shackleton = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_shackleton ?= this sr_site_supplied_shackleton = yes sr_site_pop_value_shackleton > 0 }
+		value = sr_site_suff_shackleton
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_shackleton
+		multiply = sr_site_charter_factor_shackleton
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_shackleton
+	}
+}
+sr_site_ind_value_peary = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_peary } value = global_var:sr_site_ind_peary }
+}
+sr_site_native_value_peary = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_peary } value = global_var:sr_site_native_peary }
+}
+sr_site_focus_value_peary = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_peary } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_peary } value = global_var:sr_site_focus_peary }
+}
+sr_site_suff_peary = {
+	value = 0
+	if = { limit = { sr_site_pop_value_peary > 0 } value = sr_site_ind_value_peary divide = sr_site_pop_value_peary max = 1 }
+}
+sr_site_ind_target_peary = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_peary = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_peary = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_peary = {
+	value = 1
+	add = sr_econ_pace_water
+	if = { limit = { global_var:sr_site_holder_peary ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_peary = {
+	value = sr_site_suff_peary
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_peary subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_peary max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_peary = yes } } subtract = { value = 1 subtract = sr_site_suff_peary multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_peary = {
+	value = sr_site_living_peary
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_peary
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_peary subtract = 1.002 multiply = sr_site_pop_value_peary }
+	min = 0
+}
+sr_site_deaths_peary = {
+	value = sr_site_living_peary
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_peary min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_peary
+	divide = 12000
+}
+sr_site_workers_peary = {
+	value = sr_site_levels_peary
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_peary
+	max = sr_site_pop_value_peary
+	multiply = -0.5
+	add = sr_site_pop_value_peary
+}
+sr_site_imports_peary = {
+	value = 0
+	if = { limit = { sr_site_supplied_peary = yes } value = 1 subtract = sr_site_suff_peary multiply = sr_site_pop_value_peary divide = 1000 }
+}
+sr_site_aut_native_peary = {
+	value = 0
+	if = { limit = { sr_site_pop_value_peary > 0 } value = sr_site_native_value_peary divide = sr_site_pop_value_peary max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_peary = {
+	value = sr_site_living_peary
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_peary = { value = sr_site_aut_native_peary add = sr_site_aut_living_peary }
+sr_site_freight_peary = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_peary = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_peary ?= this sr_site_supplied_peary = yes sr_site_pop_value_peary > 0 }
+		value = sr_site_suff_peary
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_peary
+		multiply = sr_site_charter_factor_peary
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_peary
+	}
+}
+sr_site_ind_value_tranquility = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_tranquility } value = global_var:sr_site_ind_tranquility }
+}
+sr_site_native_value_tranquility = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_tranquility } value = global_var:sr_site_native_tranquility }
+}
+sr_site_focus_value_tranquility = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_tranquility } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_tranquility } value = global_var:sr_site_focus_tranquility }
+}
+sr_site_suff_tranquility = {
+	value = 0
+	if = { limit = { sr_site_pop_value_tranquility > 0 } value = sr_site_ind_value_tranquility divide = sr_site_pop_value_tranquility max = 1 }
+}
+sr_site_ind_target_tranquility = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_tranquility = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_tranquility = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_tranquility = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_tranquility ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_tranquility = {
+	value = sr_site_suff_tranquility
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_tranquility subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_tranquility max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_tranquility = yes } } subtract = { value = 1 subtract = sr_site_suff_tranquility multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_tranquility = {
+	value = sr_site_living_tranquility
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_tranquility
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_tranquility subtract = 1.002 multiply = sr_site_pop_value_tranquility }
+	min = 0
+}
+sr_site_deaths_tranquility = {
+	value = sr_site_living_tranquility
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_tranquility min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_tranquility
+	divide = 12000
+}
+sr_site_workers_tranquility = {
+	value = sr_site_levels_tranquility
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_tranquility
+	max = sr_site_pop_value_tranquility
+	multiply = -0.5
+	add = sr_site_pop_value_tranquility
+}
+sr_site_imports_tranquility = {
+	value = 0
+	if = { limit = { sr_site_supplied_tranquility = yes } value = 1 subtract = sr_site_suff_tranquility multiply = sr_site_pop_value_tranquility divide = 1000 }
+}
+sr_site_aut_native_tranquility = {
+	value = 0
+	if = { limit = { sr_site_pop_value_tranquility > 0 } value = sr_site_native_value_tranquility divide = sr_site_pop_value_tranquility max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_tranquility = {
+	value = sr_site_living_tranquility
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_tranquility = { value = sr_site_aut_native_tranquility add = sr_site_aut_living_tranquility }
+sr_site_freight_tranquility = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_tranquility = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_tranquility ?= this sr_site_supplied_tranquility = yes sr_site_pop_value_tranquility > 0 }
+		value = sr_site_suff_tranquility
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_tranquility
+		multiply = sr_site_charter_factor_tranquility
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_tranquility
+	}
+}
+sr_site_ind_value_marius_hills = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_marius_hills } value = global_var:sr_site_ind_marius_hills }
+}
+sr_site_native_value_marius_hills = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_marius_hills } value = global_var:sr_site_native_marius_hills }
+}
+sr_site_focus_value_marius_hills = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_marius_hills } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_marius_hills } value = global_var:sr_site_focus_marius_hills }
+}
+sr_site_suff_marius_hills = {
+	value = 0
+	if = { limit = { sr_site_pop_value_marius_hills > 0 } value = sr_site_ind_value_marius_hills divide = sr_site_pop_value_marius_hills max = 1 }
+}
+sr_site_ind_target_marius_hills = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_marius_hills = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_marius_hills = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_marius_hills = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_marius_hills = {
+	value = sr_site_suff_marius_hills
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_marius_hills subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_marius_hills max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_marius_hills = yes } } subtract = { value = 1 subtract = sr_site_suff_marius_hills multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_marius_hills = {
+	value = sr_site_living_marius_hills
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_marius_hills
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_marius_hills subtract = 1.002 multiply = sr_site_pop_value_marius_hills }
+	min = 0
+}
+sr_site_deaths_marius_hills = {
+	value = sr_site_living_marius_hills
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_marius_hills min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_marius_hills
+	divide = 12000
+}
+sr_site_workers_marius_hills = {
+	value = sr_site_levels_marius_hills
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_marius_hills
+	max = sr_site_pop_value_marius_hills
+	multiply = -0.5
+	add = sr_site_pop_value_marius_hills
+}
+sr_site_imports_marius_hills = {
+	value = 0
+	if = { limit = { sr_site_supplied_marius_hills = yes } value = 1 subtract = sr_site_suff_marius_hills multiply = sr_site_pop_value_marius_hills divide = 1000 }
+}
+sr_site_aut_native_marius_hills = {
+	value = 0
+	if = { limit = { sr_site_pop_value_marius_hills > 0 } value = sr_site_native_value_marius_hills divide = sr_site_pop_value_marius_hills max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_marius_hills = {
+	value = sr_site_living_marius_hills
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_marius_hills = { value = sr_site_aut_native_marius_hills add = sr_site_aut_living_marius_hills }
+sr_site_freight_marius_hills = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_marius_hills = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_marius_hills ?= this sr_site_supplied_marius_hills = yes sr_site_pop_value_marius_hills > 0 }
+		value = sr_site_suff_marius_hills
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_marius_hills
+		multiply = sr_site_charter_factor_marius_hills
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_marius_hills
+	}
+}
+sr_site_ind_value_daedalus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_daedalus } value = global_var:sr_site_ind_daedalus }
+}
+sr_site_native_value_daedalus = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_daedalus } value = global_var:sr_site_native_daedalus }
+}
+sr_site_focus_value_daedalus = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_daedalus } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_daedalus } value = global_var:sr_site_focus_daedalus }
+}
+sr_site_suff_daedalus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_daedalus > 0 } value = sr_site_ind_value_daedalus divide = sr_site_pop_value_daedalus max = 1 }
+}
+sr_site_ind_target_daedalus = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_daedalus = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_daedalus = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_daedalus = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_daedalus ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_daedalus = {
+	value = sr_site_suff_daedalus
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_daedalus subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_daedalus max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_daedalus = yes } } subtract = { value = 1 subtract = sr_site_suff_daedalus multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_daedalus = {
+	value = sr_site_living_daedalus
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_daedalus
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_daedalus subtract = 1.002 multiply = sr_site_pop_value_daedalus }
+	min = 0
+}
+sr_site_deaths_daedalus = {
+	value = sr_site_living_daedalus
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_daedalus min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_daedalus
+	divide = 12000
+}
+sr_site_workers_daedalus = {
+	value = sr_site_levels_daedalus
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_daedalus
+	max = sr_site_pop_value_daedalus
+	multiply = -0.5
+	add = sr_site_pop_value_daedalus
+}
+sr_site_imports_daedalus = {
+	value = 0
+	if = { limit = { sr_site_supplied_daedalus = yes } value = 1 subtract = sr_site_suff_daedalus multiply = sr_site_pop_value_daedalus divide = 1000 }
+}
+sr_site_aut_native_daedalus = {
+	value = 0
+	if = { limit = { sr_site_pop_value_daedalus > 0 } value = sr_site_native_value_daedalus divide = sr_site_pop_value_daedalus max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_daedalus = {
+	value = sr_site_living_daedalus
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_daedalus = { value = sr_site_aut_native_daedalus add = sr_site_aut_living_daedalus }
+sr_site_freight_daedalus = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_daedalus = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_daedalus ?= this sr_site_supplied_daedalus = yes sr_site_pop_value_daedalus > 0 }
+		value = sr_site_suff_daedalus
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_daedalus
+		multiply = sr_site_charter_factor_daedalus
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_daedalus
+	}
+}
+sr_site_ind_value_imbrium = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_ind_imbrium } value = global_var:sr_site_ind_imbrium }
+}
+sr_site_native_value_imbrium = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_native_imbrium } value = global_var:sr_site_native_imbrium }
+}
+sr_site_focus_value_imbrium = {
+	value = 2
+	if = { limit = { has_global_variable = sr_site_free_imbrium } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_focus_imbrium } value = global_var:sr_site_focus_imbrium }
+}
+sr_site_suff_imbrium = {
+	value = 0
+	if = { limit = { sr_site_pop_value_imbrium > 0 } value = sr_site_ind_value_imbrium divide = sr_site_pop_value_imbrium max = 1 }
+}
+sr_site_ind_target_imbrium = {
+	value = sr_econ_target_balanced
+	if = { limit = { sr_site_focus_value_imbrium = 1 } value = sr_econ_target_self }
+	else_if = { limit = { sr_site_focus_value_imbrium = 3 } value = sr_econ_target_export }
+}
+sr_site_ind_pace_imbrium = {
+	value = 1
+	if = { limit = { global_var:sr_site_holder_imbrium ?= { has_technology_researched = molecular_assemblers } } add = sr_econ_pace_tech }
+	multiply = sr_econ_pace
+}
+sr_site_living_imbrium = {
+	value = sr_site_suff_imbrium
+	multiply = sr_econ_living_per_suff
+	add = sr_econ_living_base
+	subtract = { value = sr_site_fill_imbrium subtract = 0.8 multiply = 15 min = 0 max = 3 }
+	add = { value = sr_site_culture_staffed_imbrium max = sr_econ_living_culture_max }
+	if = { limit = { NOT = { sr_site_supplied_imbrium = yes } } subtract = { value = 1 subtract = sr_site_suff_imbrium multiply = sr_econ_living_cut_off } }
+	min = 1
+	max = 25
+}
+# Per 1,000 people a year, so / 12,000 a month; the people last, for the fixed point.
+sr_site_births_imbrium = {
+	value = sr_site_living_imbrium
+	subtract = 15
+	multiply = sr_econ_births_per_living
+	add = sr_econ_births
+	multiply = sr_site_pop_value_imbrium
+	divide = 12000
+	# The holder's Clade Citizenship, in sr_site_growth_<key> past its flat part.
+	add = { value = sr_site_growth_imbrium subtract = 1.002 multiply = sr_site_pop_value_imbrium }
+	min = 0
+}
+sr_site_deaths_imbrium = {
+	value = sr_site_living_imbrium
+	subtract = 15
+	multiply = sr_econ_deaths_per_living
+	add = sr_econ_deaths
+	add = { value = 10 subtract = sr_site_living_imbrium min = 0 multiply = sr_econ_deaths_want }
+	min = sr_econ_deaths_least
+	multiply = sr_site_pop_value_imbrium
+	divide = 12000
+}
+sr_site_workers_imbrium = {
+	value = sr_site_levels_imbrium
+	subtract = 1
+	min = 0
+	multiply = sr_site_crew_per_level_imbrium
+	max = sr_site_pop_value_imbrium
+	multiply = -0.5
+	add = sr_site_pop_value_imbrium
+}
+sr_site_imports_imbrium = {
+	value = 0
+	if = { limit = { sr_site_supplied_imbrium = yes } value = 1 subtract = sr_site_suff_imbrium multiply = sr_site_pop_value_imbrium divide = 1000 }
+}
+sr_site_aut_native_imbrium = {
+	value = 0
+	if = { limit = { sr_site_pop_value_imbrium > 0 } value = sr_site_native_value_imbrium divide = sr_site_pop_value_imbrium max = 1 multiply = sr_aut_native_born }
+}
+sr_site_aut_living_imbrium = {
+	value = sr_site_living_imbrium
+	subtract = 15
+	multiply = sr_aut_per_living
+	min = -0.15
+	max = 0.15
+}
+sr_site_aut_econ_imbrium = { value = sr_site_aut_native_imbrium add = sr_site_aut_living_imbrium }
+sr_site_freight_imbrium = {
+	value = sr_transit_months_moon
+	multiply = sr_econ_freight_per_month
+	add = 1
+	min = sr_econ_freight_least
+}
+sr_site_exports_imbrium = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_imbrium ?= this sr_site_supplied_imbrium = yes sr_site_pop_value_imbrium > 0 }
+		value = sr_site_suff_imbrium
+		multiply = sr_econ_export_kept
+		add = 1
+		multiply = sr_site_freight_imbrium
+		multiply = sr_site_charter_factor_imbrium
+		multiply = sr_econ_export_per_worker
+		multiply = sr_site_workers_imbrium
+	}
+}
+
+# Country scope: what THIS's colonies' exports pay it a week, and the thousands of
+# their people it feeds from Earth. Read monthly by sr_econ_refresh, which stores them.
+sr_econ_exports_value = {
+	value = 0
+	add = sr_site_exports_valles_marineris
+	add = sr_site_exports_olympus_mons
+	add = sr_site_exports_hellas_planitia
+	add = sr_site_exports_utopia_planitia
+	add = sr_site_exports_arcadia_planitia
+	add = sr_site_exports_ceres
+	add = sr_site_exports_vesta
+	add = sr_site_exports_psyche
+	add = sr_site_exports_pallas
+	add = sr_site_exports_hygiea
+	add = sr_site_exports_io
+	add = sr_site_exports_europa
+	add = sr_site_exports_ganymede
+	add = sr_site_exports_callisto
+	add = sr_site_exports_himalia
+	add = sr_site_exports_amalthea
+	add = sr_site_exports_venus
+	add = sr_site_exports_mercury
+	add = sr_site_exports_titan
+	add = sr_site_exports_enceladus
+	add = sr_site_exports_rhea
+	add = sr_site_exports_mimas
+	add = sr_site_exports_iapetus
+	add = sr_site_exports_titania
+	add = sr_site_exports_oberon
+	add = sr_site_exports_miranda
+	add = sr_site_exports_ariel
+	add = sr_site_exports_triton
+	add = sr_site_exports_proteus
+	add = sr_site_exports_pluto
+	add = sr_site_exports_eris
+	add = sr_site_exports_makemake
+	add = sr_site_exports_haumea
+	add = sr_site_exports_sedna
+	add = sr_site_exports_shackleton
+	add = sr_site_exports_peary
+	add = sr_site_exports_tranquility
+	add = sr_site_exports_marius_hills
+	add = sr_site_exports_daedalus
+	add = sr_site_exports_imbrium
+}
+sr_econ_imports_value = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_valles_marineris ?= this } add = sr_site_imports_valles_marineris }
+	if = { limit = { global_var:sr_site_holder_olympus_mons ?= this } add = sr_site_imports_olympus_mons }
+	if = { limit = { global_var:sr_site_holder_hellas_planitia ?= this } add = sr_site_imports_hellas_planitia }
+	if = { limit = { global_var:sr_site_holder_utopia_planitia ?= this } add = sr_site_imports_utopia_planitia }
+	if = { limit = { global_var:sr_site_holder_arcadia_planitia ?= this } add = sr_site_imports_arcadia_planitia }
+	if = { limit = { global_var:sr_site_holder_ceres ?= this } add = sr_site_imports_ceres }
+	if = { limit = { global_var:sr_site_holder_vesta ?= this } add = sr_site_imports_vesta }
+	if = { limit = { global_var:sr_site_holder_psyche ?= this } add = sr_site_imports_psyche }
+	if = { limit = { global_var:sr_site_holder_pallas ?= this } add = sr_site_imports_pallas }
+	if = { limit = { global_var:sr_site_holder_hygiea ?= this } add = sr_site_imports_hygiea }
+	if = { limit = { global_var:sr_site_holder_io ?= this } add = sr_site_imports_io }
+	if = { limit = { global_var:sr_site_holder_europa ?= this } add = sr_site_imports_europa }
+	if = { limit = { global_var:sr_site_holder_ganymede ?= this } add = sr_site_imports_ganymede }
+	if = { limit = { global_var:sr_site_holder_callisto ?= this } add = sr_site_imports_callisto }
+	if = { limit = { global_var:sr_site_holder_himalia ?= this } add = sr_site_imports_himalia }
+	if = { limit = { global_var:sr_site_holder_amalthea ?= this } add = sr_site_imports_amalthea }
+	if = { limit = { global_var:sr_site_holder_venus ?= this } add = sr_site_imports_venus }
+	if = { limit = { global_var:sr_site_holder_mercury ?= this } add = sr_site_imports_mercury }
+	if = { limit = { global_var:sr_site_holder_titan ?= this } add = sr_site_imports_titan }
+	if = { limit = { global_var:sr_site_holder_enceladus ?= this } add = sr_site_imports_enceladus }
+	if = { limit = { global_var:sr_site_holder_rhea ?= this } add = sr_site_imports_rhea }
+	if = { limit = { global_var:sr_site_holder_mimas ?= this } add = sr_site_imports_mimas }
+	if = { limit = { global_var:sr_site_holder_iapetus ?= this } add = sr_site_imports_iapetus }
+	if = { limit = { global_var:sr_site_holder_titania ?= this } add = sr_site_imports_titania }
+	if = { limit = { global_var:sr_site_holder_oberon ?= this } add = sr_site_imports_oberon }
+	if = { limit = { global_var:sr_site_holder_miranda ?= this } add = sr_site_imports_miranda }
+	if = { limit = { global_var:sr_site_holder_ariel ?= this } add = sr_site_imports_ariel }
+	if = { limit = { global_var:sr_site_holder_triton ?= this } add = sr_site_imports_triton }
+	if = { limit = { global_var:sr_site_holder_proteus ?= this } add = sr_site_imports_proteus }
+	if = { limit = { global_var:sr_site_holder_pluto ?= this } add = sr_site_imports_pluto }
+	if = { limit = { global_var:sr_site_holder_eris ?= this } add = sr_site_imports_eris }
+	if = { limit = { global_var:sr_site_holder_makemake ?= this } add = sr_site_imports_makemake }
+	if = { limit = { global_var:sr_site_holder_haumea ?= this } add = sr_site_imports_haumea }
+	if = { limit = { global_var:sr_site_holder_sedna ?= this } add = sr_site_imports_sedna }
+	if = { limit = { global_var:sr_site_holder_shackleton ?= this } add = sr_site_imports_shackleton }
+	if = { limit = { global_var:sr_site_holder_peary ?= this } add = sr_site_imports_peary }
+	if = { limit = { global_var:sr_site_holder_tranquility ?= this } add = sr_site_imports_tranquility }
+	if = { limit = { global_var:sr_site_holder_marius_hills ?= this } add = sr_site_imports_marius_hills }
+	if = { limit = { global_var:sr_site_holder_daedalus ?= this } add = sr_site_imports_daedalus }
+	if = { limit = { global_var:sr_site_holder_imbrium ?= this } add = sr_site_imports_imbrium }
+}
+
 # ===== Autonomy and free colonies (slice 5 design §§ 2-3) =====
 # Per world, any scope: its autonomy (0 absent), the months since contact from
 # Earth, the charter's share of its specializations, a free colony's suppliers.
@@ -16868,6 +21120,8 @@ sr_site_aut_pressure_valles_marineris = {
 	if = { limit = { has_global_variable = sr_site_charter_valles_marineris } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_valles_marineris multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_valles_marineris }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -16945,6 +21199,8 @@ sr_site_aut_pressure_olympus_mons = {
 	if = { limit = { has_global_variable = sr_site_charter_olympus_mons } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_olympus_mons multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_olympus_mons }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17022,6 +21278,8 @@ sr_site_aut_pressure_hellas_planitia = {
 	if = { limit = { has_global_variable = sr_site_charter_hellas_planitia } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_hellas_planitia multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_hellas_planitia }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17099,6 +21357,8 @@ sr_site_aut_pressure_utopia_planitia = {
 	if = { limit = { has_global_variable = sr_site_charter_utopia_planitia } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_utopia_planitia multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_utopia_planitia }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17176,6 +21436,8 @@ sr_site_aut_pressure_arcadia_planitia = {
 	if = { limit = { has_global_variable = sr_site_charter_arcadia_planitia } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_arcadia_planitia multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_arcadia_planitia }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17253,6 +21515,8 @@ sr_site_aut_pressure_ceres = {
 	if = { limit = { has_global_variable = sr_site_charter_ceres } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_ceres multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ceres }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17330,6 +21594,8 @@ sr_site_aut_pressure_vesta = {
 	if = { limit = { has_global_variable = sr_site_charter_vesta } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_vesta multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_vesta }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17407,6 +21673,8 @@ sr_site_aut_pressure_psyche = {
 	if = { limit = { has_global_variable = sr_site_charter_psyche } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_psyche multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_psyche }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17484,6 +21752,8 @@ sr_site_aut_pressure_pallas = {
 	if = { limit = { has_global_variable = sr_site_charter_pallas } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_pallas multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_pallas }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17561,6 +21831,8 @@ sr_site_aut_pressure_hygiea = {
 	if = { limit = { has_global_variable = sr_site_charter_hygiea } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_hygiea multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_hygiea }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17638,6 +21910,8 @@ sr_site_aut_pressure_io = {
 	if = { limit = { has_global_variable = sr_site_charter_io } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_io multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_io }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17715,6 +21989,8 @@ sr_site_aut_pressure_europa = {
 	if = { limit = { has_global_variable = sr_site_charter_europa } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_europa multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_europa }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17792,6 +22068,8 @@ sr_site_aut_pressure_ganymede = {
 	if = { limit = { has_global_variable = sr_site_charter_ganymede } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_ganymede multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ganymede }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17869,6 +22147,8 @@ sr_site_aut_pressure_callisto = {
 	if = { limit = { has_global_variable = sr_site_charter_callisto } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_callisto multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_callisto }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -17946,6 +22226,8 @@ sr_site_aut_pressure_himalia = {
 	if = { limit = { has_global_variable = sr_site_charter_himalia } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_himalia multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_himalia }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18023,6 +22305,8 @@ sr_site_aut_pressure_amalthea = {
 	if = { limit = { has_global_variable = sr_site_charter_amalthea } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_amalthea multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_amalthea }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18100,6 +22384,8 @@ sr_site_aut_pressure_venus = {
 	if = { limit = { has_global_variable = sr_site_charter_venus } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_venus multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_venus }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18177,6 +22463,8 @@ sr_site_aut_pressure_mercury = {
 	if = { limit = { has_global_variable = sr_site_charter_mercury } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_mercury multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_mercury }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18254,6 +22542,8 @@ sr_site_aut_pressure_titan = {
 	if = { limit = { has_global_variable = sr_site_charter_titan } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_titan multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_titan }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18331,6 +22621,8 @@ sr_site_aut_pressure_enceladus = {
 	if = { limit = { has_global_variable = sr_site_charter_enceladus } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_enceladus multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_enceladus }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18408,6 +22700,8 @@ sr_site_aut_pressure_rhea = {
 	if = { limit = { has_global_variable = sr_site_charter_rhea } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_rhea multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_rhea }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18485,6 +22779,8 @@ sr_site_aut_pressure_mimas = {
 	if = { limit = { has_global_variable = sr_site_charter_mimas } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_mimas multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_mimas }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18562,6 +22858,8 @@ sr_site_aut_pressure_iapetus = {
 	if = { limit = { has_global_variable = sr_site_charter_iapetus } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_iapetus multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_iapetus }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18639,6 +22937,8 @@ sr_site_aut_pressure_titania = {
 	if = { limit = { has_global_variable = sr_site_charter_titania } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_titania multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_titania }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18716,6 +23016,8 @@ sr_site_aut_pressure_oberon = {
 	if = { limit = { has_global_variable = sr_site_charter_oberon } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_oberon multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_oberon }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18793,6 +23095,8 @@ sr_site_aut_pressure_miranda = {
 	if = { limit = { has_global_variable = sr_site_charter_miranda } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_miranda multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_miranda }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18870,6 +23174,8 @@ sr_site_aut_pressure_ariel = {
 	if = { limit = { has_global_variable = sr_site_charter_ariel } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_ariel multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_ariel }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -18947,6 +23253,8 @@ sr_site_aut_pressure_triton = {
 	if = { limit = { has_global_variable = sr_site_charter_triton } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_triton multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_triton }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19024,6 +23332,8 @@ sr_site_aut_pressure_proteus = {
 	if = { limit = { has_global_variable = sr_site_charter_proteus } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_proteus multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_proteus }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19101,6 +23411,8 @@ sr_site_aut_pressure_pluto = {
 	if = { limit = { has_global_variable = sr_site_charter_pluto } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_pluto multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_pluto }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19178,6 +23490,8 @@ sr_site_aut_pressure_eris = {
 	if = { limit = { has_global_variable = sr_site_charter_eris } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_eris multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_eris }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19255,6 +23569,8 @@ sr_site_aut_pressure_makemake = {
 	if = { limit = { has_global_variable = sr_site_charter_makemake } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_makemake multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_makemake }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19332,6 +23648,8 @@ sr_site_aut_pressure_haumea = {
 	if = { limit = { has_global_variable = sr_site_charter_haumea } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_haumea multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_haumea }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19409,6 +23727,8 @@ sr_site_aut_pressure_sedna = {
 	if = { limit = { has_global_variable = sr_site_charter_sedna } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_sedna multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_sedna }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19486,6 +23806,8 @@ sr_site_aut_pressure_shackleton = {
 	if = { limit = { has_global_variable = sr_site_charter_shackleton } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_shackleton multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_shackleton }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19563,6 +23885,8 @@ sr_site_aut_pressure_peary = {
 	if = { limit = { has_global_variable = sr_site_charter_peary } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_peary multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_peary }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19640,6 +23964,8 @@ sr_site_aut_pressure_tranquility = {
 	if = { limit = { has_global_variable = sr_site_charter_tranquility } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_tranquility multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_tranquility }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19717,6 +24043,8 @@ sr_site_aut_pressure_marius_hills = {
 	if = { limit = { has_global_variable = sr_site_charter_marius_hills } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_marius_hills multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_marius_hills }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19794,6 +24122,8 @@ sr_site_aut_pressure_daedalus = {
 	if = { limit = { has_global_variable = sr_site_charter_daedalus } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_daedalus multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_daedalus }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }
@@ -19871,6 +24201,8 @@ sr_site_aut_pressure_imbrium = {
 	if = { limit = { has_global_variable = sr_site_charter_imbrium } add = sr_aut_chartered }
 	if = { limit = { has_variable = sr_destroyed_colony_until var:sr_destroyed_colony_until > te_history_month_index } add = sr_aut_destroyed_colony }
 	add = { value = sr_site_admin_staffed_imbrium multiply = sr_aut_per_admin_level }
+	# Its native-born and its living standard (solar expansion design § A).
+	if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_imbrium }
 	# Hostile covert operations (sr_cov_colony_pushes_refresh): agitation at every
 	# colony, sabotage at the one it strikes. Unattributed (owner, 2026-12-04).
 	if = { limit = { has_variable = sr_cov_push_agitation } add = var:sr_cov_push_agitation }

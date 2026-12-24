@@ -34,13 +34,16 @@ ENTRY = "je_space_race_solar_colonization"
 JE = ROOT / "common/journal_entries/je_space_race.txt"
 GENERATED = ROOT / gss.ENTRY_OUT
 
-# The hand-written three (the emigration programme went: colony people design § 6.2;
+# The hand-written ones (the emigration programme went: colony people design § 6.2;
 # module upkeep, free colony supply and garrisons went to the Space Program building,
 # owner, 2026-11-25): modifier -> (the conjuncts of its value's limit, what it adds).
 CONTESTED = "sr_colonies_contested_enabled = yes"
 HAND = {
     "sr_solar_system_trade": (["has_variable = sr_completed_solar_colonization"], "1"),
     "sr_offworld_population": ([CONTESTED, "sr_offworld_pop_total >= sr_offworld_bonus_minimum"], "sr_offworld_units"),
+    # The colony economy's exports, behind its switch (solar expansion design § A).
+    "sr_offworld_exports": (["te_solar_expansion_on = yes", CONTESTED, "has_variable = sr_econ_exports"],
+                            "var:sr_econ_exports"),
     "sr_free_colony_trade": ([CONTESTED, "sr_free_trade_units > 0"], "sr_free_trade_units"),
 }
 
@@ -162,7 +165,7 @@ class HandWrittenDeclarationTests(unittest.TestCase):
     MILESTONE_KEYS = {"sr_space_program_cost", "sr_funding_progress", "sr_funding_throughput",
                       "sr_safe_approach", "sr_ambitious_approach"}
 
-    def test_the_entry_declares_exactly_the_three_once_each(self):
+    def test_the_entry_declares_exactly_these_once_each(self):
         self.assertEqual(set(self.declared) - self.MILESTONE_KEYS, set(HAND))
         for modifier, texts in self.declared.items():
             self.assertEqual(len(texts), 1, modifier)
