@@ -1418,14 +1418,15 @@ te_pa_debug_co_bonus = {
 			NOT = { has_global_variable = te_pa_sc_cob_done }
 			# outside the top ten: prestige_ranking's line, 0.1 scaled below 1 by rank, not top_prestige_ranking's
 			global_country_ranking > te_pa_sc_cob_top
-			# none of the positive lines a cheap test can rule out: the two power bloc principle groups that carry
-			# the bonus, the two technologies, the ruler's two traits, the three laws outside the antitrust group, the
+			# none of the positive lines a cheap test can rule out: the three power bloc principle groups that
+			# carry the bonus, the two technologies, the ruler's two traits, the three laws outside the antitrust group, the
 			# National Champion amendment, and the six static modifiers (vanilla's three, the mod's three)
 			NOT = {
 				power_bloc ?= {
 					OR = {
 						has_principle_group = principle_group:principle_group_internal_trade
 						has_principle_group = principle_group:principle_group_companies
+						has_principle_group = principle_group:principle_group_regime_corpocratic
 					}
 				}
 			}

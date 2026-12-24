@@ -31,7 +31,6 @@ the side ahead gets some prestige.
 | American help to Greece (`.5`, `.6`) | the war runs. The US is asked only if Britain isn't paying | the helper is at war with Greece |
 | The aid program (`.12` to `.18`) | June 1947 to 1949, four countries in Europe free to answer | the US is gone. A member leaves on war with the US or on losing its independence |
 | Berlin (`.19` to `.27`) | June 1948 to 1949, three western zones, a Soviet zone, no war between the powers | the powers go to war, or Germany is no longer split |
-
 | The Straits (`.28` to `.31`) | August 1946 to July 1947, Turkey independent and outside Moscow's camp, no war between them | each answer |
 | Prague (`.32` to `.34`) | February 1948 to 1949, Czechoslovakia at peace, voting, not Communist, with the left in its government | each answer |
 | The Italian vote (`.35` to `.39`) | March 1948, Italy independent, voting and not Communist | Italy stops voting before April 18 |

@@ -101,10 +101,15 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
+- `events/te_late_start_china_events.txt`: China's truce, the talks, and the civil war if it breaks, with two journal
+  entries. [docs/china_method.md](docs/china_method.md) has the rules; the test is `test_late_start_china.py`.
 - `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany, Indonesia and Newfoundland.
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in
   `common/scripted_effects/te_late_start_settlements.txt`.
+- `events/te_vietnam_events.txt` and the other `te_vietnam_*` files: the talks between France and Hanoi from March 1946, the
+  war if they fail, and two journal entries. [docs/vietnam_method.md](docs/vietnam_method.md) has the course, the numbers and
+  the sources.
 - The transfers of Germans out of Czechoslovakia, Poland and Hungary, events 21 to 25 of the same file, with the trains in
   `common/scripted_effects/te_late_start_transfers.txt`. [docs/transfers_method.md](docs/transfers_method.md) has the
   numbers, the routes and their sources.
@@ -126,7 +131,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
-  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies and Newfoundland. And
+  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland, French
+  Indochina and the four of `te_ls_indep`. And
   it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
   colonies at once before 1956 (`te_ai_may_free_whole_empire`). The regional unions, such as the North American, need no
   hold: the main mod's AI wants one only while a stronger great power stands outside the region.
@@ -137,6 +143,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
   the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
+- `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
+  Philippines, Burma and Ceylon on their real dates, with other answers than history's.
+  [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

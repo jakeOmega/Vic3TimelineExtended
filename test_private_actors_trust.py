@@ -1106,7 +1106,8 @@ class CartelCutTest(unittest.TestCase):
 
     def test_the_self_check_reads_where_the_answer_is_known(self):
         found = self.carriers()
-        principles = {n for n in found if n.startswith(("principle_internal_trade_", "principle_companies_"))}
+        principles = {n for n in found if n.startswith(("principle_internal_trade_", "principle_companies_",
+                                                              "principle_regime_corpocratic_"))}
         known = self.IN_RANGE | self.RULED_OUT | self.OVER_ONLY | principles
         self.assertEqual(set(found) - known, set(), "a new line carries the company bonus: rule it out in "
                          "te_pa_debug_co_bonus's limit, or list it here if it can only push the read over the range")
@@ -1119,7 +1120,7 @@ class CartelCutTest(unittest.TestCase):
         limit = check[:check.index("set_global_variable")]
         for name in self.RULED_OUT:
             self.assertIn(name, limit)
-        for group in ("principle_group_internal_trade", "principle_group_companies"):
+        for group in ("principle_group_internal_trade", "principle_group_companies", "principle_group_regime_corpocratic"):
             self.assertIn(f"has_principle_group = principle_group:{group}", limit)
         self.assertIn("global_country_ranking > te_pa_sc_cob_top", limit)
         self.assertIn("global_var:te_pa_sc_cob_read >= global_var:te_pa_sc_cob_low", check)

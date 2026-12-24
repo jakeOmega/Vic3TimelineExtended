@@ -31,6 +31,15 @@ te_awaits_scripted_settlement = {
 			c:NEW ?= this
 			NOT = { has_global_variable = te_late_start_sent_18 }
 		}
+		# Until France and Vietnam have settled (te_vietnam_effects.txt)
+		AND = {
+			OR = {
+				c:INC ?= this
+				c:DAI ?= this
+			}
+			NOT = { has_global_variable = te_vietnam_end }
+		}
+		te_ls_indep_waits = yes
 	}
 }
 

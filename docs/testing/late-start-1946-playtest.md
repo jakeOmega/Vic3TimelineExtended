@@ -35,11 +35,18 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_money` | A month in, Hungary is in hyperinflation, French prices rise more than 20% a year, British and American rates are under 3 and 2, and Panama uses the dollar | The main mod did not keep `zz_te_late_start_money.txt`, or its monthly update runs after `te_late_start_money_month` |
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
+| `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
+| `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | The engine refused the play, or a side backed down without its goal being enforced. The truce comes back for a year, so the game goes on. Read `te_china_1946_open_play` |
+| `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
 | `late_start_rivalry` | In April 1946 the US and the USSR both have the entry "Two Powers", and tension has a level to move toward | `te_ecw_open_rivalry`: the two countries' entries, or `te_ecw_tension_target`, which reads `relations(c:RUS)` in American scope |
 | `late_start_greek_war` | Three months into the war in Greece its entry is there and the government's hold has moved from 50 | Hold still 50: `change_global_variable` doesn't take the script value `te_ecw_front_change`. Copy it into a variable first |
 | `late_start_aid` | Two months into the Marshall Plan, money has been paid and a member has the entry | Nothing spent: `te_ecw_pay_aid`. No entry: event `te_ecw.16` didn't reach the members |
 | `late_start_berlin` | The airlift has begun, the US has its entry and the USSR the blockade's | `te_ecw_add_entry` |
+| `late_start_vietnam_war` | Vietnam's play against France becomes a war within three months of France's ultimatum. No line if the talks don't fail, which is about half of games | See whether the play exists at all; if one side backed down, `Vietnam closed end=3` or `end=4` says so. The fallback is a truce and `end=7` |
+| `late_start_vietnam_state` | The month after France sets up the State of Vietnam it is France's subject and in the war (`event te_vietnam.12` as France, first option, at war) | French Indochina didn't change its tag or lost its subject pact. Make the option skip `change_tag` and only rename the country |
+| `late_start_vietnam_peace` | The war ends within nine months of an armistice, with `months=` the wait | Removed goals and exhausted war support don't end a war. The map changes anyway after nine months; end the war with a capitulation instead |
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
@@ -64,18 +71,26 @@ beside the real incomes.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
   the fourteenth and Switzerland's in every one. In the fourteenth's saves only 3 of 17 emptyings came with a change of method
   and 1 with a lack of cash. Where a center emptied, employers in the state paying a tenth more had hired far more people
-  than elsewhere, and a building over half staffed doesn't raise its pay to compete. `te_late_start_trade_clerks` makes the
-  posts half as attractive again for five years: count the emptyings with it. If there are as many, the reading is wrong, and
-  the modifier should come out.
+  than elsewhere, and a building over half staffed doesn't raise its pay to compete. The fifteenth's saves say more: the city's
+  shops and offices (`building_urban_center`) paid more in 11 of 14 emptyings and pleased clerks better in 12, by 60 to 320
+  points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
+  as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
+  worth about 200 since. If centers empty as often with that, it should come out.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
-  with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. Poland, Romania, Bulgaria, Albania and
-  Mongolia should still be members in August 1947.
+  with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. In the fifteenth Yugoslavia, Romania and
+  Poland were expelled between April 7 and May 2 at a cohesion of 68, all three on friendly terms with Moscow, so neither
+  relations nor cohesion is the reason. By the game's own scores none should have come near the 100 that expels a member. The
+  companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`). If friends are still expelled, the score isn't what
+  decides and the line should come out. All the members of January 1946 should still belong in August 1947.
 - **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
   the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none by July 1947 in the ninth or eleventh.
   In the last two, and in the ninth in July 1947, its AI had chosen to free all of them (`ce_planned_decolonization`), and so had the Netherlands in 1946.
   The AI may not choose that before 1956 now (`te_ai_may_free_whole_empire`); it may still free colonies one at a time.
+  In the fifteenth France, the Netherlands, Belgium and Portugal kept every state, but the US let Puerto Rico go in October
+  1946 (`decolonization_events.13`; also in the thirteenth) and Hawaii in July 1947 (`.9`). Its AI is a fifth as likely to
+  answer `.9` that way before 1956 now, and half as likely for `.13`.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still
@@ -85,6 +100,10 @@ beside the real incomes.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game
   India fell from 451M to 235M with Pakistan counted, and Britain by a fifth: each had been left without industries that
   the other had. `tools/estimate_economy.py --apart GBR HND` shows it without the game.
+- **The independence dates** (`docs/independence_method.md`). Transjordan and the Philippines are free by August 1946, each
+  with trade centers and at least half its old GDP, and Transjordan has its treaty with Britain. By February 1948, if the AI
+  took history's answers, Burma is a republic with a Burmese at its head and Ceylon a dominion. No Burmese colony may be left
+  waiting past 1950.
 - **Idle workers.** In July 1947 of the ninth game, 12% in China, 18% in Indonesia and 13% in the British zone. Factories
   now go where people are left over, and `te_late_start_add_farmland` gives land for the rest. The `TE_LATE_START idle` lines
   say where any are left, and whether they have free farmland.
@@ -124,6 +143,12 @@ beside the real incomes.
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they
   stand empty? If empty, raise `te_late_start_empty_farms`, or move Poles there by script.
+- **China.** `TE_LATE_START China ending=N` says how it ended (the numbers are in `te_late_start_china.txt`). When it comes to
+  war: does it last one to four years, who wins, and does the United States join it? The strengths in
+  `common/static_modifiers/te_late_start_china.txt` are guesses. If the Nationalists still win every game, raise Armed
+  Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
+  `event te_china_1946.10`, second option, should carry the player over to China. As China during the war,
+  `event te_china_1946.25`, second option, should stop the war and leave each side what it occupies.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.
@@ -138,3 +163,6 @@ beside the real incomes.
 - **Korea** (a game to 1952). `TE_LATE_START Korea closed` gives the result. Did the United States and China join on the right
   sides, and does the winner become Korea with both halves?
 - **The armed convoy** (`te_ecw.26`, as the US, pushing on): does the diplomatic play open under the truce of 1946?
+- **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
+  5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's
+  land is left behind in the wrong zone. After `end=1` or `end=2`, Cambodia is still France's.
