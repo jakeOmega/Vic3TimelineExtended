@@ -1,0 +1,14 @@
+﻿# VANILLA FIX: the game can crash when several states cross this much
+# infrastructure on one day (docs/vanilla/vanilla_known_bugs.md, "Vanilla bugs
+# the mod fixes"). Once a country has Paved Roads, the engine redraws a state's
+# road connections as its infrastructure passes the threshold in either
+# direction. It does so inside the parallel state update, and every thread
+# appends to one unlocked list, so two states crossing together corrupt the heap.
+# A threshold no state reaches keeps that code from running. 0 would not do: every
+# state would be redrawn when a country gains the technology.
+# Cost: no paved roads, so a big state without a railway keeps dirt or hardened
+# roads for travel. Remove once Paradox fixes the update; test_vanilla_paved_road_crash_fix.py
+# fails when a vanilla patch touches the define.
+NTravelNetwork = {
+	PAVED_ROAD_MIN_INFRASTRUCTURE = 1000000		# vanilla 500
+}
