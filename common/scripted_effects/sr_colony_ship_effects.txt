@@ -210,7 +210,18 @@ sr_fl_cf_land_at = {
 # then showed the waiting text). The self-check reads the goal again, apart
 # from what the founding takes (sr_cf_found_goal; the review of § 14: checked
 # against the founding's own figure it could never fail).
+#
+# In two parts, so that a chain over the worlds (sr_fl_cf_found_here_at) holds the
+# second once and not once a world: the game reads an effect's body again for
+# every set of arguments it is called with (scripts/analysis/expansion_cost.py).
 sr_fl_cf_found_site = {
+	sr_fl_cf_found_claim = { N = $N$ KEY = $KEY$ INDEX = $INDEX$ }
+	sr_fl_cf_found_settle = { N = $N$ }
+}
+
+# The founding itself. local_var:sr_cf_founded says it ran.
+sr_fl_cf_found_claim = {
+	set_local_variable = { name = sr_cf_founded value = 1 }
 	set_local_variable = { name = sr_cf_found_goal value = sr_cf_goal_$KEY$ }
 	set_local_variable = { name = sr_cf_found_cost value = sr_cf_goal_$KEY$ }
 	set_local_variable = { name = sr_cf_found_before value = sr_fl_$N$_colony_strength_value }
@@ -247,6 +258,10 @@ sr_fl_cf_found_site = {
 		}
 	}
 	sr_cf_found_cost_check = { N = $N$ INDEX = $INDEX$ }
+}
+
+# What it leaves of slot N: its errand done, and a spent fleet cleared.
+sr_fl_cf_found_settle = {
 	# Strength left aboard is a fleet with no site, with no notice: an AI's
 	# founds any other world there it can pay for (sr_fl_cf_land_at), and a
 	# player's waits for Found.

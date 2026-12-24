@@ -438,7 +438,8 @@ class SurfaceMapsTest(unittest.TestCase):
         self.assertEqual(self.maps.count("Not( GetVariableSystem.Exists('sr_surface_body') )"), 1)
         for world in gss.SURFACE_BODIES:
             self.assertEqual(self.maps.count(f"HasValue('sr_surface_body', '{world}')"), 1)
-            self.assertTrue((ROOT / f"gfx/interface/illustrations/space_race/surface_{world}.dds").is_file())
+            # That the file is there is texture_reference_audit's: a test checkout has no gfx/.
+            self.assertIn(f'"gfx/interface/illustrations/space_race/surface_{world}.dds"', self.maps)
 
     def test_a_target_picked_on_the_map_leaves_it_open(self):
         rows = gui_type(self.rows, "te_sr_surface_site_rows")

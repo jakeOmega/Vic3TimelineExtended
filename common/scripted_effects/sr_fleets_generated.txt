@@ -6671,7 +6671,9 @@ sr_fl_charge_icpt_at = {
 		sr_cb_charge_interdict = { N = $N$ KEY = kraken_mare }
 	}
 }
+# What a world's check says (sr_cb_check_icpt) is done after the chain.
 sr_fl_check_icpt_at = {
+	set_local_variable = { name = sr_icpt_check value = 0 }
 	if = {
 		limit = { NOT = { has_variable = sr_fl_$N$_target } }
 		sr_fl_end_icpt = { N = $N$ }
@@ -6855,6 +6857,14 @@ sr_fl_check_icpt_at = {
 	else_if = {
 		limit = { var:sr_fl_$N$_target = 45 }
 		sr_cb_check_icpt = { N = $N$ KEY = kraken_mare LOC = 6 }
+	}
+	if = {
+		limit = { local_var:sr_icpt_check = 1 }
+		sr_fl_end_icpt = { N = $N$ }
+	}
+	else_if = {
+		limit = { local_var:sr_icpt_check = 2 }
+		sr_cb_charge_icpt_target = { N = $N$ }
 	}
 }
 
@@ -12690,419 +12700,424 @@ sr_fl_strip_military_at = {
 # first, else the first there it may found and can afford (§ 14), in table
 # order. The caller has checked sr_fl_<n>_can_found.
 sr_fl_cf_found_here_at = {
+	set_local_variable = { name = sr_cf_founded value = 0 }
 	if = {
 		limit = { var:sr_fl_$N$_loc = 1 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 35 sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
-			sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = shackleton INDEX = 35 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 36 sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
-			sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = peary INDEX = 36 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 37 sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
-			sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = tranquility INDEX = 37 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 38 sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
-			sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = marius_hills INDEX = 38 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 39 sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
-			sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = daedalus INDEX = 39 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 40 sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
-			sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = imbrium INDEX = 40 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_shackleton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_shackleton }
-			sr_fl_cf_found_site = { N = $N$ KEY = shackleton INDEX = 35 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = shackleton INDEX = 35 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_peary = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_peary }
-			sr_fl_cf_found_site = { N = $N$ KEY = peary INDEX = 36 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = peary INDEX = 36 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_tranquility = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_tranquility }
-			sr_fl_cf_found_site = { N = $N$ KEY = tranquility INDEX = 37 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = tranquility INDEX = 37 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_marius_hills = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_marius_hills }
-			sr_fl_cf_found_site = { N = $N$ KEY = marius_hills INDEX = 38 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = marius_hills INDEX = 38 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_daedalus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_daedalus }
-			sr_fl_cf_found_site = { N = $N$ KEY = daedalus INDEX = 39 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = daedalus INDEX = 39 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_imbrium = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_imbrium }
-			sr_fl_cf_found_site = { N = $N$ KEY = imbrium INDEX = 40 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = imbrium INDEX = 40 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 18 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 18 sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
-			sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mercury INDEX = 18 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 41 sr_cf_targetable_caloris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_caloris }
-			sr_fl_cf_found_site = { N = $N$ KEY = caloris INDEX = 41 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = caloris INDEX = 41 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 42 sr_cf_targetable_rachmaninoff = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rachmaninoff }
-			sr_fl_cf_found_site = { N = $N$ KEY = rachmaninoff INDEX = 42 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rachmaninoff INDEX = 42 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_mercury = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mercury }
-			sr_fl_cf_found_site = { N = $N$ KEY = mercury INDEX = 18 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mercury INDEX = 18 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_caloris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_caloris }
-			sr_fl_cf_found_site = { N = $N$ KEY = caloris INDEX = 41 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = caloris INDEX = 41 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_rachmaninoff = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rachmaninoff }
-			sr_fl_cf_found_site = { N = $N$ KEY = rachmaninoff INDEX = 42 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rachmaninoff INDEX = 42 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 2 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 17 sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
-			sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = venus INDEX = 17 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 43 sr_cf_targetable_maat_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maat_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = maat_mons INDEX = 43 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maat_mons INDEX = 43 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 44 sr_cf_targetable_maxwell_montes = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maxwell_montes }
-			sr_fl_cf_found_site = { N = $N$ KEY = maxwell_montes INDEX = 44 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maxwell_montes INDEX = 44 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_venus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_venus }
-			sr_fl_cf_found_site = { N = $N$ KEY = venus INDEX = 17 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = venus INDEX = 17 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_maat_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maat_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = maat_mons INDEX = 43 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maat_mons INDEX = 43 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_maxwell_montes = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_maxwell_montes }
-			sr_fl_cf_found_site = { N = $N$ KEY = maxwell_montes INDEX = 44 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = maxwell_montes INDEX = 44 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 3 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 1 sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
-			sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = valles_marineris INDEX = 1 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 2 sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = olympus_mons INDEX = 2 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 3 sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 4 sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 5 sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_valles_marineris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_valles_marineris }
-			sr_fl_cf_found_site = { N = $N$ KEY = valles_marineris INDEX = 1 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = valles_marineris INDEX = 1 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_olympus_mons = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_olympus_mons }
-			sr_fl_cf_found_site = { N = $N$ KEY = olympus_mons INDEX = 2 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = olympus_mons INDEX = 2 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_hellas_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hellas_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = hellas_planitia INDEX = 3 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hellas_planitia INDEX = 3 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_utopia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_utopia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = utopia_planitia INDEX = 4 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = utopia_planitia INDEX = 4 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_arcadia_planitia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_arcadia_planitia }
-			sr_fl_cf_found_site = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = arcadia_planitia INDEX = 5 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 4 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 6 sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
-			sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ceres INDEX = 6 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ceres = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ceres }
-			sr_fl_cf_found_site = { N = $N$ KEY = ceres INDEX = 6 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ceres INDEX = 6 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 10 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 7 sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
-			sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = vesta INDEX = 7 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_vesta = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_vesta }
-			sr_fl_cf_found_site = { N = $N$ KEY = vesta INDEX = 7 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = vesta INDEX = 7 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 11 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 8 sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
-			sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = psyche INDEX = 8 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_psyche = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_psyche }
-			sr_fl_cf_found_site = { N = $N$ KEY = psyche INDEX = 8 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = psyche INDEX = 8 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 12 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 9 sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
-			sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pallas INDEX = 9 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_pallas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pallas }
-			sr_fl_cf_found_site = { N = $N$ KEY = pallas INDEX = 9 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pallas INDEX = 9 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 13 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 10 sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
-			sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hygiea INDEX = 10 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_hygiea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_hygiea }
-			sr_fl_cf_found_site = { N = $N$ KEY = hygiea INDEX = 10 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = hygiea INDEX = 10 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 5 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 11 sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
-			sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = io INDEX = 11 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 12 sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
-			sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = europa INDEX = 12 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 13 sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
-			sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ganymede INDEX = 13 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 14 sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
-			sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = callisto INDEX = 14 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 15 sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
-			sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = himalia INDEX = 15 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 16 sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
-			sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = amalthea INDEX = 16 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_io = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_io }
-			sr_fl_cf_found_site = { N = $N$ KEY = io INDEX = 11 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = io INDEX = 11 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_europa = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_europa }
-			sr_fl_cf_found_site = { N = $N$ KEY = europa INDEX = 12 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = europa INDEX = 12 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ganymede = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ganymede }
-			sr_fl_cf_found_site = { N = $N$ KEY = ganymede INDEX = 13 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ganymede INDEX = 13 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_callisto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_callisto }
-			sr_fl_cf_found_site = { N = $N$ KEY = callisto INDEX = 14 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = callisto INDEX = 14 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_himalia = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_himalia }
-			sr_fl_cf_found_site = { N = $N$ KEY = himalia INDEX = 15 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = himalia INDEX = 15 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_amalthea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_amalthea }
-			sr_fl_cf_found_site = { N = $N$ KEY = amalthea INDEX = 16 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = amalthea INDEX = 16 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 6 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 19 sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
-			sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titan INDEX = 19 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 20 sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
-			sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = enceladus INDEX = 20 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 21 sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
-			sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rhea INDEX = 21 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 22 sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
-			sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mimas INDEX = 22 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 23 sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
-			sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = iapetus INDEX = 23 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 45 sr_cf_targetable_kraken_mare = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_kraken_mare }
-			sr_fl_cf_found_site = { N = $N$ KEY = kraken_mare INDEX = 45 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = kraken_mare INDEX = 45 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_titan = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titan }
-			sr_fl_cf_found_site = { N = $N$ KEY = titan INDEX = 19 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titan INDEX = 19 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_enceladus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_enceladus }
-			sr_fl_cf_found_site = { N = $N$ KEY = enceladus INDEX = 20 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = enceladus INDEX = 20 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_rhea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_rhea }
-			sr_fl_cf_found_site = { N = $N$ KEY = rhea INDEX = 21 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = rhea INDEX = 21 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_mimas = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_mimas }
-			sr_fl_cf_found_site = { N = $N$ KEY = mimas INDEX = 22 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = mimas INDEX = 22 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_iapetus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_iapetus }
-			sr_fl_cf_found_site = { N = $N$ KEY = iapetus INDEX = 23 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = iapetus INDEX = 23 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_kraken_mare = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_kraken_mare }
-			sr_fl_cf_found_site = { N = $N$ KEY = kraken_mare INDEX = 45 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = kraken_mare INDEX = 45 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 7 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 24 sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
-			sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titania INDEX = 24 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 25 sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
-			sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = oberon INDEX = 25 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 26 sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
-			sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = miranda INDEX = 26 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 27 sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
-			sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ariel INDEX = 27 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_titania = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_titania }
-			sr_fl_cf_found_site = { N = $N$ KEY = titania INDEX = 24 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = titania INDEX = 24 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_oberon = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_oberon }
-			sr_fl_cf_found_site = { N = $N$ KEY = oberon INDEX = 25 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = oberon INDEX = 25 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_miranda = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_miranda }
-			sr_fl_cf_found_site = { N = $N$ KEY = miranda INDEX = 26 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = miranda INDEX = 26 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_ariel = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_ariel }
-			sr_fl_cf_found_site = { N = $N$ KEY = ariel INDEX = 27 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = ariel INDEX = 27 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 8 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 28 sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
-			sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = triton INDEX = 28 }
 		}
 		else_if = {
 			limit = { sr_fl_$N$_colony_site_value = 29 sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
-			sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = proteus INDEX = 29 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_triton = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_triton }
-			sr_fl_cf_found_site = { N = $N$ KEY = triton INDEX = 28 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = triton INDEX = 28 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_proteus = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_proteus }
-			sr_fl_cf_found_site = { N = $N$ KEY = proteus INDEX = 29 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = proteus INDEX = 29 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 9 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 30 sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
-			sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pluto INDEX = 30 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_pluto = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_pluto }
-			sr_fl_cf_found_site = { N = $N$ KEY = pluto INDEX = 30 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = pluto INDEX = 30 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 14 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 31 sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
-			sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = eris INDEX = 31 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_eris = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_eris }
-			sr_fl_cf_found_site = { N = $N$ KEY = eris INDEX = 31 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = eris INDEX = 31 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 15 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 32 sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
-			sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = makemake INDEX = 32 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_makemake = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_makemake }
-			sr_fl_cf_found_site = { N = $N$ KEY = makemake INDEX = 32 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = makemake INDEX = 32 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 16 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 33 sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
-			sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = haumea INDEX = 33 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_haumea = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_haumea }
-			sr_fl_cf_found_site = { N = $N$ KEY = haumea INDEX = 33 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = haumea INDEX = 33 }
 		}
 	}
 	else_if = {
 		limit = { var:sr_fl_$N$_loc = 17 }
 		if = {
 			limit = { sr_fl_$N$_colony_site_value = 34 sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
-			sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = sedna INDEX = 34 }
 		}
 		else_if = {
 			limit = { sr_cf_targetable_sedna = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_sedna }
-			sr_fl_cf_found_site = { N = $N$ KEY = sedna INDEX = 34 }
+			sr_fl_cf_found_claim = { N = $N$ KEY = sedna INDEX = 34 }
 		}
+	}
+	if = {
+		limit = { local_var:sr_cf_founded = 1 }
+		sr_fl_cf_found_settle = { N = $N$ }
 	}
 }
 
