@@ -1234,7 +1234,7 @@ te_demog_sk_sum_prof = {
 		limit = { local_var:te_sk_pot_$P$ > 0 }
 		change_local_variable = {
 			name = te_sk_d_$P$
-			add = { value = local_var:te_sk_pot_$P$ divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half } multiply = workforce }
+			add = { value = local_var:te_sk_pot_$P$ divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half min = 1 } multiply = workforce }
 		}
 	}
 }
@@ -1266,7 +1266,7 @@ te_demog_sk_give_prof = {
 			pop_type = $P$
 			qualifications = {	# REVIEWED 2026-12-21: a set_pop_qualifications parameter (effects.log: a script value, the share of the workforce), read in the qualifications probes, not an effect
 				value = local_var:te_sk_pot_$P$
-				divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half }
+				divide = { value = local_var:te_sk_pot_$P$ add = te_demog_k_sk_half min = 1 }
 				multiply = local_var:te_sk_hb_$P$
 				max = 1
 			}
