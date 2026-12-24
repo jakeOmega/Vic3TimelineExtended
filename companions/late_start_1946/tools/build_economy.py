@@ -83,7 +83,8 @@ SCALE = 0.01                # what each level past the first in a state adds to 
 FREIGHT = 150               # what a level of a trade center carries a week
 GRID = "building_grid_transfer_station"
 GRID_INCOME = 1500          # the income a person, in 1990 dollars, from which a country starts with its power grids
-URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms
+URBANIZATION = 50           # the game's town centers: a level for each so much urbanization, outside subsistence farms,
+FEW_SHOPS = {"RUS": 100}    # and where te_late_start_few_shops makes it more
 TRADED = ("oil", "rubber", "coal", "iron", "lead", "copper", "sulfur", "wood", "hardwood", "fabric", "silk", "dye",
           "grain", "meat", "fruit", "sugar", "coffee", "tea", "tobacco", "wine", "opium")
 
@@ -458,7 +459,7 @@ def at_scale(t: Territory) -> None:
         here: dict[str, float] = defaultdict(float)
         for site in sites:
             here[site.building] += site.levels
-            towns[state] += site.levels * urbanization(site.building) / URBANIZATION
+            towns[state] += site.levels * urbanization(site.building) / town_size(t.owner)
         here["building_urban_center"] = towns[state]
         for building, n in here.items():
             levels[building] += n
@@ -641,10 +642,10 @@ def solve(members: list[Territory], foreign: dict[str, float]) -> dict[str, tupl
     towns, offices_towns = lil_matrix((2 * m, n)), np.zeros(2 * m)
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
-            towns[2 * j, i] = URBANIZATION if r.building == "building_urban_center" else -urbanization(r.building)
+            towns[2 * j, i] = town_size(t.owner) if r.building == "building_urban_center" else -urbanization(r.building)
             towns[2 * j + 1, i] = -towns[2 * j, i]
         base = sum(levels * urbanization(building) for building, levels, _ in offices(t))
-        offices_towns[2 * j:2 * j + 2] = base + URBANIZATION, URBANIZATION - base
+        offices_towns[2 * j:2 * j + 2] = base + town_size(t.owner), town_size(t.owner) - base
     land = lil_matrix((m, n))
     for j, t in enumerate(members):
         for i, r in enumerate(t.recipes, starts[j]):
@@ -975,6 +976,11 @@ def usage(building: str) -> float:
     return from_group(building, "infrastructure_usage_per_level")
 
 
+def town_size(tag: str) -> int:
+    """The urbanization of other buildings behind each level of a country's town centers."""
+    return FEW_SHOPS.get(tag, URBANIZATION)
+
+
 def urbanization(building: str) -> float:
     """What a level adds to its state's urbanization, with the financial district that owns a private factory or mine."""
     return from_group(building, "urbanization") + 5 * (building in FACTORIES | MINES | {"building_power_plant"})
@@ -1198,7 +1204,7 @@ def free_land(zone: Territory, state: str, people: float, sites: list[Site]) -> 
     jobs = sum(b.levels * (sum(method(m).jobs for m in b.methods) + staff_of_owners(b.building, zone.laws)) for b in sites)
     towns = [(r, x) for r, x in zip(zone.recipes, zone.levels) if r.building == "building_urban_center"]
     if levels := sum(x for _, x in towns):
-        jobs += sum(b.levels * urbanization(b.building) for b in sites) / URBANIZATION * sum(r.jobs * x for r, x in towns) / levels
+        jobs += sum(b.levels * urbanization(b.building) for b in sites) / town_size(zone.owner) * sum(r.jobs * x for r, x in towns) / levels
     farms = sum(b.levels for b in sites if b.building in FARMS)
     return (farms + max(0.0, people * WORKING * (1 - IDLE) - jobs) / plot(state)) / zone.growth
 

@@ -43,6 +43,7 @@ POWER_BLOCS = {
 		}
 		# For as long as Stalin rules, and fading over five years after that (te_ecw_stalin_rules_no_more)
 		add_modifier = { name = te_late_start_stalins_order }
+		add_modifier = { name = te_late_start_few_shops months = 240 is_decaying = yes }
 	}
 	c:USA ?= {
 		if = {

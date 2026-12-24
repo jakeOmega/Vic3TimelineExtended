@@ -50,6 +50,15 @@ te_late_start_territories = {
 	country_colonial_stability_drift_add = 1
 }
 
+# On the Soviet Union, fading over 20 years: how much urbanization makes one town center. The technologies of 1946 bring
+# vanilla's 100 down to 50, and this makes it 100 again. In the nineteenth test game its towns made far more services than
+# people could buy: in most big cities they sold for next to nothing, a town paid half of what the factories did, and by
+# January 1947 the towns had lost half their workers
+te_late_start_few_shops = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_urbanization_per_level_add = 100
+}
+
 # On every trade center for the first ten years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
 # points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
 # where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160

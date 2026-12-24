@@ -150,7 +150,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
         methods = tuple(re.findall(r"building_type = building_urban_center production_method = ([\w-]+)", m[2]))
         for state, amount in urban[m[1]].items() if methods else ():
-            add(m[1], "building_urban_center", methods, amount / model.URBANIZATION, losses[state])
+            add(m[1], "building_urban_center", methods, amount / model.town_size(m[1]), losses[state])
     countries: dict[str, list[Group]] = defaultdict(list)
     for g in found.values():
         g.goods = {good: n * (1 + g.bonus / g.levels) for good, n in g.goods.items()} if g.levels else g.goods

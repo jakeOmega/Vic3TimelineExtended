@@ -129,6 +129,11 @@ beside the real incomes.
 - **The workforce.** From the twenty-first game people open with 30 workers to 100, not 25, and a fifth more buildings to
   match. American peasants should stay under 15% to 1948, and every country's idle and peasants grow less than before. World
   GDP opens about a sixth higher.
+- **Soviet towns.** In the nineteenth game services cost £0.03 in Moscow, Kiev and Kharkov against a base of 30, town
+  laborers spent twice what they earned until their wealth had fallen from 13 to 6, and the town centers went from 79% full to 48%
+  during 1946. From the twenty-first there should be about half as many (some 700 levels, not 1,400), still more than two
+  thirds full in January 1947, with services in Moscow above £10. As many levels as before means that `te_late_start_few_shops`, set in history,
+  came after the game had sized the towns.
 - **The workforce from 1947.** The census takes it over from the laws' figure. `docs/ages_method.md` has where each country
   is headed.
 - **India's independence.** India's and Britain's GDP may dip in the summer of 1947 but not halve. In the sixth game

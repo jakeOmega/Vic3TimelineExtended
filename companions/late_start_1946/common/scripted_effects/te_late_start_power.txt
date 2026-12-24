@@ -432,6 +432,7 @@ te_late_start_power_on = {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	c:RUS ?= {
+		te_activate_production_method = { BUILDING = building_art_academy PM = pm_film_art }
 		te_activate_production_method = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }

@@ -37,7 +37,10 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    of its people, less a tenth (`IDLE`): about 4% were out of work, and the rest go to what the game adds. With 4% Switzerland
    had more jobs than people in the test games, and its trade center lost its staff to other employers. Factories have two degrees of automation to pick from, by income.
    The game sets how many town centers there are: a level for each 50 urbanization of the other buildings, subsistence
-   farms apart (matched against the logs of the test games, within 5% for the big countries). The program holds to that,
+   farms apart (matched against the logs of the test games, within 5% for the big countries). In the Soviet Union
+   `te_late_start_few_shops` makes it 100, fading over 20 years. At 50 its towns made twice the services the country could buy, and in
+   the big cities more than that. Private trade was banned there in October 1931 ([source](https://www.gw2ru.com/history/1214-private-business-ussr)).
+   100 for every country left a fifth of Americans on subsistence farms. The program holds to that,
    and picks what each center makes to fit the buyers.
 4. **Trade.** Goods tied to land (oil, rubber, metals, crops) flow between countries. Trade centers are sized to what crosses the border
    of a whole market, and sit in its leading country.

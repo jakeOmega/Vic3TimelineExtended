@@ -104,7 +104,7 @@ def report() -> None:
         weight[tag] += n * share
         if not share:
             continue
-        uses = used[tag, state] + towns[tag, state] / model.URBANIZATION * model.usage("building_urban_center")
+        uses = used[tag, state] + towns[tag, state] / model.town_size(tag) * model.usage("building_urban_center")
         grown = {key: sum(v for t, v in model.growth(key).items() if t in zone.techs) for key in (
             "state_infrastructure_from_population_max_add", "state_infrastructure_from_population_add", "state_infrastructure_add")}
         has = given[tag, state] + 3 + grown["state_infrastructure_add"] + min(

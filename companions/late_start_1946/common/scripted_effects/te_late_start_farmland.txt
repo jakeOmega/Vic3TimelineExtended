@@ -6,7 +6,7 @@ te_late_start_add_farmland = {
 	s:STATE_ABU_DHABI = { add_arable_land = 9 }
 	s:STATE_ACEH = { add_arable_land = 43 }
 	s:STATE_ADANA = { add_arable_land = 22 }
-	s:STATE_AKMOLINSK = { add_arable_land = 5 }
+	s:STATE_AKMOLINSK = { add_arable_land = 3 }
 	s:STATE_ALEPPO = { add_arable_land = 17 }
 	s:STATE_ALTAI = { add_arable_land = 49 }
 	s:STATE_AMHARA = { add_arable_land = 131 }
@@ -72,7 +72,7 @@ te_late_start_add_farmland = {
 	s:STATE_EQUATORIA = { add_arable_land = 32 }
 	s:STATE_ESTREMADURA = { add_arable_land = 6 }
 	s:STATE_FEZ = { add_arable_land = 21 }
-	s:STATE_FORMOSA = { add_arable_land = 18 }
+	s:STATE_FORMOSA = { add_arable_land = 17 }
 	s:STATE_GOLD_COAST = { add_arable_land = 5 }
 	s:STATE_GONDER = { add_arable_land = 51 }
 	s:STATE_GUATEMALA = { add_arable_land = 50 }
@@ -94,32 +94,32 @@ te_late_start_add_farmland = {
 	s:STATE_HONDURAS = { add_arable_land = 8 }
 	s:STATE_HUDAVENDIGAR = { add_arable_land = 19 }
 	s:STATE_HUNAN = { add_arable_land = 114 }
-	s:STATE_HYDERABAD = { add_arable_land = 26 }
+	s:STATE_HYDERABAD = { add_arable_land = 27 }
 	s:STATE_ILE_DE_FRANCE = { add_arable_land = 43 }
 	s:STATE_IRAKAJEMI = { add_arable_land = 5 }
 	s:STATE_JIANGSU = { add_arable_land = 133 }
 	s:STATE_KABUL = { add_arable_land = 33 }
 	s:STATE_KANSAI = { add_arable_land = 16 }
 	s:STATE_KANTO = { add_arable_land = 60 }
-	s:STATE_KARS = { add_arable_land = 29 }
+	s:STATE_KARS = { add_arable_land = 31 }
 	s:STATE_KASAI = { add_arable_land = 6 }
-	s:STATE_KIEV = { add_arable_land = 15 }
+	s:STATE_KIEV = { add_arable_land = 24 }
 	s:STATE_KOLA = { add_arable_land = 2 }
 	s:STATE_KONYA = { add_arable_land = 24 }
 	s:STATE_KORDOFAN = { add_arable_land = 12 }
 	s:STATE_KURNOOL = { add_arable_land = 7 }
-	s:STATE_KURSK = { add_arable_land = 24 }
+	s:STATE_KURSK = { add_arable_land = 22 }
 	s:STATE_KYUSHU = { add_arable_land = 15 }
 	s:STATE_LESSER_POLAND = { add_arable_land = 14 }
 	s:STATE_LIMA = { add_arable_land = 17 }
 	s:STATE_LINDI = { add_arable_land = 6 }
-	s:STATE_LITHUANIA = { add_arable_land = 8 }
+	s:STATE_LITHUANIA = { add_arable_land = 11 }
 	s:STATE_LOWER_EGYPT = { add_arable_land = 223 }
 	s:STATE_LOWER_SILESIA = { add_arable_land = 10 }
 	s:STATE_LUZON = { add_arable_land = 51 }
 	s:STATE_MACEDONIA = { add_arable_land = 22 }
 	s:STATE_MADRAS = { add_arable_land = 54 }
-	s:STATE_MALAYA = { add_arable_land = 12 }
+	s:STATE_MALAYA = { add_arable_land = 13 }
 	s:STATE_MALTA = { add_arable_land = 2 }
 	s:STATE_MALWA = { add_arable_land = 182 }
 	s:STATE_MANDALAY = { add_arable_land = 43 }
@@ -130,7 +130,7 @@ te_late_start_add_farmland = {
 	s:STATE_MIDDLE_EGYPT = { add_arable_land = 52 }
 	s:STATE_MINAS_GERAIS = { add_arable_land = 24 }
 	s:STATE_MOCAMBIQUE = { add_arable_land = 210 }
-	s:STATE_MOSCOW = { add_arable_land = 4 }
+	s:STATE_MOSCOW = { add_arable_land = 38 }
 	s:STATE_MOSUL = { add_arable_land = 3 }
 	s:STATE_NAKHON_RATCHASIMA = { add_arable_land = 68 }
 	s:STATE_NEJD = { add_arable_land = 21 }
@@ -199,7 +199,7 @@ te_late_start_add_farmland = {
 	s:STATE_TRANSVAAL = { add_arable_land = 12 }
 	s:STATE_TRAVANCORE = { add_arable_land = 20 }
 	s:STATE_TUNISIA = { add_arable_land = 11 }
-	s:STATE_UFA = { add_arable_land = 6 }
+	s:STATE_UFA = { add_arable_land = 5 }
 	s:STATE_UGANDA = { add_arable_land = 28 }
 	s:STATE_UMBRIA = { add_arable_land = 9 }
 	s:STATE_UPPER_EGYPT = { add_arable_land = 32 }
