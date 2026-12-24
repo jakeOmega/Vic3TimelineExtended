@@ -397,6 +397,7 @@ concept_mind_hosting = {}
 # The census's six skills and who they train (docs/systems/mod_systems/demographics.md § Skills)
 concept_skills = {}
 concept_trained_workforce = {}
+concept_skilled_public = {}
 
 # Creditors' Consortium (2026-11-16): the leader's standing guarantee of its
 # members' debts and the rescue on terms a member's default calls

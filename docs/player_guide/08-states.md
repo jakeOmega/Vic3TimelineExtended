@@ -897,6 +897,21 @@ moves toward what the people can reach by a few percent a year, as the young
 replace the old, so a better school law pays off over a generation, and a
 neglected one costs you as slowly.
 
+Skills also pay off when most people share them, whatever their jobs. Under Full
+each skill gives your country a bonus of its own, which starts at a skill of 1 and
+is full at 4. Every state counts by its workforce, and a state above 4 counts no
+more than one at 4, so a few brilliant cities can't make up for the rest. Hover a
+skill to see how much of its bonus you hold.
+
+| Skill | Bonus at full strength |
+| --- | --- |
+| Letters | +10% bureaucracy |
+| Science | -10% deaths from chronic illness |
+| Mechanics | +7.5% manufacturing throughput |
+| Crafts | +10% services output |
+| Commerce | +3% investment pool contribution from every profession |
+| Command | +30% training rate, +10% morale recovery |
+
 Skilled people also move within your country. Each year every state puts 1% of its
 skills into a national pool, and the pool goes back out by the skill the states' jobs
 call for. States full of offices, factories and universities slowly gain, and farming

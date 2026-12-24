@@ -530,6 +530,8 @@ te_demog_country_yearly_on_action = {
 		if = {
 			limit = { NOT = { te_demog_effects_run = yes } }
 			te_demog_um_clear = yes
+			# and the bonuses of a broadly skilled public (te_demog_skills_effects.txt)
+			te_demog_sk_public_clear = yes
 		}
 		# the Family Policy measures, after the census they cost by: kept, costed, the AI's choices (Full only;
 		# te_demog_measure_effects.txt)

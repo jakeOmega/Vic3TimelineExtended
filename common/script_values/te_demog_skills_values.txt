@@ -4,8 +4,10 @@
 #
 # A skill's target is (1 + the state's qualifications modifiers + its own training modifiers) x the state's mean, over its
 # free workforce, of coefficient x feature below, times what the caste, Edo and discrimination laws leave each pop.
-# A skill is 1 where everyone is an accepted, literate worker of wealth 20 in an ordinary job. The share of the workforce
-# trained for a profession is its weighted mean of the skills over its level.
+# On the coefficients' own scale a skill is 1 where everyone is an accepted, literate worker of wealth 20 in an ordinary
+# job. The skill kept and shown is that over the skill's unit below, so that all six give the public's bonus from 1 to 4.
+# The share of the workforce trained for a profession is its weighted mean of the skills, back on the coefficients' scale,
+# over its level.
 
 # ---- How fast a skill moves ----------------------------------------------------------------------------------------
 # The share of the gap closed each year is the share of the workers who are new (the census's people reaching working age),
@@ -53,6 +55,23 @@ te_demog_k_sk_c_commerce_wealth_over5 = 0.08
 te_demog_k_sk_c_command_lit_acc = 0.83
 te_demog_k_sk_c_command_lit_all = 0.33
 te_demog_k_sk_c_command_wealth_acc = 0.07
+
+# ---- One scale for the six skills (owner, 2026-12-23) ----------------------------------------------------------------
+# What a skill of 1 is on the coefficients' scale. te_demog_sk_store_area divides the targets by it and te_demog_sk_add_weight
+# multiplies it back, so no unit changes how many people are trained. Changing one needs a new conversion of the skills
+# that saves hold (te_demog_sk_rescale).
+te_demog_k_sk_u_letters = 1
+te_demog_k_sk_u_science = 1.5
+te_demog_k_sk_u_mechanics = 1
+te_demog_k_sk_u_crafts = 0.75
+te_demog_k_sk_u_commerce = 0.75
+te_demog_k_sk_u_command = 1
+
+# ---- What a broadly skilled public gives (owner, 2026-12-23) ----------------------------------------------------------
+# Each skill's national bonus (te_demog_sk_public_<a>, te_demog_skills_modifiers.txt) starts where a state's skill passes
+# the first figure and is full the second figure above it, at a skill of 4 (te_demog_sk_public_area).
+te_demog_k_sk_public_start = 1
+te_demog_k_sk_public_span = 3
 
 # ---- What each profession asks -------------------------------------------------------------------------------------
 # Weights over the skills, which add up to 1, and the 1836 level: how much skill per person full training takes. The levels

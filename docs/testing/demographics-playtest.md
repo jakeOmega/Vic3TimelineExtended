@@ -554,6 +554,16 @@ The census no longer gives a state a contraceptive technology's full line the ye
    and only where the methods are known before 1900.
 4. **A conquered state.** A state taken by a country without the technologies forgets them over decades, no jump up.
 
+## A broadly skilled public (2026-12-24)
+
+1. **An older save's skills are converted once.** Load a save from before this build that has skills. After the first state
+   count, Science is two thirds and Crafts and Commerce four thirds of what they were, in every country at once, and the
+   professions' trained shares move no more than in a normal year. Two `TE_INFO demog_skills` lines of one country a year
+   apart show it.
+2. **Off with the rule.** Switch Demographics from Full to Disabled: the six bonuses are gone by the next yearly pulse.
+3. **How much a late game holds.** On a late save of the owner's, `pub=` on the same line gives the six shares. If Science
+   is near full and the rest near 0, the others need another way up (`demographics.md`, § Skills).
+
 ## The workforce's turnover (2026-12-22)
 
 Under Full, a state whose workforce trails the census's figure by two points or more takes up to 20 extra births and as
