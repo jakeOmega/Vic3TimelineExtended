@@ -58,55 +58,6 @@ GLOBAL = {
 			ig:ig_devout ?= { add_ideology = ideology_islamic_inheritance }
 		}
 	}
-	# Warheads in military stockpiles, as SIPRI counted them for January 2025, from memory: the January 2026 count is still to be
-	# looked up. Phase 3 sets up delivery systems and the treaties against more
-	c:USA ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 3700 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1945 }
-		set_variable = { name = is_world_first_nuclear_power value = yes }
-	}
-	c:RUS ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 4309 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1949 }
-	}
-	c:GBR ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 225 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1952 }
-	}
-	c:FRA ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 290 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1960 }
-	}
-	c:CHI ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 600 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1964 }
-	}
-	c:BHT ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 180 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1974 }
-	}
-	c:ISR ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 90 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1967 }
-	}
-	c:PAK ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 170 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 1998 }
-	}
-	c:NKO ?= {
-		set_variable = { name = nuclear_weapon_stockpile value = 50 }
-		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
-		set_variable = { name = nuclear_program_first_device_year value = 2006 }
-	}
-	set_global_variable = { name = world_first_nuclear_weapon value = yes }
 	# First Past the Post, marked as in force so that parties form with it (te_fptp_effects.txt). The first monthly
 	# pulse ranks each country's parties.
 	te_modern_start_first_past_the_post = { TAG = USA }
@@ -132,9 +83,6 @@ GLOBAL = {
 	set_global_variable = { name = number_of_mega_earthquakes value = 0 }
 	set_global_variable = { name = number_of_mega_floods value = 0 }
 	set_global_variable = { name = number_of_mega_eruptions value = 0 }
-
-	# About 1.4 degrees of warming by 2026. The main mod counts 10,000 to the degree
-	set_global_variable = { name = greenhouse_gas_emissions value = 14000 }
 
 	# Vanilla journal entries that were over by 2026, closed through the flag each sets when it ends. Those without a flag
 	# are replaced in common/journal_entries/te_modern_start_retired_entries.txt.
@@ -258,4 +206,10 @@ GLOBAL = {
 		}
 		add_modifier = { name = te_demog_family_limitation }
 	}
+	# Each part of the start sets up its own systems, in common/scripted_effects/te_modern_start_<part>.txt
+	te_modern_start_nations_setup = yes
+	te_modern_start_people_setup = yes
+	te_modern_start_forces_setup = yes
+	te_modern_start_economy_setup = yes
+	te_modern_start_systems_setup = yes
 }

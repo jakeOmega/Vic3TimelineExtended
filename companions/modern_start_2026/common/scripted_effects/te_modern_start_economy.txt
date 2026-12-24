@@ -1,0 +1,10 @@
+﻿# The 2026 start: resources, money and companies.
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_economy_setup = {
+	debug_log = "TE_MODERN_START setup economy"
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_economy_opening = {
+	debug_log = "TE_MODERN_START opening economy"
+}

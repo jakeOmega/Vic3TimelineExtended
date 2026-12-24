@@ -100,6 +100,11 @@ te_modern_start_opening = {
 		else = {
 			debug_log = "TE_SELF_CHECK BROKEN modern_start_nato (a defense treaty between the United States and an ally is missing)"
 		}
+		te_modern_start_nations_opening = yes
+		te_modern_start_people_opening = yes
+		te_modern_start_forces_opening = yes
+		te_modern_start_economy_opening = yes
+		te_modern_start_systems_opening = yes
 	}
 }
 

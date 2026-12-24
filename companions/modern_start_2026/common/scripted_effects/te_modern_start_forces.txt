@@ -1,0 +1,59 @@
+﻿# The 2026 start: armed forces and nuclear weapons.
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_forces_setup = {
+	debug_log = "TE_MODERN_START setup forces"
+	# Warheads in military stockpiles, as SIPRI counted them for January 2025, from memory: the January 2026 count is still to be
+	# looked up. Phase 3 sets up delivery systems and the treaties against more
+	c:USA ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 3700 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1945 }
+		set_variable = { name = is_world_first_nuclear_power value = yes }
+	}
+	c:RUS ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 4309 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1949 }
+	}
+	c:GBR ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 225 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1952 }
+	}
+	c:FRA ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 290 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1960 }
+	}
+	c:CHI ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 600 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1964 }
+	}
+	c:BHT ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 180 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1974 }
+	}
+	c:ISR ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 90 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1967 }
+	}
+	c:PAK ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 170 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 1998 }
+	}
+	c:NKO ?= {
+		set_variable = { name = nuclear_weapon_stockpile value = 50 }
+		set_variable = { name = nuclear_weapons_program_first_nuke_done value = 1 }
+		set_variable = { name = nuclear_program_first_device_year value = 2006 }
+	}
+	set_global_variable = { name = world_first_nuclear_weapon value = yes }
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_forces_opening = {
+	debug_log = "TE_MODERN_START opening forces"
+}

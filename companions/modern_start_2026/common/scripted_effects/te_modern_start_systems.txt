@@ -1,0 +1,12 @@
+﻿# The 2026 start: the UN, climate, space and the main mod's other systems.
+# No scope. Runs once while history loads, at the end of common/history/extra_history.txt
+te_modern_start_systems_setup = {
+	debug_log = "TE_MODERN_START setup systems"
+	# About 1.4 degrees of warming by 2026. The main mod counts 10,000 to the degree
+	set_global_variable = { name = greenhouse_gas_emissions value = 14000 }
+}
+
+# No scope. Runs once when the campaign opens, at the end of te_modern_start_opening. What needs the finished world goes here
+te_modern_start_systems_opening = {
+	debug_log = "TE_MODERN_START opening systems"
+}

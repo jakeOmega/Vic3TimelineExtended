@@ -25,7 +25,7 @@ import numpy as np  # noqa: E402
 from scipy.optimize import linprog  # noqa: E402
 from scipy.sparse import csr_matrix, hstack, identity, lil_matrix, vstack  # noqa: E402
 
-WORKERS = 8                 # processes that balance countries side by side
+WORKERS = int(os.environ.get("TE_WORKERS", 8))  # processes that balance countries side by side; fewer when others build too
 ROOM = 0.9                  # the part of its farmers a state's land has room for as subsistence farmers, at least
 
 ROOT = Path(__file__).resolve().parents[1]

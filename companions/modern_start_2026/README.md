@@ -30,3 +30,12 @@ The files under `common/history` are written by `tools/`, from the tables in `da
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_economy.py` (about four minutes, on eight processes).
 `VIC3_BASE_GAME` names the game's folder. The tools for companies, services, money, ages and war damage are still copies of the
 1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
+
+## Working on it side by side
+
+- The tables in `data/` are edited by hand; the files that say AUTO-GENERATED never are. When two branches both changed a
+  generated file, merge the tables and run the tools again.
+- Script for one part of the start goes in `common/scripted_effects/te_modern_start_<part>.txt`, where `_setup` runs while
+  history loads and `_opening` when the campaign opens. The parts are nations, people, forces, economy and systems. New
+  on_actions, localization and tests go in files of their own named after the part, not in the shared ones.
+- Set `TE_WORKERS` to 2 or 3 for `build_economy.py` when others are building on the same computer.
