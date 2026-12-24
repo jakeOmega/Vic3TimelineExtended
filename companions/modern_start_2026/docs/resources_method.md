@@ -13,8 +13,10 @@ Three tables of what each country took out of the ground. Sources are in `data/s
 - **Divided countries.** Libya, Syria and Yemen are counted whole by the source and split here by who held the fields on
   January 1, 2026. The shares are estimates. All of Sudan's oil is the RSF's, which took Heglig on December 8, 2025. South
   Sudan's troops guarded the field afterwards. Sudan's gold is split about evenly.
-- **Fields the map lacks.** The game has no oil field in Syria, Cameroon, Ghana, Bahrain, Vietnam, Malaysia and some
-  smaller producers. Their oil is in the table and can't be built until the map has a field.
+- **Fields the map lacks.** `build_economy.py` places no oil rig for Norway (1,858 thousand barrels a day), Angola (1,031),
+  Egypt (505), Ghana, Vietnam, Thailand, Turkey, South Sudan, Senegal, Equatorial Guinea, Denmark, Syria, Cameroon and
+  about two dozen smaller producers, because no state they hold has an oil field. Their oil is in the table and can't be
+  built until one does.
 - **Gold** is what governments and the USGS count. Smuggled gold from Sudan, the Congo and the Sahel isn't in it.
 
 ## `minerals.csv`
