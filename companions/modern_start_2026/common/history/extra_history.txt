@@ -140,6 +140,9 @@ GLOBAL = {
 		set_variable = national_anthem_var
 		set_variable = duels_banned
 		set_variable = oscar_wilde_var
+		# Vanilla's rise of communism (je_communism_1), closed for 20 years. In the second test game it opened for Russia on the
+		# first day, with an agitator and an event
+		set_variable = { name = communism_1_done days = 7305 }
 	}
 	c:RUS ?= {
 		set_variable = russian_revolution_concluded
