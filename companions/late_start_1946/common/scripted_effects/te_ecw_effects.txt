@@ -291,6 +291,11 @@ te_ecw_greek_month = {
 te_ecw_join_program = {
 	set_variable = te_ecw_joined
 	set_variable = { name = te_ecw_aid_received value = 0 }
+	# Washington knew what it was paying (te_ecw_turned_red)
+	if = {
+		limit = { te_ecw_is_communist = yes }
+		set_variable = te_ecw_joined_red
+	}
 	if = {
 		limit = { has_global_variable = te_ecw_aid_runs }
 		te_ecw_start_aid = yes
@@ -449,13 +454,28 @@ te_ecw_aid_month = {
 				has_global_variable = te_ecw_aid_runs
 				exists = c:USA
 			}
+			# Once, the first time a member turns Communist and is still owed its money
+			if = {
+				limit = {
+					NOT = { has_global_variable = te_ecw_sent_92 }
+					any_country = {
+						te_ecw_turned_red = yes
+						te_ecw_may_receive_aid = yes
+					}
+				}
+				set_global_variable = te_ecw_sent_92
+				c:USA = { trigger_event = { id = te_ecw.92 days = 10 popup = yes } }
+			}
 			every_country = {
 				limit = { has_variable = te_ecw_joined }
 				if = {
-					limit = { te_ecw_may_receive_aid = yes }
+					limit = {
+						te_ecw_may_receive_aid = yes
+						te_ecw_aid_is_cut_off = no
+					}
 					te_ecw_pay_aid = yes
 				}
-				# At war with America, a subject, or in Moscow's bloc under an offer to the west
+				# At war with America, a subject, in Moscow's bloc under an offer to the west, or cut off by te_ecw.92
 				else = { te_ecw_leave_program = yes }
 			}
 		}

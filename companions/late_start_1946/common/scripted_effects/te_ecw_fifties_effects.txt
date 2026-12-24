@@ -7,7 +7,7 @@
 #   te_ecw_stalin_settled	Stalin rules no more, however that came about. te_ecw_stalin_gone: and he is dead
 #   te_ecw_heir			  1 Malenkov, 2 Khrushchev, 3 Beria
 #   te_ecw_rising			1 tanks, 2 the quotas went, 3 Germany was offered away
-#   te_ecw_bonn			  1 West Germany is to have an army, 2 it is to have none; te_ecw_france_vetoes
+#   te_ecw_bonn			  1 West Germany is to have an army, 2 none, 3 an army and an American pact, without NATO; te_ecw_france_vetoes
 #   te_ecw_neutral_germany   one neutral Germany by agreement
 # Countries: te_ecw_pool, a member of the coal and steel pool; te_ecw_neutral
 
@@ -456,7 +456,12 @@ te_ecw_free_west_germany = {
 			te_ecw_seat_heir = { WHO = te_late_start_GUK_konrad_adenauer }
 		}
 		if = {
-			limit = { global_var:te_ecw_bonn ?= 1 }
+			limit = {
+				OR = {
+					global_var:te_ecw_bonn ?= 1
+					global_var:te_ecw_bonn ?= 3
+				}
+			}
 			add_modifier = { name = te_ecw_new_army months = 60 }
 			if = {
 				limit = { NOT = { has_global_variable = te_ecw_france_vetoes } }

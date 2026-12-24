@@ -1126,6 +1126,21 @@ class ScriptTest(unittest.TestCase):
         self.assertGreater(len(found), 10)
         self.assertEqual(set(), {name for name in found if found.count(name) > 1})
 
+    def test_a_refused_question_comes_back_once(self):
+        """Each caller of te_late_start_ask_once_more names a flag and a wait that the question's own pulse reads."""
+        script = "\n".join(self.text.values())
+        calls = re.findall(r"te_late_start_ask_once_more = \{ WHAT = (\w+) SENT = (\w+) \}", script)
+        self.assertEqual(["austria", "bonn", "korea", "palestine", "zones"], sorted(what for what, _ in calls))
+        for what, sent in calls:
+            with self.subTest(what):
+                # One limit block tests both the flag and the two years
+                limits = [block for block in script.split("limit = {") if f"NOT = {{ has_global_variable = {sent} }}" in block]
+                self.assertEqual(1, len(limits))
+                before = limits[0].split(f"set_global_variable = {sent}\n")[0]
+                self.assertIn(f"NOT = {{ has_global_variable = te_late_start_later_{what} }}", before)
+                # The event has a second text
+                self.assertIn(f"trigger = {{ has_global_variable = te_late_start_refused_{what} }}", script)
+
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():
             self.assertNotRegex(text, r"relations:c:", f"{name}: write c:TAG ?= {{ relations:root ... }}")

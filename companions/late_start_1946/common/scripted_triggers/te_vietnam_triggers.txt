@@ -74,3 +74,9 @@ te_vietnam_generals_in_office = {
 		is_interest_group_type = ig_armed_forces
 	}
 }
+
+# Any scope: nobody has asked for a conference in the last year (te_vietnam_propose)
+te_vietnam_may_propose = {
+	NOT = { has_global_variable = te_vietnam_asked }
+	NOT = { has_global_variable = te_vietnam_rested }
+}
