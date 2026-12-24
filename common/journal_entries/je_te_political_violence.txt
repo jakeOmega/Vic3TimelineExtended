@@ -27,12 +27,18 @@ je_te_political_violence = {
 	scripted_progress_bar = te_ct_fear_bar
 	scripted_progress_bar = te_ct_resent_bar
 
-	scripted_button = te_ct_doctrine_protection_button
-	scripted_button = te_ct_doctrine_intelligence_button
-	scripted_button = te_ct_doctrine_powers_button
-	scripted_button = te_ct_doctrine_reconciliation_button
-	scripted_button = te_ct_effort_raise_button
-	scripted_button = te_ct_effort_lower_button
+	# The panel, and the marker that drops the journal's own bars, which it draws. No scripted buttons: a player's controls
+	# are on the panel, and the AI sets its own in the pulse.
+	widget = {
+		gui = "gui/journal_entry_widgets/te_political_violence_widget.gui"
+		name = "widget_je_te_political_violence"
+		container = "custom_widget_container_1"
+	}
+	widget = {
+		gui = "gui/journal_entry_widgets/te_je_bars_on_top_marker.gui"
+		name = "widget_te_je_bars_on_top_marker"
+		container = "custom_widget_container_7"
+	}
 
 	scaling_modifiers_while_active = {
 		modifier = te_ct_public_fear
@@ -75,8 +81,15 @@ je_te_political_violence = {
 	status_desc = {
 		first_valid = {
 			triggered_desc = {
-				desc = je_te_political_violence_status
-				trigger = { has_variable = te_ct_threat }
+				desc = je_te_political_violence_status_inactive
+				trigger = {
+					NOT = { has_journal_entry = je_te_political_violence }
+				}
+			}
+			# empty while active: the panel says it all
+			triggered_desc = {
+				desc = je_te_political_violence_status_none
+				trigger = { always = yes }
 			}
 		}
 	}

@@ -658,3 +658,28 @@ te_ct_since_event = {
 	if = { limit = { has_variable = te_ct_ev_month } subtract = var:te_ct_ev_month }
 	else = { add = te_ct_event_again }
 }
+
+# ---------------------------------------------------------------------------
+# The panel (gui/journal_entry_widgets/te_political_violence_widget.gui)
+# ---------------------------------------------------------------------------
+
+# A bar's solid part: the lower of today's figure and next month's.
+te_ct_threat_low = { value = te_ct_v_threat max = te_ct_threat_next }
+te_ct_fear_low = { value = te_ct_v_fear max = te_ct_fear_next }
+te_ct_resent_low = { value = te_ct_v_resent max = te_ct_resent_next }
+# How far the strongest organization of each cause at home has gone: 1 Militant, 2 in hiding, 3 armed.
+te_ct_v_h1 = { value = 0 if = { limit = { has_variable = te_ct_h1 } value = var:te_ct_h1 } }
+te_ct_v_h2 = { value = 0 if = { limit = { has_variable = te_ct_h2 } value = var:te_ct_h2 } }
+te_ct_v_h3 = { value = 0 if = { limit = { has_variable = te_ct_h3 } value = var:te_ct_h3 } }
+te_ct_v_h4 = { value = 0 if = { limit = { has_variable = te_ct_h4 } value = var:te_ct_h4 } }
+te_ct_v_h5 = { value = 0 if = { limit = { has_variable = te_ct_h5 } value = var:te_ct_h5 } }
+te_ct_causes_home = {
+	value = te_ct_v_h1
+	add = te_ct_v_h2
+	add = te_ct_v_h3
+	add = te_ct_v_h4
+	add = te_ct_v_h5
+}
+# What Fear costs now, for its hover (te_ct_public_fear's figures).
+te_ct_fear_legitimacy = { value = te_ct_v_fear multiply = -0.15 }
+te_ct_fear_tourism = { value = te_ct_v_fear multiply = -0.4 }

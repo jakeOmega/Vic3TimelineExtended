@@ -111,13 +111,19 @@ te_ct_read_groups = {
 	te_ct_read_networks = yes
 }
 # Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its
-# own, and that the cause is at home here (te_ct_h<N>).
+# own, and how far the cause's strongest group at home has gone (te_ct_h<N>).
 te_ct_read_cause = {
 	if = {
 		limit = { te_ct_mv_cause = $N$ }
 		scope:te_ct_home = {
 			change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength }
-			set_variable = { name = te_ct_h$N$ value = 1 }
+			set_variable = {
+				name = te_ct_h$N$
+				value = {
+					value = te_ct_v_h$N$
+					min = scope:te_ct_mv.te_ct_mv_level
+				}
+			}
 		}
 	}
 }

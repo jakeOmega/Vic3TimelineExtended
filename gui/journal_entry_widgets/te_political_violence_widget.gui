@@ -1,0 +1,613 @@
+﻿### Political violence: the panel of je_te_political_violence
+### (docs/systems/mod_systems/counterterrorism.md), behind te_ct_on with the
+### rest of the system. One root, mounted in custom_widget_container_1:
+###   the overview   three meters, each with where next month takes it (red to
+###                  rise, green to fall: high is bad on all three), then the
+###                  Foil Chance and the attempts to expect in ten years
+###   the doctrine   four rows, a button with what a level does and costs
+###                  beside it, the one in force pressed; then the Effort
+###                  stepper, Readiness and the week's bill
+###   the causes     a row for each cause with an organization at home: how far
+###                  its strongest one has gone, and what its networks abroad
+###                  add to the Threat
+### The entry has no scripted buttons: the AI sets both choices in the month's
+### pulse, a player here (te_ct_sguis.txt). The entry's own bars are hidden by
+### the bars-on-top marker, since the overview draws them.
+### Not yet seen in game. No Help page or window tab while the system is off.
+
+types te_ct_widget_types
+{
+	type te_ct_text = textbox {
+		autoresize = yes
+		align = left|nobaseline
+		parentanchor = vcenter
+		elide = right
+		fontsize = 17
+	}
+
+	### A heading over a group of rows, with a faint rule under it.
+	type te_ct_heading = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		spacing = 1
+		margin_top = 12
+
+		textbox = {
+			autoresize = yes
+			max_width = 480
+			align = left|nobaseline
+			fontsize = 20
+			default_format = "#title"
+			block "heading_text" {}
+		}
+		divider_clean = {
+			blockoverride "size" {
+				size = { 480 2 }
+			}
+		}
+	}
+
+	### One meter: its name, a bar over 0 to 100, today's figure and next
+	### month's. Cells 130 + 210 + 116 and two 8 px gaps = 472.
+	type te_ct_meter = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 3 }
+
+		te_ct_text = {
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			block "meter_name" {}
+		}
+		widget = {
+			size = { 210 18 }
+			parentanchor = vcenter
+
+			default_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "values" {
+					value = 0
+					min = 0
+					max = 100
+				}
+			}
+			widget = {
+				size = { 100% 100% }
+				alpha = 0.5
+				block "meter_rising" {}
+
+				bad_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "background" {}
+					blockoverride "frame" {}
+					blockoverride "values" {
+						block "meter_next" {}
+						min = 0
+						max = 100
+					}
+				}
+			}
+			widget = {
+				size = { 100% 100% }
+				alpha = 0.5
+				block "meter_falling" {}
+
+				green_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "background" {}
+					blockoverride "frame" {}
+					blockoverride "values" {
+						block "meter_now" {}
+						min = 0
+						max = 100
+					}
+				}
+			}
+			default_progressbar_horizontal = {
+				size = { 100% 100% }
+				blockoverride "background" {}
+				blockoverride "frame" {}
+				blockoverride "values" {
+					block "meter_low" {}
+					min = 0
+					max = 100
+				}
+			}
+		}
+		te_ct_text = {
+			minimumsize = { 116 -1 }
+			maximumsize = { 116 -1 }
+			block "meter_value" {}
+		}
+	}
+
+	### A figure of the overview or of the doctrine's state: label and value.
+	type te_ct_figure = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 2 }
+
+		te_ct_text = {
+			minimumsize = { 300 -1 }
+			maximumsize = { 300 -1 }
+			block "figure_name" {}
+		}
+		te_ct_text = {
+			minimumsize = { 164 -1 }
+			maximumsize = { 164 -1 }
+			align = right|nobaseline
+			block "figure_value" {}
+		}
+	}
+
+	### One doctrine: its button, or its pressed stand-in while it is in force
+	### (a disabled button would gray it: gui_review_lessons.md § "Showing
+	### which option is in force"), and what a level does and costs. The
+	### instance gives the scripted GUI, the words and the two tests.
+	### 176 + 8 + 288 = 472, two lines of text beside the button.
+	type te_ct_doctrine_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 3 }
+
+		button = {
+			using = default_button_action
+			size = { 176 42 }
+			parentanchor = vcenter
+			enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+			onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+
+			block "doctrine_open" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 168
+				elide = right
+				fontsize = 17
+				block "doctrine_name" {}
+			}
+		}
+		button = {
+			using = default_button_action
+			size = { 176 42 }
+			parentanchor = vcenter
+			down = yes
+
+			block "doctrine_in_force" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 168
+				elide = right
+				fontsize = 17
+				default_format = "#v"
+				block "doctrine_name" {}
+			}
+		}
+		textbox = {
+			autoresize = yes
+			multiline = yes
+			minimumsize = { 288 -1 }
+			maximumsize = { 288 -1 }
+			parentanchor = vcenter
+			align = left|nobaseline
+			fontsize = 17
+			block "doctrine_text" {}
+		}
+	}
+
+	### One cause with an organization at home: its name, how far the strongest
+	### has gone, and the Threat of its networks abroad. 230 + 130 + 96 and two
+	### gaps = 472.
+	type te_ct_cause_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+		margin = { 4 2 }
+
+		te_ct_text = {
+			minimumsize = { 230 -1 }
+			maximumsize = { 230 -1 }
+			block "cause_name" {}
+		}
+		te_ct_text = {
+			minimumsize = { 130 -1 }
+			maximumsize = { 130 -1 }
+			block "cause_stage" {}
+		}
+		te_ct_text = {
+			minimumsize = { 96 -1 }
+			maximumsize = { 96 -1 }
+			align = right|nobaseline
+			block "cause_abroad" {}
+		}
+	}
+
+	type te_ct_panel = flowcontainer {
+		direction = vertical
+		minimumsize = { 520 -1 }
+		ignoreinvisible = yes
+		parentanchor = hcenter
+		margin = { 20 8 }
+
+		background = {
+			using = entry_bg_fancy_dark
+			alpha = 0.5
+		}
+
+		te_ct_meter = {
+			tooltip = "te_ct_threat_hover"
+			blockoverride "meter_name" {
+				text = "te_ct_threat_label"
+			}
+			blockoverride "meter_rising" {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
+			}
+			blockoverride "meter_falling" {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_threat_next'), Country.MakeScope.ScriptValue('te_ct_v_threat') ) )]"
+			}
+			blockoverride "meter_next" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_next') )]"
+			}
+			blockoverride "meter_now" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_threat') )]"
+			}
+			blockoverride "meter_low" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_threat_low') )]"
+			}
+			blockoverride "meter_value" {
+				text = "te_ct_threat_value"
+			}
+		}
+		te_ct_meter = {
+			tooltip = "te_ct_fear_hover"
+			blockoverride "meter_name" {
+				text = "te_ct_fear_label"
+			}
+			blockoverride "meter_rising" {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
+			}
+			blockoverride "meter_falling" {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_fear_next'), Country.MakeScope.ScriptValue('te_ct_v_fear') ) )]"
+			}
+			blockoverride "meter_next" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_next') )]"
+			}
+			blockoverride "meter_now" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_fear') )]"
+			}
+			blockoverride "meter_low" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_fear_low') )]"
+			}
+			blockoverride "meter_value" {
+				text = "te_ct_fear_value"
+			}
+		}
+		te_ct_meter = {
+			tooltip = "te_ct_resent_hover"
+			blockoverride "meter_name" {
+				text = "te_ct_resent_label"
+			}
+			blockoverride "meter_rising" {
+				visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
+			}
+			blockoverride "meter_falling" {
+				visible = "[Not( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_resent_next'), Country.MakeScope.ScriptValue('te_ct_v_resent') ) )]"
+			}
+			blockoverride "meter_next" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_next') )]"
+			}
+			blockoverride "meter_now" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_v_resent') )]"
+			}
+			blockoverride "meter_low" {
+				value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_ct_resent_low') )]"
+			}
+			blockoverride "meter_value" {
+				text = "te_ct_resent_value"
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_ct_foil_hover"
+			blockoverride "figure_name" {
+				text = "te_ct_foil_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_ct_foil_value"
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_ct_attempts_hover"
+			blockoverride "figure_name" {
+				text = "te_ct_attempts_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_ct_attempts_value"
+			}
+		}
+
+		te_ct_heading = {
+			blockoverride "heading_text" {
+				text = "te_ct_doctrine_heading"
+			}
+		}
+		te_ct_doctrine_row = {
+			datacontext = "[GetScriptedGui('te_ct_doctrine_protection_sgui')]"
+			blockoverride "doctrine_open" {
+				visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)1' ) )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_in_force" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)1' )]"
+				tooltip = "te_ct_doctrine_protection_desc"
+			}
+			blockoverride "doctrine_name" {
+				text = "te_ct_doctrine_protection"
+			}
+			blockoverride "doctrine_text" {
+				text = "te_ct_doctrine_protection_line"
+			}
+		}
+		te_ct_doctrine_row = {
+			datacontext = "[GetScriptedGui('te_ct_doctrine_intelligence_sgui')]"
+			blockoverride "doctrine_open" {
+				visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)2' ) )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_in_force" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)2' )]"
+				tooltip = "te_ct_doctrine_intelligence_desc"
+			}
+			blockoverride "doctrine_name" {
+				text = "te_ct_doctrine_intelligence"
+			}
+			blockoverride "doctrine_text" {
+				text = "te_ct_doctrine_intelligence_line"
+			}
+		}
+		te_ct_doctrine_row = {
+			datacontext = "[GetScriptedGui('te_ct_doctrine_powers_sgui')]"
+			blockoverride "doctrine_open" {
+				visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)3' ) )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_in_force" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)3' )]"
+				tooltip = "te_ct_doctrine_powers_desc"
+			}
+			blockoverride "doctrine_name" {
+				text = "te_ct_doctrine_powers"
+			}
+			blockoverride "doctrine_text" {
+				text = "te_ct_doctrine_powers_line"
+			}
+		}
+		te_ct_doctrine_row = {
+			datacontext = "[GetScriptedGui('te_ct_doctrine_reconciliation_sgui')]"
+			blockoverride "doctrine_open" {
+				visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)4' ) )]"
+				tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+			}
+			blockoverride "doctrine_in_force" {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_doctrine'), '(CFixedPoint)4' )]"
+				tooltip = "te_ct_doctrine_reconciliation_desc"
+			}
+			blockoverride "doctrine_name" {
+				text = "te_ct_doctrine_reconciliation"
+			}
+			blockoverride "doctrine_text" {
+				text = "te_ct_doctrine_reconciliation_line"
+			}
+		}
+
+		### Effort, the one setting besides the doctrine: 300 + 60 + 76 and two
+		### gaps, and the margins = 460.
+		flowcontainer = {
+			direction = horizontal
+			ignoreinvisible = yes
+			spacing = 8
+			margin = { 4 8 }
+
+			te_ct_text = {
+				minimumsize = { 300 -1 }
+				maximumsize = { 300 -1 }
+				text = "te_ct_effort_label"
+			}
+			te_ct_text = {
+				minimumsize = { 60 -1 }
+				maximumsize = { 60 -1 }
+				align = center|nobaseline
+				text = "te_ct_effort_value"
+			}
+			widget = {
+				size = { 76 28 }
+				parentanchor = vcenter
+
+				flowcontainer = {
+					parentanchor = center
+					direction = horizontal
+					spacing = 12
+
+					button_icon_minus_action = {
+						using = te_own_country_only
+						size = { 26 26 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_ct_effort_lower_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+
+					button_icon_plus_action = {
+						using = te_own_country_only
+						size = { 26 26 }
+						parentanchor = vcenter
+						datacontext = "[GetScriptedGui('te_ct_effort_raise_sgui')]"
+						enabled = "[ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "[Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+				}
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_ct_readiness_hover"
+			blockoverride "figure_name" {
+				text = "te_ct_readiness_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_ct_readiness_value"
+			}
+		}
+		te_ct_figure = {
+			tooltip = "te_ct_bill_hover"
+			blockoverride "figure_name" {
+				text = "te_ct_bill_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_ct_bill_value"
+			}
+		}
+		te_ct_figure = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_authority_held'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_authority_hover"
+			blockoverride "figure_name" {
+				text = "te_ct_authority_label"
+			}
+			blockoverride "figure_value" {
+				text = "te_ct_authority_value"
+			}
+		}
+
+		te_ct_heading = {
+			blockoverride "heading_text" {
+				text = "te_ct_causes_heading"
+			}
+		}
+		te_ct_cause_row = {
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_causes_head_name"
+			}
+			blockoverride "cause_stage" {
+				text = "te_ct_causes_head_stage"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_causes_head_abroad"
+			}
+		}
+		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h1'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_cause_1"
+			}
+			blockoverride "cause_stage" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h1'), '(CFixedPoint)2' ), 'te_ct_stage_3', SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h1'), '(CFixedPoint)1' ), 'te_ct_stage_2', 'te_ct_stage_1' ) )]"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_cause_1_abroad"
+			}
+		}
+		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h2'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_cause_2"
+			}
+			blockoverride "cause_stage" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h2'), '(CFixedPoint)2' ), 'te_ct_stage_3', SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h2'), '(CFixedPoint)1' ), 'te_ct_stage_2', 'te_ct_stage_1' ) )]"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_cause_2_abroad"
+			}
+		}
+		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h3'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_cause_3"
+			}
+			blockoverride "cause_stage" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h3'), '(CFixedPoint)2' ), 'te_ct_stage_3', SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h3'), '(CFixedPoint)1' ), 'te_ct_stage_2', 'te_ct_stage_1' ) )]"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_cause_3_abroad"
+			}
+		}
+		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h4'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_cause_4"
+			}
+			blockoverride "cause_stage" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h4'), '(CFixedPoint)2' ), 'te_ct_stage_3', SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h4'), '(CFixedPoint)1' ), 'te_ct_stage_2', 'te_ct_stage_1' ) )]"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_cause_4_abroad"
+			}
+		}
+		te_ct_cause_row = {
+			visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h5'), '(CFixedPoint)0' )]"
+			tooltip = "te_ct_causes_hover"
+			blockoverride "cause_name" {
+				text = "te_ct_cause_5"
+			}
+			blockoverride "cause_stage" {
+				text = "[SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h5'), '(CFixedPoint)2' ), 'te_ct_stage_3', SelectLocalization( GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_v_h5'), '(CFixedPoint)1' ), 'te_ct_stage_2', 'te_ct_stage_1' ) )]"
+			}
+			blockoverride "cause_abroad" {
+				text = "te_ct_cause_5_abroad"
+			}
+		}
+		te_ct_text = {
+			visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_ct_causes_home'), '(CFixedPoint)0' )]"
+			max_width = 472
+			text = "te_ct_causes_none"
+		}
+
+		### The groups themselves are Private Actors'.
+		button = {
+			using = default_button_action
+			visible = "[GetScriptedGui('te_window_private_actors_tab_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			size = { 240 30 }
+			parentanchor = hcenter
+			onclick = "[GetVariableSystem.Set('te_systems_window_tab', 'private_actors')]"
+			onclick = "[GetVariableSystem.Set('com_open_window', 'te_systems_window')]"
+			tooltip = "te_ct_open_actors_tt"
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 230
+				elide = right
+				fontsize = 17
+				text = "te_ct_open_actors"
+			}
+		}
+	}
+}
+
+flowcontainer = {
+	name = "widget_je_te_political_violence"
+	visible = "[JournalEntry.IsActive]"
+	direction = vertical
+	parentanchor = hcenter
+	ignoreinvisible = yes
+
+	te_je_country = {
+		te_ct_panel = {}
+	}
+}

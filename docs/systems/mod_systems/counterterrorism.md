@@ -6,7 +6,7 @@ The country's side of political violence: how likely an attack is, how frightene
 
 **Off for now.** The switch is the trigger `te_ct_on` (`common/scripted_triggers/te_ct_triggers.txt`), `always = no`. Turning it on is that one line. While it is off no entry opens, nothing computes, Private Actors' exposure chance gains nothing, and the two older terror events (`social_tensions_events.1`, `society_technology_events.11`) fire as before; while it is on they stand down.
 
-Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, buttons, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
+Files, all `te_ct_*`: triggers, `common/script_values/te_ct_values.txt` (every figure), `common/scripted_effects/te_ct_effects.txt`, modifiers, the panel's scripted GUIs, bars, the net in `common/on_actions/te_ct_on_actions.txt`, and the entry `je_te_political_violence`. Tests: `test_te_ct.py`.
 
 ## The Three Meters
 
@@ -76,6 +76,16 @@ One of four (`te_ct_doctrine`) and an Effort of 0 to 3. **Readiness** (0 to 100)
 - The last five are drawn by `te_ct_draw_event`: 25% a month once one is due, at most one a year, and none twice in ten years.
 - **What an answer gives for a time is a month stamp** on the country (`te_ct_grant = { G MONTHS }`, read by `te_ct_granted`), not a timed modifier, so a revolution's winner goes on under it. The figures that read one: Foil Chance (`hunt`, `quiet`), the bill (`hunt`), an attack's Fear (`vow`), approval (`soft`), Legitimacy (`credit`).
 - Nothing an option does prints by itself, since it moves variables only. Each has a tooltip, and the test holds its figures to the script's.
+
+## The Panel
+
+`gui/journal_entry_widgets/te_political_violence_widget.gui`, on the journal entry: the three meters with next month's figure (red for a rise, green for a fall), the Foil Chance and the attempts to expect in ten years, the four doctrines with what a level does and costs, the Effort stepper with Readiness and the bill, and a row for each cause with a militant group at home.
+
+- Its controls are `common/scripted_guis/te_ct_sguis.txt`. The entry has no scripted buttons: the AI sets its doctrine and Effort in the month's pulse.
+- The doctrine in force is a pressed stand-in, as in Private Actors (`gui_review_lessons.md` § "Showing which option is in force").
+- The entry's own three bars are hidden by `te_je_bars_on_top_marker`, and its status line is empty while it is active.
+- There is no Help page and no tab in the Timeline Extended window yet: both would show in every game, so they wait for the switch. The link at the foot opens the Private Actors tab, where the organizations are.
+- Not seen in game.
 
 ## The Entry and its Teardown
 

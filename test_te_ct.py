@@ -19,7 +19,7 @@ ENTRY = "common/journal_entries/je_te_political_violence.txt"
 OWN_FILES = (
     VALUES, TRIGGERS, EFFECTS, ENTRY,
     "common/on_actions/te_ct_on_actions.txt",
-    "common/scripted_buttons/te_ct_buttons.txt",
+    "common/scripted_guis/te_ct_sguis.txt",
     "common/static_modifiers/te_ct_modifiers.txt",
     "common/customizable_localization/te_ct_custom_loc.txt",
     "events/te_ct_events.txt",
@@ -270,6 +270,40 @@ class EventTest(unittest.TestCase):
     def test_each_event_has_one_default(self):
         events = code("events/te_ct_events.txt").split("type = country_event")[1:]
         self.assertEqual([e.count("default_option = yes") for e in events], [1] * 7)
+
+
+class PanelTest(unittest.TestCase):
+    GUI = "gui/journal_entry_widgets/te_political_violence_widget.gui"
+
+    def test_every_control_has_its_handler(self):
+        gui = code(self.GUI)
+        handlers = set(re.findall(r"^(te_ct_\w+_sgui) = \{", code("common/scripted_guis/te_ct_sguis.txt"), re.M))
+        self.assertEqual(set(re.findall(r"GetScriptedGui\('(te_ct_\w+)'\)", gui)), handlers)
+        self.assertEqual(len(handlers), 6)
+
+    def test_every_figure_and_text_exists(self):
+        gui = code(self.GUI)
+        loc = "".join(p.read_text(encoding="utf-8-sig") for p in (ROOT / "localization/english").glob("*.yml"))
+        lines = dict(re.findall(r'^ ((?:te_ct|concept_te_ct)_\w+):0 "(.*)"$', loc, re.M))
+        keys = set(re.findall(r'(?:text|tooltip) = "(te_ct_\w+)"', gui)) | set(re.findall(r"'(te_ct_stage_\d)'", gui))
+        self.assertEqual(keys - set(lines), set())
+        defined = set(re.findall(r"^(te_ct_\w+) = ", code(VALUES), re.M))
+        used = set(re.findall(r"ScriptValue\('(te_ct_\w+)'\)", gui + "".join(lines[k] for k in keys)))
+        self.assertGreater(len(used), 25)
+        self.assertEqual(used - defined, set())
+
+    def test_a_doctrines_line_gives_the_scripts_figures(self):
+        loc = (ROOT / "localization/english/te_miscellaneous_l_english.yml").read_text(encoding="utf-8-sig")
+        for doctrine, names in {
+            "protection": ("te_ct_foil_protection",),
+            "intelligence": ("te_ct_foil_intelligence", "te_ct_auth_intelligence"),
+            "powers": ("te_ct_foil_powers", "te_ct_auth_powers", "te_ct_powers_threat"),
+            "reconciliation": ("te_ct_reconciliation_threat",),
+        }.items():
+            line = re.search(rf"^ te_ct_doctrine_{doctrine}_line:0 (.*)$", loc, re.M).group(1)
+            for name in names:
+                with self.subTest(name):
+                    self.assertRegex(line, rf"\b{abs(int(value(name)))}\b")
 
 
 class IdentityTest(unittest.TestCase):
