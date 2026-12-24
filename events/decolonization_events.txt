@@ -37,6 +37,7 @@ decolonization_events.1 = {
 			is_qualifying_colonial_subject = yes
 			liberty_desire >= 50
 			is_subject_of_and_not_being_freed = overlord
+			te_awaits_scripted_settlement = no
 		}
 	}
 
@@ -48,6 +49,7 @@ decolonization_events.1 = {
 				is_qualifying_colonial_subject = yes
 				liberty_desire >= 50
 				is_subject_of_and_not_being_freed = overlord
+				te_awaits_scripted_settlement = no
 			}
 			save_scope_as = restless_subject
 		}
@@ -448,6 +450,7 @@ decolonization_events.3 = {
 			is_qualifying_colonial_subject = yes
 			liberty_desire >= 75
 			is_subject_of_and_not_being_freed = overlord
+			te_awaits_scripted_settlement = no
 		}
 	}
 
@@ -459,6 +462,7 @@ decolonization_events.3 = {
 				is_qualifying_colonial_subject = yes
 				liberty_desire >= 75
 				is_subject_of_and_not_being_freed = overlord
+				te_awaits_scripted_settlement = no
 			}
 			save_scope_as = rebellious_subject
 		}

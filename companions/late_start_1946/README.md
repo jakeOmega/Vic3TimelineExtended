@@ -130,8 +130,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
-  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland and French
-  Indochina. And
+  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland, French
+  Indochina and the four of `te_ls_indep`. And
   it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
   colonies at once before 1956 (`te_ai_may_free_whole_empire`). The regional unions, such as the North American, need no
   hold: the main mod's AI wants one only while a stronger great power stands outside the region.
@@ -142,6 +142,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
   the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
+- `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
+  Philippines, Burma and Ceylon on their real dates, with other answers than history's.
+  [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 
