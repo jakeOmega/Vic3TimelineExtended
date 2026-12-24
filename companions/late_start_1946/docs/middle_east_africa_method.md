@@ -12,7 +12,7 @@ day it arrives. The figures after an answer are the AI's weights; "+" is what th
 
 | Event | When | Answers, history first |
 |---|---|---|
-| `.1` Egypt: the mandate ends | May 1948, Israel exists, neither is at war | Invade 14 (+3 with the armed forces in office, -8 under 5 battalions); volunteers 4; stay out 2 |
+| `.1` Egypt: the mandate ends | May 1948, or up to 1951 if Israel is founded late; neither is at war | Invade 14 (+3 with the armed forces in office, -8 under 5 battalions); volunteers 4; stay out 2 |
 | `.2` Syria, Lebanon, Iraq, Saudi Arabia | Egypt is at war | Join 15 (Saudi Arabia 4; -6 under 2 battalions); volunteers 5 (Saudi Arabia 14); stay out 2 |
 | `.3` Transjordan's Legion | The same | Hold the hills 14; go to the sea 3; stay out 4 |
 | `.4` Israel's arms | A week in | Czech rifles 14; volunteers from overseas 4; everyone called up 3 |

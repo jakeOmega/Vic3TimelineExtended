@@ -183,7 +183,7 @@ te_meaf46_palestine_month = {
 	if = {
 		limit = {
 			game_date >= 1948.4.20
-			game_date < 1949.6.1
+			game_date < 1952.1.1
 			NOT = { has_global_variable = te_meaf46_sent_1 }
 			NOT = { has_global_variable = te_meaf46_palestine }
 			c:EGY ?= {
