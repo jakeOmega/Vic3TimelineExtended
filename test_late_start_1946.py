@@ -399,6 +399,19 @@ class EconomyTest(unittest.TestCase):
             self.assertGreater(levels[tag], 0, tag)
         self.assertGreater(levels["USA"], sum(levels.values()) / 2)
 
+    def test_the_known_works_stand(self):
+        """data/works.csv: each names a real country, state, building and source, and is in the files."""
+        built = Counter()
+        for state, owner, text in blocks("buildings"):
+            for part in text.split("create_building")[1:]:
+                building = re.search(r'building = "building_(\w+)"', part)[1]
+                built[owner, building, state] += sum(int(n) for n in re.findall(r"levels = (\d+)", part))
+        keys = {r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "works.csv")}
+        for row in self.build.read_table(MOD / "data" / "works.csv"):
+            place = row["tag"], row["building"], row["state"]
+            self.assertGreaterEqual(built[place], int(row["levels"]), place)
+            self.assertLessEqual(set(self.build.tags(row["sources"])), keys, place)
+
     def test_real_output_is_sourced_and_adds_up(self):
         rows = self.build.read_table(MOD / "data" / "real_output.csv")
         keys = [r["key"] for r in self.build.read_table(MOD / "data" / "sources" / "real_output.csv")]
