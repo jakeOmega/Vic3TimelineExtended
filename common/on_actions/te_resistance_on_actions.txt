@@ -1,0 +1,39 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md). The pulse runs with the
+# switch off too, so a save's records end.
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_ins_monthly_country
+	}
+}
+
+te_ins_monthly_country = {
+	effect = {
+		if = {
+			limit = {
+				OR = {
+					has_variable = te_ins_level
+					AND = {
+						is_at_war = yes
+						te_ins_runs = yes
+					}
+				}
+			}
+			te_ins_month = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					has_journal_entry = je_te_occupation
+					# a revolution's winner: the variables without the entry
+					has_variable = te_ins_burden
+				}
+			}
+			te_ins_occupier_month = yes
+		}
+		if = {
+			limit = { has_variable = te_ins_watch }
+			te_ins_watch_month = yes
+		}
+	}
+}

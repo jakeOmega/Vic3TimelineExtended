@@ -1,0 +1,130 @@
+﻿# ============================================================================
+# PROXY AND ASYMMETRIC WARFARE - values
+# docs/systems/mod_systems/proxy_war.md. Every number is a first proposal.
+# ============================================================================
+
+# ---- Send Arms: the money ----
+# A year's GDP times this goes to the client each month (decol_iw_arms_monthly's
+# rate), and never more than this share of the client's own GDP.
+te_px_pay_rate = 0.0005
+te_px_pay_client_cap = 0.01
+
+# SCOPE: any country. A month's payment before the client's cap: the launch
+# tooltip's figure.
+te_px_pay_full = {
+	value = gdp
+	multiply = te_px_pay_rate
+}
+
+# SCOPE: the backer; scope:te_px_c, its client.
+te_px_pay_now = {
+	value = te_px_pay_full
+	max = {
+		value = scope:te_px_c.gdp
+		multiply = te_px_pay_client_cap
+	}
+	min = 0
+}
+
+# ---- Send Arms: the arms ----
+# One multiplier's offense and defense (te_px_foreign_arms_modifier).
+te_px_arms_unit = 0.05
+
+# A backer's weight is its GDP over the enemy's, at most this, with no floor (a
+# small backer counts for little), and this share of it where supplies can't
+# reach well.
+te_px_weight_max = 4
+te_px_far_factor = 0.5
+
+# SCOPE: the backer; scope:te_px_c and scope:te_px_e.
+te_px_weight_now = {
+	value = gdp
+	divide = {
+		value = scope:te_px_e.gdp
+		min = 1
+	}
+	max = te_px_weight_max
+	if = {
+		limit = { NOT = { te_px_supplies_reach = { CLIENT = scope:te_px_c } } }
+		multiply = te_px_far_factor
+	}
+}
+
+# Every backer's weight summed, at most te_px_weight_max, so the arms never
+# pass twice one equal backer's. SCOPE: any; scope:te_px_c, the client.
+te_px_weight_sum = {
+	value = 0
+	every_country = {
+		limit = { var:te_px_client ?= scope:te_px_c }
+		add = var:te_px_weight
+	}
+	max = te_px_weight_max
+}
+
+# How many arm it. SCOPE: any; scope:te_px_c.
+te_px_backers_now = {
+	value = 0
+	every_country = {
+		limit = { var:te_px_client ?= scope:te_px_c }
+		add = 1
+	}
+}
+
+# While the enemy hunts the convoys, this share of the arms arrives, and the
+# hunt costs the hunter this share of its GDP a month, for a year.
+te_px_hunted_factor = 0.6
+te_px_hunt_rate = 0.0002
+te_px_hunt_days = 365
+te_px_hunt_monthly = {
+	value = gdp
+	multiply = te_px_hunt_rate
+}
+
+# ---- Send Arms: the enemy ----
+# The enemy's relations with a backer, each month, down to the floor.
+te_px_relations_monthly = -6
+te_px_relations_floor = -40
+
+# ---- Send Arms: the stake ----
+# Months of arms that make a full stake, and the fewest that earn an obligation.
+te_px_stake_full_months = 24
+te_px_stake_obligation_months = 12
+te_px_gratitude_aligned = 40
+te_px_gratitude_opposed = 15
+
+# SCOPE: the backer.
+te_px_stake_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_px_months }
+		value = var:te_px_months
+		divide = te_px_stake_full_months
+	}
+	min = 0
+	max = 1
+}
+
+# SCOPE: the backer; var:decol_iw_stake_scale set, scope:te_px_c.
+te_px_gratitude_now = {
+	value = te_px_gratitude_aligned
+	if = {
+		limit = { country_has_opposed_ideology = { TARGET = scope:te_px_c } }
+		value = te_px_gratitude_opposed
+	}
+	multiply = var:decol_iw_stake_scale
+	round = yes
+}
+
+# A backer that breaks off can arm nobody for this long.
+te_px_barred_days = 365
+
+# ---- Send Arms: the AI ----
+te_px_ai_min_weight = 0.5
+te_px_ai_max_backers = 2
+te_px_ai_client_strong = 1.5
+te_px_ai_break_debt = 0.5
+# A year's payment. SCOPE: the AI.
+te_px_ai_reserve = {
+	value = te_px_pay_full
+	multiply = 12
+}

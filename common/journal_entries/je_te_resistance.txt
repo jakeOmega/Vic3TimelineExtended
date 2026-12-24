@@ -1,0 +1,111 @@
+﻿# ============================================================================
+# RESISTANCE (docs/systems/mod_systems/proxy_war.md)
+# Two entries that show one number. The occupied country's and its occupier's
+# monthly pulses (te_resistance_effects.txt) add them, step Resistance and carry
+# every modifier; the entries hold the choices.
+#
+# No activation triggers: the pulse adds the entry, so no country holds an
+# inactive copy, and add_journal_entry brings a concluded entry back for a later
+# war. The invalid outcome reads the variables the pulse clears, the war and the
+# switch, so an entry never outlives any of them.
+# ============================================================================
+je_te_resistance = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_resistance_status_peoples_war
+				trigger = { has_variable = te_ins_peoples_war }
+			}
+			triggered_desc = {
+				desc = je_te_resistance_status
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_resistance_terms
+				trigger = { has_variable = te_ins_occupier }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_ins_resistance_bar
+
+	scripted_button = te_ins_peoples_war_button
+	scripted_button = te_ins_end_peoples_war_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_resistance_invalid_conclusion_desc
+		trigger = {
+			te_ins_stands = no
+		}
+		effect = {
+			te_ins_end = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}
+
+je_te_occupation = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_status_pacification
+				trigger = { te_ins_pacifies = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_reprisals
+				trigger = { te_ins_takes_reprisals = yes }
+			}
+			triggered_desc = {
+				desc = je_te_occupation_status_garrison
+				trigger = { always = yes }
+			}
+		}
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_occupation_costs
+				trigger = { has_variable = te_ins_worst_in }
+			}
+		}
+	}
+
+	scripted_progress_bar = te_ins_occupation_bar
+
+	scripted_button = te_ins_garrison_button
+	scripted_button = te_ins_pacification_button
+	scripted_button = te_ins_reprisals_button
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_occupation_invalid_conclusion_desc
+		trigger = {
+			te_ins_is_occupier = no
+		}
+		effect = {
+			te_ins_end_occupier = yes
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+}

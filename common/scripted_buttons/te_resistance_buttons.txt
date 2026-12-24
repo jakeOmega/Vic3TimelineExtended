@@ -1,0 +1,173 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md). The AI presses these too.
+
+te_ins_peoples_war_button = {
+	name = "TE_INS_PEOPLES_WAR_BUTTON"
+	desc = "TE_INS_PEOPLES_WAR_BUTTON_DESC"
+
+	visible = {
+		NOT = { has_variable = te_ins_peoples_war }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				enemy_occupation >= te_ins_ai_occupation
+				te_ins_t_outmatched >= te_ins_ai_outmatched
+			}
+			add = 60
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_pw_lock_tt
+			NOT = { has_variable = te_ins_pw_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ins_peoples_war_button_tt
+		hidden_effect = {
+			set_variable = te_ins_peoples_war
+			set_variable = { name = te_ins_pw_lock days = te_ins_lock_days }
+			te_ins_refresh_occupied = yes
+		}
+	}
+}
+
+te_ins_end_peoples_war_button = {
+	name = "TE_INS_END_PEOPLES_WAR_BUTTON"
+	desc = "TE_INS_END_PEOPLES_WAR_BUTTON_DESC"
+
+	visible = {
+		has_variable = te_ins_peoples_war
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_pw_lock_tt
+			NOT = { has_variable = te_ins_pw_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ins_end_peoples_war_button_tt
+		hidden_effect = {
+			remove_variable = te_ins_peoples_war
+			set_variable = { name = te_ins_pw_lock days = te_ins_lock_days }
+			te_ins_refresh_occupied = yes
+		}
+	}
+}
+
+# The occupier's three postures. The one in force is named in the status, so its
+# button is hidden.
+
+te_ins_garrison_button = {
+	name = "TE_INS_GARRISON_BUTTON"
+	desc = "TE_INS_GARRISON_BUTTON_DESC"
+
+	visible = {
+		OR = {
+			te_ins_pacifies = yes
+			te_ins_takes_reprisals = yes
+		}
+	}
+
+	ai_chance = {
+		value = 0
+		# Pacification it can no longer pay for.
+		if = {
+			limit = {
+				te_ins_pacifies = yes
+				OR = {
+					in_default = yes
+					gold_reserves <= 0
+				}
+			}
+			add = 60
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_posture_lock_tt
+			NOT = { has_variable = te_ins_posture_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ins_garrison_button_tt
+		hidden_effect = { te_ins_take_posture = { POSTURE = 0 } }
+	}
+}
+
+te_ins_pacification_button = {
+	name = "TE_INS_PACIFICATION_BUTTON"
+	desc = "TE_INS_PACIFICATION_BUTTON_DESC"
+
+	visible = {
+		te_ins_pacifies = no
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ins_ai_cruel = no
+				gold_reserves > te_ins_ai_reserve
+				net_fixed_income > 0
+				authority >= 100
+			}
+			add = 40
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_posture_lock_tt
+			NOT = { has_variable = te_ins_posture_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ins_pacification_button_tt
+		hidden_effect = { te_ins_take_posture = { POSTURE = 1 } }
+	}
+}
+
+te_ins_reprisals_button = {
+	name = "TE_INS_REPRISALS_BUTTON"
+	desc = "TE_INS_REPRISALS_BUTTON_DESC"
+
+	visible = {
+		te_ins_takes_reprisals = no
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				te_ins_ai_cruel = yes
+			}
+			add = 60
+		}
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_ins_posture_lock_tt
+			NOT = { has_variable = te_ins_posture_lock }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_ins_reprisals_button_tt
+		hidden_effect = { te_ins_take_posture = { POSTURE = 2 } }
+	}
+}

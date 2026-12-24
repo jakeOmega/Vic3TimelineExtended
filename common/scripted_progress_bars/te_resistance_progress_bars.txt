@@ -1,0 +1,22 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md), written by te_ins_refresh_*.
+te_ins_resistance_bar = {
+	name = "te_ins_resistance_bar_name"
+	desc = "te_ins_resistance_bar_desc"
+
+	default_green = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
+
+te_ins_occupation_bar = {
+	name = "te_ins_occupation_bar_name"
+	desc = "te_ins_occupation_bar_desc"
+
+	default_bad = yes
+
+	start_value = 0
+	min_value = 0
+	max_value = 100
+}
