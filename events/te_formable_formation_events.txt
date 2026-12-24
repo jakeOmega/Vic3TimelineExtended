@@ -5,7 +5,7 @@
 #
 # These replace the generic formation.17 popup for BHA / NUS (suppressed by
 # adding the two tags to formation.17's NOR self-guard — see
-# events/te_formation_overrides.txt). They are dispatched from
+# events/00_te_formation_overrides.txt). They are dispatched from
 # on_country_formed in common/on_actions/extra_on_actions.txt; each self-guards
 # by tag, so only the matching one resolves.
 #

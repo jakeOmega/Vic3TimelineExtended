@@ -252,6 +252,13 @@ je_cultural_hegemony = {
 		modifier = ch_sp_music_modifier
 		value = {
 			value = ch_sp_music_fit_value
+			if = {
+				limit = {
+					has_variable = ch_sp_music_on
+					ch_spv_music > 0
+				}
+				multiply = 0
+			}
 		}
 	}
 	scaling_modifiers_while_active = {
@@ -370,6 +377,71 @@ je_cultural_hegemony = {
 					ch_spv_fashion = 1
 				}
 				add = ch_sp_fashion_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_tea_ceremony_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine = 2
+				}
+				add = ch_sp_cuisine_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_coffeehouse_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine = 3
+				}
+				add = ch_sp_cuisine_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_spice_table_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_cuisine_on
+					ch_spv_cuisine = 4
+				}
+				add = ch_sp_cuisine_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_opera_season_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_music_on
+					ch_spv_music = 1
+				}
+				add = ch_sp_music_fit_value
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = ch_spv_carnival_republic_modifier
+		value = {
+			value = 0
+			if = {
+				limit = {
+					has_variable = ch_sp_music_on
+					ch_spv_music = 2
+				}
+				add = ch_sp_music_fit_value
 			}
 		}
 	}
@@ -652,6 +724,10 @@ je_cultural_hegemony = {
 		else_if = {
 			limit = { te_jmap_ch_model = { MODEL = 15 } }
 			value = "te_jmap_ch_developmentalist_junta"
+		}
+		else_if = {
+			limit = { te_jmap_ch_model = { MODEL = 16 } }
+			value = "te_jmap_ch_corpocratic"
 		}
 		else = {
 			value = "te_jmap_no_data"

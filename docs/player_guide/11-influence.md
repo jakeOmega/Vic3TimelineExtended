@@ -176,7 +176,7 @@ figures](08-states.md#reading-the-figures)).
 
 ### Political models of the world
 
-At each recount the game sorts every country into one of fifteen political
+At each recount the game sorts every country into one of sixteen political
 models by its laws, from Liberal / Progressive Democratic and Constitutional
 Monarchist to Communist / Vanguardist, Technocratic, Developmentalist Junta and
 Mixed / Other. Some tests also ask who runs the government, meaning the
@@ -185,7 +185,9 @@ Communist only when that group is Communist or Vanguardist, and any other
 left-wing lead makes it Socialist. Cultural Citizenship, a common starting
 law, makes a Single-Party State Fascist unless that group is left-wing, and
 makes Autocracy Fascist only when that group is Fascist or Ethno-Nationalist.
-A left-wing planned economy that keeps the law is still Communist or
+Ancestral Citizenship makes a country Fascist under Autocracy or a Single-Party
+State, or when that group is Fascist or Ethno-Nationalist, and not otherwise.
+A left-wing planned economy that keeps Cultural Citizenship is still Communist or
 Socialist, and a monarch who takes absolute power over it is Absolutist
 Monarchist.
 The pie chart shows each model's share of world culture, weighted
@@ -195,9 +197,18 @@ for an English-speaking constitutional monarchy. The name has no effect.
 Hover a model in the legend for what qualifies. The tests run in a fixed
 order and a country counts as the first model it fits, so a Council Republic
 under Anarchy is Anarchist, not Communist, a monarchy with
-Universal Suffrage is Constitutional Monarchist, not Liberal, a monarchy under
-Technocracy is Technocratic, and a Single-Party State with Ancestral Citizenship
-and a Command Economy is Fascist, not Communist.
+Universal Suffrage is Constitutional Monarchist, not Liberal, and a Single-Party
+State with Ancestral Citizenship and a Command Economy is Fascist, not Communist.
+A monarchy or a republic under Technocracy is Technocratic, but a Council
+Republic, a Corporate State, a Theocracy or a country under Neocameralism is
+not: a Theocracy stays Theocratic, for example.
+A country under Neocameralism is Corpocratic: its state belongs to its
+shareholders. So is a Presidential or Parliamentary Republic with Proprietary
+Citizenship and either Oligarchy or Wealth Voting.
+A Council Republic that holds elections and has no Command Economy is Socialist
+rather than Communist. A republic under Autocracy or a Single-Party State is
+Reactionary / Authoritarian, not Republican, unless its army and police laws make
+it a junta.
 
 The hegemon's model pushes on every country that carries the Foreign Cultural
 Benchmark with the hegemon as its benchmark power (a country measured against
@@ -304,13 +315,16 @@ to match. The largest holder of a specialty is its **Foremost**, a title only.
 | Digital Culture | Digital assets and digital access made. Needs Video Games | +5% influence, +10% software output, +1 Soft Power a month |
 | Space | Space Race firsts | +4% prestige, +3% military research speed, +3% society research speed |
 
-Five specialties have other forms, with other names and bonuses. You have
+Six specialties have other forms, with other names and bonuses. You have
 a form from the day you meet its condition, and return to the ordinary one if
 you stop meeting it. Its slot, prize and establishment stay the same.
 
 | Form | Specialty | Condition | At full Fit, in place of the ordinary bonuses |
 |---|---|---|---|
 | The Wine Country | Cuisine | A company of yours makes Champagne, Port Wine or Sherry, or you make the most wine in the world | +30% wine output, +10% output of tourism and groceries |
+| The Tea Ceremony | Cuisine | A company of yours makes Assam or China Tea, or you have a Chinese, Japanese or Korean heritage and are among the three largest tea makers | +25% tea output, +10% output of tourism and porcelain, +5% loyalists from legitimacy |
+| The Coffeehouse | Cuisine | Your capital is in Austria, Eastern Thrace or Lower Egypt, under Right of Assembly or Protected Speech | +25% coffee output, +10% tourism output, +5% society research speed |
+| The Spice Table | Cuisine | A Sanskrit or Arabic heritage, and you are among the three largest grocery makers | +25% grocery output, +10% output of tea and coffee, +5% mass migration attraction |
 | The Classical Revival | Language | Your language reform revived a classical language | +15% assimilation, +1 Soft Power a month |
 | The New Tongue | Language | Your language reform adopted a constructed language | +10% assimilation, +25% assimilation across heritages, +10% improve-relations speed |
 | The Holy See | Faith | A Catholic theocracy that holds Lazio and the Vatican City | +10% conversion, +5% influence, +25% improve-relations speed |
@@ -318,6 +332,8 @@ you stop meeting it. Its slot, prize and establishment stay the same.
 | A New Revelation | Faith | You founded your state religion | +50% conversion |
 | Home of Laureates | Science | Three World Prizes accepted by your scientists | +10% technology spread, +5% research speed, +1 Soft Power a month |
 | Haute Couture | Fashion | A company of yours makes the Haute Couture prestige good | +6% prestige, +15% luxury clothes output |
+| The Opera Season | Music | You hold La Scala, the Teatro di San Carlo or two Grand Monuments built as opera houses | +3% prestige, +1 Soft Power a month, +1 Intelligentsia approval |
+| Carnival Republic | Music | Right of Assembly or Protected Speech, and 20% of your arts and tourism buildings are in Rio de Janeiro, Louisiana or Venetia | +15% tourism output, +5% loyalists from legitimacy |
 
 A small country can declare one chosen specialty its **Signature**. Every other
 specialty leaves its slot, and the Signature's scale counts as at least 5% of
@@ -384,7 +400,9 @@ drawn among the bidders: a larger bid, a larger cultural share and Fit in the
 event's specialties (Industry, Science and Art for the Fair; Sport and
 Prosperity for the Games; Sport and Music for the Cup) raise your chance, and
 infamy or having hosted that event in the last twenty years lowers it. A loser
-gets half its bid back.
+gets half its bid back. A Fair that falls on its host's hundredth year, under a
+new monarch or in a newly founded capital takes a name of its own, such as the
+Centennial Exposition.
 
 The Olympic Games can start much earlier. If Greece takes the Revive the Olympic
 Games decision, it founds them and hosts the first two years later, at no cost.
@@ -459,7 +477,9 @@ the cost, and stops once it loses first place or goes into default.
 Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
 your country gives +5% Technology Research Speed, and each artist +5% throughput
 for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
-Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. The Luminaries section of the Nation tab, in the Timeline
+Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. While
+you fund a nuclear program, each physicist who isn't a pacifist or a humanitarian
+adds +5% to its progress, up to +10%. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
 
 A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric

@@ -487,6 +487,14 @@
   "en": "Crackdown Begun",
   "es": "Comienza la represión"
  },
+ "notification_colonial_dominion_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has raised us from a colony to a dominion.",
+  "es": "[SCOPE.sCountry('decol_colonial_power').GetName] nos ha elevado de colonia a dominio."
+ },
+ "notification_colonial_dominion_granted_notice_name": {
+  "en": "Dominion Status Granted",
+  "es": "Estatuto de dominio concedido"
+ },
  "notification_colonial_independence_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
   "es": "[SCOPE.sCountry('decol_colonial_power').GetName] nos ha concedido la independencia."
@@ -2751,6 +2759,34 @@
   "en": "Fleet Arrived: $sr_loc_name_vesta$",
   "es": "Flota llegada a $sr_loc_name_vesta$"
  },
+ "notification_sr_milestone_interstellar_probe_abroad_notice_name": {
+  "en": "Interstellar Probe Abroad",
+  "es": "Sonda interestelar en el extranjero"
+ },
+ "notification_sr_milestone_mars_landing_abroad_notice_name": {
+  "en": "Mars Landing Abroad",
+  "es": "Aterrizaje en Marte en el extranjero"
+ },
+ "notification_sr_milestone_moon_base_abroad_notice_name": {
+  "en": "Lunar Colony Abroad",
+  "es": "Colonia lunar en el extranjero"
+ },
+ "notification_sr_milestone_moon_landing_abroad_notice_name": {
+  "en": "Moon Landing Abroad",
+  "es": "Alunizaje en el extranjero"
+ },
+ "notification_sr_milestone_orbital_abroad_notice_name": {
+  "en": "Orbital Flight Abroad",
+  "es": "Vuelo orbital en el extranjero"
+ },
+ "notification_sr_milestone_probe_abroad_notice_name": {
+  "en": "Deep-Space Probe Abroad",
+  "es": "Sonda de espacio profundo en el extranjero"
+ },
+ "notification_sr_milestone_suborbital_abroad_notice_name": {
+  "en": "Suborbital Flight Abroad",
+  "es": "Vuelo suborbital en el extranjero"
+ },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
   "es": "Se desmanteló el $building_space_command$ de [SCOPE.sState('sr_sc_dismantled').GetName]: una nación gestiona un solo $building_space_command$, y el nuestro permanece en [SCOPE.sState('sr_sc_keeper').GetName], el mayor (o el de la capital, si son del mismo tamaño)."
@@ -2936,12 +2972,20 @@
   "es": "Oferta caducada"
  },
  "notification_te_lum_offer_refused_desc": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
-  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] ha rechazado nuestra cátedra. No podremos volver a pedírselo en cinco años."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our offer. We cannot ask them again for five years.",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] ha rechazado nuestra oferta. No podremos volver a pedírselo en cinco años."
  },
  "notification_te_lum_offer_refused_name": {
   "en": "Offer Refused",
   "es": "Oferta rechazada"
+ },
+ "notification_te_lum_retired_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has retired after ten years at the top, and is no longer a star.",
+  "es": "[SCOPE.sCharacter('te_lum_c').GetFullName] se ha retirado tras diez años en la cima y ya no es una estrella."
+ },
+ "notification_te_lum_retired_name": {
+  "en": "An Athlete Retires",
+  "es": "Retirada en el atletismo"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
@@ -3547,17 +3591,33 @@
   "en": "A Scramble for the Seabed",
   "es": "Carrera por el lecho marino"
  },
- "notification_te_we_host_chosen_desc": {
-  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$",
-  "es": "[SCOPE.sCountry('ch_we_winner').GetName] organizará el próximo evento: [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$"
+ "notification_te_we_host_chosen_cup_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] organizará el próximo evento: $ch_we_cup_name$. $ch_we_award_other_tt$"
  },
- "notification_te_we_host_chosen_name": {
+ "notification_te_we_host_chosen_cup_name": {
+  "en": "Host Chosen",
+  "es": "Anfitrión elegido"
+ },
+ "notification_te_we_host_chosen_fair_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [GetPlayer.GetCustom('ch_we_fair_this_name')]. $ch_we_award_other_tt$",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] organizará el próximo evento: [GetPlayer.GetCustom('ch_we_fair_this_name')]. $ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_fair_name": {
+  "en": "Host Chosen",
+  "es": "Anfitrión elegido"
+ },
+ "notification_te_we_host_chosen_games_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_games_name$. $ch_we_award_other_tt$",
+  "es": "[SCOPE.sCountry('ch_we_winner').GetName] organizará el próximo evento: $ch_we_games_name$. $ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_games_name": {
   "en": "Host Chosen",
   "es": "Anfitrión elegido"
  },
  "notification_te_wp_awarded_desc": {
-  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [ROOT.GetCountry.GetCustom('te_wp_name')] for [ROOT.GetCountry.GetCustom('te_wp_ev_field')].",
-  "es": "[SCOPE.sCharacter('te_wp_w').GetFullName], de [SCOPE.sCountry('te_wp_w_c').GetName], gana el galardón «[ROOT.GetCountry.GetCustom('te_wp_name')]», categoría: [ROOT.GetCountry.GetCustom('te_wp_ev_field')]."
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [GetPlayer.GetCustom('te_wp_name')] for [GetPlayer.GetCustom('te_wp_ev_field')].",
+  "es": "[SCOPE.sCharacter('te_wp_w').GetFullName], de [SCOPE.sCountry('te_wp_w_c').GetName], gana el galardón «[GetPlayer.GetCustom('te_wp_name')]», categoría: [GetPlayer.GetCustom('te_wp_ev_field')]."
  },
  "notification_te_wp_awarded_name": {
   "en": "World Prize Awarded",

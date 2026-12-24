@@ -48,3 +48,18 @@ ch_we_greece_revived = {
 	exists = c:GRE
 	c:GRE ?= { has_variable = revive_olympics_decision_taken }
 }
+
+# A World's Fair this country is chosen for today would open within two years of
+# its hundredth or two hundredth year.
+ch_we_fair_is_centennial = {
+	OR = {
+		AND = {
+			ch_we_fair_host_age >= 98
+			ch_we_fair_host_age <= 102
+		}
+		AND = {
+			ch_we_fair_host_age >= 198
+			ch_we_fair_host_age <= 202
+		}
+	}
+}

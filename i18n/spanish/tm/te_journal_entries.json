@@ -244,8 +244,8 @@
   "es": "Tecnocrática"
  },
  "je_ch_ov_model_tt": {
-  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
-  "es": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nCuota de la cultura mundial: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nPaíses que lo aplican: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nEmpuje en el exterior: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
+  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
+  "es": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nCuota de la cultura mundial: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nPaíses que lo aplican: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nEmpuje en el exterior: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
  },
  "je_ch_ov_prog_funding": {
   "en": "Funding [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0] / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]",
@@ -376,8 +376,8 @@
   "es": "#title Renacimiento cultural#!\\nDurante cinco años el [concept_foreign_cultural_benchmark|l] cuesta la mitad de legitimidad, y la [concept_ch_establishment|l] sube el doble de rápido.\\nCuesta #v 250#! de [concept_ch_soft_power|l]."
  },
  "je_ch_softpower_institutes": {
-  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "es": "[Concept('concept_ch_institute','Institutos culturales')] en el extranjero: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! de #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "es": "Sedes del [Country.GetCustom('te_cultural_institute_name')] en el extranjero: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! de #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
  },
  "je_ch_softpower_institutes_tt": {
   "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
@@ -4192,24 +4192,24 @@
   "es": "Pruebas aceleradas de los sistemas de inserción orbital. La carrera por poner a una persona en órbita ha comenzado."
  },
  "je_space_race_orbital_status_civilian": {
-  "en": "#bold Astronaut:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
-  "es": "#bold Astronauta:#! Voluntario civil\\nNuestra primera misión orbital llevará a un civil, para demostrar que el espacio pertenece a toda la humanidad."
+  "en": "#bold Crew:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
+  "es": "#bold Tripulación:#! Voluntario civil\\nNuestra primera misión orbital llevará a un civil, para demostrar que el espacio pertenece a toda la humanidad."
  },
  "je_space_race_orbital_status_default": {
   "en": "With suborbital flight mastered, we now set our sights on a full orbital mission.",
   "es": "Con el vuelo suborbital dominado, ponemos ahora la mira en una misión orbital completa."
  },
  "je_space_race_orbital_status_military": {
-  "en": "#bold Astronaut:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
-  "es": "#bold Astronauta:#! Piloto de pruebas militar\\nUn piloto militar volará nuestra primera misión orbital, aportando precisión y disciplina."
+  "en": "#bold Crew:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
+  "es": "#bold Tripulación:#! Piloto de pruebas militar\\nUn piloto militar volará nuestra primera misión orbital, aportando precisión y disciplina."
  },
  "je_space_race_orbital_status_safe": {
   "en": "Methodical testing of heat shields, life support, and orbital mechanics. Each step carefully validated.",
   "es": "Pruebas metódicas de escudos térmicos, soporte vital y mecánica orbital. Cada paso se valida con cuidado."
  },
  "je_space_race_orbital_status_scientist": {
-  "en": "#bold Astronaut:#! Scientist-Astronaut\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
-  "es": "#bold Astronauta:#! Científico astronauta\\nUn científico volará nuestra primera misión orbital y la convertirá en una expedición de investigación."
+  "en": "#bold Crew:#! Scientist\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
+  "es": "#bold Tripulación:#! Científico\\nUn científico volará nuestra primera misión orbital y la convertirá en una expedición de investigación."
  },
  "je_space_race_orbital_subsequent_outcome_tt": {
   "en": "A second-place orbital flight is still a major engineering feat. Our scientific community gains credibility, even if the headlines have already been claimed.",
@@ -8588,8 +8588,8 @@
   "es": "#bold Vuelo suborbital#! — [Country.GetCustom('sr_power_prog_suborbital')]"
  },
  "je_space_race_widget_programme_header": {
-  "en": "Program",
-  "es": "Programa"
+  "en": "Program of the [Country.GetCustom('te_space_agency_name')]",
+  "es": "Programa de la [Country.GetCustom('te_space_agency_name')]"
  },
  "je_space_race_widget_progress_interstellar_probe": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/mo)",

@@ -524,16 +524,16 @@
   "zh": "名家：禁用"
  },
  "setting_te_luminaries_disabled_desc": {
-  "en": "No scientist or artist characters appear. Turned off mid-game, those who exist return to private life within a month.",
-  "zh": "不会出现任何科学家或艺术家角色。游戏中途关闭时，已有的名家会在一个月内回归私人生活。"
+  "en": "No scientist, artist, star or pioneer characters appear. Turned off mid-game, those who exist return to private life within a month.",
+  "zh": "不会出现任何科学家、艺术家、明星或先驱角色。游戏中途关闭时，已有者会在一个月内回归私人生活。"
  },
  "setting_te_luminaries_enabled": {
   "en": "Luminaries Enabled",
   "zh": "名家：启用"
  },
  "setting_te_luminaries_enabled_desc": {
-  "en": "Named scientists and artists make their names in countries with good schools. They help the country they live in, and move abroad if another suits them better.",
-  "zh": "有名有姓的科学家和艺术家在教育良好的国家成名。他们为所在国效力，若别国更合心意，便会移居国外。"
+  "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
+  "zh": "有名有姓的科学家和艺术家在教育良好的国家成名，明星出现在任何放映电影的地方，伟大事迹造就先驱。他们为所在国效力，若别国更合心意，便会移居国外。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

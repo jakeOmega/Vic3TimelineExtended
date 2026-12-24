@@ -705,6 +705,26 @@ te_pb_remove_principle_in_scope = {
 		remove_principle = principle_regime_communist_5
 	}
 	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_corpocratic_1 }
+		remove_principle = principle_regime_corpocratic_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_corpocratic_2 }
+		remove_principle = principle_regime_corpocratic_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_corpocratic_3 }
+		remove_principle = principle_regime_corpocratic_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_corpocratic_4 }
+		remove_principle = principle_regime_corpocratic_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_corpocratic_5 }
+		remove_principle = principle_regime_corpocratic_5
+	}
+	else_if = {
 		limit = { scope:te_principle ?= principle:principle_regime_fascist_1 }
 		remove_principle = principle_regime_fascist_1
 	}
@@ -725,6 +745,26 @@ te_pb_remove_principle_in_scope = {
 		remove_principle = principle_regime_fascist_5
 	}
 	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_house_of_wisdom_1 }
+		remove_principle = principle_regime_house_of_wisdom_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_house_of_wisdom_2 }
+		remove_principle = principle_regime_house_of_wisdom_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_house_of_wisdom_3 }
+		remove_principle = principle_regime_house_of_wisdom_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_house_of_wisdom_4 }
+		remove_principle = principle_regime_house_of_wisdom_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_house_of_wisdom_5 }
+		remove_principle = principle_regime_house_of_wisdom_5
+	}
+	else_if = {
 		limit = { scope:te_principle ?= principle:principle_regime_liberal_1 }
 		remove_principle = principle_regime_liberal_1
 	}
@@ -743,6 +783,26 @@ te_pb_remove_principle_in_scope = {
 	else_if = {
 		limit = { scope:te_principle ?= principle:principle_regime_liberal_5 }
 		remove_principle = principle_regime_liberal_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_mandate_of_heaven_1 }
+		remove_principle = principle_regime_mandate_of_heaven_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_mandate_of_heaven_2 }
+		remove_principle = principle_regime_mandate_of_heaven_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_mandate_of_heaven_3 }
+		remove_principle = principle_regime_mandate_of_heaven_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_mandate_of_heaven_4 }
+		remove_principle = principle_regime_mandate_of_heaven_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_mandate_of_heaven_5 }
+		remove_principle = principle_regime_mandate_of_heaven_5
 	}
 	else_if = {
 		limit = { scope:te_principle ?= principle:principle_regime_monarchist_1 }
@@ -825,6 +885,26 @@ te_pb_remove_principle_in_scope = {
 		remove_principle = principle_regime_theocratic_5
 	}
 	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_universal_see_1 }
+		remove_principle = principle_regime_universal_see_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_universal_see_2 }
+		remove_principle = principle_regime_universal_see_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_universal_see_3 }
+		remove_principle = principle_regime_universal_see_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_universal_see_4 }
+		remove_principle = principle_regime_universal_see_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_regime_universal_see_5 }
+		remove_principle = principle_regime_universal_see_5
+	}
+	else_if = {
 		limit = { scope:te_principle ?= principle:principle_rural_1 }
 		remove_principle = principle_rural_1
 	}
@@ -903,6 +983,26 @@ te_pb_remove_principle_in_scope = {
 	else_if = {
 		limit = { scope:te_principle ?= principle:principle_technology_controls_5 }
 		remove_principle = principle_technology_controls_5
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_tianxia_1 }
+		remove_principle = principle_tianxia_1
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_tianxia_2 }
+		remove_principle = principle_tianxia_2
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_tianxia_3 }
+		remove_principle = principle_tianxia_3
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_tianxia_4 }
+		remove_principle = principle_tianxia_4
+	}
+	else_if = {
+		limit = { scope:te_principle ?= principle:principle_tianxia_5 }
+		remove_principle = principle_tianxia_5
 	}
 	else_if = {
 		limit = { scope:te_principle ?= principle:principle_transport_1 }

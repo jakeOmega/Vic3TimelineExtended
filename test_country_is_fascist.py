@@ -38,7 +38,7 @@ CAMP_GROUPS = (
     "lawgroup_citizenship",
     "lawgroup_economic_system",
 )
-FLAG_TRIGGERS = ("ch_government_led_by_the_left", "ch_government_led_by_fascists")
+FLAG_TRIGGERS = ("ch_government_led_by_the_left", "ch_government_led_by_fascists", "ch_government_led_by_communists")
 
 
 def parse_block(tokens, i):
@@ -57,13 +57,13 @@ def parse_block(tokens, i):
     return items, i
 
 
-def trigger_bodies():
+def trigger_bodies(path=TRIGGERS):
     """Trigger name -> the tokens between its braces, for each top-level trigger in the file.
 
     The file also holds triggers with comparisons (``>=``) that ``parse_block`` does not read; the
     ones these tests evaluate are parsed on demand, and only those.
     """
-    tokens = TOKEN.findall(code(TRIGGERS))
+    tokens = TOKEN.findall(code(path))
     bodies, i = {}, 0
     while i + 2 < len(tokens):
         if tokens[i + 1] == "=" and tokens[i + 2] == "{":
@@ -95,7 +95,7 @@ def law_parents():
 
 
 class Evaluator:
-    """The boolean structure of a trigger, with one concrete country: a set of law keys and two inputs."""
+    """The boolean structure of a trigger, with one concrete country: a set of law keys and who leads its government."""
 
     def __init__(self, bodies, parents):
         self.bodies = bodies
@@ -107,8 +107,8 @@ class Evaluator:
             self._parsed[name] = parse_block(self.bodies[name], 0)[0]
         return self._parsed[name]
 
-    def holds(self, name, laws, left=False, fascists=False):
-        flags = {"ch_government_led_by_the_left": left, "ch_government_led_by_fascists": fascists}
+    def holds(self, name, laws, left=False, fascists=False, communists=False):
+        flags = dict(zip(FLAG_TRIGGERS, (left, fascists, communists)))
         return self._all(self.definition(name), frozenset(laws), flags)
 
     def _all(self, items, laws, flags):
@@ -225,8 +225,9 @@ class CampsAreDisjointTest(unittest.TestCase):
 
     def countries(self):
         for held in itertools.product(*(self.by_group[g] for g in CAMP_GROUPS)):
-            for left, fascists in itertools.product((False, True), repeat=2):
-                yield held, left, fascists
+            # communists are left-wing too, and one group leads: nobody, the left, communists or fascists
+            for flags in ((False, False, False), (True, False, False), (True, False, True), (False, True, False)):
+                yield (held, *flags)
 
     def test_the_groups_are_read(self):
         for group in CAMP_GROUPS:
@@ -248,8 +249,21 @@ class CampsAreDisjointTest(unittest.TestCase):
         for country in self.countries():
             in_camps = [c for c in camps if self.ev.holds(c, *country)]
             if len(in_camps) > 1:
-                problems.append(f"{', '.join(in_camps)}: {', '.join(country[0])} left={country[1]} fascists={country[2]}")
+                problems.append(f"{', '.join(in_camps)}: {', '.join(country[0])} left, fascists, communists={country[1:]}")
         self.assertEqual(problems[:5], [], f"{len(problems)} countries in two camps")
+
+    def test_elected_social_monarchies_and_collective_governance_are_democratic(self):
+        for governance in ("law_social_monarchy", "law_direct_democracy", "law_monarchy"):
+            for power, want in (("law_universal_suffrage", True), ("law_oligarchy", False), ("law_single_party_state", False)):
+                with self.subTest(governance=governance, power=power):
+                    self.assertEqual(self.ev.holds("country_is_democratic", (governance, power)), want)
+
+    def test_a_one_party_planned_economy_is_communist_when_communists_run_it(self):
+        laws = ("law_presidential_republic", "law_single_party_state", "law_command_economy")
+        self.assertTrue(self.ev.holds("country_is_communist", laws, True, False, True))
+        self.assertFalse(self.ev.holds("country_is_authoritarian", laws, True, False, True))
+        self.assertFalse(self.ev.holds("country_is_communist", laws, True))
+        self.assertTrue(self.ev.holds("country_is_authoritarian", laws, True))
 
     def test_an_authoritarian_country_is_in_no_camp_besides(self):
         for country in self.countries():

@@ -128,6 +128,16 @@ te_lum_would_stand = {
 	}
 }
 
+# A physicist whose views allow work on the bomb (te_lum_chief_physicist). Scope: character
+te_lum_would_build = {
+	var:te_lum_job ?= 1
+	NOR = {
+		has_ideology = ideology:ideology_pacifist
+		has_ideology = ideology:ideology_humanitarian
+		has_ideology = ideology:ideology_humanitarian_royalist
+	}
+}
+
 # Against the bomb, while we pay for one.
 te_lum_stand_peace = {
 	has_role = character_role_te_scientist

@@ -524,16 +524,16 @@
   "ru": "Светила отключены"
  },
  "setting_te_luminaries_disabled_desc": {
-  "en": "No scientist or artist characters appear. Turned off mid-game, those who exist return to private life within a month.",
-  "ru": "Персонажи-учёные и деятели искусства не появляются. При отключении посреди игры уже существующие в течение месяца возвращаются к частной жизни."
+  "en": "No scientist, artist, star or pioneer characters appear. Turned off mid-game, those who exist return to private life within a month.",
+  "ru": "Персонажи-учёные, деятели искусства, звёзды и первопроходцы не появляются. При отключении посреди игры уже существующие в течение месяца возвращаются к частной жизни."
  },
  "setting_te_luminaries_enabled": {
   "en": "Luminaries Enabled",
   "ru": "Светила включены"
  },
  "setting_te_luminaries_enabled_desc": {
-  "en": "Named scientists and artists make their names in countries with good schools. They help the country they live in, and move abroad if another suits them better.",
-  "ru": "Именитые учёные и деятели искусства делают себе имя в странах с хорошими школами. Они помогают стране, в которой живут, и уезжают за границу, если другая подходит им больше."
+  "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
+  "ru": "Именитые учёные и деятели искусства делают себе имя в странах с хорошими школами, звёзды появляются везде, где показывают кино, а великие свершения рождают первопроходцев. Они помогают стране, в которой живут, и уезжают за границу, если другая подходит им больше."
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",

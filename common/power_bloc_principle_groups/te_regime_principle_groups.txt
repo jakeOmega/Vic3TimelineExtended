@@ -98,3 +98,53 @@ principle_group_regime_authoritarian = {
 		principle_regime_authoritarian_5
 	}
 }
+
+principle_group_regime_corpocratic = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_corpocratic_1
+		principle_regime_corpocratic_2
+		principle_regime_corpocratic_3
+		principle_regime_corpocratic_4
+		principle_regime_corpocratic_5
+	}
+}
+
+# Variants of the theocratic, monarchist and technocratic groups.
+
+principle_group_regime_universal_see = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_universal_see_1
+		principle_regime_universal_see_2
+		principle_regime_universal_see_3
+		principle_regime_universal_see_4
+		principle_regime_universal_see_5
+	}
+}
+
+principle_group_regime_mandate_of_heaven = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_mandate_of_heaven_1
+		principle_regime_mandate_of_heaven_2
+		principle_regime_mandate_of_heaven_3
+		principle_regime_mandate_of_heaven_4
+		principle_regime_mandate_of_heaven_5
+	}
+}
+
+principle_group_regime_house_of_wisdom = {
+	primary_for_identity = identity_ideological_union
+
+	levels = {
+		principle_regime_house_of_wisdom_1
+		principle_regime_house_of_wisdom_2
+		principle_regime_house_of_wisdom_3
+		principle_regime_house_of_wisdom_4
+		principle_regime_house_of_wisdom_5
+	}
+}

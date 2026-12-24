@@ -358,6 +358,37 @@ gw_state_has_staple_farm = {
 	}
 }
 
+# Nansen Passports (environmentalism_events.6): a refugee ministry that can run the
+# papers, or the seat of an international body.
+gw_nansen_open = {
+	OR = {
+		has_refugee_ministry_3 = yes
+		any_scope_state = {
+			OR = {
+				has_building = building_wonder_palais_des_nations
+				has_building = building_wonder_peace_palace
+			}
+		}
+	}
+}
+
+# The Seed Keepers (environmentalism_events.5): the Svalbard Seed Vault, or five
+# of the six staple farms, so that no one failure takes every crop.
+gw_seed_keepers_open = {
+	OR = {
+		any_scope_state = { has_building = building_wonder_svalbard_seed_vault }
+		calc_true_if = {
+			amount >= 5
+			any_scope_state = { has_building = building_wheat_farm }
+			any_scope_state = { has_building = building_rye_farm }
+			any_scope_state = { has_building = building_rice_farm }
+			any_scope_state = { has_building = building_maize_farm }
+			any_scope_state = { has_building = building_millet_farm }
+			any_scope_state = { has_building = building_livestock_ranch }
+		}
+	}
+}
+
 
 # carbon_removal_modifier is a scaling modifier on the entry, on while this
 # variable is set (je_global_warming.txt), and has_modifier cannot see it.

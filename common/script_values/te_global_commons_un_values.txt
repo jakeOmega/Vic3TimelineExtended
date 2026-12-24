@@ -163,6 +163,10 @@ te_seabed_party_cooldown_left = {
 # programmes are (un_program_expense_value bills 0.5%), never less than the
 # floor. The floor is the limit for a small country: about thirty countries
 # run real stations.
+# Whaling station levels, for the Whalers' station (te_antarctic_whalers_open).
+te_antarctic_whaling_levels = {
+	value = "country_has_building_type_levels(bt:building_whaling_station)"
+}
 te_antarctic_station_upkeep_share = { value = 0.001 }
 te_antarctic_station_upkeep_floor = { value = 1000 }
 

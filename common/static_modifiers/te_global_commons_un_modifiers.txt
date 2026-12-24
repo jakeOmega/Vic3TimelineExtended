@@ -32,6 +32,21 @@ te_antarctic_station_modifier = {
 	country_weekly_innovation_max_add = 25
 }
 
+# The Heroic-Age station and the Whalers' station take its place, one or the other,
+# by var:te_antarctic_station_kind (te_antarctic_station_kind_set).
+te_antarctic_station_heroic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+	country_weekly_innovation_max_add = 15
+	country_prestige_mult = 0.02
+}
+te_antarctic_station_whalers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_tech_research_speed_mult = 0.01
+	country_weekly_innovation_max_add = 10
+	building_whaling_station_throughput_add = 0.1
+}
+
 # The station's weekly upkeep. Applied with multiplier =
 # var:te_antarctic_station_upkeep_cached (te_antarctic_station_upkeep_value)
 # by te_antarctic_station_refresh, the single refresh site, and by the

@@ -129,7 +129,7 @@ One of the two identities added on 2026-11-16, beside the Research Commons: memb
 
 ## Regime principles
 
-Eight principle groups about the ideology the bloc's leader adheres to, where the Ideological Union's own groups (Ideological Truth, Creative Legislature) are about unity and legislation (owner request, 2026-12-18). Files: `te_regime_principles.txt`, `te_regime_principle_groups.txt`, `te_regime_principle_triggers.txt`, `te_regime_principle_effects.txt`, `te_regime_principle_on_actions.txt`, `te_regime_principle_messages.txt`; test: `test_regime_principles.py`.
+Nine principle groups about the ideology the bloc's leader adheres to, where the Ideological Union's own groups (Ideological Truth, Creative Legislature) are about unity and legislation (owner request, 2026-12-18). Files: `te_regime_principles.txt`, `te_regime_principle_groups.txt`, `te_regime_principle_triggers.txt`, `te_regime_principle_effects.txt`, `te_regime_principle_on_actions.txt`, `te_regime_principle_messages.txt`; test: `test_regime_principles.py`.
 
 **Families.** A family is a set of the political models `ch_set_political_model` classifies a country into (`var:ch_model`, `cultural_hegemony_effects.txt`); Mixed / Other is in none.
 
@@ -143,6 +143,7 @@ Eight principle groups about the ideology the bloc's leader adheres to, where th
 | Concert of Crowns (`monarchist`) | Absolutist and Constitutional Monarchist | Legitimacy +30, prestige +25%, influence +25% (II), legitimacy floor +20 (III), head of state's legitimacy +10 (IV) | Prestige +30% |
 | Liberal Order (`liberal`) | Liberal, Republican | Migration pull +50%, loyalists from movements +50%, radicals from legitimacy −40% (II), technology spread +30% (III) | Influence +30% |
 | Order and Stability (`authoritarian`) | Reactionary, both juntas | Turmoil effects −50%, suppression cost −40%, radicals from movements −30% (II), opposition agitators' popularity −30 (III), legitimacy floor +20 (III) | Double the bloc cohesion (+30) |
+| Shareholder Compact (`corpocratic`) | Corpocratic | Industrialists clout +50%, capitalists' investment pool contribution +5 points on a 30% base, trade advantage +20%, radicals and loyalists from standard of living changes +20% (III) | Company throughput +10%, Favor price of requests to firms −10%; impose Citizenship |
 
 Values: owner's rebalance of 2026-12-19, about twice the first pass; each tier steps evenly to tier V (`test_regime_principles.py` holds the ladder). Every group's `power_bloc_modifier` adds cohesion +5 / +10 / +15 at III / IV / V. Left out on purpose: government dividends (the Command Economy stack already reaches about 109%, issue #2815), a banking intervention point for Rule of Experts (a grant outside the laws breaks the regulator rule `test_monetary_union_leader.py` holds), and flat standard-of-living or wage lines, which stop mattering as incomes grow.
 
@@ -152,7 +153,21 @@ Every group also gives the leader the right to impose Governance Principles from
 
 **Adoption.** A principle's `possible` calls `te_pb_regime_open_<family>`: the leader (or founder) counts as the family, or the bloc already holds the group, so a leader that has drifted to Mixed / Other can still upgrade. The trigger reads `var:ch_model`, which `te_pb_regime_monthly` refreshes for every country each month whatever the Cultural Hegemony rule says. A country under a month old has no variable and fits no family.
 
-**The swap.** A principle stays held after its `possible` turns false, so the same pulse replaces it: for a bloc leader in a family, `te_pb_regime_swap = { OLD NEW }` runs for the seven other families, removing the old group's principle and adding the new group's at the same tier (`remove_principle` and `add_principle` take literal keys, hence the ladder). The swap costs no mandate and ignores the tier's technology gate, which the leader met when it took the tier. The leader gets the `te_pb_regime_swapped` notification. A bloc that holds the new group already (adopted by hand before the pulse) only loses the old one. Unverified: that `add_principle` after `remove_principle` in one effect takes; `TE_SELF_CHECK regime_principle_swap` reads it a month after the first swap (`docs/testing/power-bloc-identities-playtest.md` § Regime principles).
+**The swap.** A principle stays held after its `possible` turns false, so the same pulse replaces it: for a bloc leader in a family, `te_pb_regime_swap = { OLD NEW }` runs for the eleven other groups, removing the old group's principle and adding the new group's at the same tier (`remove_principle` and `add_principle` take literal keys, hence the ladder). The swap costs no mandate and ignores the tier's technology gate, which the leader met when it took the tier. The leader gets the `te_pb_regime_swapped` notification. A bloc that holds the new group already (adopted by hand before the pulse) only loses the old one. Unverified: that `add_principle` after `remove_principle` in one effect takes; `TE_SELF_CHECK regime_principle_swap` reads it a month after the first swap (`docs/testing/power-bloc-identities-playtest.md` § Regime principles).
 
-**Icons.** All eight use vanilla's Ideological Truth icon until they get their own through `icon_prompts.py`.
+**Shareholder Compact (owner, 2026-12-24).** The ninth family, for the Corpocratic model (`docs/systems/mod_systems/cultural_hegemony.md` § Political models). `te_corpocratic_model_on` (`cultural_hegemony_triggers.txt`) is its one switch: `always = no` hides the group and stops the model. The owner cut the investment pool line from +15 points ("huge" on a 30% base) and ruled out a private construction share, which would break the construction market. Favor stays at −10% because Neocameralism (−50%) and Contracted Administration (−25%) stack with it.
+
+**Variants (2026-12-24).** Three rare leaders get a form of their family's group in its place. `te_pb_regime_is_<variant>` names the conditions and the family's own trigger excludes it, so a leader is in one or the other, and the pulse swaps between them at the same tier as it gains or loses the conditions. No clout line for the Devout in The Universal See and no legitimacy floor in the Mandate are deliberate (Jake, 2026-12-24).
+
+| Variant | In place of | Leader | Members (tier V) | Leader and bloc (tier V) |
+|---|---|---|---|---|
+| The Universal See (`universal_see`) | Community of the Faithful | Theocratic, Catholic, holds Lazio | Conversion +100%, acceptance of state-religion pops +20, authority +25% (II), same-faith diplomatic acceptance (I) and lower same-faith liberty desire (II) | Impose Church and State (III); force its state religion |
+| Mandate of Heaven (`mandate_of_heaven`) | Concert of Crowns | Either monarchy, Confucian, holds Beijing or is China (`CHI`) | Legitimacy +40 with no floor, prestige +25%, bureaucracy +20%, authority per subject +15 (II) | Prestige +30% |
+| House of Wisdom (`house_of_wisdom`) | Rule of Experts | Technocratic, Sunni, Shiite or Ibadi, holds Baghdad | Intelligentsia clout +25%, Devout approval +3, bureaucracy +15%, society research +20%, technology spread +25% | None of the clean-government lines |
+
+**Icons.** Each family has its own icon, except Shareholder Compact, which uses vanilla's Companies icon until its own is rendered; a variant uses its family's.
+
+### Tianxia
+
+`principle_group_tianxia` (2026-12-24, `te_tianxia_principles.txt`) is an extra group, not a variant: the leader picks it beside anything else the bloc holds and nothing swaps it. `te_pb_tianxia_open` asks for a Confucian leader with three protectorates, no colony or chartered company as a subject and no colony being settled, or a bloc that holds the group already. Protectorates rather than tributaries, because a recognized bloc leader can't have a tributary. It works for the leader alone: influence and prestige +5% to +20%, subjects' weekly liberty desire −0.02 to −0.15. Same identities and tier IV and V technologies as Colonial Offices.
 

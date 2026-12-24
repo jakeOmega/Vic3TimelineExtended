@@ -3968,8 +3968,8 @@
   "ko": "모두 부인한다. 우리 사람은 거기 간 적이 없다."
  },
  "covert_warfare.1.d": {
-  "en": "Our intelligence service reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
-  "ko": "우리 정보기관은 [SCOPE.sCountry('detected_by_country').GetName](이)가 우리의 [concept_covert_operations] 하나([ROOT.GetCountry.GetCustom('covert_burned_type_name')])를 발각했다고 보고한다. 작전 상태는 '[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]'이다. 그들은 이를 세계에 '[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]'(으)로 알릴 것이다. 작전은 계속될 수 없다."
+  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
+  "ko": "[ROOT.GetCountry.GetCustom('te_covert_agency_name')](은)는 [SCOPE.sCountry('detected_by_country').GetName](이)가 우리의 [concept_covert_operations] 하나([ROOT.GetCountry.GetCustom('covert_burned_type_name')])를 발각했다고 보고한다. 작전 상태는 '[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]'이다. 그들은 이를 세계에 '[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]'(으)로 알릴 것이다. 작전은 계속될 수 없다."
  },
  "covert_warfare.1.d_abroad_line": {
   "en": "\\n\\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time.",
@@ -4016,16 +4016,16 @@
   "ko": "우리의 방첩 기관이 외국 세력의 요원들이 우리를 상대로 지속적인 [concept_covert_operations]을 벌여 온 증거를 찾아냈다. 문제의 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당한다. 대응 방안을 정해야 한다."
  },
  "covert_warfare.2.d_named": {
-  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
-  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_exposed_by').GetName]#!의 요원들이 우리를 상대로 지속적인 [concept_covert_operations]을 벌여 온 증거를 찾아냈다. 문제의 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당한다. 대응 방안을 정해야 한다."
+  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
+  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_exposed_by').GetName]#!의 [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] 요원들이 우리를 상대로 지속적인 [concept_covert_operations]을 벌여 온 증거를 찾아냈다. 문제의 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당한다. 대응 방안을 정해야 한다."
  },
  "covert_warfare.2.d_preparatory": {
   "en": "Our counterintelligence services have caught agents of a foreign power laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
   "ko": "우리의 방첩 기관이 외국 세력의 요원들이 우리를 겨냥한 [concept_covert_operations]의 기반을 닦는 것을 붙잡았다. 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당했을 것이나, 해를 끼치기 전에 저지했다. 요원들은 정체가 탄로 났고 통로도 파악되었다. 대응 방안을 정해야 한다."
  },
  "covert_warfare.2.d_preparatory_named": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#! laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
-  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_exposed_by').GetName]#!의 요원들이 우리를 겨냥한 [concept_covert_operations]의 기반을 닦는 것을 붙잡았다. 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당했을 것이나, 해를 끼치기 전에 저지했다. 요원들은 정체가 탄로 났고 통로도 파악되었다. 대응 방안을 정해야 한다."
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
+  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_exposed_by').GetName]#!의 [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] 요원들이 우리를 겨냥한 [concept_covert_operations]의 기반을 닦는 것을 붙잡았다. 작전 $covert_exposed_op_link$(은)는 [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]에 해당했을 것이나, 해를 끼치기 전에 저지했다. 요원들은 정체가 탄로 났고 통로도 파악되었다. 대응 방안을 정해야 한다."
  },
  "covert_warfare.2.d_public": {
   "en": "\\n\\nAt home, public anger has turned on #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s friends.",
@@ -4092,8 +4092,8 @@
   "ko": "#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!에는 우리가 안다는 사실을 알리지 않습니다. 작전은 계속해서 온전한 피해를 주지만, 작전이 진행되는 동안 #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! 내부의 우리 조직망은 매달 자랍니다. 작전이 활발할수록 세력이 #G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p1')|0]#!에서 #G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p3')|1]#!까지 늘어나며, 절반을 넘으면 더 느려집니다. 군사 패널의 비밀 탭에 있는 파악된 외국 공작에서 언제든 폭로할 수 있습니다."
  },
  "covert_warfare.3.d": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
-  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!의 요원들이 우리를 상대로 [concept_covert_operations]을 벌이는 것을 붙잡았다: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. 그들은 우리가 안다는 것을 모른다. 지금 작전을 폭로할 수도, 계속 두고 지켜볼 수도 있다. 작전이 진행되는 동안에는 피해가 계속되고, 달마다 우리 기관은 그들의 기관에 대해 더 많이 알게 된다. 비밀전 일지 항목의 방첩 구역에서 상시 명령을 정해 두면 매번 결정을 묻지 않는다."
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!'s [SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')] running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
+  "ko": "우리의 방첩 기관이 #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!의 [SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')] 요원들이 우리를 상대로 [concept_covert_operations]을 벌이는 것을 붙잡았다: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. 그들은 우리가 안다는 것을 모른다. 지금 작전을 폭로할 수도, 계속 두고 지켜볼 수도 있다. 작전이 진행되는 동안에는 피해가 계속되고, 달마다 우리 기관은 그들의 기관에 대해 더 많이 알게 된다. 비밀전 일지 항목의 방첩 구역에서 상시 명령을 정해 두면 매번 결정을 묻지 않는다."
  },
  "covert_warfare.3.expel": {
   "en": "Expose them and expel their diplomats",
@@ -4308,8 +4308,8 @@
   "ko": "모델은 해외에서 설교하는 것이 아니라 국내에서 증명하는 것이다."
  },
  "cultural_hegemony.17.d": {
-  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
-  "ko": "세계 문화의 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!를 생산하는 나라들이 이제 [ROOT.GetCountry.GetName](와)과 같은 [ROOT.GetCountry.GetCustom('ch_country_model_text')] 노선으로 국가를 운영하고 있다. 외국 대표단이 우리 제도를 연구하러 찾아오고, 우리 외교관들은 받아들일 의사가 있는 모든 수도에 문화 담당관, 우리 법률의 번역본, 우호적인 신문을 지원하는 계획을 마련했다."
+  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines[ROOT.GetCountry.GetCustom('ch_country_model_style')] as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
+  "ko": "세계 문화의 #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!를 생산하는 나라들이 이제 [ROOT.GetCountry.GetName](와)과 같은 [ROOT.GetCountry.GetCustom('ch_country_model_text')] 노선[ROOT.GetCountry.GetCustom('ch_country_model_style')]으로 국가를 운영하고 있다. 외국 대표단이 우리 제도를 연구하러 찾아오고, 우리 외교관들은 받아들일 의사가 있는 모든 수도에 문화 담당관, 우리 법률의 번역본, 우호적인 신문을 지원하는 계획을 마련했다."
  },
  "cultural_hegemony.17.f": {
   "en": "In the government's translation office four clerks were working through our code of laws a chapter each, for a foreign delegation due to leave at the end of the week. The head of the office checked every page against the original before it went to the printer. One clerk came to her with a word for an office of ours that the other language had no word for. \\\"Keep our word,\\\" she said, \\\"and add a note saying what the office does. They have come to learn how we do things, not to be told it is the same as what they already have.\\\" The clerk wrote the note in the margin, and the page went to the printer with the rest.",
@@ -4332,20 +4332,20 @@
   "ko": "우리는 누구의 위성국도 되지 않겠다."
  },
  "cultural_hegemony.18.d": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
-  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델을 내세운다. 어느 쪽도 [ROOT.GetCountry.GetName]에 요구한 것은 없다. 그럴 필요가 없다. 그들의 영화가 우리 영화관을, 그들의 책이 우리 강의실을, 그들의 주장이 우리 신문을 채우고 있으며, 우리 국민은 이미 편을 가르고 있다. 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
+  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]을 내세운다. 어느 쪽도 [ROOT.GetCountry.GetName]에 요구한 것은 없다. 그럴 필요가 없다. 그들의 영화가 우리 영화관을, 그들의 책이 우리 강의실을, 그들의 주장이 우리 신문을 채우고 있으며, 우리 국민은 이미 편을 가르고 있다. 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
  },
  "cultural_hegemony.18.d_champion": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델을 내세운다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 그 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. [SCOPE.sCountry('ch_bloc_b').GetName](은)는 아무도 보내지 않는다. 그 나라의 영화와 책만으로도 충분히 설득력이 있다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]을 내세운다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 그 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. [SCOPE.sCountry('ch_bloc_b').GetName](은)는 아무도 보내지 않는다. 그 나라의 영화와 책만으로도 충분히 설득력이 있다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
  },
  "cultural_hegemony.18.d_champion_b": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델을 내세운다. [SCOPE.sCountry('ch_bloc_b').GetName](은)는 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 그 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 아무도 보내지 않는다. 그 나라의 영화와 책만으로도 충분히 설득력이 있다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]을 내세운다. [SCOPE.sCountry('ch_bloc_b').GetName](은)는 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 그 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 아무도 보내지 않는다. 그 나라의 영화와 책만으로도 충분히 설득력이 있다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
  },
  "cultural_hegemony.18.d_champion_both": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델을 내세운다. 양국 모두 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 각국의 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ko": "두 선도 문화 강국이 국가를 운영하는 서로 다른 모델을 내세우고 있다. [SCOPE.sCountry('ch_bloc_a').GetName](은)는 [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]을, [SCOPE.sCountry('ch_bloc_b').GetName](은)는 [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]을 내세운다. 양국 모두 자국 모델을 해외에 전파하는 것을 정책으로 삼았고, 각국의 문화 담당관들과 우호적인 신문들은 [ROOT.GetCountry.GetName]에도 닿았다. 우리 국민은 이미 편을 가르고 있으며, 정부는 조만간 어느 쪽으로 기우는지 밝혀야 할 것이다."
  },
  "cultural_hegemony.18.f": {
   "en": "The editor keeps two wire baskets on the desk now. The one on the left fills with dispatches from [SCOPE.sCountry('ch_bloc_a').GetName]: speeches, exhibitions, the price of wheat, all in a style the newsroom has learned to recognize. The one on the right fills as fast from [SCOPE.sCountry('ch_bloc_b').GetName]. The paper took both services after its readers began buying whichever paper carried more from them. Each morning the editor reads through both baskets, chooses what goes on the front page, and sends the rest down to the compositors for the inside pages.",
@@ -4364,8 +4364,8 @@
   "ko": "어쩌면 [SCOPE.sCountry('ch_new_hegemon').GetName]에게서 배울 점이 있을지도 모른다."
  },
  "cultural_hegemony.19.d": {
-  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
-  "ko": "세계를 선도하는 문화 강국 [SCOPE.sCountry('ch_new_hegemon').GetName](은)는 더 이상 우리와 같은 방식으로 통치하지 않는다. 해외에서 유행을 이끌던 [ROOT.GetCountry.GetCustom('ch_country_model_text')] 모델은 가장 존경받던 본보기를 잃었고, 국내의 비판자들은 재빨리 이를 지적했다."
+  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model[ROOT.GetCountry.GetCustom('ch_country_model_style')] that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
+  "ko": "세계를 선도하는 문화 강국 [SCOPE.sCountry('ch_new_hegemon').GetName](은)는 더 이상 우리와 같은 방식으로 통치하지 않는다. 해외에서 유행을 이끌던 [ROOT.GetCountry.GetCustom('ch_country_model_text')] 모델[ROOT.GetCountry.GetCustom('ch_country_model_style')]은 가장 존경받던 본보기를 잃었고, 국내의 비판자들은 재빨리 이를 지적했다."
  },
  "cultural_hegemony.19.f": {
   "en": "\\\"Not long ago every lecture hall in the capital wanted a speaker on how the leading powers govern, and I was turning invitations down. I have had two this month, and both ask me to explain why our way of governing has gone out of fashion. I will go, and I will tell them what I told the others: that a government is judged by what it does for its own people, not by who abroad is doing the same. It is a harder argument to make to students with [SCOPE.sCountry('ch_new_hegemon').GetAdjective] pamphlets in their pockets. I have read the pamphlets too, and I will answer them point by point.\\\"",
@@ -4408,8 +4408,8 @@
   "ko": "들어오게 두어라. 좋은 사상은 좋은 정부에 위협이 되지 않는다."
  },
  "cultural_hegemony.20.d": {
-  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model, the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
-  "ko": "[SCOPE.sCountry('ch_domino_country').GetName](은)는 세계를 선도하는 문화 강국 [SCOPE.sCountry('cultural_hegemon').GetName]의 모델인 [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] 모델에 따라 정부를 새로 구성했다. 그 나라의 신문이 아침마다 우리에게 들어오고, 우리 개혁가들은 벌써 왜 우리는 똑같이 할 수 없느냐고 묻고 있다."
+  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')], the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
+  "ko": "[SCOPE.sCountry('ch_domino_country').GetName](은)는 세계를 선도하는 문화 강국 [SCOPE.sCountry('cultural_hegemon').GetName]의 모델인 [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] 모델[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')]에 따라 정부를 새로 구성했다. 그 나라의 신문이 아침마다 우리에게 들어오고, 우리 개혁가들은 벌써 왜 우리는 똑같이 할 수 없느냐고 묻고 있다."
  },
  "cultural_hegemony.20.f": {
   "en": "\\\"Four crates of their newspapers in the morning's freight, sergeant, and two of pamphlets. And a man with a trunk full of copies of their new laws, printed small.\\\"\\n\\n\\\"The orders are to hold printed matter from [SCOPE.sCountry('ch_domino_country').GetName] for the inspector. Did you hold it?\\\"\\n\\n\\\"The newspapers, yes, and most of the pamphlets. The man said the laws were for his family and his neighbors. He had read them out at home, he said, and the neighbors had asked for copies of their own.\\\"\\n\\n\\\"Write down his name and where he lives, and let him through with one copy. The rest go to the inspector with the newspapers, and if headquarters asks why one went through, I will answer for it.\\\"",
@@ -7118,6 +7118,10 @@
  "extra_law_events.25.f": {
   "en": "The government's language commission had given each of its three scholars a page of the same official notice to rewrite overnight. In the morning they laid the pages side by side on the table. The classicist's version used old words for every office and tax, and needed a glossary pinned to the back. The linguist's was in the constructed tongue, regular in every ending, and no one else at the table could read it yet. The third scholar had corrected the spelling of the original and cut its longest sentences. The secretary asked the classicist whether a farmer could read his version. \\\"With a year of schooling,\\\" he said. The secretary read all three aloud, timed each with a watch, and wrote the times at the top of the pages.",
   "ko": "정부의 언어 위원회는 학자 세 사람에게 똑같은 관보 한 쪽을 하룻밤 사이에 고쳐 써 오라고 맡겼다. 아침에 그들은 원고를 탁자 위에 나란히 놓았다. 고전학자의 원고는 모든 관직과 세금에 옛말을 써서, 뒤에 용어 풀이를 붙여야 했다. 언어학자의 원고는 인공어로 되어 있어 어미가 하나같이 규칙적이었지만, 탁자의 다른 누구도 아직 읽을 수 없었다. 세 번째 학자는 원문의 철자를 바로잡고 가장 긴 문장들을 잘라 냈다. 서기관이 고전학자에게 농부가 그의 원고를 읽을 수 있겠느냐고 물었다. \\\"1년만 학교에 다니면요.\\\" 그가 말했다. 서기관은 세 원고를 모두 소리 내어 읽고, 하나하나 시계로 재어, 원고 맨 위에 시간을 적었다."
+ },
+ "extra_law_events.25.script": {
+  "en": "Give the language a script of its own.",
+  "ko": "언어에 고유한 문자를 부여한다."
  },
  "extra_law_events.25.t": {
   "en": "The Nature of the Reform",
@@ -20647,6 +20651,10 @@
   "en": "Our forces have fought an enemy fleet at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. What each side lost, and what of ours is left there, is in the report.",
   "ko": "우리 군이 [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]에서 적 함대와 교전했습니다. 양측이 잃은 것과 그곳에 남은 우리 전력은 보고서에 있습니다."
  },
+ "space_race_events.101.d_several": {
+  "en": "Our forces have fought more than once since the last report, most recently at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. The report adds up what each side has lost.",
+  "ko": "우리 군은 지난 보고 이후 여러 차례 교전했으며, 가장 최근의 교전지는 [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]이다. 보고서는 양측의 손실을 합산한다."
+ },
  "space_race_events.101.f": {
   "en": "\\\"The enemy fleet was on our screens for an hour before anything happened. Then both sides fired within the same minute, and after that we were watching the tracks. A ship that is hit stops answering, and its position on the plot stops moving. When it was over we called every ship of ours by name and counted the ones that answered. I have sent the count and the times to fleet command.\\\"\\n\\n— Fleet Officer",
   "ko": "\\\"아무 일도 일어나기 전에 적 함대는 한 시간 동안 우리 화면에 떠 있었습니다. 그러다 양측이 같은 1분 안에 발포했고, 그 뒤로 우리는 항적만 지켜보았습니다. 피격된 함선은 응답을 멈추고, 도면 위의 위치도 움직임을 멈춥니다. 전투가 끝난 뒤 우리 함선을 하나하나 이름으로 호출해 응답한 수를 셌습니다. 그 수와 시각을 함대 사령부에 보냈습니다.\\\"\\n\\n— 함대 장교"
@@ -20654,6 +20662,10 @@
  "space_race_events.101.t": {
   "en": "Battle Over [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]",
   "ko": "[ROOT.GetCountry.GetCustom('sr_battle_loc_name')] 전투"
+ },
+ "space_race_events.101.t_several": {
+  "en": "Battles in Space",
+  "ko": "우주 전투"
  },
  "space_race_events.102.a": {
   "en": "So it stands.",
@@ -21340,8 +21352,8 @@
   "ko": "우리 과학자가 선외 실험을 하게 하라."
  },
  "space_race_events.175.d": {
-  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
-  "ko": "우리 우주 비행사 가운데 한 명이 처음으로 궤도에서 해치를 열고, 캡슐에 연결된 줄에 의지해 밖으로 나섰다. 우주복은 압력을 유지했고 무선은 또렷하며, 유영은 지금까지 계획대로 진행되었다. 비행 책임자들은 남은 시간을 무엇에 쓸지 결정해야 한다."
+  "en": "For the first time, one of our [ROOT.GetCountry.GetCustom('te_crew_word_plural')] has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "ko": "우리 [ROOT.GetCountry.GetCustom('te_crew_word_plural')] 가운데 한 명이 처음으로 궤도에서 해치를 열고, 캡슐에 연결된 줄에 의지해 밖으로 나섰다. 우주복은 압력을 유지했고 무선은 또렷하며, 유영은 지금까지 계획대로 진행되었다. 비행 책임자들은 남은 시간을 무엇에 쓸지 결정해야 한다."
  },
  "space_race_events.175.f": {
   "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
@@ -21424,8 +21436,8 @@
   "ko": "발사대의 그림자"
  },
  "space_race_events.2.a": {
-  "en": "Our civilian astronaut comes home a national hero.",
-  "ko": "우리 민간인 우주 비행사가 국민 영웅이 되어 돌아왔다."
+  "en": "Our civilian [ROOT.GetCountry.GetCustom('te_crew_word')] comes home a national hero.",
+  "ko": "우리 민간인 [ROOT.GetCountry.GetCustom('te_crew_word')]가 국민 영웅이 되어 돌아왔다."
  },
  "space_race_events.2.b": {
   "en": "The pilot's military training kept the flight on its plan.",
@@ -21436,16 +21448,16 @@
   "ko": "우리 과학자가 궤도에서 모은 자료는 놀랍다."
  },
  "space_race_events.2.d": {
-  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] astronaut has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
-  "ko": "[ROOT.GetCountry.GetAdjectiveNoFormatting] 우주 비행사가 지구를 완전히 한 바퀴 돌고 무사히 귀환했다. 추적 기지들이 행성 곳곳에서 캡슐을 뒤쫓았고, 회수반이 착륙을 확인했다. 계획의 공학자들은 이제 발사부터 낙하산까지 모든 단계의 비행 기록을 손에 넣었다."
+  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')] has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
+  "ko": "[ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')]가 지구를 완전히 한 바퀴 돌고 무사히 귀환했다. 추적 기지들이 행성 곳곳에서 캡슐을 뒤쫓았고, 회수반이 착륙을 확인했다. 계획의 공학자들은 이제 발사부터 낙하산까지 모든 단계의 비행 기록을 손에 넣었다."
  },
  "space_race_events.2.e": {
   "en": "History will remember this day!",
   "ko": "역사는 이날을 기억할 것이다!"
  },
  "space_race_events.2.f": {
-  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the astronaut's voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
-  "ko": "추적실의 비행 관제사는 지구 지도에 연필을 대고, 기지가 연락해 올 때마다 선을 따라 옮겼다. \\\"3번 기지, 신호 확인. 음성 또렷함.\\\" 지구 반대편에서 캡슐은 비행 계획에 적힌 대로 조용해졌고, 다음 기지가 신호를 잡을 때까지 방 안의 누구도 말을 하지 않았다. 우주 비행사의 목소리가 선실 기압을 읽으며 스피커에 돌아오자, 관제사는 연필 선 옆에 시각을 적고 회수반에 전화해 어디서 기다릴지 알려 주었다."
+  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the [ROOT.GetCountry.GetCustom('te_crew_word')]'s voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
+  "ko": "추적실의 비행 관제사는 지구 지도에 연필을 대고, 기지가 연락해 올 때마다 선을 따라 옮겼다. \\\"3번 기지, 신호 확인. 음성 또렷함.\\\" 지구 반대편에서 캡슐은 비행 계획에 적힌 대로 조용해졌고, 다음 기지가 신호를 잡을 때까지 방 안의 누구도 말을 하지 않았다. [ROOT.GetCountry.GetCustom('te_crew_word')]의 목소리가 선실 기압을 읽으며 스피커에 돌아오자, 관제사는 연필 선 옆에 시각을 적고 회수반에 전화해 어디서 기다릴지 알려 주었다."
  },
  "space_race_events.2.t": {
   "en": "Around the World",
@@ -21476,20 +21488,20 @@
   "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 다른 별을 향해 탐사선을 발사했다. 탐사선은 여러 해를 날아가야 하고, 그 신호가 고향에 닿기까지 또 여러 해가 걸릴 것이다."
  },
  "space_race_events.20.d_mars_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on Mars, after a crossing of months, and its crew is at work on the surface.",
-  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 몇 달에 걸친 항해 끝에 화성에 우주 비행사를 착륙시켰고, 승무원들은 지표에서 작업하고 있다."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on Mars, after a crossing of months, and its crew is at work on the surface.",
+  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 몇 달에 걸친 항해 끝에 화성에 [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]를 착륙시켰고, 승무원들은 지표에서 작업하고 있다."
  },
  "space_race_events.20.d_moon_base": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has founded a colony on the Moon, with a habitat built and pressurized for the settlers who will follow.",
   "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 달에 식민지를 세웠다. 뒤따를 이주민을 위해 거주 시설이 지어지고 가압되었다."
  },
  "space_race_events.20.d_moon_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
-  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 달에 우주 비행사를 착륙시켰다. 승무원들은 지표를 걷고 착륙선으로 돌아왔으며, 저쪽 정부는 지표에서 온 첫 보고를 공개했다."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
+  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 달에 [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]를 착륙시켰다. 승무원들은 지표를 걷고 착륙선으로 돌아왔으며, 저쪽 정부는 지표에서 온 첫 보고를 공개했다."
  },
  "space_race_events.20.d_orbital": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put astronauts into orbit around the Earth and brought them home safely.",
-  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 우주 비행사를 지구 궤도에 올렸다가 무사히 귀환시켰다."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] into orbit around the Earth and brought them home safely.",
+  "ko": "[SCOPE.sCountry('sr_achiever').GetName](이)가 [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]를 지구 궤도에 올렸다가 무사히 귀환시켰다."
  },
  "space_race_events.20.d_probe": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has sent a probe into deep space, and it has completed its survey of the target it was sent to.",
@@ -21752,8 +21764,8 @@
   "ko": "협력국에 자리를 내주고 국제 승무원을 보내라."
  },
  "space_race_events.32.d": {
-  "en": "More applications for the astronaut program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
-  "ko": "선발국이 한 달 안에 다 읽을 수 없을 만큼 많은 우주 비행사 지원서가 온갖 직업의 사람들에게서 도착했다. 선발 위원회는 이제 어떤 승무원이 달에서 [ROOT.GetCountry.GetName](을)를 대표할지 결정해야 한다."
+  "en": "More applications for the [ROOT.GetCountry.GetCustom('te_crew_word')] program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
+  "ko": "선발국이 한 달 안에 다 읽을 수 없을 만큼 많은 [ROOT.GetCountry.GetCustom('te_crew_word')] 지원서가 온갖 직업의 사람들에게서 도착했다. 선발 위원회는 이제 어떤 승무원이 달에서 [ROOT.GetCountry.GetName](을)를 대표할지 결정해야 한다."
  },
  "space_race_events.32.f": {
   "en": "Remarks from the applicants and the screening staff, as the selection committee heard them.\\n\\n\\\"I teach physics at a secondary school. My students filled in half of my application for me and mailed it themselves.\\\"\\n\\n\\\"I have flown test aircraft for twelve years. I have ejected twice and walked away both times, and I know what a cockpit does when something goes wrong.\\\"\\n\\n\\\"I am a geologist. If the crew is going to collect rocks on the Moon, someone in it should know which rocks to collect.\\\"\\n\\n\\\"I run the medical screening. Every applicant goes through the centrifuge and the pressure chamber, and the results go to the committee with no names on them.\\\"",
@@ -22256,8 +22268,8 @@
   "ko": "우리만의 정거장을 짓는다: 누구와도 나누지 않는다."
  },
  "space_race_events.52.d": {
-  "en": "Our space agency has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
-  "ko": "우주 기관이 [SCOPE.sCountry('sr_station_partner').GetName](와)과 함께 짓고, 궤도에 도달한 다른 국제 연합 회원국에도 문을 여는 공동 운영 궤도 정거장 제안서를 마련했다. 회원국이 비용을 부담하고 승무원이 끊임없이 상주하는 궤도 실험실이다. 정거장을 공유한다는 것은 다른 회원국의 기술자들과 나란히 일하며 우리의 장비와 절차를 보여 준다는 뜻이다."
+  "en": "The [ROOT.GetCountry.GetCustom('te_space_agency_name')] has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
+  "ko": "[ROOT.GetCountry.GetCustom('te_space_agency_name')](이)가 [SCOPE.sCountry('sr_station_partner').GetName](와)과 함께 짓고, 궤도에 도달한 다른 국제 연합 회원국에도 문을 여는 공동 운영 궤도 정거장 제안서를 마련했다. 회원국이 비용을 부담하고 승무원이 끊임없이 상주하는 궤도 실험실이다. 정거장을 공유한다는 것은 다른 회원국의 기술자들과 나란히 일하며 우리의 장비와 절차를 보여 준다는 뜻이다."
  },
  "space_race_events.52.f": {
   "en": "\\\"A station that stays up lets our scientists run experiments for months instead of days: crystals, cell cultures, combustion, the body's own response to weightlessness. [SCOPE.sCountry('sr_station_partner').GetName] has the launchers to share the building of it, and we would share the cost of keeping a crew there.\\\"\\n\\n\\\"And every docking procedure we use, every seal and every flight computer we bolt onto it, their engineers will see at close range. I am not saying no. I am saying that whatever we send up there, we should assume they will copy.\\\"\\n\\n\\\"Then we send up what we are willing to share and keep the rest on the ground. The science comes back to both of us either way.\\\"\\n\\n\\\"Then put that in writing before anything is signed, and let our military advisers read it.\\\"",
@@ -22900,8 +22912,8 @@
   "ko": "우리의 궤도 계획이 시작되었고, 첫 유인 임무에 누가 오를지 정해야 한다. 민간인 지원자는 우주가 평범한 사람에게도 열려 있음을 보여 줄 것이다. 군 시험 조종사는 빠르고 까다로운 항공기를 다룬 경험이 가장 많다. 과학자는 첫 궤도에서부터 첫 비행을 연구 임무로 만들 수 있다."
  },
  "space_race_events.80.f": {
-  "en": "Minutes of the astronaut selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
-  "ko": "우주 비행사 선발 위원회 회의록, 계획 책임자 앞. 위원회는 후보를 세 명으로 좁혔다. 민간인 지원자, 군 시험 조종사, 연구 과학자이다. 세 사람 모두 신체검사와 원심 분리기 훈련을 통과했으며, 교관들은 누구든 임무를 수행할 수 있다고 보고한다. 조종사는 고성능 항공기 비행시간이 가장 길고 교육이 가장 적게 필요했다. 과학자는 궤도에서 수행할 일련의 실험을 제안했으며, 첫 비행에서 자료를 가져올 것이다. 지원자는 나머지 두 사람을 합친 것보다 많은 국민의 편지를 받았다. 위원회는 합의에 이르지 못해 선택을 정부에 넘긴다."
+  "en": "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
+  "ko": "[ROOT.GetCountry.GetCustom('te_crew_word')] 선발 위원회 회의록, 계획 책임자 앞. 위원회는 후보를 세 명으로 좁혔다. 민간인 지원자, 군 시험 조종사, 연구 과학자이다. 세 사람 모두 신체검사와 원심 분리기 훈련을 통과했으며, 교관들은 누구든 임무를 수행할 수 있다고 보고한다. 조종사는 고성능 항공기 비행시간이 가장 길고 교육이 가장 적게 필요했다. 과학자는 궤도에서 수행할 일련의 실험을 제안했으며, 첫 비행에서 자료를 가져올 것이다. 지원자는 나머지 두 사람을 합친 것보다 많은 국민의 편지를 받았다. 위원회는 합의에 이르지 못해 선택을 정부에 넘긴다."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -27290,6 +27302,98 @@
  "te_lum_stand_events.4.t": {
   "en": "A Banned Book",
   "ko": "금서"
+ },
+ "te_lum_stand_events.5.a": {
+  "en": "Send them, with an escort.",
+  "ko": "호위를 붙여 보낸다."
+ },
+ "te_lum_stand_events.5.b": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetLastName] is worth more to us at home.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetLastName](은)는 국내에 있는 편이 더 값지다."
+ },
+ "te_lum_stand_events.5.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has asked to tour the front and perform for the troops, and will take no fee. The general staff wants the tour, because letters home have grown gloomy. It can't promise that every stop will be out of range of the guns.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')] [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 전선을 돌며 장병들을 위해 공연하겠다고 청했으며, 출연료는 받지 않겠다고 한다. 고향에 보내는 편지가 침울해졌기에 일반 참모는 이 순회공연을 원한다. 다만 모든 공연 장소가 포의 사정거리 밖이라고는 장담할 수 없다."
+ },
+ "te_lum_stand_events.5.f": {
+  "en": "The stage was two trucks parked back to back. The men sat on the ground in their coats, and those at the rear stood on ammunition boxes. The generator failed during the second number, so somebody turned the headlights of an ambulance on the stage. It lasted an hour and ten minutes. Afterward there was a line for autographs. Most of the men had no paper, and held out their pay books.",
+  "ko": "무대는 트럭 두 대를 등지고 세운 것이었다. 병사들은 외투를 입은 채 땅에 앉았고, 뒤쪽에 있는 이들은 탄약 상자 위에 올라섰다. 두 번째 곡 도중에 발전기가 멈추자 누군가 구급차의 전조등을 무대로 돌렸다. 공연은 1시간 10분 동안 이어졌다. 그 뒤에는 사인을 받으려는 줄이 섰다. 병사들 대부분은 종이가 없어 급여 수첩을 내밀었다."
+ },
+ "te_lum_stand_events.5.t": {
+  "en": "A Star for the Front",
+  "ko": "전선의 스타"
+ },
+ "te_lum_stand_events.6.a": {
+  "en": "Excuse [SCOPE.sCharacter('te_lum_c').GetLastName] from service.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetLastName](을)를 복무에서 면제한다."
+ },
+ "te_lum_stand_events.6.b": {
+  "en": "The law is the same for everyone. Bring charges.",
+  "ko": "법은 누구에게나 똑같다. 기소하라."
+ },
+ "te_lum_stand_events.6.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has refused in public to serve in the war, and has sent the draft papers back. The newspapers printed the letter that went with them. The army says that recruits at two depots have asked whether they may refuse as well.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')] [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 전쟁에 복무하기를 공개적으로 거부하고 징집 서류를 돌려보냈다. 신문들은 함께 보낸 편지를 실었다. 군에 따르면 신병 훈련소 두 곳의 신병들이 자신들도 거부할 수 있느냐고 물었다고 한다."
+ },
+ "te_lum_stand_events.6.f": {
+  "en": "\\\"I am returning your papers unsigned. I don't doubt that the people who sent them believe in this war. I have thought about it for a long time, and I don't believe in killing anyone, and I would be lying if I put on the uniform and hoped to be posted to an office. I know that I am able to say this because people know my name, and that others who feel the same will have a harder time. I will be at my home address all month if you want to send somebody.\\\"",
+  "ko": "\\\"서류를 서명하지 않은 채 돌려보냅니다. 이것을 보낸 분들이 이 전쟁을 믿는다는 것은 의심하지 않습니다. 오랫동안 생각해 보았지만 저는 누군가를 죽이는 일을 옳다고 믿지 않으며, 군복을 입고서 사무직에 배치되기를 바란다면 그것은 거짓말이 될 것입니다. 사람들이 제 이름을 알기에 제가 이렇게 말할 수 있다는 것, 같은 마음인 다른 이들은 더 힘들리라는 것을 압니다. 사람을 보내고 싶으시다면 이번 달 내내 집 주소에 있겠습니다.\\\""
+ },
+ "te_lum_stand_events.6.t": {
+  "en": "Papers Returned",
+  "ko": "돌려보낸 서류"
+ },
+ "te_lum_stand_events.7.a": {
+  "en": "Meet the [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] delegation, and promise changes.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetCulture.GetName] 대표단을 만나 변화를 약속한다."
+ },
+ "te_lum_stand_events.7.b": {
+  "en": "Nobody can be made to compete.",
+  "ko": "누구에게도 출전을 강요할 수는 없다."
+ },
+ "te_lum_stand_events.7.c": {
+  "en": "Bar [SCOPE.sCharacter('te_lum_c').GetLastName] from the team for good.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetLastName](을)를 대표팀에서 영구히 제명한다."
+ },
+ "te_lum_stand_events.7.d": {
+  "en": "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead.",
+  "ko": "우리는 [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')](을)를 개최하는데, 나라에서 가장 유명한 운동선수 [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 우리를 위해 출전하지 않겠다고 한다. [SCOPE.sCharacter('te_lum_c').GetLastName](은)는 [SCOPE.sCharacter('te_lum_c').GetCulture.GetName]인이며, [SCOPE.sCharacter('te_lum_c').GetCulture.GetName]인을 우리처럼 대하는 나라는 그들에게 메달을 요구할 수 없다고 말한다. [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')](을)를 취재하러 온 외국 기자들은 대신 이 일을 쓰고 있다."
+ },
+ "te_lum_stand_events.7.f": {
+  "en": "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\\n\\n\\\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\\\"\\n\\nThere were questions. The card went back into the pocket, and nobody got an answer.",
+  "ko": "기자들은 7시부터 연습장 정문 앞에서 기다렸다. [SCOPE.sCharacter('te_lum_c').GetLastName](은)는 9시에 평상복 차림으로 나와 카드를 읽었다.\\n\\n\\\"저는 어릴 때부터 이곳에서 훈련했습니다. 이 건물에는 문이 셋 있는데, 제 어머니는 그중 하나만 쓸 수 있습니다. 4년 전에 바꿔 달라고 했고, 지난봄에 다시 요청했습니다. 저도 출전하고 싶습니다. 어머니가 정문으로 들어와 지켜볼 수 있게 되면 그렇게 하겠습니다.\\\"\\n\\n질문이 이어졌다. 카드는 주머니로 다시 들어갔고, 누구도 답을 듣지 못했다."
+ },
+ "te_lum_stand_events.7.t": {
+  "en": "The Athlete Who Won't Play",
+  "ko": "출전하지 않는 선수"
+ },
+ "te_lum_stand_events.8.a": {
+  "en": "Pay for it.",
+  "ko": "비용을 댄다."
+ },
+ "te_lum_stand_events.8.b": {
+  "en": "Thank [SCOPE.sCharacter('te_lum_c').GetLastName], and decline.",
+  "ko": "[SCOPE.sCharacter('te_lum_c').GetLastName]에게 감사를 전하고 사양한다."
+ },
+ "te_lum_stand_events.8.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ko": "탐험가 [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 또 한 번의 탐험 비용을 대 달라고 요청했다. 경로는 그려졌고 대원들에게도 의사를 물었다. 신문들은 아직 그 이름을 알지만, 1면에 실은 지는 몇 해가 지났다."
+ },
+ "te_lum_stand_events.8.d_fly": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ko": "비행사 [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 새 기체와 그것으로 도전할 기록 비행의 비용을 대 달라고 요청했다. 경로는 그려졌고 정비공 두 명을 외상으로 고용했다. 신문들은 아직 그 이름을 알지만, 1면에 실은 지는 몇 해가 지났다."
+ },
+ "te_lum_stand_events.8.d_space": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ko": "우주비행사 [SCOPE.sCharacter('te_lum_c').GetFullName](이)가 다음 임무의 비용을 대 달라고 요청하며 그 승무원을 훈련하겠다고 제안했다. 제안서는 40쪽이며 대부분이 비용 항목이다. 신문들은 아직 그 이름을 알지만, 1면에 실은 지는 몇 해가 지났다."
+ },
+ "te_lum_stand_events.8.f": {
+  "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
+  "ko": "\\\"저녁 자리에서 사람들은 그때 어땠느냐고 묻고, 저는 대답합니다. 그런데 이제는 매번 똑같은 방식으로 말한다는 것을 알아차렸습니다. 더는 그때를 기억하는 것 같지 않습니다. 말하던 것을 기억할 뿐입니다.\\n\\n저는 건강합니다. 의사의 소견서를 첨부했습니다. 연금이나 동상을 바라는 것이 아니며, 둘 다 제안하지 않으시기를 부탁드립니다. 할 수 있는 동안 한 번 더 가고 싶습니다.\\\""
+ },
+ "te_lum_stand_events.8.t": {
+  "en": "One More Time",
+  "ko": "한 번 더"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",

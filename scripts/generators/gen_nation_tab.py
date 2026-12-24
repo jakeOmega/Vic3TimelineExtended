@@ -98,6 +98,7 @@ SECTIONS = {
     "governance": (
         # The armed forces' standing from training (barracks doctrine)
         "te_officer_academies_standing", "te_political_commissars_indoctrination",
+        "te_regimental_chaplains_ministry",
         # Heir education's focus
         "heir_ed_*",
         # Liquid Democracy with Neural Lace (te_liquid_democracy_effects.txt)
@@ -168,7 +169,8 @@ SECTIONS = {
         # Orbital debris and its clearance
         "te_orbital_debris", "te_debris_*",
         # The Antarctic research station and the Antarctic regime
-        "te_antarctic_station_modifier", "un_antarctic_policy_modifier",
+        "te_antarctic_station_modifier", "te_antarctic_station_heroic", "te_antarctic_station_whalers",
+        "un_antarctic_policy_modifier",
         # Seabed policy
         "te_seabed_policy_*",
         # Extraplanetary Base room from the near-Earth asteroids and colonies
@@ -179,6 +181,7 @@ SECTIONS = {
         "te_demog_um_research",
         # The scientists, artists, stars and pioneers who live here (te_lum_bonus)
         "te_lum_scientists", "te_lum_artists", "te_lum_stars", "te_lum_pioneers", "te_lum_astronauts",
+        "te_lum_chief_physicist",
         # The seat of the World Prize (te_wp_country_month)
         "te_wp_seat_here",
     ),
@@ -503,7 +506,8 @@ SOURCE_GROUPS = {
     # The nuclear taboo, and a conceded crisis freeze
     "nuclear_order": ("nd_taboo_*", "nd_crisis_programme_freeze"),
     # Barracks doctrine, heir education, Liquid Democracy
-    "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination", "heir_ed_*",
+    "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
+                   "te_regimental_chaplains_ministry", "heir_ed_*",
                    "te_continuous_vote"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
@@ -587,6 +591,7 @@ TYPE_ROWS = {
             # standing from training)
             "interest_group_ig_*_approval_add",
             "interest_group_ig_*_pol_str_mult", "interest_group_ig_armed_forces_pop_attraction_mult",
+            "interest_group_ig_devout_pop_attraction_mult",
             "interest_group_in_government_attraction_mult",
         ),
     },
@@ -700,6 +705,8 @@ NOT_A_ROW = {
     "country_institution_*_institution_ministry_of_intelligence_and_security_mult": "Shared Intelligence's own line",
     "state_yearly_cultural_acceptance_add": "the Cultural Exchange Programs modifier's own line",
     "unit_army_experience_gain_mult": "Joint Exercises' own line",
+    "building_whaling_station_throughput_add": "the Whalers' Station's own line",
+    "unit_morale_loss_mult": "Chaplains in the Ranks' own line",
     "country_admiral_rank_impact_mult": "Joint Exercises' own line",
     "country_military_goods_cost_mult": "Joint Exercises' own line",
     # A broadly skilled public (te_demog_sk_public_*)

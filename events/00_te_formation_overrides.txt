@@ -9,14 +9,17 @@
 # formation_te.1 / formation_te.2 events (events/te_formable_formation_events.txt),
 # fired from on_country_formed, which grant tailored flavor + periphery claims.
 #
-# DRIFT WARNING: this redeclares a vanilla event by id. Event redeclaration is
-# expected to be last-write-wins (this file sorts after vanilla 00_*), but if a
-# game launch logs `Duplicated key formation.17` in debug.log, the engine
-# dropped this copy instead — in that case replace this approach with a
-# whole-file override of events/misc_unifications.txt. Re-sync the body below
-# against vanilla on every vanilla bump (see docs/guides/vanilla_patch_runbook.md).
-# Only the two BHA/NUS lines in the NOR block differ from vanilla. Last re-synced:
-# vanilla 1.15.0 (its six new tags, USA to GAL, in the NOR block).
+# THE FILE NAME MATTERS. Of two events with one id the game keeps the copy that
+# its "Duplicated event ID" log line calls the New Location. That is the copy
+# whose file comes first in the "Events loaded" list of debug.log: the files in
+# events/ itself from A to Z, then the folders inside it. So this file has to
+# sort before misc_unifications.txt. As te_formation_overrides.txt it lost, and
+# India and Indonesia got both popups (found 2026-12-24). A launch should log
+#   New Location: 'events/00_te_formation_overrides.txt:...'
+#
+# Re-sync the body below against vanilla on every vanilla bump (see
+# docs/guides/vanilla_patch_runbook.md). Only the two BHA/NUS lines in the NOR
+# block differ from vanilla. Last compared: vanilla 1.15.3.
 # ============================================================================
 
 formation.17 = {

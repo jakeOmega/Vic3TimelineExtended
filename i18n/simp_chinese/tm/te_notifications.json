@@ -483,6 +483,14 @@
   "en": "Crackdown Begun",
   "zh": "镇压开始"
  },
+ "notification_colonial_dominion_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has raised us from a colony to a dominion.",
+  "zh": "[SCOPE.sCountry('decol_colonial_power').GetName]已将我们从殖民地提升为自治领。"
+ },
+ "notification_colonial_dominion_granted_notice_name": {
+  "en": "Dominion Status Granted",
+  "zh": "授予自治领地位"
+ },
  "notification_colonial_independence_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
   "zh": "[SCOPE.sCountry('decol_colonial_power').GetName]已授予我们独立。"
@@ -2747,6 +2755,34 @@
   "en": "Fleet Arrived: $sr_loc_name_vesta$",
   "zh": "舰队抵达：$sr_loc_name_vesta$"
  },
+ "notification_sr_milestone_interstellar_probe_abroad_notice_name": {
+  "en": "Interstellar Probe Abroad",
+  "zh": "他国发射星际探测器"
+ },
+ "notification_sr_milestone_mars_landing_abroad_notice_name": {
+  "en": "Mars Landing Abroad",
+  "zh": "他国登陆火星"
+ },
+ "notification_sr_milestone_moon_base_abroad_notice_name": {
+  "en": "Lunar Colony Abroad",
+  "zh": "他国建立月球殖民地"
+ },
+ "notification_sr_milestone_moon_landing_abroad_notice_name": {
+  "en": "Moon Landing Abroad",
+  "zh": "他国登陆月球"
+ },
+ "notification_sr_milestone_orbital_abroad_notice_name": {
+  "en": "Orbital Flight Abroad",
+  "zh": "他国实现轨道飞行"
+ },
+ "notification_sr_milestone_probe_abroad_notice_name": {
+  "en": "Deep-Space Probe Abroad",
+  "zh": "他国发射深空探测器"
+ },
+ "notification_sr_milestone_suborbital_abroad_notice_name": {
+  "en": "Suborbital Flight Abroad",
+  "zh": "他国实现亚轨道飞行"
+ },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
   "zh": "[SCOPE.sState('sr_sc_dismantled').GetName]的$building_space_command$已被拆除：一个国家只运营一座$building_space_command$，我们保留的是位于[SCOPE.sState('sr_sc_keeper').GetName]的那座，即规模较大者（若规模相同，则保留首都的那座）。"
@@ -2932,12 +2968,20 @@
   "zh": "聘约失效"
  },
  "notification_te_lum_offer_refused_desc": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
-  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]拒绝了我们的教席。五年内我们不能再次邀请。"
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our offer. We cannot ask them again for five years.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]拒绝了我们的邀约。五年内我们不能再次邀请。"
  },
  "notification_te_lum_offer_refused_name": {
   "en": "Offer Refused",
   "zh": "提议遭拒"
+ },
+ "notification_te_lum_retired_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has retired after ten years at the top, and is no longer a star.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]在巅峰十年后退役，不再是明星。"
+ },
+ "notification_te_lum_retired_name": {
+  "en": "An Athlete Retires",
+  "zh": "运动员退役"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
@@ -3543,17 +3587,33 @@
   "en": "A Scramble for the Seabed",
   "zh": "海床争夺战"
  },
- "notification_te_we_host_chosen_desc": {
-  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$",
-  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]将主办下一届[ROOT.GetCountry.GetCustom('ch_we_event_name')]。$ch_we_award_other_tt$"
+ "notification_te_we_host_chosen_cup_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]将主办下一届$ch_we_cup_name$。$ch_we_award_other_tt$"
  },
- "notification_te_we_host_chosen_name": {
+ "notification_te_we_host_chosen_cup_name": {
+  "en": "Host Chosen",
+  "zh": "主办国已定"
+ },
+ "notification_te_we_host_chosen_fair_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [GetPlayer.GetCustom('ch_we_fair_this_name')]. $ch_we_award_other_tt$",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]将主办下一届[GetPlayer.GetCustom('ch_we_fair_this_name')]。$ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_fair_name": {
+  "en": "Host Chosen",
+  "zh": "主办国已定"
+ },
+ "notification_te_we_host_chosen_games_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_games_name$. $ch_we_award_other_tt$",
+  "zh": "[SCOPE.sCountry('ch_we_winner').GetName]将主办下一届$ch_we_games_name$。$ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_games_name": {
   "en": "Host Chosen",
   "zh": "主办国已定"
  },
  "notification_te_wp_awarded_desc": {
-  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [ROOT.GetCountry.GetCustom('te_wp_name')] for [ROOT.GetCountry.GetCustom('te_wp_ev_field')].",
-  "zh": "[SCOPE.sCountry('te_wp_w_c').GetName]的[SCOPE.sCharacter('te_wp_w').GetFullName]荣获[ROOT.GetCountry.GetCustom('te_wp_name')][ROOT.GetCountry.GetCustom('te_wp_ev_field')]奖。"
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [GetPlayer.GetCustom('te_wp_name')] for [GetPlayer.GetCustom('te_wp_ev_field')].",
+  "zh": "[SCOPE.sCountry('te_wp_w_c').GetName]的[SCOPE.sCharacter('te_wp_w').GetFullName]荣获[GetPlayer.GetCustom('te_wp_name')][GetPlayer.GetCustom('te_wp_ev_field')]奖。"
  },
  "notification_te_wp_awarded_name": {
   "en": "World Prize Awarded",

@@ -111,6 +111,39 @@ te_seabed_royalty_paying = {
 
 # ---- The Antarctic Treaty (§4) ------------------------------------------------------
 
+# The two older traditions a new station can carry on (te_antarctic_station_kind_set).
+# Heroic Age: the first station in the world, or a country whose explorers wintered there.
+te_antarctic_heroic_open = {
+	OR = {
+		NOT = {
+			any_country = { has_variable = te_antarctic_station }
+		}
+		any_primary_culture = {
+			OR = { # REVIEWED 2026-12-24 (culture_merge_ref): merged cultures left out: only the peoples whose own explorers wintered there
+				this = cu:norwegian
+				this = cu:british
+				this = cu:argentine
+				this = cu:platinean
+				this = cu:chilean
+				this = cu:australian
+				this = cu:japanese
+			}
+		}
+	}
+}
+# Whalers': a whaling fleet that already knows the southern ocean.
+te_antarctic_whalers_open = {
+	te_antarctic_whaling_levels >= 10
+}
+# Any of the three research modifiers. Scope: country
+te_antarctic_station_research_on = {
+	OR = {
+		has_modifier = te_antarctic_station_modifier
+		has_modifier = te_antarctic_station_heroic
+		has_modifier = te_antarctic_station_whalers
+	}
+}
+
 # A country running an Antarctic research station. Scope: country
 te_antarctic_has_station = {
 	has_variable = te_antarctic_station

@@ -459,6 +459,36 @@ EUN = {
 			coa_def_technocracy_flag_trigger = yes
 		}
 	}
+	dynamic_country_name = { # Catholic theocracy
+		name = dyn_c_res_publica_christiana
+		adjective = EUN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+			country_has_state_religion = rel:catholic
+		}
+	}
+	dynamic_country_name = { # Protestant theocracy
+		name = dyn_c_evangelical_union_of_europe
+		adjective = EUN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+			country_has_state_religion = rel:protestant
+		}
+	}
+	dynamic_country_name = { # Orthodox theocracy
+		name = dyn_c_ecumenical_commonwealth
+		adjective = EUN_ADJ
+		is_main_tag_only = yes
+		priority = 0
+		trigger = {
+			coa_def_theocracy_flag_trigger = yes
+			country_has_state_religion = rel:orthodox
+		}
+	}
 }
 
 # === United North America ===

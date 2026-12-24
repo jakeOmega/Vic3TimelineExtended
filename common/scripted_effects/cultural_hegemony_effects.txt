@@ -520,24 +520,31 @@ ch_effect_disable_cultural_protectionism = {
 #    3 fascist             8 religious                13 technocratic
 #    4 corporatist         9 reactionary              14 republican
 #    5 socialist          10 military_junta           15 developmentalist_junta
+#                                                   16 corpocratic
 #
 # The ORDER of the checks is part of the classification: a country that fits
 # several families is the first one it reaches. A council republic under
-# Anarchy is Anarchist. A Corporate State that is also
-# an Ethnostate is Fascist, and so is a one-party Ethnostate with a Command
+# Anarchy is Anarchist, and one that votes and has no Command Economy is
+# Socialist. A Corporate State that is also
+# an autocratic Ethnostate is Fascist, and so is a one-party Ethnostate with a Command
 # Economy (Communist splits round Fascist: council republics before it, one-party
 # command economies run by communists after; a Command Economy run by the rest
 # of the left is Socialist). Cultural Citizenship, a common starting law, is
 # Fascist in a one-party state unless the left runs it, and under Autocracy
 # only when fascists run it, so a left-wing planner and an absolute monarchy
 # that keep it are Communist or Socialist and Absolutist Monarchist (Ancestral
-# Citizenship makes any of them Fascist); a Technocracy under a monarch is
-# Technocratic; a junta with State Religion is Reactionary; a constitutional
+# Citizenship under Autocracy, one party or fascists makes any of them Fascist,
+# and an elected government that keeps it is not); a Technocracy under a
+# monarch is Technocratic, but a theocracy under Technocracy is
+# Theocratic; a one-party or autocratic republic is Reactionary; a junta with State Religion is Reactionary; a constitutional
 # monarchy with universal suffrage is Constitutional Monarchist, not Liberal.
 # Every law test is has_law_or_variant, so Bakufu and Neo-Absolutism count as
 # Autocracy.
-# Neocameralism is deliberately absent: it is not corporatism in Victoria 3's
-# sense, and it resolves on the country's other laws.
+# Neocameralism is Corpocratic, not Corporatist: in a Corporate State companies
+# serve the nation, in a corpocracy the state serves its shareholders (owner,
+# 2026-12-24). te_corpocratic_model_on (cultural_hegemony_triggers.txt) switches
+# the model off; then Neocameralism resolves on the country's other laws,
+# Technocracy excepted.
 # The journal entry's legend hovers restate these tests in words
 # (ch_model_<model>_tt and ch_model_order_tt in te_miscellaneous_l_english.yml);
 # a change here needs the matching change there. country_is_fascist
@@ -554,7 +561,18 @@ ch_set_political_model = {
 		limit = { has_law_or_variant = law_type:law_anarchy }
 		set_variable = { name = ch_model value = 2 }
 	}
-	# Communist / Vanguardist: a council republic not under Anarchy. A one-party
+	# Socialist / Cooperative, first branch: a council republic that votes
+	# (te_holds_elections; Anarchy is taken above) and does not plan its economy
+	# (owner, 2026-12-24). Before Fascist, as a council republic is never that.
+	else_if = {
+		limit = {
+			has_law_or_variant = law_type:law_council_republic
+			te_holds_elections = yes
+			NOT = { has_law_or_variant = law_type:law_command_economy }
+		}
+		set_variable = { name = ch_model value = 5 }
+	}
+	# Communist / Vanguardist: any other council republic. A one-party
 	# command economy is the second Communist branch, after Fascist, so an
 	# Ethnostate one-party state that also plans its economy stays Fascist, and
 	# so does a National Supremacy one that the left does not run.
@@ -562,7 +580,9 @@ ch_set_political_model = {
 		limit = { has_law_or_variant = law_type:law_council_republic }
 		set_variable = { name = ch_model value = 1 }
 	}
-	# Fascist / Ethnonationalist: Ancestral Citizenship (Ethnostate), or Cultural
+	# Fascist / Ethnonationalist: Ancestral Citizenship (Ethnostate) under
+	# Autocracy, in a one-party state or run by fascists (the law alone is not
+	# enough: owner, 2026-12-24), or Cultural
 	# Citizenship (National Supremacy) in a one-party state not run by the
 	# left (ch_government_led_by_the_left), or Cultural Citizenship under
 	# Autocracy run by fascists (ch_government_led_by_fascists). The rest fall
@@ -571,7 +591,14 @@ ch_set_political_model = {
 	else_if = {
 		limit = {
 			OR = {
-				has_law_or_variant = law_type:law_ethnostate
+				AND = {
+					has_law_or_variant = law_type:law_ethnostate
+					OR = {
+						has_law_or_variant = law_type:law_autocracy
+						has_law_or_variant = law_type:law_single_party_state
+						ch_government_led_by_fascists = yes
+					}
+				}
 				AND = {
 					has_law_or_variant = law_type:law_national_supremacy
 					has_law_or_variant = law_type:law_single_party_state
@@ -617,9 +644,30 @@ ch_set_political_model = {
 		}
 		set_variable = { name = ch_model value = 5 }
 	}
-	# Technocratic: rule by experts, or by the mod's algorithmic successor
+	# Theocratic / Religious: before Technocratic, since experts (or machines)
+	# under a theocracy only administer it. No State Religion test: the law
+	# consistency walk leaves no Theocracy without it.
+	else_if = {
+		limit = { has_law_or_variant = law_type:law_theocracy }
+		set_variable = { name = ch_model value = 8 }
+	}
+	# Corpocratic: the state belongs to its shareholders. Neocameralism always, or
+	# a republic whose citizenship is owned (Proprietary Citizenship) and whose
+	# vote goes with money (ch_is_corpocratic; owner, 2026-12-24).
 	else_if = {
 		limit = {
+			te_corpocratic_model_on = yes
+			ch_is_corpocratic = yes
+		}
+		set_variable = { name = ch_model value = 16 }
+	}
+	# Technocratic: rule by experts, or by the mod's algorithmic successor. The
+	# governance principles that say whose the state is keep their identity
+	# (owner, 2026-12-24): all four are taken above. The Neocameralism test
+	# matters only while te_corpocratic_model_on is off.
+	else_if = {
+		limit = {
+			NOT = { has_law_or_variant = law_type:law_neocameralism }
 			OR = {
 				has_law_or_variant = law_type:law_technocracy
 				has_law_or_variant = law_type:law_algorithmic_governance
@@ -650,14 +698,6 @@ ch_set_political_model = {
 			}
 		}
 		set_variable = { name = ch_model value = 7 }
-	}
-	# Theocratic / Religious
-	else_if = {
-		limit = {
-			has_law_or_variant = law_type:law_theocracy
-			has_law_or_variant = law_type:law_state_religion
-		}
-		set_variable = { name = ch_model value = 8 }
 	}
 	# Reactionary / Authoritarian (autocracy + state religion outside a monarchy)
 	else_if = {
@@ -713,6 +753,23 @@ ch_set_political_model = {
 		}
 		set_variable = { name = ch_model value = 11 }
 	}
+	# Reactionary / Authoritarian, second branch: a one-party or autocratic
+	# republic no earlier branch took (owner, 2026-12-24). After the juntas, so
+	# a military government of a republic stays a junta.
+	else_if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_presidential_republic
+				has_law_or_variant = law_type:law_parliamentary_republic
+				has_law_or_variant = law_type:law_direct_democracy
+			}
+			OR = {
+				has_law_or_variant = law_type:law_autocracy
+				has_law_or_variant = law_type:law_single_party_state
+			}
+		}
+		set_variable = { name = ch_model value = 9 }
+	}
 	# Republican: a republic that is not (yet) a liberal democracy
 	else_if = {
 		limit = {
@@ -754,7 +811,7 @@ ch_add_to_model_bucket = {
 
 # Scope: any. Parameter: $MODEL$
 # Divides by global_var:ch_cached_global_raw, which the same rebuild refreshed
-# before the totals were summed, so the fifteen shares add up to 100. Do not
+# before the totals were summed, so the sixteen shares add up to 100. Do not
 # sum var:ch_total instead: its denominator is the previous rebuild's.
 ch_finish_model_bucket = {
 	set_global_variable = { name = ch_ideology_$MODEL$_share value = global_var:ch_ideology_$MODEL$_raw }
@@ -832,6 +889,10 @@ ch_add_country_to_model_totals = {
 		limit = { var:ch_model = 15 }
 		ch_add_to_model_bucket = { MODEL = developmentalist_junta }
 	}
+	else_if = {
+		limit = { var:ch_model = 16 }
+		ch_add_to_model_bucket = { MODEL = corpocratic }
+	}
 	else = {
 		ch_add_to_model_bucket = { MODEL = other }
 	}
@@ -904,6 +965,10 @@ ch_cache_rank_1_ideology_alignment_summary = {
 	else_if = {
 		limit = { var:ch_model = 15 }
 		ch_cache_rank_1_model_bucket = { MODEL = developmentalist_junta }
+	}
+	else_if = {
+		limit = { var:ch_model = 16 }
+		ch_cache_rank_1_model_bucket = { MODEL = corpocratic }
 	}
 	else = {
 		ch_cache_rank_1_model_bucket = { MODEL = other }
@@ -1265,6 +1330,7 @@ ch_yearly_global_update = {
 		ch_reset_model_bucket = { MODEL = technocratic }
 		ch_reset_model_bucket = { MODEL = republican }
 		ch_reset_model_bucket = { MODEL = developmentalist_junta }
+		ch_reset_model_bucket = { MODEL = corpocratic }
 		every_country = {
 			ch_add_country_to_model_totals = yes
 		}
@@ -1284,6 +1350,7 @@ ch_yearly_global_update = {
 		ch_finish_model_bucket = { MODEL = technocratic }
 		ch_finish_model_bucket = { MODEL = republican }
 		ch_finish_model_bucket = { MODEL = developmentalist_junta }
+		ch_finish_model_bucket = { MODEL = corpocratic }
 		# The Top Cultural Powers board, now the ranks and models are set.
 		# Each country's benchmark power: of the top five, the one whose share times
 		# its reach into the country is largest (ch_reach_from_src), among those

@@ -219,3 +219,41 @@ pm_political_commissars = {
 		}
 	}
 }
+
+# Regimental Chaplains: the established church in every regiment. Each staffed level counts as a
+# battalion with chaplains, and the country's share of them scales te_regimental_chaplains_ministry.
+# The Ministry of Religion is the unlock; State Religion or a variant is the other half, written as
+# the laws that shut it out, since unlocking_laws takes any one of its list.
+pm_regimental_chaplains = {
+	texture = "gfx/interface/icons/production_method_icons/pm_hq_religious_convocation.dds"
+
+	is_hidden_when_unavailable = yes
+
+	profession_ratio = {
+		soldiers = 85
+		officers = 15
+	}
+	disallowing_laws = {
+		law_warrior_caste
+		law_freedom_of_conscience
+		law_total_separation
+		law_state_atheism
+	}
+	unlocking_laws = {
+		law_ministry_of_religion
+	}
+	building_modifiers = {
+		unscaled = {
+			building_training_rate_add = 50
+		}
+
+		level_scaled = {
+			building_training_rate_add = 20
+		}
+	}
+	country_modifiers = {
+		workforce_scaled = {
+			country_chaplain_battalions_add = 1
+		}
+	}
+}

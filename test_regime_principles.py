@@ -1,6 +1,6 @@
 """The regime principle groups (owner request, 2026-12-18).
 
-docs/systems/mod_systems/power_blocs.md § Regime principles. Eight principle groups, one
+docs/systems/mod_systems/power_blocs.md § Regime principles. Nine principle groups, one
 per family of political model, primary for the Ideological Union and open to every
 identity. A group is adopted only while the bloc's leader counts as its family, and the
 monthly pulse swaps a held principle for the new family's when the leader's model changes.
@@ -12,9 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FAMILIES = ["communist", "socialist", "fascist", "technocratic", "theocratic", "monarchist", "liberal",
-            "authoritarian"]
+            "authoritarian", "corpocratic"]
+# Rare forms of a family's own group (2026-12-24): variant -> the family it takes the place of.
+VARIANTS = {"universal_see": "theocratic", "mandate_of_heaven": "monarchist", "house_of_wisdom": "technocratic"}
+GROUPS = FAMILIES + list(VARIANTS)
 # The classifier's codes (ch_set_political_model's table); 12, Mixed / Other, is in no family.
-MODEL_CODES = set(range(1, 16)) - {12}
+MODEL_CODES = set(range(1, 17)) - {12}
 
 
 def read(rel):
@@ -42,7 +45,7 @@ class RegimePrincipleTests(unittest.TestCase):
         cls.on_actions = read("common/on_actions/te_regime_principle_on_actions.txt")
 
     def test_groups_are_primary_for_the_ideological_union_and_open_to_all(self):
-        for family in FAMILIES:
+        for family in GROUPS:
             body = entry(self.groups, f"principle_group_regime_{family}")
             self.assertIn("primary_for_identity = identity_ideological_union", body)
             self.assertNotIn("unlocking_identity", body, family)
@@ -51,7 +54,7 @@ class RegimePrincipleTests(unittest.TestCase):
                              [f"principle_regime_{family}_{t}" for t in range(1, 6)])
 
     def test_every_tier_is_gated_on_its_own_family(self):
-        for family in FAMILIES:
+        for family in GROUPS:
             for tier in range(1, 6):
                 body = entry(self.principles, f"principle_regime_{family}_{tier}")
                 self.assertIn(f"te_pb_regime_open_{family} = yes", body)
@@ -66,8 +69,40 @@ class RegimePrincipleTests(unittest.TestCase):
             seen += codes
         self.assertEqual(sorted(seen), sorted(MODEL_CODES))
 
+    def test_a_leader_is_in_a_variant_or_its_family_never_both(self):
+        for variant, family in VARIANTS.items():
+            own = entry(self.triggers, f"te_pb_regime_is_{variant}")
+            base = entry(self.triggers, f"te_pb_regime_is_{family}")
+            codes = [set(re.findall(r"var:ch_model \?= (\d+)", b)) for b in (own, base)]
+            self.assertEqual(codes[0], codes[1], variant)
+            self.assertIn(f"NOT = {{ te_pb_regime_is_{variant} = yes }}", base)
+            self.assertRegex(own, r"country_has_state_religion = rel:\w+")
+
+    def test_tianxia_is_an_extra_group_the_leader_picks(self):
+        text = read("common/power_bloc_principles/te_tianxia_principles.txt")
+        for tier in range(1, 6):
+            body = entry(text, f"principle_tianxia_{tier}")
+            self.assertIn("te_pb_tianxia_open = yes", body)
+            self.assertNotIn("member_modifier", body)
+        self.assertNotIn("tianxia", self.on_actions + self.effects)
+        self.assertRegex(entry(self.triggers, "te_pb_tianxia_open"), r"count >= 3\s+is_subject_type = subject_type_protectorate")
+
+    def test_one_switch_hides_the_corpocratic_group(self):
+        first = entry(self.principles, "principle_regime_corpocratic_1")
+        visible = re.search(r"visible = \{(.*?)\}", first, re.S).group(1)
+        self.assertIn("te_corpocratic_model_on = yes", visible)
+
+    def test_the_corpocratic_values_the_owner_settled(self):
+        # The owner, 2026-12-24: +15 points on capitalists' 30% base was "huge", and a private construction
+        # share "would break the construction market system".
+        body = entry(self.principles, "principle_regime_corpocratic_5")
+        self.assertIn("state_capitalists_investment_pool_contribution_add = 0.05", body)
+        for tier in range(1, 6):
+            self.assertNotIn("private_construction_allocation",
+                             entry(self.principles, f"principle_regime_corpocratic_{tier}"))
+
     def test_open_trigger_reads_its_family_and_its_group(self):
-        for family in FAMILIES:
+        for family in GROUPS:
             body = entry(self.triggers, f"te_pb_regime_open_{family}")
             self.assertIn(f"te_pb_regime_is_{family} = yes", body)
             self.assertIn(f"principle_group:principle_group_regime_{family} ", body)
@@ -83,7 +118,7 @@ class RegimePrincipleTests(unittest.TestCase):
                 for k, v in re.findall(r"(\w+) = (\S+)", m.group(1) if m else ""):
                     out[(block, k)] = v
             return out
-        for fam in FAMILIES:
+        for fam in GROUPS:
             below = {}
             for tier in range(1, 6):
                 here = lines(entry(self.principles, f"principle_regime_{fam}_{tier}"))
@@ -107,8 +142,8 @@ class RegimePrincipleTests(unittest.TestCase):
         body = entry(self.on_actions, "te_pb_regime_monthly")
         self.assertLess(body.index("ch_set_political_model = yes"), body.index("te_pb_regime_swap ="))
         calls = set(re.findall(r"te_pb_regime_swap = \{ OLD = (\w+) NEW = (\w+) \}", body))
-        self.assertEqual(calls, {(old, new) for old in FAMILIES for new in FAMILIES if old != new})
-        for new in FAMILIES:
+        self.assertEqual(calls, {(old, new) for old in GROUPS for new in GROUPS if old != new})
+        for new in GROUPS:
             block = body[body.index(f"te_pb_regime_is_{new} = yes"):]
             block = block[:block.index("\t\t\t}")]
             self.assertEqual(set(re.findall(r"NEW = (\w+)", block)), {new})

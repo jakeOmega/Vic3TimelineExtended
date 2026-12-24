@@ -1,4 +1,4 @@
-﻿# Regime principles (owner request, 2026-12-18): eight principle groups, one per
+﻿# Regime principles (owner request, 2026-12-18): nine principle groups, one per
 # family of political model, about the ideology a bloc's leader adheres to. All
 # are primary for the Ideological Union and open to every identity
 # (te_regime_principle_groups.txt). A group can be adopted only while the leader
@@ -1171,6 +1171,589 @@ principle_regime_authoritarian_5 = {
 
 	power_bloc_modifier = {
 		power_bloc_cohesion_add = 30
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### corpocratic
+# Owner, 2026-12-24. Offered while te_corpocratic_model_on (cultural_hegemony_triggers.txt).
+# The capitalists' contribution is in points on a 30% base, so tier V is about a sixth
+# more money. No private construction share: it would break the construction market.
+# Vanilla's Companies icon until its own is rendered (icon_prompts.py).
+
+principle_regime_corpocratic_1 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+		te_corpocratic_model_on = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.1
+		state_capitalists_investment_pool_contribution_add = 0.01
+		state_trade_advantage_mult = 0.04
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_corpocratic_2 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.2
+		state_capitalists_investment_pool_contribution_add = 0.02
+		state_trade_advantage_mult = 0.08
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_3 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.3
+		state_capitalists_investment_pool_contribution_add = 0.03
+		state_trade_advantage_mult = 0.12
+		state_radicals_and_loyalists_from_sol_change_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.04
+		country_firm_favor_price_mult = -0.05
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_4 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.4
+		state_capitalists_investment_pool_contribution_add = 0.04
+		state_trade_advantage_mult = 0.16
+		state_radicals_and_loyalists_from_sol_change_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.07
+		country_firm_favor_price_mult = -0.07
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_5 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.5
+		state_capitalists_investment_pool_contribution_add = 0.05
+		state_trade_advantage_mult = 0.2
+		state_radicals_and_loyalists_from_sol_change_mult = 0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.1
+		country_firm_favor_price_mult = -0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### Variants (2026-12-24): three rare forms of a family's own group. A leader that
+### meets te_pb_regime_is_<variant> takes the variant in place of the family's group,
+### and the monthly pulse swaps between the two as it gains or loses the conditions.
+### Each uses its family's icon.
+
+### universal_see (for theocratic)
+
+principle_regime_universal_see_1 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_universal_see }
+		te_pb_regime_open_universal_see = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		state_conversion_mult = 0.2
+		country_acceptance_state_religion_add = 4
+		country_higher_diplomatic_acceptance_same_religion_bool = yes
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_universal_see_2 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_universal_see }
+		te_pb_regime_open_universal_see = yes
+	}
+
+	member_modifier = {
+		state_conversion_mult = 0.4
+		country_acceptance_state_religion_add = 8
+		country_authority_mult = 0.05
+		country_higher_diplomatic_acceptance_same_religion_bool = yes
+		country_reduced_liberty_desire_same_religion_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_universal_see_3 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_universal_see }
+		te_pb_regime_open_universal_see = yes
+	}
+
+	member_modifier = {
+		state_conversion_mult = 0.6
+		country_acceptance_state_religion_add = 12
+		country_authority_mult = 0.1
+		country_higher_diplomatic_acceptance_same_religion_bool = yes
+		country_reduced_liberty_desire_same_religion_bool = yes
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_universal_see_4 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_universal_see }
+		te_pb_regime_open_universal_see = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		state_conversion_mult = 0.8
+		country_acceptance_state_religion_add = 16
+		country_authority_mult = 0.15
+		country_higher_diplomatic_acceptance_same_religion_bool = yes
+		country_reduced_liberty_desire_same_religion_bool = yes
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_universal_see_5 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_theocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_universal_see }
+		te_pb_regime_open_universal_see = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		state_conversion_mult = 1
+		country_acceptance_state_religion_add = 20
+		country_authority_mult = 0.25
+		country_higher_diplomatic_acceptance_same_religion_bool = yes
+		country_reduced_liberty_desire_same_religion_bool = yes
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_church_and_state_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
+		power_bloc_leader_can_force_state_religion_bool = yes
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### mandate_of_heaven (for monarchist)
+
+principle_regime_mandate_of_heaven_1 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_mandate_of_heaven }
+		te_pb_regime_open_mandate_of_heaven = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		country_legitimacy_base_add = 8
+		country_prestige_mult = 0.05
+		country_bureaucracy_mult = 0.04
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_mandate_of_heaven_2 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_mandate_of_heaven }
+		te_pb_regime_open_mandate_of_heaven = yes
+	}
+
+	member_modifier = {
+		country_legitimacy_base_add = 16
+		country_prestige_mult = 0.1
+		country_bureaucracy_mult = 0.08
+		country_authority_per_subject_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_mandate_of_heaven_3 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_mandate_of_heaven }
+		te_pb_regime_open_mandate_of_heaven = yes
+	}
+
+	member_modifier = {
+		country_legitimacy_base_add = 24
+		country_prestige_mult = 0.15
+		country_bureaucracy_mult = 0.12
+		country_authority_per_subject_add = 8
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_prestige_mult = 0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_mandate_of_heaven_4 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_mandate_of_heaven }
+		te_pb_regime_open_mandate_of_heaven = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_legitimacy_base_add = 32
+		country_prestige_mult = 0.2
+		country_bureaucracy_mult = 0.16
+		country_authority_per_subject_add = 12
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_prestige_mult = 0.2
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_mandate_of_heaven_5 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_monarchist_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_mandate_of_heaven }
+		te_pb_regime_open_mandate_of_heaven = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		country_legitimacy_base_add = 40
+		country_prestige_mult = 0.25
+		country_bureaucracy_mult = 0.2
+		country_authority_per_subject_add = 15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_prestige_mult = 0.3
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### house_of_wisdom (for technocratic)
+
+principle_regime_house_of_wisdom_1 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_house_of_wisdom }
+		te_pb_regime_open_house_of_wisdom = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.05
+		interest_group_ig_devout_approval_add = 1
+		country_bureaucracy_mult = 0.03
+		country_society_tech_research_speed_mult = 0.04
+		country_tech_spread_mult = 0.05
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_house_of_wisdom_2 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_house_of_wisdom }
+		te_pb_regime_open_house_of_wisdom = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.1
+		interest_group_ig_devout_approval_add = 1
+		country_bureaucracy_mult = 0.06
+		country_society_tech_research_speed_mult = 0.08
+		country_tech_spread_mult = 0.1
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_house_of_wisdom_3 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_house_of_wisdom }
+		te_pb_regime_open_house_of_wisdom = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.15
+		interest_group_ig_devout_approval_add = 2
+		country_bureaucracy_mult = 0.09
+		country_society_tech_research_speed_mult = 0.12
+		country_tech_spread_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_house_of_wisdom_4 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_house_of_wisdom }
+		te_pb_regime_open_house_of_wisdom = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.2
+		interest_group_ig_devout_approval_add = 2
+		country_bureaucracy_mult = 0.12
+		country_society_tech_research_speed_mult = 0.16
+		country_tech_spread_mult = 0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_house_of_wisdom_5 = {
+	icon = "gfx/interface/icons/principles_icons/principle_regime_technocratic_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_house_of_wisdom }
+		te_pb_regime_open_house_of_wisdom = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_intelligentsia_pol_str_mult = 0.25
+		interest_group_ig_devout_approval_add = 3
+		country_bureaucracy_mult = 0.15
+		country_society_tech_research_speed_mult = 0.2
+		country_tech_spread_mult = 0.25
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {

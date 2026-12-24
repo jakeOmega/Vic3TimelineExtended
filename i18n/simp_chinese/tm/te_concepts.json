@@ -1023,6 +1023,22 @@
   "en": "The powerful govern as peers, and aristocrats and capitalists hold more of the country's political strength.",
   "zh": "权贵们以平等同侪的身份共同执政，贵族和资本家掌握更多国家的政治力量。"
  },
+ "amendment_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "zh": "元老院共和国"
+ },
+ "amendment_collective_senatorial_republic_desc": {
+  "en": "The great families govern through a senate in Rome, with the army's officers beside them. It stands while the country holds Lazio and keeps its revived Latin.",
+  "zh": "各大家族通过罗马的元老院治理国家，军队军官位列其侧。只要国家持有拉齐奥并保留其复兴的拉丁语，该制度便会存续。"
+ },
+ "amendment_collective_serene_republic": {
+  "en": "Serene Republic",
+  "zh": "尊贵共和国"
+ },
+ "amendment_collective_serene_republic_desc": {
+  "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
+  "zh": "商业世家以同侪身份治理国家，并严密监督他们选出的首脑。只要首都是威尼斯，或是拥有5级商务部的港口，该制度便会存续。"
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "zh": "社区服务替代方案"
@@ -1126,6 +1142,10 @@
  "amendment_langreform_national_focus_desc": {
   "en": "The state language reform concentrates all resources on promoting the national language, accelerating [concept_assimilation] but fueling minority resentment.",
   "zh": "国家语言改革将全部资源集中于推广国语，加速了[concept_assimilation]，但也助长了少数群体的怨恨。"
+ },
+ "amendment_langreform_national_script_desc": {
+  "en": "The language is written in a new script that a child can learn in a season. The old books must be printed again, and the clergy resent it.",
+  "zh": "语言改用一种孩童一个季度就能学会的新文字书写。旧书必须重印，神职人员对此心怀不满。"
  },
  "amendment_langreform_powerful_academy_desc": {
   "en": "A powerful state language academy has been established with authority to regulate terminology, grammar, and orthography.",
@@ -1603,6 +1623,14 @@
   "en": "Applies the effects of the Asset Relief Program banking policy.",
   "zh": "施加资产救助计划这项银行业政策的效果。"
  },
+ "banking_auto_label": {
+  "en": "Interventions",
+  "zh": "干预措施"
+ },
+ "banking_auto_tt": {
+  "en": "#header Interventions#!\\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours.",
+  "zh": "#header 干预措施#!\\n当此项处于#b 自动#!时，我国官员会像AI国家一样选择干预措施。他们每月可以开启或关闭一项工具，并照常支付成本，包括动用国库资金。我们自己开启的工具，他们也可能撤销。在此期间，监管者不会有任何动作。货币政策和事件选择仍由我们决定。"
+ },
  "banking_bail_in_regime_desc": {
   "en": "Applies the effects of the Bail-in Regime banking policy.",
   "zh": "施加自救式处置制度这项银行业政策的效果。"
@@ -2036,12 +2064,12 @@
   "zh": "对外来思想的开放正在激发思想交流，加速研究。"
  },
  "ch_cultural_institute_action_action_notification_break_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "zh": "[INITIATOR_COUNTRY.GetName]已关闭其在[TARGET_COUNTRY.GetName]的文化机构。"
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]已关闭其在[TARGET_COUNTRY.GetName]的[INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]。"
  },
  "ch_cultural_institute_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "zh": "[INITIATOR_COUNTRY.GetName]已在[TARGET_COUNTRY.GetName]开设文化机构。"
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "zh": "[INITIATOR_COUNTRY.GetName]已在[TARGET_COUNTRY.GetName]开设[INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]。"
  },
  "ch_cultural_institute_action_desc": {
   "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
@@ -2423,6 +2451,10 @@
   "en": "The running cost of funding kindred organizations abroad.",
   "zh": "资助海外同类组织的运行成本。"
  },
+ "ch_spv_laureates": {
+  "en": "Home of Laureates",
+  "zh": "获奖者之乡"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "zh": "国家宣传"
@@ -2511,9 +2543,17 @@
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "zh": "艺术领域的[concept_te_luminary]。他们提高所居住国家的$building_group_bg_arts_throughput_add$。"
  },
+ "character_role_te_pioneer_desc": {
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
+  "zh": "凭一项伟大事迹成就的[concept_te_luminary]：一次探险、一次飞行或一次太空任务。他们提高所居住国家的[concept_prestige]，其声望会在十年间逐渐消退。"
+ },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
   "zh": "科学领域的[concept_te_luminary]。他们提高所居住国家的$country_tech_research_speed_mult$。"
+ },
+ "character_role_te_star_desc": {
+  "en": "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in.",
+  "zh": "电影、音乐或体育领域的[concept_te_luminary]。他们提高所居住国家的$country_mass_migration_attraction_mult$和$country_cultural_pull_mult$。"
  },
  "cheaty": {
   "en": "Debug Boost",
@@ -3883,13 +3923,21 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "zh": "当我们的一个地区没有通过陆地与首都相连时，它就与首都分隔。我们直属附属国、我们的宗主国及其其他直属附属国的地区，在此都算作我们的陆地。只有当两个地区都是我国主流文化的[concept_homeland]时，[concept_strait]才会把它们连起来。\\n有两项宽限可连接更多地区。岛屿，即没有陆地边界的地区，在与我们已连接的陆地共享一个海洋节点时相连。当其他国家的地区位于该地区与我们已连接的陆地之间时，该地区也算相连。每项宽限能延伸多远，取决于该地区人民与我们有多接近：\\n• 接近：该民族与我们共有一项[Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')]或[Concept('concept_language_trait','$concept_language_trait_short|q$')]特质。岛屿在任何区域都相连，也可通过这种方式从另一座相连的岛屿相连。其间最多可隔两个地区。\\n• 相关：该民族与我们共有一个传承或语言[Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')]。岛屿在任何区域都相连。其间可隔一个地区。\\n• 疏远：该民族与我们没有共同特质，也没有共同特质组。岛屿只在我国首都所在的战略区域内相连。其间不能隔任何地区。\\n一个地区按其人口超过#v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#!的最不接近的文化来算接近程度。没有这样文化的地区算作疏远。"
  },
+ "concept_skilled_public": {
+  "en": "Skilled Public",
+  "zh": "高技能民众"
+ },
+ "concept_skilled_public_desc": {
+  "en": "A public is skilled when most people share a skill, whatever their jobs. Each of the six [concept_skills] then gives the country one bonus.\\n\\nThe bonus starts where a state's skill passes 1 and is full at 4. The country gets the average over its states, weighted by their workforce. A state above 4 counts no more than one at 4, so a few brilliant cities can't stand in for the rest.\\n\\nThe bonuses change once a year, with the census, and only under the Demographics rule's Full setting.",
+  "zh": "当大多数人无论从事何种工作都共同掌握某项技能时，民众便是高技能的。六项[concept_skills]各自为国家提供一项加成。\\n\\n当一个地区的技能超过1时加成开始生效，达到4时达到满值。国家取各地区按劳动力加权的平均值。超过4的地区只按4计算，因此少数几座人才济济的城市无法代替其他地区。\\n\\n加成每年随人口普查更新一次，且仅在人口统计规则设为“完整”时生效。"
+ },
  "concept_skills": {
   "en": "Skills",
   "zh": "技能"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
-  "zh": "技能衡量一个地区的人民会做什么。人口普查记录六项技能：人文、科学、机械、手工艺、商业和指挥。技能值为1，是从事普通工作、被接纳、识字且生活宽裕的人所达到的水平。\\n\\n识字率和财富决定每项技能趋向的水平。学校和政府部门能提高它。每项技能每年只向该水平移动一点，因为人们大多在开始工作之前学习。\\n\\n掌握技能的人也会迁移。前往其他地区或国家的人会把技能一并带走。\\n\\n一个地区的技能决定其各职业的[concept_trained_workforce]。"
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "zh": "技能衡量一个地区的人民会做什么。人口普查记录六项技能：人文、科学、机械、手工艺、商业和指挥。从事普通工作、被接纳、识字且生活宽裕的人，大多数技能大约能达到1。\\n\\n识字率和财富决定每项技能趋向的水平。学校和政府部门能提高它。每项技能每年只向该水平移动一点，因为人们大多在开始工作之前学习。\\n\\n掌握技能的人也会迁移。前往其他地区或国家的人会把技能一并带走。\\n\\n一个地区的技能决定其各职业的[concept_trained_workforce]。大多数人共同掌握的技能还会为国家带来[concept_skilled_public]的加成。"
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4176,16 +4224,16 @@
   "zh": "每周，建造队列对其已排队的每一级，最多可使用一周的最大进度。政府的购买和私人投资者的购买各自受其所在队列的数值限制，因此购买超过该数值不会有额外花费，建造暂停时则什么都不会购买。"
  },
  "concept_te_lum_appeal_desc": {
-  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
-  "zh": "吸引力是一个国家对某位[concept_te_luminary]的合适程度，范围为0到100。起始值为40。\\n\\n以下因素会提高它：该国在其领域的实力、较高的平均[concept_sol]、共同的语言，以及与其现居国的联系。对其文化接纳度低、言论自由受限和战争会降低它。\\n\\n赢得[concept_te_world_prize]会提高其他所有国家对其的吸引力。\\n\\n名家有时会公开表态。他们十年内都记得现居国的回应。\\n\\n按移民法无法入境的国家对他们没有吸引力。"
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "zh": "吸引力是一个国家对某位[concept_te_luminary]的合适程度，范围为0到100。起始值为40。\\n\\n以下因素会提高它：该国在其领域的实力、较高的平均[concept_sol]、共同的语言，以及与其现居国的联系。对其文化接纳度低、言论自由受限和战争会降低它。\\n\\n对明星而言，其领域和[concept_sol]的分量更重，言论自由的分量较轻。$law_proportional_taxation$和$law_graduated_taxation$会让明星却步。对先驱而言，故土纽带按两倍计算，且没有领域可比。\\n\\n赢得[concept_te_world_prize]会提高其他所有国家对其的吸引力。\\n\\n名家有时会公开表态。他们十年内都记得现居国的回应。\\n\\n按移民法无法入境的国家对他们没有吸引力。"
  },
  "concept_te_luminary": {
   "en": "Luminary",
   "zh": "名家"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "zh": "名家是成名的科学家或艺术家。科学家为其现居国提供#P +5%#! $country_tech_research_speed_mult$，艺术家提供#P +5%#! $building_group_bg_arts_throughput_add$。赢得[concept_te_world_prize]使该加成翻倍。\\n\\n学校完善的国家更常出现名家。当另一国的[concept_te_lum_appeal]连续一年高于本国时，名家便移居国外。他们在一个国家的头两年内不会开始离开。时间线扩展窗口的“国家”标签页列出我国的名家，以及什么能留住他们。"
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "zh": "名家是已经成名的科学家、艺术家、明星或先驱。科学家为其现居国提供#P +5%#! $country_tech_research_speed_mult$，艺术家提供#P +5%#! $building_group_bg_arts_throughput_add$。赢得[concept_te_world_prize]使该加成翻倍。明星提供#P +3%#! $country_mass_migration_attraction_mult$和#P +3%#! $country_cultural_pull_mult$。先驱提供#P +5%#! [concept_prestige]，在十年间逐渐降至#P +1%#!，宇航员还提供#P +3%#! $country_space_race_progress_mult$。\\n\\n学校完善的国家更常出现科学家和艺术家。一国拥有$film$后便会出现电影明星、歌手和运动员，生活优裕的人越多，出现得越频繁。运动员在十年后退役。一项伟大事迹造就一位先驱：一次探险、一次飞行或一次载人太空任务。当另一国的[concept_te_lum_appeal]连续一年高于本国时，名家便移居国外。他们在一个国家的头两年内不会开始离开。时间线扩展窗口的“国家”标签页列出我国的名家，以及什么能留住他们。"
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -7443,6 +7491,30 @@
   "en": "A closed council of the powerful governs as equals. Its Syndic presides over its sittings but commands no one.",
   "zh": "一个由权贵组成的封闭议事会以平等身份治理国家。其总管主持会议，但不指挥任何人。"
  },
+ "gov_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "zh": "元老院共和国"
+ },
+ "gov_collective_senatorial_republic_desc": {
+  "en": "The great families sit in a senate in Rome and debate in Latin. The Consul leads the government on their behalf.",
+  "zh": "各大家族在罗马的元老院中就座，用拉丁语辩论。执政官代表他们领导政府。"
+ },
+ "gov_collective_serene_republic": {
+  "en": "Serene Republic",
+  "zh": "尊贵共和国"
+ },
+ "gov_collective_serene_republic_desc": {
+  "en": "The port's merchant houses govern as peers. The First Syndic they elect answers to them for every decision.",
+  "zh": "港口的商业世家以同侪身份治理国家。他们选出的首席总管的每项决定都要向他们负责。"
+ },
+ "gov_collective_serene_republic_venice": {
+  "en": "Serene Republic",
+  "zh": "尊贵共和国"
+ },
+ "gov_collective_serene_republic_venice_desc": {
+  "en": "The merchant houses of Venice elect a Doge, whose every letter their councils may open.",
+  "zh": "威尼斯的商业世家选出一位总督，总督的每一封信函都可由他们的议事会拆阅。"
+ },
  "gov_corporate_state_autocracy_desc": {
   "en": "An authoritarian regime where the state is governed with the direct influence of a powerful corporate elite. The autocrat and corporate leaders work closely, with the autocrat wielding ultimate power while relying on corporations to maintain economic control and enforce social order.",
   "zh": "一种威权政体，国家在强大的企业精英的直接影响下治理。独裁者与企业领袖密切合作，独裁者掌握最终权力，同时依靠企业维持经济控制和社会秩序。"
@@ -7502,6 +7574,14 @@
  "gov_te_byz_social_basileia_fascist_desc": {
   "en": "$gov_social_monarchy_fascist_desc1$ A [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] or [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] is Head of State, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
   "zh": "$gov_social_monarchy_fascist_desc1$[Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')]或[Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')]是国家元首，$gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_machine_oracle_desc": {
+  "en": "The algorithm governs and the clergy tend it. The Oracle reads out its decisions, and the faithful take them as holy.",
+  "zh": "算法统治国家，神职人员照管它。神谕者宣读它的决定，信徒奉之为神圣。"
+ },
+ "gov_te_machine_oracle_republic_desc": {
+  "en": "The algorithm governs a republic that worships it. The elected Oracle reads out its decisions to the faithful.",
+  "zh": "算法统治着一个崇拜它的共和国。民选的神谕者向信徒宣读它的决定。"
  },
  "government_systems_breached_modifier_desc": {
   "en": "Hackers have broken into government systems and published what they found, an embarrassment no response can undo.",
@@ -10320,8 +10400,8 @@
   "zh": "[SOURCE_COUNTRY.GetNameNoFormatting]境内的[TARGET_COUNTRY.GetAdjectiveNoFormatting]文化人群将被迁往[TARGET_COUNTRY.GetNameNoFormatting]"
  },
  "population_transfer_desc": {
-  "en": "An agreement to transfer all primary culture populations of one country currently residing in another back to their [concept_homeland], dispersed among existing states.",
-  "zh": "一国的所有主流文化人群，目前居住在另一国境内的，将被迁回其[concept_homeland]，并分散安置到现有地区之中。"
+  "en": "An agreement to transfer some or all of one country's primary culture populations currently residing in another back to their [concept_homeland], dispersed among existing states.",
+  "zh": "一项协议，将一国目前居住在另一国境内的部分或全部主流文化人口迁回其[concept_homeland]，并分散安置到现有地区之中。"
  },
  "population_transfer_disruption": {
   "en": "Population Transfer Disruption",
@@ -10332,8 +10412,8 @@
   "zh": "人口迁移协议下的大规模人员流动加重了行政负担，并使民众不安。"
  },
  "population_transfer_effects_desc": {
-  "en": "• Moves every pop of the target country's primary cultures from the source country to the target country, however well accepted it is there.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
-  "zh": "• 将目标国主流文化的每一个人群从来源国迁往目标国，无论他们在当地多么被接纳。\\n• 两国共同的主流文化不在此列。\\n• 两国都会遭受持续5年并逐渐消退的扰乱，程度取决于迁移人口占其人口的比例：降低[concept_bureaucracy]和[concept_legitimacy]，并因征服而产生更多[Concept('concept_radical', '激进派')]。\\n• 在条约批准时一次性执行的效果。"
+  "en": "• Moves pops of the target country's primary cultures from the source country to the target country, however well accepted they are there. The treaty sets the share, from #v 10%#! to #v 100%#!.\\n• Moves at most as many people as already live in the target country.\\n• If not everyone goes, each pop sends the same share and slaves stay.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
+  "zh": "• 将目标国主流文化的人群从来源国迁往目标国，无论他们在当地多么被接纳。条约设定迁移比例，从#v 10%#!到#v 100%#!。\\n• 迁移人数最多不超过目标国现有的居住人口。\\n• 如果并非全部迁移，每个人群迁出相同比例，奴隶留下。\\n• 两国共同的主流文化不在此列。\\n• 两国都会遭受持续5年并逐渐消退的扰乱，程度取决于迁移人口占其人口的比例：降低[concept_bureaucracy]和[concept_legitimacy]，并因征服而产生更多[Concept('concept_radical', '激进派')]。\\n• 在条约批准时一次性执行的效果。"
  },
  "population_transfer_neglect_modifier_desc": {
   "en": "Transferred populations have been left to fend for themselves, breeding resentment.",
@@ -11491,6 +11571,550 @@
   "en": "Slavic Union",
   "zh": "斯拉夫联盟"
  },
+ "sn_te_akula": {
+  "en": "Akula",
+  "zh": "鲨鱼"
+ },
+ "sn_te_alsace": {
+  "en": "Alsace",
+  "zh": "阿尔萨斯"
+ },
+ "sn_te_amazonas": {
+  "en": "Amazonas",
+  "zh": "亚马孙"
+ },
+ "sn_te_ambush": {
+  "en": "Ambush",
+  "zh": "伏击"
+ },
+ "sn_te_amethyste": {
+  "en": "Améthyste",
+  "zh": "紫水晶"
+ },
+ "sn_te_anhui": {
+  "en": "Anhui",
+  "zh": "安徽"
+ },
+ "sn_te_argonauta": {
+  "en": "Argonauta",
+  "zh": "船蛸"
+ },
+ "sn_te_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "zh": "阿尔汉格尔斯克"
+ },
+ "sn_te_arromanches": {
+  "en": "Arromanches",
+  "zh": "阿罗芒什"
+ },
+ "sn_te_artful": {
+  "en": "Artful",
+  "zh": "机敏"
+ },
+ "sn_te_astute": {
+  "en": "Astute",
+  "zh": "机智"
+ },
+ "sn_te_atlantico": {
+  "en": "Atlântico",
+  "zh": "大西洋"
+ },
+ "sn_te_bahia": {
+  "en": "Bahia",
+  "zh": "巴伊亚"
+ },
+ "sn_te_baku": {
+  "en": "Baku",
+  "zh": "巴库"
+ },
+ "sn_te_barb": {
+  "en": "Barb",
+  "zh": "鲃鱼"
+ },
+ "sn_te_barbarigo": {
+  "en": "Barbarigo",
+  "zh": "巴巴里戈"
+ },
+ "sn_te_barracuda": {
+  "en": "Barracuda",
+  "zh": "梭鱼"
+ },
+ "sn_te_bars": {
+  "en": "Bars",
+  "zh": "雪豹"
+ },
+ "sn_te_bearn": {
+  "en": "Béarn",
+  "zh": "贝阿恩"
+ },
+ "sn_te_bennington": {
+  "en": "Bennington",
+  "zh": "本宁顿"
+ },
+ "sn_te_bismarck": {
+  "en": "Bismarck",
+  "zh": "俾斯麦"
+ },
+ "sn_te_bourgogne": {
+  "en": "Bourgogne",
+  "zh": "勃艮第"
+ },
+ "sn_te_bretagne": {
+  "en": "Bretagne",
+  "zh": "布列塔尼"
+ },
+ "sn_te_bulwark": {
+  "en": "Bulwark",
+  "zh": "壁垒"
+ },
+ "sn_te_casabianca": {
+  "en": "Casabianca",
+  "zh": "卡萨比安卡"
+ },
+ "sn_te_charlemagne": {
+  "en": "Charlemagne",
+  "zh": "查理曼"
+ },
+ "sn_te_colbert": {
+  "en": "Colbert",
+  "zh": "科尔贝尔"
+ },
+ "sn_te_dandolo": {
+  "en": "Dandolo",
+  "zh": "丹多洛"
+ },
+ "sn_te_dauphin": {
+  "en": "Dauphin",
+  "zh": "王太子"
+ },
+ "sn_te_dedalo": {
+  "en": "Dédalo",
+  "zh": "代达罗斯"
+ },
+ "sn_te_dixmude": {
+  "en": "Dixmude",
+  "zh": "迪克斯梅德"
+ },
+ "sn_te_dunkerque": {
+  "en": "Dunkerque",
+  "zh": "敦刻尔克"
+ },
+ "sn_te_elbe": {
+  "en": "Elbe",
+  "zh": "易北"
+ },
+ "sn_te_emeraude": {
+  "en": "Émeraude",
+  "zh": "祖母绿"
+ },
+ "sn_te_foca": {
+  "en": "Foca",
+  "zh": "海豹"
+ },
+ "sn_te_fujian": {
+  "en": "Fujian",
+  "zh": "福建"
+ },
+ "sn_te_gato": {
+  "en": "Gato",
+  "zh": "猫鲨"
+ },
+ "sn_te_gepard": {
+  "en": "Gepard",
+  "zh": "猎豹"
+ },
+ "sn_te_germania": {
+  "en": "Germania",
+  "zh": "日耳曼尼亚"
+ },
+ "sn_te_glory": {
+  "en": "Glory",
+  "zh": "光荣"
+ },
+ "sn_te_grayling": {
+  "en": "Grayling",
+  "zh": "茴鱼"
+ },
+ "sn_te_guangdong": {
+  "en": "Guangdong",
+  "zh": "广东"
+ },
+ "sn_te_guangxi": {
+  "en": "Guangxi",
+  "zh": "广西"
+ },
+ "sn_te_hakuryu": {
+  "en": "Hakuryū",
+  "zh": "白龙"
+ },
+ "sn_te_halibut": {
+  "en": "Halibut",
+  "zh": "大比目鱼"
+ },
+ "sn_te_hancock": {
+  "en": "Hancock",
+  "zh": "汉科克"
+ },
+ "sn_te_hebei": {
+  "en": "Hebei",
+  "zh": "河北"
+ },
+ "sn_te_henan": {
+  "en": "Henan",
+  "zh": "河南"
+ },
+ "sn_te_hubei": {
+  "en": "Hubei",
+  "zh": "湖北"
+ },
+ "sn_te_hunan": {
+  "en": "Hunan",
+  "zh": "湖南"
+ },
+ "sn_te_indomitable": {
+  "en": "Indomitable",
+  "zh": "不屈"
+ },
+ "sn_te_isoshio": {
+  "en": "Isoshio",
+  "zh": "矶潮"
+ },
+ "sn_te_jade": {
+  "en": "Jade",
+  "zh": "翡翠"
+ },
+ "sn_te_jalea": {
+  "en": "Jalea",
+  "zh": "水母"
+ },
+ "sn_te_jiangsu": {
+  "en": "Jiangsu",
+  "zh": "江苏"
+ },
+ "sn_te_jinryu": {
+  "en": "Jinryū",
+  "zh": "仁龙"
+ },
+ "sn_te_karp": {
+  "en": "Karp",
+  "zh": "鲤鱼"
+ },
+ "sn_te_kenryu": {
+  "en": "Kenryū",
+  "zh": "剑龙"
+ },
+ "sn_te_kiev": {
+  "en": "Kiev",
+  "zh": "基辅"
+ },
+ "sn_te_kokuryu": {
+  "en": "Kokuryū",
+  "zh": "黑龙"
+ },
+ "sn_te_lexington": {
+  "en": "Lexington",
+  "zh": "列克星敦"
+ },
+ "sn_te_liaoning": {
+  "en": "Liaoning",
+  "zh": "辽宁"
+ },
+ "sn_te_makishio": {
+  "en": "Makishio",
+  "zh": "卷潮"
+ },
+ "sn_te_marlin": {
+  "en": "Marlin",
+  "zh": "马林鱼"
+ },
+ "sn_te_marsouin": {
+  "en": "Marsouin",
+  "zh": "鼠海豚"
+ },
+ "sn_te_minsk": {
+  "en": "Minsk",
+  "zh": "明斯克"
+ },
+ "sn_te_mocenigo": {
+  "en": "Mocenigo",
+  "zh": "莫切尼戈"
+ },
+ "sn_te_mochishio": {
+  "en": "Mochishio",
+  "zh": "望潮"
+ },
+ "sn_te_morosini": {
+  "en": "Morosini",
+  "zh": "莫罗西尼"
+ },
+ "sn_te_morzh": {
+  "en": "Morzh",
+  "zh": "海象"
+ },
+ "sn_te_moskva": {
+  "en": "Moskva",
+  "zh": "莫斯科"
+ },
+ "sn_te_narushio": {
+  "en": "Narushio",
+  "zh": "鸣潮"
+ },
+ "sn_te_narval": {
+  "en": "Narval",
+  "zh": "独角鲸"
+ },
+ "sn_te_narvalo": {
+  "en": "Narvalo",
+  "zh": "独角鲸"
+ },
+ "sn_te_normandie": {
+  "en": "Normandie",
+  "zh": "诺曼底"
+ },
+ "sn_te_novorossiysk": {
+  "en": "Novorossiysk",
+  "zh": "新罗西斯克"
+ },
+ "sn_te_oriskany": {
+  "en": "Oriskany",
+  "zh": "奥里斯卡尼"
+ },
+ "sn_te_oryu": {
+  "en": "Ōryū",
+  "zh": "凰龙"
+ },
+ "sn_te_osetr": {
+  "en": "Osetr",
+  "zh": "鲟鱼"
+ },
+ "sn_te_otaria": {
+  "en": "Otaria",
+  "zh": "海狮"
+ },
+ "sn_te_pargo": {
+  "en": "Pargo",
+  "zh": "笛鲷"
+ },
+ "sn_te_pelayo": {
+  "en": "Pelayo",
+  "zh": "佩拉约"
+ },
+ "sn_te_perle": {
+  "en": "Perle",
+  "zh": "珍珠"
+ },
+ "sn_te_permit": {
+  "en": "Permit",
+  "zh": "大西洋鲳鲹"
+ },
+ "sn_te_pernambuco": {
+  "en": "Pernambuco",
+  "zh": "伯南布哥"
+ },
+ "sn_te_plunger": {
+  "en": "Plunger",
+  "zh": "潜水者"
+ },
+ "sn_te_potsdam": {
+  "en": "Potsdam",
+  "zh": "波茨坦"
+ },
+ "sn_te_princeton": {
+  "en": "Princeton",
+  "zh": "普林斯顿"
+ },
+ "sn_te_provence": {
+  "en": "Provence",
+  "zh": "普罗旺斯"
+ },
+ "sn_te_puma": {
+  "en": "Puma",
+  "zh": "美洲狮"
+ },
+ "sn_te_requin": {
+  "en": "Requin",
+  "zh": "鲨鱼"
+ },
+ "sn_te_riachuelo": {
+  "en": "Riachuelo",
+  "zh": "里亚丘埃洛"
+ },
+ "sn_te_richelieu": {
+  "en": "Richelieu",
+  "zh": "黎塞留"
+ },
+ "sn_te_rubis": {
+  "en": "Rubis",
+  "zh": "红宝石"
+ },
+ "sn_te_rys": {
+  "en": "Rys",
+  "zh": "猞猁"
+ },
+ "sn_te_salpa": {
+  "en": "Salpa",
+  "zh": "樽海鞘"
+ },
+ "sn_te_saphir": {
+  "en": "Saphir",
+  "zh": "蓝宝石"
+ },
+ "sn_te_saratoga": {
+  "en": "Saratoga",
+  "zh": "萨拉托加"
+ },
+ "sn_te_seiryu": {
+  "en": "Seiryū",
+  "zh": "青龙"
+ },
+ "sn_te_sekiryu": {
+  "en": "Sekiryū",
+  "zh": "赤龙"
+ },
+ "sn_te_setoshio": {
+  "en": "Setoshio",
+  "zh": "濑户潮"
+ },
+ "sn_te_seydlitz": {
+  "en": "Seydlitz",
+  "zh": "塞德利茨"
+ },
+ "sn_te_shandong": {
+  "en": "Shandong",
+  "zh": "山东"
+ },
+ "sn_te_shoryu": {
+  "en": "Shōryū",
+  "zh": "翔龙"
+ },
+ "sn_te_sichuan": {
+  "en": "Sichuan",
+  "zh": "四川"
+ },
+ "sn_te_skipjack": {
+  "en": "Skipjack",
+  "zh": "鲣鱼"
+ },
+ "sn_te_sovereign": {
+  "en": "Sovereign",
+  "zh": "君权"
+ },
+ "sn_te_squalo": {
+  "en": "Squalo",
+  "zh": "鲨鱼"
+ },
+ "sn_te_sterlyad": {
+  "en": "Sterlyad",
+  "zh": "小体鲟"
+ },
+ "sn_te_takashio": {
+  "en": "Takashio",
+  "zh": "高潮"
+ },
+ "sn_te_talent": {
+  "en": "Talent",
+  "zh": "天才"
+ },
+ "sn_te_tang": {
+  "en": "Tang",
+  "zh": "刺尾鱼"
+ },
+ "sn_te_tautog": {
+  "en": "Tautog",
+  "zh": "黑鱼"
+ },
+ "sn_te_tbilisi": {
+  "en": "Tbilisi",
+  "zh": "第比利斯"
+ },
+ "sn_te_thresher": {
+  "en": "Thresher",
+  "zh": "长尾鲨"
+ },
+ "sn_te_ticonderoga": {
+  "en": "Ticonderoga",
+  "zh": "提康德罗加"
+ },
+ "sn_te_tigr": {
+  "en": "Tigr",
+  "zh": "老虎"
+ },
+ "sn_te_tiradentes": {
+  "en": "Tiradentes",
+  "zh": "蒂拉登特斯"
+ },
+ "sn_te_tireless": {
+  "en": "Tireless",
+  "zh": "不倦"
+ },
+ "sn_te_toryu": {
+  "en": "Tōryū",
+  "zh": "斗龙"
+ },
+ "sn_te_tricheco": {
+  "en": "Tricheco",
+  "zh": "海象"
+ },
+ "sn_te_trout": {
+  "en": "Trout",
+  "zh": "鳟鱼"
+ },
+ "sn_te_uzushio": {
+  "en": "Uzushio",
+  "zh": "涡潮"
+ },
+ "sn_te_varyag": {
+  "en": "Varyag",
+  "zh": "瓦良格"
+ },
+ "sn_te_velella": {
+  "en": "Velella",
+  "zh": "帆水母"
+ },
+ "sn_te_vepr": {
+  "en": "Vepr",
+  "zh": "野猪"
+ },
+ "sn_te_vladivostok": {
+  "en": "Vladivostok",
+  "zh": "符拉迪沃斯托克"
+ },
+ "sn_te_volk": {
+  "en": "Volk",
+  "zh": "狼"
+ },
+ "sn_te_wahoo": {
+  "en": "Wahoo",
+  "zh": "刺鲅"
+ },
+ "sn_te_wasp": {
+  "en": "Wasp",
+  "zh": "胡蜂"
+ },
+ "sn_te_weser": {
+  "en": "Weser",
+  "zh": "威悉"
+ },
+ "sn_te_yaeshio": {
+  "en": "Yaeshio",
+  "zh": "八重潮"
+ },
+ "sn_te_yorktown": {
+  "en": "Yorktown",
+  "zh": "约克城"
+ },
+ "sn_te_yunnan": {
+  "en": "Yunnan",
+  "zh": "云南"
+ },
+ "sn_te_zhejiang": {
+  "en": "Zhejiang",
+  "zh": "浙江"
+ },
+ "sn_te_zuiryu": {
+  "en": "Zuiryū",
+  "zh": "瑞龙"
+ },
  "social_media_regulation_modifier_desc": {
   "en": "Social media regulation reduces youth mental health harm.",
   "zh": "社交媒体监管减少了对青少年心理健康的伤害。"
@@ -12260,8 +12884,8 @@
   "zh": "火星登陆已实现"
  },
  "sr_mars_landing_desc": {
-  "en": "Our astronauts have set foot on Mars: humanity's reach now extends to another planet.",
-  "zh": "我们的宇航员已踏上火星：人类的足迹如今延伸到了另一颗行星。"
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have set foot on Mars: humanity's reach now extends to another planet.",
+  "zh": "我们的[GetPlayer.GetCustom('te_crew_word_plural')]已踏上火星：人类的足迹如今延伸到了另一颗行星。"
  },
  "sr_mars_orbital_first_desc": {
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
@@ -12356,8 +12980,8 @@
   "zh": "月球登陆已实现"
  },
  "sr_moon_landing_desc": {
-  "en": "Our astronauts have walked on the Moon.",
-  "zh": "我们的宇航员已在月球上行走。"
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
+  "zh": "我们的[GetPlayer.GetCustom('te_crew_word_plural')]已在月球上行走。"
  },
  "sr_offworld_population": {
   "en": "Off-World Population",
@@ -12371,25 +12995,21 @@
   "en": "Orbital Flight Achieved",
   "zh": "轨道飞行已实现"
  },
- "sr_orbital_civilian_astronaut_desc": {
-  "en": "Our first astronaut was a civilian volunteer, inspiring the public and boosting cultural influence.",
-  "zh": "我们的第一位宇航员是平民志愿者，鼓舞了公众，也提升了文化影响力。"
- },
  "sr_orbital_desc": {
   "en": "We have achieved orbital flight, marking a major step in our space program.",
   "zh": "我们已实现轨道飞行，这是太空计划的一大步。"
  },
  "sr_orbital_military_pilot_desc": {
-  "en": "Our first astronaut was a military test pilot, advancing military technology and influence.",
-  "zh": "我们的第一位宇航员是军方试飞员，推进了军事技术和影响力。"
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
+  "zh": "我们的第一位[GetPlayer.GetCustom('te_crew_word')]是军方试飞员，推进了军事技术和影响力。"
  },
  "sr_orbital_scientist": {
-  "en": "Scientist-Astronaut Pioneer",
-  "zh": "科学家宇航员先驱"
+  "en": "Scientist Pioneer",
+  "zh": "科学家先驱"
  },
  "sr_orbital_scientist_desc": {
-  "en": "Our first astronaut was a scientist, accelerating research breakthroughs from orbit.",
-  "zh": "我们的第一位宇航员是科学家，加快了来自轨道的研究突破。"
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a scientist, accelerating research breakthroughs from orbit.",
+  "zh": "我们的第一位[GetPlayer.GetCustom('te_crew_word')]是科学家，加快了来自轨道的研究突破。"
  },
  "sr_orbital_superiority": {
   "en": "Orbital Superiority",
@@ -12572,8 +13192,8 @@
   "zh": "太空行走直播"
  },
  "sr_spacewalk_broadcast_desc": {
-  "en": "The whole country watched our astronaut walk in space.",
-  "zh": "全国观看了我们的宇航员在太空中行走。"
+  "en": "The whole country watched our [GetPlayer.GetCustom('te_crew_word')] walk in space.",
+  "zh": "全国观看了我们的[GetPlayer.GetCustom('te_crew_word')]在太空中行走。"
  },
  "sr_spacewalk_experiments": {
   "en": "Experiments in Open Space",
@@ -13527,6 +14147,10 @@
   "en": "The new congregations answer to nobody, the government included.",
   "zh": "新的会众不听命于任何人，包括政府。"
  },
+ "te_cr_hallowed_ground_desc": {
+  "en": "Most of the country has settled into the faith we founded, and the faith holds the land its name comes from.",
+  "zh": "国内大多数人已皈依我们创立的信仰，而该信仰持有其名称所源自的土地。"
+ },
  "te_cr_hierarchy_spurned_desc": {
   "en": "The senior clergy offered us terms and we turned them down.",
   "zh": "高级教士向我们提出条件，被我们拒绝了。"
@@ -13606,6 +14230,10 @@
  "te_cr_revelation_doubted_desc": {
   "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
   "zh": "我们的统治者声称得到启示，而国内许多人还不相信。"
+ },
+ "te_cr_royal_supremacy_desc": {
+  "en": "The crown is the head of the church, and the title passes to the heir with it.",
+  "zh": "君主是教会的首脑，这一头衔随王位传给继承人。"
  },
  "te_cr_second_vision_desc": {
   "en": "Many people think this ruler’s second vision came when the government needed one.",
@@ -14259,6 +14887,10 @@
   "en": "The artists living here fill our theaters, galleries and bookshops.",
   "zh": "居住在这里的艺术家让我们的剧院、画廊和书店熠熠生辉。"
  },
+ "te_lum_astronauts": {
+  "en": "Resident Astronauts",
+  "zh": "常住宇航员"
+ },
  "te_lum_find": {
   "en": "Find Talent Abroad",
   "zh": "到海外物色人才"
@@ -14287,6 +14919,10 @@
   "en": "Living Here",
   "zh": "居住在本国"
  },
+ "te_lum_pioneers": {
+  "en": "Resident Pioneers",
+  "zh": "常住先驱"
+ },
  "te_lum_scientists": {
   "en": "Resident Scientists",
   "zh": "常驻科学家"
@@ -14294,6 +14930,10 @@
  "te_lum_scientists_desc": {
   "en": "The scientists living here teach, publish and draw students.",
   "zh": "居住在这里的科学家授课、发表著述并吸引学生。"
+ },
+ "te_lum_stand_absent_desc": {
+  "en": "The hosts' best athlete stayed at home.",
+  "zh": "主办国的最佳运动员留在了家中。"
  },
  "te_lum_stand_backed_desc": {
   "en": "A famous scientist has the government's backing in asking for the bomb.",
@@ -14306,6 +14946,10 @@
  "te_lum_stand_endorsed_desc": {
   "en": "A scientist who speaks for this movement holds an official post.",
   "zh": "一位为这一运动发声的科学家担任官方职务。"
+ },
+ "te_lum_stand_excused_desc": {
+  "en": "A star was excused from the draft.",
+  "zh": "一位明星获准免服兵役。"
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -14326,6 +14970,18 @@
  "te_lum_stand_respected_desc": {
   "en": "Someone admired for their work speaks for this movement.",
   "zh": "一位因其成就而受人敬仰的人为这一运动发声。"
+ },
+ "te_lum_stand_tour_desc": {
+  "en": "A star performs for the troops.",
+  "zh": "一位明星为部队献演。"
+ },
+ "te_lum_stars": {
+  "en": "Resident Stars",
+  "zh": "常住明星"
+ },
+ "te_lum_stars_desc": {
+  "en": "The film stars, singers and athletes who live here are known abroad.",
+  "zh": "居住在此的电影明星、歌手和运动员享誉海外。"
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",

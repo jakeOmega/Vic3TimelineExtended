@@ -75,6 +75,13 @@ is `te_lum_b_pio`, laid as `te_lum_pioneers`, 1% a point. Each astronaut adds +3
 **The overview** names the deeds open to the country (`te_lum_deed_*`), which repeat the `is_shown` of vanilla's
 expedition decisions: check them when vanilla changes those.
 
+## Chief Physicist
+
+A physicist (job 1) who isn't a pacifist or a humanitarian (`te_lum_would_build`) adds `te_lum_chief_physicist`, +5% nuclear
+program progress, while the program is funded and running (`nuclear_program_is_proliferating`). `te_lum_b_phys` counts
+as the other bonuses do, a Kept In one half and a laureate two, and is capped at 2. It goes when they leave. The Nuclear
+tab's foreign line takes it out of its figure (`nuclear_program_display_aid_bonus`).
+
 ## Appeal and Leaving
 
 `te_lum_appeal` is a country-scope value that reads `scope:te_lum_c`: 40, plus

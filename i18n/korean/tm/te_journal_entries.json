@@ -244,8 +244,8 @@
   "ko": "기술관료주의"
  },
  "je_ch_ov_model_tt": {
-  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
-  "ko": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\n세계 문화 점유율: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n이 모델을 택한 국가: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n해외에 미는 힘: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
+  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
+  "ko": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\n세계 문화 점유율: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\n이 모델을 택한 국가: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\n해외에 미는 힘: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
  },
  "je_ch_ov_prog_funding": {
   "en": "Funding [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0] / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]",
@@ -376,8 +376,8 @@
   "ko": "#title 문화 르네상스#!\\n5년 동안 [concept_foreign_cultural_benchmark]로 인한 정통성 손실이 절반이 되고, [concept_ch_establishment]가 두 배 빠르게 오릅니다.\\n[concept_ch_soft_power] #v 250#!이 듭니다."
  },
  "je_ch_softpower_institutes": {
-  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "ko": "해외 [Concept('concept_ch_institute','문화원')]: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! / #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "ko": "해외 [Country.GetCustom('te_cultural_institute_name')]: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! / #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
  },
  "je_ch_softpower_institutes_tt": {
   "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
@@ -4092,24 +4092,24 @@
   "ko": "궤도 진입 체계의 시험에 박차를 가하고 있다. 사람을 궤도에 올리기 위한 경쟁이 시작되었다."
  },
  "je_space_race_orbital_status_civilian": {
-  "en": "#bold Astronaut:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
-  "ko": "#bold 우주비행사:#! 민간 지원자\\n우리의 첫 궤도 임무에는 민간인이 탑승하여, 우주가 인류 모두의 것임을 보여줄 것입니다."
+  "en": "#bold Crew:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
+  "ko": "#bold 승무원:#! 민간 지원자\\n우리의 첫 궤도 임무에는 민간인이 탑승하여, 우주가 인류 모두의 것임을 보여줄 것입니다."
  },
  "je_space_race_orbital_status_default": {
   "en": "With suborbital flight mastered, we now set our sights on a full orbital mission.",
   "ko": "준궤도 비행을 익힌 우리는 이제 본격적인 궤도 임무로 눈을 돌린다."
  },
  "je_space_race_orbital_status_military": {
-  "en": "#bold Astronaut:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
-  "ko": "#bold 우주비행사:#! 군 시험 비행 조종사\\n군 조종사가 정밀함과 규율을 바탕으로 우리의 첫 궤도 임무를 수행합니다."
+  "en": "#bold Crew:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
+  "ko": "#bold 승무원:#! 군 시험 비행 조종사\\n군 조종사가 정밀함과 규율을 바탕으로 우리의 첫 궤도 임무를 수행합니다."
  },
  "je_space_race_orbital_status_safe": {
   "en": "Methodical testing of heat shields, life support, and orbital mechanics. Each step carefully validated.",
   "ko": "방열판, 생명 유지 장치, 궤도 역학을 체계적으로 시험하고 있다. 모든 단계를 신중하게 검증한다."
  },
  "je_space_race_orbital_status_scientist": {
-  "en": "#bold Astronaut:#! Scientist-Astronaut\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
-  "ko": "#bold 우주비행사:#! 과학자 우주비행사\\n과학자가 우리의 첫 궤도 임무를 수행하여, 이를 연구 탐사로 만듭니다."
+  "en": "#bold Crew:#! Scientist\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
+  "ko": "#bold 승무원:#! 과학자\\n과학자가 우리의 첫 궤도 임무를 수행하여, 이를 연구 탐사로 만듭니다."
  },
  "je_space_race_orbital_subsequent_outcome_tt": {
   "en": "A second-place orbital flight is still a major engineering feat. Our scientific community gains credibility, even if the headlines have already been claimed.",
@@ -8484,8 +8484,8 @@
   "ko": "#bold 준궤도 비행#! — [Country.GetCustom('sr_power_prog_suborbital')]"
  },
  "je_space_race_widget_programme_header": {
-  "en": "Program",
-  "ko": "계획"
+  "en": "Program of the [Country.GetCustom('te_space_agency_name')]",
+  "ko": "[Country.GetCustom('te_space_agency_name')]의 계획"
  },
  "je_space_race_widget_progress_interstellar_probe": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/mo)",

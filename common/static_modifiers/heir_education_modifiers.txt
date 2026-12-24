@@ -27,3 +27,9 @@ heir_ed_ig_focus_active = {
 	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
 	country_authority_cost_add = 100
 }
+
+# The Grand Tour: hosts, escorts and favors, while the heir is abroad.
+heir_ed_grand_tour_cost = {
+	icon = "gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds"
+	country_influence_cost_add = 50
+}

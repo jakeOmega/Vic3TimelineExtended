@@ -1829,8 +1829,8 @@ Items 3 and 6 were addressed by #1713. The knockout runs of 2026-11-13
    14 pact scans; gate it on the country having any covert pact or `iw_ops`.
 5. **Formables' `possible`** (`te_formable_countries.txt`): 1.45 s per 33
    days; the AFU block costs 471 µs a call, for three `any_country` walks.
-   `afu_formation_external_pressure` (and its siblings for the other
-   formables) doesn't depend on ROOT, so a global flag set by the monthly
+   `te_union_external_pressure` (`afu_formation_external_pressure` when
+   measured) doesn't depend on ROOT, so a global flag set by the monthly
    pulse would replace one walk per call. The formation would then lag by up
    to a month, which is an owner call. Built and measured in #1713: no change
    (25.0 → 24.9 ms a day), so reverted. The two ROOT-dependent walks are the

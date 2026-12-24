@@ -1,0 +1,15 @@
+﻿# Merchant Marine for a state's Trade Center (common/on_actions/te_trade_center_on_actions.txt). Both state scope.
+
+# Nobody in the state's market sells any: no port or airport works in it and no Trade Center imports it.
+te_market_has_no_merchant_marine = {
+	NOT = {
+		market ?= {
+			mg:merchant_marine ?= { market_goods_sell_orders >= 1 }
+		}
+	}
+}
+
+# The state's market sells at least 5 for each Trade Center level here: Regular Trading uses 4, Bulk Trading 5.
+te_market_ships_for_trade_center = {
+	te_tc_market_ships_for_sale >= te_tc_ships_wanted
+}
