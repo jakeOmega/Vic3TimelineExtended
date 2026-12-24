@@ -30,7 +30,7 @@
 # On the country: te_lum_n_sci, te_lum_n_art, te_lum_n_star, te_lum_n_pio (how many live here),
 # te_lum_athlete (a star athlete does), te_lum_b_sci, te_lum_b_art, te_lum_b_star
 # (what they count for: a Kept In one is half, a laureate two), te_lum_b_pio (the
-# pioneers' Prestige, in percent), te_lum_b_astro, te_lum_pa (an aviator, yearly),
+# pioneers' Prestige, in percent), te_lum_b_astro, te_lum_b_phys (physicists for the bomb), te_lum_pa (an aviator, yearly),
 # te_lum_exp_c, te_lum_exp_n (the leader of the expedition under way, and how many
 # were completed when it left), te_lum_flew (our first flight has been marked), te_lum_mine (list,
 # in the panel's order), te_lum_gone (list, who left us), te_lum_uni, te_lum_arts,
@@ -1192,6 +1192,8 @@ te_lum_count = {
 	set_variable = { name = te_lum_n_pio value = 0 }
 	set_variable = { name = te_lum_b_pio value = 0 }
 	set_variable = { name = te_lum_b_astro value = 0 }
+	set_variable = { name = te_lum_n_phys value = 0 }
+	set_variable = { name = te_lum_b_phys value = 0 }
 	remove_variable = te_lum_athlete
 	if = {
 		limit = { has_variable_list = te_lum_mine }
@@ -1217,6 +1219,14 @@ te_lum_count = {
 				if = {
 					limit = { scope:te_lum_counting = { has_role = character_role_te_scientist } }
 					te_lum_count_one = { K = sci }
+					# A physicist who has nothing against the bomb, while we pay for one: the Chief Physicist.
+					if = {
+						limit = {
+							nuclear_program_is_proliferating = yes
+							scope:te_lum_counting = { te_lum_would_build = yes }
+						}
+						te_lum_count_one = { K = phys }
+					}
 				}
 				else_if = {
 					limit = { scope:te_lum_counting = { has_role = character_role_te_star } }
@@ -1292,6 +1302,11 @@ te_lum_country_month = {
 		te_lum_bonus = { K = star MOD = te_lum_stars }
 		te_lum_bonus = { K = pio MOD = te_lum_pioneers }
 		te_lum_bonus = { K = astro MOD = te_lum_astronauts }
+		if = {
+			limit = { var:te_lum_b_phys > 2 }
+			set_variable = { name = te_lum_b_phys value = 2 }
+		}
+		te_lum_bonus = { K = phys MOD = te_lum_chief_physicist }
 		te_lum_stand = yes
 	}
 	# A star's part in the war ends with it.
@@ -1619,9 +1634,15 @@ te_lum_country_teardown = {
 		limit = { has_modifier = te_lum_astronauts }
 		remove_modifier = te_lum_astronauts
 	}
+	if = {
+		limit = { has_modifier = te_lum_chief_physicist }
+		remove_modifier = te_lum_chief_physicist
+	}
 	remove_variable = te_lum_n_pio
 	remove_variable = te_lum_b_pio
 	remove_variable = te_lum_b_astro
+	remove_variable = te_lum_n_phys
+	remove_variable = te_lum_b_phys
 	remove_variable = te_lum_pa
 	remove_variable = te_lum_exp_c
 	remove_variable = te_lum_exp_n

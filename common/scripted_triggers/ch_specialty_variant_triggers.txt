@@ -31,6 +31,10 @@ ch_spv_is_classical_revival = {
 			has_amendment = amendment_type:amendment_langreform_revived_mayan
 			has_amendment = amendment_type:amendment_langreform_revived_prussian
 			has_amendment = amendment_type:amendment_langreform_revived_aramaic
+			has_amendment = amendment_type:amendment_langreform_revived_quechua
+			has_amendment = amendment_type:amendment_langreform_revived_polynesian
+			has_amendment = amendment_type:amendment_langreform_revived_tibetan
+			has_amendment = amendment_type:amendment_langreform_revived_northern
 		}
 	}
 }

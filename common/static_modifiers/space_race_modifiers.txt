@@ -666,6 +666,14 @@ sr_orbital_scientist = {
 	country_weekly_innovation_max_add = 25
 }
 
+# The Party Hero, a one-party state's own answer (sr_party_hero_open).
+sr_orbital_party_hero = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.01
+	country_cultural_pull_mult = 0.05
+	country_influence_mult = 0.02
+}
+
 # --- Probe Mission Target ---
 sr_probe_target_venus = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
@@ -712,6 +720,13 @@ sr_mars_robotic_precursor = {
 	building_space_mine_throughput_add = 0.05
 	country_weekly_innovation_max_add = 25
 }
+# The Private Expedition, a company's own landing (sr_private_expedition_open).
+sr_mars_private_expedition = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_prestige_mult = 0.02
+	country_cultural_pull_mult = 0.10
+	goods_output_launch_capacity_mult = 0.03
+}
 
 # --- Expanded Moon Landing Sites ---
 sr_sea_of_tranquility = {
@@ -743,6 +758,13 @@ sr_choice_orbital_military = {
 sr_choice_orbital_scientist = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_space_race_risk_mult = 0.15
+}
+
+# The Party Hero flies as the military pilot does.
+sr_choice_orbital_party_hero = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_space_race_risk_mult = -0.15
+	country_space_race_progress_add = 0.2
 }
 
 # --- Probe Target (Event 81) ---
@@ -784,6 +806,13 @@ sr_choice_mars_orbital = {
 sr_choice_mars_robotic = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	country_space_race_risk_mult = -0.20
+}
+
+# The Private Expedition lands as the direct landing does.
+sr_choice_mars_private = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_space_race_risk_mult = 0.30
+	country_space_race_progress_add = 0.5
 }
 
 # --- Moon Landing Site (Event 5) ---

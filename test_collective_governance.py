@@ -142,30 +142,44 @@ EXPRESSIONS = [
 TRIGGERS = _path("common", "scripted_triggers", "collective_governance_triggers.txt")
 
 # An oligarchy's amendments split the Patrician Council's trigger between the
-# ordinary council and its two variants (collective_governance_variant_triggers.txt).
+# ordinary council and its three variants, and a franchise's split Direct Democracy's the same way (collective_governance_variant_triggers.txt).
 VARIANT_TRIGGERS = _path("common", "scripted_triggers", "collective_governance_variant_triggers.txt")
 PLAIN_PATRICIAN = "collective_governance_is_plain_patrician"
+PLAIN_POPULAR = "collective_governance_is_plain_popular"
+PLAIN = {"collective_governance_is_patrician": PLAIN_PATRICIAN, "collective_governance_is_popular": PLAIN_POPULAR}
 VARIANTS = [
     Expression("collective_governance_is_senatorial", None, "amendment_collective_senatorial_republic",
                "COLLECTIVE_GOVERNANCE_TT_SENATORIAL"),
     Expression("collective_governance_is_serene", None, "amendment_collective_serene_republic",
                "COLLECTIVE_GOVERNANCE_TT_SERENE"),
+    Expression("collective_governance_is_golden", None, "amendment_collective_golden_liberty",
+               "COLLECTIVE_GOVERNANCE_TT_GOLDEN"),
+    Expression("collective_governance_is_cantonal", None, "amendment_collective_cantonal_assembly",
+               "COLLECTIVE_GOVERNANCE_TT_CANTONAL"),
 ]
 # Every amendment, by the trigger that holds it.
-HELD_BY = [e._replace(trigger=PLAIN_PATRICIAN) if e.trigger == "collective_governance_is_patrician" else e
-           for e in EXPRESSIONS] + VARIANTS
+HELD_BY = [e._replace(trigger=PLAIN.get(e.trigger, e.trigger)) for e in EXPRESSIONS] + VARIANTS
 
 
 class VariantTests(unittest.TestCase):
     def test_exactly_one_patrician_trigger_can_hold(self):
         text = _read(VARIANT_TRIGGERS)
-        patrician, not_senatorial, not_serene = (
+        patrician, not_senatorial, not_serene, not_golden = (
             "collective_governance_is_patrician = yes", "collective_governance_is_senatorial = no",
-            "collective_governance_is_serene = no")
+            "collective_governance_is_serene = no", "collective_governance_is_golden = no")
         self.assertIn(patrician, _norm(_block(text, "collective_governance_is_senatorial")))
         self.assertTrue(_norm(_block(text, "collective_governance_is_serene")).startswith(
             f"{patrician} {not_senatorial}"))
-        self.assertEqual(_norm(_block(text, PLAIN_PATRICIAN)), f"{patrician} {not_senatorial} {not_serene}")
+        self.assertTrue(_norm(_block(text, "collective_governance_is_golden")).startswith(
+            f"{patrician} {not_senatorial} {not_serene}"))
+        self.assertEqual(_norm(_block(text, PLAIN_PATRICIAN)),
+                         f"{patrician} {not_senatorial} {not_serene} {not_golden}")
+
+    def test_exactly_one_popular_trigger_can_hold(self):
+        text = _read(VARIANT_TRIGGERS)
+        popular = "collective_governance_is_popular = yes"
+        self.assertTrue(_norm(_block(text, "collective_governance_is_cantonal")).startswith(popular))
+        self.assertEqual(_norm(_block(text, PLAIN_POPULAR)), f"{popular} collective_governance_is_cantonal = no")
 
 
 class TriggerTests(unittest.TestCase):
@@ -232,6 +246,20 @@ EXPRESSION_MODIFIERS = {
         "country_capitalists_pol_str_mult": "0.2",
         "country_aristocrats_pol_str_mult": "0.05",
         "state_trade_advantage_mult": "0.05",
+    },
+    "amendment_collective_golden_liberty": {
+        "country_aristocrats_pol_str_mult": "0.3",
+        "country_legitimacy_base_add": "5",
+        "country_law_enactment_success_add": "-0.05",
+    },
+    # Direct Democracy's package at half the movements' heat, no agitator slot, slower
+    # laws and a country harder to pull apart.
+    "amendment_collective_cantonal_assembly": {
+        **{k: v for k, v in DIRECT_DEMOCRACY_PACKAGE.items() if k != "country_agitator_slots_add"},
+        "political_movement_pop_attraction_mult": "0.5",
+        "political_movement_radicalism_add": "0.25",
+        "country_law_enactment_success_add": "-0.15",
+        "country_support_separatism_resistance_mult": "0.1",
     },
     "amendment_collective_algorithmic_commons": {
         "state_political_strength_from_wealth_mult": "-0.25",
@@ -431,16 +459,28 @@ GOV_TYPES = [
         "Serene Republic", "RULER_TITLE_TE_DOGE", "RULER_TITLE_TE_DOGARESSA", "parliamentary_elective"),
     Gov("gov_collective_serene_republic", "collective_governance_is_serene", None,
         "Serene Republic", "RULER_TITLE_TE_FIRST_SYNDIC", "RULER_TITLE_TE_FIRST_SYNDIC", "parliamentary_elective"),
+    Gov("gov_collective_golden_liberty", "collective_governance_is_golden", None,
+        "Rzeczpospolita", "RULER_TITLE_MARSHAL", "RULER_TITLE_MARSHAL", "parliamentary_elective"),
     Gov("gov_collective_noble_commonwealth", "collective_governance_is_patrician", "law_feudal_contracts",
         "Noble Commonwealth", "RULER_TITLE_MARSHAL", "RULER_TITLE_MARSHAL", "parliamentary_elective"),
     Gov("gov_collective_patrician_council", "collective_governance_is_patrician", None,
         "Patrician Council", "RULER_TITLE_SYNDIC", "RULER_TITLE_SYNDIC", "parliamentary_elective"),
+    Gov("gov_collective_leadership_communist", "collective_governance_is_communist_party", None,
+        "Collective Leadership", "RULER_TITLE_TE_FIRST_SECRETARY", "RULER_TITLE_TE_FIRST_SECRETARY", "presidential_elective"),
     Gov("gov_direct_democracy_single_party_state", "collective_governance_is_party", None,
         "Collective Leadership", "RULER_CHAIRMAN", "RULER_CHAIRWOMAN", "presidential_elective"),
+    Gov("gov_collective_administration_greek", "collective_governance_is_technocratic", None,
+        "Collegial Administration", "RULER_TITLE_TE_ARCHON", "RULER_TITLE_TE_ARCHON", "parliamentary_elective"),
     Gov("gov_collective_administration", "collective_governance_is_technocratic", None,
         "Collegial Administration", "RULER_TITLE_COORDINATOR", "RULER_TITLE_COORDINATOR", "parliamentary_elective"),
     Gov("gov_collective_free_federation", "collective_governance_is_anarchic", None,
         "Free Federation", "RULER_REPRESENTATIVE", "RULER_REPRESENTATIVE", "parliamentary_elective"),
+    Gov("gov_collective_cantonal_assembly_helvetic", "collective_governance_is_cantonal", None,
+        "Cantonal Assembly", "RULER_TITLE_TE_LANDAMMANN", "RULER_TITLE_TE_LANDAMMANN", "parliamentary_elective"),
+    Gov("gov_collective_cantonal_assembly", "collective_governance_is_cantonal", None,
+        "Cantonal Assembly", "RULER_TITLE_SPEAKER", "RULER_TITLE_SPEAKER", "parliamentary_elective"),
+    Gov("gov_direct_democracy_nordic", "collective_governance_is_popular", None,
+        "Direct Democracy", "RULER_TITLE_TE_LAWSPEAKER", "RULER_TITLE_TE_LAWSPEAKER", "parliamentary_elective"),
     Gov("gov_direct_democracy", "collective_governance_is_popular", None,
         "Direct Democracy", "RULER_TITLE_SPEAKER", "RULER_TITLE_SPEAKER", "parliamentary_elective"),
     Gov("gov_collective_algorithmic_commons", "collective_governance_is_algorithmic", None,
@@ -448,6 +488,15 @@ GOV_TYPES = [
     Gov("gov_collective_governance", None, None,
         "Collective Governance", "RULER_TITLE_SPEAKER", "RULER_TITLE_SPEAKER", "parliamentary_elective"),
 ]
+
+
+# A type that only changes its ruler's title asks one thing more than the type below it.
+NARROWED_BY = {
+    "_venice": "collective_governance_seat_in_venice",
+    "_helvetic": "collective_governance_is_helvetic",
+    "_nordic": "te_heritage_norse",
+    "_greek": "te_heritage_greek",
+}
 
 
 class GovernmentTypeTests(unittest.TestCase):
@@ -467,12 +516,13 @@ class GovernmentTypeTests(unittest.TestCase):
                     expected.append(f"{g.trigger} = yes")
                 if g.extra_law:
                     expected.append(f"has_law = law_type:{g.extra_law}")
-                if g.key.endswith("_venice"):
-                    expected.append("collective_governance_seat_in_venice = yes")
+                for suffix, extra in NARROWED_BY.items():
+                    if g.key.endswith(suffix):
+                        expected.append(f"{extra} = yes")
                 self.assertEqual(_norm(_inner(_block(self.text, g.key), "possible")), " ".join(expected))
 
     def test_every_expression_has_a_government(self):
-        self.assertEqual({g.trigger for g in GOV_TYPES if g.trigger},
+        self.assertEqual({g.trigger for g in GOV_TYPES if g.trigger} - {"collective_governance_is_communist_party"},
                          {e.trigger for e in EXPRESSIONS + VARIANTS})
 
     def test_rulers_and_succession(self):
@@ -500,7 +550,8 @@ class GovernmentTypeTests(unittest.TestCase):
                 self.assertTrue(g.key + "_desc" in loc, f"no loc for {g.key}_desc")
         for title in ("RULER_TITLE_MARSHAL", "RULER_TITLE_SYNDIC", "RULER_TITLE_COORDINATOR", "RULER_TITLE_STEWARD",
                       "RULER_TITLE_TE_CONSUL", "RULER_TITLE_TE_DOGE", "RULER_TITLE_TE_DOGARESSA",
-                      "RULER_TITLE_TE_FIRST_SYNDIC"):
+                      "RULER_TITLE_TE_FIRST_SYNDIC", "RULER_TITLE_TE_FIRST_SECRETARY", "RULER_TITLE_TE_ARCHON",
+                      "RULER_TITLE_TE_LANDAMMANN", "RULER_TITLE_TE_LAWSPEAKER"):
             self.assertTrue(title in loc, f"no loc for {title}")
 
 

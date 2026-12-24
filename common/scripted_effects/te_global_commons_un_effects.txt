@@ -163,6 +163,43 @@ te_seabed_royalty_refresh = {
 
 # ---- The Antarctic research station (§4) -----------------------------------------------
 
+# Which kind of station a country opens, settled once, at the opening: 1 the
+# Heroic-Age station, 2 the Whalers', absent for the ordinary one. It reads the
+# world's stations, so it runs before var:te_antarctic_station is set.
+# Its modifier goes on here too, so the decision's tooltip names it.
+# Scope: country
+te_antarctic_station_kind_set = {
+	if = {
+		limit = { te_antarctic_heroic_open = yes }
+		set_variable = { name = te_antarctic_station_kind value = 1 }
+		add_modifier = { name = te_antarctic_station_heroic }
+	}
+	else_if = {
+		limit = { te_antarctic_whalers_open = yes }
+		set_variable = { name = te_antarctic_station_kind value = 2 }
+		add_modifier = { name = te_antarctic_station_whalers }
+	}
+	else = {
+		add_modifier = { name = te_antarctic_station_modifier }
+	}
+}
+
+# The research goes, whichever kind it was. Scope: country
+te_antarctic_station_research_off = {
+	if = {
+		limit = { has_modifier = te_antarctic_station_modifier }
+		remove_modifier = te_antarctic_station_modifier
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_heroic }
+		remove_modifier = te_antarctic_station_heroic
+	}
+	if = {
+		limit = { has_modifier = te_antarctic_station_whalers }
+		remove_modifier = te_antarctic_station_whalers
+	}
+}
+
 # The station's modifiers, from the variable: added while it runs (re-priced
 # every month), removed otherwise. Under the disabled Global Commons rule
 # nobody can open one, so a station is never there to keep.
@@ -171,8 +208,18 @@ te_antarctic_station_refresh = {
 	if = {
 		limit = { te_antarctic_has_station = yes }
 		if = {
-			limit = { NOT = { has_modifier = te_antarctic_station_modifier } }
-			add_modifier = { name = te_antarctic_station_modifier }
+			limit = { te_antarctic_station_research_on = no }
+			if = {
+				limit = { var:te_antarctic_station_kind ?= 1 }
+				add_modifier = { name = te_antarctic_station_heroic }
+			}
+			else_if = {
+				limit = { var:te_antarctic_station_kind ?= 2 }
+				add_modifier = { name = te_antarctic_station_whalers }
+			}
+			else = {
+				add_modifier = { name = te_antarctic_station_modifier }
+			}
 		}
 		set_variable = { name = te_antarctic_station_upkeep_cached value = te_antarctic_station_upkeep_value }
 		if = {
@@ -185,10 +232,7 @@ te_antarctic_station_refresh = {
 		}
 	}
 	else = {
-		if = {
-			limit = { has_modifier = te_antarctic_station_modifier }
-			remove_modifier = te_antarctic_station_modifier
-		}
+		te_antarctic_station_research_off = yes
 		if = {
 			limit = { has_modifier = te_antarctic_station_upkeep }
 			remove_modifier = te_antarctic_station_upkeep

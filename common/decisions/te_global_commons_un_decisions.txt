@@ -45,11 +45,11 @@ te_decision_open_antarctic_station = {
 		# The country's first station is docket business while the treaty is not in
 		# force (un_docket_antarctic_candidate).
 		# Scope: country
-		set_variable = { name = te_antarctic_station value = te_history_month_index }
 		if = {
-			limit = { NOT = { has_modifier = te_antarctic_station_modifier } }
-			add_modifier = { name = te_antarctic_station_modifier }
+			limit = { te_antarctic_station_research_on = no }
+			te_antarctic_station_kind_set = yes
 		}
+		set_variable = { name = te_antarctic_station value = te_history_month_index }
 		custom_tooltip = te_antarctic_station_upkeep_tt
 		hidden_effect = {
 			set_variable = { name = te_antarctic_station_upkeep_cached value = te_antarctic_station_upkeep_value }
@@ -126,9 +126,10 @@ te_decision_close_antarctic_station = {
 		# Scope: country
 		remove_variable = te_antarctic_station
 		if = {
-			limit = { has_modifier = te_antarctic_station_modifier }
-			remove_modifier = te_antarctic_station_modifier
+			limit = { has_variable = te_antarctic_station_kind }
+			remove_variable = te_antarctic_station_kind
 		}
+		te_antarctic_station_research_off = yes
 		if = {
 			limit = { has_modifier = te_antarctic_station_upkeep }
 			remove_modifier = te_antarctic_station_upkeep

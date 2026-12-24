@@ -5714,6 +5714,10 @@ law_direct_democracy = {
 	# (vanilla's land-reform laws, law_state_led_language_reform).
 	on_enact = {
 		if = {
+			limit = { collective_governance_is_cantonal = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_CANTONAL
+		}
+		else_if = {
 			limit = { collective_governance_is_popular = yes }
 			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_POPULAR
 		}
@@ -5736,6 +5740,10 @@ law_direct_democracy = {
 		else_if = {
 			limit = { collective_governance_is_serene = yes }
 			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_SERENE
+		}
+		else_if = {
+			limit = { collective_governance_is_golden = yes }
+			custom_tooltip = COLLECTIVE_GOVERNANCE_TT_GOLDEN
 		}
 		else_if = {
 			limit = { collective_governance_is_patrician = yes }
