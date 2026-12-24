@@ -2,3 +2,4 @@
 concept_te_fai_capability = {}
 concept_te_fai_control = {}
 concept_te_fai_control_gap = {}
+concept_te_fai_alarm = {}
