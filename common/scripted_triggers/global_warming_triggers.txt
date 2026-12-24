@@ -581,6 +581,27 @@ gw_aerosol_consents_to = {
 	}
 }
 
+# Is scope:gw_haze_flier still there, flying, and not us? The events' trigger.
+# Scope: country (te_geoengineering_events.txt).
+gw_haze_flier_flies = {
+	te_geoengineering_politics_on = yes
+	has_game_rule = global_warming_enabled
+	scope:gw_haze_flier ?= {
+		is_country_alive = yes
+		NOT = { THIS = ROOT }
+		gw_policy_aerosol_injection_active = yes
+		gw_aerosol_own_effort > 0
+	}
+}
+
+# Can it be sent a bill: none in the past five years, and no war between us?
+gw_haze_flier_can_be_billed = {
+	scope:gw_haze_flier = {
+		NOT = { has_variable = gw_haze_billed_cd }
+		NOT = { has_war_with = ROOT }
+	}
+}
+
 # May the country set this goal (N, 1 to 6)? Also how a wind-down is called off.
 gw_possible_aerosol_goal = {
 	hidden_trigger = {
@@ -625,6 +646,8 @@ gw_aerosol_objects_to_haze = {
 	NOT = { is_country_type = decentralized }
 	gw_aerosol_mask > 0
 	gw_aerosol_cold_gap >= gw_aerosol_objection_min_gap
+	# It has accepted the haze for ten years (te_geoengineering.1, .3).
+	NOT = { has_variable = gw_haze_accepted }
 	trigger_if = {
 		limit = { gw_policy_aerosol_injection_active = yes }
 		gw_aerosol_own_effort <= 0

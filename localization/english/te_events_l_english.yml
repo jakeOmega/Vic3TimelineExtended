@@ -6930,6 +6930,27 @@
  te_fptp_events.2.t:0 "The Winner Takes All"
 
 #
+# TE_GEOENGINEERING
+#
+ te_geoengineering.1.a:0 "Tell them we object, and put it in writing."
+ te_geoengineering.1.b:0 "If they want our sky, they can pay for it."
+ te_geoengineering.1.c:0 "We can live under it."
+ te_geoengineering.1.d:0 "Aircraft are spraying a haze into the upper air to cool the world, and [SCOPE.sCountry('gw_haze_flier').GetName] flies more of them than any other country. The haze spreads over us as well, and our climate is now #v [ROOT.GetCountry.MakeScope.ScriptValue('gw_aerosol_cold_gap')|1] °C#! colder than suits us. Our scientists have sent the government their readings and ask what they should tell the public."
+ te_geoengineering.1.f:0 "What people in the capital said about the sky.\n\n\"Noon used to be blue. Now it is the color of thin milk, and my youngest draws it that way.\"\n\n\"Nobody asked us. I might have said yes, if they had told me what it was for.\"\n\n\"I paint sunsets for visitors. They have been very red this year, and I have sold every one.\"\n\n\"My mother keeps a notebook of when things come up in her garden. She says it is all late.\""
+ te_geoengineering.1.t:0 "The Haze Overhead"
+ te_geoengineering.2.a:0 "Send them the bill for it."
+ te_geoengineering.2.b:0 "Let everyone know whose haze this is."
+ te_geoengineering.2.c:0 "Open the relief stores. Our people come first."
+ te_geoengineering.2.d:0 "The monsoon has brought far less rain than our farmers planted for, and the reservoirs are low. The haze that cools the world also weakens the monsoon, and our scientists put much of the shortfall down to it. [SCOPE.sCountry('gw_haze_flier').GetName] flies more of that haze than any other country. The farmers have asked the government who will make good the lost harvest."
+ te_geoengineering.2.f:0 "To the government, from the growers of one district.\n\nWe sowed on the usual day. The rain came late and stopped twice. The seedlings in the upper plots died, and we sowed those plots again with grain we had kept to eat. The wells are lower than the oldest of us has seen them.\n\nWe enclose a list of the households that will need grain before the next harvest, and the children who live in them. The district office has a copy. Please send word of the day on which the grain will come, so that we can arrange carts and people to unload it."
+ te_geoengineering.2.t:0 "The Rains Fail"
+ te_geoengineering.3.a:0 "Pay them. Ten quiet years are worth it."
+ te_geoengineering.3.b:0 "We are cooling the whole world, theirs included."
+ te_geoengineering.3.d:0 "[SCOPE.sCountry('gw_haze_claimant').GetName] says that the haze we fly has done it harm, and has sent us a bill. If we pay, it will accept the haze for the next ten years. The claim comes with its scientists' measurements. Our own scientists agree that the haze reaches [SCOPE.sCountry('gw_haze_claimant').GetName], and disagree with the claim about how much of the harm is the haze's doing."
+ te_geoengineering.3.f:0 "\"You asked the government's lawyers for a view, so I will give you mine. No court has a rule for this, and none will have one before you must answer. If you pay, other countries will read the terms and some will write to us. If you refuse, they will say that we knew the haze was over them and flew anyway, and our own flight plans show that we did. I have drafted both letters. Each is one page. The first names the sum and says that we admit no fault. The second says that we regret their losses and do not accept that we caused them. I need to know by tonight which one to send.\""
+ te_geoengineering.3.t:0 "The Bill"
+
+#
 # TE_INFLATION
 #
  te_inflation.1.a:0 "Call in every note. We begin again."

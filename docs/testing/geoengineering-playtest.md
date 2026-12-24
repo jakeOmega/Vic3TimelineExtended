@@ -14,3 +14,5 @@ Set-up: the Geoengineering technology and 3 °C of warming (`event te_debug_gw.1
 - **A ban, enforced.** Win a war with Enforce Aerosol Injection Ban against a flying country: within a month its goal row should show a wind-down of five years, and an AI under it should not call the wind-down off.
 - **Consent.** A country that signed Aerosol Injection Consent should lose no relations with the flier in January while others do.
 - **The AI and both treaties.** Whether AI countries ask for bans at all, and whether they go to war for one more often than looks right.
+- **The money of The Bill.** The claimant's treasury should rise by the sum the flier's option names (`event te_geoengineering.1` as a country under a haze, second option, an AI flier).
+- **Accepting the haze.** After Accept or a paid bill, no relations fall in January for ten years, and they fall again after.

@@ -6163,6 +6163,8 @@
  gw_emis_world_tt:0 "Every market's [concept_greenhouse_gas_emissions] over the last calendar year, added together. Every million a year warms the world by #v 0.1 °C#! a year.\n\n#lore Measured as the change in the world's cumulative total. Updated each January.#!"
  gw_emis_world_value:0 "[JournalEntry.GetCountry.MakeScope.ScriptValue('gw_global_emis_display')|K]/yr"
  gw_entry_unlock_tt:0 "The world has warmed by 0.1 °C, or you hold [GetLawType('law_fossil_expansion_moratorium').GetName] or [GetLawType('law_managed_fossil_phaseout').GetName]"
+ gw_haze_accept_tt:0 "Stops objecting to any country's Aerosol Injection for #v 10#! years"
+ gw_haze_send_bill_tt:0 "[SCOPE.sCountry('gw_haze_flier').GetName] is asked to pay for the harm. If it pays, we accept the haze for #v 10#! years"
  gw_hist_chart_share_legend:0 "#lore Per cent of world annual emissions, one bar a year.#!"
  gw_hist_chart_share_title:0 "Our Share of World Emissions"
  gw_hist_chart_temp_legend:0 "#lore °C above pre-industrial, 0-4, one bar a year.#!"

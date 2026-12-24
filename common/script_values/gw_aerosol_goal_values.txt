@@ -721,3 +721,11 @@ gw_aerosol_warmth_beneath = {
 	value = gw_unmasked_temperature
 	subtract = gw_aerosol_pref_now
 }
+
+# What a claimant asks for its harm (te_geoengineering.3): 5% of its own year's
+# income, or of the flier's where that is less. Scope: country, the flier.
+gw_haze_bill_value = {
+	value = sv_treasury_event_medium
+	max = scope:gw_haze_claimant.sv_treasury_event_medium
+	min = 0
+}
