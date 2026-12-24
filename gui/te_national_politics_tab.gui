@@ -9,7 +9,8 @@
 ### CARDS. Built now: Judiciary (Judicial Independence), Landmark Cases (drawn
 ### only while te_jud_landmark_docket_on is on), Cultural Friction,
 ### Regional Diversity (the Unitary Cost, Regional Blocs slice b) and Displaced
-### Workers (Automation Policy, 2026-12-18). Room is left
+### Workers (Automation Policy, 2026-12-18), and the Legislature
+### (gui/te_legislature.gui), drawn only where a chamber sits. Room is left
 ### for Systemic Corruption (and the Criminal Network that feeds it, spec § 4). Each is a type,
 ### te_np_card_<system>, placed in te_np_tab_sections (narrow, in the cards'
 ### order) and te_np_wide_sections (full screen: the overview and Judiciary,
@@ -20,7 +21,7 @@
 ### DATA. No journal entry and no gate: every card reads the shown country,
 ### Country, which each mount supplies (the window's and the Politics window's,
 ### the player's; National Info's, any country's), never GetPlayer, and has no
-### control (test_te_system_tab_bodies.py's BindingTest). The score rows read the
+### control but the Legislature's, under te_own_country_only (test_te_system_tab_bodies.py's BindingTest). The score rows read the
 ### systems' own display values and common/script_values/te_np_values.txt. The
 ### shared pieces (the panel, rows, notes, the target bar, the modifier list,
 ### the overview box) are the Nation tab's (gui/te_nation_tab.gui).
@@ -998,6 +999,7 @@ types te_national_politics_widget_types
 		spacing = 10
 
 		te_np_overview_panel = {}
+		te_np_card_legislature = {}
 		te_np_card_judiciary = {}
 		te_np_card_cases = {}
 		te_np_card_friction = {}
@@ -1012,6 +1014,11 @@ types te_national_politics_widget_types
 	type te_np_wide_sections = te_ui_columns_three {
 		blockoverride "column_1" {
 			te_np_overview_panel = {}
+			te_np_card_legislature = {
+				blockoverride "te_nation_header_size" {
+					size = { 520 44 }
+				}
+			}
 			te_np_card_judiciary = {
 				blockoverride "te_nation_header_size" {
 					size = { 520 44 }

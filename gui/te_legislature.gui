@@ -1,0 +1,270 @@
+﻿### The Legislature's card in the National Politics tab
+### (docs/systems/mod_systems/legislature.md; gui/te_national_politics_tab.gui
+### places it): the chamber's seats and who holds them, the bill before it and
+### what the chamber does to its chance, the benches, and the government's
+### moves, each beside what it acts on.
+###
+### SHOWN only where a chamber sits (te_leg_ui_state), so with the feature's
+### switch off the tab is as it was. The totals and the bill read the shown
+### Country; the benches and the moves are the player's own
+### (te_own_country_only). The benches are a datamodel over the player's
+### groups, so a bench's hover and button read InterestGroup and GetPlayer
+### alone (gotcha #24).
+###
+### WIDTHS. 480 inside the Nation tab's panel. A bench: 32 + 164 + 52 + 108 +
+### 120 = 476.
+
+types te_legislature_types
+{
+	### One of the government's moves: its button, 176, and beside it what it
+	### gains and costs, 296.
+	type te_leg_action_row = flowcontainer {
+		direction = horizontal
+		ignoreinvisible = yes
+		spacing = 8
+
+		button = {
+			using = default_button
+			using = te_nation_fontsize_row
+			size = { 176 30 }
+			parentanchor = vcenter
+			block "action" {}
+		}
+		textbox = {
+			minimumsize = { 296 -1 }
+			maximumsize = { 296 -1 }
+			autoresize = yes
+			multiline = yes
+			align = left|nobaseline
+			parentanchor = vcenter
+			using = te_nation_fontsize_row
+			block "terms" {}
+		}
+	}
+
+	### An interest group's bench: icon, name, seats, its votes on the bill
+	### (why on hover) and Strike a Deal. The last two keep their place with no
+	### bill before the chamber.
+	type te_leg_bench_row = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( InterestGroup.MakeScope.ScriptValue('te_leg_ui_seats'), '(CFixedPoint)0' )]"
+		direction = horizontal
+
+		widget = {
+			size = { 32 30 }
+			parentanchor = vcenter
+
+			ig_button = {
+				size = { 28 28 }
+				parentanchor = left|vcenter
+				blockoverride "in_government_icon" {}
+			}
+		}
+		textbox = {
+			size = { 164 30 }
+			align = left|nobaseline
+			using = te_nation_fontsize_row
+			fontsize_min = 13
+			elide = right
+			text = "te_leg_ui_bench_name"
+			tooltip = "te_leg_ui_bench_name"
+		}
+		textbox = {
+			size = { 52 30 }
+			align = right|nobaseline
+			using = te_nation_fontsize_row
+			text = "te_leg_ui_bench_seats"
+			tooltip = "te_leg_ui_bench_seats_tt"
+		}
+		widget = {
+			size = { 108 30 }
+
+			textbox = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)2' )]"
+				size = { 100% 100% }
+				align = center|nobaseline
+				using = te_nation_fontsize_row
+				text = "te_leg_ui_bench_votes"
+				tooltip = "te_leg_ui_bench_votes_tt"
+			}
+		}
+		widget = {
+			size = { 120 30 }
+
+			button = {
+				visible = "[EqualTo_CFixedPoint( GetPlayer.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)2' )]"
+				using = default_button
+				using = te_nation_fontsize_row
+				size = { 120 28 }
+				parentanchor = vcenter
+				text = "te_leg_ui_deal_btn"
+				enabled = "[GetScriptedGui('te_leg_deal_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_leg_ig', InterestGroup.MakeScope ).End )]"
+				onclick = "[GetScriptedGui('te_leg_deal_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_leg_ig', InterestGroup.MakeScope ).End )]"
+				tooltip = "[Concatenate( Localize( 'te_leg_ui_deal_terms' ), Concatenate( Localize( 'te_tt_break' ), Concatenate( GetScriptedGui('te_leg_deal_sgui').IsValidTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_leg_ig', InterestGroup.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('te_leg_deal_sgui').ExecuteTooltip( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'te_leg_ig', InterestGroup.MakeScope ).End ) ) ) ) )]"
+			}
+		}
+	}
+
+	type te_np_card_legislature = flowcontainer {
+		visible = "[GreaterThan_CFixedPoint( Country.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)0' )]"
+		direction = vertical
+		parentanchor = hcenter
+		ignoreinvisible = yes
+
+		te_nation_header = {
+			blockoverride "text" {
+				text = "te_leg_ui_header"
+			}
+		}
+		te_nation_panel = {
+			te_nation_row = {
+				text = "te_leg_ui_size_row"
+				tooltip = "te_leg_ui_size_tt"
+			}
+			te_nation_row = {
+				text = "te_leg_ui_gov_row"
+				tooltip = "te_leg_ui_gov_tt"
+			}
+			widget = {
+				size = { 480 14 }
+				parentanchor = hcenter
+				tooltip = "te_leg_ui_gov_tt"
+
+				default_progressbar_horizontal = {
+					size = { 100% 100% }
+					blockoverride "values" {
+						value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_leg_gov_share') )]"
+						min = 0
+						max = 100
+					}
+				}
+				### Half the seats.
+				icon = {
+					size = { 2 18 }
+					position = { 239 -2 }
+					texture = "gfx/interface/backgrounds/white.dds"
+					color = { 0.96 0.90 0.72 0.9 }
+				}
+			}
+			te_nation_row = {
+				text = "te_leg_ui_drift_row"
+				tooltip = "te_leg_ui_drift_tt"
+			}
+			### Dissolve the Chamber: under what an election now would change.
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+
+				te_leg_action_row = {
+					blockoverride "action" {
+						text = "te_leg_ui_dissolve_btn"
+						enabled = "[GetScriptedGui('te_leg_dissolve_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						onclick = "[GetScriptedGui('te_leg_dissolve_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+						tooltip = "[Concatenate( GetScriptedGui('te_leg_dissolve_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('te_leg_dissolve_sgui').ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+					}
+					blockoverride "terms" {
+						text = "te_leg_ui_dissolve_terms"
+					}
+				}
+			}
+
+			te_np_card_subheader = {
+				text = "te_leg_ui_sub_bill"
+			}
+			te_nation_note = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)1' )]"
+				text = "te_leg_ui_no_bill"
+			}
+			flowcontainer = {
+				visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('te_leg_ui_state'), '(CFixedPoint)2' )]"
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_nation_row = {
+					datacontext = "[Country.GetLawBeingEnacted]"
+					text = "te_leg_ui_bill_row"
+				}
+				te_nation_row = {
+					text = "te_leg_ui_votes_row"
+					tooltip = "te_leg_ui_votes_tt"
+				}
+				widget = {
+					size = { 480 14 }
+					parentanchor = hcenter
+					tooltip = "te_leg_ui_votes_tt"
+
+					default_progressbar_horizontal = {
+						size = { 100% 100% }
+						blockoverride "values" {
+							value = "[FixedPointToFloat( Country.MakeScope.ScriptValue('te_leg_ui_aye_share') )]"
+							min = 0
+							max = 100
+						}
+					}
+					### Half the seats.
+					icon = {
+						size = { 2 18 }
+						position = { 239 -2 }
+						texture = "gfx/interface/backgrounds/white.dds"
+						color = { 0.96 0.90 0.72 0.9 }
+					}
+				}
+				te_nation_row = {
+					text = "te_leg_ui_effect_row"
+					tooltip = "te_leg_ui_effect_tt"
+				}
+				flowcontainer = {
+					using = te_own_country_only
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					te_leg_action_row = {
+						blockoverride "action" {
+							text = "te_leg_ui_whip_btn"
+							enabled = "[GetScriptedGui('te_leg_whip_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('te_leg_whip_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('te_leg_whip_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('te_leg_whip_sgui').ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						}
+						blockoverride "terms" {
+							text = "te_leg_ui_whip_terms"
+						}
+					}
+					te_leg_action_row = {
+						blockoverride "action" {
+							text = "te_leg_ui_stake_btn"
+							enabled = "[GetScriptedGui('te_leg_stake_sgui').IsValid( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							onclick = "[GetScriptedGui('te_leg_stake_sgui').Execute( GuiScope.SetRoot( Country.MakeScope ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('te_leg_stake_sgui').IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('te_leg_stake_sgui').ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).End ) ) )]"
+						}
+						blockoverride "terms" {
+							text = "te_leg_ui_stake_terms"
+						}
+					}
+				}
+			}
+
+			flowcontainer = {
+				using = te_own_country_only
+				direction = vertical
+				ignoreinvisible = yes
+				spacing = 2
+
+				te_np_card_subheader = {
+					text = "te_leg_ui_sub_benches"
+				}
+				flowcontainer = {
+					datamodel = "[AccessPlayer.AccessAllInterestGroups]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					item = {
+						te_leg_bench_row = {}
+					}
+				}
+			}
+		}
+	}
+}

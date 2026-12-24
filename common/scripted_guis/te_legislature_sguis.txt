@@ -1,0 +1,93 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: the card's buttons (gui/te_legislature.gui)
+#  scope = the player's country. Each makes its one move, then refreshes the
+#  division once. Strike a Deal takes the bench as scope:te_leg_ig.
+# ======================================================================
+
+te_leg_whip_sgui = {
+	scope = country
+
+	is_shown = {
+		te_leg_sits = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_leg_can_whip = yes
+	}
+
+	effect = {
+		te_leg_whip_the_vote = yes
+		hidden_effect = { te_leg_refresh = yes }
+	}
+}
+
+te_leg_deal_sgui = {
+	scope = country
+	saved_scopes = { te_leg_ig }
+
+	is_shown = {
+		te_leg_sits = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = te_leg_need_bill_tt
+			te_leg_has_bill = yes
+		}
+		scope:te_leg_ig = { te_leg_open_to_deal = yes }
+	}
+
+	effect = {
+		te_leg_strike_deal = yes
+		hidden_effect = { te_leg_refresh = yes }
+	}
+}
+
+te_leg_stake_sgui = {
+	scope = country
+
+	is_shown = {
+		te_leg_sits = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_leg_can_stake = yes
+	}
+
+	effect = {
+		te_leg_stake_confidence = yes
+		hidden_effect = { te_leg_refresh = yes }
+	}
+}
+
+te_leg_dissolve_sgui = {
+	scope = country
+
+	is_shown = {
+		te_leg_sits = yes
+	}
+
+	ai_is_valid = {
+		always = no
+	}
+
+	is_valid = {
+		te_leg_can_call_election = yes
+	}
+
+	effect = {
+		te_leg_dissolve = yes
+	}
+}

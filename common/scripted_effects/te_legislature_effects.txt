@@ -12,6 +12,7 @@
 #  Interest-group variables:
 #    te_leg_seats, te_leg_clout   the count's
 #    te_leg_st, te_leg_base, te_leg_raw   the bill's stance and leans
+#    te_leg_sd, te_leg_ap   the side and approval in te_leg_base (the card's hover)
 #    te_leg_deal          a deal on this bill
 #
 #  EVERY ENTRY POINT HAS ROOT = THE COUNTRY (add_modifier's multiplier reads
@@ -130,12 +131,14 @@ te_leg_refresh = {
 		set_variable = { name = te_leg_st value = te_leg_stance }
 	}
 	every_interest_group = {
+		set_variable = { name = te_leg_sd value = te_leg_side }
+		set_variable = { name = te_leg_ap value = ig_approval }
 		set_variable = { name = te_leg_base value = te_leg_base_now }
 		set_variable = { name = te_leg_raw value = te_leg_raw_now }
 	}
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_division }
 	if = {
-		limit = { NOT = { te_leg_effect = 0 } }
+		limit = { NOT = { te_leg_effect = 0 } } # REVIEWED 2026-12-24 (tooltip_walk_new): te_leg_lean and te_leg_lean_base read each variable under its own has_variable
 		add_modifier = {
 			name = te_leg_division
 			multiplier = te_leg_effect
@@ -161,6 +164,8 @@ te_leg_clear_marks = {
 	remove_modifier_if_exists_effect = { MODIFIER = te_leg_whip_cost }
 	every_interest_group = {
 		remove_variable = te_leg_st
+		remove_variable = te_leg_sd
+		remove_variable = te_leg_ap
 		remove_variable = te_leg_base
 		remove_variable = te_leg_raw
 		remove_variable = te_leg_deal
