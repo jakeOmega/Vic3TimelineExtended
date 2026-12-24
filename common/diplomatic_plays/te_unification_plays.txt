@@ -20,6 +20,11 @@ dp_unify_african_union = {
 		NOT = { exists = c:AFU }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = united_africa }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -158,6 +163,11 @@ dp_unify_european_union = {
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = united_europe }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -203,6 +213,11 @@ dp_unify_united_north_america = {
 		NOT = { exists = c:UNA }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = united_north_america }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -341,6 +356,11 @@ dp_unify_intermarium = {
 		NOT = { exists = c:INM }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = intermarium }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -386,6 +406,11 @@ dp_unify_east_african_federation = {
 		NOT = { exists = c:EAF }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = east_african_federation }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -432,6 +457,11 @@ dp_unify_dar_al_islam = {
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
 		has_technology_researched = pan-nationalism
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = dar_al_islam }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -522,6 +552,11 @@ dp_unify_south_american_union = {
 		NOT = { exists = c:SAM }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = south_american_union }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -567,6 +602,11 @@ dp_unify_southeast_asian_union = {
 		NOT = { exists = c:SEU }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = southeast_asian_union }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -612,6 +652,11 @@ dp_unify_latin_union = {
 		NOT = { exists = c:LTU }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = latin_union }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -657,6 +702,11 @@ dp_unify_west_african_federation = {
 		NOT = { exists = c:WAF }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = west_african_federation }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -702,6 +752,11 @@ dp_unify_east_asian_union = {
 		NOT = { exists = c:EAU }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = east_asian_union }
+		}
 	}
 
 	on_weekly_pulse = {}
@@ -747,6 +802,11 @@ dp_unify_atlantic_union = {
 		NOT = { exists = c:ATU }
 		NOT = { is_country_type = decentralized }
 		has_technology_researched = decolonization
+		# The AI starts no play its formation rule wouldn't want
+		trigger_if = {
+			limit = { is_ai = yes }
+			te_union_ai_outranked = { REGION = atlantic_union }
+		}
 	}
 
 	on_weekly_pulse = {}
