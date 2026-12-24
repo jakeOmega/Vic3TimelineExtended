@@ -322,6 +322,7 @@ colors = {
 	te_jmap_ch_technocratic = hsv360 { 178 100 61 }
 	te_jmap_ch_republican = hsv360 { 204 64 81 }
 	te_jmap_ch_developmentalist_junta = hsv360 { 124 52 64 }
+	te_jmap_ch_corpocratic = hsv360 { 158 40 90 }
 
 	# The Seabed: the five ocean basins.
 	te_jmap_seabed_pacific = hsv360 { 196 62 78 }

@@ -1,4 +1,4 @@
-﻿# Regime principles (owner request, 2026-12-18): eight principle groups, one per
+﻿# Regime principles (owner request, 2026-12-18): nine principle groups, one per
 # family of political model, about the ideology a bloc's leader adheres to. All
 # are primary for the Ideological Union and open to every identity
 # (te_regime_principle_groups.txt). A group can be adopted only while the leader
@@ -1171,6 +1171,156 @@ principle_regime_authoritarian_5 = {
 
 	power_bloc_modifier = {
 		power_bloc_cohesion_add = 30
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+### corpocratic
+# Owner, 2026-12-24. Offered while te_corpocratic_model_on (cultural_hegemony_triggers.txt).
+# The capitalists' contribution is in points on a 30% base, so tier V is about a sixth
+# more money. No private construction share: it would break the construction market.
+# Vanilla's Companies icon until its own is rendered (icon_prompts.py).
+
+principle_regime_corpocratic_1 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+		te_corpocratic_model_on = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.1
+		state_capitalists_investment_pool_contribution_add = 0.01
+		state_trade_advantage_mult = 0.04
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_regime_corpocratic_2 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.2
+		state_capitalists_investment_pool_contribution_add = 0.02
+		state_trade_advantage_mult = 0.08
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_3 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.3
+		state_capitalists_investment_pool_contribution_add = 0.03
+		state_trade_advantage_mult = 0.12
+		state_radicals_and_loyalists_from_sol_change_mult = 0.1
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.04
+		country_firm_favor_price_mult = -0.05
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 5
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_4 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+		modifier:country_mass_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.4
+		state_capitalists_investment_pool_contribution_add = 0.04
+		state_trade_advantage_mult = 0.16
+		state_radicals_and_loyalists_from_sol_change_mult = 0.15
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.07
+		country_firm_favor_price_mult = -0.07
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 10
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_regime_corpocratic_5 = {
+	icon = "gfx/interface/icons/principles_icons/companies.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_regime_corpocratic }
+		te_pb_regime_open_corpocratic = yes
+		modifier:country_social_media_pb_principles_bool = yes
+	}
+
+	member_modifier = {
+		interest_group_ig_industrialists_pol_str_mult = 0.5
+		state_capitalists_investment_pool_contribution_add = 0.05
+		state_trade_advantage_mult = 0.2
+		state_radicals_and_loyalists_from_sol_change_mult = 0.2
+	}
+
+	leader_modifier = {
+		country_can_impose_same_lawgroup_governance_principles_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_citizenship_in_power_bloc_bool = yes
+		country_can_impose_same_lawgroup_distribution_of_power_in_power_bloc_bool = yes
+		country_company_throughput_bonus_add = 0.1
+		country_firm_favor_price_mult = -0.1
+	}
+
+	power_bloc_modifier = {
+		power_bloc_cohesion_add = 15
 	}
 
 	ai_weight = {

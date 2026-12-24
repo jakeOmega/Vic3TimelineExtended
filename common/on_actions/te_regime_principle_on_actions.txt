@@ -56,6 +56,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = communist }
 					te_pb_regime_swap = { OLD = liberal NEW = communist }
 					te_pb_regime_swap = { OLD = authoritarian NEW = communist }
+					te_pb_regime_swap = { OLD = corpocratic NEW = communist }
 					te_pb_regime_swap = { OLD = universal_see NEW = communist }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = communist }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = communist }
@@ -71,6 +72,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = socialist }
 					te_pb_regime_swap = { OLD = liberal NEW = socialist }
 					te_pb_regime_swap = { OLD = authoritarian NEW = socialist }
+					te_pb_regime_swap = { OLD = corpocratic NEW = socialist }
 					te_pb_regime_swap = { OLD = universal_see NEW = socialist }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = socialist }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = socialist }
@@ -86,6 +88,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = fascist }
 					te_pb_regime_swap = { OLD = liberal NEW = fascist }
 					te_pb_regime_swap = { OLD = authoritarian NEW = fascist }
+					te_pb_regime_swap = { OLD = corpocratic NEW = fascist }
 					te_pb_regime_swap = { OLD = universal_see NEW = fascist }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = fascist }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = fascist }
@@ -101,6 +104,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = technocratic }
 					te_pb_regime_swap = { OLD = liberal NEW = technocratic }
 					te_pb_regime_swap = { OLD = authoritarian NEW = technocratic }
+					te_pb_regime_swap = { OLD = corpocratic NEW = technocratic }
 					te_pb_regime_swap = { OLD = universal_see NEW = technocratic }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = technocratic }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = technocratic }
@@ -116,6 +120,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = theocratic }
 					te_pb_regime_swap = { OLD = liberal NEW = theocratic }
 					te_pb_regime_swap = { OLD = authoritarian NEW = theocratic }
+					te_pb_regime_swap = { OLD = corpocratic NEW = theocratic }
 					te_pb_regime_swap = { OLD = universal_see NEW = theocratic }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = theocratic }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = theocratic }
@@ -131,6 +136,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = theocratic NEW = monarchist }
 					te_pb_regime_swap = { OLD = liberal NEW = monarchist }
 					te_pb_regime_swap = { OLD = authoritarian NEW = monarchist }
+					te_pb_regime_swap = { OLD = corpocratic NEW = monarchist }
 					te_pb_regime_swap = { OLD = universal_see NEW = monarchist }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = monarchist }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = monarchist }
@@ -146,6 +152,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = theocratic NEW = liberal }
 					te_pb_regime_swap = { OLD = monarchist NEW = liberal }
 					te_pb_regime_swap = { OLD = authoritarian NEW = liberal }
+					te_pb_regime_swap = { OLD = corpocratic NEW = liberal }
 					te_pb_regime_swap = { OLD = universal_see NEW = liberal }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = liberal }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = liberal }
@@ -161,9 +168,25 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = theocratic NEW = authoritarian }
 					te_pb_regime_swap = { OLD = monarchist NEW = authoritarian }
 					te_pb_regime_swap = { OLD = liberal NEW = authoritarian }
+					te_pb_regime_swap = { OLD = corpocratic NEW = authoritarian }
 					te_pb_regime_swap = { OLD = universal_see NEW = authoritarian }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = authoritarian }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = authoritarian }
+				}
+			}			else_if = {
+				limit = { te_pb_regime_is_corpocratic = yes }
+				power_bloc = {
+					te_pb_regime_swap = { OLD = communist NEW = corpocratic }
+					te_pb_regime_swap = { OLD = socialist NEW = corpocratic }
+					te_pb_regime_swap = { OLD = fascist NEW = corpocratic }
+					te_pb_regime_swap = { OLD = technocratic NEW = corpocratic }
+					te_pb_regime_swap = { OLD = theocratic NEW = corpocratic }
+					te_pb_regime_swap = { OLD = monarchist NEW = corpocratic }
+					te_pb_regime_swap = { OLD = liberal NEW = corpocratic }
+					te_pb_regime_swap = { OLD = authoritarian NEW = corpocratic }
+					te_pb_regime_swap = { OLD = universal_see NEW = corpocratic }
+					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = corpocratic }
+					te_pb_regime_swap = { OLD = house_of_wisdom NEW = corpocratic }
 				}
 			}
 			else_if = {
@@ -177,6 +200,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = universal_see }
 					te_pb_regime_swap = { OLD = liberal NEW = universal_see }
 					te_pb_regime_swap = { OLD = authoritarian NEW = universal_see }
+					te_pb_regime_swap = { OLD = corpocratic NEW = universal_see }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = universal_see }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = universal_see }
 				}
@@ -192,6 +216,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = mandate_of_heaven }
 					te_pb_regime_swap = { OLD = liberal NEW = mandate_of_heaven }
 					te_pb_regime_swap = { OLD = authoritarian NEW = mandate_of_heaven }
+					te_pb_regime_swap = { OLD = corpocratic NEW = mandate_of_heaven }
 					te_pb_regime_swap = { OLD = universal_see NEW = mandate_of_heaven }
 					te_pb_regime_swap = { OLD = house_of_wisdom NEW = mandate_of_heaven }
 				}
@@ -207,6 +232,7 @@ te_pb_regime_monthly = {
 					te_pb_regime_swap = { OLD = monarchist NEW = house_of_wisdom }
 					te_pb_regime_swap = { OLD = liberal NEW = house_of_wisdom }
 					te_pb_regime_swap = { OLD = authoritarian NEW = house_of_wisdom }
+					te_pb_regime_swap = { OLD = corpocratic NEW = house_of_wisdom }
 					te_pb_regime_swap = { OLD = universal_see NEW = house_of_wisdom }
 					te_pb_regime_swap = { OLD = mandate_of_heaven NEW = house_of_wisdom }
 				}
