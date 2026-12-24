@@ -941,7 +941,12 @@ poorer coastal members lean for it, great powers with Deep-Sea Mines against.
 Any country with Space Exploration can take the decision Open an Antarctic
 Research Station. A station gives +2% research speed and +25 innovation cap for
 a weekly upkeep of a tenth of a percent of GDP a year, never less than 1,000 a
-week. It also adds to your claim weight in the Southern basin, coastline or
+week. The first station in the world, or one opened by a country with a Norwegian,
+British, Argentine, Chilean, Australian or Japanese primary culture, is a
+Heroic-Age Station instead: +1% research speed, +15 innovation cap and +2%
+prestige. Otherwise a country with ten or more levels of Whaling Stations opens a
+Whalers' Station: +1% research speed, +10 innovation cap and +10% whaling
+throughput. The kind is settled when you open it. A station also adds to your claim weight in the Southern basin, coastline or
 not. The decision Close the Antarctic Research Station ends both. The AI opens a station when
 its weekly surplus covers ten times the upkeep: great and major powers, and
 smaller powers with a coast south of the tropics or a place in the Antarctic Treaty.

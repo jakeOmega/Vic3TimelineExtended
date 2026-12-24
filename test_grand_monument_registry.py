@@ -138,6 +138,9 @@ REVIVAL_OPTION = {
     "Old Norse": "norse", "Gothic": "gothic", "Classic Mayan": "mayan",
     "Old Prussian": "prussian", "Aramaic": "aramaic",
 }
+# Revivals without a monument skin (te_langreform_revival_triggers.txt), and their option comments.
+EXTRA_REVIVALS = {"Classical Quechua": "quechua", "the Chiefly Polynesian Tongue": "polynesian",
+                  "Classical Tibetan": "tibetan", "the Tongue of the North": "northern"}
 
 
 # ---- helpers -------------------------------------------------------------------------
@@ -264,6 +267,10 @@ class HeritageTests(unittest.TestCase):
         any_body = squash(block(text, "te_heritage_any"))
         for h in HERITAGES:
             self.assertIn(f"te_heritage_{h} = yes", any_body)
+        extra = read("common/scripted_triggers/te_langreform_revival_triggers.txt")
+        for r in EXTRA_REVIVALS.values():
+            self.assertIsNotNone(block(extra, f"te_revival_{r}"), r)
+            self.assertIn(f"te_revival_{r} = yes", any_body)
 
     def test_heritage_reads_own_identity_only(self):
         body = strip_comments(read(HERITAGE))
@@ -274,14 +281,18 @@ class HeritageTests(unittest.TestCase):
         text = read(LAW_EVENTS)
         event = raw_block_at(text, r"(?m)^extra_law_events\.25\s*=\s*\{")
         self.assertIsNotNone(event)
-        for name, h in REVIVAL_OPTION.items():
+        gates = {name: f"te_heritage_{h} = yes" for name, h in REVIVAL_OPTION.items()}
+        gates.update({name: f"te_revival_{r} = yes" for name, r in EXTRA_REVIVALS.items()})
+        for name, gate in gates.items():
             option = raw_block_at(event, r"option\s*=\s*\{\s*# Revive " + re.escape(name) + r"\s*\n")
             self.assertIsNotNone(option, name)
             trigger = squash(block(option, "trigger"))
-            self.assertEqual(trigger, f"te_heritage_{h} = yes", name)
+            self.assertEqual(trigger, gate, name)
         calc = squash(block(event, "calc_true_if"))
         for h in HERITAGES:
             self.assertIn(f"te_heritage_{h} = yes", calc)
+        for r in EXTRA_REVIVALS.values():
+            self.assertIn(f"te_revival_{r} = yes", calc)
         self.assertNotIn("has_discrimination_trait", calc)
         generic = raw_block_at(event, r"option\s*=\s*\{\s*# Revive a classical or historical language")
         self.assertEqual(squash(block(generic, "trigger")), "te_heritage_any = no")

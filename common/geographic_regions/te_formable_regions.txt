@@ -25,16 +25,12 @@
 #   UNE -> geographic_region_united_earth (mod, generated)
 #   INM -> geographic_region_intermarium (hand-maintained, below)
 #   EAF -> geographic_region_east_african_federation (hand-maintained, below)
-#         — also referenced by `is_major_east_african_power` in
-#         common/scripted_triggers/formable_gating_triggers.txt.
 #   DAR -> geographic_region_dar_al_islam (hand-maintained, below)
-#         — also referenced by `is_major_dar_al_islam_power` in
-#         common/scripted_triggers/formable_gating_triggers.txt.
 #   BHT -> vanilla geographic_region_india (state_regions form, works as-is)
 #   BHA -> use_culture_states (no region needed)
-#   The twenty of 2026-12-23 -> one region each, last section below; the unions
-#         among them pass its short key to the te_union_* triggers in
-#         formable_gating_triggers.txt.
+#   The twenty of 2026-12-23 -> one region each, last section below.
+#   The twelve regional unions pass their region's short key to the te_union_*
+#         triggers in common/scripted_triggers/formable_gating_triggers.txt.
 #   IDN/NUS -> explicit state lists in country_formation (no region needed)
 
 geographic_region_intermarium = {
@@ -120,7 +116,7 @@ geographic_region_dar_al_islam = {
 	state_regions = {
 		# Mirrors DAR's required-states region for major formation, and lets
 		# `is_in_geographic_region = geographic_region_dar_al_islam` drive the
-		# `is_major_dar_al_islam_power` constituency check in
+		# `te_union_*` constituency checks in
 		# common/scripted_triggers/formable_gating_triggers.txt.
 		# --- Arabia ---
 		STATE_HEDJAZ

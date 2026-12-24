@@ -10,7 +10,7 @@ Allows monarchies (Monarchy or Social Monarchy, `country_has_monarchy_law`) to s
 ### Architecture
 - **Journal Entry:** `je_heir_education` — main controller with monthly pulse, scripted buttons, progress bar
 - **Scripted Effects:** `heir_education_effects.txt` — gain effects (intelligence-modified), resolve effect (5-tier), adult initialization, cleanup, IG reactions, non-heir trait assignment
-- **Scripted Buttons:** `heir_education_buttons.txt` — 16 toggle buttons (enable/disable pairs for 8 focuses)
+- **Scripted Buttons:** `heir_education_buttons.txt` — 22 toggle buttons (enable/disable pairs for 8 focuses and 3 special courses)
 - **Progress Bar:** `heir_education_progress_bars.txt` — 0-20 range
 - **Static Modifiers:** `heir_education_modifiers.txt` — innovation cost, grace period, event cooldown
 - **Events:** `heir_education_events.txt` — 3 events (Promising Pupil, Difficult Student, Foreign Correspondence)
@@ -51,6 +51,15 @@ Investment levels map to probability distributions across 5 tiers:
 - 8 possible focuses: admin/diplo/military (trait), progressive/conservative (ideology), radical/moderate/regressive (IG)
 - Each successful pulse calls an intelligence-modified gain effect
 - IG reaction modifiers applied on each gain (short-duration decaying)
+
+### Special courses
+Three rare trait focuses beside the ordinary three (2026-12-24), each open while its trigger in `heir_education_course_triggers.txt` holds; a running one goes on if the conditions lapse. Each sets the ordinary focus variable, so the 3% roll, the events and the exclusion are shared, plus `heir_ed_method` (`flag:tour` / `cadet` / `examiners`). Every way out of a trait focus calls `heir_ed_clear_method`.
+
+| Course | Track | Needs | Differs |
+|---|---|---|---|
+| Grand Tour | diplo | Ministry of Foreign Affairs, amicable relations with two great powers | No innovation loss per lesson; 50 influence while it runs (`heir_ed_grand_tour_cost`) |
+| Cadet Corps | military | Professional Army, Ministry of War | One lesson or more: 50% to join the Armed Forces at resolution, over the mentors (`heir_ed_cadet_lessons`) |
+| Classical Examiners | admin | Confucian state religion or a Sinosphere primary culture | A slow heir never wastes a lesson; Intelligentsia approve instead of Industrialists |
 
 ### Rebel Child Mechanic
 - 8% chance at resolution that ideology score inverts (`multiply = -1`)

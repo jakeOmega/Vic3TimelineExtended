@@ -22,6 +22,14 @@ te_political_commissars_indoctrination = {
 	interest_group_in_government_attraction_mult = 0.15
 }
 
+# Country. Multiplier: battalions with chaplains as a share of regular
+# battalions (0-1).
+te_regimental_chaplains_ministry = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	interest_group_ig_devout_pop_attraction_mult = 0.1
+	unit_morale_loss_mult = -0.05
+}
+
 # State. Multiplier: the conscription rate that yields one conscript battalion
 # per reserve battalion (reserve battalions x 1000 / state population, at most
 # 0.25). Assumes the engine sizes conscription from population, per

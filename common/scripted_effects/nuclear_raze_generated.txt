@@ -1165,6 +1165,7 @@ nd_raze_pms_building_railway = {
 
 nd_raze_pms_building_renewable_energy_plant = {
 	nd_raze_pm_$MODE$ = { BUILDING = building_renewable_energy_plant PM = pm_base_building_renewable_power }
+	nd_raze_pm_$MODE$ = { BUILDING = building_renewable_energy_plant PM = pm_geothermal_fields }
 	nd_raze_pm_$MODE$ = { BUILDING = building_renewable_energy_plant PM = pm_base_building_advanced_renewable_power }
 	nd_raze_pm_$MODE$ = { BUILDING = building_renewable_energy_plant PM = pm_power_manual_operation }
 	nd_raze_pm_$MODE$ = { BUILDING = building_renewable_energy_plant PM = pm_power_centralized_control_systems }

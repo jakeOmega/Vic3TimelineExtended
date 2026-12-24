@@ -288,6 +288,7 @@ environmentalism_events.5 = {
 			has_modifier = crop_failure_relief_modifier
 			has_modifier = crop_failure_modifier
 			has_modifier = crop_failure_ministry_modifier
+			has_modifier = crop_failure_seed_keepers_modifier
 		}
 		gw_warming_felt = yes
 		temperature_anomaly_display >= 2.0
@@ -357,6 +358,23 @@ environmentalism_events.5 = {
 		add_radicals = { value = very_small_radicals strata = lower }
 		add_loyalists = { value = small_radicals pop_type = academics }
 	}
+
+	# The Seed Keepers: plant from the vault's stock, or from the other crops
+	option = {
+		name = environmentalism_events.5.seeds
+		trigger = {
+			gw_seed_keepers_open = yes
+		}
+		highlighted_option = yes
+		ai_chance = { base = 6 }
+		add_modifier = {
+			name = crop_failure_seed_keepers_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		add_radicals = { value = very_small_radicals strata = lower }
+		add_loyalists = { value = small_radicals pop_type = farmers }
+	}
 }
 
 # Event 6: Climate Refugee Crisis (fires at moderate+ warming)
@@ -381,6 +399,7 @@ environmentalism_events.6 = {
 	trigger = {
 		NOR = {
 			has_modifier = climate_refugee_welcome_modifier
+			has_modifier = climate_refugee_nansen_modifier
 			has_modifier = climate_refugee_rejection_modifier
 		}
 		gw_warming_felt = yes
@@ -427,6 +446,22 @@ environmentalism_events.6 = {
 			is_decaying = yes
 		}
 		add_radicals = { value = small_radicals pop_type = academics }
+	}
+
+	# Nansen Passports: papers for people whose country can no longer issue them
+	option = {
+		name = environmentalism_events.6.nansen
+		trigger = {
+			gw_nansen_open = yes
+		}
+		highlighted_option = yes
+		ai_chance = { base = 3 }
+		add_modifier = {
+			name = climate_refugee_nansen_modifier
+			days = normal_modifier_time
+			is_decaying = yes
+		}
+		add_loyalists = { value = small_radicals pop_type = academics }
 	}
 }
 

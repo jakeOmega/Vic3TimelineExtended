@@ -278,6 +278,12 @@ te_demog_wave_villages_moved = {
 	interest_group_ig_rural_folk_approval_add = -3
 }
 
+# The Village Revival: visitors in the farmhouses (on the state; a gain, the one a harm menu's option has).
+te_demog_wave_villages_revival = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_tourism_industry_throughput_add = 0.1
+}
+
 # ---- The Overspill (te_demog_wave.9): on the largest city --------------------------------------------------------
 # New towns draw the newcomers away from the city (ten years, decaying).
 te_demog_wave_overspill_new_towns = {
