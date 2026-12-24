@@ -80,7 +80,7 @@ Three power blocs stand on the first day.
 | Bloc | Leader | Members |
 |---|---|---|
 | The Eastern Bloc | Soviet Union | Poland, Romania, Bulgaria, Yugoslavia, Albania and Mongolia, with strong leverage on Czechoslovakia and Hungary |
-| The British Commonwealth and Empire | Britain | Britain's subjects |
+| The British Commonwealth | Britain | Britain's subjects |
 | The Pan-American Union | United States | Nineteen countries of Latin America. Argentina stays out |
 
 While Stalin rules, the Red Army's presence holds the Eastern Bloc together
