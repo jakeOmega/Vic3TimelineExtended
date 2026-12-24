@@ -309,7 +309,7 @@ te_china_1946_war_begins = {
 		}
 		set_global_variable = { name = te_china_1946_phase value = 3 }
 		set_global_variable = { name = te_china_1946_war_months value = 0 }
-		set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 180 }
+		set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 120 }
 		te_china_1946_war_modifiers = yes
 		add_contextless_journal_entry = je_te_china_1946_war
 		debug_log = "TE_SELF_CHECK OK late_start_china_war date=[TimeKeeper.GetCurrentDate.GetString]"
@@ -379,7 +379,7 @@ te_china_1946_war_month = {
 		# Garrisons cost more men the longer the war lasts
 		if = {
 			limit = { NOT = { has_global_variable = te_china_1946_stretch_clock } }
-			set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 180 }
+			set_global_variable = { name = te_china_1946_stretch_clock value = yes days = 120 }
 			change_global_variable = { name = te_china_1946_overstretch add = 1 }
 			clamp_global_variable = { name = te_china_1946_overstretch min = 0 max = 10 }
 		}

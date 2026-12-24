@@ -3,17 +3,20 @@
 # CHI, at war, once for each point of te_china_1946_overstretch. Put on by te_china_1946_war_modifiers alone, as the next one is
 te_china_1946_overstretched = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
-	unit_army_defense_mult = -0.03
-	unit_morale_loss_mult = 0.03
+	unit_army_offense_mult = -0.04
+	unit_army_defense_mult = -0.04
+	unit_morale_loss_mult = 0.04
 	country_legitimacy_base_add = -1
 }
 
-# PCN, at war
+# PCN, at war. At a defense of 0.2 the Nationalists, with three times the army, won in 11 and 14 months in the nineteenth and
+# twentieth test games
 te_china_1946_villages_armed = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
-	unit_army_defense_mult = 0.2
-	unit_morale_loss_mult = -0.15
-	building_training_rate_mult = 0.25
+	unit_army_offense_mult = 0.15
+	unit_army_defense_mult = 0.5
+	unit_morale_loss_mult = -0.25
+	building_training_rate_mult = 0.5
 }
 
 # CHI and PCN, at war with each other. In the eighteenth test game both lost two thirds of their war support in seven months, and

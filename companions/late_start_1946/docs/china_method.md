@@ -62,10 +62,12 @@ into a war (`te_late_start.32`), since the engine doesn't honor `war = yes` duri
 play ran its three weeks, and there the AI's Communists gave way twice. Both sides hold the goal Rule over China. If one gives way before the fighting, nobody
 wins China for nothing: the truce comes back for a year. The same happens if the engine refuses the play.
 
-- The Nationalists' **overstretch**, 0 to 10, takes 3% off their army's defense and 1 off legitimacy a point. It starts at 1, and
-  rises with Siping, bad money and every six months of war. American aid and a smaller army lower it.
+- The Nationalists' **overstretch**, 0 to 10, takes 4% off their army's attack and defense and 1 off legitimacy a point. It starts at 1, and
+  rises with Siping, bad money and every four months of war. American aid and a smaller army lower it.
 - The Communists get Armed Villages for as long as the war lasts, and Land for the Tillers if they divided the land. They
-  start with half the men and older weapons. These figures are guesses until a test game shows how the war goes.
+  start with under half the men and older weapons. With 3% every six months, and 20% on defense from Armed Villages, the
+  Nationalists won both wars played so far, within 11 and 14 months (the nineteenth and twentieth test games). Armed Villages
+  now gives 50% on defense and 15% on attack. Aim: the Communists win about as often as not, after two years or more.
 - Both lose war support 60% more slowly to casualties and lost battles (`te_china_1946_no_terms`). In the eighteenth game it
   was gone within a year, while both also fought revolts, and the AI made a peace that settled nothing.
 - Events wait on the war: Soviet arms from month 3, American aid once the Nationalists have lost 10% of their land and

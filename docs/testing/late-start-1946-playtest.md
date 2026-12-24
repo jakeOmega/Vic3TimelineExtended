@@ -1,24 +1,26 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Eighteen test games had run by December 24, 2026, none with a
-crash: the first through 1946, most to August 1947, the sixteenth to February 1952 and the eighteenth to January 1954.
+What only the game can show about `companions/late_start_1946`. Twenty test games had run by December 24, 2026, none with a
+crash: the first through 1946, most to August 1947, the sixteenth to February 1952 and the last three to January 1954.
 
-Holding in every game since the tenth: India divided on June 1, 1947, and since the fourteenth no empire freed whole. In both
-long games the Marshall Plan, the airlift, NATO, the two Koreas and the Soviet bomb (December 1949) came near their dates.
-Neither had a war in Korea: in the sixteenth Moscow refused, as it often should.
+Holding in every game since the tenth: India divided on June 1, 1947, and since the fourteenth no empire freed whole. In all
+four long games the Marshall Plan, the airlift, NATO, the two Koreas and the Soviet bomb came near their dates. Fixed and seen to work in the
+nineteenth and twentieth: no wars the AI planned from the first day before 1951, no Atlantic Union, no Soviet civil war, starting
+cabinets back in office, private construction, America solvent after March 1948 (an exponent in `te_ecw.35` had taken five times its GDP), and
+war in China whenever the truce breaks. Korea had its war in the twentieth (June 1951 to April 1952).
 
-What went wrong in the long games, each with a change that the nineteenth plays first:
+What the twenty-first plays first:
 
-| Seen | Changed |
+| Seen in the nineteenth and twentieth | Changed |
 |---|---|
-| France stood for the Atlantic Union in May 1949 and by August the United States and four others were part of it | The AI needs ten years in a bloc with its partners, counted from 1956 |
-| Wars the AI planned from the first day: Persia, Uruguay, Czechoslovakia, Yugoslavia | "Conquests before 1956", below |
-| China's truce never broke (16th); the Communists gave way twice, and the war of 1949 ended with nothing settled (18th) | "China", below |
-| Moscow expelled Yugoslavia, Mongolia and North Korea in 1947 and 1948 | "The Eastern bloc", below |
-| A Soviet civil war in 1949, begun by a movement of 2% strength (16th) | `te_late_start_stalins_order`; none in the 18th |
-| Private investors' money piled up, 883M in the United States by October 1950 | The main mod's PR 3024 |
-| The United States lost five times its GDP in March 1948, went bankrupt, and its government built nothing after that (16th to 19th) | `te_ecw.35` wrote a share as `-5e-05`, which the game reads as -5. American figures after that date prove nothing |
-| Peasants went from 9% to 33% of Americans by 1952, and the Soviet Union's from 43% to 68% | "The workforce", below |
+| Peasants: 9% to 18% of Americans by 1951 and more before, 63% to 72% of the Soviet Union's | "The workforce" and "Soviet towns", below |
+| The American empire fell apart in 1951 or 1952 after Hawaii rose, and in the nineteenth the French one after it | "Colonies freed early", below |
+| Eastern bloc cohesion fell to 8 by June 1947 (19th); 44 in January 1948 (20th) with more Soviet legitimacy | "The Eastern bloc", below. Norway joined it (20th), so its invitations count 100 points less |
+| Britain, France, Italy and Portugal joined NATO in 1949 and were out by January 1950 (20th) | The AI leaves a bloc at -400, not -200. Expect all four still in at the end of 1950 |
+| Stalin gone in the election campaign of September 1949, both times | Vanilla's `election_contextual_events.4` is held off in the USSR until 1953 |
+| Israel had no army in any game, and Syria annexed it in 1949 and 1950 (20th) | It gets 12 battalions as it is founded. Self-check `late_start_israel` |
+| China's Nationalists won in 11 and 14 months | "China", below |
+| The USSR opened a play to annex its own zone of Germany in 1952 (20th) | Nothing yet: once in four long games |
 
 ## How to run
 
@@ -51,6 +53,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_israel` | A month after it is founded Israel has five battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -191,6 +194,9 @@ beside the real incomes.
   Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
   `event te_china_1946.10`, second option, should carry the player over to China. As China during the war,
   `event te_china_1946.25`, second option, should stop the war and leave each side what it occupies.
+  In the nineteenth and twentieth the Nationalists, with three times the army, won in April 1949 and September 1947, after 11 and 14
+  months. The Communists' Armed Villages and the Nationalists' overstretch are both much stronger from the twenty-first. Expect a war of two
+  years or more that either side may win.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.

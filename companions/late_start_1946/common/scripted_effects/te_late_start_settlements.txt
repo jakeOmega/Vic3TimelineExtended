@@ -141,6 +141,15 @@ te_late_start_partition_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		# The Haganah: some 30,000 men in May 1948 and almost 65,000 by July (Wikipedia, 1948 Palestine war). A battalion here is
+		# 5,000 men, as in data/forces. Without one Israel had no army at all in three test games, and in the twentieth Syria annexed it
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_near_east
+			name = te_late_start_haganah
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
+		}
+		trigger_event = { id = te_late_start.33 days = 30 }
 	}
 	if = {
 		limit = { exists = c:EOT }

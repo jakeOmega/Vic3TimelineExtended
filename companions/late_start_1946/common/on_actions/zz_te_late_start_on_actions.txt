@@ -48,6 +48,9 @@ te_late_start_selfcheck_start = {
 		# Vanilla's election_contextual_events.4 kills a party leader over 60 during a campaign, the ruler too: Stalin was gone
 		# within a month in five test games of seven. Its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
+		# Stalin was then gone in the campaign of September 1949 in both the nineteenth and the twentieth. Until his stroke
+		# (te_ecw.78) in March 1953 only old age may take him; te_ecw_stalin_rules_no_more ends this sooner
+		c:RUS ?= { set_variable = { name = election_leader_death_cooldown days = 2650 } }
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
 		# Again: what a treasury may hold follows GDP, which reads too low until prices settle
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }

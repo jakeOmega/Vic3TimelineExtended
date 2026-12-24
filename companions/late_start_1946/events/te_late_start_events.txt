@@ -1681,3 +1681,19 @@ te_late_start.32 = {
 		}
 	}
 }
+
+# Self-check late_start_israel, a month after te_late_start_partition_palestine
+te_late_start.33 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { army_size >= 5 }
+			debug_log = "TE_SELF_CHECK OK late_start_israel date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has no army a month after its founding: create_military_formation was refused) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}

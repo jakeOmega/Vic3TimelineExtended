@@ -307,6 +307,7 @@ te_ecw_after_stalin = {
 te_ecw_stalin_rules_no_more = {
 	set_global_variable = te_ecw_stalin_settled
 	c:RUS ?= {
+		remove_variable = election_leader_death_cooldown
 		if = {
 			limit = {
 				is_power_bloc_leader = yes

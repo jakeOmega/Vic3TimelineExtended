@@ -13,8 +13,10 @@ NAI = {
 
 	# An AI member leaves once its view of the bloc falls below this, and that view starts at -100, so in vanilla any reason
 	# to leave at all is enough. In the sixteenth test game France, Britain, Portugal and Italy left NATO in October 1949,
-	# as soon as its first six months were over, and Bulgaria and Czechoslovakia had left the Eastern bloc that April
-	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -200		# vanilla -100
+	# as soon as its first six months were over, and Bulgaria and Czechoslovakia had left the Eastern bloc that April.
+	# At -200 the four still left in the twentieth: a point goes for each million of GDP, up to 100, 20 for a great power and
+	# two for each point of cohesion short of 50. Hostility alone costs 1000, so an enemy still goes
+	LEAVE_POWER_BLOC_SCORE_THRESHOLD = -400		# vanilla -100
 }
 
 # In 1946 most warships count as obsolete: cruisers and destroyers once a country has sonar, battleships once it has
