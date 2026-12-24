@@ -23184,6 +23184,21 @@ REPLACE:pm_tanker_cars = {
 	}
 }
 
+# Hired Carriers (owner, 2026-12-24): the Trade Center's way to trade with no ships of its own market. It takes no
+# Merchant Marine and moves the least per employee, a quarter of Regular Trading's quantity, so dear labor or large
+# volumes make the methods that buy ships pay. A market with no port has no ships until it imports some, and one trade
+# slot brings more than a small Trade Center uses, so it never did (saves of 1838 to 1935). The AI is moved on and off it
+# once a year by common/on_actions/te_trade_center_on_actions.txt. docs/systems/mod_systems/transport_goods.md.
+pm_trade_center_trade_quantity_hired_carriers = {
+	texture = "gfx/interface/icons/production_method_icons/log_carts.dds"
+
+	state_modifiers = {
+		unscaled = {
+			state_trade_quantity_mult = -0.75
+		}
+	}
+}
+
 pm_trade_center_trade_quantity_advanced_1 = {
 	texture = "gfx/interface/icons/production_method_icons/pm_trade_center_trade_quantity_advanced_1.dds"
 

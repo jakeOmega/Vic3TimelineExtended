@@ -501,6 +501,9 @@ oil-well methods, and many late-game factory and retail methods.
 Merchant Marine is produced by Ports, by Airports in a small amount, and by
 shipping and trading company buildings. Trade Centers buy it, and the base game
 spends it on port connections for overseas states and on convoys.
+A country with no port has none to buy. Its Trade Centers can run Hired Carriers,
+which needs no Merchant Marine but trades a quarter as much as Regular Trading
+with the same staff. Change it once wages rise or trade grows.
 
 Railways and ports add infrastructure for every level, whether or not the
 level is staffed. The AI doesn't subsidize either: a state that needs more of

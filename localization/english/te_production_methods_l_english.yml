@@ -2445,6 +2445,8 @@
  pm_trade_center_trade_quantity_advanced_2:0 "High-Volume Logistics"
  pm_trade_center_trade_quantity_advanced_3:0 "Just-in-Time Logistics"
  pm_trade_center_trade_quantity_advanced_4:0 "Autonomous Logistics"
+ pm_trade_center_trade_quantity_hired_carriers:0 "Hired Carriers"
+ pm_trade_center_trade_quantity_hired_carriers_desc:0 "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade."
  pm_transistors:0 "Transistors"
  pm_trubia_cannon_foundry:0 "Trubia Cannon Foundry"
  pm_tsmc_fab_18:0 "TSMC Fab 18"
