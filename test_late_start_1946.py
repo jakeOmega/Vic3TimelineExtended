@@ -1012,6 +1012,12 @@ class ScriptTest(unittest.TestCase):
         for name, text in self.text.items():
             self.assertEqual(set(), set(re.findall(r"\bgeographic_region_\w+", text)) - known, name)
 
+    def test_no_dollar_sign_in_the_text(self):
+        """The game reads one as the start of $another_key$."""
+        for path in (MOD / "localization" / "english").glob("*.yml"):
+            for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                self.assertNotIn("$", re.sub(r"\$[A-Za-z_][\w|+=%-]*\$", "", line), f"{path.name}:{number}")
+
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():
             self.assertNotRegex(text, r"relations:c:", f"{name}: write c:TAG ?= {{ relations:root ... }}")

@@ -477,7 +477,9 @@ te_ecw_pay_aid = {
 	if = {
 		limit = { has_journal_entry = je_te_ecw_recovery }
 		set_variable = { name = te_ecw_growth_now value = te_ecw_growth }
-		je:je_te_ecw_recovery ?= { set_bar_progress = { name = te_ecw_recovery_bar value = root.var:te_ecw_growth_now } }
+		# Through a global variable: called from the world's monthly pulse, this has no root
+		set_global_variable = { name = te_ecw_bar_now value = var:te_ecw_growth_now }
+		je:je_te_ecw_recovery ?= { set_bar_progress = { name = te_ecw_recovery_bar value = global_var:te_ecw_bar_now } }
 	}
 }
 
