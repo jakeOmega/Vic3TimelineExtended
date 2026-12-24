@@ -1978,7 +1978,7 @@ te_ecw.91 = {
 		name = te_ecw.91.a
 		default_option = yes
 		custom_tooltip = {
-			text = te_ecw_tt_paris_agrees
+			text = te_ecw_tt_rhine_promised
 			c:FRA ?= { add_modifier = { name = te_ecw_paris_agreements months = 48 } }
 		}
 		if = {
@@ -2024,7 +2024,7 @@ te_ecw.91 = {
 	option = {
 		name = te_ecw.91.c
 		custom_tooltip = {
-			text = te_ecw_tt_paris_vetoes
+			text = te_ecw_tt_rhine_refused
 			set_global_variable = te_ecw_france_vetoes
 			c:FRA ?= { add_modifier = { name = te_ecw_no_german_soldiers months = 48 } }
 		}
