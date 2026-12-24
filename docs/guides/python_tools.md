@@ -401,6 +401,11 @@ about 2 MB of script for every `_Engine`, and some tests build one per loop pass
 tests' 900, two fifths of the suite. Its cache keys each file's parse on (path, mtime, size) and hands each caller a new
 dict (2026-10-27).
 
+**The garbage collector runs less often in tests, and not at all inside an audit** (`conftest.py`'s `gc.set_threshold`,
+`audit_common.cli_main`): its passes over the parsed trees were an eighth of the suite's time and half of
+`loc_coverage_audit`'s (2026-12-24). A tool of your own that builds a `ModState` or parses the whole tree gains the same
+from `gc.disable()` around the work.
+
 **What a worker keeps.** Each pytest-xdist worker imports every test module at collection (about 600 MB, the same in
 every worker) and holds it in `sys.modules` until the run ends, so anything stored on a test class or in a module global
 outlives the file that made it. Until 2026-12-04 nothing let go: a `setUpClass`'s `cls.loc = _all_loc()` (37 MB, and
