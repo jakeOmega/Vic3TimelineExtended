@@ -6175,6 +6175,10 @@ te_pa_row_camp_mv = {
 		localization_key = movement_pan_religious
 	}
 	text = {
+		trigger = { var:te_pa_r_camp_opp_mv ?= 48 }
+		localization_key = movement_corpocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -6370,6 +6374,10 @@ te_pa_ledger_mv = {
 	text = {
 		trigger = { var:te_pa_l_mv ?= 47 }
 		localization_key = movement_pan_religious
+	}
+	text = {
+		trigger = { var:te_pa_l_mv ?= 48 }
+		localization_key = movement_corpocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
@@ -6569,6 +6577,10 @@ te_pa_pt_mv_name = {
 		localization_key = movement_pan_religious
 	}
 	text = {
+		trigger = { var:te_pa_pt_opp_mv ?= 48 }
+		localization_key = movement_corpocratic
+	}
+	text = {
 		localization_key = te_pa_mv_unknown
 	}
 }
@@ -6764,6 +6776,10 @@ te_pa_pv_mv_name = {
 	text = {
 		trigger = { var:te_pa_pv_mv ?= 47 }
 		localization_key = movement_pan_religious
+	}
+	text = {
+		trigger = { var:te_pa_pv_mv ?= 48 }
+		localization_key = movement_corpocratic
 	}
 	text = {
 		localization_key = te_pa_mv_unknown
@@ -13954,6 +13970,10 @@ te_pa_org_name_cn = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_org_name_stage ?= 37 var:te_pa_org_mvn_stage ?= 48 }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 3 }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -14016,6 +14036,10 @@ te_pa_org_name_cn = {
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 46 }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 38 var:te_pa_org_mvn_stage ?= 48 }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 3 }
@@ -14082,6 +14106,10 @@ te_pa_org_name_cn = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_org_name_stage ?= 39 var:te_pa_org_mvn_stage ?= 48 }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 3 }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -14144,6 +14172,10 @@ te_pa_org_name_cn = {
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 46 }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_org_name_stage ?= 40 var:te_pa_org_mvn_stage ?= 48 }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		trigger = { var:te_pa_org_name_stage ?= 42 var:te_pa_org_mvn_stage ?= 47 }
@@ -14611,6 +14643,10 @@ te_pa_org_pt_name_cn = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -14673,6 +14709,10 @@ te_pa_org_pt_name_cn = {
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -14739,6 +14779,10 @@ te_pa_org_pt_name_cn = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -14801,6 +14845,10 @@ te_pa_org_pt_name_cn = {
 	text = {
 		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_move_org ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -15256,6 +15304,10 @@ te_pa_pje_oname_1 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -15318,6 +15370,10 @@ te_pa_pje_oname_1 = {
 	text = {
 		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -15384,6 +15440,10 @@ te_pa_pje_oname_1 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -15446,6 +15506,10 @@ te_pa_pje_oname_1 = {
 	text = {
 		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_1 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -15901,6 +15965,10 @@ te_pa_pje_oname_2 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -15963,6 +16031,10 @@ te_pa_pje_oname_2 = {
 	text = {
 		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -16029,6 +16101,10 @@ te_pa_pje_oname_2 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -16091,6 +16167,10 @@ te_pa_pje_oname_2 = {
 	text = {
 		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_2 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -16546,6 +16626,10 @@ te_pa_pje_oname_3 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -16608,6 +16692,10 @@ te_pa_pje_oname_3 = {
 	text = {
 		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -16674,6 +16762,10 @@ te_pa_pje_oname_3 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -16736,6 +16828,10 @@ te_pa_pje_oname_3 = {
 	text = {
 		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_3 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -17191,6 +17287,10 @@ te_pa_pje_oname_4 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -17253,6 +17353,10 @@ te_pa_pje_oname_4 = {
 	text = {
 		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -17319,6 +17423,10 @@ te_pa_pje_oname_4 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -17381,6 +17489,10 @@ te_pa_pje_oname_4 = {
 	text = {
 		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_4 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -17836,6 +17948,10 @@ te_pa_pje_oname_5 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -17898,6 +18014,10 @@ te_pa_pje_oname_5 = {
 	text = {
 		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -17964,6 +18084,10 @@ te_pa_pje_oname_5 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -18026,6 +18150,10 @@ te_pa_pje_oname_5 = {
 	text = {
 		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_5 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -18481,6 +18609,10 @@ te_pa_pje_oname_6 = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 37 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -18543,6 +18675,10 @@ te_pa_pje_oname_6 = {
 	text = {
 		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 38 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_anti_slavery } }
@@ -18609,6 +18745,10 @@ te_pa_pje_oname_6 = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 39 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_anti_slavery } }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -18671,6 +18811,10 @@ te_pa_pje_oname_6 = {
 	text = {
 		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_technocratic } }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_pje_6 ?= { var:te_pa_org_name ?= 40 is_political_movement_type = movement_corpocratic } }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -19123,6 +19267,10 @@ te_pa_org_tname_c = {
 		localization_key = te_pa_oname_f_37_46
 	}
 	text = {
+		trigger = { var:te_pa_l_toname ?= 37 var:te_pa_l_tmvn ?= 48 }
+		localization_key = te_pa_oname_f_37_48
+	}
+	text = {
 		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 3 }
 		localization_key = te_pa_oname_f_38_3
 	}
@@ -19185,6 +19333,10 @@ te_pa_org_tname_c = {
 	text = {
 		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 46 }
 		localization_key = te_pa_oname_f_38_46
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 38 var:te_pa_l_tmvn ?= 48 }
+		localization_key = te_pa_oname_f_38_48
 	}
 	text = {
 		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 3 }
@@ -19251,6 +19403,10 @@ te_pa_org_tname_c = {
 		localization_key = te_pa_oname_f_39_46
 	}
 	text = {
+		trigger = { var:te_pa_l_toname ?= 39 var:te_pa_l_tmvn ?= 48 }
+		localization_key = te_pa_oname_f_39_48
+	}
+	text = {
 		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 3 }
 		localization_key = te_pa_oname_f_40_3
 	}
@@ -19313,6 +19469,10 @@ te_pa_org_tname_c = {
 	text = {
 		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 46 }
 		localization_key = te_pa_oname_f_40_46
+	}
+	text = {
+		trigger = { var:te_pa_l_toname ?= 40 var:te_pa_l_tmvn ?= 48 }
+		localization_key = te_pa_oname_f_40_48
 	}
 	text = {
 		localization_key = te_pa_org_name_none
@@ -19455,6 +19615,10 @@ te_pa_org_short_c = {
 	text = {
 		trigger = { OR = { var:te_pa_r_mvn ?= 46 var:te_pa_l_mvn ?= 46 } }
 		localization_key = te_pa_oshort_movement_technocratic
+	}
+	text = {
+		trigger = { OR = { var:te_pa_r_mvn ?= 48 var:te_pa_l_mvn ?= 48 } }
+		localization_key = te_pa_oshort_movement_corpocratic
 	}
 	text = {
 		localization_key = te_pa_empty
@@ -20561,6 +20725,14 @@ te_pa_od_law_c = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_l_olaw ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_l_olaw ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -21412,6 +21584,14 @@ te_pa_od_law_rpt = {
 	text = {
 		trigger = { var:te_pa_r_opt_law ?= 211 }
 		localization_key = law_service_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_r_opt_law ?= 213 }
+		localization_key = law_proprietary_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -22267,6 +22447,14 @@ te_pa_od_law_rpl = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_r_opl_law ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_r_opl_law ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -23118,6 +23306,14 @@ te_pa_od_law_rdm = {
 	text = {
 		trigger = { var:te_pa_r_odemand ?= 211 }
 		localization_key = law_service_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_r_odemand ?= 213 }
+		localization_key = law_proprietary_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -23973,6 +24169,14 @@ te_pa_od_law_cn = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_od_stage ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_od_stage ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -24824,6 +25028,14 @@ te_pa_pje_olaw_1 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_1 ?= 211 }
 		localization_key = law_service_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_1 ?= 213 }
+		localization_key = law_proprietary_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -25679,6 +25891,14 @@ te_pa_pje_olaw_2 = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_2 ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -26530,6 +26750,14 @@ te_pa_pje_olaw_3 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_3 ?= 211 }
 		localization_key = law_service_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_3 ?= 213 }
+		localization_key = law_proprietary_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none
@@ -27385,6 +27613,14 @@ te_pa_pje_olaw_4 = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_4 ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -28238,6 +28474,14 @@ te_pa_pje_olaw_5 = {
 		localization_key = law_service_citizenship
 	}
 	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_5 ?= 213 }
+		localization_key = law_proprietary_citizenship
+	}
+	text = {
 		localization_key = te_pa_od_law_none
 	}
 }
@@ -29089,6 +29333,14 @@ te_pa_pje_olaw_6 = {
 	text = {
 		trigger = { var:te_pa_pje_olaw_6 ?= 211 }
 		localization_key = law_service_citizenship
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 212 }
+		localization_key = law_neocameralism
+	}
+	text = {
+		trigger = { var:te_pa_pje_olaw_6 ?= 213 }
+		localization_key = law_proprietary_citizenship
 	}
 	text = {
 		localization_key = te_pa_od_law_none

@@ -1,0 +1,334 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): scripted effects (country scope)
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# Variables, all on the country, so a revolution's winner inherits the case and
+# the precedents, and the next monthly pulse goes on from there:
+#   te_jud_lc_case    the case before the court, 1-12 (the order in
+#                     te_jud_lc_subject_*, te_judiciary_docket_triggers.txt)
+#   te_jud_lc_brief   the government's brief (te_jud_lc_t_brief)
+#   te_jud_lc_due     the month (te_history_month_index) the court rules, then
+#                     the month an unanswered ruling is put again
+#   te_jud_lc_ruled   the ruling waiting for an answer: 1 upheld, 2 refused
+#   te_jud_lc_last    the month of the last answer
+#   te_jud_lc_metal   the last month of Commodity Money or the Gold Standard
+#   te_jud_lc_any     a case was filed once, so the pulse has work here
+#   te_jud_lc_side_<key>, te_jud_lc_until_<key>   what became of each ruling, and
+#                     the month it lapses; kept for good, so a case comes once
+
+# ROOT the country (on_monthly_pulse_country).
+te_jud_lc_monthly = {
+	# Kept with the switch off too, or a country that left gold before it is
+	# turned on could never hear The Gold Clause Case.
+	if = {
+		limit = {
+			OR = {
+				has_law_or_variant = law_type:law_commodity_money
+				has_law_or_variant = law_type:law_gold_standard
+			}
+		}
+		set_variable = { name = te_jud_lc_metal value = te_history_month_index }
+	}
+	if = {
+		limit = { has_variable = te_jud_lc_any }
+		if = {
+			limit = { NOT = { te_jud_landmark_docket_on = yes } }
+			te_jud_lc_clear = yes
+		}
+		else_if = {
+			limit = { has_variable = te_jud_lc_ruled }
+			# The event was lost with the losing side of a revolution, or timed out
+			# without an answer: put it again.
+			if = {
+				limit = { te_np_lc_months <= 0 }
+				te_jud_lc_announce = yes
+			}
+		}
+		else_if = {
+			limit = { has_variable = te_jud_lc_case }
+			if = {
+				limit = { te_jud_lc_moot = yes }
+				te_jud_lc_clear = yes
+			}
+			else_if = {
+				limit = { te_np_lc_months <= 0 }
+				set_variable = { name = te_jud_lc_ruled value = 2 }
+				if = {
+					limit = { te_jud_lc_lean > 0 }
+					set_variable = { name = te_jud_lc_ruled value = 1 }
+				}
+				te_jud_lc_announce = yes
+			}
+		}
+		te_jud_lc_refresh_key = { KEY = strike }
+		te_jud_lc_refresh_key = { KEY = dossier }
+		te_jud_lc_refresh_key = { KEY = trust }
+		te_jud_lc_refresh_key = { KEY = gold }
+		te_jud_lc_refresh_key = { KEY = seizure }
+		te_jud_lc_refresh_key = { KEY = schools }
+		te_jud_lc_refresh_key = { KEY = archive }
+		te_jud_lc_refresh_key = { KEY = title }
+		te_jud_lc_refresh_key = { KEY = climate }
+		te_jud_lc_refresh_key = { KEY = warrant }
+		te_jud_lc_refresh_key = { KEY = formula }
+		te_jud_lc_refresh_key = { KEY = shift }
+	}
+}
+
+# The ruling's event. An answer comes within the event's three months; the pulse
+# asks again after five.
+te_jud_lc_announce = {
+	set_variable = { name = te_jud_lc_due value = te_history_month_index }
+	change_variable = { name = te_jud_lc_due add = 5 }
+	if = {
+		limit = { var:te_jud_lc_ruled = 1 }
+		trigger_event = { id = te_jud_docket_events.20 }
+	}
+	else = {
+		trigger_event = { id = te_jud_docket_events.21 }
+	}
+}
+
+# Files case ID (each filing event's immediate). The court rules in a year.
+te_jud_lc_file = {
+	set_variable = te_jud_lc_any
+	set_variable = { name = te_jud_lc_case value = $ID$ }
+	set_variable = { name = te_jud_lc_brief value = 0 }
+	set_variable = { name = te_jud_lc_due value = te_history_month_index }
+	change_variable = { name = te_jud_lc_due add = 12 }
+}
+
+# The docket is empty: answered, moot, or switched off.
+te_jud_lc_clear = {
+	if = {
+		limit = { has_variable = te_jud_lc_case }
+		remove_variable = te_jud_lc_case
+	}
+	if = {
+		limit = { has_variable = te_jud_lc_brief }
+		remove_variable = te_jud_lc_brief
+	}
+	if = {
+		limit = { has_variable = te_jud_lc_due }
+		remove_variable = te_jud_lc_due
+	}
+	if = {
+		limit = { has_variable = te_jud_lc_ruled }
+		remove_variable = te_jud_lc_ruled
+	}
+}
+
+# The ONLY writer of the two precedent modifiers of a case: each is there while
+# its side is in force, and gone otherwise.
+te_jud_lc_refresh_key = {
+	te_jud_lc_refresh_side = { KEY = $KEY$ SIDE = up }
+	te_jud_lc_refresh_side = { KEY = $KEY$ SIDE = no }
+}
+
+te_jud_lc_refresh_side = {
+	if = {
+		limit = { te_jud_lc_$SIDE$_in_force = { KEY = $KEY$ } }
+		if = {
+			limit = { NOT = { has_modifier = te_jud_lc_p_$KEY$_$SIDE$ } }
+			add_modifier = te_jud_lc_p_$KEY$_$SIDE$
+		}
+	}
+	else_if = {
+		limit = { has_modifier = te_jud_lc_p_$KEY$_$SIDE$ }
+		remove_modifier = te_jud_lc_p_$KEY$_$SIDE$
+	}
+}
+
+# Records what became of the ruling (SIDE, te_jud_lc_up_in_force's codes) for
+# MONTHS months, and empties the docket. The modifier follows at the next pulse;
+# the option shows it with te_jud_lc_preview.
+te_jud_lc_decide = {
+	if = {
+		limit = { var:te_jud_lc_case ?= 1 }
+		te_jud_lc_record = { KEY = strike SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 2 }
+		te_jud_lc_record = { KEY = dossier SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 3 }
+		te_jud_lc_record = { KEY = trust SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 4 }
+		te_jud_lc_record = { KEY = gold SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 5 }
+		te_jud_lc_record = { KEY = seizure SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 6 }
+		te_jud_lc_record = { KEY = schools SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 7 }
+		te_jud_lc_record = { KEY = archive SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 8 }
+		te_jud_lc_record = { KEY = title SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 9 }
+		te_jud_lc_record = { KEY = climate SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 10 }
+		te_jud_lc_record = { KEY = warrant SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 11 }
+		te_jud_lc_record = { KEY = formula SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 12 }
+		te_jud_lc_record = { KEY = shift SIDE = $SIDE$ MONTHS = $MONTHS$ }
+	}
+	set_variable = { name = te_jud_lc_last value = te_history_month_index }
+	te_jud_lc_clear = yes
+}
+
+te_jud_lc_record = {
+	set_variable = { name = te_jud_lc_side_$KEY$ value = $SIDE$ }
+	set_variable = { name = te_jud_lc_until_$KEY$ value = te_history_month_index }
+	change_variable = { name = te_jud_lc_until_$KEY$ add = $MONTHS$ }
+}
+
+# An option's preview of the modifier a side puts in force: up or no.
+te_jud_lc_preview = {
+	show_as_tooltip = {
+		if = {
+			limit = { var:te_jud_lc_case ?= 1 }
+			add_modifier = te_jud_lc_p_strike_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 2 }
+			add_modifier = te_jud_lc_p_dossier_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 3 }
+			add_modifier = te_jud_lc_p_trust_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 4 }
+			add_modifier = te_jud_lc_p_gold_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 5 }
+			add_modifier = te_jud_lc_p_seizure_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 6 }
+			add_modifier = te_jud_lc_p_schools_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 7 }
+			add_modifier = te_jud_lc_p_archive_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 8 }
+			add_modifier = te_jud_lc_p_title_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 9 }
+			add_modifier = te_jud_lc_p_climate_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 10 }
+			add_modifier = te_jud_lc_p_warrant_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 11 }
+			add_modifier = te_jud_lc_p_formula_$SIDE$
+		}
+		else_if = {
+			limit = { var:te_jud_lc_case ?= 12 }
+			add_modifier = te_jud_lc_p_shift_$SIDE$
+		}
+	}
+}
+
+# The groups on each side, for a ruling's answers.
+te_jud_lc_save_groups = {
+	if = {
+		limit = { var:te_jud_lc_case ?= 1 }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_trade_unions ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 2 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_armed_forces ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 3 }
+		ig:ig_petty_bourgeoisie ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 4 }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_rural_folk ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 5 }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_armed_forces ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 6 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_petty_bourgeoisie ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 7 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_armed_forces ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 8 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 9 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 10 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_armed_forces ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 11 }
+		ig:ig_intelligentsia ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_against }
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 12 }
+		ig:ig_trade_unions ?= { save_scope_as = te_jud_lc_for }
+		ig:ig_industrialists ?= { save_scope_as = te_jud_lc_against }
+	}
+}
+
+# A claim upheld against a government that had leaned on the judges: everyone
+# knows it tried.
+te_jud_lc_leaned_price = {
+	if = {
+		limit = { var:te_jud_lc_brief ?= 3 }
+		if = {
+			limit = { has_modifier = te_jud_lc_leaned }
+			remove_modifier = te_jud_lc_leaned
+		}
+		add_modifier = { name = te_jud_lc_leaned years = 5 is_decaying = yes }
+	}
+}
