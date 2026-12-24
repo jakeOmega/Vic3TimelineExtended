@@ -18278,7 +18278,7 @@
  te_pb_summit_recruitment_grant_tt:0 "[ROOT.GetCountry.GetPowerBloc.GetName] gets #b [GetStaticModifier('te_pb_summit_recruitment').GetName]#! for #b 10 years#!\n$TAB$#indent_newline:3 [GetStaticModifier('te_pb_summit_recruitment').GetDesc]#!"
  te_pb_summit_relations_tt:0 "Relations between every two members of the bloc rise by #v 20#!"
  te_pb_summit_science:0 "Summit: Scientific Congress"
- te_pb_tianxia_open_tt:0 "The [concept_power_bloc_leader]'s state religion is $confucian$, and it has at least three protectorates, no colonial [concept_subjects] and no colony being settled"
+ te_pb_tianxia_open_tt:0 "The [concept_power_bloc_leader]'s state religion is $confucian$, and it has at least three protectorates, no colonial [Concept('concept_subject', '$concept_subjects|q$')] and no colony being settled"
  te_political_commissars_indoctrination:0 "Commissar Indoctrination"
  te_politics_tab_national_politics:0 "National Politics"
  te_pop_browser_tab_pops:0 "Pops"
