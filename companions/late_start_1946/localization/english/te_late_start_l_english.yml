@@ -195,6 +195,8 @@
  te_late_start_newcomers_unhoused_desc:0 "Families from the east live in barns, bunkers and dance halls."
  te_late_start_red_army:0 "The Red Army Stays"
  te_late_start_red_army_desc:0 "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power."
+ te_late_start_trade_clerks:0 "Clerks Back at Their Desks"
+ te_late_start_trade_clerks_desc:0 "Letters of credit and shipping papers are moving again, and the clerks who know the work are in no hurry to leave it."
  te_late_start_west_germany:0 "West Germany"
  te_late_start_west_germany_adj:0 "West German"
  te_late_start_east_germany:0 "East Germany"

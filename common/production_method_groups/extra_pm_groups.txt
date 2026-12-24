@@ -1586,8 +1586,17 @@ REPLACE_OR_CREATE:pmg_water_personal_transport = {
 	}
 }
 
-INJECT:pmg_trade_quantity_trade_center = {
+# Vanilla's group with the mod's methods, restated so that Hired Carriers, the smallest, comes first.
+REPLACE:pmg_trade_quantity_trade_center = {
+	texture = "gfx/interface/icons/generic_icons/mixed_icon_automation.dds"
+	ai_selection = most_productive
+
 	production_methods = {
+		pm_trade_center_trade_quantity_hired_carriers
+		pm_trade_center_trade_quantity_limited
+		pm_trade_center_trade_quantity_normal
+		pm_trade_center_trade_quantity_high
+		pm_trade_center_trade_quantity_very_high
 		pm_trade_center_trade_quantity_advanced_1
 		pm_trade_center_trade_quantity_advanced_2
 		pm_trade_center_trade_quantity_advanced_3

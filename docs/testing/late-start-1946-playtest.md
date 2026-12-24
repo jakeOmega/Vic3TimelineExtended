@@ -10,7 +10,8 @@ empire was freed whole. Switzerland still lost its trade.
 ## How to run
 
 1. Deploy the main mod from the same branch: the companion needs its `common/scripted_triggers/te_start_date_triggers.txt`.
-2. Copy `companions/late_start_1946` to the mod folder as a mod of its own and put it after the main mod in the playset.
+2. Run `python3 companions/late_start_1946/tools/build_mod.py <mod folder>/late_start_1946` and put that mod after the main
+   mod in the playset.
 3. Start a new game as an observer and let it run to January 1947.
 4. Run `python3 scripts/analysis/log_triage.py`.
 
@@ -54,9 +55,12 @@ beside the real incomes.
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
-- **Switzerland's trade center** lost its staff in all three games from the eleventh to the thirteenth, even with no need for
-  ships, and its GDP in July 1947 was 7M to 12M. It had more jobs than people, so its buildings took each other's workers. The
-  build leaves a tenth of the workers free since (`IDLE`); its `staffed` line's `trade` should stay near 8.
+- **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
+  the fourteenth and Switzerland's in every one. In the fourteenth's saves only 3 of 17 emptyings came with a change of method
+  and 1 with a lack of cash. Where a center emptied, employers in the state paying a tenth more had hired far more people
+  than elsewhere, and a building over half staffed doesn't raise its pay to compete. `te_late_start_trade_clerks` makes the
+  posts half as attractive again for five years: count the emptyings with it. If there are as many, the reading is wrong, and
+  the modifier should come out.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
