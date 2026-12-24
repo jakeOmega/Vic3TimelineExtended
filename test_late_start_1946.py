@@ -750,9 +750,26 @@ class CultureTest(unittest.TestCase):
         self.assertEqual({key for key, place in keys.items() if place == "stands"}, set(placed))
 
     def test_a_monument_to_a_fallen_order_starts_as_heritage(self):
-        kept = set(re.findall(r"te_late_start_landmark_heritage = \{ KEY = (\w+)", self.tables))
+        """The mark comes first: the seeding's own refresh would open a contest before any later line."""
+        kept = {key for state, tag, key, where, who in re.findall(
+            r"te_late_start_landmark_heritage = \{ STATE = (\w+) TAG = (\w+) \}\n"
+            r"\tgm_seed_landmark = \{ KEY = (\w+) STATE = (\w+) TAG = (\w+) ", self.tables) if (state, tag) == (where, who)}
+        self.assertEqual(self.tables.count("te_late_start_landmark_heritage = {"), len(kept))
         self.assertLessEqual({"alexander_column", "temple_of_heaven", "topkapi_palace", "lion_of_saint_mark"}, kept)
         self.assertFalse({"golestan_palace", "tomb_of_william_the_silent", "washington_monument", "parthenon"} & kept)
+
+    def test_a_heritage_monument_stands_alone_in_its_state(self):
+        rows = [*self.culture.monuments(), {**self.culture.monument("parthenon"), "key": "other", "state": "BEIJING", "tag": "CHI"}]
+        with mock.patch.object(self.culture, "monuments", lambda: rows):
+            self.assertTrue(any("temple_of_heaven: starts as heritage" in line for line in self.culture.monument_problems()))
+
+    def test_the_monuments_check_names_the_part_that_failed(self):
+        check = self.effects[self.effects.index("te_late_start_selfcheck_monuments = {"):]
+        triggers = (MOD / "common" / "scripted_triggers" / "te_late_start_culture.txt").read_text(encoding="utf-8-sig")
+        parts = re.findall(r"(?m)^(te_late_start_\w+) = \{", triggers)
+        self.assertEqual(4, len(parts))
+        for part in parts:
+            self.assertRegex(check, rf"{part} = yes[\s\S]*{part} = no \}}\n\t\t\tdebug_log = \"TE_SELF_CHECK BROKEN late_start_monuments ")
 
     def test_the_main_mods_own_seeding_is_marked_as_done(self):
         history = (MOD / "common" / "history" / "extra_history.txt").read_text(encoding="utf-8-sig")
@@ -762,12 +779,12 @@ class CultureTest(unittest.TestCase):
 
     def test_the_culture_effects_called_exist(self):
         effects = "".join(path.read_text(encoding="utf-8-sig") for folder in (REPO / "common", MOD / "common")
-                          for path in (folder / "scripted_effects").glob("*.txt"))
+                          for kind in ("scripted_effects", "scripted_triggers") for path in (folder / kind).glob("*.txt"))
         made = set(re.findall(r"(?m)^(\w+) = \{", effects))
         script = self.effects + self.tables + self.on_actions
-        called = set(re.findall(r"\b((?:te_late_start|te_we|te_lum|gm)_\w+) = (?:yes|\{ (?:TAG|KEY|K|CODE|LANDMARK|MONTH) )", script))
+        called = set(re.findall(r"\b((?:te_late_start|te_we|te_lum|gm)_\w+) = (?:yes|\{ (?:TAG|KEY|STATE|K|CODE|LANDMARK|MONTH) )", script))
         self.assertGreater(len(called), 20)
-        self.assertEqual(set(), called - made - {"te_late_start_culture", "gm_system_enabled", "te_lum_on"})
+        self.assertEqual(set(), called - made - {"te_late_start_culture"})
 
     def test_the_main_mods_effects_we_call_survive_its_deploy(self):
         """deploy.sh writes an effect with one caller into that caller, so its name is gone in the game."""

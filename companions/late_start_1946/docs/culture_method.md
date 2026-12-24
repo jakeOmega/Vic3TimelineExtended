@@ -43,6 +43,7 @@ state on our map. A row here is needed only to say something else:
 - another `dedication`. Palaces of peoples under colonial rule are kept as `historic`, so that they don't
   praise the colonial power's own crown.
 
-A monument to a crown or a republic its country no longer has starts as heritage; otherwise the first month would open a
-contest over each. `trophies.csv` lists what stood in another country, which that country may ask back. One landmark can
+A monument to a crown or a republic its country no longer has starts as heritage; otherwise a contest opens over each
+as it is placed. The mark goes on just before the monument, because placing one refreshes its owner at once. In the seventh
+test game it went on after, and the self-check failed. Such a monument has to stand alone in its state. `trophies.csv` lists what stood in another country, which that country may ask back. One landmark can
 have one trophy.

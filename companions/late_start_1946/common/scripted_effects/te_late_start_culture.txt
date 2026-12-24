@@ -186,27 +186,17 @@ te_late_start_place_monuments = {
 	}
 }
 
-# A monument to an order its country no longer has, placed just before: preserved as heritage from the start. Without it
-# the first month opens a contest over the Alexander Column, the Temple of Heaven and the rest at once.
+# A monument to an order its country no longer has, called just before gm_seed_landmark places it: preserved as heritage
+# from the start. After would be too late: the seeding's own refresh (monument_events.20) runs inside it, finds a crown's
+# monument in a republic and opens a contest, with a notice for a player. The records gm_seed_landmark writes leave the
+# mark alone. Each of these stands alone in its state (build_culture.py checks), so the mark is never another monument's.
 te_late_start_landmark_heritage = {
 	s:$STATE$.region_state:$TAG$ ?= {
 		if = {
 			limit = {
-				has_variable = gm_landmark
-				var:gm_landmark = flag:$KEY$
+				NOT = { has_building = building_grand_monument }
 			}
 			set_variable = gm_heritage
-		}
-		else_if = {
-			limit = { has_variable_list = gm_monuments_here }
-			every_in_list = {
-				variable = gm_monuments_here
-				limit = {
-					has_variable = gm_tr_landmark
-					var:gm_tr_landmark = flag:$KEY$
-				}
-				set_variable = gm_tr_heritage
-			}
 		}
 	}
 }
@@ -288,26 +278,45 @@ te_late_start_selfcheck_specialties = {
 	}
 }
 
+# One BROKEN line for each part that failed
 te_late_start_selfcheck_monuments = {
 	if = {
 		limit = {
-			s:STATE_BEIJING.region_state:CHI ?= {
-				var:gm_landmark ?= flag:temple_of_heaven
-				has_variable = gm_heritage
-			}
-			s:STATE_BRANDENBURG.region_state:GSV ?= { var:gm_landmark ?= flag:brandenburg_gate }
-			any_in_global_list = {
-				variable = gm_trophies
-				count >= 20
-				has_variable = gm_tr_landmark
-			}
-			NOT = {
-				any_state = { has_variable = gm_contested }
-			}
+			te_late_start_temple_is_heritage = yes
+			te_late_start_gate_stands = yes
+			te_late_start_trophies_abroad = yes
+			te_late_start_no_contest = yes
 		}
 		debug_log = "TE_SELF_CHECK OK late_start_monuments"
 	}
 	else = {
-		debug_log = "TE_SELF_CHECK BROKEN late_start_monuments (the Temple of Heaven should stand as heritage and the Brandenburg Gate in the Soviet zone, 24 trophies stand abroad and no monument is contested: read the TE_MONUMENTS lines)"
+		if = {
+			limit = { te_late_start_temple_is_heritage = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments heritage (the Temple of Heaven should stand in Beijing under China with gm_heritage)"
+		}
+		if = {
+			limit = { te_late_start_gate_stands = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments landmark (the Brandenburg Gate should stand in the Soviet zone)"
+		}
+		if = {
+			limit = { te_late_start_trophies_abroad = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments trophies (24 were placed abroad and fewer than 20 are left in gm_trophies)"
+		}
+		if = {
+			limit = { te_late_start_no_contest = no }
+			debug_log = "TE_SELF_CHECK BROKEN late_start_monuments contest (no monument should be contested a month in: the lines below name them)"
+			every_state = {
+				limit = { has_variable = gm_contested }
+				debug_log = "TE_LATE_START contested monument [THIS.Var('gm_landmark').GetFlagName] in [THIS.GetState.GetNameNoFormatting] of [THIS.GetState.GetOwner.GetTagName], dedication [THIS.GetState.GetCustom('gm_dedication_name')]"
+			}
+			if = {
+				limit = { has_global_variable_list = gm_monuments }
+				every_in_global_list = {
+					variable = gm_monuments
+					limit = { has_variable = gm_tr_contested }
+					debug_log = "TE_LATE_START contested monument [THIS.Var('gm_tr_landmark').GetFlagName], beside another in its state"
+				}
+			}
+		}
 	}
 }

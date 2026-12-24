@@ -237,8 +237,8 @@ te_late_start_specialties = {
 # No scope. The landmarks of 1836 under their owners of 1946, those built since, and the sites dug by then.
 te_late_start_landmarks = {
 	gm_seed_landmark = { KEY = arc_de_triomphe STATE = STATE_ILE_DE_FRANCE TAG = FRA DEDICATION = war_memorial FORM = arch LEVEL = 15 BUILT = 1836 }
+	te_late_start_landmark_heritage = { STATE = STATE_INGRIA TAG = RUS }
 	gm_seed_landmark = { KEY = alexander_column STATE = STATE_INGRIA TAG = RUS DEDICATION = crown FORM = column LEVEL = 10 BUILT = 1834 }
-	te_late_start_landmark_heritage = { KEY = alexander_column STATE = STATE_INGRIA TAG = RUS }
 	gm_seed_landmark = { KEY = brandenburg_gate STATE = STATE_BRANDENBURG TAG = GSV DEDICATION = civic FORM = gate LEVEL = 10 BUILT = 1791 }
 	gm_seed_landmark = { KEY = washington_monument_baltimore STATE = STATE_MARYLAND TAG = USA DEDICATION = republic FORM = column LEVEL = 5 BUILT = 1829 }
 	gm_seed_landmark = { KEY = la_scala STATE = STATE_LOMBARDY TAG = ITA DEDICATION = artistic FORM = opera_house LEVEL = 10 BUILT = 1778 }
@@ -249,29 +249,29 @@ te_late_start_landmarks = {
 	gm_seed_landmark = { KEY = stelae_of_aksum STATE = STATE_GONDER TAG = ETH DEDICATION = civic FORM = stele LEVEL = 5 BUILT = 330 }
 	gm_seed_landmark = { KEY = liberty_column STATE = STATE_ZEALAND TAG = DEN DEDICATION = civic FORM = obelisk LEVEL = 5 BUILT = 1797 }
 	gm_seed_landmark = { KEY = lion_monument STATE = STATE_EAST_SWITZERLAND TAG = SWI DEDICATION = war_memorial FORM = statue LEVEL = 5 BUILT = 1821 }
+	te_late_start_landmark_heritage = { STATE = STATE_BEIJING TAG = CHI }
 	gm_seed_landmark = { KEY = temple_of_heaven STATE = STATE_BEIJING TAG = CHI DEDICATION = crown FORM = hall LEVEL = 10 BUILT = 1420 }
-	te_late_start_landmark_heritage = { KEY = temple_of_heaven STATE = STATE_BEIJING TAG = CHI }
+	te_late_start_landmark_heritage = { STATE = STATE_EASTERN_THRACE TAG = TUR }
 	gm_seed_landmark = { KEY = topkapi_palace STATE = STATE_EASTERN_THRACE TAG = TUR DEDICATION = crown FORM = gate LEVEL = 10 BUILT = 1478 }
-	te_late_start_landmark_heritage = { KEY = topkapi_palace STATE = STATE_EASTERN_THRACE TAG = TUR }
 	gm_seed_landmark = { KEY = golestan_palace STATE = STATE_IRAKAJEMI TAG = PER DEDICATION = crown FORM = hall LEVEL = 5 BUILT = 1779 }
 	gm_seed_landmark = { KEY = basilica_of_superga STATE = STATE_PIEDMONT TAG = ITA DEDICATION = crown FORM = mausoleum LEVEL = 5 BUILT = 1731 }
 	gm_seed_landmark = { KEY = tomb_of_william_the_silent STATE = STATE_HOLLAND TAG = NET DEDICATION = crown FORM = mausoleum LEVEL = 5 BUILT = 1623 }
+	te_late_start_landmark_heritage = { STATE = STATE_TYROL TAG = AUS }
 	gm_seed_landmark = { KEY = cenotaph_of_maximilian STATE = STATE_TYROL TAG = AUS DEDICATION = crown FORM = mausoleum LEVEL = 5 BUILT = 1584 }
-	te_late_start_landmark_heritage = { KEY = cenotaph_of_maximilian STATE = STATE_TYROL TAG = AUS }
+	te_late_start_landmark_heritage = { STATE = STATE_OLD_CASTILE TAG = SPA }
 	gm_seed_landmark = { KEY = arco_de_santa_maria STATE = STATE_OLD_CASTILE TAG = SPA DEDICATION = crown FORM = gate LEVEL = 5 BUILT = 1553 }
-	te_late_start_landmark_heritage = { KEY = arco_de_santa_maria STATE = STATE_OLD_CASTILE TAG = SPA }
+	te_late_start_landmark_heritage = { STATE = STATE_RHONE TAG = FRA }
 	gm_seed_landmark = { KEY = statue_of_louis_xiv STATE = STATE_RHONE TAG = FRA DEDICATION = crown FORM = statue LEVEL = 5 BUILT = 1825 }
-	te_late_start_landmark_heritage = { KEY = statue_of_louis_xiv STATE = STATE_RHONE TAG = FRA }
+	te_late_start_landmark_heritage = { STATE = STATE_VENETIA TAG = ITA }
 	gm_seed_landmark = { KEY = lion_of_saint_mark STATE = STATE_VENETIA TAG = ITA DEDICATION = republic FORM = column LEVEL = 5 BUILT = 1293 }
-	te_late_start_landmark_heritage = { KEY = lion_of_saint_mark STATE = STATE_VENETIA TAG = ITA }
+	te_late_start_landmark_heritage = { STATE = STATE_HAITI TAG = HAI }
 	gm_seed_landmark = { KEY = sans_souci_palace STATE = STATE_HAITI TAG = HAI DEDICATION = crown FORM = hall LEVEL = 5 BUILT = 1813 }
-	te_late_start_landmark_heritage = { KEY = sans_souci_palace STATE = STATE_HAITI TAG = HAI }
 	gm_seed_landmark = { KEY = nikko_toshogu STATE = STATE_KANTO TAG = JAP DEDICATION = crown FORM = gate LEVEL = 5 BUILT = 1636 }
 	gm_seed_landmark = { KEY = parthenon STATE = STATE_ATTICA TAG = GRE DEDICATION = civic FORM = pantheon LEVEL = 10 BUILT = -432 }
 	gm_seed_landmark = { KEY = obelisks_of_karnak STATE = STATE_UPPER_EGYPT TAG = EGY DEDICATION = civic FORM = obelisk LEVEL = 10 BUILT = -1457 }
 	gm_seed_landmark = { KEY = royal_palace_of_benin STATE = STATE_BENIN TAG = GBR DEDICATION = historic FORM = hall LEVEL = 5 BUILT = 1440 }
+	te_late_start_landmark_heritage = { STATE = STATE_ANNAM TAG = VNM }
 	gm_seed_landmark = { KEY = imperial_city_of_hue STATE = STATE_ANNAM TAG = VNM DEDICATION = crown FORM = gate LEVEL = 10 BUILT = 1833 }
-	te_late_start_landmark_heritage = { KEY = imperial_city_of_hue STATE = STATE_ANNAM TAG = VNM }
 	gm_seed_landmark = { KEY = persepolis STATE = STATE_FARS TAG = PER DEDICATION = civic FORM = hall LEVEL = 10 BUILT = -500 }
 	gm_seed_landmark = { KEY = red_fort STATE = STATE_DELHI TAG = HND DEDICATION = historic FORM = gate LEVEL = 10 BUILT = 1648 }
 	gm_seed_landmark = { KEY = great_zimbabwe STATE = STATE_ZAMBEZI TAG = RHS DEDICATION = civic FORM = round_tower LEVEL = 5 BUILT = 1300 }

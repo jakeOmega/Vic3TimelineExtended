@@ -119,7 +119,8 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
-- `common/scripted_effects/te_late_start_culture.txt` and `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
+- `common/scripted_effects/te_late_start_culture.txt`, `common/scripted_triggers/te_late_start_culture.txt` and
+  `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
   the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
 - The `zz_te_late_start_retired_events.txt` files in `events/` and its folders, the closed pools at the end of the
