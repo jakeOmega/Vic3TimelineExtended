@@ -1,7 +1,7 @@
 ﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): the three meters, the
-# security doctrine and its Effort. Behind te_ct_on (te_ct_triggers.txt), off for now. It opens in a country with a
+# security doctrine and its Effort. Behind te_ct_on (te_ct_triggers.txt). It opens in a country with a
 # group that hides or is armed, and stays open. No disable_evaluation while the switch is a constant: dropping every
-# inactive record would leave only the net (te_ct_monthly_country) to open the entry once it is on.
+# inactive record would leave only the net (te_ct_monthly_country) to open the entry if it went off and on.
 je_te_political_violence = {
 	icon = "gfx/interface/icons/event_icons/je_covert_warfare.dds"
 	group = je_group_te_systems

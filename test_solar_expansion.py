@@ -279,10 +279,10 @@ class EconomyTest(unittest.TestCase):
 
 
 class SwitchTest(unittest.TestCase):
-    """Off, the game is as it was."""
+    """On since 2026-12-24; off, the game is as it was."""
 
-    def test_it_is_off(self):
-        self.assertEqual(flat(blocks(read(SITE_TRIGGERS))[SWITCH]), "always = no")
+    def test_it_is_on(self):
+        self.assertEqual(flat(blocks(read(SITE_TRIGGERS))[SWITCH]), "always = yes")
 
     def test_growth_runs_one_way_or_the_other(self):
         for site in gss.SITES[:1]:
