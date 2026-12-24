@@ -365,6 +365,51 @@ sr_disp_site_imbrium = {
 	else_if = { limit = { has_global_variable = sr_site_free_imbrium } value = 4 }
 	else_if = { limit = { has_global_variable = sr_site_ruined_imbrium } value = 6 }
 }
+sr_disp_site_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_caloris } value = 5 }
+	else_if = { limit = { global_var:sr_site_holder_caloris ?= this } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_holder_caloris has_variable = sr_ss_cap_caloris } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_holder_caloris } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_free_caloris } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_ruined_caloris } value = 6 }
+}
+sr_disp_site_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_rachmaninoff } value = 5 }
+	else_if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_holder_rachmaninoff has_variable = sr_ss_cap_rachmaninoff } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_holder_rachmaninoff } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_free_rachmaninoff } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_ruined_rachmaninoff } value = 6 }
+}
+sr_disp_site_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maat_mons } value = 5 }
+	else_if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_holder_maat_mons has_variable = sr_ss_cap_maat_mons } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_holder_maat_mons } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_free_maat_mons } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_ruined_maat_mons } value = 6 }
+}
+sr_disp_site_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maxwell_montes } value = 5 }
+	else_if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_holder_maxwell_montes has_variable = sr_ss_cap_maxwell_montes } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_holder_maxwell_montes } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_free_maxwell_montes } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_ruined_maxwell_montes } value = 6 }
+}
+sr_disp_site_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_kraken_mare } value = 5 }
+	else_if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = 1 }
+	else_if = { limit = { has_global_variable = sr_site_holder_kraken_mare has_variable = sr_ss_cap_kraken_mare } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_holder_kraken_mare } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_free_kraken_mare } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_ruined_kraken_mare } value = 6 }
+}
 
 # Colonies held, in worlds (the overview's Colonies cell, Colonies Held above the
 # list, the count over the Colonies window's): one for each world where either of
@@ -413,6 +458,11 @@ sr_disp_colonies_held = {
 	if = { limit = { OR = { has_variable = sr_colony_marius_lavatubes_held has_variable = sr_colony_marius_hardened_held } } add = 1 }
 	if = { limit = { OR = { has_variable = sr_colony_daedalus_telescope_held has_variable = sr_colony_daedalus_relay_held } } add = 1 }
 	if = { limit = { OR = { has_variable = sr_colony_imbrium_massdriver_held has_variable = sr_colony_imbrium_kreep_held } } add = 1 }
+	if = { limit = { OR = { has_variable = sr_colony_caloris_mining_held has_variable = sr_colony_caloris_impact_held } } add = 1 }
+	if = { limit = { OR = { has_variable = sr_colony_rachmaninoff_volcanic_held has_variable = sr_colony_rachmaninoff_hollows_held } } add = 1 }
+	if = { limit = { OR = { has_variable = sr_colony_maat_watch_held has_variable = sr_colony_maat_sulfur_held } } add = 1 }
+	if = { limit = { OR = { has_variable = sr_colony_maxwell_frost_held has_variable = sr_colony_maxwell_laboratories_held } } add = 1 }
+	if = { limit = { OR = { has_variable = sr_colony_kraken_shipping_held has_variable = sr_colony_kraken_submarine_held } } add = 1 }
 }
 
 # Colony fleets and population (slices 2-3 design §§ 3, 8, 10), per world:
@@ -1662,6 +1712,161 @@ sr_disp_site_pop_fill_imbrium = {
 sr_disp_site_prio_imbrium = {
 	value = 2
 	if = { limit = { has_variable = sr_emig_prio_imbrium } value = var:sr_emig_prio_imbrium }
+}
+sr_disp_site_target_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 41 } value = 2 }
+	else_if = { limit = { sr_solar_colonization_running = yes sr_cf_targetable_caloris = yes } value = 1 }
+}
+sr_disp_site_inbound_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_caloris } value = global_var:sr_site_inbound_caloris }
+}
+sr_disp_site_inbound_months_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_first_caloris } value = global_var:sr_site_inbound_first_caloris subtract = te_history_month_index }
+	min = 0
+}
+sr_disp_site_inbound_ours_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_inbound_by_caloris ?= this } value = 1 }
+}
+sr_disp_site_pop_caloris = {
+	value = sr_site_pop_value_caloris
+	floor = yes
+}
+sr_disp_site_pop_fill_caloris = {
+	value = 0
+	if = { limit = { sr_site_fill_caloris >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_caloris >= 0.75 } value = 1 }
+}
+sr_disp_site_prio_caloris = {
+	value = 2
+	if = { limit = { has_variable = sr_emig_prio_caloris } value = var:sr_emig_prio_caloris }
+}
+sr_disp_site_target_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 42 } value = 2 }
+	else_if = { limit = { sr_solar_colonization_running = yes sr_cf_targetable_rachmaninoff = yes } value = 1 }
+}
+sr_disp_site_inbound_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_rachmaninoff } value = global_var:sr_site_inbound_rachmaninoff }
+}
+sr_disp_site_inbound_months_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_first_rachmaninoff } value = global_var:sr_site_inbound_first_rachmaninoff subtract = te_history_month_index }
+	min = 0
+}
+sr_disp_site_inbound_ours_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_inbound_by_rachmaninoff ?= this } value = 1 }
+}
+sr_disp_site_pop_rachmaninoff = {
+	value = sr_site_pop_value_rachmaninoff
+	floor = yes
+}
+sr_disp_site_pop_fill_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_site_fill_rachmaninoff >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_rachmaninoff >= 0.75 } value = 1 }
+}
+sr_disp_site_prio_rachmaninoff = {
+	value = 2
+	if = { limit = { has_variable = sr_emig_prio_rachmaninoff } value = var:sr_emig_prio_rachmaninoff }
+}
+sr_disp_site_target_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 43 } value = 2 }
+	else_if = { limit = { sr_solar_colonization_running = yes sr_cf_targetable_maat_mons = yes } value = 1 }
+}
+sr_disp_site_inbound_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_maat_mons } value = global_var:sr_site_inbound_maat_mons }
+}
+sr_disp_site_inbound_months_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_first_maat_mons } value = global_var:sr_site_inbound_first_maat_mons subtract = te_history_month_index }
+	min = 0
+}
+sr_disp_site_inbound_ours_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_inbound_by_maat_mons ?= this } value = 1 }
+}
+sr_disp_site_pop_maat_mons = {
+	value = sr_site_pop_value_maat_mons
+	floor = yes
+}
+sr_disp_site_pop_fill_maat_mons = {
+	value = 0
+	if = { limit = { sr_site_fill_maat_mons >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_maat_mons >= 0.75 } value = 1 }
+}
+sr_disp_site_prio_maat_mons = {
+	value = 2
+	if = { limit = { has_variable = sr_emig_prio_maat_mons } value = var:sr_emig_prio_maat_mons }
+}
+sr_disp_site_target_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 44 } value = 2 }
+	else_if = { limit = { sr_solar_colonization_running = yes sr_cf_targetable_maxwell_montes = yes } value = 1 }
+}
+sr_disp_site_inbound_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_maxwell_montes } value = global_var:sr_site_inbound_maxwell_montes }
+}
+sr_disp_site_inbound_months_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_first_maxwell_montes } value = global_var:sr_site_inbound_first_maxwell_montes subtract = te_history_month_index }
+	min = 0
+}
+sr_disp_site_inbound_ours_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_inbound_by_maxwell_montes ?= this } value = 1 }
+}
+sr_disp_site_pop_maxwell_montes = {
+	value = sr_site_pop_value_maxwell_montes
+	floor = yes
+}
+sr_disp_site_pop_fill_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_site_fill_maxwell_montes >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_maxwell_montes >= 0.75 } value = 1 }
+}
+sr_disp_site_prio_maxwell_montes = {
+	value = 2
+	if = { limit = { has_variable = sr_emig_prio_maxwell_montes } value = var:sr_emig_prio_maxwell_montes }
+}
+sr_disp_site_target_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_cf_target var:sr_cf_target = 45 } value = 2 }
+	else_if = { limit = { sr_solar_colonization_running = yes sr_cf_targetable_kraken_mare = yes } value = 1 }
+}
+sr_disp_site_inbound_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_kraken_mare } value = global_var:sr_site_inbound_kraken_mare }
+}
+sr_disp_site_inbound_months_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_inbound_first_kraken_mare } value = global_var:sr_site_inbound_first_kraken_mare subtract = te_history_month_index }
+	min = 0
+}
+sr_disp_site_inbound_ours_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_inbound_by_kraken_mare ?= this } value = 1 }
+}
+sr_disp_site_pop_kraken_mare = {
+	value = sr_site_pop_value_kraken_mare
+	floor = yes
+}
+sr_disp_site_pop_fill_kraken_mare = {
+	value = 0
+	if = { limit = { sr_site_fill_kraken_mare >= 0.95 } value = 2 }
+	else_if = { limit = { sr_site_fill_kraken_mare >= 0.75 } value = 1 }
+}
+sr_disp_site_prio_kraken_mare = {
+	value = 2
+	if = { limit = { has_variable = sr_emig_prio_kraken_mare } value = var:sr_emig_prio_kraken_mare }
 }
 
 # The lunar world our Moon Landing named (design § 3.4), for its Solar System
@@ -6810,6 +7015,616 @@ sr_disp_ss_crews_at_cap_imbrium = {
 	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
 	floor = yes
 }
+sr_disp_mod_pending_a_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_a_caloris } add = var:sr_mq_a_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_a_caloris } add = global_var:sr_site_ship_a_caloris }
+}
+sr_disp_mod_pending_b_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_b_caloris } add = var:sr_mq_b_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_b_caloris } add = global_var:sr_site_ship_b_caloris }
+}
+sr_disp_mod_pending_hab_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_hab_caloris } add = var:sr_mq_hab_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_hab_caloris } add = global_var:sr_site_ship_hab_caloris }
+}
+sr_disp_mod_pending_def_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_def_caloris } add = var:sr_mq_def_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_def_caloris } add = global_var:sr_site_ship_def_caloris }
+}
+sr_disp_mod_pending_port_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_port_caloris } add = var:sr_mq_port_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_port_caloris } add = global_var:sr_site_ship_port_caloris }
+}
+sr_disp_mod_pending_mine_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_mine_caloris } add = var:sr_mq_mine_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_mine_caloris } add = global_var:sr_site_ship_mine_caloris }
+}
+sr_disp_mod_pending_yard_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_yard_caloris } add = var:sr_mq_yard_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_yard_caloris } add = global_var:sr_site_ship_yard_caloris }
+}
+sr_disp_mod_pending_lab_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_lab_caloris } add = var:sr_mq_lab_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_lab_caloris } add = global_var:sr_site_ship_lab_caloris }
+}
+sr_disp_mod_pending_culture_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_culture_caloris } add = var:sr_mq_culture_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_culture_caloris } add = global_var:sr_site_ship_culture_caloris }
+}
+sr_disp_mod_pending_resort_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_resort_caloris } add = var:sr_mq_resort_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_resort_caloris } add = global_var:sr_site_ship_resort_caloris }
+}
+sr_disp_mod_pending_black_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_black_caloris } add = var:sr_mq_black_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_black_caloris } add = global_var:sr_site_ship_black_caloris }
+}
+sr_disp_mod_pending_train_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_train_caloris } add = var:sr_mq_train_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_train_caloris } add = global_var:sr_site_ship_train_caloris }
+}
+sr_disp_mod_pending_bunker_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_bunker_caloris } add = var:sr_mq_bunker_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_bunker_caloris } add = global_var:sr_site_ship_bunker_caloris }
+}
+sr_disp_mod_pending_foundry_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_foundry_caloris } add = var:sr_mq_foundry_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_foundry_caloris } add = global_var:sr_site_ship_foundry_caloris }
+}
+sr_disp_mod_pending_admin_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_admin_caloris } add = var:sr_mq_admin_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_admin_caloris } add = global_var:sr_site_ship_admin_caloris }
+}
+sr_disp_mod_pending_terra_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_terra_caloris } add = var:sr_mq_terra_caloris }
+	if = { limit = { has_global_variable = sr_site_ship_terra_caloris } add = global_var:sr_site_ship_terra_caloris }
+}
+sr_disp_site_crews_needed_caloris = { value = sr_site_crew_needed_caloris }
+sr_disp_site_crews_caloris = { value = sr_site_crews_caloris }
+sr_disp_site_crews_short_caloris = {
+	value = 0
+	if = { limit = { sr_site_crew_needed_caloris > sr_site_crews_caloris } value = 1 }
+}
+sr_site_crews_planned_caloris = {
+	value = sr_mod_crewed_pending_caloris
+	subtract = 1
+	min = 0
+}
+sr_disp_site_crews_fit_caloris = {
+	value = 0
+	if = { limit = { sr_site_crews_planned_caloris = sr_site_crews_caloris } value = 1 }
+	else_if = { limit = { sr_site_crews_planned_caloris > sr_site_crews_caloris } value = 2 }
+}
+sr_disp_site_staffing_caloris = {
+	value = sr_site_staffing_caloris
+	multiply = 100
+	floor = yes
+}
+sr_disp_site_hab_used_caloris = { value = sr_mod_hab_used_caloris }
+sr_disp_site_hab_cap_caloris = { value = sr_site_hab_cap_caloris }
+sr_disp_mod_past_caloris = {
+	value = 0
+	if = { limit = { sr_mod_hab_used_caloris > sr_site_hab_cap_caloris } value = 1 }
+}
+sr_disp_mod_next_hab_cost_caloris = { value = sr_mod_next_hab_cost_caloris }
+sr_disp_site_hab_share_caloris = { value = sr_site_hab_share_value_caloris multiply = 100 round = yes }
+sr_disp_site_hab_people_caloris = { value = sr_site_hab_share_value_caloris multiply = sr_site_base_room_caloris }
+sr_disp_site_ebase_room_caloris = { value = sr_site_ebase_room_caloris }
+sr_disp_site_resort_room_caloris = { value = sr_site_resort_room_caloris }
+sr_disp_site_resort_draw_caloris = { value = sr_site_resort_draw_caloris }
+sr_disp_ss_hab_cap_caloris = { value = 2 }
+sr_disp_ss_people_at_cap_caloris = { value = sr_site_people_at_cap_caloris floor = yes }
+sr_disp_ss_people_room_caloris = { value = 25000 multiply = sr_our_room_mult floor = yes }
+sr_disp_ss_crews_at_cap_caloris = {
+	value = sr_site_people_at_cap_caloris
+	divide = 10000
+	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
+	floor = yes
+}
+sr_disp_mod_pending_a_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_a_rachmaninoff } add = var:sr_mq_a_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_a_rachmaninoff } add = global_var:sr_site_ship_a_rachmaninoff }
+}
+sr_disp_mod_pending_b_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_b_rachmaninoff } add = var:sr_mq_b_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_b_rachmaninoff } add = global_var:sr_site_ship_b_rachmaninoff }
+}
+sr_disp_mod_pending_hab_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_hab_rachmaninoff } add = var:sr_mq_hab_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_hab_rachmaninoff } add = global_var:sr_site_ship_hab_rachmaninoff }
+}
+sr_disp_mod_pending_def_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_def_rachmaninoff } add = var:sr_mq_def_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_def_rachmaninoff } add = global_var:sr_site_ship_def_rachmaninoff }
+}
+sr_disp_mod_pending_port_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_port_rachmaninoff } add = var:sr_mq_port_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_port_rachmaninoff } add = global_var:sr_site_ship_port_rachmaninoff }
+}
+sr_disp_mod_pending_mine_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_mine_rachmaninoff } add = var:sr_mq_mine_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_mine_rachmaninoff } add = global_var:sr_site_ship_mine_rachmaninoff }
+}
+sr_disp_mod_pending_yard_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_yard_rachmaninoff } add = var:sr_mq_yard_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_yard_rachmaninoff } add = global_var:sr_site_ship_yard_rachmaninoff }
+}
+sr_disp_mod_pending_lab_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_lab_rachmaninoff } add = var:sr_mq_lab_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_lab_rachmaninoff } add = global_var:sr_site_ship_lab_rachmaninoff }
+}
+sr_disp_mod_pending_culture_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_culture_rachmaninoff } add = var:sr_mq_culture_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_culture_rachmaninoff } add = global_var:sr_site_ship_culture_rachmaninoff }
+}
+sr_disp_mod_pending_resort_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_resort_rachmaninoff } add = var:sr_mq_resort_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_resort_rachmaninoff } add = global_var:sr_site_ship_resort_rachmaninoff }
+}
+sr_disp_mod_pending_black_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_black_rachmaninoff } add = var:sr_mq_black_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_black_rachmaninoff } add = global_var:sr_site_ship_black_rachmaninoff }
+}
+sr_disp_mod_pending_train_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_train_rachmaninoff } add = var:sr_mq_train_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_train_rachmaninoff } add = global_var:sr_site_ship_train_rachmaninoff }
+}
+sr_disp_mod_pending_bunker_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_bunker_rachmaninoff } add = var:sr_mq_bunker_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_bunker_rachmaninoff } add = global_var:sr_site_ship_bunker_rachmaninoff }
+}
+sr_disp_mod_pending_foundry_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_foundry_rachmaninoff } add = var:sr_mq_foundry_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_foundry_rachmaninoff } add = global_var:sr_site_ship_foundry_rachmaninoff }
+}
+sr_disp_mod_pending_admin_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_admin_rachmaninoff } add = var:sr_mq_admin_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_admin_rachmaninoff } add = global_var:sr_site_ship_admin_rachmaninoff }
+}
+sr_disp_mod_pending_terra_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_terra_rachmaninoff } add = var:sr_mq_terra_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_ship_terra_rachmaninoff } add = global_var:sr_site_ship_terra_rachmaninoff }
+}
+sr_disp_site_crews_needed_rachmaninoff = { value = sr_site_crew_needed_rachmaninoff }
+sr_disp_site_crews_rachmaninoff = { value = sr_site_crews_rachmaninoff }
+sr_disp_site_crews_short_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_site_crew_needed_rachmaninoff > sr_site_crews_rachmaninoff } value = 1 }
+}
+sr_site_crews_planned_rachmaninoff = {
+	value = sr_mod_crewed_pending_rachmaninoff
+	subtract = 1
+	min = 0
+}
+sr_disp_site_crews_fit_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_site_crews_planned_rachmaninoff = sr_site_crews_rachmaninoff } value = 1 }
+	else_if = { limit = { sr_site_crews_planned_rachmaninoff > sr_site_crews_rachmaninoff } value = 2 }
+}
+sr_disp_site_staffing_rachmaninoff = {
+	value = sr_site_staffing_rachmaninoff
+	multiply = 100
+	floor = yes
+}
+sr_disp_site_hab_used_rachmaninoff = { value = sr_mod_hab_used_rachmaninoff }
+sr_disp_site_hab_cap_rachmaninoff = { value = sr_site_hab_cap_rachmaninoff }
+sr_disp_mod_past_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_mod_hab_used_rachmaninoff > sr_site_hab_cap_rachmaninoff } value = 1 }
+}
+sr_disp_mod_next_hab_cost_rachmaninoff = { value = sr_mod_next_hab_cost_rachmaninoff }
+sr_disp_site_hab_share_rachmaninoff = { value = sr_site_hab_share_value_rachmaninoff multiply = 100 round = yes }
+sr_disp_site_hab_people_rachmaninoff = { value = sr_site_hab_share_value_rachmaninoff multiply = sr_site_base_room_rachmaninoff }
+sr_disp_site_ebase_room_rachmaninoff = { value = sr_site_ebase_room_rachmaninoff }
+sr_disp_site_resort_room_rachmaninoff = { value = sr_site_resort_room_rachmaninoff }
+sr_disp_site_resort_draw_rachmaninoff = { value = sr_site_resort_draw_rachmaninoff }
+sr_disp_ss_hab_cap_rachmaninoff = { value = 2 }
+sr_disp_ss_people_at_cap_rachmaninoff = { value = sr_site_people_at_cap_rachmaninoff floor = yes }
+sr_disp_ss_people_room_rachmaninoff = { value = 20000 multiply = sr_our_room_mult floor = yes }
+sr_disp_ss_crews_at_cap_rachmaninoff = {
+	value = sr_site_people_at_cap_rachmaninoff
+	divide = 10000
+	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
+	floor = yes
+}
+sr_disp_mod_pending_a_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_a_maat_mons } add = var:sr_mq_a_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_a_maat_mons } add = global_var:sr_site_ship_a_maat_mons }
+}
+sr_disp_mod_pending_b_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_b_maat_mons } add = var:sr_mq_b_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_b_maat_mons } add = global_var:sr_site_ship_b_maat_mons }
+}
+sr_disp_mod_pending_hab_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_hab_maat_mons } add = var:sr_mq_hab_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_hab_maat_mons } add = global_var:sr_site_ship_hab_maat_mons }
+}
+sr_disp_mod_pending_def_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_def_maat_mons } add = var:sr_mq_def_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_def_maat_mons } add = global_var:sr_site_ship_def_maat_mons }
+}
+sr_disp_mod_pending_port_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_port_maat_mons } add = var:sr_mq_port_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_port_maat_mons } add = global_var:sr_site_ship_port_maat_mons }
+}
+sr_disp_mod_pending_mine_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_mine_maat_mons } add = var:sr_mq_mine_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_mine_maat_mons } add = global_var:sr_site_ship_mine_maat_mons }
+}
+sr_disp_mod_pending_yard_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_yard_maat_mons } add = var:sr_mq_yard_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_yard_maat_mons } add = global_var:sr_site_ship_yard_maat_mons }
+}
+sr_disp_mod_pending_lab_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_lab_maat_mons } add = var:sr_mq_lab_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_lab_maat_mons } add = global_var:sr_site_ship_lab_maat_mons }
+}
+sr_disp_mod_pending_culture_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_culture_maat_mons } add = var:sr_mq_culture_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_culture_maat_mons } add = global_var:sr_site_ship_culture_maat_mons }
+}
+sr_disp_mod_pending_resort_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_resort_maat_mons } add = var:sr_mq_resort_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_resort_maat_mons } add = global_var:sr_site_ship_resort_maat_mons }
+}
+sr_disp_mod_pending_black_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_black_maat_mons } add = var:sr_mq_black_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_black_maat_mons } add = global_var:sr_site_ship_black_maat_mons }
+}
+sr_disp_mod_pending_train_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_train_maat_mons } add = var:sr_mq_train_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_train_maat_mons } add = global_var:sr_site_ship_train_maat_mons }
+}
+sr_disp_mod_pending_bunker_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_bunker_maat_mons } add = var:sr_mq_bunker_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_bunker_maat_mons } add = global_var:sr_site_ship_bunker_maat_mons }
+}
+sr_disp_mod_pending_foundry_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_foundry_maat_mons } add = var:sr_mq_foundry_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_foundry_maat_mons } add = global_var:sr_site_ship_foundry_maat_mons }
+}
+sr_disp_mod_pending_admin_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_admin_maat_mons } add = var:sr_mq_admin_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_admin_maat_mons } add = global_var:sr_site_ship_admin_maat_mons }
+}
+sr_disp_mod_pending_terra_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_terra_maat_mons } add = var:sr_mq_terra_maat_mons }
+	if = { limit = { has_global_variable = sr_site_ship_terra_maat_mons } add = global_var:sr_site_ship_terra_maat_mons }
+}
+sr_disp_site_crews_needed_maat_mons = { value = sr_site_crew_needed_maat_mons }
+sr_disp_site_crews_maat_mons = { value = sr_site_crews_maat_mons }
+sr_disp_site_crews_short_maat_mons = {
+	value = 0
+	if = { limit = { sr_site_crew_needed_maat_mons > sr_site_crews_maat_mons } value = 1 }
+}
+sr_site_crews_planned_maat_mons = {
+	value = sr_mod_crewed_pending_maat_mons
+	subtract = 1
+	min = 0
+}
+sr_disp_site_crews_fit_maat_mons = {
+	value = 0
+	if = { limit = { sr_site_crews_planned_maat_mons = sr_site_crews_maat_mons } value = 1 }
+	else_if = { limit = { sr_site_crews_planned_maat_mons > sr_site_crews_maat_mons } value = 2 }
+}
+sr_disp_site_staffing_maat_mons = {
+	value = sr_site_staffing_maat_mons
+	multiply = 100
+	floor = yes
+}
+sr_disp_site_hab_used_maat_mons = { value = sr_mod_hab_used_maat_mons }
+sr_disp_site_hab_cap_maat_mons = { value = sr_site_hab_cap_maat_mons }
+sr_disp_mod_past_maat_mons = {
+	value = 0
+	if = { limit = { sr_mod_hab_used_maat_mons > sr_site_hab_cap_maat_mons } value = 1 }
+}
+sr_disp_mod_next_hab_cost_maat_mons = { value = sr_mod_next_hab_cost_maat_mons }
+sr_disp_site_hab_share_maat_mons = { value = sr_site_hab_share_value_maat_mons multiply = 100 round = yes }
+sr_disp_site_hab_people_maat_mons = { value = sr_site_hab_share_value_maat_mons multiply = sr_site_base_room_maat_mons }
+sr_disp_site_ebase_room_maat_mons = { value = sr_site_ebase_room_maat_mons }
+sr_disp_site_resort_room_maat_mons = { value = sr_site_resort_room_maat_mons }
+sr_disp_site_resort_draw_maat_mons = { value = sr_site_resort_draw_maat_mons }
+sr_disp_ss_hab_cap_maat_mons = { value = 2 }
+sr_disp_ss_people_at_cap_maat_mons = { value = sr_site_people_at_cap_maat_mons floor = yes }
+sr_disp_ss_people_room_maat_mons = { value = 20000 multiply = sr_our_room_mult floor = yes }
+sr_disp_ss_crews_at_cap_maat_mons = {
+	value = sr_site_people_at_cap_maat_mons
+	divide = 10000
+	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
+	floor = yes
+}
+sr_disp_mod_pending_a_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_a_maxwell_montes } add = var:sr_mq_a_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_a_maxwell_montes } add = global_var:sr_site_ship_a_maxwell_montes }
+}
+sr_disp_mod_pending_b_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_b_maxwell_montes } add = var:sr_mq_b_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_b_maxwell_montes } add = global_var:sr_site_ship_b_maxwell_montes }
+}
+sr_disp_mod_pending_hab_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_hab_maxwell_montes } add = var:sr_mq_hab_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_hab_maxwell_montes } add = global_var:sr_site_ship_hab_maxwell_montes }
+}
+sr_disp_mod_pending_def_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_def_maxwell_montes } add = var:sr_mq_def_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_def_maxwell_montes } add = global_var:sr_site_ship_def_maxwell_montes }
+}
+sr_disp_mod_pending_port_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_port_maxwell_montes } add = var:sr_mq_port_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_port_maxwell_montes } add = global_var:sr_site_ship_port_maxwell_montes }
+}
+sr_disp_mod_pending_mine_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_mine_maxwell_montes } add = var:sr_mq_mine_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_mine_maxwell_montes } add = global_var:sr_site_ship_mine_maxwell_montes }
+}
+sr_disp_mod_pending_yard_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_yard_maxwell_montes } add = var:sr_mq_yard_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_yard_maxwell_montes } add = global_var:sr_site_ship_yard_maxwell_montes }
+}
+sr_disp_mod_pending_lab_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_lab_maxwell_montes } add = var:sr_mq_lab_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_lab_maxwell_montes } add = global_var:sr_site_ship_lab_maxwell_montes }
+}
+sr_disp_mod_pending_culture_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_culture_maxwell_montes } add = var:sr_mq_culture_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_culture_maxwell_montes } add = global_var:sr_site_ship_culture_maxwell_montes }
+}
+sr_disp_mod_pending_resort_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_resort_maxwell_montes } add = var:sr_mq_resort_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_resort_maxwell_montes } add = global_var:sr_site_ship_resort_maxwell_montes }
+}
+sr_disp_mod_pending_black_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_black_maxwell_montes } add = var:sr_mq_black_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_black_maxwell_montes } add = global_var:sr_site_ship_black_maxwell_montes }
+}
+sr_disp_mod_pending_train_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_train_maxwell_montes } add = var:sr_mq_train_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_train_maxwell_montes } add = global_var:sr_site_ship_train_maxwell_montes }
+}
+sr_disp_mod_pending_bunker_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_bunker_maxwell_montes } add = var:sr_mq_bunker_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_bunker_maxwell_montes } add = global_var:sr_site_ship_bunker_maxwell_montes }
+}
+sr_disp_mod_pending_foundry_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_foundry_maxwell_montes } add = var:sr_mq_foundry_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_foundry_maxwell_montes } add = global_var:sr_site_ship_foundry_maxwell_montes }
+}
+sr_disp_mod_pending_admin_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_admin_maxwell_montes } add = var:sr_mq_admin_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_admin_maxwell_montes } add = global_var:sr_site_ship_admin_maxwell_montes }
+}
+sr_disp_mod_pending_terra_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_terra_maxwell_montes } add = var:sr_mq_terra_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_ship_terra_maxwell_montes } add = global_var:sr_site_ship_terra_maxwell_montes }
+}
+sr_disp_site_crews_needed_maxwell_montes = { value = sr_site_crew_needed_maxwell_montes }
+sr_disp_site_crews_maxwell_montes = { value = sr_site_crews_maxwell_montes }
+sr_disp_site_crews_short_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_site_crew_needed_maxwell_montes > sr_site_crews_maxwell_montes } value = 1 }
+}
+sr_site_crews_planned_maxwell_montes = {
+	value = sr_mod_crewed_pending_maxwell_montes
+	subtract = 1
+	min = 0
+}
+sr_disp_site_crews_fit_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_site_crews_planned_maxwell_montes = sr_site_crews_maxwell_montes } value = 1 }
+	else_if = { limit = { sr_site_crews_planned_maxwell_montes > sr_site_crews_maxwell_montes } value = 2 }
+}
+sr_disp_site_staffing_maxwell_montes = {
+	value = sr_site_staffing_maxwell_montes
+	multiply = 100
+	floor = yes
+}
+sr_disp_site_hab_used_maxwell_montes = { value = sr_mod_hab_used_maxwell_montes }
+sr_disp_site_hab_cap_maxwell_montes = { value = sr_site_hab_cap_maxwell_montes }
+sr_disp_mod_past_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_mod_hab_used_maxwell_montes > sr_site_hab_cap_maxwell_montes } value = 1 }
+}
+sr_disp_mod_next_hab_cost_maxwell_montes = { value = sr_mod_next_hab_cost_maxwell_montes }
+sr_disp_site_hab_share_maxwell_montes = { value = sr_site_hab_share_value_maxwell_montes multiply = 100 round = yes }
+sr_disp_site_hab_people_maxwell_montes = { value = sr_site_hab_share_value_maxwell_montes multiply = sr_site_base_room_maxwell_montes }
+sr_disp_site_ebase_room_maxwell_montes = { value = sr_site_ebase_room_maxwell_montes }
+sr_disp_site_resort_room_maxwell_montes = { value = sr_site_resort_room_maxwell_montes }
+sr_disp_site_resort_draw_maxwell_montes = { value = sr_site_resort_draw_maxwell_montes }
+sr_disp_ss_hab_cap_maxwell_montes = { value = 1 }
+sr_disp_ss_people_at_cap_maxwell_montes = { value = sr_site_people_at_cap_maxwell_montes floor = yes }
+sr_disp_ss_people_room_maxwell_montes = { value = 10000 multiply = sr_our_room_mult floor = yes }
+sr_disp_ss_crews_at_cap_maxwell_montes = {
+	value = sr_site_people_at_cap_maxwell_montes
+	divide = 10000
+	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
+	floor = yes
+}
+sr_disp_mod_pending_a_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_a_kraken_mare } add = var:sr_mq_a_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_a_kraken_mare } add = global_var:sr_site_ship_a_kraken_mare }
+}
+sr_disp_mod_pending_b_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_b_kraken_mare } add = var:sr_mq_b_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_b_kraken_mare } add = global_var:sr_site_ship_b_kraken_mare }
+}
+sr_disp_mod_pending_hab_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_hab_kraken_mare } add = var:sr_mq_hab_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_hab_kraken_mare } add = global_var:sr_site_ship_hab_kraken_mare }
+}
+sr_disp_mod_pending_def_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_def_kraken_mare } add = var:sr_mq_def_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_def_kraken_mare } add = global_var:sr_site_ship_def_kraken_mare }
+}
+sr_disp_mod_pending_port_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_port_kraken_mare } add = var:sr_mq_port_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_port_kraken_mare } add = global_var:sr_site_ship_port_kraken_mare }
+}
+sr_disp_mod_pending_mine_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_mine_kraken_mare } add = var:sr_mq_mine_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_mine_kraken_mare } add = global_var:sr_site_ship_mine_kraken_mare }
+}
+sr_disp_mod_pending_yard_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_yard_kraken_mare } add = var:sr_mq_yard_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_yard_kraken_mare } add = global_var:sr_site_ship_yard_kraken_mare }
+}
+sr_disp_mod_pending_lab_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_lab_kraken_mare } add = var:sr_mq_lab_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_lab_kraken_mare } add = global_var:sr_site_ship_lab_kraken_mare }
+}
+sr_disp_mod_pending_culture_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_culture_kraken_mare } add = var:sr_mq_culture_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_culture_kraken_mare } add = global_var:sr_site_ship_culture_kraken_mare }
+}
+sr_disp_mod_pending_resort_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_resort_kraken_mare } add = var:sr_mq_resort_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_resort_kraken_mare } add = global_var:sr_site_ship_resort_kraken_mare }
+}
+sr_disp_mod_pending_black_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_black_kraken_mare } add = var:sr_mq_black_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_black_kraken_mare } add = global_var:sr_site_ship_black_kraken_mare }
+}
+sr_disp_mod_pending_train_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_train_kraken_mare } add = var:sr_mq_train_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_train_kraken_mare } add = global_var:sr_site_ship_train_kraken_mare }
+}
+sr_disp_mod_pending_bunker_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_bunker_kraken_mare } add = var:sr_mq_bunker_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_bunker_kraken_mare } add = global_var:sr_site_ship_bunker_kraken_mare }
+}
+sr_disp_mod_pending_foundry_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_foundry_kraken_mare } add = var:sr_mq_foundry_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_foundry_kraken_mare } add = global_var:sr_site_ship_foundry_kraken_mare }
+}
+sr_disp_mod_pending_admin_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_admin_kraken_mare } add = var:sr_mq_admin_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_admin_kraken_mare } add = global_var:sr_site_ship_admin_kraken_mare }
+}
+sr_disp_mod_pending_terra_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_mq_terra_kraken_mare } add = var:sr_mq_terra_kraken_mare }
+	if = { limit = { has_global_variable = sr_site_ship_terra_kraken_mare } add = global_var:sr_site_ship_terra_kraken_mare }
+}
+sr_disp_site_crews_needed_kraken_mare = { value = sr_site_crew_needed_kraken_mare }
+sr_disp_site_crews_kraken_mare = { value = sr_site_crews_kraken_mare }
+sr_disp_site_crews_short_kraken_mare = {
+	value = 0
+	if = { limit = { sr_site_crew_needed_kraken_mare > sr_site_crews_kraken_mare } value = 1 }
+}
+sr_site_crews_planned_kraken_mare = {
+	value = sr_mod_crewed_pending_kraken_mare
+	subtract = 1
+	min = 0
+}
+sr_disp_site_crews_fit_kraken_mare = {
+	value = 0
+	if = { limit = { sr_site_crews_planned_kraken_mare = sr_site_crews_kraken_mare } value = 1 }
+	else_if = { limit = { sr_site_crews_planned_kraken_mare > sr_site_crews_kraken_mare } value = 2 }
+}
+sr_disp_site_staffing_kraken_mare = {
+	value = sr_site_staffing_kraken_mare
+	multiply = 100
+	floor = yes
+}
+sr_disp_site_hab_used_kraken_mare = { value = sr_mod_hab_used_kraken_mare }
+sr_disp_site_hab_cap_kraken_mare = { value = sr_site_hab_cap_kraken_mare }
+sr_disp_mod_past_kraken_mare = {
+	value = 0
+	if = { limit = { sr_mod_hab_used_kraken_mare > sr_site_hab_cap_kraken_mare } value = 1 }
+}
+sr_disp_mod_next_hab_cost_kraken_mare = { value = sr_mod_next_hab_cost_kraken_mare }
+sr_disp_site_hab_share_kraken_mare = { value = sr_site_hab_share_value_kraken_mare multiply = 100 round = yes }
+sr_disp_site_hab_people_kraken_mare = { value = sr_site_hab_share_value_kraken_mare multiply = sr_site_base_room_kraken_mare }
+sr_disp_site_ebase_room_kraken_mare = { value = sr_site_ebase_room_kraken_mare }
+sr_disp_site_resort_room_kraken_mare = { value = sr_site_resort_room_kraken_mare }
+sr_disp_site_resort_draw_kraken_mare = { value = sr_site_resort_draw_kraken_mare }
+sr_disp_ss_hab_cap_kraken_mare = { value = 2 }
+sr_disp_ss_people_at_cap_kraken_mare = { value = sr_site_people_at_cap_kraken_mare floor = yes }
+sr_disp_ss_people_room_kraken_mare = { value = 30000 multiply = sr_our_room_mult floor = yes }
+sr_disp_ss_crews_at_cap_kraken_mare = {
+	value = sr_site_people_at_cap_kraken_mare
+	divide = 10000
+	if = { limit = { has_technology_researched = artificial_intelligence } multiply = 2 }
+	floor = yes
+}
 
 # Terraforming (era 13 spec § 7.11), per colony on a world that takes it:
 #   sr_disp_terra_shown_<key>  1 once we have the technology, or the colony has
@@ -7059,6 +7874,44 @@ sr_disp_terra_pct_venus = {
 	multiply = 100
 	floor = yes
 }
+sr_disp_terra_shown_maat_mons = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				modifier:country_sr_terraforming_bool = yes
+				sr_site_terra_value_maat_mons > 0
+				sr_world_terra_done_value_venus > 0
+				sr_disp_mod_pending_terra_maat_mons > 0
+			}
+		}
+		value = 1
+	}
+}
+sr_disp_terra_pct_maat_mons = {
+	value = sr_site_terra_share_maat_mons
+	multiply = 100
+	floor = yes
+}
+sr_disp_terra_shown_maxwell_montes = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				modifier:country_sr_terraforming_bool = yes
+				sr_site_terra_value_maxwell_montes > 0
+				sr_world_terra_done_value_venus > 0
+				sr_disp_mod_pending_terra_maxwell_montes > 0
+			}
+		}
+		value = 1
+	}
+}
+sr_disp_terra_pct_maxwell_montes = {
+	value = sr_site_terra_share_maxwell_montes
+	multiply = 100
+	floor = yes
+}
 sr_disp_terra_state_venus = {
 	value = 0
 	if = { limit = { NOT = { sr_world_terra_open_venus = yes } } value = 2 }
@@ -7095,6 +7948,44 @@ sr_disp_terra_pct_mercury = {
 	multiply = 100
 	floor = yes
 }
+sr_disp_terra_shown_caloris = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				modifier:country_sr_terraforming_bool = yes
+				sr_site_terra_value_caloris > 0
+				sr_world_terra_done_value_mercury > 0
+				sr_disp_mod_pending_terra_caloris > 0
+			}
+		}
+		value = 1
+	}
+}
+sr_disp_terra_pct_caloris = {
+	value = sr_site_terra_share_caloris
+	multiply = 100
+	floor = yes
+}
+sr_disp_terra_shown_rachmaninoff = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				modifier:country_sr_terraforming_bool = yes
+				sr_site_terra_value_rachmaninoff > 0
+				sr_world_terra_done_value_mercury > 0
+				sr_disp_mod_pending_terra_rachmaninoff > 0
+			}
+		}
+		value = 1
+	}
+}
+sr_disp_terra_pct_rachmaninoff = {
+	value = sr_site_terra_share_rachmaninoff
+	multiply = 100
+	floor = yes
+}
 sr_disp_terra_state_mercury = {
 	value = 0
 	if = { limit = { NOT = { sr_world_terra_open_mercury = yes } } value = 2 }
@@ -7128,6 +8019,25 @@ sr_disp_terra_shown_titan = {
 }
 sr_disp_terra_pct_titan = {
 	value = sr_site_terra_share_titan
+	multiply = 100
+	floor = yes
+}
+sr_disp_terra_shown_kraken_mare = {
+	value = 0
+	if = {
+		limit = {
+			OR = {
+				modifier:country_sr_terraforming_bool = yes
+				sr_site_terra_value_kraken_mare > 0
+				sr_world_terra_done_value_titan > 0
+				sr_disp_mod_pending_terra_kraken_mare > 0
+			}
+		}
+		value = 1
+	}
+}
+sr_disp_terra_pct_kraken_mare = {
+	value = sr_site_terra_share_kraken_mare
 	multiply = 100
 	floor = yes
 }
@@ -8094,6 +9004,111 @@ sr_disp_md_left_imbrium = {
 	if = { limit = { has_variable = sr_md_left_imbrium } value = var:sr_md_left_imbrium }
 }
 sr_disp_md_count_imbrium = { value = 0 if = { limit = { has_variable = sr_md_type_imbrium } value = sr_md_count_value_imbrium } }
+sr_disp_md_a_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 1 } value = 1 } }
+sr_disp_md_b_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 2 } value = 1 } }
+sr_disp_md_hab_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 3 } value = 1 } }
+sr_disp_md_def_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 4 } value = 1 } }
+sr_disp_md_port_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 5 } value = 1 } }
+sr_disp_md_mine_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 6 } value = 1 } }
+sr_disp_md_yard_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 7 } value = 1 } }
+sr_disp_md_lab_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 8 } value = 1 } }
+sr_disp_md_culture_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 9 } value = 1 } }
+sr_disp_md_resort_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 10 } value = 1 } }
+sr_disp_md_black_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 11 } value = 1 } }
+sr_disp_md_train_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 12 } value = 1 } }
+sr_disp_md_bunker_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 13 } value = 1 } }
+sr_disp_md_foundry_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 14 } value = 1 } }
+sr_disp_md_admin_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 15 } value = 1 } }
+sr_disp_md_terra_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris var:sr_md_type_caloris = 16 } value = 1 } }
+sr_disp_md_left_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_md_left_caloris } value = var:sr_md_left_caloris }
+}
+sr_disp_md_count_caloris = { value = 0 if = { limit = { has_variable = sr_md_type_caloris } value = sr_md_count_value_caloris } }
+sr_disp_md_a_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 1 } value = 1 } }
+sr_disp_md_b_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 2 } value = 1 } }
+sr_disp_md_hab_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 3 } value = 1 } }
+sr_disp_md_def_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 4 } value = 1 } }
+sr_disp_md_port_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 5 } value = 1 } }
+sr_disp_md_mine_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 6 } value = 1 } }
+sr_disp_md_yard_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 7 } value = 1 } }
+sr_disp_md_lab_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 8 } value = 1 } }
+sr_disp_md_culture_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 9 } value = 1 } }
+sr_disp_md_resort_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 10 } value = 1 } }
+sr_disp_md_black_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 11 } value = 1 } }
+sr_disp_md_train_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 12 } value = 1 } }
+sr_disp_md_bunker_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 13 } value = 1 } }
+sr_disp_md_foundry_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 14 } value = 1 } }
+sr_disp_md_admin_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 15 } value = 1 } }
+sr_disp_md_terra_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff var:sr_md_type_rachmaninoff = 16 } value = 1 } }
+sr_disp_md_left_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_md_left_rachmaninoff } value = var:sr_md_left_rachmaninoff }
+}
+sr_disp_md_count_rachmaninoff = { value = 0 if = { limit = { has_variable = sr_md_type_rachmaninoff } value = sr_md_count_value_rachmaninoff } }
+sr_disp_md_a_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 1 } value = 1 } }
+sr_disp_md_b_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 2 } value = 1 } }
+sr_disp_md_hab_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 3 } value = 1 } }
+sr_disp_md_def_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 4 } value = 1 } }
+sr_disp_md_port_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 5 } value = 1 } }
+sr_disp_md_mine_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 6 } value = 1 } }
+sr_disp_md_yard_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 7 } value = 1 } }
+sr_disp_md_lab_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 8 } value = 1 } }
+sr_disp_md_culture_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 9 } value = 1 } }
+sr_disp_md_resort_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 10 } value = 1 } }
+sr_disp_md_black_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 11 } value = 1 } }
+sr_disp_md_train_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 12 } value = 1 } }
+sr_disp_md_bunker_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 13 } value = 1 } }
+sr_disp_md_foundry_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 14 } value = 1 } }
+sr_disp_md_admin_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 15 } value = 1 } }
+sr_disp_md_terra_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons var:sr_md_type_maat_mons = 16 } value = 1 } }
+sr_disp_md_left_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_md_left_maat_mons } value = var:sr_md_left_maat_mons }
+}
+sr_disp_md_count_maat_mons = { value = 0 if = { limit = { has_variable = sr_md_type_maat_mons } value = sr_md_count_value_maat_mons } }
+sr_disp_md_a_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 1 } value = 1 } }
+sr_disp_md_b_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 2 } value = 1 } }
+sr_disp_md_hab_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 3 } value = 1 } }
+sr_disp_md_def_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 4 } value = 1 } }
+sr_disp_md_port_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 5 } value = 1 } }
+sr_disp_md_mine_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 6 } value = 1 } }
+sr_disp_md_yard_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 7 } value = 1 } }
+sr_disp_md_lab_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 8 } value = 1 } }
+sr_disp_md_culture_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 9 } value = 1 } }
+sr_disp_md_resort_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 10 } value = 1 } }
+sr_disp_md_black_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 11 } value = 1 } }
+sr_disp_md_train_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 12 } value = 1 } }
+sr_disp_md_bunker_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 13 } value = 1 } }
+sr_disp_md_foundry_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 14 } value = 1 } }
+sr_disp_md_admin_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 15 } value = 1 } }
+sr_disp_md_terra_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes var:sr_md_type_maxwell_montes = 16 } value = 1 } }
+sr_disp_md_left_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_md_left_maxwell_montes } value = var:sr_md_left_maxwell_montes }
+}
+sr_disp_md_count_maxwell_montes = { value = 0 if = { limit = { has_variable = sr_md_type_maxwell_montes } value = sr_md_count_value_maxwell_montes } }
+sr_disp_md_a_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 1 } value = 1 } }
+sr_disp_md_b_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 2 } value = 1 } }
+sr_disp_md_hab_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 3 } value = 1 } }
+sr_disp_md_def_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 4 } value = 1 } }
+sr_disp_md_port_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 5 } value = 1 } }
+sr_disp_md_mine_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 6 } value = 1 } }
+sr_disp_md_yard_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 7 } value = 1 } }
+sr_disp_md_lab_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 8 } value = 1 } }
+sr_disp_md_culture_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 9 } value = 1 } }
+sr_disp_md_resort_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 10 } value = 1 } }
+sr_disp_md_black_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 11 } value = 1 } }
+sr_disp_md_train_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 12 } value = 1 } }
+sr_disp_md_bunker_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 13 } value = 1 } }
+sr_disp_md_foundry_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 14 } value = 1 } }
+sr_disp_md_admin_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 15 } value = 1 } }
+sr_disp_md_terra_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare var:sr_md_type_kraken_mare = 16 } value = 1 } }
+sr_disp_md_left_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_md_left_kraken_mare } value = var:sr_md_left_kraken_mare }
+}
+sr_disp_md_count_kraken_mare = { value = 0 if = { limit = { has_variable = sr_md_type_kraken_mare } value = sr_md_count_value_kraken_mare } }
 
 # Colony Autonomy (slice 5 design § 9), per world:
 #   sr_disp_site_aut_<key>        its autonomy, whole
@@ -9912,6 +10927,231 @@ sr_disp_free_supplied_imbrium = {
 	value = 0
 	if = { limit = { has_variable = sr_free_supply_imbrium } value = 1 }
 }
+sr_disp_site_aut_caloris = {
+	value = sr_site_autonomy_value_caloris
+	floor = yes
+}
+sr_disp_site_aut_drift_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } value = sr_site_aut_drift_caloris }
+}
+sr_disp_site_aut_status_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_charter_caloris } add = 1 }
+	if = { limit = { has_global_variable = sr_site_garrison_caloris } add = 2 }
+}
+sr_disp_site_held_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris } value = 1 } }
+sr_disp_hold_marines_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris } value = sr_site_hold_marines_caloris } }
+sr_disp_hold_need_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris } value = sr_site_hold_need_caloris } }
+sr_disp_hold_loss_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris } value = sr_site_hold_world_loss_caloris } }
+sr_disp_hold_months_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris } value = sr_site_hold_months_caloris } }
+sr_disp_hold_steady_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris sr_site_hold_world_loss_caloris <= 0 } value = 1 } }
+sr_disp_def_need_caloris = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_caloris ?= this }
+		value = sr_site_hold_need_caloris
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_caloris } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_garrison_due_caloris sr_site_shared_marines_caloris < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_resisting_caloris sr_site_hold_marines_caloris < sr_site_hold_need_caloris } value = 1 }
+}
+sr_disp_free_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_caloris } value = 1 }
+}
+sr_disp_free_ties_caloris = {
+	value = sr_free_ties_value_caloris
+	floor = yes
+}
+sr_disp_free_supplied_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_free_supply_caloris } value = 1 }
+}
+sr_disp_site_aut_rachmaninoff = {
+	value = sr_site_autonomy_value_rachmaninoff
+	floor = yes
+}
+sr_disp_site_aut_drift_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = sr_site_aut_drift_rachmaninoff }
+}
+sr_disp_site_aut_status_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_charter_rachmaninoff } add = 1 }
+	if = { limit = { has_global_variable = sr_site_garrison_rachmaninoff } add = 2 }
+}
+sr_disp_site_held_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff } value = 1 } }
+sr_disp_hold_marines_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff } value = sr_site_hold_marines_rachmaninoff } }
+sr_disp_hold_need_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff } value = sr_site_hold_need_rachmaninoff } }
+sr_disp_hold_loss_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff } value = sr_site_hold_world_loss_rachmaninoff } }
+sr_disp_hold_months_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff } value = sr_site_hold_months_rachmaninoff } }
+sr_disp_hold_steady_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff sr_site_hold_world_loss_rachmaninoff <= 0 } value = 1 } }
+sr_disp_def_need_rachmaninoff = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_rachmaninoff ?= this }
+		value = sr_site_hold_need_rachmaninoff
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_rachmaninoff } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_garrison_due_rachmaninoff sr_site_shared_marines_rachmaninoff < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_resisting_rachmaninoff sr_site_hold_marines_rachmaninoff < sr_site_hold_need_rachmaninoff } value = 1 }
+}
+sr_disp_free_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_rachmaninoff } value = 1 }
+}
+sr_disp_free_ties_rachmaninoff = {
+	value = sr_free_ties_value_rachmaninoff
+	floor = yes
+}
+sr_disp_free_supplied_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_free_supply_rachmaninoff } value = 1 }
+}
+sr_disp_site_aut_maat_mons = {
+	value = sr_site_autonomy_value_maat_mons
+	floor = yes
+}
+sr_disp_site_aut_drift_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = sr_site_aut_drift_maat_mons }
+}
+sr_disp_site_aut_status_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_charter_maat_mons } add = 1 }
+	if = { limit = { has_global_variable = sr_site_garrison_maat_mons } add = 2 }
+}
+sr_disp_site_held_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons } value = 1 } }
+sr_disp_hold_marines_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons } value = sr_site_hold_marines_maat_mons } }
+sr_disp_hold_need_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons } value = sr_site_hold_need_maat_mons } }
+sr_disp_hold_loss_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons } value = sr_site_hold_world_loss_maat_mons } }
+sr_disp_hold_months_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons } value = sr_site_hold_months_maat_mons } }
+sr_disp_hold_steady_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons sr_site_hold_world_loss_maat_mons <= 0 } value = 1 } }
+sr_disp_def_need_maat_mons = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_maat_mons ?= this }
+		value = sr_site_hold_need_maat_mons
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_maat_mons } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_garrison_due_maat_mons sr_site_shared_marines_maat_mons < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_resisting_maat_mons sr_site_hold_marines_maat_mons < sr_site_hold_need_maat_mons } value = 1 }
+}
+sr_disp_free_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_maat_mons } value = 1 }
+}
+sr_disp_free_ties_maat_mons = {
+	value = sr_free_ties_value_maat_mons
+	floor = yes
+}
+sr_disp_free_supplied_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_free_supply_maat_mons } value = 1 }
+}
+sr_disp_site_aut_maxwell_montes = {
+	value = sr_site_autonomy_value_maxwell_montes
+	floor = yes
+}
+sr_disp_site_aut_drift_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = sr_site_aut_drift_maxwell_montes }
+}
+sr_disp_site_aut_status_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_charter_maxwell_montes } add = 1 }
+	if = { limit = { has_global_variable = sr_site_garrison_maxwell_montes } add = 2 }
+}
+sr_disp_site_held_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes } value = 1 } }
+sr_disp_hold_marines_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes } value = sr_site_hold_marines_maxwell_montes } }
+sr_disp_hold_need_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes } value = sr_site_hold_need_maxwell_montes } }
+sr_disp_hold_loss_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes } value = sr_site_hold_world_loss_maxwell_montes } }
+sr_disp_hold_months_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes } value = sr_site_hold_months_maxwell_montes } }
+sr_disp_hold_steady_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes sr_site_hold_world_loss_maxwell_montes <= 0 } value = 1 } }
+sr_disp_def_need_maxwell_montes = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_maxwell_montes ?= this }
+		value = sr_site_hold_need_maxwell_montes
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_maxwell_montes } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_garrison_due_maxwell_montes sr_site_shared_marines_maxwell_montes < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_resisting_maxwell_montes sr_site_hold_marines_maxwell_montes < sr_site_hold_need_maxwell_montes } value = 1 }
+}
+sr_disp_free_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_maxwell_montes } value = 1 }
+}
+sr_disp_free_ties_maxwell_montes = {
+	value = sr_free_ties_value_maxwell_montes
+	floor = yes
+}
+sr_disp_free_supplied_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_free_supply_maxwell_montes } value = 1 }
+}
+sr_disp_site_aut_kraken_mare = {
+	value = sr_site_autonomy_value_kraken_mare
+	floor = yes
+}
+sr_disp_site_aut_drift_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = sr_site_aut_drift_kraken_mare }
+}
+sr_disp_site_aut_status_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_charter_kraken_mare } add = 1 }
+	if = { limit = { has_global_variable = sr_site_garrison_kraken_mare } add = 2 }
+}
+sr_disp_site_held_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare } value = 1 } }
+sr_disp_hold_marines_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare } value = sr_site_hold_marines_kraken_mare } }
+sr_disp_hold_need_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare } value = sr_site_hold_need_kraken_mare } }
+sr_disp_hold_loss_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare } value = sr_site_hold_world_loss_kraken_mare } }
+sr_disp_hold_months_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare } value = sr_site_hold_months_kraken_mare } }
+sr_disp_hold_steady_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare sr_site_hold_world_loss_kraken_mare <= 0 } value = 1 } }
+sr_disp_def_need_kraken_mare = {
+	value = 0
+	if = {
+		limit = { global_var:sr_site_holder_kraken_mare ?= this }
+		value = sr_site_hold_need_kraken_mare
+		ceiling = yes
+		if = { limit = { has_global_variable = sr_site_garrison_due_kraken_mare } min = sr_garrison_marines_needed }
+	}
+}
+sr_disp_def_need_short_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_garrison_due_kraken_mare sr_site_shared_marines_kraken_mare < sr_garrison_marines_needed } value = 1 }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_resisting_kraken_mare sr_site_hold_marines_kraken_mare < sr_site_hold_need_kraken_mare } value = 1 }
+}
+sr_disp_free_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_free_kraken_mare } value = 1 }
+}
+sr_disp_free_ties_kraken_mare = {
+	value = sr_free_ties_value_kraken_mare
+	floor = yes
+}
+sr_disp_free_supplied_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_free_supply_kraken_mare } value = 1 }
+}
 
 # What a colony builds of its own (design § 4.3): its points toward a module, whole,
 # and a month's, ours only.
@@ -10114,6 +11354,31 @@ sr_disp_site_self_imbrium = { value = sr_site_self_value_imbrium floor = yes }
 sr_disp_site_self_rate_imbrium = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this } value = sr_site_self_rate_imbrium }
+}
+sr_disp_site_self_caloris = { value = sr_site_self_value_caloris floor = yes }
+sr_disp_site_self_rate_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } value = sr_site_self_rate_caloris }
+}
+sr_disp_site_self_rachmaninoff = { value = sr_site_self_value_rachmaninoff floor = yes }
+sr_disp_site_self_rate_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = sr_site_self_rate_rachmaninoff }
+}
+sr_disp_site_self_maat_mons = { value = sr_site_self_value_maat_mons floor = yes }
+sr_disp_site_self_rate_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = sr_site_self_rate_maat_mons }
+}
+sr_disp_site_self_maxwell_montes = { value = sr_site_self_value_maxwell_montes floor = yes }
+sr_disp_site_self_rate_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = sr_site_self_rate_maxwell_montes }
+}
+sr_disp_site_self_kraken_mare = { value = sr_site_self_value_kraken_mare floor = yes }
+sr_disp_site_self_rate_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = sr_site_self_rate_kraken_mare }
 }
 
 # A colony's autonomy drift by term (audit SPC-15: its drift hover lists its own
@@ -10881,6 +12146,101 @@ sr_disp_aut_target_imbrium = {
 	max = sr_aut_break_level
 	floor = yes
 }
+sr_disp_aut_people_caloris = { value = sr_site_pop_value_caloris divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_caloris } }
+sr_disp_aut_distance_caloris = { value = sr_transit_months_mercury multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_nocontact_caloris = {
+	value = 0
+	if = { limit = { sr_site_months_since_contact_caloris > sr_aut_no_contact_months } value = 1 }
+}
+sr_disp_aut_settle_caloris = { value = sr_site_autonomy_value_caloris multiply = sr_aut_settle_rate multiply = -1 }
+sr_disp_aut_admin_caloris = { value = sr_site_admin_staffed_caloris multiply = sr_aut_per_admin_level }
+sr_disp_aut_unpeopled_caloris = {
+	value = 0
+	if = { limit = { NOT = { sr_site_peopled_caloris = yes } } value = 1 }
+}
+sr_disp_aut_target_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } value = sr_site_aut_pressure_caloris divide = sr_aut_settle_rate }
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_disp_aut_people_rachmaninoff = { value = sr_site_pop_value_rachmaninoff divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_rachmaninoff } }
+sr_disp_aut_distance_rachmaninoff = { value = sr_transit_months_mercury multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_nocontact_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_site_months_since_contact_rachmaninoff > sr_aut_no_contact_months } value = 1 }
+}
+sr_disp_aut_settle_rachmaninoff = { value = sr_site_autonomy_value_rachmaninoff multiply = sr_aut_settle_rate multiply = -1 }
+sr_disp_aut_admin_rachmaninoff = { value = sr_site_admin_staffed_rachmaninoff multiply = sr_aut_per_admin_level }
+sr_disp_aut_unpeopled_rachmaninoff = {
+	value = 0
+	if = { limit = { NOT = { sr_site_peopled_rachmaninoff = yes } } value = 1 }
+}
+sr_disp_aut_target_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = sr_site_aut_pressure_rachmaninoff divide = sr_aut_settle_rate }
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_disp_aut_people_maat_mons = { value = sr_site_pop_value_maat_mons divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_maat_mons } }
+sr_disp_aut_distance_maat_mons = { value = sr_transit_months_venus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_nocontact_maat_mons = {
+	value = 0
+	if = { limit = { sr_site_months_since_contact_maat_mons > sr_aut_no_contact_months } value = 1 }
+}
+sr_disp_aut_settle_maat_mons = { value = sr_site_autonomy_value_maat_mons multiply = sr_aut_settle_rate multiply = -1 }
+sr_disp_aut_admin_maat_mons = { value = sr_site_admin_staffed_maat_mons multiply = sr_aut_per_admin_level }
+sr_disp_aut_unpeopled_maat_mons = {
+	value = 0
+	if = { limit = { NOT = { sr_site_peopled_maat_mons = yes } } value = 1 }
+}
+sr_disp_aut_target_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = sr_site_aut_pressure_maat_mons divide = sr_aut_settle_rate }
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_disp_aut_people_maxwell_montes = { value = sr_site_pop_value_maxwell_montes divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_maxwell_montes } }
+sr_disp_aut_distance_maxwell_montes = { value = sr_transit_months_venus multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_nocontact_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_site_months_since_contact_maxwell_montes > sr_aut_no_contact_months } value = 1 }
+}
+sr_disp_aut_settle_maxwell_montes = { value = sr_site_autonomy_value_maxwell_montes multiply = sr_aut_settle_rate multiply = -1 }
+sr_disp_aut_admin_maxwell_montes = { value = sr_site_admin_staffed_maxwell_montes multiply = sr_aut_per_admin_level }
+sr_disp_aut_unpeopled_maxwell_montes = {
+	value = 0
+	if = { limit = { NOT = { sr_site_peopled_maxwell_montes = yes } } value = 1 }
+}
+sr_disp_aut_target_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = sr_site_aut_pressure_maxwell_montes divide = sr_aut_settle_rate }
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
+sr_disp_aut_people_kraken_mare = { value = sr_site_pop_value_kraken_mare divide = 10000 multiply = sr_aut_per_10k_people if = { limit = { te_solar_expansion_on = yes } add = sr_site_aut_econ_kraken_mare } }
+sr_disp_aut_distance_kraken_mare = { value = sr_transit_months_saturn multiply = sr_aut_per_transit_month max = sr_aut_distance_cap }
+sr_disp_aut_nocontact_kraken_mare = {
+	value = 0
+	if = { limit = { sr_site_months_since_contact_kraken_mare > sr_aut_no_contact_months } value = 1 }
+}
+sr_disp_aut_settle_kraken_mare = { value = sr_site_autonomy_value_kraken_mare multiply = sr_aut_settle_rate multiply = -1 }
+sr_disp_aut_admin_kraken_mare = { value = sr_site_admin_staffed_kraken_mare multiply = sr_aut_per_admin_level }
+sr_disp_aut_unpeopled_kraken_mare = {
+	value = 0
+	if = { limit = { NOT = { sr_site_peopled_kraken_mare = yes } } value = 1 }
+}
+sr_disp_aut_target_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = sr_site_aut_pressure_kraken_mare divide = sr_aut_settle_rate }
+	min = 0
+	max = sr_aut_break_level
+	floor = yes
+}
 
 # A world's drift hover shows a Sabotage Colony operation's term while it is the
 # colony struck (1), and our colonies' agitation from abroad while there is any
@@ -11044,6 +12404,26 @@ sr_disp_aut_sabotaged_daedalus = {
 sr_disp_aut_sabotaged_imbrium = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this var:sr_cov_push_sabotage_site ?= 40 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this var:sr_cov_push_sabotage_site ?= 41 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this var:sr_cov_push_sabotage_site ?= 42 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this var:sr_cov_push_sabotage_site ?= 43 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this var:sr_cov_push_sabotage_site ?= 44 has_variable = sr_cov_push_sabotage_aut } value = 1 }
+}
+sr_disp_aut_sabotaged_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this var:sr_cov_push_sabotage_site ?= 45 has_variable = sr_cov_push_sabotage_aut } value = 1 }
 }
 sr_disp_aut_agitation = {
 	value = 0
@@ -11238,6 +12618,26 @@ sr_aut_alert_ask_now = {
 			limit = { var:sr_aut_alert_ask_site = 40 }
 			value = sr_site_autonomy_value_imbrium
 		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 41 }
+			value = sr_site_autonomy_value_caloris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 42 }
+			value = sr_site_autonomy_value_rachmaninoff
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 43 }
+			value = sr_site_autonomy_value_maat_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 44 }
+			value = sr_site_autonomy_value_maxwell_montes
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 45 }
+			value = sr_site_autonomy_value_kraken_mare
+		}
 	}
 	floor = yes
 }
@@ -11404,6 +12804,26 @@ sr_aut_alert_ask_ahead = {
 		else_if = {
 			limit = { var:sr_aut_alert_ask_site = 40 }
 			value = sr_site_aut_ahead_imbrium
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 41 }
+			value = sr_site_aut_ahead_caloris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 42 }
+			value = sr_site_aut_ahead_rachmaninoff
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 43 }
+			value = sr_site_aut_ahead_maat_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 44 }
+			value = sr_site_aut_ahead_maxwell_montes
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_ask_site = 45 }
+			value = sr_site_aut_ahead_kraken_mare
 		}
 	}
 	min = 0
@@ -11579,6 +12999,26 @@ sr_aut_alert_break_now = {
 			limit = { var:sr_aut_alert_break_site = 40 }
 			value = sr_site_autonomy_value_imbrium
 		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 41 }
+			value = sr_site_autonomy_value_caloris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 42 }
+			value = sr_site_autonomy_value_rachmaninoff
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 43 }
+			value = sr_site_autonomy_value_maat_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 44 }
+			value = sr_site_autonomy_value_maxwell_montes
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 45 }
+			value = sr_site_autonomy_value_kraken_mare
+		}
 	}
 	floor = yes
 }
@@ -11746,6 +13186,26 @@ sr_aut_alert_break_ahead = {
 			limit = { var:sr_aut_alert_break_site = 40 }
 			value = sr_site_aut_ahead_imbrium
 		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 41 }
+			value = sr_site_aut_ahead_caloris
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 42 }
+			value = sr_site_aut_ahead_rachmaninoff
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 43 }
+			value = sr_site_aut_ahead_maat_mons
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 44 }
+			value = sr_site_aut_ahead_maxwell_montes
+		}
+		else_if = {
+			limit = { var:sr_aut_alert_break_site = 45 }
+			value = sr_site_aut_ahead_kraken_mare
+		}
 	}
 	min = 0
 	max = sr_aut_break_level
@@ -11800,6 +13260,11 @@ sr_disp_free_count = {
 	if = { limit = { has_global_variable = sr_site_free_marius_hills } add = 1 }
 	if = { limit = { has_global_variable = sr_site_free_daedalus } add = 1 }
 	if = { limit = { has_global_variable = sr_site_free_imbrium } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_caloris } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_rachmaninoff } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_maat_mons } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_maxwell_montes } add = 1 }
+	if = { limit = { has_global_variable = sr_site_free_kraken_mare } add = 1 }
 }
 
 # The colony economy, on a colony's page (solar expansion design § A). 0 while the
@@ -12084,6 +13549,41 @@ sr_disp_econ_growth_imbrium = { value = sr_site_births_imbrium subtract = sr_sit
 sr_disp_econ_freight_imbrium = { value = sr_site_freight_imbrium multiply = 100 }
 sr_disp_econ_imports_imbrium = { value = sr_site_imports_imbrium multiply = sr_ccost_imports_lc }
 sr_disp_econ_cut_imbrium = { value = 0 if = { limit = { NOT = { sr_site_supplied_imbrium = yes } } value = 1 } }
+sr_disp_econ_suff_caloris = { value = sr_site_suff_caloris multiply = 100 }
+sr_disp_econ_target_caloris = { value = sr_site_ind_target_caloris multiply = 100 }
+sr_disp_econ_native_caloris = { value = 0 if = { limit = { sr_site_pop_value_caloris > 0 } value = sr_site_native_value_caloris divide = sr_site_pop_value_caloris max = 1 multiply = 100 } }
+sr_disp_econ_growth_caloris = { value = sr_site_births_caloris subtract = sr_site_deaths_caloris max = sr_site_free_room_caloris }
+sr_disp_econ_freight_caloris = { value = sr_site_freight_caloris multiply = 100 }
+sr_disp_econ_imports_caloris = { value = sr_site_imports_caloris multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_caloris = { value = 0 if = { limit = { NOT = { sr_site_supplied_caloris = yes } } value = 1 } }
+sr_disp_econ_suff_rachmaninoff = { value = sr_site_suff_rachmaninoff multiply = 100 }
+sr_disp_econ_target_rachmaninoff = { value = sr_site_ind_target_rachmaninoff multiply = 100 }
+sr_disp_econ_native_rachmaninoff = { value = 0 if = { limit = { sr_site_pop_value_rachmaninoff > 0 } value = sr_site_native_value_rachmaninoff divide = sr_site_pop_value_rachmaninoff max = 1 multiply = 100 } }
+sr_disp_econ_growth_rachmaninoff = { value = sr_site_births_rachmaninoff subtract = sr_site_deaths_rachmaninoff max = sr_site_free_room_rachmaninoff }
+sr_disp_econ_freight_rachmaninoff = { value = sr_site_freight_rachmaninoff multiply = 100 }
+sr_disp_econ_imports_rachmaninoff = { value = sr_site_imports_rachmaninoff multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_rachmaninoff = { value = 0 if = { limit = { NOT = { sr_site_supplied_rachmaninoff = yes } } value = 1 } }
+sr_disp_econ_suff_maat_mons = { value = sr_site_suff_maat_mons multiply = 100 }
+sr_disp_econ_target_maat_mons = { value = sr_site_ind_target_maat_mons multiply = 100 }
+sr_disp_econ_native_maat_mons = { value = 0 if = { limit = { sr_site_pop_value_maat_mons > 0 } value = sr_site_native_value_maat_mons divide = sr_site_pop_value_maat_mons max = 1 multiply = 100 } }
+sr_disp_econ_growth_maat_mons = { value = sr_site_births_maat_mons subtract = sr_site_deaths_maat_mons max = sr_site_free_room_maat_mons }
+sr_disp_econ_freight_maat_mons = { value = sr_site_freight_maat_mons multiply = 100 }
+sr_disp_econ_imports_maat_mons = { value = sr_site_imports_maat_mons multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_maat_mons = { value = 0 if = { limit = { NOT = { sr_site_supplied_maat_mons = yes } } value = 1 } }
+sr_disp_econ_suff_maxwell_montes = { value = sr_site_suff_maxwell_montes multiply = 100 }
+sr_disp_econ_target_maxwell_montes = { value = sr_site_ind_target_maxwell_montes multiply = 100 }
+sr_disp_econ_native_maxwell_montes = { value = 0 if = { limit = { sr_site_pop_value_maxwell_montes > 0 } value = sr_site_native_value_maxwell_montes divide = sr_site_pop_value_maxwell_montes max = 1 multiply = 100 } }
+sr_disp_econ_growth_maxwell_montes = { value = sr_site_births_maxwell_montes subtract = sr_site_deaths_maxwell_montes max = sr_site_free_room_maxwell_montes }
+sr_disp_econ_freight_maxwell_montes = { value = sr_site_freight_maxwell_montes multiply = 100 }
+sr_disp_econ_imports_maxwell_montes = { value = sr_site_imports_maxwell_montes multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_maxwell_montes = { value = 0 if = { limit = { NOT = { sr_site_supplied_maxwell_montes = yes } } value = 1 } }
+sr_disp_econ_suff_kraken_mare = { value = sr_site_suff_kraken_mare multiply = 100 }
+sr_disp_econ_target_kraken_mare = { value = sr_site_ind_target_kraken_mare multiply = 100 }
+sr_disp_econ_native_kraken_mare = { value = 0 if = { limit = { sr_site_pop_value_kraken_mare > 0 } value = sr_site_native_value_kraken_mare divide = sr_site_pop_value_kraken_mare max = 1 multiply = 100 } }
+sr_disp_econ_growth_kraken_mare = { value = sr_site_births_kraken_mare subtract = sr_site_deaths_kraken_mare max = sr_site_free_room_kraken_mare }
+sr_disp_econ_freight_kraken_mare = { value = sr_site_freight_kraken_mare multiply = 100 }
+sr_disp_econ_imports_kraken_mare = { value = sr_site_imports_kraken_mare multiply = sr_ccost_imports_lc }
+sr_disp_econ_cut_kraken_mare = { value = 0 if = { limit = { NOT = { sr_site_supplied_kraken_mare = yes } } value = 1 } }
 
 # The Solar System list's filter (audit SPC-7): 1 while the world is one our
 # next colony fleet can go to (or our target), ours, or one a fleet is bound for;
@@ -12248,6 +13748,26 @@ sr_disp_ss_shown_imbrium = {
 	value = 0
 	if = { limit = { OR = { sr_disp_site_target_imbrium >= 1 sr_disp_site_imbrium = 1 sr_disp_site_inbound_imbrium >= 1 } } value = 1 }
 }
+sr_disp_ss_shown_caloris = {
+	value = 0
+	if = { limit = { OR = { sr_disp_site_target_caloris >= 1 sr_disp_site_caloris = 1 sr_disp_site_inbound_caloris >= 1 } } value = 1 }
+}
+sr_disp_ss_shown_rachmaninoff = {
+	value = 0
+	if = { limit = { OR = { sr_disp_site_target_rachmaninoff >= 1 sr_disp_site_rachmaninoff = 1 sr_disp_site_inbound_rachmaninoff >= 1 } } value = 1 }
+}
+sr_disp_ss_shown_maat_mons = {
+	value = 0
+	if = { limit = { OR = { sr_disp_site_target_maat_mons >= 1 sr_disp_site_maat_mons = 1 sr_disp_site_inbound_maat_mons >= 1 } } value = 1 }
+}
+sr_disp_ss_shown_maxwell_montes = {
+	value = 0
+	if = { limit = { OR = { sr_disp_site_target_maxwell_montes >= 1 sr_disp_site_maxwell_montes = 1 sr_disp_site_inbound_maxwell_montes >= 1 } } value = 1 }
+}
+sr_disp_ss_shown_kraken_mare = {
+	value = 0
+	if = { limit = { OR = { sr_disp_site_target_kraken_mare >= 1 sr_disp_site_kraken_mare = 1 sr_disp_site_inbound_kraken_mare >= 1 } } value = 1 }
+}
 sr_disp_ss_filtered_earth = {
 	value = 0
 	add = sr_disp_ss_shown_shackleton
@@ -12261,6 +13781,10 @@ sr_disp_ss_filtered_inner = {
 	value = 0
 	add = sr_disp_ss_shown_venus
 	add = sr_disp_ss_shown_mercury
+	add = sr_disp_ss_shown_caloris
+	add = sr_disp_ss_shown_rachmaninoff
+	add = sr_disp_ss_shown_maat_mons
+	add = sr_disp_ss_shown_maxwell_montes
 }
 sr_disp_ss_filtered_mars = {
 	value = 0
@@ -12294,6 +13818,7 @@ sr_disp_ss_filtered_saturn = {
 	add = sr_disp_ss_shown_rhea
 	add = sr_disp_ss_shown_mimas
 	add = sr_disp_ss_shown_iapetus
+	add = sr_disp_ss_shown_kraken_mare
 }
 sr_disp_ss_filtered_uranus = {
 	value = 0
@@ -12491,6 +14016,26 @@ sr_disp_tp_shown_imbrium = {
 	value = 0
 	if = { limit = { sr_disp_site_target_imbrium >= 1 } value = 1 }
 }
+sr_disp_tp_shown_caloris = {
+	value = 0
+	if = { limit = { sr_disp_site_target_caloris >= 1 } value = 1 }
+}
+sr_disp_tp_shown_rachmaninoff = {
+	value = 0
+	if = { limit = { sr_disp_site_target_rachmaninoff >= 1 } value = 1 }
+}
+sr_disp_tp_shown_maat_mons = {
+	value = 0
+	if = { limit = { sr_disp_site_target_maat_mons >= 1 } value = 1 }
+}
+sr_disp_tp_shown_maxwell_montes = {
+	value = 0
+	if = { limit = { sr_disp_site_target_maxwell_montes >= 1 } value = 1 }
+}
+sr_disp_tp_shown_kraken_mare = {
+	value = 0
+	if = { limit = { sr_disp_site_target_kraken_mare >= 1 } value = 1 }
+}
 sr_disp_tp_count_earth = {
 	value = 0
 	add = sr_disp_tp_shown_shackleton
@@ -12504,6 +14049,10 @@ sr_disp_tp_count_inner = {
 	value = 0
 	add = sr_disp_tp_shown_venus
 	add = sr_disp_tp_shown_mercury
+	add = sr_disp_tp_shown_caloris
+	add = sr_disp_tp_shown_rachmaninoff
+	add = sr_disp_tp_shown_maat_mons
+	add = sr_disp_tp_shown_maxwell_montes
 }
 sr_disp_tp_count_mars = {
 	value = 0
@@ -12537,6 +14086,7 @@ sr_disp_tp_count_saturn = {
 	add = sr_disp_tp_shown_rhea
 	add = sr_disp_tp_shown_mimas
 	add = sr_disp_tp_shown_iapetus
+	add = sr_disp_tp_shown_kraken_mare
 }
 sr_disp_tp_count_uranus = {
 	value = 0
@@ -12615,6 +14165,11 @@ sr_disp_aut_restless_count = {
 	if = { limit = { global_var:sr_site_holder_marius_hills ?= this sr_site_autonomy_value_marius_hills >= sr_aut_ask_level sr_site_peopled_marius_hills = yes } add = 1 }
 	if = { limit = { global_var:sr_site_holder_daedalus ?= this sr_site_autonomy_value_daedalus >= sr_aut_ask_level sr_site_peopled_daedalus = yes } add = 1 }
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this sr_site_autonomy_value_imbrium >= sr_aut_ask_level sr_site_peopled_imbrium = yes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this sr_site_autonomy_value_caloris >= sr_aut_ask_level sr_site_peopled_caloris = yes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this sr_site_autonomy_value_rachmaninoff >= sr_aut_ask_level sr_site_peopled_rachmaninoff = yes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this sr_site_autonomy_value_maat_mons >= sr_aut_ask_level sr_site_peopled_maat_mons = yes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this sr_site_autonomy_value_maxwell_montes >= sr_aut_ask_level sr_site_peopled_maxwell_montes = yes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this sr_site_autonomy_value_kraken_mare >= sr_aut_ask_level sr_site_peopled_kraken_mare = yes } add = 1 }
 }
 # ... less the one the cell names.
 sr_disp_aut_restless_more = { value = sr_disp_aut_restless_count subtract = 1 min = 0 }
@@ -12663,6 +14218,11 @@ sr_disp_understaffed_count = {
 	if = { limit = { global_var:sr_site_holder_marius_hills ?= this sr_site_crew_needed_marius_hills > sr_site_crews_marius_hills } add = 1 }
 	if = { limit = { global_var:sr_site_holder_daedalus ?= this sr_site_crew_needed_daedalus > sr_site_crews_daedalus } add = 1 }
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this sr_site_crew_needed_imbrium > sr_site_crews_imbrium } add = 1 }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this sr_site_crew_needed_caloris > sr_site_crews_caloris } add = 1 }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this sr_site_crew_needed_rachmaninoff > sr_site_crews_rachmaninoff } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this sr_site_crew_needed_maat_mons > sr_site_crews_maat_mons } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this sr_site_crew_needed_maxwell_montes > sr_site_crews_maxwell_montes } add = 1 }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this sr_site_crew_needed_kraken_mare > sr_site_crews_kraken_mare } add = 1 }
 }
 
 # Our Habitat share, in percent: what a Habitat would hold of a world's starting
@@ -12715,6 +14275,11 @@ sr_disp_cf_target_hab_cap = {
 		else_if = { limit = { var:sr_cf_target = 38 } value = sr_disp_ss_hab_cap_marius_hills }
 		else_if = { limit = { var:sr_cf_target = 39 } value = sr_disp_ss_hab_cap_daedalus }
 		else_if = { limit = { var:sr_cf_target = 40 } value = sr_disp_ss_hab_cap_imbrium }
+		else_if = { limit = { var:sr_cf_target = 41 } value = sr_disp_ss_hab_cap_caloris }
+		else_if = { limit = { var:sr_cf_target = 42 } value = sr_disp_ss_hab_cap_rachmaninoff }
+		else_if = { limit = { var:sr_cf_target = 43 } value = sr_disp_ss_hab_cap_maat_mons }
+		else_if = { limit = { var:sr_cf_target = 44 } value = sr_disp_ss_hab_cap_maxwell_montes }
+		else_if = { limit = { var:sr_cf_target = 45 } value = sr_disp_ss_hab_cap_kraken_mare }
 	}
 }
 sr_disp_cf_target_people_at_cap = {
@@ -12761,6 +14326,11 @@ sr_disp_cf_target_people_at_cap = {
 		else_if = { limit = { var:sr_cf_target = 38 } value = sr_disp_ss_people_at_cap_marius_hills }
 		else_if = { limit = { var:sr_cf_target = 39 } value = sr_disp_ss_people_at_cap_daedalus }
 		else_if = { limit = { var:sr_cf_target = 40 } value = sr_disp_ss_people_at_cap_imbrium }
+		else_if = { limit = { var:sr_cf_target = 41 } value = sr_disp_ss_people_at_cap_caloris }
+		else_if = { limit = { var:sr_cf_target = 42 } value = sr_disp_ss_people_at_cap_rachmaninoff }
+		else_if = { limit = { var:sr_cf_target = 43 } value = sr_disp_ss_people_at_cap_maat_mons }
+		else_if = { limit = { var:sr_cf_target = 44 } value = sr_disp_ss_people_at_cap_maxwell_montes }
+		else_if = { limit = { var:sr_cf_target = 45 } value = sr_disp_ss_people_at_cap_kraken_mare }
 	}
 }
 sr_disp_cf_target_crews_at_cap = {
@@ -12807,6 +14377,11 @@ sr_disp_cf_target_crews_at_cap = {
 		else_if = { limit = { var:sr_cf_target = 38 } value = sr_disp_ss_crews_at_cap_marius_hills }
 		else_if = { limit = { var:sr_cf_target = 39 } value = sr_disp_ss_crews_at_cap_daedalus }
 		else_if = { limit = { var:sr_cf_target = 40 } value = sr_disp_ss_crews_at_cap_imbrium }
+		else_if = { limit = { var:sr_cf_target = 41 } value = sr_disp_ss_crews_at_cap_caloris }
+		else_if = { limit = { var:sr_cf_target = 42 } value = sr_disp_ss_crews_at_cap_rachmaninoff }
+		else_if = { limit = { var:sr_cf_target = 43 } value = sr_disp_ss_crews_at_cap_maat_mons }
+		else_if = { limit = { var:sr_cf_target = 44 } value = sr_disp_ss_crews_at_cap_maxwell_montes }
+		else_if = { limit = { var:sr_cf_target = 45 } value = sr_disp_ss_crews_at_cap_kraken_mare }
 	}
 }
 
@@ -13057,6 +14632,11 @@ sr_disp_cf_target_leg_dv_now = {
 	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_now_makemake }
 	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_now_haumea }
 	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_now_sedna }
+	if = { limit = { var:sr_cf_target ?= 41 } value = sr_cf_leg_dv_now_mercury }
+	if = { limit = { var:sr_cf_target ?= 42 } value = sr_cf_leg_dv_now_mercury }
+	if = { limit = { var:sr_cf_target ?= 43 } value = sr_cf_leg_dv_now_venus }
+	if = { limit = { var:sr_cf_target ?= 44 } value = sr_cf_leg_dv_now_venus }
+	if = { limit = { var:sr_cf_target ?= 45 } value = sr_cf_leg_dv_now_saturn }
 }
 sr_disp_cf_target_leg_dv_best = {
 	value = 0
@@ -13094,6 +14674,11 @@ sr_disp_cf_target_leg_dv_best = {
 	if = { limit = { var:sr_cf_target ?= 32 } value = sr_cf_leg_dv_best_makemake }
 	if = { limit = { var:sr_cf_target ?= 33 } value = sr_cf_leg_dv_best_haumea }
 	if = { limit = { var:sr_cf_target ?= 34 } value = sr_cf_leg_dv_best_sedna }
+	if = { limit = { var:sr_cf_target ?= 41 } value = sr_cf_leg_dv_best_mercury }
+	if = { limit = { var:sr_cf_target ?= 42 } value = sr_cf_leg_dv_best_mercury }
+	if = { limit = { var:sr_cf_target ?= 43 } value = sr_cf_leg_dv_best_venus }
+	if = { limit = { var:sr_cf_target ?= 44 } value = sr_cf_leg_dv_best_venus }
+	if = { limit = { var:sr_cf_target ?= 45 } value = sr_cf_leg_dv_best_saturn }
 }
 
 # ---- The Bases view (Extraplanetary Base ground types design § 9.1), from
@@ -13165,6 +14750,11 @@ sr_disp_eb_pace = {
 	add = sr_disp_eb_at_marius_hills
 	add = sr_disp_eb_at_daedalus
 	add = sr_disp_eb_at_imbrium
+	add = sr_disp_eb_at_caloris
+	add = sr_disp_eb_at_rachmaninoff
+	add = sr_disp_eb_at_maat_mons
+	add = sr_disp_eb_at_maxwell_montes
+	add = sr_disp_eb_at_kraken_mare
 	divide = 48
 	ceiling = yes
 	min = 1
@@ -14548,6 +16138,166 @@ sr_disp_eb_out_imbrium_copper = { value = sr_eb_view_scale multiply = 78.4032 }
 sr_disp_eb_out_imbrium_lead = { value = sr_eb_view_scale multiply = 8.253 }
 sr_disp_eb_out_imbrium_sulfur = { value = sr_eb_view_scale multiply = 26.7008 }
 sr_disp_eb_out_imbrium_glass = { value = sr_eb_view_scale multiply = 95.1518 }
+sr_disp_eb_at_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_at_caloris } value = var:sr_eb_at_caloris }
+}
+sr_disp_eb_target_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_target_caloris } value = var:sr_eb_target_caloris }
+}
+sr_disp_eb_profit_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_level_profit_caloris } value = var:sr_eb_level_profit_caloris }
+}
+sr_disp_eb_arrow_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_manual NOT = { sr_disp_eb_target_caloris = sr_disp_eb_at_caloris } } value = 1 }
+}
+sr_disp_eb_away_caloris = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_away_caloris } value = var:sr_eb_away_caloris }
+}
+sr_disp_eb_serve_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_caloris } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_caloris } value = 1 }
+}
+sr_disp_eb_out_caloris_iron = { value = sr_eb_view_scale multiply = 331.3323 }
+sr_disp_eb_out_caloris_tech_metals = { value = sr_eb_view_scale multiply = 178.4097 }
+sr_disp_eb_out_caloris_gold = { value = sr_eb_view_scale multiply = 25.4871 }
+sr_disp_eb_out_caloris_copper = { value = sr_eb_view_scale multiply = 82.3233 }
+sr_disp_eb_out_caloris_lead = { value = sr_eb_view_scale multiply = 8.6656 }
+sr_disp_eb_out_caloris_sulfur = { value = sr_eb_view_scale multiply = 28.0358 }
+sr_disp_eb_out_caloris_glass = { value = sr_eb_view_scale multiply = 99.9094 }
+sr_disp_eb_at_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_at_rachmaninoff } value = var:sr_eb_at_rachmaninoff }
+}
+sr_disp_eb_target_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_target_rachmaninoff } value = var:sr_eb_target_rachmaninoff }
+}
+sr_disp_eb_profit_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_level_profit_rachmaninoff } value = var:sr_eb_level_profit_rachmaninoff }
+}
+sr_disp_eb_arrow_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_manual NOT = { sr_disp_eb_target_rachmaninoff = sr_disp_eb_at_rachmaninoff } } value = 1 }
+}
+sr_disp_eb_away_rachmaninoff = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_away_rachmaninoff } value = var:sr_eb_away_rachmaninoff }
+}
+sr_disp_eb_serve_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_rachmaninoff } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_rachmaninoff } value = 1 }
+}
+sr_disp_eb_out_rachmaninoff_iron = { value = sr_eb_view_scale multiply = 231.1055 }
+sr_disp_eb_out_rachmaninoff_tech_metals = { value = sr_eb_view_scale multiply = 171.8847 }
+sr_disp_eb_out_rachmaninoff_gold = { value = sr_eb_view_scale multiply = 34.6658 }
+sr_disp_eb_out_rachmaninoff_copper = { value = sr_eb_view_scale multiply = 109.7751 }
+sr_disp_eb_out_rachmaninoff_lead = { value = sr_eb_view_scale multiply = 11.5553 }
+sr_disp_eb_out_rachmaninoff_sulfur = { value = sr_eb_view_scale multiply = 115.5527 }
+sr_disp_eb_out_rachmaninoff_glass = { value = sr_eb_view_scale multiply = 97.0643 }
+sr_disp_eb_at_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_at_maat_mons } value = var:sr_eb_at_maat_mons }
+}
+sr_disp_eb_target_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_target_maat_mons } value = var:sr_eb_target_maat_mons }
+}
+sr_disp_eb_profit_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_level_profit_maat_mons } value = var:sr_eb_level_profit_maat_mons }
+}
+sr_disp_eb_arrow_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_manual NOT = { sr_disp_eb_target_maat_mons = sr_disp_eb_at_maat_mons } } value = 1 }
+}
+sr_disp_eb_away_maat_mons = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_away_maat_mons } value = var:sr_eb_away_maat_mons }
+}
+sr_disp_eb_serve_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maat_mons } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_maat_mons } value = 1 }
+}
+sr_disp_eb_out_maat_mons_iron = { value = sr_eb_view_scale multiply = 189.0863 }
+sr_disp_eb_out_maat_mons_tech_metals = { value = sr_eb_view_scale multiply = 140.6329 }
+sr_disp_eb_out_maat_mons_gold = { value = sr_eb_view_scale multiply = 28.3629 }
+sr_disp_eb_out_maat_mons_copper = { value = sr_eb_view_scale multiply = 89.816 }
+sr_disp_eb_out_maat_mons_lead = { value = sr_eb_view_scale multiply = 9.4543 }
+sr_disp_eb_out_maat_mons_sulfur = { value = sr_eb_view_scale multiply = 94.5431 }
+sr_disp_eb_out_maat_mons_glass = { value = sr_eb_view_scale multiply = 79.4162 }
+sr_disp_eb_at_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_at_maxwell_montes } value = var:sr_eb_at_maxwell_montes }
+}
+sr_disp_eb_target_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_target_maxwell_montes } value = var:sr_eb_target_maxwell_montes }
+}
+sr_disp_eb_profit_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_level_profit_maxwell_montes } value = var:sr_eb_level_profit_maxwell_montes }
+}
+sr_disp_eb_arrow_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_manual NOT = { sr_disp_eb_target_maxwell_montes = sr_disp_eb_at_maxwell_montes } } value = 1 }
+}
+sr_disp_eb_away_maxwell_montes = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_away_maxwell_montes } value = var:sr_eb_away_maxwell_montes }
+}
+sr_disp_eb_serve_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maxwell_montes } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_maxwell_montes } value = 1 }
+}
+sr_disp_eb_out_maxwell_montes_iron = { value = sr_eb_view_scale multiply = 223.4162 }
+sr_disp_eb_out_maxwell_montes_tech_metals = { value = sr_eb_view_scale multiply = 143.3587 }
+sr_disp_eb_out_maxwell_montes_gold = { value = sr_eb_view_scale multiply = 52.1305 }
+sr_disp_eb_out_maxwell_montes_copper = { value = sr_eb_view_scale multiply = 84.8982 }
+sr_disp_eb_out_maxwell_montes_lead = { value = sr_eb_view_scale multiply = 7.4472 }
+sr_disp_eb_out_maxwell_montes_sulfur = { value = sr_eb_view_scale multiply = 5.5854 }
+sr_disp_eb_out_maxwell_montes_glass = { value = sr_eb_view_scale multiply = 5.213 }
+sr_disp_eb_at_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_at_kraken_mare } value = var:sr_eb_at_kraken_mare }
+}
+sr_disp_eb_target_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_target_kraken_mare } value = var:sr_eb_target_kraken_mare }
+}
+sr_disp_eb_profit_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_level_profit_kraken_mare } value = var:sr_eb_level_profit_kraken_mare }
+}
+sr_disp_eb_arrow_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_manual NOT = { sr_disp_eb_target_kraken_mare = sr_disp_eb_at_kraken_mare } } value = 1 }
+}
+sr_disp_eb_away_kraken_mare = {
+	value = 0
+	if = { limit = { has_variable = sr_eb_away_kraken_mare } value = var:sr_eb_away_kraken_mare }
+}
+sr_disp_eb_serve_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_kraken_mare } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_kraken_mare } value = 1 }
+}
+sr_disp_eb_out_kraken_mare_iron = { value = sr_eb_view_scale multiply = 159.1187 }
+sr_disp_eb_out_kraken_mare_tech_metals = { value = sr_eb_view_scale multiply = 126.2342 }
+sr_disp_eb_out_kraken_mare_gold = { value = sr_eb_view_scale multiply = 21.2158 }
+sr_disp_eb_out_kraken_mare_copper = { value = sr_eb_view_scale multiply = 64.4961 }
+sr_disp_eb_out_kraken_mare_lead = { value = sr_eb_view_scale multiply = 6.7891 }
+sr_disp_eb_out_kraken_mare_sulfur = { value = sr_eb_view_scale multiply = 38.1885 }
+sr_disp_eb_out_kraken_mare_glass = { value = sr_eb_view_scale multiply = 207.9151 }
 # A level past all of our room (the Mines view's line under the room rows): Mixed ground at
 # the overflow grade, so a near-Earth level's profit x 25 / 100, as
 # sr_eb_read_stored_profits has it (OVER_PROFIT). The stored figure, never the margins.
@@ -14602,6 +16352,11 @@ sr_eb_view_excess = {
 	add = { value = sr_disp_eb_at_marius_hills subtract = sr_disp_eb_target_marius_hills min = 0 }
 	add = { value = sr_disp_eb_at_daedalus subtract = sr_disp_eb_target_daedalus min = 0 }
 	add = { value = sr_disp_eb_at_imbrium subtract = sr_disp_eb_target_imbrium min = 0 }
+	add = { value = sr_disp_eb_at_caloris subtract = sr_disp_eb_target_caloris min = 0 }
+	add = { value = sr_disp_eb_at_rachmaninoff subtract = sr_disp_eb_target_rachmaninoff min = 0 }
+	add = { value = sr_disp_eb_at_maat_mons subtract = sr_disp_eb_target_maat_mons min = 0 }
+	add = { value = sr_disp_eb_at_maxwell_montes subtract = sr_disp_eb_target_maxwell_montes min = 0 }
+	add = { value = sr_disp_eb_at_kraken_mare subtract = sr_disp_eb_target_kraken_mare min = 0 }
 }
 sr_eb_view_deficit = {
 	value = 0
@@ -14646,6 +16401,11 @@ sr_eb_view_deficit = {
 	add = { value = sr_disp_eb_target_marius_hills max = sr_eb_room_marius_hills subtract = sr_disp_eb_at_marius_hills min = 0 }
 	add = { value = sr_disp_eb_target_daedalus max = sr_eb_room_daedalus subtract = sr_disp_eb_at_daedalus min = 0 }
 	add = { value = sr_disp_eb_target_imbrium max = sr_eb_room_imbrium subtract = sr_disp_eb_at_imbrium min = 0 }
+	add = { value = sr_disp_eb_target_caloris max = sr_eb_room_caloris subtract = sr_disp_eb_at_caloris min = 0 }
+	add = { value = sr_disp_eb_target_rachmaninoff max = sr_eb_room_rachmaninoff subtract = sr_disp_eb_at_rachmaninoff min = 0 }
+	add = { value = sr_disp_eb_target_maat_mons max = sr_eb_room_maat_mons subtract = sr_disp_eb_at_maat_mons min = 0 }
+	add = { value = sr_disp_eb_target_maxwell_montes max = sr_eb_room_maxwell_montes subtract = sr_disp_eb_at_maxwell_montes min = 0 }
+	add = { value = sr_disp_eb_target_kraken_mare max = sr_eb_room_kraken_mare subtract = sr_disp_eb_at_kraken_mare min = 0 }
 }
 sr_disp_eb_to_go = {
 	value = 0
@@ -14699,6 +16459,11 @@ sr_disp_eb_all_lose = {
 				AND = { global_var:sr_site_holder_marius_hills ?= this NOT = { has_global_variable = sr_site_blockaded_marius_hills } NOT = { has_global_variable = sr_site_occupier_marius_hills } sr_disp_eb_profit_marius_hills > 0 }
 				AND = { global_var:sr_site_holder_daedalus ?= this NOT = { has_global_variable = sr_site_blockaded_daedalus } NOT = { has_global_variable = sr_site_occupier_daedalus } sr_disp_eb_profit_daedalus > 0 }
 				AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_blockaded_imbrium } NOT = { has_global_variable = sr_site_occupier_imbrium } sr_disp_eb_profit_imbrium > 0 }
+				AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_blockaded_caloris } NOT = { has_global_variable = sr_site_occupier_caloris } sr_disp_eb_profit_caloris > 0 }
+				AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_blockaded_rachmaninoff } NOT = { has_global_variable = sr_site_occupier_rachmaninoff } sr_disp_eb_profit_rachmaninoff > 0 }
+				AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_blockaded_maat_mons } NOT = { has_global_variable = sr_site_occupier_maat_mons } sr_disp_eb_profit_maat_mons > 0 }
+				AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_blockaded_maxwell_montes } NOT = { has_global_variable = sr_site_occupier_maxwell_montes } sr_disp_eb_profit_maxwell_montes > 0 }
+				AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_blockaded_kraken_mare } NOT = { has_global_variable = sr_site_occupier_kraken_mare } sr_disp_eb_profit_kraken_mare > 0 }
 			}
 		}
 		value = 0
@@ -14751,6 +16516,11 @@ sr_disp_eb_move_from_profit = {
 		else_if = { limit = { var:sr_eb_move_from = 38 } value = sr_disp_eb_profit_marius_hills }
 		else_if = { limit = { var:sr_eb_move_from = 39 } value = sr_disp_eb_profit_daedalus }
 		else_if = { limit = { var:sr_eb_move_from = 40 } value = sr_disp_eb_profit_imbrium }
+		else_if = { limit = { var:sr_eb_move_from = 41 } value = sr_disp_eb_profit_caloris }
+		else_if = { limit = { var:sr_eb_move_from = 42 } value = sr_disp_eb_profit_rachmaninoff }
+		else_if = { limit = { var:sr_eb_move_from = 43 } value = sr_disp_eb_profit_maat_mons }
+		else_if = { limit = { var:sr_eb_move_from = 44 } value = sr_disp_eb_profit_maxwell_montes }
+		else_if = { limit = { var:sr_eb_move_from = 45 } value = sr_disp_eb_profit_kraken_mare }
 	}
 }
 sr_eb_view_move_to_profit = {
@@ -14798,6 +16568,11 @@ sr_eb_view_move_to_profit = {
 		else_if = { limit = { var:sr_eb_move_to = 38 } value = sr_disp_eb_profit_marius_hills }
 		else_if = { limit = { var:sr_eb_move_to = 39 } value = sr_disp_eb_profit_daedalus }
 		else_if = { limit = { var:sr_eb_move_to = 40 } value = sr_disp_eb_profit_imbrium }
+		else_if = { limit = { var:sr_eb_move_to = 41 } value = sr_disp_eb_profit_caloris }
+		else_if = { limit = { var:sr_eb_move_to = 42 } value = sr_disp_eb_profit_rachmaninoff }
+		else_if = { limit = { var:sr_eb_move_to = 43 } value = sr_disp_eb_profit_maat_mons }
+		else_if = { limit = { var:sr_eb_move_to = 44 } value = sr_disp_eb_profit_maxwell_montes }
+		else_if = { limit = { var:sr_eb_move_to = 45 } value = sr_disp_eb_profit_kraken_mare }
 	}
 }
 

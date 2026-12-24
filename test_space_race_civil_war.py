@@ -289,7 +289,7 @@ class RewardTests(unittest.TestCase):
         text = _read("events", "space_race_colony_events.txt")
         self.assertNotRegex(text, r"je:je_space_race_solar_colonization\s*=\s*\{\s*add_modifier")
         granted = re.findall(r"\bsr_site_choose_spec = \{ MOD = (\w+) ", text)
-        self.assertEqual(len(granted), 80)  # two for each of the 40 worlds
+        self.assertEqual(len(granted), 90)  # two for each of the 45 sites
         declared = _read("common", "journal_entries", "sr_sites_generated.txt")
         for modifier in granted:
             with self.subTest(modifier=modifier):

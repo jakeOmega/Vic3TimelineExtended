@@ -463,3 +463,5 @@ the panel nor the log would show failing:
 2. **The imports are billed.** The Space Program's Launch Capacity use rises by "Colonies' Launch Capacity a week".
 3. **A blockaded colony goes hungry.** Under Full Colonies, blockade a new colony at low Self-Sufficiency: exports and
    imports read 0 and "Cut off", and its people fall month by month. Lift it: both come back within a month.
+4. **Terraforming survives the new sites.** Load a save with Mercury, Venus or Titan part or fully terraformed, with the
+   switch on. After a month the world reads the same percentage as before, and a finished one is still finished.

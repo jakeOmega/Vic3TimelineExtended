@@ -34,6 +34,7 @@ DRAWS = {
     "proteus": -25, "haumea": -25,
     "eris": -30, "makemake": -30,
     "sedna": -35,
+    "kraken_mare": 15, "maat_mons": 10, "caloris": 0, "rachmaninoff": -5, "maxwell_montes": -20,
 }
 
 
@@ -58,8 +59,8 @@ class ResortTableTest(unittest.TestCase):
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertEqual(site.resort_room, 4 * site.room)
-        self.assertEqual(sum(s.resort_room for s in gss.SITES), 3780)
-        # Comparable to the mine room: the same order in all (4,325) and world by world.
+        self.assertEqual(sum(s.resort_room for s in gss.SITES), 3780 + 420)  # the solar expansion's five, 420
+        # Comparable to the mine room: the same order in all (4,900) and world by world.
         mine = sum(s.ebase_room for s in gss.SITES)
         self.assertTrue(0.75 < sum(s.resort_room for s in gss.SITES) / mine < 1.25)
         for site in gss.SITES:

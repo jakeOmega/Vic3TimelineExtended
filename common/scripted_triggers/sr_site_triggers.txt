@@ -27,11 +27,22 @@ sr_colonies_contested_enabled = {
 }
 
 # The solar expansion (docs/superpowers/specs/2026-12-24-solar-expansion-design.md):
-# the colony economy. Off until it has been tried in game: set to always = yes to
-# play with it. Every part reads this one switch; test_solar_expansion.py holds
+# the colony economy, and five more sites on Mercury, Venus and Titan
+# (gen_solar_sites.EXPANSION_SITES). Off until it has been tried in game: set to
+# always = yes to play with it. Every part reads this one switch; test_solar_expansion.py holds
 # that nothing changes while it is off. Any scope.
 te_solar_expansion_on = {
 	always = no
+}
+
+# A site a race that is over can be taken up again for: a lunar one free again, or
+# one of the solar expansion's, which came after the race ended. Read wherever a
+# finished race asks whether anything is left to settle. Any scope.
+sr_sites_late_open = {
+	OR = {
+		sr_sites_lunar_open = yes
+		sr_sites_expansion_open = yes
+	}
 }
 
 # Fleets (full only; later slices).

@@ -228,6 +228,14 @@ sr_sites_global_monthly = {
 	# What hostile covert operations push at each country's colonies this
 	# month, read by the worlds' steps below (sr_colony_autonomy_effects.txt).
 	sr_cov_colony_pushes_refresh = yes
+	# Before the worlds' step reads the larger job (generated; once a game).
+	if = {
+		limit = {
+			te_solar_expansion_on = yes
+			NOT = { has_global_variable = sr_expansion_sites_begun }
+		}
+		sr_expansion_sites_begin = yes
+	}
 	sr_sites_monthly = yes
 	# From here a new colony starts with no industry of its own (sr_site_econ_step).
 	if = {
@@ -288,7 +296,7 @@ sr_colonization_resumed_expire = {
 	if = {
 		limit = {
 			has_variable = sr_colonization_resumed
-			NOT = { sr_sites_lunar_open = yes }
+			NOT = { sr_sites_late_open = yes }
 			NOT = { has_variable = sr_active_solar_colonization }
 		}
 		remove_variable = sr_colonization_resumed

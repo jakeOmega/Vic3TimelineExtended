@@ -782,7 +782,7 @@ te_decision_space_mission_solar = {
 		# the method would be bought for nothing (review R4).
 		OR = {
 			NOT = { has_variable = sr_completed_solar_colonization }
-			sr_sites_lunar_open = yes
+			sr_sites_late_open = yes
 		}
 		# A world left that the method reaches: a lunar world, or, after our
 		# Mars Landing, a world of stages 1 and 2 (past stage 2 a country with
@@ -873,6 +873,19 @@ te_decision_resume_solar_colonization = {
 		modifier:country_sr_solar_colonization_program_bool = yes
 		sr_race_over_moon_free = yes
 		NOT = { has_variable = sr_colonization_resumed }
+		# A site we can reach: a lunar one, or, for the solar expansion's, as
+		# Begin Solar Colonization's (the entry could not open for it otherwise).
+		OR = {
+			sr_sites_lunar_open = yes
+			AND = {
+				sr_colonization_beyond_moon = yes
+				OR = {
+					sr_has_colony_beyond_moon = yes
+					sr_colonization_inner_open = yes
+					modifier:country_sr_deep_space_exploration_program_bool = yes
+				}
+			}
+		}
 	}
 
 	possible = {

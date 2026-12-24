@@ -236,6 +236,15 @@ Design: `docs/superpowers/specs/2026-12-24-solar-expansion-design.md` § A. Ever
 - **Trade** `sr_econ_refresh` (country, at the head of `sr_ccost_refresh`) stores `var:sr_econ_exports` (pounds a week, declared on the entry as `sr_offworld_exports` income) and `var:sr_econ_imports` (thousands of people fed, the sixth colony cost, `sr_earth_imports`), and `var:sr_econ_shipping_stopped` while the holder can't launch. Whether a world trades at all is `sr_site_supplied_<key>`.
 - **Autonomy** gains `sr_site_aut_econ_<key>` in the pressure, shown under "its people" in the drift hover.
 
+### Five more sites (switched off)
+
+Design § B. `gen_solar_sites.EXPANSION_SITES` (indexes 41 to 45: two on Mercury, two on Venus, Kraken Mare on Titan) stay out of play while `te_solar_expansion_on` is `always = no`.
+
+- **Asking whether a site is open:** use `gss.unclaimed(site)` or `gss.claimed_or_out(site)` in generated script, and `sr_site_unclaimed_<key>` by hand. A bare `NOT = { has_global_variable = sr_colony_<key> }` counts a dormant site as open. `gen_launch_windows.EXPANSION_SITES` repeats the list; `test_solar_expansion.py` holds the two equal.
+- **Counts:** `sr_sites_world_count` is the sites in play, and `sr_world_sites_<world>` a world's.
+- **Shared worlds** (`SHARED_WORLDS`: one garrison and one Orbital Yard for the body) now include Mercury, Venus and Titan. `CONFED_WORLDS` is still the Moon and Mars.
+- **The first month switched on**, `sr_expansion_sites_begin` scales Mercury's, Venus's and Titan's terraforming work to their new site counts, once.
+
 ### Autonomy, free colonies, abandonment and colony life
 
 Design: `docs/superpowers/specs/2026-10-26-solar-colonization-free-colonies-design.md` (slice 5). Simple and full colonies only; races only has none of it. Simple Colonies was the rule's default from this slice until 6d made it Full Colonies. Hand-written parts: `common/scripted_effects/sr_colony_autonomy_effects.txt`, `common/scripted_triggers/sr_colony_autonomy_triggers.txt`, `common/script_values/sr_colony_autonomy_values.txt` (every number); the per-world blocks are generated (`gen_solar_sites.py`'s slice 5 section).

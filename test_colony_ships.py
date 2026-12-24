@@ -246,6 +246,8 @@ class World:
             return self.holds(v)
         if key == "custom_tooltip":
             return self.holds([c for c in v if c[0] != "text"]) if isinstance(v, list) else True
+        if key == "always":
+            return v == "yes"
         if key == "has_variable":
             return v in self.vars
         if key == "has_global_variable":
@@ -457,7 +459,7 @@ class FleetLocationTablesTest(unittest.TestCase):
                 self.assertIn(loc, gss.FLEET_LOCATIONS)
                 if site.location in gss.SPLIT_LOCATIONS:
                     # Mercury has no window body (spec § 5.2): its legs are its own.
-                    self.assertEqual((loc, gss.LEG_BODY[loc]), (site.key, site.body or site.key))
+                    self.assertEqual((loc, gss.LEG_BODY[loc]), (gss.world_of(site), site.body or "mercury"))
 
 
 class ReachTest(Texts):

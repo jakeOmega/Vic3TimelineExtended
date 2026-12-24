@@ -74,19 +74,19 @@ COMPOSITION: dict[str, dict[str, float]] = {
 # place that is no colony (room 10 at grade 0 with Asteroid Mining).
 _SITES_BY_TYPE: dict[str, tuple[str, ...]] = {
     "mixed": ("near_earth",),
-    "metallic": ("psyche",),
+    "metallic": ("psyche", "maxwell_montes"),
     "rocky": ("vesta", "valles_marineris", "olympus_mons", "hellas_planitia", "mercury", "tranquility",
-              "marius_hills", "daedalus", "imbrium"),
+              "marius_hills", "daedalus", "imbrium", "caloris"),
     "carbonaceous": ("ceres", "pallas", "hygiea", "himalia", "callisto", "enceladus"),
-    "sulfurous": ("amalthea", "io", "europa", "venus"),
-    "hydrocarbon": ("titan", "iapetus", "pluto", "makemake", "sedna"),
+    "sulfurous": ("amalthea", "io", "europa", "venus", "rachmaninoff", "maat_mons"),
+    "hydrocarbon": ("titan", "iapetus", "pluto", "makemake", "sedna", "kraken_mare"),
     "icy": ("utopia_planitia", "arcadia_planitia", "shackleton", "peary", "ganymede", "rhea", "mimas",
             "titania", "oberon", "miranda", "ariel", "triton", "proteus", "eris", "haumea"),
 }
 GROUND: dict[str, str] = {place: t for t, places in _SITES_BY_TYPE.items() for place in places}
 
-# The 41 places: the near-Earth asteroids (index 0), then the 40 sites in Site.index
-# order (1 to 40). A place's position here is its index in the script.
+# The 46 places: the near-Earth asteroids (index 0), then the 45 sites in Site.index
+# order (1 to 45; the last five are the solar expansion's). A place's position here is its index in the script.
 NEAR_EARTH = "near_earth"
 PLACES: tuple[str, ...] = (NEAR_EARTH, *(s.key for s in sorted(gss.SITES, key=lambda s: s.index)))
 

@@ -6852,7 +6852,7 @@ types space_race_widget_types
 	### 58), and neighbours never share a line. 142 high: icon 4 to 38, names
 	### 40 to 76, markers from 80 (three rows of 20).
 	type te_sr_map_location = widget {
-		size = { 50 142 }
+		size = { 50 145 }
 
 		widget = {
 			size = { 42 42 }

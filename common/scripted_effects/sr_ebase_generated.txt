@@ -537,6 +537,56 @@ sr_eb_read_places = {
 		set_local_variable = { name = sr_ebi_sv_imbrium value = 1 }
 		set_local_variable = { name = sr_ebi_room_imbrium value = sr_site_ebase_room_imbrium }
 	}
+	# Caloris Basin (place 41)
+	set_local_variable = { name = sr_ebi_held_caloris value = 0 }
+	set_local_variable = { name = sr_ebi_sv_caloris value = 0 }
+	set_local_variable = { name = sr_ebi_room_caloris value = 0 }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } set_local_variable = { name = sr_ebi_held_caloris value = 1 } }
+	if = {
+		limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_blockaded_caloris } NOT = { has_global_variable = sr_site_occupier_caloris } }
+		set_local_variable = { name = sr_ebi_sv_caloris value = 1 }
+		set_local_variable = { name = sr_ebi_room_caloris value = sr_site_ebase_room_caloris }
+	}
+	# Rachmaninoff Basin (place 42)
+	set_local_variable = { name = sr_ebi_held_rachmaninoff value = 0 }
+	set_local_variable = { name = sr_ebi_sv_rachmaninoff value = 0 }
+	set_local_variable = { name = sr_ebi_room_rachmaninoff value = 0 }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } set_local_variable = { name = sr_ebi_held_rachmaninoff value = 1 } }
+	if = {
+		limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_blockaded_rachmaninoff } NOT = { has_global_variable = sr_site_occupier_rachmaninoff } }
+		set_local_variable = { name = sr_ebi_sv_rachmaninoff value = 1 }
+		set_local_variable = { name = sr_ebi_room_rachmaninoff value = sr_site_ebase_room_rachmaninoff }
+	}
+	# Maat Mons (place 43)
+	set_local_variable = { name = sr_ebi_held_maat_mons value = 0 }
+	set_local_variable = { name = sr_ebi_sv_maat_mons value = 0 }
+	set_local_variable = { name = sr_ebi_room_maat_mons value = 0 }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } set_local_variable = { name = sr_ebi_held_maat_mons value = 1 } }
+	if = {
+		limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_blockaded_maat_mons } NOT = { has_global_variable = sr_site_occupier_maat_mons } }
+		set_local_variable = { name = sr_ebi_sv_maat_mons value = 1 }
+		set_local_variable = { name = sr_ebi_room_maat_mons value = sr_site_ebase_room_maat_mons }
+	}
+	# Maxwell Montes (place 44)
+	set_local_variable = { name = sr_ebi_held_maxwell_montes value = 0 }
+	set_local_variable = { name = sr_ebi_sv_maxwell_montes value = 0 }
+	set_local_variable = { name = sr_ebi_room_maxwell_montes value = 0 }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } set_local_variable = { name = sr_ebi_held_maxwell_montes value = 1 } }
+	if = {
+		limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_blockaded_maxwell_montes } NOT = { has_global_variable = sr_site_occupier_maxwell_montes } }
+		set_local_variable = { name = sr_ebi_sv_maxwell_montes value = 1 }
+		set_local_variable = { name = sr_ebi_room_maxwell_montes value = sr_site_ebase_room_maxwell_montes }
+	}
+	# Kraken Mare (place 45)
+	set_local_variable = { name = sr_ebi_held_kraken_mare value = 0 }
+	set_local_variable = { name = sr_ebi_sv_kraken_mare value = 0 }
+	set_local_variable = { name = sr_ebi_room_kraken_mare value = 0 }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } set_local_variable = { name = sr_ebi_held_kraken_mare value = 1 } }
+	if = {
+		limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_blockaded_kraken_mare } NOT = { has_global_variable = sr_site_occupier_kraken_mare } }
+		set_local_variable = { name = sr_ebi_sv_kraken_mare value = 1 }
+		set_local_variable = { name = sr_ebi_room_kraken_mare value = sr_site_ebase_room_kraken_mare }
+	}
 }
 
 # The seven margins once (sr_eb_margin_<type>), then each place's profit a level,
@@ -594,6 +644,11 @@ sr_eb_read_profits = {
 	set_local_variable = { name = sr_ebi_p_marius_hills value = { value = local_var:sr_ebi_m_rocky multiply = 105 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_daedalus value = { value = local_var:sr_ebi_m_rocky multiply = 100 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_imbrium value = { value = local_var:sr_ebi_m_rocky multiply = 100 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_caloris value = { value = local_var:sr_ebi_m_rocky multiply = 105 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_rachmaninoff value = { value = local_var:sr_ebi_m_sulfurous multiply = 110 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_maat_mons value = { value = local_var:sr_ebi_m_sulfurous multiply = 90 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_maxwell_montes value = { value = local_var:sr_ebi_m_metallic multiply = 80 divide = 100 } }
+	set_local_variable = { name = sr_ebi_p_kraken_mare value = { value = local_var:sr_ebi_m_hydrocarbon multiply = 85 divide = 100 } }
 	set_local_variable = { name = sr_ebi_p_over value = { value = local_var:sr_ebi_m_mixed multiply = 25 divide = 100 } }
 }
 
@@ -642,6 +697,11 @@ sr_eb_store_profits = {
 	set_variable = { name = sr_eb_level_profit_marius_hills value = local_var:sr_ebi_p_marius_hills }
 	set_variable = { name = sr_eb_level_profit_daedalus value = local_var:sr_ebi_p_daedalus }
 	set_variable = { name = sr_eb_level_profit_imbrium value = local_var:sr_ebi_p_imbrium }
+	set_variable = { name = sr_eb_level_profit_caloris value = local_var:sr_ebi_p_caloris }
+	set_variable = { name = sr_eb_level_profit_rachmaninoff value = local_var:sr_ebi_p_rachmaninoff }
+	set_variable = { name = sr_eb_level_profit_maat_mons value = local_var:sr_ebi_p_maat_mons }
+	set_variable = { name = sr_eb_level_profit_maxwell_montes value = local_var:sr_ebi_p_maxwell_montes }
+	set_variable = { name = sr_eb_level_profit_kraken_mare value = local_var:sr_ebi_p_kraken_mare }
 	set_variable = { name = sr_eb_yardstick value = local_var:sr_ebi_yard }
 }
 # The stored figures back into the month's locals, as sr_eb_read_profits sets them (a level
@@ -729,6 +789,16 @@ sr_eb_read_stored_profits = {
 	if = { limit = { has_variable = sr_eb_level_profit_daedalus } set_local_variable = { name = sr_ebi_p_daedalus value = var:sr_eb_level_profit_daedalus } }
 	set_local_variable = { name = sr_ebi_p_imbrium value = 0 }
 	if = { limit = { has_variable = sr_eb_level_profit_imbrium } set_local_variable = { name = sr_ebi_p_imbrium value = var:sr_eb_level_profit_imbrium } }
+	set_local_variable = { name = sr_ebi_p_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_caloris } set_local_variable = { name = sr_ebi_p_caloris value = var:sr_eb_level_profit_caloris } }
+	set_local_variable = { name = sr_ebi_p_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_rachmaninoff } set_local_variable = { name = sr_ebi_p_rachmaninoff value = var:sr_eb_level_profit_rachmaninoff } }
+	set_local_variable = { name = sr_ebi_p_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_maat_mons } set_local_variable = { name = sr_ebi_p_maat_mons value = var:sr_eb_level_profit_maat_mons } }
+	set_local_variable = { name = sr_ebi_p_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_maxwell_montes } set_local_variable = { name = sr_ebi_p_maxwell_montes value = var:sr_eb_level_profit_maxwell_montes } }
+	set_local_variable = { name = sr_ebi_p_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_kraken_mare } set_local_variable = { name = sr_ebi_p_kraken_mare value = var:sr_eb_level_profit_kraken_mare } }
 	set_local_variable = { name = sr_ebi_yard value = 0 }
 	if = { limit = { has_variable = sr_eb_yardstick } set_local_variable = { name = sr_ebi_yard value = var:sr_eb_yardstick } }
 	set_local_variable = { name = sr_ebi_margin value = { value = local_var:sr_ebi_yard multiply = 0.05 } }
@@ -985,6 +1055,36 @@ sr_eb_load = {
 	if = { limit = { has_variable = sr_eb_target_imbrium } set_local_variable = { name = sr_ebr_tg_imbrium value = var:sr_eb_target_imbrium } }
 	set_local_variable = { name = sr_ebr_aw_imbrium value = 0 }
 	if = { limit = { has_variable = sr_eb_away_imbrium } set_local_variable = { name = sr_ebr_aw_imbrium value = var:sr_eb_away_imbrium } }
+	set_local_variable = { name = sr_ebm_at_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_at_caloris } set_local_variable = { name = sr_ebm_at_caloris value = var:sr_eb_at_caloris } }
+	set_local_variable = { name = sr_ebr_tg_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_target_caloris } set_local_variable = { name = sr_ebr_tg_caloris value = var:sr_eb_target_caloris } }
+	set_local_variable = { name = sr_ebr_aw_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_away_caloris } set_local_variable = { name = sr_ebr_aw_caloris value = var:sr_eb_away_caloris } }
+	set_local_variable = { name = sr_ebm_at_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_at_rachmaninoff } set_local_variable = { name = sr_ebm_at_rachmaninoff value = var:sr_eb_at_rachmaninoff } }
+	set_local_variable = { name = sr_ebr_tg_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_target_rachmaninoff } set_local_variable = { name = sr_ebr_tg_rachmaninoff value = var:sr_eb_target_rachmaninoff } }
+	set_local_variable = { name = sr_ebr_aw_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_away_rachmaninoff } set_local_variable = { name = sr_ebr_aw_rachmaninoff value = var:sr_eb_away_rachmaninoff } }
+	set_local_variable = { name = sr_ebm_at_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maat_mons } set_local_variable = { name = sr_ebm_at_maat_mons value = var:sr_eb_at_maat_mons } }
+	set_local_variable = { name = sr_ebr_tg_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_target_maat_mons } set_local_variable = { name = sr_ebr_tg_maat_mons value = var:sr_eb_target_maat_mons } }
+	set_local_variable = { name = sr_ebr_aw_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_away_maat_mons } set_local_variable = { name = sr_ebr_aw_maat_mons value = var:sr_eb_away_maat_mons } }
+	set_local_variable = { name = sr_ebm_at_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maxwell_montes } set_local_variable = { name = sr_ebm_at_maxwell_montes value = var:sr_eb_at_maxwell_montes } }
+	set_local_variable = { name = sr_ebr_tg_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_target_maxwell_montes } set_local_variable = { name = sr_ebr_tg_maxwell_montes value = var:sr_eb_target_maxwell_montes } }
+	set_local_variable = { name = sr_ebr_aw_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_away_maxwell_montes } set_local_variable = { name = sr_ebr_aw_maxwell_montes value = var:sr_eb_away_maxwell_montes } }
+	set_local_variable = { name = sr_ebm_at_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_at_kraken_mare } set_local_variable = { name = sr_ebm_at_kraken_mare value = var:sr_eb_at_kraken_mare } }
+	set_local_variable = { name = sr_ebr_tg_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_target_kraken_mare } set_local_variable = { name = sr_ebr_tg_kraken_mare value = var:sr_eb_target_kraken_mare } }
+	set_local_variable = { name = sr_ebr_aw_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_away_kraken_mare } set_local_variable = { name = sr_ebr_aw_kraken_mare value = var:sr_eb_away_kraken_mare } }
 	set_local_variable = { name = sr_ebm_over value = 0 }
 	if = { limit = { has_variable = sr_eb_over } set_local_variable = { name = sr_ebm_over value = var:sr_eb_over } }
 }
@@ -1608,6 +1708,81 @@ sr_eb_store = {
 		set_variable = { name = sr_eb_away_imbrium value = local_var:sr_ebr_aw_imbrium }
 	}
 	else_if = { limit = { has_variable = sr_eb_away_imbrium } remove_variable = sr_eb_away_imbrium }
+	if = {
+		limit = { local_var:sr_ebm_at_caloris > 0 }
+		set_variable = { name = sr_eb_at_caloris value = local_var:sr_ebm_at_caloris }
+	}
+	else_if = { limit = { has_variable = sr_eb_at_caloris } remove_variable = sr_eb_at_caloris }
+	if = {
+		limit = { local_var:sr_ebr_tg_caloris > 0 }
+		set_variable = { name = sr_eb_target_caloris value = local_var:sr_ebr_tg_caloris }
+	}
+	else_if = { limit = { has_variable = sr_eb_target_caloris } remove_variable = sr_eb_target_caloris }
+	if = {
+		limit = { local_var:sr_ebr_aw_caloris > 0 }
+		set_variable = { name = sr_eb_away_caloris value = local_var:sr_ebr_aw_caloris }
+	}
+	else_if = { limit = { has_variable = sr_eb_away_caloris } remove_variable = sr_eb_away_caloris }
+	if = {
+		limit = { local_var:sr_ebm_at_rachmaninoff > 0 }
+		set_variable = { name = sr_eb_at_rachmaninoff value = local_var:sr_ebm_at_rachmaninoff }
+	}
+	else_if = { limit = { has_variable = sr_eb_at_rachmaninoff } remove_variable = sr_eb_at_rachmaninoff }
+	if = {
+		limit = { local_var:sr_ebr_tg_rachmaninoff > 0 }
+		set_variable = { name = sr_eb_target_rachmaninoff value = local_var:sr_ebr_tg_rachmaninoff }
+	}
+	else_if = { limit = { has_variable = sr_eb_target_rachmaninoff } remove_variable = sr_eb_target_rachmaninoff }
+	if = {
+		limit = { local_var:sr_ebr_aw_rachmaninoff > 0 }
+		set_variable = { name = sr_eb_away_rachmaninoff value = local_var:sr_ebr_aw_rachmaninoff }
+	}
+	else_if = { limit = { has_variable = sr_eb_away_rachmaninoff } remove_variable = sr_eb_away_rachmaninoff }
+	if = {
+		limit = { local_var:sr_ebm_at_maat_mons > 0 }
+		set_variable = { name = sr_eb_at_maat_mons value = local_var:sr_ebm_at_maat_mons }
+	}
+	else_if = { limit = { has_variable = sr_eb_at_maat_mons } remove_variable = sr_eb_at_maat_mons }
+	if = {
+		limit = { local_var:sr_ebr_tg_maat_mons > 0 }
+		set_variable = { name = sr_eb_target_maat_mons value = local_var:sr_ebr_tg_maat_mons }
+	}
+	else_if = { limit = { has_variable = sr_eb_target_maat_mons } remove_variable = sr_eb_target_maat_mons }
+	if = {
+		limit = { local_var:sr_ebr_aw_maat_mons > 0 }
+		set_variable = { name = sr_eb_away_maat_mons value = local_var:sr_ebr_aw_maat_mons }
+	}
+	else_if = { limit = { has_variable = sr_eb_away_maat_mons } remove_variable = sr_eb_away_maat_mons }
+	if = {
+		limit = { local_var:sr_ebm_at_maxwell_montes > 0 }
+		set_variable = { name = sr_eb_at_maxwell_montes value = local_var:sr_ebm_at_maxwell_montes }
+	}
+	else_if = { limit = { has_variable = sr_eb_at_maxwell_montes } remove_variable = sr_eb_at_maxwell_montes }
+	if = {
+		limit = { local_var:sr_ebr_tg_maxwell_montes > 0 }
+		set_variable = { name = sr_eb_target_maxwell_montes value = local_var:sr_ebr_tg_maxwell_montes }
+	}
+	else_if = { limit = { has_variable = sr_eb_target_maxwell_montes } remove_variable = sr_eb_target_maxwell_montes }
+	if = {
+		limit = { local_var:sr_ebr_aw_maxwell_montes > 0 }
+		set_variable = { name = sr_eb_away_maxwell_montes value = local_var:sr_ebr_aw_maxwell_montes }
+	}
+	else_if = { limit = { has_variable = sr_eb_away_maxwell_montes } remove_variable = sr_eb_away_maxwell_montes }
+	if = {
+		limit = { local_var:sr_ebm_at_kraken_mare > 0 }
+		set_variable = { name = sr_eb_at_kraken_mare value = local_var:sr_ebm_at_kraken_mare }
+	}
+	else_if = { limit = { has_variable = sr_eb_at_kraken_mare } remove_variable = sr_eb_at_kraken_mare }
+	if = {
+		limit = { local_var:sr_ebr_tg_kraken_mare > 0 }
+		set_variable = { name = sr_eb_target_kraken_mare value = local_var:sr_ebr_tg_kraken_mare }
+	}
+	else_if = { limit = { has_variable = sr_eb_target_kraken_mare } remove_variable = sr_eb_target_kraken_mare }
+	if = {
+		limit = { local_var:sr_ebr_aw_kraken_mare > 0 }
+		set_variable = { name = sr_eb_away_kraken_mare value = local_var:sr_ebr_aw_kraken_mare }
+	}
+	else_if = { limit = { has_variable = sr_eb_away_kraken_mare } remove_variable = sr_eb_away_kraken_mare }
 	set_variable = { name = sr_eb_over value = local_var:sr_ebm_over }
 }
 
@@ -2234,6 +2409,81 @@ sr_eb_displace = {
 		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
 		if = { limit = { local_var:sr_ebi_sv_imbrium = 0 } change_local_variable = { name = sr_ebr_aw_imbrium add = local_var:sr_ebm_x } }
 	}
+	# Caloris Basin (place 41)
+	if = {
+		limit = { local_var:sr_ebi_held_caloris = 0 }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_at_caloris }
+		set_local_variable = { name = sr_ebm_at_caloris value = 0 }
+		set_local_variable = { name = sr_ebr_tg_caloris value = 0 }
+		set_local_variable = { name = sr_ebr_aw_caloris value = 0 }
+	}
+	else_if = {
+		limit = { local_var:sr_ebm_at_caloris > local_var:sr_ebi_room_caloris }
+		set_local_variable = { name = sr_ebm_x value = { value = local_var:sr_ebm_at_caloris subtract = local_var:sr_ebi_room_caloris } }
+		set_local_variable = { name = sr_ebm_at_caloris value = local_var:sr_ebi_room_caloris }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
+		if = { limit = { local_var:sr_ebi_sv_caloris = 0 } change_local_variable = { name = sr_ebr_aw_caloris add = local_var:sr_ebm_x } }
+	}
+	# Rachmaninoff Basin (place 42)
+	if = {
+		limit = { local_var:sr_ebi_held_rachmaninoff = 0 }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_at_rachmaninoff }
+		set_local_variable = { name = sr_ebm_at_rachmaninoff value = 0 }
+		set_local_variable = { name = sr_ebr_tg_rachmaninoff value = 0 }
+		set_local_variable = { name = sr_ebr_aw_rachmaninoff value = 0 }
+	}
+	else_if = {
+		limit = { local_var:sr_ebm_at_rachmaninoff > local_var:sr_ebi_room_rachmaninoff }
+		set_local_variable = { name = sr_ebm_x value = { value = local_var:sr_ebm_at_rachmaninoff subtract = local_var:sr_ebi_room_rachmaninoff } }
+		set_local_variable = { name = sr_ebm_at_rachmaninoff value = local_var:sr_ebi_room_rachmaninoff }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
+		if = { limit = { local_var:sr_ebi_sv_rachmaninoff = 0 } change_local_variable = { name = sr_ebr_aw_rachmaninoff add = local_var:sr_ebm_x } }
+	}
+	# Maat Mons (place 43)
+	if = {
+		limit = { local_var:sr_ebi_held_maat_mons = 0 }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_at_maat_mons }
+		set_local_variable = { name = sr_ebm_at_maat_mons value = 0 }
+		set_local_variable = { name = sr_ebr_tg_maat_mons value = 0 }
+		set_local_variable = { name = sr_ebr_aw_maat_mons value = 0 }
+	}
+	else_if = {
+		limit = { local_var:sr_ebm_at_maat_mons > local_var:sr_ebi_room_maat_mons }
+		set_local_variable = { name = sr_ebm_x value = { value = local_var:sr_ebm_at_maat_mons subtract = local_var:sr_ebi_room_maat_mons } }
+		set_local_variable = { name = sr_ebm_at_maat_mons value = local_var:sr_ebi_room_maat_mons }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
+		if = { limit = { local_var:sr_ebi_sv_maat_mons = 0 } change_local_variable = { name = sr_ebr_aw_maat_mons add = local_var:sr_ebm_x } }
+	}
+	# Maxwell Montes (place 44)
+	if = {
+		limit = { local_var:sr_ebi_held_maxwell_montes = 0 }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_at_maxwell_montes }
+		set_local_variable = { name = sr_ebm_at_maxwell_montes value = 0 }
+		set_local_variable = { name = sr_ebr_tg_maxwell_montes value = 0 }
+		set_local_variable = { name = sr_ebr_aw_maxwell_montes value = 0 }
+	}
+	else_if = {
+		limit = { local_var:sr_ebm_at_maxwell_montes > local_var:sr_ebi_room_maxwell_montes }
+		set_local_variable = { name = sr_ebm_x value = { value = local_var:sr_ebm_at_maxwell_montes subtract = local_var:sr_ebi_room_maxwell_montes } }
+		set_local_variable = { name = sr_ebm_at_maxwell_montes value = local_var:sr_ebi_room_maxwell_montes }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
+		if = { limit = { local_var:sr_ebi_sv_maxwell_montes = 0 } change_local_variable = { name = sr_ebr_aw_maxwell_montes add = local_var:sr_ebm_x } }
+	}
+	# Kraken Mare (place 45)
+	if = {
+		limit = { local_var:sr_ebi_held_kraken_mare = 0 }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_at_kraken_mare }
+		set_local_variable = { name = sr_ebm_at_kraken_mare value = 0 }
+		set_local_variable = { name = sr_ebr_tg_kraken_mare value = 0 }
+		set_local_variable = { name = sr_ebr_aw_kraken_mare value = 0 }
+	}
+	else_if = {
+		limit = { local_var:sr_ebm_at_kraken_mare > local_var:sr_ebi_room_kraken_mare }
+		set_local_variable = { name = sr_ebm_x value = { value = local_var:sr_ebm_at_kraken_mare subtract = local_var:sr_ebi_room_kraken_mare } }
+		set_local_variable = { name = sr_ebm_at_kraken_mare value = local_var:sr_ebi_room_kraken_mare }
+		change_local_variable = { name = sr_ebm_pool add = local_var:sr_ebm_x }
+		if = { limit = { local_var:sr_ebi_sv_kraken_mare = 0 } change_local_variable = { name = sr_ebr_aw_kraken_mare add = local_var:sr_ebm_x } }
+	}
 }
 
 # § 8.2 step 3, return, at once (ebase_ground.month): a site that serves us again takes
@@ -2282,6 +2532,11 @@ sr_eb_return = {
 	set_local_variable = { name = sr_ebr_ret_marius_hills value = 0 }
 	set_local_variable = { name = sr_ebr_ret_daedalus value = 0 }
 	set_local_variable = { name = sr_ebr_ret_imbrium value = 0 }
+	set_local_variable = { name = sr_ebr_ret_caloris value = 0 }
+	set_local_variable = { name = sr_ebr_ret_rachmaninoff value = 0 }
+	set_local_variable = { name = sr_ebr_ret_maat_mons value = 0 }
+	set_local_variable = { name = sr_ebr_ret_maxwell_montes value = 0 }
+	set_local_variable = { name = sr_ebr_ret_kraken_mare value = 0 }
 	# 16 Psyche (+30%)
 	if = {
 		limit = { local_var:sr_ebi_sv_psyche = 1 local_var:sr_ebr_aw_psyche > 0 }
@@ -2453,6 +2708,25 @@ sr_eb_return = {
 			}
 		}
 	}
+	# Rachmaninoff Basin (+10%)
+	if = {
+		limit = { local_var:sr_ebi_sv_rachmaninoff = 1 local_var:sr_ebr_aw_rachmaninoff > 0 }
+		set_local_variable = { name = sr_ebm_owed value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebr_aw_rachmaninoff } }
+		set_local_variable = { name = sr_ebr_aw_rachmaninoff value = 0 }
+		set_local_variable = { name = sr_ebr_ret_rachmaninoff value = 1 }
+		if = {
+			limit = { local_var:sr_ebm_owed > 0 }
+			set_local_variable = { name = sr_ebm_fp value = { value = local_var:sr_ebm_owed max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_fp }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_fp }
+			set_local_variable = { name = sr_ebm_need value = { value = local_var:sr_ebm_owed subtract = local_var:sr_ebm_fp } }
+			if = {
+				limit = { local_var:sr_ebm_need > 0 }
+				sr_eb_take_return = yes
+				change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_got }
+			}
+		}
+	}
 	# 10 Hygiea (+5%)
 	if = {
 		limit = { local_var:sr_ebi_sv_hygiea = 1 local_var:sr_ebr_aw_hygiea > 0 }
@@ -2545,6 +2819,25 @@ sr_eb_return = {
 				limit = { local_var:sr_ebm_need > 0 }
 				sr_eb_take_return = yes
 				change_local_variable = { name = sr_ebm_at_marius_hills add = local_var:sr_ebm_got }
+			}
+		}
+	}
+	# Caloris Basin (+5%)
+	if = {
+		limit = { local_var:sr_ebi_sv_caloris = 1 local_var:sr_ebr_aw_caloris > 0 }
+		set_local_variable = { name = sr_ebm_owed value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris max = local_var:sr_ebr_aw_caloris } }
+		set_local_variable = { name = sr_ebr_aw_caloris value = 0 }
+		set_local_variable = { name = sr_ebr_ret_caloris value = 1 }
+		if = {
+			limit = { local_var:sr_ebm_owed > 0 }
+			set_local_variable = { name = sr_ebm_fp value = { value = local_var:sr_ebm_owed max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_fp }
+			change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_fp }
+			set_local_variable = { name = sr_ebm_need value = { value = local_var:sr_ebm_owed subtract = local_var:sr_ebm_fp } }
+			if = {
+				limit = { local_var:sr_ebm_need > 0 }
+				sr_eb_take_return = yes
+				change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_got }
 			}
 		}
 	}
@@ -2757,6 +3050,25 @@ sr_eb_return = {
 			}
 		}
 	}
+	# Maat Mons (-10%)
+	if = {
+		limit = { local_var:sr_ebi_sv_maat_mons = 1 local_var:sr_ebr_aw_maat_mons > 0 }
+		set_local_variable = { name = sr_ebm_owed value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebr_aw_maat_mons } }
+		set_local_variable = { name = sr_ebr_aw_maat_mons value = 0 }
+		set_local_variable = { name = sr_ebr_ret_maat_mons value = 1 }
+		if = {
+			limit = { local_var:sr_ebm_owed > 0 }
+			set_local_variable = { name = sr_ebm_fp value = { value = local_var:sr_ebm_owed max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_fp }
+			change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_fp }
+			set_local_variable = { name = sr_ebm_need value = { value = local_var:sr_ebm_owed subtract = local_var:sr_ebm_fp } }
+			if = {
+				limit = { local_var:sr_ebm_need > 0 }
+				sr_eb_take_return = yes
+				change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_got }
+			}
+		}
+	}
 	# Titan (-15%)
 	if = {
 		limit = { local_var:sr_ebi_sv_titan = 1 local_var:sr_ebr_aw_titan > 0 }
@@ -2792,6 +3104,25 @@ sr_eb_return = {
 				limit = { local_var:sr_ebm_need > 0 }
 				sr_eb_take_return = yes
 				change_local_variable = { name = sr_ebm_at_rhea add = local_var:sr_ebm_got }
+			}
+		}
+	}
+	# Kraken Mare (-15%)
+	if = {
+		limit = { local_var:sr_ebi_sv_kraken_mare = 1 local_var:sr_ebr_aw_kraken_mare > 0 }
+		set_local_variable = { name = sr_ebm_owed value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebr_aw_kraken_mare } }
+		set_local_variable = { name = sr_ebr_aw_kraken_mare value = 0 }
+		set_local_variable = { name = sr_ebr_ret_kraken_mare value = 1 }
+		if = {
+			limit = { local_var:sr_ebm_owed > 0 }
+			set_local_variable = { name = sr_ebm_fp value = { value = local_var:sr_ebm_owed max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_fp }
+			change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_fp }
+			set_local_variable = { name = sr_ebm_need value = { value = local_var:sr_ebm_owed subtract = local_var:sr_ebm_fp } }
+			if = {
+				limit = { local_var:sr_ebm_need > 0 }
+				sr_eb_take_return = yes
+				change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_got }
 			}
 		}
 	}
@@ -2849,6 +3180,25 @@ sr_eb_return = {
 				limit = { local_var:sr_ebm_need > 0 }
 				sr_eb_take_return = yes
 				change_local_variable = { name = sr_ebm_at_iapetus add = local_var:sr_ebm_got }
+			}
+		}
+	}
+	# Maxwell Montes (-20%)
+	if = {
+		limit = { local_var:sr_ebi_sv_maxwell_montes = 1 local_var:sr_ebr_aw_maxwell_montes > 0 }
+		set_local_variable = { name = sr_ebm_owed value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebr_aw_maxwell_montes } }
+		set_local_variable = { name = sr_ebr_aw_maxwell_montes value = 0 }
+		set_local_variable = { name = sr_ebr_ret_maxwell_montes value = 1 }
+		if = {
+			limit = { local_var:sr_ebm_owed > 0 }
+			set_local_variable = { name = sr_ebm_fp value = { value = local_var:sr_ebm_owed max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_fp }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_fp }
+			set_local_variable = { name = sr_ebm_need value = { value = local_var:sr_ebm_owed subtract = local_var:sr_ebm_fp } }
+			if = {
+				limit = { local_var:sr_ebm_need > 0 }
+				sr_eb_take_return = yes
+				change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_got }
 			}
 		}
 	}
@@ -3147,6 +3497,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_maxwell_montes = 0 local_var:sr_ebm_at_maxwell_montes > local_var:sr_ebr_tg_maxwell_montes }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes subtract = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_iapetus = 0 local_var:sr_ebm_at_iapetus > local_var:sr_ebr_tg_iapetus }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_iapetus subtract = local_var:sr_ebr_tg_iapetus max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_iapetus subtract = local_var:sr_ebm_tk }
@@ -3168,6 +3525,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_kraken_mare = 0 local_var:sr_ebm_at_kraken_mare > local_var:sr_ebr_tg_kraken_mare }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare subtract = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_rhea = 0 local_var:sr_ebm_at_rhea > local_var:sr_ebr_tg_rhea }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rhea subtract = local_var:sr_ebr_tg_rhea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_rhea subtract = local_var:sr_ebm_tk }
@@ -3178,6 +3542,13 @@ sr_eb_take_return = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_titan = 0 local_var:sr_ebm_at_titan > local_var:sr_ebr_tg_titan }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_titan subtract = local_var:sr_ebr_tg_titan max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_titan subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_maat_mons = 0 local_var:sr_ebm_at_maat_mons > local_var:sr_ebr_tg_maat_mons }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons subtract = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -3259,6 +3630,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_caloris = 0 local_var:sr_ebm_at_caloris > local_var:sr_ebr_tg_caloris }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris subtract = local_var:sr_ebr_tg_caloris max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_marius_hills = 0 local_var:sr_ebm_at_marius_hills > local_var:sr_ebr_tg_marius_hills }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_marius_hills subtract = local_var:sr_ebr_tg_marius_hills max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_marius_hills subtract = local_var:sr_ebm_tk }
@@ -3290,6 +3668,13 @@ sr_eb_take_return = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_hygiea = 0 local_var:sr_ebm_at_hygiea > local_var:sr_ebr_tg_hygiea }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_hygiea subtract = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_hygiea subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_rachmaninoff = 0 local_var:sr_ebm_at_rachmaninoff > local_var:sr_ebr_tg_rachmaninoff }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff subtract = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -3435,6 +3820,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_maxwell_montes = 0 local_var:sr_ebm_at_maxwell_montes > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_iapetus = 0 local_var:sr_ebm_at_iapetus > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_iapetus max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_iapetus subtract = local_var:sr_ebm_tk }
@@ -3456,6 +3848,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_kraken_mare = 0 local_var:sr_ebm_at_kraken_mare > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_rhea = 0 local_var:sr_ebm_at_rhea > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rhea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_rhea subtract = local_var:sr_ebm_tk }
@@ -3466,6 +3865,13 @@ sr_eb_take_return = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_titan = 0 local_var:sr_ebm_at_titan > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_titan max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_titan subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_maat_mons = 0 local_var:sr_ebm_at_maat_mons > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -3547,6 +3953,13 @@ sr_eb_take_return = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_caloris = 0 local_var:sr_ebm_at_caloris > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_marius_hills = 0 local_var:sr_ebm_at_marius_hills > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_marius_hills max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_marius_hills subtract = local_var:sr_ebm_tk }
@@ -3578,6 +3991,13 @@ sr_eb_take_return = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_hygiea = 0 local_var:sr_ebm_at_hygiea > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_hygiea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_hygiea subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebr_ret_rachmaninoff = 0 local_var:sr_ebm_at_rachmaninoff > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -3649,7 +4069,7 @@ sr_eb_take_return = {
 		# The worst place in use by profit a level, ties to the higher index, pass by pass
 		set_local_variable = { name = sr_ebm_tpass value = 0 }
 		while = {
-			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_tpass < 42 }
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_tpass < 47 }
 			change_local_variable = { name = sr_ebm_tpass add = 1 }
 			set_local_variable = { name = sr_ebm_tsrc value = -1 }
 			set_local_variable = { name = sr_ebm_tsrcp value = 1000000000 }
@@ -3694,6 +4114,11 @@ sr_eb_take_return = {
 			if = { limit = { local_var:sr_ebm_at_marius_hills > 0 local_var:sr_ebr_ret_marius_hills = 0 local_var:sr_ebi_p_marius_hills <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 38 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_marius_hills } }
 			if = { limit = { local_var:sr_ebm_at_daedalus > 0 local_var:sr_ebr_ret_daedalus = 0 local_var:sr_ebi_p_daedalus <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 39 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_daedalus } }
 			if = { limit = { local_var:sr_ebm_at_imbrium > 0 local_var:sr_ebr_ret_imbrium = 0 local_var:sr_ebi_p_imbrium <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 40 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_imbrium } }
+			if = { limit = { local_var:sr_ebm_at_caloris > 0 local_var:sr_ebr_ret_caloris = 0 local_var:sr_ebi_p_caloris <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 41 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_caloris } }
+			if = { limit = { local_var:sr_ebm_at_rachmaninoff > 0 local_var:sr_ebr_ret_rachmaninoff = 0 local_var:sr_ebi_p_rachmaninoff <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 42 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_rachmaninoff } }
+			if = { limit = { local_var:sr_ebm_at_maat_mons > 0 local_var:sr_ebr_ret_maat_mons = 0 local_var:sr_ebi_p_maat_mons <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 43 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_maat_mons } }
+			if = { limit = { local_var:sr_ebm_at_maxwell_montes > 0 local_var:sr_ebr_ret_maxwell_montes = 0 local_var:sr_ebi_p_maxwell_montes <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 44 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_maxwell_montes } }
+			if = { limit = { local_var:sr_ebm_at_kraken_mare > 0 local_var:sr_ebr_ret_kraken_mare = 0 local_var:sr_ebi_p_kraken_mare <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 45 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_kraken_mare } }
 			if = { limit = { local_var:sr_ebm_tsrc < 0 } set_local_variable = { name = sr_ebm_need value = 0 } }
 			else = {
 				if = {
@@ -3901,6 +4326,31 @@ sr_eb_take_return = {
 					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_imbrium max = local_var:sr_ebm_need } }
 					change_local_variable = { name = sr_ebm_at_imbrium subtract = local_var:sr_ebm_tk }
 				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 41 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 42 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 43 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 44 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 45 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+				}
 				change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 				change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 			}
@@ -3992,6 +4442,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_maxwell_montes > local_var:sr_ebr_tg_maxwell_montes }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes subtract = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_iapetus > local_var:sr_ebr_tg_iapetus }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_iapetus subtract = local_var:sr_ebr_tg_iapetus max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_iapetus subtract = local_var:sr_ebm_tk }
@@ -4013,6 +4470,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_kraken_mare > local_var:sr_ebr_tg_kraken_mare }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare subtract = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_rhea > local_var:sr_ebr_tg_rhea }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rhea subtract = local_var:sr_ebr_tg_rhea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_rhea subtract = local_var:sr_ebm_tk }
@@ -4023,6 +4487,13 @@ sr_eb_take_lost = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_titan > local_var:sr_ebr_tg_titan }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_titan subtract = local_var:sr_ebr_tg_titan max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_titan subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_maat_mons > local_var:sr_ebr_tg_maat_mons }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons subtract = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -4104,6 +4575,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_caloris > local_var:sr_ebr_tg_caloris }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris subtract = local_var:sr_ebr_tg_caloris max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_marius_hills > local_var:sr_ebr_tg_marius_hills }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_marius_hills subtract = local_var:sr_ebr_tg_marius_hills max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_marius_hills subtract = local_var:sr_ebm_tk }
@@ -4135,6 +4613,13 @@ sr_eb_take_lost = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_hygiea > local_var:sr_ebr_tg_hygiea }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_hygiea subtract = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_hygiea subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_rachmaninoff > local_var:sr_ebr_tg_rachmaninoff }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff subtract = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -4280,6 +4765,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_maxwell_montes > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_iapetus > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_iapetus max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_iapetus subtract = local_var:sr_ebm_tk }
@@ -4301,6 +4793,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_kraken_mare > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_rhea > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rhea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_rhea subtract = local_var:sr_ebm_tk }
@@ -4311,6 +4810,13 @@ sr_eb_take_lost = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_titan > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_titan max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_titan subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_maat_mons > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -4392,6 +4898,13 @@ sr_eb_take_lost = {
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
 		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_caloris > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_marius_hills > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_marius_hills max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_marius_hills subtract = local_var:sr_ebm_tk }
@@ -4423,6 +4936,13 @@ sr_eb_take_lost = {
 			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_hygiea > 0 }
 			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_hygiea max = local_var:sr_ebm_need } }
 			change_local_variable = { name = sr_ebm_at_hygiea subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
+			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
+		}
+		if = {
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_at_rachmaninoff > 0 }
+			set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_need } }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 			change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 		}
@@ -4494,7 +5014,7 @@ sr_eb_take_lost = {
 		# The worst place in use by profit a level, ties to the higher index, pass by pass
 		set_local_variable = { name = sr_ebm_tpass value = 0 }
 		while = {
-			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_tpass < 42 }
+			limit = { local_var:sr_ebm_need > 0 local_var:sr_ebm_tpass < 47 }
 			change_local_variable = { name = sr_ebm_tpass add = 1 }
 			set_local_variable = { name = sr_ebm_tsrc value = -1 }
 			set_local_variable = { name = sr_ebm_tsrcp value = 1000000000 }
@@ -4539,6 +5059,11 @@ sr_eb_take_lost = {
 			if = { limit = { local_var:sr_ebm_at_marius_hills > 0 local_var:sr_ebi_p_marius_hills <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 38 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_marius_hills } }
 			if = { limit = { local_var:sr_ebm_at_daedalus > 0 local_var:sr_ebi_p_daedalus <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 39 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_daedalus } }
 			if = { limit = { local_var:sr_ebm_at_imbrium > 0 local_var:sr_ebi_p_imbrium <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 40 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_imbrium } }
+			if = { limit = { local_var:sr_ebm_at_caloris > 0 local_var:sr_ebi_p_caloris <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 41 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_caloris } }
+			if = { limit = { local_var:sr_ebm_at_rachmaninoff > 0 local_var:sr_ebi_p_rachmaninoff <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 42 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_rachmaninoff } }
+			if = { limit = { local_var:sr_ebm_at_maat_mons > 0 local_var:sr_ebi_p_maat_mons <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 43 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_maat_mons } }
+			if = { limit = { local_var:sr_ebm_at_maxwell_montes > 0 local_var:sr_ebi_p_maxwell_montes <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 44 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_maxwell_montes } }
+			if = { limit = { local_var:sr_ebm_at_kraken_mare > 0 local_var:sr_ebi_p_kraken_mare <= local_var:sr_ebm_tsrcp } set_local_variable = { name = sr_ebm_tsrc value = 45 } set_local_variable = { name = sr_ebm_tsrcp value = local_var:sr_ebi_p_kraken_mare } }
 			if = { limit = { local_var:sr_ebm_tsrc < 0 } set_local_variable = { name = sr_ebm_need value = 0 } }
 			else = {
 				if = {
@@ -4746,6 +5271,31 @@ sr_eb_take_lost = {
 					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_imbrium max = local_var:sr_ebm_need } }
 					change_local_variable = { name = sr_ebm_at_imbrium subtract = local_var:sr_ebm_tk }
 				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 41 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 42 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 43 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 44 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_tk }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_tsrc = 45 }
+					set_local_variable = { name = sr_ebm_tk value = { value = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_need } }
+					change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_tk }
+				}
 				change_local_variable = { name = sr_ebm_need subtract = local_var:sr_ebm_tk }
 				change_local_variable = { name = sr_ebm_got add = local_var:sr_ebm_tk }
 			}
@@ -4803,6 +5353,11 @@ sr_eb_gain_lose = {
 			add = local_var:sr_ebm_at_marius_hills
 			add = local_var:sr_ebm_at_daedalus
 			add = local_var:sr_ebm_at_imbrium
+			add = local_var:sr_ebm_at_caloris
+			add = local_var:sr_ebm_at_rachmaninoff
+			add = local_var:sr_ebm_at_maat_mons
+			add = local_var:sr_ebm_at_maxwell_montes
+			add = local_var:sr_ebm_at_kraken_mare
 		}
 	}
 	if = {
@@ -4890,6 +5445,13 @@ sr_eb_place_new = {
 			set_local_variable = { name = sr_ebm_put value = 9 }
 		}
 		if = {
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_rachmaninoff > local_var:sr_ebm_at_rachmaninoff local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebm_at_rachmaninoff }
+			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_gv }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+			set_local_variable = { name = sr_ebm_put value = 42 }
+		}
+		if = {
 			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_hygiea > local_var:sr_ebm_at_hygiea local_var:sr_ebi_room_hygiea > local_var:sr_ebm_at_hygiea }
 			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebm_at_hygiea max = local_var:sr_ebm_pool } }
 			change_local_variable = { name = sr_ebm_at_hygiea add = local_var:sr_ebm_gv }
@@ -4923,6 +5485,13 @@ sr_eb_place_new = {
 			change_local_variable = { name = sr_ebm_at_marius_hills add = local_var:sr_ebm_gv }
 			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 			set_local_variable = { name = sr_ebm_put value = 38 }
+		}
+		if = {
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_caloris > local_var:sr_ebm_at_caloris local_var:sr_ebi_room_caloris > local_var:sr_ebm_at_caloris }
+			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_caloris max = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_gv }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+			set_local_variable = { name = sr_ebm_put value = 41 }
 		}
 		if = {
 			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_near_earth > local_var:sr_ebm_at_near_earth local_var:sr_ebi_room_near_earth > local_var:sr_ebm_at_near_earth }
@@ -5002,6 +5571,13 @@ sr_eb_place_new = {
 			set_local_variable = { name = sr_ebm_put value = 17 }
 		}
 		if = {
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_maat_mons > local_var:sr_ebm_at_maat_mons local_var:sr_ebi_room_maat_mons > local_var:sr_ebm_at_maat_mons }
+			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_gv }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+			set_local_variable = { name = sr_ebm_put value = 43 }
+		}
+		if = {
 			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_titan > local_var:sr_ebm_at_titan local_var:sr_ebi_room_titan > local_var:sr_ebm_at_titan }
 			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_titan max = local_var:sr_ebi_room_titan subtract = local_var:sr_ebm_at_titan max = local_var:sr_ebm_pool } }
 			change_local_variable = { name = sr_ebm_at_titan add = local_var:sr_ebm_gv }
@@ -5014,6 +5590,13 @@ sr_eb_place_new = {
 			change_local_variable = { name = sr_ebm_at_rhea add = local_var:sr_ebm_gv }
 			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 			set_local_variable = { name = sr_ebm_put value = 21 }
+		}
+		if = {
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_kraken_mare > local_var:sr_ebm_at_kraken_mare local_var:sr_ebi_room_kraken_mare > local_var:sr_ebm_at_kraken_mare }
+			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_gv }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+			set_local_variable = { name = sr_ebm_put value = 45 }
 		}
 		if = {
 			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_enceladus > local_var:sr_ebm_at_enceladus local_var:sr_ebi_room_enceladus > local_var:sr_ebm_at_enceladus }
@@ -5035,6 +5618,13 @@ sr_eb_place_new = {
 			change_local_variable = { name = sr_ebm_at_iapetus add = local_var:sr_ebm_gv }
 			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 			set_local_variable = { name = sr_ebm_put value = 23 }
+		}
+		if = {
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_maxwell_montes > local_var:sr_ebm_at_maxwell_montes local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebm_at_maxwell_montes }
+			set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_pool } }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_gv }
+			change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+			set_local_variable = { name = sr_ebm_put value = 44 }
 		}
 		if = {
 			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebr_tg_titania > local_var:sr_ebm_at_titania local_var:sr_ebi_room_titania > local_var:sr_ebm_at_titania }
@@ -5120,7 +5710,7 @@ sr_eb_place_new = {
 		set_local_variable = { name = sr_ebm_gpass value = 0 }
 		set_local_variable = { name = sr_ebm_ggo value = 1 }
 		while = {
-			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebm_ggo = 1 local_var:sr_ebm_gpass < 42 }
+			limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebm_ggo = 1 local_var:sr_ebm_gpass < 47 }
 			change_local_variable = { name = sr_ebm_gpass add = 1 }
 			set_local_variable = { name = sr_ebm_gdst value = -1 }
 			set_local_variable = { name = sr_ebm_gdstp value = 0 }
@@ -5165,6 +5755,11 @@ sr_eb_place_new = {
 			if = { limit = { local_var:sr_ebi_room_marius_hills > local_var:sr_ebm_at_marius_hills local_var:sr_ebi_p_marius_hills > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 38 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_marius_hills } }
 			if = { limit = { local_var:sr_ebi_room_daedalus > local_var:sr_ebm_at_daedalus local_var:sr_ebi_p_daedalus > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 39 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_daedalus } }
 			if = { limit = { local_var:sr_ebi_room_imbrium > local_var:sr_ebm_at_imbrium local_var:sr_ebi_p_imbrium > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 40 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_imbrium } }
+			if = { limit = { local_var:sr_ebi_room_caloris > local_var:sr_ebm_at_caloris local_var:sr_ebi_p_caloris > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 41 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_caloris } }
+			if = { limit = { local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebm_at_rachmaninoff local_var:sr_ebi_p_rachmaninoff > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 42 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_rachmaninoff } }
+			if = { limit = { local_var:sr_ebi_room_maat_mons > local_var:sr_ebm_at_maat_mons local_var:sr_ebi_p_maat_mons > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 43 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_maat_mons } }
+			if = { limit = { local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebm_at_maxwell_montes local_var:sr_ebi_p_maxwell_montes > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 44 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_maxwell_montes } }
+			if = { limit = { local_var:sr_ebi_room_kraken_mare > local_var:sr_ebm_at_kraken_mare local_var:sr_ebi_p_kraken_mare > local_var:sr_ebm_gdstp } set_local_variable = { name = sr_ebm_gdst value = 45 } set_local_variable = { name = sr_ebm_gdstp value = local_var:sr_ebi_p_kraken_mare } }
 			if = { limit = { local_var:sr_ebm_gdst < 0 } set_local_variable = { name = sr_ebm_ggo value = 0 } }
 			else = {
 				if = {
@@ -5454,6 +6049,41 @@ sr_eb_place_new = {
 					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 					set_local_variable = { name = sr_ebm_put value = 40 }
 				}
+				else_if = {
+					limit = { local_var:sr_ebm_gdst = 41 }
+					set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_pool } }
+					change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_gv }
+					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+					set_local_variable = { name = sr_ebm_put value = 41 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_gdst = 42 }
+					set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_pool } }
+					change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_gv }
+					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+					set_local_variable = { name = sr_ebm_put value = 42 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_gdst = 43 }
+					set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_pool } }
+					change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_gv }
+					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+					set_local_variable = { name = sr_ebm_put value = 43 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_gdst = 44 }
+					set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_pool } }
+					change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_gv }
+					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+					set_local_variable = { name = sr_ebm_put value = 44 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebm_gdst = 45 }
+					set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_pool } }
+					change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_gv }
+					change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+					set_local_variable = { name = sr_ebm_put value = 45 }
+				}
 			}
 		}
 	}
@@ -5522,6 +6152,13 @@ sr_eb_place_new = {
 		set_local_variable = { name = sr_ebm_put value = 9 }
 	}
 	if = {
+		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebm_at_rachmaninoff }
+		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff max = local_var:sr_ebm_pool } }
+		change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_gv }
+		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+		set_local_variable = { name = sr_ebm_put value = 42 }
+	}
+	if = {
 		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_hygiea > local_var:sr_ebm_at_hygiea }
 		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebm_at_hygiea max = local_var:sr_ebm_pool } }
 		change_local_variable = { name = sr_ebm_at_hygiea add = local_var:sr_ebm_gv }
@@ -5555,6 +6192,13 @@ sr_eb_place_new = {
 		change_local_variable = { name = sr_ebm_at_marius_hills add = local_var:sr_ebm_gv }
 		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 		set_local_variable = { name = sr_ebm_put value = 38 }
+	}
+	if = {
+		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_caloris > local_var:sr_ebm_at_caloris }
+		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris max = local_var:sr_ebm_pool } }
+		change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_gv }
+		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+		set_local_variable = { name = sr_ebm_put value = 41 }
 	}
 	if = {
 		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_near_earth > local_var:sr_ebm_at_near_earth }
@@ -5634,6 +6278,13 @@ sr_eb_place_new = {
 		set_local_variable = { name = sr_ebm_put value = 17 }
 	}
 	if = {
+		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_maat_mons > local_var:sr_ebm_at_maat_mons }
+		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons max = local_var:sr_ebm_pool } }
+		change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_gv }
+		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+		set_local_variable = { name = sr_ebm_put value = 43 }
+	}
+	if = {
 		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_titan > local_var:sr_ebm_at_titan }
 		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_titan subtract = local_var:sr_ebm_at_titan max = local_var:sr_ebm_pool } }
 		change_local_variable = { name = sr_ebm_at_titan add = local_var:sr_ebm_gv }
@@ -5646,6 +6297,13 @@ sr_eb_place_new = {
 		change_local_variable = { name = sr_ebm_at_rhea add = local_var:sr_ebm_gv }
 		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 		set_local_variable = { name = sr_ebm_put value = 21 }
+	}
+	if = {
+		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_kraken_mare > local_var:sr_ebm_at_kraken_mare }
+		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare max = local_var:sr_ebm_pool } }
+		change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_gv }
+		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+		set_local_variable = { name = sr_ebm_put value = 45 }
 	}
 	if = {
 		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_enceladus > local_var:sr_ebm_at_enceladus }
@@ -5667,6 +6325,13 @@ sr_eb_place_new = {
 		change_local_variable = { name = sr_ebm_at_iapetus add = local_var:sr_ebm_gv }
 		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
 		set_local_variable = { name = sr_ebm_put value = 23 }
+	}
+	if = {
+		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebm_at_maxwell_montes }
+		set_local_variable = { name = sr_ebm_gv value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes max = local_var:sr_ebm_pool } }
+		change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_gv }
+		change_local_variable = { name = sr_ebm_pool subtract = local_var:sr_ebm_gv }
+		set_local_variable = { name = sr_ebm_put value = 44 }
 	}
 	if = {
 		limit = { local_var:sr_ebm_pool > 0 local_var:sr_ebi_room_titania > local_var:sr_ebm_at_titania }
@@ -5759,14 +6424,14 @@ sr_eb_moves = {
 	set_local_variable = { name = sr_ebm_mtt value = -1 }
 	set_local_variable = { name = sr_ebm_mtn value = 0 }
 	while = {
-		limit = { local_var:sr_ebm_go = 1 local_var:sr_ebm_left > 0 local_var:sr_ebm_pass < 42 }
+		limit = { local_var:sr_ebm_go = 1 local_var:sr_ebm_left > 0 local_var:sr_ebm_pass < 47 }
 		change_local_variable = { name = sr_ebm_pass add = 1 }
 		sr_eb_move_pass = yes
 	}
 	# Never, if the rule above holds: a pass empties a place or fills one for good.
 	if = {
-		limit = { local_var:sr_ebm_go = 1 local_var:sr_ebm_left > 0 local_var:sr_ebm_pass >= 42 }
-		debug_log = "TE_SR_EBASE sr_eb_moves: the moves stopped at their ceiling of 42 passes with pace left; country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+		limit = { local_var:sr_ebm_go = 1 local_var:sr_ebm_left > 0 local_var:sr_ebm_pass >= 47 }
+		debug_log = "TE_SR_EBASE sr_eb_moves: the moves stopped at their ceiling of 47 passes with pace left; country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
 
@@ -5835,6 +6500,11 @@ sr_eb_move_pass = {
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_titania subtract = local_var:sr_ebr_tg_titania } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebm_at_maxwell_montes > local_var:sr_ebr_tg_maxwell_montes }
+			set_local_variable = { name = sr_ebm_src value = 44 }
+			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_maxwell_montes subtract = local_var:sr_ebr_tg_maxwell_montes } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebm_at_iapetus > local_var:sr_ebr_tg_iapetus }
 			set_local_variable = { name = sr_ebm_src value = 23 }
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_iapetus subtract = local_var:sr_ebr_tg_iapetus } }
@@ -5850,6 +6520,11 @@ sr_eb_move_pass = {
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_enceladus subtract = local_var:sr_ebr_tg_enceladus } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebm_at_kraken_mare > local_var:sr_ebr_tg_kraken_mare }
+			set_local_variable = { name = sr_ebm_src value = 45 }
+			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_kraken_mare subtract = local_var:sr_ebr_tg_kraken_mare } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebm_at_rhea > local_var:sr_ebr_tg_rhea }
 			set_local_variable = { name = sr_ebm_src value = 21 }
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_rhea subtract = local_var:sr_ebr_tg_rhea } }
@@ -5858,6 +6533,11 @@ sr_eb_move_pass = {
 			limit = { local_var:sr_ebm_at_titan > local_var:sr_ebr_tg_titan }
 			set_local_variable = { name = sr_ebm_src value = 19 }
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_titan subtract = local_var:sr_ebr_tg_titan } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_at_maat_mons > local_var:sr_ebr_tg_maat_mons }
+			set_local_variable = { name = sr_ebm_src value = 43 }
+			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_maat_mons subtract = local_var:sr_ebr_tg_maat_mons } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebm_at_venus > local_var:sr_ebr_tg_venus }
@@ -5915,6 +6595,11 @@ sr_eb_move_pass = {
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_near_earth subtract = local_var:sr_ebr_tg_near_earth } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebm_at_caloris > local_var:sr_ebr_tg_caloris }
+			set_local_variable = { name = sr_ebm_src value = 41 }
+			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_caloris subtract = local_var:sr_ebr_tg_caloris } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebm_at_marius_hills > local_var:sr_ebr_tg_marius_hills }
 			set_local_variable = { name = sr_ebm_src value = 38 }
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_marius_hills subtract = local_var:sr_ebr_tg_marius_hills } }
@@ -5938,6 +6623,11 @@ sr_eb_move_pass = {
 			limit = { local_var:sr_ebm_at_hygiea > local_var:sr_ebr_tg_hygiea }
 			set_local_variable = { name = sr_ebm_src value = 10 }
 			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_hygiea subtract = local_var:sr_ebr_tg_hygiea } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_at_rachmaninoff > local_var:sr_ebr_tg_rachmaninoff }
+			set_local_variable = { name = sr_ebm_src value = 42 }
+			set_local_variable = { name = sr_ebm_srcn value = { value = local_var:sr_ebm_at_rachmaninoff subtract = local_var:sr_ebr_tg_rachmaninoff } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebm_at_pallas > local_var:sr_ebr_tg_pallas }
@@ -6030,6 +6720,11 @@ sr_eb_move_pass = {
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_pallas max = local_var:sr_ebi_room_pallas subtract = local_var:sr_ebm_at_pallas } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebm_at_rachmaninoff < local_var:sr_ebr_tg_rachmaninoff local_var:sr_ebm_at_rachmaninoff < local_var:sr_ebi_room_rachmaninoff }
+			set_local_variable = { name = sr_ebm_dst value = 42 }
+			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebm_at_hygiea < local_var:sr_ebr_tg_hygiea local_var:sr_ebm_at_hygiea < local_var:sr_ebi_room_hygiea }
 			set_local_variable = { name = sr_ebm_dst value = 10 }
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebm_at_hygiea } }
@@ -6053,6 +6748,11 @@ sr_eb_move_pass = {
 			limit = { local_var:sr_ebm_at_marius_hills < local_var:sr_ebr_tg_marius_hills local_var:sr_ebm_at_marius_hills < local_var:sr_ebi_room_marius_hills }
 			set_local_variable = { name = sr_ebm_dst value = 38 }
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_marius_hills max = local_var:sr_ebi_room_marius_hills subtract = local_var:sr_ebm_at_marius_hills } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_at_caloris < local_var:sr_ebr_tg_caloris local_var:sr_ebm_at_caloris < local_var:sr_ebi_room_caloris }
+			set_local_variable = { name = sr_ebm_dst value = 41 }
+			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_caloris max = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebm_at_near_earth < local_var:sr_ebr_tg_near_earth local_var:sr_ebm_at_near_earth < local_var:sr_ebi_room_near_earth }
@@ -6110,6 +6810,11 @@ sr_eb_move_pass = {
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_venus max = local_var:sr_ebi_room_venus subtract = local_var:sr_ebm_at_venus } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebm_at_maat_mons < local_var:sr_ebr_tg_maat_mons local_var:sr_ebm_at_maat_mons < local_var:sr_ebi_room_maat_mons }
+			set_local_variable = { name = sr_ebm_dst value = 43 }
+			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebm_at_titan < local_var:sr_ebr_tg_titan local_var:sr_ebm_at_titan < local_var:sr_ebi_room_titan }
 			set_local_variable = { name = sr_ebm_dst value = 19 }
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_titan max = local_var:sr_ebi_room_titan subtract = local_var:sr_ebm_at_titan } }
@@ -6118,6 +6823,11 @@ sr_eb_move_pass = {
 			limit = { local_var:sr_ebm_at_rhea < local_var:sr_ebr_tg_rhea local_var:sr_ebm_at_rhea < local_var:sr_ebi_room_rhea }
 			set_local_variable = { name = sr_ebm_dst value = 21 }
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_rhea max = local_var:sr_ebi_room_rhea subtract = local_var:sr_ebm_at_rhea } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_at_kraken_mare < local_var:sr_ebr_tg_kraken_mare local_var:sr_ebm_at_kraken_mare < local_var:sr_ebi_room_kraken_mare }
+			set_local_variable = { name = sr_ebm_dst value = 45 }
+			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebm_at_enceladus < local_var:sr_ebr_tg_enceladus local_var:sr_ebm_at_enceladus < local_var:sr_ebi_room_enceladus }
@@ -6133,6 +6843,11 @@ sr_eb_move_pass = {
 			limit = { local_var:sr_ebm_at_iapetus < local_var:sr_ebr_tg_iapetus local_var:sr_ebm_at_iapetus < local_var:sr_ebi_room_iapetus }
 			set_local_variable = { name = sr_ebm_dst value = 23 }
 			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_iapetus max = local_var:sr_ebi_room_iapetus subtract = local_var:sr_ebm_at_iapetus } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_at_maxwell_montes < local_var:sr_ebr_tg_maxwell_montes local_var:sr_ebm_at_maxwell_montes < local_var:sr_ebi_room_maxwell_montes }
+			set_local_variable = { name = sr_ebm_dst value = 44 }
+			set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebm_at_titania < local_var:sr_ebr_tg_titania local_var:sr_ebm_at_titania < local_var:sr_ebi_room_titania }
@@ -6279,6 +6994,16 @@ sr_eb_move_pass = {
 		if = { limit = { local_var:sr_ebi_room_daedalus > local_var:sr_ebm_at_daedalus local_var:sr_ebi_p_daedalus > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 39 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_daedalus } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_daedalus subtract = local_var:sr_ebm_at_daedalus } } }
 		if = { limit = { local_var:sr_ebm_at_imbrium > 0 local_var:sr_ebi_p_imbrium <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 40 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_imbrium } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_imbrium } }
 		if = { limit = { local_var:sr_ebi_room_imbrium > local_var:sr_ebm_at_imbrium local_var:sr_ebi_p_imbrium > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 40 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_imbrium } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_imbrium subtract = local_var:sr_ebm_at_imbrium } } }
+		if = { limit = { local_var:sr_ebm_at_caloris > 0 local_var:sr_ebi_p_caloris <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 41 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_caloris } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_caloris } }
+		if = { limit = { local_var:sr_ebi_room_caloris > local_var:sr_ebm_at_caloris local_var:sr_ebi_p_caloris > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 41 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_caloris } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebm_at_caloris } } }
+		if = { limit = { local_var:sr_ebm_at_rachmaninoff > 0 local_var:sr_ebi_p_rachmaninoff <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 42 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_rachmaninoff } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_rachmaninoff } }
+		if = { limit = { local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebm_at_rachmaninoff local_var:sr_ebi_p_rachmaninoff > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 42 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_rachmaninoff } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebm_at_rachmaninoff } } }
+		if = { limit = { local_var:sr_ebm_at_maat_mons > 0 local_var:sr_ebi_p_maat_mons <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 43 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_maat_mons } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_maat_mons } }
+		if = { limit = { local_var:sr_ebi_room_maat_mons > local_var:sr_ebm_at_maat_mons local_var:sr_ebi_p_maat_mons > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 43 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_maat_mons } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebm_at_maat_mons } } }
+		if = { limit = { local_var:sr_ebm_at_maxwell_montes > 0 local_var:sr_ebi_p_maxwell_montes <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 44 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_maxwell_montes } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_maxwell_montes } }
+		if = { limit = { local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebm_at_maxwell_montes local_var:sr_ebi_p_maxwell_montes > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 44 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_maxwell_montes } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebm_at_maxwell_montes } } }
+		if = { limit = { local_var:sr_ebm_at_kraken_mare > 0 local_var:sr_ebi_p_kraken_mare <= local_var:sr_ebm_srcp } set_local_variable = { name = sr_ebm_src value = 45 } set_local_variable = { name = sr_ebm_srcp value = local_var:sr_ebi_p_kraken_mare } set_local_variable = { name = sr_ebm_srcn value = local_var:sr_ebm_at_kraken_mare } }
+		if = { limit = { local_var:sr_ebi_room_kraken_mare > local_var:sr_ebm_at_kraken_mare local_var:sr_ebi_p_kraken_mare > local_var:sr_ebm_dstp } set_local_variable = { name = sr_ebm_dst value = 45 } set_local_variable = { name = sr_ebm_dstp value = local_var:sr_ebi_p_kraken_mare } set_local_variable = { name = sr_ebm_dstn value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebm_at_kraken_mare } } }
 		set_local_variable = { name = sr_ebm_gap value = { value = local_var:sr_ebm_dstp subtract = local_var:sr_ebm_srcp } }
 		if = {
 			limit = { local_var:sr_ebm_src >= 0 local_var:sr_ebm_dst >= 0 local_var:sr_ebm_dstp > 0 local_var:sr_ebm_gap > 0 local_var:sr_ebm_gap >= local_var:sr_ebi_margin }
@@ -6493,6 +7218,31 @@ sr_eb_move_pass = {
 			change_local_variable = { name = sr_ebm_at_imbrium subtract = local_var:sr_ebm_n }
 			set_local_variable = { name = sr_ebm_st value = 2 }
 		}
+		else_if = {
+			limit = { local_var:sr_ebm_src = 41 }
+			change_local_variable = { name = sr_ebm_at_caloris subtract = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_st value = 2 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_src = 42 }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff subtract = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_st value = 4 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_src = 43 }
+			change_local_variable = { name = sr_ebm_at_maat_mons subtract = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_st value = 4 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_src = 44 }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes subtract = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_st value = 1 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_src = 45 }
+			change_local_variable = { name = sr_ebm_at_kraken_mare subtract = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_st value = 5 }
+		}
 		if = {
 			limit = { local_var:sr_ebm_dst = 0 }
 			change_local_variable = { name = sr_ebm_at_near_earth add = local_var:sr_ebm_n }
@@ -6698,6 +7448,31 @@ sr_eb_move_pass = {
 			change_local_variable = { name = sr_ebm_at_imbrium add = local_var:sr_ebm_n }
 			set_local_variable = { name = sr_ebm_dt value = 2 }
 		}
+		else_if = {
+			limit = { local_var:sr_ebm_dst = 41 }
+			change_local_variable = { name = sr_ebm_at_caloris add = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_dt value = 2 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_dst = 42 }
+			change_local_variable = { name = sr_ebm_at_rachmaninoff add = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_dt value = 4 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_dst = 43 }
+			change_local_variable = { name = sr_ebm_at_maat_mons add = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_dt value = 4 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_dst = 44 }
+			change_local_variable = { name = sr_ebm_at_maxwell_montes add = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_dt value = 1 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebm_dst = 45 }
+			change_local_variable = { name = sr_ebm_at_kraken_mare add = local_var:sr_ebm_n }
+			set_local_variable = { name = sr_ebm_dt value = 5 }
+		}
 		change_local_variable = { name = sr_ebm_left subtract = local_var:sr_ebm_n }
 		# The month's move (§ 9.1, § 9.4): its first pair, and the levels it carried; and its
 		# first pair's types, and the levels every pass between them carried (the notice's)
@@ -6829,6 +7604,11 @@ sr_eb_compute_mix = {
 			add = local_var:sr_ebm_at_marius_hills
 			add = local_var:sr_ebm_at_daedalus
 			add = local_var:sr_ebm_at_imbrium
+			add = local_var:sr_ebm_at_caloris
+			add = local_var:sr_ebm_at_rachmaninoff
+			add = local_var:sr_ebm_at_maat_mons
+			add = local_var:sr_ebm_at_maxwell_montes
+			add = local_var:sr_ebm_at_kraken_mare
 		}
 	}
 	set_local_variable = {
@@ -6869,6 +7649,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_sedna multiply = -45 }
 			add = { value = local_var:sr_ebm_at_tranquility multiply = 5 }
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 5 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 5 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 10 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = -10 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = -20 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = -15 }
 		}
 	}
 	set_variable = { name = sr_ebase_grade value = 0 }
@@ -6922,6 +7707,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 105 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 100 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 100 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 105 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 110 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 90 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 80 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 85 }
 		}
 	}
 	# Structural Metals
@@ -6971,6 +7761,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 132.53291 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 126.22182 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 126.22182 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 132.53291 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 92.44219 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 75.63452 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 63.64748 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_iron value = 0 }
@@ -7030,6 +7825,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 101.94839 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 97.09371 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 97.09371 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 101.94839 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 98.21983 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 80.36168 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 81.91928 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 72.13381 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_tech_metals value = 0 }
@@ -7089,6 +7889,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 50.9742 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 48.54685 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 48.54685 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 50.9742 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 69.33164 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 56.72589 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 104.2609 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 42.43165 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_gold value = 0 }
@@ -7148,6 +7953,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_copper value = 0 }
@@ -7207,6 +8017,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 74.47207 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_lead value = 0 }
@@ -7266,6 +8081,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 112.14323 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 106.80308 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 106.80308 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 112.14323 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 462.21094 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 378.17259 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 22.34162 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 152.75395 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_sulfur value = 0 }
@@ -7325,6 +8145,11 @@ sr_eb_compute_mix = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 142.72775 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 135.93119 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 135.93119 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 142.72775 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 138.66328 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 113.45178 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 7.44721 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 297.02158 }
 		}
 	}
 	set_variable = { name = sr_ebase_mix_glass value = 0 }
@@ -7503,6 +8328,11 @@ sr_eb_next_place = {
 	set_local_variable = { name = sr_ebn_at_marius_hills value = local_var:sr_ebm_at_marius_hills }
 	set_local_variable = { name = sr_ebn_at_daedalus value = local_var:sr_ebm_at_daedalus }
 	set_local_variable = { name = sr_ebn_at_imbrium value = local_var:sr_ebm_at_imbrium }
+	set_local_variable = { name = sr_ebn_at_caloris value = local_var:sr_ebm_at_caloris }
+	set_local_variable = { name = sr_ebn_at_rachmaninoff value = local_var:sr_ebm_at_rachmaninoff }
+	set_local_variable = { name = sr_ebn_at_maat_mons value = local_var:sr_ebm_at_maat_mons }
+	set_local_variable = { name = sr_ebn_at_maxwell_montes value = local_var:sr_ebm_at_maxwell_montes }
+	set_local_variable = { name = sr_ebn_at_kraken_mare value = local_var:sr_ebm_at_kraken_mare }
 	set_local_variable = { name = sr_ebn_pool value = { value = sr_ebase_queued_levels subtract = local_var:sr_ebi_built min = 0 add = 1 } }
 	set_local_variable = { name = sr_ebn_put value = -1 }
 	sr_eb_next_give = yes
@@ -7719,6 +8549,31 @@ sr_eb_next_place = {
 			set_variable = { name = sr_ebase_next_grade value = 0 }
 			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_imbrium }
 		}
+		else_if = {
+			limit = { local_var:sr_ebn_put = 41 }
+			set_variable = { name = sr_ebase_next_grade value = 5 }
+			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_caloris }
+		}
+		else_if = {
+			limit = { local_var:sr_ebn_put = 42 }
+			set_variable = { name = sr_ebase_next_grade value = 10 }
+			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_rachmaninoff }
+		}
+		else_if = {
+			limit = { local_var:sr_ebn_put = 43 }
+			set_variable = { name = sr_ebase_next_grade value = -10 }
+			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_maat_mons }
+		}
+		else_if = {
+			limit = { local_var:sr_ebn_put = 44 }
+			set_variable = { name = sr_ebase_next_grade value = -20 }
+			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_maxwell_montes }
+		}
+		else_if = {
+			limit = { local_var:sr_ebn_put = 45 }
+			set_variable = { name = sr_ebase_next_grade value = -15 }
+			set_variable = { name = sr_ebase_next_profit value = local_var:sr_ebi_p_kraken_mare }
+		}
 	}
 }
 
@@ -7791,6 +8646,13 @@ sr_eb_next_give = {
 			set_local_variable = { name = sr_ebn_put value = 9 }
 		}
 		if = {
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_rachmaninoff > local_var:sr_ebn_at_rachmaninoff local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebn_at_rachmaninoff }
+			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebn_at_rachmaninoff max = local_var:sr_ebn_pool } }
+			change_local_variable = { name = sr_ebn_at_rachmaninoff add = local_var:sr_ebn_gv }
+			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+			set_local_variable = { name = sr_ebn_put value = 42 }
+		}
+		if = {
 			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_hygiea > local_var:sr_ebn_at_hygiea local_var:sr_ebi_room_hygiea > local_var:sr_ebn_at_hygiea }
 			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebn_at_hygiea max = local_var:sr_ebn_pool } }
 			change_local_variable = { name = sr_ebn_at_hygiea add = local_var:sr_ebn_gv }
@@ -7824,6 +8686,13 @@ sr_eb_next_give = {
 			change_local_variable = { name = sr_ebn_at_marius_hills add = local_var:sr_ebn_gv }
 			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 			set_local_variable = { name = sr_ebn_put value = 38 }
+		}
+		if = {
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_caloris > local_var:sr_ebn_at_caloris local_var:sr_ebi_room_caloris > local_var:sr_ebn_at_caloris }
+			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_caloris max = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebn_at_caloris max = local_var:sr_ebn_pool } }
+			change_local_variable = { name = sr_ebn_at_caloris add = local_var:sr_ebn_gv }
+			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+			set_local_variable = { name = sr_ebn_put value = 41 }
 		}
 		if = {
 			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_near_earth > local_var:sr_ebn_at_near_earth local_var:sr_ebi_room_near_earth > local_var:sr_ebn_at_near_earth }
@@ -7903,6 +8772,13 @@ sr_eb_next_give = {
 			set_local_variable = { name = sr_ebn_put value = 17 }
 		}
 		if = {
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_maat_mons > local_var:sr_ebn_at_maat_mons local_var:sr_ebi_room_maat_mons > local_var:sr_ebn_at_maat_mons }
+			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebn_at_maat_mons max = local_var:sr_ebn_pool } }
+			change_local_variable = { name = sr_ebn_at_maat_mons add = local_var:sr_ebn_gv }
+			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+			set_local_variable = { name = sr_ebn_put value = 43 }
+		}
+		if = {
 			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_titan > local_var:sr_ebn_at_titan local_var:sr_ebi_room_titan > local_var:sr_ebn_at_titan }
 			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_titan max = local_var:sr_ebi_room_titan subtract = local_var:sr_ebn_at_titan max = local_var:sr_ebn_pool } }
 			change_local_variable = { name = sr_ebn_at_titan add = local_var:sr_ebn_gv }
@@ -7915,6 +8791,13 @@ sr_eb_next_give = {
 			change_local_variable = { name = sr_ebn_at_rhea add = local_var:sr_ebn_gv }
 			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 			set_local_variable = { name = sr_ebn_put value = 21 }
+		}
+		if = {
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_kraken_mare > local_var:sr_ebn_at_kraken_mare local_var:sr_ebi_room_kraken_mare > local_var:sr_ebn_at_kraken_mare }
+			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebn_at_kraken_mare max = local_var:sr_ebn_pool } }
+			change_local_variable = { name = sr_ebn_at_kraken_mare add = local_var:sr_ebn_gv }
+			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+			set_local_variable = { name = sr_ebn_put value = 45 }
 		}
 		if = {
 			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_enceladus > local_var:sr_ebn_at_enceladus local_var:sr_ebi_room_enceladus > local_var:sr_ebn_at_enceladus }
@@ -7936,6 +8819,13 @@ sr_eb_next_give = {
 			change_local_variable = { name = sr_ebn_at_iapetus add = local_var:sr_ebn_gv }
 			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 			set_local_variable = { name = sr_ebn_put value = 23 }
+		}
+		if = {
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_maxwell_montes > local_var:sr_ebn_at_maxwell_montes local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebn_at_maxwell_montes }
+			set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebn_at_maxwell_montes max = local_var:sr_ebn_pool } }
+			change_local_variable = { name = sr_ebn_at_maxwell_montes add = local_var:sr_ebn_gv }
+			change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+			set_local_variable = { name = sr_ebn_put value = 44 }
 		}
 		if = {
 			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebr_tg_titania > local_var:sr_ebn_at_titania local_var:sr_ebi_room_titania > local_var:sr_ebn_at_titania }
@@ -8021,7 +8911,7 @@ sr_eb_next_give = {
 		set_local_variable = { name = sr_ebn_gpass value = 0 }
 		set_local_variable = { name = sr_ebn_ggo value = 1 }
 		while = {
-			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebn_ggo = 1 local_var:sr_ebn_gpass < 42 }
+			limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebn_ggo = 1 local_var:sr_ebn_gpass < 47 }
 			change_local_variable = { name = sr_ebn_gpass add = 1 }
 			set_local_variable = { name = sr_ebn_gdst value = -1 }
 			set_local_variable = { name = sr_ebn_gdstp value = 0 }
@@ -8066,6 +8956,11 @@ sr_eb_next_give = {
 			if = { limit = { local_var:sr_ebi_room_marius_hills > local_var:sr_ebn_at_marius_hills local_var:sr_ebi_p_marius_hills > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 38 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_marius_hills } }
 			if = { limit = { local_var:sr_ebi_room_daedalus > local_var:sr_ebn_at_daedalus local_var:sr_ebi_p_daedalus > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 39 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_daedalus } }
 			if = { limit = { local_var:sr_ebi_room_imbrium > local_var:sr_ebn_at_imbrium local_var:sr_ebi_p_imbrium > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 40 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_imbrium } }
+			if = { limit = { local_var:sr_ebi_room_caloris > local_var:sr_ebn_at_caloris local_var:sr_ebi_p_caloris > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 41 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_caloris } }
+			if = { limit = { local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebn_at_rachmaninoff local_var:sr_ebi_p_rachmaninoff > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 42 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_rachmaninoff } }
+			if = { limit = { local_var:sr_ebi_room_maat_mons > local_var:sr_ebn_at_maat_mons local_var:sr_ebi_p_maat_mons > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 43 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_maat_mons } }
+			if = { limit = { local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebn_at_maxwell_montes local_var:sr_ebi_p_maxwell_montes > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 44 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_maxwell_montes } }
+			if = { limit = { local_var:sr_ebi_room_kraken_mare > local_var:sr_ebn_at_kraken_mare local_var:sr_ebi_p_kraken_mare > local_var:sr_ebn_gdstp } set_local_variable = { name = sr_ebn_gdst value = 45 } set_local_variable = { name = sr_ebn_gdstp value = local_var:sr_ebi_p_kraken_mare } }
 			if = { limit = { local_var:sr_ebn_gdst < 0 } set_local_variable = { name = sr_ebn_ggo value = 0 } }
 			else = {
 				if = {
@@ -8355,6 +9250,41 @@ sr_eb_next_give = {
 					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 					set_local_variable = { name = sr_ebn_put value = 40 }
 				}
+				else_if = {
+					limit = { local_var:sr_ebn_gdst = 41 }
+					set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebn_at_caloris max = local_var:sr_ebn_pool } }
+					change_local_variable = { name = sr_ebn_at_caloris add = local_var:sr_ebn_gv }
+					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+					set_local_variable = { name = sr_ebn_put value = 41 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebn_gdst = 42 }
+					set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebn_at_rachmaninoff max = local_var:sr_ebn_pool } }
+					change_local_variable = { name = sr_ebn_at_rachmaninoff add = local_var:sr_ebn_gv }
+					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+					set_local_variable = { name = sr_ebn_put value = 42 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebn_gdst = 43 }
+					set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebn_at_maat_mons max = local_var:sr_ebn_pool } }
+					change_local_variable = { name = sr_ebn_at_maat_mons add = local_var:sr_ebn_gv }
+					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+					set_local_variable = { name = sr_ebn_put value = 43 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebn_gdst = 44 }
+					set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebn_at_maxwell_montes max = local_var:sr_ebn_pool } }
+					change_local_variable = { name = sr_ebn_at_maxwell_montes add = local_var:sr_ebn_gv }
+					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+					set_local_variable = { name = sr_ebn_put value = 44 }
+				}
+				else_if = {
+					limit = { local_var:sr_ebn_gdst = 45 }
+					set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebn_at_kraken_mare max = local_var:sr_ebn_pool } }
+					change_local_variable = { name = sr_ebn_at_kraken_mare add = local_var:sr_ebn_gv }
+					change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+					set_local_variable = { name = sr_ebn_put value = 45 }
+				}
 			}
 		}
 	}
@@ -8423,6 +9353,13 @@ sr_eb_next_give = {
 		set_local_variable = { name = sr_ebn_put value = 9 }
 	}
 	if = {
+		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebn_at_rachmaninoff }
+		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebn_at_rachmaninoff max = local_var:sr_ebn_pool } }
+		change_local_variable = { name = sr_ebn_at_rachmaninoff add = local_var:sr_ebn_gv }
+		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+		set_local_variable = { name = sr_ebn_put value = 42 }
+	}
+	if = {
 		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_hygiea > local_var:sr_ebn_at_hygiea }
 		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebn_at_hygiea max = local_var:sr_ebn_pool } }
 		change_local_variable = { name = sr_ebn_at_hygiea add = local_var:sr_ebn_gv }
@@ -8456,6 +9393,13 @@ sr_eb_next_give = {
 		change_local_variable = { name = sr_ebn_at_marius_hills add = local_var:sr_ebn_gv }
 		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 		set_local_variable = { name = sr_ebn_put value = 38 }
+	}
+	if = {
+		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_caloris > local_var:sr_ebn_at_caloris }
+		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebn_at_caloris max = local_var:sr_ebn_pool } }
+		change_local_variable = { name = sr_ebn_at_caloris add = local_var:sr_ebn_gv }
+		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+		set_local_variable = { name = sr_ebn_put value = 41 }
 	}
 	if = {
 		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_near_earth > local_var:sr_ebn_at_near_earth }
@@ -8535,6 +9479,13 @@ sr_eb_next_give = {
 		set_local_variable = { name = sr_ebn_put value = 17 }
 	}
 	if = {
+		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_maat_mons > local_var:sr_ebn_at_maat_mons }
+		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebn_at_maat_mons max = local_var:sr_ebn_pool } }
+		change_local_variable = { name = sr_ebn_at_maat_mons add = local_var:sr_ebn_gv }
+		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+		set_local_variable = { name = sr_ebn_put value = 43 }
+	}
+	if = {
 		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_titan > local_var:sr_ebn_at_titan }
 		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_titan subtract = local_var:sr_ebn_at_titan max = local_var:sr_ebn_pool } }
 		change_local_variable = { name = sr_ebn_at_titan add = local_var:sr_ebn_gv }
@@ -8547,6 +9498,13 @@ sr_eb_next_give = {
 		change_local_variable = { name = sr_ebn_at_rhea add = local_var:sr_ebn_gv }
 		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 		set_local_variable = { name = sr_ebn_put value = 21 }
+	}
+	if = {
+		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_kraken_mare > local_var:sr_ebn_at_kraken_mare }
+		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebn_at_kraken_mare max = local_var:sr_ebn_pool } }
+		change_local_variable = { name = sr_ebn_at_kraken_mare add = local_var:sr_ebn_gv }
+		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+		set_local_variable = { name = sr_ebn_put value = 45 }
 	}
 	if = {
 		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_enceladus > local_var:sr_ebn_at_enceladus }
@@ -8568,6 +9526,13 @@ sr_eb_next_give = {
 		change_local_variable = { name = sr_ebn_at_iapetus add = local_var:sr_ebn_gv }
 		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
 		set_local_variable = { name = sr_ebn_put value = 23 }
+	}
+	if = {
+		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebn_at_maxwell_montes }
+		set_local_variable = { name = sr_ebn_gv value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebn_at_maxwell_montes max = local_var:sr_ebn_pool } }
+		change_local_variable = { name = sr_ebn_at_maxwell_montes add = local_var:sr_ebn_gv }
+		change_local_variable = { name = sr_ebn_pool subtract = local_var:sr_ebn_gv }
+		set_local_variable = { name = sr_ebn_put value = 44 }
 	}
 	if = {
 		limit = { local_var:sr_ebn_pool > 0 local_var:sr_ebi_room_titania > local_var:sr_ebn_at_titania }
@@ -8734,6 +9699,16 @@ sr_eb_forecast = {
 	if = { limit = { has_variable = sr_eb_at_daedalus } set_local_variable = { name = sr_ebf_at_daedalus value = var:sr_eb_at_daedalus } }
 	set_local_variable = { name = sr_ebf_at_imbrium value = 0 }
 	if = { limit = { has_variable = sr_eb_at_imbrium } set_local_variable = { name = sr_ebf_at_imbrium value = var:sr_eb_at_imbrium } }
+	set_local_variable = { name = sr_ebf_at_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_at_caloris } set_local_variable = { name = sr_ebf_at_caloris value = var:sr_eb_at_caloris } }
+	set_local_variable = { name = sr_ebf_at_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_at_rachmaninoff } set_local_variable = { name = sr_ebf_at_rachmaninoff value = var:sr_eb_at_rachmaninoff } }
+	set_local_variable = { name = sr_ebf_at_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maat_mons } set_local_variable = { name = sr_ebf_at_maat_mons value = var:sr_eb_at_maat_mons } }
+	set_local_variable = { name = sr_ebf_at_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maxwell_montes } set_local_variable = { name = sr_ebf_at_maxwell_montes value = var:sr_eb_at_maxwell_montes } }
+	set_local_variable = { name = sr_ebf_at_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_at_kraken_mare } set_local_variable = { name = sr_ebf_at_kraken_mare value = var:sr_eb_at_kraken_mare } }
 	set_local_variable = { name = sr_ebf_over value = 0 }
 	if = { limit = { has_variable = sr_eb_over } set_local_variable = { name = sr_ebf_over value = var:sr_eb_over } }
 	sr_eb_forecast_moves = yes
@@ -8750,7 +9725,7 @@ sr_eb_forecast_moves = {
 	set_local_variable = { name = sr_ebf_pass value = 0 }
 	set_local_variable = { name = sr_ebf_go value = 1 }
 	while = {
-		limit = { local_var:sr_ebf_go = 1 local_var:sr_ebf_pass < 41 }
+		limit = { local_var:sr_ebf_go = 1 local_var:sr_ebf_pass < 46 }
 		change_local_variable = { name = sr_ebf_pass add = 1 }
 		sr_eb_forecast_pass = yes
 	}
@@ -8819,6 +9794,11 @@ sr_eb_forecast_pass = {
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_titania subtract = local_var:sr_ebr_tg_titania } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebf_at_maxwell_montes > local_var:sr_ebr_tg_maxwell_montes }
+			set_local_variable = { name = sr_ebf_src value = 44 }
+			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_maxwell_montes subtract = local_var:sr_ebr_tg_maxwell_montes } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebf_at_iapetus > local_var:sr_ebr_tg_iapetus }
 			set_local_variable = { name = sr_ebf_src value = 23 }
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_iapetus subtract = local_var:sr_ebr_tg_iapetus } }
@@ -8834,6 +9814,11 @@ sr_eb_forecast_pass = {
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_enceladus subtract = local_var:sr_ebr_tg_enceladus } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebf_at_kraken_mare > local_var:sr_ebr_tg_kraken_mare }
+			set_local_variable = { name = sr_ebf_src value = 45 }
+			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_kraken_mare subtract = local_var:sr_ebr_tg_kraken_mare } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebf_at_rhea > local_var:sr_ebr_tg_rhea }
 			set_local_variable = { name = sr_ebf_src value = 21 }
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_rhea subtract = local_var:sr_ebr_tg_rhea } }
@@ -8842,6 +9827,11 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_at_titan > local_var:sr_ebr_tg_titan }
 			set_local_variable = { name = sr_ebf_src value = 19 }
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_titan subtract = local_var:sr_ebr_tg_titan } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_at_maat_mons > local_var:sr_ebr_tg_maat_mons }
+			set_local_variable = { name = sr_ebf_src value = 43 }
+			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_maat_mons subtract = local_var:sr_ebr_tg_maat_mons } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebf_at_venus > local_var:sr_ebr_tg_venus }
@@ -8899,6 +9889,11 @@ sr_eb_forecast_pass = {
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_near_earth subtract = local_var:sr_ebr_tg_near_earth } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebf_at_caloris > local_var:sr_ebr_tg_caloris }
+			set_local_variable = { name = sr_ebf_src value = 41 }
+			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_caloris subtract = local_var:sr_ebr_tg_caloris } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebf_at_marius_hills > local_var:sr_ebr_tg_marius_hills }
 			set_local_variable = { name = sr_ebf_src value = 38 }
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_marius_hills subtract = local_var:sr_ebr_tg_marius_hills } }
@@ -8922,6 +9917,11 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_at_hygiea > local_var:sr_ebr_tg_hygiea }
 			set_local_variable = { name = sr_ebf_src value = 10 }
 			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_hygiea subtract = local_var:sr_ebr_tg_hygiea } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_at_rachmaninoff > local_var:sr_ebr_tg_rachmaninoff }
+			set_local_variable = { name = sr_ebf_src value = 42 }
+			set_local_variable = { name = sr_ebf_srcn value = { value = local_var:sr_ebf_at_rachmaninoff subtract = local_var:sr_ebr_tg_rachmaninoff } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebf_at_pallas > local_var:sr_ebr_tg_pallas }
@@ -9014,6 +10014,11 @@ sr_eb_forecast_pass = {
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_pallas max = local_var:sr_ebi_room_pallas subtract = local_var:sr_ebf_at_pallas } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebf_at_rachmaninoff < local_var:sr_ebr_tg_rachmaninoff local_var:sr_ebf_at_rachmaninoff < local_var:sr_ebi_room_rachmaninoff }
+			set_local_variable = { name = sr_ebf_dst value = 42 }
+			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_rachmaninoff max = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebf_at_rachmaninoff } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebf_at_hygiea < local_var:sr_ebr_tg_hygiea local_var:sr_ebf_at_hygiea < local_var:sr_ebi_room_hygiea }
 			set_local_variable = { name = sr_ebf_dst value = 10 }
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_hygiea max = local_var:sr_ebi_room_hygiea subtract = local_var:sr_ebf_at_hygiea } }
@@ -9037,6 +10042,11 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_at_marius_hills < local_var:sr_ebr_tg_marius_hills local_var:sr_ebf_at_marius_hills < local_var:sr_ebi_room_marius_hills }
 			set_local_variable = { name = sr_ebf_dst value = 38 }
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_marius_hills max = local_var:sr_ebi_room_marius_hills subtract = local_var:sr_ebf_at_marius_hills } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_at_caloris < local_var:sr_ebr_tg_caloris local_var:sr_ebf_at_caloris < local_var:sr_ebi_room_caloris }
+			set_local_variable = { name = sr_ebf_dst value = 41 }
+			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_caloris max = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebf_at_caloris } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebf_at_near_earth < local_var:sr_ebr_tg_near_earth local_var:sr_ebf_at_near_earth < local_var:sr_ebi_room_near_earth }
@@ -9094,6 +10104,11 @@ sr_eb_forecast_pass = {
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_venus max = local_var:sr_ebi_room_venus subtract = local_var:sr_ebf_at_venus } }
 		}
 		else_if = {
+			limit = { local_var:sr_ebf_at_maat_mons < local_var:sr_ebr_tg_maat_mons local_var:sr_ebf_at_maat_mons < local_var:sr_ebi_room_maat_mons }
+			set_local_variable = { name = sr_ebf_dst value = 43 }
+			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_maat_mons max = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebf_at_maat_mons } }
+		}
+		else_if = {
 			limit = { local_var:sr_ebf_at_titan < local_var:sr_ebr_tg_titan local_var:sr_ebf_at_titan < local_var:sr_ebi_room_titan }
 			set_local_variable = { name = sr_ebf_dst value = 19 }
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_titan max = local_var:sr_ebi_room_titan subtract = local_var:sr_ebf_at_titan } }
@@ -9102,6 +10117,11 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_at_rhea < local_var:sr_ebr_tg_rhea local_var:sr_ebf_at_rhea < local_var:sr_ebi_room_rhea }
 			set_local_variable = { name = sr_ebf_dst value = 21 }
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_rhea max = local_var:sr_ebi_room_rhea subtract = local_var:sr_ebf_at_rhea } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_at_kraken_mare < local_var:sr_ebr_tg_kraken_mare local_var:sr_ebf_at_kraken_mare < local_var:sr_ebi_room_kraken_mare }
+			set_local_variable = { name = sr_ebf_dst value = 45 }
+			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_kraken_mare max = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebf_at_kraken_mare } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebf_at_enceladus < local_var:sr_ebr_tg_enceladus local_var:sr_ebf_at_enceladus < local_var:sr_ebi_room_enceladus }
@@ -9117,6 +10137,11 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_at_iapetus < local_var:sr_ebr_tg_iapetus local_var:sr_ebf_at_iapetus < local_var:sr_ebi_room_iapetus }
 			set_local_variable = { name = sr_ebf_dst value = 23 }
 			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_iapetus max = local_var:sr_ebi_room_iapetus subtract = local_var:sr_ebf_at_iapetus } }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_at_maxwell_montes < local_var:sr_ebr_tg_maxwell_montes local_var:sr_ebf_at_maxwell_montes < local_var:sr_ebi_room_maxwell_montes }
+			set_local_variable = { name = sr_ebf_dst value = 44 }
+			set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebr_tg_maxwell_montes max = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebf_at_maxwell_montes } }
 		}
 		else_if = {
 			limit = { local_var:sr_ebf_at_titania < local_var:sr_ebr_tg_titania local_var:sr_ebf_at_titania < local_var:sr_ebi_room_titania }
@@ -9263,6 +10288,16 @@ sr_eb_forecast_pass = {
 		if = { limit = { local_var:sr_ebi_room_daedalus > local_var:sr_ebf_at_daedalus local_var:sr_ebi_p_daedalus > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 39 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_daedalus } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_daedalus subtract = local_var:sr_ebf_at_daedalus } } }
 		if = { limit = { local_var:sr_ebf_at_imbrium > 0 local_var:sr_ebi_p_imbrium <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 40 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_imbrium } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_imbrium } }
 		if = { limit = { local_var:sr_ebi_room_imbrium > local_var:sr_ebf_at_imbrium local_var:sr_ebi_p_imbrium > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 40 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_imbrium } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_imbrium subtract = local_var:sr_ebf_at_imbrium } } }
+		if = { limit = { local_var:sr_ebf_at_caloris > 0 local_var:sr_ebi_p_caloris <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 41 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_caloris } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_caloris } }
+		if = { limit = { local_var:sr_ebi_room_caloris > local_var:sr_ebf_at_caloris local_var:sr_ebi_p_caloris > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 41 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_caloris } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_caloris subtract = local_var:sr_ebf_at_caloris } } }
+		if = { limit = { local_var:sr_ebf_at_rachmaninoff > 0 local_var:sr_ebi_p_rachmaninoff <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 42 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_rachmaninoff } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_rachmaninoff } }
+		if = { limit = { local_var:sr_ebi_room_rachmaninoff > local_var:sr_ebf_at_rachmaninoff local_var:sr_ebi_p_rachmaninoff > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 42 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_rachmaninoff } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_rachmaninoff subtract = local_var:sr_ebf_at_rachmaninoff } } }
+		if = { limit = { local_var:sr_ebf_at_maat_mons > 0 local_var:sr_ebi_p_maat_mons <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 43 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_maat_mons } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_maat_mons } }
+		if = { limit = { local_var:sr_ebi_room_maat_mons > local_var:sr_ebf_at_maat_mons local_var:sr_ebi_p_maat_mons > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 43 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_maat_mons } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_maat_mons subtract = local_var:sr_ebf_at_maat_mons } } }
+		if = { limit = { local_var:sr_ebf_at_maxwell_montes > 0 local_var:sr_ebi_p_maxwell_montes <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 44 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_maxwell_montes } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_maxwell_montes } }
+		if = { limit = { local_var:sr_ebi_room_maxwell_montes > local_var:sr_ebf_at_maxwell_montes local_var:sr_ebi_p_maxwell_montes > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 44 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_maxwell_montes } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_maxwell_montes subtract = local_var:sr_ebf_at_maxwell_montes } } }
+		if = { limit = { local_var:sr_ebf_at_kraken_mare > 0 local_var:sr_ebi_p_kraken_mare <= local_var:sr_ebf_srcp } set_local_variable = { name = sr_ebf_src value = 45 } set_local_variable = { name = sr_ebf_srcp value = local_var:sr_ebi_p_kraken_mare } set_local_variable = { name = sr_ebf_srcn value = local_var:sr_ebf_at_kraken_mare } }
+		if = { limit = { local_var:sr_ebi_room_kraken_mare > local_var:sr_ebf_at_kraken_mare local_var:sr_ebi_p_kraken_mare > local_var:sr_ebf_dstp } set_local_variable = { name = sr_ebf_dst value = 45 } set_local_variable = { name = sr_ebf_dstp value = local_var:sr_ebi_p_kraken_mare } set_local_variable = { name = sr_ebf_dstn value = { value = local_var:sr_ebi_room_kraken_mare subtract = local_var:sr_ebf_at_kraken_mare } } }
 		set_local_variable = { name = sr_ebf_gap value = { value = local_var:sr_ebf_dstp subtract = local_var:sr_ebf_srcp } }
 		if = {
 			limit = { local_var:sr_ebf_src >= 0 local_var:sr_ebf_dst >= 0 local_var:sr_ebf_dstp > 0 local_var:sr_ebf_gap > 0 local_var:sr_ebf_gap >= local_var:sr_ebi_margin }
@@ -9436,6 +10471,26 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_src = 40 }
 			change_local_variable = { name = sr_ebf_at_imbrium subtract = local_var:sr_ebf_n }
 		}
+		else_if = {
+			limit = { local_var:sr_ebf_src = 41 }
+			change_local_variable = { name = sr_ebf_at_caloris subtract = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_src = 42 }
+			change_local_variable = { name = sr_ebf_at_rachmaninoff subtract = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_src = 43 }
+			change_local_variable = { name = sr_ebf_at_maat_mons subtract = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_src = 44 }
+			change_local_variable = { name = sr_ebf_at_maxwell_montes subtract = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_src = 45 }
+			change_local_variable = { name = sr_ebf_at_kraken_mare subtract = local_var:sr_ebf_n }
+		}
 		if = {
 			limit = { local_var:sr_ebf_dst = 0 }
 			change_local_variable = { name = sr_ebf_at_near_earth add = local_var:sr_ebf_n }
@@ -9600,6 +10655,26 @@ sr_eb_forecast_pass = {
 			limit = { local_var:sr_ebf_dst = 40 }
 			change_local_variable = { name = sr_ebf_at_imbrium add = local_var:sr_ebf_n }
 		}
+		else_if = {
+			limit = { local_var:sr_ebf_dst = 41 }
+			change_local_variable = { name = sr_ebf_at_caloris add = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_dst = 42 }
+			change_local_variable = { name = sr_ebf_at_rachmaninoff add = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_dst = 43 }
+			change_local_variable = { name = sr_ebf_at_maat_mons add = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_dst = 44 }
+			change_local_variable = { name = sr_ebf_at_maxwell_montes add = local_var:sr_ebf_n }
+		}
+		else_if = {
+			limit = { local_var:sr_ebf_dst = 45 }
+			change_local_variable = { name = sr_ebf_at_kraken_mare add = local_var:sr_ebf_n }
+		}
 	}
 	else = { set_local_variable = { name = sr_ebf_go value = 0 } }
 }
@@ -9658,6 +10733,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 132.53291 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 126.22182 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 126.22182 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 132.53291 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 92.44219 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 75.63452 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 63.64748 }
 		}
 	}
 	set_variable = { name = sr_eb_now_iron value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_iron divide = 100 } }
@@ -9707,6 +10787,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 101.94839 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 97.09371 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 97.09371 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 101.94839 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 98.21983 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 80.36168 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 81.91928 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 72.13381 }
 		}
 	}
 	set_variable = { name = sr_eb_now_tech_metals value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_tech_metals divide = 100 } }
@@ -9756,6 +10841,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 50.9742 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 48.54685 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 48.54685 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 50.9742 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 69.33164 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 56.72589 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 104.2609 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 42.43165 }
 		}
 	}
 	set_variable = { name = sr_eb_now_gold value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_gold divide = 100 } }
@@ -9805,6 +10895,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_eb_now_copper value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_copper divide = 100 } }
@@ -9854,6 +10949,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 74.47207 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_eb_now_lead value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_lead divide = 100 } }
@@ -9903,6 +11003,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 112.14323 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 106.80308 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 106.80308 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 112.14323 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 462.21094 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 378.17259 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 22.34162 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 152.75395 }
 		}
 	}
 	set_variable = { name = sr_eb_now_sulfur value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_sulfur divide = 100 } }
@@ -9952,6 +11057,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = 142.72775 }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = 135.93119 }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = 135.93119 }
+			add = { value = local_var:sr_ebm_at_caloris multiply = 142.72775 }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = 138.66328 }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = 113.45178 }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = 7.44721 }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = 297.02158 }
 		}
 	}
 	set_variable = { name = sr_eb_now_glass value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_glass divide = 100 } }
@@ -10010,6 +11120,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebm_at_marius_hills multiply = local_var:sr_ebi_p_marius_hills }
 			add = { value = local_var:sr_ebm_at_daedalus multiply = local_var:sr_ebi_p_daedalus }
 			add = { value = local_var:sr_ebm_at_imbrium multiply = local_var:sr_ebi_p_imbrium }
+			add = { value = local_var:sr_ebm_at_caloris multiply = local_var:sr_ebi_p_caloris }
+			add = { value = local_var:sr_ebm_at_rachmaninoff multiply = local_var:sr_ebi_p_rachmaninoff }
+			add = { value = local_var:sr_ebm_at_maat_mons multiply = local_var:sr_ebi_p_maat_mons }
+			add = { value = local_var:sr_ebm_at_maxwell_montes multiply = local_var:sr_ebi_p_maxwell_montes }
+			add = { value = local_var:sr_ebm_at_kraken_mare multiply = local_var:sr_ebi_p_kraken_mare }
 		}
 	}
 	set_local_variable = {
@@ -10058,6 +11173,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 132.53291 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 126.22182 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 126.22182 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 132.53291 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 92.44219 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 75.63452 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 63.64748 }
 		}
 	}
 	set_variable = { name = sr_eb_end_iron value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_iron divide = 100 } }
@@ -10107,6 +11227,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 101.94839 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 97.09371 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 97.09371 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 101.94839 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 98.21983 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 80.36168 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 81.91928 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 72.13381 }
 		}
 	}
 	set_variable = { name = sr_eb_end_tech_metals value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_tech_metals divide = 100 } }
@@ -10156,6 +11281,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 50.9742 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 48.54685 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 48.54685 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 50.9742 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 69.33164 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 56.72589 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 104.2609 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 42.43165 }
 		}
 	}
 	set_variable = { name = sr_eb_end_gold value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_gold divide = 100 } }
@@ -10205,6 +11335,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 89.36649 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_eb_end_copper value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_copper divide = 100 } }
@@ -10254,6 +11389,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 86.65613 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 82.52965 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 82.52965 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 86.65613 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 115.55274 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 94.54315 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 74.47207 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 67.89065 }
 		}
 	}
 	set_variable = { name = sr_eb_end_lead value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_lead divide = 100 } }
@@ -10303,6 +11443,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 112.14323 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 106.80308 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 106.80308 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 112.14323 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 462.21094 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 378.17259 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 22.34162 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 152.75395 }
 		}
 	}
 	set_variable = { name = sr_eb_end_sulfur value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_sulfur divide = 100 } }
@@ -10352,6 +11497,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = 142.72775 }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = 135.93119 }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = 135.93119 }
+			add = { value = local_var:sr_ebf_at_caloris multiply = 142.72775 }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = 138.66328 }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = 113.45178 }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = 7.44721 }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = 297.02158 }
 		}
 	}
 	set_variable = { name = sr_eb_end_glass value = { value = local_var:sr_ebt_sum multiply = sr_eb_out_glass divide = 100 } }
@@ -10410,6 +11560,11 @@ sr_eb_totals = {
 			add = { value = local_var:sr_ebf_at_marius_hills multiply = local_var:sr_ebi_p_marius_hills }
 			add = { value = local_var:sr_ebf_at_daedalus multiply = local_var:sr_ebi_p_daedalus }
 			add = { value = local_var:sr_ebf_at_imbrium multiply = local_var:sr_ebi_p_imbrium }
+			add = { value = local_var:sr_ebf_at_caloris multiply = local_var:sr_ebi_p_caloris }
+			add = { value = local_var:sr_ebf_at_rachmaninoff multiply = local_var:sr_ebi_p_rachmaninoff }
+			add = { value = local_var:sr_ebf_at_maat_mons multiply = local_var:sr_ebi_p_maat_mons }
+			add = { value = local_var:sr_ebf_at_maxwell_montes multiply = local_var:sr_ebi_p_maxwell_montes }
+			add = { value = local_var:sr_ebf_at_kraken_mare multiply = local_var:sr_ebi_p_kraken_mare }
 		}
 	}
 }
@@ -10476,6 +11631,11 @@ sr_eb_switch_cuts = {
 	if = { limit = { has_variable = sr_eb_away_marius_hills } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_marius_hills } }
 	if = { limit = { has_variable = sr_eb_away_daedalus } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_daedalus } }
 	if = { limit = { has_variable = sr_eb_away_imbrium } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_imbrium } }
+	if = { limit = { has_variable = sr_eb_away_caloris } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_caloris } }
+	if = { limit = { has_variable = sr_eb_away_rachmaninoff } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_rachmaninoff } }
+	if = { limit = { has_variable = sr_eb_away_maat_mons } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_maat_mons } }
+	if = { limit = { has_variable = sr_eb_away_maxwell_montes } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_maxwell_montes } }
+	if = { limit = { has_variable = sr_eb_away_kraken_mare } change_local_variable = { name = sr_eba_need add = var:sr_eb_away_kraken_mare } }
 	if = { limit = { has_variable = sr_eb_over } change_local_variable = { name = sr_eba_need subtract = var:sr_eb_over } }
 	set_local_variable = { name = sr_eba_cut_near_earth value = 0 }
 	set_local_variable = { name = sr_eba_left_near_earth value = 0 }
@@ -10682,9 +11842,34 @@ sr_eb_switch_cuts = {
 	if = { limit = { has_variable = sr_eb_at_imbrium NOT = { has_variable = sr_eb_away_imbrium } } set_local_variable = { name = sr_eba_left_imbrium value = var:sr_eb_at_imbrium } }
 	set_local_variable = { name = sr_eba_p_imbrium value = 0 }
 	if = { limit = { has_variable = sr_eb_level_profit_imbrium } set_local_variable = { name = sr_eba_p_imbrium value = var:sr_eb_level_profit_imbrium } }
+	set_local_variable = { name = sr_eba_cut_caloris value = 0 }
+	set_local_variable = { name = sr_eba_left_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_at_caloris NOT = { has_variable = sr_eb_away_caloris } } set_local_variable = { name = sr_eba_left_caloris value = var:sr_eb_at_caloris } }
+	set_local_variable = { name = sr_eba_p_caloris value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_caloris } set_local_variable = { name = sr_eba_p_caloris value = var:sr_eb_level_profit_caloris } }
+	set_local_variable = { name = sr_eba_cut_rachmaninoff value = 0 }
+	set_local_variable = { name = sr_eba_left_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_at_rachmaninoff NOT = { has_variable = sr_eb_away_rachmaninoff } } set_local_variable = { name = sr_eba_left_rachmaninoff value = var:sr_eb_at_rachmaninoff } }
+	set_local_variable = { name = sr_eba_p_rachmaninoff value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_rachmaninoff } set_local_variable = { name = sr_eba_p_rachmaninoff value = var:sr_eb_level_profit_rachmaninoff } }
+	set_local_variable = { name = sr_eba_cut_maat_mons value = 0 }
+	set_local_variable = { name = sr_eba_left_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maat_mons NOT = { has_variable = sr_eb_away_maat_mons } } set_local_variable = { name = sr_eba_left_maat_mons value = var:sr_eb_at_maat_mons } }
+	set_local_variable = { name = sr_eba_p_maat_mons value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_maat_mons } set_local_variable = { name = sr_eba_p_maat_mons value = var:sr_eb_level_profit_maat_mons } }
+	set_local_variable = { name = sr_eba_cut_maxwell_montes value = 0 }
+	set_local_variable = { name = sr_eba_left_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_at_maxwell_montes NOT = { has_variable = sr_eb_away_maxwell_montes } } set_local_variable = { name = sr_eba_left_maxwell_montes value = var:sr_eb_at_maxwell_montes } }
+	set_local_variable = { name = sr_eba_p_maxwell_montes value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_maxwell_montes } set_local_variable = { name = sr_eba_p_maxwell_montes value = var:sr_eb_level_profit_maxwell_montes } }
+	set_local_variable = { name = sr_eba_cut_kraken_mare value = 0 }
+	set_local_variable = { name = sr_eba_left_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_at_kraken_mare NOT = { has_variable = sr_eb_away_kraken_mare } } set_local_variable = { name = sr_eba_left_kraken_mare value = var:sr_eb_at_kraken_mare } }
+	set_local_variable = { name = sr_eba_p_kraken_mare value = 0 }
+	if = { limit = { has_variable = sr_eb_level_profit_kraken_mare } set_local_variable = { name = sr_eba_p_kraken_mare value = var:sr_eb_level_profit_kraken_mare } }
 	set_local_variable = { name = sr_eba_tpass value = 0 }
 	while = {
-		limit = { local_var:sr_eba_need > 0 local_var:sr_eba_tpass < 42 }
+		limit = { local_var:sr_eba_need > 0 local_var:sr_eba_tpass < 47 }
 		change_local_variable = { name = sr_eba_tpass add = 1 }
 		set_local_variable = { name = sr_eba_tsrc value = -1 }
 		set_local_variable = { name = sr_eba_tsrcp value = 1000000000 }
@@ -10729,6 +11914,11 @@ sr_eb_switch_cuts = {
 		if = { limit = { local_var:sr_eba_left_marius_hills > 0 local_var:sr_eba_p_marius_hills <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 38 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_marius_hills } }
 		if = { limit = { local_var:sr_eba_left_daedalus > 0 local_var:sr_eba_p_daedalus <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 39 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_daedalus } }
 		if = { limit = { local_var:sr_eba_left_imbrium > 0 local_var:sr_eba_p_imbrium <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 40 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_imbrium } }
+		if = { limit = { local_var:sr_eba_left_caloris > 0 local_var:sr_eba_p_caloris <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 41 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_caloris } }
+		if = { limit = { local_var:sr_eba_left_rachmaninoff > 0 local_var:sr_eba_p_rachmaninoff <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 42 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_rachmaninoff } }
+		if = { limit = { local_var:sr_eba_left_maat_mons > 0 local_var:sr_eba_p_maat_mons <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 43 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_maat_mons } }
+		if = { limit = { local_var:sr_eba_left_maxwell_montes > 0 local_var:sr_eba_p_maxwell_montes <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 44 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_maxwell_montes } }
+		if = { limit = { local_var:sr_eba_left_kraken_mare > 0 local_var:sr_eba_p_kraken_mare <= local_var:sr_eba_tsrcp } set_local_variable = { name = sr_eba_tsrc value = 45 } set_local_variable = { name = sr_eba_tsrcp value = local_var:sr_eba_p_kraken_mare } }
 		if = { limit = { local_var:sr_eba_tsrc < 0 } set_local_variable = { name = sr_eba_need value = 0 } }
 		else = {
 			if = {
@@ -10977,6 +12167,36 @@ sr_eb_switch_cuts = {
 				change_local_variable = { name = sr_eba_left_imbrium subtract = local_var:sr_eba_tk }
 				change_local_variable = { name = sr_eba_cut_imbrium add = local_var:sr_eba_tk }
 			}
+			else_if = {
+				limit = { local_var:sr_eba_tsrc = 41 }
+				set_local_variable = { name = sr_eba_tk value = { value = local_var:sr_eba_left_caloris max = local_var:sr_eba_need } }
+				change_local_variable = { name = sr_eba_left_caloris subtract = local_var:sr_eba_tk }
+				change_local_variable = { name = sr_eba_cut_caloris add = local_var:sr_eba_tk }
+			}
+			else_if = {
+				limit = { local_var:sr_eba_tsrc = 42 }
+				set_local_variable = { name = sr_eba_tk value = { value = local_var:sr_eba_left_rachmaninoff max = local_var:sr_eba_need } }
+				change_local_variable = { name = sr_eba_left_rachmaninoff subtract = local_var:sr_eba_tk }
+				change_local_variable = { name = sr_eba_cut_rachmaninoff add = local_var:sr_eba_tk }
+			}
+			else_if = {
+				limit = { local_var:sr_eba_tsrc = 43 }
+				set_local_variable = { name = sr_eba_tk value = { value = local_var:sr_eba_left_maat_mons max = local_var:sr_eba_need } }
+				change_local_variable = { name = sr_eba_left_maat_mons subtract = local_var:sr_eba_tk }
+				change_local_variable = { name = sr_eba_cut_maat_mons add = local_var:sr_eba_tk }
+			}
+			else_if = {
+				limit = { local_var:sr_eba_tsrc = 44 }
+				set_local_variable = { name = sr_eba_tk value = { value = local_var:sr_eba_left_maxwell_montes max = local_var:sr_eba_need } }
+				change_local_variable = { name = sr_eba_left_maxwell_montes subtract = local_var:sr_eba_tk }
+				change_local_variable = { name = sr_eba_cut_maxwell_montes add = local_var:sr_eba_tk }
+			}
+			else_if = {
+				limit = { local_var:sr_eba_tsrc = 45 }
+				set_local_variable = { name = sr_eba_tk value = { value = local_var:sr_eba_left_kraken_mare max = local_var:sr_eba_need } }
+				change_local_variable = { name = sr_eba_left_kraken_mare subtract = local_var:sr_eba_tk }
+				change_local_variable = { name = sr_eba_cut_kraken_mare add = local_var:sr_eba_tk }
+			}
 			change_local_variable = { name = sr_eba_need subtract = local_var:sr_eba_tk }
 		}
 	}
@@ -11062,6 +12282,16 @@ sr_eb_switch_cuts = {
 	else_if = { limit = { has_variable = sr_eb_switch_cut_daedalus } remove_variable = sr_eb_switch_cut_daedalus }
 	if = { limit = { local_var:sr_eba_cut_imbrium > 0 } set_variable = { name = sr_eb_switch_cut_imbrium value = local_var:sr_eba_cut_imbrium } }
 	else_if = { limit = { has_variable = sr_eb_switch_cut_imbrium } remove_variable = sr_eb_switch_cut_imbrium }
+	if = { limit = { local_var:sr_eba_cut_caloris > 0 } set_variable = { name = sr_eb_switch_cut_caloris value = local_var:sr_eba_cut_caloris } }
+	else_if = { limit = { has_variable = sr_eb_switch_cut_caloris } remove_variable = sr_eb_switch_cut_caloris }
+	if = { limit = { local_var:sr_eba_cut_rachmaninoff > 0 } set_variable = { name = sr_eb_switch_cut_rachmaninoff value = local_var:sr_eba_cut_rachmaninoff } }
+	else_if = { limit = { has_variable = sr_eb_switch_cut_rachmaninoff } remove_variable = sr_eb_switch_cut_rachmaninoff }
+	if = { limit = { local_var:sr_eba_cut_maat_mons > 0 } set_variable = { name = sr_eb_switch_cut_maat_mons value = local_var:sr_eba_cut_maat_mons } }
+	else_if = { limit = { has_variable = sr_eb_switch_cut_maat_mons } remove_variable = sr_eb_switch_cut_maat_mons }
+	if = { limit = { local_var:sr_eba_cut_maxwell_montes > 0 } set_variable = { name = sr_eb_switch_cut_maxwell_montes value = local_var:sr_eba_cut_maxwell_montes } }
+	else_if = { limit = { has_variable = sr_eb_switch_cut_maxwell_montes } remove_variable = sr_eb_switch_cut_maxwell_montes }
+	if = { limit = { local_var:sr_eba_cut_kraken_mare > 0 } set_variable = { name = sr_eb_switch_cut_kraken_mare value = local_var:sr_eba_cut_kraken_mare } }
+	else_if = { limit = { has_variable = sr_eb_switch_cut_kraken_mare } remove_variable = sr_eb_switch_cut_kraken_mare }
 }
 
 # Switching Assign for the most profit off (§ 8.4, ebase_ground.set_checkbox): each place's
@@ -11321,6 +12551,36 @@ sr_eb_checkbox_off = {
 		if = { limit = { has_variable = sr_eb_switch_cut_imbrium } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_imbrium } }
 		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_imbrium value = local_var:sr_eba_n } }
 		else_if = { limit = { has_variable = sr_eb_target_imbrium } remove_variable = sr_eb_target_imbrium }
+		set_local_variable = { name = sr_eba_n value = 0 }
+		if = { limit = { has_variable = sr_eb_at_caloris } change_local_variable = { name = sr_eba_n add = var:sr_eb_at_caloris } }
+		if = { limit = { has_variable = sr_eb_away_caloris } change_local_variable = { name = sr_eba_n add = var:sr_eb_away_caloris } }
+		if = { limit = { has_variable = sr_eb_switch_cut_caloris } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_caloris } }
+		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_caloris value = local_var:sr_eba_n } }
+		else_if = { limit = { has_variable = sr_eb_target_caloris } remove_variable = sr_eb_target_caloris }
+		set_local_variable = { name = sr_eba_n value = 0 }
+		if = { limit = { has_variable = sr_eb_at_rachmaninoff } change_local_variable = { name = sr_eba_n add = var:sr_eb_at_rachmaninoff } }
+		if = { limit = { has_variable = sr_eb_away_rachmaninoff } change_local_variable = { name = sr_eba_n add = var:sr_eb_away_rachmaninoff } }
+		if = { limit = { has_variable = sr_eb_switch_cut_rachmaninoff } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_rachmaninoff } }
+		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_rachmaninoff value = local_var:sr_eba_n } }
+		else_if = { limit = { has_variable = sr_eb_target_rachmaninoff } remove_variable = sr_eb_target_rachmaninoff }
+		set_local_variable = { name = sr_eba_n value = 0 }
+		if = { limit = { has_variable = sr_eb_at_maat_mons } change_local_variable = { name = sr_eba_n add = var:sr_eb_at_maat_mons } }
+		if = { limit = { has_variable = sr_eb_away_maat_mons } change_local_variable = { name = sr_eba_n add = var:sr_eb_away_maat_mons } }
+		if = { limit = { has_variable = sr_eb_switch_cut_maat_mons } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_maat_mons } }
+		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_maat_mons value = local_var:sr_eba_n } }
+		else_if = { limit = { has_variable = sr_eb_target_maat_mons } remove_variable = sr_eb_target_maat_mons }
+		set_local_variable = { name = sr_eba_n value = 0 }
+		if = { limit = { has_variable = sr_eb_at_maxwell_montes } change_local_variable = { name = sr_eba_n add = var:sr_eb_at_maxwell_montes } }
+		if = { limit = { has_variable = sr_eb_away_maxwell_montes } change_local_variable = { name = sr_eba_n add = var:sr_eb_away_maxwell_montes } }
+		if = { limit = { has_variable = sr_eb_switch_cut_maxwell_montes } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_maxwell_montes } }
+		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_maxwell_montes value = local_var:sr_eba_n } }
+		else_if = { limit = { has_variable = sr_eb_target_maxwell_montes } remove_variable = sr_eb_target_maxwell_montes }
+		set_local_variable = { name = sr_eba_n value = 0 }
+		if = { limit = { has_variable = sr_eb_at_kraken_mare } change_local_variable = { name = sr_eba_n add = var:sr_eb_at_kraken_mare } }
+		if = { limit = { has_variable = sr_eb_away_kraken_mare } change_local_variable = { name = sr_eba_n add = var:sr_eb_away_kraken_mare } }
+		if = { limit = { has_variable = sr_eb_switch_cut_kraken_mare } change_local_variable = { name = sr_eba_n subtract = var:sr_eb_switch_cut_kraken_mare } }
+		if = { limit = { local_var:sr_eba_n > 0 } set_variable = { name = sr_eb_target_kraken_mare value = local_var:sr_eba_n } }
+		else_if = { limit = { has_variable = sr_eb_target_kraken_mare } remove_variable = sr_eb_target_kraken_mare }
 		set_variable = { name = sr_eb_manual value = yes }
 	}
 }
@@ -11372,6 +12632,11 @@ sr_eb_checkbox_on = {
 		if = { limit = { has_variable = sr_eb_target_marius_hills } remove_variable = sr_eb_target_marius_hills }
 		if = { limit = { has_variable = sr_eb_target_daedalus } remove_variable = sr_eb_target_daedalus }
 		if = { limit = { has_variable = sr_eb_target_imbrium } remove_variable = sr_eb_target_imbrium }
+		if = { limit = { has_variable = sr_eb_target_caloris } remove_variable = sr_eb_target_caloris }
+		if = { limit = { has_variable = sr_eb_target_rachmaninoff } remove_variable = sr_eb_target_rachmaninoff }
+		if = { limit = { has_variable = sr_eb_target_maat_mons } remove_variable = sr_eb_target_maat_mons }
+		if = { limit = { has_variable = sr_eb_target_maxwell_montes } remove_variable = sr_eb_target_maxwell_montes }
+		if = { limit = { has_variable = sr_eb_target_kraken_mare } remove_variable = sr_eb_target_kraken_mare }
 		remove_variable = sr_eb_manual
 	}
 }
@@ -12128,6 +13393,96 @@ sr_eb_assign = {
 			else_if = { limit = { has_variable = sr_eb_target_imbrium } remove_variable = sr_eb_target_imbrium }
 		}
 	}
+	else_if = {
+		limit = { scope:site = 41 }
+		if = {
+			limit = { OR = { scope:op = 2 scope:op = 4 } }
+			set_local_variable = { name = sr_eba_tg value = { value = local_var:sr_eba_tg subtract = local_var:sr_eba_step min = 0 } }
+		}
+		else = {
+			set_local_variable = { name = sr_eba_add value = { value = local_var:sr_eba_step max = local_var:sr_eba_free } }
+			set_local_variable = { name = sr_eba_add value = { value = sr_eb_held_room_caloris subtract = local_var:sr_eba_tg max = local_var:sr_eba_add min = 0 } }
+			change_local_variable = { name = sr_eba_tg add = local_var:sr_eba_add }
+		}
+		if = {
+			limit = { NOT = { local_var:sr_eba_tg = local_var:sr_eba_old } }
+			sr_eb_checkbox_off = yes
+			if = { limit = { local_var:sr_eba_tg > 0 } set_variable = { name = sr_eb_target_caloris value = local_var:sr_eba_tg } }
+			else_if = { limit = { has_variable = sr_eb_target_caloris } remove_variable = sr_eb_target_caloris }
+		}
+	}
+	else_if = {
+		limit = { scope:site = 42 }
+		if = {
+			limit = { OR = { scope:op = 2 scope:op = 4 } }
+			set_local_variable = { name = sr_eba_tg value = { value = local_var:sr_eba_tg subtract = local_var:sr_eba_step min = 0 } }
+		}
+		else = {
+			set_local_variable = { name = sr_eba_add value = { value = local_var:sr_eba_step max = local_var:sr_eba_free } }
+			set_local_variable = { name = sr_eba_add value = { value = sr_eb_held_room_rachmaninoff subtract = local_var:sr_eba_tg max = local_var:sr_eba_add min = 0 } }
+			change_local_variable = { name = sr_eba_tg add = local_var:sr_eba_add }
+		}
+		if = {
+			limit = { NOT = { local_var:sr_eba_tg = local_var:sr_eba_old } }
+			sr_eb_checkbox_off = yes
+			if = { limit = { local_var:sr_eba_tg > 0 } set_variable = { name = sr_eb_target_rachmaninoff value = local_var:sr_eba_tg } }
+			else_if = { limit = { has_variable = sr_eb_target_rachmaninoff } remove_variable = sr_eb_target_rachmaninoff }
+		}
+	}
+	else_if = {
+		limit = { scope:site = 43 }
+		if = {
+			limit = { OR = { scope:op = 2 scope:op = 4 } }
+			set_local_variable = { name = sr_eba_tg value = { value = local_var:sr_eba_tg subtract = local_var:sr_eba_step min = 0 } }
+		}
+		else = {
+			set_local_variable = { name = sr_eba_add value = { value = local_var:sr_eba_step max = local_var:sr_eba_free } }
+			set_local_variable = { name = sr_eba_add value = { value = sr_eb_held_room_maat_mons subtract = local_var:sr_eba_tg max = local_var:sr_eba_add min = 0 } }
+			change_local_variable = { name = sr_eba_tg add = local_var:sr_eba_add }
+		}
+		if = {
+			limit = { NOT = { local_var:sr_eba_tg = local_var:sr_eba_old } }
+			sr_eb_checkbox_off = yes
+			if = { limit = { local_var:sr_eba_tg > 0 } set_variable = { name = sr_eb_target_maat_mons value = local_var:sr_eba_tg } }
+			else_if = { limit = { has_variable = sr_eb_target_maat_mons } remove_variable = sr_eb_target_maat_mons }
+		}
+	}
+	else_if = {
+		limit = { scope:site = 44 }
+		if = {
+			limit = { OR = { scope:op = 2 scope:op = 4 } }
+			set_local_variable = { name = sr_eba_tg value = { value = local_var:sr_eba_tg subtract = local_var:sr_eba_step min = 0 } }
+		}
+		else = {
+			set_local_variable = { name = sr_eba_add value = { value = local_var:sr_eba_step max = local_var:sr_eba_free } }
+			set_local_variable = { name = sr_eba_add value = { value = sr_eb_held_room_maxwell_montes subtract = local_var:sr_eba_tg max = local_var:sr_eba_add min = 0 } }
+			change_local_variable = { name = sr_eba_tg add = local_var:sr_eba_add }
+		}
+		if = {
+			limit = { NOT = { local_var:sr_eba_tg = local_var:sr_eba_old } }
+			sr_eb_checkbox_off = yes
+			if = { limit = { local_var:sr_eba_tg > 0 } set_variable = { name = sr_eb_target_maxwell_montes value = local_var:sr_eba_tg } }
+			else_if = { limit = { has_variable = sr_eb_target_maxwell_montes } remove_variable = sr_eb_target_maxwell_montes }
+		}
+	}
+	else_if = {
+		limit = { scope:site = 45 }
+		if = {
+			limit = { OR = { scope:op = 2 scope:op = 4 } }
+			set_local_variable = { name = sr_eba_tg value = { value = local_var:sr_eba_tg subtract = local_var:sr_eba_step min = 0 } }
+		}
+		else = {
+			set_local_variable = { name = sr_eba_add value = { value = local_var:sr_eba_step max = local_var:sr_eba_free } }
+			set_local_variable = { name = sr_eba_add value = { value = sr_eb_held_room_kraken_mare subtract = local_var:sr_eba_tg max = local_var:sr_eba_add min = 0 } }
+			change_local_variable = { name = sr_eba_tg add = local_var:sr_eba_add }
+		}
+		if = {
+			limit = { NOT = { local_var:sr_eba_tg = local_var:sr_eba_old } }
+			sr_eb_checkbox_off = yes
+			if = { limit = { local_var:sr_eba_tg > 0 } set_variable = { name = sr_eb_target_kraken_mare value = local_var:sr_eba_tg } }
+			else_if = { limit = { has_variable = sr_eb_target_kraken_mare } remove_variable = sr_eb_target_kraken_mare }
+		}
+	}
 }
 
 # § 9.4, the move notice (ebase_ground.notice_due), from the refresh after the month:
@@ -12610,6 +13965,61 @@ sr_eb_move_notice = {
 			set_local_variable = { name = sr_ebq_s_sulfur value = 106.80308 }
 			set_local_variable = { name = sr_ebq_s_glass value = 135.93119 }
 		}
+		else_if = {
+			limit = { local_var:sr_ebq_from = 41 }
+			set_local_variable = { name = sr_ebq_ft value = 2 }
+			set_local_variable = { name = sr_ebq_s_iron value = 132.53291 }
+			set_local_variable = { name = sr_ebq_s_tech_metals value = 101.94839 }
+			set_local_variable = { name = sr_ebq_s_gold value = 50.9742 }
+			set_local_variable = { name = sr_ebq_s_copper value = 86.65613 }
+			set_local_variable = { name = sr_ebq_s_lead value = 86.65613 }
+			set_local_variable = { name = sr_ebq_s_sulfur value = 112.14323 }
+			set_local_variable = { name = sr_ebq_s_glass value = 142.72775 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_from = 42 }
+			set_local_variable = { name = sr_ebq_ft value = 4 }
+			set_local_variable = { name = sr_ebq_s_iron value = 92.44219 }
+			set_local_variable = { name = sr_ebq_s_tech_metals value = 98.21983 }
+			set_local_variable = { name = sr_ebq_s_gold value = 69.33164 }
+			set_local_variable = { name = sr_ebq_s_copper value = 115.55274 }
+			set_local_variable = { name = sr_ebq_s_lead value = 115.55274 }
+			set_local_variable = { name = sr_ebq_s_sulfur value = 462.21094 }
+			set_local_variable = { name = sr_ebq_s_glass value = 138.66328 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_from = 43 }
+			set_local_variable = { name = sr_ebq_ft value = 4 }
+			set_local_variable = { name = sr_ebq_s_iron value = 75.63452 }
+			set_local_variable = { name = sr_ebq_s_tech_metals value = 80.36168 }
+			set_local_variable = { name = sr_ebq_s_gold value = 56.72589 }
+			set_local_variable = { name = sr_ebq_s_copper value = 94.54315 }
+			set_local_variable = { name = sr_ebq_s_lead value = 94.54315 }
+			set_local_variable = { name = sr_ebq_s_sulfur value = 378.17259 }
+			set_local_variable = { name = sr_ebq_s_glass value = 113.45178 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_from = 44 }
+			set_local_variable = { name = sr_ebq_ft value = 1 }
+			set_local_variable = { name = sr_ebq_s_iron value = 89.36649 }
+			set_local_variable = { name = sr_ebq_s_tech_metals value = 81.91928 }
+			set_local_variable = { name = sr_ebq_s_gold value = 104.2609 }
+			set_local_variable = { name = sr_ebq_s_copper value = 89.36649 }
+			set_local_variable = { name = sr_ebq_s_lead value = 74.47207 }
+			set_local_variable = { name = sr_ebq_s_sulfur value = 22.34162 }
+			set_local_variable = { name = sr_ebq_s_glass value = 7.44721 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_from = 45 }
+			set_local_variable = { name = sr_ebq_ft value = 5 }
+			set_local_variable = { name = sr_ebq_s_iron value = 63.64748 }
+			set_local_variable = { name = sr_ebq_s_tech_metals value = 72.13381 }
+			set_local_variable = { name = sr_ebq_s_gold value = 42.43165 }
+			set_local_variable = { name = sr_ebq_s_copper value = 67.89065 }
+			set_local_variable = { name = sr_ebq_s_lead value = 67.89065 }
+			set_local_variable = { name = sr_ebq_s_sulfur value = 152.75395 }
+			set_local_variable = { name = sr_ebq_s_glass value = 297.02158 }
+		}
 		if = {
 			limit = { local_var:sr_ebq_to = 0 }
 			set_local_variable = { name = sr_ebq_tt value = 0 }
@@ -13060,6 +14470,61 @@ sr_eb_move_notice = {
 			set_local_variable = { name = sr_ebq_d_lead value = 82.52965 }
 			set_local_variable = { name = sr_ebq_d_sulfur value = 106.80308 }
 			set_local_variable = { name = sr_ebq_d_glass value = 135.93119 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_to = 41 }
+			set_local_variable = { name = sr_ebq_tt value = 2 }
+			set_local_variable = { name = sr_ebq_d_iron value = 132.53291 }
+			set_local_variable = { name = sr_ebq_d_tech_metals value = 101.94839 }
+			set_local_variable = { name = sr_ebq_d_gold value = 50.9742 }
+			set_local_variable = { name = sr_ebq_d_copper value = 86.65613 }
+			set_local_variable = { name = sr_ebq_d_lead value = 86.65613 }
+			set_local_variable = { name = sr_ebq_d_sulfur value = 112.14323 }
+			set_local_variable = { name = sr_ebq_d_glass value = 142.72775 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_to = 42 }
+			set_local_variable = { name = sr_ebq_tt value = 4 }
+			set_local_variable = { name = sr_ebq_d_iron value = 92.44219 }
+			set_local_variable = { name = sr_ebq_d_tech_metals value = 98.21983 }
+			set_local_variable = { name = sr_ebq_d_gold value = 69.33164 }
+			set_local_variable = { name = sr_ebq_d_copper value = 115.55274 }
+			set_local_variable = { name = sr_ebq_d_lead value = 115.55274 }
+			set_local_variable = { name = sr_ebq_d_sulfur value = 462.21094 }
+			set_local_variable = { name = sr_ebq_d_glass value = 138.66328 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_to = 43 }
+			set_local_variable = { name = sr_ebq_tt value = 4 }
+			set_local_variable = { name = sr_ebq_d_iron value = 75.63452 }
+			set_local_variable = { name = sr_ebq_d_tech_metals value = 80.36168 }
+			set_local_variable = { name = sr_ebq_d_gold value = 56.72589 }
+			set_local_variable = { name = sr_ebq_d_copper value = 94.54315 }
+			set_local_variable = { name = sr_ebq_d_lead value = 94.54315 }
+			set_local_variable = { name = sr_ebq_d_sulfur value = 378.17259 }
+			set_local_variable = { name = sr_ebq_d_glass value = 113.45178 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_to = 44 }
+			set_local_variable = { name = sr_ebq_tt value = 1 }
+			set_local_variable = { name = sr_ebq_d_iron value = 89.36649 }
+			set_local_variable = { name = sr_ebq_d_tech_metals value = 81.91928 }
+			set_local_variable = { name = sr_ebq_d_gold value = 104.2609 }
+			set_local_variable = { name = sr_ebq_d_copper value = 89.36649 }
+			set_local_variable = { name = sr_ebq_d_lead value = 74.47207 }
+			set_local_variable = { name = sr_ebq_d_sulfur value = 22.34162 }
+			set_local_variable = { name = sr_ebq_d_glass value = 7.44721 }
+		}
+		else_if = {
+			limit = { local_var:sr_ebq_to = 45 }
+			set_local_variable = { name = sr_ebq_tt value = 5 }
+			set_local_variable = { name = sr_ebq_d_iron value = 63.64748 }
+			set_local_variable = { name = sr_ebq_d_tech_metals value = 72.13381 }
+			set_local_variable = { name = sr_ebq_d_gold value = 42.43165 }
+			set_local_variable = { name = sr_ebq_d_copper value = 67.89065 }
+			set_local_variable = { name = sr_ebq_d_lead value = 67.89065 }
+			set_local_variable = { name = sr_ebq_d_sulfur value = 152.75395 }
+			set_local_variable = { name = sr_ebq_d_glass value = 297.02158 }
 		}
 		set_local_variable = { name = sr_ebq_same value = 0 }
 		if = {

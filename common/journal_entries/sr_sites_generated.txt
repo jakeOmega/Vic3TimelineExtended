@@ -1298,6 +1298,116 @@ INJECT:je_space_race_solar_colonization = { # REVIEWED 2026-11-06: generated dec
 		}
 	}
 
+	# Caloris Basin (caloris)
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_caloris_mining
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_caloris_mining_held }
+				add = sr_site_mult_a_caloris
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_caloris_impact
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_caloris_impact_held }
+				add = sr_site_mult_b_caloris
+			}
+		}
+	}
+
+	# Rachmaninoff Basin (rachmaninoff)
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_rachmaninoff_volcanic
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_rachmaninoff_volcanic_held }
+				add = sr_site_mult_a_rachmaninoff
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_rachmaninoff_hollows
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_rachmaninoff_hollows_held }
+				add = sr_site_mult_b_rachmaninoff
+			}
+		}
+	}
+
+	# Maat Mons (maat_mons)
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_maat_watch
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_maat_watch_held }
+				add = sr_site_mult_a_maat_mons
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_maat_sulfur
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_maat_sulfur_held }
+				add = sr_site_mult_b_maat_mons
+			}
+		}
+	}
+
+	# Maxwell Montes (maxwell_montes)
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_maxwell_frost
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_maxwell_frost_held }
+				add = sr_site_mult_a_maxwell_montes
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_maxwell_laboratories
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_maxwell_laboratories_held }
+				add = sr_site_mult_b_maxwell_montes
+			}
+		}
+	}
+
+	# Kraken Mare (kraken_mare)
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_kraken_shipping
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_kraken_shipping_held }
+				add = sr_site_mult_a_kraken_mare
+			}
+		}
+	}
+	scaling_modifiers_while_active = {
+		modifier = sr_colony_kraken_submarine
+		value = {
+			value = 0
+			if = {
+				limit = { has_variable = sr_colony_kraken_submarine_held }
+				add = sr_site_mult_b_kraken_mare
+			}
+		}
+	}
+
 	# The facilities (colony management design § 7)
 	scaling_modifiers_while_active = {
 		modifier = sr_module_lab
