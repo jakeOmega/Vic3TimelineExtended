@@ -1583,7 +1583,7 @@
       "last_audited": "2026-05-27",
       "recent_findings": 0
     },
-    "events/te_formation_overrides.txt": {
+    "events/00_te_formation_overrides.txt": {
       "audit_count": 1,
       "last_audited": "2026-05-27",
       "recent_findings": 0
