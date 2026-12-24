@@ -473,6 +473,14 @@ gw_possible_aerosol_injection = {
 		gw_unmasked_temperature >= 1.0
 	}
 	has_technology_researched = geoengineering
+	# Written as a trigger_if so that nothing shows while the switch is off.
+	trigger_if = {
+		limit = { te_geoengineering_politics_on = yes }
+		custom_tooltip = {
+			text = gw_cond_aerosol_no_ban
+			gw_aerosol_bound_to_end = no
+		}
+	}
 }
 
 # No treaty lock: Enforce Emissions Reduction binds emissions policies, and this
@@ -548,11 +556,40 @@ gw_aerosol_winding = {
 	has_variable = gw_aerosol_wind
 }
 
+# Bound by treaty to end its haze (end_aerosol_injection, in force)? Scope: country.
+gw_aerosol_bound_to_end = {
+	te_geoengineering_politics_on = yes
+	save_temporary_scope_as = gw_aerosol_bound
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = end_aerosol_injection
+			source_country = scope:gw_aerosol_bound
+		}
+	}
+}
+
+# Has it promised FLIER by treaty not to object (consent_aerosol_injection)?
+# Scope: country; FLIER a country scope.
+gw_aerosol_consents_to = {
+	save_temporary_scope_as = gw_aerosol_consenter
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = consent_aerosol_injection
+			source_country = scope:gw_aerosol_consenter
+			target_country = $FLIER$
+		}
+	}
+}
+
 # May the country set this goal (N, 1 to 6)? Also how a wind-down is called off.
 gw_possible_aerosol_goal = {
 	hidden_trigger = {
 		te_geoengineering_politics_on = yes
 		gw_policy_aerosol_injection_active = yes
+	}
+	custom_tooltip = {
+		text = gw_cond_aerosol_no_ban
+		gw_aerosol_bound_to_end = no
 	}
 	custom_tooltip = {
 		text = gw_cond_aerosol_other_goal

@@ -14,6 +14,7 @@ import re
 import unittest
 from pathlib import Path
 
+from test_seabed_script import strip_comments
 from test_space_race_soft_cap import _parse
 from test_tax_code_rule import load
 
@@ -320,6 +321,38 @@ class WiringTest(unittest.TestCase):
         order = [step.index(x) for x in ("gw_g_aerosol_settled", "N = 6", "gw_aerosol_objections_year_effect",
                                          "gw_aerosol_deployer_month_effect")]
         self.assertEqual(order, sorted(order))
+
+
+class TreatyTest(unittest.TestCase):
+    """end_aerosol_injection and consent_aerosol_injection (te_aerosol_injection.txt) are read live."""
+
+    @classmethod
+    def setUpClass(cls):
+        def text(path):
+            return " ".join(strip_comments((ROOT / path).read_text(encoding="utf-8-sig")).split())
+        cls.triggers = text("common/scripted_triggers/global_warming_triggers.txt")
+        cls.effects = text("common/scripted_effects/global_warming_effects.txt")
+        cls.articles = text("common/treaty_articles/te_aerosol_injection.txt")
+
+    def test_a_ban_bars_adopting_and_choosing_a_goal(self):
+        for name in ("gw_possible_aerosol_injection", "gw_possible_aerosol_goal"):
+            body = self.triggers.split(f" {name} = {{", 1)[1].split(" } gw_", 1)[0]
+            self.assertIn("text = gw_cond_aerosol_no_ban gw_aerosol_bound_to_end = no", body, name)
+
+    def test_a_ban_winds_down_once_and_the_ai_cannot_call_it_off(self):
+        month = self.effects.split("gw_aerosol_deployer_month_effect = { if", 1)[1]
+        self.assertIn("is_ai = yes gw_aerosol_winding = yes gw_aerosol_bound_to_end = no", month)
+        self.assertIn("NOT = { has_variable = gw_aerosol_wind_bound } gw_aerosol_bound_to_end = yes", month)
+        step = month.index("name = gw_aerosol_wind_step value = gw_aerosol_ban_step_value")
+        self.assertLess(step, month.index("name = gw_aerosol_wind value = gw_aerosol_own_effort"))
+
+    def test_consent_stops_the_january_loss_and_the_demand(self):
+        self.assertIn("NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_aerosol_deployer } }", self.effects)
+        self.assertIn("NOT = { scope:other_country = { gw_aerosol_consents_to = { FLIER = ROOT } } }", self.articles)
+
+    def test_both_articles_hide_behind_the_switch(self):
+        shown = "visible = { te_geoengineering_politics_on = yes has_game_rule = global_warming_enabled }"
+        self.assertEqual(self.articles.count(shown), 2)
 
 
 if __name__ == "__main__":

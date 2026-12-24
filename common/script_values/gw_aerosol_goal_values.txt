@@ -24,6 +24,9 @@
 # Years a country's own wind-down takes.
 gw_aerosol_wind_years = 20
 
+# The same under a treaty to end the haze (end_aerosol_injection).
+gw_aerosol_ban_years = 5
+
 # How much colder than it prefers the felt climate must be before a country
 # objects, in degrees, and the relations it loses a year per degree with a
 # country flying at full effort all year.
@@ -353,6 +356,14 @@ gw_aerosol_wind_years_left = {
 gw_aerosol_wind_step_value = {
 	value = gw_aerosol_own_effort
 	divide = gw_aerosol_wind_years
+	divide = 12
+	min = 0.0001
+}
+
+# The same under a treaty to end it.
+gw_aerosol_ban_step_value = {
+	value = gw_aerosol_own_effort
+	divide = gw_aerosol_ban_years
 	divide = 12
 	min = 0.0001
 }
@@ -703,4 +714,10 @@ gw_aerosol_settled_if_6 = {
 	value = gw_aerosol_goal_warming
 	subtract = gw_aerosol_hidden_if_6
 	min = 0
+}
+
+# How much warmer than it prefers the world would be with no haze at all.
+gw_aerosol_warmth_beneath = {
+	value = gw_unmasked_temperature
+	subtract = gw_aerosol_pref_now
 }

@@ -45,6 +45,7 @@ WEIGHTS = {
     "demilitarized_zone": "demilitarized_zone_ai_demand_weight",
     "forced_disarmament": "forced_disarmament_ai_demand_weight",
     "enforce_emissions_reduction": "enforce_emissions_reduction_ai_demand_weight",
+    "end_aerosol_injection": "end_aerosol_injection_ai_demand_weight",
     "imposed_currency_peg": "imposed_currency_peg_ai_demand_weight",
     "debt_receivership": "debt_receivership_ai_demand_weight",
 }
