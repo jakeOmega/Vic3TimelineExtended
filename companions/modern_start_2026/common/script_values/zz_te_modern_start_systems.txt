@@ -1,0 +1,22 @@
+﻿# Of two script values with one name the game keeps the last it reads, so this file's name sorts after the main mod's.
+
+# The main mod's (un_ai_values.txt), with the first line of the limit added. The UN has turned these governments away or
+# never been asked: most are part of a member to it. The main mod admits whoever asks, and their AI would ask within weeks.
+# A player may still join.
+un_join_ai_chance = {
+	value = 0
+	if = {
+		limit = {
+			NOT = { has_variable = te_modern_start_outside_un }
+			un_ai_membership_will >= un_ai_membership_join_line
+		}
+		add = un_ai_membership_will
+		subtract = un_ai_membership_join_line
+		add = 5
+		max = 100
+	}
+}
+
+# Country scope, for the self-check's lines
+te_modern_start_actual_living = { value = average_sol }
+te_modern_start_expected_living = { value = average_expected_sol }
