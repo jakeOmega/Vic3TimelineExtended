@@ -63,6 +63,11 @@ has_intelligence_ministry_5 = {
 	institution_investment_level = { institution = institution_ministry_of_intelligence_and_security value >= 5 }
 }
 
+# Refugee Affairs
+has_refugee_ministry_3 = {
+	institution_investment_level = { institution = institution_ministry_of_refugee_affairs value >= 3 }
+}
+
 # Environment
 has_environment_ministry_3 = {
 	institution_investment_level = { institution = institution_ministry_of_the_environment value >= 3 }

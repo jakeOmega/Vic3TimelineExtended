@@ -477,7 +477,9 @@ the cost, and stops once it loses first place or goes into default.
 Luminaries are named scientists, artists, stars and pioneers. Each scientist who lives in
 your country gives +5% Technology Research Speed, and each artist +5% throughput
 for arts buildings. Each star gives +3% Mass Migration Attraction and +3%
-Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. The Luminaries section of the Nation tab, in the Timeline
+Cultural Pull. A pioneer gives +5% prestige, which fades to +1% over ten years. While
+you fund a nuclear program, each physicist who isn't a pacifist or a humanitarian
+adds +5% to its progress, up to +10%. The Luminaries section of the Nation tab, in the Timeline
 Extended window, lists yours.
 
 A new game starts with 25 real people of 1836, among them Michael Faraday, Frédéric

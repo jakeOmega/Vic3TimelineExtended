@@ -42,3 +42,17 @@ country_commissar_battalions_add = {
 	}
 	script_only = yes
 }
+
+# Battalions trained with Regimental Chaplains. Their share of the country's
+# regular battalions scales te_regimental_chaplains_ministry. ai_value as for
+# commissars, a little lower, so a one-party state that could run either takes
+# commissars.
+country_chaplain_battalions_add = {
+	color = neutral
+	percent = no
+	decimals = 1
+	game_data = {
+		ai_value = 4500
+	}
+	script_only = yes
+}

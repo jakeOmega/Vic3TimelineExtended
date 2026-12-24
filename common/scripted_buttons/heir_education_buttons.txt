@@ -1,6 +1,6 @@
 ﻿### Heir Education - Toggle Buttons
-### 8 focuses on three tracks, each with an enable/disable toggle pair
-### Trait Focus (admin/diplo/military) - mutually exclusive
+### 8 focuses on three tracks and 3 special courses, each with an enable/disable toggle pair
+### Trait Focus (admin/diplo/military, and the special courses) - mutually exclusive
 ### Ideology Focus (progressive/conservative) - mutually exclusive
 ### IG Focus (radical/moderate/regressive) - mutually exclusive
 
@@ -49,6 +49,7 @@ he_enable_admin_focus = {
 				limit = { has_variable = heir_ed_focus_military }
 				remove_variable = heir_ed_focus_military
 			}
+			heir_ed_clear_method = yes
 			set_variable = heir_ed_focus_admin
 		}
 		if = {
@@ -74,6 +75,7 @@ he_disable_admin_focus = {
 		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_admin
+		NOT = { has_variable = heir_ed_method }
 	}
 
 	ai_chance = {
@@ -142,6 +144,7 @@ he_enable_diplo_focus = {
 				limit = { has_variable = heir_ed_focus_military }
 				remove_variable = heir_ed_focus_military
 			}
+			heir_ed_clear_method = yes
 			set_variable = heir_ed_focus_diplo
 		}
 		if = {
@@ -167,6 +170,7 @@ he_disable_diplo_focus = {
 		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_diplo
+		NOT = { has_variable = heir_ed_method }
 	}
 
 	ai_chance = {
@@ -235,6 +239,7 @@ he_enable_military_focus = {
 				limit = { has_variable = heir_ed_focus_diplo }
 				remove_variable = heir_ed_focus_diplo
 			}
+			heir_ed_clear_method = yes
 			set_variable = heir_ed_focus_military
 		}
 		if = {
@@ -260,6 +265,7 @@ he_disable_military_focus = {
 		country_has_monarchy_law = yes
 		exists = heir
 		has_variable = heir_ed_focus_military
+		NOT = { has_variable = heir_ed_method }
 	}
 
 	ai_chance = {
@@ -275,6 +281,270 @@ he_disable_military_focus = {
 			text = HE_DISABLE_MILITARY_FOCUS_EFFECT_TT
 			remove_variable = heir_ed_focus_military
 		}
+		if = { limit = { has_modifier = heir_ed_trait_focus_active } remove_modifier = heir_ed_trait_focus_active }
+	}
+}
+
+# ─────────── SPECIAL COURSES (2026-12-24) ───────────
+# Three rare trait focuses beside the ordinary ones. Each sets its ordinary focus's
+# variable, so the roll, the events and the mutual exclusion are shared, and
+# var:heir_ed_method (flag:tour, cadet, examiners) for what differs. Every way out
+# of a trait focus calls heir_ed_clear_method.
+
+# ─────────── GRAND TOUR ───────────
+
+he_enable_tour_focus = {
+	name = "HE_ENABLE_TOUR_FOCUS"
+	desc = "HE_ENABLE_TOUR_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		te_heir_ed_grand_tour_open = yes
+		NOT = { var:heir_ed_method ?= flag:tour }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOR = {
+					has_variable = heir_ed_focus_admin
+					has_variable = heir_ed_focus_diplo
+					has_variable = heir_ed_focus_military
+				}
+			}
+			add = 20
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_ENABLE_TOUR_FOCUS_EFFECT_TT
+			if = {
+				limit = { has_variable = heir_ed_focus_admin }
+				remove_variable = heir_ed_focus_admin
+			}
+			if = {
+				limit = { has_variable = heir_ed_focus_military }
+				remove_variable = heir_ed_focus_military
+			}
+			heir_ed_clear_method = yes
+			set_variable = heir_ed_focus_diplo
+			set_variable = { name = heir_ed_method value = flag:tour }
+		}
+		if = {
+			limit = { NOT = { has_modifier = heir_ed_trait_focus_active } }
+			add_modifier = { name = heir_ed_trait_focus_active }
+		}
+		if = {
+			limit = { NOT = { has_modifier = heir_ed_grand_tour_cost } }
+			add_modifier = { name = heir_ed_grand_tour_cost }
+		}
+		heir_education_diplo_ig_reaction = yes
+	}
+}
+
+he_disable_tour_focus = {
+	name = "HE_DISABLE_TOUR_FOCUS"
+	desc = "HE_DISABLE_TOUR_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		var:heir_ed_method ?= flag:tour
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_DISABLE_ADMIN_FOCUS_EFFECT_TT
+			remove_variable = heir_ed_focus_diplo
+		}
+		heir_ed_clear_method = yes
+		if = { limit = { has_modifier = heir_ed_trait_focus_active } remove_modifier = heir_ed_trait_focus_active }
+	}
+}
+
+# ─────────── CADET CORPS ───────────
+
+he_enable_cadet_focus = {
+	name = "HE_ENABLE_CADET_FOCUS"
+	desc = "HE_ENABLE_CADET_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		te_heir_ed_cadet_corps_open = yes
+		NOT = { var:heir_ed_method ?= flag:cadet }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOR = {
+					has_variable = heir_ed_focus_admin
+					has_variable = heir_ed_focus_diplo
+					has_variable = heir_ed_focus_military
+				}
+			}
+			add = 20
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_ENABLE_CADET_FOCUS_EFFECT_TT
+			if = {
+				limit = { has_variable = heir_ed_focus_admin }
+				remove_variable = heir_ed_focus_admin
+			}
+			if = {
+				limit = { has_variable = heir_ed_focus_diplo }
+				remove_variable = heir_ed_focus_diplo
+			}
+			heir_ed_clear_method = yes
+			set_variable = heir_ed_focus_military
+			set_variable = { name = heir_ed_method value = flag:cadet }
+		}
+		if = {
+			limit = { NOT = { has_modifier = heir_ed_trait_focus_active } }
+			add_modifier = { name = heir_ed_trait_focus_active }
+		}
+		heir_education_military_ig_reaction = yes
+		custom_tooltip = HE_SKILL_ADVANCE_COST_TT
+		show_as_tooltip = {
+			add_modifier = { name = heir_education_innovation_cost days = 30 }
+		}
+	}
+}
+
+he_disable_cadet_focus = {
+	name = "HE_DISABLE_CADET_FOCUS"
+	desc = "HE_DISABLE_CADET_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		var:heir_ed_method ?= flag:cadet
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_DISABLE_ADMIN_FOCUS_EFFECT_TT
+			remove_variable = heir_ed_focus_military
+		}
+		heir_ed_clear_method = yes
+		if = { limit = { has_modifier = heir_ed_trait_focus_active } remove_modifier = heir_ed_trait_focus_active }
+	}
+}
+
+# ─────────── CLASSICAL EXAMINERS ───────────
+
+he_enable_examiners_focus = {
+	name = "HE_ENABLE_EXAMINERS_FOCUS"
+	desc = "HE_ENABLE_EXAMINERS_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		te_heir_ed_examiners_open = yes
+		NOT = { var:heir_ed_method ?= flag:examiners }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				NOR = {
+					has_variable = heir_ed_focus_admin
+					has_variable = heir_ed_focus_diplo
+					has_variable = heir_ed_focus_military
+				}
+			}
+			add = 20
+		}
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_ENABLE_EXAMINERS_FOCUS_EFFECT_TT
+			if = {
+				limit = { has_variable = heir_ed_focus_diplo }
+				remove_variable = heir_ed_focus_diplo
+			}
+			if = {
+				limit = { has_variable = heir_ed_focus_military }
+				remove_variable = heir_ed_focus_military
+			}
+			heir_ed_clear_method = yes
+			set_variable = heir_ed_focus_admin
+			set_variable = { name = heir_ed_method value = flag:examiners }
+		}
+		if = {
+			limit = { NOT = { has_modifier = heir_ed_trait_focus_active } }
+			add_modifier = { name = heir_ed_trait_focus_active }
+		}
+		heir_education_examiners_ig_reaction = yes
+		custom_tooltip = HE_SKILL_ADVANCE_COST_TT
+		show_as_tooltip = {
+			add_modifier = { name = heir_education_innovation_cost days = 30 }
+		}
+	}
+}
+
+he_disable_examiners_focus = {
+	name = "HE_DISABLE_EXAMINERS_FOCUS"
+	desc = "HE_DISABLE_EXAMINERS_FOCUS_DESC"
+
+	visible = {
+		country_has_monarchy_law = yes
+		exists = heir
+		var:heir_ed_method ?= flag:examiners
+	}
+
+	ai_chance = {
+		value = 0
+	}
+
+	possible = {
+		always = yes
+	}
+
+	effect = {
+		custom_tooltip = {
+			text = HE_DISABLE_ADMIN_FOCUS_EFFECT_TT
+			remove_variable = heir_ed_focus_admin
+		}
+		heir_ed_clear_method = yes
 		if = { limit = { has_modifier = heir_ed_trait_focus_active } remove_modifier = heir_ed_trait_focus_active }
 	}
 }

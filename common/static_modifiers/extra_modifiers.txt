@@ -1690,12 +1690,29 @@ crop_failure_ministry_modifier = {
 	country_legitimacy_base_add = 5
 }
 
+# The Seed Keepers' answer: the harvest is halfway to the ministry's, and drought bites less.
+crop_failure_seed_keepers_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
+	building_group_bg_agriculture_throughput_add = -0.04
+	country_bureaucracy_mult = -0.02
+	state_harvest_condition_drought_impact_mult = -0.15
+}
+
 climate_refugee_welcome_modifier = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
 	state_migration_pull_mult = 0.25
 	state_standard_of_living_add = -1
 	country_prestige_mult = 0.05
 	country_refugee_intake_mult = 0.25
+}
+
+# Nansen Passports: more of the displaced come here, fewer of everyone else than an open border draws.
+climate_refugee_nansen_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_migration_pull_mult = 0.10
+	state_standard_of_living_add = -1
+	country_influence_mult = 0.05
+	country_refugee_intake_mult = 0.40
 }
 
 climate_refugee_rejection_modifier = {
@@ -9222,6 +9239,12 @@ ch_sponsor_orgs_influence = {
 te_lum_scientists = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
 	country_tech_research_speed_mult = 0.05
+}
+
+# A physicist who will work on the bomb, at 1 a head and at most 2 (te_lum_count_physicists).
+te_lum_chief_physicist = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_lightbulb_positive.dds
+	country_nuclear_program_progress_mult = 0.05
 }
 
 te_lum_artists = {

@@ -252,6 +252,8 @@ class TestEvents(unittest.TestCase):
                     if key != "add_modifier" or not isinstance(value, list):
                         continue
                     name = dict((a, b) for a, _, b in value)["name"]
+                    if name == "te_demog_wave_villages_revival":
+                        continue  # the Village Revival's visitors: the one gain, paid for in money
                     for field, _, v in self.mods[name]:
                         if field == "icon":
                             continue

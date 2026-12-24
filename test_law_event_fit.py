@@ -32,6 +32,7 @@ REPO = os.path.dirname(os.path.abspath(__file__))
 EVENTS = os.path.join(REPO, "events", "extra_law_events.txt")
 SCRIPTED_TRIGGERS = (
     os.path.join(REPO, "common", "scripted_triggers", "te_heritage_triggers.txt"),
+    os.path.join(REPO, "common", "scripted_triggers", "te_langreform_revival_triggers.txt"),
     os.path.join(REPO, "common", "scripted_triggers", "te_event_agency_a_triggers.txt"),
 )
 
@@ -168,6 +169,10 @@ class LawEventFitTests(unittest.TestCase):
             "d_norse": Country([("language_scandinavian", germanic)], "protestant"),
             "d_germanic": Country([("language_germanophone", germanic)], "protestant"),
             "d_romance": Country([("language_french", "language_group_romance")], "catholic"),
+            "d_andean": Country([("language_quechuan", "language_group_quechuan")], "catholic"),
+            "d_polynesian": Country([("language_polynesian", "language_group_austronesian")], "animist"),
+            "d_tibetan": Country([("language_tibetan", "language_group_tibeto_burman")], "gelugpa"),
+            "d_northern": Country([("language_sami", "language_group_uralic")], "protestant"),
             # Hebrew alone: a Jewish state religion, a culture with no claim.
             "d_semitic": Country([("language_basque", "language_group_isolate")], "jewish"),
             "d_default": Country([("language_basque", "language_group_isolate")], "catholic"),

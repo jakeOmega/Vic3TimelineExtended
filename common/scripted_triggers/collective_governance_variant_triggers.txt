@@ -1,8 +1,8 @@
 ﻿# Collective Governance: the variants of the Patrician Council (an oligarchy under
-# the law), each with an amendment and a government type in place of the ordinary
+# the law) and of Direct Democracy (a voting franchise), each with an amendment and a government type in place of the ordinary
 # ones. Read by the amendments (extra_amendments.txt), the refresh
 # (te_refresh_collective_governance_amendment), the law's preview and the government
-# types. Country scope; at most one of the three holds. test_collective_governance.py.
+# types. Country scope; at most one trigger of a group holds. test_collective_governance.py.
 
 # The Senatorial Republic: the oligarchs meet in Rome and speak revived Latin.
 collective_governance_is_senatorial = {
@@ -32,8 +32,54 @@ collective_governance_seat_in_venice = {
 	capital ?= { state_region = s:STATE_VENETIA }
 }
 
+# Golden Liberty: the nobles' commonwealth of Poland and Lithuania, or of whoever
+# has joined the two again. Oligarchy itself, not its variant Organic Regulation.
+collective_governance_is_golden = {
+	collective_governance_is_patrician = yes
+	collective_governance_is_senatorial = no
+	collective_governance_is_serene = no
+	has_law = law_type:law_oligarchy
+	has_law = law_type:law_feudal_contracts
+	OR = { # REVIEWED 2026-12-24 (culture_merge_ref): merged cultures left out: the golden liberty was the Polish and Lithuanian nobles' own
+		country_has_primary_culture = cu:polish
+		country_has_primary_culture = cu:lithuanian
+		AND = {
+			any_scope_state = { state_region = s:STATE_MAZOVIA }
+			any_scope_state = { state_region = s:STATE_LITHUANIA }
+		}
+	}
+}
+
 collective_governance_is_plain_patrician = {
 	collective_governance_is_patrician = yes
 	collective_governance_is_senatorial = no
 	collective_governance_is_serene = no
+	collective_governance_is_golden = no
+}
+
+# The Cantonal Assembly: a voting federation of several languages.
+collective_governance_is_cantonal = {
+	collective_governance_is_popular = yes
+	OR = {
+		has_law = law_type:law_federal_system
+		has_law = law_type:law_devolution
+	}
+	has_law = law_type:law_multilingual_federalism
+}
+
+collective_governance_is_plain_popular = {
+	collective_governance_is_popular = yes
+	collective_governance_is_cantonal = no
+}
+
+# Ruler titles alone: a government type above the ordinary one, the same amendment.
+collective_governance_is_helvetic = {
+	any_primary_culture = { has_discrimination_trait = tradition_helvetic }
+}
+
+# Council Republic is a governance principle, as Collective Governance is, so the
+# two can't be held together: a planned economy marks the communist party state.
+collective_governance_is_communist_party = {
+	collective_governance_is_party = yes
+	has_law_or_variant = law_type:law_command_economy
 }

@@ -1604,6 +1604,78 @@ amendment_langreform_revived_aramaic = {
 	amendment_activism_multiplier = 0
 }
 
+amendment_langreform_revived_quechua = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		country_bureaucracy_mult = 0.05
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_polynesian = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		state_education_access_add = 0.05
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_tibetan = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		state_conversion_mult = 0.1
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
+amendment_langreform_revived_northern = {
+	parent = law_state_led_language_reform
+	allowed_laws = { law_state_led_language_reform }
+	modifier = {
+		state_assimilation_mult = 0.25
+		country_primary_culture_fervor_from_laws_add = 10
+		country_prestige_mult = 0.1
+		state_homeland_creation_threshold_add = -0.1
+		state_homeland_removal_threshold_add = 0.1
+		country_acceptance_shared_heritage_trait_group_add = 5
+	}
+	possible = { always = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = { always = yes }
+	amendment_activism_multiplier = 0
+}
+
 amendment_langreform_constructed = {
 	parent = law_state_led_language_reform
 	allowed_laws = { law_state_led_language_reform }
@@ -1763,13 +1835,13 @@ amendment_collective_direct_democracy = {
 		country_law_enactment_success_add = -0.1
 		country_agitator_slots_add = 1
 	}
-	possible = { collective_governance_is_popular = yes }
+	possible = { collective_governance_is_plain_popular = yes }
 	would_sponsor = { always = no }
 	ai_will_revoke = { always = no }
 	can_repeal = {
 		custom_tooltip = {
 			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
-			NOT = { collective_governance_is_popular = yes }
+			NOT = { collective_governance_is_plain_popular = yes }
 		}
 	}
 	amendment_activism_multiplier = 0
@@ -1888,6 +1960,166 @@ amendment_collective_serene_republic = {
 		custom_tooltip = {
 			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
 			NOT = { collective_governance_is_serene = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+# Golden Liberty and the Cantonal Assembly (2026-12-24).
+amendment_collective_golden_liberty = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		country_aristocrats_pol_str_mult = 0.3
+		country_legitimacy_base_add = 5
+		country_law_enactment_success_add = -0.05
+	}
+	possible = { collective_governance_is_golden = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_golden = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_collective_cantonal_assembly = {
+	allowed_laws = { law_direct_democracy }
+	modifier = {
+		political_movement_pop_attraction_mult = 0.5
+		political_movement_radicalism_add = 0.25
+		political_movement_radicalism_from_enactment_approval_mult = -0.75
+		political_movement_radicalism_from_enactment_disapproval_mult = -0.75
+		country_legitimacy_govt_total_votes_add = 30
+		state_political_strength_from_wealth_mult = -0.25
+		country_law_enactment_success_add = -0.15
+		country_support_separatism_resistance_mult = 0.1
+	}
+	possible = { collective_governance_is_cantonal = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = COLLECTIVE_GOVERNANCE_TT_REPEAL
+			NOT = { collective_governance_is_cantonal = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+# Crown and Algorithm: halves the doubled swing Algorithmic Governance gives living
+# standards; algorithmic_mandate_value halves the mandate beside it.
+amendment_crown_and_algorithm = {
+	allowed_laws = { law_algorithmic_governance }
+	modifier = {
+		state_radicals_and_loyalists_from_sol_change_mult = -0.5
+	}
+	possible = { te_law_variant_crown_and_algorithm = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_law_variant_crown_and_algorithm = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+# The Code of the Warrior, by culture. On top of Traditional Rules of War (morale loss
+# -5%, experience +25%) each comes to morale loss -10%, experience +10%.
+amendment_warrior_code_bushido = {
+	allowed_laws = { law_traditional_rules_of_war }
+	modifier = {
+		unit_morale_loss_mult = -0.05
+		unit_experience_gain_mult = -0.15
+		country_radicals_from_conquest_mult = -0.05
+	}
+	possible = { te_warrior_code_bushido = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_warrior_code_bushido = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_warrior_code_kshatriya = {
+	allowed_laws = { law_traditional_rules_of_war }
+	modifier = {
+		unit_morale_loss_mult = -0.05
+		unit_experience_gain_mult = -0.15
+		country_radicals_from_conquest_mult = -0.05
+	}
+	possible = { te_warrior_code_kshatriya = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_warrior_code_kshatriya = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_warrior_code_furusiyya = {
+	allowed_laws = { law_traditional_rules_of_war }
+	modifier = {
+		unit_morale_loss_mult = -0.05
+		unit_experience_gain_mult = -0.15
+		country_radicals_from_conquest_mult = -0.05
+	}
+	possible = { te_warrior_code_furusiyya = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_warrior_code_furusiyya = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_warrior_code_pashtunwali = {
+	allowed_laws = { law_traditional_rules_of_war }
+	modifier = {
+		unit_morale_loss_mult = -0.05
+		unit_experience_gain_mult = -0.15
+		country_radicals_from_conquest_mult = -0.05
+	}
+	possible = { te_warrior_code_pashtunwali = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_warrior_code_pashtunwali = yes }
+		}
+	}
+	amendment_activism_multiplier = 0
+}
+
+amendment_warrior_code_adyghe = {
+	allowed_laws = { law_traditional_rules_of_war }
+	modifier = {
+		unit_morale_loss_mult = -0.05
+		unit_experience_gain_mult = -0.15
+		country_radicals_from_conquest_mult = -0.05
+	}
+	possible = { te_warrior_code_adyghe = yes }
+	would_sponsor = { always = no }
+	ai_will_revoke = { always = no }
+	can_repeal = {
+		custom_tooltip = {
+			text = TE_LAW_VARIANT_TT_REPEAL
+			NOT = { te_warrior_code_adyghe = yes }
 		}
 	}
 	amendment_activism_multiplier = 0

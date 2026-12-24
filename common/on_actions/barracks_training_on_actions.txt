@@ -29,6 +29,18 @@ te_barracks_doctrine_country_pulse = {
 				multiplier = var:te_commissar_battalion_share
 			}
 		}
+		remove_modifier = te_regimental_chaplains_ministry
+		if = {
+			limit = { modifier:country_chaplain_battalions_add > 0 }
+			set_variable = {
+				name = te_chaplain_battalion_share
+				value = te_chaplain_battalion_share_value
+			}
+			add_modifier = {
+				name = te_regimental_chaplains_ministry
+				multiplier = var:te_chaplain_battalion_share
+			}
+		}
 	}
 }
 
