@@ -1,0 +1,13 @@
+tag,name,kind,base,men,mix,ships,raised,commander,sources,note
+BHT,Armed Forces,army,DELHI,1450,armor=12;artillery=18;aircraft=8,,BIHAR=10;AWADH=8;MADRAS=8;AGRA=6;WEST_BENGAL=6;BOMBAY=6;CENTRAL_PROVINCES=5;HYDERABAD=5;CIRCARS=4;RAJPUTANA=4;HILL_PUNJAB=4;GUJARAT=4;TRAVANCORE=3;ORISSA=3;ASSAM=3;MALWA=3;MYSORE=2;BUNDELKHAND=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+IDN,Armed Forces,army,WEST_JAVA,400,armor=12;artillery=18;aircraft=8,,CENTRAL_JAVA=10;EAST_JAVA=9;WEST_JAVA=8;CELEBES=3;ACEH=3;SUNDA_ISLANDS=2;SOUTH_SUMATRA=2;NORTH_SUMATRA=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+BUR,Armed Forces,army,MANDALAY,130,artillery=15,,PEGU=10;MANDALAY=10;KACHIN=4;TENASSERIM=4;SHAN_STATES=3,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+PHI,Armed Forces,army,LUZON,140,artillery=15,,LUZON=10;VISAYAS=7;MINDANAO=3,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+MLY,Armed Forces,army,MALAYA,110,armor=12;artillery=18;aircraft=8,,MALAYA=10;NORTH_BORNEO=2;TENASSERIM=1,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+SGP,Armed Forces,army,MALAYA,51,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+BGD,Armed Forces,army,EAST_BENGAL,170,artillery=15,,EAST_BENGAL=10,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+CEY,Armed Forces,army,CEYLON,130,armor=12;artillery=18;aircraft=8,,CEYLON=10,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+AST,Armed Forces,army,NEW_SOUTH_WALES,58,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+NZL,Armed Forces,army,NORTH_ISLAND,9,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+ARK,Armed Forces,army,ARAKAN,35,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+UWS,Armed Forces,army,SHAN_STATES,30,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"

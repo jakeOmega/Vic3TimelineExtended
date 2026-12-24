@@ -379,7 +379,7 @@ def early_laws() -> list[tuple[str, str]]:
 def checks(rulers: dict[str, str]) -> str:
     """Scripted effects that put back the rulers the game replaced, and that log rulers and laws it did not keep."""
     lines = [STAMP, "", "# As the campaign opens: the table's rulers, wherever the game has put another person in the post",
-             "te_late_start_restore_rulers = {"]
+             "te_modern_start_restore_rulers = {"]
     for tag, template in sorted(rulers.items()):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {", "\t\t\tlimit = {",
                   f"\t\t\t\tNOT = {{ ruler ?= {{ has_template = {template} }} }}",
@@ -388,7 +388,7 @@ def checks(rulers: dict[str, str]) -> str:
                   "\t\t\t\tset_character_as_ruler = yes", "\t\t\t}",
                   f'\t\t\tdebug_log = "TE_LATE_START ruler put back {tag}"', "\t\t}", "\t}"]
     lines += ["}", "", "# A month in: who is not in the post. A death or a vote can be the reason",
-              "te_late_start_log_rulers = {"]
+              "te_modern_start_log_rulers = {"]
     for tag, template in sorted(rulers.items()):
         lines += [f"\tc:{tag} ?= {{", "\t\tif = {",
                   f"\t\t\tlimit = {{ NOT = {{ ruler ?= {{ has_template = {template} }} }} }}",
@@ -396,7 +396,7 @@ def checks(rulers: dict[str, str]) -> str:
                   "\t\t\tif = {", f"\t\t\t\tlimit = {{ any_scope_character = {{ has_template = {template} }} }}",
                   f'\t\t\t\tdebug_log = "TE_LATE_START ruler still alive {tag}"', "\t\t\t}", "\t\t}", "\t}"]
     lines += ["}", "", "# A month in: the laws given before their technology, which the game warns of and should keep",
-              "te_late_start_log_laws = {"]
+              "te_modern_start_log_laws = {"]
     early: dict[str, list[str]] = defaultdict(list)
     for tag, law in early_laws():
         early[tag].append(law)
@@ -407,7 +407,7 @@ def checks(rulers: dict[str, str]) -> str:
                       f'\t\t\tdebug_log = "TE_LATE_START law lost {tag} {law}"', "\t\t}"]
         lines.append("\t}")
     lines += ["}", "", "# At the start and a month in: whether the largest garrisons have a level of barracks for each battalion",
-              "te_late_start_log_barracks = {"]
+              "te_modern_start_log_barracks = {"]
     for (tag, state), n in sorted(wanted_barracks().items(), key=lambda entry: (-entry[1], entry[0]))[:10]:
         lines += [f"\ts:STATE_{state}.region_state:{tag} ?= {{", "\t\tif = {",
                   f"\t\t\tlimit = {{ has_building = building_barrack b:building_barrack.level = {n} }}",
@@ -423,7 +423,7 @@ def outputs() -> dict[Path, str]:
     common = ROOT / "common"
 
     def name(text: str) -> str:
-        found_key = f"te_late_start_{key(text)}"
+        found_key = f"te_modern_start_{key(text)}"
         while names.setdefault(found_key, text) != text:        # José and Jose
             found_key += "_2"
         return found_key
@@ -441,7 +441,7 @@ def outputs() -> dict[Path, str]:
                 bases[row["tag"], row["commander"]] = row["base"]
         for row in leaders:
             tag, roles = row["tag"], build_map.tags(row["roles"])
-            template = f"te_late_start_{tag}_{key(row['first'] + ' ' + row['last'])}"
+            template = f"te_modern_start_{tag}_{key(row['first'] + ' ' + row['last'])}"
             leads = (tag, row["last"]) if {"general", "admiral"} & set(roles) else None
             if leads:
                 made[leads] = template
@@ -473,17 +473,17 @@ def outputs() -> dict[Path, str]:
             if leads not in bases:
                 characters[tag].append(f"\t\tcreate_character = {{ template = {template} }}")
         if leaders:
-            found[common / "character_templates" / f"te_late_start_{group}.txt"] = "\n".join([*templates, ""])
+            found[common / "character_templates" / f"te_modern_start_{group}.txt"] = "\n".join([*templates, ""])
             lines = [STAMP, "CHARACTERS = {"]
             for tag, made_here in characters.items():
                 lines += [f"\tc:{tag} ?= {{", *made_here, "\t}"]
-            found[common / "history" / "characters" / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
+            found[common / "history" / "characters" / f"te_modern_start_{group}.txt"] = "\n".join([*lines, "}", ""])
         if not forces:
             continue
         lines, harbors = [STAMP, "MILITARY_FORMATIONS = {"], defaultdict(int)
         for i, row in enumerate(forces):
             tag = row["tag"]
-            scope = f"te_late_start_{tag}_{i}"
+            scope = f"te_modern_start_{tag}_{i}"
             lines += [f"\tc:{tag} ?= {{", "\t\tcreate_military_formation = {", f"\t\t\ttype = {row['kind']}",
                       f"\t\t\thq_region = sr:{regions()[row['base']]}", f"\t\t\tname = {name(row['name'])}"]
             if row["kind"] == "army":
@@ -507,7 +507,7 @@ def outputs() -> dict[Path, str]:
                 lines += [f"\t\tcreate_character = {{ template = {made[tag, row['commander']]} save_scope_as = {scope}_commander }}",
                           f"\t\tscope:{scope}_commander = {{ transfer_to_formation = scope:{scope} }}"]
             lines.append("\t}")
-        found[common / "history" / "military_formations" / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
+        found[common / "history" / "military_formations" / f"te_modern_start_{group}.txt"] = "\n".join([*lines, "}", ""])
         # An army's battalions bring their barracks with them: vanilla never gives a state both. Naval bases it writes out
         lines = [STAMP, "BUILDINGS = {"]
         for (state, tag), levels in sorted(harbors.items()):
@@ -516,18 +516,18 @@ def outputs() -> dict[Path, str]:
                       f'\t\t\t\tadd_ownership = {{ country = {{ country = "c:{tag}" levels = {levels} }} }}',
                       "\t\t\t\treserves = 1", '\t\t\t\tactivate_production_methods = { "pm_simple_sailor_recruitment" }',
                       "\t\t\t}", "\t\t}", "\t}"]
-        found[common / "history" / "buildings" / f"te_late_start_{group}_forces.txt"] = "\n".join([*lines, "}", ""])
+        found[common / "history" / "buildings" / f"te_modern_start_{group}_forces.txt"] = "\n".join([*lines, "}", ""])
     lines = [STAMP, "# The design each country starts with for these types. The game has no effect that makes a design for one country",
              "# A slot left out takes its medium module. The names of the designs are the game's own"]
     for ship, slots in ship_designs().items():
         lines += ["", f"INJECT:ship_type_{ship} = {{", "\tdefault_modifications = {",
                   *(f"\t\tship_mod_slot_{slot} = {module}" for slot, module in slots.items()), "\t}", "}"]
-    found[common / "ship_types" / "zz_te_late_start_designs.txt"] = "\n".join([*lines, ""])
+    found[common / "ship_types" / "zz_te_modern_start_designs.txt"] = "\n".join([*lines, ""])
     if rulers:
-        found[common / "scripted_effects" / "te_late_start_checks.txt"] = checks(rulers)
+        found[common / "scripted_effects" / "te_modern_start_checks.txt"] = checks(rulers)
     if names:
         lines = ["l_english:", f" {STAMP}", *(f' {k}:0 "{v}"' for k, v in sorted(names.items()))]
-        found[ROOT / "localization" / "english" / "te_late_start_people_l_english.yml"] = "\n".join([*lines, ""])
+        found[ROOT / "localization" / "english" / "te_modern_start_people_l_english.yml"] = "\n".join([*lines, ""])
     return found
 
 

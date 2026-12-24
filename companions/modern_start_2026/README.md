@@ -1,15 +1,28 @@
-# 2026 start (companion mod): phase 0
+# 2026 start (companion mod): phase 2, a rough world
 
-A separate mod, switched on in the playset **after** Vic3TimelineExtended. It will open the campaign on January 1, 2026. So
-far it is a test on the 1836 map, not a start to play:
+A separate mod, switched on in the playset **after** Vic3TimelineExtended. It opens the campaign on January 1, 2026. This is
+a skeleton to load and test, not yet a start to play: nobody holds office by name, most laws and technology are first drafts,
+and the economy has not been tuned in the game.
 
-- `common/defines/zz_te_modern_start_defines.txt` moves the date.
-- `common/history/power_blocs` and `treaties` stand in for the EU and NATO: France leads a trade league with one currency
-  over Belgium, the Netherlands and Sardinia, and the United States and Britain have defense treaties with its members.
-- `common/on_actions/zz_te_modern_start_on_actions.txt` gives the bloc fiat money, has the members adopt the currency in
-  February, and writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log`: three as the campaign opens, one in
-  February and three in April 2026.
+What is in it:
 
-`tools/` holds copies of the 1946 start's tools with their paths changed. Their dates, limits and tables are still those of
-1946, and most need `data/`, which phase 1 starts. [docs/economy_trial.md](docs/economy_trial.md) has the first results
-of the economy model.
+- **Map:** 202 countries by who controlled the land that day, with claims ([docs/map_method.md](docs/map_method.md)).
+- **Governments, laws, technology:** `data/nations/`, drafted from nine kinds of government in `data/law_profiles.csv`, with
+  technology by income. From memory, to be checked country by country.
+- **People and buildings:** `data/economy/`. Country totals are the UN's for 2026 and incomes the IMF's; how people spread
+  within a country follows the 1946 start. Oil and gold are from memory.
+- **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.
+- **EU and NATO:** a trade league of 27 led by Germany, whose euro members adopt the shared currency in February, and a
+  defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
+- **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
+- **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
+  content of the 1800s, with `common/journal_entries/`.
+
+`common/on_actions/zz_te_modern_start_on_actions.txt` writes `TE_SELF_CHECK` lines named `modern_start_*` to `debug.log` (seven
+as the campaign opens, one in February, three in April 2026) and a census of every country each month of the first year
+(`TE_MODERN_START census`).
+
+The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
+`build_map.py`, `build_nations.py`, `build_people.py`, `build_economy.py` (about four minutes, on eight processes).
+`VIC3_BASE_GAME` names the game's folder. The tools for companies, services, money, ages and war damage are still copies of the
+1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.

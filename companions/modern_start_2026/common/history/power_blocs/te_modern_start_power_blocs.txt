@@ -1,16 +1,39 @@
-﻿# PHASE 0 TEST, on the 1836 map: does a bloc with one currency work beside defense treaties with a country outside it?
-# France stands for the leader of the EU. The real blocs replace this in phase 1.
+﻿# The European Union: 27 members, led by Germany as the largest economy. A shared market and currency need a bloc; NATO is
+# treaties, because a country can join only one bloc.
 POWER_BLOCS = {
-	c:FRA ?= {
+	c:GER ?= {
 		create_power_bloc = {
-			name = ZOLLVEREIN
+			name = te_modern_start_eu
 			map_color = { 0 51 153 }
 			founding_date = 1993.11.1 # the Maastricht Treaty
 			identity = identity_trade_league
 			principle = principle_internal_trade_1
+			member = c:FRA
+			member = c:AUS
 			member = c:BEL
+			member = c:BUL
+			member = c:CRO
+			member = c:CYP
+			member = c:CZE
+			member = c:DEN
+			member = c:EST
+			member = c:FIN
+			member = c:GRE
+			member = c:HUN
+			member = c:IRE
+			member = c:ITA
+			member = c:LAT
+			member = c:LIT
+			member = c:LUX
+			member = c:MLT
 			member = c:NET
-			member = c:SAR
+			member = c:POL
+			member = c:POR
+			member = c:ROM
+			member = c:SLV
+			member = c:SLO
+			member = c:SPA
+			member = c:SWE
 		}
 		if = {
 			limit = { has_dlc_feature = power_bloc_features }

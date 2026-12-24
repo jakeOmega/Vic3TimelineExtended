@@ -167,8 +167,8 @@ def nation_problems(row: dict[str, str]) -> list[str]:
     if unknown:
         return [f"no such law or technology: {', '.join(unknown)}"]
     for category in CATEGORIES:
-        if not re.fullmatch(r"[1-6](\.\d)?", row[category]):
-            return [f"{category} level {row[category]!r} isn't a number from 1 to 6.9"]
+        if not re.fullmatch(r"([1-9]|1[0-3])(\.\d)?", row[category]):
+            return [f"{category} level {row[category]!r} isn't a number from 1 to 13.9"]
     found = law_problems(nation_laws(row)) + place_problems(row["tag"], nation_laws(row))
     known = nation_techs(row)
     for tech in sorted(known):
@@ -178,8 +178,8 @@ def nation_problems(row: dict[str, str]) -> list[str]:
     found += [f"no interest group {i!r}" for i in build_map.tags(row["ruling"]) if i not in INTEREST_GROUPS]
     if not row["ruling"]:
         found.append("no ruling interest group")
-    if row["election"] and not re.fullmatch(r"19(4[6-9]|5\d)\.\d+\.\d+", row["election"]):
-        found.append(f"election {row['election']!r} isn't a date after the start, as 1948.11.2")
+    if row["election"] and not re.fullmatch(r"20(2[6-9]|3\d)\.\d+\.\d+", row["election"]):
+        found.append(f"election {row['election']!r} isn't a date after the start, as 2028.11.7")
     return found
 
 
@@ -275,7 +275,7 @@ def render(group: str) -> str:
         if row["tag"] in capitals():
             lines.append(f"\t\tset_capital = STATE_{capitals()[row['tag']]}")
         known = nation_techs(row)
-        eras = [e for e in range(1, 7) if {t for t, (era, _, _) in technologies().items() if era == e} <= known]
+        eras = [e for e in range(1, 14) if {t for t, (era, _, _) in technologies().items() if era == e} <= known]
         lines += [f"\t\tadd_era_researched = era_{e}" for e in eras]
         lines += [f"\t\tadd_technology_researched = {t}" for t in technologies()
                   if t in known and technologies()[t][0] not in eras]
@@ -291,7 +291,7 @@ def render(group: str) -> str:
 
 def outputs() -> dict[Path, str]:
     folder = ROOT / "common" / "history" / "countries"
-    return {folder / f"te_late_start_{g}.txt": render(g) for g in GROUPS if read_rows("nations", g)}
+    return {folder / f"te_modern_start_{g}.txt": render(g) for g in GROUPS if read_rows("nations", g)}
 
 
 def report() -> None:
@@ -315,8 +315,8 @@ def show(tag: str) -> None:
                     print(f"{lawgroup.removeprefix('lawgroup_')}: {law.removeprefix('law_')}")
                 known = nation_techs(row)
                 for category in CATEGORIES:
-                    late = [t for e in (5, 6, 7) for t in era_order(category, e)]
-                    print(f"{category}, eras 5 to 7: has {', '.join(t for t in late if t in known) or 'none'}")
+                    late = [t for e in (8, 9, 10) for t in era_order(category, e)]
+                    print(f"{category}, eras 8 to 10: has {', '.join(t for t in late if t in known) or 'none'}")
 
 
 def main(argv: list[str]) -> int:

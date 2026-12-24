@@ -1,0 +1,11 @@
+tag,name,kind,base,men,mix,ships,raised,commander,sources,note
+CHI,Armed Forces,army,BEIJING,2000,armor=12;artillery=18;aircraft=8,,SHANDONG=10;HENAN=9;CHONGQING=8;HUNAN=6;ZHILI=6;SICHUAN=5;JIANGSU=5;ZHEJIANG=5;GUANGDONG=4;NORTHERN_ANHUI=4;GUANGXI=4;SHENGJING=4;BEIJING=4;YUNNAN=4;SHAOZHOU=3;XIAN=3;SUZHOU=3;JIANGXI=3;GUIZHOU=3;WESTERN_HUBEI=3;SHANXI=3;SOUTHERN_MANCHURIA=3;FUJIAN=3;EASTERN_HUBEI=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+NKO,Armed Forces,army,PYONGYANG,1200,armor=12;artillery=18;aircraft=8,,PYONGYANG=10;SARIWON=5;SEOUL=2,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+SKO,Armed Forces,army,SEOUL,480,armor=12;artillery=18;aircraft=8,,YANGHO=10;BUSAN=8;SEOUL=6,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+VNM,Armed Forces,army,TONKIN,450,armor=12;artillery=18;aircraft=8,,TONKIN=10;MEKONG=8;ANNAM=6,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+JAP,Armed Forces,army,KANTO,240,armor=12;artillery=18;aircraft=8,,KANTO=10;KYUSHU=7;TOKAI=6;TOHOKU=6;KANSAI=5;HOKUSHINETSU=5,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+TWN,Armed Forces,army,FORMOSA,170,armor=12;artillery=18;aircraft=8,,FORMOSA=10,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+SIA,Armed Forces,army,BANGKOK,360,armor=12;artillery=18;aircraft=8,,NAKHON_RATCHASIMA=10;BANGKOK=7;CHIANG_MAI=5;TENASSERIM=5,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+CAM,Armed Forces,army,CAMBODIA,120,artillery=15,,CAMBODIA=10,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+LAO,Armed Forces,army,LAOS,29,artillery=15,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"
+MGL,Armed Forces,army,URGA,10,armor=12;artillery=18;aircraft=8,,,,,"Men under arms at the start of 2026, a round figure from memory, to be checked"

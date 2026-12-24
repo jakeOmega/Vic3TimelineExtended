@@ -31,9 +31,9 @@ UNTIL = "1948.1.1"              # when price and credit controls end, unless the
 ENDS = {"steady": 1, "reform": 2, "crisis": 3}
 DOLLARS = "dollars"             # in `peg`: the country uses the dollar itself
 # {anchor: (the treaty's name, the day it dates from, how many years it binds)}
-AREAS = {"GBR": ("te_late_start_treaty_sterling_area", "1939.9.3", 15),
-         "USA": ("te_late_start_treaty_dollar_peg", "1945.12.27", 10),
-         "FRA": ("te_late_start_treaty_franc_zone", "1945.12.26", 10)}
+AREAS = {"GBR": ("te_modern_start_treaty_sterling_area", "1939.9.3", 15),
+         "USA": ("te_modern_start_treaty_dollar_peg", "1945.12.27", 10),
+         "FRA": ("te_modern_start_treaty_franc_zone", "1945.12.26", 10)}
 LOG = re.compile(r"TE_LATE_START money ([^|]+?) \| ([A-Z0-9]{3}) (.*)")
 
 
@@ -116,7 +116,7 @@ def render_start() -> str:
             values["te_mon_dollarised"] = 1
             values["te_mon_dollarised_quiet_months"] = 0        # the main mod counts on from it
         if row["end"] in ("reform", "crisis"):
-            # Holds the main mod's own hyperinflation crisis back until the date, which te_late_start_end_controls keeps
+            # Holds the main mod's own hyperinflation crisis back until the date, which te_modern_start_end_controls keeps
             end = controls_end(row)
             values["te_mon_hyper_cooldown"] = (end.year - START.year) * 12 + end.month - START.month + 3
         lines += [f"\tc:{tag} ?= {{",
@@ -141,18 +141,18 @@ def render_controls() -> str:
     lines = [STAMP, "",
              "# As the campaign opens: how many days each country's price and credit controls last, the rate its bank holds until",
              "# then, and what ends them: 1 prices settle, 2 a new currency, 3 the main mod's hyperinflation crisis.",
-             "te_late_start_all_controls = {"]
+             "te_modern_start_all_controls = {"]
     for tag, row in rows().items():
         if row["peg"] != DOLLARS:
-            lines.append(f"\tte_late_start_controls = {{ TAG = {tag} DAYS = {(controls_end(row) - START).days} "
+            lines.append(f"\tte_modern_start_controls = {{ TAG = {tag} DAYS = {(controls_end(row) - START).days} "
                          f"RATE = {float(row['rate']):g} END = {ENDS[row['end'] or 'steady']} }}")
     return "\n".join([*lines, "}", ""])
 
 
 def outputs() -> dict[Path, str]:
-    return {HISTORY / "countries" / "zz_te_late_start_money.txt": render_start(),
-            HISTORY / "treaties" / "te_late_start_money_treaties.txt": render_pegs(),
-            HISTORY.parent / "scripted_effects" / "te_late_start_money_controls.txt": render_controls()}
+    return {HISTORY / "countries" / "zz_te_modern_start_money.txt": render_start(),
+            HISTORY / "treaties" / "te_modern_start_money_treaties.txt": render_pegs(),
+            HISTORY.parent / "scripted_effects" / "te_modern_start_money_controls.txt": render_controls()}
 
 
 def report() -> None:
@@ -163,7 +163,7 @@ def report() -> None:
 
 
 def read_logs(paths: list[str]) -> dict[str, list[tuple[str, dict[str, float]]]]:
-    """{country: [(date, its figures)]}, as te_late_start_log_money prints them."""
+    """{country: [(date, its figures)]}, as te_modern_start_log_money prints them."""
     found = defaultdict(list)
     for path in paths:
         for day, tag, text in LOG.findall(Path(path).read_text(encoding="utf-8", errors="replace")):

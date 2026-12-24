@@ -173,7 +173,7 @@ def commanders() -> Counter:
     """{country: bureaucracy its named generals and admirals use}: 10 for the lowest rank, and 5 more for each above."""
     found: Counter = Counter()
     for path in sorted((HISTORY.parent / "character_templates").glob("*.txt")):
-        for tag, inside in re.findall(r"^te_late_start_([A-Z]{3})_\w+ = \{(.*?)^\}", path.read_text(encoding="utf-8-sig"),
+        for tag, inside in re.findall(r"^te_modern_start_([A-Z]{3})_\w+ = \{(.*?)^\}", path.read_text(encoding="utf-8-sig"),
                                       flags=re.M | re.S):
             if match := re.search(r"commander_rank_(\d)", inside):
                 found[tag] += 5 + 5 * int(match[1])
@@ -298,18 +298,18 @@ def render_treasuries() -> str:
     lines = [STAMP, "",
              "# As the campaign opens: each country's debt as a share of what it may borrow, or its gold as a share of what it may",
              "# hold. A country left out keeps the game's own start, a quarter of the gold and no debt.",
-             "te_late_start_treasuries = {"]
+             "te_modern_start_treasuries = {"]
     for tag, row in rows().items():
         if row["treasury"]:
             share = int(row["treasury"]) / 100
             limit = "credit" if share < 0 else "gold_reserves_limit"
-            lines.append(f"\tte_late_start_treasury = {{ TAG = {tag} LIMIT = {limit} SHARE = {share:g} }}")
+            lines.append(f"\tte_modern_start_treasury = {{ TAG = {tag} LIMIT = {limit} SHARE = {share:g} }}")
     return "\n".join([*lines, "}", ""])
 
 
 def outputs() -> dict[Path, str]:
-    return {HISTORY / "countries" / "zz_te_late_start_services.txt": render_levels(),
-            HISTORY.parent / "scripted_effects" / "te_late_start_treasuries.txt": render_treasuries()}
+    return {HISTORY / "countries" / "zz_te_modern_start_services.txt": render_levels(),
+            HISTORY.parent / "scripted_effects" / "te_modern_start_treasuries.txt": render_treasuries()}
 
 
 def report(tags: list[str]) -> None:
@@ -323,7 +323,7 @@ def report(tags: list[str]) -> None:
 
 
 def read_logs(paths: list[str]) -> dict[str, list[tuple[str, dict[str, float]]]]:
-    """{country: [(date, its figures)]}, as te_late_start_log_budgets prints them."""
+    """{country: [(date, its figures)]}, as te_modern_start_log_budgets prints them."""
     found = defaultdict(list)
     for path in paths:
         for date, tag, text in LOG.findall(Path(path).read_text(encoding="utf-8", errors="replace")):

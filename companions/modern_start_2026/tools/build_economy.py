@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import math
+import os
 import re
 import sys
 from collections import defaultdict
@@ -18,10 +19,13 @@ from dataclasses import dataclass, field, replace
 from functools import cache
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import linprog
-from scipy.sparse import csr_matrix, hstack, identity, lil_matrix, vstack
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")      # one thread a worker: 32 workers with 32 each ran a 48 GB PC out of memory
 
+import numpy as np  # noqa: E402
+from scipy.optimize import linprog  # noqa: E402
+from scipy.sparse import csr_matrix, hstack, identity, lil_matrix, vstack  # noqa: E402
+
+WORKERS = 8                 # processes that balance countries side by side
 ROOM = 0.9                  # the part of its farmers a state's land has room for as subsistence farmers, at least
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -388,7 +392,7 @@ class Territory:
 
 
 def land_of(state: str) -> float:
-    """The arable land of a state region as the buildings go up. The game adds what te_late_start_farmland gives and what
+    """The arable land of a state region as the buildings go up. The game adds what te_modern_start_farmland gives and what
     technology opens up only once the campaign starts, and until then takes no farm past the map's own land."""
     return regions()[state]["arable"]
 
@@ -878,7 +882,7 @@ def world() -> tuple[list[Territory], dict, dict, dict]:
 
     for t in places:
         t.rich = t.landlords
-    with ProcessPoolExecutor() as pool:
+    with ProcessPoolExecutor(min(WORKERS, os.cpu_count() or 1)) as pool:
         balance({})
         for t in places:
             at_scale(t)
@@ -1113,7 +1117,7 @@ def power_on(places: list[Territory], sites: dict[tuple[str, str], list[Site]]) 
                 group = next(g for g in plain(game()["Buildings"][site.building], "production_method_groups")
                              if name in plain(game()["PM Groups"][g], "production_methods"))
                 wanted[tag][f"{site.building} {group}"][name].add(state)
-    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run", "te_late_start_power_on = {"]
+    lines = ["# Global scope: puts back the methods that need electricity, once the power plants have run", "te_modern_start_power_on = {"]
     for tag, groups in sorted(wanted.items()):
         lines.append(f"\tc:{tag} ?= {{")
         apart: dict[str, list[tuple[str, str]]] = defaultdict(list)
@@ -1213,7 +1217,7 @@ def free_land(zone: Territory, state: str, people: float, sites: list[Site]) -> 
 
 
 def more_land(acres: dict[str, tuple[float, float]]) -> dict[str, int]:
-    """What te_late_start_farmland adds: farmland(), or more where the buildings left too many people without work. A
+    """What te_modern_start_farmland adds: farmland(), or more where the buildings left too many people without work. A
     country with a small part of a crowded state gets enough for it up to two and a half times what all there need."""
     found = {s: max(farmland().get(s, 0), math.ceil(min(2.5 * total, max(total, one)) - regions()[s]["arable"]))
              for s, (total, one) in sorted(acres.items())}
@@ -1250,7 +1254,7 @@ def outputs() -> dict[Path, str]:
                     people[area[s]][s].append(f"\t\t\tcreate_pop = {{ culture = {culture}{faith} size = {size} }}")
             people[area[s]][s].append("\t\t}")
             read = part_of[s].literacy
-            wealth[area[s]][s].append(f"{head} te_late_start_people = {{ WEALTH = {part_of[s].wealth:.0f} LITERACY = {read:.2f} }} }}")
+            wealth[area[s]][s].append(f"{head} te_modern_start_people = {{ WEALTH = {part_of[s].wealth:.0f} LITERACY = {read:.2f} }} }}")
             if houses.get(tag) and s == center[tag]:
                 kinds = ways("building_trade_center", zone.techs, zone.laws, zone.income)
                 sites[s].append(Site("building_trade_center", houses[tag], kinds[-1].methods))
@@ -1289,13 +1293,13 @@ def outputs() -> dict[Path, str]:
             lines = [STAMP, f"{word} = {{"]
             for s, inner in sorted(made[group].items()):
                 lines += [f"\ts:STATE_{s} = {{", *inner, "\t}"]
-            found[history / folder / f"te_late_start_{group}.txt"] = "\n".join([*lines, "}", ""])
-    found[history / "production_methods" / "te_late_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
+            found[history / folder / f"te_modern_start_{group}.txt"] = "\n".join([*lines, "}", ""])
+    found[history / "production_methods" / "te_modern_start_towns.txt"] = "\n".join([STAMP, "PRODUCTION_METHODS = {", *towns, "}", ""])
     lines = [STAMP, "", "# Land for the states whose farmers have multiplied since 1836. Before the land technology adds",
-             "te_late_start_add_farmland = {",
+             "te_modern_start_add_farmland = {",
              *(f"\ts:STATE_{s} = {{ add_arable_land = {n} }}" for s, n in more_land(acres).items()), "}", ""]
-    found[ROOT / "common" / "scripted_effects" / "te_late_start_farmland.txt"] = "\n".join(lines)
-    found[ROOT / "common" / "scripted_effects" / "te_late_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
+    found[ROOT / "common" / "scripted_effects" / "te_modern_start_farmland.txt"] = "\n".join(lines)
+    found[ROOT / "common" / "scripted_effects" / "te_modern_start_power.txt"] = "\n".join([STAMP, "", *power_on(places, everything)])
     return build_companies.hand_over(found)
 
 

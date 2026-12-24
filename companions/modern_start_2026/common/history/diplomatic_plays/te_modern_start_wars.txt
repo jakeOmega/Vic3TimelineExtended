@@ -1,0 +1,29 @@
+﻿# The wars under way on January 1, 2026. Ukraine's goal is the land it claims back; Sudan's two governments each want the other gone.
+DIPLOMATIC_PLAYS = {
+	c:RUS ?= {
+		create_diplomatic_play = {
+			target_state = s:STATE_TAURIDA.region_state:UKR
+			war = yes
+			type = dp_conquer_state
+			add_war_goal = {
+				holder = c:UKR
+				type = return_state
+				target_state = s:STATE_TAURIDA.region_state:RUS
+				primary_demand = yes
+			}
+		}
+	}
+	c:SUD ?= {
+		create_diplomatic_play = {
+			target_state = c:RSF.capital
+			war = yes
+			type = dp_annex_war
+			add_war_goal = {
+				holder = c:RSF
+				type = annex_country
+				target_country = c:SUD
+				primary_demand = yes
+			}
+		}
+	}
+}

@@ -203,7 +203,7 @@ def problems() -> list[str]:
 # ---- the game files -------------------------------------------------------------------------------------------------
 
 def template(row: dict[str, str]) -> str:
-    return f"te_late_start_lum_{build_people.key(row['first'] + ' ' + row['last'])}"
+    return f"te_modern_start_lum_{build_people.key(row['first'] + ' ' + row['last'])}"
 
 
 def people() -> tuple[str, str]:
@@ -230,17 +230,17 @@ NOBEL = {"tag": "SWE", "state": "SVEALAND", "first": "Alfred", "last": "Nobel", 
 
 def luminary_lines() -> list[str]:
     lines = ["# No scope. The real people of January 1946. Each made their name in the month SINCE (te_history_month_index).",
-             "te_late_start_luminaries = {"]
+             "te_modern_start_luminaries = {"]
     prizes: dict[str, int] = {}
     for row in table("luminaries"):
         lines.append(f"\tte_lum_real = {{ TAG = {row['tag']} STATE = STATE_{row['state']} WHO = {template(row)} "
                      f"JOB = {JOBS[row['job']]} SINCE = {month(row['since'])} }}")
         if row["laureate"]:
-            lines.append(f"\tte_late_start_laureate = yes # {row['laureate']}")
+            lines.append(f"\tte_modern_start_laureate = yes # {row['laureate']}")
             if JOBS[row["job"]] < 10:
                 prizes[row["tag"]] = prizes.get(row["tag"], 0) + 1
         if JOBS[row["job"]] > 30:
-            lines.append(f"\tte_late_start_fame = {{ MONTH = {month(row['since'])} }}")
+            lines.append(f"\tte_modern_start_fame = {{ MONTH = {month(row['since'])} }}")
         if row["last"] in {r["winner"] for r in table("events")}:
             lines.append(f"\tscope:te_lum_new ?= {{ save_scope_as = {template(row)} }}")
     lines.append("\t# How many of its scientists hold the prize, at most two: a third opens the Home of Laureates")
@@ -252,29 +252,29 @@ def event_lines() -> list[str]:
     lines = []
     for name, comment, prizes in (("hosts", "Who held the Fair, the Games and the Cup before the war", False),
                                   ("prizes", "Who won the last prizes", True)):
-        lines += ["", f"# No scope. {comment}, oldest first.", f"te_late_start_past_{name} = {{"]
+        lines += ["", f"# No scope. {comment}, oldest first.", f"te_modern_start_past_{name} = {{"]
         for row in sorted(table("events"), key=lambda r: r["year"]):
             code, year, tag = KINDS[row["kind"]], int(row["year"]), row["tag"]
             if (code > 3) != prizes:
                 continue
             args = f"TAG = {tag} CODE = {code} YEAR = {year} OUT = {row['how']}"
             if code < 4:
-                lines.append(f"\tte_late_start_past_host = {{ {args} E = {row['kind']} DAYS = {(year + HOSTED_YEARS - 1946) * 365} }}")
+                lines.append(f"\tte_modern_start_past_host = {{ {args} E = {row['kind']} DAYS = {(year + HOSTED_YEARS - 1946) * 365} }}")
             elif row["winner"]:
                 winner = next(r for r in table("luminaries") if r["last"] == row["winner"])
-                lines.append(f"\tte_late_start_past_prize = {{ {args} WHO = {template(winner)} }}")
+                lines.append(f"\tte_modern_start_past_prize = {{ {args} WHO = {template(winner)} }}")
             else:
-                lines.append(f"\tte_late_start_past_peace = {{ {args} }}")
+                lines.append(f"\tte_modern_start_past_peace = {{ {args} }}")
         lines.append("}")
     return lines
 
 
 def specialty_lines() -> list[str]:
     lines = ["", "# No scope. What each country is known for, and how well established that is (0 to 1).",
-             "te_late_start_specialties = {"]
+             "te_modern_start_specialties = {"]
     for row in table("specialties"):
         lines.append(f"\tc:{row['tag']} ?= {{")
-        lines += [f"\t\tte_late_start_specialty = {{ K = {name} EST = {n:g} }}"
+        lines += [f"\t\tte_modern_start_specialty = {{ K = {name} EST = {n:g} }}"
                   for name, n in build_people.amounts(row["specialties"]).items()]
         lines.append("\t}")
     return [*lines, "}"]
@@ -297,16 +297,16 @@ def main_mod_trophies() -> dict[str, dict[str, str]]:
 
 def monument_lines() -> list[str]:
     lines = ["", "# No scope. The landmarks of 1836 under their owners of 1946, those built since, and the sites dug by then.",
-             "te_late_start_landmarks = {"]
+             "te_modern_start_landmarks = {"]
     for row in monuments():
         if row["place"] != "stands":
             continue
         where = f"KEY = {row['key']} STATE = STATE_{row['state']} TAG = {row['tag']}"
         if heritage(row):  # first, because the seeding's own refresh would already open a contest
-            lines.append(f"\tte_late_start_landmark_heritage = {{ STATE = STATE_{row['state']} TAG = {row['tag']} }}")
+            lines.append(f"\tte_modern_start_landmark_heritage = {{ STATE = STATE_{row['state']} TAG = {row['tag']} }}")
         lines.append(f"\tgm_seed_landmark = {{ {where} DEDICATION = {row['dedication']} FORM = {row['form']} "
                      f"LEVEL = {row['level']} BUILT = {row['built']} }}")
-    lines += ["}", "", "# No scope. What stood in another country's capital or museum in January 1946.", "te_late_start_trophies = {"]
+    lines += ["}", "", "# No scope. What stood in another country's capital or museum in January 1946.", "te_modern_start_trophies = {"]
     for row in table("trophies"):
         facts = trophy_facts()[row["landmark"]]
         lines.append(f"\tgm_seed_trophy = {{ LANDMARK = {row['landmark']} ORIGIN = STATE_{row['origin']} ORIGIN_TAG = {row['origin_tag']} "
@@ -320,9 +320,9 @@ def outputs() -> dict[Path, str]:
     templates, names = people()
     effects = "\n".join([STAMP, *luminary_lines(), *event_lines(), *specialty_lines(), *monument_lines()])
     return {
-        ROOT / "common" / "character_templates" / "te_late_start_luminaries.txt": templates,
-        ROOT / "common" / "scripted_effects" / "te_late_start_culture_tables.txt": effects,
-        ROOT / "localization" / "english" / "te_late_start_luminaries_l_english.yml": names,
+        ROOT / "common" / "character_templates" / "te_modern_start_luminaries.txt": templates,
+        ROOT / "common" / "scripted_effects" / "te_modern_start_culture_tables.txt": effects,
+        ROOT / "localization" / "english" / "te_modern_start_luminaries_l_english.yml": names,
     }
 
 
