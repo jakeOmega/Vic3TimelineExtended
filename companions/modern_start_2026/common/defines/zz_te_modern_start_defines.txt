@@ -20,5 +20,5 @@ NAI = {
 NAI = {
 	# The AI founds no new blocs. In the second test game Mexico, Iran, Brazil, India and Vietnam each led a bloc of one by
 	# February 1, 2026. A define holds for the whole campaign: the main mod would need a switch to lift it after some years
-	MIN_RANK_TO_FORM_POWER_BLOC = 100			# vanilla 6
+	MIN_RANK_TO_FORM_POWER_BLOC = 8		# vanilla 6, a major power; a great power is 7
 }
