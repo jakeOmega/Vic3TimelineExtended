@@ -413,6 +413,7 @@ a recovery program, an airlift, a NATO and a West Germany.
 | Late summer 1948 | A Communist We Can Use | Money for Tito, if he has broken with Moscow |
 | April 1949 | An Attack on One | NATO, pacts with Britain and France, or neither |
 | May 1949 | West Germany or One Germany | West Germany, or an offer of one neutral Germany |
+| When a member turns Communist | Milk for the Comrades | Whether the recovery program still pays it. Asked once |
 | Spring 1949 | The Last Regiment | Leaving South Korea, with or without a pact |
 | After the Soviet bomb | Dust over the Pacific | A bigger bomb, a bigger army, or inspections |
 | If the north attacks | War in Korea | Fight, send arms, or stay out |
@@ -422,6 +423,9 @@ a recovery program, an airlift, a NATO and a West Germany.
 | After Stalin's death | The Morning Bulletin from Moscow | How to treat his successors |
 | Summer 1953 | Tanks in the Leipziger Strasse | How to answer the rising in East Germany |
 | October 1954 | Twelve Divisions | A sovereign West Germany, in NATO or outside it |
+
+If you leave the German zones, South Korea or West Germany as they are, you're asked
+once more two years later, and a second refusal is final.
 
 Founding NATO dissolves the Pan-American Union. NATO is a military bloc whose members
 can call each other to war when they are attacked, and it opens with two free
