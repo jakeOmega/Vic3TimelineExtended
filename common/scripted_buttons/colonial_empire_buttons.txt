@@ -150,6 +150,11 @@ ce_planned_decolonization = {
 			limit = { decol_support_received = yes }
 			multiply = decol_support_ai_release_factor
 		}
+		# Not in the first years of a later start (te_start_date_triggers.txt)
+		if = {
+			limit = { te_ai_may_free_whole_empire = no }
+			multiply = 0
+		}
 		# Not while a request is with our overlord, or for two years after it
 		# forbade one (decol_overlord_holds_releases, 2026-12-04)
 		if = {
@@ -159,11 +164,6 @@ ce_planned_decolonization = {
 		# Not through our own civil war while the empire holds (#1735)
 		if = {
 			limit = { colonial_ai_holds_colonies_in_civil_war = yes }
-			multiply = 0
-		}
-		# Not in the first years of a later start (te_start_date_triggers.txt)
-		if = {
-			limit = { te_ai_may_free_whole_empire = no }
 			multiply = 0
 		}
 	}
