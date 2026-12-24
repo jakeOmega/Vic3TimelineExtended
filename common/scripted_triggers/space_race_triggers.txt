@@ -152,6 +152,26 @@ has_space_company = {
 	}
 }
 
+# The two extra answers to a milestone's choice event, open only to some countries.
+# A Party Hero for the first crewed orbit (space_race_events.80): a one-party state.
+sr_party_hero_open = {
+	OR = {
+		has_law = law_type:law_council_republic
+		has_law = law_type:law_single_party_state
+	}
+}
+# A Private Expedition to Mars (space_race_events.83): a prospering company that flies its own rockets.
+sr_private_expedition_open = {
+	any_company = {
+		OR = {
+			is_company_type = company_type:company_spacex
+			is_company_type = company_type:company_axiom_space
+			is_company_type = company_type:company_basic_aerospace
+		}
+		company_is_prosperous = yes
+	}
+}
+
 # ---------------------------------------------------------------------------
 # Shared gates for the milestone controls
 # ---------------------------------------------------------------------------
@@ -441,6 +461,7 @@ sr_orbital_choice_made = {
 		has_variable = sr_orbital_civilian
 		has_variable = sr_orbital_military
 		has_variable = sr_orbital_scientist
+		has_variable = sr_orbital_party_hero
 	}
 }
 sr_moon_landing_choice_made = {
@@ -464,6 +485,7 @@ sr_mars_landing_choice_made = {
 		has_variable = sr_mars_direct
 		has_variable = sr_mars_orbital_first
 		has_variable = sr_mars_robotic
+		has_variable = sr_mars_private
 	}
 }
 

@@ -1,0 +1,25 @@
+﻿# ─────────── SPECIAL COURSES ───────────
+# When each special course can be started (heir_education_buttons.txt). One that is
+# running goes on if the conditions lapse. Country scope.
+
+te_heir_ed_grand_tour_open = {
+	has_law = law_type:law_ministry_of_foreign_affairs
+	any_country = {
+		NOT = { this = root }
+		country_rank = rank_value:great_power
+		relations:root >= relations_threshold:amicable
+		count >= 2
+	}
+}
+
+te_heir_ed_cadet_corps_open = {
+	has_law = law_type:law_professional_army
+	has_law = law_type:law_ministry_of_war
+}
+
+te_heir_ed_examiners_open = {
+	OR = {
+		country_has_state_religion = rel:confucian
+		any_primary_culture = { has_discrimination_trait = tradition_sinosphere }
+	}
+}

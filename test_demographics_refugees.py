@@ -244,6 +244,7 @@ class TestIntakeCarriers(unittest.TestCase):
                 ("static_modifiers", "un_refugee_program_modifier"): 0.25,
                 ("static_modifiers", "un_refugee_closed_modifier"): -0.25,
                 ("static_modifiers", "climate_refugee_welcome_modifier"): 0.25,
+                ("static_modifiers", "climate_refugee_nansen_modifier"): 0.4,
                 ("static_modifiers", "climate_refugee_rejection_modifier"): -0.25}
         got = {}
         for folder in ("laws", "institutions", "static_modifiers"):

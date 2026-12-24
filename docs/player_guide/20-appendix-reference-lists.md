@@ -135,13 +135,15 @@ groups](06-politics.md#new-laws-in-base-game-law-groups).
 
 | Government type | When | Ruler title |
 |---|---|---|
-| Direct Democracy | Collective Governance with a voting franchise | Speaker |
-| Collective Leadership | Collective Governance with Single-Party State | Chairman or Chairwoman |
-| Collegial Administration | Collective Governance with Technocracy | Coordinator |
+| Direct Democracy | Collective Governance with a voting franchise | Speaker, or Lawspeaker in a Scandinavian country |
+| Cantonal Assembly | As Direct Democracy, with a Federal System or Devolved Administration and Multilingual Federalism | Landammann in a Helvetic country, otherwise Speaker |
+| Collective Leadership | Collective Governance with Single-Party State | Chairman or Chairwoman; First Secretary with a Command Economy |
+| Collegial Administration | Collective Governance with Technocracy | Coordinator, or Archon in a Greek country |
 | Free Federation | Collective Governance with Anarchy | Representative |
 | Patrician Council | Collective Governance with Oligarchy or Organic Regulation | Syndic |
 | Senatorial Republic | As Patrician Council, holding Lazio with Latin revived | Consul |
 | Serene Republic | As Patrician Council, with a capital in Venetia, or on a coast with a level 5 Ministry of Commerce | Doge or Dogaressa in Venetia, otherwise First Syndic |
+| Rzeczpospolita | Noble Commonwealth with Oligarchy, Polish or Lithuanian or holding Mazovia and Lithuania | Marshal |
 | Noble Commonwealth | As Patrician Council, with Traditional Vassalage | Marshal |
 | Algorithmic Commons | Collective Governance with Algorithmic Governance | Steward |
 | Collective Governance | Collective Governance under any other combination, until the laws settle | Speaker |

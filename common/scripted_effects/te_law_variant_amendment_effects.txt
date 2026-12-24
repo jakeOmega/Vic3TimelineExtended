@@ -1,0 +1,35 @@
+﻿# Law variants held as amendments (te_law_variant_amendment_triggers.txt): keeps on
+# each law exactly the amendment its trigger calls for. Derived from the country's
+# state on every call, like te_refresh_collective_governance_amendment, whose sync
+# effect it shares; a law's amendments leave with the law. Called monthly and when a
+# law is activated (te_law_variant_amendment_on_actions.txt). Country scope.
+te_refresh_law_variant_amendments = {
+	if = {
+		limit = {
+			OR = {
+				has_law = law_type:law_algorithmic_governance
+				has_law = law_type:law_traditional_rules_of_war
+			}
+		}
+		save_scope_as = cg_country
+		ruler ?= {
+			interest_group ?= { save_scope_as = cg_sponsor }
+		}
+		if = {
+			limit = { has_law = law_type:law_algorithmic_governance }
+			active_law:lawgroup_distribution_of_power ?= {
+				te_cg_sync_amendment = { AMENDMENT = amendment_crown_and_algorithm TRIGGER = te_law_variant_crown_and_algorithm }
+			}
+		}
+		if = {
+			limit = { has_law = law_type:law_traditional_rules_of_war }
+			active_law:lawgroup_rules_of_war ?= {
+				te_cg_sync_amendment = { AMENDMENT = amendment_warrior_code_bushido TRIGGER = te_warrior_code_bushido }
+				te_cg_sync_amendment = { AMENDMENT = amendment_warrior_code_kshatriya TRIGGER = te_warrior_code_kshatriya }
+				te_cg_sync_amendment = { AMENDMENT = amendment_warrior_code_furusiyya TRIGGER = te_warrior_code_furusiyya }
+				te_cg_sync_amendment = { AMENDMENT = amendment_warrior_code_pashtunwali TRIGGER = te_warrior_code_pashtunwali }
+				te_cg_sync_amendment = { AMENDMENT = amendment_warrior_code_adyghe TRIGGER = te_warrior_code_adyghe }
+			}
+		}
+	}
+}

@@ -40,6 +40,12 @@ je_heir_education = {
 	scripted_button = he_disable_diplo_focus
 	scripted_button = he_enable_military_focus
 	scripted_button = he_disable_military_focus
+	scripted_button = he_enable_tour_focus
+	scripted_button = he_disable_tour_focus
+	scripted_button = he_enable_cadet_focus
+	scripted_button = he_disable_cadet_focus
+	scripted_button = he_enable_examiners_focus
+	scripted_button = he_disable_examiners_focus
 	scripted_button = he_enable_progressive
 	scripted_button = he_disable_progressive
 	scripted_button = he_enable_conservative
@@ -195,6 +201,8 @@ je_heir_education = {
 				if = { limit = { has_variable = heir_ed_focus_radical } remove_variable = heir_ed_focus_radical }
 				if = { limit = { has_variable = heir_ed_focus_moderate } remove_variable = heir_ed_focus_moderate }
 				if = { limit = { has_variable = heir_ed_focus_regressive } remove_variable = heir_ed_focus_regressive }
+				if = { limit = { has_variable = heir_ed_cadet_lessons } remove_variable = heir_ed_cadet_lessons }
+				heir_ed_clear_method = yes
 				# The tracks' authority-cost modifiers go in the orphaned-cost sweep
 				# just below, which runs after this in the same pulse.
 				scope:journal_entry = {
@@ -260,7 +268,13 @@ je_heir_education = {
 			if = {
 				limit = { has_variable = heir_ed_focus_admin }
 				random_list = {
-					3 = { heir_ed_gain_admin = yes }
+					3 = {
+						if = {
+							limit = { var:heir_ed_method ?= flag:examiners }
+							heir_ed_gain_examiners = yes
+						}
+						else = { heir_ed_gain_admin = yes }
+					}
 					97 = { }
 				}
 			}
@@ -268,7 +282,13 @@ je_heir_education = {
 			if = {
 				limit = { has_variable = heir_ed_focus_diplo }
 				random_list = {
-					3 = { heir_ed_gain_diplo = yes }
+					3 = {
+						if = {
+							limit = { var:heir_ed_method ?= flag:tour }
+							heir_ed_gain_tour = yes
+						}
+						else = { heir_ed_gain_diplo = yes }
+					}
 					97 = { }
 				}
 			}
@@ -276,7 +296,13 @@ je_heir_education = {
 			if = {
 				limit = { has_variable = heir_ed_focus_military }
 				random_list = {
-					3 = { heir_ed_gain_military = yes }
+					3 = {
+						if = {
+							limit = { var:heir_ed_method ?= flag:cadet }
+							heir_ed_gain_cadet = yes
+						}
+						else = { heir_ed_gain_military = yes }
+					}
 					97 = { }
 				}
 			}

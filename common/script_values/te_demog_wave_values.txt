@@ -221,6 +221,11 @@ te_demog_wave_cost_small = {
 	value = yearly_gross_income
 	multiply = -0.02
 }
+# The Village Revival costs a third more than the farm subsidies.
+te_demog_wave_cost_revival = {
+	value = te_demog_wave_cost_small
+	multiply = 1.333
+}
 te_demog_wave_cost_medium = {
 	value = yearly_gross_income
 	multiply = -0.05

@@ -29,6 +29,8 @@
  country_cartel_suit_chance_add_desc:0 "Added, in points, to the government's chance of winning its suit against a firm's cartel where the antitrust law in force forbids that cartel. It counts in full whatever the [concept_judicial_independence], and the chance stays between 5% and 95%."
  country_ch_soft_power_income_add:0 "Monthly [concept_ch_soft_power]"
  country_ch_soft_power_income_add_desc:0 "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half."
+ country_chaplain_battalions_add:0 "Battalions with Chaplains"
+ country_chaplain_battalions_add_desc:0 "Battalions whose barracks train under $pm_regimental_chaplains$. An understaffed barracks counts for less. Each month their share of your regular battalions sets the strength of $te_regimental_chaplains_ministry$."
  country_climate_adaptation_rate_add:0 "Climate Adaptation Rate"
  country_climate_adaptation_rate_add_desc:0 "How much faster this country closes the gap between the [concept_temperature_anomaly] and the climate it is adapted to, which drives $gw_climate_dislocation$. Without it the country closes 5% of the gap a year."
  country_coal_export_tariffs_rate_add:0 "Maximum $coal$ Export Tariff Rate"

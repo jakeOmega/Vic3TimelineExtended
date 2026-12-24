@@ -1,0 +1,19 @@
+﻿# Law variants held as amendments (te_law_variant_amendment_effects.txt).
+on_monthly_pulse_country = {
+	on_actions = { te_law_variant_amendments_monthly }
+}
+
+te_law_variant_amendments_monthly = {
+	effect = { te_refresh_law_variant_amendments = yes }
+}
+
+# Law scope. The law's arrival, and a governance law that makes or unmakes a monarchy.
+on_law_activated = {
+	on_actions = { te_law_variant_amendments_from_law_scope }
+}
+
+te_law_variant_amendments_from_law_scope = {
+	effect = {
+		owner = { te_refresh_law_variant_amendments = yes }
+	}
+}
