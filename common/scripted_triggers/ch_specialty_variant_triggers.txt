@@ -98,3 +98,84 @@ ch_spv_is_haute_couture = {
 		can_potentially_produce_prestige_goods = prestige_good_haute_couture
 	}
 }
+
+# The Tea Ceremony (cuisine)
+ch_spv_is_tea_ceremony = {
+	OR = {
+		AND = {
+			te_heritage_chinese = yes
+			"goods_production_rank(g:tea)" <= 3
+		}
+		any_company = {
+			is_producing_prestige_goods = yes
+			OR = {
+				can_potentially_produce_prestige_goods = prestige_good_assam_tea
+				can_potentially_produce_prestige_goods = prestige_good_china_tea
+			}
+		}
+	}
+}
+
+# The Coffeehouse (cuisine): Vienna, Istanbul or Cairo, as our own capital
+ch_spv_is_coffeehouse = {
+	ch_spv_speaks_freely = yes
+	capital ?= {
+		OR = {
+			state_region = s:STATE_AUSTRIA
+			state_region = s:STATE_EASTERN_THRACE
+			state_region = s:STATE_LOWER_EGYPT
+		}
+	}
+}
+
+# The Spice Table (cuisine)
+ch_spv_is_spice_table = {
+	OR = {
+		te_heritage_sanskrit = yes
+		te_heritage_arabic = yes
+	}
+	"goods_production_rank(g:groceries)" <= 3
+}
+
+# The Opera Season (music)
+ch_spv_is_opera_season = {
+	OR = {
+		any_scope_state = {
+			has_building = building_grand_monument
+			has_variable = gm_landmark
+			OR = {
+				var:gm_landmark = flag:la_scala
+				var:gm_landmark = flag:teatro_di_san_carlo
+			}
+		}
+		any_scope_state = {
+			count >= 2
+			has_building = building_grand_monument
+			has_variable = gm_form
+			var:gm_form = flag:opera_house
+		}
+	}
+}
+
+# Carnival Republic (music): the carnival city is a large part of our culture
+# (ch_spv_arts_fifth, ch_specialty_variant_values.txt)
+ch_spv_is_carnival_republic = {
+	ch_spv_speaks_freely = yes
+	any_scope_state = {
+		OR = {
+			state_region = s:STATE_RIO_DE_JANEIRO
+			state_region = s:STATE_LOUISIANA
+			state_region = s:STATE_VENETIA
+		}
+		ch_spv_arts_levels >= 1
+		ch_spv_arts_fifth >= 0
+	}
+}
+
+# Not a variant: the speech laws two of them ask for
+ch_spv_speaks_freely = {
+	OR = {
+		has_law_or_variant = law_type:law_right_of_assembly
+		has_law_or_variant = law_type:law_protected_speech
+	}
+}

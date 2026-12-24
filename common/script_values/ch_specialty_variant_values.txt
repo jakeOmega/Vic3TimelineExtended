@@ -27,6 +27,18 @@ ch_spv_cuisine = {
 		limit = { ch_spv_is_wine_country = yes }
 		add = 1
 	}
+	else_if = {
+		limit = { ch_spv_is_tea_ceremony = yes }
+		add = 2
+	}
+	else_if = {
+		limit = { ch_spv_is_coffeehouse = yes }
+		add = 3
+	}
+	else_if = {
+		limit = { ch_spv_is_spice_table = yes }
+		add = 4
+	}
 }
 
 ch_spv_tourism = {
@@ -99,6 +111,14 @@ ch_spv_cinema = {
 
 ch_spv_music = {
 	value = 0
+	if = {
+		limit = { ch_spv_is_opera_season = yes }
+		add = 1
+	}
+	else_if = {
+		limit = { ch_spv_is_carnival_republic = yes }
+		add = 2
+	}
 }
 
 ch_spv_digital = {
@@ -107,4 +127,29 @@ ch_spv_digital = {
 
 ch_spv_space = {
 	value = 0
+}
+
+# State scope: levels of arts buildings (art academies and the tourism industry).
+ch_spv_arts_levels = {
+	value = 0
+	if = {
+		limit = { has_building = building_art_academy }
+		add = b:building_art_academy.level
+	}
+	if = {
+		limit = { has_building = building_tourism_industry }
+		add = b:building_tourism_industry.level
+	}
+}
+
+# State scope: 0 or more when the state has at least a fifth of its country's.
+ch_spv_arts_fifth = {
+	value = ch_spv_arts_levels
+	multiply = 5
+	subtract = owner.ch_spv_arts_total
+}
+
+# Country scope: every arts building it has.
+ch_spv_arts_total = {
+	value = "country_has_building_group_levels(bg_arts)"
 }
