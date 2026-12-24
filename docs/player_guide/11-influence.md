@@ -393,7 +393,9 @@ drawn among the bidders: a larger bid, a larger cultural share and Fit in the
 event's specialties (Industry, Science and Art for the Fair; Sport and
 Prosperity for the Games; Sport and Music for the Cup) raise your chance, and
 infamy or having hosted that event in the last twenty years lowers it. A loser
-gets half its bid back.
+gets half its bid back. A Fair that falls on its host's hundredth year, under a
+new monarch or in a newly founded capital takes a name of its own, such as the
+Centennial Exposition.
 
 The Olympic Games can start much earlier. If Greece takes the Revive the Olympic
 Games decision, it founds them and hosts the first two years later, at no cost.
