@@ -150,6 +150,7 @@ In-game checks don't gate a merge. A PR lands on the offline gate (CI, the audit
 - **Never hand-edit auto-generated files.** Edit the generator's input and re-run. Ownership map: `docs/auto_generated_files.md`. Quick check: `git grep -l "AUTO-GENERATED\|do not edit manually" common/ map_data/ localization/ docs/guides/`.
 - Loc and player-guide text are American English; after adding loc keys run `python3 organize_loc.py` and commit everything it changes.
 - Brace-based Paradox files use tabs; `.txt`, `.gui` and loc `.yml` files start with exactly one UTF-8 BOM.
+- Bring a branch up to date with `.venv/bin/python scripts/refresh_branch.py`: it merges `main`, rebuilds the guide PDF, settles loc conflicts by key and reports lost work.
 - PRs target `main`, even stacked ones, and a multi-issue PR needs one `Closes` keyword per issue. The rest of the branch and PR practice, with what went wrong each time, is `docs/guides/git_workflow.md`.
 
 ### Recording lessons learned
