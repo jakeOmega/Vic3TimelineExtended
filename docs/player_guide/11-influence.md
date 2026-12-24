@@ -185,7 +185,9 @@ Communist only when that group is Communist or Vanguardist, and any other
 left-wing lead makes it Socialist. Cultural Citizenship, a common starting
 law, makes a Single-Party State Fascist unless that group is left-wing, and
 makes Autocracy Fascist only when that group is Fascist or Ethno-Nationalist.
-A left-wing planned economy that keeps the law is still Communist or
+Ancestral Citizenship makes a country Fascist under Autocracy or a Single-Party
+State, or when that group is Fascist or Ethno-Nationalist, and not otherwise.
+A left-wing planned economy that keeps Cultural Citizenship is still Communist or
 Socialist, and a monarch who takes absolute power over it is Absolutist
 Monarchist.
 The pie chart shows each model's share of world culture, weighted
@@ -199,8 +201,12 @@ Universal Suffrage is Constitutional Monarchist, not Liberal, and a Single-Party
 State with Ancestral Citizenship and a Command Economy is Fascist, not Communist.
 A monarchy or a republic under Technocracy is Technocratic, but a Council
 Republic, a Corporate State, a Theocracy or a country under Neocameralism is
-not: a Theocracy with State Religion stays Theocratic, and Neocameralism has no
+not: a Theocracy stays Theocratic, and Neocameralism has no
 model of its own, so it usually counts as Mixed / Other.
+A Council Republic that holds elections and has no Command Economy is Socialist
+rather than Communist. A republic under Autocracy or a Single-Party State is
+Reactionary / Authoritarian, not Republican, unless its army and police laws make
+it a junta.
 
 The hegemon's model pushes on every country that carries the Foreign Cultural
 Benchmark with the hegemon as its benchmark power (a country measured against

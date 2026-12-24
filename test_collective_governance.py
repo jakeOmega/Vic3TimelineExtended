@@ -516,7 +516,8 @@ def _between(text, start_marker, end_marker):
 
 class CallSiteTests(unittest.TestCase):
     def test_liberal_democratic_model_needs_a_franchise(self):
-        branch = _norm(_between(_raw(CH_EFFECTS), "# Liberal / Progressive democratic", "# Republican:"))
+        branch = _norm(_between(_raw(CH_EFFECTS), "# Liberal / Progressive democratic",
+                                 "# Reactionary / Authoritarian, second branch"))
         self.assertIn(
             "AND = { has_law = law_type:law_direct_democracy collective_governance_is_popular = yes }", branch)
         self.assertNotIn("has_law_or_variant = law_type:law_direct_democracy", branch)
