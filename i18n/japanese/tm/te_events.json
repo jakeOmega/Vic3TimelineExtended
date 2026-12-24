@@ -3968,8 +3968,8 @@
   "ja": "一切否定する。我々の人間はそこにいなかった。"
  },
  "covert_warfare.1.d": {
-  "en": "Our intelligence service reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
-  "ja": "情報機関の報告によれば、[SCOPE.sCountry('detected_by_country').GetName]が我が国の[concept_covert_operations]の一つ（[ROOT.GetCountry.GetCustom('covert_burned_type_name')]、[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]）を探知した。同国はこれを[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]として世界に公表するだろう。この工作は継続できない。"
+  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
+  "ja": "[ROOT.GetCountry.GetCustom('te_covert_agency_name')]の報告によれば、[SCOPE.sCountry('detected_by_country').GetName]が我が国の[concept_covert_operations]の一つ（[ROOT.GetCountry.GetCustom('covert_burned_type_name')]、[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]）を探知した。同国はこれを[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]として世界に公表するだろう。この工作は継続できない。"
  },
  "covert_warfare.1.d_abroad_line": {
   "en": "\\n\\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time.",
@@ -4016,16 +4016,16 @@
   "ja": "防諜機関は、外国勢力の工作員による、我が国に対する継続的な[concept_covert_operations]の証拠をつかんだ。この工作、$covert_exposed_op_link$は、[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]である。対応を決めなければならない。"
  },
  "covert_warfare.2.d_named": {
-  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
-  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_exposed_by').GetName]#!の工作員による、我が国に対する継続的な[concept_covert_operations]の証拠をつかんだ。この工作、$covert_exposed_op_link$は、[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]である。対応を決めなければならない。"
+  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
+  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_exposed_by').GetName]#!の[SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]の工作員による、我が国に対する継続的な[concept_covert_operations]の証拠をつかんだ。この工作、$covert_exposed_op_link$は、[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]である。対応を決めなければならない。"
  },
  "covert_warfare.2.d_preparatory": {
   "en": "Our counterintelligence services have caught agents of a foreign power laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
   "ja": "防諜機関は、外国勢力の工作員が、我が国に対する[concept_covert_operations]の下準備をしているところを捕らえた。この工作、$covert_exposed_op_link$は、実行されていれば[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]となるものだった。被害が出る前に阻止した。工作員の正体は割れ、その経路は我々に知られている。対応を決めなければならない。"
  },
  "covert_warfare.2.d_preparatory_named": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#! laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
-  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_exposed_by').GetName]#!の工作員が、我が国に対する[concept_covert_operations]の下準備をしているところを捕らえた。この工作、$covert_exposed_op_link$は、実行されていれば[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]となるものだった。被害が出る前に阻止した。工作員の正体は割れ、その経路は我々に知られている。対応を決めなければならない。"
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
+  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_exposed_by').GetName]#!の[SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]の工作員が、我が国に対する[concept_covert_operations]の下準備をしているところを捕らえた。この工作、$covert_exposed_op_link$は、実行されていれば[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]となるものだった。被害が出る前に阻止した。工作員の正体は割れ、その経路は我々に知られている。対応を決めなければならない。"
  },
  "covert_warfare.2.d_public": {
   "en": "\\n\\nAt home, public anger has turned on #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s friends.",
@@ -4092,8 +4092,8 @@
   "ja": "#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!には、我々が知っていることを伝えない。工作は全力で被害を与え続けるが、続く間は、#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!内にある我が国のネットワークが毎月、#G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p1')|0]#!から#G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p3')|1]#!の強度ずつ成長する。工作が活発なほど増え、強度が半分を超えると増え方は鈍くなる。軍事パネルの秘密戦タブにある判明している外国の工作から、いつでも暴露できる。"
  },
  "covert_warfare.3.d": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
-  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!の工作員が我が国に対して[concept_covert_operations]を行っているところを捕らえた：[ROOT.GetCountry.GetCustom('covert_caught_type_name')]。相手は我々が気づいたことを知らない。工作を今すぐ暴露することも、泳がせて監視することもできる。工作が続く間は被害が出続けるが、毎月、我が国の機関は相手の機関についてより多くを知る。秘密戦ジャーナル記事の防諜欄で常時指示を設定しておけば、その都度尋ねられずに済む。"
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!'s [SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')] running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
+  "ja": "防諜機関は、#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!の[SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')]の工作員が我が国に対して[concept_covert_operations]を行っているところを捕らえた：[ROOT.GetCountry.GetCustom('covert_caught_type_name')]。相手は我々が気づいたことを知らない。工作を今すぐ暴露することも、泳がせて監視することもできる。工作が続く間は被害が出続けるが、毎月、我が国の機関は相手の機関についてより多くを知る。秘密戦ジャーナル記事の防諜欄で常時指示を設定しておけば、その都度尋ねられずに済む。"
  },
  "covert_warfare.3.expel": {
   "en": "Expose them and expel their diplomats",
@@ -4308,8 +4308,8 @@
   "ja": "模範は国内で証明するものであり、海外で説くものではない。"
  },
  "cultural_hegemony.17.d": {
-  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
-  "ja": "世界の文化の#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!を生み出す国々が、今や[ROOT.GetCountry.GetName]と同じ[ROOT.GetCountry.GetCustom('ch_country_model_text')]の路線で国家を運営している。外国の代表団が我が国の制度を学びに訪れ、我が国の外交官は、文化担当官、我が国の法律の翻訳、そして受け入れてくれるすべての首都での友好的な新聞に資金を出す計画をまとめた。"
+  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines[ROOT.GetCountry.GetCustom('ch_country_model_style')] as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
+  "ja": "世界の文化の#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!を生み出す国々が、今や[ROOT.GetCountry.GetName]と同じ[ROOT.GetCountry.GetCustom('ch_country_model_text')]の路線[ROOT.GetCountry.GetCustom('ch_country_model_style')]で国家を運営している。外国の代表団が我が国の制度を学びに訪れ、我が国の外交官は、文化担当官、我が国の法律の翻訳、そして受け入れてくれるすべての首都での友好的な新聞に資金を出す計画をまとめた。"
  },
  "cultural_hegemony.17.f": {
   "en": "In the government's translation office four clerks were working through our code of laws a chapter each, for a foreign delegation due to leave at the end of the week. The head of the office checked every page against the original before it went to the printer. One clerk came to her with a word for an office of ours that the other language had no word for. \\\"Keep our word,\\\" she said, \\\"and add a note saying what the office does. They have come to learn how we do things, not to be told it is the same as what they already have.\\\" The clerk wrote the note in the margin, and the page went to the printer with the rest.",
@@ -4332,20 +4332,20 @@
   "ja": "我々は誰の衛星国にもならない。"
  },
  "cultural_hegemony.18.d": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
-  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデルである。どちらも[ROOT.GetCountry.GetName]に何かを求めてはいない。その必要がないのだ。彼らの映画は我が国の映画館を、書物は講義室を、主張は新聞を埋め、我が国の国民はすでにどちらかの側に立ち始めている。遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
+  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]である。どちらも[ROOT.GetCountry.GetName]に何かを求めてはいない。その必要がないのだ。彼らの映画は我が国の映画館を、書物は講義室を、主張は新聞を埋め、我が国の国民はすでにどちらかの側に立ち始めている。遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
  },
  "cultural_hegemony.18.d_champion": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデルである。[SCOPE.sCountry('ch_bloc_a').GetName]は自国のモデルを海外に広めることを政策としており、その文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。[SCOPE.sCountry('ch_bloc_b').GetName]は誰も送ってこない。その映画と書物だけで、主張は十分に伝わっている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]である。[SCOPE.sCountry('ch_bloc_a').GetName]は自国のモデルを海外に広めることを政策としており、その文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。[SCOPE.sCountry('ch_bloc_b').GetName]は誰も送ってこない。その映画と書物だけで、主張は十分に伝わっている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
  },
  "cultural_hegemony.18.d_champion_b": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデルである。[SCOPE.sCountry('ch_bloc_b').GetName]は自国のモデルを海外に広めることを政策としており、その文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。[SCOPE.sCountry('ch_bloc_a').GetName]は誰も送ってこない。その映画と書物だけで、主張は十分に伝わっている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]である。[SCOPE.sCountry('ch_bloc_b').GetName]は自国のモデルを海外に広めることを政策としており、その文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。[SCOPE.sCountry('ch_bloc_a').GetName]は誰も送ってこない。その映画と書物だけで、主張は十分に伝わっている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
  },
  "cultural_hegemony.18.d_champion_both": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデルである。両国とも自国のモデルを海外に広めることを政策としており、それぞれの文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ja": "文化面の二大強国は、国家のあるべき運営について異なるモデルを掲げている。[SCOPE.sCountry('ch_bloc_a').GetName]は[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]、[SCOPE.sCountry('ch_bloc_b').GetName]は[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]である。両国とも自国のモデルを海外に広めることを政策としており、それぞれの文化担当官と友好的な新聞は[ROOT.GetCountry.GetName]にも届いている。我が国の国民はすでにどちらかの側に立ち始めており、遅かれ早かれ、政府はどちらに傾くかを表明しなければならなくなる。"
  },
  "cultural_hegemony.18.f": {
   "en": "The editor keeps two wire baskets on the desk now. The one on the left fills with dispatches from [SCOPE.sCountry('ch_bloc_a').GetName]: speeches, exhibitions, the price of wheat, all in a style the newsroom has learned to recognize. The one on the right fills as fast from [SCOPE.sCountry('ch_bloc_b').GetName]. The paper took both services after its readers began buying whichever paper carried more from them. Each morning the editor reads through both baskets, chooses what goes on the front page, and sends the rest down to the compositors for the inside pages.",
@@ -4364,8 +4364,8 @@
   "ja": "[SCOPE.sCountry('ch_new_hegemon').GetName]には学ぶべきものがあるのかもしれない。"
  },
  "cultural_hegemony.19.d": {
-  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
-  "ja": "世界の文化をリードする[SCOPE.sCountry('ch_new_hegemon').GetName]は、もはや我が国と同じ統治をしていない。海外で流行を作った[ROOT.GetCountry.GetCustom('ch_country_model_text')]モデルは、最も称賛された手本を失い、国内の批判派はそれをすかさず指摘している。"
+  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model[ROOT.GetCountry.GetCustom('ch_country_model_style')] that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
+  "ja": "世界の文化をリードする[SCOPE.sCountry('ch_new_hegemon').GetName]は、もはや我が国と同じ統治をしていない。海外で流行を作った[ROOT.GetCountry.GetCustom('ch_country_model_text')]モデル[ROOT.GetCountry.GetCustom('ch_country_model_style')]は、最も称賛された手本を失い、国内の批判派はそれをすかさず指摘している。"
  },
  "cultural_hegemony.19.f": {
   "en": "\\\"Not long ago every lecture hall in the capital wanted a speaker on how the leading powers govern, and I was turning invitations down. I have had two this month, and both ask me to explain why our way of governing has gone out of fashion. I will go, and I will tell them what I told the others: that a government is judged by what it does for its own people, not by who abroad is doing the same. It is a harder argument to make to students with [SCOPE.sCountry('ch_new_hegemon').GetAdjective] pamphlets in their pockets. I have read the pamphlets too, and I will answer them point by point.\\\"",
@@ -4408,8 +4408,8 @@
   "ja": "入ってくるがいい。良い思想は良い政府の脅威ではない。"
  },
  "cultural_hegemony.20.d": {
-  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model, the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
-  "ja": "[SCOPE.sCountry('ch_domino_country').GetName]は、世界の文化をリードする[SCOPE.sCountry('cultural_hegemon').GetName]のモデル、すなわち[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')]モデルで政府を作り替えた。その新聞は毎朝我が国に届き、国内の改革派はすでに、なぜ我々にはできないのかと問うている。"
+  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')], the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
+  "ja": "[SCOPE.sCountry('ch_domino_country').GetName]は、世界の文化をリードする[SCOPE.sCountry('cultural_hegemon').GetName]のモデル、すなわち[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')]モデル[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')]で政府を作り替えた。その新聞は毎朝我が国に届き、国内の改革派はすでに、なぜ我々にはできないのかと問うている。"
  },
  "cultural_hegemony.20.f": {
   "en": "\\\"Four crates of their newspapers in the morning's freight, sergeant, and two of pamphlets. And a man with a trunk full of copies of their new laws, printed small.\\\"\\n\\n\\\"The orders are to hold printed matter from [SCOPE.sCountry('ch_domino_country').GetName] for the inspector. Did you hold it?\\\"\\n\\n\\\"The newspapers, yes, and most of the pamphlets. The man said the laws were for his family and his neighbors. He had read them out at home, he said, and the neighbors had asked for copies of their own.\\\"\\n\\n\\\"Write down his name and where he lives, and let him through with one copy. The rest go to the inspector with the newspapers, and if headquarters asks why one went through, I will answer for it.\\\"",
@@ -7118,6 +7118,10 @@
  "extra_law_events.25.f": {
   "en": "The government's language commission had given each of its three scholars a page of the same official notice to rewrite overnight. In the morning they laid the pages side by side on the table. The classicist's version used old words for every office and tax, and needed a glossary pinned to the back. The linguist's was in the constructed tongue, regular in every ending, and no one else at the table could read it yet. The third scholar had corrected the spelling of the original and cut its longest sentences. The secretary asked the classicist whether a farmer could read his version. \\\"With a year of schooling,\\\" he said. The secretary read all three aloud, timed each with a watch, and wrote the times at the top of the pages.",
   "ja": "政府の言語委員会は、3人の学者それぞれに、同じ公式通達の1頁を一晩で書き直すよう渡していた。朝、彼らはその頁を卓上に並べた。古典学者の版は、あらゆる官職と税に古い言葉を使い、裏に用語集を留めなければならなかった。言語学者の版は人工言語で書かれ、どの語尾も規則的だったが、卓にいる他の誰もまだ読めなかった。3人目の学者は、原文の綴りを直し、最も長い文を切り詰めていた。書記は古典学者に、農民にこれが読めるのかと尋ねた。「1年学校に通えば」と彼は言った。書記は3つすべてを声に出して読み、それぞれ時計で計り、頁の上に所要時間を書き込んだ。"
+ },
+ "extra_law_events.25.script": {
+  "en": "Give the language a script of its own.",
+  "ja": "この言語に独自の文字を与える。"
  },
  "extra_law_events.25.t": {
   "en": "The Nature of the Reform",
@@ -20647,6 +20651,10 @@
   "en": "Our forces have fought an enemy fleet at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. What each side lost, and what of ours is left there, is in the report.",
   "ja": "我々の部隊が[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]で敵艦隊と交戦しました。双方の損害と、我々の残存戦力は報告書にまとめられています。"
  },
+ "space_race_events.101.d_several": {
+  "en": "Our forces have fought more than once since the last report, most recently at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. The report adds up what each side has lost.",
+  "ja": "前回の報告以降、我が軍は複数回交戦しており、直近は[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]でした。この報告は、双方の損失を合計したものです。"
+ },
  "space_race_events.101.f": {
   "en": "\\\"The enemy fleet was on our screens for an hour before anything happened. Then both sides fired within the same minute, and after that we were watching the tracks. A ship that is hit stops answering, and its position on the plot stops moving. When it was over we called every ship of ours by name and counted the ones that answered. I have sent the count and the times to fleet command.\\\"\\n\\n— Fleet Officer",
   "ja": "「敵艦隊は、何かが起きるまで1時間、我々の画面上にいた。それから双方が同じ1分のうちに発砲し、その後は航跡を見守るだけだった。被弾した艦は応答を止め、プロット上の位置も動かなくなる。終わったとき、我が方の全艦を名前で呼び、応答した艦を数えた。その数と時刻は艦隊司令部に送った」\\n\\n――艦隊士官"
@@ -20654,6 +20662,10 @@
  "space_race_events.101.t": {
   "en": "Battle Over [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]",
   "ja": "[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]上空の戦闘"
+ },
+ "space_race_events.101.t_several": {
+  "en": "Battles in Space",
+  "ja": "宇宙での戦闘"
  },
  "space_race_events.102.a": {
   "en": "So it stands.",
@@ -21340,8 +21352,8 @@
   "ja": "科学者に船外で実験をさせる。"
  },
  "space_race_events.175.d": {
-  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
-  "ja": "我が国の宇宙飛行士の1人が、初めて軌道上でハッチを開き、テザーでカプセルにつながれたまま船外へ出ました。宇宙服は気圧を保ち、無線は明瞭で、ここまで船外活動は計画どおりに進んでいます。飛行責任者たちは、この先を何のために使うかを決めなければなりません。"
+  "en": "For the first time, one of our [ROOT.GetCountry.GetCustom('te_crew_word_plural')] has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "ja": "我が国の[ROOT.GetCountry.GetCustom('te_crew_word_plural')]の1人が、初めて軌道上でハッチを開き、テザーでカプセルにつながれたまま船外へ出ました。宇宙服は気圧を保ち、無線は明瞭で、ここまで船外活動は計画どおりに進んでいます。飛行責任者たちは、この先を何のために使うかを決めなければなりません。"
  },
  "space_race_events.175.f": {
   "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
@@ -21424,8 +21436,8 @@
   "ja": "発射台の影"
  },
  "space_race_events.2.a": {
-  "en": "Our civilian astronaut comes home a national hero.",
-  "ja": "民間人宇宙飛行士は国民的英雄として帰還する。"
+  "en": "Our civilian [ROOT.GetCountry.GetCustom('te_crew_word')] comes home a national hero.",
+  "ja": "民間人の[ROOT.GetCountry.GetCustom('te_crew_word')]は国民的英雄として帰還する。"
  },
  "space_race_events.2.b": {
   "en": "The pilot's military training kept the flight on its plan.",
@@ -21436,16 +21448,16 @@
   "ja": "科学者が軌道上で集めたデータは驚異的だ。"
  },
  "space_race_events.2.d": {
-  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] astronaut has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
-  "ja": "[ROOT.GetCountry.GetAdjectiveNoFormatting]の宇宙飛行士が、地球を完全に1周する軌道飛行を行い、無事に帰還しました。追跡局はカプセルが惑星を周回する様子を追い、回収班は着陸を確認しました。計画の技術者たちは、打ち上げからパラシュートまで、すべての段階の飛行記録を手にしています。"
+  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')] has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
+  "ja": "[ROOT.GetCountry.GetAdjectiveNoFormatting]の[ROOT.GetCountry.GetCustom('te_crew_word')]が、地球を完全に1周する軌道飛行を行い、無事に帰還しました。追跡局はカプセルが惑星を周回する様子を追い、回収班は着陸を確認しました。計画の技術者たちは、打ち上げからパラシュートまで、すべての段階の飛行記録を手にしています。"
  },
  "space_race_events.2.e": {
   "en": "History will remember this day!",
   "ja": "歴史はこの日を忘れない！"
  },
  "space_race_events.2.f": {
-  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the astronaut's voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
-  "ja": "追跡室では、飛行管制官が地球の地図の上に鉛筆を置き、局から連絡が入るたびに線に沿って動かしていた。「3番局が信号を捉えた。音声は明瞭」。世界の裏側の上空では、飛行計画どおりにカプセルが静かになり、次の局が拾うまで、室内の誰も口をきかなかった。宇宙飛行士の声が客室圧を読み上げながらスピーカーに戻ったとき、管制官は鉛筆の線の横に時刻を書き込み、回収班に待機場所を伝えた。"
+  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the [ROOT.GetCountry.GetCustom('te_crew_word')]'s voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
+  "ja": "追跡室では、飛行管制官が地球の地図の上に鉛筆を置き、局から連絡が入るたびに線に沿って動かしていた。「3番局が信号を捉えた。音声は明瞭」。世界の裏側の上空では、飛行計画どおりにカプセルが静かになり、次の局が拾うまで、室内の誰も口をきかなかった。[ROOT.GetCountry.GetCustom('te_crew_word')]の声が客室圧を読み上げながらスピーカーに戻ったとき、管制官は鉛筆の線の横に時刻を書き込み、回収班に待機場所を伝えた。"
  },
  "space_race_events.2.t": {
   "en": "Around the World",
@@ -21476,20 +21488,20 @@
   "ja": "[SCOPE.sCountry('sr_achiever').GetName]が別の恒星へ向けて探査機を打ち上げました。飛行には何年もかかり、その信号が故郷に届くまでにはさらに何年もかかります。"
  },
  "space_race_events.20.d_mars_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on Mars, after a crossing of months, and its crew is at work on the surface.",
-  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が数か月の航行の末に火星へ宇宙飛行士を着陸させ、乗組員は地表で作業を行っています。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on Mars, after a crossing of months, and its crew is at work on the surface.",
+  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が数か月の航行の末に火星へ[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]を着陸させ、乗組員は地表で作業を行っています。"
  },
  "space_race_events.20.d_moon_base": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has founded a colony on the Moon, with a habitat built and pressurized for the settlers who will follow.",
   "ja": "[SCOPE.sCountry('sr_achiever').GetName]が月にコロニーを建設し、後に続く入植者のために、居住施設を建てて与圧しました。"
  },
  "space_race_events.20.d_moon_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
-  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が月面に宇宙飛行士を着陸させました。乗組員は地表を歩いて着陸船に戻り、政府は地表からの最初の報告を公表しました。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
+  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が月面に[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]を着陸させました。乗組員は地表を歩いて着陸船に戻り、政府は地表からの最初の報告を公表しました。"
  },
  "space_race_events.20.d_orbital": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put astronauts into orbit around the Earth and brought them home safely.",
-  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が宇宙飛行士を地球周回軌道に乗せ、無事に帰還させました。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] into orbit around the Earth and brought them home safely.",
+  "ja": "[SCOPE.sCountry('sr_achiever').GetName]が[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]を地球周回軌道に乗せ、無事に帰還させました。"
  },
  "space_race_events.20.d_probe": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has sent a probe into deep space, and it has completed its survey of the target it was sent to.",
@@ -21752,8 +21764,8 @@
   "ja": "国際クルーを飛ばし、パートナーに席を用意する。"
  },
  "space_race_events.32.d": {
-  "en": "More applications for the astronaut program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
-  "ja": "宇宙飛行士計画には、あらゆる職業の人々から、選考部門が1か月で読み切れないほどの応募が届きました。選考委員会は、月で[ROOT.GetCountry.GetName]を代表する乗組員をどのような顔ぶれにするか、決めなければなりません。"
+  "en": "More applications for the [ROOT.GetCountry.GetCustom('te_crew_word')] program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
+  "ja": "[ROOT.GetCountry.GetCustom('te_crew_word')]計画には、あらゆる職業の人々から、選考部門が1か月で読み切れないほどの応募が届きました。選考委員会は、月で[ROOT.GetCountry.GetName]を代表する乗組員をどのような顔ぶれにするか、決めなければなりません。"
  },
  "space_race_events.32.f": {
   "en": "Remarks from the applicants and the screening staff, as the selection committee heard them.\\n\\n\\\"I teach physics at a secondary school. My students filled in half of my application for me and mailed it themselves.\\\"\\n\\n\\\"I have flown test aircraft for twelve years. I have ejected twice and walked away both times, and I know what a cockpit does when something goes wrong.\\\"\\n\\n\\\"I am a geologist. If the crew is going to collect rocks on the Moon, someone in it should know which rocks to collect.\\\"\\n\\n\\\"I run the medical screening. Every applicant goes through the centrifuge and the pressure chamber, and the results go to the committee with no names on them.\\\"",
@@ -22256,8 +22268,8 @@
   "ja": "独自のステーションを建設する：誰とも共有しない。"
  },
  "space_race_events.52.d": {
-  "en": "Our space agency has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
-  "ja": "宇宙機関は、[SCOPE.sCountry('sr_station_partner').GetName]と共同で建設し、軌道に到達した他の国際連合加盟国にも開放する、共同運用の軌道ステーションの提案をまとめました。軌道上の研究所で、途切れなく乗組員が滞在し、費用は加盟国が負担します。共有するということは、他の加盟国の技術者と並んで作業し、我々の装備と手順を見せることを意味します。"
+  "en": "The [ROOT.GetCountry.GetCustom('te_space_agency_name')] has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
+  "ja": "[ROOT.GetCountry.GetCustom('te_space_agency_name')]は、[SCOPE.sCountry('sr_station_partner').GetName]と共同で建設し、軌道に到達した他の国際連合加盟国にも開放する、共同運用の軌道ステーションの提案をまとめました。軌道上の研究所で、途切れなく乗組員が滞在し、費用は加盟国が負担します。共有するということは、他の加盟国の技術者と並んで作業し、我々の装備と手順を見せることを意味します。"
  },
  "space_race_events.52.f": {
   "en": "\\\"A station that stays up lets our scientists run experiments for months instead of days: crystals, cell cultures, combustion, the body's own response to weightlessness. [SCOPE.sCountry('sr_station_partner').GetName] has the launchers to share the building of it, and we would share the cost of keeping a crew there.\\\"\\n\\n\\\"And every docking procedure we use, every seal and every flight computer we bolt onto it, their engineers will see at close range. I am not saying no. I am saying that whatever we send up there, we should assume they will copy.\\\"\\n\\n\\\"Then we send up what we are willing to share and keep the rest on the ground. The science comes back to both of us either way.\\\"\\n\\n\\\"Then put that in writing before anything is signed, and let our military advisers read it.\\\"",
@@ -22900,8 +22912,8 @@
   "ja": "軌道計画が始まり、最初の有人ミッションで誰を飛ばすかを決めなければなりません。民間人の志願者なら、宇宙が普通の人々にも開かれていることを示せます。軍のテストパイロットは、高速で過酷な航空機での経験が最も豊富です。科学者なら、最初の飛行を最初の周回から研究ミッションにできます。"
  },
  "space_race_events.80.f": {
-  "en": "Minutes of the astronaut selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
-  "ja": "計画責任者へ。宇宙飛行士選考委員会の議事録。委員会は候補者を三人に絞った。民間人の志願者、軍のテストパイロット、研究科学者である。三人とも健康診断と遠心機試験に合格しており、教官たちは、誰でもこのミッションを飛べると報告している。パイロットは高性能機での飛行時間が最も長く、必要な指導も最も少なかった。科学者は軌道上で行う一連の実験を提案し、最初の飛行からデータを持ち帰る。志願者には、他の二人を合わせたよりも多くの手紙が国民から寄せられた。委員会は合意に至らず、選択を政府に委ねる。"
+  "en": "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
+  "ja": "計画責任者へ。[ROOT.GetCountry.GetCustom('te_crew_word')]選考委員会の議事録。委員会は候補者を三人に絞った。民間人の志願者、軍のテストパイロット、研究科学者である。三人とも健康診断と遠心機試験に合格しており、教官たちは、誰でもこのミッションを飛べると報告している。パイロットは高性能機での飛行時間が最も長く、必要な指導も最も少なかった。科学者は軌道上で行う一連の実験を提案し、最初の飛行からデータを持ち帰る。志願者には、他の二人を合わせたよりも多くの手紙が国民から寄せられた。委員会は合意に至らず、選択を政府に委ねる。"
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -27290,6 +27302,98 @@
  "te_lum_stand_events.4.t": {
   "en": "A Banned Book",
   "ja": "禁じられた本"
+ },
+ "te_lum_stand_events.5.a": {
+  "en": "Send them, with an escort.",
+  "ja": "護衛を付けて送り出そう。"
+ },
+ "te_lum_stand_events.5.b": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetLastName] is worth more to us at home.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetLastName]は国内にいてもらうほうが価値がある。"
+ },
+ "te_lum_stand_events.5.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has asked to tour the front and perform for the troops, and will take no fee. The general staff wants the tour, because letters home have grown gloomy. It can't promise that every stop will be out of range of the guns.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]の[SCOPE.sCharacter('te_lum_c').GetFullName]が、前線を巡って部隊を慰問したいと申し出ており、出演料は受け取らないそうです。故郷への手紙が沈みがちになってきたため、幕僚はこの慰問を望んでいます。ただし、すべての訪問先が砲の射程外だとは約束できません。"
+ },
+ "te_lum_stand_events.5.f": {
+  "en": "The stage was two trucks parked back to back. The men sat on the ground in their coats, and those at the rear stood on ammunition boxes. The generator failed during the second number, so somebody turned the headlights of an ambulance on the stage. It lasted an hour and ten minutes. Afterward there was a line for autographs. Most of the men had no paper, and held out their pay books.",
+  "ja": "舞台は、背中合わせに停めた2台のトラックだった。兵士たちはコートを着たまま地面に座り、後ろの者は弾薬箱の上に立った。2曲目の途中で発電機が壊れ、誰かが救急車の前照灯を舞台に向けた。公演は1時間10分続いた。終わると、サインを求める列ができた。ほとんどの兵士は紙を持っておらず、給与手帳を差し出した。"
+ },
+ "te_lum_stand_events.5.t": {
+  "en": "A Star for the Front",
+  "ja": "前線のスター"
+ },
+ "te_lum_stand_events.6.a": {
+  "en": "Excuse [SCOPE.sCharacter('te_lum_c').GetLastName] from service.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetLastName]の兵役を免除する。"
+ },
+ "te_lum_stand_events.6.b": {
+  "en": "The law is the same for everyone. Bring charges.",
+  "ja": "法は誰にでも平等だ。告発せよ。"
+ },
+ "te_lum_stand_events.6.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has refused in public to serve in the war, and has sent the draft papers back. The newspapers printed the letter that went with them. The army says that recruits at two depots have asked whether they may refuse as well.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]の[SCOPE.sCharacter('te_lum_c').GetFullName]が、この戦争で従軍することを公然と拒否し、召集令状を送り返しました。同封された手紙は新聞に掲載されました。陸軍によれば、2か所の補充兵訓練所で、自分たちも拒否できるのかと尋ねる新兵が出ています。"
+ },
+ "te_lum_stand_events.6.f": {
+  "en": "\\\"I am returning your papers unsigned. I don't doubt that the people who sent them believe in this war. I have thought about it for a long time, and I don't believe in killing anyone, and I would be lying if I put on the uniform and hoped to be posted to an office. I know that I am able to say this because people know my name, and that others who feel the same will have a harder time. I will be at my home address all month if you want to send somebody.\\\"",
+  "ja": "「令状は署名せずにお返しします。これを送った方々がこの戦争を信じていることは疑いません。私は長いあいだ考えましたが、誰かを殺すことは正しいと思えません。軍服を着ながら事務職への配属を願うなら、嘘をつくことになります。こんなことが言えるのは、私の名が知られているからであり、同じ思いの人々はもっと苦しい立場に置かれることも分かっています。誰かを寄こすのでしたら、今月いっぱいは自宅におります」"
+ },
+ "te_lum_stand_events.6.t": {
+  "en": "Papers Returned",
+  "ja": "返された令状"
+ },
+ "te_lum_stand_events.7.a": {
+  "en": "Meet the [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] delegation, and promise changes.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]の代表団と会い、改革を約束する。"
+ },
+ "te_lum_stand_events.7.b": {
+  "en": "Nobody can be made to compete.",
+  "ja": "誰にも出場を強いることはできない。"
+ },
+ "te_lum_stand_events.7.c": {
+  "en": "Bar [SCOPE.sCharacter('te_lum_c').GetLastName] from the team for good.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetLastName]を代表チームから永久に追放する。"
+ },
+ "te_lum_stand_events.7.d": {
+  "en": "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead.",
+  "ja": "我が国は[ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]を開催しますが、国内で最も有名なアスリートである[SCOPE.sCharacter('te_lum_c').GetFullName]は、我が国の代表として出場しないと言っています。[SCOPE.sCharacter('te_lum_c').GetLastName]は[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]で、[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]の人々を我が国のように扱う国が、彼らにメダルを求めることはできないと述べています。[ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]を取材しに来た外国の記者たちは、代わりにこの件を記事にしています。"
+ },
+ "te_lum_stand_events.7.f": {
+  "en": "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\\n\\n\\\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\\\"\\n\\nThere were questions. The card went back into the pocket, and nobody got an answer.",
+  "ja": "記者たちは7時から練習場の門の前で待っていた。[SCOPE.sCharacter('te_lum_c').GetLastName]は9時に普段着で現れ、1枚の紙を読み上げた。\\n\\n「私は子供の頃からここで練習してきました。この建物には扉が3つありますが、母が使えるのは1つだけです。4年前に改めるようお願いし、この春にもう一度お願いしました。私は出場したいと思っています。母が正面から入って観戦できるようになったら、出場します」\\n\\n質問が飛んだ。紙はポケットに戻り、誰も答えを得られなかった。"
+ },
+ "te_lum_stand_events.7.t": {
+  "en": "The Athlete Who Won't Play",
+  "ja": "出場を拒むアスリート"
+ },
+ "te_lum_stand_events.8.a": {
+  "en": "Pay for it.",
+  "ja": "費用を出そう。"
+ },
+ "te_lum_stand_events.8.b": {
+  "en": "Thank [SCOPE.sCharacter('te_lum_c').GetLastName], and decline.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetLastName]に感謝しつつ、断る。"
+ },
+ "te_lum_stand_events.8.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ja": "探検家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次の探検の費用を出してほしいと求めています。行程は引かれ、隊員にも声がかけられました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+ },
+ "te_lum_stand_events.8.d_fly": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ja": "飛行家の[SCOPE.sCharacter('te_lum_c').GetFullName]が、新型機と、それによる記録への挑戦の費用を出してほしいと求めています。航路は引かれ、整備士2人が後払いで雇われました。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+ },
+ "te_lum_stand_events.8.d_space": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ja": "宇宙飛行士の[SCOPE.sCharacter('te_lum_c').GetFullName]が、次のミッションの費用を求め、乗組員の訓練を引き受けると申し出ています。提案書は40ページに及び、大半は費用の内訳です。新聞は今もその名を覚えていますが、一面に載ったのは何年も前のことです。"
+ },
+ "te_lum_stand_events.8.f": {
+  "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
+  "ja": "「晩餐の席で、あれはどんな体験だったかと聞かれて話すのですが、今では毎回同じ語り方をしていることに気づきました。もう体験そのものは覚えていないのだと思います。覚えているのは、語ったことです。\\n\\n私は健康です。医師がそう書面にしてくれたので添付します。年金も銅像も求めませんし、どちらも申し出ないでいただきたい。動けるうちに、もう一度行きたいのです」"
+ },
+ "te_lum_stand_events.8.t": {
+  "en": "One More Time",
+  "ja": "もう一度"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",

@@ -11,6 +11,42 @@
   "en": "African Union",
   "zh": "非洲联盟"
  },
+ "ARE": {
+  "en": "Greater Armenia",
+  "zh": "大亚美尼亚"
+ },
+ "ARE_ADJ": {
+  "en": "Armenian",
+  "zh": "亚美尼亚"
+ },
+ "ARE_DEF": {
+  "en": "Greater Armenia",
+  "zh": "大亚美尼亚"
+ },
+ "ATU": {
+  "en": "Atlantic Union",
+  "zh": "大西洋联盟"
+ },
+ "ATU_ADJ": {
+  "en": "Atlantic",
+  "zh": "大西洋"
+ },
+ "ATU_DEF": {
+  "en": "Atlantic Union",
+  "zh": "大西洋联盟"
+ },
+ "AZA": {
+  "en": "Azania",
+  "zh": "阿扎尼亚"
+ },
+ "AZA_ADJ": {
+  "en": "Azanian",
+  "zh": "阿扎尼亚"
+ },
+ "AZA_DEF": {
+  "en": "Azania",
+  "zh": "阿扎尼亚"
+ },
  "BHA": {
   "en": "India",
   "zh": "印度"
@@ -22,6 +58,30 @@
  "BHA_DEF": {
   "en": "Union of India",
   "zh": "印度联邦"
+ },
+ "BKF": {
+  "en": "Balkan Federation",
+  "zh": "巴尔干联邦"
+ },
+ "BKF_ADJ": {
+  "en": "Balkan",
+  "zh": "巴尔干"
+ },
+ "BKF_DEF": {
+  "en": "Balkan Federation",
+  "zh": "巴尔干联邦"
+ },
+ "CLT": {
+  "en": "Celtic Union",
+  "zh": "凯尔特联盟"
+ },
+ "CLT_ADJ": {
+  "en": "Celtic",
+  "zh": "凯尔特"
+ },
+ "CLT_DEF": {
+  "en": "Celtic Union",
+  "zh": "凯尔特联盟"
  },
  "DAR": {
   "en": "Dar-Al-Islam",
@@ -35,6 +95,18 @@
   "en": "Union of Dar-Al-Islam",
   "zh": "达尔伊斯兰联盟"
  },
+ "DUR": {
+  "en": "Durrani Empire",
+  "zh": "杜兰尼帝国"
+ },
+ "DUR_ADJ": {
+  "en": "Durrani",
+  "zh": "杜兰尼"
+ },
+ "DUR_DEF": {
+  "en": "Durrani Empire",
+  "zh": "杜兰尼帝国"
+ },
  "EAF": {
   "en": "East African Federation",
   "zh": "东非联邦"
@@ -46,6 +118,30 @@
  "EAF_DEF": {
   "en": "East African Federation",
   "zh": "东非联邦"
+ },
+ "EAU": {
+  "en": "East Asian Union",
+  "zh": "东亚联盟"
+ },
+ "EAU_ADJ": {
+  "en": "East Asian",
+  "zh": "东亚"
+ },
+ "EAU_DEF": {
+  "en": "East Asian Union",
+  "zh": "东亚联盟"
+ },
+ "ERN": {
+  "en": "Persian Empire",
+  "zh": "波斯帝国"
+ },
+ "ERN_ADJ": {
+  "en": "Persian",
+  "zh": "波斯"
+ },
+ "ERN_DEF": {
+  "en": "Persian Empire",
+  "zh": "波斯帝国"
  },
  "EUN": {
   "en": "European Union",
@@ -59,6 +155,54 @@
   "en": "European Union",
   "zh": "欧洲联盟"
  },
+ "FRK": {
+  "en": "Frankish Empire",
+  "zh": "法兰克帝国"
+ },
+ "FRK_ADJ": {
+  "en": "Frankish",
+  "zh": "法兰克"
+ },
+ "FRK_DEF": {
+  "en": "Frankish Empire",
+  "zh": "法兰克帝国"
+ },
+ "FUL": {
+  "en": "Fulani Empire",
+  "zh": "富拉尼帝国"
+ },
+ "FUL_ADJ": {
+  "en": "Fulani",
+  "zh": "富拉尼"
+ },
+ "FUL_DEF": {
+  "en": "Fulani Empire",
+  "zh": "富拉尼帝国"
+ },
+ "GKO": {
+  "en": "Greater Korea",
+  "zh": "大朝鲜"
+ },
+ "GKO_ADJ": {
+  "en": "Korean",
+  "zh": "朝鲜"
+ },
+ "GKO_DEF": {
+  "en": "Greater Korea",
+  "zh": "大朝鲜"
+ },
+ "HIM": {
+  "en": "Himalayan Federation",
+  "zh": "喜马拉雅联邦"
+ },
+ "HIM_ADJ": {
+  "en": "Himalayan",
+  "zh": "喜马拉雅"
+ },
+ "HIM_DEF": {
+  "en": "Himalayan Federation",
+  "zh": "喜马拉雅联邦"
+ },
  "INM": {
   "en": "Intermarium",
   "zh": "间海"
@@ -71,6 +215,30 @@
   "en": "Intermarium Federation",
   "zh": "间海联邦"
  },
+ "KGE": {
+  "en": "Kongo Empire",
+  "zh": "刚果帝国"
+ },
+ "KGE_ADJ": {
+  "en": "Kongolese",
+  "zh": "刚果"
+ },
+ "KGE_DEF": {
+  "en": "Kongo Empire",
+  "zh": "刚果帝国"
+ },
+ "LTU": {
+  "en": "Latin Union",
+  "zh": "拉丁联盟"
+ },
+ "LTU_ADJ": {
+  "en": "Latin",
+  "zh": "拉丁"
+ },
+ "LTU_DEF": {
+  "en": "Latin Union",
+  "zh": "拉丁联盟"
+ },
  "NUS": {
   "en": "Indonesia",
   "zh": "印度尼西亚"
@@ -82,6 +250,66 @@
  "NUS_DEF": {
   "en": "State of Indonesia",
   "zh": "印度尼西亚国"
+ },
+ "RME": {
+  "en": "Roman Empire",
+  "zh": "罗马帝国"
+ },
+ "RME_ADJ": {
+  "en": "Roman",
+  "zh": "罗马"
+ },
+ "RME_DEF": {
+  "en": "Roman Empire",
+  "zh": "罗马帝国"
+ },
+ "SAM": {
+  "en": "South American Union",
+  "zh": "南美联盟"
+ },
+ "SAM_ADJ": {
+  "en": "South American",
+  "zh": "南美"
+ },
+ "SAM_DEF": {
+  "en": "South American Union",
+  "zh": "南美联盟"
+ },
+ "SEU": {
+  "en": "Southeast Asian Union",
+  "zh": "东南亚联盟"
+ },
+ "SEU_ADJ": {
+  "en": "Southeast Asian",
+  "zh": "东南亚"
+ },
+ "SEU_DEF": {
+  "en": "Southeast Asian Union",
+  "zh": "东南亚联盟"
+ },
+ "SVB": {
+  "en": "Suvarnabhumi",
+  "zh": "素万那普"
+ },
+ "SVB_ADJ": {
+  "en": "Suvarnabhumi",
+  "zh": "素万那普"
+ },
+ "SVB_DEF": {
+  "en": "Suvarnabhumi",
+  "zh": "素万那普"
+ },
+ "TNU": {
+  "en": "Turan",
+  "zh": "图兰"
+ },
+ "TNU_ADJ": {
+  "en": "Turanian",
+  "zh": "图兰"
+ },
+ "TNU_DEF": {
+  "en": "Turan",
+  "zh": "图兰"
  },
  "UNA": {
   "en": "North American Union",
@@ -107,6 +335,18 @@
   "en": "United Earth",
   "zh": "联合地球"
  },
+ "WAF": {
+  "en": "West African Federation",
+  "zh": "西非联邦"
+ },
+ "WAF_ADJ": {
+  "en": "West African",
+  "zh": "西非"
+ },
+ "WAF_DEF": {
+  "en": "West African Federation",
+  "zh": "西非联邦"
+ },
  "ZHO": {
   "en": "China",
   "zh": "中国"
@@ -130,6 +370,30 @@
  "dp_leadership_african_union_tooltip_desc": {
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出非洲[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_atlantic_union": {
+  "en": "Atlantic Leadership",
+  "zh": "大西洋领导权"
+ },
+ "dp_leadership_atlantic_union_desc": {
+  "en": "Start a $dp_leadership_atlantic_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_atlantic_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$"
+ },
+ "dp_leadership_atlantic_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Atlantic [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出大西洋[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_balkan_federation": {
+  "en": "Balkan Leadership",
+  "zh": "巴尔干领导权"
+ },
+ "dp_leadership_balkan_federation_desc": {
+  "en": "Start a $dp_leadership_balkan_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$",
+  "zh": "发起$dp_leadership_balkan_federation$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$"
+ },
+ "dp_leadership_balkan_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Balkan [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出巴尔干[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
  },
  "dp_leadership_bharat": {
   "en": "Indian Leadership",
@@ -179,6 +443,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出东非[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
  },
+ "dp_leadership_east_asian_union": {
+  "en": "East Asian Leadership",
+  "zh": "东亚领导权"
+ },
+ "dp_leadership_east_asian_union_desc": {
+  "en": "Start a $dp_leadership_east_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_east_asian_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_east_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出东亚[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
  "dp_leadership_european_union": {
   "en": "European Leadership",
   "zh": "欧洲领导权"
@@ -215,6 +491,42 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
   "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出海间地带[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
  },
+ "dp_leadership_latin_union": {
+  "en": "Latin Leadership",
+  "zh": "拉丁领导权"
+ },
+ "dp_leadership_latin_union_desc": {
+  "en": "Start a $dp_leadership_latin_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_latin_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$"
+ },
+ "dp_leadership_latin_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Latin [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出拉丁[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_south_american_union": {
+  "en": "South American Leadership",
+  "zh": "南美领导权"
+ },
+ "dp_leadership_south_american_union_desc": {
+  "en": "Start a $dp_leadership_south_american_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_south_american_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$"
+ },
+ "dp_leadership_south_american_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the South American [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出南美[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
+ "dp_leadership_southeast_asian_union": {
+  "en": "Southeast Asian Leadership",
+  "zh": "东南亚领导权"
+ },
+ "dp_leadership_southeast_asian_union_desc": {
+  "en": "Start a $dp_leadership_southeast_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$",
+  "zh": "发起$dp_leadership_southeast_asian_union$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_southeast_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Southeast Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出东南亚[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
  "dp_leadership_united_earth": {
   "en": "Terran Leadership",
   "zh": "地球领导权"
@@ -239,6 +551,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",
   "zh": "将发起[concept_war_goal]设为将目标[concept_country]踢出北美[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
  },
+ "dp_leadership_west_african_federation": {
+  "en": "West African Leadership",
+  "zh": "西非领导权"
+ },
+ "dp_leadership_west_african_federation_desc": {
+  "en": "Start a $dp_leadership_west_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$",
+  "zh": "发起$dp_leadership_west_african_federation$[concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$"
+ },
+ "dp_leadership_west_african_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the West African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "zh": "将发起方的[concept_war_goal]设为把目标[concept_country]逐出西非[Concept('concept_unification', '$concept_major_unification|q$')]的[concept_unification_candidate]之列。"
+ },
  "dp_unify_african_union": {
   "en": "Unify the African Union",
   "zh": "统一非洲联盟"
@@ -246,6 +570,22 @@
  "dp_unify_african_union_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all African [concept_homeland] states held by other nations.",
   "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有非洲[concept_homeland]地区。"
+ },
+ "dp_unify_atlantic_union": {
+  "en": "Unify the Atlantic Nations",
+  "zh": "统一大西洋各国"
+ },
+ "dp_unify_atlantic_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Atlantic [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有大西洋[concept_homeland]地区。"
+ },
+ "dp_unify_balkan_federation": {
+  "en": "Unify the Balkans",
+  "zh": "统一巴尔干"
+ },
+ "dp_unify_balkan_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Balkan [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有巴尔干[concept_homeland]地区。"
  },
  "dp_unify_dar_al_islam": {
   "en": "Unify the Dar-Al-Islam",
@@ -263,6 +603,14 @@
   "en": "Sets the initiating [concept_war_goal] to annex all East African [concept_homeland] states held by other nations.",
   "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有东非[concept_homeland]地区。"
  },
+ "dp_unify_east_asian_union": {
+  "en": "Unify East Asia",
+  "zh": "统一东亚"
+ },
+ "dp_unify_east_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all East Asian [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有东亚[concept_homeland]地区。"
+ },
  "dp_unify_european_union": {
   "en": "Unify the European Union",
   "zh": "统一欧洲联盟"
@@ -279,6 +627,30 @@
   "en": "Sets the initiating [concept_war_goal] to annex all Intermarium [concept_homeland] states held by other nations.",
   "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有海间地带[concept_homeland]地区。"
  },
+ "dp_unify_latin_union": {
+  "en": "Unify the Latin Nations",
+  "zh": "统一拉丁各国"
+ },
+ "dp_unify_latin_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Latin [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有拉丁[concept_homeland]地区。"
+ },
+ "dp_unify_south_american_union": {
+  "en": "Unify South America",
+  "zh": "统一南美"
+ },
+ "dp_unify_south_american_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all South American [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有南美[concept_homeland]地区。"
+ },
+ "dp_unify_southeast_asian_union": {
+  "en": "Unify Southeast Asia",
+  "zh": "统一东南亚"
+ },
+ "dp_unify_southeast_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Southeast Asian [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有东南亚[concept_homeland]地区。"
+ },
  "dp_unify_united_earth": {
   "en": "Unify Earth",
   "zh": "统一地球"
@@ -294,6 +666,14 @@
  "dp_unify_united_north_america_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all North American [concept_homeland] states held by other nations.",
   "zh": "将发起[concept_war_goal]设为吞并其他国家所持有的所有北美[concept_homeland]地区。"
+ },
+ "dp_unify_west_african_federation": {
+  "en": "Unify West Africa",
+  "zh": "统一西非"
+ },
+ "dp_unify_west_african_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all West African [concept_homeland] states held by other nations.",
+  "zh": "将发起方的[concept_war_goal]设为兼并其他国家持有的所有西非[concept_homeland]地区。"
  },
  "dyn_c_african_empire": {
   "en": "African Empire",
@@ -339,9 +719,81 @@
   "en": "Arab",
   "zh": "阿拉伯"
  },
+ "dyn_c_are_armenian_empire": {
+  "en": "Armenian Empire",
+  "zh": "亚美尼亚帝国"
+ },
+ "dyn_c_are_armenian_technate": {
+  "en": "Armenian Technate",
+  "zh": "亚美尼亚专家国"
+ },
+ "dyn_c_are_greater_armenian_state": {
+  "en": "Greater Armenian State",
+  "zh": "大亚美尼亚国"
+ },
+ "dyn_c_are_holy_see_of_armenia": {
+  "en": "Holy See of Armenia",
+  "zh": "亚美尼亚圣座"
+ },
+ "dyn_c_are_union_of_armenian_council_republics": {
+  "en": "Union of Armenian Council Republics",
+  "zh": "亚美尼亚委员会共和国联盟"
+ },
+ "dyn_c_are_united_armenia": {
+  "en": "United Armenia",
+  "zh": "统一亚美尼亚"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "zh": "美利坚联合托拉斯"
+ },
+ "dyn_c_atu_atlantic_church_state": {
+  "en": "Atlantic Church State",
+  "zh": "大西洋教会国"
+ },
+ "dyn_c_atu_atlantic_empire": {
+  "en": "Atlantic Empire",
+  "zh": "大西洋帝国"
+ },
+ "dyn_c_atu_atlantic_national_state": {
+  "en": "Atlantic National State",
+  "zh": "大西洋民族国"
+ },
+ "dyn_c_atu_atlantic_technate": {
+  "en": "Atlantic Technate",
+  "zh": "大西洋专家国"
+ },
+ "dyn_c_atu_atlantic_union": {
+  "en": "Atlantic Union",
+  "zh": "大西洋联盟"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics": {
+  "en": "Union of Atlantic Council Republics",
+  "zh": "大西洋委员会共和国联盟"
+ },
+ "dyn_c_aza_azania": {
+  "en": "Azania",
+  "zh": "阿扎尼亚"
+ },
+ "dyn_c_aza_azanian_church_state": {
+  "en": "Azanian Church State",
+  "zh": "阿扎尼亚教会国"
+ },
+ "dyn_c_aza_azanian_national_state": {
+  "en": "Azanian National State",
+  "zh": "阿扎尼亚民族国"
+ },
+ "dyn_c_aza_azanian_technate": {
+  "en": "Azanian Technate",
+  "zh": "阿扎尼亚专家国"
+ },
+ "dyn_c_aza_kingdom_of_azania": {
+  "en": "Kingdom of Azania",
+  "zh": "阿扎尼亚王国"
+ },
+ "dyn_c_aza_peoples_republic_of_azania": {
+  "en": "People's Republic of Azania",
+  "zh": "阿扎尼亚人民共和国"
  },
  "dyn_c_bharati_adj": {
   "en": "Bharati",
@@ -358,6 +810,30 @@
  "dyn_c_bharatiya_vigyan_sangha": {
   "en": "Bharatiya Vigyan Sangha",
   "zh": "婆罗多科学协会"
+ },
+ "dyn_c_bkf_balkan_empire": {
+  "en": "Balkan Empire",
+  "zh": "巴尔干帝国"
+ },
+ "dyn_c_bkf_balkan_federation": {
+  "en": "Balkan Federation",
+  "zh": "巴尔干联邦"
+ },
+ "dyn_c_bkf_balkan_national_state": {
+  "en": "Balkan National State",
+  "zh": "巴尔干民族国"
+ },
+ "dyn_c_bkf_balkan_socialist_federation": {
+  "en": "Balkan Socialist Federation",
+  "zh": "巴尔干社会主义联邦"
+ },
+ "dyn_c_bkf_balkan_technate": {
+  "en": "Balkan Technate",
+  "zh": "巴尔干专家国"
+ },
+ "dyn_c_bkf_holy_balkan_state": {
+  "en": "Holy Balkan State",
+  "zh": "神圣巴尔干国"
  },
  "dyn_c_byz_adj": {
   "en": "East Roman",
@@ -479,6 +955,30 @@
   "en": "Chinese Imperial",
   "zh": "中华帝国"
  },
+ "dyn_c_clt_celtic_church_state": {
+  "en": "Celtic Church State",
+  "zh": "凯尔特教会国"
+ },
+ "dyn_c_clt_celtic_national_state": {
+  "en": "Celtic National State",
+  "zh": "凯尔特民族国"
+ },
+ "dyn_c_clt_celtic_technate": {
+  "en": "Celtic Technate",
+  "zh": "凯尔特专家国"
+ },
+ "dyn_c_clt_celtic_union": {
+  "en": "Celtic Union",
+  "zh": "凯尔特联盟"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts": {
+  "en": "High Kingdom of the Celts",
+  "zh": "凯尔特至高王国"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics": {
+  "en": "Union of Celtic Workers' Republics",
+  "zh": "凯尔特工人共和国联盟"
+ },
  "dyn_c_continental_adj": {
   "en": "Continental",
   "zh": "大陆"
@@ -519,6 +1019,30 @@
   "en": "Hungarian",
   "zh": "匈牙利"
  },
+ "dyn_c_dur_afghan_technate": {
+  "en": "Afghan Technate",
+  "zh": "阿富汗专家国"
+ },
+ "dyn_c_dur_durrani_empire": {
+  "en": "Durrani Empire",
+  "zh": "杜兰尼帝国"
+ },
+ "dyn_c_dur_greater_afghan_emirate": {
+  "en": "Greater Afghan Emirate",
+  "zh": "大阿富汗埃米尔国"
+ },
+ "dyn_c_dur_greater_afghan_republic": {
+  "en": "Greater Afghan Republic",
+  "zh": "大阿富汗共和国"
+ },
+ "dyn_c_dur_greater_afghan_state": {
+  "en": "Greater Afghan State",
+  "zh": "大阿富汗国"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics": {
+  "en": "Union of Afghan Council Republics",
+  "zh": "阿富汗委员会共和国联盟"
+ },
  "dyn_c_east_african_confederation": {
   "en": "East African Confederation",
   "zh": "东非邦联"
@@ -535,6 +1059,30 @@
   "en": "East African Technate",
   "zh": "东非专家国"
  },
+ "dyn_c_eau_east_asian_celestial_realm": {
+  "en": "East Asian Celestial Realm",
+  "zh": "东亚天朝"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "zh": "东亚共荣圈"
+ },
+ "dyn_c_eau_east_asian_empire": {
+  "en": "East Asian Empire",
+  "zh": "东亚帝国"
+ },
+ "dyn_c_eau_east_asian_technate": {
+  "en": "East Asian Technate",
+  "zh": "东亚专家国"
+ },
+ "dyn_c_eau_east_asian_union": {
+  "en": "East Asian Union",
+  "zh": "东亚联盟"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics": {
+  "en": "Union of East Asian Council Republics",
+  "zh": "东亚委员会共和国联盟"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "zh": "地球帝国"
@@ -546,6 +1094,30 @@
  "dyn_c_empire_of_the_americas": {
   "en": "Empire of the Americas",
   "zh": "美洲帝国"
+ },
+ "dyn_c_ern_eranshahr": {
+  "en": "Eranshahr",
+  "zh": "埃兰沙赫尔"
+ },
+ "dyn_c_ern_greater_iranian_state": {
+  "en": "Greater Iranian State",
+  "zh": "大伊朗国"
+ },
+ "dyn_c_ern_iranian_federation": {
+  "en": "Iranian Federation",
+  "zh": "伊朗联邦"
+ },
+ "dyn_c_ern_iranian_technate": {
+  "en": "Iranian Technate",
+  "zh": "伊朗专家国"
+ },
+ "dyn_c_ern_sublime_state_of_iran": {
+  "en": "Sublime State of Iran",
+  "zh": "伊朗崇高国"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics": {
+  "en": "Union of Iranian Council Republics",
+  "zh": "伊朗委员会共和国联盟"
  },
  "dyn_c_european_imperial_adj": {
   "en": "European Imperial",
@@ -575,6 +1147,78 @@
   "en": "Federal District of Columbia",
   "zh": "哥伦比亚联邦特区"
  },
+ "dyn_c_frk_carolingian_church_state": {
+  "en": "Carolingian Church State",
+  "zh": "加洛林教会国"
+ },
+ "dyn_c_frk_frankish_commune": {
+  "en": "Frankish Commune",
+  "zh": "法兰克公社"
+ },
+ "dyn_c_frk_frankish_empire": {
+  "en": "Frankish Empire",
+  "zh": "法兰克帝国"
+ },
+ "dyn_c_frk_frankish_federation": {
+  "en": "Frankish Federation",
+  "zh": "法兰克联邦"
+ },
+ "dyn_c_frk_frankish_state": {
+  "en": "Frankish State",
+  "zh": "法兰克国"
+ },
+ "dyn_c_frk_frankish_technate": {
+  "en": "Frankish Technate",
+  "zh": "法兰克专家国"
+ },
+ "dyn_c_ful_fulani_empire": {
+  "en": "Fulani Empire",
+  "zh": "富拉尼帝国"
+ },
+ "dyn_c_ful_sahelian_caliphate": {
+  "en": "Sahelian Caliphate",
+  "zh": "萨赫勒哈里发国"
+ },
+ "dyn_c_ful_sahelian_federation": {
+  "en": "Sahelian Federation",
+  "zh": "萨赫勒联邦"
+ },
+ "dyn_c_ful_sahelian_national_state": {
+  "en": "Sahelian National State",
+  "zh": "萨赫勒民族国"
+ },
+ "dyn_c_ful_sahelian_technate": {
+  "en": "Sahelian Technate",
+  "zh": "萨赫勒专家国"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics": {
+  "en": "Union of Sahelian Council Republics",
+  "zh": "萨赫勒委员会共和国联盟"
+ },
+ "dyn_c_gko_empire_of_goguryeo": {
+  "en": "Empire of Goguryeo",
+  "zh": "高句丽帝国"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic": {
+  "en": "Greater Korean People's Republic",
+  "zh": "大朝鲜人民共和国"
+ },
+ "dyn_c_gko_greater_korean_republic": {
+  "en": "Greater Korean Republic",
+  "zh": "大朝鲜共和国"
+ },
+ "dyn_c_gko_greater_korean_state": {
+  "en": "Greater Korean State",
+  "zh": "大朝鲜国"
+ },
+ "dyn_c_gko_heavenly_state_of_korea": {
+  "en": "Heavenly State of Korea",
+  "zh": "朝鲜天国"
+ },
+ "dyn_c_gko_korean_technate": {
+  "en": "Korean Technate",
+  "zh": "朝鲜专家国"
+ },
  "dyn_c_great_qing_empire": {
   "en": "Empire of the Great Qing",
   "zh": "大清帝国"
@@ -594,6 +1238,30 @@
  "dyn_c_greater_ethiopian_adj": {
   "en": "Ethiopian",
   "zh": "埃塞俄比亚"
+ },
+ "dyn_c_him_himalayan_dharma_realm": {
+  "en": "Himalayan Dharma Realm",
+  "zh": "喜马拉雅法界"
+ },
+ "dyn_c_him_himalayan_federation": {
+  "en": "Himalayan Federation",
+  "zh": "喜马拉雅联邦"
+ },
+ "dyn_c_him_himalayan_kingdom": {
+  "en": "Himalayan Kingdom",
+  "zh": "喜马拉雅王国"
+ },
+ "dyn_c_him_himalayan_state": {
+  "en": "Himalayan State",
+  "zh": "喜马拉雅国"
+ },
+ "dyn_c_him_himalayan_technate": {
+  "en": "Himalayan Technate",
+  "zh": "喜马拉雅专家国"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics": {
+  "en": "Himalayan Union of Council Republics",
+  "zh": "喜马拉雅委员会共和国联盟"
  },
  "dyn_c_hindu_rashtra": {
   "en": "Hindu Rashtra",
@@ -666,6 +1334,54 @@
  "dyn_c_islamic_sultanate": {
   "en": "Islamic Sultanate",
   "zh": "伊斯兰苏丹国"
+ },
+ "dyn_c_kge_kongo_church_state": {
+  "en": "Kongo Church State",
+  "zh": "刚果教会国"
+ },
+ "dyn_c_kge_kongo_empire": {
+  "en": "Kongo Empire",
+  "zh": "刚果帝国"
+ },
+ "dyn_c_kge_kongo_federation": {
+  "en": "Kongo Federation",
+  "zh": "刚果联邦"
+ },
+ "dyn_c_kge_kongo_national_state": {
+  "en": "Kongo National State",
+  "zh": "刚果民族国"
+ },
+ "dyn_c_kge_kongo_peoples_republic": {
+  "en": "Kongo People's Republic",
+  "zh": "刚果人民共和国"
+ },
+ "dyn_c_kge_kongo_technate": {
+  "en": "Kongo Technate",
+  "zh": "刚果专家国"
+ },
+ "dyn_c_ltu_latin_church_state": {
+  "en": "Latin Church State",
+  "zh": "拉丁教会国"
+ },
+ "dyn_c_ltu_latin_imperium": {
+  "en": "Latin Imperium",
+  "zh": "拉丁统御国"
+ },
+ "dyn_c_ltu_latin_national_state": {
+  "en": "Latin National State",
+  "zh": "拉丁民族国"
+ },
+ "dyn_c_ltu_latin_technate": {
+  "en": "Latin Technate",
+  "zh": "拉丁专家国"
+ },
+ "dyn_c_ltu_latin_union": {
+  "en": "Latin Union",
+  "zh": "拉丁联盟"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics": {
+  "en": "Union of Latin Council Republics",
+  "zh": "拉丁委员会共和国联盟"
  },
  "dyn_c_majapahit_revival": {
   "en": "Majapahit Revival",
@@ -799,6 +1515,30 @@
   "en": "Mondiale",
   "zh": "世界"
  },
+ "dyn_c_rme_holy_roman_see": {
+  "en": "Holy Roman See",
+  "zh": "罗马圣座"
+ },
+ "dyn_c_rme_new_roman_empire": {
+  "en": "New Roman Empire",
+  "zh": "新罗马帝国"
+ },
+ "dyn_c_rme_roman_empire": {
+  "en": "Roman Empire",
+  "zh": "罗马帝国"
+ },
+ "dyn_c_rme_roman_peoples_republic": {
+  "en": "Roman People's Republic",
+  "zh": "罗马人民共和国"
+ },
+ "dyn_c_rme_roman_republic": {
+  "en": "Roman Republic",
+  "zh": "罗马共和国"
+ },
+ "dyn_c_rme_roman_technate": {
+  "en": "Roman Technate",
+  "zh": "罗马专家国"
+ },
  "dyn_c_safavid_adj": {
   "en": "Safavid",
   "zh": "萨法维"
@@ -807,9 +1547,73 @@
   "en": "Safavid Caliphate",
   "zh": "萨法维哈里发国"
  },
+ "dyn_c_sam_south_american_church_state": {
+  "en": "South American Church State",
+  "zh": "南美教会国"
+ },
+ "dyn_c_sam_south_american_empire": {
+  "en": "South American Empire",
+  "zh": "南美帝国"
+ },
+ "dyn_c_sam_south_american_integralist_state": {
+  "en": "South American Integralist State",
+  "zh": "南美整合主义国"
+ },
+ "dyn_c_sam_south_american_technate": {
+  "en": "South American Technate",
+  "zh": "南美专家国"
+ },
+ "dyn_c_sam_south_american_union": {
+  "en": "South American Union",
+  "zh": "南美联盟"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics": {
+  "en": "Union of South American Council Republics",
+  "zh": "南美委员会共和国联盟"
+ },
+ "dyn_c_seu_southeast_asian_empire": {
+  "en": "Southeast Asian Empire",
+  "zh": "东南亚帝国"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union": {
+  "en": "Southeast Asian Sacred Union",
+  "zh": "东南亚神圣联盟"
+ },
+ "dyn_c_seu_southeast_asian_state": {
+  "en": "Southeast Asian State",
+  "zh": "东南亚国"
+ },
+ "dyn_c_seu_southeast_asian_technate": {
+  "en": "Southeast Asian Technate",
+  "zh": "东南亚专家国"
+ },
+ "dyn_c_seu_southeast_asian_union": {
+  "en": "Southeast Asian Union",
+  "zh": "东南亚联盟"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics": {
+  "en": "Union of Southeast Asian Council Republics",
+  "zh": "东南亚委员会共和国联盟"
+ },
  "dyn_c_sinocybernetic_adj": {
   "en": "Sinocybernetic",
   "zh": "中华赛博"
+ },
+ "dyn_c_solar_adj": {
+  "en": "Solar",
+  "zh": "太阳系"
+ },
+ "dyn_c_solar_empire": {
+  "en": "Solar Empire",
+  "zh": "太阳系帝国"
+ },
+ "dyn_c_solar_federation": {
+  "en": "Solar Federation",
+  "zh": "太阳系联邦"
+ },
+ "dyn_c_solar_socialist_federation": {
+  "en": "Solar Socialist Federation",
+  "zh": "太阳系社会主义联邦"
  },
  "dyn_c_solomonic_african_empire": {
   "en": "Solomonic African Empire",
@@ -830,6 +1634,58 @@
  "dyn_c_sublime_union_adj": {
   "en": "Sublime",
   "zh": "崇高"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "zh": "素万那普法界"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi": {
+  "en": "Federation of Suvarnabhumi",
+  "zh": "素万那普联邦"
+ },
+ "dyn_c_svb_great_vietnamese_empire": {
+  "en": "Great Vietnamese Empire",
+  "zh": "大越帝国"
+ },
+ "dyn_c_svb_great_vietnamese_empire_adj": {
+  "en": "Vietnamese",
+  "zh": "越南"
+ },
+ "dyn_c_svb_indochinese_soviet_union": {
+  "en": "Indochinese Soviet Union",
+  "zh": "印度支那苏维埃联盟"
+ },
+ "dyn_c_svb_khmer_empire": {
+  "en": "Khmer Empire",
+  "zh": "高棉帝国"
+ },
+ "dyn_c_svb_khmer_empire_adj": {
+  "en": "Khmer",
+  "zh": "高棉"
+ },
+ "dyn_c_svb_rattanakosin_empire": {
+  "en": "Rattanakosin Empire",
+  "zh": "拉达那哥欣帝国"
+ },
+ "dyn_c_svb_rattanakosin_empire_adj": {
+  "en": "Siamese",
+  "zh": "暹罗"
+ },
+ "dyn_c_svb_suvarnabhumi": {
+  "en": "Suvarnabhumi",
+  "zh": "素万那普"
+ },
+ "dyn_c_svb_suvarnabhumi_technate": {
+  "en": "Suvarnabhumi Technate",
+  "zh": "素万那普专家国"
+ },
+ "dyn_c_svb_toungoo_empire": {
+  "en": "Toungoo Empire",
+  "zh": "东吁帝国"
+ },
+ "dyn_c_svb_toungoo_empire_adj": {
+  "en": "Burmese",
+  "zh": "缅甸"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",
@@ -875,6 +1731,30 @@
   "en": "Three Seas Technical Union",
   "zh": "三海技术联盟"
  },
+ "dyn_c_tnu_caliphate_of_turan": {
+  "en": "Caliphate of Turan",
+  "zh": "图兰哈里发国"
+ },
+ "dyn_c_tnu_turanian_empire": {
+  "en": "Turanian Empire",
+  "zh": "图兰帝国"
+ },
+ "dyn_c_tnu_turanian_state": {
+  "en": "Turanian State",
+  "zh": "图兰国"
+ },
+ "dyn_c_tnu_turanian_technate": {
+  "en": "Turanian Technate",
+  "zh": "图兰专家国"
+ },
+ "dyn_c_tnu_turanian_union": {
+  "en": "Turanian Union",
+  "zh": "图兰联盟"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics": {
+  "en": "Union of Turkic Council Republics",
+  "zh": "突厥委员会共和国联盟"
+ },
  "dyn_c_ujamaa_adj": {
   "en": "Ujamaa",
   "zh": "乌贾马"
@@ -903,6 +1783,30 @@
   "en": "Vasudhaiva",
   "zh": "世界一家"
  },
+ "dyn_c_waf_union_of_west_african_council_republics": {
+  "en": "Union of West African Council Republics",
+  "zh": "西非委员会共和国联盟"
+ },
+ "dyn_c_waf_west_african_empire": {
+  "en": "West African Empire",
+  "zh": "西非帝国"
+ },
+ "dyn_c_waf_west_african_federation": {
+  "en": "West African Federation",
+  "zh": "西非联邦"
+ },
+ "dyn_c_waf_west_african_holy_federation": {
+  "en": "West African Holy Federation",
+  "zh": "西非神圣联邦"
+ },
+ "dyn_c_waf_west_african_state": {
+  "en": "West African State",
+  "zh": "西非国"
+ },
+ "dyn_c_waf_west_african_technate": {
+  "en": "West African Technate",
+  "zh": "西非专家国"
+ },
  "dyn_c_weltbund": {
   "en": "Weltbund",
   "zh": "世界联盟"
@@ -918,5 +1822,113 @@
  "dyn_c_yuan_imperial_adj": {
   "en": "Yuan Imperial",
   "zh": "元帝国"
+ },
+ "geographic_region_atlantic_union": {
+  "en": "the North Atlantic",
+  "zh": "北大西洋"
+ },
+ "geographic_region_azania": {
+  "en": "South Africa",
+  "zh": "南非"
+ },
+ "geographic_region_balkan_federation": {
+  "en": "the Balkans",
+  "zh": "巴尔干"
+ },
+ "geographic_region_celtic_union": {
+  "en": "the Celtic nations",
+  "zh": "凯尔特各民族地区"
+ },
+ "geographic_region_dar_al_islam": {
+  "en": "the Islamic world",
+  "zh": "伊斯兰世界"
+ },
+ "geographic_region_durrani_empire": {
+  "en": "the Durrani lands",
+  "zh": "杜兰尼故地"
+ },
+ "geographic_region_east_african_federation": {
+  "en": "East Africa",
+  "zh": "东非"
+ },
+ "geographic_region_east_asian_union": {
+  "en": "East Asia",
+  "zh": "东亚"
+ },
+ "geographic_region_frankish_empire": {
+  "en": "Charlemagne's lands",
+  "zh": "查理曼故土"
+ },
+ "geographic_region_fulani_empire": {
+  "en": "the Fulani and Hausa lands",
+  "zh": "富拉尼和豪萨故土"
+ },
+ "geographic_region_greater_armenia": {
+  "en": "the Armenian lands",
+  "zh": "亚美尼亚故土"
+ },
+ "geographic_region_greater_korea": {
+  "en": "Korea and Manchuria",
+  "zh": "朝鲜和满洲"
+ },
+ "geographic_region_himalayan_federation": {
+  "en": "the Himalayas",
+  "zh": "喜马拉雅"
+ },
+ "geographic_region_intermarium": {
+  "en": "the Intermarium",
+  "zh": "间海"
+ },
+ "geographic_region_kongo_empire": {
+  "en": "the Kongo homelands",
+  "zh": "刚果本土"
+ },
+ "geographic_region_latin_union": {
+  "en": "Latin Europe",
+  "zh": "拉丁欧洲"
+ },
+ "geographic_region_persian_empire": {
+  "en": "the lands of the Persian Empire",
+  "zh": "波斯帝国故地"
+ },
+ "geographic_region_roman_empire": {
+  "en": "the Roman Mediterranean",
+  "zh": "罗马地中海"
+ },
+ "geographic_region_south_american_union": {
+  "en": "South America",
+  "zh": "南美洲"
+ },
+ "geographic_region_southeast_asian_union": {
+  "en": "Southeast Asia",
+  "zh": "东南亚"
+ },
+ "geographic_region_suvarnabhumi": {
+  "en": "mainland Southeast Asia",
+  "zh": "中南半岛"
+ },
+ "geographic_region_turan": {
+  "en": "the Turkic lands",
+  "zh": "突厥故地"
+ },
+ "geographic_region_united_africa": {
+  "en": "Africa",
+  "zh": "非洲"
+ },
+ "geographic_region_united_earth": {
+  "en": "Earth",
+  "zh": "地球"
+ },
+ "geographic_region_united_europe": {
+  "en": "Europe",
+  "zh": "欧洲"
+ },
+ "geographic_region_united_north_america": {
+  "en": "North America",
+  "zh": "北美洲"
+ },
+ "geographic_region_west_african_federation": {
+  "en": "West Africa",
+  "zh": "西非"
  }
 }

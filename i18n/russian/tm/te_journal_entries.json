@@ -244,8 +244,8 @@
   "ru": "Технократическая"
  },
  "je_ch_ov_model_tt": {
-  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
-  "ru": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )]\\nДоля мировой культуры: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nСтран, где она действует: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nДавление за рубежом: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
+  "en": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nShare of World Culture: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nCountries Running It: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nPush Abroad: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!",
+  "ru": "#title [concept_ch_exported_model]#!\\n[Country.GetCustom('ch_exported_model_text')] [SelectLocalization( Country.IsLocalPlayer, 'je_ch_ov_model_owner_ours', 'je_ch_ov_model_owner_theirs' )][Country.GetCustom('ch_exported_model_style')]\\nДоля мировой культуры: #v [Country.MakeScope.ScriptValue('ch_model_share_display')|1]%#!\\nСтран, где она действует: #v [Country.MakeScope.ScriptValue('ch_model_aligned_display')|0]#!\\nДавление за рубежом: #v ×[Country.MakeScope.ScriptValue('ch_model_pressure_mult')|2]#!"
  },
  "je_ch_ov_prog_funding": {
   "en": "Funding [Country.MakeScope.ScriptValue('ch_program_funding_level_display')|0] / [Country.MakeScope.ScriptValue('ch_program_funding_cap_display')|0]",
@@ -376,8 +376,8 @@
   "ru": "#title Культурный ренессанс#!\\nВ течение пяти лет [Concept('concept_foreign_cultural_benchmark','иностранный культурный ориентир')] требует вдвое меньше легитимности, а [Concept('concept_ch_establishment','закрепление')] растёт вдвое быстрее.\\nСтоимость: #v 250#! [concept_ch_soft_power|l]."
  },
  "je_ch_softpower_institutes": {
-  "en": "[Concept('concept_ch_institute','Cultural Institutes')] abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
-  "ru": "[Concept('concept_ch_institute','Культурные институты')] за рубежом: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! из #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
+  "en": "[Country.GetCustom('te_cultural_institute_name')]s abroad: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! of #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!",
+  "ru": "[Country.GetCustom('te_cultural_institute_name')] — отделения за рубежом: #v [Country.MakeScope.ScriptValue('ch_institute_count_value')|0]#! из #v [Country.MakeScope.ScriptValue('ch_institute_slots')|0]#!"
  },
  "je_ch_softpower_institutes_tt": {
   "en": "#title [Concept('concept_ch_institute','Cultural Institutes')]#!\\nOpen one from another country's diplomatic actions. Each takes 50 [concept_influence] while it stands and adds 3% to the Pull Multiplier.\\nThe [GetLawType('law_ministry_of_culture').GetName] allows two, and its institution one more at each of levels 3 and 5.",
@@ -4104,24 +4104,24 @@
   "ru": "Ускоренные испытания систем вывода на орбиту. Гонка за первого человека на орбите началась."
  },
  "je_space_race_orbital_status_civilian": {
-  "en": "#bold Astronaut:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
-  "ru": "#bold Астронавт:#! Гражданский доброволец\\nНа нашей первой орбитальной миссии полетит гражданский, показывая, что космос принадлежит всему человечеству."
+  "en": "#bold Crew:#! Civilian Volunteer\\nOur first orbital mission will carry a civilian, demonstrating that space belongs to all humanity.",
+  "ru": "#bold Экипаж:#! Гражданский доброволец\\nНа нашей первой орбитальной миссии полетит гражданский, показывая, что космос принадлежит всему человечеству."
  },
  "je_space_race_orbital_status_default": {
   "en": "With suborbital flight mastered, we now set our sights on a full orbital mission.",
   "ru": "Освоив суборбитальный полёт, мы нацелились на полноценную орбитальную миссию."
  },
  "je_space_race_orbital_status_military": {
-  "en": "#bold Astronaut:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
-  "ru": "#bold Астронавт:#! Военный лётчик-испытатель\\nНашу первую орбитальную миссию выполнит военный лётчик, привнося точность и дисциплину."
+  "en": "#bold Crew:#! Military Test Pilot\\nA military pilot will fly our first orbital mission, bringing precision and discipline.",
+  "ru": "#bold Экипаж:#! Военный лётчик-испытатель\\nНашу первую орбитальную миссию выполнит военный лётчик, привнося точность и дисциплину."
  },
  "je_space_race_orbital_status_safe": {
   "en": "Methodical testing of heat shields, life support, and orbital mechanics. Each step carefully validated.",
   "ru": "Методичные испытания теплозащиты, жизнеобеспечения и орбитальной механики. Каждый шаг тщательно проверяется."
  },
  "je_space_race_orbital_status_scientist": {
-  "en": "#bold Astronaut:#! Scientist-Astronaut\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
-  "ru": "#bold Астронавт:#! Учёный-астронавт\\nНашу первую орбитальную миссию выполнит учёный, превращая её в научную экспедицию."
+  "en": "#bold Crew:#! Scientist\\nA scientist will fly our first orbital mission, turning it into a research expedition.",
+  "ru": "#bold Экипаж:#! Учёный\\nНашу первую орбитальную миссию выполнит учёный, превращая её в научную экспедицию."
  },
  "je_space_race_orbital_subsequent_outcome_tt": {
   "en": "A second-place orbital flight is still a major engineering feat. Our scientific community gains credibility, even if the headlines have already been claimed.",
@@ -8500,8 +8500,8 @@
   "ru": "#bold Суборбитальный полёт#! — [Country.GetCustom('sr_power_prog_suborbital')]"
  },
  "je_space_race_widget_programme_header": {
-  "en": "Program",
-  "ru": "Программа"
+  "en": "Program of the [Country.GetCustom('te_space_agency_name')]",
+  "ru": "Программа: [Country.GetCustom('te_space_agency_name')]"
  },
  "je_space_race_widget_progress_interstellar_probe": {
   "en": "#v [Country.MakeScope.ScriptValue('sr_progress_interstellar_probe_value')|0]#! / [Country.MakeScope.ScriptValue('sr_interstellar_probe_goal')|0] (+[Country.MakeScope.ScriptValue('sr_pace_rate_interstellar_probe')|1]/mo)",

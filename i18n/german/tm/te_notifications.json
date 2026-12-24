@@ -487,6 +487,14 @@
   "en": "Crackdown Begun",
   "de": "Repression begonnen"
  },
+ "notification_colonial_dominion_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has raised us from a colony to a dominion.",
+  "de": "[SCOPE.sCountry('decol_colonial_power').GetAltName('NOM')|U] hat uns von einer Kolonie zu einem Dominion erhoben."
+ },
+ "notification_colonial_dominion_granted_notice_name": {
+  "en": "Dominion Status Granted",
+  "de": "Dominion-Status gewährt"
+ },
  "notification_colonial_independence_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
   "de": "[SCOPE.sCountry('decol_colonial_power').GetAltName('NOM')|U] hat uns die Unabhängigkeit gewährt."
@@ -561,7 +569,7 @@
  },
  "notification_covert_backlash_public_notice_desc": {
   "en": "The exposure of an operation by #b [SCOPE.sCountry('iw_exposed_by').GetName]#! has turned public anger on its friends at home. The interest groups in the lobby that favors it gain $covert_foreign_ties_discredited$ and lose [concept_political_strength] for a time.",
-  "de": "Die Aufdeckung einer Operation von #b [SCOPE.sCountry('iw_exposed_by').GetAltName('VON')]#! hat den Volkszorn auf ihre Freunde im Inland gelenkt. Die Interessengruppen in der Lobby, die sie begünstigt, erhalten $covert_foreign_ties_discredited$ und verlieren zeitweise [concept_political_strength]."
+  "de": "Die Aufdeckung einer Operation #b [SCOPE.sCountry('iw_exposed_by').GetAltName('VON')]#! hat den Volkszorn auf ihre Freunde im Inland gelenkt. Die Interessengruppen in der Lobby, die sie begünstigt, erhalten $covert_foreign_ties_discredited$ und verlieren zeitweise [concept_political_strength]."
  },
  "notification_covert_backlash_public_notice_name": {
   "en": "Anger at Foreign Friends",
@@ -585,7 +593,7 @@
  },
  "notification_covert_exposure_repeat_notice_desc": {
   "en": "Our counterintelligence has exposed another operation run against us by #b [SCOPE.sCountry('iw_exposed_by').GetName]#!: $covert_exposed_op_link$. It is over.",
-  "de": "Unsere Spionageabwehr hat eine weitere gegen uns geführte Operation von #b [SCOPE.sCountry('iw_exposed_by').GetAltName('VON')]#! aufgedeckt: $covert_exposed_op_link$. Sie ist beendet."
+  "de": "Unsere Spionageabwehr hat eine weitere gegen uns geführte Operation #b [SCOPE.sCountry('iw_exposed_by').GetAltName('VON')]#! aufgedeckt: $covert_exposed_op_link$. Sie ist beendet."
  },
  "notification_covert_exposure_repeat_notice_name": {
   "en": "Another Operation Exposed",
@@ -2751,6 +2759,34 @@
   "en": "Fleet Arrived: $sr_loc_name_vesta$",
   "de": "Flotte angekommen: $sr_loc_name_vesta$"
  },
+ "notification_sr_milestone_interstellar_probe_abroad_notice_name": {
+  "en": "Interstellar Probe Abroad",
+  "de": "Interstellare Sonde im Ausland"
+ },
+ "notification_sr_milestone_mars_landing_abroad_notice_name": {
+  "en": "Mars Landing Abroad",
+  "de": "Marslandung im Ausland"
+ },
+ "notification_sr_milestone_moon_base_abroad_notice_name": {
+  "en": "Lunar Colony Abroad",
+  "de": "Mondkolonie im Ausland"
+ },
+ "notification_sr_milestone_moon_landing_abroad_notice_name": {
+  "en": "Moon Landing Abroad",
+  "de": "Mondlandung im Ausland"
+ },
+ "notification_sr_milestone_orbital_abroad_notice_name": {
+  "en": "Orbital Flight Abroad",
+  "de": "Orbitalflug im Ausland"
+ },
+ "notification_sr_milestone_probe_abroad_notice_name": {
+  "en": "Deep-Space Probe Abroad",
+  "de": "Tiefraumsonde im Ausland"
+ },
+ "notification_sr_milestone_suborbital_abroad_notice_name": {
+  "en": "Suborbital Flight Abroad",
+  "de": "Suborbitalflug im Ausland"
+ },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
   "de": "Das $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] wurde abgebaut: Eine Nation betreibt ein $building_space_command$, und unseres bleibt in [SCOPE.sState('sr_sc_keeper').GetName], dem größeren (oder dem der Hauptstadt, wenn beide gleich groß sind)."
@@ -2936,12 +2972,20 @@
   "de": "Angebot verfallen"
  },
  "notification_te_lum_offer_refused_desc": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
-  "de": "[SCOPE.sCharacter('te_lum_c').GetFullName] hat unseren Lehrstuhl abgelehnt. Wir können fünf Jahre lang nicht erneut fragen."
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our offer. We cannot ask them again for five years.",
+  "de": "[SCOPE.sCharacter('te_lum_c').GetFullName] hat unser Angebot abgelehnt. Wir können fünf Jahre lang nicht erneut fragen."
  },
  "notification_te_lum_offer_refused_name": {
   "en": "Offer Refused",
   "de": "Angebot abgelehnt"
+ },
+ "notification_te_lum_retired_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has retired after ten years at the top, and is no longer a star.",
+  "de": "[SCOPE.sCharacter('te_lum_c').GetFullName] hat sich nach zehn Jahren an der Spitze zurückgezogen und ist kein Star mehr."
+ },
+ "notification_te_lum_retired_name": {
+  "en": "An Athlete Retires",
+  "de": "Ein Sportler tritt zurück"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",

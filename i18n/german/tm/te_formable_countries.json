@@ -46,6 +46,147 @@
   "de": "von der Afrikanischen Union",
   "base": "AFU"
  },
+ "ARE": {
+  "en": "Greater Armenia",
+  "de": "Großarmenien"
+ },
+ "ARE_ADJ": {
+  "en": "Armenian",
+  "de": "Armenisch"
+ },
+ "ARE_AKK": {
+  "en": "Greater Armenia",
+  "de": "Großarmenien",
+  "base": "ARE"
+ },
+ "ARE_DAT": {
+  "en": "Greater Armenia",
+  "de": "Großarmenien",
+  "base": "ARE"
+ },
+ "ARE_DEF": {
+  "en": "Greater Armenia",
+  "de": "Großarmenien"
+ },
+ "ARE_GEN": {
+  "en": "Greater Armenia",
+  "de": "Großarmeniens",
+  "base": "ARE"
+ },
+ "ARE_IN": {
+  "en": "Greater Armenia",
+  "de": "in Großarmenien",
+  "base": "ARE"
+ },
+ "ARE_NACH": {
+  "en": "Greater Armenia",
+  "de": "nach Großarmenien",
+  "base": "ARE"
+ },
+ "ARE_NOM": {
+  "en": "Greater Armenia",
+  "de": "Großarmenien",
+  "base": "ARE"
+ },
+ "ARE_VON": {
+  "en": "Greater Armenia",
+  "de": "von Großarmenien",
+  "base": "ARE"
+ },
+ "ATU": {
+  "en": "Atlantic Union",
+  "de": "Atlantische Union"
+ },
+ "ATU_ADJ": {
+  "en": "Atlantic",
+  "de": "Atlantisch"
+ },
+ "ATU_AKK": {
+  "en": "Atlantic Union",
+  "de": "die Atlantische Union",
+  "base": "ATU"
+ },
+ "ATU_DAT": {
+  "en": "Atlantic Union",
+  "de": "der Atlantischen Union",
+  "base": "ATU"
+ },
+ "ATU_DEF": {
+  "en": "Atlantic Union",
+  "de": "Atlantische Union"
+ },
+ "ATU_GEN": {
+  "en": "Atlantic Union",
+  "de": "der Atlantischen Union",
+  "base": "ATU"
+ },
+ "ATU_IN": {
+  "en": "Atlantic Union",
+  "de": "in der Atlantischen Union",
+  "base": "ATU"
+ },
+ "ATU_NACH": {
+  "en": "Atlantic Union",
+  "de": "in die Atlantische Union",
+  "base": "ATU"
+ },
+ "ATU_NOM": {
+  "en": "Atlantic Union",
+  "de": "die Atlantische Union",
+  "base": "ATU"
+ },
+ "ATU_VON": {
+  "en": "Atlantic Union",
+  "de": "von der Atlantischen Union",
+  "base": "ATU"
+ },
+ "AZA": {
+  "en": "Azania",
+  "de": "Azania"
+ },
+ "AZA_ADJ": {
+  "en": "Azanian",
+  "de": "Azanisch"
+ },
+ "AZA_AKK": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "AZA"
+ },
+ "AZA_DAT": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "AZA"
+ },
+ "AZA_DEF": {
+  "en": "Azania",
+  "de": "Azania"
+ },
+ "AZA_GEN": {
+  "en": "Azania",
+  "de": "Azanias",
+  "base": "AZA"
+ },
+ "AZA_IN": {
+  "en": "Azania",
+  "de": "in Azania",
+  "base": "AZA"
+ },
+ "AZA_NACH": {
+  "en": "Azania",
+  "de": "nach Azania",
+  "base": "AZA"
+ },
+ "AZA_NOM": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "AZA"
+ },
+ "AZA_VON": {
+  "en": "Azania",
+  "de": "von Azania",
+  "base": "AZA"
+ },
  "BHA": {
   "en": "India",
   "de": "Indien"
@@ -92,6 +233,100 @@
   "en": "India",
   "de": "von Indien",
   "base": "BHA"
+ },
+ "BKF": {
+  "en": "Balkan Federation",
+  "de": "Balkanische Föderation"
+ },
+ "BKF_ADJ": {
+  "en": "Balkan",
+  "de": "Balkanisch"
+ },
+ "BKF_AKK": {
+  "en": "Balkan Federation",
+  "de": "die Balkanische Föderation",
+  "base": "BKF"
+ },
+ "BKF_DAT": {
+  "en": "Balkan Federation",
+  "de": "der Balkanischen Föderation",
+  "base": "BKF"
+ },
+ "BKF_DEF": {
+  "en": "Balkan Federation",
+  "de": "Balkanische Föderation"
+ },
+ "BKF_GEN": {
+  "en": "Balkan Federation",
+  "de": "der Balkanischen Föderation",
+  "base": "BKF"
+ },
+ "BKF_IN": {
+  "en": "Balkan Federation",
+  "de": "in der Balkanischen Föderation",
+  "base": "BKF"
+ },
+ "BKF_NACH": {
+  "en": "Balkan Federation",
+  "de": "in die Balkanische Föderation",
+  "base": "BKF"
+ },
+ "BKF_NOM": {
+  "en": "Balkan Federation",
+  "de": "die Balkanische Föderation",
+  "base": "BKF"
+ },
+ "BKF_VON": {
+  "en": "Balkan Federation",
+  "de": "von der Balkanischen Föderation",
+  "base": "BKF"
+ },
+ "CLT": {
+  "en": "Celtic Union",
+  "de": "Keltische Union"
+ },
+ "CLT_ADJ": {
+  "en": "Celtic",
+  "de": "Keltisch"
+ },
+ "CLT_AKK": {
+  "en": "Celtic Union",
+  "de": "die Keltische Union",
+  "base": "CLT"
+ },
+ "CLT_DAT": {
+  "en": "Celtic Union",
+  "de": "der Keltischen Union",
+  "base": "CLT"
+ },
+ "CLT_DEF": {
+  "en": "Celtic Union",
+  "de": "Keltische Union"
+ },
+ "CLT_GEN": {
+  "en": "Celtic Union",
+  "de": "der Keltischen Union",
+  "base": "CLT"
+ },
+ "CLT_IN": {
+  "en": "Celtic Union",
+  "de": "in der Keltischen Union",
+  "base": "CLT"
+ },
+ "CLT_NACH": {
+  "en": "Celtic Union",
+  "de": "in die Keltische Union",
+  "base": "CLT"
+ },
+ "CLT_NOM": {
+  "en": "Celtic Union",
+  "de": "die Keltische Union",
+  "base": "CLT"
+ },
+ "CLT_VON": {
+  "en": "Celtic Union",
+  "de": "von der Keltischen Union",
+  "base": "CLT"
  },
  "DAR": {
   "en": "Dar-Al-Islam",
@@ -140,6 +375,53 @@
   "de": "von Dar al-Islam",
   "base": "DAR"
  },
+ "DUR": {
+  "en": "Durrani Empire",
+  "de": "Durrani-Reich"
+ },
+ "DUR_ADJ": {
+  "en": "Durrani",
+  "de": "Durranisch"
+ },
+ "DUR_AKK": {
+  "en": "Durrani Empire",
+  "de": "das Durrani-Reich",
+  "base": "DUR"
+ },
+ "DUR_DAT": {
+  "en": "Durrani Empire",
+  "de": "dem Durrani-Reich",
+  "base": "DUR"
+ },
+ "DUR_DEF": {
+  "en": "Durrani Empire",
+  "de": "Durrani-Reich"
+ },
+ "DUR_GEN": {
+  "en": "Durrani Empire",
+  "de": "des Durrani-Reiches",
+  "base": "DUR"
+ },
+ "DUR_IN": {
+  "en": "Durrani Empire",
+  "de": "im Durrani-Reich",
+  "base": "DUR"
+ },
+ "DUR_NACH": {
+  "en": "Durrani Empire",
+  "de": "ins Durrani-Reich",
+  "base": "DUR"
+ },
+ "DUR_NOM": {
+  "en": "Durrani Empire",
+  "de": "das Durrani-Reich",
+  "base": "DUR"
+ },
+ "DUR_VON": {
+  "en": "Durrani Empire",
+  "de": "vom Durrani-Reich",
+  "base": "DUR"
+ },
  "EAF": {
   "en": "East African Federation",
   "de": "Ostafrikanische Föderation"
@@ -186,6 +468,100 @@
   "en": "East African Federation",
   "de": "von der Ostafrikanischen Föderation",
   "base": "EAF"
+ },
+ "EAU": {
+  "en": "East Asian Union",
+  "de": "Ostasiatische Union"
+ },
+ "EAU_ADJ": {
+  "en": "East Asian",
+  "de": "Ostasiatisch"
+ },
+ "EAU_AKK": {
+  "en": "East Asian Union",
+  "de": "die Ostasiatische Union",
+  "base": "EAU"
+ },
+ "EAU_DAT": {
+  "en": "East Asian Union",
+  "de": "der Ostasiatischen Union",
+  "base": "EAU"
+ },
+ "EAU_DEF": {
+  "en": "East Asian Union",
+  "de": "Ostasiatische Union"
+ },
+ "EAU_GEN": {
+  "en": "East Asian Union",
+  "de": "der Ostasiatischen Union",
+  "base": "EAU"
+ },
+ "EAU_IN": {
+  "en": "East Asian Union",
+  "de": "in der Ostasiatischen Union",
+  "base": "EAU"
+ },
+ "EAU_NACH": {
+  "en": "East Asian Union",
+  "de": "in die Ostasiatische Union",
+  "base": "EAU"
+ },
+ "EAU_NOM": {
+  "en": "East Asian Union",
+  "de": "die Ostasiatische Union",
+  "base": "EAU"
+ },
+ "EAU_VON": {
+  "en": "East Asian Union",
+  "de": "von der Ostasiatischen Union",
+  "base": "EAU"
+ },
+ "ERN": {
+  "en": "Persian Empire",
+  "de": "Persisches Reich"
+ },
+ "ERN_ADJ": {
+  "en": "Persian",
+  "de": "Persisch"
+ },
+ "ERN_AKK": {
+  "en": "Persian Empire",
+  "de": "das Persische Reich",
+  "base": "ERN"
+ },
+ "ERN_DAT": {
+  "en": "Persian Empire",
+  "de": "dem Persischen Reich",
+  "base": "ERN"
+ },
+ "ERN_DEF": {
+  "en": "Persian Empire",
+  "de": "Persisches Reich"
+ },
+ "ERN_GEN": {
+  "en": "Persian Empire",
+  "de": "des Persischen Reiches",
+  "base": "ERN"
+ },
+ "ERN_IN": {
+  "en": "Persian Empire",
+  "de": "im Persischen Reich",
+  "base": "ERN"
+ },
+ "ERN_NACH": {
+  "en": "Persian Empire",
+  "de": "ins Persische Reich",
+  "base": "ERN"
+ },
+ "ERN_NOM": {
+  "en": "Persian Empire",
+  "de": "das Persische Reich",
+  "base": "ERN"
+ },
+ "ERN_VON": {
+  "en": "Persian Empire",
+  "de": "vom Persischen Reich",
+  "base": "ERN"
  },
  "EUN": {
   "en": "European Union",
@@ -234,6 +610,194 @@
   "de": "von der Europäischen Union",
   "base": "EUN"
  },
+ "FRK": {
+  "en": "Frankish Empire",
+  "de": "Fränkisches Reich"
+ },
+ "FRK_ADJ": {
+  "en": "Frankish",
+  "de": "Fränkisch"
+ },
+ "FRK_AKK": {
+  "en": "Frankish Empire",
+  "de": "das Fränkische Reich",
+  "base": "FRK"
+ },
+ "FRK_DAT": {
+  "en": "Frankish Empire",
+  "de": "dem Fränkischen Reich",
+  "base": "FRK"
+ },
+ "FRK_DEF": {
+  "en": "Frankish Empire",
+  "de": "Fränkisches Reich"
+ },
+ "FRK_GEN": {
+  "en": "Frankish Empire",
+  "de": "des Fränkischen Reiches",
+  "base": "FRK"
+ },
+ "FRK_IN": {
+  "en": "Frankish Empire",
+  "de": "im Fränkischen Reich",
+  "base": "FRK"
+ },
+ "FRK_NACH": {
+  "en": "Frankish Empire",
+  "de": "ins Fränkische Reich",
+  "base": "FRK"
+ },
+ "FRK_NOM": {
+  "en": "Frankish Empire",
+  "de": "das Fränkische Reich",
+  "base": "FRK"
+ },
+ "FRK_VON": {
+  "en": "Frankish Empire",
+  "de": "vom Fränkischen Reich",
+  "base": "FRK"
+ },
+ "FUL": {
+  "en": "Fulani Empire",
+  "de": "Fulani-Reich"
+ },
+ "FUL_ADJ": {
+  "en": "Fulani",
+  "de": "Fulanisch"
+ },
+ "FUL_AKK": {
+  "en": "Fulani Empire",
+  "de": "das Fulani-Reich",
+  "base": "FUL"
+ },
+ "FUL_DAT": {
+  "en": "Fulani Empire",
+  "de": "dem Fulani-Reich",
+  "base": "FUL"
+ },
+ "FUL_DEF": {
+  "en": "Fulani Empire",
+  "de": "Fulani-Reich"
+ },
+ "FUL_GEN": {
+  "en": "Fulani Empire",
+  "de": "des Fulani-Reiches",
+  "base": "FUL"
+ },
+ "FUL_IN": {
+  "en": "Fulani Empire",
+  "de": "im Fulani-Reich",
+  "base": "FUL"
+ },
+ "FUL_NACH": {
+  "en": "Fulani Empire",
+  "de": "ins Fulani-Reich",
+  "base": "FUL"
+ },
+ "FUL_NOM": {
+  "en": "Fulani Empire",
+  "de": "das Fulani-Reich",
+  "base": "FUL"
+ },
+ "FUL_VON": {
+  "en": "Fulani Empire",
+  "de": "vom Fulani-Reich",
+  "base": "FUL"
+ },
+ "GKO": {
+  "en": "Greater Korea",
+  "de": "Großkorea"
+ },
+ "GKO_ADJ": {
+  "en": "Korean",
+  "de": "Koreanisch"
+ },
+ "GKO_AKK": {
+  "en": "Greater Korea",
+  "de": "Großkorea",
+  "base": "GKO"
+ },
+ "GKO_DAT": {
+  "en": "Greater Korea",
+  "de": "Großkorea",
+  "base": "GKO"
+ },
+ "GKO_DEF": {
+  "en": "Greater Korea",
+  "de": "Großkorea"
+ },
+ "GKO_GEN": {
+  "en": "Greater Korea",
+  "de": "Großkoreas",
+  "base": "GKO"
+ },
+ "GKO_IN": {
+  "en": "Greater Korea",
+  "de": "in Großkorea",
+  "base": "GKO"
+ },
+ "GKO_NACH": {
+  "en": "Greater Korea",
+  "de": "nach Großkorea",
+  "base": "GKO"
+ },
+ "GKO_NOM": {
+  "en": "Greater Korea",
+  "de": "Großkorea",
+  "base": "GKO"
+ },
+ "GKO_VON": {
+  "en": "Greater Korea",
+  "de": "von Großkorea",
+  "base": "GKO"
+ },
+ "HIM": {
+  "en": "Himalayan Federation",
+  "de": "Himalaya-Föderation"
+ },
+ "HIM_ADJ": {
+  "en": "Himalayan",
+  "de": "Himalayisch"
+ },
+ "HIM_AKK": {
+  "en": "Himalayan Federation",
+  "de": "die Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_DAT": {
+  "en": "Himalayan Federation",
+  "de": "der Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_DEF": {
+  "en": "Himalayan Federation",
+  "de": "Himalaya-Föderation"
+ },
+ "HIM_GEN": {
+  "en": "Himalayan Federation",
+  "de": "der Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_IN": {
+  "en": "Himalayan Federation",
+  "de": "in der Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_NACH": {
+  "en": "Himalayan Federation",
+  "de": "in die Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_NOM": {
+  "en": "Himalayan Federation",
+  "de": "die Himalaya-Föderation",
+  "base": "HIM"
+ },
+ "HIM_VON": {
+  "en": "Himalayan Federation",
+  "de": "von der Himalaya-Föderation",
+  "base": "HIM"
+ },
  "INM": {
   "en": "Intermarium",
   "de": "Intermarium"
@@ -281,6 +845,100 @@
   "de": "von Intermarium",
   "base": "INM"
  },
+ "KGE": {
+  "en": "Kongo Empire",
+  "de": "Kongo-Reich"
+ },
+ "KGE_ADJ": {
+  "en": "Kongolese",
+  "de": "Kongolesisch"
+ },
+ "KGE_AKK": {
+  "en": "Kongo Empire",
+  "de": "das Kongo-Reich",
+  "base": "KGE"
+ },
+ "KGE_DAT": {
+  "en": "Kongo Empire",
+  "de": "dem Kongo-Reich",
+  "base": "KGE"
+ },
+ "KGE_DEF": {
+  "en": "Kongo Empire",
+  "de": "Kongo-Reich"
+ },
+ "KGE_GEN": {
+  "en": "Kongo Empire",
+  "de": "des Kongo-Reiches",
+  "base": "KGE"
+ },
+ "KGE_IN": {
+  "en": "Kongo Empire",
+  "de": "im Kongo-Reich",
+  "base": "KGE"
+ },
+ "KGE_NACH": {
+  "en": "Kongo Empire",
+  "de": "ins Kongo-Reich",
+  "base": "KGE"
+ },
+ "KGE_NOM": {
+  "en": "Kongo Empire",
+  "de": "das Kongo-Reich",
+  "base": "KGE"
+ },
+ "KGE_VON": {
+  "en": "Kongo Empire",
+  "de": "vom Kongo-Reich",
+  "base": "KGE"
+ },
+ "LTU": {
+  "en": "Latin Union",
+  "de": "Lateinische Union"
+ },
+ "LTU_ADJ": {
+  "en": "Latin",
+  "de": "Lateinisch"
+ },
+ "LTU_AKK": {
+  "en": "Latin Union",
+  "de": "die Lateinische Union",
+  "base": "LTU"
+ },
+ "LTU_DAT": {
+  "en": "Latin Union",
+  "de": "der Lateinischen Union",
+  "base": "LTU"
+ },
+ "LTU_DEF": {
+  "en": "Latin Union",
+  "de": "Lateinische Union"
+ },
+ "LTU_GEN": {
+  "en": "Latin Union",
+  "de": "der Lateinischen Union",
+  "base": "LTU"
+ },
+ "LTU_IN": {
+  "en": "Latin Union",
+  "de": "in der Lateinischen Union",
+  "base": "LTU"
+ },
+ "LTU_NACH": {
+  "en": "Latin Union",
+  "de": "in die Lateinische Union",
+  "base": "LTU"
+ },
+ "LTU_NOM": {
+  "en": "Latin Union",
+  "de": "die Lateinische Union",
+  "base": "LTU"
+ },
+ "LTU_VON": {
+  "en": "Latin Union",
+  "de": "von der Lateinischen Union",
+  "base": "LTU"
+ },
  "NUS": {
   "en": "Indonesia",
   "de": "Indonesien"
@@ -327,6 +985,241 @@
   "en": "Indonesia",
   "de": "von Indonesien",
   "base": "NUS"
+ },
+ "RME": {
+  "en": "Roman Empire",
+  "de": "Römisches Reich"
+ },
+ "RME_ADJ": {
+  "en": "Roman",
+  "de": "Römisch"
+ },
+ "RME_AKK": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "RME"
+ },
+ "RME_DAT": {
+  "en": "Roman Empire",
+  "de": "dem Römischen Reich",
+  "base": "RME"
+ },
+ "RME_DEF": {
+  "en": "Roman Empire",
+  "de": "Römisches Reich"
+ },
+ "RME_GEN": {
+  "en": "Roman Empire",
+  "de": "des Römischen Reiches",
+  "base": "RME"
+ },
+ "RME_IN": {
+  "en": "Roman Empire",
+  "de": "im Römischen Reich",
+  "base": "RME"
+ },
+ "RME_NACH": {
+  "en": "Roman Empire",
+  "de": "ins Römische Reich",
+  "base": "RME"
+ },
+ "RME_NOM": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "RME"
+ },
+ "RME_VON": {
+  "en": "Roman Empire",
+  "de": "vom Römischen Reich",
+  "base": "RME"
+ },
+ "SAM": {
+  "en": "South American Union",
+  "de": "Südamerikanische Union"
+ },
+ "SAM_ADJ": {
+  "en": "South American",
+  "de": "Südamerikanisch"
+ },
+ "SAM_AKK": {
+  "en": "South American Union",
+  "de": "die Südamerikanische Union",
+  "base": "SAM"
+ },
+ "SAM_DAT": {
+  "en": "South American Union",
+  "de": "der Südamerikanischen Union",
+  "base": "SAM"
+ },
+ "SAM_DEF": {
+  "en": "South American Union",
+  "de": "Südamerikanische Union"
+ },
+ "SAM_GEN": {
+  "en": "South American Union",
+  "de": "der Südamerikanischen Union",
+  "base": "SAM"
+ },
+ "SAM_IN": {
+  "en": "South American Union",
+  "de": "in der Südamerikanischen Union",
+  "base": "SAM"
+ },
+ "SAM_NACH": {
+  "en": "South American Union",
+  "de": "in die Südamerikanische Union",
+  "base": "SAM"
+ },
+ "SAM_NOM": {
+  "en": "South American Union",
+  "de": "die Südamerikanische Union",
+  "base": "SAM"
+ },
+ "SAM_VON": {
+  "en": "South American Union",
+  "de": "von der Südamerikanischen Union",
+  "base": "SAM"
+ },
+ "SEU": {
+  "en": "Southeast Asian Union",
+  "de": "Südostasiatische Union"
+ },
+ "SEU_ADJ": {
+  "en": "Southeast Asian",
+  "de": "Südostasiatisch"
+ },
+ "SEU_AKK": {
+  "en": "Southeast Asian Union",
+  "de": "die Südostasiatische Union",
+  "base": "SEU"
+ },
+ "SEU_DAT": {
+  "en": "Southeast Asian Union",
+  "de": "der Südostasiatischen Union",
+  "base": "SEU"
+ },
+ "SEU_DEF": {
+  "en": "Southeast Asian Union",
+  "de": "Südostasiatische Union"
+ },
+ "SEU_GEN": {
+  "en": "Southeast Asian Union",
+  "de": "der Südostasiatischen Union",
+  "base": "SEU"
+ },
+ "SEU_IN": {
+  "en": "Southeast Asian Union",
+  "de": "in der Südostasiatischen Union",
+  "base": "SEU"
+ },
+ "SEU_NACH": {
+  "en": "Southeast Asian Union",
+  "de": "in die Südostasiatische Union",
+  "base": "SEU"
+ },
+ "SEU_NOM": {
+  "en": "Southeast Asian Union",
+  "de": "die Südostasiatische Union",
+  "base": "SEU"
+ },
+ "SEU_VON": {
+  "en": "Southeast Asian Union",
+  "de": "von der Südostasiatischen Union",
+  "base": "SEU"
+ },
+ "SVB": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi"
+ },
+ "SVB_ADJ": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumisch"
+ },
+ "SVB_AKK": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "SVB"
+ },
+ "SVB_DAT": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "SVB"
+ },
+ "SVB_DEF": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi"
+ },
+ "SVB_GEN": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumis",
+  "base": "SVB"
+ },
+ "SVB_IN": {
+  "en": "Suvarnabhumi",
+  "de": "in Suvarnabhumi",
+  "base": "SVB"
+ },
+ "SVB_NACH": {
+  "en": "Suvarnabhumi",
+  "de": "nach Suvarnabhumi",
+  "base": "SVB"
+ },
+ "SVB_NOM": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "SVB"
+ },
+ "SVB_VON": {
+  "en": "Suvarnabhumi",
+  "de": "von Suvarnabhumi",
+  "base": "SVB"
+ },
+ "TNU": {
+  "en": "Turan",
+  "de": "Turan"
+ },
+ "TNU_ADJ": {
+  "en": "Turanian",
+  "de": "Turanisch"
+ },
+ "TNU_AKK": {
+  "en": "Turan",
+  "de": "Turan",
+  "base": "TNU"
+ },
+ "TNU_DAT": {
+  "en": "Turan",
+  "de": "Turan",
+  "base": "TNU"
+ },
+ "TNU_DEF": {
+  "en": "Turan",
+  "de": "Turan"
+ },
+ "TNU_GEN": {
+  "en": "Turan",
+  "de": "Turans",
+  "base": "TNU"
+ },
+ "TNU_IN": {
+  "en": "Turan",
+  "de": "in Turan",
+  "base": "TNU"
+ },
+ "TNU_NACH": {
+  "en": "Turan",
+  "de": "nach Turan",
+  "base": "TNU"
+ },
+ "TNU_NOM": {
+  "en": "Turan",
+  "de": "Turan",
+  "base": "TNU"
+ },
+ "TNU_VON": {
+  "en": "Turan",
+  "de": "von Turan",
+  "base": "TNU"
  },
  "UNA": {
   "en": "North American Union",
@@ -422,6 +1315,53 @@
   "de": "von der Vereinten Erde",
   "base": "UNE"
  },
+ "WAF": {
+  "en": "West African Federation",
+  "de": "Westafrikanische Föderation"
+ },
+ "WAF_ADJ": {
+  "en": "West African",
+  "de": "Westafrikanisch"
+ },
+ "WAF_AKK": {
+  "en": "West African Federation",
+  "de": "die Westafrikanische Föderation",
+  "base": "WAF"
+ },
+ "WAF_DAT": {
+  "en": "West African Federation",
+  "de": "der Westafrikanischen Föderation",
+  "base": "WAF"
+ },
+ "WAF_DEF": {
+  "en": "West African Federation",
+  "de": "Westafrikanische Föderation"
+ },
+ "WAF_GEN": {
+  "en": "West African Federation",
+  "de": "der Westafrikanischen Föderation",
+  "base": "WAF"
+ },
+ "WAF_IN": {
+  "en": "West African Federation",
+  "de": "in der Westafrikanischen Föderation",
+  "base": "WAF"
+ },
+ "WAF_NACH": {
+  "en": "West African Federation",
+  "de": "in die Westafrikanische Föderation",
+  "base": "WAF"
+ },
+ "WAF_NOM": {
+  "en": "West African Federation",
+  "de": "die Westafrikanische Föderation",
+  "base": "WAF"
+ },
+ "WAF_VON": {
+  "en": "West African Federation",
+  "de": "von der Westafrikanischen Föderation",
+  "base": "WAF"
+ },
  "ZHO": {
   "en": "China",
   "de": "China"
@@ -481,6 +1421,30 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der afrikanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
  },
+ "dp_leadership_atlantic_union": {
+  "en": "Atlantic Leadership",
+  "de": "Atlantische Führung"
+ },
+ "dp_leadership_atlantic_union_desc": {
+  "en": "Start a $dp_leadership_atlantic_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$",
+  "de": "Ein $dp_leadership_atlantic_union$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_atlantic_union_tooltip_desc$"
+ },
+ "dp_leadership_atlantic_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Atlantic [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der atlantischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
+ "dp_leadership_balkan_federation": {
+  "en": "Balkan Leadership",
+  "de": "Balkanische Führung"
+ },
+ "dp_leadership_balkan_federation_desc": {
+  "en": "Start a $dp_leadership_balkan_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$",
+  "de": "Ein $dp_leadership_balkan_federation$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_balkan_federation_tooltip_desc$"
+ },
+ "dp_leadership_balkan_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Balkan [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der balkanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
  "dp_leadership_bharat": {
   "en": "Indian Leadership",
   "de": "Indische Führung"
@@ -529,6 +1493,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East African [Concept('concept_unification', '$concept_major_unification|q$')].",
   "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der ostafrikanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
  },
+ "dp_leadership_east_asian_union": {
+  "en": "East Asian Leadership",
+  "de": "Ostasiatische Führung"
+ },
+ "dp_leadership_east_asian_union_desc": {
+  "en": "Start a $dp_leadership_east_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$",
+  "de": "Ein $dp_leadership_east_asian_union$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_east_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_east_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the East Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der ostasiatischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
  "dp_leadership_european_union": {
   "en": "European Leadership",
   "de": "Europäische Führung"
@@ -565,6 +1541,42 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Intermarium [Concept('concept_unification', '$concept_major_unification|q$')].",
   "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] des Intermarium-[Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
  },
+ "dp_leadership_latin_union": {
+  "en": "Latin Leadership",
+  "de": "Lateinische Führung"
+ },
+ "dp_leadership_latin_union_desc": {
+  "en": "Start a $dp_leadership_latin_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$",
+  "de": "Ein $dp_leadership_latin_union$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_latin_union_tooltip_desc$"
+ },
+ "dp_leadership_latin_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Latin [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der lateinischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
+ "dp_leadership_south_american_union": {
+  "en": "South American Leadership",
+  "de": "Südamerikanische Führung"
+ },
+ "dp_leadership_south_american_union_desc": {
+  "en": "Start a $dp_leadership_south_american_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$",
+  "de": "Ein $dp_leadership_south_american_union$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_south_american_union_tooltip_desc$"
+ },
+ "dp_leadership_south_american_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the South American [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der südamerikanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
+ "dp_leadership_southeast_asian_union": {
+  "en": "Southeast Asian Leadership",
+  "de": "Südostasiatische Führung"
+ },
+ "dp_leadership_southeast_asian_union_desc": {
+  "en": "Start a $dp_leadership_southeast_asian_union$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$",
+  "de": "Ein $dp_leadership_southeast_asian_union$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_southeast_asian_union_tooltip_desc$"
+ },
+ "dp_leadership_southeast_asian_union_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the Southeast Asian [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der südostasiatischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
  "dp_leadership_united_earth": {
   "en": "Terran Leadership",
   "de": "Terranische Führung"
@@ -589,6 +1601,18 @@
   "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the North American [Concept('concept_unification', '$concept_major_unification|q$')].",
   "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der nordamerikanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
  },
+ "dp_leadership_west_african_federation": {
+  "en": "West African Leadership",
+  "de": "Westafrikanische Führung"
+ },
+ "dp_leadership_west_african_federation_desc": {
+  "en": "Start a $dp_leadership_west_african_federation$ [concept_diplomatic_play]\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$",
+  "de": "Ein $dp_leadership_west_african_federation$-[concept_diplomatic_play] starten\\n$TOOLTIP_DELIMITER$\\n$dp_leadership_west_african_federation_tooltip_desc$"
+ },
+ "dp_leadership_west_african_federation_tooltip_desc": {
+  "en": "Sets the initiating [concept_war_goal] to kick out the targeted [concept_country] as a [concept_unification_candidate] of the West African [Concept('concept_unification', '$concept_major_unification|q$')].",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, das angegriffene [concept_country] als [concept_unification_candidate] der westafrikanischen [Concept('concept_unification', '$concept_major_unification|q$')] zu verdrängen."
+ },
  "dp_unify_african_union": {
   "en": "Unify the African Union",
   "de": "Die Afrikanische Union einen"
@@ -596,6 +1620,22 @@
  "dp_unify_african_union_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all African [concept_homeland] states held by other nations.",
   "de": "Setzt das auslösende [concept_war_goal] darauf, alle afrikanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
+ "dp_unify_atlantic_union": {
+  "en": "Unify the Atlantic Nations",
+  "de": "Die atlantischen Nationen einen"
+ },
+ "dp_unify_atlantic_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Atlantic [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle atlantischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
+ "dp_unify_balkan_federation": {
+  "en": "Unify the Balkans",
+  "de": "Den Balkan einen"
+ },
+ "dp_unify_balkan_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Balkan [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle balkanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
  },
  "dp_unify_dar_al_islam": {
   "en": "Unify the Dar-Al-Islam",
@@ -613,6 +1653,14 @@
   "en": "Sets the initiating [concept_war_goal] to annex all East African [concept_homeland] states held by other nations.",
   "de": "Setzt das auslösende [concept_war_goal] darauf, alle ostafrikanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
  },
+ "dp_unify_east_asian_union": {
+  "en": "Unify East Asia",
+  "de": "Ostasien einen"
+ },
+ "dp_unify_east_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all East Asian [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle ostasiatischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
  "dp_unify_european_union": {
   "en": "Unify the European Union",
   "de": "Die Europäische Union einen"
@@ -629,6 +1677,30 @@
   "en": "Sets the initiating [concept_war_goal] to annex all Intermarium [concept_homeland] states held by other nations.",
   "de": "Setzt das auslösende [concept_war_goal] darauf, alle [concept_homeland]-Staaten des Intermarium zu annektieren, die von anderen Nationen gehalten werden."
  },
+ "dp_unify_latin_union": {
+  "en": "Unify the Latin Nations",
+  "de": "Die lateinischen Nationen einen"
+ },
+ "dp_unify_latin_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Latin [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle lateinischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
+ "dp_unify_south_american_union": {
+  "en": "Unify South America",
+  "de": "Südamerika einen"
+ },
+ "dp_unify_south_american_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all South American [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle südamerikanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
+ "dp_unify_southeast_asian_union": {
+  "en": "Unify Southeast Asia",
+  "de": "Südostasien einen"
+ },
+ "dp_unify_southeast_asian_union_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all Southeast Asian [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle südostasiatischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
  "dp_unify_united_earth": {
   "en": "Unify Earth",
   "de": "Die Erde einen"
@@ -644,6 +1716,14 @@
  "dp_unify_united_north_america_desc": {
   "en": "Sets the initiating [concept_war_goal] to annex all North American [concept_homeland] states held by other nations.",
   "de": "Setzt das auslösende [concept_war_goal] darauf, alle nordamerikanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
+ },
+ "dp_unify_west_african_federation": {
+  "en": "Unify West Africa",
+  "de": "Westafrika einen"
+ },
+ "dp_unify_west_african_federation_desc": {
+  "en": "Sets the initiating [concept_war_goal] to annex all West African [concept_homeland] states held by other nations.",
+  "de": "Setzt das auslösende [concept_war_goal] darauf, alle westafrikanischen [concept_homeland]-Staaten zu annektieren, die von anderen Nationen gehalten werden."
  },
  "dyn_c_african_empire": {
   "en": "African Empire",
@@ -969,6 +2049,240 @@
   "en": "Arab",
   "de": "Arabisch"
  },
+ "dyn_c_are_armenian_empire": {
+  "en": "Armenian Empire",
+  "de": "Armenisches Kaiserreich"
+ },
+ "dyn_c_are_armenian_empire_AKK": {
+  "en": "Armenian Empire",
+  "de": "das Armenische Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_DAT": {
+  "en": "Armenian Empire",
+  "de": "dem Armenischen Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_GEN": {
+  "en": "Armenian Empire",
+  "de": "des Armenischen Kaiserreiches",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_IN": {
+  "en": "Armenian Empire",
+  "de": "im Armenischen Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_NACH": {
+  "en": "Armenian Empire",
+  "de": "ins Armenische Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_NOM": {
+  "en": "Armenian Empire",
+  "de": "das Armenische Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_empire_VON": {
+  "en": "Armenian Empire",
+  "de": "vom Armenischen Kaiserreich",
+  "base": "dyn_c_are_armenian_empire"
+ },
+ "dyn_c_are_armenian_technate": {
+  "en": "Armenian Technate",
+  "de": "Armenisches Technat"
+ },
+ "dyn_c_are_armenian_technate_AKK": {
+  "en": "Armenian Technate",
+  "de": "das Armenische Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_DAT": {
+  "en": "Armenian Technate",
+  "de": "dem Armenischen Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_GEN": {
+  "en": "Armenian Technate",
+  "de": "des Armenischen Technats",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_IN": {
+  "en": "Armenian Technate",
+  "de": "im Armenischen Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_NACH": {
+  "en": "Armenian Technate",
+  "de": "ins Armenische Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_NOM": {
+  "en": "Armenian Technate",
+  "de": "das Armenische Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_armenian_technate_VON": {
+  "en": "Armenian Technate",
+  "de": "vom Armenischen Technat",
+  "base": "dyn_c_are_armenian_technate"
+ },
+ "dyn_c_are_greater_armenian_state": {
+  "en": "Greater Armenian State",
+  "de": "Großarmenischer Staat"
+ },
+ "dyn_c_are_greater_armenian_state_AKK": {
+  "en": "Greater Armenian State",
+  "de": "den Großarmenischen Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_DAT": {
+  "en": "Greater Armenian State",
+  "de": "dem Großarmenischen Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_GEN": {
+  "en": "Greater Armenian State",
+  "de": "des Großarmenischen Staates",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_IN": {
+  "en": "Greater Armenian State",
+  "de": "im Großarmenischen Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_NACH": {
+  "en": "Greater Armenian State",
+  "de": "in den Großarmenischen Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_NOM": {
+  "en": "Greater Armenian State",
+  "de": "der Großarmenische Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_greater_armenian_state_VON": {
+  "en": "Greater Armenian State",
+  "de": "vom Großarmenischen Staat",
+  "base": "dyn_c_are_greater_armenian_state"
+ },
+ "dyn_c_are_holy_see_of_armenia": {
+  "en": "Holy See of Armenia",
+  "de": "Heiliger Stuhl von Armenien"
+ },
+ "dyn_c_are_holy_see_of_armenia_AKK": {
+  "en": "Holy See of Armenia",
+  "de": "den Heiligen Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_DAT": {
+  "en": "Holy See of Armenia",
+  "de": "dem Heiligen Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_GEN": {
+  "en": "Holy See of Armenia",
+  "de": "des Heiligen Stuhls von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_IN": {
+  "en": "Holy See of Armenia",
+  "de": "im Heiligen Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_NACH": {
+  "en": "Holy See of Armenia",
+  "de": "in den Heiligen Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_NOM": {
+  "en": "Holy See of Armenia",
+  "de": "der Heilige Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_holy_see_of_armenia_VON": {
+  "en": "Holy See of Armenia",
+  "de": "vom Heiligen Stuhl von Armenien",
+  "base": "dyn_c_are_holy_see_of_armenia"
+ },
+ "dyn_c_are_union_of_armenian_council_republics": {
+  "en": "Union of Armenian Council Republics",
+  "de": "Union der Armenischen Räterepubliken"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_AKK": {
+  "en": "Union of Armenian Council Republics",
+  "de": "die Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_DAT": {
+  "en": "Union of Armenian Council Republics",
+  "de": "der Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_GEN": {
+  "en": "Union of Armenian Council Republics",
+  "de": "der Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_IN": {
+  "en": "Union of Armenian Council Republics",
+  "de": "in der Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_NACH": {
+  "en": "Union of Armenian Council Republics",
+  "de": "in die Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_NOM": {
+  "en": "Union of Armenian Council Republics",
+  "de": "die Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_union_of_armenian_council_republics_VON": {
+  "en": "Union of Armenian Council Republics",
+  "de": "von der Union der Armenischen Räterepubliken",
+  "base": "dyn_c_are_union_of_armenian_council_republics"
+ },
+ "dyn_c_are_united_armenia": {
+  "en": "United Armenia",
+  "de": "Vereinigtes Armenien"
+ },
+ "dyn_c_are_united_armenia_AKK": {
+  "en": "United Armenia",
+  "de": "das Vereinigte Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_DAT": {
+  "en": "United Armenia",
+  "de": "dem Vereinigten Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_GEN": {
+  "en": "United Armenia",
+  "de": "des Vereinigten Armeniens",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_IN": {
+  "en": "United Armenia",
+  "de": "im Vereinigten Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_NACH": {
+  "en": "United Armenia",
+  "de": "ins Vereinigte Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_NOM": {
+  "en": "United Armenia",
+  "de": "das Vereinigte Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
+ "dyn_c_are_united_armenia_VON": {
+  "en": "United Armenia",
+  "de": "vom Vereinigten Armenien",
+  "base": "dyn_c_are_united_armenia"
+ },
  "dyn_c_associated_trusts_of_america": {
   "en": "Associated Trusts of America",
   "de": "Vereinigte Trusts von Amerika"
@@ -1007,6 +2321,474 @@
   "en": "Associated Trusts of America",
   "de": "von den Vereinigten Trusts von Amerika",
   "base": "dyn_c_associated_trusts_of_america"
+ },
+ "dyn_c_atu_atlantic_church_state": {
+  "en": "Atlantic Church State",
+  "de": "Atlantischer Kirchenstaat"
+ },
+ "dyn_c_atu_atlantic_church_state_AKK": {
+  "en": "Atlantic Church State",
+  "de": "den Atlantischen Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_DAT": {
+  "en": "Atlantic Church State",
+  "de": "dem Atlantischen Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_GEN": {
+  "en": "Atlantic Church State",
+  "de": "des Atlantischen Kirchenstaates",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_IN": {
+  "en": "Atlantic Church State",
+  "de": "im Atlantischen Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_NACH": {
+  "en": "Atlantic Church State",
+  "de": "in den Atlantischen Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_NOM": {
+  "en": "Atlantic Church State",
+  "de": "der Atlantische Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_church_state_VON": {
+  "en": "Atlantic Church State",
+  "de": "vom Atlantischen Kirchenstaat",
+  "base": "dyn_c_atu_atlantic_church_state"
+ },
+ "dyn_c_atu_atlantic_empire": {
+  "en": "Atlantic Empire",
+  "de": "Atlantisches Kaiserreich"
+ },
+ "dyn_c_atu_atlantic_empire_AKK": {
+  "en": "Atlantic Empire",
+  "de": "das Atlantische Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_DAT": {
+  "en": "Atlantic Empire",
+  "de": "dem Atlantischen Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_GEN": {
+  "en": "Atlantic Empire",
+  "de": "des Atlantischen Kaiserreiches",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_IN": {
+  "en": "Atlantic Empire",
+  "de": "im Atlantischen Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_NACH": {
+  "en": "Atlantic Empire",
+  "de": "ins Atlantische Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_NOM": {
+  "en": "Atlantic Empire",
+  "de": "das Atlantische Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_empire_VON": {
+  "en": "Atlantic Empire",
+  "de": "vom Atlantischen Kaiserreich",
+  "base": "dyn_c_atu_atlantic_empire"
+ },
+ "dyn_c_atu_atlantic_national_state": {
+  "en": "Atlantic National State",
+  "de": "Atlantischer Nationalstaat"
+ },
+ "dyn_c_atu_atlantic_national_state_AKK": {
+  "en": "Atlantic National State",
+  "de": "den Atlantischen Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_DAT": {
+  "en": "Atlantic National State",
+  "de": "dem Atlantischen Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_GEN": {
+  "en": "Atlantic National State",
+  "de": "des Atlantischen Nationalstaates",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_IN": {
+  "en": "Atlantic National State",
+  "de": "im Atlantischen Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_NACH": {
+  "en": "Atlantic National State",
+  "de": "in den Atlantischen Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_NOM": {
+  "en": "Atlantic National State",
+  "de": "der Atlantische Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_national_state_VON": {
+  "en": "Atlantic National State",
+  "de": "vom Atlantischen Nationalstaat",
+  "base": "dyn_c_atu_atlantic_national_state"
+ },
+ "dyn_c_atu_atlantic_technate": {
+  "en": "Atlantic Technate",
+  "de": "Atlantisches Technat"
+ },
+ "dyn_c_atu_atlantic_technate_AKK": {
+  "en": "Atlantic Technate",
+  "de": "das Atlantische Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_DAT": {
+  "en": "Atlantic Technate",
+  "de": "dem Atlantischen Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_GEN": {
+  "en": "Atlantic Technate",
+  "de": "des Atlantischen Technats",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_IN": {
+  "en": "Atlantic Technate",
+  "de": "im Atlantischen Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_NACH": {
+  "en": "Atlantic Technate",
+  "de": "ins Atlantische Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_NOM": {
+  "en": "Atlantic Technate",
+  "de": "das Atlantische Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_technate_VON": {
+  "en": "Atlantic Technate",
+  "de": "vom Atlantischen Technat",
+  "base": "dyn_c_atu_atlantic_technate"
+ },
+ "dyn_c_atu_atlantic_union": {
+  "en": "Atlantic Union",
+  "de": "Atlantische Union"
+ },
+ "dyn_c_atu_atlantic_union_AKK": {
+  "en": "Atlantic Union",
+  "de": "die Atlantische Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_DAT": {
+  "en": "Atlantic Union",
+  "de": "der Atlantischen Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_GEN": {
+  "en": "Atlantic Union",
+  "de": "der Atlantischen Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_IN": {
+  "en": "Atlantic Union",
+  "de": "in der Atlantischen Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_NACH": {
+  "en": "Atlantic Union",
+  "de": "in die Atlantische Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_NOM": {
+  "en": "Atlantic Union",
+  "de": "die Atlantische Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_atlantic_union_VON": {
+  "en": "Atlantic Union",
+  "de": "von der Atlantischen Union",
+  "base": "dyn_c_atu_atlantic_union"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "Union der Atlantischen Räterepubliken"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_AKK": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "die Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_DAT": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "der Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_GEN": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "der Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_IN": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "in der Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_NACH": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "in die Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_NOM": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "die Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_atu_union_of_atlantic_council_republics_VON": {
+  "en": "Union of Atlantic Council Republics",
+  "de": "von der Union der Atlantischen Räterepubliken",
+  "base": "dyn_c_atu_union_of_atlantic_council_republics"
+ },
+ "dyn_c_aza_azania": {
+  "en": "Azania",
+  "de": "Azania"
+ },
+ "dyn_c_aza_azania_AKK": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_DAT": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_GEN": {
+  "en": "Azania",
+  "de": "Azanias",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_IN": {
+  "en": "Azania",
+  "de": "in Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_NACH": {
+  "en": "Azania",
+  "de": "nach Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_NOM": {
+  "en": "Azania",
+  "de": "Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azania_VON": {
+  "en": "Azania",
+  "de": "von Azania",
+  "base": "dyn_c_aza_azania"
+ },
+ "dyn_c_aza_azanian_church_state": {
+  "en": "Azanian Church State",
+  "de": "Azanischer Kirchenstaat"
+ },
+ "dyn_c_aza_azanian_church_state_AKK": {
+  "en": "Azanian Church State",
+  "de": "den Azanischen Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_DAT": {
+  "en": "Azanian Church State",
+  "de": "dem Azanischen Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_GEN": {
+  "en": "Azanian Church State",
+  "de": "des Azanischen Kirchenstaates",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_IN": {
+  "en": "Azanian Church State",
+  "de": "im Azanischen Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_NACH": {
+  "en": "Azanian Church State",
+  "de": "in den Azanischen Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_NOM": {
+  "en": "Azanian Church State",
+  "de": "der Azanische Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_church_state_VON": {
+  "en": "Azanian Church State",
+  "de": "vom Azanischen Kirchenstaat",
+  "base": "dyn_c_aza_azanian_church_state"
+ },
+ "dyn_c_aza_azanian_national_state": {
+  "en": "Azanian National State",
+  "de": "Azanischer Nationalstaat"
+ },
+ "dyn_c_aza_azanian_national_state_AKK": {
+  "en": "Azanian National State",
+  "de": "den Azanischen Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_DAT": {
+  "en": "Azanian National State",
+  "de": "dem Azanischen Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_GEN": {
+  "en": "Azanian National State",
+  "de": "des Azanischen Nationalstaates",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_IN": {
+  "en": "Azanian National State",
+  "de": "im Azanischen Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_NACH": {
+  "en": "Azanian National State",
+  "de": "in den Azanischen Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_NOM": {
+  "en": "Azanian National State",
+  "de": "der Azanische Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_national_state_VON": {
+  "en": "Azanian National State",
+  "de": "vom Azanischen Nationalstaat",
+  "base": "dyn_c_aza_azanian_national_state"
+ },
+ "dyn_c_aza_azanian_technate": {
+  "en": "Azanian Technate",
+  "de": "Azanisches Technat"
+ },
+ "dyn_c_aza_azanian_technate_AKK": {
+  "en": "Azanian Technate",
+  "de": "das Azanische Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_DAT": {
+  "en": "Azanian Technate",
+  "de": "dem Azanischen Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_GEN": {
+  "en": "Azanian Technate",
+  "de": "des Azanischen Technats",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_IN": {
+  "en": "Azanian Technate",
+  "de": "im Azanischen Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_NACH": {
+  "en": "Azanian Technate",
+  "de": "ins Azanische Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_NOM": {
+  "en": "Azanian Technate",
+  "de": "das Azanische Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_azanian_technate_VON": {
+  "en": "Azanian Technate",
+  "de": "vom Azanischen Technat",
+  "base": "dyn_c_aza_azanian_technate"
+ },
+ "dyn_c_aza_kingdom_of_azania": {
+  "en": "Kingdom of Azania",
+  "de": "Königreich Azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_AKK": {
+  "en": "Kingdom of Azania",
+  "de": "das Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_DAT": {
+  "en": "Kingdom of Azania",
+  "de": "dem Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_GEN": {
+  "en": "Kingdom of Azania",
+  "de": "des Königreiches Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_IN": {
+  "en": "Kingdom of Azania",
+  "de": "im Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_NACH": {
+  "en": "Kingdom of Azania",
+  "de": "ins Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_NOM": {
+  "en": "Kingdom of Azania",
+  "de": "das Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_kingdom_of_azania_VON": {
+  "en": "Kingdom of Azania",
+  "de": "vom Königreich Azania",
+  "base": "dyn_c_aza_kingdom_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania": {
+  "en": "People's Republic of Azania",
+  "de": "Volksrepublik Azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_AKK": {
+  "en": "People's Republic of Azania",
+  "de": "die Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_DAT": {
+  "en": "People's Republic of Azania",
+  "de": "der Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_GEN": {
+  "en": "People's Republic of Azania",
+  "de": "der Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_IN": {
+  "en": "People's Republic of Azania",
+  "de": "in der Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_NACH": {
+  "en": "People's Republic of Azania",
+  "de": "in die Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_NOM": {
+  "en": "People's Republic of Azania",
+  "de": "die Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
+ },
+ "dyn_c_aza_peoples_republic_of_azania_VON": {
+  "en": "People's Republic of Azania",
+  "de": "von der Volksrepublik Azania",
+  "base": "dyn_c_aza_peoples_republic_of_azania"
  },
  "dyn_c_bharati_adj": {
   "en": "Bharati",
@@ -1093,6 +2875,240 @@
   "en": "Bharatiya Vigyan Sangha",
   "de": "von Bharatiya Vigyan Sangha",
   "base": "dyn_c_bharatiya_vigyan_sangha"
+ },
+ "dyn_c_bkf_balkan_empire": {
+  "en": "Balkan Empire",
+  "de": "Balkanisches Kaiserreich"
+ },
+ "dyn_c_bkf_balkan_empire_AKK": {
+  "en": "Balkan Empire",
+  "de": "das Balkanische Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_DAT": {
+  "en": "Balkan Empire",
+  "de": "dem Balkanischen Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_GEN": {
+  "en": "Balkan Empire",
+  "de": "des Balkanischen Kaiserreiches",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_IN": {
+  "en": "Balkan Empire",
+  "de": "im Balkanischen Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_NACH": {
+  "en": "Balkan Empire",
+  "de": "ins Balkanische Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_NOM": {
+  "en": "Balkan Empire",
+  "de": "das Balkanische Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_empire_VON": {
+  "en": "Balkan Empire",
+  "de": "vom Balkanischen Kaiserreich",
+  "base": "dyn_c_bkf_balkan_empire"
+ },
+ "dyn_c_bkf_balkan_federation": {
+  "en": "Balkan Federation",
+  "de": "Balkanische Föderation"
+ },
+ "dyn_c_bkf_balkan_federation_AKK": {
+  "en": "Balkan Federation",
+  "de": "die Balkanische Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_DAT": {
+  "en": "Balkan Federation",
+  "de": "der Balkanischen Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_GEN": {
+  "en": "Balkan Federation",
+  "de": "der Balkanischen Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_IN": {
+  "en": "Balkan Federation",
+  "de": "in der Balkanischen Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_NACH": {
+  "en": "Balkan Federation",
+  "de": "in die Balkanische Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_NOM": {
+  "en": "Balkan Federation",
+  "de": "die Balkanische Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_federation_VON": {
+  "en": "Balkan Federation",
+  "de": "von der Balkanischen Föderation",
+  "base": "dyn_c_bkf_balkan_federation"
+ },
+ "dyn_c_bkf_balkan_national_state": {
+  "en": "Balkan National State",
+  "de": "Balkanischer Nationalstaat"
+ },
+ "dyn_c_bkf_balkan_national_state_AKK": {
+  "en": "Balkan National State",
+  "de": "den Balkanischen Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_DAT": {
+  "en": "Balkan National State",
+  "de": "dem Balkanischen Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_GEN": {
+  "en": "Balkan National State",
+  "de": "des Balkanischen Nationalstaates",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_IN": {
+  "en": "Balkan National State",
+  "de": "im Balkanischen Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_NACH": {
+  "en": "Balkan National State",
+  "de": "in den Balkanischen Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_NOM": {
+  "en": "Balkan National State",
+  "de": "der Balkanische Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_national_state_VON": {
+  "en": "Balkan National State",
+  "de": "vom Balkanischen Nationalstaat",
+  "base": "dyn_c_bkf_balkan_national_state"
+ },
+ "dyn_c_bkf_balkan_socialist_federation": {
+  "en": "Balkan Socialist Federation",
+  "de": "Balkanische Sozialistische Föderation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_AKK": {
+  "en": "Balkan Socialist Federation",
+  "de": "die Balkanische Sozialistische Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_DAT": {
+  "en": "Balkan Socialist Federation",
+  "de": "der Balkanischen Sozialistischen Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_GEN": {
+  "en": "Balkan Socialist Federation",
+  "de": "der Balkanischen Sozialistischen Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_IN": {
+  "en": "Balkan Socialist Federation",
+  "de": "in der Balkanischen Sozialistischen Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_NACH": {
+  "en": "Balkan Socialist Federation",
+  "de": "in die Balkanische Sozialistische Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_NOM": {
+  "en": "Balkan Socialist Federation",
+  "de": "die Balkanische Sozialistische Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_socialist_federation_VON": {
+  "en": "Balkan Socialist Federation",
+  "de": "von der Balkanischen Sozialistischen Föderation",
+  "base": "dyn_c_bkf_balkan_socialist_federation"
+ },
+ "dyn_c_bkf_balkan_technate": {
+  "en": "Balkan Technate",
+  "de": "Balkanisches Technat"
+ },
+ "dyn_c_bkf_balkan_technate_AKK": {
+  "en": "Balkan Technate",
+  "de": "das Balkanische Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_DAT": {
+  "en": "Balkan Technate",
+  "de": "dem Balkanischen Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_GEN": {
+  "en": "Balkan Technate",
+  "de": "des Balkanischen Technats",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_IN": {
+  "en": "Balkan Technate",
+  "de": "im Balkanischen Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_NACH": {
+  "en": "Balkan Technate",
+  "de": "ins Balkanische Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_NOM": {
+  "en": "Balkan Technate",
+  "de": "das Balkanische Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_balkan_technate_VON": {
+  "en": "Balkan Technate",
+  "de": "vom Balkanischen Technat",
+  "base": "dyn_c_bkf_balkan_technate"
+ },
+ "dyn_c_bkf_holy_balkan_state": {
+  "en": "Holy Balkan State",
+  "de": "Heiliger Balkanstaat"
+ },
+ "dyn_c_bkf_holy_balkan_state_AKK": {
+  "en": "Holy Balkan State",
+  "de": "den Heiligen Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_DAT": {
+  "en": "Holy Balkan State",
+  "de": "dem Heiligen Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_GEN": {
+  "en": "Holy Balkan State",
+  "de": "des Heiligen Balkanstaates",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_IN": {
+  "en": "Holy Balkan State",
+  "de": "im Heiligen Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_NACH": {
+  "en": "Holy Balkan State",
+  "de": "in den Heiligen Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_NOM": {
+  "en": "Holy Balkan State",
+  "de": "der Heilige Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
+ },
+ "dyn_c_bkf_holy_balkan_state_VON": {
+  "en": "Holy Balkan State",
+  "de": "vom Heiligen Balkanstaat",
+  "base": "dyn_c_bkf_holy_balkan_state"
  },
  "dyn_c_byz_adj": {
   "en": "East Roman",
@@ -2054,6 +4070,240 @@
   "en": "Chinese Imperial",
   "de": "Chinesisch-Kaiserlich"
  },
+ "dyn_c_clt_celtic_church_state": {
+  "en": "Celtic Church State",
+  "de": "Keltischer Kirchenstaat"
+ },
+ "dyn_c_clt_celtic_church_state_AKK": {
+  "en": "Celtic Church State",
+  "de": "den Keltischen Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_DAT": {
+  "en": "Celtic Church State",
+  "de": "dem Keltischen Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_GEN": {
+  "en": "Celtic Church State",
+  "de": "des Keltischen Kirchenstaates",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_IN": {
+  "en": "Celtic Church State",
+  "de": "im Keltischen Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_NACH": {
+  "en": "Celtic Church State",
+  "de": "in den Keltischen Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_NOM": {
+  "en": "Celtic Church State",
+  "de": "der Keltische Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_church_state_VON": {
+  "en": "Celtic Church State",
+  "de": "vom Keltischen Kirchenstaat",
+  "base": "dyn_c_clt_celtic_church_state"
+ },
+ "dyn_c_clt_celtic_national_state": {
+  "en": "Celtic National State",
+  "de": "Keltischer Nationalstaat"
+ },
+ "dyn_c_clt_celtic_national_state_AKK": {
+  "en": "Celtic National State",
+  "de": "den Keltischen Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_DAT": {
+  "en": "Celtic National State",
+  "de": "dem Keltischen Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_GEN": {
+  "en": "Celtic National State",
+  "de": "des Keltischen Nationalstaates",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_IN": {
+  "en": "Celtic National State",
+  "de": "im Keltischen Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_NACH": {
+  "en": "Celtic National State",
+  "de": "in den Keltischen Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_NOM": {
+  "en": "Celtic National State",
+  "de": "der Keltische Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_national_state_VON": {
+  "en": "Celtic National State",
+  "de": "vom Keltischen Nationalstaat",
+  "base": "dyn_c_clt_celtic_national_state"
+ },
+ "dyn_c_clt_celtic_technate": {
+  "en": "Celtic Technate",
+  "de": "Keltisches Technat"
+ },
+ "dyn_c_clt_celtic_technate_AKK": {
+  "en": "Celtic Technate",
+  "de": "das Keltische Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_DAT": {
+  "en": "Celtic Technate",
+  "de": "dem Keltischen Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_GEN": {
+  "en": "Celtic Technate",
+  "de": "des Keltischen Technats",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_IN": {
+  "en": "Celtic Technate",
+  "de": "im Keltischen Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_NACH": {
+  "en": "Celtic Technate",
+  "de": "ins Keltische Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_NOM": {
+  "en": "Celtic Technate",
+  "de": "das Keltische Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_technate_VON": {
+  "en": "Celtic Technate",
+  "de": "vom Keltischen Technat",
+  "base": "dyn_c_clt_celtic_technate"
+ },
+ "dyn_c_clt_celtic_union": {
+  "en": "Celtic Union",
+  "de": "Keltische Union"
+ },
+ "dyn_c_clt_celtic_union_AKK": {
+  "en": "Celtic Union",
+  "de": "die Keltische Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_DAT": {
+  "en": "Celtic Union",
+  "de": "der Keltischen Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_GEN": {
+  "en": "Celtic Union",
+  "de": "der Keltischen Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_IN": {
+  "en": "Celtic Union",
+  "de": "in der Keltischen Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_NACH": {
+  "en": "Celtic Union",
+  "de": "in die Keltische Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_NOM": {
+  "en": "Celtic Union",
+  "de": "die Keltische Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_celtic_union_VON": {
+  "en": "Celtic Union",
+  "de": "von der Keltischen Union",
+  "base": "dyn_c_clt_celtic_union"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts": {
+  "en": "High Kingdom of the Celts",
+  "de": "Hochkönigreich der Kelten"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_AKK": {
+  "en": "High Kingdom of the Celts",
+  "de": "das Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_DAT": {
+  "en": "High Kingdom of the Celts",
+  "de": "dem Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_GEN": {
+  "en": "High Kingdom of the Celts",
+  "de": "des Hochkönigreiches der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_IN": {
+  "en": "High Kingdom of the Celts",
+  "de": "im Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_NACH": {
+  "en": "High Kingdom of the Celts",
+  "de": "ins Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_NOM": {
+  "en": "High Kingdom of the Celts",
+  "de": "das Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_high_kingdom_of_the_celts_VON": {
+  "en": "High Kingdom of the Celts",
+  "de": "vom Hochkönigreich der Kelten",
+  "base": "dyn_c_clt_high_kingdom_of_the_celts"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "Union der Keltischen Arbeiterrepubliken"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_AKK": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "die Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_DAT": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "der Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_GEN": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "der Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_IN": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "in der Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_NACH": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "in die Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_NOM": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "die Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
+ "dyn_c_clt_union_of_celtic_workers_republics_VON": {
+  "en": "Union of Celtic Workers' Republics",
+  "de": "von der Union der Keltischen Arbeiterrepubliken",
+  "base": "dyn_c_clt_union_of_celtic_workers_republics"
+ },
  "dyn_c_continental_adj": {
   "en": "Continental",
   "de": "Kontinental"
@@ -2304,6 +4554,240 @@
   "en": "Hungarian",
   "de": "Ungarisch"
  },
+ "dyn_c_dur_afghan_technate": {
+  "en": "Afghan Technate",
+  "de": "Afghanisches Technat"
+ },
+ "dyn_c_dur_afghan_technate_AKK": {
+  "en": "Afghan Technate",
+  "de": "das Afghanische Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_DAT": {
+  "en": "Afghan Technate",
+  "de": "dem Afghanischen Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_GEN": {
+  "en": "Afghan Technate",
+  "de": "des Afghanischen Technats",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_IN": {
+  "en": "Afghan Technate",
+  "de": "im Afghanischen Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_NACH": {
+  "en": "Afghan Technate",
+  "de": "ins Afghanische Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_NOM": {
+  "en": "Afghan Technate",
+  "de": "das Afghanische Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_afghan_technate_VON": {
+  "en": "Afghan Technate",
+  "de": "vom Afghanischen Technat",
+  "base": "dyn_c_dur_afghan_technate"
+ },
+ "dyn_c_dur_durrani_empire": {
+  "en": "Durrani Empire",
+  "de": "Durrani-Reich"
+ },
+ "dyn_c_dur_durrani_empire_AKK": {
+  "en": "Durrani Empire",
+  "de": "das Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_DAT": {
+  "en": "Durrani Empire",
+  "de": "dem Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_GEN": {
+  "en": "Durrani Empire",
+  "de": "des Durrani-Reiches",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_IN": {
+  "en": "Durrani Empire",
+  "de": "im Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_NACH": {
+  "en": "Durrani Empire",
+  "de": "ins Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_NOM": {
+  "en": "Durrani Empire",
+  "de": "das Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_durrani_empire_VON": {
+  "en": "Durrani Empire",
+  "de": "vom Durrani-Reich",
+  "base": "dyn_c_dur_durrani_empire"
+ },
+ "dyn_c_dur_greater_afghan_emirate": {
+  "en": "Greater Afghan Emirate",
+  "de": "Großafghanisches Emirat"
+ },
+ "dyn_c_dur_greater_afghan_emirate_AKK": {
+  "en": "Greater Afghan Emirate",
+  "de": "das Großafghanische Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_DAT": {
+  "en": "Greater Afghan Emirate",
+  "de": "dem Großafghanischen Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_GEN": {
+  "en": "Greater Afghan Emirate",
+  "de": "des Großafghanischen Emirats",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_IN": {
+  "en": "Greater Afghan Emirate",
+  "de": "im Großafghanischen Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_NACH": {
+  "en": "Greater Afghan Emirate",
+  "de": "ins Großafghanische Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_NOM": {
+  "en": "Greater Afghan Emirate",
+  "de": "das Großafghanische Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_emirate_VON": {
+  "en": "Greater Afghan Emirate",
+  "de": "vom Großafghanischen Emirat",
+  "base": "dyn_c_dur_greater_afghan_emirate"
+ },
+ "dyn_c_dur_greater_afghan_republic": {
+  "en": "Greater Afghan Republic",
+  "de": "Großafghanische Republik"
+ },
+ "dyn_c_dur_greater_afghan_republic_AKK": {
+  "en": "Greater Afghan Republic",
+  "de": "die Großafghanische Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_DAT": {
+  "en": "Greater Afghan Republic",
+  "de": "der Großafghanischen Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_GEN": {
+  "en": "Greater Afghan Republic",
+  "de": "der Großafghanischen Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_IN": {
+  "en": "Greater Afghan Republic",
+  "de": "in der Großafghanischen Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_NACH": {
+  "en": "Greater Afghan Republic",
+  "de": "in die Großafghanische Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_NOM": {
+  "en": "Greater Afghan Republic",
+  "de": "die Großafghanische Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_republic_VON": {
+  "en": "Greater Afghan Republic",
+  "de": "von der Großafghanischen Republik",
+  "base": "dyn_c_dur_greater_afghan_republic"
+ },
+ "dyn_c_dur_greater_afghan_state": {
+  "en": "Greater Afghan State",
+  "de": "Großafghanischer Staat"
+ },
+ "dyn_c_dur_greater_afghan_state_AKK": {
+  "en": "Greater Afghan State",
+  "de": "den Großafghanischen Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_DAT": {
+  "en": "Greater Afghan State",
+  "de": "dem Großafghanischen Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_GEN": {
+  "en": "Greater Afghan State",
+  "de": "des Großafghanischen Staates",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_IN": {
+  "en": "Greater Afghan State",
+  "de": "im Großafghanischen Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_NACH": {
+  "en": "Greater Afghan State",
+  "de": "in den Großafghanischen Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_NOM": {
+  "en": "Greater Afghan State",
+  "de": "der Großafghanische Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_greater_afghan_state_VON": {
+  "en": "Greater Afghan State",
+  "de": "vom Großafghanischen Staat",
+  "base": "dyn_c_dur_greater_afghan_state"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics": {
+  "en": "Union of Afghan Council Republics",
+  "de": "Union der Afghanischen Räterepubliken"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_AKK": {
+  "en": "Union of Afghan Council Republics",
+  "de": "die Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_DAT": {
+  "en": "Union of Afghan Council Republics",
+  "de": "der Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_GEN": {
+  "en": "Union of Afghan Council Republics",
+  "de": "der Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_IN": {
+  "en": "Union of Afghan Council Republics",
+  "de": "in der Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_NACH": {
+  "en": "Union of Afghan Council Republics",
+  "de": "in die Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_NOM": {
+  "en": "Union of Afghan Council Republics",
+  "de": "die Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
+ "dyn_c_dur_union_of_afghan_council_republics_VON": {
+  "en": "Union of Afghan Council Republics",
+  "de": "von der Union der Afghanischen Räterepubliken",
+  "base": "dyn_c_dur_union_of_afghan_council_republics"
+ },
  "dyn_c_east_african_confederation": {
   "en": "East African Confederation",
   "de": "Ostafrikanische Konföderation"
@@ -2460,6 +4944,240 @@
   "de": "vom Ostafrikanischen Technat",
   "base": "dyn_c_east_african_technate"
  },
+ "dyn_c_eau_east_asian_celestial_realm": {
+  "en": "East Asian Celestial Realm",
+  "de": "Ostasiatisches Himmelsreich"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_AKK": {
+  "en": "East Asian Celestial Realm",
+  "de": "das Ostasiatische Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_DAT": {
+  "en": "East Asian Celestial Realm",
+  "de": "dem Ostasiatischen Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_GEN": {
+  "en": "East Asian Celestial Realm",
+  "de": "des Ostasiatischen Himmelsreiches",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_IN": {
+  "en": "East Asian Celestial Realm",
+  "de": "im Ostasiatischen Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_NACH": {
+  "en": "East Asian Celestial Realm",
+  "de": "ins Ostasiatische Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_NOM": {
+  "en": "East Asian Celestial Realm",
+  "de": "das Ostasiatische Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_celestial_realm_VON": {
+  "en": "East Asian Celestial Realm",
+  "de": "vom Ostasiatischen Himmelsreich",
+  "base": "dyn_c_eau_east_asian_celestial_realm"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "Ostasiatische Wohlstandssphäre"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_AKK": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "die Ostasiatische Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_DAT": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "der Ostasiatischen Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_GEN": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "der Ostasiatischen Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_IN": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "in der Ostasiatischen Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_NACH": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "in die Ostasiatische Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_NOM": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "die Ostasiatische Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_co_prosperity_sphere_VON": {
+  "en": "East Asian Co-Prosperity Sphere",
+  "de": "von der Ostasiatischen Wohlstandssphäre",
+  "base": "dyn_c_eau_east_asian_co_prosperity_sphere"
+ },
+ "dyn_c_eau_east_asian_empire": {
+  "en": "East Asian Empire",
+  "de": "Ostasiatisches Kaiserreich"
+ },
+ "dyn_c_eau_east_asian_empire_AKK": {
+  "en": "East Asian Empire",
+  "de": "das Ostasiatische Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_DAT": {
+  "en": "East Asian Empire",
+  "de": "dem Ostasiatischen Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_GEN": {
+  "en": "East Asian Empire",
+  "de": "des Ostasiatischen Kaiserreiches",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_IN": {
+  "en": "East Asian Empire",
+  "de": "im Ostasiatischen Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_NACH": {
+  "en": "East Asian Empire",
+  "de": "ins Ostasiatische Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_NOM": {
+  "en": "East Asian Empire",
+  "de": "das Ostasiatische Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_empire_VON": {
+  "en": "East Asian Empire",
+  "de": "vom Ostasiatischen Kaiserreich",
+  "base": "dyn_c_eau_east_asian_empire"
+ },
+ "dyn_c_eau_east_asian_technate": {
+  "en": "East Asian Technate",
+  "de": "Ostasiatisches Technat"
+ },
+ "dyn_c_eau_east_asian_technate_AKK": {
+  "en": "East Asian Technate",
+  "de": "das Ostasiatische Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_DAT": {
+  "en": "East Asian Technate",
+  "de": "dem Ostasiatischen Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_GEN": {
+  "en": "East Asian Technate",
+  "de": "des Ostasiatischen Technats",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_IN": {
+  "en": "East Asian Technate",
+  "de": "im Ostasiatischen Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_NACH": {
+  "en": "East Asian Technate",
+  "de": "ins Ostasiatische Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_NOM": {
+  "en": "East Asian Technate",
+  "de": "das Ostasiatische Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_technate_VON": {
+  "en": "East Asian Technate",
+  "de": "vom Ostasiatischen Technat",
+  "base": "dyn_c_eau_east_asian_technate"
+ },
+ "dyn_c_eau_east_asian_union": {
+  "en": "East Asian Union",
+  "de": "Ostasiatische Union"
+ },
+ "dyn_c_eau_east_asian_union_AKK": {
+  "en": "East Asian Union",
+  "de": "die Ostasiatische Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_DAT": {
+  "en": "East Asian Union",
+  "de": "der Ostasiatischen Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_GEN": {
+  "en": "East Asian Union",
+  "de": "der Ostasiatischen Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_IN": {
+  "en": "East Asian Union",
+  "de": "in der Ostasiatischen Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_NACH": {
+  "en": "East Asian Union",
+  "de": "in die Ostasiatische Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_NOM": {
+  "en": "East Asian Union",
+  "de": "die Ostasiatische Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_east_asian_union_VON": {
+  "en": "East Asian Union",
+  "de": "von der Ostasiatischen Union",
+  "base": "dyn_c_eau_east_asian_union"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics": {
+  "en": "Union of East Asian Council Republics",
+  "de": "Union der Ostasiatischen Räterepubliken"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_AKK": {
+  "en": "Union of East Asian Council Republics",
+  "de": "die Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_DAT": {
+  "en": "Union of East Asian Council Republics",
+  "de": "der Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_GEN": {
+  "en": "Union of East Asian Council Republics",
+  "de": "der Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_IN": {
+  "en": "Union of East Asian Council Republics",
+  "de": "in der Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_NACH": {
+  "en": "Union of East Asian Council Republics",
+  "de": "in die Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_NOM": {
+  "en": "Union of East Asian Council Republics",
+  "de": "die Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
+ "dyn_c_eau_union_of_east_asian_council_republics_VON": {
+  "en": "Union of East Asian Council Republics",
+  "de": "von der Union der Ostasiatischen Räterepubliken",
+  "base": "dyn_c_eau_union_of_east_asian_council_republics"
+ },
  "dyn_c_empire_of_earth": {
   "en": "Empire of Earth",
   "de": "Reich der Erde"
@@ -2576,6 +5294,240 @@
   "en": "Empire of the Americas",
   "de": "vom Reich der Amerikas",
   "base": "dyn_c_empire_of_the_americas"
+ },
+ "dyn_c_ern_eranshahr": {
+  "en": "Eranshahr",
+  "de": "Eranshahr"
+ },
+ "dyn_c_ern_eranshahr_AKK": {
+  "en": "Eranshahr",
+  "de": "Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_DAT": {
+  "en": "Eranshahr",
+  "de": "Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_GEN": {
+  "en": "Eranshahr",
+  "de": "Eranshahrs",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_IN": {
+  "en": "Eranshahr",
+  "de": "in Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_NACH": {
+  "en": "Eranshahr",
+  "de": "nach Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_NOM": {
+  "en": "Eranshahr",
+  "de": "Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_eranshahr_VON": {
+  "en": "Eranshahr",
+  "de": "von Eranshahr",
+  "base": "dyn_c_ern_eranshahr"
+ },
+ "dyn_c_ern_greater_iranian_state": {
+  "en": "Greater Iranian State",
+  "de": "Großiranischer Staat"
+ },
+ "dyn_c_ern_greater_iranian_state_AKK": {
+  "en": "Greater Iranian State",
+  "de": "den Großiranischen Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_DAT": {
+  "en": "Greater Iranian State",
+  "de": "dem Großiranischen Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_GEN": {
+  "en": "Greater Iranian State",
+  "de": "des Großiranischen Staates",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_IN": {
+  "en": "Greater Iranian State",
+  "de": "im Großiranischen Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_NACH": {
+  "en": "Greater Iranian State",
+  "de": "in den Großiranischen Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_NOM": {
+  "en": "Greater Iranian State",
+  "de": "der Großiranische Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_greater_iranian_state_VON": {
+  "en": "Greater Iranian State",
+  "de": "vom Großiranischen Staat",
+  "base": "dyn_c_ern_greater_iranian_state"
+ },
+ "dyn_c_ern_iranian_federation": {
+  "en": "Iranian Federation",
+  "de": "Iranische Föderation"
+ },
+ "dyn_c_ern_iranian_federation_AKK": {
+  "en": "Iranian Federation",
+  "de": "die Iranische Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_DAT": {
+  "en": "Iranian Federation",
+  "de": "der Iranischen Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_GEN": {
+  "en": "Iranian Federation",
+  "de": "der Iranischen Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_IN": {
+  "en": "Iranian Federation",
+  "de": "in der Iranischen Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_NACH": {
+  "en": "Iranian Federation",
+  "de": "in die Iranische Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_NOM": {
+  "en": "Iranian Federation",
+  "de": "die Iranische Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_federation_VON": {
+  "en": "Iranian Federation",
+  "de": "von der Iranischen Föderation",
+  "base": "dyn_c_ern_iranian_federation"
+ },
+ "dyn_c_ern_iranian_technate": {
+  "en": "Iranian Technate",
+  "de": "Iranisches Technat"
+ },
+ "dyn_c_ern_iranian_technate_AKK": {
+  "en": "Iranian Technate",
+  "de": "das Iranische Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_DAT": {
+  "en": "Iranian Technate",
+  "de": "dem Iranischen Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_GEN": {
+  "en": "Iranian Technate",
+  "de": "des Iranischen Technats",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_IN": {
+  "en": "Iranian Technate",
+  "de": "im Iranischen Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_NACH": {
+  "en": "Iranian Technate",
+  "de": "ins Iranische Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_NOM": {
+  "en": "Iranian Technate",
+  "de": "das Iranische Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_iranian_technate_VON": {
+  "en": "Iranian Technate",
+  "de": "vom Iranischen Technat",
+  "base": "dyn_c_ern_iranian_technate"
+ },
+ "dyn_c_ern_sublime_state_of_iran": {
+  "en": "Sublime State of Iran",
+  "de": "Erhabener Staat Iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_AKK": {
+  "en": "Sublime State of Iran",
+  "de": "den Erhabenen Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_DAT": {
+  "en": "Sublime State of Iran",
+  "de": "dem Erhabenen Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_GEN": {
+  "en": "Sublime State of Iran",
+  "de": "des Erhabenen Staates Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_IN": {
+  "en": "Sublime State of Iran",
+  "de": "im Erhabenen Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_NACH": {
+  "en": "Sublime State of Iran",
+  "de": "in den Erhabenen Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_NOM": {
+  "en": "Sublime State of Iran",
+  "de": "der Erhabene Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_sublime_state_of_iran_VON": {
+  "en": "Sublime State of Iran",
+  "de": "vom Erhabenen Staat Iran",
+  "base": "dyn_c_ern_sublime_state_of_iran"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics": {
+  "en": "Union of Iranian Council Republics",
+  "de": "Union der Iranischen Räterepubliken"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_AKK": {
+  "en": "Union of Iranian Council Republics",
+  "de": "die Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_DAT": {
+  "en": "Union of Iranian Council Republics",
+  "de": "der Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_GEN": {
+  "en": "Union of Iranian Council Republics",
+  "de": "der Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_IN": {
+  "en": "Union of Iranian Council Republics",
+  "de": "in der Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_NACH": {
+  "en": "Union of Iranian Council Republics",
+  "de": "in die Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_NOM": {
+  "en": "Union of Iranian Council Republics",
+  "de": "die Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
+ },
+ "dyn_c_ern_union_of_iranian_council_republics_VON": {
+  "en": "Union of Iranian Council Republics",
+  "de": "von der Union der Iranischen Räterepubliken",
+  "base": "dyn_c_ern_union_of_iranian_council_republics"
  },
  "dyn_c_european_imperial_adj": {
   "en": "European Imperial",
@@ -2780,6 +5732,708 @@
   "de": "vom Bundesdistrikt Columbia",
   "base": "dyn_c_federal_district_of_columbia"
  },
+ "dyn_c_frk_carolingian_church_state": {
+  "en": "Carolingian Church State",
+  "de": "Karolingischer Kirchenstaat"
+ },
+ "dyn_c_frk_carolingian_church_state_AKK": {
+  "en": "Carolingian Church State",
+  "de": "den Karolingischen Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_DAT": {
+  "en": "Carolingian Church State",
+  "de": "dem Karolingischen Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_GEN": {
+  "en": "Carolingian Church State",
+  "de": "des Karolingischen Kirchenstaates",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_IN": {
+  "en": "Carolingian Church State",
+  "de": "im Karolingischen Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_NACH": {
+  "en": "Carolingian Church State",
+  "de": "in den Karolingischen Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_NOM": {
+  "en": "Carolingian Church State",
+  "de": "der Karolingische Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_carolingian_church_state_VON": {
+  "en": "Carolingian Church State",
+  "de": "vom Karolingischen Kirchenstaat",
+  "base": "dyn_c_frk_carolingian_church_state"
+ },
+ "dyn_c_frk_frankish_commune": {
+  "en": "Frankish Commune",
+  "de": "Fränkische Kommune"
+ },
+ "dyn_c_frk_frankish_commune_AKK": {
+  "en": "Frankish Commune",
+  "de": "die Fränkische Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_DAT": {
+  "en": "Frankish Commune",
+  "de": "der Fränkischen Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_GEN": {
+  "en": "Frankish Commune",
+  "de": "der Fränkischen Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_IN": {
+  "en": "Frankish Commune",
+  "de": "in der Fränkischen Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_NACH": {
+  "en": "Frankish Commune",
+  "de": "in die Fränkische Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_NOM": {
+  "en": "Frankish Commune",
+  "de": "die Fränkische Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_commune_VON": {
+  "en": "Frankish Commune",
+  "de": "von der Fränkischen Kommune",
+  "base": "dyn_c_frk_frankish_commune"
+ },
+ "dyn_c_frk_frankish_empire": {
+  "en": "Frankish Empire",
+  "de": "Fränkisches Reich"
+ },
+ "dyn_c_frk_frankish_empire_AKK": {
+  "en": "Frankish Empire",
+  "de": "das Fränkische Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_DAT": {
+  "en": "Frankish Empire",
+  "de": "dem Fränkischen Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_GEN": {
+  "en": "Frankish Empire",
+  "de": "des Fränkischen Reiches",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_IN": {
+  "en": "Frankish Empire",
+  "de": "im Fränkischen Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_NACH": {
+  "en": "Frankish Empire",
+  "de": "ins Fränkische Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_NOM": {
+  "en": "Frankish Empire",
+  "de": "das Fränkische Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_empire_VON": {
+  "en": "Frankish Empire",
+  "de": "vom Fränkischen Reich",
+  "base": "dyn_c_frk_frankish_empire"
+ },
+ "dyn_c_frk_frankish_federation": {
+  "en": "Frankish Federation",
+  "de": "Fränkische Föderation"
+ },
+ "dyn_c_frk_frankish_federation_AKK": {
+  "en": "Frankish Federation",
+  "de": "die Fränkische Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_DAT": {
+  "en": "Frankish Federation",
+  "de": "der Fränkischen Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_GEN": {
+  "en": "Frankish Federation",
+  "de": "der Fränkischen Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_IN": {
+  "en": "Frankish Federation",
+  "de": "in der Fränkischen Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_NACH": {
+  "en": "Frankish Federation",
+  "de": "in die Fränkische Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_NOM": {
+  "en": "Frankish Federation",
+  "de": "die Fränkische Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_federation_VON": {
+  "en": "Frankish Federation",
+  "de": "von der Fränkischen Föderation",
+  "base": "dyn_c_frk_frankish_federation"
+ },
+ "dyn_c_frk_frankish_state": {
+  "en": "Frankish State",
+  "de": "Fränkischer Staat"
+ },
+ "dyn_c_frk_frankish_state_AKK": {
+  "en": "Frankish State",
+  "de": "den Fränkischen Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_DAT": {
+  "en": "Frankish State",
+  "de": "dem Fränkischen Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_GEN": {
+  "en": "Frankish State",
+  "de": "des Fränkischen Staates",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_IN": {
+  "en": "Frankish State",
+  "de": "im Fränkischen Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_NACH": {
+  "en": "Frankish State",
+  "de": "in den Fränkischen Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_NOM": {
+  "en": "Frankish State",
+  "de": "der Fränkische Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_state_VON": {
+  "en": "Frankish State",
+  "de": "vom Fränkischen Staat",
+  "base": "dyn_c_frk_frankish_state"
+ },
+ "dyn_c_frk_frankish_technate": {
+  "en": "Frankish Technate",
+  "de": "Fränkisches Technat"
+ },
+ "dyn_c_frk_frankish_technate_AKK": {
+  "en": "Frankish Technate",
+  "de": "das Fränkische Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_DAT": {
+  "en": "Frankish Technate",
+  "de": "dem Fränkischen Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_GEN": {
+  "en": "Frankish Technate",
+  "de": "des Fränkischen Technats",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_IN": {
+  "en": "Frankish Technate",
+  "de": "im Fränkischen Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_NACH": {
+  "en": "Frankish Technate",
+  "de": "ins Fränkische Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_NOM": {
+  "en": "Frankish Technate",
+  "de": "das Fränkische Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_frk_frankish_technate_VON": {
+  "en": "Frankish Technate",
+  "de": "vom Fränkischen Technat",
+  "base": "dyn_c_frk_frankish_technate"
+ },
+ "dyn_c_ful_fulani_empire": {
+  "en": "Fulani Empire",
+  "de": "Fulani-Reich"
+ },
+ "dyn_c_ful_fulani_empire_AKK": {
+  "en": "Fulani Empire",
+  "de": "das Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_DAT": {
+  "en": "Fulani Empire",
+  "de": "dem Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_GEN": {
+  "en": "Fulani Empire",
+  "de": "des Fulani-Reiches",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_IN": {
+  "en": "Fulani Empire",
+  "de": "im Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_NACH": {
+  "en": "Fulani Empire",
+  "de": "ins Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_NOM": {
+  "en": "Fulani Empire",
+  "de": "das Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_fulani_empire_VON": {
+  "en": "Fulani Empire",
+  "de": "vom Fulani-Reich",
+  "base": "dyn_c_ful_fulani_empire"
+ },
+ "dyn_c_ful_sahelian_caliphate": {
+  "en": "Sahelian Caliphate",
+  "de": "Sahel-Kalifat"
+ },
+ "dyn_c_ful_sahelian_caliphate_AKK": {
+  "en": "Sahelian Caliphate",
+  "de": "das Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_DAT": {
+  "en": "Sahelian Caliphate",
+  "de": "dem Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_GEN": {
+  "en": "Sahelian Caliphate",
+  "de": "des Sahel-Kalifats",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_IN": {
+  "en": "Sahelian Caliphate",
+  "de": "im Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_NACH": {
+  "en": "Sahelian Caliphate",
+  "de": "ins Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_NOM": {
+  "en": "Sahelian Caliphate",
+  "de": "das Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_caliphate_VON": {
+  "en": "Sahelian Caliphate",
+  "de": "vom Sahel-Kalifat",
+  "base": "dyn_c_ful_sahelian_caliphate"
+ },
+ "dyn_c_ful_sahelian_federation": {
+  "en": "Sahelian Federation",
+  "de": "Sahel-Föderation"
+ },
+ "dyn_c_ful_sahelian_federation_AKK": {
+  "en": "Sahelian Federation",
+  "de": "die Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_DAT": {
+  "en": "Sahelian Federation",
+  "de": "der Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_GEN": {
+  "en": "Sahelian Federation",
+  "de": "der Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_IN": {
+  "en": "Sahelian Federation",
+  "de": "in der Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_NACH": {
+  "en": "Sahelian Federation",
+  "de": "in die Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_NOM": {
+  "en": "Sahelian Federation",
+  "de": "die Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_federation_VON": {
+  "en": "Sahelian Federation",
+  "de": "von der Sahel-Föderation",
+  "base": "dyn_c_ful_sahelian_federation"
+ },
+ "dyn_c_ful_sahelian_national_state": {
+  "en": "Sahelian National State",
+  "de": "Sahel-Nationalstaat"
+ },
+ "dyn_c_ful_sahelian_national_state_AKK": {
+  "en": "Sahelian National State",
+  "de": "den Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_DAT": {
+  "en": "Sahelian National State",
+  "de": "dem Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_GEN": {
+  "en": "Sahelian National State",
+  "de": "des Sahel-Nationalstaates",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_IN": {
+  "en": "Sahelian National State",
+  "de": "im Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_NACH": {
+  "en": "Sahelian National State",
+  "de": "in den Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_NOM": {
+  "en": "Sahelian National State",
+  "de": "der Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_national_state_VON": {
+  "en": "Sahelian National State",
+  "de": "vom Sahel-Nationalstaat",
+  "base": "dyn_c_ful_sahelian_national_state"
+ },
+ "dyn_c_ful_sahelian_technate": {
+  "en": "Sahelian Technate",
+  "de": "Sahel-Technat"
+ },
+ "dyn_c_ful_sahelian_technate_AKK": {
+  "en": "Sahelian Technate",
+  "de": "das Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_DAT": {
+  "en": "Sahelian Technate",
+  "de": "dem Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_GEN": {
+  "en": "Sahelian Technate",
+  "de": "des Sahel-Technats",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_IN": {
+  "en": "Sahelian Technate",
+  "de": "im Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_NACH": {
+  "en": "Sahelian Technate",
+  "de": "ins Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_NOM": {
+  "en": "Sahelian Technate",
+  "de": "das Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_sahelian_technate_VON": {
+  "en": "Sahelian Technate",
+  "de": "vom Sahel-Technat",
+  "base": "dyn_c_ful_sahelian_technate"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "Union der Sahel-Räterepubliken"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_AKK": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "die Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_DAT": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "der Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_GEN": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "der Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_IN": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "in der Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_NACH": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "in die Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_NOM": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "die Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_ful_union_of_sahelian_council_republics_VON": {
+  "en": "Union of Sahelian Council Republics",
+  "de": "von der Union der Sahel-Räterepubliken",
+  "base": "dyn_c_ful_union_of_sahelian_council_republics"
+ },
+ "dyn_c_gko_empire_of_goguryeo": {
+  "en": "Empire of Goguryeo",
+  "de": "Kaiserreich Goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_AKK": {
+  "en": "Empire of Goguryeo",
+  "de": "das Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_DAT": {
+  "en": "Empire of Goguryeo",
+  "de": "dem Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_GEN": {
+  "en": "Empire of Goguryeo",
+  "de": "des Kaiserreiches Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_IN": {
+  "en": "Empire of Goguryeo",
+  "de": "im Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_NACH": {
+  "en": "Empire of Goguryeo",
+  "de": "ins Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_NOM": {
+  "en": "Empire of Goguryeo",
+  "de": "das Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_empire_of_goguryeo_VON": {
+  "en": "Empire of Goguryeo",
+  "de": "vom Kaiserreich Goguryeo",
+  "base": "dyn_c_gko_empire_of_goguryeo"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic": {
+  "en": "Greater Korean People's Republic",
+  "de": "Großkoreanische Volksrepublik"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_AKK": {
+  "en": "Greater Korean People's Republic",
+  "de": "die Großkoreanische Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_DAT": {
+  "en": "Greater Korean People's Republic",
+  "de": "der Großkoreanischen Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_GEN": {
+  "en": "Greater Korean People's Republic",
+  "de": "der Großkoreanischen Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_IN": {
+  "en": "Greater Korean People's Republic",
+  "de": "in der Großkoreanischen Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_NACH": {
+  "en": "Greater Korean People's Republic",
+  "de": "in die Großkoreanische Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_NOM": {
+  "en": "Greater Korean People's Republic",
+  "de": "die Großkoreanische Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_peoples_republic_VON": {
+  "en": "Greater Korean People's Republic",
+  "de": "von der Großkoreanischen Volksrepublik",
+  "base": "dyn_c_gko_greater_korean_peoples_republic"
+ },
+ "dyn_c_gko_greater_korean_republic": {
+  "en": "Greater Korean Republic",
+  "de": "Großkoreanische Republik"
+ },
+ "dyn_c_gko_greater_korean_republic_AKK": {
+  "en": "Greater Korean Republic",
+  "de": "die Großkoreanische Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_DAT": {
+  "en": "Greater Korean Republic",
+  "de": "der Großkoreanischen Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_GEN": {
+  "en": "Greater Korean Republic",
+  "de": "der Großkoreanischen Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_IN": {
+  "en": "Greater Korean Republic",
+  "de": "in der Großkoreanischen Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_NACH": {
+  "en": "Greater Korean Republic",
+  "de": "in die Großkoreanische Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_NOM": {
+  "en": "Greater Korean Republic",
+  "de": "die Großkoreanische Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_republic_VON": {
+  "en": "Greater Korean Republic",
+  "de": "von der Großkoreanischen Republik",
+  "base": "dyn_c_gko_greater_korean_republic"
+ },
+ "dyn_c_gko_greater_korean_state": {
+  "en": "Greater Korean State",
+  "de": "Großkoreanischer Staat"
+ },
+ "dyn_c_gko_greater_korean_state_AKK": {
+  "en": "Greater Korean State",
+  "de": "den Großkoreanischen Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_DAT": {
+  "en": "Greater Korean State",
+  "de": "dem Großkoreanischen Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_GEN": {
+  "en": "Greater Korean State",
+  "de": "des Großkoreanischen Staates",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_IN": {
+  "en": "Greater Korean State",
+  "de": "im Großkoreanischen Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_NACH": {
+  "en": "Greater Korean State",
+  "de": "in den Großkoreanischen Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_NOM": {
+  "en": "Greater Korean State",
+  "de": "der Großkoreanische Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_greater_korean_state_VON": {
+  "en": "Greater Korean State",
+  "de": "vom Großkoreanischen Staat",
+  "base": "dyn_c_gko_greater_korean_state"
+ },
+ "dyn_c_gko_heavenly_state_of_korea": {
+  "en": "Heavenly State of Korea",
+  "de": "Himmlischer Staat Korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_AKK": {
+  "en": "Heavenly State of Korea",
+  "de": "den Himmlischen Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_DAT": {
+  "en": "Heavenly State of Korea",
+  "de": "dem Himmlischen Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_GEN": {
+  "en": "Heavenly State of Korea",
+  "de": "des Himmlischen Staates Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_IN": {
+  "en": "Heavenly State of Korea",
+  "de": "im Himmlischen Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_NACH": {
+  "en": "Heavenly State of Korea",
+  "de": "in den Himmlischen Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_NOM": {
+  "en": "Heavenly State of Korea",
+  "de": "der Himmlische Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_heavenly_state_of_korea_VON": {
+  "en": "Heavenly State of Korea",
+  "de": "vom Himmlischen Staat Korea",
+  "base": "dyn_c_gko_heavenly_state_of_korea"
+ },
+ "dyn_c_gko_korean_technate": {
+  "en": "Korean Technate",
+  "de": "Koreanisches Technat"
+ },
+ "dyn_c_gko_korean_technate_AKK": {
+  "en": "Korean Technate",
+  "de": "das Koreanische Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_DAT": {
+  "en": "Korean Technate",
+  "de": "dem Koreanischen Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_GEN": {
+  "en": "Korean Technate",
+  "de": "des Koreanischen Technats",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_IN": {
+  "en": "Korean Technate",
+  "de": "im Koreanischen Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_NACH": {
+  "en": "Korean Technate",
+  "de": "ins Koreanische Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_NOM": {
+  "en": "Korean Technate",
+  "de": "das Koreanische Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
+ "dyn_c_gko_korean_technate_VON": {
+  "en": "Korean Technate",
+  "de": "vom Koreanischen Technat",
+  "base": "dyn_c_gko_korean_technate"
+ },
  "dyn_c_great_qing_empire": {
   "en": "Empire of the Great Qing",
   "de": "Reich des Großen Qing"
@@ -2904,6 +6558,240 @@
  "dyn_c_greater_ethiopian_adj": {
   "en": "Ethiopian",
   "de": "Äthiopisch"
+ },
+ "dyn_c_him_himalayan_dharma_realm": {
+  "en": "Himalayan Dharma Realm",
+  "de": "Himalaya-Dharma-Reich"
+ },
+ "dyn_c_him_himalayan_dharma_realm_AKK": {
+  "en": "Himalayan Dharma Realm",
+  "de": "das Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_DAT": {
+  "en": "Himalayan Dharma Realm",
+  "de": "dem Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_GEN": {
+  "en": "Himalayan Dharma Realm",
+  "de": "des Himalaya-Dharma-Reiches",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_IN": {
+  "en": "Himalayan Dharma Realm",
+  "de": "im Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_NACH": {
+  "en": "Himalayan Dharma Realm",
+  "de": "ins Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_NOM": {
+  "en": "Himalayan Dharma Realm",
+  "de": "das Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_dharma_realm_VON": {
+  "en": "Himalayan Dharma Realm",
+  "de": "vom Himalaya-Dharma-Reich",
+  "base": "dyn_c_him_himalayan_dharma_realm"
+ },
+ "dyn_c_him_himalayan_federation": {
+  "en": "Himalayan Federation",
+  "de": "Himalaya-Föderation"
+ },
+ "dyn_c_him_himalayan_federation_AKK": {
+  "en": "Himalayan Federation",
+  "de": "die Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_DAT": {
+  "en": "Himalayan Federation",
+  "de": "der Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_GEN": {
+  "en": "Himalayan Federation",
+  "de": "der Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_IN": {
+  "en": "Himalayan Federation",
+  "de": "in der Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_NACH": {
+  "en": "Himalayan Federation",
+  "de": "in die Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_NOM": {
+  "en": "Himalayan Federation",
+  "de": "die Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_federation_VON": {
+  "en": "Himalayan Federation",
+  "de": "von der Himalaya-Föderation",
+  "base": "dyn_c_him_himalayan_federation"
+ },
+ "dyn_c_him_himalayan_kingdom": {
+  "en": "Himalayan Kingdom",
+  "de": "Himalaya-Königreich"
+ },
+ "dyn_c_him_himalayan_kingdom_AKK": {
+  "en": "Himalayan Kingdom",
+  "de": "das Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_DAT": {
+  "en": "Himalayan Kingdom",
+  "de": "dem Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_GEN": {
+  "en": "Himalayan Kingdom",
+  "de": "des Himalaya-Königreiches",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_IN": {
+  "en": "Himalayan Kingdom",
+  "de": "im Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_NACH": {
+  "en": "Himalayan Kingdom",
+  "de": "ins Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_NOM": {
+  "en": "Himalayan Kingdom",
+  "de": "das Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_kingdom_VON": {
+  "en": "Himalayan Kingdom",
+  "de": "vom Himalaya-Königreich",
+  "base": "dyn_c_him_himalayan_kingdom"
+ },
+ "dyn_c_him_himalayan_state": {
+  "en": "Himalayan State",
+  "de": "Himalaya-Staat"
+ },
+ "dyn_c_him_himalayan_state_AKK": {
+  "en": "Himalayan State",
+  "de": "den Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_DAT": {
+  "en": "Himalayan State",
+  "de": "dem Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_GEN": {
+  "en": "Himalayan State",
+  "de": "des Himalaya-Staates",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_IN": {
+  "en": "Himalayan State",
+  "de": "im Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_NACH": {
+  "en": "Himalayan State",
+  "de": "in den Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_NOM": {
+  "en": "Himalayan State",
+  "de": "der Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_state_VON": {
+  "en": "Himalayan State",
+  "de": "vom Himalaya-Staat",
+  "base": "dyn_c_him_himalayan_state"
+ },
+ "dyn_c_him_himalayan_technate": {
+  "en": "Himalayan Technate",
+  "de": "Himalaya-Technat"
+ },
+ "dyn_c_him_himalayan_technate_AKK": {
+  "en": "Himalayan Technate",
+  "de": "das Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_DAT": {
+  "en": "Himalayan Technate",
+  "de": "dem Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_GEN": {
+  "en": "Himalayan Technate",
+  "de": "des Himalaya-Technats",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_IN": {
+  "en": "Himalayan Technate",
+  "de": "im Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_NACH": {
+  "en": "Himalayan Technate",
+  "de": "ins Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_NOM": {
+  "en": "Himalayan Technate",
+  "de": "das Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_technate_VON": {
+  "en": "Himalayan Technate",
+  "de": "vom Himalaya-Technat",
+  "base": "dyn_c_him_himalayan_technate"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "Himalaya-Union der Räterepubliken"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_AKK": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "die Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_DAT": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "der Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_GEN": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "der Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_IN": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "in der Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_NACH": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "in die Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_NOM": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "die Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
+ },
+ "dyn_c_him_himalayan_union_of_council_republics_VON": {
+  "en": "Himalayan Union of Council Republics",
+  "de": "von der Himalaya-Union der Räterepubliken",
+  "base": "dyn_c_him_himalayan_union_of_council_republics"
  },
  "dyn_c_hindu_rashtra": {
   "en": "Hindu Rashtra",
@@ -3396,6 +7284,474 @@
   "en": "Islamic Sultanate",
   "de": "vom Islamischen Sultanat",
   "base": "dyn_c_islamic_sultanate"
+ },
+ "dyn_c_kge_kongo_church_state": {
+  "en": "Kongo Church State",
+  "de": "Kongo-Kirchenstaat"
+ },
+ "dyn_c_kge_kongo_church_state_AKK": {
+  "en": "Kongo Church State",
+  "de": "den Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_DAT": {
+  "en": "Kongo Church State",
+  "de": "dem Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_GEN": {
+  "en": "Kongo Church State",
+  "de": "des Kongo-Kirchenstaates",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_IN": {
+  "en": "Kongo Church State",
+  "de": "im Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_NACH": {
+  "en": "Kongo Church State",
+  "de": "in den Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_NOM": {
+  "en": "Kongo Church State",
+  "de": "der Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_church_state_VON": {
+  "en": "Kongo Church State",
+  "de": "vom Kongo-Kirchenstaat",
+  "base": "dyn_c_kge_kongo_church_state"
+ },
+ "dyn_c_kge_kongo_empire": {
+  "en": "Kongo Empire",
+  "de": "Kongo-Reich"
+ },
+ "dyn_c_kge_kongo_empire_AKK": {
+  "en": "Kongo Empire",
+  "de": "das Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_DAT": {
+  "en": "Kongo Empire",
+  "de": "dem Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_GEN": {
+  "en": "Kongo Empire",
+  "de": "des Kongo-Reiches",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_IN": {
+  "en": "Kongo Empire",
+  "de": "im Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_NACH": {
+  "en": "Kongo Empire",
+  "de": "ins Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_NOM": {
+  "en": "Kongo Empire",
+  "de": "das Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_empire_VON": {
+  "en": "Kongo Empire",
+  "de": "vom Kongo-Reich",
+  "base": "dyn_c_kge_kongo_empire"
+ },
+ "dyn_c_kge_kongo_federation": {
+  "en": "Kongo Federation",
+  "de": "Kongo-Föderation"
+ },
+ "dyn_c_kge_kongo_federation_AKK": {
+  "en": "Kongo Federation",
+  "de": "die Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_DAT": {
+  "en": "Kongo Federation",
+  "de": "der Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_GEN": {
+  "en": "Kongo Federation",
+  "de": "der Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_IN": {
+  "en": "Kongo Federation",
+  "de": "in der Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_NACH": {
+  "en": "Kongo Federation",
+  "de": "in die Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_NOM": {
+  "en": "Kongo Federation",
+  "de": "die Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_federation_VON": {
+  "en": "Kongo Federation",
+  "de": "von der Kongo-Föderation",
+  "base": "dyn_c_kge_kongo_federation"
+ },
+ "dyn_c_kge_kongo_national_state": {
+  "en": "Kongo National State",
+  "de": "Kongo-Nationalstaat"
+ },
+ "dyn_c_kge_kongo_national_state_AKK": {
+  "en": "Kongo National State",
+  "de": "den Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_DAT": {
+  "en": "Kongo National State",
+  "de": "dem Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_GEN": {
+  "en": "Kongo National State",
+  "de": "des Kongo-Nationalstaates",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_IN": {
+  "en": "Kongo National State",
+  "de": "im Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_NACH": {
+  "en": "Kongo National State",
+  "de": "in den Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_NOM": {
+  "en": "Kongo National State",
+  "de": "der Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_national_state_VON": {
+  "en": "Kongo National State",
+  "de": "vom Kongo-Nationalstaat",
+  "base": "dyn_c_kge_kongo_national_state"
+ },
+ "dyn_c_kge_kongo_peoples_republic": {
+  "en": "Kongo People's Republic",
+  "de": "Kongo-Volksrepublik"
+ },
+ "dyn_c_kge_kongo_peoples_republic_AKK": {
+  "en": "Kongo People's Republic",
+  "de": "die Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_DAT": {
+  "en": "Kongo People's Republic",
+  "de": "der Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_GEN": {
+  "en": "Kongo People's Republic",
+  "de": "der Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_IN": {
+  "en": "Kongo People's Republic",
+  "de": "in der Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_NACH": {
+  "en": "Kongo People's Republic",
+  "de": "in die Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_NOM": {
+  "en": "Kongo People's Republic",
+  "de": "die Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_peoples_republic_VON": {
+  "en": "Kongo People's Republic",
+  "de": "von der Kongo-Volksrepublik",
+  "base": "dyn_c_kge_kongo_peoples_republic"
+ },
+ "dyn_c_kge_kongo_technate": {
+  "en": "Kongo Technate",
+  "de": "Kongo-Technat"
+ },
+ "dyn_c_kge_kongo_technate_AKK": {
+  "en": "Kongo Technate",
+  "de": "das Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_DAT": {
+  "en": "Kongo Technate",
+  "de": "dem Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_GEN": {
+  "en": "Kongo Technate",
+  "de": "des Kongo-Technats",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_IN": {
+  "en": "Kongo Technate",
+  "de": "im Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_NACH": {
+  "en": "Kongo Technate",
+  "de": "ins Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_NOM": {
+  "en": "Kongo Technate",
+  "de": "das Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_kge_kongo_technate_VON": {
+  "en": "Kongo Technate",
+  "de": "vom Kongo-Technat",
+  "base": "dyn_c_kge_kongo_technate"
+ },
+ "dyn_c_ltu_latin_church_state": {
+  "en": "Latin Church State",
+  "de": "Lateinischer Kirchenstaat"
+ },
+ "dyn_c_ltu_latin_church_state_AKK": {
+  "en": "Latin Church State",
+  "de": "den Lateinischen Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_DAT": {
+  "en": "Latin Church State",
+  "de": "dem Lateinischen Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_GEN": {
+  "en": "Latin Church State",
+  "de": "des Lateinischen Kirchenstaates",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_IN": {
+  "en": "Latin Church State",
+  "de": "im Lateinischen Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_NACH": {
+  "en": "Latin Church State",
+  "de": "in den Lateinischen Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_NOM": {
+  "en": "Latin Church State",
+  "de": "der Lateinische Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_church_state_VON": {
+  "en": "Latin Church State",
+  "de": "vom Lateinischen Kirchenstaat",
+  "base": "dyn_c_ltu_latin_church_state"
+ },
+ "dyn_c_ltu_latin_imperium": {
+  "en": "Latin Imperium",
+  "de": "Lateinisches Imperium"
+ },
+ "dyn_c_ltu_latin_imperium_AKK": {
+  "en": "Latin Imperium",
+  "de": "das Lateinische Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_DAT": {
+  "en": "Latin Imperium",
+  "de": "dem Lateinischen Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_GEN": {
+  "en": "Latin Imperium",
+  "de": "des Lateinischen Imperiums",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_IN": {
+  "en": "Latin Imperium",
+  "de": "im Lateinischen Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_NACH": {
+  "en": "Latin Imperium",
+  "de": "ins Lateinische Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_NOM": {
+  "en": "Latin Imperium",
+  "de": "das Lateinische Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_imperium_VON": {
+  "en": "Latin Imperium",
+  "de": "vom Lateinischen Imperium",
+  "base": "dyn_c_ltu_latin_imperium"
+ },
+ "dyn_c_ltu_latin_national_state": {
+  "en": "Latin National State",
+  "de": "Lateinischer Nationalstaat"
+ },
+ "dyn_c_ltu_latin_national_state_AKK": {
+  "en": "Latin National State",
+  "de": "den Lateinischen Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_DAT": {
+  "en": "Latin National State",
+  "de": "dem Lateinischen Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_GEN": {
+  "en": "Latin National State",
+  "de": "des Lateinischen Nationalstaates",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_IN": {
+  "en": "Latin National State",
+  "de": "im Lateinischen Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_NACH": {
+  "en": "Latin National State",
+  "de": "in den Lateinischen Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_NOM": {
+  "en": "Latin National State",
+  "de": "der Lateinische Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_national_state_VON": {
+  "en": "Latin National State",
+  "de": "vom Lateinischen Nationalstaat",
+  "base": "dyn_c_ltu_latin_national_state"
+ },
+ "dyn_c_ltu_latin_technate": {
+  "en": "Latin Technate",
+  "de": "Lateinisches Technat"
+ },
+ "dyn_c_ltu_latin_technate_AKK": {
+  "en": "Latin Technate",
+  "de": "das Lateinische Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_DAT": {
+  "en": "Latin Technate",
+  "de": "dem Lateinischen Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_GEN": {
+  "en": "Latin Technate",
+  "de": "des Lateinischen Technats",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_IN": {
+  "en": "Latin Technate",
+  "de": "im Lateinischen Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_NACH": {
+  "en": "Latin Technate",
+  "de": "ins Lateinische Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_NOM": {
+  "en": "Latin Technate",
+  "de": "das Lateinische Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_technate_VON": {
+  "en": "Latin Technate",
+  "de": "vom Lateinischen Technat",
+  "base": "dyn_c_ltu_latin_technate"
+ },
+ "dyn_c_ltu_latin_union": {
+  "en": "Latin Union",
+  "de": "Lateinische Union"
+ },
+ "dyn_c_ltu_latin_union_AKK": {
+  "en": "Latin Union",
+  "de": "die Lateinische Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_DAT": {
+  "en": "Latin Union",
+  "de": "der Lateinischen Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_GEN": {
+  "en": "Latin Union",
+  "de": "der Lateinischen Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_IN": {
+  "en": "Latin Union",
+  "de": "in der Lateinischen Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_NACH": {
+  "en": "Latin Union",
+  "de": "in die Lateinische Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_NOM": {
+  "en": "Latin Union",
+  "de": "die Lateinische Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_latin_union_VON": {
+  "en": "Latin Union",
+  "de": "von der Lateinischen Union",
+  "base": "dyn_c_ltu_latin_union"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics": {
+  "en": "Union of Latin Council Republics",
+  "de": "Union der Lateinischen Räterepubliken"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_AKK": {
+  "en": "Union of Latin Council Republics",
+  "de": "die Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_DAT": {
+  "en": "Union of Latin Council Republics",
+  "de": "der Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_GEN": {
+  "en": "Union of Latin Council Republics",
+  "de": "der Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_IN": {
+  "en": "Union of Latin Council Republics",
+  "de": "in der Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_NACH": {
+  "en": "Union of Latin Council Republics",
+  "de": "in die Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_NOM": {
+  "en": "Union of Latin Council Republics",
+  "de": "die Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
+ },
+ "dyn_c_ltu_union_of_latin_council_republics_VON": {
+  "en": "Union of Latin Council Republics",
+  "de": "von der Union der Lateinischen Räterepubliken",
+  "base": "dyn_c_ltu_union_of_latin_council_republics"
  },
  "dyn_c_majapahit_revival": {
   "en": "Majapahit Revival",
@@ -4299,6 +8655,240 @@
   "en": "Mondiale",
   "de": "Mondiale"
  },
+ "dyn_c_rme_holy_roman_see": {
+  "en": "Holy Roman See",
+  "de": "Heiliger Römischer Stuhl"
+ },
+ "dyn_c_rme_holy_roman_see_AKK": {
+  "en": "Holy Roman See",
+  "de": "den Heiligen Römischen Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_DAT": {
+  "en": "Holy Roman See",
+  "de": "dem Heiligen Römischen Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_GEN": {
+  "en": "Holy Roman See",
+  "de": "des Heiligen Römischen Stuhls",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_IN": {
+  "en": "Holy Roman See",
+  "de": "im Heiligen Römischen Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_NACH": {
+  "en": "Holy Roman See",
+  "de": "in den Heiligen Römischen Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_NOM": {
+  "en": "Holy Roman See",
+  "de": "der Heilige Römische Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_holy_roman_see_VON": {
+  "en": "Holy Roman See",
+  "de": "vom Heiligen Römischen Stuhl",
+  "base": "dyn_c_rme_holy_roman_see"
+ },
+ "dyn_c_rme_new_roman_empire": {
+  "en": "New Roman Empire",
+  "de": "Neues Römisches Reich"
+ },
+ "dyn_c_rme_new_roman_empire_AKK": {
+  "en": "New Roman Empire",
+  "de": "das Neue Römische Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_DAT": {
+  "en": "New Roman Empire",
+  "de": "dem Neuen Römischen Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_GEN": {
+  "en": "New Roman Empire",
+  "de": "des Neuen Römischen Reiches",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_IN": {
+  "en": "New Roman Empire",
+  "de": "im Neuen Römischen Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_NACH": {
+  "en": "New Roman Empire",
+  "de": "ins Neue Römische Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_NOM": {
+  "en": "New Roman Empire",
+  "de": "das Neue Römische Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_new_roman_empire_VON": {
+  "en": "New Roman Empire",
+  "de": "vom Neuen Römischen Reich",
+  "base": "dyn_c_rme_new_roman_empire"
+ },
+ "dyn_c_rme_roman_empire": {
+  "en": "Roman Empire",
+  "de": "Römisches Reich"
+ },
+ "dyn_c_rme_roman_empire_AKK": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_DAT": {
+  "en": "Roman Empire",
+  "de": "dem Römischen Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_GEN": {
+  "en": "Roman Empire",
+  "de": "des Römischen Reiches",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_IN": {
+  "en": "Roman Empire",
+  "de": "im Römischen Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_NACH": {
+  "en": "Roman Empire",
+  "de": "ins Römische Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_NOM": {
+  "en": "Roman Empire",
+  "de": "das Römische Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_empire_VON": {
+  "en": "Roman Empire",
+  "de": "vom Römischen Reich",
+  "base": "dyn_c_rme_roman_empire"
+ },
+ "dyn_c_rme_roman_peoples_republic": {
+  "en": "Roman People's Republic",
+  "de": "Römische Volksrepublik"
+ },
+ "dyn_c_rme_roman_peoples_republic_AKK": {
+  "en": "Roman People's Republic",
+  "de": "die Römische Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_DAT": {
+  "en": "Roman People's Republic",
+  "de": "der Römischen Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_GEN": {
+  "en": "Roman People's Republic",
+  "de": "der Römischen Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_IN": {
+  "en": "Roman People's Republic",
+  "de": "in der Römischen Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_NACH": {
+  "en": "Roman People's Republic",
+  "de": "in die Römische Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_NOM": {
+  "en": "Roman People's Republic",
+  "de": "die Römische Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_peoples_republic_VON": {
+  "en": "Roman People's Republic",
+  "de": "von der Römischen Volksrepublik",
+  "base": "dyn_c_rme_roman_peoples_republic"
+ },
+ "dyn_c_rme_roman_republic": {
+  "en": "Roman Republic",
+  "de": "Römische Republik"
+ },
+ "dyn_c_rme_roman_republic_AKK": {
+  "en": "Roman Republic",
+  "de": "die Römische Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_DAT": {
+  "en": "Roman Republic",
+  "de": "der Römischen Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_GEN": {
+  "en": "Roman Republic",
+  "de": "der Römischen Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_IN": {
+  "en": "Roman Republic",
+  "de": "in der Römischen Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_NACH": {
+  "en": "Roman Republic",
+  "de": "in die Römische Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_NOM": {
+  "en": "Roman Republic",
+  "de": "die Römische Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_republic_VON": {
+  "en": "Roman Republic",
+  "de": "von der Römischen Republik",
+  "base": "dyn_c_rme_roman_republic"
+ },
+ "dyn_c_rme_roman_technate": {
+  "en": "Roman Technate",
+  "de": "Römisches Technat"
+ },
+ "dyn_c_rme_roman_technate_AKK": {
+  "en": "Roman Technate",
+  "de": "das Römische Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_DAT": {
+  "en": "Roman Technate",
+  "de": "dem Römischen Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_GEN": {
+  "en": "Roman Technate",
+  "de": "des Römischen Technats",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_IN": {
+  "en": "Roman Technate",
+  "de": "im Römischen Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_NACH": {
+  "en": "Roman Technate",
+  "de": "ins Römische Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_NOM": {
+  "en": "Roman Technate",
+  "de": "das Römische Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
+ "dyn_c_rme_roman_technate_VON": {
+  "en": "Roman Technate",
+  "de": "vom Römischen Technat",
+  "base": "dyn_c_rme_roman_technate"
+ },
  "dyn_c_safavid_adj": {
   "en": "Safavid",
   "de": "Safawidisch"
@@ -4342,9 +8932,598 @@
   "de": "vom Safawidischen Kalifat",
   "base": "dyn_c_safavid_caliphate"
  },
+ "dyn_c_sam_south_american_church_state": {
+  "en": "South American Church State",
+  "de": "Südamerikanischer Kirchenstaat"
+ },
+ "dyn_c_sam_south_american_church_state_AKK": {
+  "en": "South American Church State",
+  "de": "den Südamerikanischen Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_DAT": {
+  "en": "South American Church State",
+  "de": "dem Südamerikanischen Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_GEN": {
+  "en": "South American Church State",
+  "de": "des Südamerikanischen Kirchenstaates",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_IN": {
+  "en": "South American Church State",
+  "de": "im Südamerikanischen Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_NACH": {
+  "en": "South American Church State",
+  "de": "in den Südamerikanischen Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_NOM": {
+  "en": "South American Church State",
+  "de": "der Südamerikanische Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_church_state_VON": {
+  "en": "South American Church State",
+  "de": "vom Südamerikanischen Kirchenstaat",
+  "base": "dyn_c_sam_south_american_church_state"
+ },
+ "dyn_c_sam_south_american_empire": {
+  "en": "South American Empire",
+  "de": "Südamerikanisches Kaiserreich"
+ },
+ "dyn_c_sam_south_american_empire_AKK": {
+  "en": "South American Empire",
+  "de": "das Südamerikanische Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_DAT": {
+  "en": "South American Empire",
+  "de": "dem Südamerikanischen Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_GEN": {
+  "en": "South American Empire",
+  "de": "des Südamerikanischen Kaiserreiches",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_IN": {
+  "en": "South American Empire",
+  "de": "im Südamerikanischen Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_NACH": {
+  "en": "South American Empire",
+  "de": "ins Südamerikanische Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_NOM": {
+  "en": "South American Empire",
+  "de": "das Südamerikanische Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_empire_VON": {
+  "en": "South American Empire",
+  "de": "vom Südamerikanischen Kaiserreich",
+  "base": "dyn_c_sam_south_american_empire"
+ },
+ "dyn_c_sam_south_american_integralist_state": {
+  "en": "South American Integralist State",
+  "de": "Südamerikanischer Integralistischer Staat"
+ },
+ "dyn_c_sam_south_american_integralist_state_AKK": {
+  "en": "South American Integralist State",
+  "de": "den Südamerikanischen Integralistischen Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_DAT": {
+  "en": "South American Integralist State",
+  "de": "dem Südamerikanischen Integralistischen Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_GEN": {
+  "en": "South American Integralist State",
+  "de": "des Südamerikanischen Integralistischen Staates",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_IN": {
+  "en": "South American Integralist State",
+  "de": "im Südamerikanischen Integralistischen Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_NACH": {
+  "en": "South American Integralist State",
+  "de": "in den Südamerikanischen Integralistischen Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_NOM": {
+  "en": "South American Integralist State",
+  "de": "der Südamerikanische Integralistische Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_integralist_state_VON": {
+  "en": "South American Integralist State",
+  "de": "vom Südamerikanischen Integralistischen Staat",
+  "base": "dyn_c_sam_south_american_integralist_state"
+ },
+ "dyn_c_sam_south_american_technate": {
+  "en": "South American Technate",
+  "de": "Südamerikanisches Technat"
+ },
+ "dyn_c_sam_south_american_technate_AKK": {
+  "en": "South American Technate",
+  "de": "das Südamerikanische Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_DAT": {
+  "en": "South American Technate",
+  "de": "dem Südamerikanischen Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_GEN": {
+  "en": "South American Technate",
+  "de": "des Südamerikanischen Technats",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_IN": {
+  "en": "South American Technate",
+  "de": "im Südamerikanischen Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_NACH": {
+  "en": "South American Technate",
+  "de": "ins Südamerikanische Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_NOM": {
+  "en": "South American Technate",
+  "de": "das Südamerikanische Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_technate_VON": {
+  "en": "South American Technate",
+  "de": "vom Südamerikanischen Technat",
+  "base": "dyn_c_sam_south_american_technate"
+ },
+ "dyn_c_sam_south_american_union": {
+  "en": "South American Union",
+  "de": "Südamerikanische Union"
+ },
+ "dyn_c_sam_south_american_union_AKK": {
+  "en": "South American Union",
+  "de": "die Südamerikanische Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_DAT": {
+  "en": "South American Union",
+  "de": "der Südamerikanischen Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_GEN": {
+  "en": "South American Union",
+  "de": "der Südamerikanischen Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_IN": {
+  "en": "South American Union",
+  "de": "in der Südamerikanischen Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_NACH": {
+  "en": "South American Union",
+  "de": "in die Südamerikanische Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_NOM": {
+  "en": "South American Union",
+  "de": "die Südamerikanische Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_south_american_union_VON": {
+  "en": "South American Union",
+  "de": "von der Südamerikanischen Union",
+  "base": "dyn_c_sam_south_american_union"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics": {
+  "en": "Union of South American Council Republics",
+  "de": "Union der Südamerikanischen Räterepubliken"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_AKK": {
+  "en": "Union of South American Council Republics",
+  "de": "die Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_DAT": {
+  "en": "Union of South American Council Republics",
+  "de": "der Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_GEN": {
+  "en": "Union of South American Council Republics",
+  "de": "der Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_IN": {
+  "en": "Union of South American Council Republics",
+  "de": "in der Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_NACH": {
+  "en": "Union of South American Council Republics",
+  "de": "in die Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_NOM": {
+  "en": "Union of South American Council Republics",
+  "de": "die Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_sam_union_of_south_american_council_republics_VON": {
+  "en": "Union of South American Council Republics",
+  "de": "von der Union der Südamerikanischen Räterepubliken",
+  "base": "dyn_c_sam_union_of_south_american_council_republics"
+ },
+ "dyn_c_seu_southeast_asian_empire": {
+  "en": "Southeast Asian Empire",
+  "de": "Südostasiatisches Kaiserreich"
+ },
+ "dyn_c_seu_southeast_asian_empire_AKK": {
+  "en": "Southeast Asian Empire",
+  "de": "das Südostasiatische Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_DAT": {
+  "en": "Southeast Asian Empire",
+  "de": "dem Südostasiatischen Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_GEN": {
+  "en": "Southeast Asian Empire",
+  "de": "des Südostasiatischen Kaiserreiches",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_IN": {
+  "en": "Southeast Asian Empire",
+  "de": "im Südostasiatischen Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_NACH": {
+  "en": "Southeast Asian Empire",
+  "de": "ins Südostasiatische Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_NOM": {
+  "en": "Southeast Asian Empire",
+  "de": "das Südostasiatische Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_empire_VON": {
+  "en": "Southeast Asian Empire",
+  "de": "vom Südostasiatischen Kaiserreich",
+  "base": "dyn_c_seu_southeast_asian_empire"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "Südostasiatischer Heiliger Bund"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_AKK": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "den Südostasiatischen Heiligen Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_DAT": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "dem Südostasiatischen Heiligen Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_GEN": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "des Südostasiatischen Heiligen Bundes",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_IN": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "im Südostasiatischen Heiligen Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_NACH": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "in den Südostasiatischen Heiligen Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_NOM": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "der Südostasiatische Heilige Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_sacred_union_VON": {
+  "en": "Southeast Asian Sacred Union",
+  "de": "vom Südostasiatischen Heiligen Bund",
+  "base": "dyn_c_seu_southeast_asian_sacred_union"
+ },
+ "dyn_c_seu_southeast_asian_state": {
+  "en": "Southeast Asian State",
+  "de": "Südostasiatischer Staat"
+ },
+ "dyn_c_seu_southeast_asian_state_AKK": {
+  "en": "Southeast Asian State",
+  "de": "den Südostasiatischen Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_DAT": {
+  "en": "Southeast Asian State",
+  "de": "dem Südostasiatischen Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_GEN": {
+  "en": "Southeast Asian State",
+  "de": "des Südostasiatischen Staates",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_IN": {
+  "en": "Southeast Asian State",
+  "de": "im Südostasiatischen Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_NACH": {
+  "en": "Southeast Asian State",
+  "de": "in den Südostasiatischen Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_NOM": {
+  "en": "Southeast Asian State",
+  "de": "der Südostasiatische Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_state_VON": {
+  "en": "Southeast Asian State",
+  "de": "vom Südostasiatischen Staat",
+  "base": "dyn_c_seu_southeast_asian_state"
+ },
+ "dyn_c_seu_southeast_asian_technate": {
+  "en": "Southeast Asian Technate",
+  "de": "Südostasiatisches Technat"
+ },
+ "dyn_c_seu_southeast_asian_technate_AKK": {
+  "en": "Southeast Asian Technate",
+  "de": "das Südostasiatische Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_DAT": {
+  "en": "Southeast Asian Technate",
+  "de": "dem Südostasiatischen Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_GEN": {
+  "en": "Southeast Asian Technate",
+  "de": "des Südostasiatischen Technats",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_IN": {
+  "en": "Southeast Asian Technate",
+  "de": "im Südostasiatischen Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_NACH": {
+  "en": "Southeast Asian Technate",
+  "de": "ins Südostasiatische Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_NOM": {
+  "en": "Southeast Asian Technate",
+  "de": "das Südostasiatische Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_technate_VON": {
+  "en": "Southeast Asian Technate",
+  "de": "vom Südostasiatischen Technat",
+  "base": "dyn_c_seu_southeast_asian_technate"
+ },
+ "dyn_c_seu_southeast_asian_union": {
+  "en": "Southeast Asian Union",
+  "de": "Südostasiatische Union"
+ },
+ "dyn_c_seu_southeast_asian_union_AKK": {
+  "en": "Southeast Asian Union",
+  "de": "die Südostasiatische Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_DAT": {
+  "en": "Southeast Asian Union",
+  "de": "der Südostasiatischen Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_GEN": {
+  "en": "Southeast Asian Union",
+  "de": "der Südostasiatischen Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_IN": {
+  "en": "Southeast Asian Union",
+  "de": "in der Südostasiatischen Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_NACH": {
+  "en": "Southeast Asian Union",
+  "de": "in die Südostasiatische Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_NOM": {
+  "en": "Southeast Asian Union",
+  "de": "die Südostasiatische Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_southeast_asian_union_VON": {
+  "en": "Southeast Asian Union",
+  "de": "von der Südostasiatischen Union",
+  "base": "dyn_c_seu_southeast_asian_union"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "Union der Südostasiatischen Räterepubliken"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_AKK": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "die Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_DAT": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "der Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_GEN": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "der Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_IN": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "in der Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_NACH": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "in die Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_NOM": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "die Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
+ "dyn_c_seu_union_of_southeast_asian_council_republics_VON": {
+  "en": "Union of Southeast Asian Council Republics",
+  "de": "von der Union der Südostasiatischen Räterepubliken",
+  "base": "dyn_c_seu_union_of_southeast_asian_council_republics"
+ },
  "dyn_c_sinocybernetic_adj": {
   "en": "Sinocybernetic",
   "de": "Sinokybernetisch"
+ },
+ "dyn_c_solar_adj": {
+  "en": "Solar",
+  "de": "Solar"
+ },
+ "dyn_c_solar_empire": {
+  "en": "Solar Empire",
+  "de": "Solares Kaiserreich"
+ },
+ "dyn_c_solar_empire_AKK": {
+  "en": "Solar Empire",
+  "de": "das Solare Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_DAT": {
+  "en": "Solar Empire",
+  "de": "dem Solaren Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_GEN": {
+  "en": "Solar Empire",
+  "de": "des Solaren Kaiserreiches",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_IN": {
+  "en": "Solar Empire",
+  "de": "im Solaren Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_NACH": {
+  "en": "Solar Empire",
+  "de": "ins Solare Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_NOM": {
+  "en": "Solar Empire",
+  "de": "das Solare Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_empire_VON": {
+  "en": "Solar Empire",
+  "de": "vom Solaren Kaiserreich",
+  "base": "dyn_c_solar_empire"
+ },
+ "dyn_c_solar_federation": {
+  "en": "Solar Federation",
+  "de": "Solare Föderation"
+ },
+ "dyn_c_solar_federation_AKK": {
+  "en": "Solar Federation",
+  "de": "die Solare Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_DAT": {
+  "en": "Solar Federation",
+  "de": "der Solaren Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_GEN": {
+  "en": "Solar Federation",
+  "de": "der Solaren Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_IN": {
+  "en": "Solar Federation",
+  "de": "in der Solaren Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_NACH": {
+  "en": "Solar Federation",
+  "de": "in die Solare Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_NOM": {
+  "en": "Solar Federation",
+  "de": "die Solare Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_federation_VON": {
+  "en": "Solar Federation",
+  "de": "von der Solaren Föderation",
+  "base": "dyn_c_solar_federation"
+ },
+ "dyn_c_solar_socialist_federation": {
+  "en": "Solar Socialist Federation",
+  "de": "Solare Sozialistische Föderation"
+ },
+ "dyn_c_solar_socialist_federation_AKK": {
+  "en": "Solar Socialist Federation",
+  "de": "die Solare Sozialistische Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_DAT": {
+  "en": "Solar Socialist Federation",
+  "de": "der Solaren Sozialistischen Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_GEN": {
+  "en": "Solar Socialist Federation",
+  "de": "der Solaren Sozialistischen Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_IN": {
+  "en": "Solar Socialist Federation",
+  "de": "in der Solaren Sozialistischen Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_NACH": {
+  "en": "Solar Socialist Federation",
+  "de": "in die Solare Sozialistische Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_NOM": {
+  "en": "Solar Socialist Federation",
+  "de": "die Solare Sozialistische Föderation",
+  "base": "dyn_c_solar_socialist_federation"
+ },
+ "dyn_c_solar_socialist_federation_VON": {
+  "en": "Solar Socialist Federation",
+  "de": "von der Solaren Sozialistischen Föderation",
+  "base": "dyn_c_solar_socialist_federation"
  },
  "dyn_c_solomonic_african_empire": {
   "en": "Solomonic African Empire",
@@ -4505,6 +9684,373 @@
  "dyn_c_sublime_union_adj": {
   "en": "Sublime",
   "de": "Erhaben"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "Dhamma-Reich Suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_AKK": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "das Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_DAT": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "dem Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_GEN": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "des Dhamma-Reiches Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_IN": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "im Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_NACH": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "ins Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_NOM": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "das Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_dhamma_realm_of_suvarnabhumi_VON": {
+  "en": "Dhamma Realm of Suvarnabhumi",
+  "de": "vom Dhamma-Reich Suvarnabhumi",
+  "base": "dyn_c_svb_dhamma_realm_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "Föderation Suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_AKK": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "die Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_DAT": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "der Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_GEN": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "der Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_IN": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "in der Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_NACH": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "in die Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_NOM": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "die Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_federation_of_suvarnabhumi_VON": {
+  "en": "Federation of Suvarnabhumi",
+  "de": "von der Föderation Suvarnabhumi",
+  "base": "dyn_c_svb_federation_of_suvarnabhumi"
+ },
+ "dyn_c_svb_great_vietnamese_empire": {
+  "en": "Great Vietnamese Empire",
+  "de": "Großvietnamesisches Kaiserreich"
+ },
+ "dyn_c_svb_great_vietnamese_empire_AKK": {
+  "en": "Great Vietnamese Empire",
+  "de": "das Großvietnamesische Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_DAT": {
+  "en": "Great Vietnamese Empire",
+  "de": "dem Großvietnamesischen Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_GEN": {
+  "en": "Great Vietnamese Empire",
+  "de": "des Großvietnamesischen Kaiserreiches",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_IN": {
+  "en": "Great Vietnamese Empire",
+  "de": "im Großvietnamesischen Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_NACH": {
+  "en": "Great Vietnamese Empire",
+  "de": "ins Großvietnamesische Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_NOM": {
+  "en": "Great Vietnamese Empire",
+  "de": "das Großvietnamesische Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_VON": {
+  "en": "Great Vietnamese Empire",
+  "de": "vom Großvietnamesischen Kaiserreich",
+  "base": "dyn_c_svb_great_vietnamese_empire"
+ },
+ "dyn_c_svb_great_vietnamese_empire_adj": {
+  "en": "Vietnamese",
+  "de": "Vietnamesisch"
+ },
+ "dyn_c_svb_indochinese_soviet_union": {
+  "en": "Indochinese Soviet Union",
+  "de": "Indochinesische Sowjetunion"
+ },
+ "dyn_c_svb_indochinese_soviet_union_AKK": {
+  "en": "Indochinese Soviet Union",
+  "de": "die Indochinesische Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_DAT": {
+  "en": "Indochinese Soviet Union",
+  "de": "der Indochinesischen Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_GEN": {
+  "en": "Indochinese Soviet Union",
+  "de": "der Indochinesischen Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_IN": {
+  "en": "Indochinese Soviet Union",
+  "de": "in der Indochinesischen Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_NACH": {
+  "en": "Indochinese Soviet Union",
+  "de": "in die Indochinesische Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_NOM": {
+  "en": "Indochinese Soviet Union",
+  "de": "die Indochinesische Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_indochinese_soviet_union_VON": {
+  "en": "Indochinese Soviet Union",
+  "de": "von der Indochinesischen Sowjetunion",
+  "base": "dyn_c_svb_indochinese_soviet_union"
+ },
+ "dyn_c_svb_khmer_empire": {
+  "en": "Khmer Empire",
+  "de": "Khmer-Reich"
+ },
+ "dyn_c_svb_khmer_empire_AKK": {
+  "en": "Khmer Empire",
+  "de": "das Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_DAT": {
+  "en": "Khmer Empire",
+  "de": "dem Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_GEN": {
+  "en": "Khmer Empire",
+  "de": "des Khmer-Reiches",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_IN": {
+  "en": "Khmer Empire",
+  "de": "im Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_NACH": {
+  "en": "Khmer Empire",
+  "de": "ins Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_NOM": {
+  "en": "Khmer Empire",
+  "de": "das Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_VON": {
+  "en": "Khmer Empire",
+  "de": "vom Khmer-Reich",
+  "base": "dyn_c_svb_khmer_empire"
+ },
+ "dyn_c_svb_khmer_empire_adj": {
+  "en": "Khmer",
+  "de": "Khmerisch"
+ },
+ "dyn_c_svb_rattanakosin_empire": {
+  "en": "Rattanakosin Empire",
+  "de": "Rattanakosin-Reich"
+ },
+ "dyn_c_svb_rattanakosin_empire_AKK": {
+  "en": "Rattanakosin Empire",
+  "de": "das Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_DAT": {
+  "en": "Rattanakosin Empire",
+  "de": "dem Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_GEN": {
+  "en": "Rattanakosin Empire",
+  "de": "des Rattanakosin-Reiches",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_IN": {
+  "en": "Rattanakosin Empire",
+  "de": "im Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_NACH": {
+  "en": "Rattanakosin Empire",
+  "de": "ins Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_NOM": {
+  "en": "Rattanakosin Empire",
+  "de": "das Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_VON": {
+  "en": "Rattanakosin Empire",
+  "de": "vom Rattanakosin-Reich",
+  "base": "dyn_c_svb_rattanakosin_empire"
+ },
+ "dyn_c_svb_rattanakosin_empire_adj": {
+  "en": "Siamese",
+  "de": "Siamesisch"
+ },
+ "dyn_c_svb_suvarnabhumi": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_AKK": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_DAT": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_GEN": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumis",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_IN": {
+  "en": "Suvarnabhumi",
+  "de": "in Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_NACH": {
+  "en": "Suvarnabhumi",
+  "de": "nach Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_NOM": {
+  "en": "Suvarnabhumi",
+  "de": "Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_VON": {
+  "en": "Suvarnabhumi",
+  "de": "von Suvarnabhumi",
+  "base": "dyn_c_svb_suvarnabhumi"
+ },
+ "dyn_c_svb_suvarnabhumi_technate": {
+  "en": "Suvarnabhumi Technate",
+  "de": "Suvarnabhumi-Technat"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_AKK": {
+  "en": "Suvarnabhumi Technate",
+  "de": "das Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_DAT": {
+  "en": "Suvarnabhumi Technate",
+  "de": "dem Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_GEN": {
+  "en": "Suvarnabhumi Technate",
+  "de": "des Suvarnabhumi-Technats",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_IN": {
+  "en": "Suvarnabhumi Technate",
+  "de": "im Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_NACH": {
+  "en": "Suvarnabhumi Technate",
+  "de": "ins Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_NOM": {
+  "en": "Suvarnabhumi Technate",
+  "de": "das Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_suvarnabhumi_technate_VON": {
+  "en": "Suvarnabhumi Technate",
+  "de": "vom Suvarnabhumi-Technat",
+  "base": "dyn_c_svb_suvarnabhumi_technate"
+ },
+ "dyn_c_svb_toungoo_empire": {
+  "en": "Toungoo Empire",
+  "de": "Toungoo-Reich"
+ },
+ "dyn_c_svb_toungoo_empire_AKK": {
+  "en": "Toungoo Empire",
+  "de": "das Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_DAT": {
+  "en": "Toungoo Empire",
+  "de": "dem Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_GEN": {
+  "en": "Toungoo Empire",
+  "de": "des Toungoo-Reiches",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_IN": {
+  "en": "Toungoo Empire",
+  "de": "im Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_NACH": {
+  "en": "Toungoo Empire",
+  "de": "ins Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_NOM": {
+  "en": "Toungoo Empire",
+  "de": "das Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_VON": {
+  "en": "Toungoo Empire",
+  "de": "vom Toungoo-Reich",
+  "base": "dyn_c_svb_toungoo_empire"
+ },
+ "dyn_c_svb_toungoo_empire_adj": {
+  "en": "Burmese",
+  "de": "Burmesisch"
  },
  "dyn_c_technocratic_republic_of_china": {
   "en": "Technocratic Republic of China",
@@ -4795,6 +10341,240 @@
   "de": "von der Technischen Union der Drei Meere",
   "base": "dyn_c_three_seas_technical_union"
  },
+ "dyn_c_tnu_caliphate_of_turan": {
+  "en": "Caliphate of Turan",
+  "de": "Kalifat von Turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_AKK": {
+  "en": "Caliphate of Turan",
+  "de": "das Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_DAT": {
+  "en": "Caliphate of Turan",
+  "de": "dem Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_GEN": {
+  "en": "Caliphate of Turan",
+  "de": "des Kalifats von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_IN": {
+  "en": "Caliphate of Turan",
+  "de": "im Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_NACH": {
+  "en": "Caliphate of Turan",
+  "de": "ins Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_NOM": {
+  "en": "Caliphate of Turan",
+  "de": "das Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_caliphate_of_turan_VON": {
+  "en": "Caliphate of Turan",
+  "de": "vom Kalifat von Turan",
+  "base": "dyn_c_tnu_caliphate_of_turan"
+ },
+ "dyn_c_tnu_turanian_empire": {
+  "en": "Turanian Empire",
+  "de": "Turanisches Kaiserreich"
+ },
+ "dyn_c_tnu_turanian_empire_AKK": {
+  "en": "Turanian Empire",
+  "de": "das Turanische Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_DAT": {
+  "en": "Turanian Empire",
+  "de": "dem Turanischen Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_GEN": {
+  "en": "Turanian Empire",
+  "de": "des Turanischen Kaiserreiches",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_IN": {
+  "en": "Turanian Empire",
+  "de": "im Turanischen Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_NACH": {
+  "en": "Turanian Empire",
+  "de": "ins Turanische Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_NOM": {
+  "en": "Turanian Empire",
+  "de": "das Turanische Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_empire_VON": {
+  "en": "Turanian Empire",
+  "de": "vom Turanischen Kaiserreich",
+  "base": "dyn_c_tnu_turanian_empire"
+ },
+ "dyn_c_tnu_turanian_state": {
+  "en": "Turanian State",
+  "de": "Turanischer Staat"
+ },
+ "dyn_c_tnu_turanian_state_AKK": {
+  "en": "Turanian State",
+  "de": "den Turanischen Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_DAT": {
+  "en": "Turanian State",
+  "de": "dem Turanischen Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_GEN": {
+  "en": "Turanian State",
+  "de": "des Turanischen Staates",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_IN": {
+  "en": "Turanian State",
+  "de": "im Turanischen Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_NACH": {
+  "en": "Turanian State",
+  "de": "in den Turanischen Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_NOM": {
+  "en": "Turanian State",
+  "de": "der Turanische Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_state_VON": {
+  "en": "Turanian State",
+  "de": "vom Turanischen Staat",
+  "base": "dyn_c_tnu_turanian_state"
+ },
+ "dyn_c_tnu_turanian_technate": {
+  "en": "Turanian Technate",
+  "de": "Turanisches Technat"
+ },
+ "dyn_c_tnu_turanian_technate_AKK": {
+  "en": "Turanian Technate",
+  "de": "das Turanische Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_DAT": {
+  "en": "Turanian Technate",
+  "de": "dem Turanischen Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_GEN": {
+  "en": "Turanian Technate",
+  "de": "des Turanischen Technats",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_IN": {
+  "en": "Turanian Technate",
+  "de": "im Turanischen Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_NACH": {
+  "en": "Turanian Technate",
+  "de": "ins Turanische Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_NOM": {
+  "en": "Turanian Technate",
+  "de": "das Turanische Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_technate_VON": {
+  "en": "Turanian Technate",
+  "de": "vom Turanischen Technat",
+  "base": "dyn_c_tnu_turanian_technate"
+ },
+ "dyn_c_tnu_turanian_union": {
+  "en": "Turanian Union",
+  "de": "Turanische Union"
+ },
+ "dyn_c_tnu_turanian_union_AKK": {
+  "en": "Turanian Union",
+  "de": "die Turanische Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_DAT": {
+  "en": "Turanian Union",
+  "de": "der Turanischen Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_GEN": {
+  "en": "Turanian Union",
+  "de": "der Turanischen Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_IN": {
+  "en": "Turanian Union",
+  "de": "in der Turanischen Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_NACH": {
+  "en": "Turanian Union",
+  "de": "in die Turanische Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_NOM": {
+  "en": "Turanian Union",
+  "de": "die Turanische Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_turanian_union_VON": {
+  "en": "Turanian Union",
+  "de": "von der Turanischen Union",
+  "base": "dyn_c_tnu_turanian_union"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics": {
+  "en": "Union of Turkic Council Republics",
+  "de": "Union der Turk-Räterepubliken"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_AKK": {
+  "en": "Union of Turkic Council Republics",
+  "de": "die Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_DAT": {
+  "en": "Union of Turkic Council Republics",
+  "de": "der Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_GEN": {
+  "en": "Union of Turkic Council Republics",
+  "de": "der Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_IN": {
+  "en": "Union of Turkic Council Republics",
+  "de": "in der Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_NACH": {
+  "en": "Union of Turkic Council Republics",
+  "de": "in die Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_NOM": {
+  "en": "Union of Turkic Council Republics",
+  "de": "die Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
+ "dyn_c_tnu_union_of_turkic_council_republics_VON": {
+  "en": "Union of Turkic Council Republics",
+  "de": "von der Union der Turk-Räterepubliken",
+  "base": "dyn_c_tnu_union_of_turkic_council_republics"
+ },
  "dyn_c_ujamaa_adj": {
   "en": "Ujamaa",
   "de": "Ujamaa"
@@ -4998,6 +10778,240 @@
   "en": "Vasudhaiva",
   "de": "Vasudhaiva"
  },
+ "dyn_c_waf_union_of_west_african_council_republics": {
+  "en": "Union of West African Council Republics",
+  "de": "Union der Westafrikanischen Räterepubliken"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_AKK": {
+  "en": "Union of West African Council Republics",
+  "de": "die Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_DAT": {
+  "en": "Union of West African Council Republics",
+  "de": "der Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_GEN": {
+  "en": "Union of West African Council Republics",
+  "de": "der Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_IN": {
+  "en": "Union of West African Council Republics",
+  "de": "in der Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_NACH": {
+  "en": "Union of West African Council Republics",
+  "de": "in die Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_NOM": {
+  "en": "Union of West African Council Republics",
+  "de": "die Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_union_of_west_african_council_republics_VON": {
+  "en": "Union of West African Council Republics",
+  "de": "von der Union der Westafrikanischen Räterepubliken",
+  "base": "dyn_c_waf_union_of_west_african_council_republics"
+ },
+ "dyn_c_waf_west_african_empire": {
+  "en": "West African Empire",
+  "de": "Westafrikanisches Kaiserreich"
+ },
+ "dyn_c_waf_west_african_empire_AKK": {
+  "en": "West African Empire",
+  "de": "das Westafrikanische Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_DAT": {
+  "en": "West African Empire",
+  "de": "dem Westafrikanischen Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_GEN": {
+  "en": "West African Empire",
+  "de": "des Westafrikanischen Kaiserreiches",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_IN": {
+  "en": "West African Empire",
+  "de": "im Westafrikanischen Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_NACH": {
+  "en": "West African Empire",
+  "de": "ins Westafrikanische Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_NOM": {
+  "en": "West African Empire",
+  "de": "das Westafrikanische Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_empire_VON": {
+  "en": "West African Empire",
+  "de": "vom Westafrikanischen Kaiserreich",
+  "base": "dyn_c_waf_west_african_empire"
+ },
+ "dyn_c_waf_west_african_federation": {
+  "en": "West African Federation",
+  "de": "Westafrikanische Föderation"
+ },
+ "dyn_c_waf_west_african_federation_AKK": {
+  "en": "West African Federation",
+  "de": "die Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_DAT": {
+  "en": "West African Federation",
+  "de": "der Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_GEN": {
+  "en": "West African Federation",
+  "de": "der Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_IN": {
+  "en": "West African Federation",
+  "de": "in der Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_NACH": {
+  "en": "West African Federation",
+  "de": "in die Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_NOM": {
+  "en": "West African Federation",
+  "de": "die Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_federation_VON": {
+  "en": "West African Federation",
+  "de": "von der Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation": {
+  "en": "West African Holy Federation",
+  "de": "Heilige Westafrikanische Föderation"
+ },
+ "dyn_c_waf_west_african_holy_federation_AKK": {
+  "en": "West African Holy Federation",
+  "de": "die Heilige Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_DAT": {
+  "en": "West African Holy Federation",
+  "de": "der Heiligen Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_GEN": {
+  "en": "West African Holy Federation",
+  "de": "der Heiligen Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_IN": {
+  "en": "West African Holy Federation",
+  "de": "in der Heiligen Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_NACH": {
+  "en": "West African Holy Federation",
+  "de": "in die Heilige Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_NOM": {
+  "en": "West African Holy Federation",
+  "de": "die Heilige Westafrikanische Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_holy_federation_VON": {
+  "en": "West African Holy Federation",
+  "de": "von der Heiligen Westafrikanischen Föderation",
+  "base": "dyn_c_waf_west_african_holy_federation"
+ },
+ "dyn_c_waf_west_african_state": {
+  "en": "West African State",
+  "de": "Westafrikanischer Staat"
+ },
+ "dyn_c_waf_west_african_state_AKK": {
+  "en": "West African State",
+  "de": "den Westafrikanischen Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_DAT": {
+  "en": "West African State",
+  "de": "dem Westafrikanischen Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_GEN": {
+  "en": "West African State",
+  "de": "des Westafrikanischen Staates",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_IN": {
+  "en": "West African State",
+  "de": "im Westafrikanischen Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_NACH": {
+  "en": "West African State",
+  "de": "in den Westafrikanischen Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_NOM": {
+  "en": "West African State",
+  "de": "der Westafrikanische Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_state_VON": {
+  "en": "West African State",
+  "de": "vom Westafrikanischen Staat",
+  "base": "dyn_c_waf_west_african_state"
+ },
+ "dyn_c_waf_west_african_technate": {
+  "en": "West African Technate",
+  "de": "Westafrikanisches Technat"
+ },
+ "dyn_c_waf_west_african_technate_AKK": {
+  "en": "West African Technate",
+  "de": "das Westafrikanische Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_DAT": {
+  "en": "West African Technate",
+  "de": "dem Westafrikanischen Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_GEN": {
+  "en": "West African Technate",
+  "de": "des Westafrikanischen Technats",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_IN": {
+  "en": "West African Technate",
+  "de": "im Westafrikanischen Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_NACH": {
+  "en": "West African Technate",
+  "de": "ins Westafrikanische Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_NOM": {
+  "en": "West African Technate",
+  "de": "das Westafrikanische Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
+ "dyn_c_waf_west_african_technate_VON": {
+  "en": "West African Technate",
+  "de": "vom Westafrikanischen Technat",
+  "base": "dyn_c_waf_west_african_technate"
+ },
  "dyn_c_weltbund": {
   "en": "Weltbund",
   "de": "Weltbund"
@@ -5083,5 +11097,113 @@
  "dyn_c_yuan_imperial_adj": {
   "en": "Yuan Imperial",
   "de": "Yuan-Kaiserlich"
+ },
+ "geographic_region_atlantic_union": {
+  "en": "the North Atlantic",
+  "de": "der Nordatlantik"
+ },
+ "geographic_region_azania": {
+  "en": "South Africa",
+  "de": "Südafrika"
+ },
+ "geographic_region_balkan_federation": {
+  "en": "the Balkans",
+  "de": "der Balkan"
+ },
+ "geographic_region_celtic_union": {
+  "en": "the Celtic nations",
+  "de": "die keltischen Nationen"
+ },
+ "geographic_region_dar_al_islam": {
+  "en": "the Islamic world",
+  "de": "die islamische Welt"
+ },
+ "geographic_region_durrani_empire": {
+  "en": "the Durrani lands",
+  "de": "die Länder der Durrani"
+ },
+ "geographic_region_east_african_federation": {
+  "en": "East Africa",
+  "de": "Ostafrika"
+ },
+ "geographic_region_east_asian_union": {
+  "en": "East Asia",
+  "de": "Ostasien"
+ },
+ "geographic_region_frankish_empire": {
+  "en": "Charlemagne's lands",
+  "de": "die Länder Karls des Großen"
+ },
+ "geographic_region_fulani_empire": {
+  "en": "the Fulani and Hausa lands",
+  "de": "die Länder der Fulani und Hausa"
+ },
+ "geographic_region_greater_armenia": {
+  "en": "the Armenian lands",
+  "de": "die armenischen Gebiete"
+ },
+ "geographic_region_greater_korea": {
+  "en": "Korea and Manchuria",
+  "de": "Korea und die Mandschurei"
+ },
+ "geographic_region_himalayan_federation": {
+  "en": "the Himalayas",
+  "de": "der Himalaya"
+ },
+ "geographic_region_intermarium": {
+  "en": "the Intermarium",
+  "de": "das Intermarium"
+ },
+ "geographic_region_kongo_empire": {
+  "en": "the Kongo homelands",
+  "de": "die Heimatgebiete der Kongo"
+ },
+ "geographic_region_latin_union": {
+  "en": "Latin Europe",
+  "de": "das lateinische Europa"
+ },
+ "geographic_region_persian_empire": {
+  "en": "the lands of the Persian Empire",
+  "de": "die Länder des Persischen Reiches"
+ },
+ "geographic_region_roman_empire": {
+  "en": "the Roman Mediterranean",
+  "de": "der römische Mittelmeerraum"
+ },
+ "geographic_region_south_american_union": {
+  "en": "South America",
+  "de": "Südamerika"
+ },
+ "geographic_region_southeast_asian_union": {
+  "en": "Southeast Asia",
+  "de": "Südostasien"
+ },
+ "geographic_region_suvarnabhumi": {
+  "en": "mainland Southeast Asia",
+  "de": "das südostasiatische Festland"
+ },
+ "geographic_region_turan": {
+  "en": "the Turkic lands",
+  "de": "die Länder der Turkvölker"
+ },
+ "geographic_region_united_africa": {
+  "en": "Africa",
+  "de": "Afrika"
+ },
+ "geographic_region_united_earth": {
+  "en": "Earth",
+  "de": "die Erde"
+ },
+ "geographic_region_united_europe": {
+  "en": "Europe",
+  "de": "Europa"
+ },
+ "geographic_region_united_north_america": {
+  "en": "North America",
+  "de": "Nordamerika"
+ },
+ "geographic_region_west_african_federation": {
+  "en": "West Africa",
+  "de": "Westafrika"
  }
 }

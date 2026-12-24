@@ -3968,8 +3968,8 @@
   "ru": "Всё отрицать. Наших людей там никогда не было."
  },
  "covert_warfare.1.d": {
-  "en": "Our intelligence service reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
-  "ru": "Наша разведка сообщает, что страна [SCOPE.sCountry('detected_by_country').GetName] обнаружила одну из наших [concept_covert_operations|l] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. Они представят её миру так: [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. Операция не может продолжаться."
+  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
+  "ru": "Наша спецслужба ([ROOT.GetCountry.GetCustom('te_covert_agency_name')]) сообщает, что страна [SCOPE.sCountry('detected_by_country').GetName] обнаружила одну из наших [concept_covert_operations|l] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. Они представят её миру так: [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. Операция не может продолжаться."
  },
  "covert_warfare.1.d_abroad_line": {
   "en": "\\n\\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time.",
@@ -4016,16 +4016,16 @@
   "ru": "Наши контрразведывательные службы обнаружили свидетельства длительной кампании [concept_covert_operations|l] против нас, которую ведут агенты иностранной державы. Операция $covert_exposed_op_link$ — [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. Мы должны решить, как ответить."
  },
  "covert_warfare.2.d_named": {
-  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
-  "ru": "Наши контрразведывательные службы обнаружили свидетельства длительной кампании [concept_covert_operations|l] против нас, которую ведут агенты страны #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. Операция $covert_exposed_op_link$ — [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. Мы должны решить, как ответить."
+  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
+  "ru": "Наши контрразведывательные службы обнаружили свидетельства длительной кампании [concept_covert_operations|l] против нас, которую ведут агенты страны #b [SCOPE.sCountry('iw_exposed_by').GetName]#!, а именно её спецслужбы ([SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]). Операция $covert_exposed_op_link$ — [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. Мы должны решить, как ответить."
  },
  "covert_warfare.2.d_preparatory": {
   "en": "Our counterintelligence services have caught agents of a foreign power laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
   "ru": "Наши контрразведывательные службы поймали агентов иностранной державы, готовивших почву для [concept_covert_operations|l] против нас. Операция $covert_exposed_op_link$ была бы: [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; мы остановили её, прежде чем она успела причинить вред. Её агенты раскрыты, а её каналы нам известны. Мы должны решить, как ответить."
  },
  "covert_warfare.2.d_preparatory_named": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#! laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
-  "ru": "Наши контрразведывательные службы поймали агентов страны #b [SCOPE.sCountry('iw_exposed_by').GetName]#!, готовивших почву для [concept_covert_operations|l] против нас. Операция $covert_exposed_op_link$ была бы: [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; мы остановили её, прежде чем она успела причинить вред. Её агенты раскрыты, а её каналы нам известны. Мы должны решить, как ответить."
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
+  "ru": "Наши контрразведывательные службы поймали агентов страны #b [SCOPE.sCountry('iw_exposed_by').GetName]#!, а именно её спецслужбы ([SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]), готовивших почву для [concept_covert_operations|l] против нас. Операция $covert_exposed_op_link$ была бы: [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; мы остановили её, прежде чем она успела причинить вред. Её агенты раскрыты, а её каналы нам известны. Мы должны решить, как ответить."
  },
  "covert_warfare.2.d_public": {
   "en": "\\n\\nAt home, public anger has turned on #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s friends.",
@@ -4092,8 +4092,8 @@
   "ru": "Стране #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! не сообщают, что мы знаем. Операция продолжает наносить вред в полную силу, но пока она идёт, наша собственная сеть внутри страны #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! растёт каждый месяц на #G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p1')|0]#!–#G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p3')|1]#! ед. силы тем больше, чем активнее операция, и медленнее выше половины силы. Мы можем разоблачить её в любой момент в «Известные иностранные операции» на вкладке «Тайные» военной панели."
  },
  "covert_warfare.3.d": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
-  "ru": "Наши контрразведывательные службы поймали агентов страны #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!, ведущих против нас [concept_covert_operations|l]: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. Они не знают, что мы знаем. Мы можем разоблачить операцию сейчас или позволить ей идти и наблюдать за ней. Пока она идёт, она продолжает наносить вред, а наша служба каждый месяц узнаёт больше об их службе. Постоянный приказ, заданный в разделе «Контрразведка» записи журнала «Тайная война», избавит нас от вопроса каждый раз."
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!'s [SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')] running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
+  "ru": "Наши контрразведывательные службы поймали агентов страны #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!, а именно её спецслужбы ([SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')]), ведущих против нас [concept_covert_operations|l]: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. Они не знают, что мы знаем. Мы можем разоблачить операцию сейчас или позволить ей идти и наблюдать за ней. Пока она идёт, она продолжает наносить вред, а наша служба каждый месяц узнаёт больше об их службе. Постоянный приказ, заданный в разделе «Контрразведка» записи журнала «Тайная война», избавит нас от вопроса каждый раз."
  },
  "covert_warfare.3.expel": {
   "en": "Expose them and expel their diplomats",
@@ -4308,8 +4308,8 @@
   "ru": "Образец доказывают дома, а не проповедуют за границей."
  },
  "cultural_hegemony.17.d": {
-  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
-  "ru": "Страны, производящие #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! мировой культуры, теперь управляют своими государствами по той же модели, что и страна [ROOT.GetCountry.GetName]: [ROOT.GetCountry.GetCustom('ch_country_model_text')]. Иностранные делегации приезжают изучать наши институты, а наши дипломаты составили план оплаты культурных атташе, переводов наших законов и дружественных газет в каждой столице, которая согласится их принять."
+  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines[ROOT.GetCountry.GetCustom('ch_country_model_style')] as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
+  "ru": "Страны, производящие #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! мировой культуры, теперь управляют своими государствами по той же модели, что и страна [ROOT.GetCountry.GetName]: [ROOT.GetCountry.GetCustom('ch_country_model_text')][ROOT.GetCountry.GetCustom('ch_country_model_style')]. Иностранные делегации приезжают изучать наши институты, а наши дипломаты составили план оплаты культурных атташе, переводов наших законов и дружественных газет в каждой столице, которая согласится их принять."
  },
  "cultural_hegemony.17.f": {
   "en": "In the government's translation office four clerks were working through our code of laws a chapter each, for a foreign delegation due to leave at the end of the week. The head of the office checked every page against the original before it went to the printer. One clerk came to her with a word for an office of ours that the other language had no word for. \\\"Keep our word,\\\" she said, \\\"and add a note saying what the office does. They have come to learn how we do things, not to be told it is the same as what they already have.\\\" The clerk wrote the note in the margin, and the page went to the printer with the rest.",
@@ -4332,20 +4332,20 @@
   "ru": "Мы не будем ничьим сателлитом."
  },
  "cultural_hegemony.18.d": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
-  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]. Ни одна не потребовала ничего от страны [ROOT.GetCountry.GetName]. Им и не нужно: их фильмы заполняют наши кинотеатры, их книги — наши аудитории, их доводы — наши газеты, а наши люди уже выбирают стороны. Рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
+  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Ни одна не потребовала ничего от страны [ROOT.GetCountry.GetName]. Им и не нужно: их фильмы заполняют наши кинотеатры, их книги — наши аудитории, их доводы — наши газеты, а наши люди уже выбирают стороны. Рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
  },
  "cultural_hegemony.18.d_champion": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]. Страна [SCOPE.sCountry('ch_bloc_a').GetName] сделала политикой вынос своей модели за границу, и её культурные атташе и дружественные газеты добрались и до страны [ROOT.GetCountry.GetName]. Страна [SCOPE.sCountry('ch_bloc_b').GetName] никого не посылает. Её фильмы и книги достаточно хорошо отстаивают её дело. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Страна [SCOPE.sCountry('ch_bloc_a').GetName] сделала политикой вынос своей модели за границу, и её культурные атташе и дружественные газеты добрались и до страны [ROOT.GetCountry.GetName]. Страна [SCOPE.sCountry('ch_bloc_b').GetName] никого не посылает. Её фильмы и книги достаточно хорошо отстаивают её дело. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
  },
  "cultural_hegemony.18.d_champion_b": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]. Страна [SCOPE.sCountry('ch_bloc_b').GetName] сделала политикой вынос своей модели за границу, и её культурные атташе и дружественные газеты добрались и до страны [ROOT.GetCountry.GetName]. Страна [SCOPE.sCountry('ch_bloc_a').GetName] никого не посылает. Её фильмы и книги достаточно хорошо отстаивают её дело. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Страна [SCOPE.sCountry('ch_bloc_b').GetName] сделала политикой вынос своей модели за границу, и её культурные атташе и дружественные газеты добрались и до страны [ROOT.GetCountry.GetName]. Страна [SCOPE.sCountry('ch_bloc_a').GetName] никого не посылает. Её фильмы и книги достаточно хорошо отстаивают её дело. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
  },
  "cultural_hegemony.18.d_champion_both": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]. Обе сделали политикой вынос своих моделей за границу, и культурные атташе и дружественные газеты каждой добрались и до страны [ROOT.GetCountry.GetName]. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "ru": "Две ведущие культурные державы выдвигают разные модели управления государством: страна [SCOPE.sCountry('ch_bloc_a').GetName] — модель: [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], страна [SCOPE.sCountry('ch_bloc_b').GetName] — модель: [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Обе сделали политикой вынос своих моделей за границу, и культурные атташе и дружественные газеты каждой добрались и до страны [ROOT.GetCountry.GetName]. Наши люди уже выбирают стороны, и рано или поздно правительству придётся сказать, в какую сторону оно склоняется."
  },
  "cultural_hegemony.18.f": {
   "en": "The editor keeps two wire baskets on the desk now. The one on the left fills with dispatches from [SCOPE.sCountry('ch_bloc_a').GetName]: speeches, exhibitions, the price of wheat, all in a style the newsroom has learned to recognize. The one on the right fills as fast from [SCOPE.sCountry('ch_bloc_b').GetName]. The paper took both services after its readers began buying whichever paper carried more from them. Each morning the editor reads through both baskets, chooses what goes on the front page, and sends the rest down to the compositors for the inside pages.",
@@ -4364,8 +4364,8 @@
   "ru": "Возможно, стране [SCOPE.sCountry('ch_new_hegemon').GetName] есть чему нас научить."
  },
  "cultural_hegemony.19.d": {
-  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
-  "ru": "Страна [SCOPE.sCountry('ch_new_hegemon').GetName], ведущая культурная держава мира, больше не управляется так, как мы. Модель, задававшая моду за границей: [ROOT.GetCountry.GetCustom('ch_country_model_text')], — потеряла самый почитаемый пример, и наши критики дома поспешили об этом сказать."
+  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model[ROOT.GetCountry.GetCustom('ch_country_model_style')] that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
+  "ru": "Страна [SCOPE.sCountry('ch_new_hegemon').GetName], ведущая культурная держава мира, больше не управляется так, как мы. Модель, задававшая моду за границей: [ROOT.GetCountry.GetCustom('ch_country_model_text')][ROOT.GetCountry.GetCustom('ch_country_model_style')], — потеряла самый почитаемый пример, и наши критики дома поспешили об этом сказать."
  },
  "cultural_hegemony.19.f": {
   "en": "\\\"Not long ago every lecture hall in the capital wanted a speaker on how the leading powers govern, and I was turning invitations down. I have had two this month, and both ask me to explain why our way of governing has gone out of fashion. I will go, and I will tell them what I told the others: that a government is judged by what it does for its own people, not by who abroad is doing the same. It is a harder argument to make to students with [SCOPE.sCountry('ch_new_hegemon').GetAdjective] pamphlets in their pockets. I have read the pamphlets too, and I will answer them point by point.\\\"",
@@ -4408,8 +4408,8 @@
   "ru": "Пусть приходит. Хорошая идея не угроза хорошему правительству."
  },
  "cultural_hegemony.20.d": {
-  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model, the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
-  "ru": "Страна [SCOPE.sCountry('ch_domino_country').GetName] перестроила своё правительство по модели: [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')], по модели страны [SCOPE.sCountry('cultural_hegemon').GetName], ведущей культурной державы мира. Её газеты доходят до нас каждое утро, и наши собственные реформаторы уже спрашивают, почему мы не можем сделать то же самое."
+  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')], the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
+  "ru": "Страна [SCOPE.sCountry('ch_domino_country').GetName] перестроила своё правительство по модели: [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')][SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')], — это модель страны [SCOPE.sCountry('cultural_hegemon').GetName], ведущей культурной державы мира. Её газеты доходят до нас каждое утро, и наши собственные реформаторы уже спрашивают, почему мы не можем сделать то же самое."
  },
  "cultural_hegemony.20.f": {
   "en": "\\\"Four crates of their newspapers in the morning's freight, sergeant, and two of pamphlets. And a man with a trunk full of copies of their new laws, printed small.\\\"\\n\\n\\\"The orders are to hold printed matter from [SCOPE.sCountry('ch_domino_country').GetName] for the inspector. Did you hold it?\\\"\\n\\n\\\"The newspapers, yes, and most of the pamphlets. The man said the laws were for his family and his neighbors. He had read them out at home, he said, and the neighbors had asked for copies of their own.\\\"\\n\\n\\\"Write down his name and where he lives, and let him through with one copy. The rest go to the inspector with the newspapers, and if headquarters asks why one went through, I will answer for it.\\\"",
@@ -7118,6 +7118,10 @@
  "extra_law_events.25.f": {
   "en": "The government's language commission had given each of its three scholars a page of the same official notice to rewrite overnight. In the morning they laid the pages side by side on the table. The classicist's version used old words for every office and tax, and needed a glossary pinned to the back. The linguist's was in the constructed tongue, regular in every ending, and no one else at the table could read it yet. The third scholar had corrected the spelling of the original and cut its longest sentences. The secretary asked the classicist whether a farmer could read his version. \\\"With a year of schooling,\\\" he said. The secretary read all three aloud, timed each with a watch, and wrote the times at the top of the pages.",
   "ru": "Языковая комиссия правительства дала каждому из трёх своих учёных по странице одного и того же официального извещения, чтобы за ночь переписать его. Утром они разложили страницы рядом на столе. Версия знатока классики использовала древние слова для каждой должности и налога, и к ней пришлось прикрепить глоссарий. Версия лингвиста была на искусственном языке, правильном в каждом окончании, и никто другой за столом пока не мог её прочесть. Третий учёный исправил орфографию оригинала и сократил самые длинные предложения. Секретарь спросил знатока классики, сможет ли фермер прочесть его версию. «С годом школы — сможет», — ответил тот. Секретарь прочёл все три вслух, засёк время каждого по часам и записал время вверху страниц."
+ },
+ "extra_law_events.25.script": {
+  "en": "Give the language a script of its own.",
+  "ru": "Дать языку собственную письменность."
  },
  "extra_law_events.25.t": {
   "en": "The Nature of the Reform",
@@ -20647,6 +20651,10 @@
   "en": "Our forces have fought an enemy fleet at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. What each side lost, and what of ours is left there, is in the report.",
   "ru": "Наши силы сразились с вражеским флотом: [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. Что потеряла каждая сторона и что осталось от нашего там, указано в докладе."
  },
+ "space_race_events.101.d_several": {
+  "en": "Our forces have fought more than once since the last report, most recently at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. The report adds up what each side has lost.",
+  "ru": "С последнего донесения наши силы вступали в бой не раз, в последний раз: [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. В донесении подсчитано, что потеряла каждая сторона."
+ },
  "space_race_events.101.f": {
   "en": "\\\"The enemy fleet was on our screens for an hour before anything happened. Then both sides fired within the same minute, and after that we were watching the tracks. A ship that is hit stops answering, and its position on the plot stops moving. When it was over we called every ship of ours by name and counted the ones that answered. I have sent the count and the times to fleet command.\\\"\\n\\n— Fleet Officer",
   "ru": "«Вражеский флот был на наших экранах час, прежде чем что-либо произошло. Потом обе стороны открыли огонь в пределах одной минуты, и после этого мы смотрели на треки. Корабль, в который попали, перестаёт отвечать, и его отметка на планшете перестаёт двигаться. Когда всё закончилось, мы вызвали каждый свой корабль по имени и сосчитали тех, кто ответил. Я отправил счёт и время командованию флота.»\\n\\n— Офицер флота"
@@ -20654,6 +20662,10 @@
  "space_race_events.101.t": {
   "en": "Battle Over [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]",
   "ru": "Битва: [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]"
+ },
+ "space_race_events.101.t_several": {
+  "en": "Battles in Space",
+  "ru": "Битвы в космосе"
  },
  "space_race_events.102.a": {
   "en": "So it stands.",
@@ -21340,8 +21352,8 @@
   "ru": "Позволить нашему учёному поставить опыты снаружи."
  },
  "space_race_events.175.d": {
-  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
-  "ru": "Впервые один из наших космонавтов открыл люк на орбите и вышел наружу, удерживаемый у капсулы тросом. Скафандр держит давление, радиосвязь чёткая, и выход пока идёт по плану. Руководителям полёта предстоит решить, для чего послужит всё остальное время выхода."
+  "en": "For the first time, one of our [ROOT.GetCountry.GetCustom('te_crew_word_plural')] has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "ru": "Наши [ROOT.GetCountry.GetCustom('te_crew_word_plural')] впервые открыли люк на орбите: один из них вышел наружу, удерживаемый у капсулы тросом. Скафандр держит давление, радиосвязь чёткая, и выход пока идёт по плану. Руководителям полёта предстоит решить, для чего послужит всё остальное время выхода."
  },
  "space_race_events.175.f": {
   "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
@@ -21424,8 +21436,8 @@
   "ru": "Тени над стартовой площадкой"
  },
  "space_race_events.2.a": {
-  "en": "Our civilian astronaut comes home a national hero.",
-  "ru": "Наш гражданский астронавт возвращается национальным героем."
+  "en": "Our civilian [ROOT.GetCountry.GetCustom('te_crew_word')] comes home a national hero.",
+  "ru": "Наш гражданский [ROOT.GetCountry.GetCustom('te_crew_word')] возвращается национальным героем."
  },
  "space_race_events.2.b": {
   "en": "The pilot's military training kept the flight on its plan.",
@@ -21436,16 +21448,16 @@
   "ru": "Данные, собранные нашим учёным на орбите, исключительны."
  },
  "space_race_events.2.d": {
-  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] astronaut has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
-  "ru": "[ROOT.GetCountry.GetAdjectiveNoFormatting] астронавт совершил полный оборот вокруг Земли и благополучно вернулся домой. Станции слежения вели капсулу вокруг планеты, а спасательные группы подтвердили посадку. У инженеров программы теперь есть записи полёта со всех этапов, от старта до парашютов."
+  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')] has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
+  "ru": "[ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')] совершил полный оборот вокруг Земли и благополучно вернулся домой. Станции слежения вели капсулу вокруг планеты, а спасательные группы подтвердили посадку. У инженеров программы теперь есть записи полёта со всех этапов, от старта до парашютов."
  },
  "space_race_events.2.e": {
   "en": "History will remember this day!",
   "ru": "История запомнит этот день!"
  },
  "space_race_events.2.f": {
-  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the astronaut's voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
-  "ru": "В зале слежения руководитель полёта держал карандаш на карте Земли и двигал его по линии каждый раз, когда станция выходила на связь. «У станции три есть сигнал. Голос чёткий.» Над дальней стороной мира капсула умолкла, как и предусматривал план полёта, и никто в зале не говорил, пока сигнал не подхватила следующая станция. Когда голос астронавта вернулся в динамике, зачитывая давление в кабине, руководитель записал время рядом с линией карандаша и вызвал спасательные группы, чтобы сообщить, где ждать."
+  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the [ROOT.GetCountry.GetCustom('te_crew_word')]'s voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
+  "ru": "В зале слежения руководитель полёта держал карандаш на карте Земли и двигал его по линии каждый раз, когда станция выходила на связь. «У станции три есть сигнал. Голос чёткий». Над дальней стороной мира капсула умолкла, как и предусматривал план полёта, и никто в зале не говорил, пока сигнал не подхватила следующая станция. Когда в динамике снова раздался голос — это [ROOT.GetCountry.GetCustom('te_crew_word')] зачитывал давление в кабине, — руководитель записал время рядом с линией карандаша и вызвал спасательные группы, чтобы сообщить, где ждать."
  },
  "space_race_events.2.t": {
   "en": "Around the World",
@@ -21476,20 +21488,20 @@
   "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] запустила зонд к другой звезде. Он будет лететь годы, и ещё годы пройдут, прежде чем его сигнал дойдёт до дома."
  },
  "space_race_events.20.d_mars_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on Mars, after a crossing of months, and its crew is at work on the surface.",
-  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] высадила астронавтов на Марсе после многомесячного перелёта, и экипаж работает на поверхности."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on Mars, after a crossing of months, and its crew is at work on the surface.",
+  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] совершила высадку на Марс: [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] прибыли после многомесячного перелёта, и экипаж работает на поверхности."
  },
  "space_race_events.20.d_moon_base": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has founded a colony on the Moon, with a habitat built and pressurized for the settlers who will follow.",
   "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] основала колонию на Луне, с построенным и герметизированным жилым модулем для поселенцев, которые последуют за ними."
  },
  "space_race_events.20.d_moon_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
-  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] высадила астронавтов на Луне. Экипаж прошёл по поверхности и вернулся в посадочный модуль, а правительство опубликовало первые сообщения с поверхности."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
+  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] совершила высадку на Луну: [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] прошли по поверхности и вернулись в посадочный модуль, а правительство опубликовало первые сообщения с поверхности."
  },
  "space_race_events.20.d_orbital": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put astronauts into orbit around the Earth and brought them home safely.",
-  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName] вывела астронавтов на орбиту вокруг Земли и благополучно вернула их домой."
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] into orbit around the Earth and brought them home safely.",
+  "ru": "Страна [SCOPE.sCountry('sr_achiever').GetName]: [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] выведены на орбиту вокруг Земли и благополучно вернулись домой."
  },
  "space_race_events.20.d_probe": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has sent a probe into deep space, and it has completed its survey of the target it was sent to.",
@@ -21752,8 +21764,8 @@
   "ru": "Отправить международный экипаж с местами для наших партнёров."
  },
  "space_race_events.32.d": {
-  "en": "More applications for the astronaut program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
-  "ru": "Заявок в астронавты пришло больше, чем отдел отбора может прочесть за месяц, от людей любых профессий. Отборочной комиссии теперь предстоит решить, какой экипаж будет представлять страну [ROOT.GetCountry.GetName] на Луне."
+  "en": "More applications for the [ROOT.GetCountry.GetCustom('te_crew_word')] program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
+  "ru": "Заявок от желающих получить звание «[ROOT.GetCountry.GetCustom('te_crew_word')]» пришло больше, чем отдел отбора может прочесть за месяц, от людей любых профессий. Отборочной комиссии теперь предстоит решить, какой экипаж будет представлять страну [ROOT.GetCountry.GetName] на Луне."
  },
  "space_race_events.32.f": {
   "en": "Remarks from the applicants and the screening staff, as the selection committee heard them.\\n\\n\\\"I teach physics at a secondary school. My students filled in half of my application for me and mailed it themselves.\\\"\\n\\n\\\"I have flown test aircraft for twelve years. I have ejected twice and walked away both times, and I know what a cockpit does when something goes wrong.\\\"\\n\\n\\\"I am a geologist. If the crew is going to collect rocks on the Moon, someone in it should know which rocks to collect.\\\"\\n\\n\\\"I run the medical screening. Every applicant goes through the centrifuge and the pressure chamber, and the results go to the committee with no names on them.\\\"",
@@ -22256,8 +22268,8 @@
   "ru": "Построить собственную станцию: мы ни с кем не делимся."
  },
  "space_race_events.52.d": {
-  "en": "Our space agency has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
-  "ru": "Наше космическое агентство подготовило предложение о совместно управляемой орбитальной станции, которую построят вместе со страной [SCOPE.sCountry('sr_station_partner').GetName] и которая будет открыта для любого другого члена Организации Объединённых Наций, вышедшего на орбиту: лаборатории на орбите с непрерывно работающим экипажем, оплачиваемой её участниками. Общая станция означала бы работу бок о бок с инженерами других участников и показ им нашего оборудования и процедур."
+  "en": "The [ROOT.GetCountry.GetCustom('te_space_agency_name')] has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
+  "ru": "Космическое ведомство ([ROOT.GetCountry.GetCustom('te_space_agency_name')]) подготовило предложение о совместно управляемой орбитальной станции, которую построят вместе со страной [SCOPE.sCountry('sr_station_partner').GetName] и которая будет открыта для любого другого члена Организации Объединённых Наций, вышедшего на орбиту: лаборатории на орбите с непрерывно работающим экипажем, оплачиваемой её участниками. Общая станция означала бы работу бок о бок с инженерами других участников и показ им нашего оборудования и процедур."
  },
  "space_race_events.52.f": {
   "en": "\\\"A station that stays up lets our scientists run experiments for months instead of days: crystals, cell cultures, combustion, the body's own response to weightlessness. [SCOPE.sCountry('sr_station_partner').GetName] has the launchers to share the building of it, and we would share the cost of keeping a crew there.\\\"\\n\\n\\\"And every docking procedure we use, every seal and every flight computer we bolt onto it, their engineers will see at close range. I am not saying no. I am saying that whatever we send up there, we should assume they will copy.\\\"\\n\\n\\\"Then we send up what we are willing to share and keep the rest on the ground. The science comes back to both of us either way.\\\"\\n\\n\\\"Then put that in writing before anything is signed, and let our military advisers read it.\\\"",
@@ -22900,8 +22912,8 @@
   "ru": "Наша орбитальная программа началась, и нам предстоит решить, кто выполнит её первый пилотируемый полёт. Доброволец-гражданский покажет, что космос открыт для обычных людей. Военный лётчик-испытатель обладает наибольшим опытом управления скоростными и сложными самолётами. Учёный мог бы с первой же орбиты превратить первый полёт в исследовательскую миссию."
  },
  "space_race_events.80.f": {
-  "en": "Minutes of the astronaut selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
-  "ru": "Протокол комиссии по отбору астронавтов для директора программы. Комиссия сократила список кандидатов до трёх: доброволец-гражданский, военный лётчик-испытатель и учёный-исследователь. Все трое прошли медицинское обследование и центрифугу, и инструкторы сообщают, что любой из них справится с полётом. У лётчика больше всего часов налёта на высокоскоростных самолётах, и ему требовалось меньше всего обучения. Учёный предлагает набор экспериментов для проведения на орбите и привёз бы данные уже с первого полёта. Доброволец получил от публики больше писем, чем двое других вместе взятые. Комиссия не смогла прийти к согласию и передаёт выбор правительству."
+  "en": "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
+  "ru": "Протокол отборочной комиссии (отбор на звание «[ROOT.GetCountry.GetCustom('te_crew_word')]») для директора программы. Комиссия сократила список кандидатов до трёх: доброволец-гражданский, военный лётчик-испытатель и учёный-исследователь. Все трое прошли медицинское обследование и центрифугу, и инструкторы сообщают, что любой из них справится с полётом. У лётчика больше всего часов налёта на высокоскоростных самолётах, и ему требовалось меньше всего обучения. Учёный предлагает набор экспериментов для проведения на орбите и привёз бы данные уже с первого полёта. Доброволец получил от публики больше писем, чем двое других вместе взятые. Комиссия не смогла прийти к согласию и передаёт выбор правительству."
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -27290,6 +27302,98 @@
  "te_lum_stand_events.4.t": {
   "en": "A Banned Book",
   "ru": "Запрещённая книга"
+ },
+ "te_lum_stand_events.5.a": {
+  "en": "Send them, with an escort.",
+  "ru": "Отправить, с охраной."
+ },
+ "te_lum_stand_events.5.b": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetLastName] is worth more to us at home.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetLastName] дома нам ценнее."
+ },
+ "te_lum_stand_events.5.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has asked to tour the front and perform for the troops, and will take no fee. The general staff wants the tour, because letters home have grown gloomy. It can't promise that every stop will be out of range of the guns.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName] ([SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]) просится на фронт — выступать перед войсками — и не берёт платы. Генеральный штаб хочет этих гастролей, потому что письма домой стали мрачными. Он не может обещать, что каждое место выступления будет вне досягаемости орудий."
+ },
+ "te_lum_stand_events.5.f": {
+  "en": "The stage was two trucks parked back to back. The men sat on the ground in their coats, and those at the rear stood on ammunition boxes. The generator failed during the second number, so somebody turned the headlights of an ambulance on the stage. It lasted an hour and ten minutes. Afterward there was a line for autographs. Most of the men had no paper, and held out their pay books.",
+  "ru": "Сценой служили два грузовика, поставленные задом друг к другу. Солдаты сидели на земле в шинелях, а дальние ряды стояли на ящиках из-под патронов. На втором номере отказал генератор, и кто-то направил на сцену фары санитарной машины. Всё длилось час десять. Потом выстроилась очередь за автографами. У большинства не было бумаги, и они протягивали солдатские книжки."
+ },
+ "te_lum_stand_events.5.t": {
+  "en": "A Star for the Front",
+  "ru": "Звезда для фронта"
+ },
+ "te_lum_stand_events.6.a": {
+  "en": "Excuse [SCOPE.sCharacter('te_lum_c').GetLastName] from service.",
+  "ru": "Освободить от службы: [SCOPE.sCharacter('te_lum_c').GetLastName]."
+ },
+ "te_lum_stand_events.6.b": {
+  "en": "The law is the same for everyone. Bring charges.",
+  "ru": "Закон един для всех. Предъявить обвинения."
+ },
+ "te_lum_stand_events.6.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has refused in public to serve in the war, and has sent the draft papers back. The newspapers printed the letter that went with them. The army says that recruits at two depots have asked whether they may refuse as well.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName] ([SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]) публично отказывается служить на войне и отсылает повестку обратно. Газеты напечатали приложенное письмо. В армии говорят, что новобранцы в двух учебных пунктах спрашивают, можно ли отказаться и им."
+ },
+ "te_lum_stand_events.6.f": {
+  "en": "\\\"I am returning your papers unsigned. I don't doubt that the people who sent them believe in this war. I have thought about it for a long time, and I don't believe in killing anyone, and I would be lying if I put on the uniform and hoped to be posted to an office. I know that I am able to say this because people know my name, and that others who feel the same will have a harder time. I will be at my home address all month if you want to send somebody.\\\"",
+  "ru": "«Возвращаю ваши бумаги без подписи. Не сомневаюсь, что люди, которые их прислали, верят в эту войну. Я долго об этом думаю и не верю в то, что можно кого-то убивать, и было бы ложью надеть форму в надежде на назначение в контору. Понимаю, что могу сказать это благодаря известности своего имени и что другим, кто чувствует то же самое, придётся тяжелее. Весь месяц меня можно найти по домашнему адресу, если захотите кого-нибудь прислать»."
+ },
+ "te_lum_stand_events.6.t": {
+  "en": "Papers Returned",
+  "ru": "Возвращённые бумаги"
+ },
+ "te_lum_stand_events.7.a": {
+  "en": "Meet the [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] delegation, and promise changes.",
+  "ru": "Встретиться с делегацией народа культуры [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] и пообещать перемены."
+ },
+ "te_lum_stand_events.7.b": {
+  "en": "Nobody can be made to compete.",
+  "ru": "Никого нельзя заставить выступать."
+ },
+ "te_lum_stand_events.7.c": {
+  "en": "Bar [SCOPE.sCharacter('te_lum_c').GetLastName] from the team for good.",
+  "ru": "Навсегда отстранить от команды: [SCOPE.sCharacter('te_lum_c').GetLastName]."
+ },
+ "te_lum_stand_events.7.d": {
+  "en": "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead.",
+  "ru": "Мы принимаем у себя важное событие ([ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]), а [SCOPE.sCharacter('te_lum_c').GetFullName], самое известное имя в нашем спорте, отказывается выступать за нас. [SCOPE.sCharacter('te_lum_c').GetLastName] — из народа культуры [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], и, по этим словам, страна, которая так обращается с людьми культуры [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], не вправе просить у них медалей. Иностранные репортёры приехали писать о событии ([ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]), а пишут об этом."
+ },
+ "te_lum_stand_events.7.f": {
+  "en": "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\\n\\n\\\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\\\"\\n\\nThere were questions. The card went back into the pocket, and nobody got an answer.",
+  "ru": "Репортёры ждали у ворот тренировочной площадки с семи часов. [SCOPE.sCharacter('te_lum_c').GetLastName] выходит в девять, в обычной одежде, и читает по карточке.\\n\\n«Я тренируюсь здесь с детства. В это здание три двери, и моей маме можно пользоваться одной из них. Четыре года назад и ещё раз прошлой весной от меня поступала просьба это изменить. Я хочу выступать. И буду, когда она сможет войти с главного входа, чтобы посмотреть».\\n\\nПосыпались вопросы. Карточка вернулась в карман, и ответа никто не получил."
+ },
+ "te_lum_stand_events.7.t": {
+  "en": "The Athlete Who Won't Play",
+  "ru": "Спортсмен, который не выйдет на старт"
+ },
+ "te_lum_stand_events.8.a": {
+  "en": "Pay for it.",
+  "ru": "Оплатить."
+ },
+ "te_lum_stand_events.8.b": {
+  "en": "Thank [SCOPE.sCharacter('te_lum_c').GetLastName], and decline.",
+  "ru": "Поблагодарить ([SCOPE.sCharacter('te_lum_c').GetLastName]) и отказаться."
+ },
+ "te_lum_stand_events.8.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], исследователь, просит нас оплатить новую экспедицию. Маршрут проложен, команда приглашена. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+ },
+ "te_lum_stand_events.8.d_fly": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], авиатор, просит нас оплатить новую машину и попытку поставить на ней рекорд. Маршрут проложен, два механика наняты в долг. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+ },
+ "te_lum_stand_events.8.d_space": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "ru": "[SCOPE.sCharacter('te_lum_c').GetFullName], астронавт, просит нас оплатить следующую миссию и предлагает подготовить её экипаж. Предложение занимает сорок страниц, в основном это расходы. Газеты всё ещё помнят это имя, но прошло уже несколько лет с тех пор, как оно было на первой полосе."
+ },
+ "te_lum_stand_events.8.f": {
+  "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
+  "ru": "«На обедах меня спрашивают, как это было, я рассказываю и замечаю, что теперь рассказываю это каждый раз одними и теми же словами. Кажется, я этого уже не помню. Я помню, как об этом рассказываю.\\n\\nЯ в хорошей форме. Врач подтвердил это письменно, и я прилагаю его заключение. Я не прошу ни пенсии, ни памятника и просил бы не предлагать мне ни того, ни другого. Я хочу отправиться ещё раз, пока могу»."
+ },
+ "te_lum_stand_events.8.t": {
+  "en": "One More Time",
+  "ru": "Ещё разок"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",

@@ -113,7 +113,7 @@
  },
  "covert_fund_org_action_pact_desc": {
   "en": "We are paying an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
-  "de": "Wir bezahlen eine Organisation in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetAltName('IN')]."
+  "de": "Wir bezahlen eine Organisation [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetAltName('IN')]."
  },
  "covert_ideological_subversion_action_pact_desc": {
   "en": "We are covertly promoting our ideology within [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName], supporting sympathetic [Concept('concept_political_movement', 'political movements')].",
@@ -165,7 +165,7 @@
  },
  "covert_undermine_org_action_pact_desc": {
   "en": "We are working against an organization in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName].",
-  "de": "Wir arbeiten gegen eine Organisation in [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetAltName('IN')]."
+  "de": "Wir arbeiten gegen eine Organisation [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetAltName('IN')]."
  },
  "decol_support_colonial_empire_pact_desc": {
   "en": "[SCOPE.sCountry('country').GetName] supports the colonial empire of [SCOPE.sCountry('target_country').GetName].",

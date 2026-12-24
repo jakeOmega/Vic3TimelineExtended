@@ -524,16 +524,16 @@
   "ja": "巨匠は無効"
  },
  "setting_te_luminaries_disabled_desc": {
-  "en": "No scientist or artist characters appear. Turned off mid-game, those who exist return to private life within a month.",
-  "ja": "科学者や芸術家のキャラクターは登場しません。ゲーム途中で無効にすると、存在する者は1か月以内に私生活に戻ります。"
+  "en": "No scientist, artist, star or pioneer characters appear. Turned off mid-game, those who exist return to private life within a month.",
+  "ja": "科学者、芸術家、スター、先駆者のキャラクターは登場しません。ゲーム途中で無効にすると、存在する者は1か月以内に私生活に戻ります。"
  },
  "setting_te_luminaries_enabled": {
   "en": "Luminaries Enabled",
   "ja": "巨匠は有効"
  },
  "setting_te_luminaries_enabled_desc": {
-  "en": "Named scientists and artists make their names in countries with good schools. They help the country they live in, and move abroad if another suits them better.",
-  "ja": "名のある科学者や芸術家が、優れた学校のある国で名声を築きます。彼らは暮らしている国を助け、他国のほうが合っていれば国外へ移ります。"
+  "en": "Named scientists and artists make their names in countries with good schools, stars appear wherever films are shown, and great deeds make pioneers. They help the country they live in, and move abroad if another suits them better.",
+  "ja": "名のある科学者や芸術家が優れた学校のある国で名声を築き、映画が上映される場所にはスターが現れ、偉業は先駆者を生みます。彼らは暮らしている国を助け、他国のほうが合っていれば国外へ移ります。"
  },
  "setting_te_principle_slots_eight": {
   "en": "Up to Eight",
