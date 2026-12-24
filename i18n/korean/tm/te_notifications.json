@@ -3555,17 +3555,33 @@
   "en": "A Scramble for the Seabed",
   "ko": "해저 쟁탈전"
  },
- "notification_te_we_host_chosen_desc": {
-  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next [ROOT.GetCountry.GetCustom('ch_we_event_name')]. $ch_we_award_other_tt$",
-  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 [ROOT.GetCountry.GetCustom('ch_we_event_name')]의 개최국이 됩니다. $ch_we_award_other_tt$"
+ "notification_te_we_host_chosen_cup_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_cup_name$. $ch_we_award_other_tt$",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 $ch_we_cup_name$의 개최국이 됩니다. $ch_we_award_other_tt$"
  },
- "notification_te_we_host_chosen_name": {
+ "notification_te_we_host_chosen_cup_name": {
+  "en": "Host Chosen",
+  "ko": "개최국 결정"
+ },
+ "notification_te_we_host_chosen_fair_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_fair_name$. $ch_we_award_other_tt$",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 $ch_we_fair_name$의 개최국이 됩니다. $ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_fair_name": {
+  "en": "Host Chosen",
+  "ko": "개최국 결정"
+ },
+ "notification_te_we_host_chosen_games_desc": {
+  "en": "[SCOPE.sCountry('ch_we_winner').GetName] will host the next $ch_we_games_name$. $ch_we_award_other_tt$",
+  "ko": "[SCOPE.sCountry('ch_we_winner').GetName](이)가 다음 $ch_we_games_name$의 개최국이 됩니다. $ch_we_award_other_tt$"
+ },
+ "notification_te_we_host_chosen_games_name": {
   "en": "Host Chosen",
   "ko": "개최국 결정"
  },
  "notification_te_wp_awarded_desc": {
-  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [ROOT.GetCountry.GetCustom('te_wp_name')] for [ROOT.GetCountry.GetCustom('te_wp_ev_field')].",
-  "ko": "[SCOPE.sCountry('te_wp_w_c').GetName]의 [SCOPE.sCharacter('te_wp_w').GetFullName](이)가 [ROOT.GetCountry.GetCustom('te_wp_name')] [ROOT.GetCountry.GetCustom('te_wp_ev_field')] 부문을 수상했습니다."
+  "en": "[SCOPE.sCharacter('te_wp_w').GetFullName] of [SCOPE.sCountry('te_wp_w_c').GetName] wins [GetPlayer.GetCustom('te_wp_name')] for [GetPlayer.GetCustom('te_wp_ev_field')].",
+  "ko": "[SCOPE.sCountry('te_wp_w_c').GetName]의 [SCOPE.sCharacter('te_wp_w').GetFullName](이)가 [GetPlayer.GetCustom('te_wp_name')] [GetPlayer.GetCustom('te_wp_ev_field')] 부문을 수상했습니다."
  },
  "notification_te_wp_awarded_name": {
   "en": "World Prize Awarded",

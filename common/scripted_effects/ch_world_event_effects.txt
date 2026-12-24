@@ -259,7 +259,7 @@ ch_we_tick = {
 						trigger_event = { id = ch_world_events.5 }
 					}
 					else = {
-						post_notification = te_we_host_chosen
+						post_notification = te_we_host_chosen_$E$
 					}
 				}
 				every_country = {

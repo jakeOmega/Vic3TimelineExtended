@@ -252,6 +252,16 @@ class HostingTests(unittest.TestCase):
             for part in ("name", "desc", "tooltip"):
                 self.assertIn(f"notification_ch_we_held_{key}_{part}", text)
 
+    def test_the_host_notice_names_its_event(self):
+        """Read through ROOT, the name was blank: the monthly pulse behind the notice has no country (seen in game, 2026-12-24)."""
+        self.assertIn("post_notification = te_we_host_chosen_$E$", block(read(EFFECTS), "ch_we_tick"))
+        messages, text = read(ROOT / "common/messages/te_world_event_messages.txt"), loc()
+        for key in KEYS:
+            self.assertIn(f"\nte_we_host_chosen_{key} = {{", messages)
+            for part in ("name", "desc", "tooltip"):
+                self.assertIn(f"notification_te_we_host_chosen_{key}_{part}", text)
+            self.assertIn(f"$ch_we_{key}_name$", text[f"notification_te_we_host_chosen_{key}_desc"])
+
     def test_only_the_games_and_the_cup_have_teams(self):
         tick = block(read(EFFECTS), "ch_we_tick")
         self.assertRegex(tick, r"(?s)limit = \{ global_var:ch_we_code_now > 1 \}\s*every_country = \{\s*limit = \{\s*"

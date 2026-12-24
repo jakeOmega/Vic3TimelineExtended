@@ -61,7 +61,7 @@ section and the top-bar alert Bids Open. It reads `GetPlayer` only.
   builds, 4 we build, 5 our year; the Games also 6, a host will be drawn since nobody can bid yet) and `te_wp_mode` (0 off, 1 waiting to be founded, 2 founded).
 - **Bids** are placed here (`te_we_bid_sgui`). The events that used to call for bids are gone: the alert asks, unless
   the standing instruction says Never or Modest Bid. Those who bid hear the result in `ch_world_events.5`; the rest get
-  the feed message `te_we_host_chosen`.
+  the feed message `te_we_host_chosen_<event>`.
 - **Records** (`te_we_log_add`) keep the country and the winner with flags for whether each still exists
   (`te_wr_c_ok`, `te_wr_who_ok`), so a dead winner's row falls back to their profession.
 
