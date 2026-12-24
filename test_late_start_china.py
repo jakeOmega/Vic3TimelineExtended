@@ -1,5 +1,6 @@
 """China's truce of January 1946 in the 1946 start (companions/late_start_1946, docs/china_method.md)."""
 import re
+import subprocess
 import unittest
 from pathlib import Path
 
@@ -109,6 +110,9 @@ class ChinaTest(unittest.TestCase):
         self.assertEqual(set(), keys - set(self.loc))
 
     def test_every_visible_event_offers_a_choice_and_has_a_picture(self):
+        # Git, not the disk: CI's test jobs have no gfx/
+        pictures = set(subprocess.run(["git", "ls-files", "gfx/event_pictures"], cwd=REPO, capture_output=True, text=True,
+                                      check=True).stdout.splitlines())
         for number, event in self.events.items():
             if "hidden = yes" in event:
                 continue
@@ -116,7 +120,7 @@ class ChinaTest(unittest.TestCase):
             self.assertEqual(1, event.count("default_option = yes"), number)
             self.assertIn("trigger = {", event)
             for picture in re.findall(r'texture = "(gfx/[^"]+)"', event):
-                self.assertTrue((REPO / picture).exists(), picture)
+                self.assertIn(picture, pictures)
 
     def test_the_ai_can_take_every_choice(self):
         """Not railroaded: in each event the first option has at most six sevenths of the AI's base weight."""
