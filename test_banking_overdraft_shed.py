@@ -327,14 +327,35 @@ class LiftWalk:
         self.holders = set(point_holders())
         self.effects = Index("common/scripted_effects")
         self.events = Index("events", name=r"[\w]+\.\d+")
-        self.memo, self.open = {}, set()
+        self.memo, self.open, self.lifts = {}, set(), {}
 
-    def callee(self, key, body, trail):
+    def may_lift(self, key):
+        """Whether a call of the effect could reach a lift, whatever its arguments: some effect it reaches removes a
+        point-holding modifier or one an argument names, calls an effect an argument names, or fires an event. Most
+        can't, and one called with hundreds of different arguments need not be walked for each."""
+        if key not in self.lifts:
+            reached, queue, found = {key}, [key], False
+            while queue and not found:
+                blocks = [self.effects[queue.pop()]]
+                while blocks and not found:
+                    for name, _, val in blocks.pop():
+                        found |= "$" in name or name == "trigger_event" or (
+                            name == "remove_modifier" and isinstance(val, str) and ("$" in val or val in self.holders))
+                        if name in self.effects and name not in reached:
+                            reached.add(name)
+                            queue.append(name)
+                        if isinstance(val, list):
+                            blocks.append(val)
+            self.lifts.update(dict.fromkeys([key] if found else reached, found))
+        return self.lifts[key]
+
+    def callee(self, key, body_of, trail):
+        """`body_of()` gives the callee's body: it is built only for a call not met before."""
         if key in self.open:                    # a loop of effects: nothing new on the way round
             return []
         if key not in self.memo:
             self.open.add(key)
-            self.memo[key] = self.uncovered(body, ())
+            self.memo[key] = self.uncovered(body_of(), ())
             self.open.discard(key)
         return [trail + rest for rest in self.memo[key]]
 
@@ -356,11 +377,13 @@ class LiftWalk:
                     event = val
                 immediate = [v for k, _, v in self.events[event] if k == "immediate"]
                 for block in immediate:
-                    found += self.callee(("event", event), block, trail + (f"{event} immediate",))
+                    found += self.callee(("event", event), lambda block=block: block, trail + (f"{event} immediate",))
             elif key in self.effects:
+                if not self.may_lift(key):
+                    continue
                 params = tuple(sorted((k, v) for k, _, v in val if isinstance(v, str))) if isinstance(val, list) else ()
-                body_of = substitute(self.effects[key], dict(params))
-                found += self.callee((key, params), body_of, trail + (key,))
+                found += self.callee((key, params), lambda key=key, params=params: substitute(self.effects[key], dict(params)),
+                                     trail + (key,))
             elif isinstance(val, list):
                 found += self.uncovered(val, trail + (key,))
         if self.marks and any(key == WAIT for key, _, _ in body):

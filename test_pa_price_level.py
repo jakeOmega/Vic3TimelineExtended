@@ -119,6 +119,8 @@ class PriceLevelTest(unittest.TestCase):
         readers = []
         for path in sorted((ROOT / "common/script_values").glob("*.txt")):
             src = path.read_text(encoding="utf-8-sig")
+            if "te_pa_world_factor_value" not in src:
+                continue
             for m in re.finditer(r"^(\w+) = \{", src, re.M):
                 body = block(src, m.group(1))
                 if "te_pa_world_factor_value" in body and m.group(1) != "te_pa_world_factor_value":

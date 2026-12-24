@@ -221,6 +221,8 @@ def custom_loc_callers(texts):
     "Country" for Country.GetCustom, "JournalEntry.GetCountry" for JournalEntry.GetCountry.GetCustom."""
     out = {}
     for text in texts:
+        if "GetCustom" not in text:     # the pattern is slow on a long text it can't match
+            continue
         for m in GET_CUSTOM_CALL.finditer(text):
             chain = re.sub(r"\((?:[^()]|\([^()]*\))*\)", "(..)", m.group(1)[:-1])
             out.setdefault(m.group(2), set()).add(chain)
@@ -292,6 +294,9 @@ def promote_as_argument(text):
 def strip_comments(text):
     out = []
     for line in text.split("\n"):
+        if "#" not in line:
+            out.append(line)
+            continue
         in_q = False
         cut = len(line)
         for i, ch in enumerate(line):
@@ -453,7 +458,6 @@ def resizeparent_in_grid(text, type_bases=None, resizing=()):
     stack, hits = [], []
     for m in GUI_TOKEN.finditer(nostr):
         name, base, brace, bare_open, close = m.groups()
-        line = nostr.count("\n", 0, m.start()) + 1
         if close:
             if stack:
                 stack.pop()
@@ -462,9 +466,9 @@ def resizeparent_in_grid(text, type_bases=None, resizing=()):
         elif name and brace:
             stack.append(base or name)
             if stack[-3:-1] == ["dynamicgridbox", "item"] and resizes(stack[-1]):
-                hits.append((line, stack[-1]))
+                hits.append((nostr.count("\n", 0, m.start()) + 1, stack[-1]))
         elif name == "resizeparent" and base == "yes" and stack[-3:-1] == ["dynamicgridbox", "item"]:
-            hits.append((line, stack[-1]))
+            hits.append((nostr.count("\n", 0, m.start()) + 1, stack[-1]))
     return hits
 
 

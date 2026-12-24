@@ -17,6 +17,7 @@ of its clauses, and that every name an output uses is defined somewhere.
 Run: python3 -m unittest test_culture_merge_entries -v
 """
 
+import functools
 import json
 import re
 import sys
@@ -102,7 +103,9 @@ def all_english_loc_keys():
     return _ALL_LOC
 
 
+@functools.lru_cache(maxsize=None)
 def entry_nodes():
+    """{name: node} of the generated journal entries, parsed once: read, never changed, by the tests."""
     nodes, _ = parse_text(JE_FILE.read_text(encoding="utf-8-sig"), "te_culture_merges_generated.txt")
     return {n.key: n for n in nodes if n.children}
 
