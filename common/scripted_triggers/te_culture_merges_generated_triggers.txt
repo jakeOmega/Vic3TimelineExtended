@@ -6666,17 +6666,10 @@ te_cmg_anglophone_dixie_can_join = {
 	var:te_cm_sol_ok_anglophone_dixie ?= 1
 }
 
-# Country scope. dixie waits on a vanilla journal entry that some country holds (je_acw_reincorporate, R37) and the merge
-# has not yet waited te_cm_wait_cap_years: it doesn't join, and a core part doesn't let the merge start.
+# Country scope. dixie waits on a vanilla journal entry that some country holds (je_acw_reincorporate, R37): it doesn't join.
 te_cmg_anglophone_dixie_waiting = {
 	any_country = {
 		has_journal_entry = je_acw_reincorporate
-	}
-	NOT = {
-		AND = {
-			has_variable = te_cm_wait_years_anglophone
-			trigger_if = { limit = { has_variable = te_cm_wait_years_anglophone } var:te_cm_wait_years_anglophone >= te_cm_wait_cap_years }
-		}
 	}
 }
 
@@ -6721,17 +6714,10 @@ te_cmg_anglophone_afro_american_can_join = {
 	var:te_cm_sol_ok_anglophone_afro_american ?= 1
 }
 
-# Country scope. afro_american waits on a vanilla journal entry that some country holds (je_acw_equality, R37) and the merge
-# has not yet waited te_cm_wait_cap_years: it doesn't join, and a core part doesn't let the merge start.
+# Country scope. afro_american waits on a vanilla journal entry that some country holds (je_acw_equality, R37): it doesn't join.
 te_cmg_anglophone_afro_american_waiting = {
 	any_country = {
 		has_journal_entry = je_acw_equality
-	}
-	NOT = {
-		AND = {
-			has_variable = te_cm_wait_years_anglophone
-			trigger_if = { limit = { has_variable = te_cm_wait_years_anglophone } var:te_cm_wait_years_anglophone >= te_cm_wait_cap_years }
-		}
 	}
 }
 
