@@ -187,7 +187,7 @@
  te_ecw_tt_oil_when_kept:0 "Iran keeps its oil"
  te_ecw_tt_oil_when_coup:0 "Iran's government has fallen, and foreign companies run the oilfields"
  te_ecw_tt_stalin_dies:0 "Stalin dies."
- te_ecw_tt_stalin_doctors:0 "He may yet recover."
+ te_ecw_tt_stalin_doctors:0 "He may yet recover, though the odds are against it. If he does, he goes on ruling, and for two years we have:\n[GetStaticModifier('te_ecw_stalin_ill').GetDesc]"
  te_ecw_tt_stalin_lives:0 "Stalin lives, and rules. He will be a year older next March."
  te_ecw_tt_heir_malenkov:0 "Georgy Malenkov becomes our leader."
  te_ecw_tt_heir_khrushchev:0 "Nikita Khrushchev becomes our leader."
