@@ -87,20 +87,22 @@ te_construction_market_country_update_data = {
 #
 # How. Last week's bill splits the construction delivered between the queues
 # (te_construction_market_government_points_used: the government's share of
-# what was billed). The private queue was full if both hold: the government's
-# queue used more than it bought (te_construction_market_private_spill above
-# 0), and the private queue used clearly less than was bought for it
-# (te_construction_market_private_shortfall_margin above 0). Then what it used
-# over its levels is what a level takes. Otherwise the figure rises, slowly at
-# first and then faster (te_construction_market_private_cap_raise), until it is
-# back at the per-project cap, where it is dropped. Points neither queue used
-# are delivered but not billed, so the split then reads the private queue's
-# share high: the figure learned is too loose, never too tight, and the points
-# it lets through are not billed.
-#
-# The week after it learns, it does not learn again: a bill a week behind still
-# splits the smaller delivery as the larger one was split, and would teach a
-# figure far under the right one.
+# what was billed). A week looks like a full private queue if the government's
+# queue used more than it bought (te_construction_market_private_spill above 0)
+# and the private queue used clearly less than was bought for it
+# (te_construction_market_private_shortfall_margin above 0);
+# te_construction_market_private_full_share is how much it left unused.
+#   - Enough such weeks running (var:te_cm_private_full_weeks) teach the figure:
+#     what the queue used over its levels.
+#   - One such week with a figure learned takes the figure back a fiftieth, and
+#     halves the count of clean weeks that speeds the raise. It does not teach it again: where the pool or the cap, not the queue, limits the
+#     purchase, what was used says nothing about what a level can take.
+#   - Any other week raises the figure, slowly at first and then faster
+#     (te_construction_market_private_cap_raise), until it is back at the
+#     per-project cap, where it is dropped.
+# Points neither queue used are delivered but not billed, so the split then reads
+# the private queue's share high: the figure learned is too loose, never too
+# tight, and the points it lets through are not billed.
 #
 # TE_CM_PRIVATE_CAP lines: at most once a year for a country buying 500 private
 # points or more a week, the week it learns a figure and the five after it. They
@@ -113,27 +115,39 @@ te_construction_market_country_update_data = {
 # government's used 303 against 217. The figure was learned as 170 / 32 = 5
 # against a cap of 50, the purchase it then allowed was used in full, and each
 # further spill taught the same figure again: investors sat on 883M for years.
+#
+# Why weeks running. With the shortfall asked for but one week enough, the same
+# country learned 8 points a level in January 1947 from a week that used 981 of
+# 1,054; two weeks later the queue used 992, more than was bought for it. In
+# January 1952 a shortfall of 28 points in 6,360 was enough.
 te_construction_market_calibrate_private_cap = {
 	if = {
+		limit = { te_construction_market_private_full_share >= TE_CONSTRUCTION_MARKET_PRIVATE_CAP_FULL_SHARE }
+		if = {
+			limit = { NOT = { has_variable = te_cm_private_full_weeks } }
+			set_variable = { name = te_cm_private_full_weeks value = 0 }
+		}
+		change_variable = { name = te_cm_private_full_weeks add = 1 }
+		if = {
+			limit = { te_construction_market_private_full_share >= TE_CONSTRUCTION_MARKET_PRIVATE_CAP_BIG_SHARE }
+			change_variable = { name = te_cm_private_full_weeks add = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_cm_private_full_weeks }
+		remove_variable = te_cm_private_full_weeks
+	}
+	if = {
 		limit = {
-			has_variable = te_cm_cal_private_levels
-			var:te_cm_cal_private_levels >= 1
-			te_construction_market_private_queue_levels >= 1
-			te_construction_market_bill_total > 0
-			te_construction_market_private_spill > 0
-			te_construction_market_private_shortfall_margin > 0
-			NOT = {
-				AND = {
-					has_variable = te_cm_private_clean_weeks
-					var:te_cm_private_clean_weeks < 1
-				}
-			}
+			has_variable = te_cm_private_full_weeks
+			var:te_cm_private_full_weeks >= TE_CONSTRUCTION_MARKET_PRIVATE_CAP_FULL_WEEKS
 		}
 		set_variable = {
 			name = te_cm_private_level_points
 			value = te_construction_market_private_level_points_measured
 		}
 		set_variable = { name = te_cm_private_clean_weeks value = 0 }
+		remove_variable = te_cm_private_full_weeks
 		if = {
 			limit = {
 				var:te_cm_cal_private >= 500
@@ -141,6 +155,23 @@ te_construction_market_calibrate_private_cap = {
 			}
 			set_variable = { name = te_cm_cal_trace value = yes days = 38 }
 			set_variable = { name = te_cm_cal_traced value = yes days = 365 }
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = te_cm_private_level_points
+			te_construction_market_private_full_share >= TE_CONSTRUCTION_MARKET_PRIVATE_CAP_HOLD_SHARE
+		}
+		set_variable = {
+			name = te_cm_private_level_points
+			value = te_construction_market_private_level_points_held
+		}
+		if = {
+			limit = { has_variable = te_cm_private_clean_weeks }
+			change_variable = { name = te_cm_private_clean_weeks multiply = 0.5 }
+		}
+		else = {
+			set_variable = { name = te_cm_private_clean_weeks value = 0 }
 		}
 	}
 	else_if = {
@@ -162,10 +193,10 @@ te_construction_market_calibrate_private_cap = {
 	if = {
 		limit = {
 			has_variable = te_cm_cal_trace
-			has_variable = te_cm_cal_private_before
-			has_variable = te_cm_cal_public_before
+			has_variable = te_cm_cal_private
+			has_variable = te_cm_cal_public
 		}
-		debug_log = "TE_CM_PRIVATE_CAP country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] bought_private=[THIS.Var('te_cm_cal_private').GetValue|1] before=[THIS.Var('te_cm_cal_private_before').GetValue|1] used_private=[THIS.ScriptValue('te_construction_market_private_points_used')|1] bought_public=[THIS.Var('te_cm_cal_public').GetValue|1] before=[THIS.Var('te_cm_cal_public_before').GetValue|1] used_public=[THIS.ScriptValue('te_construction_market_government_points_used')|1] levels_sized=[THIS.Var('te_cm_cal_private_levels').GetValue|0] levels_now=[THIS.ScriptValue('te_construction_market_private_queue_levels')|0] level_points=[THIS.ScriptValue('te_construction_market_private_level_points')|2] under_cap=[THIS.ScriptValue('te_construction_market_private_level_points_gap')|2] pool_wants=[THIS.ScriptValue('te_construction_market_private_spending_target')|0] price=[THIS.Var('te_construction_market_price_stabilizer').GetValue|0]"
+		debug_log = "TE_CM_PRIVATE_CAP country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString] bought_private=[THIS.Var('te_cm_cal_private').GetValue|1] used_private=[THIS.ScriptValue('te_construction_market_private_points_used')|1] bought_public=[THIS.Var('te_cm_cal_public').GetValue|1] used_public=[THIS.ScriptValue('te_construction_market_government_points_used')|1] levels_sized=[THIS.Var('te_cm_cal_private_levels').GetValue|0] levels_now=[THIS.ScriptValue('te_construction_market_private_queue_levels')|0] level_points=[THIS.ScriptValue('te_construction_market_private_level_points')|2] under_cap=[THIS.ScriptValue('te_construction_market_private_level_points_gap')|2] pool_wants=[THIS.ScriptValue('te_construction_market_private_spending_target')|0] price=[THIS.Var('te_construction_market_price_stabilizer').GetValue|0]"
 	}
 }
 
