@@ -31,6 +31,14 @@ te_late_start_red_army = {
 	power_bloc_cohesion_add = 25
 }
 
+# On the Soviet Union. A movement rises on its anger alone, whatever its size, and the opposition to a council republic is
+# angry at most of what this one is. In the sixteenth test game a movement with 2% of the country's political strength
+# reached 1.0 in January 1948, when two more laws it hates were passed, and began a civil war that cost Stalin the country
+te_late_start_stalins_order = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = -0.4
+}
+
 # On every trade center for the first five years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
 # points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
 # where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160

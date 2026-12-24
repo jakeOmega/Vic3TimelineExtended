@@ -193,6 +193,8 @@
  te_late_start_empty_farms_desc:0 "The Germans have gone, and the government gives their farms and houses to settlers."
  te_late_start_newcomers_unhoused:0 "Newcomers Without Rooms"
  te_late_start_newcomers_unhoused_desc:0 "Families from the east live in barns, bunkers and dance halls."
+ te_late_start_stalins_order:0 "Nobody Speaks First"
+ te_late_start_stalins_order_desc:0 "Most of those who might lead an opposition were shot or sent to the camps before the war, and the rest know it."
  te_late_start_red_army:0 "The Red Army Stays"
  te_late_start_red_army_desc:0 "Soviet troops are still in Warsaw, Bucharest and Sofia, and Moscow means to keep the governments they brought to power."
  te_late_start_trade_clerks:0 "Clerks Back at Their Desks"
