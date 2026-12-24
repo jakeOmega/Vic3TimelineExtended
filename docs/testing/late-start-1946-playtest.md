@@ -87,8 +87,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 in, means the table's ruler or law did not hold: look for a death or a reform first.
 
 `TE_LATE_START census` lines give each country's GDP, people, living standards, idle workers and peasants, and the
-`prices`, `levels` and `staffed` lines the markets of six big economies and four small ones. `tools/read_census.py <every debug.log>` sets them
-beside the real incomes.
+`prices`, `levels` and `staffed` lines the markets of six big economies and four small ones: each half year until 1948, then
+each January. `tools/read_census.py <every debug.log>` sets them beside the real incomes. Until the twenty-second game `idle`
+was the engine's rate times 4, up to a fifth too high; it now divides by the main mod's count of each state's workers.
 
 ## Look for
 

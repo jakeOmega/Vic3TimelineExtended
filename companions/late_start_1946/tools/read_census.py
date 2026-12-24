@@ -4,8 +4,8 @@
     python3 companions/late_start_1946/tools/read_census.py <debug.log>...
 
 Give every debug.log of the game, the rolled ones too. The mod prints a "TE_LATE_START census" line for each country at
-the start, after a month and each half year until 1948. `real` is the income a person in data/economy/, in 1990 dollars.
-The game's money has no fixed rate against those dollars, so both are shown as a share of the United States' figure:
+the start, after a month, each half year until 1948 and each January from then to 1955. `real` is the income a person in
+data/economy/, in 1990 dollars. The game's money has no fixed rate against those dollars, so both are shown as a share of the United States' figure:
 `off` is the game's share over the real one, and 1.0 is right.
 
 After the tables come the markets of six big economies and four small ones: each good's price above or below its base (75% is a shortage,
