@@ -119,7 +119,7 @@ te_antarctic_heroic_open = {
 			any_country = { has_variable = te_antarctic_station }
 		}
 		any_primary_culture = {
-			OR = {
+			OR = { # REVIEWED 2026-12-24 (culture_merge_ref): merged cultures left out: only the peoples whose own explorers wintered there
 				this = cu:norwegian
 				this = cu:british
 				this = cu:argentine
