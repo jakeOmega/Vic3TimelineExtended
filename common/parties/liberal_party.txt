@@ -71,7 +71,7 @@ liberal_party = {
 				desc = party_liberal_democrats
 				trigger = {
 					c:GBR ?= THIS
-					game_date >= 1988.1.1
+					game_date >= 1989.1.1
 				}
 			}
 			triggered_desc = {
@@ -221,7 +221,7 @@ liberal_party = {
 				desc = party_social_democrats
 				trigger = {
 					c:POR ?= THIS
-					game_date >= 1974.1.1
+					game_date >= 1976.1.1
 					NOT = { has_law_or_variant = law_type:law_single_party_state }
 					NOR = {
 						has_law_or_variant = law_type:law_monarchy
