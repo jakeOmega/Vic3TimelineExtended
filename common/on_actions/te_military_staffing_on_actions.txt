@@ -195,15 +195,22 @@ te_mil_naval_trim = {
 					subtract = local_var:te_mil_trim_removed
 				}
 			}
-			# naval_trim_churn's tally: of the levels this trim removed, those the country built since its last trim.
+			# naval_trim_churn's tally: of the levels this trim removed, those the country built since its last trim, at
+			# most what that last trim took (te_mil_naval_last_removed, not yet this trim's). Levels beyond it are the AI's
+			# own building, not the trim built back: in a game from 1946 the US went from 105 levels to 254 after a trim of
+			# 6, and the 36 the next one took all counted, a BROKEN at 105 of 203 (2026-12-24; 63 by this rule).
 			set_local_variable = { name = te_mil_trim_churn value = 0 }
 			if = {
-				limit = { has_variable = te_mil_naval_rebuilt }
+				limit = {
+					has_variable = te_mil_naval_rebuilt
+					has_variable = te_mil_naval_last_removed
+				}
 				set_local_variable = {
 					name = te_mil_trim_churn
 					value = {
 						value = var:te_mil_naval_rebuilt
 						max = local_var:te_mil_trim_removed
+						max = var:te_mil_naval_last_removed
 					}
 				}
 			}

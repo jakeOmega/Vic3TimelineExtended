@@ -475,6 +475,15 @@ te_ai_power_lost_share = {
 		min = 1
 	}
 }
+# The share of the switches made that are judged: a revert is judged at once and a kept switch only after its 180 days, so
+# while most are unjudged the judged ones are nearly all reverts.
+te_ai_power_judged_share = {
+	value = te_ai_power_judged_g
+	divide = {
+		value = te_ai_power_switches_g
+		min = 1
+	}
+}
 te_ai_power_revert_share = {
 	value = te_ai_power_early_reverts_g
 	divide = {

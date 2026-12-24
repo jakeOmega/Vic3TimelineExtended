@@ -75,7 +75,9 @@ te_ai_power_pass_selfcheck = {
 # run of the revision (4 of 21 back) while the AI undid 64 of 121 switches by the end.
 # The figures were set knowing the 1925 runs of the quarter rule: 13 of 20 (65%) and 15 of 25 (60%) undone, and the
 # 20 largest still held 4,295 urban-center levels on electric lights at the end. The first switches judged lean toward
-# undone: a revert is judged at once, a kept switch only after its 180 days.
+# undone: a revert is judged at once, a kept switch only after its 180 days. So the check also waits until half of all
+# switches made are judged: a 1946 start made 521 switches in three months and read BROKEN on its 31 reverts, the only
+# ones that could be judged by then (6% of the switches; 2026-12-24).
 #   OK          three-quarters or fewer of the switches undone within 180 days (until 2026-11-28, a quarter).
 #   BROKEN      nine-tenths or more undone (until then, half): hardly a light stays on, so the plants lack buyers.
 #               Fallback: ai_selection = most_productive on the urban centers' lighting group (run G of 2026-11-21
@@ -85,6 +87,7 @@ te_ai_power_lights_selfcheck = {
 	trigger = {
 		NOT = { has_global_variable = te_ai_power_lights_checked }
 		te_ai_power_judged_g >= TE_AI_POWER_CHECK_JUDGED
+		te_ai_power_judged_share >= 0.5
 	}
 	effect = {
 		set_global_variable = te_ai_power_lights_checked
