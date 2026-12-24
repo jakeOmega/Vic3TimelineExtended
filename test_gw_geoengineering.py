@@ -354,7 +354,8 @@ class UpdateWiringTest(unittest.TestCase):
         self.assertIn("value = gw_aerosol_objection_at_start", effects)
         self.assertIn("value = gw_aerosol_objection_yearly", effects)
         # Never relations with oneself (scripting_best_practices.md).
-        self.assertEqual(effects.count("NOT = { THIS = scope:gw_aerosol_deployer }"), 2)
+        # The third is the January walk of te_geoengineering_politics_on.
+        self.assertEqual(effects.count("NOT = { THIS = scope:gw_aerosol_deployer }"), 3)
         objects = load(TRIGGERS)["gw_aerosol_objects"]
         self.assertIn({"gw_policy_aerosol_injection_active": "yes"}, objects["NOT"])
         self.assertEqual(objects["OR"]["gw_country_in_monsoon_region"], "yes")
@@ -375,7 +376,11 @@ class PolicyTest(unittest.TestCase):
         # country that a monthly sweep re-applied.
         self.assertEqual(_declared()[self.COST], {
             "value": "0",
-            "if": {"limit": {"has_variable": "gw_aerosol_injection_policy"}, "add": "gw_aerosol_injection_cost_value"}})
+            "if": {"limit": {"has_variable": "gw_aerosol_injection_policy"}, "add": "gw_aerosol_cost_now_value"}})
+        # The whole 1%, or with te_geoengineering_politics_on the share of the fleet that flies
+        # (test_gw_aerosol_goal.py).
+        self.assertEqual(load("common/script_values/gw_aerosol_goal_values.txt")["gw_aerosol_cost_now_value"]["value"],
+                         "gw_aerosol_injection_cost_value")
         effects = load(EFFECTS)
         for gone in ("gw_aerosol_injection_cost_apply", "gw_aerosol_injection_cost_sync", "gw_refresh_policy_costs_effect"):
             self.assertNotIn(gone, effects)
@@ -384,7 +389,8 @@ class PolicyTest(unittest.TestCase):
         self.assertEqual(adopt["show_as_tooltip"]["add_modifier"],
                          {"name": self.COST, "multiplier": "gw_aerosol_injection_cost_value"})
         repeal = effects["gw_effect_remove_aerosol_injection"]["custom_tooltip"]
-        self.assertEqual(repeal["hidden_effect"], {"remove_variable": "gw_aerosol_injection_policy"})
+        self.assertEqual(repeal["hidden_effect"], {"remove_variable": "gw_aerosol_injection_policy",
+                                                   "gw_aerosol_clear_goal_effect": "yes"})
         self.assertNotIn("remove_modifier", repeal)
         self.assertIn("running cost", _loc("GW_REMOVE_AEROSOL_INJECTION_DESC"))
         from scripts.generators.gen_budget_breakdown import SOURCES
