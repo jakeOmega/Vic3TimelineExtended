@@ -60,4 +60,5 @@ te_mvp_type_code = {
 	else_if = { limit = { is_political_movement_type = movement_transhumanist } value = 45 }
 	else_if = { limit = { is_political_movement_type = movement_technocratic } value = 46 }
 	else_if = { limit = { is_political_movement_type = movement_pan_religious } value = 47 }
+	else_if = { limit = { is_political_movement_type = movement_corpocratic } value = 48 }
 }

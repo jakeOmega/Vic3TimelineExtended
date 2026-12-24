@@ -679,7 +679,7 @@ arms.
 A reform movement works to change the law on one cause: the abolitionists,
 constitutional royalists, liberals, radicals, positivists, utilitarians, land
 reformers, feminists, modernizers, corporatists, minority rights, civil rights,
-environmental, anti-war, transhumanist and technocratic movements. Each forms a
+environmental, anti-war, transhumanist, technocratic and corpocratic movements. Each forms a
 Reform league, named for its country and cause: the British Abolitionist
 Society, the French Feminist League. Its armed wing is a Defense Corps.
 

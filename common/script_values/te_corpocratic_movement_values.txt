@@ -1,0 +1,110 @@
+﻿# The Corpocratic Movement (movement_corpocratic,
+# common/political_movements/new_ideological_movements.txt): its creation
+# weight, the example abroad on its pop support, and its activism under Command
+# Economy. The formula and the figures are the Technocratic Movement's
+# (te_technocratic_movement_values.txt says how the engine reads the weight, with
+# worked cases), read off the Corpocratic model's share of world culture:
+#
+#   weight = (te_ccm_base_weight
+#             + te_ccm_weight_per_share_point x the points of the model's
+#               share above te_ccm_min_share, up to te_ccm_max_share percent
+#             + te_ccm_weight_per_benchmark x var:ch_benchmark_applied, while
+#               the leading cultural power runs the model and this country
+#               trails it)
+#            x te_ccm_tech_mult
+#
+# With no corpocratic power: 5, up to 8.75 with the three technologies, against
+# a peer's 100. The figures are first guesses, none tried in game.
+
+# The weight every country starts from (a twentieth of a peer's).
+te_ccm_base_weight = 5
+
+# The Corpocratic model's share of world culture (percent, weighted by
+# cultural pull: global_var:ch_ideology_corpocratic_share, written at each
+# cultural hegemony recount) counts in points above this share, so a few
+# small corpocracies move nothing and the terms ramp from 0 without a step.
+te_ccm_min_share = 5
+# It counts up to this share (55 points).
+te_ccm_max_share = 60
+# Weight for each point of that share above te_ccm_min_share.
+te_ccm_weight_per_share_point = 5
+
+# Weight for each unit of the Foreign Cultural Benchmark this country carries
+# (var:ch_benchmark_applied: the leader's lead over this country in share of
+# world culture, x 3, at least 0.1 and at most 3; less where the country resists
+# foreign ideology), counted while the leader runs the Corpocratic model.
+te_ccm_weight_per_benchmark = 100
+
+# Each theme technology researched adds this to the multiplier (1 with none):
+# Corporate Management (era 4, the firm run by hired managers), Modern Financial
+# Instruments (era 5, everyone a shareholder) and Marketing Research (era 6, the
+# technology that unlocks Neocameralism).
+te_ccm_tech_step = 0.25
+
+# Activism while Command Economy is in force (the movement's one
+# additional factor).
+te_ccm_command_economy_activism = 0.1
+
+# Country scope. The movement's creation weight (the formula above).
+te_ccm_creation_weight = {
+	value = te_ccm_base_weight
+	if = {
+		limit = { te_ccm_model_counts = yes }
+		add = {
+			value = global_var:ch_ideology_corpocratic_share
+			max = te_ccm_max_share
+			subtract = te_ccm_min_share
+			multiply = te_ccm_weight_per_share_point
+		}
+	}
+	if = {
+		limit = { te_ccm_leader_pull_counts = yes }
+		add = {
+			value = var:ch_benchmark_applied
+			multiply = te_ccm_weight_per_benchmark
+		}
+	}
+	multiply = te_ccm_tech_mult
+}
+
+# Country scope. The technologies' multiplier: 1, plus te_ccm_tech_step for each.
+te_ccm_tech_mult = {
+	value = 1
+	if = {
+		limit = { has_technology_researched = corporate_management }
+		add = te_ccm_tech_step
+	}
+	if = {
+		limit = { has_technology_researched = modern_financial_instruments }
+		add = te_ccm_tech_step
+	}
+	if = {
+		limit = { has_technology_researched = marketing_research }
+		add = te_ccm_tech_step
+	}
+}
+
+# The pop-support multiplier with no corpocratic share (a first guess): the
+# soft cap on pop support, so a type the weight seldom picks also seldom
+# reaches 2.5% when it is tried.
+te_ccm_pop_floor = 0.6
+# The multiplier's rise for each point of the model's share above
+# te_ccm_min_share: 1 at 25%, 1.1 at 30%, 1.7 at 60% and above.
+te_ccm_pop_per_share_point = 0.02
+
+# Country scope. The example abroad on the movement's pop support:
+# te_ccm_pop_floor, plus te_ccm_pop_per_share_point for each point of the
+# Corpocratic model's share above te_ccm_min_share, up to te_ccm_max_share.
+# Every country's pops read it, with or without the Cultural Hegemony rule.
+te_ccm_pop_example_mult = {
+	value = te_ccm_pop_floor
+	if = {
+		limit = { te_ccm_model_counts = yes }
+		add = {
+			value = global_var:ch_ideology_corpocratic_share
+			max = te_ccm_max_share
+			subtract = te_ccm_min_share
+			multiply = te_ccm_pop_per_share_point
+		}
+	}
+}

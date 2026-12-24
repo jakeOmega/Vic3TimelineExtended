@@ -725,6 +725,10 @@ je_cultural_hegemony = {
 			limit = { te_jmap_ch_model = { MODEL = 15 } }
 			value = "te_jmap_ch_developmentalist_junta"
 		}
+		else_if = {
+			limit = { te_jmap_ch_model = { MODEL = 16 } }
+			value = "te_jmap_ch_corpocratic"
+		}
 		else = {
 			value = "te_jmap_no_data"
 		}

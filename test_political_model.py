@@ -17,10 +17,12 @@ from test_law_has_law_same_group import TOKEN, code
 ROOT = Path(__file__).resolve().parent
 EFFECTS = ROOT / "common/scripted_effects/cultural_hegemony_effects.txt"
 MISC = ROOT / "common/scripted_triggers/misc_triggers.txt"
+CH_TRIGGERS = ROOT / "common/scripted_triggers/cultural_hegemony_triggers.txt"
 COLLECTIVE = ROOT / "common/scripted_triggers/collective_governance_triggers.txt"
 LOC = ROOT / "localization/english/te_miscellaneous_l_english.yml"
 COMMUNIST, ANARCHIST, FASCIST, CORPORATIST, SOCIALIST, ABSOLUTIST, CONSTITUTIONAL = range(1, 8)
 RELIGIOUS, REACTIONARY, JUNTA, LIBERAL, MIXED, TECHNOCRATIC, REPUBLICAN = range(8, 15)
+CORPOCRATIC = 16
 EXPERT_RULE = ("law_technocracy", "law_algorithmic_governance")
 
 
@@ -32,7 +34,11 @@ class PoliticalModelTest(unittest.TestCase):
         cls.chain = parse_block(TOKEN.findall(text[start.end():]), 0)[0]
         bodies = {**trigger_bodies(MISC), **trigger_bodies(COLLECTIVE)}
         bodies["ch_has_regressive_laws"] = ["OR", "=", "{", "}"]  # False: no case below has such a law
-        cls.evaluator = Evaluator(bodies, law_parents())
+        corpocratic = trigger_bodies(CH_TRIGGERS)
+        bodies["ch_is_corpocratic"] = corpocratic["ch_is_corpocratic"]
+        cls.evaluator, cls.switched_off = (
+            Evaluator({**bodies, "te_corpocratic_model_on": switch}, law_parents())
+            for switch in (["NOT", "=", "{", "OR", "=", "{", "}", "}"], ["OR", "=", "{", "}"]))
 
     def model(self, *laws, left=False, fascists=False, communists=False):
         return self._run(self.chain, frozenset(laws), dict(zip(FLAG_TRIGGERS, (left, fascists, communists))))
@@ -63,10 +69,34 @@ class PoliticalModelTest(unittest.TestCase):
                 ("law_theocracy", "law_state_religion", RELIGIOUS),
                 ("law_theocracy", "law_people_of_the_book", RELIGIOUS),
                 ("law_theocracy", "law_freedom_of_conscience", RELIGIOUS),
-                ("law_neocameralism", "law_state_religion", MIXED),
+                ("law_neocameralism", "law_state_religion", CORPOCRATIC),
             ):
                 with self.subTest(power=power, governance=governance, church=church):
                     self.assertEqual(self.model(power, governance, church), want)
+
+    def test_corpocratic_is_the_state_its_shareholders_own(self):
+        owned = "law_proprietary_citizenship"
+        for governance in ("law_presidential_republic", "law_parliamentary_republic"):
+            for vote in ("law_oligarchy", "law_wealth_voting"):
+                self.assertEqual(self.model(governance, owned, vote), CORPOCRATIC)
+                self.assertEqual(self.model(governance, owned, vote, "law_technocracy"), CORPOCRATIC)
+                self.assertEqual(self.model(governance, vote), REPUBLICAN)
+            self.assertEqual(self.model(governance, owned, "law_census_voting"), REPUBLICAN)
+        self.assertEqual(self.model("law_monarchy", owned, "law_wealth_voting"), CONSTITUTIONAL)
+        self.assertEqual(self.model("law_corporate_state", owned, "law_oligarchy"), CORPORATIST)
+        for power in ("law_autocracy", "law_single_party_state", "law_universal_suffrage"):
+            self.assertEqual(self.model("law_neocameralism", power, "law_protected_speech"), CORPOCRATIC)
+        self.assertEqual(self.model("law_neocameralism", "law_ethnostate", "law_autocracy"), FASCIST)
+
+    def test_the_switch_takes_the_model_away(self):
+        on, type(self).evaluator = self.evaluator, self.switched_off
+        try:
+            self.assertEqual(self.model("law_neocameralism", "law_technocracy"), MIXED)
+            self.assertEqual(self.model("law_neocameralism", "law_autocracy", "law_state_religion"), REACTIONARY)
+            self.assertEqual(self.model("law_presidential_republic", "law_proprietary_citizenship", "law_oligarchy"),
+                             REPUBLICAN)
+        finally:
+            type(self).evaluator = on
 
     def test_ancestral_citizenship_alone_is_not_fascist(self):
         elected = ("law_parliamentary_republic", "law_universal_suffrage", "law_protected_speech", "law_ethnostate")

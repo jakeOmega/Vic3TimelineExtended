@@ -154,6 +154,17 @@ class SelectionTests(unittest.TestCase):
         self.assertLessEqual(abs(loads[0] - loads[1]), 120.0 + preflight.SHARD_DEFAULT_SECONDS)
         self.assertEqual(preflight.shard_files(files, 1), [files])
 
+    def test_the_slowest_files_run_first(self):
+        with mock.patch.object(preflight, "SHARD_WEIGHTS", {"test_b.py": 90.0, "test_c.py": 1.0}):
+            argv = self.pytest_argv(preflight.Ctx(env={}, ci=False, changed=None, daily=True),
+                                    listed="test_a.py\ntest_b.py\ntest_c.py\n")
+        self.assertIn("--no-loadscope-reorder", argv, "xdist would sort the files by number of tests")
+        self.assertEqual([a for a in argv if a.startswith("test_")], ["test_b.py", "test_a.py", "test_c.py"])
+
+    def test_every_shard_weight_names_a_test_file(self):
+        gone = [f for f in preflight.SHARD_WEIGHTS if not os.path.isfile(os.path.join(preflight.REPO_ROOT, f))]
+        self.assertEqual(gone, [])
+
     def test_shard_takes_its_part_after_the_daily_tier(self):
         run = preflight.Ctx(env={}, ci=False, changed=None, diff=[], shard=(2, 2))
         daily = (preflight.Daily("test_a.py", "slow"),)

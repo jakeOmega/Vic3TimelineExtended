@@ -208,14 +208,16 @@ ORG_NATIONAL_C: tuple = (
     "movement_india_pan_national", "movement_german_national", "movement_italian_national",
     "movement_yugoslav_national", "movement_dominican_national", "movement_cossack",
 )
-# Slice D (the organizations design § 18 D): the Reform league's types (§ 7.3), the design's fifteen and the Technocratic
-# Movement the mod added on 2026-12-04, which the default rule maps to the league. Each is one a country (none picks a
+# Slice D (the organizations design § 18 D): the Reform league's types (§ 7.3), the design's fifteen and the two the
+# mod added after it, the Technocratic (2026-12-04) and the Corpocratic Movement (2026-12-24), which the default rule
+# maps to the league. Each is one a country (none picks a
 # culture or a religion for each movement), so each is hosted by its type key.
 ORG_REFORM_D: tuple = (
     "movement_anti_slavery", "movement_royalist_constitutional", "movement_liberal", "movement_radical",
     "movement_positivist", "movement_utilitarian", "movement_land_reform", "movement_feminist",
     "movement_modernizer", "movement_corporatist", "movement_minority_rights", "movement_environmental",
     "movement_civil_rights", "movement_anti_war", "movement_transhumanist", "movement_technocratic",
+    "movement_corpocratic",
 )
 # Slice E (the organizations design § 7.5, § 18 E): the pan-religious type the mod adds
 # (common/political_movements/te_pan_religious_movement.txt), a National organization of the Faith flavor. It picks a
@@ -229,7 +231,7 @@ MA_HOSTED: tuple = ("movement_labor", *ORG_VANGUARD_B1, *ORG_VANGUARD_B2, *ORG_N
 # locals, each keyed as its mirror is (the hosted type's key), and may be asked for one by Open a Local Here. The owner,
 # 2026-12-04, on § 9 decision 13 ("as recommended seems fine"): the Union and the Reform league on request, the others
 # by their own verbs only. Slice D builds the league and adds it here, so the generator writes its types' keys, state
-# modifiers and requests, fifteen of its sixteen (LC_NO_LOCALS below; a local's modifier raises its own movement's
+# modifiers and requests, sixteen of its seventeen (LC_NO_LOCALS below; a local's modifier raises its own movement's
 # attraction, a modifier type each type must have registered: slice D registers the environmental and technocratic
 # types', which neither vanilla nor the mod had; test_pa_locals.py's StandInTest). The Vanguard, Paramilitary and National organizations' locals by
 # their own verbs are later work, as are secret locals and the identity slots' keys.
@@ -782,6 +784,8 @@ ORG_ARCHETYPE: dict = {
     "movement_transhumanist": ("reform", None),
     # The Technocratic Movement (2026-12-04): the default rule's Reform league, at the positivists' base
     "movement_technocratic": ("reform", None),
+    # The Corpocratic Movement (2026-12-24): the default rule's Reform league, at the positivists' base too
+    "movement_corpocratic": ("reform", None),
     # none: the state church, whose body is the Devout interest group (§ 7.3)
     "movement_religious_majority": None,
 }
@@ -833,7 +837,7 @@ ORG_BASE = {
     "movement_feminist": 6, "movement_modernizer": 5, "movement_minority_rights": 5, "movement_civil_rights": 5,
     "movement_environmental": 5, "movement_liberal": 4, "movement_royalist_constitutional": 3, "movement_positivist": 3,
     "movement_transhumanist": 3, "movement_utilitarian": 3, "movement_anti_war": 0,
-    "movement_technocratic": 3,
+    "movement_technocratic": 3, "movement_corpocratic": 3,
 }
 
 # The voice's ideology (§ 8.1, the owner's change): a small signed term of its own, the character ideology of the voice
@@ -967,6 +971,7 @@ MOVEMENT_NUMBER_ORDER: tuple = (
     "movement_yugoslav_national",  # 45
     "movement_technocratic",  # 46, 2026-12-04
     "movement_pan_religious",  # 47, 2026-12-09 (slice E)
+    "movement_corpocratic",  # 48, 2026-12-24
 )
 
 
@@ -1186,6 +1191,8 @@ ORG_DEMAND_LAWS: tuple = (
     "law_confessional_citizenship",
     # Service Citizenship (2026-12-22): the Cossack movement wants it.
     "law_service_citizenship",
+    # The Corpocratic Movement's two (2026-12-24).
+    "law_neocameralism", "law_proprietary_citizenship",
 )
 
 # The breadth ladders (the review of 2026-12-04): the citizenship and minority-rights laws from the narrowest to the
@@ -1762,6 +1769,9 @@ ORG_DEMAND_GROUPS: dict = {
                                "machines' plenty shared"),
     # order: rule by experts is the whole cause
     "movement_technocratic": (("lawgroup_distribution_of_power",), "rule by experts and by the systems they design"),
+    # order: the state as a company first, then its citizens as shareholders
+    "movement_corpocratic": (("lawgroup_governance_principles", "lawgroup_citizenship"),
+                             "a state owned by its shareholders and run for them"),
 }
 
 LAW_TABLE = {
