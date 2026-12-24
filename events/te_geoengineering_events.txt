@@ -1,0 +1,190 @@
+﻿namespace = te_geoengineering
+
+# ============================================================================
+# The politics of geoengineering: the countries under a haze and the largest one
+# flying it (docs/superpowers/specs/2026-12-24-geoengineering-politics-design.md
+# § 5). Raised each January by gw_aerosol_events_year_effect
+# (global_warming_effects.txt), behind te_geoengineering_politics_on.
+#   scope:gw_haze_flier      the largest economy flying Aerosol Injection
+#   scope:gw_haze_claimant   in .3, the country that asks it to pay
+# ============================================================================
+
+# The Haze Overhead: the country begins to find the haze too cold.
+te_geoengineering.1 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_geoengineering.1.t
+	desc = te_geoengineering.1.d
+	flavor = te_geoengineering.1.f
+
+	event_image = { texture = "gfx/event_pictures/climate_research_station.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/je_global_warming.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): gw_aerosol_events_year_effect tests the same conditions before each of its three delays [3 calls]
+		gw_haze_flier_flies = yes
+		gw_aerosol_objects_to_haze = yes
+	}
+
+	option = {
+		name = te_geoengineering.1.a
+		default_option = yes
+		change_relations = { country = scope:gw_haze_flier value = -10 }
+		add_loyalists = { value = very_small_radicals }
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:gw_haze_flier type = rivalry } }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_geoengineering.1.b
+		trigger = { gw_haze_flier_can_be_billed = yes }
+		gw_haze_send_bill_effect = yes
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_geoengineering.1.c
+		gw_haze_accept_effect = yes
+		add_radicals = { value = very_small_radicals }
+		ai_chance = {
+			base = 3
+		}
+	}
+}
+
+# The Rains Fail: a monsoon country under at least 0.5 °C of others' haze.
+te_geoengineering.2 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_geoengineering.2.t
+	desc = te_geoengineering.2.d
+	flavor = te_geoengineering.2.f
+
+	event_image = { texture = "gfx/event_pictures/drought_devastation.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/je_global_warming.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): gw_aerosol_events_year_effect tests the same conditions before each of its three delays [3 calls]
+		gw_haze_flier_flies = yes
+		gw_aerosol_mask >= 0.5
+	}
+
+	option = {
+		name = te_geoengineering.2.a
+		trigger = { gw_haze_flier_can_be_billed = yes }
+		gw_haze_send_bill_effect = yes
+		add_radicals = { value = very_small_radicals }
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	option = {
+		name = te_geoengineering.2.b
+		default_option = yes
+		change_relations = { country = scope:gw_haze_flier value = -15 }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:gw_haze_flier type = rivalry } }
+				add = 10
+			}
+		}
+	}
+
+	option = {
+		name = te_geoengineering.2.c
+		add_treasury = {
+			value = sv_treasury_event_small
+			multiply = -1
+		}
+		add_loyalists = { value = small_radicals }
+		ai_chance = {
+			base = 8
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+		}
+	}
+}
+
+# The Bill: the largest flier answers scope:gw_haze_claimant.
+te_geoengineering.3 = {
+	type = country_event
+	placement = ROOT
+
+	title = te_geoengineering.3.t
+	desc = te_geoengineering.3.d
+	flavor = te_geoengineering.3.f
+
+	event_image = { texture = "gfx/event_pictures/climate_assembly_debate.dds" }
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/je_global_warming.dds"
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): the claimant is saved just before, and the switch was on
+		te_geoengineering_politics_on = yes
+		scope:gw_haze_claimant ?= { is_country_alive = yes }
+	}
+
+	immediate = {
+		save_scope_value_as = { name = gw_haze_bill value = gw_haze_bill_value }
+	}
+
+	option = {
+		name = te_geoengineering.3.a
+		add_treasury = {
+			value = scope:gw_haze_bill
+			multiply = -1
+		}
+		scope:gw_haze_claimant = {
+			add_treasury = scope:gw_haze_bill
+			gw_haze_accept_effect = yes
+			if = {
+				limit = { is_player = yes }
+				post_notification = gw_haze_bill_paid_notice
+			}
+		}
+		ai_chance = {
+			base = 10
+			modifier = {
+				trigger = { scaled_debt > 0.5 }
+				factor = 0.2
+			}
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:gw_haze_claimant type = rivalry } }
+				factor = 0.1
+			}
+		}
+	}
+
+	option = {
+		name = te_geoengineering.3.b
+		default_option = yes
+		change_relations = { country = scope:gw_haze_claimant value = -20 }
+		scope:gw_haze_claimant = {
+			if = {
+				limit = { is_player = yes }
+				post_notification = gw_haze_bill_refused_notice
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+}

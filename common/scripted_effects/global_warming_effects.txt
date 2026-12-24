@@ -778,6 +778,7 @@ gw_aerosol_goal_step_effect = {
 		if = {
 			limit = { month = 0 }
 			gw_aerosol_objections_year_effect = yes
+			gw_aerosol_events_year_effect = yes
 		}
 		every_country = {
 			limit = { gw_policy_aerosol_injection_active = yes }
@@ -895,6 +896,84 @@ gw_aerosol_objections_year_effect = {
 			change_relations = { country = scope:gw_aerosol_deployer value = gw_aerosol_objection_loss }
 		}
 		remove_variable = gw_aerosol_flown
+	}
+}
+
+# January: the events between the countries under a haze and the largest one
+# flying it, scope:gw_haze_flier (events/te_geoengineering_events.txt). Each is
+# raised by the state of the world, at most once in ten years for a country, and
+# spread over the year. Scope: any
+gw_aerosol_events_year_effect = {
+	ordered_country = {
+		limit = {
+			gw_policy_aerosol_injection_active = yes
+			gw_aerosol_own_effort > 0
+		}
+		order_by = gdp
+		max = 1
+		save_scope_as = gw_haze_flier
+	}
+	if = {
+		limit = {
+			exists = scope:gw_haze_flier
+			gw_aerosol_mask > 0
+		}
+		every_country = {
+			limit = {
+				NOT = { has_variable = gw_haze_overhead_cd }
+				gw_aerosol_objects_to_haze = yes
+				NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_haze_flier } }
+			}
+			set_variable = { name = gw_haze_overhead_cd value = yes years = 10 }
+			random_list = {
+				1 = { trigger_event = { id = te_geoengineering.1 days = 15 } }
+				1 = { trigger_event = { id = te_geoengineering.1 days = 45 } }
+				1 = { trigger_event = { id = te_geoengineering.1 days = 75 } }
+			}
+		}
+		if = {
+			limit = { gw_aerosol_mask >= 0.5 }
+			every_country = {
+				limit = {
+					NOT = { has_variable = gw_haze_rains_cd }
+					NOT = { has_variable = gw_haze_accepted }
+					gw_country_in_monsoon_region = yes
+					NOT = { is_country_type = decentralized }
+					NOT = { gw_policy_aerosol_injection_active = yes }
+					NOT = { gw_aerosol_consents_to = { FLIER = scope:gw_haze_flier } }
+				}
+				random = {
+					chance = 15
+					set_variable = { name = gw_haze_rains_cd value = yes years = 10 }
+					random_list = {
+						1 = { trigger_event = { id = te_geoengineering.2 days = 150 } }
+						1 = { trigger_event = { id = te_geoengineering.2 days = 210 } }
+						1 = { trigger_event = { id = te_geoengineering.2 days = 270 } }
+					}
+				}
+			}
+		}
+	}
+}
+
+# A claim on scope:gw_haze_flier for the harm its haze does, at most one in five
+# years (gw_haze_flier_can_be_billed). Scope: country, the claimant (te_geoengineering.1, .2)
+gw_haze_send_bill_effect = {
+	custom_tooltip = {
+		text = gw_haze_send_bill_tt
+		save_scope_as = gw_haze_claimant
+		scope:gw_haze_flier = {
+			set_variable = { name = gw_haze_billed_cd value = yes years = 5 }
+			trigger_event = { id = te_geoengineering.3 days = 10 }
+		}
+	}
+}
+
+# No objection to anybody's haze for ten years. Scope: country
+gw_haze_accept_effect = {
+	custom_tooltip = {
+		text = gw_haze_accept_tt
+		set_variable = { name = gw_haze_accepted value = yes years = 10 }
 	}
 }
 
