@@ -364,6 +364,28 @@ te_ecw_stalin_month = {
 			c:RUS = { trigger_event = { id = te_ecw.78 popup = yes } }
 		}
 	}
+	# An election campaign can seat another man although the party is the only one: in the twenty-second test game he lost
+	# office on April 1, 1950, alive and well. The party puts him back. A revolution, or a second party, is another matter
+	else_if = {
+		limit = {
+			NOT = { has_global_variable = te_ecw_stalin_settled }
+			game_date >= 1946.3.1
+			game_date < 1953.3.1
+			c:RUS ?= {
+				is_revolutionary = no
+				has_law_or_variant = law_type:law_council_republic
+				has_law_or_variant = law_type:law_single_party_state
+				any_scope_character = { has_template = te_late_start_RUS_joseph_stalin }
+			}
+		}
+		c:RUS = {
+			random_scope_character = {
+				limit = { has_template = te_late_start_RUS_joseph_stalin }
+				set_character_as_ruler = yes
+			}
+		}
+		debug_log = "TE_LATE_START Stalin put back date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
 	# He died of the game's own causes, or was overthrown
 	else_if = {
 		limit = {

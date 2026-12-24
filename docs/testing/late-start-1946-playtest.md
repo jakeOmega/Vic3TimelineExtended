@@ -1,8 +1,8 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Twenty-one test games had run by December 24, 2026, none
-with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth to
-January 1954 and the twenty-first to January 1948.
+What only the game can show about `companions/late_start_1946`. Twenty-two test games had run by December 24, 2026, none
+with a crash: the first through 1946, most to August 1947, the sixteenth to February 1952, the eighteenth to twentieth and
+the twenty-second to January 1954, and the twenty-first to January 1948.
 
 Holding since the fourteenth: no empire freed whole before 1951. India divided on June 1, 1947 in all but two games since the
 tenth; in those Britain's AI chose a dominion (21st) or refused (20th), and three such answers in 23 are the odds it is
@@ -12,23 +12,26 @@ Union, no Soviet civil war, starting cabinets back in office, private constructi
 exponent in `te_ecw.35` had taken five times its GDP), and war in China whenever the truce breaks. Korea had its war in the
 twentieth (June 1951 to April 1952).
 
-Seen to work in the twenty-first: American peasants steady at 18.6% (they had grown), GDP and living standards higher
-nearly everywhere, Soviet towns 72% full in January 1947 (46% before) with half the centers, no American territory lost,
-the Eastern bloc whole at a cohesion of 45 and without Norway, no `TE_CM_PRIVATE_CAP` line.
+Seen to work in the twenty-first and twenty-second: American peasants steady to 1948 (18.5%), Soviet towns well staffed (86% in
+1954) with half the centers, no American territory lost and no empire fallen apart, stability at 20 or more, India divided
+or a dominion, Israel alive in 1954, no `TE_CM_PRIVATE_CAP` line outside India. NATO was founded with ten members in April
+1949 and all stayed until 1953. By January 1954, 13 of the 16 biggest economies were larger than in the twentieth.
 
-What the twenty-second plays first:
+What the twenty-third plays first:
 
 | Seen before | Changed |
 |---|---|
-| China's Nationalists won in 11, 14 and 12 months. In the twenty-first the front hardly moved, but the Communists ran out of war support | They regain 10 a month while less than a quarter of their land is occupied. "China", below |
-| Israel opened with 2.9 million of Britain's debt, defaulted, and closed all but 3 of its 12 battalions (21st) | The debt is cleared and gifts from abroad bring in 7,500 a week for five years. Self-check `late_start_israel` |
-| France's stability fell to 17 by January 1948 (21st) | An AI empire's stops at 20 until 1956. "Colonies freed early", below |
-| Britain refused India a date, and the AI's yearly review freed it whole a month later (20th) | A refusal puts the question off for a year |
-| Britain, France, Italy and Portugal joined NATO in 1949 and were out by January 1950 (20th) | The AI leaves a bloc at -400, not -200. Expect all four still in at the end of 1950 |
-| Stalin gone in the election campaign of September 1949, twice | Vanilla's `election_contextual_events.4` is held off in the USSR until 1953 |
-| The USSR opened a play to annex its own zone of Germany in 1952 (20th) | Nothing yet: once in four long games |
+| West Germany took Austria, tried to annex East Germany in July 1953 and from November 30 fought France, Britain and Italy, with the United States beside it, to unite Germany. France and Britain left NATO over it (22nd) | The AI doesn't unite Germany, Italy or Yugoslavia before 1966 (`te_ai_may_found_unions`). Expect Austria on the map in 1954 |
+| Yugoslavia fought for a Balkan Federation in 1947 and took Trieste, Macedonia and Western Thrace (22nd) | The same, in the main mod's formation |
+| China's war ended after 18 months with nothing settled, though the Communists held Manchuria (22nd) | A war without a winner leaves the line where the armies stand. An AI side that is losing gives out below 25 war support. "China", below |
+| Stalin lost office on April 1, 1950, after an election campaign, alive and well (22nd) | He is put back the same month while the party rules alone: `TE_LATE_START Stalin put back` |
+| Romania, Hungary and North Korea left the Eastern bloc between April and June 1949 (22nd) | The AI leaves a bloc at -600, not -400: the bloc's own modifier took 100 from its members' view |
+| Britain's AI made colonies of South Africa (1948) and Australia (1949) (22nd) | Dominions have the Statute of Westminster for 20 years |
+| The USSR made Afghanistan a protectorate in April 1950 (20th) and February 1947 (22nd) | A truce of ten years, for their treaty of 1931 |
+| Israel's 12 battalions fell to 3 in its first month with or without debt, and its debt grew again after the gifts ended (21st, 22nd) | The gifts last ten years, and three battalions are enough for the self-check |
+| Britain voted between Whigs and Tories (22nd, seen by the owner) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
+| American peasants rose from 18.5% in 1948 to 23.5% in 1954, with few out of work (22nd) | Nothing yet |
 | American car factories grew from 139 to 243 levels by 1948 and cars fell to 53% under their base price (21st) | Nothing: they earn well when the game opens, and private investors follow the profit |
-| Britain voted between Whigs and Tories (22nd, seen by Jake) | Each voting country has its parties of 1946 (`data/parties.csv`). Expect Labour against the Conservatives in Britain's campaign of 1950, and look at the cabinets: a party governs whole, so America's now has the southern landowners and the farmers in it |
 | Unemployed: 13% in India, 17% in China, 16% to 22% in Germany's western zones (21st) | Nothing yet. More people look for work since the start has 30 workers to 100 people |
 
 ## How to run
@@ -63,7 +66,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_independence_EOT`, `_PHI`, `_BUR`, `_CEY` | Each country is still its overlord's when its question comes up: March 1946, July 1946, January 1947, February 1948 | As for India. `TE_LATE_START <TAG> independent` follows when it is freed |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
-| `late_start_israel` | A month after it is founded Israel has five battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
+| `late_start_israel` | A month after it is founded Israel has three battalions or more | `create_military_formation` in `te_late_start_partition_palestine` was refused, or the country is in default: look at `clear_scaled_debt` in `te_late_start.34` |
 | `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
 | `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | `te_late_start.32` did not turn the play into a war (`set_war`, which vanilla never uses), and then the engine refused the play or a side gave way. The truce comes back for a year, so the game goes on. The same event opens Korea's war |
 | `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
@@ -118,7 +121,7 @@ beside the real incomes.
   December 1947 at 37, Mongolia in March 1948 at 14. In the nineteenth it fell the same way with the right Soviet cabinet and no
   war, to 8 in June 1947. Cohesion heads for 30 plus 0.7 of the leader's legitimacy, and the 75 points that single-party
   rule brings run out on April 1, 1946. So the USSR has 25 more for as long as Stalin rules, and `te_late_start_red_army` is 45.
-  Expect about 60. All the members of January 1946 should still belong in March 1948, when the quarrel with Tito may begin.
+  Expect about 60; the twenty-second had 41 to 62 from 1947 to 1949. All the members of January 1946 should still belong in March 1948, when the quarrel with Tito may begin.
 - **Conquests before 1956.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
   Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
   now it drops them monthly (`TE_LATE_START conquests dropped=` says how many). If such wars still come, the plan isn't

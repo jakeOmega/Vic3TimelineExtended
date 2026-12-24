@@ -22,7 +22,7 @@
 #
 # Mirror the load-bearing conditions in `ai_will_do` so the AI doesn't
 # pursue candidacy under conditions that would just block the play.
-# India, Indonesia and China have no such gates; there
+# India, Indonesia, China and the Balkan Federation have no such gates; there
 # `te_ai_may_found_unions` (te_start_date_triggers.txt) lets a companion mod
 # with a later start hold the AI off for its first years.
 #
@@ -747,6 +747,7 @@ BKF = {
 
 	ai_will_do = {
 		has_technology_researched = pan-nationalism
+		te_ai_may_found_unions = yes
 	}
 
 	possible = {

@@ -173,7 +173,7 @@ Run the tool from the repository root as `python3 companions/late_start_1946/too
 6. Look at the result: `map provinces.png out.png <area>` draws one area. The picture of the game's provinces is in the
    project's files at `late_start_1946/provinces.png`; it's Paradox's, so never commit it. Drawing needs NumPy and Pillow.
 7. Run `test_late_start_1946.py`, commit, and push to your own branch without a pull request. Tell the planning thread the
-   branch, the rows you changed, the claims you added, the rows still unsourced, and any call Jake should make.
+   branch, the rows you changed, the claims you added, the rows still unsourced, and any call the owner should make.
 
 A dispute that crosses groups goes in the table of the state's own group. If it needs a country from another group, tell
 that thread and the planning thread. The planning thread keeps this file, the tool, the test and the combined map, and

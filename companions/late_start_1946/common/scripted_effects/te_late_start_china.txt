@@ -385,7 +385,33 @@ te_china_1946_war_month = {
 		}
 		te_china_1946_war_modifiers = yes
 		te_china_1946_villages_hold = yes
-		te_china_1946_war_events = yes
+		te_china_1946_mark_line = { TAG = CHI OTHER = PCN }
+		te_china_1946_mark_line = { TAG = PCN OTHER = CHI }
+		if = {
+			limit = { te_china_1946_gives_out = { TAG = CHI OTHER = PCN } }
+			debug_log = "TE_LATE_START China: the Nationalists give out date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_china_1946_stop_and_settle = { RESULT = 1 }
+		}
+		else_if = {
+			limit = { te_china_1946_gives_out = { TAG = PCN OTHER = CHI } }
+			debug_log = "TE_LATE_START China: the Communists give out date=[TimeKeeper.GetCurrentDate.GetString]"
+			te_china_1946_stop_and_settle = { RESULT = 2 }
+		}
+		else = { te_china_1946_war_events = yes }
+	}
+	# The AI makes peace on its own when both sides are tired, and then nobody has won. If the armies hold land across the old
+	# line, they keep it: in the twenty-second test game Manchuria went back to the Nationalists after 18 months of war
+	else_if = {
+		limit = {
+			te_china_1946_war_months_now >= 3
+			OR = {
+				c:CHI ?= { any_scope_state = { has_variable = te_china_1946_held } }
+				c:PCN ?= { any_scope_state = { has_variable = te_china_1946_held } }
+			}
+			te_china_1946_keeps_ground = { TAG = CHI }
+			te_china_1946_keeps_ground = { TAG = PCN }
+		}
+		te_china_1946_settle = { RESULT = 3 }
 	}
 	# Peace, and nobody has won
 	else = {
@@ -524,11 +550,17 @@ te_china_1946_stop_and_settle = {
 	}
 }
 
+# Any scope, each month of the war and when it is stopped. The marks outlast a month, so that a peace the two make between
+# themselves can still be settled along the line their armies held
 te_china_1946_mark_line = {
 	c:$TAG$ ?= {
 		every_scope_state = {
+			limit = { has_variable = te_china_1946_held }
+			remove_variable = te_china_1946_held
+		}
+		every_scope_state = {
 			limit = { controller ?= c:$OTHER$ }
-			set_variable = { name = te_china_1946_held value = 1 days = 30 }
+			set_variable = { name = te_china_1946_held value = 1 days = 45 }
 		}
 	}
 }

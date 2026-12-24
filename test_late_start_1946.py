@@ -848,6 +848,21 @@ class SettlementsTest(unittest.TestCase):
             self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
 
 
+class FormationsTest(unittest.TestCase):
+    """The unions the AI has to wait for are copies of vanilla's, so a patch that changes vanilla's has to reach them."""
+
+    def test_only_the_ai_line_differs_from_vanilla(self):
+        vanilla = json.loads((REPO / "vanilla_parsed" / "common" / "country_formation.json").read_text(encoding="utf-8"))
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common" / "country_formation" / "zz_te_late_start_formations.txt"))
+        ours = json.loads(json.dumps(parser.data))
+        for tag in ("GER", "ITA", "SCA", "YUG"):
+            with self.subTest(tag):
+                mine, theirs = dict(ours[tag][1]), dict(vanilla[tag][1])
+                self.assertNotEqual(mine.pop("ai_will_do"), theirs.pop("ai_will_do"))
+                self.assertEqual(theirs, mine)
+
+
 class SystemsTest(unittest.TestCase):
     """The main mod's empires, spies and expected living standards start as docs/systems_method.md says."""
 

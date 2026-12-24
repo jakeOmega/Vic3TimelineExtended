@@ -4,7 +4,7 @@ On day one the Nationalists (CHI) and the Communists (PCN) are under the truce o
 whether it breaks. The sixteenth test game (to February 1952) played its first version: no war, and a truce that lasted to 1951,
 with strain never above 27 after the spring of 1946. The weights below are the second version, not yet played.
 
-It should not run on rails (Jake, December 24, 2026): the first months follow what came up in 1946, every event has
+It should not run on rails (the owner, December 24, 2026): the first months follow what came up in 1946, every event has
 alternatives, and what comes later follows the state of the truce or the war, not the calendar.
 
 ## Files
@@ -69,27 +69,31 @@ wins China for nothing: the truce comes back for a year. The same happens if the
   Nationalists won both wars played so far, within 11 and 14 months (the nineteenth and twentieth test games). Armed Villages
   gives 50% on defense and 15% on attack since. In the twenty-first game the front then hardly moved, but the Communists'
   war support still fell by 9 to 12 a month, because the enemy's goal is their whole country, and the AI gave in after 12
-  months at 41. They now regain 10 a month while less than a quarter of their land is occupied. Aim: the Communists win
-  about as often as not, after two years or more.
+  months at 41. They now regain 10 a month while less than a quarter of their land is occupied. In the twenty-second the
+  Communists held Manchuria, and after 18 months, at 16 war support against 43, the AI made a peace that gave it back. Aim:
+  the Communists win about as often as not, after two years or more.
 - Both lose war support 60% more slowly to casualties and lost battles (`te_china_1946_no_terms`). In the eighteenth game it
   was gone within a year, while both also fought revolts, and the AI made a peace that settled nothing.
 - Events wait on the war: Soviet arms from month 3, American aid once the Nationalists have lost 10% of their land and
   five months have passed, or from month 14, prices from month 10, a garrison's terms at 15%, a line at 35% or after two and a half years.
 
+An AI side gives out, and the other wins, once the war is six months old, the enemy holds a tenth of its land and more than it
+holds itself, its war support is under 25 and the enemy's over 35 (`te_china_1946_gives_out`). A player is never made to.
+
 | Ending | What happens |
 |---|---|
 | Communists win | They take everything but Formosa, where the Nationalists go on. Without Formosa they are annexed |
 | Nationalists win | They annex the Communists |
-| A line | Each keeps what its armies hold, claims and rivalry go, five years of truce |
+| A line | Each keeps what its armies hold, claims and rivalry go, five years of truce. Agreed between the two, or drawn when the war ends without a winner after three months or more while an army holds the other side's land (each state's holder is written down monthly) |
 | One government | The Nationalists annex the Communists peacefully. A Communist player goes on as China |
-| A peace without either | Nothing is settled, claims stay |
+| A peace without either | Neither held any of the other's land, or the war was under three months old: claims stay |
 | One side gone or a subject | The entries close without a word |
 
 China's seat in the United Nations stays with the Nationalists while they hold Formosa, as it did until 1971. If they are
 annexed, the seat goes with them.
 
-`te_ai_may_found_unions` fits as it is. It holds back only the AI's formation of Greater China (ZHO), which would change
-the winner's tag, until 1966. No step here forms a country.
+`te_ai_may_found_unions` fits as it is. Of China's formations it holds back only the AI's Greater China (ZHO), which would
+change the winner's tag, until 1966. No step here forms a country.
 
 ## Sources
 

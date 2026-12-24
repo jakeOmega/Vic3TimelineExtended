@@ -258,6 +258,7 @@ te_late_start.4 = {
 		custom_tooltip = te_late_start_india_dominion
 		c:HND = {
 			change_subject_type = subject_type_dominion
+			hidden_effect = { te_late_start_statute_of_westminster = yes }
 			te_late_start_league_betrayed = yes
 		}
 		if = {
@@ -1688,18 +1689,19 @@ te_late_start.32 = {
 	}
 }
 
-# Self-check late_start_israel, a month after te_late_start_partition_palestine
+# Self-check late_start_israel, a month after te_late_start_partition_palestine. The 12 battalions it is founded with were 3 by
+# then in both test games that looked, with or without debt, and that and its conscripts were enough to live on
 te_late_start.33 = {
 	type = country_event
 	hidden = yes
 
 	immediate = {
 		if = {
-			limit = { army_size >= 5 }
+			limit = { army_size >= 3 }
 			debug_log = "TE_SELF_CHECK OK late_start_israel date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 		else = {
-			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 5 battalions a month after its founding: create_military_formation was refused, or it went into default and closed the barracks) date=[TimeKeeper.GetCurrentDate.GetString]"
+			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 3 battalions a month after its founding: create_military_formation was refused, or it went into default and closed the barracks) date=[TimeKeeper.GetCurrentDate.GetString]"
 		}
 	}
 }

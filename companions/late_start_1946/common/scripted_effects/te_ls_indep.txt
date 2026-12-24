@@ -109,6 +109,7 @@ te_ls_indep_dominion = {
 			limit = { NOT = { is_subject_type = subject_type_dominion } }
 			change_subject_type = subject_type_dominion
 		}
+		te_late_start_statute_of_westminster = yes
 		te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
 	}

@@ -52,6 +52,10 @@ te_late_start_selfcheck_start = {
 		# (te_ecw.78) in March 1953 only old age may take him; te_ecw_stalin_rules_no_more ends this sooner
 		c:RUS ?= { set_variable = { name = election_leader_death_cooldown days = 2650 } }
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:AST ?= { te_late_start_statute_of_westminster = yes }
+		c:CAN ?= { te_late_start_statute_of_westminster = yes }
+		c:NZL ?= { te_late_start_statute_of_westminster = yes }
+		c:SAF ?= { te_late_start_statute_of_westminster = yes }
 		# Again: what a treasury may hold follows GDP, which reads too low until prices settle
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once

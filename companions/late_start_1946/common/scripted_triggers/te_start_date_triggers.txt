@@ -43,8 +43,9 @@ te_awaits_scripted_settlement = {
 	}
 }
 
-# Any scope. India, Indonesia and China begin with the technology their unions need, and nothing else holds the AI back.
-# The regional unions have the next trigger. The year is a choice. Players may form these unions at any time.
+# Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing
+# else holds the AI back. In the twenty-second test game West Germany went to war with France and Britain to unite Germany in
+# 1953, and Yugoslavia with its neighbors in 1947. The regional unions have the next trigger. The year is a choice. Players may form these unions at any time.
 te_ai_may_found_unions = {
 	game_date >= 1966.1.1
 }

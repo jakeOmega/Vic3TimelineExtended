@@ -66,6 +66,35 @@ te_china_1946_side_loses = {
 	}
 }
 
+# Any scope: TAG's armies give out. Its AI would sue for peace about now and keep all it has lost, as the Nationalists did in
+# the twenty-second test game with 16 war support left against the Communists' 43. A player fights on for as long as they like
+te_china_1946_gives_out = {
+	te_china_1946_war_months_now >= 6
+	te_china_1946_side_loses = { TAG = $TAG$ OTHER = $OTHER$ SHARE = 0.1 }
+	c:$TAG$ = {
+		is_player = no
+		any_scope_war = {
+			is_war_participant = c:CHI
+			is_war_participant = c:PCN
+			has_war_support = {
+				target = c:$TAG$
+				value < 25
+			}
+			has_war_support = {
+				target = c:$OTHER$
+				value > 35
+			}
+		}
+	}
+}
+
+# Any scope: TAG has a state its enemy did not hold when the war ended, so a line leaves it a country
+te_china_1946_keeps_ground = {
+	c:$TAG$ ?= {
+		any_scope_state = { NOT = { has_variable = te_china_1946_held } }
+	}
+}
+
 # Any scope: some of TAG's land is in nobody else's hands, so a line between the two leaves it a country
 te_china_1946_holds_ground = {
 	c:$TAG$ ?= {

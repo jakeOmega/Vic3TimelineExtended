@@ -1,6 +1,6 @@
 # The early Cold War, 1946 to 1955
 
-The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockade, and the rivalry they add up to. Jake's
+The war in Greece and the Truman Doctrine, the Marshall Plan, the Berlin blockade, and the rivalry they add up to. The owner's
 brief of December 24, 2026: plenty of events for the first five to ten years and the mod's systems after that, no
 railroading, sanity checks and alternatives throughout, journal entries where they fit.
 
@@ -94,10 +94,14 @@ Beria may offer East Germany for sale. Either Korea offers and takes an armistic
 Eastern bloc's hold of 1946 (`te_late_start_red_army`) begins to fade when he stops ruling, over five years, and so does
 the quiet inside the Soviet Union (`te_late_start_stalins_order`: 0.4 off every movement's anger and 25 legitimacy). Without it the sixteenth test game had a Soviet civil war in 1949.
 
+An election campaign can seat another man, though the party is the only one: it did on April 1, 1950 in the twenty-second test
+game. Until March 1953 he is put back within the month, unless the Soviet Union has had a revolution or has given up the
+council republic or single-party rule.
+
 **1955.** West Germany is independent 190 days after Washington says so, under Adenauer. NATO asks it the next day through
 the start's own invitation, unless France refused.
 
-## Defaults picked for Jake to change
+## Defaults picked for the owner to change
 
 - The coup in Iran, Beria and a neutral Germany are all possible for the AI, the last two rarely unless tension is low.
 - The Warsaw Pact is 10 cohesion and a modifier on the bloc that already exists, not a new bloc.
