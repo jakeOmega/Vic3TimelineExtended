@@ -51,27 +51,41 @@ class SavedScopeReads:
     def __init__(self, defs: dict[str, Node]):
         self.defs = defs
         self._memo: dict[str, dict[str, str]] = {}
+        self._own: dict[str, tuple[list[tuple[bool, str]], set[str]]] = {}
+
+    def _reads(self, name: str) -> tuple[list[tuple[bool, str]], set[str]]:
+        """What the definition itself says: each scope it reads (True) and each definition it names (False), in
+        order, once; and the scopes it saves."""
+        if name not in self._own:
+            found: dict[tuple[bool, str], None] = {}
+            saved: set[str] = set()
+            for n in self.defs[name].walk():
+                if n.key in _SAVES:
+                    inner = n.child("name")
+                    saved.add(n.value or (inner.value if inner else None) or "")
+                for text in (n.key, n.value or ""):
+                    for scope in _SCOPE_RE.findall(text):
+                        found.setdefault((True, scope))
+                    for word in _WORD_RE.findall(text):
+                        if word != name and word in self.defs:
+                            found.setdefault((False, word))
+            self._own[name] = list(found), saved
+        return self._own[name]
 
     def of(self, name: str, _open: frozenset = frozenset()) -> dict[str, str]:
         """{saved scope: the definition that reads it} for `name`."""
         if name in self._memo:
             return self._memo[name]
-        node = self.defs.get(name)
-        if node is None or name in _open:
+        if name not in self.defs or name in _open:
             return {}
         found: dict[str, str] = {}
-        saved: set[str] = set()
-        for n in node.walk():
-            if n.key in _SAVES:
-                inner = n.child("name")
-                saved.add(n.value or (inner.value if inner else None) or "")
-            for text in (n.key, n.value or ""):
-                for scope in _SCOPE_RE.findall(text):
-                    found.setdefault(scope, name)
-                for word in _WORD_RE.findall(text):
-                    if word != name and word in self.defs:
-                        for scope, where in self.of(word, _open | {name}).items():
-                            found.setdefault(scope, where)
+        reads, saved = self._reads(name)
+        for is_scope, word in reads:
+            if is_scope:
+                found.setdefault(word, name)
+            else:
+                for scope, where in self.of(word, _open | {name}).items():
+                    found.setdefault(scope, where)
         out = {s: w for s, w in found.items() if s not in saved}
         if not _open:  # inside a cycle the answer can be partial
             self._memo[name] = out

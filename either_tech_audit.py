@@ -434,7 +434,7 @@ def _decide_by_callers(pending, texts, trees, mod_path) -> None:
         pat = re.compile(rf"(?<![\w:.$]){re.escape(name)}\s*=\s*(yes|no)\b")
         found = []
         for rel, text in texts.items():
-            if not pat.search(text):
+            if name not in text or not pat.search(text):
                 continue
             if rel not in trees:
                 trees[rel] = (parse(text), text.splitlines())
