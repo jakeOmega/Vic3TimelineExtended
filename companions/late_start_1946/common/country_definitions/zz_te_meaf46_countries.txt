@@ -1,0 +1,9 @@
+﻿# Countries that the events of docs/middle_east_africa_method.md found and vanilla lacks
+
+GHA = { # Gold Coast, then Ghana
+	color = { 206 154 32 }
+	country_type = colonial
+	tier = kingdom
+	cultures = { akan ewe mossi }
+	capital = STATE_GOLD_COAST
+}
