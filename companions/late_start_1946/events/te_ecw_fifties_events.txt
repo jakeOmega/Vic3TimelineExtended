@@ -296,7 +296,15 @@ te_ecw.68 = {
 	placement = ROOT
 
 	title = te_ecw.68.t
-	desc = te_ecw.68.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.68.d_whole
+				trigger = { NOT = { exists = c:GSV } }
+			}
+			desc = te_ecw.68.d
+		}
+	}
 	flavor = te_ecw.68.f
 
 	event_image = { texture = "gfx/event_pictures/diplomatic_meeting.dds" }
@@ -372,8 +380,11 @@ te_ecw.69 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if it changed in the days between
-		c:FRA ?= { has_variable = te_ecw_pool }
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): holds when queued; cancels if Germany has said no in the days between
+		c:FRA ?= {
+			has_variable = te_ecw_pool
+			NOT = { has_modifier = te_ecw_no_takers }
+		}
 	}
 
 	option = {
@@ -659,7 +670,15 @@ te_ecw.74 = {
 	type = country_event
 	placement = ROOT
 
-	title = te_ecw.74.t
+	title = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.74.t_offer
+				trigger = { has_global_variable = te_ecw_oil_half_offered NOT = { global_var:te_ecw_oil ?= 1 } }
+			}
+			desc = te_ecw.74.t
+		}
+	}
 	desc = {
 		first_valid = {
 			triggered_desc = {
@@ -1253,7 +1272,15 @@ te_ecw.82 = {
 	placement = ROOT
 
 	title = te_ecw.82.t
-	desc = te_ecw.82.d
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = te_ecw.82.d_no_berlin
+				trigger = { global_var:te_ecw_berlin_result ?= 2 }
+			}
+			desc = te_ecw.82.d
+		}
+	}
 	flavor = te_ecw.82.f
 
 	event_image = { texture = "gfx/event_pictures/reconstruction_aid_delivery.dds" }

@@ -78,9 +78,12 @@ te_late_start.1 = {
 			limit = { exists = c:GBR }
 			change_relations = { country = c:GBR value = -40 }
 		}
-		create_diplomatic_pact = { country = c:AZB type = protectorate }
 		if = {
-			limit = { exists = c:KUR }
+			limit = { c:AZB ?= { is_subject = no } }
+			create_diplomatic_pact = { country = c:AZB type = protectorate }
+		}
+		if = {
+			limit = { c:KUR ?= { is_subject = no } }
 			create_diplomatic_pact = { country = c:KUR type = protectorate }
 		}
 		ai_chance = { base = 2 }
@@ -386,10 +389,7 @@ te_late_start.6 = {
 
 	trigger = {
 		c:USA ?= this
-		exists = c:GUS
-		exists = c:GUK
-		exists = c:GFR
-		c:GUS = { is_subject_of = ROOT }
+		te_late_start_zones_can_join = yes
 	}
 
 	option = {
@@ -525,7 +525,7 @@ te_late_start.8 = {
 		c:NET ?= this
 		exists = c:IDN
 		c:IDN = { is_subject = no }
-		exists = c:DEI
+		c:DEI ?= { is_subject_of = ROOT }
 	}
 
 	option = {
@@ -931,7 +931,10 @@ te_late_start.16 = {
 
 	trigger = {
 		is_subject = no
-		c:USA ?= { is_subject = no }
+		c:USA ?= {
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+		}
 	}
 
 	option = {
@@ -1030,7 +1033,7 @@ te_late_start.18 = {
 		exists = c:GBR
 		is_subject_of = c:GBR
 		is_subject_type = subject_type_colony
-		exists = c:CAN
+		c:CAN ?= { NOT = { has_war_with = c:GBR } }
 	}
 
 	option = {
@@ -1079,9 +1082,9 @@ te_late_start.19 = {
 
 	duration = 3
 
-	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): cancels when Newfoundland is no longer Britain's to give. te_late_start.18, the one call, tests the same three things when it queues this
+	trigger = { # REVIEWED 2026-12-23 (delayed_trigger): cancels when Newfoundland is no longer Britain's to give. te_late_start.18, the one call, tests the same things when it queues this
 		c:CAN ?= this
-		exists = c:GBR
+		c:GBR ?= { NOT = { has_war_with = ROOT } }
 		c:NEW ?= { is_subject_of = c:GBR }
 	}
 
