@@ -62,6 +62,15 @@ te_ct_month = {
 	}
 	set_variable = { name = te_ct_ready value = te_ct_ready_next }
 	if = {
+		limit = { te_ct_v_threat >= 40 }
+		set_variable = te_ct_peak
+	}
+	if = {
+		limit = { is_ai = no }
+		te_ct_leak = yes
+		te_ct_draw_event = yes
+	}
+	if = {
 		limit = {
 			is_ai = yes
 			te_ct_ai_since_look >= te_ct_ai_wait
@@ -79,6 +88,11 @@ te_ct_read_groups = {
 	set_variable = { name = te_ct_c3 value = 0 }
 	set_variable = { name = te_ct_c4 value = 0 }
 	set_variable = { name = te_ct_c5 value = 0 }
+	set_variable = { name = te_ct_h1 value = 0 }
+	set_variable = { name = te_ct_h2 value = 0 }
+	set_variable = { name = te_ct_h3 value = 0 }
+	set_variable = { name = te_ct_h4 value = 0 }
+	set_variable = { name = te_ct_h5 value = 0 }
 	save_scope_as = te_ct_home
 	every_political_movement = {
 		limit = { te_ct_mv_level >= 1 }
@@ -88,21 +102,92 @@ te_ct_read_groups = {
 			limit = { te_ct_mv_is_org = yes }
 			scope:te_ct_home = { change_variable = { name = te_ct_money add = scope:te_ct_mv.te_pa_ml_foreign_value } }
 		}
-		if = {
-			limit = { te_ct_mv_hidden = yes }
-			te_ct_read_cause = { N = 1 }
-			te_ct_read_cause = { N = 2 }
-			te_ct_read_cause = { N = 3 }
-			te_ct_read_cause = { N = 4 }
-			te_ct_read_cause = { N = 5 }
-		}
+		te_ct_read_cause = { N = 1 }
+		te_ct_read_cause = { N = 2 }
+		te_ct_read_cause = { N = 3 }
+		te_ct_read_cause = { N = 4 }
+		te_ct_read_cause = { N = 5 }
 	}
+	te_ct_read_networks = yes
 }
-# Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its own.
+# Political movement scope (scope:te_ct_mv; scope:te_ct_home its country): its strength on cause N, if that is its
+# own, and how far the cause's strongest group at home has gone (te_ct_h<N>).
 te_ct_read_cause = {
 	if = {
 		limit = { te_ct_mv_cause = $N$ }
-		scope:te_ct_home = { change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength } }
+		scope:te_ct_home = {
+			change_variable = { name = te_ct_c$N$ add = scope:te_ct_mv.te_ct_mv_strength }
+			set_variable = {
+				name = te_ct_h$N$
+				value = {
+					value = te_ct_v_h$N$
+					min = scope:te_ct_mv.te_ct_mv_level
+				}
+			}
+		}
+	}
+}
+
+# The networks abroad, after the groups (scope:te_ct_home). A country feels a cause it has at home: the world's strength
+# of it (te_ct_world_month) less its own, and a neighbor's once more, which makes a group armed across the border, a
+# safe haven, worth two far away.
+te_ct_read_networks = {
+	set_variable = { name = te_ct_partners value = te_ct_partners_live }
+	set_local_variable = { name = te_ct_near1 value = 0 }
+	set_local_variable = { name = te_ct_near2 value = 0 }
+	set_local_variable = { name = te_ct_near3 value = 0 }
+	set_local_variable = { name = te_ct_near4 value = 0 }
+	set_local_variable = { name = te_ct_near5 value = 0 }
+	every_country = {
+		limit = {
+			has_variable = te_ct_c1
+			NOT = { this = scope:te_ct_home }
+			is_adjacent_to_country = scope:te_ct_home
+		}
+		change_local_variable = { name = te_ct_near1 add = te_ct_v_c1 }
+		change_local_variable = { name = te_ct_near2 add = te_ct_v_c2 }
+		change_local_variable = { name = te_ct_near3 add = te_ct_v_c3 }
+		change_local_variable = { name = te_ct_near4 add = te_ct_v_c4 }
+		change_local_variable = { name = te_ct_near5 add = te_ct_v_c5 }
+	}
+	te_ct_read_network = { N = 1 }
+	te_ct_read_network = { N = 2 }
+	te_ct_read_network = { N = 3 }
+	te_ct_read_network = { N = 4 }
+	te_ct_read_network = { N = 5 }
+}
+te_ct_read_network = {
+	set_variable = { name = te_ct_a$N$ value = 0 }
+	if = {
+		limit = { var:te_ct_h$N$ > 0 }
+		set_variable = {
+			name = te_ct_a$N$
+			value = {
+				value = te_ct_w_$N$
+				subtract = te_ct_v_c$N$
+				min = 0
+				add = local_var:te_ct_near$N$
+				multiply = te_ct_net_rate
+			}
+		}
+	}
+}
+
+# The world's month, no scope (te_ct_on_actions.txt): each cause's strength summed over every country with the entry,
+# from what each last read of itself.
+te_ct_world_month = {
+	set_global_variable = { name = te_ct_world1 value = 0 }
+	set_global_variable = { name = te_ct_world2 value = 0 }
+	set_global_variable = { name = te_ct_world3 value = 0 }
+	set_global_variable = { name = te_ct_world4 value = 0 }
+	set_global_variable = { name = te_ct_world5 value = 0 }
+	every_country = {
+		limit = { has_variable = te_ct_c1 }
+		change_global_variable = { name = te_ct_world1 add = te_ct_v_c1 }
+		change_global_variable = { name = te_ct_world2 add = te_ct_v_c2 }
+		change_global_variable = { name = te_ct_world3 add = te_ct_v_c3 }
+		change_global_variable = { name = te_ct_world4 add = te_ct_v_c4 }
+		change_global_variable = { name = te_ct_world5 add = te_ct_v_c5 }
 	}
 }
 
@@ -140,6 +225,14 @@ te_ct_attempt = {
 		te_ct_fear_add = { POINTS = te_ct_fear_foiled }
 		debug_log = "TE_CT foiled country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		if = {
+			limit = {
+				is_ai = no
+				te_ct_event_rested = { N = 2 MONTHS = 36 }
+			}
+			set_variable = { name = te_ct_e2 value = te_history_month_index }
+			trigger_event = { id = te_ct.2 popup = yes }
+		}
+		else_if = {
 			limit = { is_ai = no }
 			post_notification = te_ct_foiled
 		}
@@ -153,14 +246,14 @@ te_ct_draw_cause = {
 	if = {
 		limit = {
 			local_var:te_ct_cause = 0
-			te_ct_v_c$N$ > 0
+			te_ct_weight_$N$ > 0
 		}
-		set_local_variable = { name = te_ct_draw_c value = te_ct_v_c$N$ }
+		set_local_variable = { name = te_ct_draw_c value = te_ct_weight_$N$ }
 		random = {
 			chance = te_ct_draw_chance
 			set_local_variable = { name = te_ct_cause value = $N$ }
 		}
-		change_local_variable = { name = te_ct_draw_left subtract = te_ct_v_c$N$ }
+		change_local_variable = { name = te_ct_draw_left subtract = te_ct_weight_$N$ }
 	}
 }
 
@@ -203,7 +296,8 @@ te_ct_strike = {
 		}
 	}
 }
-# The strike lands (scope:te_ct_state): Fear, the state's year, and a player's notice. A state carries one mark: the
+# The strike lands (scope:te_ct_state): Fear, the state's year, and what a player sees: the event for a serious or
+# major one, once a year at most, and a notice otherwise. A state carries one mark: the
 # newer attack's replaces the older's.
 te_ct_land = {
 	te_ct_fear_add = { POINTS = te_ct_fear_$SIZE$ }
@@ -215,6 +309,16 @@ te_ct_land = {
 	}
 	debug_log = "TE_CT strike size=$SIZE$ country=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	if = {
+		limit = {
+			is_ai = no
+			local_var:te_ct_sev >= 2
+			te_ct_event_rested = { N = 1 MONTHS = 12 }
+		}
+		set_variable = { name = te_ct_e1 value = te_history_month_index }
+		set_variable = { name = te_ct_last_sev value = local_var:te_ct_sev }
+		trigger_event = { id = te_ct.1 popup = yes }
+	}
+	else_if = {
 		limit = { is_ai = no }
 		post_notification = te_ct_strike_$SIZE$
 	}
@@ -264,6 +368,111 @@ te_ct_ai_look = {
 	set_variable = { name = te_ct_effort value = te_ct_ai_effort }
 }
 
+# ---------------------------------------------------------------------------
+# The events (events/te_ct_events.txt), a player's alone
+# ---------------------------------------------------------------------------
+
+# One of the five drawn events, when its state of affairs holds: at most one a year, and none twice in ten years.
+te_ct_draw_event = {
+	if = {
+		limit = { te_ct_since_event >= te_ct_event_wait }
+		random = {
+			chance = te_ct_event_draw
+			if = {
+				limit = {
+					te_ct_due_held = yes
+					te_ct_event_rested = { N = 3 MONTHS = te_ct_event_again }
+				}
+				te_ct_mark_event = { N = 3 }
+				trigger_event = { id = te_ct.3 popup = yes }
+			}
+			else_if = {
+				limit = {
+					te_ct_due_informant = yes
+					te_ct_event_rested = { N = 4 MONTHS = te_ct_event_again }
+				}
+				te_ct_mark_event = { N = 4 }
+				trigger_event = { id = te_ct.4 popup = yes }
+			}
+			else_if = {
+				limit = {
+					te_ct_due_former = yes
+					te_ct_event_rested = { N = 5 MONTHS = te_ct_event_again }
+				}
+				te_ct_mark_event = { N = 5 }
+				trigger_event = { id = te_ct.5 popup = yes }
+			}
+			else_if = {
+				limit = {
+					te_ct_due_calls = yes
+					te_ct_event_rested = { N = 6 MONTHS = te_ct_event_again }
+				}
+				te_ct_mark_event = { N = 6 }
+				trigger_event = { id = te_ct.6 popup = yes }
+			}
+			else_if = {
+				limit = {
+					te_ct_due_quiet = yes
+					te_ct_event_rested = { N = 7 MONTHS = te_ct_event_again }
+				}
+				te_ct_mark_event = { N = 7 }
+				trigger_event = { id = te_ct.7 popup = yes }
+			}
+		}
+	}
+}
+te_ct_mark_event = {
+	set_variable = { name = te_ct_e$N$ value = te_history_month_index }
+	set_variable = { name = te_ct_ev_month value = te_history_month_index }
+}
+# A buried file (te_ct.4) may come out in the two years after.
+te_ct_leak = {
+	if = {
+		limit = { te_ct_granted = { G = buried } }
+		random = {
+			chance = te_ct_leak_chance
+			remove_variable = te_ct_buried_until
+			te_ct_move = { M = resent BY = 20 }
+			post_notification = te_ct_file_out
+		}
+	}
+}
+# Meter M (threat, fear, resent, ready) by BY, held to 0 to 100.
+te_ct_move = {
+	set_variable = {
+		name = te_ct_$M$
+		value = {
+			value = te_ct_v_$M$
+			add = $BY$
+			min = 0
+			max = 100
+		}
+	}
+}
+# Grant G for MONTHS (te_ct_granted). A later grant of the same kind runs from its own month.
+te_ct_grant = {
+	set_variable = {
+		name = te_ct_$G$_until
+		value = {
+			value = te_history_month_index
+			add = $MONTHS$
+		}
+	}
+}
+# Extraordinary Powers at once: the doctrine, at least 35 Readiness and Effort 2, and what the haste costs.
+te_ct_declare_powers = {
+	te_ct_set_doctrine = { N = 3 }
+	if = {
+		limit = { te_ct_v_ready < 35 }
+		set_variable = { name = te_ct_ready value = 35 }
+	}
+	if = {
+		limit = { te_ct_v_effort < 2 }
+		set_variable = { name = te_ct_effort value = 2 }
+	}
+	te_ct_move = { M = resent BY = 10 }
+}
+
 # The entry ends (the switch off): nothing of the system is left. Struck states' marks run out by themselves.
 te_ct_close = {
 	remove_variable = te_ct_threat
@@ -279,8 +488,35 @@ te_ct_close = {
 	remove_variable = te_ct_c3
 	remove_variable = te_ct_c4
 	remove_variable = te_ct_c5
+	remove_variable = te_ct_h1
+	remove_variable = te_ct_a1
+	remove_variable = te_ct_h2
+	remove_variable = te_ct_a2
+	remove_variable = te_ct_h3
+	remove_variable = te_ct_a3
+	remove_variable = te_ct_h4
+	remove_variable = te_ct_a4
+	remove_variable = te_ct_h5
+	remove_variable = te_ct_a5
+	remove_variable = te_ct_partners
 	remove_variable = te_ct_seen
 	remove_variable = te_ct_ai_month
 	remove_variable = te_ct_doc_month
 	remove_variable = te_ct_last_cause
+	remove_variable = te_ct_last_sev
+	remove_variable = te_ct_peak
+	remove_variable = te_ct_ev_month
+	remove_variable = te_ct_e1
+	remove_variable = te_ct_e2
+	remove_variable = te_ct_e3
+	remove_variable = te_ct_e4
+	remove_variable = te_ct_e5
+	remove_variable = te_ct_e6
+	remove_variable = te_ct_e7
+	remove_variable = te_ct_hunt_until
+	remove_variable = te_ct_quiet_until
+	remove_variable = te_ct_vow_until
+	remove_variable = te_ct_credit_until
+	remove_variable = te_ct_soft_until
+	remove_variable = te_ct_buried_until
 }

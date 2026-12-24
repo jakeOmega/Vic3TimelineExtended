@@ -1,0 +1,361 @@
+﻿namespace = te_ct
+
+# Political violence and counterterrorism: the events (docs/systems/mod_systems/counterterrorism.md § The Events). A
+# player's alone, all sent by te_ct_month; an AI's cells and doctrine run without them. What an option gives for a time
+# is a month stamp (te_ct_grant), so every option says what it does in a tooltip: none of it prints by itself. The text
+# keeps to what was hit, what people felt and what the government is asked: never means or method, never a people.
+#
+# te_ct.1  The attack: a cell's serious or major strike (te_ct_land), at most once a year. scope:te_ct_state is where.
+# te_ct.2  The plot foiled (te_ct_attempt), at most every three years.
+# te_ct.3 to te_ct.7 are drawn (te_ct_draw_event), at most one a year and none twice in ten: held without charge, the
+#          informant, the former members, calls for action, the quiet year.
+
+# The attack
+te_ct.1 = {
+	type = country_event
+	placement = scope:te_ct_state
+
+	event_image = {
+		trigger = { has_technology_researched = terrorism_and_anti_terrorism }
+		texture = "gfx/event_pictures/terrorist_attack_aftermath.dds"
+	}
+	event_image = { video = "unspecific_vandalized_storefront" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_ct.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:te_ct_last_sev ?= 3 }
+				desc = te_ct.1.d_major
+			}
+			triggered_desc = {
+				desc = te_ct.1.d
+			}
+		}
+	}
+	flavor = te_ct.1.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		exists = scope:te_ct_state
+	}
+
+	option = {
+		name = te_ct.1.a
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.1.a_tt
+			te_ct_move = { M = fear BY = te_ct_firm_fear }
+			te_ct_grant = { G = vow MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.1.b
+		trigger = { te_ct_is_powers = no }
+		custom_tooltip = {
+			text = te_ct.1.b_tt
+			te_ct_declare_powers = yes
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.1.c
+		custom_tooltip = {
+			text = te_ct.1.c_tt
+			te_ct_grant = { G = hunt MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.1.e
+		custom_tooltip = {
+			text = te_ct.1.e_tt
+			te_ct_move = { M = resent BY = -10 }
+			te_ct_move = { M = threat BY = -5 }
+			te_ct_grant = { G = soft MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The plot foiled
+te_ct.2 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "middleeast_police_breaking_door" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_ct.2.t
+	desc = te_ct.2.d
+	flavor = te_ct.2.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+	}
+
+	option = {
+		name = te_ct.2.a
+		custom_tooltip = {
+			text = te_ct.2.a_tt
+			te_ct_move = { M = fear BY = 5 }
+			te_ct_grant = { G = credit MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.2.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.2.b_tt
+			te_ct_grant = { G = quiet MONTHS = 24 }
+			te_ct_grant = { G = vow MONTHS = 24 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Held without charge
+te_ct.3 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "unspecific_politicians_arguing" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_ct.3.t
+	desc = te_ct.3.d
+	flavor = te_ct.3.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		te_ct_due_held = yes
+	}
+
+	option = {
+		name = te_ct.3.a
+		custom_tooltip = {
+			text = te_ct.3.a_tt
+			te_ct_move = { M = resent BY = -20 }
+			te_ct_move = { M = ready BY = -33 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.3.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.3.b_tt
+			te_ct_move = { M = resent BY = 8 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The informant
+te_ct.4 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "middleeast_courtroom_upheaval" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_ct.4.t
+	desc = te_ct.4.d
+	flavor = te_ct.4.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		te_ct_due_informant = yes
+	}
+
+	option = {
+		name = te_ct.4.a
+		custom_tooltip = {
+			text = te_ct.4.a_tt
+			te_ct_move = { M = ready BY = -25 }
+			te_ct_move = { M = resent BY = -5 }
+			te_ct_grant = { G = credit MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.4.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.4.b_tt
+			te_ct_grant = { G = buried MONTHS = 24 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The former members
+te_ct.5 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "middleeast_middleclass_cafe" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_ct.5.t
+	desc = te_ct.5.d
+	flavor = te_ct.5.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		te_ct_due_former = yes
+	}
+
+	option = {
+		name = te_ct.5.a
+		custom_tooltip = {
+			text = te_ct.5.a_tt
+			te_ct_move = { M = resent BY = -15 }
+			te_ct_move = { M = threat BY = -5 }
+			te_ct_grant = { G = soft MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.5.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.5.b_tt
+			te_ct_move = { M = fear BY = -5 }
+			te_ct_move = { M = ready BY = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# Calls for action
+te_ct.6 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "africa_public_protest" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_ct.6.t
+	desc = te_ct.6.d
+	flavor = te_ct.6.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		te_ct_due_calls = yes
+	}
+
+	option = {
+		name = te_ct.6.a
+		custom_tooltip = {
+			text = te_ct.6.a_tt
+			set_variable = { name = te_ct_effort value = 2 }
+			te_ct_move = { M = fear BY = -5 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.6.b
+		trigger = { te_ct_is_powers = no }
+		custom_tooltip = {
+			text = te_ct.6.b_tt
+			te_ct_declare_powers = yes
+			te_ct_move = { M = fear BY = -10 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.6.c
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.6.c_tt
+			te_ct_grant = { G = soft MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
+
+# The quiet year
+te_ct.7 = {
+	type = country_event
+	placement = root
+
+	event_image = { video = "unspecific_ruler_speaking_to_people" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+	icon = "gfx/interface/icons/event_icons/event_newspaper.dds"
+
+	title = te_ct.7.t
+	desc = te_ct.7.d
+	flavor = te_ct.7.f
+
+	duration = 3
+
+	trigger = {
+		te_ct_on = yes
+		te_ct_due_quiet = yes
+	}
+
+	immediate = {
+		# the next quiet year needs a new bad one first
+		remove_variable = te_ct_peak
+	}
+
+	option = {
+		name = te_ct.7.a
+		custom_tooltip = {
+			text = te_ct.7.a_tt
+			set_variable = { name = te_ct_effort value = 0 }
+			te_ct_move = { M = resent BY = -15 }
+			te_ct_grant = { G = credit MONTHS = 12 }
+		}
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = te_ct.7.b
+		default_option = yes
+		custom_tooltip = {
+			text = te_ct.7.b_tt
+			te_ct_grant = { G = quiet MONTHS = 24 }
+			te_ct_move = { M = resent BY = 5 }
+		}
+		ai_chance = { base = 1 }
+	}
+}
