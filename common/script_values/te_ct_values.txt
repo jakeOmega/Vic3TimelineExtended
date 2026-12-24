@@ -250,6 +250,20 @@ te_ct_t_arms = {
 	min = 0
 	max = te_ct_arms_max
 }
+# States won in a bitter peace (te_ins_bitter_peace_modifier, proxy_war.md): 2 points each while it lasts.
+te_ct_bitter_state = 2
+te_ct_bitter_max = 10
+te_ct_t_bitter = {
+	value = 0
+	if = {
+		limit = { te_proxy_war_on = yes }
+		every_scope_state = {
+			limit = { has_modifier = te_ins_bitter_peace_modifier }
+			add = te_ct_bitter_state
+		}
+	}
+	max = te_ct_bitter_max
+}
 # Money from abroad, for the organizations a foreign service funds (Private Actors, § Foreign Backing), counted with
 # the groups at the month's pass (te_ct_money).
 te_ct_money_max = 10
@@ -319,6 +333,7 @@ te_ct_threat_target = {
 	add = te_ct_t_radicals
 	add = te_ct_t_resent
 	add = te_ct_t_arms
+	add = te_ct_t_bitter
 	add = te_ct_t_money
 	add = te_ct_t_net
 	add = te_ct_t_doctrine

@@ -43,6 +43,7 @@ class CtEval(Eval):
             "radical_fraction": variables.get("radicals", 0),
             "modifier:country_org_exposure_add": variables.get("exposure", 0),
             "te_pa_on": False,
+            "te_proxy_war_on": False,
         }
         env |= {f"grant:{g}": True for g in grants} | {"government_legitimacy": variables.get("legitimacy", 0)}
         if "arms" in variables:
@@ -176,6 +177,16 @@ class ThreatTest(unittest.TestCase):
         self.assertGreater(ends[INTELLIGENCE][1], ends[PROTECTION][1])
         self.assertLess(ends[RECONCILIATION][1], 20)
         self.assertEqual(ends[RECONCILIATION][2], 0)
+
+
+class BitterPeaceTest(unittest.TestCase):
+    def test_reads_the_name_the_occupations_give(self):
+        """An unknown modifier name reads as never held, without a word in the log."""
+        self.assertIn("has_modifier = te_ins_bitter_peace_modifier", code(VALUES))
+        self.assertIn("te_ins_bitter_peace_modifier = {", code("common/static_modifiers/te_resistance_modifiers.txt"))
+
+    def test_nothing_while_that_system_is_off(self):
+        self.assertEqual(value("te_ct_t_bitter"), 0)
 
 
 class NetworkTest(unittest.TestCase):

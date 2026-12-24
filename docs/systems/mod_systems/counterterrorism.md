@@ -18,7 +18,7 @@ Country variables, 0 to 100, moved by the entry's monthly pulse (`te_ct_month`).
 | Public Fear (`te_ct_fear`) | attacks | 6% of itself a month | Legitimacy −15, tourism −40%, and Extraordinary Powers cause a third of their Resentment |
 | Resentment (`te_ct_resent`) | harsh policy | 3% of itself a month | movement activism +0.05, 25 points on the Threat target |
 
-**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), networks abroad (at most 20), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
+**The Threat target** adds the groups (2, 7 and 15 points for an organization at Militant, Underground and Armed, at most 55 together; with Private Actors off, 7 and 15 for a movement at activism 0.5 and 0.75), the foreign money those groups take (at most 10), radicals (0.5 a percent, at most 15), arms left by a decolonization war (`decol_arms_leak`, at most 10), states taken in a bitter peace (`te_ins_bitter_peace_modifier`, proxy_war.md: 2 a state, at most 10, nothing while that system is off), networks abroad (at most 20), a quarter of Resentment, and the doctrine's own reduction. An organization in an open uprising is left out: that is a war.
 
 **Guarded reads.** Every variable is read through a `te_ct_v_<name>` value that answers 0 while it is unset. Private Actors' marks outlive its rule, so `te_ct_mv_is_org` asks `te_pa_on` first.
 
