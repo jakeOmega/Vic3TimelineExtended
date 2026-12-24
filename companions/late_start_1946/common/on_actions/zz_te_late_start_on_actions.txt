@@ -309,17 +309,24 @@ te_late_start_money_month = {
 	}
 }
 
-# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, and
-# each half year until the end of 1947. tools/read_census.py turns the lines into a table.
+# Every country's money and living standards, for tuning tools/build_economy.py: at the start (above), after a month, each
+# half year until the end of 1947, and each January from 1948 to 1955. tools/read_census.py turns the lines into a table.
 te_late_start_census = {
 	trigger = {
-		game_date < 1948.2.1
+		game_date < 1955.2.1
 		OR = {
 			game_date < 1946.2.15
 			AND = { game_date >= 1946.7.1 game_date < 1946.8.1 }
 			AND = { game_date >= 1947.1.1 game_date < 1947.2.1 }
 			AND = { game_date >= 1947.7.1 game_date < 1947.8.1 }
-			game_date >= 1948.1.1
+			AND = { game_date >= 1948.1.1 game_date < 1948.2.1 }
+			AND = { game_date >= 1949.1.1 game_date < 1949.2.1 }
+			AND = { game_date >= 1950.1.1 game_date < 1950.2.1 }
+			AND = { game_date >= 1951.1.1 game_date < 1951.2.1 }
+			AND = { game_date >= 1952.1.1 game_date < 1952.2.1 }
+			AND = { game_date >= 1953.1.1 game_date < 1953.2.1 }
+			AND = { game_date >= 1954.1.1 game_date < 1954.2.1 }
+			AND = { game_date >= 1955.1.1 game_date < 1955.2.1 }
 		}
 	}
 	effect = {

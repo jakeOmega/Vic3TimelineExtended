@@ -90,8 +90,8 @@ te_late_start_census_wealth = {
 	}
 }
 
-# About the share of workers with no workplace: the engine's rate is over all people, a quarter of whom work
-# (te_unemployment_values.txt in the main mod)
+# The share of workers with no workplace. The engine's rate is over all people, so it is divided by the main mod's count
+# of the workers in each state (te_state_workforce_share, a quarter until the state is first counted).
 te_late_start_census_idle = {
 	value = 0
 	every_scope_state = {
@@ -101,16 +101,23 @@ te_late_start_census_idle = {
 		}
 	}
 	divide = {
-		value = total_population
+		value = te_late_start_census_workers
 		min = 1
 	}
-	multiply = 4
+}
+te_late_start_census_workers = {
+	value = 0
+	every_scope_state = {
+		add = {
+			value = te_state_workforce_share
+			multiply = state_population
+		}
+	}
 }
 
 # State scope: for te_late_start_log_idle
 te_late_start_state_idle = {
-	value = state_unemployment_rate
-	multiply = 4
+	value = te_state_unemployment_share
 }
 te_late_start_state_people = {
 	value = state_population
