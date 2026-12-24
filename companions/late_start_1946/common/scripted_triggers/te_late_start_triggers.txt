@@ -146,9 +146,22 @@ te_late_start_zones_can_join = {
 		NOT = { c:GBR ?= { has_war_with = c:USA } }
 		NOT = { c:FRA ?= { has_war_with = c:USA } }
 	}
-	exists = c:GBR
-	exists = c:FRA
 	c:GUS ?= { is_subject_of = c:USA }
-	c:GUK ?= { is_subject_of = c:GBR }
-	c:GFR ?= { is_subject_of = c:FRA }
+	OR = {
+		te_late_start_zone_is_held = { TAG = GUK BY = GBR }
+		te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	}
+}
+
+# Any scope: the zone TAG is still governed by the power BY that got it in 1945
+te_late_start_zone_is_held = {
+	exists = c:$BY$
+	c:$TAG$ ?= { is_subject_of = c:$BY$ }
+}
+
+# Any scope: none of the four zones has changed hands, besides the American one that te_late_start_zones_can_join tests
+te_late_start_zones_are_whole = {
+	te_late_start_zone_is_held = { TAG = GUK BY = GBR }
+	te_late_start_zone_is_held = { TAG = GFR BY = FRA }
+	te_late_start_zone_is_held = { TAG = GSV BY = RUS }
 }

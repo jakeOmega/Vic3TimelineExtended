@@ -1,0 +1,59 @@
+﻿# The Middle East and Africa (docs/middle_east_africa_method.md)
+
+# Any scope: 0 where there is no war, so that a comparison can read it
+te_meaf46_months_now = {
+	value = 0
+	if = {
+		limit = { has_global_variable = te_meaf46_palestine_months }
+		add = global_var:te_meaf46_palestine_months
+	}
+}
+
+# State scope
+te_meaf46_arabs_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = cu:mashriqi
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+te_meaf46_jews_here = {
+	value = 0
+	every_scope_pop = {
+		limit = {
+			culture = cu:sephardic
+			NOT = { is_pop_type = slaves }
+		}
+		add = total_size
+	}
+}
+
+# Any scope: a month of the war in Kenya's forests. On the real course the strength is 60 in October 1952, 41 after April 1954
+# and nothing about the spring of 1956; the last leader was taken in October 1956
+te_meaf46_forest_change = {
+	value = 1
+	if = {
+		limit = { has_global_variable = te_meaf46_kenyatta }
+		subtract = 0.5
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_land_heard }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_home_guard }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_anvil }
+		subtract = 1
+	}
+	if = {
+		limit = { has_global_variable = te_meaf46_villages }
+		subtract = 1
+	}
+}

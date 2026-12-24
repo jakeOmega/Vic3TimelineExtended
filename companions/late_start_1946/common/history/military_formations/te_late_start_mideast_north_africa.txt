@@ -49,10 +49,11 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_nile_basin
 			name = te_late_start_royal_egyptian_army
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LOWER_EGYPT count = 5 }
-			combat_unit = { type = unit_type:combat_unit_type_shrapnel_artillery state_region = s:STATE_MIDDLE_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MIDDLE_EGYPT count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_UPPER_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_LOWER_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_shrapnel_artillery state_region = s:STATE_LOWER_EGYPT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_LOWER_EGYPT count = 4 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_MIDDLE_EGYPT count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_UPPER_EGYPT count = 2 }
 			save_scope_as = te_late_start_EGY_2
 		}
 		create_character = { template = te_late_start_EGY_ahmed_ali_al_mwawi save_scope_as = te_late_start_EGY_2_commander }
@@ -141,6 +142,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_greater_persia
 			name = te_late_start_barzani_and_tribal_fighters
+			combat_unit = { type = unit_type:combat_unit_type_lancers state_region = s:STATE_URMIA count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_URMIA count = 1 }
 			save_scope_as = te_late_start_KUR_9
 		}
@@ -230,10 +232,11 @@ MILITARY_FORMATIONS = {
 			name = te_late_start_royal_afghan_army
 			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_BALKH count = 2 }
 			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_CENTRAL_HIGHLANDS count = 2 }
-			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HERAT count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_shrapnel_artillery state_region = s:STATE_HERAT count = 1 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HERAT count = 1 }
 			combat_unit = { type = unit_type:combat_unit_type_shrapnel_artillery state_region = s:STATE_KABUL count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_KABUL count = 7 }
-			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_KANDAHAR count = 2 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_KABUL count = 8 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_KANDAHAR count = 3 }
 			save_scope_as = te_late_start_AFG_18
 		}
 		create_character = { template = te_late_start_AFG_shah_mahmud_ghazi save_scope_as = te_late_start_AFG_18_commander }
@@ -244,7 +247,7 @@ MILITARY_FORMATIONS = {
 			type = army
 			hq_region = sr:region_himalayas
 			name = te_late_start_royal_nepalese_army
-			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HIMALAYAS count = 6 }
+			combat_unit = { type = unit_type:combat_unit_type_skirmish_infantry state_region = s:STATE_HIMALAYAS count = 4 }
 			save_scope_as = te_late_start_NEP_19
 		}
 		create_character = { template = te_late_start_NEP_mohan_shumsher_jang_bahadur_rana save_scope_as = te_late_start_NEP_19_commander }
@@ -274,7 +277,6 @@ MILITARY_FORMATIONS = {
 			hq_region = sr:region_nile_basin
 			name = te_late_start_sudan_defence_force
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_BLUE_NILE count = 1 }
-			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_KORDOFAN count = 1 }
 			save_scope_as = te_late_start_SUD_22
 		}
 	}

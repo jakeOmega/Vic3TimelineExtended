@@ -23,6 +23,7 @@ te_late_start_power_on = {
 	}
 	c:AST ?= {
 		te_activate_production_method = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
+		te_activate_production_method = { BUILDING = building_explosives_factory PM = pm_continuous_processing }
 		te_activate_production_method = { BUILDING = building_explosives_factory PM = pm_brine_electrolysis }
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_furniture_manufactory PM = pm_tubular_steel_furniture }
@@ -271,6 +272,7 @@ te_late_start_power_on = {
 		te_activate_production_method = { BUILDING = building_motor_industry PM = pm_electric_engines }
 	}
 	c:ICL ?= {
+		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 	}

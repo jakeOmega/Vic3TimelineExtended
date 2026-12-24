@@ -116,7 +116,7 @@ class IndependenceTest(unittest.TestCase):
         for key, text in self.loc.items():
             if re.fullmatch(r"te_ls_indep\.\d+\.f", key):
                 shapes["remarks" if re.match(r"(?:Remarks|Voices)", text) else "speech" if text.count('\\"') == 2 else "prose"] += 1
-        self.assertEqual(17, sum(shapes.values()))
+        self.assertEqual(18, sum(shapes.values()))
         self.assertLessEqual(shapes["remarks"], 6)
         self.assertLessEqual(shapes["speech"], 6)
 

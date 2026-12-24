@@ -447,5 +447,7 @@ te_ecw_korea_close = {
 	c:RUS ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	c:GBR ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	c:JAP ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:CHI ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
+	c:PCN ?= { trigger_event = { id = te_ecw.60 days = 5 popup = yes } }
 	debug_log = "TE_LATE_START Korea closed result=$RESULT$ months=[GetGlobalVariable('te_ecw_korea_months').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 }

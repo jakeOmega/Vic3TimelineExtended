@@ -163,6 +163,12 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
   Philippines, Burma and Ceylon on their real dates, with other answers than history's.
   [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
+- The `te_meaf46` files: the Middle East and Africa to 1957, with the war of 1948, Egypt's officers and the canal base,
+  Libya, apartheid, the Gold Coast, Kenya, Tunisia and Morocco.
+  [docs/middle_east_africa_method.md](docs/middle_east_africa_method.md) has the events, the AI's weights and the sources.
+- The `te_asia46` files (`events/te_asia46_*_events.txt` and beside them): the occupation of Japan and its peace, Kashmir and
+  Hyderabad, and the Malayan Emergency. `MLY`, the free Malaya, is a country of its own there.
+  [docs/asia_method.md](docs/asia_method.md) has the dates, the AI's weights, the sources and what is a guess.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

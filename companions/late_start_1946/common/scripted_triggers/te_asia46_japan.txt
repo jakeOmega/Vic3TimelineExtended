@@ -1,0 +1,33 @@
+﻿# Asia, 1946 to 1955 (docs/asia_method.md): Japan
+
+# Any scope
+te_asia46_japan_occupied = {
+	exists = c:USA
+	c:JAP ?= {
+		is_direct_subject_of = c:USA
+		NOT = { has_war_with = c:USA }
+	}
+}
+
+# Any scope: nobody has settled when the occupation ends
+te_asia46_peace_open = {
+	te_asia46_japan_occupied = yes
+	NOT = { has_global_variable = te_asia46_japan_signed }
+	NOT = { has_global_variable = te_asia46_japan_peace }
+}
+
+# Any scope: the Korean war is on, and the Americans are in it
+te_asia46_america_fights_in_korea = {
+	global_var:te_ecw_korea ?= 4
+	exists = c:NKO
+	c:USA ?= { has_war_with = c:NKO }
+}
+
+# Any scope: a treaty with a subject isn't valid
+te_asia46_japan_is_free = {
+	exists = c:USA
+	c:JAP ?= {
+		is_subject = no
+		NOT = { has_war_with = c:USA }
+	}
+}

@@ -73,6 +73,10 @@ je_te_vietnam_talks = {
 				trigger = { global_var:te_vietnam_news ?= 14 }
 			}
 			triggered_desc = {
+				desc = je_te_vietnam_talks_news_15
+				trigger = { global_var:te_vietnam_news ?= 15 }
+			}
+			triggered_desc = {
 				desc = je_te_vietnam_talks_news_0
 				trigger = { always = yes }
 			}

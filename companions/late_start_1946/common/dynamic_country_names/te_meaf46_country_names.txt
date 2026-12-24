@@ -1,0 +1,11 @@
+﻿GHA = {
+	dynamic_country_name = {
+		name = te_meaf46_name_gold_coast
+		adjective = te_meaf46_name_gold_coast_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { is_subject = yes }
+		}
+	}
+}
