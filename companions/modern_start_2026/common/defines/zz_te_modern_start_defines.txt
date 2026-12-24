@@ -15,3 +15,10 @@ NAI = {
 	# A leader still throws out a hostile member of a bloc that is falling apart
 	POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD = 250	# vanilla 100
 }
+
+# Alone in its block, in case the game refuses the number
+NAI = {
+	# The AI founds no new blocs. In the second test game Mexico, Iran, Brazil, India and Vietnam each led a bloc of one by
+	# February 1, 2026. A define holds for the whole campaign: the main mod would need a switch to lift it after some years
+	MIN_RANK_TO_FORM_POWER_BLOC = 8		# vanilla 6, a major power; a great power is 7
+}

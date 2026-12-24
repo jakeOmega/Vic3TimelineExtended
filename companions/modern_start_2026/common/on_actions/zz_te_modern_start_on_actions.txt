@@ -152,7 +152,7 @@ te_modern_start_month = {
 			}
 			set_global_variable = { name = te_modern_start_checked value = 1 }
 			if = {
-				limit = { c:GER ?= { is_in_power_bloc = yes is_in_same_power_bloc = c:FRA is_in_same_power_bloc = c:POL } }
+				limit = { c:GER ?= { is_in_same_power_bloc = c:FRA is_in_same_power_bloc = c:AUS is_in_same_power_bloc = c:BEL is_in_same_power_bloc = c:BUL is_in_same_power_bloc = c:CRO is_in_same_power_bloc = c:CYP is_in_same_power_bloc = c:CZE is_in_same_power_bloc = c:DEN is_in_same_power_bloc = c:EST is_in_same_power_bloc = c:FIN is_in_same_power_bloc = c:GRE is_in_same_power_bloc = c:HUN is_in_same_power_bloc = c:IRE is_in_same_power_bloc = c:ITA is_in_same_power_bloc = c:LAT is_in_same_power_bloc = c:LIT is_in_same_power_bloc = c:LUX is_in_same_power_bloc = c:MLT is_in_same_power_bloc = c:NET is_in_same_power_bloc = c:POL is_in_same_power_bloc = c:POR is_in_same_power_bloc = c:ROM is_in_same_power_bloc = c:SLV is_in_same_power_bloc = c:SLO is_in_same_power_bloc = c:SPA is_in_same_power_bloc = c:SWE } }
 				debug_log = "TE_SELF_CHECK OK modern_start_eu_holds"
 			}
 			else = {
