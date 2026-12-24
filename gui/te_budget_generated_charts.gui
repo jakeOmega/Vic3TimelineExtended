@@ -14,7 +14,7 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_17'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_18'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -23,7 +23,7 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_16'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_17'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -32,7 +32,7 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_15'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_16'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -41,8 +41,17 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_14'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_15'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
+					framesize = { 128 128 }
+					frame = 2
+				}
+				progresspie = {
+					size = { 100% 100% }
+					min = 0
+					max = 1
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_income_cum_14'))]"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -398,10 +407,24 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_income_tax_code_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_income_tax_code" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_income_tax_code_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_income_tax_code_share')|%1]" }
+		}
+	}
+	type te_budget_income_row_colony_exports = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_colony_exports_in_slot'), '(CFixedPoint)0')]"
+		te_budget_chart_row = {
+			tooltip = "te_budget_chart_source_income_colony_exports_tt"
+			blockoverride "indent" { size = { 0 1 } }
+			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "label" { text = "te_budget_chart_source_income_colony_exports" }
+			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_income_colony_exports_cached_amount')|D]" }
+			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_income_colony_exports_share')|%1]" }
 		}
 	}
 	type te_budget_income_row_pension_reform = flowcontainer {
@@ -474,6 +497,7 @@ types te_budget_generated_charts {
 		te_budget_income_row_un = {}
 		te_budget_income_row_reserve = {}
 		te_budget_income_row_tax_code = {}
+		te_budget_income_row_colony_exports = {}
 		te_budget_income_row_pension_reform = {}
 		te_budget_income_row_additional = {}
 		te_budget_income_row_other = {}
@@ -522,15 +546,15 @@ types te_budget_generated_charts {
 			visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)9')]"
 			datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)9'))]"
 		}
+		te_budget_income_slot_root = {
+			visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)10')]"
+			datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)10'))]"
+		}
 		flowcontainer = {
 			direction = vertical
 			ignoreinvisible = yes
 			spacing = 1
-			visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)10')]"
-			te_budget_income_slot_root = {
-				visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)10')]"
-				datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)10'))]"
-			}
+			visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)11')]"
 			te_budget_income_slot_root = {
 				visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)11')]"
 				datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)11'))]"
@@ -559,6 +583,10 @@ types te_budget_generated_charts {
 				visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)17')]"
 				datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)17'))]"
 			}
+			te_budget_income_slot_root = {
+				visible = "[GreaterThan_CFixedPoint(TopScope.ScriptValue('te_budget_income_root_cached_count'), '(CFixedPoint)18')]"
+				datacontext = "[TopScope.AddScope('row_slot', MakeScopeValue('(CFixedPoint)18'))]"
+			}
 		}
 	}
 	type te_budget_income_section = flowcontainer {
@@ -566,7 +594,7 @@ types te_budget_generated_charts {
 		spacing = 4
 		ignoreinvisible = yes
 		# GUI-local expansion flags, then cached amounts/ranks/positive totals.
-		datacontext = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('total', MakeScopeValue(Subtract_CFixedPoint(GetPlayer.PredictWeeklyIncome, GetPlayer.GetInvestmentIncome))).AddScope('income_tax', MakeScopeValue(GetPlayer.GetIncomeTaxIncome)).AddScope('poll_tax', MakeScopeValue(GetPlayer.GetPollTaxIncome)).AddScope('consumption_tax', MakeScopeValue(GetPlayer.PredictConsumptionTaxes)).AddScope('dividends_tax', MakeScopeValue(GetPlayer.PredictDividendsTaxes)).AddScope('tariffs', MakeScopeValue(GetPlayer.PredictTariffs)).AddScope('minting', MakeScopeValue(GetPlayer.PredictMinting)).AddScope('government_dividends', MakeScopeValue(GetPlayer.PredictGovernmentShareDividends)).AddScope('pacts', MakeScopeValue(GetPlayer.PredictDiplomaticPactsIncome)).AddScope('treaties', MakeScopeValue(GetPlayer.PredictTreatyIncome)).AddScope('un', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_un_add'))).AddScope('reserve', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_reserve_add'))).AddScope('war_tax', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_war_tax_add'))).AddScope('tax_code', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_tax_code_add'))).AddScope('pension_reform', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_pension_reform_add'))).AddScope('additional', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_tax_income_add'))).AddScope('open_taxes', MakeScopeValue(Select_CFixedPoint(GetVariableSystem.Exists('te_budget_income_taxes_open'), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('open_diplomacy', MakeScopeValue(Select_CFixedPoint(GetVariableSystem.Exists('te_budget_income_diplomacy_open'), '(CFixedPoint)1', '(CFixedPoint)0')))]"
+		datacontext = "[GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('total', MakeScopeValue(Subtract_CFixedPoint(GetPlayer.PredictWeeklyIncome, GetPlayer.GetInvestmentIncome))).AddScope('income_tax', MakeScopeValue(GetPlayer.GetIncomeTaxIncome)).AddScope('poll_tax', MakeScopeValue(GetPlayer.GetPollTaxIncome)).AddScope('consumption_tax', MakeScopeValue(GetPlayer.PredictConsumptionTaxes)).AddScope('dividends_tax', MakeScopeValue(GetPlayer.PredictDividendsTaxes)).AddScope('tariffs', MakeScopeValue(GetPlayer.PredictTariffs)).AddScope('minting', MakeScopeValue(GetPlayer.PredictMinting)).AddScope('government_dividends', MakeScopeValue(GetPlayer.PredictGovernmentShareDividends)).AddScope('pacts', MakeScopeValue(GetPlayer.PredictDiplomaticPactsIncome)).AddScope('treaties', MakeScopeValue(GetPlayer.PredictTreatyIncome)).AddScope('un', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_un_add'))).AddScope('reserve', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_reserve_add'))).AddScope('war_tax', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_war_tax_add'))).AddScope('tax_code', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_tax_code_add'))).AddScope('colony_exports', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_colony_exports_add'))).AddScope('pension_reform', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_te_budget_income_pension_reform_add'))).AddScope('additional', MakeScopeValue(GetPlayer.GetModifier.GetValueFor('country_tax_income_add'))).AddScope('open_taxes', MakeScopeValue(Select_CFixedPoint(GetVariableSystem.Exists('te_budget_income_taxes_open'), '(CFixedPoint)1', '(CFixedPoint)0'))).AddScope('open_diplomacy', MakeScopeValue(Select_CFixedPoint(GetVariableSystem.Exists('te_budget_income_diplomacy_open'), '(CFixedPoint)1', '(CFixedPoint)0')))]"
 		default_header_2texts = {
 			blockoverride "size" { size = { 520 44 } }
 			blockoverride "text1" { text = "te_budget_chart_income" }
@@ -574,14 +602,14 @@ types te_budget_generated_charts {
 		}
 		flowcontainer = {
 			direction = vertical
-			datacontext = "[TopScope.AddScope('row_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes'))).AddScope('row_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax'))).AddScope('row_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax'))).AddScope('row_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax'))).AddScope('row_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax'))).AddScope('row_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs'))).AddScope('row_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax'))).AddScope('row_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy'))).AddScope('row_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts'))).AddScope('row_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties'))).AddScope('row_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting'))).AddScope('row_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends'))).AddScope('row_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un'))).AddScope('row_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve'))).AddScope('row_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code'))).AddScope('row_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform'))).AddScope('row_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional'))).AddScope('row_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other')))]"
+			datacontext = "[TopScope.AddScope('row_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes'))).AddScope('row_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax'))).AddScope('row_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax'))).AddScope('row_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax'))).AddScope('row_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax'))).AddScope('row_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs'))).AddScope('row_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax'))).AddScope('row_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy'))).AddScope('row_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts'))).AddScope('row_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties'))).AddScope('row_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting'))).AddScope('row_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends'))).AddScope('row_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un'))).AddScope('row_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve'))).AddScope('row_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code'))).AddScope('row_colony_exports', MakeScopeValue(TopScope.ScriptValue('te_budget_income_colony_exports'))).AddScope('row_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform'))).AddScope('row_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional'))).AddScope('row_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other')))]"
 			flowcontainer = {
 				direction = vertical
-				datacontext = "[TopScope.AddScope('subtree_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_subtree_rows'))).AddScope('subtree_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_subtree_rows'))).AddScope('subtree_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_subtree_rows'))).AddScope('subtree_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_subtree_rows'))).AddScope('subtree_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_subtree_rows'))).AddScope('subtree_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_subtree_rows'))).AddScope('subtree_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_subtree_rows'))).AddScope('subtree_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_subtree_rows'))).AddScope('subtree_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_subtree_rows'))).AddScope('subtree_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_subtree_rows'))).AddScope('subtree_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_subtree_rows'))).AddScope('subtree_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_subtree_rows'))).AddScope('subtree_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_subtree_rows'))).AddScope('subtree_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_subtree_rows'))).AddScope('subtree_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_subtree_rows'))).AddScope('subtree_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_subtree_rows'))).AddScope('subtree_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_subtree_rows'))).AddScope('subtree_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_subtree_rows')))]"
+				datacontext = "[TopScope.AddScope('subtree_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_subtree_rows'))).AddScope('subtree_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_subtree_rows'))).AddScope('subtree_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_subtree_rows'))).AddScope('subtree_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_subtree_rows'))).AddScope('subtree_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_subtree_rows'))).AddScope('subtree_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_subtree_rows'))).AddScope('subtree_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_subtree_rows'))).AddScope('subtree_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_subtree_rows'))).AddScope('subtree_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_subtree_rows'))).AddScope('subtree_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_subtree_rows'))).AddScope('subtree_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_subtree_rows'))).AddScope('subtree_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_subtree_rows'))).AddScope('subtree_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_subtree_rows'))).AddScope('subtree_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_subtree_rows'))).AddScope('subtree_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_subtree_rows'))).AddScope('subtree_colony_exports', MakeScopeValue(TopScope.ScriptValue('te_budget_income_colony_exports_subtree_rows'))).AddScope('subtree_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_subtree_rows'))).AddScope('subtree_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_subtree_rows'))).AddScope('subtree_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_subtree_rows')))]"
 				flowcontainer = {
 					direction = vertical
 					spacing = 4
-					datacontext = "[TopScope.AddScope('positive_total', MakeScopeValue(TopScope.ScriptValue('te_budget_income_positive_total'))).AddScope('rank_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_display_rank'))).AddScope('active_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_visible'))).AddScope('positive_income_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_positive'))).AddScope('rank_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_display_rank'))).AddScope('active_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_visible'))).AddScope('positive_income_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_positive'))).AddScope('rank_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_display_rank'))).AddScope('active_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_visible'))).AddScope('positive_income_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_positive'))).AddScope('rank_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_display_rank'))).AddScope('active_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_visible'))).AddScope('positive_income_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_positive'))).AddScope('rank_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_display_rank'))).AddScope('active_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_visible'))).AddScope('positive_income_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_positive'))).AddScope('rank_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_display_rank'))).AddScope('active_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_visible'))).AddScope('positive_income_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_positive'))).AddScope('rank_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_display_rank'))).AddScope('active_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_visible'))).AddScope('positive_income_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_positive'))).AddScope('rank_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_display_rank'))).AddScope('active_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_visible'))).AddScope('positive_income_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_positive'))).AddScope('rank_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_display_rank'))).AddScope('active_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_visible'))).AddScope('positive_income_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_positive'))).AddScope('rank_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_display_rank'))).AddScope('active_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_visible'))).AddScope('positive_income_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_positive'))).AddScope('rank_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_display_rank'))).AddScope('active_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_visible'))).AddScope('positive_income_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_positive'))).AddScope('rank_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_display_rank'))).AddScope('active_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_visible'))).AddScope('positive_income_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_positive'))).AddScope('rank_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_display_rank'))).AddScope('active_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_visible'))).AddScope('positive_income_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_positive'))).AddScope('rank_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_display_rank'))).AddScope('active_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_visible'))).AddScope('positive_income_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_positive'))).AddScope('rank_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_display_rank'))).AddScope('active_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_visible'))).AddScope('positive_income_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_positive'))).AddScope('rank_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_display_rank'))).AddScope('active_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_visible'))).AddScope('positive_income_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_positive'))).AddScope('rank_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_display_rank'))).AddScope('active_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_visible'))).AddScope('positive_income_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_positive'))).AddScope('rank_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_display_rank'))).AddScope('active_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_visible'))).AddScope('positive_income_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_positive'))).AddScope('count_root', MakeScopeValue(TopScope.ScriptValue('te_budget_income_display_count')))]"
+					datacontext = "[TopScope.AddScope('positive_total', MakeScopeValue(TopScope.ScriptValue('te_budget_income_positive_total'))).AddScope('rank_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_display_rank'))).AddScope('active_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_visible'))).AddScope('positive_income_taxes', MakeScopeValue(TopScope.ScriptValue('te_budget_income_taxes_positive'))).AddScope('rank_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_display_rank'))).AddScope('active_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_visible'))).AddScope('positive_income_income_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_income_tax_positive'))).AddScope('rank_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_display_rank'))).AddScope('active_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_visible'))).AddScope('positive_income_poll_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_poll_tax_positive'))).AddScope('rank_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_display_rank'))).AddScope('active_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_visible'))).AddScope('positive_income_consumption_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_consumption_tax_positive'))).AddScope('rank_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_display_rank'))).AddScope('active_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_visible'))).AddScope('positive_income_dividends_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_dividends_tax_positive'))).AddScope('rank_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_display_rank'))).AddScope('active_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_visible'))).AddScope('positive_income_tariffs', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tariffs_positive'))).AddScope('rank_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_display_rank'))).AddScope('active_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_visible'))).AddScope('positive_income_war_tax', MakeScopeValue(TopScope.ScriptValue('te_budget_income_war_tax_positive'))).AddScope('rank_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_display_rank'))).AddScope('active_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_visible'))).AddScope('positive_income_diplomacy', MakeScopeValue(TopScope.ScriptValue('te_budget_income_diplomacy_positive'))).AddScope('rank_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_display_rank'))).AddScope('active_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_visible'))).AddScope('positive_income_pacts', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pacts_positive'))).AddScope('rank_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_display_rank'))).AddScope('active_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_visible'))).AddScope('positive_income_treaties', MakeScopeValue(TopScope.ScriptValue('te_budget_income_treaties_positive'))).AddScope('rank_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_display_rank'))).AddScope('active_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_visible'))).AddScope('positive_income_minting', MakeScopeValue(TopScope.ScriptValue('te_budget_income_minting_positive'))).AddScope('rank_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_display_rank'))).AddScope('active_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_visible'))).AddScope('positive_income_government_dividends', MakeScopeValue(TopScope.ScriptValue('te_budget_income_government_dividends_positive'))).AddScope('rank_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_display_rank'))).AddScope('active_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_visible'))).AddScope('positive_income_un', MakeScopeValue(TopScope.ScriptValue('te_budget_income_un_positive'))).AddScope('rank_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_display_rank'))).AddScope('active_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_visible'))).AddScope('positive_income_reserve', MakeScopeValue(TopScope.ScriptValue('te_budget_income_reserve_positive'))).AddScope('rank_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_display_rank'))).AddScope('active_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_visible'))).AddScope('positive_income_tax_code', MakeScopeValue(TopScope.ScriptValue('te_budget_income_tax_code_positive'))).AddScope('rank_colony_exports', MakeScopeValue(TopScope.ScriptValue('te_budget_income_colony_exports_display_rank'))).AddScope('active_colony_exports', MakeScopeValue(TopScope.ScriptValue('te_budget_income_colony_exports_visible'))).AddScope('positive_income_colony_exports', MakeScopeValue(TopScope.ScriptValue('te_budget_income_colony_exports_positive'))).AddScope('rank_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_display_rank'))).AddScope('active_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_visible'))).AddScope('positive_income_pension_reform', MakeScopeValue(TopScope.ScriptValue('te_budget_income_pension_reform_positive'))).AddScope('rank_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_display_rank'))).AddScope('active_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_visible'))).AddScope('positive_income_additional', MakeScopeValue(TopScope.ScriptValue('te_budget_income_additional_positive'))).AddScope('rank_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_display_rank'))).AddScope('active_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_visible'))).AddScope('positive_income_other', MakeScopeValue(TopScope.ScriptValue('te_budget_income_other_positive'))).AddScope('count_root', MakeScopeValue(TopScope.ScriptValue('te_budget_income_display_count')))]"
 					te_budget_income_charts = {}
 					te_budget_income_list_root = { parentanchor = hcenter }
 					textbox = {
@@ -609,42 +637,6 @@ types te_budget_generated_charts {
 					min = 0
 					max = 1
 					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_64'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds"
-					framesize = { 128 128 }
-					frame = 2
-				}
-				progresspie = {
-					size = { 100% 100% }
-					min = 0
-					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_63'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds"
-					framesize = { 128 128 }
-					frame = 2
-				}
-				progresspie = {
-					size = { 100% 100% }
-					min = 0
-					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_62'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
-					framesize = { 128 128 }
-					frame = 2
-				}
-				progresspie = {
-					size = { 100% 100% }
-					min = 0
-					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_61'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
-					framesize = { 128 128 }
-					frame = 2
-				}
-				progresspie = {
-					size = { 100% 100% }
-					min = 0
-					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_60'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -653,7 +645,7 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_59'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_63'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -662,7 +654,16 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_58'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_62'))]"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
+					framesize = { 128 128 }
+					frame = 2
+				}
+				progresspie = {
+					size = { 100% 100% }
+					min = 0
+					max = 1
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_61'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -671,7 +672,7 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_57'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_60'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds"
 					framesize = { 128 128 }
 					frame = 2
@@ -680,8 +681,35 @@ types te_budget_generated_charts {
 					size = { 100% 100% }
 					min = 0
 					max = 1
-					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_56'))]"
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_59'))]"
 					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds"
+					framesize = { 128 128 }
+					frame = 2
+				}
+				progresspie = {
+					size = { 100% 100% }
+					min = 0
+					max = 1
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_58'))]"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds"
+					framesize = { 128 128 }
+					frame = 2
+				}
+				progresspie = {
+					size = { 100% 100% }
+					min = 0
+					max = 1
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_57'))]"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds"
+					framesize = { 128 128 }
+					frame = 2
+				}
+				progresspie = {
+					size = { 100% 100% }
+					min = 0
+					max = 1
+					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_56'))]"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -693,7 +721,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_55'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -702,7 +730,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_54'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -712,7 +740,7 @@ types te_budget_generated_charts {
 					min = 0
 					max = 1
 					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_53'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -724,33 +752,6 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_52'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds"
-						framesize = { 128 128 }
-						frame = 2
-					}
-					progresspie = {
-						size = { 100% 100% }
-						min = 0
-						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_51'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds"
-						framesize = { 128 128 }
-						frame = 2
-					}
-					progresspie = {
-						size = { 100% 100% }
-						min = 0
-						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_50'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds"
-						framesize = { 128 128 }
-						frame = 2
-					}
-					progresspie = {
-						size = { 100% 100% }
-						min = 0
-						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_49'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -759,7 +760,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_48'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_51'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -768,7 +769,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_47'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_50'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -777,7 +778,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_46'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_49'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -786,7 +787,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_45'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_48'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -795,7 +796,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_44'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_47'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -804,7 +805,16 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_43'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_46'))]"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
+						framesize = { 128 128 }
+						frame = 2
+					}
+					progresspie = {
+						size = { 100% 100% }
+						min = 0
+						max = 1
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_45'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -813,7 +823,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_42'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_44'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -822,7 +832,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_41'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_43'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -831,7 +841,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_40'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_42'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -840,8 +850,26 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_39'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_41'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds"
+						framesize = { 128 128 }
+						frame = 2
+					}
+					progresspie = {
+						size = { 100% 100% }
+						min = 0
+						max = 1
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_40'))]"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds"
+						framesize = { 128 128 }
+						frame = 2
+					}
+					progresspie = {
+						size = { 100% 100% }
+						min = 0
+						max = 1
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_39'))]"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -851,7 +879,7 @@ types te_budget_generated_charts {
 					min = 0
 					max = 1
 					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_38'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -863,7 +891,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_37'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -872,7 +900,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_36'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -881,7 +909,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_35'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -891,7 +919,7 @@ types te_budget_generated_charts {
 					min = 0
 					max = 1
 					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_34'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -903,7 +931,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_33'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -915,7 +943,7 @@ types te_budget_generated_charts {
 							min = 0
 							max = 1
 							value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_32'))]"
-							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
+							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
 							framesize = { 128 128 }
 							frame = 2
 						}
@@ -924,7 +952,7 @@ types te_budget_generated_charts {
 							min = 0
 							max = 1
 							value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_31'))]"
-							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
+							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
 							framesize = { 128 128 }
 							frame = 2
 						}
@@ -934,7 +962,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_30'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -946,7 +974,7 @@ types te_budget_generated_charts {
 							min = 0
 							max = 1
 							value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_29'))]"
-							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
+							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds"
 							framesize = { 128 128 }
 							frame = 2
 						}
@@ -955,7 +983,7 @@ types te_budget_generated_charts {
 							min = 0
 							max = 1
 							value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_28'))]"
-							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds"
+							texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds"
 							framesize = { 128 128 }
 							frame = 2
 						}
@@ -965,7 +993,7 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_27'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -975,7 +1003,7 @@ types te_budget_generated_charts {
 					min = 0
 					max = 1
 					value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_26'))]"
-					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds"
+					texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds"
 					framesize = { 128 128 }
 					frame = 2
 				}
@@ -987,15 +1015,6 @@ types te_budget_generated_charts {
 						min = 0
 						max = 1
 						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_25'))]"
-						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds"
-						framesize = { 128 128 }
-						frame = 2
-					}
-					progresspie = {
-						size = { 100% 100% }
-						min = 0
-						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_24'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1004,7 +1023,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_23'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_24'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1013,7 +1032,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_22'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_23'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1022,7 +1041,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_21'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_22'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1031,7 +1050,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_20'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_21'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1040,7 +1059,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_19'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_20'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1049,7 +1068,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_18'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_19'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1058,7 +1077,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_17'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_18'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1067,7 +1086,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_16'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_17'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1076,7 +1095,7 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_15'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_16'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds"
 						framesize = { 128 128 }
 						frame = 2
@@ -1085,8 +1104,17 @@ types te_budget_generated_charts {
 						size = { 100% 100% }
 						min = 0
 						max = 1
-						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_14'))]"
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_15'))]"
 						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds"
+						framesize = { 128 128 }
+						frame = 2
+					}
+					progresspie = {
+						size = { 100% 100% }
+						min = 0
+						max = 1
+						value = "[FixedPointToFloat(TopScope.ScriptValue('te_budget_expense_cum_14'))]"
+						texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds"
 						framesize = { 128 128 }
 						frame = 2
 					}
@@ -1434,7 +1462,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_religion_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
 			blockoverride "label" { text = "institution_ministry_of_religion" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_religion_share')|%1]" }
@@ -1448,7 +1476,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_science_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
 			blockoverride "label" { text = "institution_ministry_of_science" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_science_share')|%1]" }
@@ -1462,7 +1490,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_the_environment_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
 			blockoverride "label" { text = "institution_ministry_of_the_environment" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_the_environment_share')|%1]" }
@@ -1476,7 +1504,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_thought_control_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
 			blockoverride "label" { text = "institution_ministry_of_thought_control" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_thought_control_share')|%1]" }
@@ -1490,7 +1518,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_urban_planning_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
 			blockoverride "label" { text = "institution_ministry_of_urban_planning" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_urban_planning_share')|%1]" }
@@ -1504,7 +1532,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_ministry_of_war_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
 			blockoverride "label" { text = "institution_ministry_of_war" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_ministry_of_war_share')|%1]" }
@@ -1518,7 +1546,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_national_bank_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
 			blockoverride "label" { text = "institution_national_bank" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_national_bank_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_national_bank_share')|%1]" }
@@ -1532,7 +1560,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_police_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
 			blockoverride "label" { text = "institution_police" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_police_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_police_share')|%1]" }
@@ -1546,7 +1574,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_schools_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
 			blockoverride "label" { text = "institution_schools" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_schools_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_schools_share')|%1]" }
@@ -1560,7 +1588,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_social_security_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
 			blockoverride "label" { text = "institution_social_security" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_social_security_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_social_security_share')|%1]" }
@@ -1574,7 +1602,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_institution_workplace_safety_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" }
 			blockoverride "label" { text = "institution_workplace_safety" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_institution_workplace_safety_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_institution_workplace_safety_share')|%1]" }
@@ -1588,7 +1616,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_administration_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
 			blockoverride "label" { text = "te_budget_chart_administration" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_administration_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_administration_share')|%1]" }
@@ -1602,7 +1630,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_military_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_military_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_military" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_military_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_military_share')|%1]" }
@@ -1626,7 +1654,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_army_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_army_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_army" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_army_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_army_share')|%1]" }
@@ -1650,7 +1678,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_wages_army_tt"
 			blockoverride "indent" { size = { 28 1 } }
 			blockoverride "label_width" { minimumsize = { 263 28 } maximumsize = { 263 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
 			blockoverride "label" { text = "te_budget_chart_wages" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_army_wages_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_army_wages_share')|%1]" }
@@ -1664,7 +1692,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_materials_tt"
 			blockoverride "indent" { size = { 28 1 } }
 			blockoverride "label_width" { minimumsize = { 263 28 } maximumsize = { 263 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
 			blockoverride "label" { text = "te_budget_chart_materials" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_army_materials_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_army_materials_share')|%1]" }
@@ -1678,7 +1706,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_navy_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_navy_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_navy" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_navy_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_navy_share')|%1]" }
@@ -1702,7 +1730,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_wages_navy_tt"
 			blockoverride "indent" { size = { 28 1 } }
 			blockoverride "label_width" { minimumsize = { 263 28 } maximumsize = { 263 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
 			blockoverride "label" { text = "te_budget_chart_wages" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_navy_wages_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_navy_wages_share')|%1]" }
@@ -1716,7 +1744,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_materials_tt"
 			blockoverride "indent" { size = { 28 1 } }
 			blockoverride "label_width" { minimumsize = { 263 28 } maximumsize = { 263 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
 			blockoverride "label" { text = "te_budget_chart_materials" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_navy_materials_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_navy_materials_share')|%1]" }
@@ -1730,7 +1758,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_military_adjustment_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
 			blockoverride "label" { text = "te_budget_chart_military_adjustment" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_military_adjustment_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_military_adjustment_share')|%1]" }
@@ -1744,7 +1772,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_shipping_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_shipping_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_shipping" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_shipping_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_shipping_share')|%1]" }
@@ -1768,7 +1796,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_supply_construction_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
 			blockoverride "label" { text = "te_budget_chart_supply_construction" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_supply_construction_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_supply_construction_share')|%1]" }
@@ -1782,7 +1810,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_supply_maintenance_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
 			blockoverride "label" { text = "te_budget_chart_supply_maintenance" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_supply_maintenance_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_supply_maintenance_share')|%1]" }
@@ -1796,7 +1824,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_port_connections_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
 			blockoverride "label" { text = "te_budget_chart_port_connections" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_port_connections_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_port_connections_share')|%1]" }
@@ -1810,7 +1838,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_programmes_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_programmes_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_programmes" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_programmes_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_programmes_share')|%1]" }
@@ -1834,7 +1862,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_banking_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_banking" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_banking_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_banking_share')|%1]" }
@@ -1848,7 +1876,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_covert_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_covert" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_covert_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_covert_share')|%1]" }
@@ -1862,7 +1890,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_culture_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_culture" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_culture_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_culture_share')|%1]" }
@@ -1876,7 +1904,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_colonial_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_colonial" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_colonial_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_colonial_share')|%1]" }
@@ -1890,7 +1918,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_un_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_un" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_un_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_un_share')|%1]" }
@@ -1904,7 +1932,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_nuclear_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_nuclear" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_nuclear_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_nuclear_share')|%1]" }
@@ -1918,7 +1946,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_nuclear_taboo_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_nuclear_taboo" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_nuclear_taboo_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_nuclear_taboo_share')|%1]" }
@@ -1932,7 +1960,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_space_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_space" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_space_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_space_share')|%1]" }
@@ -1946,7 +1974,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_drugs_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_drugs" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_drugs_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_drugs_share')|%1]" }
@@ -1960,7 +1988,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_family_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_family" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_family_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_family_share')|%1]" }
@@ -1974,7 +2002,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_pensions_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_pensions" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_pensions_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_pensions_share')|%1]" }
@@ -1988,7 +2016,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_climate_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_climate" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_climate_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_climate_share')|%1]" }
@@ -2002,7 +2030,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_energy_industry_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_energy_industry" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_energy_industry_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_energy_industry_share')|%1]" }
@@ -2016,7 +2044,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_source_expense_privileges_tt"
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
 			blockoverride "label" { text = "te_budget_chart_source_expense_privileges" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_privileges_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_privileges_share')|%1]" }
@@ -2030,7 +2058,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_group_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_diplomacy_open'), '(float)0', '(float)1')]" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_technocratic.dds" alpha = "[Select_float(GetVariableSystem.Exists('te_budget_expense_diplomacy_open'), '(float)0', '(float)1')]" }
 			blockoverride "label" { text = "te_budget_chart_diplomacy_expense" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_diplomacy_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_diplomacy_share')|%1]" }
@@ -2053,7 +2081,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_religious.dds" }
 			blockoverride "label" { text = "BUDGET_DIPLOMATIC_PACTS" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_pacts_cached_amount')|D]" using = diplomatic_pacts_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_pacts_share')|%1]" }
@@ -2066,7 +2094,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 14 1 } }
 			blockoverride "label_width" { minimumsize = { 277 28 } maximumsize = { 277 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_socialist.dds" }
 			blockoverride "label" { text = "BUDGET_TREATIES" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_treaties_cached_amount')|D]" using = treaty_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_treaties_share')|%1]" }
@@ -2080,7 +2108,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_civil_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_military_junta.dds" }
 			blockoverride "label" { text = "te_budget_chart_civil" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_civil_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_civil_share')|%1]" }
@@ -2094,7 +2122,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_construction_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_constitutional.dds" }
 			blockoverride "label" { text = "BUDGET_CONSTRUCTION_GOODS" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_construction_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_construction_share')|%1]" }
@@ -2107,7 +2135,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_communist.dds" }
 			blockoverride "label" { text = "BUDGET_WELFARE_PAYMENTS" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_welfare_cached_amount')|D]" using = welfare_payments_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_welfare_share')|%1]" }
@@ -2120,7 +2148,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_liberal.dds" }
 			blockoverride "label" { text = "BUDGET_SUBSIDIES" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_subsidies_cached_amount')|D]" using = subsidies_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_subsidies_share')|%1]" }
@@ -2133,7 +2161,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_reactionary.dds" }
 			blockoverride "label" { text = "BUDGET_SUBVENTIONS" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_subventions_cached_amount')|D]" using = subventions_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_subventions_share')|%1]" }
@@ -2146,7 +2174,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corporatist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_developmentalist_junta.dds" }
 			blockoverride "label" { text = "LOSSES_FROM_GOVERNMENT_SHARES" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_government_losses_cached_amount')|D]" using = government_share_losses_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_government_losses_share')|%1]" }
@@ -2159,7 +2187,7 @@ types te_budget_generated_charts {
 		te_budget_chart_row = {
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_anarchist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_corpocratic.dds" }
 			blockoverride "label" { text = "BUDGET_INTEREST" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_interest_cached_amount')|D]" using = interest_expense_tooltip_with_graph }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_interest_share')|%1]" }
@@ -2173,7 +2201,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_additional_expense_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_other.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_fascist.dds" }
 			blockoverride "label" { text = "te_budget_chart_additional_expense" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_additional_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_additional_share')|%1]" }
@@ -2187,7 +2215,7 @@ types te_budget_generated_charts {
 			tooltip = "te_budget_chart_other_expense_tt"
 			blockoverride "indent" { size = { 0 1 } }
 			blockoverride "label_width" { minimumsize = { 291 28 } maximumsize = { 291 -1 } }
-			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_royalist_absolutist.dds" }
+			blockoverride "swatch" { texture = "gfx/interface/journal_entry_widgets/ch_model_pie/ch_pie_republican.dds" }
 			blockoverride "label" { text = "te_budget_chart_other_expense" }
 			blockoverride "amount" { raw_text = "@money![TopScope.ScriptValue('te_budget_expense_other_cached_amount')|D]" }
 			blockoverride "share" { raw_text = "[TopScope.ScriptValue('te_budget_expense_other_share')|%1]" }

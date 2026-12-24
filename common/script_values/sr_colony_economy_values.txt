@@ -1,0 +1,64 @@
+﻿# ============================================================================
+# SOLAR SYSTEM COLONIZATION — the colony economy: the numbers
+# ============================================================================
+# Design: docs/superpowers/specs/2026-12-24-solar-expansion-design.md § A. Simple
+# and full colonies only, and only while te_solar_expansion_on
+# (sr_site_triggers.txt). The per-world values that read these are generated
+# (sr_sites_generated.txt, "The colony economy"); the effects are in
+# sr_colony_economy_effects.txt. First guesses, to tune in play.
+# ============================================================================
+
+# ---- Local industry ---------------------------------------------------------------
+# Self-sufficiency is a colony's local industry over its people. Its focus sets
+# where that heads.
+sr_econ_target_self = { value = 1 }
+sr_econ_target_balanced = { value = 0.7 }
+sr_econ_target_export = { value = 0.4 }
+# The share of the gap closed a month (half of it in under six years), and what
+# water at the site and the holder's Molecular Assemblers add to that pace.
+sr_econ_pace = { value = 0.01 }
+sr_econ_pace_water = { value = 0.5 }
+sr_econ_pace_tech = { value = 0.5 }
+# A colony already peopled when the economy first runs: the share of it born there.
+sr_econ_first_native = { value = 0.5 }
+
+# ---- Trade with Earth ---------------------------------------------------------------
+# Pounds a week a worker's exports are worth on Earth at no self-sufficiency; a
+# fully self-sufficient colony works for itself and ships a tenth of that.
+sr_econ_export_per_worker = { value = 6.4 }
+sr_econ_export_kept = { value = -0.9 }
+# What a month of transit takes off that, and the least that is left.
+sr_econ_freight_per_month = { value = -0.02 }
+sr_econ_freight_least = { value = 0.3 }
+# Under this freight a colony costs more to feed than its exports bring, so the AI
+# has it look after itself: 20 Launch Capacity at 200 a thousand people is 4 a
+# person, against 6.4 x 0.9 x the freight.
+sr_econ_ai_self_freight = { value = 0.7 }
+
+# ---- Living standard ----------------------------------------------------------------
+sr_econ_living_base = { value = 12 }
+sr_econ_living_per_suff = { value = 6 }
+sr_econ_living_culture_max = { value = 3 }
+# Taken off a colony that makes nothing of its own while no ship reaches it.
+sr_econ_living_cut_off = { value = 25 }
+
+# ---- Births and deaths, per 1,000 people a year, at a living standard of 15 --------
+# 32 less 8 is the 0.2% a month every colony grew by before.
+sr_econ_births = { value = 32 }
+sr_econ_births_per_living = { value = 0.4 }
+sr_econ_deaths = { value = 8 }
+sr_econ_deaths_per_living = { value = -0.8 }
+# More deaths a point of living standard under 10; and the least there are.
+sr_econ_deaths_want = { value = 3 }
+sr_econ_deaths_least = { value = 2 }
+
+# ---- Autonomy, in points a month ----------------------------------------------------
+# A colony whose people were all born there; a point of living standard past 15.
+sr_aut_native_born = { value = 0.15 }
+sr_aut_per_living = { value = -0.02 }
+
+# ---- What our colonies' exports pay us a week, as last stored (country scope) -------
+sr_econ_exports_now = {
+	value = 0
+	if = { limit = { has_variable = sr_econ_exports } value = var:sr_econ_exports }
+}

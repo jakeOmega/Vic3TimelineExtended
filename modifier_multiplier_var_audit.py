@@ -187,7 +187,14 @@ def _blocks(clean: str, starts: list[int]) -> list[_Block]:
 
 def _ancestors(pos: int, blocks: list[_Block]) -> list[_Block]:
     """Blocks enclosing `pos`, outermost first."""
-    return [b for b in blocks if b.start <= pos < b.end]
+    found = []
+    # Back from the last block opened by `pos` (they are ordered by start) to a top-level one that holds it.
+    for i in range(bisect_right(blocks, pos, key=lambda b: b.start) - 1, -1, -1):
+        if pos < blocks[i].end:
+            found.append(blocks[i])
+            if blocks[i].depth == 0:
+                break
+    return found[::-1]
 
 
 def _exclusive_branch(add_pos: int, rem_pos: int, blocks: list[_Block]) -> _Block | None:

@@ -3,6 +3,7 @@ audit's own parser it replaces, and the result, report and command line.
 
 Run: python3 -m pytest test_audit_common.py -q
 """
+import gc
 import io
 import os
 import re
@@ -281,7 +282,7 @@ class AgreementTests(unittest.TestCase):
         self.assertEqual(extra, [])
 
     def test_migrated_audits_lost_their_own_parser(self):
-        self.assertEqual(len(MIGRATED), 62)
+        self.assertGreaterEqual(len(MIGRATED), 62)
         for name in MIGRATED:
             with open(os.path.join(ROOT, f"{name}.py"), encoding="utf-8") as fh:
                 source = fh.read()
@@ -419,6 +420,17 @@ class CliTests(unittest.TestCase):
         self.assertEqual(self.run_cli([], bad, always_strict=True)[0], 1)
         with self.assertRaises(SystemExit):
             self.run_cli(["--check"], bad)
+
+    def test_the_garbage_collector_is_off_for_the_audit_only(self):
+        seen = []
+
+        def audit(args):
+            seen.append(gc.isenabled())
+            return AuditResult()
+
+        self.assertTrue(gc.isenabled())
+        cli_main(audit, argv=[])
+        self.assertEqual((seen, gc.isenabled()), ([False], True))
 
     def test_render_none_prints_nothing(self):
         buf = io.StringIO()

@@ -1,7 +1,7 @@
 # Empires, spies, rockets and expected living standards
 
 Where four of the main mod's systems start in 1946. The script is `common/scripted_effects/te_late_start_systems.txt`,
-sent from `common/on_actions/zz_te_late_start_on_actions.txt`. Nothing here has been tried in the game yet.
+sent from `common/on_actions/zz_te_late_start_on_actions.txt`. Played since the seventh test game.
 
 An entry opens some days into the game, so what belongs to an entry waits for the first monthly pulse that finds it,
 and a variable on the country keeps it to once.
@@ -15,12 +15,21 @@ The Colonial Empire entry opens for whoever has Decolonization and a colony. Onl
 | Netherlands | 30 | Indonesia declared independence in August 1945 |
 | France | 40 | Indochina, Syria and Lebanon were going, and Algeria had risen in May 1945 |
 | Britain | 45 | India was promised self-government, but the rest of the empire was quiet |
-| United States | 50, the main mod's own | The Philippines had a date for independence |
+| United States | 50, the main mod's own | The Philippines had a date for independence. Its other territories weren't looking for a way out [10]: +1 a month until Hawaii's statehood in August 1959 (`te_late_start_territories`) |
 
-Stability falls at most 1.5 a month, and an empire with many colonies that accept its rule little falls at that speed.
-So by the arithmetic the Dutch empire breaks up from about autumn 1947, the French and the British in 1948, each losing a
-few colonies over some years. The ten years' pause after a collapse then puts the next wave at about 1960. A
-player who invests can do better.
+Stability moves at most 1.5 a month. In the nineteenth test game (to January 1954) Britain's rose to 83 by 1949, and the
+Dutch and French bars stood near their start until then. The American one sank to 26 by 1948, since people in Hawaii, Puerto
+Rico and the Ryukyus have few rights. Hawaii rose in February 1949, and the empire fell apart in February 1951. Both
+times every other empire lost stability too, and the French one collapsed that October, freeing Volta, Algeria and Mali by
+March 1952. So the American territories are held, which should hold the rest.
+
+The AI doesn't press the main mod's button to free a colony before 1956 (`te_ai_may_free_whole_empire`): Belgium gave up the
+Congo with it within weeks of getting the entry. Its events still can, and so can a colony's own declaration below 40.
+
+Until 1956 an AI empire's stability doesn't fall under 20 either (`colonial_stability_drift_floor`), so none falls apart
+whole. In the twenty-first test game (to January 1948) France's fell from 31 to 17 during 1947 and would have reached 0 in early 1949:
+the United States and Britain had not spoken up for the empires, as they did in the twentieth, and the French AI had dropped
+its assimilation program for want of authority or bureaucracy. A player's empire can still fall at any time.
 
 Belgium, Portugal and Spain don't get the technology. From 50 they would collapse in 1948 too, and the Congo
 went in 1960 and Portugal's colonies in 1975. Their entry opens when they research it.
@@ -93,3 +102,4 @@ expectations turn radical, or to the Trade Unions and the Petty Bourgeoisie.
 7. Wikipedia, V-2 rocket: https://en.wikipedia.org/wiki/V-2, and Spaceflight before 1951: https://en.wikipedia.org/wiki/Spaceflight_before_1951
 8. Wikipedia, German influence on Soviet rocketry: https://en.wikipedia.org/wiki/German_influence_on_Soviet_rocketry
 9. Incomes: Maddison Project Database 2020: https://github.com/owid/owid-datasets/tree/master/datasets/Maddison%20Project%20Database%202020%20(Bolt%20and%20van%20Zanden%20(2020))
+10. Hawaii's vote of 1940, two in three for statehood: Densho Encyclopedia, https://encyclopedia.densho.org/Hawai'i%20statehood/

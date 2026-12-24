@@ -1787,6 +1787,8 @@ sr_disp_loc_inbound_ours_mercury = {
 sr_disp_loc_worlds_mercury = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_mercury ?= this } add = 1 }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } add = 1 }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } add = 1 }
 }
 sr_disp_fc_tier_mercury = {
 	value = 0
@@ -1834,6 +1836,8 @@ sr_disp_loc_inbound_ours_venus = {
 sr_disp_loc_worlds_venus = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_venus ?= this } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } add = 1 }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } add = 1 }
 }
 sr_disp_fc_tier_venus = {
 	value = 0
@@ -2223,6 +2227,7 @@ sr_disp_loc_worlds_saturn = {
 	if = { limit = { global_var:sr_site_holder_rhea ?= this } add = 1 }
 	if = { limit = { global_var:sr_site_holder_mimas ?= this } add = 1 }
 	if = { limit = { global_var:sr_site_holder_iapetus ?= this } add = 1 }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } add = 1 }
 }
 sr_disp_fc_tier_saturn = {
 	value = 0
@@ -2589,17 +2594,17 @@ sr_disp_loc_status_earth = {
 sr_disp_loc_status_mercury = {
 	value = 0
 	if = { limit = { has_global_variable = sr_loc_battle_mercury global_var:sr_loc_battle_mercury >= { value = te_history_month_index subtract = 1 } } value = 1 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_blockaded_mercury NOT = { has_global_variable = sr_site_interdicted_mercury } } } } value = 2 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_interdicted_mercury } } } value = 4 }
-	else_if = { limit = { has_variable = sr_fl_at_mercury OR = { AND = { has_global_variable = sr_site_blockaded_mercury global_var:sr_site_holder_mercury ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_blockaded_mercury NOT = { has_global_variable = sr_site_interdicted_mercury } } AND = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_blockaded_caloris NOT = { has_global_variable = sr_site_interdicted_caloris } } AND = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_blockaded_rachmaninoff NOT = { has_global_variable = sr_site_interdicted_rachmaninoff } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_mercury ?= this has_global_variable = sr_site_interdicted_mercury } AND = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_interdicted_caloris } AND = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_interdicted_rachmaninoff } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_mercury OR = { AND = { has_global_variable = sr_site_blockaded_mercury global_var:sr_site_holder_mercury ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_caloris global_var:sr_site_holder_caloris ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_rachmaninoff global_var:sr_site_holder_rachmaninoff ?= { has_war_with = prev } } } } value = 3 }
 	else_if = { limit = { has_variable_list = sr_icpt_mercury any_in_list = { variable = sr_icpt_mercury is_country_alive = yes } } value = 5 }
 }
 sr_disp_loc_status_venus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_loc_battle_venus global_var:sr_loc_battle_venus >= { value = te_history_month_index subtract = 1 } } value = 1 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_blockaded_venus NOT = { has_global_variable = sr_site_interdicted_venus } } } } value = 2 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_interdicted_venus } } } value = 4 }
-	else_if = { limit = { has_variable = sr_fl_at_venus OR = { AND = { has_global_variable = sr_site_blockaded_venus global_var:sr_site_holder_venus ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_blockaded_venus NOT = { has_global_variable = sr_site_interdicted_venus } } AND = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_blockaded_maat_mons NOT = { has_global_variable = sr_site_interdicted_maat_mons } } AND = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_blockaded_maxwell_montes NOT = { has_global_variable = sr_site_interdicted_maxwell_montes } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_venus ?= this has_global_variable = sr_site_interdicted_venus } AND = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_interdicted_maat_mons } AND = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_interdicted_maxwell_montes } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_venus OR = { AND = { has_global_variable = sr_site_blockaded_venus global_var:sr_site_holder_venus ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_maat_mons global_var:sr_site_holder_maat_mons ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_maxwell_montes global_var:sr_site_holder_maxwell_montes ?= { has_war_with = prev } } } } value = 3 }
 	else_if = { limit = { has_variable_list = sr_icpt_venus any_in_list = { variable = sr_icpt_venus is_country_alive = yes } } value = 5 }
 }
 sr_disp_loc_status_mars = {
@@ -2661,9 +2666,9 @@ sr_disp_loc_status_jupiter = {
 sr_disp_loc_status_saturn = {
 	value = 0
 	if = { limit = { has_global_variable = sr_loc_battle_saturn global_var:sr_loc_battle_saturn >= { value = te_history_month_index subtract = 1 } } value = 1 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_blockaded_titan NOT = { has_global_variable = sr_site_interdicted_titan } } AND = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_blockaded_enceladus NOT = { has_global_variable = sr_site_interdicted_enceladus } } AND = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_blockaded_rhea NOT = { has_global_variable = sr_site_interdicted_rhea } } AND = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_blockaded_mimas NOT = { has_global_variable = sr_site_interdicted_mimas } } AND = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_blockaded_iapetus NOT = { has_global_variable = sr_site_interdicted_iapetus } } } } value = 2 }
-	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_interdicted_titan } AND = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_interdicted_enceladus } AND = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_interdicted_rhea } AND = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_interdicted_mimas } AND = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_interdicted_iapetus } } } value = 4 }
-	else_if = { limit = { has_variable = sr_fl_at_saturn OR = { AND = { has_global_variable = sr_site_blockaded_titan global_var:sr_site_holder_titan ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_enceladus global_var:sr_site_holder_enceladus ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_rhea global_var:sr_site_holder_rhea ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_mimas global_var:sr_site_holder_mimas ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_iapetus global_var:sr_site_holder_iapetus ?= { has_war_with = prev } } } } value = 3 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_blockaded_titan NOT = { has_global_variable = sr_site_interdicted_titan } } AND = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_blockaded_enceladus NOT = { has_global_variable = sr_site_interdicted_enceladus } } AND = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_blockaded_rhea NOT = { has_global_variable = sr_site_interdicted_rhea } } AND = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_blockaded_mimas NOT = { has_global_variable = sr_site_interdicted_mimas } } AND = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_blockaded_iapetus NOT = { has_global_variable = sr_site_interdicted_iapetus } } AND = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_blockaded_kraken_mare NOT = { has_global_variable = sr_site_interdicted_kraken_mare } } } } value = 2 }
+	else_if = { limit = { OR = { AND = { global_var:sr_site_holder_titan ?= this has_global_variable = sr_site_interdicted_titan } AND = { global_var:sr_site_holder_enceladus ?= this has_global_variable = sr_site_interdicted_enceladus } AND = { global_var:sr_site_holder_rhea ?= this has_global_variable = sr_site_interdicted_rhea } AND = { global_var:sr_site_holder_mimas ?= this has_global_variable = sr_site_interdicted_mimas } AND = { global_var:sr_site_holder_iapetus ?= this has_global_variable = sr_site_interdicted_iapetus } AND = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_interdicted_kraken_mare } } } value = 4 }
+	else_if = { limit = { has_variable = sr_fl_at_saturn OR = { AND = { has_global_variable = sr_site_blockaded_titan global_var:sr_site_holder_titan ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_enceladus global_var:sr_site_holder_enceladus ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_rhea global_var:sr_site_holder_rhea ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_mimas global_var:sr_site_holder_mimas ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_iapetus global_var:sr_site_holder_iapetus ?= { has_war_with = prev } } AND = { has_global_variable = sr_site_blockaded_kraken_mare global_var:sr_site_holder_kraken_mare ?= { has_war_with = prev } } } } value = 3 }
 	else_if = { limit = { has_variable_list = sr_icpt_saturn any_in_list = { variable = sr_icpt_saturn is_country_alive = yes } } value = 5 }
 }
 sr_disp_loc_status_uranus = {
@@ -3362,6 +3367,86 @@ sr_disp_def_occupier_imbrium = {
 	value = 0
 	if = { limit = { has_global_variable = sr_site_occupier_imbrium has_variable = sr_ss_occ_imbrium } value = 1 }
 }
+sr_disp_def_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } value = 1 }
+}
+sr_disp_def_integrity_caloris = { value = sr_site_integrity_value_caloris floor = yes }
+sr_disp_def_status_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_caloris } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_under_assault_caloris global_var:sr_site_under_assault_caloris >= { value = te_history_month_index subtract = 1 } } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_interdicted_caloris } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_caloris } value = 1 }
+}
+sr_disp_def_occupier_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_caloris has_variable = sr_ss_occ_caloris } value = 1 }
+}
+sr_disp_def_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = 1 }
+}
+sr_disp_def_integrity_rachmaninoff = { value = sr_site_integrity_value_rachmaninoff floor = yes }
+sr_disp_def_status_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_rachmaninoff } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_under_assault_rachmaninoff global_var:sr_site_under_assault_rachmaninoff >= { value = te_history_month_index subtract = 1 } } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_interdicted_rachmaninoff } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_rachmaninoff } value = 1 }
+}
+sr_disp_def_occupier_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_rachmaninoff has_variable = sr_ss_occ_rachmaninoff } value = 1 }
+}
+sr_disp_def_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = 1 }
+}
+sr_disp_def_integrity_maat_mons = { value = sr_site_integrity_value_maat_mons floor = yes }
+sr_disp_def_status_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maat_mons } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_under_assault_maat_mons global_var:sr_site_under_assault_maat_mons >= { value = te_history_month_index subtract = 1 } } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_interdicted_maat_mons } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_maat_mons } value = 1 }
+}
+sr_disp_def_occupier_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maat_mons has_variable = sr_ss_occ_maat_mons } value = 1 }
+}
+sr_disp_def_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = 1 }
+}
+sr_disp_def_integrity_maxwell_montes = { value = sr_site_integrity_value_maxwell_montes floor = yes }
+sr_disp_def_status_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maxwell_montes } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_under_assault_maxwell_montes global_var:sr_site_under_assault_maxwell_montes >= { value = te_history_month_index subtract = 1 } } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_interdicted_maxwell_montes } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_maxwell_montes } value = 1 }
+}
+sr_disp_def_occupier_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_maxwell_montes has_variable = sr_ss_occ_maxwell_montes } value = 1 }
+}
+sr_disp_def_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = 1 }
+}
+sr_disp_def_integrity_kraken_mare = { value = sr_site_integrity_value_kraken_mare floor = yes }
+sr_disp_def_status_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_kraken_mare } value = 3 }
+	else_if = { limit = { has_global_variable = sr_site_under_assault_kraken_mare global_var:sr_site_under_assault_kraken_mare >= { value = te_history_month_index subtract = 1 } } value = 2 }
+	else_if = { limit = { has_global_variable = sr_site_interdicted_kraken_mare } value = 4 }
+	else_if = { limit = { has_global_variable = sr_site_blockaded_kraken_mare } value = 1 }
+}
+sr_disp_def_occupier_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_site_occupier_kraken_mare has_variable = sr_ss_occ_kraken_mare } value = 1 }
+}
 
 # The Land popup's Garrison cell, per world: 1 while it is ours and its garrison
 # order waits for marines (sr_site_garrison_due_<key>).
@@ -3405,6 +3490,11 @@ sr_disp_ld_due_tranquility = { value = 0 if = { limit = { global_var:sr_site_hol
 sr_disp_ld_due_marius_hills = { value = 0 if = { limit = { global_var:sr_site_holder_marius_hills ?= this has_global_variable = sr_site_garrison_due_marius_hills } value = 1 } }
 sr_disp_ld_due_daedalus = { value = 0 if = { limit = { global_var:sr_site_holder_daedalus ?= this has_global_variable = sr_site_garrison_due_daedalus } value = 1 } }
 sr_disp_ld_due_imbrium = { value = 0 if = { limit = { global_var:sr_site_holder_imbrium ?= this has_global_variable = sr_site_garrison_due_imbrium } value = 1 } }
+sr_disp_ld_due_caloris = { value = 0 if = { limit = { global_var:sr_site_holder_caloris ?= this has_global_variable = sr_site_garrison_due_caloris } value = 1 } }
+sr_disp_ld_due_rachmaninoff = { value = 0 if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this has_global_variable = sr_site_garrison_due_rachmaninoff } value = 1 } }
+sr_disp_ld_due_maat_mons = { value = 0 if = { limit = { global_var:sr_site_holder_maat_mons ?= this has_global_variable = sr_site_garrison_due_maat_mons } value = 1 } }
+sr_disp_ld_due_maxwell_montes = { value = 0 if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this has_global_variable = sr_site_garrison_due_maxwell_montes } value = 1 } }
+sr_disp_ld_due_kraken_mare = { value = 0 if = { limit = { global_var:sr_site_holder_kraken_mare ?= this has_global_variable = sr_site_garrison_due_kraken_mare } value = 1 } }
 
 # Each slot's target world (the target button's hover): its Defences, a
 # range low-high (exact when surveyed or ours), integrity and marines; on the
@@ -3451,6 +3541,11 @@ sr_disp_fl_1_tgt_def = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_1_tgt_integrity = {
 	value = 0
@@ -3494,6 +3589,11 @@ sr_disp_fl_1_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_1_tgt_marines = {
 	value = 0
@@ -3537,6 +3637,11 @@ sr_disp_fl_1_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_1_tgt_need = {
 	value = 0
@@ -3580,6 +3685,11 @@ sr_disp_fl_1_tgt_need = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_1_tgt_dead = {
 	value = 0
@@ -3623,6 +3733,11 @@ sr_disp_fl_1_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_1_target var:sr_fl_1_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_1_tgt_def_low = {
@@ -3676,6 +3791,11 @@ sr_disp_fl_2_tgt_def = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_2_tgt_integrity = {
 	value = 0
@@ -3719,6 +3839,11 @@ sr_disp_fl_2_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_2_tgt_marines = {
 	value = 0
@@ -3762,6 +3887,11 @@ sr_disp_fl_2_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_2_tgt_need = {
 	value = 0
@@ -3805,6 +3935,11 @@ sr_disp_fl_2_tgt_need = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_2_tgt_dead = {
 	value = 0
@@ -3848,6 +3983,11 @@ sr_disp_fl_2_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_2_target var:sr_fl_2_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_2_tgt_def_low = {
@@ -3901,6 +4041,11 @@ sr_disp_fl_3_tgt_def = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_3_tgt_integrity = {
 	value = 0
@@ -3944,6 +4089,11 @@ sr_disp_fl_3_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_3_tgt_marines = {
 	value = 0
@@ -3987,6 +4137,11 @@ sr_disp_fl_3_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_3_tgt_need = {
 	value = 0
@@ -4030,6 +4185,11 @@ sr_disp_fl_3_tgt_need = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_3_tgt_dead = {
 	value = 0
@@ -4073,6 +4233,11 @@ sr_disp_fl_3_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_3_target var:sr_fl_3_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_3_tgt_def_low = {
@@ -4126,6 +4291,11 @@ sr_disp_fl_4_tgt_def = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_4_tgt_integrity = {
 	value = 0
@@ -4169,6 +4339,11 @@ sr_disp_fl_4_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_4_tgt_marines = {
 	value = 0
@@ -4212,6 +4387,11 @@ sr_disp_fl_4_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_4_tgt_need = {
 	value = 0
@@ -4255,6 +4435,11 @@ sr_disp_fl_4_tgt_need = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_4_tgt_dead = {
 	value = 0
@@ -4298,6 +4483,11 @@ sr_disp_fl_4_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_4_target var:sr_fl_4_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_4_tgt_def_low = {
@@ -4351,6 +4541,11 @@ sr_disp_fl_5_tgt_def = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_5_tgt_integrity = {
 	value = 0
@@ -4394,6 +4589,11 @@ sr_disp_fl_5_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_5_tgt_marines = {
 	value = 0
@@ -4437,6 +4637,11 @@ sr_disp_fl_5_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_5_tgt_need = {
 	value = 0
@@ -4480,6 +4685,11 @@ sr_disp_fl_5_tgt_need = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_5_tgt_dead = {
 	value = 0
@@ -4523,6 +4733,11 @@ sr_disp_fl_5_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_5_target var:sr_fl_5_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_5_tgt_def_low = {
@@ -4576,6 +4791,11 @@ sr_disp_fl_6_tgt_def = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_6_tgt_integrity = {
 	value = 0
@@ -4619,6 +4839,11 @@ sr_disp_fl_6_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_6_tgt_marines = {
 	value = 0
@@ -4662,6 +4887,11 @@ sr_disp_fl_6_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_6_tgt_need = {
 	value = 0
@@ -4705,6 +4935,11 @@ sr_disp_fl_6_tgt_need = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_6_tgt_dead = {
 	value = 0
@@ -4748,6 +4983,11 @@ sr_disp_fl_6_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_6_target var:sr_fl_6_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_6_tgt_def_low = {
@@ -4801,6 +5041,11 @@ sr_disp_fl_7_tgt_def = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_7_tgt_integrity = {
 	value = 0
@@ -4844,6 +5089,11 @@ sr_disp_fl_7_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_7_tgt_marines = {
 	value = 0
@@ -4887,6 +5137,11 @@ sr_disp_fl_7_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_7_tgt_need = {
 	value = 0
@@ -4930,6 +5185,11 @@ sr_disp_fl_7_tgt_need = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_7_tgt_dead = {
 	value = 0
@@ -4973,6 +5233,11 @@ sr_disp_fl_7_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_7_target var:sr_fl_7_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_7_tgt_def_low = {
@@ -5026,6 +5291,11 @@ sr_disp_fl_8_tgt_def = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_8_tgt_integrity = {
 	value = 0
@@ -5069,6 +5339,11 @@ sr_disp_fl_8_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_8_tgt_marines = {
 	value = 0
@@ -5112,6 +5387,11 @@ sr_disp_fl_8_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_8_tgt_need = {
 	value = 0
@@ -5155,6 +5435,11 @@ sr_disp_fl_8_tgt_need = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_8_tgt_dead = {
 	value = 0
@@ -5198,6 +5483,11 @@ sr_disp_fl_8_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_8_target var:sr_fl_8_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_8_tgt_def_low = {
@@ -5251,6 +5541,11 @@ sr_disp_fl_9_tgt_def = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_def_shared_levels_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_def_shared_levels_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_def_shared_levels_imbrium }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 41 } value = sr_site_def_shared_levels_caloris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 42 } value = sr_site_def_shared_levels_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 43 } value = sr_site_def_shared_levels_maat_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 44 } value = sr_site_def_shared_levels_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 45 } value = sr_site_def_shared_levels_kraken_mare }
 }
 sr_disp_fl_9_tgt_integrity = {
 	value = 0
@@ -5294,6 +5589,11 @@ sr_disp_fl_9_tgt_integrity = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_disp_def_integrity_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_disp_def_integrity_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_disp_def_integrity_imbrium }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 41 } value = sr_disp_def_integrity_caloris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 42 } value = sr_disp_def_integrity_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 43 } value = sr_disp_def_integrity_maat_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 44 } value = sr_disp_def_integrity_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 45 } value = sr_disp_def_integrity_kraken_mare }
 }
 sr_disp_fl_9_tgt_marines = {
 	value = 0
@@ -5337,6 +5637,11 @@ sr_disp_fl_9_tgt_marines = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_shared_marines_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_shared_marines_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_shared_marines_imbrium }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 41 } value = sr_site_shared_marines_caloris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 42 } value = sr_site_shared_marines_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 43 } value = sr_site_shared_marines_maat_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 44 } value = sr_site_shared_marines_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 45 } value = sr_site_shared_marines_kraken_mare }
 }
 sr_disp_fl_9_tgt_need = {
 	value = 0
@@ -5380,6 +5685,11 @@ sr_disp_fl_9_tgt_need = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_assault_need_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_assault_need_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_assault_need_imbrium }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 41 } value = sr_site_assault_need_caloris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 42 } value = sr_site_assault_need_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 43 } value = sr_site_assault_need_maat_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 44 } value = sr_site_assault_need_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 45 } value = sr_site_assault_need_kraken_mare }
 }
 sr_disp_fl_9_tgt_dead = {
 	value = 0
@@ -5423,6 +5733,11 @@ sr_disp_fl_9_tgt_dead = {
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 38 } value = sr_site_assault_toll_marius_hills }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 39 } value = sr_site_assault_toll_daedalus }
 	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 40 } value = sr_site_assault_toll_imbrium }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 41 } value = sr_site_assault_toll_caloris }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 42 } value = sr_site_assault_toll_rachmaninoff }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 43 } value = sr_site_assault_toll_maat_mons }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 44 } value = sr_site_assault_toll_maxwell_montes }
+	if = { limit = { has_variable = sr_fl_9_target var:sr_fl_9_target = 45 } value = sr_site_assault_toll_kraken_mare }
 	divide = sr_marine_training_mult
 }
 sr_disp_fl_9_tgt_def_low = {

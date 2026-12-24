@@ -24,10 +24,11 @@ TRIGGERS = _read("common/scripted_triggers/sr_sites_generated.txt")
 
 class ColonySetsTest(unittest.TestCase):
     def test_every_world_is_in_a_set_besides_the_whole_system(self):
-        """Mercury and Venus share no panel location with another world, so only
-        the whole system's set holds them."""
+        """Mercury and Venus share a panel location, not a set, so only the whole
+        system's set holds their sites."""
         grouped = {s.key for cs in gss.COLONY_SETS if cs.key != "system" for s in cs.sites}
-        self.assertEqual({s.key for s in gss.SITES} - grouped, {"mercury", "venus"})
+        self.assertEqual({s.key for s in gss.SITES} - grouped,
+                         {"mercury", "venus", "caloris", "rachmaninoff", "maat_mons", "maxwell_montes"})
         self.assertEqual(len(next(cs for cs in gss.COLONY_SETS if cs.key == "system").sites), len(gss.SITES))
 
     def test_each_set_fires_its_event_once_a_country(self):

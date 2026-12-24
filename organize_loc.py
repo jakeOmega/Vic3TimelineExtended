@@ -380,6 +380,7 @@ def find_war_goal_keys(project_directory):
 # A script token built from literal text and `$PARAM$` placeholders, e.g.
 # `nd_tt_$VAR$_$OP$` or `nd_tt_readiness_target_$R$`.
 _TEMPLATE_TOKEN_RE = re.compile(r"[\w.\-]*(?:\$[A-Z][A-Z0-9_]*\$[\w.\-]*)+")
+_BRACE_RE = re.compile(r"[{}]")
 _PLACEHOLDER_RE = re.compile(r"\$([A-Z][A-Z0-9_]*)\$")
 # A top-level definition in a scripted effect / trigger file.
 _TOP_LEVEL_DEF_RE = re.compile(r"^([\w.\-]+)\s*=\s*\{", re.MULTILINE)
@@ -401,14 +402,13 @@ def _strip_comments(text):
 def _block_end(text, open_brace):
     """Index just past the brace that closes the one at `open_brace`."""
     depth = 0
-    for i in range(open_brace, len(text)):
-        c = text[i]
-        if c == "{":
+    for m in _BRACE_RE.finditer(text, open_brace):
+        if m.group() == "{":
             depth += 1
-        elif c == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return i + 1
+                return m.end()
     return len(text)
 
 
@@ -446,25 +446,25 @@ def find_parameterized_keys(project_directory, all_keys):
 
     # Definitions that use placeholders, with their templates and spans.
     templates_of = {}   # def name -> set of templated tokens
-    spans = []          # (path, start, end, def name) for every definition
+    spans = defaultdict(list)   # path -> (start, end, def name) for every definition in it
     for path, text in script.items():
         if not path.startswith(def_dirs):
             continue
         for m in _TOP_LEVEL_DEF_RE.finditer(text):
             name = m.group(1)
             end = _block_end(text, m.end() - 1)
-            spans.append((path, m.start(), end, name))
+            spans[path].append((m.start(), end, name))
             body = text[m.end():end]
             if "$" in body:
                 toks = {t for t in _TEMPLATE_TOKEN_RE.findall(body) if _PLACEHOLDER_RE.sub("", t)}
                 templates_of.setdefault(name, set()).update(toks)
     # Every definition that uses a placeholder, including one that only passes
     # its parameters on to another call, needs its callers' arguments.
-    param_defs = {name for path, start, end, name in spans if "$" in script[path][start:end]}
+    param_defs = {name for path, found in spans.items() for start, end, name in found if "$" in script[path][start:end]}
 
     def enclosing_def(path, pos):
-        for p, start, end, name in spans:
-            if p == path and start <= pos < end:
+        for start, end, name in spans.get(path, ()):
+            if start <= pos < end:
                 return name
         return None
 
@@ -480,16 +480,14 @@ def find_parameterized_keys(project_directory, all_keys):
             end = _block_end(text, m.end() - 1)
             inner = text[m.end():end - 1]
             # Top-level arguments only: blank out nested blocks.
-            flat, depth = [], 0
-            for c in inner:
-                if c == "{":
-                    depth += 1
-                elif c == "}":
-                    depth -= 1
-                elif depth == 0:
-                    flat.append(c)
-                    continue
+            flat, depth, pos = [], 0, 0
+            for brace in _BRACE_RE.finditer(inner):
+                flat.append(inner[pos:brace.start()] if depth == 0 else " ")
                 flat.append(" ")
+                depth += 1 if brace.group() == "{" else -1
+                pos = brace.end()
+            if depth == 0:
+                flat.append(inner[pos:])
             args = dict(_CALL_ARG_RE.findall("".join(flat)))
             caller = enclosing_def(path, m.start()) if path.startswith(def_dirs) else None
             calls[callee].append((args, caller))
@@ -1137,6 +1135,8 @@ def find_quoted_loc_args(value):
     which the `$key$` / `[X.GetKey]` patterns in the closure below never see.
     Text outside brackets is skipped, so a quoted word in prose never counts.
     """
+    if "'" not in value or "[" not in value:
+        return []
     parts, depth = [], 0
     for ch in value:
         if ch == "[":

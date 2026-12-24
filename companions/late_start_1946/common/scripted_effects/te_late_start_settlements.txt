@@ -141,6 +141,17 @@ te_late_start_partition_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		# The Haganah: some 30,000 men in May 1948 and almost 65,000 by July (Wikipedia, 1948 Palestine war). A battalion here is
+		# 5,000 men, as in data/forces. Without one Israel had no army at all in three test games, and in the twentieth Syria annexed it
+		create_military_formation = {
+			type = army
+			hq_region = sr:region_near_east
+			name = te_late_start_haganah
+			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
+		}
+		add_modifier = { name = te_late_start_gifts_from_abroad months = 120 }
+		trigger_event = { id = te_late_start.34 days = 1 }
+		trigger_event = { id = te_late_start.33 days = 30 }
 	}
 	if = {
 		limit = { exists = c:EOT }
@@ -189,6 +200,7 @@ te_late_start_one_palestine = {
 			limit = { is_subject = yes }
 			make_independent = yes
 		}
+		trigger_event = { id = te_late_start.34 days = 1 }
 	}
 }
 
@@ -305,6 +317,8 @@ te_late_start_invite_to_nato = {
 				is_subject = no
 				NOT = { c:RUS ?= { is_in_same_power_bloc = c:$TAG$ } }
 				NOT = { c:USA ?= { has_war_with = c:$TAG$ } }
+				# Italy, if the Popular Front won the vote of 1948 (te_ecw.39)
+				NOT = { has_variable = te_ecw_front_governs }
 			}
 		}
 		c:$TAG$ = {
@@ -355,6 +369,14 @@ te_late_start_american_pact = {
 	}
 }
 
+# Country scope (a dominion): its overlord can't make a colony of it
+te_late_start_statute_of_westminster = {
+	if = {
+		limit = { NOT = { has_modifier = te_late_start_statute } }
+		add_modifier = { name = te_late_start_statute months = 240 }
+	}
+}
+
 # Country scope (Newfoundland): a dominion like Canada, with the parliament it gave up in 1934
 te_late_start_newfoundland_governs_itself = {
 	custom_tooltip = te_late_start_newfoundland_dominion
@@ -363,6 +385,7 @@ te_late_start_newfoundland_governs_itself = {
 			limit = { is_subject_type = subject_type_colony }
 			change_subject_type = subject_type_dominion
 		}
+		te_late_start_statute_of_westminster = yes
 		te_enact_law_checked = { LAW = law_type:law_monarchy AS = te_enact_law }
 		te_enact_law_checked = { LAW = law_type:law_universal_suffrage AS = te_enact_law_2 }
 	}

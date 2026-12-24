@@ -1,0 +1,456 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: effects
+#  Design: docs/superpowers/specs/2026-12-24-legislature-design.md
+#
+#  Country variables:
+#    te_leg_size          the chamber's seats (the groups' sum at the count)
+#    te_leg_count_month   te_history_month_index at the count
+#    te_leg_called        an early election was called (200 days)
+#    te_leg_bill          a bill is before the chamber
+#    te_leg_whip, te_leg_stake, te_leg_deals   what was done on this bill
+#    te_leg_debated       The Long Debate has come up on this bill
+#    te_leg_reward, te_leg_loss   the staked confidence's terms, set when staked
+#  Interest-group variables:
+#    te_leg_seats, te_leg_clout   the count's
+#    te_leg_st, te_leg_base, te_leg_raw   the bill's stance and leans
+#    te_leg_sd, te_leg_ap   the side and approval in te_leg_base (the card's hover)
+#    te_leg_deal          a deal on this bill
+#
+#  EVERY ENTRY POINT HAS ROOT = THE COUNTRY (add_modifier's multiplier reads
+#  ROOT) and calls te_leg_refresh at most once: a second remove in the same
+#  effect can't see the first add, and the copies would stack.
+# ======================================================================
+
+# Country scope. The monthly pulse.
+te_leg_monthly = {
+	if = {
+		limit = { te_leg_should_sit = yes }
+		# No chamber yet, or a record whose seats are gone (a civil war's winner may
+		# inherit the size without the groups' seats; unread).
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = te_leg_size }
+					te_leg_record_is_broken = yes
+				}
+			}
+			te_leg_count = yes
+		}
+		if = {
+			limit = { enacting_any_law = yes }
+			if = {
+				limit = {
+					is_ai = yes
+					te_leg_ai_bill_in_doubt = yes
+				}
+				te_leg_ai_work_bill = yes
+			}
+			te_leg_refresh = yes
+			te_leg_roll_debate = yes
+		}
+		else_if = {
+			limit = { has_variable = te_leg_bill }
+			te_leg_clear_bill = yes
+		}
+	}
+	else_if = {
+		limit = { has_variable = te_leg_size }
+		te_leg_clear_bill = yes
+		te_leg_clear_chamber = yes
+		# The switch is off: nothing of the feature stays. Where elections ended, what
+		# was earned or lost runs its course.
+		if = {
+			limit = { te_leg_on = no }
+			te_leg_clear_timed = yes
+		}
+	}
+}
+
+# Country scope. The count (the monthly pulse for a country with no chamber,
+# te_legislature_events.1 ten days after an election).
+te_leg_count = {
+	# The largest party's groups under First Past the Post. Ranked here: the
+	# amendment's own marks are monthly and set with or without it.
+	if = {
+		limit = { te_fptp_in_force = yes }
+		ordered_active_party = {
+			limit = { NOT = { is_party_type = revolutionary_party } }
+			order_by = te_fptp_party_clout
+			max = 1
+			every_member = { set_variable = te_leg_winner }
+		}
+	}
+	# Newton from 100: ten steps reach the cube root of any population.
+	set_variable = { name = te_leg_root value = 100 }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_root value = te_leg_root_step }
+	set_variable = { name = te_leg_target value = te_leg_target_size }
+	set_variable = { name = te_leg_weight value = te_leg_total_weight }
+	every_interest_group = {
+		set_variable = { name = te_leg_seats value = te_leg_seats_won }
+		set_variable = { name = te_leg_clout value = ig_clout }
+	}
+	set_variable = { name = te_leg_size value = te_leg_seats_held }
+	set_variable = { name = te_leg_count_month value = te_history_month_index }
+	# Self-check, once a game: the seats add up to about the target.
+	if = {
+		limit = { NOT = { has_global_variable = te_leg_check_seats } }
+		set_global_variable = te_leg_check_seats
+		if = {
+			limit = {
+				te_leg_seats_held >= 35
+				te_leg_count_gap <= 8
+			}
+			debug_log = "TE_SELF_CHECK OK legislature_seats ([THIS.GetCountry.GetNameNoFormatting]: [SCOPE.ScriptValue('te_leg_seats_held')|0] seats, target [SCOPE.ScriptValue('te_leg_target_size')|0])"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN legislature_seats ([THIS.GetCountry.GetNameNoFormatting]: [SCOPE.ScriptValue('te_leg_seats_held')|0] seats, target [SCOPE.ScriptValue('te_leg_target_size')|0]; docs/testing/legislature-playtest.md)"
+		}
+	}
+	remove_variable = te_leg_root
+	remove_variable = te_leg_target
+	remove_variable = te_leg_weight
+	every_interest_group = {
+		limit = { has_variable = te_leg_winner }
+		remove_variable = te_leg_winner
+	}
+}
+
+# Country scope, a law being enacted. The bill's leans and the division: the
+# only writer of te_leg_division. Party lines read every member's stance, so
+# the stances are stored first.
+te_leg_refresh = {
+	set_variable = te_leg_bill
+	every_interest_group = {
+		set_variable = { name = te_leg_st value = te_leg_stance }
+	}
+	every_interest_group = {
+		set_variable = { name = te_leg_sd value = te_leg_side }
+		set_variable = { name = te_leg_ap value = ig_approval }
+		set_variable = { name = te_leg_base value = te_leg_base_now }
+		set_variable = { name = te_leg_raw value = te_leg_raw_now }
+	}
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_division }
+	if = {
+		limit = { NOT = { te_leg_effect = 0 } } # REVIEWED 2026-12-24 (tooltip_walk_new): te_leg_lean and te_leg_lean_base read each variable under its own has_variable
+		add_modifier = {
+			name = te_leg_division
+			multiplier = te_leg_effect
+		}
+	}
+}
+
+# Country scope. The bill is over.
+te_leg_clear_bill = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_division }
+	te_leg_clear_marks = yes
+}
+
+# Country scope. What was done on a bill, without the division, which
+# te_leg_refresh alone replaces where a new bill follows in the same effect.
+te_leg_clear_marks = {
+	remove_variable = te_leg_bill
+	remove_variable = te_leg_whip
+	remove_variable = te_leg_stake
+	remove_variable = te_leg_deals
+	remove_variable = te_leg_debated
+	remove_variable = te_leg_reward
+	remove_variable = te_leg_loss
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_whip_cost }
+	every_interest_group = {
+		remove_variable = te_leg_st
+		remove_variable = te_leg_sd
+		remove_variable = te_leg_ap
+		remove_variable = te_leg_base
+		remove_variable = te_leg_raw
+		remove_variable = te_leg_deal
+	}
+}
+
+te_leg_clear_chamber = {
+	remove_variable = te_leg_size
+	remove_variable = te_leg_count_month
+	remove_variable = te_leg_called
+	every_interest_group = {
+		remove_variable = te_leg_seats
+		remove_variable = te_leg_clout
+	}
+}
+
+te_leg_clear_timed = {
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_motion_defied }
+	remove_modifier_if_exists_effect = { MODIFIER = te_leg_debate_cut }
+	every_interest_group = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_threatened }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_amended_against }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_whipped }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_favor }
+	}
+}
+
+# ---- The moves ----
+# Country scope. Each marks what was done and charges for it. The caller
+# refreshes the division: a button after its one move, the pulse after the AI's.
+
+te_leg_whip_the_vote = {
+	add_modifier = {
+		name = te_leg_whip_cost
+		multiplier = te_leg_whip_authority
+	}
+	every_interest_group = {
+		limit = {
+			is_in_government = yes
+			te_leg_stance < 0
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_whipped }
+		add_modifier = {
+			name = te_leg_whipped
+			years = 3
+			is_decaying = yes
+		}
+	}
+	custom_tooltip = {
+		text = te_leg_whip_effect_tt
+		set_variable = te_leg_whip
+	}
+}
+
+# scope:te_leg_ig, the bench.
+te_leg_strike_deal = {
+	add_treasury = {
+		value = scope:te_leg_ig.te_leg_deal_price
+		multiply = -1
+	}
+	scope:te_leg_ig = {
+		add_modifier = {
+			name = te_leg_favor
+			years = 5
+		}
+		custom_tooltip = {
+			text = te_leg_deal_effect_tt
+			set_variable = te_leg_deal
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { NOT = { has_variable = te_leg_deals } }
+			set_variable = { name = te_leg_deals value = 0 }
+		}
+		change_variable = { name = te_leg_deals add = 1 }
+	}
+}
+
+te_leg_stake_confidence = {
+	custom_tooltip = {
+		text = te_leg_stake_effect_tt
+		set_variable = { name = te_leg_reward value = te_leg_stake_reward }
+		set_variable = { name = te_leg_loss value = te_leg_stake_loss }
+		set_variable = te_leg_stake
+	}
+}
+
+te_leg_dissolve = {
+	hidden_effect = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_dissolved }
+	}
+	add_modifier = {
+		name = te_leg_dissolved
+		multiplier = te_leg_dissolve_cost
+		years = 3
+		is_decaying = yes
+	}
+	te_leg_call_election = yes
+}
+
+# Country scope. The one way the feature calls an election. A campaign lasts six
+# months, so it opens at once.
+te_leg_call_election = {
+	if = {
+		limit = { te_leg_can_call_election = yes }
+		call_election = { months = 6 }
+		hidden_effect = {
+			set_variable = { name = te_leg_called days = 200 }
+			trigger_event = { id = te_legislature_events.5 days = 14 }
+		}
+	}
+}
+
+# ---- The end of a bill ----
+
+# Country scope, on_law_enactment_pass (it runs just before the end hook).
+te_leg_bill_passed = {
+	if = {
+		limit = { has_variable = te_leg_stake }
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_won }
+		if = {
+			limit = {
+				has_variable = te_leg_reward
+				var:te_leg_reward > 0
+			}
+			add_modifier = {
+				name = te_leg_confidence_won
+				multiplier = var:te_leg_reward
+				years = 5
+				is_decaying = yes
+			}
+		}
+		remove_variable = te_leg_stake
+	}
+}
+
+# Country scope, on_law_enactment_ended, where currently_enacting_law still
+# holds. A stake still standing was not won. A bill another change of law made
+# impossible costs nothing.
+te_leg_bill_ended = {
+	if = {
+		limit = {
+			has_variable = te_leg_stake
+			has_variable = te_leg_loss
+			NOT = {
+				currently_enacting_law ?= { law_is_available = no }
+			}
+		}
+		remove_modifier_if_exists_effect = { MODIFIER = te_leg_confidence_lost }
+		add_modifier = {
+			name = te_leg_confidence_lost
+			multiplier = var:te_leg_loss
+			years = 5
+			is_decaying = yes
+		}
+		te_leg_call_election = yes
+	}
+	te_leg_clear_bill = yes
+}
+
+# ---- The AI ----
+
+# Country scope, monthly, a bill in doubt. Marks only: te_leg_monthly refreshes.
+te_leg_ai_work_bill = {
+	if = {
+		limit = {
+			te_leg_can_whip = yes
+			te_leg_whip_gain >= 2
+			authority > te_leg_ai_authority_to_spare
+		}
+		random = {
+			chance = 25
+			te_leg_whip_the_vote = yes
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = te_leg_deals }
+			in_default = no
+			gold_reserves > 0.25
+			any_interest_group = { te_leg_open_to_deal = yes }
+		}
+		random = {
+			chance = 15
+			ordered_interest_group = {
+				limit = { te_leg_open_to_deal = yes }
+				order_by = var:te_leg_seats
+				max = 1
+				save_scope_as = te_leg_ig
+			}
+			te_leg_strike_deal = yes
+		}
+	}
+	if = {
+		limit = {
+			te_leg_can_stake = yes
+			government_legitimacy >= 50
+			te_leg_stake_gain >= 2
+		}
+		random = {
+			chance = 3
+			te_leg_stake_confidence = yes
+		}
+	}
+}
+
+# Country scope, yearly.
+te_leg_ai_consider_dissolving = {
+	if = {
+		limit = {
+			is_ai = yes
+			te_leg_sits = yes
+			te_leg_can_call_election = yes
+			te_leg_age >= 24
+			te_leg_drift >= 10
+			government_legitimacy >= 40
+		}
+		random = {
+			chance = 25
+			te_leg_dissolve = yes
+		}
+	}
+}
+
+# ---- The chamber's own events ----
+
+# Country scope, yearly. At most one of the two in a year.
+te_leg_yearly_events = {
+	if = {
+		limit = { te_leg_motion_due = yes }
+		random = {
+			chance = te_leg_motion_chance
+			trigger_event = { id = te_legislature_events.2 popup = yes }
+		}
+	}
+	else_if = {
+		limit = {
+			any_interest_group = { te_leg_restless = yes }
+			any_interest_group = { te_leg_takes_defectors = yes }
+		}
+		random = {
+			chance = 20
+			trigger_event = { id = te_legislature_events.3 }
+		}
+	}
+}
+
+# Country scope, monthly, after the division is refreshed. Once a bill at most.
+te_leg_roll_debate = {
+	if = {
+		limit = { te_leg_debate_due = yes }
+		random = {
+			chance = 5
+			set_variable = te_leg_debated
+			trigger_event = { id = te_legislature_events.4 }
+		}
+	}
+}
+
+# Country scope; scope:te_leg_from and scope:te_leg_to, the two benches.
+te_leg_cross_the_floor = {
+	custom_tooltip = {
+		text = te_leg_cross_effect_tt
+		save_scope_value_as = {
+			name = te_leg_moved
+			value = scope:te_leg_from.te_leg_crossing
+		}
+		scope:te_leg_from = {
+			change_variable = { name = te_leg_seats subtract = scope:te_leg_moved }
+		}
+		scope:te_leg_to = {
+			change_variable = { name = te_leg_seats add = scope:te_leg_moved }
+		}
+	}
+	hidden_effect = {
+		if = {
+			limit = { te_leg_has_bill = yes }
+			te_leg_refresh = yes
+		}
+	}
+}

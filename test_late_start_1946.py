@@ -32,7 +32,15 @@ BY_HAND = (
     "common/history/treaties/te_late_start_treaties.txt",
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
+    "common/character_templates/zz_te_ecw_heirs.txt",
+    "common/character_templates/te_vietnam_characters.txt",
+    "localization/english/te_late_start_vietnam_l_english.yml",
     "localization/english/te_late_start_l_english.yml",
+    "localization/english/te_late_start_china_l_english.yml",
+    "localization/english/te_ecw_l_english.yml",
+    "localization/english/te_ls_indep_l_english.yml",
+    "localization/english/te_ecw_quarrels_l_english.yml",
+    "localization/english/te_ecw_fifties_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (
@@ -68,7 +76,8 @@ class MapTablesTest(unittest.TestCase):
 
     def test_game_files_are_current(self):
         outputs = self.build.outputs()
-        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money"):
+        for name in ("build_nations", "build_people", "build_services", "build_ages", "build_culture", "build_money",
+                     "build_parties"):
             outputs |= load_tool(name).outputs()
         for path, text in outputs.items():
             self.assertEqual(text, path.read_text(encoding="utf-8-sig"), f"{path.name}: run its tool in tools/")
@@ -81,7 +90,7 @@ class MapTablesTest(unittest.TestCase):
 
     def test_history_written_by_hand_names_countries_on_the_map(self):
         on_map = {tag.rstrip("*") for owners in self.build.ownership().values() for tag in owners}
-        for name in BY_HAND[:-1]:
+        for name in (n for n in BY_HAND if n.endswith(".txt")):
             text = re.sub(r"#.*", "", (MOD / name).read_text(encoding="utf-8-sig"))
             self.assertEqual(set(), set(re.findall(r"c:([A-Z]{3})\b", text)) - on_map, name)
             self.assertEqual(text.count("{"), text.count("}"), name)
@@ -823,7 +832,7 @@ class SettlementsTest(unittest.TestCase):
 
     def test_every_text_exists(self):
         # A variable's name is no text
-        script = re.sub(r"\b(?:set|change)_(?:global_)?variable = {\s*name = \w+", "", self.events + self.effects)
+        script = re.sub(r"\w*_variable\w* = {\s*name = \w+", "", self.events + self.effects)
         wanted = set(re.findall(r"\b(?:title|desc|flavor|name|custom_tooltip) = (te_late_start[\w.]+)", script))
         modifiers = {"te_late_start_army_overruled", "te_late_start_empty_farms", "te_late_start_newcomers_unhoused",
                      "te_late_start_price_controls", "te_late_start_pound_kept"}
@@ -837,6 +846,21 @@ class SettlementsTest(unittest.TestCase):
         owners = load_tool().ownership()
         for state, provinces in re.findall(r"s:STATE_(\w+) = {\s*set_owner_of_provinces = {[^}]*?provinces = { ([^}]*) }", self.effects):
             self.assertLessEqual(set(provinces.split()), set().union(*owners[state].values()), state)
+
+
+class FormationsTest(unittest.TestCase):
+    """The unions the AI has to wait for are copies of vanilla's, so a patch that changes vanilla's has to reach them."""
+
+    def test_only_the_ai_line_differs_from_vanilla(self):
+        vanilla = json.loads((REPO / "vanilla_parsed" / "common" / "country_formation.json").read_text(encoding="utf-8"))
+        parser = ParadoxFileParser()
+        parser.parse_file(str(MOD / "common" / "country_formation" / "zz_te_late_start_formations.txt"))
+        ours = json.loads(json.dumps(parser.data))
+        for tag in ("GER", "ITA", "SCA", "YUG"):
+            with self.subTest(tag):
+                mine, theirs = dict(ours[tag][1]), dict(vanilla[tag][1])
+                self.assertNotEqual(mine.pop("ai_will_do"), theirs.pop("ai_will_do"))
+                self.assertEqual(theirs, mine)
 
 
 class SystemsTest(unittest.TestCase):
@@ -860,6 +884,20 @@ class SystemsTest(unittest.TestCase):
         names = re.findall(r"^(\w+) = \{", main, re.M)
         self.assertIn("te_awaits_scripted_settlement", names)
         self.assertEqual(names, re.findall(r"^(\w+) = \{", ours, re.M))
+
+    def test_wars_of_this_mod_are_not_among_the_conquests_dropped(self):
+        def read(path):
+            return re.sub(r"#.*", "", (MOD / path).read_text(encoding="utf-8-sig"))
+        may_fight = re.findall(r"te_late_start_both_among = { A = (\w+) B = (\w+) }",
+                               read("common/scripted_triggers/te_late_start_triggers.txt"))
+        for pair in [("CHI", "PCN"), ("NKO", "SKO"), ("FRA", "VNM"), ("HND", "PAK"), ("PER", "AZB")]:
+            self.assertIn(pair, may_fight)
+        event = read("events/te_late_start_events.txt").split("te_late_start.32 = {")[1]
+        hurried = set(re.findall(r"is_diplomatic_play_type = (dp_\w+)", event.split("set_war = yes")[0]))
+        openers = {m[1] for name in ("te_late_start_china", "te_ecw_korea_effects")
+                   for m in re.finditer(r"type = (dp_\w+).*?te_late_start\.32 days = 1",
+                                        read(f"common/scripted_effects/{name}.txt"), re.S)}
+        self.assertEqual(hurried, openers)
 
     def test_replaced_vanilla_events_are_read_after_vanillas(self):
         """The game keeps the copy it reads last: a folder's files come before those beside it, and those run from Z to A."""
@@ -987,6 +1025,43 @@ class TransfersTest(unittest.TestCase):
         self.assertLessEqual(needed - set_there, ours)
         scopes = set(re.findall(r"scope:(\w+)", body))
         self.assertLessEqual(scopes, set(re.findall(r"save_temporary_scope_as = (\w+)", self.text)))
+
+
+class ScriptTest(unittest.TestCase):
+    """What the game refused as it loaded the sixteenth test game, and says only in its log."""
+
+    @classmethod
+    def setUpClass(cls):
+        files = [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]
+        cls.text = {f.name: re.sub(r"#.*", "", f.read_text(encoding="utf-8-sig")) for f in files}
+
+    def test_geographic_regions_exist(self):
+        known = set(json.loads((REPO / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")))
+        for path in (REPO / "common" / "geographic_regions").glob("*.txt"):
+            known |= set(re.findall(r"^(geographic_region_\w+)", path.read_text(encoding="utf-8-sig"), re.M))
+        for name, text in self.text.items():
+            self.assertEqual(set(), set(re.findall(r"\bgeographic_region_\w+", text)) - known, name)
+
+    def test_no_dollar_sign_in_the_text(self):
+        """The game reads one as the start of $another_key$."""
+        for path in (MOD / "localization" / "english").glob("*.yml"):
+            for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                self.assertNotIn("$", re.sub(r"\$[A-Za-z_][\w|+=%-]*\$", "", line), f"{path.name}:{number}")
+
+    def test_each_sent_flag_is_set_in_one_place(self):
+        """The loan to Britain shared its flag with the transfers of Germans, which set it first, so it was never offered."""
+        found = re.findall(r"set_global_variable = (?:\{ name = )?(\w+_sent_\w+)", "\n".join(self.text.values()))
+        self.assertGreater(len(found), 10)
+        self.assertEqual(set(), {name for name in found if found.count(name) > 1})
+
+    def test_relations_are_not_read_through_a_tag(self):
+        for name, text in self.text.items():
+            self.assertNotRegex(text, r"relations:c:", f"{name}: write c:TAG ?= {{ relations:root ... }}")
+
+    def test_visible_outcomes_have_a_color(self):
+        for name, text in self.text.items():
+            for outcome in re.findall(r"\n\toutcome = \{\n(.*?)\n\t\}", text, re.S):
+                self.assertTrue("color = " in outcome or "hidden" in outcome, f"{name}: {outcome[:80]}")
 
 
 class NationsTest(unittest.TestCase):

@@ -24,6 +24,7 @@ dp_unify_african_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = united_africa }
+			te_union_ai_long_partners = { REGION = united_africa }
 		}
 	}
 
@@ -167,6 +168,7 @@ dp_unify_european_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = united_europe }
+			te_union_ai_long_partners = { REGION = united_europe }
 		}
 	}
 
@@ -217,6 +219,7 @@ dp_unify_united_north_america = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = united_north_america }
+			te_union_ai_long_partners = { REGION = united_north_america }
 		}
 	}
 
@@ -360,6 +363,7 @@ dp_unify_intermarium = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = intermarium }
+			te_union_ai_long_partners = { REGION = intermarium }
 		}
 	}
 
@@ -410,6 +414,7 @@ dp_unify_east_african_federation = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = east_african_federation }
+			te_union_ai_long_partners = { REGION = east_african_federation }
 		}
 	}
 
@@ -461,6 +466,7 @@ dp_unify_dar_al_islam = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = dar_al_islam }
+			te_union_ai_long_partners = { REGION = dar_al_islam }
 		}
 	}
 
@@ -556,6 +562,7 @@ dp_unify_south_american_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = south_american_union }
+			te_union_ai_long_partners = { REGION = south_american_union }
 		}
 	}
 
@@ -606,6 +613,7 @@ dp_unify_southeast_asian_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = southeast_asian_union }
+			te_union_ai_long_partners = { REGION = southeast_asian_union }
 		}
 	}
 
@@ -656,6 +664,7 @@ dp_unify_latin_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = latin_union }
+			te_union_ai_long_partners = { REGION = latin_union }
 		}
 	}
 
@@ -706,6 +715,7 @@ dp_unify_west_african_federation = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = west_african_federation }
+			te_union_ai_long_partners = { REGION = west_african_federation }
 		}
 	}
 
@@ -756,6 +766,7 @@ dp_unify_east_asian_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = east_asian_union }
+			te_union_ai_long_partners = { REGION = east_asian_union }
 		}
 	}
 
@@ -806,6 +817,7 @@ dp_unify_atlantic_union = {
 		trigger_if = {
 			limit = { is_ai = yes }
 			te_union_ai_outranked = { REGION = atlantic_union }
+			te_union_ai_long_partners = { REGION = atlantic_union }
 		}
 	}
 

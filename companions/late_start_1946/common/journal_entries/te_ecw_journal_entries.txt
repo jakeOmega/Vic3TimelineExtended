@@ -1,0 +1,388 @@
+﻿# The early Cold War (docs/cold_war_method.md). None of these has `possible` or `is_shown_when_inactive`: an effect adds each
+# when its story begins (te_ecw_add_entry), so there is never an inactive copy. The monthly pulse keeps the figures in
+# variables, sends the events and sets the bars. An entry only shows them, and ends when the variables say so.
+
+# The United States and the Soviet Union, February 1946 to 1955
+je_te_ecw_rivalry = {
+	icon = "gfx/interface/icons/event_icons/event_default.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_ecw_tension_bar
+
+	scripted_button = te_ecw_talks_button
+	scripted_button = te_ecw_parade_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_ecw_rivalry_status_west
+				trigger = {
+					has_global_variable = te_ecw_score
+					global_var:te_ecw_score > 0
+				}
+			}
+			triggered_desc = {
+				desc = je_te_ecw_rivalry_status_east
+				trigger = {
+					has_global_variable = te_ecw_score
+					global_var:te_ecw_score < 0
+				}
+			}
+			desc = je_te_ecw_rivalry_status_even
+		}
+	}
+
+	# The quarrel was settled: a whole year with tension at 10 or below
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_ecw_rivalry_settled_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_year_of_calm
+				has_global_variable = te_ecw_calm_months
+				global_var:te_ecw_calm_months >= 12
+			}
+		}
+		effect = {
+			add_modifier = { name = te_ecw_quarrel_settled months = 120 }
+		}
+	}
+
+	# Ten years on, the side with more to show for them
+	outcome = {
+		header = te_ecw_rivalry_over_header
+		effect_header = te_ecw_rivalry_over_effect_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_rivalry_over_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_until_1956
+				game_date >= 1956.1.1
+			}
+		}
+		effect = {
+			if = {
+				limit = { te_ecw_is_ahead = yes }
+				add_modifier = { name = te_ecw_ahead months = 60 }
+			}
+			else_if = {
+				limit = { te_ecw_is_behind = yes }
+				add_modifier = { name = te_ecw_behind months = 60 }
+			}
+		}
+	}
+
+	# The other power is gone, or the two are at war
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_ecw_rivalry_invalid_conclusion_desc
+		trigger = {
+			OR = {
+				NOT = { exists = c:USA }
+				NOT = { exists = c:RUS }
+				te_ecw_is_rival = no
+				te_ecw_powers_at_war = yes
+			}
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# Greece, from the autumn of 1946
+je_te_ecw_greek_war = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_ecw_front_bar
+
+	scripted_button = te_ecw_offensive_button
+	scripted_button = te_ecw_greek_talks_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_ecw_greek_war_status_american
+				trigger = { has_global_variable = te_ecw_greece_american }
+			}
+			triggered_desc = {
+				desc = je_te_ecw_greek_war_status_british
+				trigger = { has_global_variable = te_ecw_greece_british }
+			}
+			desc = je_te_ecw_greek_war_status_alone
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_ecw_greek_war_won_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_hold_100
+				global_var:te_ecw_greek_result ?= 1
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_greece_won_effect
+		}
+	}
+
+	outcome = {
+		header = te_ecw_greek_talks_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_greek_war_settled_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_terms_agreed
+				global_var:te_ecw_greek_result ?= 3
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_greece_settled_effect
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_ecw_greek_war_lost_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_hold_0
+				global_var:te_ecw_greek_result ?= 2
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_greece_lost_effect
+		}
+	}
+
+	# Greece became a subject, or Communist by another road. The pulse drops the war first
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_ecw_greek_war_invalid_conclusion_desc
+		trigger = {
+			te_ecw_greek_war_runs = no
+			NOT = { has_global_variable = te_ecw_greek_result }
+		}
+	}
+
+	weight = 300
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# Each member of the recovery program, while the money lasts
+je_te_ecw_recovery = {
+	icon = "gfx/interface/icons/event_icons/event_industry.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_ecw_recovery_bar
+
+	status_desc = {
+		first_valid = {
+			desc = je_te_ecw_recovery_status
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_ecw_recovery_done_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_output_up_30
+				te_ecw_growth >= 30
+			}
+		}
+		effect = {
+			add_modifier = { name = te_ecw_recovered months = 60 }
+			add_loyalists = { value = 0.03 }
+		}
+	}
+
+	outcome = {
+		header = te_ecw_aid_over_header
+		effect_header = te_ecw_aid_over_effect_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_recovery_over_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_aid_is_over
+				NOT = { has_variable = te_ecw_joined }
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_aid_over_effect
+		}
+	}
+
+	weight = 200
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# The United States, while West Berlin is blockaded and supplied by air
+je_te_ecw_airlift = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_ecw_stocks_bar
+
+	scripted_button = te_ecw_more_aircraft_button
+	scripted_button = te_ecw_counter_blockade_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_ecw_airlift_status_harassed
+				trigger = { has_global_variable = te_ecw_harass }
+			}
+			desc = je_te_ecw_airlift_status
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_ecw_airlift_held_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_blockade_lifted
+				te_ecw_blockade_over = { RESULT = 1 }
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_airlift_held_effect
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_ecw_airlift_left_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_stocks_gone
+				te_ecw_blockade_over = { RESULT = 2 }
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_airlift_left_effect
+		}
+	}
+
+	# War, or a Germany that is no longer split
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_ecw_berlin_invalid_conclusion_desc
+		trigger = {
+			te_ecw_blockade_over = { RESULT = 3 }
+		}
+	}
+
+	weight = 400
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}
+
+# The Soviet Union, for as long as the blockade
+je_te_ecw_blockade = {
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_progress_bar = te_ecw_siege_bar
+
+	scripted_button = te_ecw_harass_button
+	scripted_button = te_ecw_lift_blockade_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_ecw_blockade_status_counter
+				trigger = { has_global_variable = te_ecw_counter_blockade }
+			}
+			desc = je_te_ecw_blockade_status
+		}
+	}
+
+	outcome = {
+		header = je_standard_completion_header
+		effect_header = je_standard_on_completion_header
+		color = "gold_positive"
+		conclusion_desc = je_te_ecw_blockade_won_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_stocks_gone
+				te_ecw_blockade_over = { RESULT = 2 }
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_blockade_won_effect
+		}
+	}
+
+	outcome = {
+		header = je_standard_failure_header
+		effect_header = je_standard_on_failure_header
+		color = "blue_negative"
+		conclusion_desc = je_te_ecw_blockade_lifted_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_blockade_lifted
+				te_ecw_blockade_over = { RESULT = 1 }
+			}
+		}
+		effect = {
+			custom_tooltip = te_ecw_tt_blockade_lifted_effect
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_ecw_berlin_invalid_conclusion_desc
+		trigger = {
+			te_ecw_blockade_over = { RESULT = 3 }
+		}
+	}
+
+	weight = 400
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}

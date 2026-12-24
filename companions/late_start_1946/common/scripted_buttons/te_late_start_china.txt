@@ -1,0 +1,227 @@
+﻿# The buttons of China's two entries (docs/china_method.md). Each side's two share one clock, so nobody presses both
+
+te_china_1946_pull_back_button = {
+	name = "te_china_1946_pull_back_button"
+	desc = "te_china_1946_pull_back_button_desc"
+
+	visible = { te_china_1946_is_party = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_truce_open_tt
+			te_china_1946_truce_open = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_moved_tt
+			NOT = { has_variable = te_china_1946_moved }
+		}
+	}
+
+	effect = {
+		te_china_1946_strain = { WAY = subtract N = 15 }
+		ig_approval_effect = { IG = ig_armed_forces MODIFIER = ig_approval_negative_modifier DAYS = 365 }
+		set_variable = { name = te_china_1946_moved value = yes days = 180 }
+	}
+
+	# Below 40 the AI sees nothing to defuse: with a weight there it kept the strain near 0 for good
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_china_1946_strain_now >= 40 }
+			add = 5
+			if = {
+				limit = { te_china_1946_strain_now >= 60 }
+				add = 5
+			}
+			if = {
+				limit = { te_china_1946_is_weaker_party = yes }
+				add = 5
+			}
+		}
+	}
+}
+
+te_china_1946_move_forward_button = {
+	name = "te_china_1946_move_forward_button"
+	desc = "te_china_1946_move_forward_button_desc"
+
+	visible = { te_china_1946_is_party = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_truce_open_tt
+			te_china_1946_truce_open = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_moved_tt
+			NOT = { has_variable = te_china_1946_moved }
+		}
+	}
+
+	effect = {
+		te_china_1946_strain = { WAY = add N = 15 }
+		add_modifier = { name = te_china_1946_armies_forward days = 365 }
+		set_variable = { name = te_china_1946_moved value = yes days = 180 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_china_1946_strain_now >= 40 }
+			add = 5
+		}
+		if = {
+			limit = { te_china_1946_strain_now >= 80 }
+			add = 10
+		}
+	}
+}
+
+te_china_1946_truce_teams_button = {
+	name = "te_china_1946_truce_teams_button"
+	desc = "te_china_1946_truce_teams_button_desc"
+
+	visible = { c:USA ?= this }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_truce_open_tt
+			te_china_1946_truce_open = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_mediator_tt
+			NOT = { has_global_variable = te_china_1946_mediator_gone }
+		}
+		custom_tooltip = {
+			text = te_china_1946_teams_out_tt
+			NOT = { has_modifier = te_china_1946_truce_teams }
+		}
+		is_subject = no
+	}
+
+	effect = {
+		te_china_1946_strain = { WAY = subtract N = 10 }
+		add_modifier = { name = te_china_1946_truce_teams days = 365 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = { te_china_1946_strain_now >= 50 }
+			add = 5
+		}
+		if = {
+			limit = { te_china_1946_strain_now >= 60 }
+			add = 10
+		}
+	}
+}
+
+te_china_1946_ship_arms_button = {
+	name = "te_china_1946_ship_arms_button"
+	desc = "te_china_1946_ship_arms_button_desc"
+
+	visible = { c:USA ?= this }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_war_on_tt
+			te_china_1946_war_on = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_arms_there_tt
+			c:CHI ?= { NOT = { has_modifier = te_china_1946_american_arms } }
+		}
+		te_china_1946_can_step_in = yes
+	}
+
+	effect = {
+		c:CHI ?= { add_modifier = { name = te_china_1946_american_arms days = 365 } }
+		add_modifier = { name = te_china_1946_arms_given days = 365 }
+		te_china_1946_relations = { TAG = USA OTHER = CHI VALUE = 10 }
+		te_china_1946_relations = { TAG = USA OTHER = PCN VALUE = -20 }
+	}
+
+	# The answer to te_china_1946.20 stands until a year of it has run
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_variable = te_china_1946_backs_chiang
+				c:CHI ?= { relations:root >= 20 }
+			}
+			add = 10
+		}
+	}
+}
+
+te_china_1946_hand_over_arms_button = {
+	name = "te_china_1946_hand_over_arms_button"
+	desc = "te_china_1946_hand_over_arms_button_desc"
+
+	visible = { c:RUS ?= this }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_war_on_tt
+			te_china_1946_war_on = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_arms_there_tt
+			c:PCN ?= { NOT = { has_modifier = te_china_1946_soviet_arms } }
+		}
+		te_china_1946_can_step_in = yes
+	}
+
+	effect = {
+		c:PCN ?= { add_modifier = { name = te_china_1946_soviet_arms days = 365 } }
+		add_modifier = { name = te_china_1946_arms_given days = 365 }
+		te_china_1946_relations = { TAG = RUS OTHER = PCN VALUE = 10 }
+		te_china_1946_relations = { TAG = RUS OTHER = CHI VALUE = -20 }
+	}
+
+	ai_chance = {
+		value = 0
+		if = {
+			limit = {
+				has_variable = te_china_1946_backs_mao
+				c:PCN ?= { relations:root >= 20 }
+			}
+			add = 10
+		}
+	}
+}
+
+# The AI asks through te_china_1946.24 instead
+te_china_1946_offer_line_button = {
+	name = "te_china_1946_offer_line_button"
+	desc = "te_china_1946_offer_line_button_desc"
+
+	visible = { te_china_1946_is_party = yes }
+
+	possible = {
+		custom_tooltip = {
+			text = te_china_1946_war_on_tt
+			te_china_1946_war_on = yes
+		}
+		custom_tooltip = {
+			text = te_china_1946_line_asked_tt
+			NOT = { has_variable = te_china_1946_line_offered }
+		}
+		custom_tooltip = {
+			text = te_china_1946_holds_ground_tt
+			te_china_1946_holds_ground = { TAG = CHI }
+			te_china_1946_holds_ground = { TAG = PCN }
+		}
+	}
+
+	effect = {
+		custom_tooltip = te_china_1946_offer_line_tt
+		te_china_1946_ask_other = { ID = 25 }
+		set_variable = { name = te_china_1946_line_offered value = yes days = 300 }
+	}
+
+	ai_chance = {
+		value = 0
+	}
+}

@@ -422,6 +422,42 @@ decol_iw_allied_arms_notice = {
 	color = good
 }
 
+# Proxy war (te_proxy_war_effects.txt, events te_px)
+te_px_enemy_armed_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_px_client_stands_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_px_client_fell_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/military.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_px_demand_met_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+te_px_demand_refused_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}
+
 # International Relations bilateral notifications
 arms_race_pressure = {
 	type = country
@@ -2955,4 +2991,39 @@ nd_treaty_disarm_verified = {
 	texture = "gfx/interface/icons/notification_icons/diplomatic_play.dds"
 	notification_type = feed
 	color = good
+}
+
+# Political violence (docs/systems/mod_systems/counterterrorism.md)
+te_ct_foiled = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_ct_strike_minor = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_ct_strike_serious = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+
+te_ct_strike_major = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+te_ct_file_out = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
 }

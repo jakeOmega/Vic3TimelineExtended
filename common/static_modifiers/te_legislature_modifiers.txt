@@ -1,0 +1,87 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: static modifiers
+#  Design: docs/superpowers/specs/2026-12-24-legislature-design.md
+# ======================================================================
+
+# The division on the bill, one percentage point. te_leg_refresh, its only
+# writer, applies it with multiplier te_leg_effect (-15 to 15).
+te_leg_division = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.01
+}
+
+# The whip, one authority, while the bill runs (multiplier te_leg_whip_authority).
+te_leg_whip_cost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 1
+}
+
+# A government group whipped to vote for a law it dislikes: three years, fading.
+te_leg_whipped = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -4
+}
+
+# A bench whose votes were bought: five years.
+te_leg_favor = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	interest_group_pol_str_mult = 0.1
+}
+
+# One point of legitimacy each: a staked bill passed (te_leg_stake_reward) or
+# lost (te_leg_stake_loss), and a dissolution (te_leg_dissolve_cost).
+te_leg_confidence_won = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 1
+}
+
+te_leg_confidence_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+
+te_leg_dissolved = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+
+# One point of legitimacy each: a government that stays on after a motion of no
+# confidence (te_leg_motion_cost).
+te_leg_motion_defied = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -1
+}
+
+# A government group kept in line by threats: three years, fading.
+te_leg_threatened = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -5
+}
+
+# A debate cut short by the government: three years, fading.
+te_leg_debate_cut = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+}
+
+# A group whose own bill was amended against it: three years, fading.
+te_leg_amended_against = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	interest_group_approval_add = -4
+}
+
+# The Long Debate's three endings, each on the bill alone (add_enactment_modifier).
+te_leg_debate_heard = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_law_enactment_speed_mult = -0.15
+}
+
+te_leg_debate_closed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.04
+}
+
+te_leg_debate_amended = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_law_enactment_success_add = 0.04
+}

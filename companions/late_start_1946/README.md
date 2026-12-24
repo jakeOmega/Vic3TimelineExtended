@@ -8,8 +8,8 @@ lacks, so the build copies the English into the ten other languages every time. 
 commit another language's folder. A translation waits until the events are settled.
 
 The 1946 map, governments, laws, technology, people, buildings, leaders, armies, navies and treaties are in, and so are
-events for the settlements that were still open and for NATO. Fourteen test games (December 23 and 24, 2026)
-played it without a crash, the last thirteen to August 1947.
+events for the settlements that were still open and for NATO. Twenty-two test games (December 23 and 24, 2026)
+played it without a crash, the longest to January 1954.
 
 - The date is `NGame.START_DATE`. The last define loaded wins, so the file keeps its `zz_` prefix.
 - `replace_paths` in `.metadata/metadata.json` drops vanilla's files from the history folders this mod rewrites. The
@@ -93,6 +93,12 @@ big ships and flagships, and `data/ship_designs.csv` holds the design each type 
 [docs/people_method.md](docs/people_method.md) has the rules. Run `build_economy.py` after a change to `data/forces/`, because arms factories are sized to the armies.
 `tools/read_fleets.py` lists each country's ships and designs in a save, to see what the AI did with them.
 
+## Parties
+
+`data/parties.csv` names the parties of 1946 and the interest groups in each, and `tools/build_parties.py` writes them.
+[docs/parties_method.md](docs/parties_method.md) has the rules. Run it again when the main mod's
+`common/parties/zz_te_party_join_weights.txt` changes, because ours replaces it.
+
 ## Culture and famous people
 
 `data/culture/` holds the luminaries, past world events, specialties, monuments and trophies, and `tools/build_culture.py`
@@ -101,10 +107,15 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 ## Written by hand
 
 - `common/history/extra_history.txt`, and the relations, treaties and power blocs in `common/history/`.
+- `events/te_late_start_china_events.txt`: China's truce, the talks, and the civil war if it breaks, with two journal
+  entries. [docs/china_method.md](docs/china_method.md) has the rules; the test is `test_late_start_china.py`.
 - `events/te_late_start_events.txt`: Iran, Tabriz, Trieste, India, Palestine, Germany, Indonesia and Newfoundland.
   The monthly pulse in `common/on_actions/zz_te_late_start_on_actions.txt` sends each on about its real date. The first
   option is what happened, and the AI nearly always takes it. The effects are in
   `common/scripted_effects/te_late_start_settlements.txt`.
+- `events/te_vietnam_events.txt` and the other `te_vietnam_*` files: the talks between France and Hanoi from March 1946, the
+  war if they fail, and two journal entries. [docs/vietnam_method.md](docs/vietnam_method.md) has the course, the numbers and
+  the sources.
 - The transfers of Germans out of Czechoslovakia, Poland and Hungary, events 21 to 25 of the same file, with the trains in
   `common/scripted_effects/te_late_start_transfers.txt`. [docs/transfers_method.md](docs/transfers_method.md) has the
   numbers, the routes and their sources.
@@ -113,6 +124,11 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
 - NATO, events 10 to 17 of the same file, from April 1949 while the USSR leads a bloc. The United States gives up its own
   bloc to found it, each founding member is asked, and Britain chooses between NATO and its own bloc. Needs the DLC that
   brings power blocs.
+- The early Cold War, in the files whose names start with `te_ecw_`: the war in Greece and the Truman Doctrine, the
+  Marshall Plan, the Berlin blockade, the Turkish Straits, Prague and the Italian vote of 1948, Tito's break with Stalin,
+  the two Koreas and their war, the Soviet bomb, coal and steel, Iran's oil, Stalin's death, 1955, and the tension between the two powers that NATO and one Germany depend on. Seven journal
+  entries, in a section of their own (`je_group_te_late_start`) that any other chain may use.
+  [docs/cold_war_method.md](docs/cold_war_method.md) has the checks, the figures and the sources.
 - The United Nations, founded in the first months with its real founding members, through the main mod's own effects.
 - `common/character_templates/zz_te_late_start_executives.txt`: the heads of Misr and A. P. Møller, whose last years vanilla
   has swapped.
@@ -121,10 +137,15 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
-  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies and Newfoundland. And
+  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies, Newfoundland, French
+  Indochina and the four of `te_ls_indep`. And
   it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
-  colonies at once before 1956 (`te_ai_may_free_whole_empire`). The regional unions, such as the North American, need no
-  hold: the main mod's AI wants one only while a stronger great power stands outside the region.
+  colonies at once before 1956 (`te_ai_may_free_whole_empire`). The main mod's AI founds a regional union, such as the
+  Atlantic, only with partners of ten years in its bloc. Those years count from 1956 (`te_ai_may_count_bloc_years`), since
+  the blocs of the first day carry the years of their real founding.
+- `common/scripted_effects/te_late_start_conquest.txt`: until 1956 the AI drops its plans to conquer a neighbor once a month,
+  except where a war was on its way in fact (`te_late_start_may_fight`). In the eighteenth test game the Soviet Union had
+  annexed Persia and Brazil Uruguay by 1948.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.
@@ -132,6 +153,9 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   `common/on_actions/zz_te_late_start_culture_on_actions.txt`: how
   the culture tables are laid down, the Nobel Prize, the Games of 1948 and the Cup of 1950.
 - `common/history/buildings/te_late_start_landmarks.txt`: the canals and landmarks standing in 1946.
+- `events/te_ls_indep_events.txt` and the other `te_ls_indep` files ask Britain and the United States about Transjordan, the
+  Philippines, Burma and Ceylon on their real dates, with other answers than history's.
+  [docs/independence_method.md](docs/independence_method.md) has the dates, the answers and what follows.
 - `events/00_te_late_start_retired_events.txt`, the closed pools at the end of the on_actions file and more flags do
   the same for 116 of vanilla's 2,407 events, from [docs/vanilla_events_inventory.md](docs/vanilla_events_inventory.md).
 

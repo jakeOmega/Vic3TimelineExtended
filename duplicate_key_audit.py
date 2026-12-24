@@ -119,6 +119,8 @@ def _brace_events(nocomment: str):
     Handles multiple braces on one line (`a = { b = {`) and out-of-order
     close-then-open (`} c = {`) by walking character positions.
     """
+    if "{" not in nocomment and "}" not in nocomment:
+        return
     opener_at = {}
     for m in _BLOCK_OPEN_RE.finditer(nocomment):
         opener_at[m.end() - 1] = m.group("key")  # position of the '{'

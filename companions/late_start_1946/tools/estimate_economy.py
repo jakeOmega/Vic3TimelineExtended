@@ -39,7 +39,7 @@ import build_war_damage  # noqa: E402
 import read_census  # noqa: E402
 
 HISTORY = model.ROOT / "common" / "history"
-WORKING = 0.25              # the share of people who work, which the game logs (wf_engine)
+WORKING = model.WORKING     # the share of people who work
 WAGE_SHARE = 0.55           # the part of GDP paid as wages; taxes, owners and land take the rest
 PRICE_RANGE = 0.999         # the main mod's defines: how far a price goes from its base,
 AT_MOST = 4                 # and how many times as much is sold as bought, or bought as sold, when it gets there
@@ -150,7 +150,7 @@ def read_buildings(power: bool) -> dict[str, list[Group]]:
     for m in re.finditer(r"c:(\w+) \?= \{(.*?)\n\t\}", text, re.S):
         methods = tuple(re.findall(r"building_type = building_urban_center production_method = ([\w-]+)", m[2]))
         for state, amount in urban[m[1]].items() if methods else ():
-            add(m[1], "building_urban_center", methods, amount / model.URBANIZATION, losses[state])
+            add(m[1], "building_urban_center", methods, amount / model.town_size(m[1]), losses[state])
     countries: dict[str, list[Group]] = defaultdict(list)
     for g in found.values():
         g.goods = {good: n * (1 + g.bonus / g.levels) for good, n in g.goods.items()} if g.levels else g.goods

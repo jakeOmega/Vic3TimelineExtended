@@ -16,6 +16,7 @@ on_monthly_pulse = {
 		te_late_start_empires_and_spies
 		te_late_start_settlements
 		te_late_start_transfers
+		te_late_start_quiet_borders
 	}
 }
 
@@ -31,6 +32,7 @@ on_monthly_pulse_country = {
 te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_restore_rulers = yes
+		te_late_start_drop_conquests = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
 		te_late_start_log_barracks = { WHEN = start }
@@ -46,7 +48,14 @@ te_late_start_selfcheck_start = {
 		# Vanilla's election_contextual_events.4 kills a party leader over 60 during a campaign, the ruler too: Stalin was gone
 		# within a month in five test games of seven. Its own cooldown holds it off for two years
 		every_country = { set_variable = { name = election_leader_death_cooldown days = 730 } }
+		# Stalin was then gone in the campaign of September 1949 in both the nineteenth and the twentieth. Until his stroke
+		# (te_ecw.78) in March 1953 only old age may take him; te_ecw_stalin_rules_no_more ends this sooner
+		c:RUS ?= { set_variable = { name = election_leader_death_cooldown days = 2650 } }
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:AST ?= { te_late_start_statute_of_westminster = yes }
+		c:CAN ?= { te_late_start_statute_of_westminster = yes }
+		c:NZL ?= { te_late_start_statute_of_westminster = yes }
+		c:SAF ?= { te_late_start_statute_of_westminster = yes }
 		# Again: what a treasury may hold follows GDP, which reads too low until prices settle
 		c:USA ?= { trigger_event = { id = te_late_start.31 days = 27 } }
 		# The main mod adds the land a country's technology opens up at the first yearly pulse: here it is owed at once
@@ -439,13 +448,15 @@ te_late_start_nuclear_programs = {
 }
 
 # The colonial empires and the spy networks of 1946. The main mod opens both entries in the first weeks, so each country
-# gets its share once its entry is there. In the third month a self-check looks at all of it.
+# gets its share once its entry is there. In the third month a self-check looks at all of it,
+# and in October another at what people expect.
 te_late_start_empires_and_spies = {
 	trigger = { game_date < 1947.1.1 }
 	effect = {
 		te_late_start_shake_empire = { TAG = GBR STABILITY = 45 }
 		te_late_start_shake_empire = { TAG = FRA STABILITY = 40 }
 		te_late_start_shake_empire = { TAG = NET STABILITY = 30 }
+		te_late_start_settle_american_territories = yes
 		te_late_start_open_networks = yes
 		if = {
 			limit = {
@@ -454,6 +465,14 @@ te_late_start_empires_and_spies = {
 			}
 			set_global_variable = te_late_start_systems_checked
 			te_late_start_selfcheck_systems = yes
+		}
+		if = {
+			limit = {
+				game_date >= 1946.10.1
+				NOT = { has_global_variable = te_late_start_expectations_checked }
+			}
+			set_global_variable = te_late_start_expectations_checked
+			te_late_start_selfcheck_expectations = yes
 		}
 	}
 }
@@ -481,6 +500,12 @@ te_late_start_expectations = {
 			te_late_start_expect_todays_living = yes
 		}
 	}
+}
+
+# The AI's plans of conquest (common/scripted_effects/te_late_start_conquest.txt). The date is a choice
+te_late_start_quiet_borders = {
+	trigger = { game_date < 1956.1.1 }
+	effect = { te_late_start_drop_conquests = yes }
 }
 
 # The settlements left open in 1946 (events/te_late_start_events.txt), each about when it came up. An event whose
@@ -546,6 +571,7 @@ te_late_start_settlements = {
 			limit = {
 				game_date >= 1947.5.20
 				NOT = { has_global_variable = te_late_start_sent_4 }
+				NOT = { has_global_variable = te_late_start_india_put_off }
 				exists = c:GBR
 				NOT = { c:HND ?= { has_war_with = c:GBR } }
 			}
@@ -604,10 +630,10 @@ te_late_start_settlements = {
 		if = {
 			limit = {
 				game_date >= 1946.6.20
-				NOT = { has_global_variable = te_late_start_sent_21 }
+				NOT = { has_global_variable = te_late_start_sent_26 }
 				exists = c:USA
 			}
-			set_global_variable = te_late_start_sent_21
+			set_global_variable = te_late_start_sent_26
 			c:USA = { trigger_event = { id = te_late_start.26 days = 12 popup = yes } }
 		}
 		# The pound could be changed for dollars from July 15, 1947 until August 20
@@ -674,6 +700,8 @@ te_late_start_settlements = {
 				NOT = { has_global_variable = te_late_start_sent_10 }
 				has_dlc_feature = power_bloc_features
 				# Nobody founds it against a friend, and after ten years the world has gone its own way
+				# In a world as calm as this it waits until the two powers fall out (te_ecw_effects.txt)
+				te_ecw_is_calm = no
 				game_date < 1956.1.1
 				c:USA ?= {
 					is_subject = no

@@ -227,7 +227,9 @@ te_lum_world_month = {
 		}
 		te_lum_count = yes
 	}
-	# Our place: one more than the countries that have more.
+	# Our place: one more than the countries that have more. Each country's number
+	# is worked out once (te_lum_ranking, gone again below), not once for every
+	# pair of countries.
 	every_country = {
 		limit = {
 			OR = {
@@ -235,15 +237,24 @@ te_lum_world_month = {
 				has_variable = te_lum_n_art
 			}
 		}
+		set_variable = { name = te_lum_ranking value = te_lum_all_kinds }
+	}
+	every_country = {
+		limit = { has_variable = te_lum_ranking }
 		save_scope_as = te_lum_ranked
 		set_variable = { name = te_lum_rank value = 1 }
 		every_country = {
 			limit = {
+				has_variable = te_lum_ranking
 				has_variable = te_lum_n_sci
-				te_lum_all_kinds > scope:te_lum_ranked.te_lum_all_kinds
+				var:te_lum_ranking > scope:te_lum_ranked.var:te_lum_ranking
 			}
 			scope:te_lum_ranked = { change_variable = { name = te_lum_rank add = 1 } }
 		}
+	}
+	every_country = {
+		limit = { has_variable = te_lum_ranking }
+		remove_variable = te_lum_ranking
 	}
 	# The window's list, here and not in the country's own month, which can run
 	# before this one: the first month's list was empty (seen in game, 2026-12-22).

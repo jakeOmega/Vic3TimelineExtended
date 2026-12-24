@@ -327,10 +327,22 @@ te_late_start_CAN_john_bracken = {
 	birth_date = 1883.6.22
 	ig_leader = yes
 	culture = cu:anglo_canadian
-	interest_group = ig_rural_folk
+	interest_group = ig_landowners
 	ideology = ideology_moderate
 	home_region = STATE_ONTARIO
 	traits = { meticulous experienced_political_operator }
+}
+te_late_start_CAN_james_g_gardiner = {
+	first_name = te_late_start_james_g
+	last_name = te_late_start_gardiner
+	historical = yes
+	birth_date = 1883.11.30
+	ig_leader = yes
+	culture = cu:anglo_canadian
+	interest_group = ig_rural_folk
+	ideology = ideology_moderate
+	home_region = STATE_ONTARIO
+	traits = { direct experienced_political_operator }
 }
 te_late_start_CAN_m_j_coldwell = {
 	first_name = te_late_start_m_j

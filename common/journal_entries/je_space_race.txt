@@ -2461,7 +2461,7 @@ je_space_race_solar_colonization = {
 					sr_has_space_colony = yes
 					OR = {
 						NOT = { has_variable = sr_colonization_resumed }
-						NOT = { sr_sites_lunar_open = yes }
+						NOT = { sr_sites_late_open = yes }
 					}
 				}
 				set_variable = { name = sr_completed_solar_colonization value = yes }
@@ -2566,6 +2566,22 @@ je_space_race_solar_colonization = {
 					sr_free_trade_units > 0
 				}
 				add = sr_free_trade_units
+			}
+		}
+	}
+	# The colonies' exports to Earth, in pounds a week (solar expansion design § A),
+	# as sr_econ_refresh last stored them; none while te_solar_expansion_on is off.
+	scaling_modifiers_while_active = {
+		modifier = sr_offworld_exports
+		value = {
+			value = 0
+			if = {
+				limit = {
+					te_solar_expansion_on = yes
+					sr_colonies_contested_enabled = yes
+					has_variable = sr_econ_exports
+				}
+				add = var:sr_econ_exports
 			}
 		}
 	}

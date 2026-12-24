@@ -1,0 +1,278 @@
+﻿# Proxy and asymmetric warfare (docs/systems/mod_systems/proxy_war.md).
+namespace = te_px
+
+# Hidden: a month into a civil war, ask the great powers with a stake in it.
+# ROOT = the government; scope:te_px_origin (it), scope:te_px_rebels. No
+# trigger: at the queueing the two may still be in a play (a delayed event
+# whose trigger fails then is dropped).
+te_px.10 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				te_proxy_war_on = yes
+				exists = scope:te_px_rebels
+				scope:te_px_rebels = {
+					is_country_alive = yes
+					has_war_with = scope:te_px_origin
+					# a war of independence asks in decolonization_events.74 and .79
+					NOT = { has_variable = decol_iw_metropole }
+				}
+			}
+			every_country = {
+				limit = { te_px_has_stake_in = { ORIGIN = scope:te_px_origin } }
+				trigger_event = { id = te_px.1 }
+			}
+		}
+	}
+}
+
+# Whose War Is It?: a great power chooses a side in another country's civil war.
+te_px.1 = {
+	type = country_event
+	placement = scope:te_px_origin
+
+	event_image = { video = "southamerica_war_civilians" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_px.1.t
+	desc = te_px.1.d
+	flavor = te_px.1.f
+
+	duration = 3
+
+	trigger = {
+		scope:te_px_rebels ?= {
+			is_country_alive = yes
+			has_war_with = scope:te_px_origin
+		}
+	}
+
+	option = {
+		name = te_px.1.a
+		trigger = {
+			te_px_may_arm = { CLIENT = scope:te_px_origin }
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { te_px_stands_with = { US = scope:te_px_origin } }
+				add = 4
+			}
+			modifier = {
+				trigger = { country_has_opposed_ideology = { TARGET = scope:te_px_origin } }
+				factor = 0
+			}
+			modifier = {
+				trigger = { gold_reserves < te_px_ai_reserve }
+				factor = 0
+			}
+		}
+		custom_tooltip = te_px_arms_effect_client_tt
+		custom_tooltip = te_px_arms_effect_us_tt
+		custom_tooltip = te_px_arms_effect_after_tt
+		hidden_effect = { te_px_arm_by_event = { CLIENT = scope:te_px_origin } }
+	}
+
+	option = {
+		name = te_px.1.b
+		trigger = {
+			te_px_may_arm = { CLIENT = scope:te_px_rebels }
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:te_px_origin type = rivalry } }
+				add = 4
+			}
+			modifier = {
+				trigger = { country_has_opposed_ideology = { TARGET = scope:te_px_origin } }
+				add = 2
+			}
+			modifier = {
+				trigger = { country_has_opposed_ideology = { TARGET = scope:te_px_rebels } }
+				factor = 0.25
+			}
+			modifier = {
+				trigger = { gold_reserves < te_px_ai_reserve }
+				factor = 0
+			}
+		}
+		custom_tooltip = te_px_arms_effect_client_tt
+		custom_tooltip = te_px_arms_effect_us_tt
+		custom_tooltip = te_px_arms_effect_after_tt
+		hidden_effect = { te_px_arm_by_event = { CLIENT = scope:te_px_rebels } }
+	}
+
+	option = {
+		name = te_px.1.c
+		default_option = yes
+		ai_chance = { base = 4 }
+		# REVIEWED 2026-12-24 (no_effect_option): staying out of the war is the choice
+		custom_tooltip = te_px.1.c_tt
+	}
+}
+
+# Foreign Arms: the enemy hears who is arming the other side.
+# ROOT = the enemy; scope:te_px_backer, scope:te_px_c (the client).
+te_px.2 = {
+	type = country_event
+	placement = scope:te_px_backer
+
+	event_image = { video = "unspecific_steam_ship" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_military.dds"
+
+	title = te_px.2.t
+	desc = te_px.2.d
+	flavor = te_px.2.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels: te_px_begin sets the record before it queues this; cancels if the arms or the war stop within the month
+		scope:te_px_backer ?= { var:te_px_client ?= scope:te_px_c }
+		scope:te_px_c ?= { has_war_with = ROOT }
+	}
+
+	option = {
+		name = te_px.2.a
+		default_option = yes
+		ai_chance = { base = 4 }
+		change_relations = {
+			country = scope:te_px_backer
+			value = -15
+		}
+		scope:te_px_backer = { change_infamy = 1 }
+	}
+
+	option = {
+		name = te_px.2.b
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { country_rank >= scope:te_px_backer.country_rank }
+				add = 3
+			}
+			modifier = {
+				trigger = { country_rank < scope:te_px_backer.country_rank }
+				factor = 0.25
+			}
+		}
+		custom_tooltip = te_px.2.b_tt
+		scope:te_px_backer = {
+			trigger_event = { id = te_px.3 days = 3 }
+		}
+	}
+
+	# Hunt the convoys. Not against a colony's rebels, whose foreign arms are
+	# the independence war's own.
+	option = {
+		name = te_px.2.c
+		trigger = {
+			NOT = { has_variable = te_px_hunting }
+			scope:te_px_c = {
+				NOT = { has_variable = decol_iw_metropole }
+			}
+		}
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = {
+					OR = {
+						in_default = yes
+						net_fixed_income < 0
+					}
+				}
+				factor = 0
+			}
+		}
+		custom_tooltip = {
+			text = te_px.2.c_tt
+			set_variable = { name = te_px_hunting value = scope:te_px_c days = te_px_hunt_days }
+			scope:te_px_c = {
+				set_variable = { name = te_px_hunted days = te_px_hunt_days }
+			}
+		}
+		hidden_effect = { te_px_refresh_client = yes }
+	}
+}
+
+# Told to Stop: the backer answers. ROOT = the backer; scope:te_px_e (the
+# enemy), scope:te_px_c (the client).
+te_px.3 = {
+	type = country_event
+	placement = scope:te_px_e
+
+	event_image = { video = "africa_diplomats_negotiating" }
+
+	on_created_soundeffect = "event:/SFX/UI/Alerts/event_appear"
+
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+
+	title = te_px.3.t
+	desc = te_px.3.d
+	flavor = te_px.3.f
+
+	duration = 3
+
+	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): cancels: .2 fires only while the arms flow; cancels if they stop in the three days
+		var:te_px_client ?= scope:te_px_c
+	}
+
+	option = {
+		name = te_px.3.a
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { country_rank < scope:te_px_e.country_rank }
+				add = 4
+			}
+		}
+		custom_tooltip = te_px.3.a_tt
+		add_modifier = {
+			name = te_px_yielded_modifier
+			days = 365
+		}
+		hidden_effect = {
+			set_variable = { name = te_px_barred days = te_px_barred_days }
+			te_px_end_quietly = yes
+		}
+		scope:te_px_e = { post_notification = te_px_demand_met_notice }
+	}
+
+	option = {
+		name = te_px.3.b
+		default_option = yes
+		ai_chance = {
+			base = 4
+			modifier = {
+				trigger = { has_diplomatic_pact = { who = scope:te_px_e type = rivalry } }
+				add = 3
+			}
+		}
+		change_relations = {
+			country = scope:te_px_e
+			value = -30
+		}
+		custom_tooltip = {
+			text = te_px.3.b_tt
+			scope:te_px_e = {
+				set_variable = { name = te_px_refused value = scope:te_px_c days = 180 }
+			}
+		}
+		scope:te_px_e = {
+			add_modifier = {
+				name = te_px_defied_modifier
+				days = 365
+			}
+			post_notification = te_px_demand_refused_notice
+		}
+	}
+}

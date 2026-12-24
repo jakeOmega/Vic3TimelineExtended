@@ -1,0 +1,148 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: triggers
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Prefix te_fai_ (frontier artificial intelligence). "AI" in this system's names
+# is the subject; a country the computer plays is "computer" in the comments.
+# ============================================================================
+
+# THE ONE SWITCH, the Frontier AI Race rule: the journal entry, the monthly count,
+# its modifiers and the laws' lines all read it. Written against the disabled
+# setting, so that a game begun before the rule existed runs the system.
+# Scope: any
+te_fai_on = {
+	NOT = { has_game_rule = te_frontier_ai_disabled }
+}
+
+# The monthly count runs here. Not in a running revolution: the rebels' fresh
+# zeros would beat the nation's own values if they won
+# (scripting_best_practices.md, "What a Civil War's Winner Inherits").
+# Scope: country
+te_fai_runs = {
+	te_fai_on = yes
+	has_technology_researched = ai_agents
+	NOT = { is_country_type = decentralized }
+	NOT = { is_revolutionary = yes }
+}
+
+# The country has been counted at least once.
+# Scope: country
+te_fai_has_program = {
+	te_fai_on = yes
+	has_variable = te_fai_cap
+	has_variable = te_fai_ctl
+	has_variable = te_fai_posture
+	has_variable = te_fai_alarm
+}
+
+# The entry's safety net (te_entry_net): due, with no record of it.
+# Scope: country
+te_fai_entry_due = {
+	te_fai_has_program = yes
+	NOT = { has_journal_entry = je_frontier_ai }
+	NOT = { has_inactive_journal_entry = je_frontier_ai }
+}
+
+# Bound by an AI Safety Accord (common/treaty_articles/127_ai_safety_accord.txt),
+# with anyone. One accord counts as much as several.
+# Scope: country
+te_fai_has_accord = {
+	any_scope_treaty = {
+		any_scope_article = { has_type = te_fai_safety_accord }
+	}
+}
+
+# Race is closed under an accord and for six months after the last one ends.
+# Scope: country
+te_fai_race_is_closed = {
+	OR = {
+		has_variable = te_fai_accord_months
+		te_fai_has_accord = yes
+	}
+}
+
+# Able to send engineers to scope:te_fai_troubled.
+# Scope: country
+te_fai_can_send_help = {
+	te_fai_runs = yes
+	te_fai_has_program = yes
+	te_fai_ctl_value >= 40
+	NOT = { has_variable = te_fai_spread }
+	NOT = { this = scope:te_fai_troubled }
+	NOT = { has_war_with = scope:te_fai_troubled }
+}
+
+# A computer country's three readings (design section 8).
+# Scope: country
+te_fai_ai_wants_safety = {
+	OR = {
+		te_fai_gap >= 25
+		te_fai_alarm_value >= 50
+		# Kept until the gap is well closed, so the posture doesn't flicker.
+		AND = {
+			var:te_fai_posture ?= 2
+			te_fai_gap >= 12
+		}
+	}
+}
+
+te_fai_ai_wants_race = {
+	country_rank >= rank_value:major_power
+	NOT = { te_fai_race_is_closed = yes }
+	te_fai_gap < 15
+	OR = {
+		te_fai_lag >= 15
+		AND = {
+			te_fai_lag <= 10
+			OR = {
+				has_law = law_type:law_private_ai_labs
+				has_law = law_type:law_state_ai_monopoly
+			}
+		}
+	}
+}
+
+# --- Risk, activation and the crisis ------------------------------------------
+
+# The postures mean nothing in a crisis or once a superintelligence is at work.
+te_fai_can_set_posture = {
+	te_fai_has_program = yes
+	NOT = { has_variable = te_fai_spread }
+	NOT = { has_variable = te_fai_use }
+}
+
+te_fai_can_have_incident = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 20
+	te_fai_gap >= 10
+}
+
+# Nobody loses control unwarned: the critical warning (te_fai_events.7) sets
+# te_fai_warned to 2 and te_fai_grace for six months.
+te_fai_can_lose_control = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 70
+	te_fai_gap > 45
+	var:te_fai_warned ?= 2
+	NOT = { has_variable = te_fai_grace }
+}
+
+te_fai_can_activate = {
+	te_fai_can_set_posture = yes
+	te_fai_cap_value >= 100
+}
+
+# A computer country waits for certainty, and takes a chance of 70% only while
+# nobody has activated one and another country stands ready too.
+te_fai_ai_would_activate = {
+	te_fai_can_activate = yes
+	OR = {
+		te_fai_activation_chance >= 100
+		AND = {
+			te_fai_activation_chance >= 70
+			NOT = { has_global_variable = te_fai_w_first }
+			has_global_variable = te_fai_w_ready
+			global_var:te_fai_w_ready >= 2
+		}
+	}
+}

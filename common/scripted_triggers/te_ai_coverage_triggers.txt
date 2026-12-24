@@ -96,7 +96,8 @@ te_aml_holds_a_common_agenda = {
 	}
 }
 
-# Political movement scope. One of the mod's five ideological movements (the Technocratic Movement since 2026-12-04).
+# Political movement scope. One of the mod's six ideological movements (the Technocratic Movement since 2026-12-04, the
+# Corpocratic Movement since 2026-12-24, on no agenda's list).
 te_aml_is_mod_movement = {
 	OR = {
 		is_political_movement_type = movement_environmental
@@ -104,6 +105,7 @@ te_aml_is_mod_movement = {
 		is_political_movement_type = movement_anti_war
 		is_political_movement_type = movement_transhumanist
 		is_political_movement_type = movement_technocratic
+		is_political_movement_type = movement_corpocratic
 	}
 }
 

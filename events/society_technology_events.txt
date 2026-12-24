@@ -1033,6 +1033,8 @@ society_technology_events.11 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
+		# Political violence has attacks of its own (counterterrorism.md), once it is on.
+		te_ct_on = no
 		has_technology_researched = terrorism_and_anti_terrorism
 		NOT = { has_modifier = ste_terror_security_state }
 		NOT = { has_modifier = ste_terror_unity_resilience }
@@ -2450,6 +2452,14 @@ society_technology_events.26 = {
 		}
 		add_loyalists = { value = small_radicals pop_type = academics }
 		add_radicals = { value = very_small_radicals strata = upper }
+		# The Frontier AI Race, once switched on.
+		if = {
+			limit = { te_fai_has_program = yes }
+			custom_tooltip = {
+				text = te_fai_control_3_tt
+				te_fai_grant_control = { A = 3 }
+			}
+		}
 	}
 
 	option = {
@@ -2462,6 +2472,14 @@ society_technology_events.26 = {
 			is_decaying = yes
 		}
 		add_loyalists = { value = very_small_radicals pop_type = academics }
+		# The Frontier AI Race, once switched on.
+		if = {
+			limit = { te_fai_has_program = yes }
+			custom_tooltip = {
+				text = te_fai_control_3_tt
+				te_fai_grant_control = { A = 3 }
+			}
+		}
 	}
 
 	option = {
@@ -2474,6 +2492,14 @@ society_technology_events.26 = {
 			is_decaying = yes
 		}
 		add_radicals = { value = small_radicals pop_type = academics }
+		# The Frontier AI Race, once switched on.
+		if = {
+			limit = { te_fai_has_program = yes }
+			custom_tooltip = {
+				text = te_fai_alarm_15_tt
+				te_fai_add_alarm = { A = 15 }
+			}
+		}
 	}
 }
 

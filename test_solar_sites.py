@@ -124,7 +124,11 @@ class TableTest(unittest.TestCase):
             "himalia", "amalthea", "venus", "mercury", "titan", "enceladus", "rhea", "mimas", "iapetus",
             "titania", "oberon", "miranda", "ariel", "triton", "proteus", "pluto", "eris", "makemake",
             "haumea", "sedna"])
-        lunar = gss.SITES[34:]
+        # The solar expansion's five after them (docs/superpowers/specs/2026-12-24-solar-expansion-design.md).
+        self.assertEqual([s.key for s in gss.SITES[40:]],
+                         ["caloris", "rachmaninoff", "maat_mons", "maxwell_montes", "kraken_mare"])
+        self.assertEqual({s.key for s in gss.SITES[40:]}, gss.EXPANSION_SITES)
+        lunar = gss.SITES[34:40]
         self.assertEqual([s.key for s in lunar], ["shackleton", "peary", "tranquility", "marius_hills",
                                                   "daedalus", "imbrium"])
         self.assertEqual(lunar, gss.LUNAR)
@@ -136,8 +140,8 @@ class TableTest(unittest.TestCase):
         self.assertEqual(gss.NO_SPACEPORT, {s.key for s in lunar})
 
     def test_every_world_has_a_location_and_an_icon(self):
-        self.assertEqual(len(gss.SITES), 40)
-        self.assertEqual(len({s.key for s in gss.SITES}), 40)
+        self.assertEqual(len(gss.SITES), 45)
+        self.assertEqual(len({s.key for s in gss.SITES}), 45)
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertIn(site.location, gss.LOCATIONS)
@@ -203,7 +207,7 @@ class RecordTest(unittest.TestCase):
     def test_every_granted_modifier_has_a_dispatcher(self):
         events = _raw("events", "space_race_colony_events.txt") + _raw("events", "space_race_discovery_events.txt")
         granted = set(re.findall(CHOSEN, events))
-        self.assertEqual(len(granted), 120)
+        self.assertEqual(len(granted), 130)
         # Two dispatchers, a specialization's and a discovery outcome's, not one per modifier.
         self.assertEqual(re.findall(r"(?m)^(sr_site_choose_\w+) = \{", self.effects),
                          ["sr_site_choose_spec", "sr_site_choose_disc"])
@@ -508,7 +512,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         self.assertEqual(_block(triggers, "sr_colonization_by_choice").split(),
                          "OR = { NOT = { sr_race_over_moon_free = yes } has_variable = sr_colonization_resumed }".split())
         self.assertEqual(_block(triggers, "sr_race_over_moon_free").split(),
-                         "has_global_variable = sr_all_colonies_complete sr_sites_lunar_open = yes".split())
+                         "has_global_variable = sr_all_colonies_complete sr_sites_late_open = yes".split())
         # the dividend's pause, billing and the controls all read `running`
         self.assertIn("sr_solar_colonization_running = yes", _block(triggers, "sr_has_running_milestone"))
         self.assertIn("sr_solar_colonization_running = yes", _block(triggers, "sr_milestone_billed_solar_colonization"))
@@ -527,7 +531,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
                                     r"has_variable = sr_colonization_resumed\s*\}\s*\}\s*"
                                     r"set_variable = \{ name = sr_active_solar_colonization")
         expire = _block(self.shared, "sr_colonization_resumed_expire")
-        self.assertIn("NOT = { sr_sites_lunar_open = yes }", expire)
+        self.assertIn("NOT = { sr_sites_late_open = yes }", expire)
         self.assertIn("remove_variable = sr_colonization_resumed", expire)
         self.assertIn("sr_colonization_resumed_expire = yes", _block(self.on_actions, "space_race_on_action"))
         decisions = _strip(_raw("common", "decisions", "extra_decisions.txt"))
@@ -535,7 +539,11 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         # any country with the method that hasn't chosen, finished or not
         self.assertEqual(_block(decision, "is_shown").split(),
                          "sr_space_race_on = yes modifier:country_sr_solar_colonization_program_bool = yes "
-                         "sr_race_over_moon_free = yes NOT = { has_variable = sr_colonization_resumed }".split())
+                         "sr_race_over_moon_free = yes NOT = { has_variable = sr_colonization_resumed } "
+                         # a site it can reach: the solar expansion's need what Begin Solar Colonization asks
+                         "OR = { sr_sites_lunar_open = yes AND = { sr_colonization_beyond_moon = yes OR = { "
+                         "sr_has_colony_beyond_moon = yes sr_colonization_inner_open = yes "
+                         "modifier:country_sr_deep_space_exploration_program_bool = yes } } }".split())
         self.assertIn("sr_resume_solar_colonization = yes", _block(decision, "when_taken"))
         # Begin Solar Colonization in that state is the same choice, and starts
         # the programme the same way (review R1: an entry already open)
@@ -546,7 +554,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         # it released after the race stays out of reach (review R4)
         self.assertRegex(_block(_block(decisions, "te_decision_space_mission_solar"), "is_shown"),
                          r"OR = \{\s*NOT = \{ has_variable = sr_completed_solar_colonization \}\s*"
-                         r"sr_sites_lunar_open = yes\s*\}")
+                         r"sr_sites_late_open = yes\s*\}")
         # its income check, as the mission decisions' (review R2)
         self.assertIn("net_fixed_income > 0", _block(decision, "ai_chance"))
         # it stops again once the Moon is full, keeping one Interplanetary Trade Networks
@@ -555,7 +563,7 @@ class LunarMoonByChoiceTest(unittest.TestCase):
         done = pulse[pulse.index("has_global_variable = sr_all_colonies_complete"):]
         done = done[:done.index("sr_refresh_milestone_statuses = yes")]
         self.assertRegex(done, r"OR = \{\s*NOT = \{ has_variable = sr_colonization_resumed \}\s*"
-                               r"NOT = \{ sr_sites_lunar_open = yes \}\s*\}")
+                               r"NOT = \{ sr_sites_late_open = yes \}\s*\}")
         # The record alone: the entry declares Interplanetary Trade Networks from
         # it, once however often the programme finishes (1.15 scaling modifiers).
         self.assertIn("set_variable = { name = sr_completed_solar_colonization value = yes }", done)
@@ -1122,7 +1130,8 @@ class MoonStageTest(unittest.TestCase):
         total = _block(values, "sr_total_global_colonies")
         self.assertEqual(re.findall(r"has_global_variable = sr_colony_(\w+) \} add = 1", total),
                          [s.key for s in gss.SITES])
-        self.assertIn(f"sr_sites_world_count = {{ value = {len(gss.SITES)} }}", values)
+        self.assertEqual(_block(values, "sr_sites_world_count").split(),
+                         f"value = {len(gss.SITES) - 5} if = {{ limit = {{ {gss.EXPANSION_ON} = yes }} add = 5 }}".split())
         hand = _strip(_raw("common", "script_values", "space_race_values.txt"))
         self.assertNotRegex(hand, r"(?m)^sr_total_global_colonies = \{")
         display = _strip(_raw("common", "script_values", "space_race_display_values.txt"))
@@ -1171,7 +1180,7 @@ class PopulationTest(unittest.TestCase):
                     self.assertRegex(self.values, rf"(?m)^{kind}_{k} = \{{")
                 self.assertIn(f"add = sr_emig_weight_{k}", _block(self.values, "sr_emig_weight_total"))
                 self.assertIn(f"add = sr_site_pop_value_{k}", _block(self.values, "sr_offworld_pop_total"))
-        self.assertEqual(sum(s.room for s in gss.SITES), 945)
+        self.assertEqual(sum(s.room for s in gss.SITES), 945 + 105)  # the solar expansion's five, 105
 
     def test_the_priority_weights_are_the_design_s(self):
         self.assertEqual(gss.PRIORITY_WEIGHTS, (0, 1, 2, 4))
@@ -1292,7 +1301,7 @@ class ModulesTest(unittest.TestCase):
                 self.assertIn(site.slots, range(1, 5))
                 self.assertIn(site.ebase_room, range(50, 301))
                 self.assertIn(site.ebase_grade, range(-45, 31))
-        self.assertEqual(sum(s.ebase_room for s in gss.SITES), 4325)
+        self.assertEqual(sum(s.ebase_room for s in gss.SITES), 4325 + 575)
         best = max(gss.SITES, key=lambda s: s.ebase_grade)
         self.assertEqual(best.key, "psyche")
         # The outer worlds are poorer than the inner, stage by stage on average.
@@ -1493,8 +1502,13 @@ class ModulesTest(unittest.TestCase):
         for n in range(1, gss.QUEUE_SLOTS + 1):
             self.assertIn(f"value = var:sr_mq_{n}_site", recount)
         drop = _block(self.effects[self.effects.index("\nsr_mq_drop_site = {"):], "sr_mq_drop_site")
-        self.assertIn("var:sr_mq_1_site = $INDEX$", drop)
-        self.assertTrue(drop.rstrip().endswith("sr_mq_recount = yes"))
+        # The world goes in a local, so the long walk is read once and not once a world.
+        self.assertEqual(drop.split(), "set_local_variable = { name = sr_mq_drop_index value = $INDEX$ } sr_mq_drop_now = yes".split())
+        now = _block(self.effects, "sr_mq_drop_now")
+        self.assertNotIn("$", now)
+        for n in range(1, gss.QUEUE_SLOTS + 1):
+            self.assertEqual(now.count(f"has_variable = sr_mq_{n}_site var:sr_mq_{n}_site = local_var:sr_mq_drop_index }}"), 2)
+        self.assertTrue(now.rstrip().endswith("sr_mq_recount = yes"))
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 self.assertIn(f"sr_mq_drop_site = {{ INDEX = {site.index} }}", gss.UNMIRROR.body_in(self.effects, site.key))
@@ -1632,7 +1646,7 @@ class ModulesTest(unittest.TestCase):
         # Each world's room counts while it serves its holder (gss.site_serves:
         # held, not blockaded, not occupied; slice 6): the table's, and 50 a
         # staffed Mining Complex level (colony management design § 7).
-        self.assertEqual(sum(s.ebase_room for s in gss.SITES), 4325)
+        self.assertEqual(sum(s.ebase_room for s in gss.SITES), 4325 + 575)
         for site in gss.SITES:
             k = site.key
             with self.subTest(site=k):
@@ -1950,7 +1964,8 @@ class ModulesTest(unittest.TestCase):
                 else:
                     # Mercury has no window: only a slot.
                     self.assertIn(f"AND = {{ var:sr_mq_4_site ?= {site.index} }}", slot)
-        self.assertEqual([s.key for s in gss.SITES if not s.body and s not in gss.LUNAR], ["mercury"])
+        self.assertEqual([s.key for s in gss.SITES if not s.body and s not in gss.LUNAR],
+                         ["mercury", "caloris", "rachmaninoff"])
         # The wait the gate reads is the Next Module hover's: 0 while the window is
         # open or windows don't bind THIS, and a window's last month counts as missed.
         for site in (s for s in gss.SITES if s.body):
@@ -2152,12 +2167,20 @@ class ModulesTest(unittest.TestCase):
         lines = reach.split("\\n")
         heads = {"moon": "#bold The Moon:#! ", "mars": "#bold Mars:#! ",
                  **{loc: f"#bold {planet}'s moons:#! " for loc, planet in gss.YARD_SYSTEMS.items()}}
-        self.assertEqual(set(heads), set(gss.YARD_PLACES))
+        # The solar expansion's sites and their worlds join the concept when it is switched on
+        # (this fails then until they do), not before: a player can't see them.
+        switch = _block(_strip(_raw("common", "scripted_triggers", "sr_site_triggers.txt")), gss.EXPANSION_ON)
+        on = switch.split() == ["always", "=", "yes"]
+        if on:
+            heads.update({"mercury": "#bold Mercury:#! ", "venus": "#bold Venus:#! "})
+        places = {gss.yard_place_of(s) for s in gss.SITES} & set(gss.YARD_PLACES)
+        self.assertEqual(set(heads), places if on else places - {"mercury", "venus"})
         for place, head in heads.items():
             with self.subTest(place=place):
                 line = next(x for x in lines if x.startswith(head))
                 listed = re.findall(r"\$sr_site_name_(\w+)\$", line)
-                self.assertEqual(listed, [t.key for t in gss.SITES if gss.yard_place_of(t) == place])
+                self.assertEqual(listed, [t.key for t in gss.SITES if gss.yard_place_of(t) == place
+                                          and (on or not gss.in_expansion(t))])
         self.assertIn("each moon of Jupiter, Saturn, Uranus and Neptune is defended by its own alone", reach)
         self.assertIn("concept_sr_yard_reach = {}", _raw("common", "game_concepts", "extra_concepts.txt"))
 
@@ -2485,9 +2508,11 @@ class FreeColoniesTest(unittest.TestCase):
     def test_every_dispatched_helper_exists_and_names_its_key(self):
         # The fleets' console actions (slice 6) live with the fleets.
         fleets = _strip(_raw("common", "scripted_effects", "sr_fleet_effects.txt"))
+        economy = _strip(_raw("common", "scripted_effects", "sr_colony_economy_effects.txt"))
         for action in gss.SITE_ACTIONS:
             with self.subTest(action=action):
-                home = fleets if action in ("debug_integrity", "debug_occupy") else self.shared
+                home = (fleets if action in ("debug_integrity", "debug_occupy")
+                        else economy if action == "focus_step" else self.shared)
                 body = _block(home, f"sr_site_{action}_at")
                 self.assertIn("$KEY$", body)
         for dispatcher in ("sr_site_by_index", "sr_site_by_scope"):

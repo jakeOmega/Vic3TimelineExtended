@@ -1,0 +1,39 @@
+﻿# As a new game opens the AI picks out neighbors to conquer: 66 pairs of countries by February 1, 1946 in the eighteenth test
+# game. The Soviet Union then annexed Persia, Brazil annexed Uruguay, and Hungary and Poland attacked Czechoslovakia, none of
+# them near a war in fact. So until 1956 the AI drops those plans once a month, as vanilla's own start has Russia drop its plan
+# for Persia. Plans between the countries of te_late_start_may_fight stay, and players may do as they like.
+
+# Any scope, as the campaign opens, ten days in and monthly
+te_late_start_drop_conquests = {
+	set_global_variable = { name = te_late_start_conquests_dropped value = 0 }
+	every_country = {
+		limit = {
+			is_player = no
+			is_revolutionary = no
+		}
+		save_scope_as = te_late_start_conqueror
+		every_country = {
+			limit = {
+				save_temporary_scope_as = te_late_start_prey
+				scope:te_late_start_conqueror = {
+					has_secret_goal = { who = scope:te_late_start_prey secret_goal = conquer }
+				}
+				te_late_start_may_fight = no
+				NOT = { has_war_with = scope:te_late_start_conqueror }
+				NOT = { is_diplomatic_play_enemy_of = scope:te_late_start_conqueror }
+			}
+			save_scope_as = te_late_start_spared
+			change_global_variable = { name = te_late_start_conquests_dropped add = 1 }
+			scope:te_late_start_conqueror = {
+				if = {
+					limit = { "relations(scope:te_late_start_spared)" < relations_threshold:poor }
+					set_secret_goal = { country = scope:te_late_start_spared secret_goal = antagonize }
+				}
+				else = {
+					set_secret_goal = { country = scope:te_late_start_spared secret_goal = none }
+				}
+			}
+		}
+	}
+	debug_log = "TE_LATE_START conquests dropped=[GetGlobalVariable('te_late_start_conquests_dropped').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}

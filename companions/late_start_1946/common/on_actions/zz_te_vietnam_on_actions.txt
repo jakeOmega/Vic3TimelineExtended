@@ -1,0 +1,59 @@
+﻿# Vietnam after January 1946 (docs/vietnam_method.md)
+
+on_monthly_pulse = {
+	on_actions = {
+		te_vietnam_month
+	}
+}
+
+te_vietnam_month = {
+	effect = {
+		if = {
+			limit = {
+				game_date >= 1946.2.25
+				NOT = { has_global_variable = te_vietnam_stage }
+			}
+			if = {
+				limit = {
+					te_vietnam_parties_stand = yes
+					te_vietnam_fighting = no
+					exists = s:STATE_MEKONG.region_state:INC
+				}
+				te_vietnam_open_talks = yes
+				c:FRA = { trigger_event = { id = te_vietnam.1 popup = yes } }
+			}
+			else = {
+				te_vietnam_close = { REASON = 6 }
+			}
+		}
+		else_if = {
+			limit = {
+				has_global_variable = te_vietnam_stage
+				global_var:te_vietnam_stage = 1
+			}
+			te_vietnam_talks_month = yes
+		}
+		else_if = {
+			limit = {
+				has_global_variable = te_vietnam_stage
+				global_var:te_vietnam_stage = 2
+			}
+			te_vietnam_play_month = yes
+		}
+		else_if = {
+			limit = {
+				has_global_variable = te_vietnam_stage
+				global_var:te_vietnam_stage = 3
+			}
+			te_vietnam_war_month = yes
+		}
+		else_if = {
+			limit = {
+				has_global_variable = te_vietnam_end
+				global_var:te_vietnam_end = 5
+				NOT = { has_global_variable = te_vietnam_elections }
+			}
+			te_vietnam_elections_month = yes
+		}
+	}
+}

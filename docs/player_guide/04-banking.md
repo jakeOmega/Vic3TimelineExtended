@@ -1286,7 +1286,8 @@ The cycle also draws random events: railway bond fever, bank runs, derivatives
 scandals, mortgage-backed securities, shadow banking and many more, with their
 own versions for command economies and cooperatives. Which ones can fire depends
 on the phase, the bubble, your technology and your economic system. After one,
-no random banking event fires for at least 18 months, and none in a crash month.
+no random banking event fires for at least four and a half years, and none in a
+crash month: expect one every five to nine years.
 Their options move the cycle's readings, and the tooltip shows by how much. The
 Sovereign Debt Scare, drawn only while your debt is past a quarter of your
 credit limit, can end in a partial default, the quarter haircut of

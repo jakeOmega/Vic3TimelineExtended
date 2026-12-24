@@ -1,0 +1,40 @@
+﻿# Proxy and asymmetric warfare (docs/systems/mod_systems/proxy_war.md).
+# The pulse runs with the switch off too, so a save's records end.
+
+on_monthly_pulse_country = {
+	on_actions = {
+		te_px_monthly_country
+	}
+}
+
+te_px_monthly_country = {
+	effect = {
+		if = {
+			limit = { has_variable = te_px_client }
+			te_px_month = yes
+		}
+		if = {
+			limit = { has_variable = te_px_hunting }
+			te_px_hunt_month = yes
+		}
+	}
+}
+
+# ROOT = the original country, scope:target = the uprising country.
+on_revolution_start = {
+	on_actions = {
+		te_px_civil_war_starts
+	}
+}
+
+on_secession_start = {
+	on_actions = {
+		te_px_civil_war_starts
+	}
+}
+
+te_px_civil_war_starts = {
+	effect = {
+		te_px_on_civil_war = yes
+	}
+}

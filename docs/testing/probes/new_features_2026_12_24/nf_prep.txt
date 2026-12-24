@@ -1,0 +1,51 @@
+# Great Britain, 1836: what each new panel asks for. Run once, paused; then let a month pass.
+add_technology_researched = romanticism
+add_technology_researched = railways
+add_technology_researched = electric_telegraph
+add_technology_researched = rocketry
+add_technology_researched = guided_missiles
+add_technology_researched = ai_agents
+add_technology_researched = geoengineering
+# Opens the Cultural Hegemony entry for everybody
+add_technology_researched = mass_media
+# Legislature: a bill before the chamber
+if = {
+	limit = {
+		enacting_any_law = no
+		NOT = { has_law_or_variant = law_type:law_public_schools }
+	}
+	start_enactment = law_type:law_public_schools
+}
+else_if = {
+	limit = {
+		enacting_any_law = no
+		NOT = { has_law_or_variant = law_type:law_right_of_assembly }
+	}
+	start_enactment = law_type:law_right_of_assembly
+}
+# Geoengineering: 3.2 degrees, then Aerosol Injection by the panel's own effect
+te_debug_gw_set_anomaly = { HUNDREDTHS = 32000 }
+gw_effect_aerosol_injection = yes
+# Space: in the race, with two colonies at half their room
+set_variable = { name = sr_completed_suborbital value = yes }
+# The stage a first landing sets, which the claims read
+if = {
+	limit = { NOT = { has_global_variable = sr_colonization_stage } }
+	set_global_variable = { name = sr_colonization_stage value = 0 }
+}
+sr_sites_debug_claim_first_free = yes
+# One of the five new sites, as sr_sites_debug_claim_first_free claims it
+set_global_variable = { name = sr_colony_kraken_mare value = yes }
+set_global_variable = { name = sr_site_holder_kraken_mare value = root }
+sr_site_choose_spec = { MOD = sr_colony_kraken_shipping KEY = kraken_mare N = 1 }
+sr_sites_stage_after_claim = yes
+sr_cf_debug_half_fill = yes
+# A Space Program flying Earth Orbit: with no Launch Capacity bought, colonies' trade with Earth stops
+capital = {
+	create_building = {
+		building = building_space_program
+		level = 1
+		activate_production_methods = { pm_earth_orbit }
+	}
+}
+debug_log = "TE_QA_NF prep done"

@@ -25,15 +25,63 @@ te_late_start_pound_kept = {
 	country_prestige_mult = 0.1
 }
 
-# On the Eastern bloc (common/history/power_blocs)
+# On the Eastern bloc (common/history/power_blocs). Cohesion heads for 30 plus 0.7 of Soviet legitimacy, less the gaps between
+# the members' laws and Moscow's. In two test games it sank from 67 to 33 in 1946 and lower after that: single-party rule
+# brings 75 legitimacy for its first 90 days only, and Romania, Bulgaria and Hungary still have the laws of kingdoms.
+# Nobody joins such a bloc freely: in the twentieth test game Norway had by January 1948, and so was never asked into NATO
 te_late_start_red_army = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	power_bloc_cohesion_add = 25
+	power_bloc_cohesion_add = 45
+	power_bloc_invite_acceptance_add = -100
 }
 
-# On every trade center for the first five years (te_late_start_keep_trade_clerks). A tenth better pay is enough to draw
-# workers away, so half as attractive again leaves room
+# On the Soviet Union. A movement rises on its anger alone, whatever its size, and the opposition to a council republic is
+# angry at most of what this one is. In the sixteenth test game a movement with 2% of the country's political strength
+# reached 1.0 in January 1948, when two more laws it hates were passed, and began a civil war that cost Stalin the country
+te_late_start_stalins_order = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
+	political_movement_radicalism_add = -0.4
+	country_legitimacy_base_add = 25
+}
+
+# On the United States until August 1959. In the nineteenth test game its three territories, none with full rights, pulled the
+# empire's stability from 50 to 26 by 1948. Hawaii rose in February 1949, the empire fell apart in 1951, and each time every
+# other empire lost stability too
+te_late_start_territories = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_colonial_stability_drift_add = 1
+}
+
+# On the Soviet Union, fading over 20 years: how much urbanization makes one town center. The technologies of 1946 bring
+# vanilla's 100 down to 50, and this makes it 100 again. In the nineteenth test game its towns made far more services than
+# people could buy: in most big cities they sold for next to nothing, a town paid half of what the factories did, and by
+# January 1947 the towns had lost half their workers
+te_late_start_few_shops = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	state_urbanization_per_level_add = 100
+}
+
+# On every trade center for the first ten years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
+# points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
+# where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160
 te_late_start_trade_clerks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	building_job_attractiveness_mult = 0.5
+	building_job_attractiveness_mult = 2
+}
+
+# On Israel for its first ten years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951
+# (Jewish Virtual Library, American Jewish Contributions to Israel): some 104 million a year. A pound here is about 260
+# dollars, since the United States opens at 841 million against 222 billion, so that is 400,000 a year. From 1953 West Germany
+# paid 3 billion marks over 14 years, some 50 million dollars a year, while the gifts went on. With five years of them
+# Israel's debt grew again in 1953 in the twenty-second test game
+te_late_start_gifts_from_abroad = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_tax_income_add = 7500
+}
+
+# On every dominion for 20 years (te_late_start_statute_of_westminster). Since 1931 Britain could make no law for a dominion
+# without its consent. In the twenty-second test game Britain's AI made colonies of South Africa in 1948 and Australia in 1949
+te_late_start_statute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_cannot_decrease_autonomy_bool = yes
 }

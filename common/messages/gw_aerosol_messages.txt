@@ -1,0 +1,23 @@
+﻿# A country standing by under Aerosol Injection flies again
+# (gw_aerosol_deployer_month_effect).
+gw_aerosol_flying_again_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = neutral
+}
+
+# The answer to a claim for harm (te_geoengineering.3), to the claimant.
+gw_haze_bill_paid_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/unused/interest_group_good.dds"
+	notification_type = feed
+	color = good
+}
+
+gw_haze_bill_refused_notice = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/interest_group_bad.dds"
+	notification_type = feed
+	color = bad
+}

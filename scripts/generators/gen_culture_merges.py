@@ -1668,12 +1668,18 @@ def render_triggers(vanilla: dict, merges: tuple[cfg.Merge, ...] | None = None,
             wait_for = _part_of(merge, culture).wait_for
             if wait_for and not _is_absorb_result(merge, culture):
                 out.line()
-                out.line("# Country scope. %s waits on a vanilla journal entry that some country holds (%s, R37) and the merge" % (culture, ", ".join(wait_for)))
-                out.line("# has not yet waited te_cm_wait_cap_years: it doesn't join, and a core part doesn't let the merge start.")
+                # Only a core part's wait counts years: elsewhere the counter is never set, and a read of it logs.
+                capped = bool(core_waits(merge))
+                if capped:
+                    out.line("# Country scope. %s waits on a vanilla journal entry that some country holds (%s, R37) and the merge" % (culture, ", ".join(wait_for)))
+                    out.line("# has not yet waited te_cm_wait_cap_years: it doesn't join, and a core part doesn't let the merge start.")
+                else:
+                    out.line("# Country scope. %s waits on a vanilla journal entry that some country holds (%s, R37): it doesn't join." % (culture, ", ".join(wait_for)))
                 with out.block("te_cmg_%s_%s_waiting" % (key, culture)):
                     _wait_entry_open(out, wait_for)
-                    with out.block("NOT"):
-                        _wait_cap_reached(out, key)
+                    if capped:
+                        with out.block("NOT"):
+                            _wait_cap_reached(out, key)
         out.line()
         out.line("# Any scope. Is the yearly census of the %s merge worth running? An idle merge with a" % key)
         out.line("# candidate; a running one whose starter is alive and which still has a part that has neither")

@@ -1,0 +1,769 @@
+﻿# ============================================================================
+# THE FRONTIER AI RACE: effects
+# ============================================================================
+# docs/systems/mod_systems/frontier_ai.md
+# Country variables, all of the system's state:
+#   te_fai_cap        capability, 0 to 100
+#   te_fai_ctl        control, 0 to 100
+#   te_fai_posture    0 Race, 1 Balanced, 2 Safety First, 3 Pause
+#   te_fai_alarm      public alarm, 0 to 100
+#   te_fai_software   Software Industry levels at the last count
+#   te_fai_ai_wait    a computer country's posture is settled until it expires
+#   te_fai_warned     1 after the evaluators' first warning, 2 after the critical one
+#   te_fai_grace      six months from the critical warning
+#   te_fai_ready      the activation event has been shown
+#   te_fai_use        a superintelligence at work: 1 Shared, 2 Advantage, 3 Service
+#   te_fai_first_months, te_fai_received_months, te_fai_scar_months
+#                     months left of a timed effect
+#   te_fai_spread     a loss of control under way, 0 to 100
+#   te_fai_response   0 Contain Quietly, 1 Call for Help, 2 Shut It Down
+#   te_fai_administration   spread has reached 100 in this crisis
+#   te_fai_was_administered for a month after it, for the last event's text
+#   te_fai_helpers    countries whose engineers are here, 0 to 6
+#   te_fai_help_asked other countries were asked for help within the year
+#   te_fai_accord     bound by an AI Safety Accord at the last count
+#   te_fai_accord_months   months left in which Race stays closed
+#   te_fai_spy_lead   how far ahead our industrial espionage's target is
+# Global variables, written by te_fai_world_update alone:
+#   te_fai_w_software, te_fai_w_cap, te_fai_w_ctl, te_fai_w_cap_major
+#   te_fai_w_leader   the country with the most capable system
+#   te_fai_w_open     set while that country holds Open Weights
+#   te_fai_w_ready    how many countries stand at capability 100
+#   te_fai_w_first    set once any country has a superintelligence under control
+#   te_fai_w_advantage_months   months in which others feel one kept as a
+#                     national advantage
+#   te_fai_w_spill    compute of the largest country with a spread of 50 or more
+# No modifier is added anywhere: je_frontier_ai declares them all.
+# ============================================================================
+
+# The world's figures, once a month from the global pulse. Country pulses fall on
+# different days, so a figure raised inside them would never fall again.
+# Scope: any
+te_fai_world_update = {
+	if = {
+		limit = { te_fai_on = yes }
+		set_global_variable = { name = te_fai_w_software value = 1 }
+		set_global_variable = { name = te_fai_w_cap value = 0 }
+		set_global_variable = { name = te_fai_w_ctl value = 0 }
+		set_global_variable = { name = te_fai_w_cap_major value = 0 }
+		set_global_variable = { name = te_fai_w_ready value = 0 }
+		set_global_variable = { name = te_fai_w_spill value = 0 }
+		remove_global_variable = te_fai_w_leader
+		remove_global_variable = te_fai_w_open
+		every_country = {
+			limit = {
+				is_country_alive = yes
+				te_fai_runs = yes
+				te_fai_has_program = yes
+			}
+			if = {
+				limit = {
+					has_variable = te_fai_software
+					var:te_fai_software > global_var:te_fai_w_software
+				}
+				set_global_variable = { name = te_fai_w_software value = var:te_fai_software }
+			}
+			if = {
+				limit = { var:te_fai_cap > global_var:te_fai_w_cap }
+				set_global_variable = { name = te_fai_w_cap value = var:te_fai_cap }
+				set_global_variable = { name = te_fai_w_leader value = this }
+			}
+			if = {
+				limit = { var:te_fai_ctl > global_var:te_fai_w_ctl }
+				set_global_variable = { name = te_fai_w_ctl value = var:te_fai_ctl }
+			}
+			if = {
+				limit = {
+					country_rank >= rank_value:major_power
+					var:te_fai_cap > global_var:te_fai_w_cap_major
+				}
+				set_global_variable = { name = te_fai_w_cap_major value = var:te_fai_cap }
+			}
+			if = {
+				limit = { var:te_fai_cap >= 100 }
+				change_global_variable = { name = te_fai_w_ready add = 1 }
+			}
+			if = {
+				limit = {
+					te_fai_spread_value >= 50
+					te_fai_compute > global_var:te_fai_w_spill
+				}
+				set_global_variable = { name = te_fai_w_spill value = te_fai_compute }
+			}
+		}
+		if = {
+			limit = {
+				global_var:te_fai_w_leader ?= { has_law = law_type:law_open_weights }
+			}
+			set_global_variable = te_fai_w_open
+		}
+		if = {
+			limit = { has_global_variable = te_fai_w_advantage_months }
+			change_global_variable = { name = te_fai_w_advantage_months subtract = 1 }
+			if = {
+				limit = { global_var:te_fai_w_advantage_months <= 0 }
+				remove_global_variable = te_fai_w_advantage_months
+			}
+		}
+	}
+	else_if = {
+		limit = { has_global_variable = te_fai_w_cap }
+		remove_global_variable = te_fai_w_software
+		remove_global_variable = te_fai_w_cap
+		remove_global_variable = te_fai_w_ctl
+		remove_global_variable = te_fai_w_cap_major
+		remove_global_variable = te_fai_w_leader
+		remove_global_variable = te_fai_w_open
+		remove_global_variable = te_fai_w_ready
+		remove_global_variable = te_fai_w_first
+		remove_global_variable = te_fai_w_spill
+		remove_global_variable = te_fai_w_advantage_months
+	}
+}
+
+# One country's month, from on_monthly_pulse_country.
+# Scope: country
+te_fai_monthly = {
+	if = {
+		limit = { te_fai_runs = yes }
+		te_fai_seed = yes
+		set_variable = { name = te_fai_software value = te_fai_software_levels }
+		te_fai_accord_month = yes
+		te_fai_spy_month = yes
+		# Both read last month's figures before either is written.
+		set_variable = { name = te_fai_cap_new value = te_fai_cap_next }
+		set_variable = { name = te_fai_ctl_new value = te_fai_ctl_next }
+		set_variable = { name = te_fai_cap value = var:te_fai_cap_new }
+		set_variable = { name = te_fai_ctl value = var:te_fai_ctl_new }
+		remove_variable = te_fai_cap_new
+		remove_variable = te_fai_ctl_new
+		set_variable = { name = te_fai_alarm value = te_fai_alarm_next }
+		te_fai_ai_posture = yes
+		if = {
+			limit = {
+				var:te_fai_posture ?= 0
+				has_variable = te_fai_accord_months
+			}
+			set_variable = { name = te_fai_posture value = 1 }
+		}
+		te_fai_risk_month = yes
+		te_fai_tick = { V = te_fai_first_months }
+		te_fai_tick = { V = te_fai_received_months }
+		te_fai_tick = { V = te_fai_scar_months }
+		te_entry_net = {
+			JE = je_frontier_ai
+			NET = te_fai_entry_net
+			DUE = te_fai_entry_due
+			CHECK = te_fai_entry_return
+		}
+	}
+	# Outside the switch's own gate, so switching it off cleans up. The entry
+	# ends itself and takes its modifiers along.
+	else_if = {
+		limit = {
+			has_variable = te_fai_cap
+			NOT = { te_fai_on = yes }
+		}
+		te_fai_clear = yes
+	}
+}
+
+# Scope: country
+te_fai_seed = {
+	if = {
+		limit = { NOT = { has_variable = te_fai_cap } }
+		set_variable = { name = te_fai_cap value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_ctl } }
+		set_variable = { name = te_fai_ctl value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_posture } }
+		set_variable = { name = te_fai_posture value = 1 }
+	}
+	if = {
+		limit = { NOT = { has_variable = te_fai_alarm } }
+		set_variable = { name = te_fai_alarm value = 0 }
+	}
+}
+
+# Scope: country
+te_fai_clear = {
+	remove_variable = te_fai_cap
+	remove_variable = te_fai_ctl
+	remove_variable = te_fai_posture
+	remove_variable = te_fai_alarm
+	remove_variable = te_fai_software
+	remove_variable = te_fai_ai_wait
+	remove_variable = te_fai_warned
+	remove_variable = te_fai_grace
+	remove_variable = te_fai_ready
+	remove_variable = te_fai_use
+	remove_variable = te_fai_first_months
+	remove_variable = te_fai_received_months
+	remove_variable = te_fai_scar_months
+	remove_variable = te_fai_spread
+	remove_variable = te_fai_response
+	remove_variable = te_fai_administration
+	remove_variable = te_fai_was_administered
+	remove_variable = te_fai_helpers
+	remove_variable = te_fai_help_asked
+	remove_variable = te_fai_accord
+	remove_variable = te_fai_accord_months
+	remove_variable = te_fai_spy_lead
+}
+
+# The accord's mark for the count, and the six months after it in which Race
+# stays closed, so that it can't be dropped for a sprint at the end.
+# Scope: country
+te_fai_accord_month = {
+	if = {
+		limit = { te_fai_has_accord = yes }
+		set_variable = te_fai_accord
+		set_variable = { name = te_fai_accord_months value = 6 }
+	}
+	else = {
+		if = {
+			limit = { has_variable = te_fai_accord }
+			remove_variable = te_fai_accord
+		}
+		te_fai_tick = { V = te_fai_accord_months }
+	}
+}
+
+# The most capable target of our established industrial espionage, as points
+# ahead of us. Rebuilt every month, so an operation that ends takes it along.
+# Scope: country
+te_fai_spy_month = {
+	if = {
+		limit = { has_variable = te_fai_spy_lead }
+		remove_variable = te_fai_spy_lead
+	}
+	if = {
+		limit = {
+			te_covert_warfare_on = yes
+			has_variable_list = iw_ops
+			has_variable = iw_funding_level
+			var:iw_funding_level >= 1
+		}
+		save_scope_as = te_fai_spy
+		every_in_list = {
+			variable = iw_ops
+			limit = {
+				has_tag = iw_op_industrial_espionage
+				covert_op_is_established = yes
+			}
+			var:iw_target ?= {
+				if = {
+					limit = {
+						is_country_alive = yes
+						te_fai_has_program = yes
+						te_fai_cap_value > scope:te_fai_spy.te_fai_spy_reach
+					}
+					save_scope_as = te_fai_spied
+					scope:te_fai_spy = {
+						set_variable = {
+							name = te_fai_spy_lead
+							value = {
+								value = scope:te_fai_spied.te_fai_cap_value
+								subtract = te_fai_cap_value
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# A computer country picks its posture at most once a year (design section 8).
+# A wide gap or an alarmed public is answered at once.
+# Scope: country
+te_fai_ai_posture = {
+	if = {
+		limit = {
+			is_player = no
+			te_fai_ai_wants_safety = yes
+		}
+		set_variable = { name = te_fai_posture value = 2 }
+		set_variable = { name = te_fai_ai_wait value = yes days = 365 }
+	}
+	else_if = {
+		limit = {
+			is_player = no
+			NOT = { has_variable = te_fai_ai_wait }
+		}
+		set_variable = { name = te_fai_ai_wait value = yes days = 365 }
+		if = {
+			limit = { te_fai_ai_wants_race = yes }
+			set_variable = { name = te_fai_posture value = 0 }
+		}
+		else = {
+			set_variable = { name = te_fai_posture value = 1 }
+		}
+	}
+}
+
+# A posture button. P is the posture's number.
+# Scope: country
+te_fai_set_posture = {
+	set_variable = { name = te_fai_posture value = $P$ }
+}
+
+# --- Grants --------------------------------------------------------------------
+
+# Control gained outside the count stops at the ceiling, and never falls to it.
+# Scope: country
+te_fai_grant_control = {
+	if = {
+		limit = {
+			has_variable = te_fai_ctl
+			te_fai_ctl_value < te_fai_ctl_ceiling
+		}
+		set_variable = {
+			name = te_fai_ctl
+			value = {
+				value = te_fai_ctl_value
+				add = $A$
+				max = te_fai_ctl_ceiling
+			}
+		}
+	}
+}
+
+# Scope: country
+te_fai_add_alarm = {
+	if = {
+		limit = { has_variable = te_fai_alarm }
+		set_variable = {
+			name = te_fai_alarm
+			value = {
+				value = te_fai_alarm_value
+				add = $A$
+				min = 0
+				max = 100
+			}
+		}
+	}
+}
+
+# One month off a countdown kept as a variable, which a revolution's winner
+# inherits where it would lose a timed modifier.
+# Scope: country
+te_fai_tick = {
+	if = {
+		limit = { has_variable = $V$ }
+		change_variable = { name = $V$ subtract = 1 }
+		if = {
+			limit = { var:$V$ <= 0 }
+			remove_variable = $V$
+		}
+	}
+}
+
+# --- The month's risks ----------------------------------------------------------
+
+# Events go to players. A computer country takes its answer here, without one.
+# Scope: country
+te_fai_risk_month = {
+	if = {
+		limit = { has_variable = te_fai_spread }
+		te_fai_crisis_month = yes
+	}
+	else_if = {
+		limit = { te_fai_can_set_posture = yes }
+		# The roll comes before the warnings, so a month that warns can't lose.
+		if = {
+			limit = { te_fai_can_lose_control = yes }
+			random = {
+				chance = 10
+				random = {
+					chance = te_fai_loss_roll
+					te_fai_lose_control = yes
+				}
+			}
+		}
+		if = {
+			limit = { te_fai_can_have_incident = yes }
+			random = {
+				chance = 10
+				random = {
+					chance = te_fai_incident_roll
+					te_fai_incident = yes
+				}
+			}
+		}
+		te_fai_warnings = yes
+		if = {
+			limit = {
+				te_fai_can_activate = yes
+				is_player = yes
+				NOT = { has_variable = te_fai_ready }
+			}
+			set_variable = te_fai_ready
+			trigger_event = { id = te_fai_events.10 days = 1 }
+		}
+		if = {
+			limit = {
+				is_player = no
+				te_fai_ai_would_activate = yes
+			}
+			if = {
+				limit = { has_law = law_type:law_state_ai_monopoly }
+				te_fai_activate = { USE = 2 }
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_international_ai_oversight
+						has_law = law_type:law_open_weights
+					}
+				}
+				te_fai_activate = { USE = 1 }
+			}
+			else = {
+				te_fai_activate = { USE = 3 }
+			}
+		}
+	}
+}
+
+# Scope: country
+te_fai_incident = {
+	if = {
+		limit = { is_player = yes }
+		random_list = {
+			1 = { trigger_event = { id = te_fai_events.1 days = 1 } }
+			1 = { trigger_event = { id = te_fai_events.2 days = 1 } }
+			1 = { trigger_event = { id = te_fai_events.3 days = 1 } }
+			1 = { trigger_event = { id = te_fai_events.4 days = 1 } }
+		}
+	}
+	else_if = {
+		limit = { te_fai_gap >= 20 }
+		te_fai_incident_study = yes
+	}
+	else = {
+		te_fai_incident_repair = yes
+	}
+}
+
+# The three answers. te_fai_incident_*_tt quote their figures.
+# Scope: country
+te_fai_incident_study = {
+	if = {
+		limit = { has_variable = te_fai_cap }
+		set_variable = {
+			name = te_fai_cap
+			value = {
+				value = te_fai_cap_value
+				subtract = 6
+				min = 0
+			}
+		}
+	}
+	te_fai_grant_control = { A = 2 }
+}
+
+te_fai_incident_repair = {
+	add_treasury = te_fai_repair_cost
+	te_fai_add_alarm = { A = 20 }
+}
+
+te_fai_incident_hush = {
+	random = {
+		chance = 40
+		trigger_event = { id = te_fai_events.5 days = 200 }
+	}
+}
+
+# The evaluators' warnings, once each time the gap widens into a band.
+# Scope: country
+te_fai_warnings = {
+	if = {
+		limit = {
+			te_fai_gap >= 45
+			NOT = { var:te_fai_warned ?= 2 }
+		}
+		set_variable = { name = te_fai_warned value = 2 }
+		set_variable = { name = te_fai_grace value = yes days = 180 }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_fai_events.7 days = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			te_fai_gap >= 30
+			NOT = { has_variable = te_fai_warned }
+		}
+		set_variable = { name = te_fai_warned value = 1 }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_fai_events.6 days = 1 }
+		}
+	}
+	else_if = {
+		limit = {
+			te_fai_gap < 25
+			has_variable = te_fai_warned
+		}
+		remove_variable = te_fai_warned
+	}
+}
+
+# --- Superintelligence -----------------------------------------------------------
+
+# Switch the system on. USE is what it is for, should it stay under control.
+# Scope: country
+te_fai_activate = {
+	if = {
+		limit = { te_fai_can_activate = yes }
+		set_variable = { name = te_fai_roll value = 0 }
+		if = {
+			limit = { te_fai_activation_chance >= 100 }
+			set_variable = { name = te_fai_roll value = 1 }
+		}
+		else = {
+			random = {
+				chance = te_fai_activation_chance
+				set_variable = { name = te_fai_roll value = 1 }
+			}
+		}
+		if = {
+			limit = { var:te_fai_roll ?= 1 }
+			te_fai_superintelligence = { USE = $USE$ }
+		}
+		else = {
+			te_fai_lose_control = yes
+		}
+		remove_variable = te_fai_roll
+	}
+}
+
+# Under control: the gap closes for good, which ends every risk in the count.
+# Scope: country
+te_fai_superintelligence = {
+	set_variable = { name = te_fai_use value = $USE$ }
+	set_variable = { name = te_fai_ctl value = 100 }
+	if = {
+		limit = { NOT = { has_global_variable = te_fai_w_first } }
+		set_global_variable = te_fai_w_first
+		set_variable = { name = te_fai_first_months value = 240 }
+	}
+	save_scope_as = te_fai_holder
+	if = {
+		limit = { var:te_fai_use ?= 1 }
+		every_country = {
+			limit = {
+				te_fai_runs = yes
+				te_fai_has_program = yes
+				NOT = { this = scope:te_fai_holder }
+			}
+			set_variable = { name = te_fai_received_months value = 120 }
+			te_fai_grant_control = { A = 20 }
+		}
+	}
+	else_if = {
+		limit = { var:te_fai_use ?= 2 }
+		set_global_variable = { name = te_fai_w_advantage_months value = 180 }
+		change_infamy = 25
+		every_country = {
+			limit = {
+				country_rank >= rank_value:great_power
+				NOT = { this = scope:te_fai_holder }
+			}
+			change_relations = { country = scope:te_fai_holder value = -30 }
+		}
+	}
+	if = {
+		limit = { is_player = yes }
+		trigger_event = { id = te_fai_events.11 days = 1 }
+	}
+	# Every other player still in the race hears of it.
+	every_country = {
+		limit = {
+			is_player = yes
+			te_fai_runs = yes
+			te_fai_has_program = yes
+			NOT = { has_variable = te_fai_use }
+			NOT = { this = scope:te_fai_holder }
+		}
+		trigger_event = { id = te_fai_events.32 days = 2 }
+	}
+}
+
+# --- Loss of control ---------------------------------------------------------------
+
+# Scope: country
+te_fai_lose_control = {
+	if = {
+		limit = { NOT = { has_variable = te_fai_spread } }
+		set_variable = { name = te_fai_spread value = te_fai_spread_start }
+		set_variable = { name = te_fai_response value = 0 }
+		te_fai_add_alarm = { A = 50 }
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_fai_events.20 days = 1 }
+		}
+		else = {
+			te_fai_ai_response = yes
+		}
+		# Everyone studies the wreck, and everyone's public reads of it.
+		save_scope_as = te_fai_troubled
+		every_country = {
+			limit = {
+				te_fai_runs = yes
+				te_fai_has_program = yes
+				NOT = { this = scope:te_fai_troubled }
+			}
+			te_fai_grant_control = { A = 10 }
+			te_fai_add_alarm = { A = 20 }
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = te_fai_events.30 days = 2 }
+			}
+		}
+	}
+}
+
+# Scope: country
+te_fai_crisis_month = {
+	if = {
+		limit = { is_player = no }
+		te_fai_ai_response = yes
+	}
+	te_fai_ask_for_help = yes
+	set_variable = { name = te_fai_spread value = te_fai_spread_next }
+	if = {
+		limit = { var:te_fai_spread <= 0 }
+		te_fai_contained = yes
+	}
+	else_if = {
+		limit = {
+			var:te_fai_spread >= 100
+			NOT = { has_variable = te_fai_administration }
+		}
+		set_variable = te_fai_administration
+		if = {
+			limit = { is_player = yes }
+			trigger_event = { id = te_fai_events.22 days = 1 }
+		}
+	}
+}
+
+# A computer country shuts the system down from a spread of 40 and keeps it shut
+# until the crisis ends. Under 40 it calls for help while that is enough.
+# Scope: country
+te_fai_ai_response = {
+	if = {
+		limit = { NOT = { var:te_fai_response ?= 2 } }
+		if = {
+			limit = {
+				te_fai_spread_value < 40
+				te_fai_spread_change_help < 0
+			}
+			set_variable = { name = te_fai_response value = 1 }
+		}
+		else = {
+			set_variable = { name = te_fai_response value = 2 }
+		}
+	}
+}
+
+# Capability is halved, the wreck teaches control, and the scar lasts five years.
+# Scope: country
+te_fai_contained = {
+	remove_variable = te_fai_spread
+	remove_variable = te_fai_response
+	if = {
+		limit = { has_variable = te_fai_helpers }
+		remove_variable = te_fai_helpers
+	}
+	if = {
+		limit = { has_variable = te_fai_help_asked }
+		remove_variable = te_fai_help_asked
+	}
+	set_variable = {
+		name = te_fai_cap
+		value = {
+			value = te_fai_cap_value
+			divide = 2
+		}
+	}
+	te_fai_grant_control = { A = 20 }
+	set_variable = { name = te_fai_scar_months value = 60 }
+	if = {
+		limit = { has_variable = te_fai_ready }
+		remove_variable = te_fai_ready
+	}
+	if = {
+		limit = { has_variable = te_fai_warned }
+		remove_variable = te_fai_warned
+	}
+	if = {
+		limit = { has_variable = te_fai_administration }
+		remove_variable = te_fai_administration
+		# For the event's description alone.
+		set_variable = { name = te_fai_was_administered value = yes days = 30 }
+	}
+	if = {
+		limit = { is_player = yes }
+		trigger_event = { id = te_fai_events.21 days = 1 }
+	}
+}
+
+# A response button or option. R is the response's number.
+# Scope: country
+te_fai_set_response = {
+	if = {
+		limit = { has_variable = te_fai_spread }
+		set_variable = { name = te_fai_response value = $R$ }
+	}
+}
+
+# --- Help from abroad ---------------------------------------------------------------
+
+# While the response is Call for Help, every able country is asked once a year. A
+# computer country answers at once, by its relations with us.
+# Scope: country
+te_fai_ask_for_help = {
+	if = {
+		limit = {
+			var:te_fai_response ?= 1
+			NOT = { has_variable = te_fai_help_asked }
+		}
+		set_variable = { name = te_fai_help_asked value = yes days = 365 }
+		set_variable = { name = te_fai_helpers value = 0 }
+		save_scope_as = te_fai_troubled
+		every_country = {
+			limit = { te_fai_can_send_help = yes }
+			if = {
+				limit = { is_player = yes }
+				trigger_event = { id = te_fai_events.31 days = 1 }
+			}
+			else_if = {
+				limit = { scope:te_fai_troubled.relations:this >= relations_threshold:neutral }
+				te_fai_send_help = yes
+			}
+		}
+	}
+}
+
+# Our engineers join them. te_fai_send_help_tt quotes the figures.
+# Scope: country; scope:te_fai_troubled is the country in crisis
+te_fai_send_help = {
+	scope:te_fai_troubled ?= {
+		if = {
+			limit = {
+				has_variable = te_fai_helpers
+				var:te_fai_helpers < 6
+			}
+			change_variable = { name = te_fai_helpers add = 1 }
+		}
+	}
+	add_treasury = te_fai_repair_cost
+	te_fai_grant_control = { A = 3 }
+	change_relations = { country = scope:te_fai_troubled value = 15 }
+}

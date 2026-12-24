@@ -18,14 +18,23 @@ te_awaits_scripted_settlement = {
 	always = no
 }
 
-# Any scope. May the AI unite India, Indonesia or China (common/country_formation/te_formable_countries.txt)? A
-# campaign that begins with that technology says no for its first years.
+# Any scope. May the AI unite India, Indonesia, China or the Balkans (common/country_formation/te_formable_countries.txt)?
+# A campaign that begins with that technology says no for its first years.
 te_ai_may_found_unions = {
 	always = yes
 }
 
+# Any scope. Does the AI count the years its partners have spent in its bloc (te_union_ai_long_partners)? A member of the
+# first day has them from the bloc's founding, which a later start may set decades back, so such a campaign says no until
+# ten years of its own have passed.
+te_ai_may_count_bloc_years = {
+	always = yes
+}
+
 # Any scope. May the AI set out to free all its colonies (ce_planned_decolonization)? A campaign that begins with that
-# technology says no for its first years. The AI may still free one colony at a time, and players may do as they like.
+# technology says no for its first years. The AI may still free one colony at a time, though less often when an event asks it
+# (decolonization_events.9 and .13), its Colonial Stability doesn't fall under 20 (colonial_stability_drift_floor), and
+# players may do as they like.
 te_ai_may_free_whole_empire = {
 	always = yes
 }

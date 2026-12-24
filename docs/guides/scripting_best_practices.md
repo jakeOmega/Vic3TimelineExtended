@@ -130,6 +130,7 @@ When auditing or rebalancing infamy-related modifiers, read the in-fiction frami
 - `add_infamy` is NOT a valid effect — vanilla uses `change_infamy = N`. Symmetric: `change_relations`, etc. The `add_*` shape is *most* effects but not infamy/relations/the-other-relational-resources. Verify against `vanilla_snapshot_docs/effects.log` before authoring.
 - **Many `country_*` names that exist as triggers or modifiers do NOT exist as script values.** `prestige`, `gdp`, `authority` (etc.) read as bare names inside script values (`value = gdp`). Writing `value = country_gdp` produces "Badly read script value" with no name resolution. Also: `country_prestige` is a script value but `prestige` is the trigger — they aren't aliases. When in doubt, grep `common/script_values/` (vanilla) for `^X = {` to confirm the script-value name exists, or grep `<vanilla_snapshot_docs_path>/triggers.log` for trigger usage.
 - **Script-value literals take at most five decimals.** `banking_external_fx_protection_step = { value = 0.020833 }` logged `Badly read script value 0.020833` (`jomini_scriptvalue.h:391`) at every launch; `0.0001` and `0.0005` in the same file did not, and vanilla never writes more than five (`= 0.00001`). The value then reads as 0, trailing zeros included: the demographics probe multiplied state populations by `0.025000` and the save stored every result as 0, while `0.01234` printed exactly (2026-10-08). Round to five decimals (2026-09-27). It came back in #757 as `divide = 4.333333` (weeks per month): every evaluation logged `Div/0`, about 100 lines a minute, and the save's `nd_risk_permille` read 0 for all six nuclear powers. Write such a ratio as two whole numbers (`multiply = 12 divide = 52`), and a share too small for five decimals in percent, dividing by 100 where it is used (`un_dev_fund_pct_*`: Token is 0.0625% of GDP, 0.000625 as a fraction; the engine stores values in units of 1e-5, so even a computed 0.000625 would be cut short). `test_engine_literal_forms.py` now fails on any literal with six or more decimals under `common/` and `events/` (2026-10-06).
+- **Never write a number with an exponent.** `add_treasury = { value = gdp multiply = -5e-05 }` took five times GDP: the engine reads up to the `e`, and logs nothing. The United States went bankrupt in March 1948 of two test games from it. A script that prints small floats writes them this way; format with `:.5f`. `test_engine_literal_forms.py` fails on one (2026-12-24).
 
 ### Audit + library for fast-scaling event effects
 
@@ -4381,6 +4382,10 @@ over time) by hand. Another modifier read in movement scope was not tried.
 
 An `ordered_*` effect that names no `position`, `min` or `max` runs its body on every element, largest first. A `save_scope_as` or `set_variable` inside it is written once per element, so it ends on the **smallest**. The Private Actors Year in Brief named the smallest giver as the one who gave the most: £392K beside £36.4M spent by nine actors, where the firms had given millions each (the owner's save, 2026-12-13; every country's brief in the save showed the same, a top of £250, the spend floor, beside thousands). Eleven other picks had the same slip: regional blocs' seats and seeds, foreign backing's target, resource transition's retirement order, debris, the world war rival, banking's fraternal ally and the AI's nuclear backing. A pick says `max = 1` (or `position = 0`). A pass that is meant to walk every element, as the leaderboards do (`update_nuclear_powers_ranking`, the cultural hegemony board), says so in a comment containing "every element" just above it. `test_ordered_iterators.py` fails on any `ordered_*` with neither.
 
+## `ordered_*` with `min = 0 max = N` Walks N Elements, Not N + 1
+
+`max` is a count to stop at, not the last position. `ordered_in_list = { variable = ch_sp_rows order_by = … min = 0 max = 17 check_range_bounds = no }` over eighteen rows copied seventeen (self-check `ch_sp_picker picker=17 rows=18`, 2026-12-24, #2759), so the specialty picker lacked its last row. The World Events window had it three times: a short list of four for "the best five", two of its rows and two past hosts for three. For the first N elements write `max = N`; for all of them, name no `position`, `min` or `max`.
+
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 
 For picking distinct top-N elements:
@@ -7052,8 +7057,22 @@ expansion (each parameterized effect expanded once per distinct argument set, a 
 *parameterized* caller expands it once per argument set the caller is called with, where as its own effect it was read
 once. The flattener now skips those, which leaves the model at 217.67 M with 1,106 effects gone. That a hang on load
 follows expanded size rather than the effect count is a working theory: the corporate-colonies hang below, at 8,004
-effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (a few minutes); check it before adding a
-parameterized effect that calls large plain ones.
+effects, fits it too, and the 8,190 "line" may be the same limit met another way. `scripts/analysis/expansion_cost.py` computes the model's figure (half a minute; preflight's `script-size` holds it to
+210 M, and `--top 20` lists the biggest pieces); check it before adding a parameterized effect that calls large plain ones.
+
+**Keep a big body out of an effect that takes parameters (2026-12-24).** By the same model a parameterized effect's
+whole body is counted at every place it is reached, and that multiplies down a chain of them. `main` had grown to
+220.8 M tokens, 2 M under the largest build seen to load, and 42.6 M of it came from three small calls in Private
+Actors: a movement's record written for each of 45 types from inside an effect with 52 callers, the ledger's counters
+inside its one writer (1,482 copies), and a self-check's ladders inside each of 20 rungs of 370 technologies. The cure
+keeps behavior the same: pass the literals on in a local variable and move the body to an effect with no parameter
+(`te_pa_ledger_add` and `te_pa_ledger_write`), wrap a fixed-argument call in one (`te_pa_ma_mirror_save`), or move what
+doesn't vary outside the ladder (`te_pa_debug_research_arm`). Of the 178.3 M left, 130.2 M is Directed Privatization's
+count ladders (`gen_pa_privatize.py`, `F_MAX`), whose literals can't be shared. The figure is counted, not timed.
+
+## In a chain over many keys, write what doesn't depend on the key once, after the chain
+
+An effect called with `$KEY$` is read again for every set of arguments, so a long tail inside it is paid once a key. In a chain of `if` / `else_if` over the 45 colony sites, where one branch at most runs, let the branch set a local variable (`sr_cf_founded`, `sr_icpt_check`), or save the scope it found, and do the rest in one `if` after the chain. Set the variable to 0 before the chain. Two such moves in the fleets' script (2026-12-24) took 3.7M of 220.8M tokens off `scripts/analysis/expansion_cost.py`'s figure. In a body that a tooltip walks, the variable isn't set, so the tail's effects drop out of the tooltip: keep a cost the player must see inside the branch. The same goes for a long body that uses `$KEY$` only as a number, or a chain that repeats for every slot: put the number, or what the slot brings, in local variables and call an effect without arguments (`sr_mq_drop_now`, `sr_cb_add_target_by_index`; 2.5M more).
 
 ## A Hang on Load Under the Effect Line: Corporate Colonies (1.15.3, 2026-12-16, Not Solved)
 

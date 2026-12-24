@@ -28,6 +28,8 @@ social_tensions_events.1 = {
 	cooldown = { days = long_modifier_time }
 
 	trigger = {
+		# Political violence has attacks of its own (counterterrorism.md), once it is on.
+		te_ct_on = no
 		country_rank >= rank_value:major_power
 		has_technology_researched = dynamite
 		NOR = {

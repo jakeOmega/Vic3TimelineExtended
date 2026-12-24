@@ -87,6 +87,8 @@ COUNTRIES = {
 		set_next_election_date = 1950.5.28
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:AUS ?= {
 		set_capital = STATE_AUSTRIA
@@ -169,6 +171,8 @@ COUNTRIES = {
 		set_next_election_date = 1949.10.9
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:BEL ?= {
 		set_capital = STATE_FLANDERS
@@ -259,6 +263,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.2.17
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:BUL ?= {
 		set_capital = STATE_BULGARIA
@@ -343,6 +349,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.10.27
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:CZH ?= {
 		set_capital = STATE_BOHEMIA
@@ -431,6 +439,9 @@ COUNTRIES = {
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:DEN ?= {
 		set_capital = STATE_ZEALAND
@@ -518,6 +529,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 1947.10.28
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:FIN ?= {
 		set_capital = STATE_UUSIMAA
@@ -600,6 +612,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.7.1
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:FRA ?= {
 		set_capital = STATE_ILE_DE_FRANCE
@@ -697,6 +711,9 @@ COUNTRIES = {
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:GBR ?= {
 		set_capital = STATE_HOME_COUNTIES
@@ -811,6 +828,8 @@ COUNTRIES = {
 		set_next_election_date = 1950.2.23
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:GFR ?= {
 		set_country_type = recognized
@@ -905,6 +924,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:GRE ?= {
 		set_capital = STATE_ATTICA
@@ -989,6 +1009,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.3.31
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:GSV ?= {
 		set_country_type = recognized
@@ -1086,6 +1108,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:GUK ?= {
 		set_country_type = recognized
@@ -1187,6 +1211,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:GUS ?= {
 		set_country_type = recognized
@@ -1289,6 +1314,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:HUN ?= {
 		set_capital = STATE_CENTRAL_HUNGARY
@@ -1385,6 +1412,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.8.31
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:ICL ?= {
 		set_capital = STATE_ICELAND
@@ -1503,6 +1532,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.6.30
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:IRE ?= {
 		set_capital = STATE_LEINSTER
@@ -1590,6 +1621,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.2.4
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
 	}
 	c:ITA ?= {
 		set_capital = STATE_LAZIO
@@ -1675,6 +1708,9 @@ COUNTRIES = {
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:LUX ?= {
 		set_capital = STATE_WALLONIA
@@ -1775,6 +1811,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.6.6
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:NET ?= {
 		set_capital = STATE_HOLLAND
@@ -1869,6 +1907,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.5.17
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
 	}
 	c:NOR ?= {
 		set_capital = STATE_EASTERN_NORWAY
@@ -1956,6 +1996,8 @@ COUNTRIES = {
 		set_next_election_date = 1949.10.10
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:POL ?= {
 		set_capital = STATE_MAZOVIA
@@ -2049,6 +2091,8 @@ COUNTRIES = {
 		set_next_election_date = 1947.1.19
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:POR ?= {
 		set_capital = STATE_ESTREMADURA
@@ -2129,6 +2173,9 @@ COUNTRIES = {
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
 	}
 	c:ROM ?= {
 		set_capital = STATE_WALLACHIA
@@ -2216,6 +2263,8 @@ COUNTRIES = {
 		set_next_election_date = 1946.11.19
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
 	}
 	c:RUS ?= {
 		set_capital = STATE_MOSCOW
@@ -2318,6 +2367,9 @@ COUNTRIES = {
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:SPA ?= {
 		set_capital = STATE_NEW_CASTILE
@@ -2408,6 +2460,9 @@ COUNTRIES = {
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_devout ?= { add_ruling_interest_group = yes }
 		ig:ig_landowners ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_devout }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_landowners }
 	}
 	c:SWE ?= {
 		set_capital = STATE_SVEALAND
@@ -2509,6 +2564,8 @@ COUNTRIES = {
 		set_next_election_date = 1948.9.19
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:SWI ?= {
 		set_capital = STATE_WEST_SWITZERLAND
@@ -2603,6 +2660,9 @@ COUNTRIES = {
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_industrialists }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_trade_unions }
 	}
 	c:TRE ?= {
 		set_country_type = recognized
@@ -2700,6 +2760,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_petty_bourgeoisie }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 	c:YUG ?= {
 		set_capital = STATE_WESTERN_SERBIA
@@ -2786,5 +2848,8 @@ COUNTRIES = {
 		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_rural_folk ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_armed_forces }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_rural_folk }
+		add_to_variable_list = { name = te_late_start_cabinet target = ig:ig_intelligentsia }
 	}
 }

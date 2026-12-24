@@ -341,6 +341,7 @@ concept_ministry_system = {}
 # Government & Lawmaking
 concept_legislative_override_capacity = {}
 concept_judicial_independence = {}
+concept_te_legislature = {}
 
 # Strategic Reserve
 concept_st_res_rate_setting = {}
@@ -659,3 +660,15 @@ concept_te_lum_appeal = {}
 
 # The World Prize (docs/systems/mod_systems/world_events.md)
 concept_te_world_prize = {}
+
+# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md)
+concept_te_ct_threat = {}
+concept_te_ct_fear = {}
+concept_te_ct_resentment = {}
+concept_te_ct_cell = {}
+concept_te_ct_cause = {}
+concept_te_ct_doctrine = {}
+concept_te_ct_effort = {}
+concept_te_ct_readiness = {}
+concept_te_ct_foil = {}
+concept_te_ct_network = {}

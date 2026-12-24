@@ -62,7 +62,7 @@ ICONS_DOC = os.path.join(REPO, "docs", "systems", "space_race_gui_icons.md")
 COLONY_EVENTS = os.path.join(REPO, "events", "space_race_colony_events.txt")
 COLONY_MODIFIERS = os.path.join(REPO, "common", "static_modifiers", "space_race_modifiers.txt")
 # The events that offer each stage's worlds (space_race_colony_events.<n>).
-COLONY_STAGES = {0: range(35, 41), 1: range(1, 11), 2: range(11, 18), 3: range(18, 24), 4: range(24, 30),
+COLONY_STAGES = {0: range(35, 41), 1: range(1, 11), 2: (*range(11, 18), 43, 44), 3: (*range(18, 24), 41, 42, 45), 4: range(24, 30),
                  5: range(30, 35)}
 # The kind of world each colony is, and so which space_race_icons/colony_<kind>.dds its row shows.
 COLONY_KINDS = {
@@ -70,9 +70,9 @@ COLONY_KINDS = {
     "mars": ["valles_marineris", "olympus_mons", "hellas", "utopia", "arcadia"],
     "asteroid": ["ceres", "vesta", "psyche", "pallas", "hygiea"],
     "jovian": ["io", "europa", "ganymede", "callisto", "himalia", "amalthea"],
-    "venus": ["venus"],
-    "mercury": ["mercury"],
-    "saturnian": ["titan", "enceladus", "rhea", "mimas", "iapetus"],
+    "venus": ["venus", "maat", "maxwell"],
+    "mercury": ["mercury", "caloris", "rachmaninoff"],
+    "saturnian": ["titan", "enceladus", "rhea", "mimas", "iapetus", "kraken"],
     "uranian": ["titania", "oberon", "miranda", "ariel"],
     "neptunian": ["triton", "proteus"],
     "dwarf": ["pluto", "eris", "makemake", "haumea", "sedna"],
@@ -471,7 +471,7 @@ class ColoniesTest(unittest.TestCase):
         raise AssertionError(f"no colony row for {world}")
 
     def test_every_specialization_is_an_event_option_and_a_modifier(self):
-        self.assertEqual(len(self.sites), 40)
+        self.assertEqual(len(self.sites), 45)
         self.assertTrue(all(len(ms) == 2 for _, ms in self.sites))
         static = re.findall(r"(?m)^(sr_colony_\w+) = \{", _read(COLONY_MODIFIERS))
         self.assertEqual(sorted(self.mods), sorted(static), "a colony modifier no event grants, or the reverse")
@@ -480,8 +480,8 @@ class ColoniesTest(unittest.TestCase):
         """The rows are the generator's (SPC-19): every world once, in the
         panel's order, so a new world can't go missing."""
         names = re.findall(r'text = "sr_site_name_(\w+)"', self.rows)
-        self.assertEqual(len(names), 40)
-        self.assertEqual(len(set(names)), 40)
+        self.assertEqual(len(names), 45)
+        self.assertEqual(len(set(names)), 45)
         self.assertIn("te_sr_colony_rows = {}", self.section)
 
     def test_a_row_reads_its_own_held_record(self):
@@ -519,7 +519,7 @@ class ColoniesTest(unittest.TestCase):
         worlds = re.findall(r"limit = \{ OR = \{ has_variable = (\w+)_held has_variable = (\w+)_held \} \} add = 1", held)
         self.assertEqual(len(re.findall(r"add = ", held)), len(worlds), "a term that is not one world's")
         self.assertEqual(worlds, [gss.spec_modifiers(s) for s in gss.SITES], "one term a world, in the table's order")
-        self.assertEqual(len(worlds), 40)
+        self.assertEqual(len(worlds), 45)
         # the two each world reads are the two the events grant
         self.assertEqual(sorted(m for pair in worlds for m in pair), sorted(self.mods))
 
@@ -753,9 +753,9 @@ class ColoniesTest(unittest.TestCase):
                 self.assertLessEqual(need, 180, self.loc[f"sr_site_name_{site.key}"])
 
     def test_a_row_shows_the_icon_of_its_kind_of_world(self):
-        """Ten kinds of world, not 40 icons: a row's icon follows its world."""
+        """Ten kinds of world, not 45 icons: a row's icon follows its world."""
         kind_of = {w: k for k, ws in COLONY_KINDS.items() for w in ws}
-        self.assertEqual((len(COLONY_KINDS), len(kind_of)), (10, 40))
+        self.assertEqual((len(COLONY_KINDS), len(kind_of)), (10, 45))
         for site in gss.SITES:
             with self.subTest(world=site.key):
                 self.assertRegex(self._row_of(site.key), rf'blockoverride "colony_icon" \{{\s*texture = '
@@ -1381,7 +1381,10 @@ PAGE_KEPT = {f"gfx/interface/icons/{p}" for p in (
     "generic_icons/trend_nochange.dds", "building_icons/building_government_administration.dds",
     "building_icons/building_space_mine.dds", "building_icons/building_space_command.dds",
     "building_icons/building_tourism_industry.dds", "covert_icons/operation_slot.dds",
-    "building_icons/building_advanced_material_fabricator.dds")}
+    "building_icons/building_advanced_material_fabricator.dds",
+    # The colony economy (solar expansion design § A): vanilla's own for each reading.
+    "pops_icons/sol_middle_icon.dds", "lens_toolbar_icons/trade_route_export_lens_option.dds",
+    "lens_toolbar_icons/trade_route_import_lens_option.dds")}
 # In page order: the caption or module name that follows each icon, its file in
 # SR_ICONS, and the placeholder it replaced. The Defenses icon is on the module
 # row and the Defenses tile.

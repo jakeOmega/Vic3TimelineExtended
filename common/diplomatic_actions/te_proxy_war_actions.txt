@@ -1,0 +1,138 @@
+﻿# ============================================================================
+# SEND ARMS (docs/systems/mod_systems/proxy_war.md)
+# A public, one-sided pact from a country outside a war to a country in it:
+# money and Foreign Arms for the client while its war with the enemy named at
+# the start runs. The record, the pulse and the settlement are in
+# te_proxy_war_effects.txt; the numbers in te_proxy_war_values.txt.
+# No approval is asked, since an approval pact is forced for a year and could
+# outlast the war; the client can break it instead.
+# ============================================================================
+te_px_arms_action = {
+	texture = "gfx/interface/icons/diplomatic_action_icons/covert_military_espionage_action.dds"
+	groups = {
+		general
+	}
+	requires_approval = no
+	show_confirmation_box = yes
+	show_effect_in_tooltip = yes
+	is_hostile = no
+	should_notify_third_parties = yes
+
+	selectable = {
+		te_proxy_war_on = yes
+		is_revolutionary = no
+	}
+
+	potential = {
+		te_proxy_war_on = yes
+		scope:target_country = { is_at_war = yes }
+	}
+
+	possible = {
+		custom_tooltip = {
+			text = te_px_need_client_tt
+			scope:target_country = { te_px_can_be_client = yes }
+		}
+		custom_tooltip = {
+			text = te_px_need_free_tt
+			te_px_free_to_arm = yes
+		}
+		custom_tooltip = {
+			text = te_px_need_outside_tt
+			te_px_outside_war_of = { CLIENT = scope:target_country }
+		}
+		custom_tooltip = {
+			text = te_px_need_no_friend_tt
+			te_px_no_friend_against = { CLIENT = scope:target_country }
+		}
+	}
+
+	accept_effect = {
+		custom_tooltip = te_px_arms_effect_client_tt
+		custom_tooltip = te_px_arms_effect_us_tt
+		custom_tooltip = te_px_arms_effect_after_tt
+		hidden_effect = {
+			scope:target_country = { save_scope_as = te_px_c }
+			te_px_begin = yes
+		}
+	}
+
+	pact = {
+		cost = 50
+		maintenance_paid_by = first_country
+		is_two_sided_pact = no
+		max_target_involvement = 1000
+		target_involvement_applies_to = source_country
+		show_in_outliner = yes
+
+		actor_can_break = {
+			always = yes
+		}
+		target_can_break = {
+			always = yes
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_px_requires_war_tt
+					te_proxy_war_on = yes
+					scope:target_country = { is_at_war = yes }
+				}
+			}
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				custom_tooltip = {
+					text = te_px_need_outside_tt
+					te_px_outside_war_of = { CLIENT = scope:target_country }
+				}
+			}
+		}
+
+		requirement_to_maintain = {
+			trigger = {
+				in_default = no
+			}
+		}
+
+		manual_break_effect = {
+			custom_tooltip = te_px_break_tt
+			hidden_effect = { te_px_pact_ended = { BROKEN = yes } }
+		}
+		auto_break_effect = {
+			hidden_effect = { te_px_pact_ended = { BROKEN = no } }
+		}
+	}
+
+	ai = {
+		max_influence_spending_fraction = 0.2
+
+		evaluation_chance = {
+			value = 0.05
+		}
+
+		will_propose = {
+			te_px_ai_wants_to_arm = { CLIENT = scope:target_country }
+		}
+
+		will_break = {
+			scaled_debt > te_px_ai_break_debt
+		}
+
+		propose_score = {
+			value = 10
+			if = {
+				limit = {
+					NOT = { country_has_opposed_ideology = { TARGET = scope:target_country } }
+				}
+				add = 10
+			}
+			if = {
+				limit = { country_rank >= rank_value:great_power }
+				add = 5
+			}
+		}
+	}
+}

@@ -58,19 +58,23 @@ Sources: [Rosstat](https://rosstat.gov.ru/storage/mediabank/VOV_ENG(1).pdf), p. 
 
 ## What it does to the workforce
 
-Every country's people open with about 25 workers to 100, the game's own base share, whatever their ages. Through 1946
-the laws and technology pull that toward the first column. From each state's first step in 1947 the census takes over and
-pulls it toward its own aim, about half the gap a year. So the aim, not the ages, is most of the change: the United States
-goes from 25 to about 34 either way. `build_ages.py report` (needs SciPy) lists every country. Workers to 100 people:
+Every country's people open with about 30 workers to 100, whatever their ages (`WORKING_ADULT_RATIO_BASE`; vanilla's is
+25). Through 1946 the laws and technology pull that toward the first column. From each state's first step in 1947 the census
+takes over and pulls it toward its own aim, about half the gap a year.
+
+Until the nineteenth test game people opened at 25 and the buildings were sized for that. The United States then grew from
+25 to 34 by 1949, a third more workers than jobs, and its peasants went from 9% to 33%. At 30 the big economies have between
+a tenth fewer and an eighth more workers to come, and in India or Mexico the few who drop out are peasants.
+`build_ages.py report` (needs SciPy) lists every country. Workers to 100 people:
 
 | | The laws' aim, 1946 | The census's aim, made-up ages | The census's aim, 1946 ages | Births less deaths per 1,000, made-up and 1946 | Conscription pool |
 |---|---|---|---|---|---|
-| United States | 42.5 | 33.1 | 33.9 | -12.6 to +2.8 | +15% |
-| Soviet Union | 37.5 | 31.2 | 29.9 | 9.1 to 12.5 | -16% |
-| Germany's western zones | 37.5 | 34.4 | 31.0 | -7.5 to +2.0 | -17% |
-| Japan | 42.5 | 34.4 | 30.9 | 5.6 to 12.5 | -3% |
-| France with its colonies | 42.5 | 31.6 | 30.9 | 1.7 to 6.6 | +3% |
-| Britain with its colonies | 42.5 | 31.3 | 29.9 | 1.7 to 7.4 | +5% |
-| British India | 30.0 | 24.6 | 25.6 | 16.3 to 18.4 | +14% |
-| China (Nationalist) | 35.0 | 27.1 | 28.5 | 10.5 to 12.3 | +8% |
-| Mexico | 35.0 | 26.5 | 23.5 | 12.1 to 13.6 | -1% |
+| United States | 47.5 | 33.1 | 33.9 | -12.6 to +2.8 | +15% |
+| Soviet Union | 42.5 | 31.2 | 29.9 | 9.1 to 12.5 | -16% |
+| Germany's western zones | 42.5 | 34.4 | 31.0 | -7.5 to +2.0 | -17% |
+| Japan | 47.5 | 34.4 | 30.9 | 5.6 to 12.5 | -3% |
+| France with its colonies | 47.5 | 31.6 | 30.9 | 1.7 to 6.6 | +3% |
+| Britain with its colonies | 47.5 | 31.3 | 29.9 | 1.7 to 7.4 | +5% |
+| British India | 35.0 | 24.6 | 25.6 | 16.3 to 18.4 | +14% |
+| China (Nationalist) | 40.0 | 27.1 | 28.5 | 10.5 to 12.3 | +8% |
+| Mexico | 40.0 | 26.5 | 23.5 | 12.1 to 13.6 | -1% |

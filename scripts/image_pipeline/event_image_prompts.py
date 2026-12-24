@@ -185,6 +185,7 @@ IMAGES = {
             "banking_cycle_events.48", "banking_cycle_events.68", "te_lolr.1",
             "te_lolr.2", "te_union.1", "un_events.35",
             "te_union.2", "te_pa.2",
+            "te_jud_docket_events.4",
         ],
     },
     # Rendered again 2026-11-21 (s0): the first render had prominent garbled lettering (a lettered chart board, an
@@ -291,7 +292,7 @@ IMAGES = {
             "banking_cycle_events.60", "banking_cycle_events.62",
             "banking_cycle_events.66", "banking_cycle_events.67",
             "banking_cycle_events.166",
-            "amendment_petition_events.5",
+            "amendment_petition_events.5", "te_legislature_events.2",
         ],
     },
     "cooperative_strain": {
@@ -459,7 +460,7 @@ IMAGES = {
     "climate_flooding_city": {
         "prompt": "A coastal city partially submerged in floodwater.",
         "style": "oil painting, landscape, dramatic sky",
-        "events": ["environmentalism_events.15"],
+        "events": ["environmentalism_events.15", "te_jud_docket_events.9"],
     },
     "drought_devastation": {
         "prompt": "A cracked, parched landscape under a blazing sun.",
@@ -554,7 +555,8 @@ IMAGES = {
         "prompt": "A grand parliament chamber in heated session.",
         "style": "oil painting, academic art, warm interior light",
         "events": [
-            "cultural_hegemony.19", "extra_law_events.1", "extra_law_events.2",
+            "cultural_hegemony.19", "te_legislature_events.4",
+            "extra_law_events.1", "extra_law_events.2",
             "extra_law_events.3", "extra_law_events.4", "extra_law_events.5",
             "extra_law_events.9", "extra_law_events.10", "extra_law_events.14",
             "extra_law_events.15", "extra_law_events.20", "extra_law_events.21",
@@ -582,6 +584,7 @@ IMAGES = {
             "extra_law_events.6", "extra_law_events.41",
             "extra_law_events.42", "extra_law_events.65", "extra_law_events.66",
             "society_technology_events.12",
+            "te_jud_docket_events.10",
         ],
     },
     "genetics_laboratory": {
@@ -880,8 +883,7 @@ IMAGES = {
         "events": [
             "ministry_law_events.11", "ministry_law_events.12",
             "ministry_law_events.13", "ministry_law_events.14",
-            "ministry_law_events.15", "society_technology_events.37",
-        ],
+            "ministry_law_events.15", "society_technology_events.37", "te_fai_events.6"],
     },
     "ministry_reform": {
         "prompt": "A government office in transition: old furniture being replaced, new organizational charts going up on walls, civil servants looking uncertain in a changing workplace. Reform as experienced by the people inside the machine.",
@@ -1159,7 +1161,7 @@ IMAGES = {
     "ai_governance_system": {
         "prompt": "A government control room where AI systems display policy decisions.",
         "style": "digital painting, clean light, speculative future",
-        "events": ["post_scarcity_events.3"],
+        "events": ["post_scarcity_events.3", "te_fai_events.10", "te_fai_events.32"],
     },
     # Pending (#982): the first render's storefront signs came out as gibberish
     # lettering, so the .dds was deleted and the event shows interim art.
@@ -1221,7 +1223,7 @@ IMAGES = {
     "automation_displacement": {
         "prompt": "A factory floor where robots replace human workers.",
         "style": "oil painting, social realism, industrial contrast",
-        "events": ["repeatable_events.30", "modern_election_events.35"],
+        "events": ["repeatable_events.30", "modern_election_events.35", "te_jud_docket_events.12"],
     },
     "media_moral_panic": {
         "prompt": "Television studio with an agitated anchor and anxious viewers gathered in a dim living room.",
@@ -1231,7 +1233,7 @@ IMAGES = {
     "cyber_attack_infrastructure": {
         "prompt": "City infrastructure failing under a cyberattack in a dark control room.",
         "style": "oil painting, contemporary realism, emergency light",
-        "events": ["repeatable_events.50"],
+        "events": ["repeatable_events.50", "te_fai_events.3", "te_fai_events.20", "te_fai_events.30"],
     },
     "space_debris_collision": {
         "prompt": "A satellite colliding with space debris, fragmenting in orbit.",
@@ -1242,7 +1244,7 @@ IMAGES = {
     "quantum_materials_lab": {
         "prompt": "Researchers examining a levitating quantum sample in a lab.",
         "style": "oil painting, cool clinical light, scientific",
-        "events": ["repeatable_events.90"],
+        "events": ["repeatable_events.90", "te_fai_events.31"],
     },
     "ai_ethics_debate": {
         "prompt": "An auditorium debate on AI ethics with a robot panelist.",
@@ -1475,12 +1477,12 @@ IMAGES = {
     "deepfake_crisis_screen": {
         "prompt": "At the left of the frame, seen from across a dim room at night, three officials in dark suits sit at the near end of a long dark wooden table, leaning forward on their elbows, all turned toward a large television on a wheeled metal stand. The television faces them and away from us, so only its plain black back is seen, and its cold blue glow falls across their shoulders and hands. A fourth official, grey-haired, stands at the corner of the table with his arms folded. A few closed folders and coffee cups lie on the table. The right of the frame is the empty far end of the table and a wall of tall windows hung with heavy grey curtains, in shadow.",
         "style": "oil painting, contemporary realism, cool screen light",
-        "events": ["modern_election_events.2", "society_technology_events.25"],
+        "events": ["modern_election_events.2", "society_technology_events.25", "te_fai_events.2"],
     },
     "ai_alignment_failure": {
         "prompt": "Engineers scrambling in a server room during an AI failure.",
         "style": "oil painting, contemporary realism, red warning light",
-        "events": ["society_technology_events.26", "repeatable_events.100"],
+        "events": ["society_technology_events.26", "repeatable_events.100", "te_fai_events.7"],
         "reframed": "shift 0.2",
     },
     # Rendered again 2026-11-21 (s0): the first render had prominent garbled lettering (wall screens full of lettered
@@ -1488,7 +1490,7 @@ IMAGES = {
     "algorithmic_governance_office": {
         "prompt": "At the left of the frame, a middle-aged clerk in a cardigan sits at a desk in a quiet government office with his hands folded, watching a printer feed out a long sheet of paper, a monitor beside him turned away from the viewer. Behind him a few citizens wait on a row of plastic chairs. The right of the frame is a pale, empty corridor of plain frosted glass doors under fluorescent light.",
         "style": "oil painting, contemporary realism, sterile light",
-        "events": ["extra_law_events.59", "extra_law_events.83", "society_technology_events.27"],
+        "events": ["extra_law_events.59", "extra_law_events.83", "society_technology_events.27", "te_fai_events.21", "te_jud_docket_events.11"],
     },
     "genetic_designer_baby_clinic": {
         "prompt": "Prospective parents reviewing an embryo's genetic profile in clinic.",
@@ -2028,7 +2030,7 @@ IMAGES = {
     "program_scandal_newsroom": {
         "prompt": "At the left of the frame, a journalist in shirtsleeves sits at a cluttered wooden desk late at night under a green-shaded lamp, leaning over a thick stack of loose papers with a pencil in one hand and a telephone receiver held to his ear with the other. Two colleagues stand just behind his chair, bending to look at the papers. The right of the frame is a dark open office of empty desks and tall windows onto a city at night.",
         "style": "oil painting, contemporary realism, warm lamplight in a dark room",
-        "events": ["space_race_events.18", "space_race_events.73"],
+        "events": ["space_race_events.18", "space_race_events.73", "te_jud_docket_events.7"],
     },
     "sabotage_investigation": {
         "prompt": "Investigators in a rocket assembly building examining a sabotaged component with flashlights and magnifying glasses. Security personnel seal the area. Someone deliberately damaged the spacecraft. Espionage amid the stars.",
@@ -2131,7 +2133,7 @@ IMAGES = {
     "engineering_breakthrough_lab": {
         "prompt": "Engineers celebrating a breakthrough in a lab: a new engine design, a lighter material, a more efficient solar cell. Whiteboards covered in equations, prototypes on benches, the eureka moment that suddenly makes the impossible possible.",
         "style": "digital painting, cinematic light, hard sci-fi",
-        "events": ["agricultural_diffusion_events.1", "space_race_events.74"],
+        "events": ["agricultural_diffusion_events.1", "space_race_events.74", "te_fai_events.11"],
     },
     "program_cancelled_empty": {
         "prompt": "An empty space program facility: lights off, equipment covered in dust sheets, a partially built rocket standing alone in a cavernous assembly hall. The dream abandoned, the budget redirected, the engineers scattered.",
@@ -2153,12 +2155,12 @@ IMAGES = {
     "whistleblower_documents": {
         "prompt": "A whistleblower in a dimly lit room downloading classified documents onto a USB drive, reflection of screen data visible in their glasses. A decision that will change history — treason or heroism depending on who you ask.",
         "style": "oil painting, chiaroscuro, noir atmosphere",
-        "events": ["surveillance_events.1", "society_technology_events.36"],
+        "events": ["surveillance_events.1", "society_technology_events.36", "te_fai_events.5"],
     },
     "data_breach_screens": {
         "prompt": "A cybersecurity operations center in crisis: screens flashing red with breach alerts, data flowing out in real time, analysts scrambling to contain the damage. Personal records of millions exposed. The digital Pandora's box opened.",
         "style": "oil painting, chiaroscuro, noir atmosphere",
-        "events": ["surveillance_events.2", "surveillance_events.3"],
+        "events": ["surveillance_events.2", "surveillance_events.3", "te_fai_events.1"],
     },
     "predictive_policing_ai": {
         "prompt": "A police precinct using predictive algorithms: a wall-mounted screen shows a city map with heat zones of predicted crime. Officers receiving automated patrol assignments. The line between preventing crime and pre-judging citizens.",
@@ -2168,12 +2170,12 @@ IMAGES = {
     "cyber_espionage_network": {
         "prompt": "Dim operations room with analysts at many terminals and a wall of glowing network maps.",
         "style": "oil painting, chiaroscuro, screen glow",
-        "events": ["surveillance_events.5"],
+        "events": ["surveillance_events.5", "te_fai_events.4"],
     },
     "surveillance_state_complete": {
         "prompt": "A sterile city street where citizens walk in orderly lines through facial recognition scanning gates. A single large surveillance camera dominates the foreground, its red light glowing. A drone hovers above. Buildings are grey and uniform. Everyone walks with eyes down. Total order, zero privacy.",
         "style": "oil painting, contemporary realism, dystopian",
-        "events": ["surveillance_events.100"],
+        "events": ["surveillance_events.100", "te_fai_events.22"],
         "reframed": "shift 0.2",
     },
     # Rendered again 2026-11-21 (s2): the first render had prominent garbled lettering (a held-up sign of near-English
@@ -2512,7 +2514,7 @@ IMAGES = {
     "home_front_factory": {
         "prompt": "Packed wartime factory with workers assembling shells and engines under bright industrial lamps.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.10", "te_demog_wave.1"],
+        "events": ["world_war_events.10", "te_demog_wave.1", "te_jud_docket_events.5"],
     },
     "strategic_bombing_ruins": {
         "prompt": "A city devastated by strategic bombing: entire blocks reduced to rubble, fires still burning, civilians picking through the ruins. A cathedral standing skeletal against a smoke-filled sky. The deliberate destruction of civilization from the air.",
@@ -2661,7 +2663,7 @@ IMAGES = {
     "industrial_monopoly": {
         "prompt": "At the left of the frame, a heavy-set industrialist in a dark three-piece suit, seen from behind, stands at the tall window of a wood-panelled boardroom with his hands clasped behind his back, looking down on a vast steelworks of blast furnaces, chimneys and rail sidings that stretches to the horizon. The right of the frame is the long boardroom table with empty leather chairs under a brass chandelier.",
         "style": "oil painting, academic art, warm lamplight against a smoky dusk",
-        "events": ["amendment_petition_events.4", "extra_law_events.85", "te_pa.1", "te_pa.5"],
+        "events": ["amendment_petition_events.4", "extra_law_events.85", "te_pa.1", "te_pa.5", "te_jud_docket_events.3"],
     },
     "industrial_pollution": {
         "prompt": "At the left of the frame, a chemist in a long dark coat crouches on the stony bank below an old stone bridge, filling a glass jar with dark, oily river water. Behind him rise a mining town of soot-blackened brick terraces with grey washing hung between the houses, and colliery headframes and chimneys pouring black smoke. The right of the frame is the black river winding away under a brown sky.",

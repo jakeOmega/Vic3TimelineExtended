@@ -106,6 +106,9 @@ SECTIONS = {
         # Private Actors' patronage: the firms' money for an interest group, one modifier a group, refreshed each
         # quarter from the country's total for it (te_pa_gen_patronage_quarter, te_pa_politics_effects.txt)
         "te_pa_patronage_*",
+        # The Legislature: the division on the bill under debate and the whip's price while it runs
+        # (te_legislature_effects.txt)
+        "te_leg_division", "te_leg_whip_cost",
     ),
     "society": (
         # Inheritance: a dynasty's continuity (event outcome)
@@ -239,6 +242,8 @@ KEEP_IN_LIST = {
     "covert_*": "a foreign operation's effect, while it runs: All Modifiers, among the timed ones, is where a "
                 "player looks for what is being done to them, and covert_destabilization_resist shares its name "
                 "with the timed covert_destabilization_general",
+    "te_jud_lc_*": "the landmark docket: each precedent's effects are on the National Politics tab's Landmark Cases "
+                   "section",
     "gm_name_carrier_slot": "transient: while a monument's naming box is open",
     "cheaty": "debug",
     "ch_debug_funding_cap": "debug",
@@ -371,6 +376,7 @@ NOT_ON_COUNTRY = {
     "sr_colonial_garrisons": "the Space Program building",
     "sr_strike_settlement": "the Space Program building",
     "sr_dome_breach_repairs": "the Space Program building",
+    "sr_earth_imports": "the Space Program building",
     # A colony held by force: on the interest groups that oppose colonial exploitation.
     "sr_hold_by_force_ig": "interest groups",
     # The Military Garrison's anger, on the groups that oppose colonial exploitation (#2060, colonial_garrison_ig_refresh).
@@ -379,6 +385,8 @@ NOT_ON_COUNTRY = {
     "sr_ebase_mix_*": "an Extraplanetary Base building",
     # The state's share taken back off each Resort Colony (#1953, sr_resort_state_refresh).
     "sr_resort_state_*": "a Resort Colony building",
+    # Previewed by the activation event's options (te_fai_events.10); the entry declares them.
+    "te_fai_use_*": "je_frontier_ai",
     "te_seabed_long_haul": "a Deep-Sea Mine building (Long-Haul Seabed Operations)",
     "te_seabed_disturbance": "a coastal state (seabed mining disturbance)",
     "te_seabed_sediment_carbon": "a state with a Deep-Sea Mine (sediment carbon)",
@@ -505,10 +513,10 @@ SOURCE_GROUPS = {
                    "te_demog_pension_pos_*"),
     # The nuclear taboo, and a conceded crisis freeze
     "nuclear_order": ("nd_taboo_*", "nd_crisis_programme_freeze"),
-    # Barracks doctrine, heir education, Liquid Democracy
+    # Barracks doctrine, heir education, Liquid Democracy, the Legislature
     "governance": ("te_officer_academies_standing", "te_political_commissars_indoctrination",
                    "te_regimental_chaplains_ministry", "heir_ed_*",
-                   "te_continuous_vote"),
+                   "te_continuous_vote", "te_leg_division", "te_leg_whip_cost"),
     # Private Actors: the firms' patronage of the interest groups
     "private_actors": ("te_pa_patronage_*",),
     # A public broadly skilled in each of the census's six skills
@@ -730,7 +738,8 @@ NOT_A_ROW = {
 # ---------------------------------------------------------------------------
 
 _STRING_OR_COMMENT = re.compile(r'"[^"\n]*"|#[^\n]*')
-_OPENER = re.compile(r"([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_OPENER = re.compile(r"(?<![\w.:@$-])([\w.:@$-]+)\s*\??=\s*\{|\{|\}")
+_BRACE = re.compile(r"[{}]")
 _ADD = re.compile(r"\badd_modifier\s*=\s*\{")
 # The bare form, `add_modifier = X`: no duration field, so always permanent.
 _ADD_BARE = re.compile(r"\badd_modifier\s*=\s*(?!\{)([\w$]+)")
@@ -752,13 +761,13 @@ def _strip_comments(text):
 
 def _block_end(text, open_brace):
     depth = 0
-    for i in range(open_brace, len(text)):
-        if text[i] == "{":
+    for m in _BRACE.finditer(text, open_brace):
+        if m.group() == "{":
             depth += 1
-        elif text[i] == "}":
+        else:
             depth -= 1
             if depth == 0:
-                return i
+                return m.start()
     return len(text)
 
 

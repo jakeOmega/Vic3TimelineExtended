@@ -11,6 +11,7 @@ Each test pins one of those lists in both directions where both exist.
 Run: python3 -m unittest test_nuclear_deterrence -v
 """
 
+import functools
 import re
 import subprocess
 import unittest
@@ -2099,13 +2100,22 @@ PREVIEW_PINS = {
 }
 
 
-def loc_value(key):
+@functools.lru_cache(maxsize=None)
+def loc_values():
+    """{key: value} of the English loc, read once; the first line of a key counts."""
+    values = {}
     for path in LOC_DIR.glob("*.yml"):
         for line in path.read_text(encoding="utf-8-sig").splitlines():
-            m = re.match(r"\s+" + re.escape(key) + r":\d*\s+\"(.*)\"\s*$", line)
+            m = re.match(r"\s+([\w.\-]+):\d*\s+\"(.*)\"\s*$", line)
             if m:
-                return m.group(1)
-    raise AssertionError(f"loc key {key} not found")
+                values.setdefault(m.group(1), m.group(2))
+    return values
+
+
+def loc_value(key):
+    if key not in loc_values():
+        raise AssertionError(f"loc key {key} not found")
+    return loc_values()[key]
 
 
 class TestActionPreview(unittest.TestCase):

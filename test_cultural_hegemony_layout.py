@@ -343,9 +343,9 @@ class OverviewTest(unittest.TestCase):
         text = _block(_read(CUSTOM_LOC), "ch_exported_model_text")
         codes = {int(c): m for c, m in re.findall(
             r"global_var:ch_rank_1_ideology = (\d+) \}\s*localization_key = ch_model_(\w+)", text)}
-        self.assertEqual(sorted(codes), list(range(1, 16)))
+        self.assertEqual(sorted(codes), list(range(1, 17)))
         cells = self._coded("ch_disp_model_code")
-        self.assertEqual(sorted(cells), list(range(1, 16)))
+        self.assertEqual(sorted(cells), list(range(1, 17)))
         for n, model in codes.items():
             with self.subTest(code=n):
                 tex, label = cells[n]
@@ -751,7 +751,7 @@ UNITS = {"row": 10.0 / 20 * _SIZES["row"], "heading": 10.0 / 20 * _SIZES["headin
 MARGIN = 1.1
 MODEL_KEYS = ["communist", "anarchist", "fascist", "corporatist", "socialist", "royalist_absolutist",
               "royalist_constitutional", "religious", "reactionary", "military_junta", "liberal", "other",
-              "technocratic", "republican", "developmentalist_junta"]
+              "technocratic", "republican", "developmentalist_junta", "corpocratic"]
 # (key, cell width, font, worst-case data values in order)
 STATIC_LABELS = (
     [(f"je_ch_widget_bd_{p}_label", 176, "row", ()) for p in
@@ -848,7 +848,7 @@ class LabelBudgetTest(unittest.TestCase):
                 with self.subTest(type=type_name, size=size):
                     self.assertIn(f"size = {{ {size} }}", body)
         self.assertIn("minimumsize = { 192 -1 }", _type_body(gui, "ch_board_row"))
-        self.assertEqual(_read(WIDGET).count("size = { 144 58 }"), 16)   # the model cells and their slot
+        self.assertEqual(_read(WIDGET).count("size = { 144 58 }"), 17)   # the model cells and their slot
 
     def test_the_overviews_first_row_fits_its_column(self):
         # The overview's column is the panel's text column, whichever cells show.
@@ -1475,7 +1475,7 @@ class PrivateTest(unittest.TestCase):
         self.assertIn("EqualTo_CFixedPoint( ScriptContainer.GetVariableValue('ch_board_rank'), "
                       "Country.MakeScope.ScriptValue('ch_rank_self_display') )", self._drawn("ch_board_row"),
                       "the arrow marks the shown country's row")
-        self.assertEqual(self._drawn("te_ch_sec_models").count("ch_model_legend_row = {"), 15)
+        self.assertEqual(self._drawn("te_ch_sec_models").count("ch_model_legend_row = {"), 16)
         for key in ("je_ch_widget_board_us_theirs", "ch_board_row_tt", "ch_model_hist_since",
                     "je_ch_widget_models_pie_tt", "je_ch_widget_models_share_liberal", "ch_model_hist_title"):
             self.assertIn(key, self.keys, key)

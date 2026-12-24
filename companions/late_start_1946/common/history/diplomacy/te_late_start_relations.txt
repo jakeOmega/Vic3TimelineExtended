@@ -265,6 +265,11 @@ DIPLOMACY = {
 	c:FRA ?= {
 		create_bidirectional_truce = { country = c:RUS months = 36 }
 	}
+	# The Treaty of Neutrality and Non-Aggression of June 1931, renewed in 1936 for ten years and prolonged again in 1955. In
+	# the twentieth and twenty-second test games the USSR made Afghanistan a protectorate, once as early as February 1947
+	c:AFG ?= {
+		create_bidirectional_truce = { country = c:RUS months = 120 }
+	}
 	# Allied troops kept the borders of 1939 in place
 	c:GRE ?= {
 		create_bidirectional_truce = { country = c:ALB months = 12 }

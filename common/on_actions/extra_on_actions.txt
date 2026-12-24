@@ -3149,6 +3149,7 @@ society_technology_events_on_action = {
 			# === TERRORISM ===
 			5 = {
 				trigger = {
+					te_ct_on = no
 					has_technology_researched = terrorism_and_anti_terrorism
 					country_rank >= rank_value:minor_power
 					NOT = { has_intelligence_ministry_5 = yes }

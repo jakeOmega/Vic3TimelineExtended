@@ -1,0 +1,35 @@
+﻿# Political violence (docs/systems/mod_systems/counterterrorism.md): the net that adds the entry to a country with no
+# record of it, as in a save older than the entry. The month's work runs from the entry's own pulse.
+on_monthly_pulse_country = {
+	on_actions = {
+		te_ct_monthly_country
+	}
+}
+te_ct_monthly_country = {
+	trigger = {
+		te_ct_on = yes
+	}
+	effect = {
+		te_entry_net = {
+			JE = je_te_political_violence
+			NET = te_ct_net
+			DUE = te_ct_entry_due
+			CHECK = te_ct_entry_return
+		}
+	}
+}
+
+# The strength of each cause over the world, which the countries' months read (te_ct_read_networks).
+on_monthly_pulse = {
+	on_actions = {
+		te_ct_monthly_world
+	}
+}
+te_ct_monthly_world = {
+	trigger = {
+		te_ct_on = yes
+	}
+	effect = {
+		te_ct_world_month = yes
+	}
+}

@@ -98,3 +98,44 @@ te_late_start_tied_to = {
 	exists = c:$TAG$
 	var:te_mon_anchor = c:$TAG$
 }
+
+# Interest group scope: does it belong in its country's cabinet of January 1946 (te_late_start_seat_cabinets)?
+te_late_start_is_minister = {
+	save_temporary_scope_as = te_late_start_minister
+	owner = {
+		is_target_in_variable_list = {
+			name = te_late_start_cabinet
+			target = scope:te_late_start_minister
+		}
+	}
+}
+
+# Country scope, with scope:te_late_start_conqueror: a war between the two was on its way in the first years, or this mod has one
+te_late_start_may_fight = {
+	OR = {
+		te_late_start_both_among = { A = CHI B = PCN }
+		te_late_start_both_among = { A = NKO B = SKO }
+		te_late_start_both_among = { A = HND B = PAK }
+		te_late_start_both_among = { A = PER B = AZB }
+		te_late_start_both_among = { A = PER B = KUR }
+		te_late_start_both_among = { A = NET B = IDN }
+		te_late_start_both_among = { A = DEI B = IDN }
+		te_late_start_both_among = { A = FRA B = VNM }
+		te_late_start_both_among = { A = INC B = VNM }
+		c:ISR ?= this
+		c:ISR ?= scope:te_late_start_conqueror
+	}
+}
+
+te_late_start_both_among = {
+	OR = {
+		AND = {
+			c:$A$ ?= this
+			c:$B$ ?= scope:te_late_start_conqueror
+		}
+		AND = {
+			c:$B$ ?= this
+			c:$A$ ?= scope:te_late_start_conqueror
+		}
+	}
+}

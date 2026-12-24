@@ -1717,6 +1717,46 @@ All are exact: they change no result unless a line says otherwise.
   2026-10-03 matched one on 2026-09-30, on the same build. It followed
   loading a different save, and `autosave_exit` ran cleanly.
 
+## Systems added since 6 December 2026: read from the code, 2026-12-24
+
+**Nothing in this section was timed in game.** Every measurement in this file and
+its two companions predates the skills system, the luminaries, Private Actors on
+by default and the Regional Blocs. Their regular pulses were ranked by a count of
+script steps (tests, reads and writes x how often a loop runs them), with 90,000
+pops, 900 states and 265 countries assumed. The order is worth more than the
+figures.
+
+- **The skills hand-out (`te_demog_sk_handout`) was the largest by about five
+  times.** It runs after each state's census and every three months, walks every
+  pop twice, and worked out eleven professions' potentials on each walk. Since
+  2026-12-24 one effect sets all eleven at once (about 31% fewer steps a pop, the
+  same results). It is still the largest: hiring uses the hand-out up, so how
+  often it runs is a design choice.
+- **The luminaries' monthly ranking** compared every pair of countries and added
+  up both countries' four counts each time. Each total is now stored once first,
+  so the cost of a pair is one comparison.
+- **Looked at and left alone:** the UN's docket, dossiers and lobbying, the arms
+  embargo's nested country loops, world war tension, the treaty articles' state
+  sync, the permanent members' display. Each is behind a test that few countries
+  pass (a player, a great power, a country at war, a state with the article).
+- **Read twice, too small to change:** `te_demog_pop_workplace_deaths` (twice a
+  pop in the yearly census walk, about 9% of the walk), a headquarters' owners
+  (`te_pa_own_cap_n`, `te_pa_own_ari_n`: two walks of one state's pops a firm a
+  year) and household emissions (`gw_household_consuming_population`: two walks a
+  state, twice a year).
+
+**What a profile should measure.** A late save played until each state has had a
+census under the skills system (a year for a save from before 21 December 2026),
+then three months with a January in them, in three runs: as it is, before the
+change of 2026-12-24 (the same game, so tick by tick), and with
+`te_demog_sk_handout` switched off from the window's first day. Read the wall time
+of each, the call graph's shares for `te_demog_sk_quarterly`, `te_demog_walks`,
+`te_demog_state_census`, `te_pa_monthly` and `te_lum_world_month`, and the first
+ticks of January one by one: `te_cmg_census_all` walks the world in one tick, and
+every earlier window missed it (1 January 2044 took 6.5 s against 1.9 s for
+another 1st). The call graph slows script 2.6 to 3.5 times, so take shares from it
+and wall time from the tick stamps.
+
 ## Open (2026-11-12, with the answers of 2026-11-13)
 
 Numbered as first listed, so references from other files hold, not by size.

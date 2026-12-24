@@ -1,0 +1,119 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): custom localization
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# The case before the court, by var:te_jud_lc_case: its name, and its question.
+te_np_lc_case_name = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_jud_lc_case ?= 1 }
+		localization_key = te_np_lc_name_strike
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 2 }
+		localization_key = te_np_lc_name_dossier
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 3 }
+		localization_key = te_np_lc_name_trust
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 4 }
+		localization_key = te_np_lc_name_gold
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 5 }
+		localization_key = te_np_lc_name_seizure
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 6 }
+		localization_key = te_np_lc_name_schools
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 7 }
+		localization_key = te_np_lc_name_archive
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 8 }
+		localization_key = te_np_lc_name_title
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 9 }
+		localization_key = te_np_lc_name_climate
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 10 }
+		localization_key = te_np_lc_name_warrant
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 11 }
+		localization_key = te_np_lc_name_formula
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 12 }
+		localization_key = te_np_lc_name_shift
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_np_lc_none
+	}
+}
+
+te_np_lc_case_ask = {
+	type = country
+	random_valid = no
+	text = {
+		trigger = { var:te_jud_lc_case ?= 1 }
+		localization_key = te_np_lc_ask_strike
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 2 }
+		localization_key = te_np_lc_ask_dossier
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 3 }
+		localization_key = te_np_lc_ask_trust
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 4 }
+		localization_key = te_np_lc_ask_gold
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 5 }
+		localization_key = te_np_lc_ask_seizure
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 6 }
+		localization_key = te_np_lc_ask_schools
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 7 }
+		localization_key = te_np_lc_ask_archive
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 8 }
+		localization_key = te_np_lc_ask_title
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 9 }
+		localization_key = te_np_lc_ask_climate
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 10 }
+		localization_key = te_np_lc_ask_warrant
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 11 }
+		localization_key = te_np_lc_ask_formula
+	}
+	text = {
+		trigger = { var:te_jud_lc_case ?= 12 }
+		localization_key = te_np_lc_ask_shift
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = te_np_lc_none
+	}
+}

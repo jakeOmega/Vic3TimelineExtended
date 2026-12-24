@@ -61,7 +61,7 @@ banking_cycle_events.1 = {
 	option = {
 		name = banking_cycle_events.1.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -77,7 +77,7 @@ banking_cycle_events.1 = {
 	# Option B: Issue a regulatory warning - moderate caution
 	option = {
 		name = banking_cycle_events.1.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		ai_chance = {
 			base = 35
@@ -88,7 +88,7 @@ banking_cycle_events.1 = {
 	# Option C: Impose emergency lending restrictions - aggressive cooling
 	option = {
 		name = banking_cycle_events.1.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -132,7 +132,7 @@ banking_cycle_events.101 = {
 	option = {
 		name = banking_cycle_events.101.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -148,7 +148,7 @@ banking_cycle_events.101 = {
 	# Option B: Issue a corrective addendum: scale targets to proven capacity
 	option = {
 		name = banking_cycle_events.101.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		ai_chance = {
 			base = 35
@@ -159,7 +159,7 @@ banking_cycle_events.101 = {
 	# Option C: Suspend the directive and enforce emergency production ceilings
 	option = {
 		name = banking_cycle_events.101.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -198,7 +198,7 @@ banking_cycle_events.151 = {
 	option = {
 		name = banking_cycle_events.151.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -214,7 +214,7 @@ banking_cycle_events.151 = {
 	# Option B: Issue advisory guidance: call on cooperatives to align distributions with realised profits
 	option = {
 		name = banking_cycle_events.151.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		ai_chance = {
 			base = 35
@@ -225,7 +225,7 @@ banking_cycle_events.151 = {
 	# Option C: Mandate surplus reserves before distributions are permitted
 	option = {
 		name = banking_cycle_events.151.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -263,9 +263,9 @@ banking_cycle_events.104 = {
 	option = {
 		name = banking_cycle_events.104.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -40 TEXT = BUBBLE_PRESSURE_MINUS_40_DESC }
 		add_radicals = { value = large_radicals }
 		ai_chance = { base = 20 }
 	}
@@ -273,8 +273,8 @@ banking_cycle_events.104 = {
 	# Option B: Emergency stockpile release: tap strategic reserves to bridge the gap
 	option = {
 		name = banking_cycle_events.104.b
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = { name = banking_event_stockpile_release multiplier = banking_event_expense_huge days = normal_modifier_time is_decaying = yes }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = { base = 60 }
@@ -283,8 +283,8 @@ banking_cycle_events.104 = {
 	# Option C: Priority triage: fully fund the most critical sectors, abandon the rest
 	option = {
 		name = banking_cycle_events.104.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = { name = banking_event_selective_bailout days = normal_modifier_time is_decaying = yes }
 		add_modifier = { name = banking_event_selective_bailout_cost multiplier = banking_event_expense_medium days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = small_radicals strata = lower }
@@ -317,9 +317,9 @@ banking_cycle_events.154 = {
 	option = {
 		name = banking_cycle_events.154.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -40 TEXT = BUBBLE_PRESSURE_MINUS_40_DESC }
 		add_radicals = { value = large_radicals }
 		ai_chance = { base = 20 }
 	}
@@ -327,8 +327,8 @@ banking_cycle_events.154 = {
 	# Option B: Activate the Federation Emergency Relief Fund: deploy collective reserves
 	option = {
 		name = banking_cycle_events.154.b
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = { name = banking_event_federation_relief_fund multiplier = banking_event_expense_huge days = normal_modifier_time is_decaying = yes }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = { base = 60 }
@@ -337,8 +337,8 @@ banking_cycle_events.154 = {
 	# Option C: Facilitate forced mergers: weaker cooperatives absorbed by larger members
 	option = {
 		name = banking_cycle_events.154.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = { name = banking_event_selective_bailout days = normal_modifier_time is_decaying = yes }
 		add_modifier = { name = banking_event_selective_bailout_cost multiplier = banking_event_expense_medium days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = small_radicals strata = lower }
@@ -371,7 +371,7 @@ banking_cycle_events.106 = {
 	option = {
 		name = banking_cycle_events.106.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_modifier = { name = banking_event_rural_credit days = short_modifier_time is_decaying = yes }
 		add_modifier = { name = banking_event_rural_credit_cost multiplier = banking_event_expense_small days = short_modifier_time is_decaying = yes }
 		ai_chance = { base = 50 }
@@ -417,7 +417,7 @@ banking_cycle_events.156 = {
 	option = {
 		name = banking_cycle_events.156.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_modifier = { name = banking_event_rural_credit days = short_modifier_time is_decaying = yes }
 		add_modifier = { name = banking_event_rural_credit_cost multiplier = banking_event_expense_small days = short_modifier_time is_decaying = yes }
 		ai_chance = { base = 50 }
@@ -469,8 +469,8 @@ banking_cycle_events.2 = {
 	option = {
 		name = banking_cycle_events.2.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 40
@@ -482,8 +482,8 @@ banking_cycle_events.2 = {
 	# Option B: Apply modest screening - moderate approach
 	option = {
 		name = banking_cycle_events.2.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		ai_chance = {
 			base = 40
 			modifier = { add = 10 banking_cycle_bubble_risk_rising = yes }
@@ -493,7 +493,7 @@ banking_cycle_events.2 = {
 	# Option C: Restrict capital inflows - defensive
 	option = {
 		name = banking_cycle_events.2.c
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -536,8 +536,8 @@ banking_cycle_events.3 = {
 	option = {
 		name = banking_cycle_events.3.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -594,9 +594,9 @@ banking_cycle_events.4 = {
 	option = {
 		name = banking_cycle_events.4.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -40 TEXT = BUBBLE_PRESSURE_MINUS_40_DESC }
 		add_radicals = {
 			value = large_radicals
 		}
@@ -608,8 +608,8 @@ banking_cycle_events.4 = {
 	# Option B: Government guarantee of deposits - costly but stabilizing
 	option = {
 		name = banking_cycle_events.4.b
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = {
 			name = banking_event_deposit_guarantee_emergency
 			multiplier = banking_event_expense_huge
@@ -630,8 +630,8 @@ banking_cycle_events.4 = {
 	# Option C: Selective bailout of key institutions
 	option = {
 		name = banking_cycle_events.4.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = {
 			name = banking_event_selective_bailout
 			days = normal_modifier_time
@@ -687,7 +687,7 @@ banking_cycle_events.5 = {
 	option = {
 		name = banking_cycle_events.5.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_modifier = {
 			name = banking_event_railway_fever
@@ -703,7 +703,7 @@ banking_cycle_events.5 = {
 	# Option B: Insist on due diligence for bond offerings
 	option = {
 		name = banking_cycle_events.5.b
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 50
@@ -742,7 +742,7 @@ banking_cycle_events.6 = {
 	option = {
 		name = banking_cycle_events.6.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_modifier = {
 			name = banking_event_rural_credit
 			days = short_modifier_time
@@ -766,8 +766,8 @@ banking_cycle_events.6 = {
 	# Option B: Let rural debtors default - harsh but clears risk
 	option = {
 		name = banking_cycle_events.6.b
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = {
 			value = medium_radicals
 			strata = lower
@@ -837,7 +837,7 @@ banking_cycle_events.7 = {
 	option = {
 		name = banking_cycle_events.7.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		add_modifier = {
 			name = banking_event_consolidation_boom
 			days = normal_modifier_time
@@ -860,7 +860,7 @@ banking_cycle_events.7 = {
 				has_law = law_type:law_command_cooperative_economy
 			}
 		}
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -902,7 +902,7 @@ banking_cycle_events.8 = {
 	option = {
 		name = banking_cycle_events.8.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
+		banking_change_bubble_pressure = { ADD = 24 TEXT = BUBBLE_PRESSURE_24_DESC }
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
 		add_modifier = {
 			name = banking_event_new_instrument_boom
@@ -919,7 +919,7 @@ banking_cycle_events.8 = {
 	# Option B: Require disclosure and registration - moderate
 	option = {
 		name = banking_cycle_events.8.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 45
@@ -930,7 +930,7 @@ banking_cycle_events.8 = {
 	# Option C: Ban it outright - deflationary but safe
 	option = {
 		name = banking_cycle_events.8.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -974,7 +974,7 @@ banking_cycle_events.9 = {
 	option = {
 		name = banking_cycle_events.9.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -990,7 +990,7 @@ banking_cycle_events.9 = {
 	# Option B: Commission an investigation - short-term pain, bubble relief
 	option = {
 		name = banking_cycle_events.9.b
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_modifier = {
 			name = banking_event_investigation_chill
@@ -1006,7 +1006,7 @@ banking_cycle_events.9 = {
 	# Option C: Take no public position - mild neglect worsens uncertainty
 	option = {
 		name = banking_cycle_events.9.c
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		ai_chance = {
 			base = 30
 		}
@@ -1066,7 +1066,7 @@ banking_cycle_events.10 = {
 		name = banking_cycle_events.10.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = {
 			name = banking_event_austerity
 			days = normal_modifier_time
@@ -1092,7 +1092,7 @@ banking_cycle_events.10 = {
 	# (metal, independence, no bank, the simplified rule) it is talk.
 	option = {
 		name = banking_cycle_events.10.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		if = {
 			limit = {
@@ -1121,8 +1121,8 @@ banking_cycle_events.10 = {
 	option = {
 		name = banking_cycle_events.10.c
 		banking_restructuring_haircut = yes
-		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = {
 			value = medium_radicals
 			strata = upper
@@ -1160,7 +1160,7 @@ banking_cycle_events.110 = {
 		name = banking_cycle_events.110.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = { name = banking_event_austerity days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = medium_radicals strata = lower }
 		add_loyalists = { value = small_radicals pop_type = bureaucrats }
@@ -1170,7 +1170,7 @@ banking_cycle_events.110 = {
 	# Option B: Seek emergency external financing to recapitalise the planning reserve
 	option = {
 		name = banking_cycle_events.110.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		ai_chance = { base = 35 modifier = { add = 15 banking_cycle_is_panic = yes } }
 	}
@@ -1180,8 +1180,8 @@ banking_cycle_events.110 = {
 	option = {
 		name = banking_cycle_events.110.c
 		banking_restructuring_haircut = yes
-		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals pop_type = bureaucrats }
 		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
 	}
@@ -1212,7 +1212,7 @@ banking_cycle_events.160 = {
 		name = banking_cycle_events.160.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = { name = banking_event_austerity days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = medium_radicals strata = lower }
 		add_loyalists = { value = small_radicals strata = upper }
@@ -1222,7 +1222,7 @@ banking_cycle_events.160 = {
 	# Option B: Seek new cooperative credit from allied institutions
 	option = {
 		name = banking_cycle_events.160.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		ai_chance = { base = 35 modifier = { add = 15 banking_cycle_is_panic = yes } }
 	}
@@ -1232,8 +1232,8 @@ banking_cycle_events.160 = {
 	option = {
 		name = banking_cycle_events.160.c
 		banking_restructuring_haircut = yes
-		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = { value = medium_radicals strata = upper }
 		ai_chance = { base = 20 modifier = { add = 20 banking_cycle_is_panic = yes } }
 	}
@@ -1270,7 +1270,7 @@ banking_cycle_events.11 = {
 	option = {
 		name = banking_cycle_events.11.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		ai_chance = {
 			base = 40
@@ -1280,7 +1280,7 @@ banking_cycle_events.11 = {
 	# Option B: Force insurers to increase reserves - costly for sector
 	option = {
 		name = banking_cycle_events.11.b
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = {
 			name = banking_event_insurance_reserves
@@ -1300,7 +1300,7 @@ banking_cycle_events.11 = {
 	# Option C: Government backstop for critical policies - moral hazard
 	option = {
 		name = banking_cycle_events.11.c
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -1352,7 +1352,7 @@ banking_cycle_events.13 = {
 	option = {
 		name = banking_cycle_events.13.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = upper
@@ -1366,7 +1366,7 @@ banking_cycle_events.13 = {
 	# Option B: Redirect credit toward consumption sectors
 	option = {
 		name = banking_cycle_events.13.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_modifier = {
 			name = banking_event_credit_rebalance
@@ -1382,7 +1382,7 @@ banking_cycle_events.13 = {
 	# Option C: Order a halt to new factory loans - aggressive cooldown
 	option = {
 		name = banking_cycle_events.13.c
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -1430,7 +1430,7 @@ banking_cycle_events.14 = {
 	option = {
 		name = banking_cycle_events.14.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 15 TEXT = BUBBLE_PRESSURE_15_DESC }
+		banking_change_bubble_pressure = { ADD = 30 TEXT = BUBBLE_PRESSURE_30_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_modifier = {
 			name = banking_event_housing_boom
@@ -1450,7 +1450,7 @@ banking_cycle_events.14 = {
 	# Option B: Impose lending standards - moderate cooling
 	option = {
 		name = banking_cycle_events.14.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -1465,7 +1465,7 @@ banking_cycle_events.14 = {
 	# Option C: Cap mortgage lending entirely - deflationary
 	option = {
 		name = banking_cycle_events.14.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -1513,7 +1513,7 @@ banking_cycle_events.15 = {
 	option = {
 		name = banking_cycle_events.15.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = {
 			name = banking_event_fx_defense
@@ -1529,7 +1529,7 @@ banking_cycle_events.15 = {
 	# Option B: Impose emergency capital controls
 	option = {
 		name = banking_cycle_events.15.b
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = {
 			name = banking_event_emergency_controls
@@ -1549,9 +1549,9 @@ banking_cycle_events.15 = {
 	# Option C: Let the currency float - painful adjustment
 	option = {
 		name = banking_cycle_events.15.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_radicals = {
 			value = medium_radicals
 		}
@@ -1591,7 +1591,7 @@ banking_cycle_events.115 = {
 	option = {
 		name = banking_cycle_events.115.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = { name = banking_event_fx_defense multiplier = banking_event_expense_large days = normal_modifier_time is_decaying = yes }
 		ai_chance = { base = 40 }
@@ -1600,7 +1600,7 @@ banking_cycle_events.115 = {
 	# Option B: Impose strict import licensing: restrict inputs to critical sectors only
 	option = {
 		name = banking_cycle_events.115.b
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = { name = banking_event_emergency_controls days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = small_radicals pop_type = bureaucrats }
@@ -1610,9 +1610,9 @@ banking_cycle_events.115 = {
 	# Option C: Permit factor prices to adjust: accept production disruption as the cost of rebalancing
 	option = {
 		name = banking_cycle_events.115.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = { name = banking_event_currency_collapse days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = medium_radicals }
 		ai_chance = { base = 25 }
@@ -1643,7 +1643,7 @@ banking_cycle_events.165 = {
 	option = {
 		name = banking_cycle_events.165.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = { name = banking_event_fx_defense multiplier = banking_event_expense_large days = normal_modifier_time is_decaying = yes }
 		ai_chance = { base = 40 }
@@ -1652,7 +1652,7 @@ banking_cycle_events.165 = {
 	# Option B: Mandate cooperative import substitution: source domestically wherever possible
 	option = {
 		name = banking_cycle_events.165.b
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = { name = banking_event_emergency_controls days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = small_radicals strata = upper }
@@ -1662,9 +1662,9 @@ banking_cycle_events.165 = {
 	# Option C: Let the adjustment flow through: accept hardship, rebuild structural independence
 	option = {
 		name = banking_cycle_events.165.c
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = { name = banking_event_currency_collapse days = normal_modifier_time is_decaying = yes }
 		add_radicals = { value = medium_radicals }
 		ai_chance = { base = 25 }
@@ -1729,7 +1729,7 @@ banking_cycle_events.16 = {
 	option = {
 		name = banking_cycle_events.16.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = {
 			name = banking_event_cb_independence
 			days = long_modifier_time
@@ -1737,7 +1737,7 @@ banking_cycle_events.16 = {
 		}
 		if = {
 			limit = { has_law = law_type:law_central_bank_independence }
-			banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+			banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		}
 		# Lenders remember it (#801): credibility's stock, where the bank sets
 		# its own rate (te_monetary_credibility_effects.txt).
@@ -1763,7 +1763,7 @@ banking_cycle_events.16 = {
 	option = {
 		name = banking_cycle_events.16.b
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		# The override is a new rule for the bank: the Growth mandate. Not for
 		# an independent bank, whose mandate is a statute (#799).
 		if = {
@@ -1808,7 +1808,7 @@ banking_cycle_events.16 = {
 		name = banking_cycle_events.16.c_legislate
 		trigger = { te_mon_can_legislate_dual_mandate = yes }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		if = {
 			limit = { te_mon_is_cbi = yes }
 			active_law:lawgroup_financial_regulation ?= {
@@ -1841,7 +1841,7 @@ banking_cycle_events.16 = {
 		name = banking_cycle_events.16.c
 		trigger = { NOT = { te_mon_can_legislate_dual_mandate = yes } }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		add_modifier = {
 			name = banking_event_dual_mandate
 			days = normal_modifier_time
@@ -1878,7 +1878,7 @@ banking_cycle_events.116 = {
 	option = {
 		name = banking_cycle_events.116.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = { name = banking_event_plan_figures_upheld days = long_modifier_time is_decaying = yes }
 		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
 		if = {
@@ -1894,7 +1894,7 @@ banking_cycle_events.116 = {
 	option = {
 		name = banking_cycle_events.116.b
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
 		if = {
 			limit = { te_mon_cred_stock_counts = yes }
@@ -1909,7 +1909,7 @@ banking_cycle_events.116 = {
 	option = {
 		name = banking_cycle_events.116.c
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		add_modifier = { name = banking_event_dual_mandate days = normal_modifier_time is_decaying = yes }
 		ai_chance = { base = 40 }
 	}
@@ -1939,7 +1939,7 @@ banking_cycle_events.166 = {
 	option = {
 		name = banking_cycle_events.166.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = { name = banking_event_old_slate_upheld days = long_modifier_time is_decaying = yes }
 		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
 		if = {
@@ -1955,7 +1955,7 @@ banking_cycle_events.166 = {
 	option = {
 		name = banking_cycle_events.166.b
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		# Remembered, as .16's answer is (#801; te_mon_cred_stock).
 		if = {
 			limit = { te_mon_cred_stock_counts = yes }
@@ -1970,7 +1970,7 @@ banking_cycle_events.166 = {
 	option = {
 		name = banking_cycle_events.166.c
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		add_modifier = { name = banking_event_dual_mandate days = normal_modifier_time is_decaying = yes }
 		ai_chance = { base = 40 }
 	}
@@ -2007,7 +2007,7 @@ banking_cycle_events.17 = {
 	option = {
 		name = banking_cycle_events.17.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -2026,7 +2026,7 @@ banking_cycle_events.17 = {
 	# Option B: Introduce borrowing limits - moderate
 	option = {
 		name = banking_cycle_events.17.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_radicals = {
 			value = small_radicals
 			strata = middle
@@ -2040,7 +2040,7 @@ banking_cycle_events.17 = {
 	# Option C: Ban consumer lending - draconian
 	option = {
 		name = banking_cycle_events.17.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -2082,7 +2082,7 @@ banking_cycle_events.117 = {
 	option = {
 		name = banking_cycle_events.117.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = { value = small_radicals strata = middle }
 		add_loyalists = { value = small_radicals strata = lower }
@@ -2092,7 +2092,7 @@ banking_cycle_events.117 = {
 	# Option B: Formalise and regulate informal production: bring it under state oversight
 	option = {
 		name = banking_cycle_events.117.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_radicals = { value = small_radicals strata = middle }
 		ai_chance = { base = 40 modifier = { add = 10 banking_cycle_bubble_risk_rising = yes } }
 	}
@@ -2100,7 +2100,7 @@ banking_cycle_events.117 = {
 	# Option C: Suppress the informal economy: enforce plan discipline
 	option = {
 		name = banking_cycle_events.117.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = { value = medium_radicals strata = middle }
 		add_radicals = { value = medium_radicals strata = lower }
@@ -2132,7 +2132,7 @@ banking_cycle_events.167 = {
 	option = {
 		name = banking_cycle_events.167.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_loyalists = { value = small_radicals strata = middle }
 		add_loyalists = { value = small_radicals strata = lower }
@@ -2142,7 +2142,7 @@ banking_cycle_events.167 = {
 	# Option B: Introduce per-member borrowing caps to moderate the expansion
 	option = {
 		name = banking_cycle_events.167.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_radicals = { value = small_radicals strata = middle }
 		ai_chance = { base = 40 modifier = { add = 10 banking_cycle_bubble_risk_rising = yes } }
 	}
@@ -2150,7 +2150,7 @@ banking_cycle_events.167 = {
 	# Option C: Restrict all personal lending against dividends: enforce mandatory savings
 	option = {
 		name = banking_cycle_events.167.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = { value = medium_radicals strata = middle }
 		add_radicals = { value = medium_radicals strata = lower }
@@ -2189,9 +2189,9 @@ banking_cycle_events.18 = {
 	option = {
 		name = banking_cycle_events.18.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = -20 TEXT = CYCLE_VALUE_MINUS_20_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		add_modifier = {
 			name = banking_event_derivatives_crackdown
 			days = long_modifier_time
@@ -2213,8 +2213,8 @@ banking_cycle_events.18 = {
 	# Option B: Arrange a quiet rescue - contain the damage, moral hazard
 	option = {
 		name = banking_cycle_events.18.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = {
 			name = banking_event_quiet_rescue
 			multiplier = banking_event_expense_large
@@ -2229,7 +2229,7 @@ banking_cycle_events.18 = {
 	# Option C: Deny knowledge and hope it blows over - risky cover-up
 	option = {
 		name = banking_cycle_events.18.c
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		ai_chance = {
 			base = 10
 		}
@@ -2268,7 +2268,7 @@ banking_cycle_events.19 = {
 		name = banking_cycle_events.19.a
 		default_option = yes
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = {
 			name = banking_event_sovereign_wealth_fund
 			days = long_modifier_time
@@ -2293,7 +2293,7 @@ banking_cycle_events.19 = {
 	option = {
 		name = banking_cycle_events.19.b
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = lower
@@ -2307,7 +2307,7 @@ banking_cycle_events.19 = {
 	option = {
 		name = banking_cycle_events.19.c
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = upper
@@ -2353,9 +2353,9 @@ banking_cycle_events.20 = {
 	option = {
 		name = banking_cycle_events.20.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -25 TEXT = BUBBLE_PRESSURE_MINUS_25_DESC }
+		banking_change_bubble_pressure = { ADD = -50 TEXT = BUBBLE_PRESSURE_MINUS_50_DESC }
 		add_modifier = {
 			name = banking_event_shadow_regulation
 			days = long_modifier_time
@@ -2376,7 +2376,7 @@ banking_cycle_events.20 = {
 	# Option B: Extend an implicit guarantee - stabilize but grow the problem
 	option = {
 		name = banking_cycle_events.20.b
-		banking_change_bubble_pressure = { ADD = 15 TEXT = BUBBLE_PRESSURE_15_DESC }
+		banking_change_bubble_pressure = { ADD = 30 TEXT = BUBBLE_PRESSURE_30_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 30
@@ -2387,7 +2387,7 @@ banking_cycle_events.20 = {
 	# Option C: Ignore it - willful blindness
 	option = {
 		name = banking_cycle_events.20.c
-		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
+		banking_change_bubble_pressure = { ADD = 40 TEXT = BUBBLE_PRESSURE_40_DESC }
 		ai_chance = {
 			base = 15
 		}
@@ -2419,9 +2419,9 @@ banking_cycle_events.120 = {
 	option = {
 		name = banking_cycle_events.120.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -25 TEXT = BUBBLE_PRESSURE_MINUS_25_DESC }
+		banking_change_bubble_pressure = { ADD = -50 TEXT = BUBBLE_PRESSURE_MINUS_50_DESC }
 		add_modifier = { name = banking_event_shadow_regulation days = long_modifier_time is_decaying = yes }
 		add_radicals = { value = large_radicals pop_type = bureaucrats }
 		ai_chance = { base = 40 modifier = { add = 20 banking_cycle_bubble_risk_high = yes } }
@@ -2430,7 +2430,7 @@ banking_cycle_events.120 = {
 	# Option B: Tacitly accept the blat network: unofficial coordination is filling real gaps in the plan
 	option = {
 		name = banking_cycle_events.120.b
-		banking_change_bubble_pressure = { ADD = 15 TEXT = BUBBLE_PRESSURE_15_DESC }
+		banking_change_bubble_pressure = { ADD = 30 TEXT = BUBBLE_PRESSURE_30_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = { base = 30 modifier = { add = -20 banking_cycle_bubble_risk_high = yes } }
 	}
@@ -2438,7 +2438,7 @@ banking_cycle_events.120 = {
 	# Option C: Quietly regularise the network through new coordination regulations
 	option = {
 		name = banking_cycle_events.120.c
-		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
+		banking_change_bubble_pressure = { ADD = 40 TEXT = BUBBLE_PRESSURE_40_DESC }
 		ai_chance = { base = 15 }
 	}
 
@@ -2467,9 +2467,9 @@ banking_cycle_events.170 = {
 	option = {
 		name = banking_cycle_events.170.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -15 TEXT = CYCLE_VALUE_MINUS_15_DESC }
+		banking_change_cycle_value = { ADD = -30 TEXT = CYCLE_VALUE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = -4 TEXT = MOMENTUM_MINUS_4_DESC }
-		banking_change_bubble_pressure = { ADD = -25 TEXT = BUBBLE_PRESSURE_MINUS_25_DESC }
+		banking_change_bubble_pressure = { ADD = -50 TEXT = BUBBLE_PRESSURE_MINUS_50_DESC }
 		add_modifier = { name = banking_event_shadow_regulation days = long_modifier_time is_decaying = yes }
 		add_radicals = { value = large_radicals strata = upper }
 		ai_chance = { base = 40 modifier = { add = 20 banking_cycle_bubble_risk_high = yes } }
@@ -2478,7 +2478,7 @@ banking_cycle_events.170 = {
 	# Option B: Conduct a quiet internal audit: acknowledge but minimise public exposure
 	option = {
 		name = banking_cycle_events.170.b
-		banking_change_bubble_pressure = { ADD = 15 TEXT = BUBBLE_PRESSURE_15_DESC }
+		banking_change_bubble_pressure = { ADD = 30 TEXT = BUBBLE_PRESSURE_30_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = { base = 30 modifier = { add = -20 banking_cycle_bubble_risk_high = yes } }
 	}
@@ -2486,7 +2486,7 @@ banking_cycle_events.170 = {
 	# Option C: Ignore the allegation: it falls within cooperative internal autonomy
 	option = {
 		name = banking_cycle_events.170.c
-		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
+		banking_change_bubble_pressure = { ADD = 40 TEXT = BUBBLE_PRESSURE_40_DESC }
 		ai_chance = { base = 15 }
 	}
 
@@ -2532,9 +2532,9 @@ banking_cycle_events.21 = {
 	option = {
 		name = banking_cycle_events.21.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		add_modifier = {
 			name = banking_event_merchant_prosperity
 			days = normal_modifier_time
@@ -2547,7 +2547,7 @@ banking_cycle_events.21 = {
 
 	option = {
 		name = banking_cycle_events.21.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		add_loyalists = {
 			value = very_small_radicals
 			strata = upper
@@ -2589,7 +2589,7 @@ banking_cycle_events.22 = {
 		name = banking_cycle_events.22.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_modifier = {
 			name = banking_event_provincial_exchange
 			days = normal_modifier_time
@@ -2602,7 +2602,7 @@ banking_cycle_events.22 = {
 
 	option = {
 		name = banking_cycle_events.22.b
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 45
 		}
@@ -2639,8 +2639,8 @@ banking_cycle_events.23 = {
 	option = {
 		name = banking_cycle_events.23.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = {
 			name = banking_event_scandal_fallout
 			days = short_modifier_time
@@ -2657,7 +2657,7 @@ banking_cycle_events.23 = {
 
 	option = {
 		name = banking_cycle_events.23.b
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
 		add_radicals = {
 			value = small_radicals
 			strata = upper
@@ -2699,8 +2699,8 @@ banking_cycle_events.24 = {
 	option = {
 		name = banking_cycle_events.24.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -2714,8 +2714,8 @@ banking_cycle_events.24 = {
 
 	option = {
 		name = banking_cycle_events.24.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -2723,7 +2723,7 @@ banking_cycle_events.24 = {
 
 	option = {
 		name = banking_cycle_events.24.c
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		ai_chance = {
 			base = 20
 		}
@@ -2773,7 +2773,7 @@ banking_cycle_events.25 = {
 
 	option = {
 		name = banking_cycle_events.25.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_modifier = {
 			name = banking_event_trade_bills
@@ -2826,8 +2826,8 @@ banking_cycle_events.26 = {
 	option = {
 		name = banking_cycle_events.26.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_modifier = {
 			name = banking_event_pension_stability
 			days = normal_modifier_time
@@ -2840,8 +2840,8 @@ banking_cycle_events.26 = {
 
 	option = {
 		name = banking_cycle_events.26.b
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = upper
@@ -2885,7 +2885,7 @@ banking_cycle_events.27 = {
 		name = banking_cycle_events.27.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_modifier = {
 			name = banking_event_telegraph_settlement
 			days = normal_modifier_time
@@ -2936,9 +2936,9 @@ banking_cycle_events.28 = {
 	option = {
 		name = banking_cycle_events.28.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = {
 			value = small_radicals
 			strata = upper
@@ -2950,8 +2950,8 @@ banking_cycle_events.28 = {
 
 	option = {
 		name = banking_cycle_events.28.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_modifier = {
 			name = banking_event_interbank_guarantee
 			multiplier = banking_event_expense_medium
@@ -2966,7 +2966,7 @@ banking_cycle_events.28 = {
 	option = {
 		name = banking_cycle_events.28.c
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		ai_chance = {
 			base = 25
 		}
@@ -3004,8 +3004,8 @@ banking_cycle_events.29 = {
 	option = {
 		name = banking_cycle_events.29.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_modifier = {
 			name = banking_event_cooperative_growth
 			days = normal_modifier_time
@@ -3013,7 +3013,7 @@ banking_cycle_events.29 = {
 		}
 		if = {
 			limit = { has_law = law_type:law_free_mutual_banking }
-			banking_change_cycle_value = { ADD = 2 TEXT = CYCLE_VALUE_2_DESC }
+			banking_change_cycle_value = { ADD = 4 TEXT = CYCLE_VALUE_4_DESC }
 		}
 		add_loyalists = {
 			value = very_small_radicals
@@ -3027,8 +3027,8 @@ banking_cycle_events.29 = {
 
 	option = {
 		name = banking_cycle_events.29.b
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_loyalists = {
 			value = very_small_radicals
 			strata = lower
@@ -3075,7 +3075,7 @@ banking_cycle_events.30 = {
 		name = banking_cycle_events.30.a
 		default_option = yes
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = upper
@@ -3089,7 +3089,7 @@ banking_cycle_events.30 = {
 	option = {
 		name = banking_cycle_events.30.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -3097,7 +3097,7 @@ banking_cycle_events.30 = {
 
 	option = {
 		name = banking_cycle_events.30.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -3164,8 +3164,8 @@ banking_cycle_events.31 = {
 				strata = upper
 			}
 		}
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		ai_chance = {
 			base = 50
 		}
@@ -3173,9 +3173,9 @@ banking_cycle_events.31 = {
 
 	option = {
 		name = banking_cycle_events.31.b
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = {
 			value = medium_radicals
 			strata = lower
@@ -3187,8 +3187,8 @@ banking_cycle_events.31 = {
 
 	option = {
 		name = banking_cycle_events.31.c
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = {
 			name = banking_event_interbank_guarantee
 			multiplier = banking_event_expense_small
@@ -3232,9 +3232,9 @@ banking_cycle_events.32 = {
 	option = {
 		name = banking_cycle_events.32.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -8 TEXT = CYCLE_VALUE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -16 TEXT = CYCLE_VALUE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_modifier = {
 			name = banking_event_trust_collapse
 			days = normal_modifier_time
@@ -3251,8 +3251,8 @@ banking_cycle_events.32 = {
 
 	option = {
 		name = banking_cycle_events.32.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = {
 			name = banking_event_interbank_guarantee
 			multiplier = banking_event_expense_large
@@ -3270,7 +3270,7 @@ banking_cycle_events.32 = {
 
 	option = {
 		name = banking_cycle_events.32.c
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		ai_chance = {
 			base = 20
 		}
@@ -3309,7 +3309,7 @@ banking_cycle_events.33 = {
 		name = banking_cycle_events.33.a
 		default_option = yes
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		add_modifier = {
 			name = banking_event_commercial_paper
 			days = normal_modifier_time
@@ -3322,7 +3322,7 @@ banking_cycle_events.33 = {
 
 	option = {
 		name = banking_cycle_events.33.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_modifier = {
 			name = banking_event_commercial_paper
@@ -3395,8 +3395,8 @@ banking_cycle_events.34 = {
 	option = {
 		name = banking_cycle_events.34.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_modifier = {
 			name = banking_event_deposit_insurance
 			days = long_modifier_time
@@ -3419,7 +3419,7 @@ banking_cycle_events.34 = {
 
 	option = {
 		name = banking_cycle_events.34.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_loyalists = {
 			value = small_radicals
 			strata = upper
@@ -3431,8 +3431,8 @@ banking_cycle_events.34 = {
 
 	option = {
 		name = banking_cycle_events.34.c
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_modifier = {
 			name = banking_event_deposit_insurance
 			days = normal_modifier_time
@@ -3476,7 +3476,7 @@ banking_cycle_events.35 = {
 		name = banking_cycle_events.35.a
 		default_option = yes
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		add_modifier = {
 			name = banking_event_joint_stock_boom
 			days = normal_modifier_time
@@ -3491,7 +3491,7 @@ banking_cycle_events.35 = {
 	option = {
 		name = banking_cycle_events.35.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 50
 			modifier = { add = 15 banking_cycle_bubble_risk_rising = yes }
@@ -3536,7 +3536,7 @@ banking_cycle_events.36 = {
 		name = banking_cycle_events.36.a
 		default_option = yes
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		add_modifier = {
 			name = banking_event_fintech_growth
 			days = normal_modifier_time
@@ -3551,7 +3551,7 @@ banking_cycle_events.36 = {
 	option = {
 		name = banking_cycle_events.36.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -3605,7 +3605,7 @@ banking_cycle_events.37 = {
 	option = {
 		name = banking_cycle_events.37.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
+		banking_change_bubble_pressure = { ADD = 24 TEXT = BUBBLE_PRESSURE_24_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		add_modifier = {
 			name = banking_event_mbs_boom
@@ -3620,7 +3620,7 @@ banking_cycle_events.37 = {
 
 	option = {
 		name = banking_cycle_events.37.b
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 45
@@ -3629,7 +3629,7 @@ banking_cycle_events.37 = {
 
 	option = {
 		name = banking_cycle_events.37.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -3673,8 +3673,8 @@ banking_cycle_events.38 = {
 	option = {
 		name = banking_cycle_events.38.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_modifier = {
 			name = banking_event_microfinance
 			days = normal_modifier_time
@@ -3697,7 +3697,7 @@ banking_cycle_events.38 = {
 
 	option = {
 		name = banking_cycle_events.38.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		add_loyalists = {
 			value = very_small_radicals
 			strata = lower
@@ -3768,9 +3768,9 @@ banking_cycle_events.39 = {
 	# is switched off, and an event left to time out must not start one.
 	option = {
 		name = banking_cycle_events.39.a
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		if = {
 			limit = { te_mon_full_system = yes }
 			# The dashboard tool, asked again: the event stays open for months,
@@ -3804,9 +3804,9 @@ banking_cycle_events.39 = {
 	option = {
 		name = banking_cycle_events.39.b
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -3815,7 +3815,7 @@ banking_cycle_events.39 = {
 	option = {
 		name = banking_cycle_events.39.c
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_radicals = {
 			value = small_radicals
 			strata = lower
@@ -3861,8 +3861,8 @@ banking_cycle_events.40 = {
 	option = {
 		name = banking_cycle_events.40.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = {
 			name = banking_event_rating_crackdown
@@ -3880,8 +3880,8 @@ banking_cycle_events.40 = {
 
 	option = {
 		name = banking_cycle_events.40.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -3889,7 +3889,7 @@ banking_cycle_events.40 = {
 
 	option = {
 		name = banking_cycle_events.40.c
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		ai_chance = {
 			base = 20
 		}
@@ -3927,7 +3927,7 @@ banking_cycle_events.41 = {
 	option = {
 		name = banking_cycle_events.41.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_modifier = {
 			name = banking_event_student_debt_relief
 			days = normal_modifier_time
@@ -3950,7 +3950,7 @@ banking_cycle_events.41 = {
 
 	option = {
 		name = banking_cycle_events.41.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_radicals = {
 			value = small_radicals
 			pop_type = academics
@@ -3962,7 +3962,7 @@ banking_cycle_events.41 = {
 
 	option = {
 		name = banking_cycle_events.41.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -4009,8 +4009,8 @@ banking_cycle_events.42 = {
 	option = {
 		name = banking_cycle_events.42.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_modifier = {
 			name = banking_event_green_bonds
 			days = normal_modifier_time
@@ -4032,7 +4032,7 @@ banking_cycle_events.42 = {
 	option = {
 		name = banking_cycle_events.42.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_loyalists = {
 			value = very_small_radicals
 			strata = upper
@@ -4075,7 +4075,7 @@ banking_cycle_events.43 = {
 		name = banking_cycle_events.43.a
 		default_option = yes
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 12 TEXT = BUBBLE_PRESSURE_12_DESC }
 		add_modifier = {
 			name = banking_event_venture_boom
 			days = normal_modifier_time
@@ -4090,7 +4090,7 @@ banking_cycle_events.43 = {
 	option = {
 		name = banking_cycle_events.43.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 50
 			modifier = { add = 15 banking_cycle_bubble_risk_rising = yes }
@@ -4129,8 +4129,8 @@ banking_cycle_events.44 = {
 	option = {
 		name = banking_cycle_events.44.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_modifier = {
 			name = banking_event_predatory_crackdown
@@ -4152,7 +4152,7 @@ banking_cycle_events.44 = {
 
 	option = {
 		name = banking_cycle_events.44.b
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		add_radicals = {
 			value = small_radicals
 			strata = lower
@@ -4164,7 +4164,7 @@ banking_cycle_events.44 = {
 
 	option = {
 		name = banking_cycle_events.44.c
-		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
 		add_radicals = {
 			value = medium_radicals
 			strata = lower
@@ -4506,7 +4506,7 @@ banking_cycle_events.50 = {
 		name = banking_cycle_events.50.a
 		default_option = yes
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		add_radicals = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 30
@@ -4518,7 +4518,7 @@ banking_cycle_events.50 = {
 	option = {
 		name = banking_cycle_events.50.b
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		ai_chance = {
 			base = 45
 		}
@@ -4527,8 +4527,8 @@ banking_cycle_events.50 = {
 	# Option C: Launch a propaganda campaign to rally workers
 	option = {
 		name = banking_cycle_events.50.c
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 25
@@ -4561,9 +4561,9 @@ banking_cycle_events.51 = {
 	option = {
 		name = banking_cycle_events.51.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -5 TEXT = CYCLE_VALUE_MINUS_5_DESC }
+		banking_change_cycle_value = { ADD = -10 TEXT = CYCLE_VALUE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		ai_chance = {
 			base = 40
 			modifier = { add = 20 banking_cycle_bubble_risk_high = yes }
@@ -4573,8 +4573,8 @@ banking_cycle_events.51 = {
 	# Option B: Quietly replace the worst offenders
 	option = {
 		name = banking_cycle_events.51.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -4583,7 +4583,7 @@ banking_cycle_events.51 = {
 	# Option C: Turn a blind eye: the reports look good on paper
 	option = {
 		name = banking_cycle_events.51.c
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 20
@@ -4618,7 +4618,7 @@ banking_cycle_events.52 = {
 		name = banking_cycle_events.52.a
 		default_option = yes
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = { value = small_radicals strata = upper }
 		ai_chance = {
 			base = 40
@@ -4629,7 +4629,7 @@ banking_cycle_events.52 = {
 	# Option B: Allow limited regional strategic reserves
 	option = {
 		name = banking_cycle_events.52.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 35
@@ -4639,8 +4639,8 @@ banking_cycle_events.52 = {
 	# Option C: Use the military to enforce redistribution
 	option = {
 		name = banking_cycle_events.52.c
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		add_radicals = { value = medium_radicals }
 		ai_chance = {
 			base = 25
@@ -4684,8 +4684,8 @@ banking_cycle_events.53 = {
 	# Option B: Tacitly tolerate it as an economic safety valve
 	option = {
 		name = banking_cycle_events.53.b
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 40
@@ -4696,8 +4696,8 @@ banking_cycle_events.53 = {
 	# Option C: Legalize limited private trade to ease shortages
 	option = {
 		name = banking_cycle_events.53.c
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		add_radicals = { value = small_radicals strata = upper }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
@@ -4732,7 +4732,7 @@ banking_cycle_events.54 = {
 	option = {
 		name = banking_cycle_events.54.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
@@ -4744,7 +4744,7 @@ banking_cycle_events.54 = {
 	option = {
 		name = banking_cycle_events.54.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 30
 		}
@@ -4753,8 +4753,8 @@ banking_cycle_events.54 = {
 	# Option C: Focus incentives on key strategic industries only
 	option = {
 		name = banking_cycle_events.54.c
-		banking_change_cycle_value = { ADD = 2 TEXT = CYCLE_VALUE_2_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = 4 TEXT = CYCLE_VALUE_4_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		ai_chance = {
 			base = 25
 		}
@@ -4803,9 +4803,9 @@ banking_cycle_events.55 = {
 	option = {
 		name = banking_cycle_events.55.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		ai_chance = {
 			base = 50
 			modifier = { add = 20 banking_cycle_is_panic = yes }
@@ -4815,7 +4815,7 @@ banking_cycle_events.55 = {
 	# Option B: Accept with conditions: joint planning committees
 	option = {
 		name = banking_cycle_events.55.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 35
@@ -4875,9 +4875,9 @@ banking_cycle_events.56 = {
 	option = {
 		name = banking_cycle_events.56.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		ai_chance = {
 			base = 40
 			modifier = { add = 15 banking_cycle_bubble_risk_rising = yes }
@@ -4887,7 +4887,7 @@ banking_cycle_events.56 = {
 	# Option B: Increase security without public acknowledgment
 	option = {
 		name = banking_cycle_events.56.b
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -4897,7 +4897,7 @@ banking_cycle_events.56 = {
 	option = {
 		name = banking_cycle_events.56.c
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		add_loyalists = { value = small_radicals }
 		ai_chance = {
 			base = 25
@@ -4930,8 +4930,8 @@ banking_cycle_events.57 = {
 	option = {
 		name = banking_cycle_events.57.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 35
@@ -4942,8 +4942,8 @@ banking_cycle_events.57 = {
 	# Option B: Gradual merger program over several years
 	option = {
 		name = banking_cycle_events.57.b
-		banking_change_cycle_value = { ADD = 2 TEXT = CYCLE_VALUE_2_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_cycle_value = { ADD = 4 TEXT = CYCLE_VALUE_4_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -4952,7 +4952,7 @@ banking_cycle_events.57 = {
 	# Option C: Abandon the consolidation drive
 	option = {
 		name = banking_cycle_events.57.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = { value = small_radicals strata = upper }
 		ai_chance = {
 			base = 25
@@ -4991,7 +4991,7 @@ banking_cycle_events.60 = {
 		name = banking_cycle_events.60.a
 		default_option = yes
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		add_radicals = { value = small_radicals strata = upper }
 		ai_chance = {
 			base = 35
@@ -5002,7 +5002,7 @@ banking_cycle_events.60 = {
 	option = {
 		name = banking_cycle_events.60.b
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -5011,8 +5011,8 @@ banking_cycle_events.60 = {
 	# Option C: Allow each cooperative to decide independently
 	option = {
 		name = banking_cycle_events.60.c
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		ai_chance = {
 			base = 25
 		}
@@ -5045,7 +5045,7 @@ banking_cycle_events.61 = {
 		name = banking_cycle_events.61.a
 		default_option = yes
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_radicals = { value = small_radicals }
 		ai_chance = {
 			base = 35
@@ -5056,8 +5056,8 @@ banking_cycle_events.61 = {
 	# Option B: Public accountability: name and shame
 	option = {
 		name = banking_cycle_events.61.b
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
-		banking_change_bubble_pressure = { ADD = -2 TEXT = BUBBLE_PRESSURE_MINUS_2_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
+		banking_change_bubble_pressure = { ADD = -4 TEXT = BUBBLE_PRESSURE_MINUS_4_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -5066,7 +5066,7 @@ banking_cycle_events.61 = {
 	# Option C: Accept it as the cost of voluntary cooperation
 	option = {
 		name = banking_cycle_events.61.c
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 30
@@ -5100,7 +5100,7 @@ banking_cycle_events.62 = {
 	option = {
 		name = banking_cycle_events.62.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		add_radicals = { value = small_radicals }
 		ai_chance = {
@@ -5113,7 +5113,7 @@ banking_cycle_events.62 = {
 	option = {
 		name = banking_cycle_events.62.b
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		ai_chance = {
 			base = 35
 			modifier = { add = 15 banking_cycle_bubble_risk_high = yes }
@@ -5123,8 +5123,8 @@ banking_cycle_events.62 = {
 	# Option C: Split into smaller, less controversial projects
 	option = {
 		name = banking_cycle_events.62.c
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -5156,8 +5156,8 @@ banking_cycle_events.63 = {
 	option = {
 		name = banking_cycle_events.63.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_radicals = { value = small_radicals strata = upper }
 		ai_chance = {
 			base = 35
@@ -5169,7 +5169,7 @@ banking_cycle_events.63 = {
 	option = {
 		name = banking_cycle_events.63.b
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -5211,8 +5211,8 @@ banking_cycle_events.64 = {
 	option = {
 		name = banking_cycle_events.64.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
 		ai_chance = {
 			base = 40
@@ -5223,7 +5223,7 @@ banking_cycle_events.64 = {
 	# Option B: Expand modestly and reinvest profits locally
 	option = {
 		name = banking_cycle_events.64.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 40
@@ -5233,7 +5233,7 @@ banking_cycle_events.64 = {
 	# Option C: Focus on the domestic market
 	option = {
 		name = banking_cycle_events.64.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_loyalists = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 20
@@ -5266,7 +5266,7 @@ banking_cycle_events.65 = {
 	option = {
 		name = banking_cycle_events.65.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = -3 TEXT = CYCLE_VALUE_MINUS_3_DESC }
+		banking_change_cycle_value = { ADD = -6 TEXT = CYCLE_VALUE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_radicals = { value = small_radicals }
 		ai_chance = {
@@ -5277,8 +5277,8 @@ banking_cycle_events.65 = {
 	# Option B: Seek external credit to shore up the fund
 	option = {
 		name = banking_cycle_events.65.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		ai_chance = {
 			base = 40
 			modifier = { add = -10 banking_cycle_bubble_risk_high = yes }
@@ -5288,7 +5288,7 @@ banking_cycle_events.65 = {
 	# Option C: Cut benefits and reorganize the fund
 	option = {
 		name = banking_cycle_events.65.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		add_radicals = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 25
@@ -5322,8 +5322,8 @@ banking_cycle_events.66 = {
 	option = {
 		name = banking_cycle_events.66.a
 		default_option = yes
-		banking_change_cycle_value = { ADD = 5 TEXT = CYCLE_VALUE_5_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
+		banking_change_cycle_value = { ADD = 10 TEXT = CYCLE_VALUE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		ai_chance = {
 			base = 40
@@ -5334,8 +5334,8 @@ banking_cycle_events.66 = {
 	# Option B: Let cooperatives share knowledge voluntarily
 	option = {
 		name = banking_cycle_events.66.b
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 35
 		}
@@ -5344,7 +5344,7 @@ banking_cycle_events.66 = {
 	# Option C: Focus resources on proven technologies only
 	option = {
 		name = banking_cycle_events.66.c
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		ai_chance = {
 			base = 25
 			modifier = { add = 15 banking_cycle_bubble_risk_rising = yes }
@@ -5378,8 +5378,8 @@ banking_cycle_events.67 = {
 		name = banking_cycle_events.67.a
 		default_option = yes
 		banking_change_momentum = { ADD = 2 TEXT = MOMENTUM_2_DESC }
-		banking_change_bubble_pressure = { ADD = 5 TEXT = BUBBLE_PRESSURE_5_DESC }
-		banking_change_cycle_value = { ADD = 3 TEXT = CYCLE_VALUE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_cycle_value = { ADD = 6 TEXT = CYCLE_VALUE_6_DESC }
 		ai_chance = {
 			base = 35
 			modifier = { add = -15 banking_cycle_bubble_risk_high = yes }
@@ -5390,7 +5390,7 @@ banking_cycle_events.67 = {
 	option = {
 		name = banking_cycle_events.67.b
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
-		banking_change_bubble_pressure = { ADD = 2 TEXT = BUBBLE_PRESSURE_2_DESC }
+		banking_change_bubble_pressure = { ADD = 4 TEXT = BUBBLE_PRESSURE_4_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -5400,7 +5400,7 @@ banking_cycle_events.67 = {
 	option = {
 		name = banking_cycle_events.67.c
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		add_radicals = { value = small_radicals strata = lower }
 		ai_chance = {
 			base = 25
@@ -5439,7 +5439,7 @@ banking_cycle_events.46 = {
 	option = {
 		name = banking_cycle_events.46.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 10 TEXT = BUBBLE_PRESSURE_10_DESC }
+		banking_change_bubble_pressure = { ADD = 20 TEXT = BUBBLE_PRESSURE_20_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -5458,7 +5458,7 @@ banking_cycle_events.46 = {
 	# Option B: Broker a pooled settlement between the combatants — a costly political favor, but it stabilizes the exchange
 	option = {
 		name = banking_cycle_events.46.b
-		banking_change_bubble_pressure = { ADD = 3 TEXT = BUBBLE_PRESSURE_3_DESC }
+		banking_change_bubble_pressure = { ADD = 6 TEXT = BUBBLE_PRESSURE_6_DESC }
 		add_modifier = {
 			name = banking_event_selective_bailout_cost
 			multiplier = banking_event_expense_small
@@ -5474,7 +5474,7 @@ banking_cycle_events.46 = {
 	# Option C: Order an emergency suspension of trading — crushes the bubble but enrages the financial class
 	option = {
 		name = banking_cycle_events.46.c
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -5523,7 +5523,7 @@ banking_cycle_events.47 = {
 	option = {
 		name = banking_cycle_events.47.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
+		banking_change_bubble_pressure = { ADD = -20 TEXT = BUBBLE_PRESSURE_MINUS_20_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -5541,7 +5541,7 @@ banking_cycle_events.47 = {
 	# Option B: Organize a private rescue consortium — the bankers bail each other out, at moderate public cost
 	option = {
 		name = banking_cycle_events.47.b
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -5567,7 +5567,7 @@ banking_cycle_events.47 = {
 	# Option C: Commit public treasury funds to guarantee deposits — expensive and politically charged
 	option = {
 		name = banking_cycle_events.47.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		add_loyalists = {
 			value = small_radicals
@@ -5616,7 +5616,7 @@ banking_cycle_events.48 = {
 	option = {
 		name = banking_cycle_events.48.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = 15 TEXT = BUBBLE_PRESSURE_15_DESC }
+		banking_change_bubble_pressure = { ADD = 30 TEXT = BUBBLE_PRESSURE_30_DESC }
 		banking_change_momentum = { ADD = 3 TEXT = MOMENTUM_3_DESC }
 		add_loyalists = {
 			value = medium_radicals
@@ -5632,7 +5632,7 @@ banking_cycle_events.48 = {
 	# Option B: Decline to comment — the state has no business pronouncing on valuations
 	option = {
 		name = banking_cycle_events.48.b
-		banking_change_bubble_pressure = { ADD = 8 TEXT = BUBBLE_PRESSURE_8_DESC }
+		banking_change_bubble_pressure = { ADD = 16 TEXT = BUBBLE_PRESSURE_16_DESC }
 		ai_chance = {
 			base = 40
 		}
@@ -5641,7 +5641,7 @@ banking_cycle_events.48 = {
 	# Option C: Publish a Treasury warning that arithmetic still applies — furious capitalists, grateful intelligentsia
 	option = {
 		name = banking_cycle_events.48.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -5693,7 +5693,7 @@ banking_cycle_events.58 = {
 	option = {
 		name = banking_cycle_events.58.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -15 TEXT = BUBBLE_PRESSURE_MINUS_15_DESC }
+		banking_change_bubble_pressure = { ADD = -30 TEXT = BUBBLE_PRESSURE_MINUS_30_DESC }
 		banking_change_momentum = { ADD = 1 TEXT = MOMENTUM_1_DESC }
 		add_radicals = {
 			value = small_radicals
@@ -5718,7 +5718,7 @@ banking_cycle_events.58 = {
 	# Option B: Defend the peg with emergency spending — ruinously expensive, may not even work
 	option = {
 		name = banking_cycle_events.58.b
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_modifier = {
 			name = banking_event_gold_defense
@@ -5741,7 +5741,7 @@ banking_cycle_events.58 = {
 	# Option C: Convene an international currency conference — slow, modest cost, preserves standing
 	option = {
 		name = banking_cycle_events.58.c
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		te_mon_effect_fx_shock_tt = { TEXT = TE_FX_SHOCK_PLUS_5_DESC POINTS = 13 } # [P4] a defence that works props the currency (~5 points; a shock lands 38% of nominal)
 		add_modifier = {
 			name = banking_event_fx_defense
@@ -5785,7 +5785,7 @@ banking_cycle_events.59 = {
 	option = {
 		name = banking_cycle_events.59.a
 		default_option = yes
-		banking_change_bubble_pressure = { ADD = -8 TEXT = BUBBLE_PRESSURE_MINUS_8_DESC }
+		banking_change_bubble_pressure = { ADD = -16 TEXT = BUBBLE_PRESSURE_MINUS_16_DESC }
 		banking_change_momentum = { ADD = -3 TEXT = MOMENTUM_MINUS_3_DESC }
 		add_radicals = {
 			value = medium_radicals
@@ -5800,7 +5800,7 @@ banking_cycle_events.59 = {
 	# Option B: Arrange a quiet acquisition before the news breaks — the public pays the bill invisibly
 	option = {
 		name = banking_cycle_events.59.b
-		banking_change_bubble_pressure = { ADD = -3 TEXT = BUBBLE_PRESSURE_MINUS_3_DESC }
+		banking_change_bubble_pressure = { ADD = -6 TEXT = BUBBLE_PRESSURE_MINUS_6_DESC }
 		banking_change_momentum = { ADD = -1 TEXT = MOMENTUM_MINUS_1_DESC }
 		add_modifier = {
 			name = banking_event_selective_bailout_cost
@@ -5816,7 +5816,7 @@ banking_cycle_events.59 = {
 	# Option C: Mandate sector-wide public audits — honest money chills the whole market
 	option = {
 		name = banking_cycle_events.59.c
-		banking_change_bubble_pressure = { ADD = -5 TEXT = BUBBLE_PRESSURE_MINUS_5_DESC }
+		banking_change_bubble_pressure = { ADD = -10 TEXT = BUBBLE_PRESSURE_MINUS_10_DESC }
 		banking_change_momentum = { ADD = -2 TEXT = MOMENTUM_MINUS_2_DESC }
 		add_radicals = {
 			value = medium_radicals

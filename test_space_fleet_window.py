@@ -433,8 +433,8 @@ class FireTest(unittest.TestCase):
         display, combat = _read(DISPLAY), _read(COMBAT)
         # On fleets (sr_fl_gather_at) and on Defences (sr_cb_add_target), before a survey's edge, which is the target's.
         self.assertIn("value = { value = sr_fl_$N$_fire_fleets multiply = sr_fleet_quality multiply = sr_fleet_readiness }", combat)
-        self.assertRegex(combat, r"value = sr_fl_\$N\$_fire_defences\s*multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*"
-                                 r"multiply = sr_cb_edge_\$KEY\$")
+        self.assertRegex(combat, r"value = sr_fl_\$N\$_fire_defences\s*multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*\}")
+        self.assertIn("value = { value = local_var:sr_cb_fd_base multiply = sr_cb_edge_$KEY$ }", combat)
         # What the figure leaves out is said on its hover: the survey's edge, and the share
         # hostile fleets stationed at the colony draw (sr_cb_fd_total_<key>).
         hover = dict(re.findall(r'(?m)^ (\w+):\d* "(.*)"$', _read(LOC)))["je_space_race_widget_fw_fire_defences_tt"]

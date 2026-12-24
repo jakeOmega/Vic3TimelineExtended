@@ -1,0 +1,280 @@
+# Lines of vanilla's entries that the mod's REPLACE, INJECT or bare copy leaves out, each looked at and meant.
+# Written by `python3 vanilla_override_audit.py --accept`. A note after two spaces and a `#` is kept.
+amendments/amendment_tradition_of_free_elections: modifier > country_enactment_success_chance_law_anarchy_add = -0.10
+building_groups/bg_construction: can_use_slaves = yes
+building_groups/bg_construction: economy_of_scale_ai_factor = 5.0
+building_groups/bg_construction: is_government_funded = yes
+building_groups/bg_construction: lens = development
+building_groups/bg_construction: urbanization = 5
+buildings/building_automotive_industry: possible > owner (2 lines)
+buildings/building_construction_sector: ai_value = 1000
+buildings/building_construction_sector: has_max_level = yes
+buildings/building_electrics_industry: possible > owner (2 lines)
+buildings/building_gold_mine: ai_value = 5000
+buildings/building_power_plant: ai_value > if > limit > NOR (3 lines)
+buildings/building_synthetics_plant: aliases = building_synthetics_plants
+buildings/building_synthetics_plant: possible > owner (2 lines)
+character_interactions/grant_leadership_to_agitator: ai_chance > if > limit > this.ideology = owner.ruler.ideology
+company_types/company_basic_electrics: possible > any_scope_state > any_scope_building > is_building_type = building_electrics_industry
+company_types/company_basic_electrics: prosperity_modifier > building_power_plant_throughput_add = 0.1
+company_types/company_construction_power_bloc: building_types = building_glassworks
+company_types/company_construction_power_bloc: building_types = building_steel_mill
+company_types/company_construction_power_bloc: building_types = building_tooling_workshop
+company_types/company_construction_power_bloc: possible > any_scope_state > any_scope_building > OR (3 lines)
+company_types/company_construction_power_bloc: prosperity_modifier > building_construction_sector_throughput_add = 0.2
+diplomatic_actions/force_become_subject: possible > prestige (2 lines)
+diplomatic_actions/force_become_subject: selectable > power_bloc (1 line)
+diplomatic_plays/dp_unify_china: ai_acceptance_max = 75
+diplomatic_plays/dp_unify_china: possible > is_china_unification_pair (1 line)
+diplomatic_plays/dp_unify_china: possible > is_subject = no
+diplomatic_plays/dp_unify_china: possible > scope:target_country (2 lines)
+diplomatic_plays/dp_unify_china: selectable_in_lens > OR (3 lines)
+diplomatic_plays/dp_unify_india: ai_acceptance_max = 75
+diplomatic_plays/dp_unify_india: possible > is_india_unification_pair (1 line)
+diplomatic_plays/dp_unify_india: possible > is_subject = no
+diplomatic_plays/dp_unify_india: possible > scope:target_country (2 lines)
+diplomatic_plays/dp_unify_india: selectable_in_lens > OR (2 lines)
+diplomatic_plays/dp_unify_indonesia: ai_acceptance_max = 75
+diplomatic_plays/dp_unify_indonesia: possible > is_indonesia_unification_pair (1 line)
+diplomatic_plays/dp_unify_indonesia: possible > is_subject = no
+diplomatic_plays/dp_unify_indonesia: possible > scope:target_country (2 lines)
+diplomatic_plays/dp_unify_indonesia: selectable_in_lens > can_form_nation = IDN
+game_rules/free_construction: free_construction_scaled_all = {}
+game_rules/free_construction: free_construction_unscaled (1 line)
+ideologies/ideology_market_liberal: country_trigger > trigger_if > limit > game_date > 1836.1.1
+interest_groups/ig_petty_bourgeoisie: pop_weight > add > if > add = standard_of_living
+journal_entries/je_egalitarian_society: outcome > trigger > OR > NOT > has_law_or_variant = law_type:law_compulsory_primary_school
+journal_entries/je_great_reforms_bureaucratic: outcome > trigger > OR (3 lines)
+journal_entries/je_imperialism_of_promise: outcome > trigger > OR > has_law_or_variant (2 lines)
+journal_entries/je_portugal_regeneration: outcome > trigger > OR > has_law (3 lines)
+journal_entries/je_technocracy: outcome > trigger > has_law_or_variant = law_type:law_compulsory_primary_school
+journal_entries/je_war_nursing: outcome > trigger > any_scope_war > any_scope_front > any_scope_general > this.commander_military_formation > has_mobilization_option = mobilization_option:mobilization_option_field_hospitals
+journal_entries/je_war_nursing: outcome > trigger > army_mobilization_option_fraction (2 lines)
+journal_entries/je_war_nursing: possible > any_scope_war > any_scope_front > any_scope_general > this.commander_military_formation > NOR (2 lines)
+journal_entries/je_women_and_children: outcome > trigger > has_law_or_variant = law_type:law_compulsory_primary_school
+laws/law_cultural_exclusion: acceptance_modifier (34 lines)
+laws/law_cultural_exclusion: unlocking_laws (3 lines)
+laws/law_ethnostate: acceptance_modifier (41 lines)
+laws/law_multicultural: acceptance_modifier (22 lines)
+laws/law_multicultural: modifier > country_support_separatism_resistance_mult = 0.5
+laws/law_multicultural: modifier > country_support_separatism_strength_mult = -0.5
+laws/law_multicultural: modifier > state_assimilation_mult = -0.25
+laws/law_national_supremacy: acceptance_modifier (41 lines)
+laws/law_official_nationality: acceptance_modifier (34 lines)
+laws/law_racial_segregation: acceptance_modifier (35 lines)
+laws/law_subjecthood: acceptance_modifier (35 lines)
+mobilization_options/mobilization_option_field_hospitals: possible > NOT (1 line)
+mobilization_options/mobilization_option_first_aid: possible > NOT (1 line)
+mobilization_options/mobilization_option_forced_march: upkeep_modifier = {}
+parties/agrarian_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/agrarian_party: join_weight > if > limit > is_powerful = no
+parties/agrarian_party: join_weight > if > limit > owner > OR > country_has_primary_culture (2 lines)
+parties/agrarian_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/agrarian_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/agrarian_party: join_weight > if > limit > scope:number = 1
+parties/agrarian_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/agrarian_party: join_weight > if > multiply > value = 2
+parties/anarchist_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/anarchist_party: join_weight > if > limit > is_powerful = no
+parties/anarchist_party: join_weight > if > limit > scope:number = 1
+parties/anarchist_party: join_weight > if > multiply (2 lines)
+parties/communist_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/communist_party: join_weight > if > limit > is_powerful = no
+parties/communist_party: join_weight > if > limit > scope:number = 1
+parties/communist_party: join_weight > if > multiply (2 lines)
+parties/conservative_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/conservative_party: join_weight > if > limit > is_powerful = no
+parties/conservative_party: join_weight > if > limit > scope:number = 1
+parties/conservative_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/conservative_party: join_weight > if > multiply > value = 2
+parties/fascist_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/fascist_party: join_weight > if > limit > is_powerful = no
+parties/fascist_party: join_weight > if > limit > scope:number = 1
+parties/fascist_party: join_weight > if > multiply (2 lines)
+parties/free_trade_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/free_trade_party: join_weight > if > limit > is_powerful = no
+parties/free_trade_party: join_weight > if > limit > owner > OR > country_has_primary_culture = cu:dixie
+parties/free_trade_party: join_weight > if > limit > owner > OR > country_has_primary_culture = cu:yankee
+parties/free_trade_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/free_trade_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/free_trade_party: join_weight > if > limit > scope:number = 1
+parties/free_trade_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/free_trade_party: join_weight > if > multiply > value = 2
+parties/liberal_party: join_weight > if > limit > NOT > is_interest_group_type = ig_trade_unions
+parties/liberal_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/liberal_party: join_weight > if > limit > is_powerful = no
+parties/liberal_party: join_weight > if > limit > leader > NOR (3 lines)
+parties/liberal_party: join_weight > if > limit > owner > OR > country_has_primary_culture = cu:dixie
+parties/liberal_party: join_weight > if > limit > owner > OR > country_has_primary_culture = cu:yankee
+parties/liberal_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/liberal_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/liberal_party: join_weight > if > limit > scope:number <= 1
+parties/liberal_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/liberal_party: join_weight > if > multiply > value = 2
+parties/military_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/military_party: join_weight > if > limit > is_powerful = no
+parties/military_party: join_weight > if > limit > owner > OR > country_has_primary_culture (2 lines)
+parties/military_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/military_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/military_party: join_weight > if > limit > scope:number = 1
+parties/military_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/military_party: join_weight > if > multiply > value = 2
+parties/radical_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/radical_party: join_weight > if > limit > is_powerful = no
+parties/radical_party: join_weight > if > limit > owner > OR > country_has_primary_culture (2 lines)
+parties/radical_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/radical_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/radical_party: join_weight > if > limit > scope:number = 1
+parties/radical_party: join_weight > if > multiply (2 lines)
+parties/religious_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/religious_party: join_weight > if > limit > is_powerful = no
+parties/religious_party: join_weight > if > limit > owner > OR > country_has_primary_culture (2 lines)
+parties/religious_party: join_weight > if > limit > owner > has_law_or_variant = law_type:law_presidential_republic
+parties/religious_party: join_weight > if > limit > owner > is_in_geographic_region = geographic_region_north_america
+parties/religious_party: join_weight > if > limit > scope:number = 1
+parties/religious_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/religious_party: join_weight > if > multiply > value = 2
+parties/socialist_party: join_weight > if > limit > ig_counts_as_marginal = no
+parties/socialist_party: join_weight > if > limit > is_powerful = no
+parties/socialist_party: join_weight > if > limit > scope:number = 1
+parties/socialist_party: join_weight > if > multiply > desc = "from_influential_supporting_member"
+parties/socialist_party: join_weight > if > multiply > value = 2
+pop_types/academics: qualifications > else > value (2 lines)
+pop_types/academics: qualifications > else_if (3 lines)
+pop_types/academics: qualifications > if > add (7 lines)
+pop_types/academics: qualifications > if > if (10 lines)
+pop_types/academics: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/academics: qualifications > if > limit > literacy_rate > 0.2
+pop_types/aristocrats: qualifications > else > value (2 lines)
+pop_types/aristocrats: qualifications > else_if (3 lines)
+pop_types/aristocrats: qualifications > if > add (8 lines)
+pop_types/aristocrats: qualifications > if > else_if (7 lines)
+pop_types/aristocrats: qualifications > if > if (7 lines)
+pop_types/aristocrats: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/aristocrats: qualifications > if > limit > wealth >= 15
+pop_types/aristocrats: qualifications > if > multiply (4 lines)
+pop_types/bureaucrats: qualifications > else > value (2 lines)
+pop_types/bureaucrats: qualifications > else_if (3 lines)
+pop_types/bureaucrats: qualifications > if > add (4 lines)
+pop_types/bureaucrats: qualifications > if > else_if (3 lines)
+pop_types/bureaucrats: qualifications > if > if (13 lines)
+pop_types/bureaucrats: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/bureaucrats: qualifications > if > limit > literacy_rate > 0.2
+pop_types/capitalists: qualifications > else > value (2 lines)
+pop_types/capitalists: qualifications > else_if (3 lines)
+pop_types/capitalists: qualifications > if > add (7 lines)
+pop_types/capitalists: qualifications > if > if (10 lines)
+pop_types/capitalists: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/capitalists: qualifications > if > limit > wealth > 10
+pop_types/clergymen: qualifications > else > value (2 lines)
+pop_types/clergymen: qualifications > if > add (4 lines)
+pop_types/clergymen: qualifications > if > if (19 lines)
+pop_types/clergymen: qualifications > if > limit > literacy_rate > 0.2
+pop_types/clerks: qualifications > add (3 lines)
+pop_types/clerks: qualifications > if > limit > is_peasant_under_serfdom = yes
+pop_types/clerks: qualifications > if > limit > is_pop_type = laborers
+pop_types/clerks: qualifications > if > multiply (4 lines)
+pop_types/engineers: qualifications > else > value (2 lines)
+pop_types/engineers: qualifications > else_if (3 lines)
+pop_types/engineers: qualifications > if > add (7 lines)
+pop_types/engineers: qualifications > if > if (6 lines)
+pop_types/engineers: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/engineers: qualifications > if > limit > literacy_rate > 0.2
+pop_types/farmers: qualifications > add (4 lines)
+pop_types/farmers: qualifications > if > limit > OR (2 lines)
+pop_types/farmers: qualifications > if > limit > is_peasant_under_serfdom = yes
+pop_types/farmers: qualifications > if > multiply (4 lines)
+pop_types/machinists: qualifications > add (5 lines)
+pop_types/machinists: qualifications > if > limit > is_peasant_under_serfdom = yes
+pop_types/machinists: qualifications > if > limit > is_pop_type = laborers
+pop_types/machinists: qualifications > if > multiply (4 lines)
+pop_types/officers: qualifications > else_if (3 lines)
+pop_types/officers: qualifications > if > add (5 lines)
+pop_types/officers: qualifications > if > if (17 lines)
+pop_types/officers: qualifications > if > limit > OR (3 lines)
+pop_types/officers: qualifications > if > limit > is_peasant_under_serfdom = no
+pop_types/shopkeepers: qualifications > add (4 lines)
+pop_types/shopkeepers: qualifications > if > limit > is_peasant_under_serfdom = yes
+pop_types/shopkeepers: qualifications > if > limit > is_pop_type (2 lines)
+pop_types/shopkeepers: qualifications > if > multiply (6 lines)
+power_bloc_principles/principle_advanced_research_1: institution = institution_schools
+power_bloc_principles/principle_advanced_research_1: institution_modifier (1 line)
+power_bloc_principles/principle_advanced_research_1: leader_modifier (1 line)
+power_bloc_principles/principle_advanced_research_1: member_modifier > country_disallow_law_no_schools_bool = yes
+power_bloc_principles/principle_advanced_research_1: member_modifier > country_institution_cost_institution_schools_mult = -0.1
+power_bloc_principles/principle_advanced_research_1: member_modifier > country_institution_size_change_speed_institution_schools_mult = 0.25
+power_bloc_principles/principle_advanced_research_2: institution = institution_schools
+power_bloc_principles/principle_advanced_research_2: institution_modifier (2 lines)
+power_bloc_principles/principle_advanced_research_2: leader_modifier > country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+power_bloc_principles/principle_advanced_research_2: member_modifier > country_disallow_law_no_schools_bool = yes
+power_bloc_principles/principle_advanced_research_2: member_modifier > country_institution_cost_institution_schools_mult = -0.25
+power_bloc_principles/principle_advanced_research_2: member_modifier > country_institution_size_change_speed_institution_schools_mult = 0.4
+power_bloc_principles/principle_advanced_research_3: institution = institution_schools
+power_bloc_principles/principle_advanced_research_3: institution_modifier (3 lines)
+power_bloc_principles/principle_advanced_research_3: leader_modifier > country_can_impose_same_lawgroup_education_system_in_power_bloc_bool = yes
+power_bloc_principles/principle_advanced_research_3: member_modifier > country_disallow_law_no_schools_bool = yes
+power_bloc_principles/principle_advanced_research_3: member_modifier > country_institution_cost_institution_schools_mult = -0.5
+power_bloc_principles/principle_advanced_research_3: member_modifier > country_institution_size_change_speed_institution_schools_mult = 0.5
+power_bloc_principles/principle_food_standardization_2: member_modifier > state_mortality_mult = -0.1
+power_bloc_principles/principle_food_standardization_3: member_modifier > state_mortality_mult = -0.1
+power_bloc_principles/principle_foreign_investment_1: member_modifier > country_higher_leverage_from_economic_dependence_bool = yes
+power_bloc_principles/principle_foreign_investment_2: member_modifier > country_higher_leverage_from_economic_dependence_bool = yes
+power_bloc_principles/principle_foreign_investment_3: member_modifier > country_higher_leverage_from_economic_dependence_bool = yes
+power_bloc_principles/principle_freedom_of_movement_1: ai_weight > if > limit > has_law_or_variant = law_type:law_migration_controls
+power_bloc_principles/principle_sacred_civics_1: ai_weight > if (6 lines)
+power_bloc_principles/principle_sacred_civics_1: ai_weight > value = 200
+power_bloc_principles/principle_sacred_civics_1: member_modifier (1 line)
+power_bloc_principles/principle_sacred_civics_1: visible > has_dlc_feature = power_bloc_features
+power_bloc_principles/principle_sacred_civics_2: member_modifier (2 lines)
+power_bloc_principles/principle_sacred_civics_3: leader_modifier (1 line)
+power_bloc_principles/principle_sacred_civics_3: member_modifier (2 lines)
+production_methods/pm_aeroplane_production: building_modifiers > workforce_scaled > goods_output_automobiles_add = -10
+production_methods/pm_aeroplane_production: unlocking_technologies = military_aviation
+production_methods/pm_arc_welded_buildings: country_modifiers (1 line)
+production_methods/pm_arc_welded_buildings: state_modifiers > workforce_scaled (1 line)
+production_methods/pm_automobile_production: unlocking_technologies = combustion_engine
+production_methods/pm_basic_port: state_modifiers > workforce_scaled (1 line)
+production_methods/pm_diesel_trains: state_modifiers > workforce_scaled > state_infrastructure_add = 40
+production_methods/pm_diesel_trains_principle_transport_3: state_modifiers > workforce_scaled > state_infrastructure_add = 55
+production_methods/pm_early_trains: state_modifiers > workforce_scaled > state_infrastructure_add = 20
+production_methods/pm_electric_trains: state_modifiers > workforce_scaled (1 line)
+production_methods/pm_electric_trains_principle_transport_3: state_modifiers > workforce_scaled (1 line)
+production_methods/pm_financial_district_publicly_traded: building_modifiers > level_scaled > building_employment_bureaucrats_add = 25
+production_methods/pm_industrial_port: state_modifiers > workforce_scaled > state_infrastructure_add = 4
+production_methods/pm_iron_frame_buildings: country_modifiers (1 line)
+production_methods/pm_iron_frame_buildings: state_modifiers > workforce_scaled (1 line)
+production_methods/pm_modern_port: state_modifiers > workforce_scaled > state_infrastructure_add = 5
+production_methods/pm_radios: building_modifiers > workforce_scaled > goods_output_telephones_add = -20
+production_methods/pm_radios: required_input_goods = electricity
+production_methods/pm_radios: unlocking_technologies = radio
+production_methods/pm_rayon: building_modifiers > workforce_scaled > goods_output_dye_add = -10
+production_methods/pm_rayon: unlocking_technologies = art_silk
+production_methods/pm_steam_trains: state_modifiers > workforce_scaled > state_infrastructure_add = 25
+production_methods/pm_steam_trains_principle_transport_3: state_modifiers > workforce_scaled > state_infrastructure_add = 30
+production_methods/pm_steel_frame_buildings: country_modifiers (1 line)
+production_methods/pm_steel_frame_buildings: state_modifiers > workforce_scaled > state_construction_mult = 0.007
+production_methods/pm_tank_production: building_modifiers > level_scaled (1 line)
+production_methods/pm_trade_center_principle_external_trade_2: country_modifiers (1 line)
+production_methods/pm_wooden_buildings: country_modifiers (1 line)
+production_methods/pm_wooden_buildings: state_modifiers > workforce_scaled (1 line)
+script_values/fraction_of_country_levels_owned_by_zaibatsu: else (1 line)
+script_values/leverage_threshold_to_invite:  = 200
+script_values/power_bloc_leverage_gain: add > if (2 lines)
+scripted_buttons/je_tp_tsar_heir_of_alexander_button_3: possible > army_mobilization_option_fraction (2 lines)
+static_modifiers/company_size_executive_scale: character_prominence_add = 10
+static_modifiers/country_gdp_construction: country_construction_add = 10
+static_modifiers/declared_bankruptcy: country_institution_size_change_speed_mult = -0.95
+static_modifiers/declared_bankruptcy: country_leverage_generation_mult = -0.75
+static_modifiers/declared_bankruptcy: country_loan_interest_rate_mult = 0.5
+static_modifiers/declared_bankruptcy: state_market_access_price_impact = -0.1
+static_modifiers/declared_bankruptcy: state_migration_pull_mult = -0.75
+static_modifiers/in_default: building_throughput_add = -0.5
+strategic_regions/region_pacific_coast: states = STATE_ALASKA
+strategic_regions/region_pacific_coast: states = STATE_YUKON_TERRITORY
+treaty_articles/money_transfer: ai > inherent_accept_score > else > if > add > divide = 100
+treaty_articles/money_transfer: ai > inherent_accept_score > else > if > add > max = 75
+treaty_articles/money_transfer: ai > inherent_accept_score > else > if > else_if > multiply > subtract > divide = scope:article.input_quantity
+treaty_articles/money_transfer: ai > inherent_accept_score > else > if > if > multiply > add > divide = scope:article.input_quantity
+treaty_articles/money_transfer: ai > inherent_accept_score > else > multiply (6 lines)
+treaty_articles/money_transfer: ai > inherent_accept_score > if > if > else_if > multiply > subtract > divide = scope:article.input_quantity
+treaty_articles/money_transfer: ai > inherent_accept_score > if > if > if > multiply > add > divide = scope:article.input_quantity

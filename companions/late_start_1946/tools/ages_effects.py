@@ -15,6 +15,8 @@ import demographics_model as M
 import demographics_modifiers as DM
 import demographics_params as P
 
+BASE_RATIO = 0.30       # WORKING_ADULT_RATIO_BASE in common/defines/zz_te_late_start_defines.txt
+
 LOW_SHARE = 0.85            # the lower strata's part of the people
 
 
@@ -54,7 +56,7 @@ def rows() -> list[dict]:
                        laws=laws, low_share=LOW_SHARE, means_add=0.6 if t.owner in limiting else 0.0)
         inp.mods = {**DM.totals(carriers, techs, laws, {}),
                     **DM.totals(lines, techs, laws, {}, types=tuple(P.WORKFORCE_LINE_TYPES.values()))}
-        opening = P.POP_BASE_RATIO_DEFAULT + sum(inp.mods.get(k, 0.0) for k in P.WORKFORCE_LINE_TYPES.values())
+        opening = BASE_RATIO + sum(inp.mods.get(k, 0.0) for k in P.WORKFORCE_LINE_TYPES.values())
         stable = figures(M.seed(inp, build_ages.YEAR, t.population), inp)
         people: dict[tuple[str, ...], float] = defaultdict(float)
         for state, n in t.people.items():

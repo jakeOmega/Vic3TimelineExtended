@@ -1,0 +1,14 @@
+### Copy to gui/ of the checkout `gui-show` runs in, untracked; never commit it there.
+### gui-show te_qa_open_je --context je:KEY opens that entry's own panel, which `view` cannot. Nothing of it is
+### drawn, so `crop: null` in the reply is right; delete the copy afterwards.
+types te_qa_open_je_types
+{
+	type te_qa_open_je = widget {
+		size = { 1 1 }
+		state = {
+			name = te_qa_open_je
+			trigger_on_create = yes
+			on_start = "[InformationPanelBar.OpenJournalEntryPanel(JournalEntry.AccessSelf)]"
+		}
+	}
+}

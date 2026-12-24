@@ -1,0 +1,27 @@
+﻿# The civil war (docs/china_method.md). Only te_china_1946_open_play opens it, at escalation 80. The initiator's goal is the
+# type's own; the target's, the same goal the other way, is added as the play is created. A peace stays possible, since a
+# war nobody wins ends in a line across China
+dp_te_china_1946_civil_war = {
+	war_goal = te_china_1946_rule
+	requires_interest_marker = no
+	add_infamy_for_starting_initiator_wargoals = no
+	add_infamy_for_starting_target_wargoals = no
+	# The war is about who governs China and nothing else
+	initiator_can_add_war_goals = no
+	target_can_add_war_goals = no
+	texture = "gfx/interface/icons/war_goals/unification.dds"
+	selectable_in_lens = { always = no }
+
+	possible = {
+		te_china_1946_is_party = yes
+		scope:target_country = { te_china_1946_is_party = yes }
+	}
+
+	ai_acceptance_max = 0
+
+	on_weekly_pulse = { }
+	on_war_begins = {
+		te_china_1946_war_begins = yes
+	}
+	on_war_end = { }
+}

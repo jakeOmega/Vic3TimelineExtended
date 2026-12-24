@@ -45,10 +45,12 @@ class RegionalUnionGates(unittest.TestCase):
                     self.assertIn(f"{condition} = {{ REGION = {region} }}", ai)
                 outranked = f"te_union_ai_outranked = {{ REGION = {region} }}"
                 self.assertIn(outranked, ai)
-                self.assertNotIn("te_union_ai_outranked", possible, "players aren't held to it")
+                partners = f"te_union_ai_long_partners = {{ REGION = {region} }}"
+                self.assertIn(partners, ai)
+                self.assertNotIn("te_union_ai", possible, "players aren't held to it")
                 self.assertIn(f"te_is_major_union_power = {{ REGION = {region} }}", body)
                 play = block(self.plays, re.search(r"unification_play = (\w+)", body)[1])
-                self.assertRegex(play, r"limit = \{ is_ai = yes \}\s+" + re.escape(outranked))
+                self.assertRegex(play, r"limit = \{ is_ai = yes \}\s+" + re.escape(outranked) + r"\s+" + re.escape(partners))
 
     def test_no_other_formation_uses_the_union_conditions(self):
         users = {tag for tag, body in re.findall(r"^(\w{3}) = \{\n(.*?)^\}", self.formations, re.S | re.M)
@@ -60,6 +62,13 @@ class RegionalUnionGates(unittest.TestCase):
         self.assertIn("country_rank >= rank_value:minor_power", constituent)
         for name in ("te_union_bloc_aligned", "te_union_no_internal_rivalry"):
             self.assertIn("te_is_union_constituent", block(self.triggers, name))
+
+    def test_the_ai_waits_for_a_bloc_that_has_lasted(self):
+        """The United States and France merged five months after founding NATO in a 1946 start (2026-12-24)."""
+        partners = block(self.triggers, "te_union_ai_long_partners")
+        self.assertEqual(partners.count("tenure_in_current_power_bloc_years >= 10"), 2, "the candidate and its partners")
+        self.assertIn("current_cohesion_percentage >= 0.75", partners)
+        self.assertIn("te_is_union_constituent", partners)
 
     def test_the_united_states_mexico_and_central_america_are_not_enough(self):
         regions = read("common/geographic_regions/te_formable_regions_generated.txt")

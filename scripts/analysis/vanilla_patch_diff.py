@@ -588,10 +588,8 @@ def inject_field_kind(group, field, value, vanilla_values=(), directive=None):
     if directive in REPLACE_DIRECTIVES:
         return REPLACED, "a REPLACE: field: port vanilla's change"
     if group == "script_values":
-        # A script value's keys are steps, run in turn: the block's run after vanilla's.
-        if field == "value":
-            return REPLACED, "a `value` step starts the count again: port vanilla's change"
-        return APPENDED, "a step: it runs after vanilla's steps"
+        # Confirmed in game (PR 2980): an INJECT into a script value replaces its whole formula.
+        return REPLACED, "an INJECT replaces a script value whole: port vanilla's change"
     if field in REPEATED_ENTRY_FIELDS:
         return APPENDED, "another entry beside vanilla's"
     if group == "ideologies" and field.startswith("lawgroup_"):

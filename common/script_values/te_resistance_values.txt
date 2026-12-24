@@ -1,0 +1,242 @@
+﻿# ============================================================================
+# RESISTANCE - values (docs/systems/mod_systems/proxy_war.md, Resistance)
+# Every number is a first proposal.
+# ============================================================================
+
+# ---- When it begins, and what it needs ----
+te_ins_start_occupation = 0.1
+# Resistance from which the occupier's entry opens, and from which states taken
+# in the peace carry Bitter Peace.
+te_ins_occupier_from = 20
+te_ins_bitter_from = 40
+
+# ---- The target's terms. SCOPE: the occupied country ----
+# 40 once half the country is held.
+te_ins_t_occupation = {
+	value = enemy_occupation
+	multiply = 80
+	max = 40
+}
+
+# 0 at equal armies, 20 at four to one.
+te_ins_t_outmatched = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_occupier }
+		value = var:te_ins_occupier.army_power_projection
+		divide = {
+			value = army_power_projection
+			min = 1
+		}
+		subtract = 1
+		multiply = 6.67
+	}
+	min = 0
+	max = 20
+}
+
+# Send Arms' multiplier (te_px_refresh_client): 20 from one equal backer.
+te_ins_t_arms = {
+	value = 0
+	if = {
+		limit = {
+			has_modifier = te_px_foreign_arms_modifier
+			has_variable = te_px_arms_mult
+		}
+		value = var:te_px_arms_mult
+		multiply = 20
+	}
+	max = 30
+}
+
+# -10 at legitimacy 0, +10 at 100.
+te_ins_t_standing = {
+	value = legitimacy
+	divide = 5
+	subtract = 10
+	min = -10
+	max = 10
+}
+
+te_ins_peoples_war_mult = 1.5
+te_ins_pacification_points = -25
+te_ins_reprisals_points = -35
+
+# What the occupier's posture takes off.
+te_ins_t_posture = {
+	value = 0
+	if = {
+		limit = {
+			var:te_ins_occupier ?= { te_ins_pacifies = yes }
+		}
+		value = te_ins_pacification_points
+	}
+	else_if = {
+		limit = {
+			var:te_ins_occupier ?= { te_ins_takes_reprisals = yes }
+		}
+		value = te_ins_reprisals_points
+	}
+}
+
+# What past reprisals keep it from falling under.
+te_ins_floor_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_floor }
+		value = var:te_ins_floor
+	}
+}
+te_ins_floor_monthly = 0.8334
+te_ins_floor_max = 50
+
+te_ins_target = {
+	value = te_ins_t_occupation
+	add = te_ins_t_outmatched
+	add = te_ins_t_arms
+	add = te_ins_t_standing
+	if = {
+		limit = { has_variable = te_ins_peoples_war }
+		multiply = te_ins_peoples_war_mult
+	}
+	add = te_ins_t_posture
+	min = te_ins_floor_now
+	max = 100
+}
+
+# ---- The level. SCOPE: the occupied country ----
+te_ins_rise_max = 6
+te_ins_fall_max = 3
+te_ins_level_now = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_level }
+		value = var:te_ins_level
+	}
+}
+te_ins_step = {
+	value = te_ins_target
+	subtract = te_ins_level_now
+	min = {
+		value = te_ins_fall_max
+		multiply = -1
+	}
+	max = te_ins_rise_max
+}
+te_ins_level_next = {
+	value = te_ins_level_now
+	add = te_ins_step
+	min = 0
+	max = 100
+}
+te_ins_level_share = {
+	value = te_ins_level_now
+	divide = 100
+}
+
+# ---- People's War ----
+te_ins_lock_days = 365
+# The war support "Fighting on" adds a beat at full occupation and Resistance 100.
+te_ins_fighting_on_full = 2
+te_ins_fighting_on = {
+	value = enemy_occupation
+	multiply = te_ins_fighting_on_full
+	multiply = te_ins_level_share
+}
+# The months of it that leave as many arms behind as a backer's full stake.
+te_ins_arms_scale = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_pw_months }
+		value = var:te_ins_pw_months
+		divide = te_px_stake_full_months
+	}
+	max = 1
+}
+
+# ---- The occupier. SCOPE: the occupier ----
+te_ins_posture_days = 180
+te_ins_war_support_full = -0.75
+
+# How much of the occupier's army the occupied country ties down: its people over
+# the occupier's, a quarter to all of it. SCOPE: the occupied country;
+# scope:te_ins_o, the occupier.
+te_ins_size = {
+	value = total_population
+	divide = {
+		value = scope:te_ins_o.total_population
+		min = 1
+	}
+	min = 0.25
+	max = 1
+}
+
+# Every country it occupies, Resistance x size, 0 to 1. SCOPE: any; scope:te_ins_o.
+te_ins_burden_now = {
+	value = 0
+	every_country = {
+		limit = {
+			var:te_ins_occupier ?= scope:te_ins_o
+			has_variable = te_ins_level
+		}
+		add = {
+			value = var:te_ins_level
+			multiply = te_ins_size
+		}
+	}
+	divide = 100
+	max = 1
+}
+
+te_ins_worst_level = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_worst }
+		value = var:te_ins_worst
+	}
+}
+te_ins_burden_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ins_burden }
+		value = var:te_ins_burden
+	}
+}
+te_ins_war_support_cost = {
+	value = te_ins_worst_level
+	divide = 100
+	multiply = te_ins_war_support_full
+}
+
+te_ins_pacification_rate = 0.0005
+te_ins_pacification_pay = {
+	value = gdp
+	multiply = te_ins_pacification_rate
+}
+te_ins_reprisals_infamy = {
+	value = 1
+	if = {
+		limit = { te_ins_bound_by_law = yes }
+		value = 2
+	}
+}
+
+# ---- After the war ----
+te_ins_bitter_days = 1825
+te_ins_mark_days = 90
+te_ins_watch_days = 120
+# SCOPE: a marked state.
+te_ins_mark_share = {
+	value = var:te_ins_mark
+	divide = 100
+}
+
+# ---- The AI ----
+te_ins_ai_occupation = 0.25
+# 1.5 to one, on the outmatched term's scale.
+te_ins_ai_outmatched = 3.3
+# Six months of pacification. SCOPE: the occupier.
+te_ins_ai_reserve = {
+	value = te_ins_pacification_pay
+	multiply = 6
+}

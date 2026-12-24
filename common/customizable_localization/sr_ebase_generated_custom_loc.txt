@@ -297,6 +297,41 @@ sr_eb_place_move_from = {
 		localization_key = sr_site_name_imbrium
 	}
 	text = {
+		trigger = {
+			has_variable = sr_eb_move_from
+			var:sr_eb_move_from = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_from
+			var:sr_eb_move_from = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_from
+			var:sr_eb_move_from = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_from
+			var:sr_eb_move_from = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_from
+			var:sr_eb_move_from = 45
+		}
+		localization_key = sr_site_name_kraken_mare
+	}
+	text = {
 		localization_key = sr_eb_place_unknown
 	}
 }
@@ -591,6 +626,41 @@ sr_eb_place_move_to = {
 			var:sr_eb_move_to = 40
 		}
 		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_to
+			var:sr_eb_move_to = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_to
+			var:sr_eb_move_to = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_to
+			var:sr_eb_move_to = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_to
+			var:sr_eb_move_to = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_move_to
+			var:sr_eb_move_to = 45
+		}
+		localization_key = sr_site_name_kraken_mare
 	}
 	text = {
 		localization_key = sr_eb_place_unknown
@@ -889,6 +959,41 @@ sr_eb_place_last_from = {
 		localization_key = sr_site_name_imbrium
 	}
 	text = {
+		trigger = {
+			has_variable = sr_eb_last_from
+			var:sr_eb_last_from = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_from
+			var:sr_eb_last_from = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_from
+			var:sr_eb_last_from = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_from
+			var:sr_eb_last_from = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_from
+			var:sr_eb_last_from = 45
+		}
+		localization_key = sr_site_name_kraken_mare
+	}
+	text = {
 		localization_key = sr_eb_place_unknown
 	}
 }
@@ -1183,6 +1288,41 @@ sr_eb_place_last_to = {
 			var:sr_eb_last_to = 40
 		}
 		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_to
+			var:sr_eb_last_to = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_to
+			var:sr_eb_last_to = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_to
+			var:sr_eb_last_to = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_to
+			var:sr_eb_last_to = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_last_to
+			var:sr_eb_last_to = 45
+		}
+		localization_key = sr_site_name_kraken_mare
 	}
 	text = {
 		localization_key = sr_eb_place_unknown
@@ -1481,6 +1621,41 @@ sr_eb_place_notice_from = {
 		localization_key = sr_site_name_imbrium
 	}
 	text = {
+		trigger = {
+			has_variable = sr_eb_notice_from
+			var:sr_eb_notice_from = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_from
+			var:sr_eb_notice_from = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_from
+			var:sr_eb_notice_from = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_from
+			var:sr_eb_notice_from = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_from
+			var:sr_eb_notice_from = 45
+		}
+		localization_key = sr_site_name_kraken_mare
+	}
+	text = {
 		localization_key = sr_eb_place_unknown
 	}
 }
@@ -1777,6 +1952,41 @@ sr_eb_place_notice_to = {
 		localization_key = sr_site_name_imbrium
 	}
 	text = {
+		trigger = {
+			has_variable = sr_eb_notice_to
+			var:sr_eb_notice_to = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_to
+			var:sr_eb_notice_to = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_to
+			var:sr_eb_notice_to = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_to
+			var:sr_eb_notice_to = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_eb_notice_to
+			var:sr_eb_notice_to = 45
+		}
+		localization_key = sr_site_name_kraken_mare
+	}
+	text = {
 		localization_key = sr_eb_place_unknown
 	}
 }
@@ -2071,6 +2281,41 @@ sr_eb_place_next = {
 			var:sr_ebase_next_place = 40
 		}
 		localization_key = sr_site_name_imbrium
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 42
+		}
+		localization_key = sr_site_name_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 45
+		}
+		localization_key = sr_site_name_kraken_mare
 	}
 	text = {
 		trigger = {
@@ -2379,6 +2624,41 @@ sr_eb_place_next_short = {
 	text = {
 		trigger = {
 			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 41
+		}
+		localization_key = sr_site_name_caloris
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 42
+		}
+		localization_key = sr_site_short_rachmaninoff
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 43
+		}
+		localization_key = sr_site_name_maat_mons
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 44
+		}
+		localization_key = sr_site_name_maxwell_montes
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 45
+		}
+		localization_key = sr_site_name_kraken_mare
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
 			var:sr_ebase_next_place = -1
 		}
 		localization_key = sr_eb_place_past_room_short
@@ -2679,6 +2959,41 @@ sr_eb_place_next_type = {
 			var:sr_ebase_next_place = 40
 		}
 		localization_key = sr_ground_rocky
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 41
+		}
+		localization_key = sr_ground_rocky
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 42
+		}
+		localization_key = sr_ground_sulfurous
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 43
+		}
+		localization_key = sr_ground_sulfurous
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 44
+		}
+		localization_key = sr_ground_metallic
+	}
+	text = {
+		trigger = {
+			has_variable = sr_ebase_next_place
+			var:sr_ebase_next_place = 45
+		}
+		localization_key = sr_ground_hydrocarbon
 	}
 	text = {
 		localization_key = sr_ground_mixed

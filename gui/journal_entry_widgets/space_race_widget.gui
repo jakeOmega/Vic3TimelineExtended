@@ -2730,6 +2730,8 @@ types space_race_widget_types
 				elide = right
 				block "page_place" {}
 			}
+			### To its place on its world's map, where the world has one.
+			block "page_map" {}
 			divider_clean = {
 				parentanchor = bottom|left
 				blockoverride "size" {
@@ -2877,6 +2879,186 @@ types space_race_widget_types
 							default_format = "#v"
 							max_width = 400
 							block "world_people" {}
+						}
+					}
+				}
+
+				### The colony economy (solar expansion design § A): its focus beside the
+				### heading, as the settlers' priority is, and six readings. Hidden
+				### whole while the expansion is off.
+				flowcontainer = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_on'), '(CFixedPoint)1' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 4
+
+					te_sr_page_heading = {
+						blockoverride "heading_text" {
+							text = "je_space_race_widget_econ_heading"
+						}
+						blockoverride "heading_controls" {
+							te_sr_page_value = {
+								text = "je_space_race_widget_econ_focus"
+							}
+							button = {
+								using = default_button_action
+								size = { 156 24 }
+								parentanchor = vcenter
+								block "econ_focus_button" {}
+
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_1"
+									block "econ_focus_1_visible" {}
+								}
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_2"
+									block "econ_focus_2_visible" {}
+								}
+								textbox = {
+									parentanchor = center
+									autoresize = yes
+									max_width = 150
+									align = center|nobaseline
+									using = te_sr_fontsize_row
+									elide = right
+									text = "je_space_race_widget_econ_focus_3"
+									block "econ_focus_3_visible" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_living_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/pops_icons/sol_middle_icon.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_living"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_living" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_growth_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/population.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_growth"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_growth" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_suff_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/state_status_icons/has_construction.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_suff"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_suff" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_native_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/generic_icons/population.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_native"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_native" {}
+								}
+							}
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 6
+
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_exports_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/lens_toolbar_icons/trade_route_export_lens_option.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_exports"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_exports" {}
+								}
+							}
+						}
+						te_sr_page_tile = {
+							blockoverride "tile_tooltip" {
+								tooltip = "je_space_race_widget_econ_imports_tt"
+							}
+							blockoverride "tile_icon" {
+								texture = "gfx/interface/icons/lens_toolbar_icons/trade_route_import_lens_option.dds"
+							}
+							blockoverride "tile_caption" {
+								text = "je_space_race_widget_econ_imports"
+							}
+							blockoverride "tile_value" {
+								te_sr_page_value = {
+									default_format = "#v"
+									block "econ_imports" {}
+								}
+								te_sr_page_value = {
+									default_format = "#v"
+									text = "je_space_race_widget_econ_cut_off"
+									block "econ_cut_off" {}
+								}
+							}
 						}
 					}
 				}
@@ -5341,6 +5523,101 @@ types space_race_widget_types
 						text = "je_space_race_widget_offworld_figure"
 					}
 				}
+				### Their trade with Earth, and every colony's focus at once (solar
+				### expansion design § A); hidden whole while the expansion is off.
+				flowcontainer = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_econ_on'), '(CFixedPoint)1' )]"
+					direction = vertical
+					ignoreinvisible = yes
+					spacing = 2
+
+					te_sr_value_row = {
+						tooltip = "je_space_race_widget_econ_exports_total_tt"
+						blockoverride "row_label" {
+							text = "je_space_race_widget_econ_exports_total_label"
+						}
+						blockoverride "row_value" {
+							text = "je_space_race_widget_econ_exports_total_figure"
+						}
+					}
+					te_sr_value_row = {
+						tooltip = "je_space_race_widget_econ_imports_total_tt"
+						blockoverride "row_label" {
+							text = "je_space_race_widget_econ_imports_total_label"
+						}
+						blockoverride "row_value" {
+							text = "je_space_race_widget_econ_imports_total_figure"
+						}
+					}
+					flowcontainer = {
+						direction = horizontal
+						spacing = 4
+						margin = { 4 1 }
+
+						textbox = {
+							text = "je_space_race_widget_econ_all_label"
+							size = { 70 26 }
+							align = left|nobaseline
+							using = te_sr_fontsize_row
+							parentanchor = vcenter
+							elide = right
+						}
+						button = {
+							using = default_button_action
+							size = { 156 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 150
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_1"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 116 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 110
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_2"
+							}
+						}
+						button = {
+							using = default_button_action
+							size = { 116 24 }
+							parentanchor = vcenter
+							enabled = "[GetScriptedGui('sr_colony_focus_all_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							onclick = "[GetScriptedGui('sr_colony_focus_all_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[Concatenate( GetScriptedGui('sr_colony_focus_all_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_focus_all_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+
+							textbox = {
+								parentanchor = center
+								autoresize = yes
+								max_width = 110
+								align = center|nobaseline
+								using = te_sr_fontsize_row
+								elide = right
+								text = "je_space_race_widget_econ_focus_3"
+							}
+						}
+					}
+				}
 			}
 
 			### Modules: fabrication, shipments, upkeep, the Extraplanetary Base room,
@@ -6472,6 +6749,168 @@ types space_race_widget_types
 		}
 	}
 
+	### Opens the Surface Maps window (te_sr_surface_popup; solar expansion
+	### design § C): under the system map, and on the page of a colony whose
+	### world has a map. Hidden while te_solar_expansion_on is off.
+	type te_sr_surface_open_button = button {
+		using = default_button
+		size = { 160 28 }
+		tooltip = "je_space_race_widget_surface_open_tt"
+		block "surface_open" {
+			onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+		}
+
+		textbox = {
+			parentanchor = center
+			align = center|nobaseline
+			autoresize = yes
+			max_width = 152
+			elide = right
+			using = te_sr_fontsize_row
+			text = "je_space_race_widget_surface_open"
+		}
+	}
+
+	### A world's tab over the map: its icon and name, framed while it is the
+	### one shown.
+	type te_sr_surface_tab = widget {
+		size = { 150 36 }
+
+		button = {
+			using = default_button
+			size = { 100% 100% }
+			block "tab_click" {}
+		}
+		icon = {
+			size = { 24 24 }
+			position = { 10 6 }
+			alwaystransparent = yes
+			block "tab_icon" {}
+		}
+		textbox = {
+			position = { 40 8 }
+			size = { 104 20 }
+			align = left|nobaseline
+			using = te_sr_fontsize_row
+			elide = right
+			alwaystransparent = yes
+			block "tab_label" {}
+		}
+		widget = {
+			size = { 100% 100% }
+			alwaystransparent = yes
+			block "tab_shown_visible" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+		}
+	}
+
+	### A site on a surface map: the system map's marker (te_sr_map_pip, its
+	### blocks filled by the instance) with the site's name beside it on a dark
+	### strip, right of the marker or left of it near the map's right edge.
+	type te_sr_surface_pin = widget {
+		size = { 20 20 }
+		block "pin_place" {}
+
+		widget = {
+			size = { 28 28 }
+			parentanchor = center
+			block "pin_picked_visible" {}
+
+			icon = {
+				using = highlighted_square_selection
+			}
+		}
+		textbox = {
+			autoresize = yes
+			max_width = 150
+			align = left|nobaseline
+			using = te_sr_fontsize_overview
+			elide = right
+			alwaystransparent = yes
+			block "pin_label" {}
+
+			background = {
+				using = dark_area
+				alpha = 0.6
+			}
+		}
+		te_sr_map_pip = {}
+	}
+
+	### The Surface Maps window's content: a tab a world, the world's map with
+	### its sites (te_sr_surface_maps), and under it the picked site's row, the
+	### colony target popup's own (te_sr_site_row), with its Target button and,
+	### on ours, the arrow to its page. The tabs are 5 x 150 + 4 x 8 = 782.
+	type te_sr_surface_popup_body = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+		minimumsize = { 960 -1 }
+		spacing = 8
+
+		te_sr_surface_tabs = {
+			parentanchor = hcenter
+		}
+		te_sr_surface_maps = {}
+		### One height, whether or not a site is picked.
+		widget = {
+			size = { 960 66 }
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				parentanchor = top|hcenter
+				minimumsize = { 632 -1 }
+
+				te_sr_note = {
+					visible = "[Not( GetVariableSystem.Exists('sr_surface_site') )]"
+					text = "je_space_race_widget_surface_none"
+				}
+				te_sr_surface_site_rows = {}
+			}
+		}
+	}
+
+	### Surface Maps (te_popup = sr_surface; solar expansion design § C): the
+	### Moon, Mercury, Venus, Mars and Titan, each with its sites where they
+	### are. The world shown and the site picked are client-side keys,
+	### sr_surface_body and sr_surface_site, kept when the window closes, so it
+	### opens again where it was. The map's 960, the window's margins (2 x 35),
+	### the list's (2 x 10) and a scrollbar: 1070. Its height holds the tabs,
+	### the map and the row without a scroll.
+	type te_sr_surface_popup = te_ui_popup {
+		blockoverride "popup_visible" {
+			visible = "[GetVariableSystem.HasValue('te_popup', 'sr_surface')]"
+		}
+		blockoverride "popup_title" {
+			text = "je_space_race_widget_surface_open"
+		}
+		blockoverride "popup_size" {
+			size = { 1070 760 }
+		}
+		blockoverride "popup_list" {
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_window_space_race_solar_colonization_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = vertical
+				ignoreinvisible = yes
+
+				flowcontainer = {
+					datacontext = "[GetPlayerJournalEntry('je_space_race_solar_colonization')]"
+					direction = vertical
+					ignoreinvisible = yes
+
+					te_sr_surface_popup_body = {}
+				}
+			}
+			te_sr_note = {
+				visible = "[Not( GetScriptedGui('te_window_space_race_solar_colonization_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+				text = "je_space_race_widget_tp_gone"
+			}
+		}
+	}
+
 	### One site on the map (te_sr_system_map): a marker by its state, as the
 	### list's row words it (sr_disp_site_<key>: unclaimed, ours, another
 	### power's as its flag, or a red marker while we don't know whose, free,
@@ -6577,7 +7016,7 @@ types space_race_widget_types
 	### 58), and neighbours never share a line. 142 high: icon 4 to 38, names
 	### 40 to 76, markers from 80 (three rows of 20).
 	type te_sr_map_location = widget {
-		size = { 50 142 }
+		size = { 50 145 }
 
 		widget = {
 			size = { 42 42 }
@@ -6739,6 +7178,10 @@ types space_race_widget_types
 					text = "je_space_race_widget_map_key_inbound"
 				}
 			}
+		}
+		te_sr_surface_open_button = {
+			visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+			parentanchor = hcenter
 		}
 	}
 

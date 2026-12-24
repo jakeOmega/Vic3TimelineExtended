@@ -78,6 +78,18 @@ buildings:
   - building_sr_site_utopia_planitia
   - building_sr_site_valles_marineris
   reason: solar colony sites are never built (potential always = no); each only names its world in Cede Colony's building picker, on its world kind's Colonies icon (scripts/generators/gen_solar_sites.py); reviewed 2026-10-27
+- image: gfx/interface/icons/space_race_icons/colony_mercury.dds
+  entities:
+  - building_sr_site_caloris
+  - building_sr_site_mercury
+  - building_sr_site_rachmaninoff
+  reason: solar colony sites are never built (potential always = no); each only names its world in Cede Colony's building picker, on its world kind's Colonies icon (scripts/generators/gen_solar_sites.py); reviewed 2026-12-24
+- image: gfx/interface/icons/space_race_icons/colony_venus.dds
+  entities:
+  - building_sr_site_maat_mons
+  - building_sr_site_maxwell_montes
+  - building_sr_site_venus
+  reason: solar colony sites are never built (potential always = no); each only names its world in Cede Colony's building picker, on its world kind's Colonies icon (scripts/generators/gen_solar_sites.py); reviewed 2026-12-24
 - image: gfx/interface/icons/space_race_icons/colony_moon.dds
   entities:
   - building_sr_site_daedalus
@@ -96,6 +108,7 @@ buildings:
   entities:
   - building_sr_site_enceladus
   - building_sr_site_iapetus
+  - building_sr_site_kraken_mare
   - building_sr_site_mimas
   - building_sr_site_rhea
   - building_sr_site_titan
@@ -237,6 +250,11 @@ ideologies:
   - ideology_socialist_movement
   - ideology_state_socialist_movement
   reason: custom-religion variants keep their base ideology's icon, as vanilla's variants do (papal_paternalistic on paternalistic.dds); reviewed 2026-10-11
+- image: gfx/interface/icons/ideology_icons/ideology_leader/ideology_corporate.dds
+  entities:
+  - ideology_corpocratic_movement
+  - ideology_corporate
+  reason: the Corpocratic Movement's ideology borrows its leaders' icon until it has art of its own (2026-12-24)
 - image: gfx/interface/icons/ideology_icons/technocratic.dds
   entities:
   - ideology_custom_religion_technocratic_governance

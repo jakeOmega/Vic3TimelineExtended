@@ -246,6 +246,8 @@ class World:
             return self.holds(v)
         if key == "custom_tooltip":
             return self.holds([c for c in v if c[0] != "text"]) if isinstance(v, list) else True
+        if key == "always":
+            return v == "yes"
         if key == "has_variable":
             return v in self.vars
         if key == "has_global_variable":
@@ -457,7 +459,7 @@ class FleetLocationTablesTest(unittest.TestCase):
                 self.assertIn(loc, gss.FLEET_LOCATIONS)
                 if site.location in gss.SPLIT_LOCATIONS:
                     # Mercury has no window body (spec § 5.2): its legs are its own.
-                    self.assertEqual((loc, gss.LEG_BODY[loc]), (site.key, site.body or site.key))
+                    self.assertEqual((loc, gss.LEG_BODY[loc]), (gss.world_of(site), site.body or "mercury"))
 
 
 class ReachTest(Texts):
@@ -575,7 +577,7 @@ class LandingTest(Texts):
             self.assertTrue(sites)
             # the location's branch of the one effect (not an effect a location)
             body = _branch(_flat(_block(self.fl_effects, "sr_fl_cf_found_here_at")), f"var:sr_fl_$N$_loc = {lc.code}")
-            calls = re.findall(r"sr_fl_cf_found_site = \{ N = \$N\$ KEY = (\w+) INDEX = (\d+) \}", body)
+            calls = re.findall(r"sr_fl_cf_found_claim = \{ N = \$N\$ KEY = (\w+) INDEX = (\d+) \}", body)
             with self.subTest(loc=loc):
                 keys = [k for k, _ in calls]
                 self.assertEqual(keys, [s.key for s in sites] * 2)
@@ -584,15 +586,27 @@ class LandingTest(Texts):
                     # § 14: the world's goal at most the fleet's colony ship strength
                     self.assertIn(f"sr_fl_$N$_colony_strength_value >= sr_cf_goal_{s.key}", body)
 
+    def test_the_chain_settles_the_slot_once_and_only_after_a_founding(self):
+        """sr_fl_cf_found_site's two parts: the claim a world, the rest after the chain."""
+        chain = _flat(_block(self.fl_effects, "sr_fl_cf_found_here_at"))
+        self.assertTrue(chain.startswith("set_local_variable = { name = sr_cf_founded value = 0 }"))
+        self.assertTrue(chain.endswith("if = { limit = { local_var:sr_cf_founded = 1 } sr_fl_cf_found_settle = { N = $N$ } }"))
+        self.assertEqual(chain.count("sr_fl_cf_found_settle"), 1)
+        claim = _flat(_block(self.ship, "sr_fl_cf_found_claim"))
+        self.assertTrue(claim.startswith("set_local_variable = { name = sr_cf_founded value = 1 }"))
+        self.assertEqual(_flat(_block(self.ship, "sr_fl_cf_found_site")),
+                         "sr_fl_cf_found_claim = { N = $N$ KEY = $KEY$ INDEX = $INDEX$ } sr_fl_cf_found_settle = { N = $N$ }")
+
     def test_a_found_spends_the_goal_and_clears_an_empty_fleet(self):
-        found = _flat(_block(self.ship, "sr_fl_cf_found_site"))
+        found = _flat(_block(self.ship, "sr_fl_cf_found_claim"))
         self.assertLess(found.index(gss.by_key_call("found", "$KEY$")), found.index("sr_cf_after_found = { INDEX = $INDEX$ }"))
         # the goal read before the founding, which may move the stage
         self.assertLess(found.index("name = sr_cf_found_cost value = sr_cf_goal_$KEY$"),
                         found.index(gss.by_key_call("found", "$KEY$")))
         self.assertIn("set_variable = { name = sr_fl_$N$_colony_strength value = { value = local_var:sr_cf_found_before "
                       "subtract = local_var:sr_cf_found_cost min = 0 } }", found)
-        self.assertIn("limit = { sr_fl_$N$_strength < sr_fl_minimum_strength } sr_fl_clear_at = { N = $N$ }", found)
+        self.assertIn("limit = { sr_fl_$N$_strength < sr_fl_minimum_strength } sr_fl_clear_at = { N = $N$ }",
+                      _flat(_block(self.ship, "sr_fl_cf_found_settle")))
 
     def test_programme_fleets_count_in_the_inbound_record_in_months_rounded_up(self):
         rebuild = _flat(_block(self.cf, "sr_cf_rebuild_inbound"))
@@ -857,7 +871,7 @@ class FoundRuleTest(unittest.TestCase):
                 self.assertIn(f"TE_SELF_CHECK {verdict} colony_ship_found", w.events[-1][1])
                 self.assertEqual(w.gvars["sr_cf_log_found_cost"], 225)
         # the founding reads the check's goal before it founds, and apart from its own cost
-        found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_site"))
+        found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_claim"))
         self.assertLess(found.index("name = sr_cf_found_goal value = sr_cf_goal_$KEY$"),
                         found.index(gss.by_key_call("found", "$KEY$")))
         check = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_cf_found_cost_check"))
@@ -927,7 +941,11 @@ class UnclaimedRuleTest(Texts):
         for site in gss.SITES:
             claimed = {f"sr_colony_{s.key}": 1 for s in gss.SITES if s is not site}
             with self.subTest(site=site.key):
-                self.assertTrue(World(gvars=claimed).call_trigger("sr_any_site_unclaimed"))
+                on = World(gvars=claimed, over=_readings({"te_solar_expansion_on": True}))
+                self.assertTrue(on.call_trigger("sr_any_site_unclaimed"))
+                # One of the solar expansion's sites counts only while it is on.
+                off = World(gvars=claimed, over=_readings({"te_solar_expansion_on": False}))
+                self.assertEqual(off.call_trigger("sr_any_site_unclaimed"), not gss.in_expansion(site))
         self.assertFalse(World(gvars={f"sr_colony_{s.key}": 1 for s in gss.SITES}).call_trigger("sr_any_site_unclaimed"))
 
 
@@ -2235,7 +2253,7 @@ class FoundByHandRuleTest(unittest.TestCase):
         row = "\n".join(gsf._found_row(1, SITE["venus"]))
         self.assertIn("JournalEntry.GetCountry.MakeScope.ScriptValue('sr_cf_goal_venus')", row)
         self.assertNotIn("cf_ship_goal", row)
-        found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_site"))
+        found = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_claim"))
         self.assertIn("name = sr_cf_found_cost value = sr_cf_goal_$KEY$", found)
         hand = _flat(_block(_strip(_raw(SHIP_EFFECTS)), "sr_fl_cf_found_by_hand"))
         self.assertIn("sr_fl_$N$_colony_strength_value >= sr_cf_goal_$KEY$", hand)

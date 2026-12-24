@@ -654,6 +654,47 @@ sr_disp_colony_imbrium_kreep = {
 	value = 0
 	if = { limit = { has_variable = sr_colony_imbrium_kreep_held } value = 1 }
 }
+# The solar expansion's sites
+sr_disp_colony_caloris_mining = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_caloris_mining_held } value = 1 }
+}
+sr_disp_colony_caloris_impact = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_caloris_impact_held } value = 1 }
+}
+sr_disp_colony_rachmaninoff_volcanic = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_rachmaninoff_volcanic_held } value = 1 }
+}
+sr_disp_colony_rachmaninoff_hollows = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_rachmaninoff_hollows_held } value = 1 }
+}
+sr_disp_colony_maat_watch = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_maat_watch_held } value = 1 }
+}
+sr_disp_colony_maat_sulfur = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_maat_sulfur_held } value = 1 }
+}
+sr_disp_colony_maxwell_frost = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_maxwell_frost_held } value = 1 }
+}
+sr_disp_colony_maxwell_laboratories = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_maxwell_laboratories_held } value = 1 }
+}
+sr_disp_colony_kraken_shipping = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_kraken_shipping_held } value = 1 }
+}
+sr_disp_colony_kraken_submarine = {
+	value = 0
+	if = { limit = { has_variable = sr_colony_kraken_submarine_held } value = 1 }
+}
 
 # ---- What an approach costs, for the panel and the approach buttons ----------
 # Weekly innovation on top of funding: Safe one cost level, Ambitious two
@@ -1530,4 +1571,23 @@ sr_disp_cf_landing_site = {
 		limit = { sr_moon_landing_choice_made = yes }
 		value = 1
 	}
+}
+
+# The colony economy (solar expansion design § A): 1 while it is on; what our
+# colonies' exports pay us a week and the Launch Capacity that feeds them, as last
+# billed (sr_econ_refresh).
+sr_disp_econ_on = {
+	value = 0
+	if = { limit = { te_solar_expansion_on = yes sr_colonies_contested_enabled = yes } value = 1 }
+}
+sr_disp_econ_exports = { value = sr_econ_exports_now }
+# 1 while the solar expansion's further sites are in play (gen_solar_sites.EXPANSION_SITES),
+# under every colony rule: their rows, markers and shared worlds' figures show with it.
+sr_disp_expansion_on = {
+	value = 0
+	if = { limit = { te_solar_expansion_on = yes } value = 1 }
+}
+sr_disp_econ_imports = {
+	value = sr_ccost_imports_units
+	multiply = sr_ccost_imports_lc
 }

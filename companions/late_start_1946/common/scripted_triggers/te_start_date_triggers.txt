@@ -31,13 +31,29 @@ te_awaits_scripted_settlement = {
 			c:NEW ?= this
 			NOT = { has_global_variable = te_late_start_sent_18 }
 		}
+		# Until France and Vietnam have settled (te_vietnam_effects.txt)
+		AND = {
+			OR = {
+				c:INC ?= this
+				c:DAI ?= this
+			}
+			NOT = { has_global_variable = te_vietnam_end }
+		}
+		te_ls_indep_waits = yes
 	}
 }
 
-# Any scope. India, Indonesia and China begin with the technology their unions need, and nothing else holds the AI back.
-# The year is a choice. Players may form these unions at any time.
+# Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing
+# else holds the AI back. In the twenty-second test game West Germany went to war with France and Britain to unite Germany in
+# 1953, and Yugoslavia with its neighbors in 1947. The regional unions have the next trigger. The year is a choice. Players may form these unions at any time.
 te_ai_may_found_unions = {
 	game_date >= 1966.1.1
+}
+
+# Any scope. Members of the first day count from their bloc's founding: the American from 1890, the Commonwealth from 1931.
+# In the eighteenth test game the AI's United States, France and four others were one Atlantic Union five months after NATO.
+te_ai_may_count_bloc_years = {
+	game_date >= 1956.1.1
 }
 
 # Any scope. In two of the three test games of December 24, 2026 France set out in the spring of 1947 to free every colony it

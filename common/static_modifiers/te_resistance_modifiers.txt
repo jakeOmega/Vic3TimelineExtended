@@ -1,0 +1,37 @@
+﻿# Resistance (docs/systems/mod_systems/proxy_war.md). All but Bitter Peace run two
+# months at a time and are added again each month (te_ins_refresh_*).
+
+# On an occupied country fighting a People's War, x Resistance / 100.
+te_ins_peoples_war_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_provinces_lost_mult = -0.4
+	battle_defense_owned_province_mult = 0.2
+}
+
+# What a People's War costs, whatever the Resistance.
+te_ins_peoples_war_cost_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	state_tax_collection_mult = -0.1
+	state_turmoil_effects_mult = 0.2
+}
+
+# On the occupier, x Resistance / 100 x the occupied people over its own.
+te_ins_strain_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	unit_supply_consumption_mult = 0.25
+	unit_morale_recovery_mult = -0.15
+}
+
+# On an occupier that chose Pacification.
+te_ins_pacification_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_authority_cost_add = 100
+}
+
+# On a state taken from a country at Resistance 40 or more, x Resistance / 100,
+# fading over five years.
+te_ins_bitter_peace_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_fire_negative.dds
+	state_tax_collection_mult = -0.3
+	state_turmoil_effects_mult = 0.3
+}

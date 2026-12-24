@@ -20,6 +20,7 @@ CHARACTERS = {
 		create_character = { template = te_late_start_CAN_alexander_cambridge }
 		create_character = { template = te_late_start_CAN_william_lyon_mackenzie_king }
 		create_character = { template = te_late_start_CAN_john_bracken }
+		create_character = { template = te_late_start_CAN_james_g_gardiner }
 		create_character = { template = te_late_start_CAN_m_j_coldwell }
 	}
 	c:NEW ?= {

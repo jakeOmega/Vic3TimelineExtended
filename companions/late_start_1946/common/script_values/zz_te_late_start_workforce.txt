@@ -1,0 +1,5 @@
+﻿# The main mod's own copies of the define WORKING_ADULT_RATIO_BASE, which the 1946 start sets to 0.3
+# (common/defines/zz_te_late_start_defines.txt). Of two script values with one name the game keeps the one it reads last, so
+# this file's name has to sort after te_demog_generated_values.txt and te_unemployment_values.txt.
+te_demog_k_working_adult_base = { value = 0.3 }
+te_unemp_k_wf_share_fallback = { value = 0.3 }

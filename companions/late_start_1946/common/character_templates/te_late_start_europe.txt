@@ -1921,6 +1921,18 @@ te_late_start_SWE_per_albin_hansson = {
 	home_region = STATE_SCANIA
 	traits = { tactful expert_political_operator }
 }
+te_late_start_SWE_osten_unden = {
+	first_name = te_late_start_osten
+	last_name = te_late_start_unden
+	historical = yes
+	birth_date = 1886.8.25
+	ig_leader = yes
+	culture = cu:swedish
+	interest_group = ig_intelligentsia
+	ideology = ideology_reformer
+	home_region = STATE_SVEALAND
+	traits = { erudite experienced_diplomat }
+}
 te_late_start_SWE_bertil_ohlin = {
 	first_name = te_late_start_bertil
 	last_name = te_late_start_ohlin
@@ -1928,7 +1940,7 @@ te_late_start_SWE_bertil_ohlin = {
 	birth_date = 1899.4.23
 	ig_leader = yes
 	culture = cu:swedish
-	interest_group = ig_intelligentsia
+	interest_group = ig_petty_bourgeoisie
 	ideology = ideology_liberal_leader
 	home_region = STATE_SCANIA
 	traits = { innovative erudite }

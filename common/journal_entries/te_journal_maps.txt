@@ -1199,6 +1199,13 @@ je_te_map_room = {
 		else_if = {
 			limit = {
 				te_jmap_selector = 22
+				te_jmap_ch_model = { MODEL = 16 }
+			}
+			value = "te_jmap_ch_corpocratic"
+		}
+		else_if = {
+			limit = {
+				te_jmap_selector = 22
 			}
 			value = "te_jmap_no_data"
 		}

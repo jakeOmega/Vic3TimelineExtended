@@ -1,0 +1,15 @@
+# Political violence: our organizations go Underground (3), the biggest Armed (4). Run after a month has passed, so
+# that Private Actors has founded them; the entry opens at the next monthly pulse.
+every_political_movement = {
+	limit = { te_ct_mv_is_org = yes }
+	set_variable = { name = te_pa_stage value = 3 }
+	debug_log = "TE_QA_NF org underground"
+}
+ordered_political_movement = {
+	limit = { te_ct_mv_is_org = yes }
+	order_by = political_movement_support
+	max = 1
+	set_variable = { name = te_pa_stage value = 4 }
+	debug_log = "TE_QA_NF org armed"
+}
+debug_log = "TE_QA_NF groups done"

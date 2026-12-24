@@ -1,0 +1,24 @@
+﻿# After the Communists win (te_china_1946_communists_win). The tag CHI stays with the Nationalists on Formosa
+PCN = {
+	dynamic_country_name = {
+		name = te_china_1946_name_mainland
+		adjective = te_china_1946_name_mainland_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_china_1946_holds_the_mainland }
+		}
+	}
+}
+
+INJECT:CHI = {
+	dynamic_country_name = {
+		name = te_china_1946_name_island
+		adjective = te_china_1946_name_island_adj
+		is_main_tag_only = yes
+		priority = 10
+		trigger = {
+			scope:actor ?= { has_variable = te_china_1946_on_the_island }
+		}
+	}
+}

@@ -50,7 +50,9 @@ SOURCES = {
         )),
         # The security state built after a terrorist attack
         # (society_technology_events.11) is the intelligence ministry's work.
-        "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost")),
+        "covert": ("Covert Actions", ("covert_operation_funding_cost", "ste_terror_security_state_cost",
+                                       # The security doctrine's bill (counterterrorism.md).
+                                       "te_ct_doctrine_cost")),
         # A world event's host pays while it builds (ch_world_event_modifiers.txt).
         "culture": ("Cultural Hegemony", ("ch_cultural_program_funding_cost", "ch_world_exposition_cost", "ch_sponsor_orgs_cost",
                                           "ch_we_fair_building", "ch_we_games_building", "ch_we_cup_building")),
@@ -112,6 +114,7 @@ SOURCES = {
         "reserve": ("Strategic Reserve Sales", ("st_res_sell_profit_modifier",)),
         "war_tax": ("War Profit Tax", ("war_profit_tax_modifier",)),
         "tax_code": ("Spectrum Auctions", ("te_tax_spectrum_auction_proceeds",)),
+        "colony_exports": ("Colony Exports", ("sr_offworld_exports",)),
         "pension_reform": ("Pension Reform", ("te_demog_wave_pension_cut_income", "te_demog_wave_contributions_income")),
     },
 }

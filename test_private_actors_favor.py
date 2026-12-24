@@ -56,6 +56,9 @@ def code(text: str) -> str:
     """The text without its comments (a quoted "#" kept)."""
     out = []
     for line in text.splitlines():
+        if "#" not in line:
+            out.append(line)
+            continue
         quoted = False
         for i, ch in enumerate(line):
             if ch == '"':
@@ -67,16 +70,18 @@ def code(text: str) -> str:
     return "\n".join(out)
 
 
+BRACE = re.compile(r"[{}]")
+
+
 def blocks(text: str):
     """Each top-level `name = { ... }` block of a file: (name, body)."""
     for m in re.finditer(r"^(\w+) = \{", text, re.M):
-        depth, i = 0, m.end() - 1
-        while True:
-            depth += {"{": 1, "}": -1}.get(text[i], 0)
+        depth = 0
+        for brace in BRACE.finditer(text, m.end() - 1):
+            depth += 1 if brace.group() == "{" else -1
             if depth == 0:
                 break
-            i += 1
-        yield m.group(1), text[m.end():i]
+        yield m.group(1), text[m.end():brace.start()]
 
 
 def block(rel: str, name: str) -> str:

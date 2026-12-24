@@ -558,6 +558,32 @@ AUDITS: tuple[Audit, ...] = (
         note="Direct reads only: it does not open a scripted trigger or value the block calls.",
     ),
     Audit(
+        "dangling_name_audit",
+        "Script that names something nothing defines, which reads as false, zero or empty: a variable or "
+        "variable list nothing sets, a `scope:x` nothing saves, or a building, law, technology, modifier, "
+        "event, country tag and so on (`bt:x`, `law_type:x`, `has_technology_researched = x`) that neither the "
+        "mod nor vanilla has. Often a misspelling, or a reader left behind by a rename.",
+        post_load=False,
+        where="trailing on the flagged line; for a name read in several places, `ELSEWHERE` in the module",
+        report=None,
+        note="Follows `$PARAM$` names through every caller. Vanilla's names come from "
+             "docs/engine/vanilla_script_names.txt. It says that no line sets a name, not that one runs "
+             "before the read. About 17 s.",
+    ),
+    Audit(
+        "vanilla_override_audit",
+        "A line of vanilla's that a `REPLACE:`, an `INJECT:` over a field the engine doesn't add up, or a bare "
+        "copy leaves out of the game, and an event with vanilla's id in a file read after vanilla's (the first "
+        "copy wins). Nothing logs either: an INJECT into a script value took every AI country's army target away "
+        "(PR 2980).",
+        post_load=False,
+        where="none in script: `python3 vanilla_override_audit.py --accept` records the drops as looked at, in "
+              "`docs/engine/vanilla_override_drops.txt`",
+        report=None,
+        note="`--show KEY` lists what one vanilla entry loses. After a vanilla patch the new flags are what "
+             "vanilla added to entries the mod copies. A changed value is no drop. About 8 s.",
+    ),
+    Audit(
         "hidden_trigger_scope_audit",
         "A scope saved (`save_temporary_scope_as`, `save_scope_as`) inside a `hidden_trigger` and read as "
         "`scope:X` outside it in the same trigger block. The plain read that enables a button has the "

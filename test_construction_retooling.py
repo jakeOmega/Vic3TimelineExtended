@@ -12,6 +12,7 @@ The two self-checks too: which changes arm them, that they wait on the owner cou
 (a building event queued with a delay never runs, read live 2026-12-08), and what
 verdict each gives.
 """
+import functools
 import itertools
 import unittest
 from pathlib import Path
@@ -34,7 +35,9 @@ ENGINE_READ = "te_pm_retool_check_engine"
 COST_READ = "te_pm_retool_check_cost"
 
 
+@functools.lru_cache(maxsize=None)
 def load(path):
+    """A script file of the repository, parsed once: the model reads it, and changes nothing in it."""
     parser = ParadoxFileParser()
     parsed, remaining = parser.parse_object(
         parser.tokenize("{" + (ROOT / path).read_text(encoding="utf-8-sig") + "}")

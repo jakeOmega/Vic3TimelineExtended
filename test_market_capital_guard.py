@@ -27,6 +27,8 @@ def script_lines():
     for pattern in ("common/**/*.txt", "events/**/*.txt"):
         for path in sorted(ROOT.glob(pattern)):
             text = path.read_text(encoding="utf-8-sig", errors="replace")
+            if "market_capital" not in text and "market.owner" not in text:
+                continue
             lines = [re.sub(r'("[^"\n]*")|#.*', lambda m: m[1] or "", line) for line in text.splitlines()]
             yield path.relative_to(ROOT).as_posix(), lines
 
@@ -35,6 +37,8 @@ def unguarded(lines):
     """Lines comparing through a market link with no `exists = <path>` on the line before."""
     bad = []
     for i, line in enumerate(lines):
+        if "market" not in line:
+            continue
         for m in _READ.finditer(line):
             if m[4] == "{":  # a scope switch, not a comparison
                 continue

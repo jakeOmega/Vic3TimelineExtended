@@ -10,6 +10,7 @@ test_space_race_layout.py.
 Run: python3 -m unittest test_space_fleets -v
 """
 
+import functools
 import math
 import random
 import re
@@ -59,17 +60,23 @@ def _strip(text):
     return re.sub(r"#[^\n]*", "", text)
 
 
+_BRACE = re.compile(r"[{}]")
+
+
+@functools.lru_cache(maxsize=4096)
 def _block(text, name):
-    m = re.search(rf"(?m)^{re.escape(name)}\s*=\s*\{{", text)
+    head, at = re.compile(rf"{re.escape(name)}\s*=\s*\{{"), text.find(name)
+    m = None
+    while at != -1 and m is None:
+        if at == 0 or text[at - 1] == "\n":
+            m = head.match(text, at)
+        at = text.find(name, at + 1)
     assert m, f"no block {name}"
     depth = 0
-    for i in range(m.end() - 1, len(text)):
-        if text[i] == "{":
-            depth += 1
-        elif text[i] == "}":
-            depth -= 1
-            if depth == 0:
-                return text[m.end():i]
+    for brace in _BRACE.finditer(text, m.end() - 1):
+        depth += 1 if brace.group() == "{" else -1
+        if depth == 0:
+            return text[m.end():brace.start()]
     raise AssertionError(f"unclosed {name}")
 
 
@@ -268,24 +275,26 @@ class OccupiedStateTest(unittest.TestCase):
         self.assertIn("sr_state_held_by_owner = yes", _block(_strip(_raw(FLEET_TRIGGERS)), "sr_battlestation_held"))
 
 
+_LIMIT = re.compile(r"\s*(limit = \{)")
+
+
 def _enclosing_limits(text, i):
     """The limit = { } of every block enclosing position i, innermost first."""
     stack = []
-    for j, ch in enumerate(text[:i]):
-        if ch == "{":
-            stack.append(j)
-        elif ch == "}" and stack:
+    for m in _BRACE.finditer(text, 0, i):
+        if m.group() == "{":
+            stack.append(m.start())
+        elif stack:
             stack.pop()
     limits = []
     for j in reversed(stack):
-        body = text[j + 1:].lstrip()
-        if body.startswith("limit = {"):
+        m = _LIMIT.match(text, j + 1)
+        if m:
             depth = 0
-            for k, ch in enumerate(body):
-                depth += ch == "{"
-                depth -= ch == "}"
-                if ch == "}" and depth == 0:
-                    limits.append(body[:k + 1])
+            for brace in _BRACE.finditer(text, m.end() - 1):
+                depth += 1 if brace.group() == "{" else -1
+                if depth == 0:
+                    limits.append(text[m.start(1):brace.start() + 1])
                     break
     return limits
 
@@ -293,10 +302,10 @@ def _enclosing_limits(text, i):
 def _block_around(text, i, up):
     """The block `up` levels out from position i (1: the innermost), braces included."""
     stack = []
-    for j, ch in enumerate(text[:i]):
-        if ch == "{":
-            stack.append(j)
-        elif ch == "}" and stack:
+    for m in _BRACE.finditer(text, 0, i):
+        if m.group() == "{":
+            stack.append(m.start())
+        elif stack:
             stack.pop()
     start, depth = stack[-up], 0
     for k in range(start, len(text)):
@@ -1500,7 +1509,8 @@ class InterdictionTest(unittest.TestCase):
                                  r"set_local_variable = \{ name = sr_cb_p value = 2 \}")
 
     def test_the_price_is_charged_once_per_fleet_and_target(self):
-        body = _block(self.combat, "sr_cb_charge_interdict")
+        self.assertIn("sr_cb_charge_icpt_target = { N = $N$ }", _block(self.combat, "sr_cb_charge_interdict"))
+        body = _block(self.combat, "sr_cb_charge_icpt_target")
         self.assertIn("NOT = { var:sr_fl_$N$_icpt = scope:sr_icpt_target }", body)
         self.assertIn("set_variable = { name = sr_fl_$N$_icpt value = scope:sr_icpt_target }", body)
         self.assertIn("change_infamy = sr_interdiction_infamy", body)
@@ -1510,6 +1520,19 @@ class InterdictionTest(unittest.TestCase):
         values = _raw(FLEET_VALUES)
         self.assertEqual(_number(values, "sr_interdiction_infamy"), 5)
         self.assertEqual(_number(values, "sr_interdiction_dossier"), 10)
+
+    def test_the_monthly_check_acts_once_after_its_chain(self):
+        """A world's check only says what to do (sr_icpt_check), so the acting is
+        written once a slot and not once a world."""
+        chain = re.sub(r"\s+", " ", _block(self.generated, "sr_fl_check_icpt_at")).strip()
+        self.assertTrue(chain.startswith("set_local_variable = { name = sr_icpt_check value = 0 }"))
+        self.assertTrue(chain.endswith("if = { limit = { local_var:sr_icpt_check = 1 } sr_fl_end_icpt = { N = $N$ } } "
+                                       "else_if = { limit = { local_var:sr_icpt_check = 2 } "
+                                       "sr_cb_charge_icpt_target = { N = $N$ } }"))
+        check = re.sub(r"\s+", " ", _block(self.combat, "sr_cb_check_icpt"))
+        self.assertIn("set_local_variable = { name = sr_icpt_check value = 1 } } else = { "
+                      "set_local_variable = { name = sr_icpt_check value = 2 } "
+                      "global_var:sr_site_holder_$KEY$ ?= { save_scope_as = sr_icpt_target } }", check)
 
     def test_the_lists_hold_only_interdicting_slots_at_their_own_location(self):
         body = _block(self.generated, "sr_icpt_rebuild")
@@ -2301,11 +2324,14 @@ class SharedWorldTest(unittest.TestCase):
     def _shares(a, b):
         return f"sr_site_shares = {{ A = {a} B = {b} }}"
 
-    def test_the_moon_and_mars_are_the_shared_worlds(self):
+    def test_the_worlds_with_several_sites_are_the_shared_worlds(self):
         lunar = [s.key for s in gss.SITES if s.stage == 0]
         mars = [s.key for s in gss.SITES if s.location == "mars"]
         self.assertEqual(len(lunar), 6)
         self.assertEqual(len(mars), 5)
+        # The solar expansion's: Mercury's, Venus's and Titan's.
+        mercury, venus = {"mercury", "caloris", "rachmaninoff"}, {"venus", "maat_mons", "maxwell_montes"}
+        titan = {"titan", "kraken_mare"}
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 mates = [t.key for t in gss.world_mates(site)]
@@ -2313,8 +2339,14 @@ class SharedWorldTest(unittest.TestCase):
                     self.assertEqual(mates, [k for k in lunar if k != site.key])
                 elif site.key in mars:
                     self.assertEqual(mates, [k for k in mars if k != site.key])
+                elif site.key in mercury:
+                    self.assertEqual(sorted(mates), sorted(mercury - {site.key}))
+                elif site.key in venus:
+                    self.assertEqual(sorted(mates), sorted(venus - {site.key}))
+                elif site.key in titan:
+                    self.assertEqual(sorted(mates), sorted(titan - {site.key}))
                 else:
-                    # Jupiter's six, Saturn's five and the rest are each a world of their own,
+                    # Jupiter's six, Saturn's other four and the rest are each a world of their own,
                     # though an Orbital Yard builds for all of a planet's moons (owner,
                     # 2026-11-25: "This should not be the case for defenses").
                     self.assertEqual(mates, [])
@@ -2717,15 +2749,33 @@ class ReadinessTest(unittest.TestCase):
         gather = _block(self.combat, "sr_fl_gather_at")
         self.assertIn("set_local_variable = { name = sr_cb_f value = { value = sr_fl_$N$_fire_fleets "
                       "multiply = sr_fleet_quality multiply = sr_fleet_readiness } }", gather)
-        target = _block(self.combat, "sr_cb_add_target")
-        self.assertRegex(target, r"name = sr_cb_fd\s*value = \{\s*value = sr_fl_\$N\$_fire_defences\s*"
-                                 r"multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*multiply = sr_cb_edge_\$KEY\$")
+        self.assertRegex(gather, r"name = sr_cb_fd_base\s*value = \{\s*value = sr_fl_\$N\$_fire_defences\s*"
+                                 r"multiply = sr_fleet_quality\s*multiply = sr_fleet_readiness\s*\}")
+        self.assertIn("name = sr_cb_fd value = { value = local_var:sr_cb_fd_base multiply = sr_cb_edge_$KEY$ }",
+                      _block(self.combat, "sr_cb_add_target"))
         # Read in the fleet's owner's scope, as sr_fleet_quality is: the gather
         # runs inside the fleet powers' walk.
         at = _block(self.combat, "sr_combat_at")
         self.assertRegex(at, r"every_in_global_list = \{\s*variable = sr_fleet_powers\s*limit = \{ is_country_alive = yes \}\s*"
                              r"sr_cb_clear = \{ LOC = \$LOC\$ \}\s*if = \{\s*limit = \{ has_variable = sr_fl_at_\$LOC\$ \}\s*"
                              r"sr_fl_each_slot = \{ DO = gather \}")
+
+    def test_a_closing_in_slot_hands_its_target_over_in_locals(self):
+        """The chain over the worlds names no slot, so the game reads it once; the
+        gather sets every local it reads, for each slot anew."""
+        gather = re.sub(r"\s+", " ", _block(self.combat, "sr_fl_gather_at"))
+        tail = gather[gather.index("name = sr_cb_target_index value = var:sr_fl_$N$_target"):]
+        for line in ("name = sr_cb_means value = 0", "limit = { has_variable = sr_fl_$N$_destroy } set_local_variable = "
+                     "{ name = sr_cb_means value = 1 }", "else_if = { limit = { sr_fl_$N$_marines_value > 0 } "
+                     "set_local_variable = { name = sr_cb_means value = 2 }"):
+            self.assertIn(line, tail[:tail.index("sr_cb_add_target_by_index = yes")])
+        chain = re.sub(r"\s+", " ", _block(_raw(gsf.ROOT / "common/scripted_effects/sr_fleets_generated.txt"),
+                                           "sr_cb_add_target_by_index"))
+        self.assertNotIn("$", chain)
+        for site in gss.SITES:
+            self.assertIn(f"limit = {{ local_var:sr_cb_target_index = {site.index} }} "
+                          f"sr_cb_add_target = {{ KEY = {site.key} }}", chain)
+        self.assertNotIn("$N$", _block(self.combat, "sr_cb_add_target"))
 
     def test_only_the_fleets_fire_is_halved(self):
         """The battlestation and the batteries are buildings: their fire and
@@ -6021,8 +6071,9 @@ class TrainingGroundMarinesTest(unittest.TestCase):
         for n in range(1, gsf.SLOTS + 1):
             self.assertIn(f"sr_fl_{n}_marines_eff = {{ value = sr_fl_{n}_marines_value multiply = sr_pers_share_value "
                           "multiply = sr_marine_training_mult }", fleet_values)
+        self.assertIn("name = sr_cb_marines value = sr_fl_$N$_marines_eff }", _block(self.combat, "sr_fl_gather_at"))
         target = _block(self.combat, "sr_cb_add_target")
-        self.assertIn("sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = sr_fl_$N$_marines_eff }", target)
+        self.assertIn("sr_cb_add = { VAR = sr_cb_mar_$KEY$ AMOUNT = local_var:sr_cb_marines }", target)
         weight = _block(_strip(_raw(ROOT / "common/script_values/sr_fleet_values.txt")), "sr_marine_weight_value")
         self.assertRegex(weight, r"value = sr_pers_share_value\s*multiply = sr_marine_training_mult")
         # Pay and landing back to battalions at the share and the weight, after the

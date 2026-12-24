@@ -258,6 +258,7 @@ te_late_start.4 = {
 		custom_tooltip = te_late_start_india_dominion
 		c:HND = {
 			change_subject_type = subject_type_dominion
+			hidden_effect = { te_late_start_statute_of_westminster = yes }
 			te_late_start_league_betrayed = yes
 		}
 		if = {
@@ -270,6 +271,10 @@ te_late_start.4 = {
 	option = {
 		name = te_late_start.4.c
 		custom_tooltip = te_late_start_india_wait
+		# The question comes back in a year. In the twentieth test game a refusal counted as an answer, and a month later the
+		# AI's yearly review of its colonies freed India whole
+		remove_global_variable = te_late_start_sent_4
+		set_global_variable = { name = te_late_start_india_put_off value = yes days = 365 }
 		c:HND = { add_radicals = { value = 0.3 } }
 		change_infamy = 10
 		if = {
@@ -420,7 +425,13 @@ te_late_start.6 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -10 }
 		}
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 20
+			}
+		}
 	}
 
 	option = {
@@ -486,7 +497,13 @@ te_late_start.7 = {
 			limit = { exists = c:POL }
 			change_relations = { country = c:POL value = -20 }
 		}
-		ai_chance = { base = 3 }
+		ai_chance = {
+			base = 3
+			modifier = {
+				trigger = { te_ecw_is_calm = yes }
+				add = 15
+			}
+		}
 	}
 }
 
@@ -667,7 +684,13 @@ te_late_start.10 = {
 		}
 		te_late_start_offer_pact = { TAG = GBR }
 		te_late_start_offer_pact = { TAG = FRA }
-		ai_chance = { base = 2 }
+		ai_chance = {
+			base = 2
+			modifier = {
+				trigger = { global_var:te_ecw_berlin_result ?= 2 }
+				add = 8
+			}
+		}
 	}
 
 	option = {
@@ -685,7 +708,13 @@ te_late_start.10 = {
 			limit = { exists = c:FRA }
 			change_relations = { country = c:FRA value = -20 }
 		}
-		ai_chance = { base = 1 }
+		ai_chance = {
+			base = 1
+			modifier = {
+				trigger = { var:te_ecw_us_line ?= 3 }
+				add = 8
+			}
+		}
 	}
 }
 
@@ -1079,7 +1108,8 @@ te_late_start.19 = {
 	}
 }
 
-# Ten days in, when the power plants have run: the methods that need electricity, which the game refused on the first day
+# Ten days in, when the power plants have run: the methods that need electricity, which the game refused on the first day,
+# and the cabinets that the AI has changed since
 te_late_start.20 = {
 	type = country_event
 	hidden = yes
@@ -1087,6 +1117,9 @@ te_late_start.20 = {
 	immediate = {
 		te_late_start_power_on = yes
 		te_late_start_keep_trade_clerks = yes
+		te_late_start_join_parties = yes
+		te_late_start_seat_cabinets = yes
+		te_late_start_drop_conquests = yes
 	}
 }
 
@@ -1094,7 +1127,11 @@ te_late_start.31 = {
 	type = country_event
 	hidden = yes
 
-	immediate = { te_late_start_treasuries = yes }
+	immediate = {
+		te_late_start_treasuries = yes
+		te_late_start_check_cabinets = yes
+		te_late_start_check_parties = yes
+	}
 }
 
 te_late_start.21 = {
@@ -1629,5 +1666,57 @@ te_late_start.30 = {
 			change_relations = { country = c:USA value = -15 }
 		}
 		ai_chance = { base = 0 }
+	}
+}
+
+# The country that opened one of these two plays, the day after: the war begins. Left to the three weeks of escalation, the
+# AI's Communists in China gave way both times they were attacked in the eighteenth test game, and nobody fought
+te_late_start.32 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		random_diplomatic_play = {
+			limit = {
+				initiator = ROOT
+				OR = {
+					is_diplomatic_play_type = dp_te_china_1946_civil_war
+					is_diplomatic_play_type = dp_te_ecw_korean_war
+				}
+			}
+			set_war = yes
+		}
+	}
+}
+
+# Self-check late_start_israel, a month after te_late_start_partition_palestine. The 12 battalions it is founded with were 3 by
+# then in both test games that looked, with or without debt, and that and its conscripts were enough to live on
+te_late_start.33 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { army_size >= 3 }
+			debug_log = "TE_SELF_CHECK OK late_start_israel date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN late_start_israel (Israel has fewer than 3 battalions a month after its founding: create_military_formation was refused, or it went into default and closed the barracks) date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+# The day after a country is founded in Palestine: the engine gives it a share of Britain's debt. In the twenty-first test
+# game that was 2.9 million against an income of 3,000 a week. Israel was in default within the month, and its 12 battalions
+# were down to 3
+te_late_start.34 = {
+	type = country_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = { scaled_debt > 0 }
+			clear_scaled_debt = 1
+		}
 	}
 }

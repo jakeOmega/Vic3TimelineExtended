@@ -473,6 +473,14 @@ gw_possible_aerosol_injection = {
 		gw_unmasked_temperature >= 1.0
 	}
 	has_technology_researched = geoengineering
+	# Written as a trigger_if so that nothing shows while the switch is off.
+	trigger_if = {
+		limit = { te_geoengineering_politics_on = yes }
+		custom_tooltip = {
+			text = gw_cond_aerosol_no_ban
+			gw_aerosol_bound_to_end = no
+		}
+	}
 }
 
 # No treaty lock: Enforce Emissions Reduction binds emissions policies, and this
@@ -518,8 +526,132 @@ gw_aerosol_objects = {
 
 # Is there warming left for one more country's haze to hide? The AI does not
 # join a mask already at its ceiling. Scope: any.
+# With te_geoengineering_politics_on the haze must also be settling the world
+# warmer than the country prefers. Scope: country.
 gw_aerosol_has_room = {
-	gw_aerosol_target < gw_aerosol_ceiling
+	trigger_if = {
+		limit = { te_geoengineering_politics_on = yes }
+		gw_aerosol_target < gw_aerosol_max_mask
+		has_variable = gw_aerosol_pref
+		gw_aerosol_settled > gw_aerosol_ai_joins_above
+	}
+	trigger_else = {
+		gw_aerosol_target < gw_aerosol_ceiling
+	}
+}
+
+# ---------------------------------------------------------------------------
+# The politics of geoengineering
+# (docs/superpowers/specs/2026-12-24-geoengineering-politics-design.md)
+# ---------------------------------------------------------------------------
+# THE SWITCH for the whole feature: the temperature to hold, the bill by
+# effort, the wind-down and who objects. `always = no` keeps Aerosol Injection
+# as it was; `always = yes` turns the feature on, in a running save too.
+te_geoengineering_politics_on = {
+	always = yes
+}
+
+# Winding its haze down (gw_effect_aerosol_wind_down). Scope: country.
+gw_aerosol_winding = {
+	has_variable = gw_aerosol_wind
+}
+
+# Bound by treaty to end its haze (end_aerosol_injection, in force)? Scope: country.
+gw_aerosol_bound_to_end = {
+	te_geoengineering_politics_on = yes
+	save_temporary_scope_as = gw_aerosol_bound
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = end_aerosol_injection
+			source_country = scope:gw_aerosol_bound
+		}
+	}
+}
+
+# Has it promised FLIER by treaty not to object (consent_aerosol_injection)?
+# Scope: country; FLIER a country scope.
+gw_aerosol_consents_to = {
+	save_temporary_scope_as = gw_aerosol_consenter
+	any_scope_treaty = {
+		any_scope_article = {
+			has_type = consent_aerosol_injection
+			source_country = scope:gw_aerosol_consenter
+			target_country = $FLIER$
+		}
+	}
+}
+
+# Is scope:gw_haze_flier still there, flying, and not us? The events' trigger.
+# Scope: country (te_geoengineering_events.txt).
+gw_haze_flier_flies = {
+	te_geoengineering_politics_on = yes
+	has_game_rule = global_warming_enabled
+	scope:gw_haze_flier ?= {
+		is_country_alive = yes
+		NOT = { THIS = ROOT }
+		gw_policy_aerosol_injection_active = yes
+		gw_aerosol_own_effort > 0
+	}
+}
+
+# Can it be sent a bill: none in the past five years, and no war between us?
+gw_haze_flier_can_be_billed = {
+	scope:gw_haze_flier = {
+		NOT = { has_variable = gw_haze_billed_cd }
+		NOT = { has_war_with = ROOT }
+	}
+}
+
+# May the country set this goal (N, 1 to 6)? Also how a wind-down is called off.
+gw_possible_aerosol_goal = {
+	hidden_trigger = {
+		te_geoengineering_politics_on = yes
+		gw_policy_aerosol_injection_active = yes
+	}
+	custom_tooltip = {
+		text = gw_cond_aerosol_no_ban
+		gw_aerosol_bound_to_end = no
+	}
+	custom_tooltip = {
+		text = gw_cond_aerosol_other_goal
+		OR = {
+			gw_aerosol_winding = yes
+			NOT = { gw_aerosol_goal_now = $N$ }
+		}
+	}
+}
+
+gw_possible_aerosol_wind_down = {
+	hidden_trigger = {
+		te_geoengineering_politics_on = yes
+		gw_policy_aerosol_injection_active = yes
+	}
+	custom_tooltip = {
+		text = gw_cond_aerosol_not_winding
+		NOT = { gw_aerosol_winding = yes }
+	}
+	custom_tooltip = {
+		text = gw_cond_aerosol_flying
+		gw_aerosol_own_effort > 0
+	}
+}
+
+# Does the country object to the haze: the felt climate is at least
+# gw_aerosol_objection_min_gap colder than the one it prefers, and it is not
+# flying itself (it may be standing by)? Replaces gw_aerosol_objects while the
+# switch is on. Scope: country.
+gw_aerosol_objects_to_haze = {
+	te_geoengineering_politics_on = yes
+	has_journal_entry = je_global_warming
+	NOT = { is_country_type = decentralized }
+	gw_aerosol_mask > 0
+	gw_aerosol_cold_gap >= gw_aerosol_objection_min_gap
+	# It has accepted the haze for ten years (te_geoengineering.1, .3).
+	NOT = { has_variable = gw_haze_accepted }
+	trigger_if = {
+		limit = { gw_policy_aerosol_injection_active = yes }
+		gw_aerosol_own_effort <= 0
+	}
 }
 
 # ============================================================================

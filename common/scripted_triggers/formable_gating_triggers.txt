@@ -14,10 +14,15 @@
 #      *against*. (A rank-8 external GP is not real pressure.) The AI asks more:
 #      an outside great power with more prestige than its own
 #      (te_union_ai_outranked), so the world's first power doesn't merge with
-#      its neighbors. Players aren't held to that.
+#      its neighbors. Players aren't held to that, nor to the AI's part of 2.
 #   2. Bloc / alliance saturation: every regional constituent is already in
 #      ROOT's power bloc, alliance, defensive pact, or customs union. Rivals
 #      don't unify; aligned partners do.
+#      The AI asks more here too: a cohesive power bloc that it and every
+#      constituent have been in for ten years (te_union_ai_long_partners). An
+#      alliance founded against a rival meets 1 to 3 the day it is signed: in a
+#      1946 start the United States, France and four others became one Atlantic
+#      Union five months after founding NATO (2026-12-24).
 #   3. No rivalry or war between ROOT and any regional constituent.
 #
 # A constituent (te_is_union_constituent) is a major power, or an independent
@@ -262,6 +267,26 @@ te_union_ai_outranked = {
 		country_rank >= rank_value:great_power
 		prestige > ROOT.prestige
 		NOT = { te_is_major_union_power = { REGION = $REGION$ } }
+	}
+}
+
+# AI only, in the same places. A subject of ROOT needs no tenure of its own. Two
+# countries in one bloc with ten years' tenure each have shared it for ten.
+te_union_ai_long_partners = {
+	te_ai_may_count_bloc_years = yes
+	is_in_power_bloc = yes
+	tenure_in_current_power_bloc_years >= 10
+	power_bloc ?= { current_cohesion_percentage >= 0.75 }
+	NOT = {
+		any_country = {
+			te_is_union_constituent = { REGION = $REGION$ }
+			NOT = { this = ROOT }
+			NOT = { is_subject_of = ROOT }
+			NAND = {
+				is_in_same_power_bloc = ROOT
+				tenure_in_current_power_bloc_years >= 10
+			}
+		}
 	}
 }
 

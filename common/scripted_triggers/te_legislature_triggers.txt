@@ -1,0 +1,160 @@
+﻿# ======================================================================
+#  THE LEGISLATURE: triggers
+#  Design: docs/superpowers/specs/2026-12-24-legislature-design.md
+# ======================================================================
+
+# Scope: any. The one switch for the whole feature. Off, no country has a
+# chamber, the card is hidden and nothing is written; a chamber from a session
+# with it on is torn down by the country's next monthly pulse.
+te_leg_on = {
+	always = yes
+}
+
+# Scope: country. A chamber should sit here. A revolution's rebels get none, so
+# the winner inherits the nation's record.
+te_leg_should_sit = {
+	te_leg_on = yes
+	te_holds_elections = yes
+	NOT = { is_revolutionary = yes }
+	NOT = { is_country_type = decentralized }
+}
+
+# Scope: country. A chamber sits.
+te_leg_sits = {
+	te_leg_on = yes
+	has_variable = te_leg_size
+}
+
+# Scope: country. Under half the chamber's seats are held by anyone: the size
+# came without the groups' seats.
+te_leg_record_is_broken = {
+	has_variable = te_leg_size
+	te_leg_seats_missing > 0
+}
+
+# Scope: country. A bill is before the chamber.
+te_leg_has_bill = {
+	te_leg_sits = yes
+	has_variable = te_leg_bill
+	enacting_any_law = yes
+}
+
+# Scope: country. The executive doesn't stand or fall with the chamber: a
+# dissolution costs half as much again, a staked confidence moves half as much.
+te_leg_presidential = {
+	has_law = law_type:law_presidential_republic
+}
+
+# Scope: country. call_election sets the next election's date, so during a
+# campaign (the six months before a vote) it would push that vote back. The
+# variable covers two calls on one paused day.
+te_leg_can_call_election = {
+	te_holds_elections = yes
+	custom_tooltip = {
+		text = te_leg_need_franchise_tt
+		country_has_voting_franchise = yes
+	}
+	custom_tooltip = {
+		text = te_leg_no_campaign_tt
+		in_election_campaign = no
+		NOT = { has_variable = te_leg_called }
+	}
+}
+
+# Scope: country.
+te_leg_can_whip = {
+	custom_tooltip = {
+		text = te_leg_need_bill_tt
+		te_leg_has_bill = yes
+	}
+	custom_tooltip = {
+		text = te_leg_once_a_bill_tt
+		NOT = { has_variable = te_leg_whip }
+	}
+	custom_tooltip = {
+		text = te_leg_need_authority_tt
+		produced_authority > te_leg_whip_authority
+	}
+}
+
+# Scope: country.
+te_leg_can_stake = {
+	custom_tooltip = {
+		text = te_leg_need_bill_tt
+		te_leg_has_bill = yes
+	}
+	custom_tooltip = {
+		text = te_leg_once_a_bill_tt
+		NOT = { has_variable = te_leg_stake }
+	}
+	# The stake is an election, so one must be there to be called.
+	te_leg_can_call_election = yes
+}
+
+# Scope: interest group, its owner's bill before the chamber. A bench a deal
+# could move: it has seats, isn't already for the bill, and isn't still
+# enjoying the last deal.
+te_leg_open_to_deal = {
+	custom_tooltip = {
+		text = te_leg_deal_need_seats_tt
+		var:te_leg_seats ?= { this >= 1 }
+	}
+	custom_tooltip = {
+		text = te_leg_deal_need_doubt_tt
+		te_leg_lean <= 10
+	}
+	custom_tooltip = {
+		text = te_leg_deal_need_no_favor_tt
+		NOT = { has_modifier = te_leg_favor }
+		NOT = { has_variable = te_leg_deal }
+	}
+}
+
+# Scope: country. The AI works a bill only where its success chance is neither
+# hopeless nor safe.
+te_leg_ai_bill_in_doubt = {
+	te_leg_has_bill = yes
+	enactment_chance > 0.1
+	enactment_chance < 0.5
+}
+
+# Scope: country. The chamber can move no confidence: the government holds under
+# 40% of the seats, six months or more after the count, with no early election
+# already called.
+te_leg_motion_due = {
+	te_leg_sits = yes
+	te_leg_gov_share < 40
+	te_leg_age >= 6
+	in_election_campaign = no
+	NOT = { has_variable = te_leg_called }
+}
+
+# Scope: party. It could take over the government: it has seats, and none of its
+# groups governs now.
+te_leg_can_succeed = {
+	NOT = { is_party_type = revolutionary_party }
+	te_leg_party_seats > 0
+	NOT = { any_member = { is_in_government = yes } }
+}
+
+# Scope: interest group. Some of its members are ready to cross the floor: an
+# unhappy group in government, with 5% of the seats.
+te_leg_restless = {
+	is_in_government = yes
+	ig_approval <= -5
+	te_leg_seat_share >= 5
+}
+
+# Scope: interest group. A bench the crossing members could join.
+te_leg_takes_defectors = {
+	is_in_government = no
+	is_insurrectionary = no
+	var:te_leg_seats ?= { this >= 1 }
+}
+
+# Scope: country. A bill the members could talk to a standstill.
+te_leg_debate_due = {
+	te_leg_has_bill = yes
+	NOT = { has_variable = te_leg_debated }
+	te_leg_noe_share >= 40
+}

@@ -1,0 +1,92 @@
+﻿# Iran's oil under a boycott (docs/cold_war_method.md), for Iran and Britain. te_ecw_begin_oil_dispute adds it, so there is
+# never an inactive copy.
+je_te_ecw_oil_dispute = {
+	icon = "gfx/interface/icons/event_icons/event_scales.dds"
+	group = je_group_te_late_start
+
+	activation_description = {
+		always = yes
+	}
+
+	scripted_button = te_ecw_oil_half_button
+	scripted_button = te_ecw_oil_pay_button
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_ecw_oil_dispute_status_iran
+				trigger = { c:PER ?= this }
+			}
+			desc = je_te_ecw_oil_dispute_status
+		}
+	}
+
+	outcome = {
+		header = te_ecw_oil_settled_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_oil_dispute_half_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_oil_when_half
+				global_var:te_ecw_oil_result ?= 2
+			}
+		}
+		effect = {
+			add_modifier = { name = te_ecw_tankers_return months = 24 }
+		}
+	}
+
+	outcome = {
+		header = te_ecw_oil_kept_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_oil_dispute_kept_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_oil_when_kept
+				global_var:te_ecw_oil_result ?= 1
+			}
+		}
+		effect = {
+			if = {
+				limit = { c:PER ?= this }
+				add_modifier = { name = te_ecw_oil_won months = 60 }
+			}
+			else = {
+				add_modifier = { name = te_ecw_oil_given_up months = 60 }
+			}
+		}
+	}
+
+	outcome = {
+		header = te_ecw_oil_coup_header
+		effect_header = je_standard_on_completion_header
+		color = "white_outcome"
+		conclusion_desc = je_te_ecw_oil_dispute_coup_conclusion_desc
+		trigger = {
+			custom_tooltip = {
+				text = te_ecw_tt_oil_when_coup
+				global_var:te_ecw_oil_result ?= 3
+			}
+		}
+		effect = {
+			add_modifier = { name = te_ecw_tankers_return months = 24 }
+		}
+	}
+
+	# One of the two is gone, a subject, or at war with the other
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_ecw_oil_dispute_invalid_conclusion_desc
+		trigger = {
+			global_var:te_ecw_oil ?= 2
+			NOT = { has_global_variable = te_ecw_oil_result }
+		}
+	}
+
+	weight = 300
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+}

@@ -1,0 +1,119 @@
+﻿# China's truce of January 1946 (docs/china_method.md)
+
+# Any scope: both governments exist and run their own affairs
+te_china_1946_both_stand = {
+	c:CHI ?= { is_subject = no }
+	c:PCN ?= { is_subject = no }
+}
+
+# Any scope
+te_china_1946_both_fight = {
+	c:CHI ?= { has_war_with = c:PCN }
+}
+
+# Any scope: both stand, and are neither at war with each other nor on opposite sides of a diplomatic play
+te_china_1946_quiet = {
+	te_china_1946_both_stand = yes
+	c:CHI ?= {
+		NOT = { has_war_with = c:PCN }
+		NOT = { is_diplomatic_play_enemy_of = c:PCN }
+	}
+}
+
+# Any scope: the truce runs, and every choice about it is still open
+te_china_1946_truce_open = {
+	global_var:te_china_1946_phase ?= 1
+	te_china_1946_quiet = yes
+}
+
+# Any scope: the civil war is on
+te_china_1946_war_on = {
+	global_var:te_china_1946_phase ?= 3
+	te_china_1946_both_stand = yes
+	te_china_1946_both_fight = yes
+	NOT = { has_global_variable = te_china_1946_settling }
+}
+
+# Country scope
+te_china_1946_is_party = {
+	OR = {
+		c:CHI ?= this
+		c:PCN ?= this
+	}
+}
+
+# Country scope, a party
+te_china_1946_is_weaker_party = {
+	OR = {
+		AND = {
+			c:CHI ?= this
+			army_power_projection < c:PCN.army_power_projection
+		}
+		AND = {
+			c:PCN ?= this
+			army_power_projection < c:CHI.army_power_projection
+		}
+	}
+}
+
+# Any scope: the enemy holds at least SHARE of TAG's land, and more of it than TAG holds of OTHER's
+te_china_1946_side_loses = {
+	c:$OTHER$ ?= {
+		c:$TAG$ ?= {
+			enemy_occupation >= $SHARE$
+			enemy_occupation > c:$OTHER$.enemy_occupation
+		}
+	}
+}
+
+# Any scope: TAG's armies give out. Its AI would sue for peace about now and keep all it has lost, as the Nationalists did in
+# the twenty-second test game with 16 war support left against the Communists' 43. A player fights on for as long as they like
+te_china_1946_gives_out = {
+	te_china_1946_war_months_now >= 6
+	te_china_1946_side_loses = { TAG = $TAG$ OTHER = $OTHER$ SHARE = 0.1 }
+	c:$TAG$ = {
+		is_player = no
+		any_scope_war = {
+			is_war_participant = c:CHI
+			is_war_participant = c:PCN
+			has_war_support = {
+				target = c:$TAG$
+				value < 25
+			}
+			has_war_support = {
+				target = c:$OTHER$
+				value > 35
+			}
+		}
+	}
+}
+
+# Any scope: TAG has a state its enemy did not hold when the war ended, so a line leaves it a country
+te_china_1946_keeps_ground = {
+	c:$TAG$ ?= {
+		any_scope_state = { NOT = { has_variable = te_china_1946_held } }
+	}
+}
+
+# Any scope: some of TAG's land is in nobody else's hands, so a line between the two leaves it a country
+te_china_1946_holds_ground = {
+	c:$TAG$ ?= {
+		any_scope_state = { controller ?= c:$TAG$ }
+	}
+}
+
+# Country scope: a power from outside that can still take a hand in China
+te_china_1946_can_step_in = {
+	is_subject = no
+	NOT = { has_war_with = c:CHI }
+	NOT = { has_war_with = c:PCN }
+}
+
+# State scope. The game has no geographic region for the Northeast
+te_china_1946_in_manchuria = {
+	OR = {
+		state_region = s:STATE_NORTHERN_MANCHURIA
+		state_region = s:STATE_SOUTHERN_MANCHURIA
+		state_region = s:STATE_SHENGJING
+	}
+}

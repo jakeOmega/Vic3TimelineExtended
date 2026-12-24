@@ -121,7 +121,7 @@ class SiteHovers(unittest.TestCase):
         named = re.findall(r'blockoverride "site_name" \{\s*text = "sr_site_name_(\w+)"', rows)
         tips = re.findall(r'blockoverride "site_bases_tooltip" \{\s*tooltip = "je_space_race_widget_ss_bases_tt_(\w+)"', rows)
         words = re.findall(r'blockoverride "site_ground" \{\s*text = "sr_ground_(\w+)"', rows)
-        self.assertEqual(len(named), 80)  # Solar System's and the colony target popup's
+        self.assertEqual(len(named), 109)  # Solar System's, the target popup's and the Surface Maps window's
         self.assertEqual(tips, [eg.GROUND[k] for k in named])
         self.assertEqual(words, [eg.GROUND[k] for k in named])
         self.assertNotIn('"je_space_race_widget_ss_bases_tt"', _read(GUI))
