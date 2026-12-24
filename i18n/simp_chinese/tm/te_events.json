@@ -3968,8 +3968,8 @@
   "zh": "一概否认。我们的人从未去过那里。"
  },
  "covert_warfare.1.d": {
-  "en": "Our intelligence service reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
-  "zh": "我国情报机构报告称，[SCOPE.sCountry('detected_by_country').GetName]已发现我们的一项[concept_covert_operations]（[ROOT.GetCountry.GetCustom('covert_burned_type_name')]），[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]。他们将向世界宣称这是[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]。该行动无法继续。"
+  "en": "The [ROOT.GetCountry.GetCustom('te_covert_agency_name')] reports that [SCOPE.sCountry('detected_by_country').GetName] has detected one of our [concept_covert_operations] ([ROOT.GetCountry.GetCustom('covert_burned_type_name')]), [ROOT.GetCountry.GetCustom('covert_burned_phase_name')]. They will present it to the world as [ROOT.GetCountry.GetCustom('covert_burned_tier_name')]. The operation cannot go on.",
+  "zh": "[ROOT.GetCountry.GetCustom('te_covert_agency_name')]报告称，[SCOPE.sCountry('detected_by_country').GetName]已发现我们的一项[concept_covert_operations]（[ROOT.GetCountry.GetCustom('covert_burned_type_name')]），[ROOT.GetCountry.GetCustom('covert_burned_phase_name')]。他们将向世界宣称这是[ROOT.GetCountry.GetCustom('covert_burned_tier_name')]。该行动无法继续。"
  },
  "covert_warfare.1.d_abroad_line": {
   "en": "\\n\\nIn [SCOPE.sCountry('detected_by_country').GetName], the public will turn on our friends: the members of the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetName], the [SCOPE.sPoliticalLobby('iw_abroad_lobby').GetMembersDesc], will lose [concept_political_strength] for a time.",
@@ -4016,16 +4016,16 @@
   "zh": "我国反间谍机构发现证据，表明某外国势力的特工正对我们持续开展[concept_covert_operations]。这项行动，$covert_exposed_op_link$，属于[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]。我们必须决定如何应对。"
  },
  "covert_warfare.2.d_named": {
-  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
-  "zh": "我国反间谍机构发现证据，表明#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的特工正对我们持续开展[concept_covert_operations]。这项行动，$covert_exposed_op_link$，属于[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]。我们必须决定如何应对。"
+  "en": "Our counterintelligence services have uncovered evidence of a sustained campaign of [concept_covert_operations] against us, run by agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]. The operation, $covert_exposed_op_link$, is [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]. We must decide how to respond.",
+  "zh": "我国反间谍机构发现证据，表明#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的[SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]特工正对我们持续开展[concept_covert_operations]。这项行动，$covert_exposed_op_link$，属于[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]。我们必须决定如何应对。"
  },
  "covert_warfare.2.d_preparatory": {
   "en": "Our counterintelligence services have caught agents of a foreign power laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
   "zh": "我国反间谍机构抓获了某外国势力的特工，他们正在为针对我们的[concept_covert_operations]打前站。这项行动，$covert_exposed_op_link$，本会是[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]；我们在它造成任何危害之前就将其制止。其特工已经暴露，其渠道也已为我们所知。我们必须决定如何应对。"
  },
  "covert_warfare.2.d_preparatory_named": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#! laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
-  "zh": "我国反间谍机构抓获了#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的特工，他们正在为针对我们的[concept_covert_operations]打前站。这项行动，$covert_exposed_op_link$，本会是[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]；我们在它造成任何危害之前就将其制止。其特工已经暴露，其渠道也已为我们所知。我们必须决定如何应对。"
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s [SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')] laying the groundwork for [concept_covert_operations] against us. The operation, $covert_exposed_op_link$, would have been [ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]; we stopped it before it could do any harm. Its agents are blown and its channels are known to us. We must decide how to respond.",
+  "zh": "我国反间谍机构抓获了#b [SCOPE.sCountry('iw_exposed_by').GetName]#!的[SCOPE.sCountry('iw_exposed_by').GetCustom('te_covert_agency_name')]特工，他们正在为针对我们的[concept_covert_operations]打前站。这项行动，$covert_exposed_op_link$，本会是[ROOT.GetCountry.GetCustom('covert_last_exposed_tier_name')]；我们在它造成任何危害之前就将其制止。其特工已经暴露，其渠道也已为我们所知。我们必须决定如何应对。"
  },
  "covert_warfare.2.d_public": {
   "en": "\\n\\nAt home, public anger has turned on #b [SCOPE.sCountry('iw_exposed_by').GetName]#!'s friends.",
@@ -4092,8 +4092,8 @@
   "zh": "#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!不会得知我们已察觉。该行动将继续全力造成危害，但在其运行期间，我们在#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!境内的网络每月都会增长，行动越活跃，每月增加的强度越大，从#G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p1')|0]#!到#G [GetPlayer.MakeScope.ScriptValue('covert_net_watch_gain_p3')|1]#!不等，强度超过一半后增长变缓。我们随时可以在军事面板“秘密”标签页的已知外国行动中将其揭露。"
  },
  "covert_warfare.3.d": {
-  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#! running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
-  "zh": "我国反间谍机构抓获了#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!的特工，他们正对我们开展[concept_covert_operations]：[ROOT.GetCountry.GetCustom('covert_caught_type_name')]。他们并不知道我们已察觉。我们可以立即揭露这项行动，也可以任其继续并加以监视。行动运行期间会继续造成危害，而我国情报机构每个月都会对他们的机构多一分了解。在隐秘战争日志条目的反间谍部分设置常设命令，可以免去每次都来征求我们意见。"
+  "en": "Our counterintelligence services have caught agents of #b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!'s [SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')] running [concept_covert_operations] against us: [ROOT.GetCountry.GetCustom('covert_caught_type_name')]. They do not know we know. We can expose the operation now, or let it run and watch it. While it runs it goes on doing its harm, and every month our own service learns more about theirs. A standing order, set in the Counterintelligence section of the Covert Warfare journal entry, spares us being asked each time.",
+  "zh": "我国反间谍机构抓获了#b [SCOPE.sCountry('iw_catcher_attacker').GetName]#!的[SCOPE.sCountry('iw_catcher_attacker').GetCustom('te_covert_agency_name')]特工，他们正对我们开展[concept_covert_operations]：[ROOT.GetCountry.GetCustom('covert_caught_type_name')]。他们并不知道我们已察觉。我们可以立即揭露这项行动，也可以任其继续并加以监视。行动运行期间会继续造成危害，而我国情报机构每个月都会对他们的机构多一分了解。在隐秘战争日志条目的反间谍部分设置常设命令，可以免去每次都来征求我们意见。"
  },
  "covert_warfare.3.expel": {
   "en": "Expose them and expel their diplomats",
@@ -4308,8 +4308,8 @@
   "zh": "模范要在国内证明，而不是在国外宣讲。"
  },
  "cultural_hegemony.17.d": {
-  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
-  "zh": "占世界文化#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!的各国，如今与[ROOT.GetCountry.GetName]一样，按[ROOT.GetCountry.GetCustom('ch_country_model_text')]的路线治理国家。外国代表团前来研究我国的制度，我国外交官也拟订了一份计划，准备出资在每一个愿意接受的首都派驻文化专员、翻译我国法律，并扶持友好的报纸。"
+  "en": "Countries producing #v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#! of the world's culture now run their states on the same [ROOT.GetCountry.GetCustom('ch_country_model_text')] lines[ROOT.GetCountry.GetCustom('ch_country_model_style')] as [ROOT.GetCountry.GetName]. Foreign delegations come to study our institutions, and our diplomats have drawn up a plan to pay for cultural attachés, translations of our laws and friendly newspapers in every capital that will take them.",
+  "zh": "占世界文化#v [ROOT.GetCountry.MakeScope.ScriptValue('ch_model_share_display')|0]%#!的各国，如今与[ROOT.GetCountry.GetName]一样，按[ROOT.GetCountry.GetCustom('ch_country_model_text')]的路线[ROOT.GetCountry.GetCustom('ch_country_model_style')]治理国家。外国代表团前来研究我国的制度，我国外交官也拟订了一份计划，准备出资在每一个愿意接受的首都派驻文化专员、翻译我国法律，并扶持友好的报纸。"
  },
  "cultural_hegemony.17.f": {
   "en": "In the government's translation office four clerks were working through our code of laws a chapter each, for a foreign delegation due to leave at the end of the week. The head of the office checked every page against the original before it went to the printer. One clerk came to her with a word for an office of ours that the other language had no word for. \\\"Keep our word,\\\" she said, \\\"and add a note saying what the office does. They have come to learn how we do things, not to be told it is the same as what they already have.\\\" The clerk wrote the note in the margin, and the page went to the printer with the rest.",
@@ -4332,20 +4332,20 @@
   "zh": "我们不会成为任何国家的附庸。"
  },
  "cultural_hegemony.18.d": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
-  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式。两国都没有向[ROOT.GetCountry.GetName]提出任何要求。它们也无须如此：它们的电影坐满了我们的影院，它们的书籍摆满了我们的讲堂，它们的论点充斥着我们的报纸，而我国人民已经开始站队。政府迟早要表明自己倾向哪一边。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Neither has asked anything of [ROOT.GetCountry.GetName]. They do not need to: their films fill our cinemas, their books our lecture halls, their arguments our newspapers, and our own people are already taking sides. Sooner or later the government will have to say which way it leans.",
+  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]。两国都没有向[ROOT.GetCountry.GetName]提出任何要求。它们也无须如此：它们的电影坐满了我们的影院，它们的书籍摆满了我们的讲堂，它们的论点充斥着我们的报纸，而我国人民已经开始站队。政府迟早要表明自己倾向哪一边。"
  },
  "cultural_hegemony.18.d_champion": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式。[SCOPE.sCountry('ch_bloc_a').GetName]把向海外推广其模式定为政策，其文化专员和友好的报纸也已来到[ROOT.GetCountry.GetName]。[SCOPE.sCountry('ch_bloc_b').GetName]则不派任何人。它的电影和书籍已足以说明其主张。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_a').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_b').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]。[SCOPE.sCountry('ch_bloc_a').GetName]把向海外推广其模式定为政策，其文化专员和友好的报纸也已来到[ROOT.GetCountry.GetName]。[SCOPE.sCountry('ch_bloc_b').GetName]则不派任何人。它的电影和书籍已足以说明其主张。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
  },
  "cultural_hegemony.18.d_champion_b": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式。[SCOPE.sCountry('ch_bloc_b').GetName]把向海外推广其模式定为政策，其文化专员和友好的报纸也已来到[ROOT.GetCountry.GetName]。[SCOPE.sCountry('ch_bloc_a').GetName]则不派任何人。它的电影和书籍已足以说明其主张。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. [SCOPE.sCountry('ch_bloc_b').GetName] has made a policy of carrying its model abroad, and its cultural attachés and friendly newspapers have reached [ROOT.GetCountry.GetName] too. [SCOPE.sCountry('ch_bloc_a').GetName] sends nobody. Its films and books make its case well enough. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]。[SCOPE.sCountry('ch_bloc_b').GetName]把向海外推广其模式定为政策，其文化专员和友好的报纸也已来到[ROOT.GetCountry.GetName]。[SCOPE.sCountry('ch_bloc_a').GetName]则不派任何人。它的电影和书籍已足以说明其主张。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
  },
  "cultural_hegemony.18.d_champion_both": {
-  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model, [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
-  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式。两国都把向海外推广自己的模式定为政策，各自的文化专员和友好的报纸也都已来到[ROOT.GetCountry.GetName]。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
+  "en": "The two leading cultural powers hold up different models of how a state should be run: [SCOPE.sCountry('ch_bloc_a').GetName] the [SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')], [SCOPE.sCountry('ch_bloc_b').GetName] the [SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]. Both have made a policy of carrying their models abroad, and the cultural attachés and friendly newspapers of each have reached [ROOT.GetCountry.GetName] too. Our own people are already taking sides, and sooner or later the government will have to say which way it leans.",
+  "zh": "两大领先文化强国各自推崇不同的国家治理模式：[SCOPE.sCountry('ch_bloc_a').GetName]推崇[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_a').GetCustom('ch_country_model_style')]，[SCOPE.sCountry('ch_bloc_b').GetName]推崇[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_bloc_b').GetCustom('ch_country_model_style')]。两国都把向海外推广自己的模式定为政策，各自的文化专员和友好的报纸也都已来到[ROOT.GetCountry.GetName]。我国人民已经开始站队，政府迟早要表明自己倾向哪一边。"
  },
  "cultural_hegemony.18.f": {
   "en": "The editor keeps two wire baskets on the desk now. The one on the left fills with dispatches from [SCOPE.sCountry('ch_bloc_a').GetName]: speeches, exhibitions, the price of wheat, all in a style the newsroom has learned to recognize. The one on the right fills as fast from [SCOPE.sCountry('ch_bloc_b').GetName]. The paper took both services after its readers began buying whichever paper carried more from them. Each morning the editor reads through both baskets, chooses what goes on the front page, and sends the rest down to the compositors for the inside pages.",
@@ -4364,8 +4364,8 @@
   "zh": "或许[SCOPE.sCountry('ch_new_hegemon').GetName]有值得我们学习的地方。"
  },
  "cultural_hegemony.19.d": {
-  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
-  "zh": "世界领先的文化强国[SCOPE.sCountry('ch_new_hegemon').GetName]，如今的治理方式已与我们不同。在国外引领风尚的[ROOT.GetCountry.GetCustom('ch_country_model_text')]模式失去了最受推崇的范例，而国内的批评者对此迫不及待地大加评论。"
+  "en": "[SCOPE.sCountry('ch_new_hegemon').GetName], the world's leading cultural power, no longer governs the way we do. The [ROOT.GetCountry.GetCustom('ch_country_model_text')] model[ROOT.GetCountry.GetCustom('ch_country_model_style')] that set the fashion abroad has lost its most admired example, and our critics at home have been quick to say so.",
+  "zh": "世界领先的文化强国[SCOPE.sCountry('ch_new_hegemon').GetName]，如今的治理方式已与我们不同。在国外引领风尚的[ROOT.GetCountry.GetCustom('ch_country_model_text')]模式[ROOT.GetCountry.GetCustom('ch_country_model_style')]失去了最受推崇的范例，而国内的批评者对此迫不及待地大加评论。"
  },
  "cultural_hegemony.19.f": {
   "en": "\\\"Not long ago every lecture hall in the capital wanted a speaker on how the leading powers govern, and I was turning invitations down. I have had two this month, and both ask me to explain why our way of governing has gone out of fashion. I will go, and I will tell them what I told the others: that a government is judged by what it does for its own people, not by who abroad is doing the same. It is a harder argument to make to students with [SCOPE.sCountry('ch_new_hegemon').GetAdjective] pamphlets in their pockets. I have read the pamphlets too, and I will answer them point by point.\\\"",
@@ -4408,8 +4408,8 @@
   "zh": "让它来吧。好的思想对好的政府构不成威胁。"
  },
  "cultural_hegemony.20.d": {
-  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model, the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
-  "zh": "[SCOPE.sCountry('ch_domino_country').GetName]已按[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')]模式重塑了其政府，这是世界领先文化强国[SCOPE.sCountry('cultural_hegemon').GetName]的模式。它的报纸每天早晨都送到我们这里，我国的改革者也已在问，为什么我们不能照做。"
+  "en": "[SCOPE.sCountry('ch_domino_country').GetName] has remade its government on the [SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')] model[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')], the model of [SCOPE.sCountry('cultural_hegemon').GetName], the world's leading cultural power. Its newspapers reach us every morning, and our own reformers are already asking why we cannot do the same.",
+  "zh": "[SCOPE.sCountry('ch_domino_country').GetName]已按[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_text')]模式[SCOPE.sCountry('ch_domino_country').GetCustom('ch_country_model_style')]重塑了其政府，这是世界领先文化强国[SCOPE.sCountry('cultural_hegemon').GetName]的模式。它的报纸每天早晨都送到我们这里，我国的改革者也已在问，为什么我们不能照做。"
  },
  "cultural_hegemony.20.f": {
   "en": "\\\"Four crates of their newspapers in the morning's freight, sergeant, and two of pamphlets. And a man with a trunk full of copies of their new laws, printed small.\\\"\\n\\n\\\"The orders are to hold printed matter from [SCOPE.sCountry('ch_domino_country').GetName] for the inspector. Did you hold it?\\\"\\n\\n\\\"The newspapers, yes, and most of the pamphlets. The man said the laws were for his family and his neighbors. He had read them out at home, he said, and the neighbors had asked for copies of their own.\\\"\\n\\n\\\"Write down his name and where he lives, and let him through with one copy. The rest go to the inspector with the newspapers, and if headquarters asks why one went through, I will answer for it.\\\"",
@@ -7118,6 +7118,10 @@
  "extra_law_events.25.f": {
   "en": "The government's language commission had given each of its three scholars a page of the same official notice to rewrite overnight. In the morning they laid the pages side by side on the table. The classicist's version used old words for every office and tax, and needed a glossary pinned to the back. The linguist's was in the constructed tongue, regular in every ending, and no one else at the table could read it yet. The third scholar had corrected the spelling of the original and cut its longest sentences. The secretary asked the classicist whether a farmer could read his version. \\\"With a year of schooling,\\\" he said. The secretary read all three aloud, timed each with a watch, and wrote the times at the top of the pages.",
   "zh": "政府语言委员会给三位学者每人发了同一份官方通告的一页，要他们连夜改写。早晨，他们把这几页并排摆在桌上。古典学者的版本对每一个官职和税种都用了古词，背面还得钉上一份词汇表。语言学家的版本用的是人造语言，每个词尾都规则整齐，而桌边的其他人还读不懂。第三位学者改正了原文的拼写，删短了它最长的句子。秘书问古典学者，农民能不能读懂他的版本。“读一年书就行，”他说。秘书把三份都大声读了一遍，用表计时，并把时间写在各页的顶端。"
+ },
+ "extra_law_events.25.script": {
+  "en": "Give the language a script of its own.",
+  "zh": "让这门语言拥有自己的文字。"
  },
  "extra_law_events.25.t": {
   "en": "The Nature of the Reform",
@@ -20647,6 +20651,10 @@
   "en": "Our forces have fought an enemy fleet at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. What each side lost, and what of ours is left there, is in the report.",
   "zh": "我们的部队在[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]与敌方舰队交战。双方各自的损失，以及我方留在那里的兵力，都在报告中。"
  },
+ "space_race_events.101.d_several": {
+  "en": "Our forces have fought more than once since the last report, most recently at [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]. The report adds up what each side has lost.",
+  "zh": "自上次报告以来，我军已不止一次交战，最近一次是在[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]。报告汇总了双方的损失。"
+ },
  "space_race_events.101.f": {
   "en": "\\\"The enemy fleet was on our screens for an hour before anything happened. Then both sides fired within the same minute, and after that we were watching the tracks. A ship that is hit stops answering, and its position on the plot stops moving. When it was over we called every ship of ours by name and counted the ones that answered. I have sent the count and the times to fleet command.\\\"\\n\\n— Fleet Officer",
   "zh": "“敌方舰队在我们的屏幕上出现了一个小时，什么都没发生。接着双方在同一分钟内开火，之后我们只能看着航迹。被击中的飞船不再应答，它在态势图上的位置也不再移动。战斗结束后，我们逐一点名我方每艘飞船，数清有多少应答。我已把数目和时间发给舰队司令部。”\\n\\n——舰队军官"
@@ -20654,6 +20662,10 @@
  "space_race_events.101.t": {
   "en": "Battle Over [ROOT.GetCountry.GetCustom('sr_battle_loc_name')]",
   "zh": "[ROOT.GetCountry.GetCustom('sr_battle_loc_name')]上空之战"
+ },
+ "space_race_events.101.t_several": {
+  "en": "Battles in Space",
+  "zh": "太空之战"
  },
  "space_race_events.102.a": {
   "en": "So it stands.",
@@ -21340,8 +21352,8 @@
   "zh": "让我们的科学家在舱外做实验。"
  },
  "space_race_events.175.d": {
-  "en": "For the first time, one of our astronauts has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
-  "zh": "我们的一名宇航员首次在轨道上打开舱门走了出去，用一根系绳拴在太空舱上。航天服保持着压力，无线电链路清晰，到目前为止，行走一切按计划进行。飞行主任们必须决定，这次行走剩下的时间该做什么。"
+  "en": "For the first time, one of our [ROOT.GetCountry.GetCustom('te_crew_word_plural')] has opened the hatch in orbit and stepped outside, held to the capsule by a tether. The suit has kept its pressure, the radio link is clear, and the walk has gone as planned so far. The flight directors must decide what the rest of it is for.",
+  "zh": "我们的[ROOT.GetCountry.GetCustom('te_crew_word_plural')]中的一员首次在轨道上打开舱门走了出去，用一根系绳拴在太空舱上。航天服保持着压力，无线电链路清晰，到目前为止，行走一切按计划进行。飞行主任们必须决定，这次行走剩下的时间该做什么。"
  },
  "space_race_events.175.f": {
   "en": "The camera on the capsule's hull shows a white figure against the black, one glove on the handrail and the Earth sliding past below, blue and very bright. The figure does not move for some seconds. Then the voice on the loop asks for permission to let go of the rail, and the flight director, after a pause, gives it.",
@@ -21424,8 +21436,8 @@
   "zh": "发射台上的阴影"
  },
  "space_race_events.2.a": {
-  "en": "Our civilian astronaut comes home a national hero.",
-  "zh": "我们的平民宇航员作为国民英雄归来。"
+  "en": "Our civilian [ROOT.GetCountry.GetCustom('te_crew_word')] comes home a national hero.",
+  "zh": "我们的平民[ROOT.GetCountry.GetCustom('te_crew_word')]作为国民英雄归来。"
  },
  "space_race_events.2.b": {
   "en": "The pilot's military training kept the flight on its plan.",
@@ -21436,16 +21448,16 @@
   "zh": "我们的科学家在轨道上采集的数据非同寻常。"
  },
  "space_race_events.2.d": {
-  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] astronaut has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
-  "zh": "一名[ROOT.GetCountry.GetAdjectiveNoFormatting]宇航员完成了环绕地球一周的完整轨道飞行并平安返回。跟踪站全程追踪着这艘座舱绕行地球，回收队已确认着陆。计划的工程师现已掌握从发射到降落伞的每个阶段的飞行记录。"
+  "en": "A [ROOT.GetCountry.GetAdjectiveNoFormatting] [ROOT.GetCountry.GetCustom('te_crew_word')] has flown a full orbit of the Earth and come home safely. The tracking stations followed the capsule around the planet, and the recovery crews have confirmed the landing. The program's engineers now have the flight records from every stage, from the launch to the parachutes.",
+  "zh": "一名[ROOT.GetCountry.GetAdjectiveNoFormatting][ROOT.GetCountry.GetCustom('te_crew_word')]完成了环绕地球一周的完整轨道飞行并平安返回。跟踪站全程追踪着这艘座舱绕行地球，回收队已确认着陆。计划的工程师现已掌握从发射到降落伞的每个阶段的飞行记录。"
  },
  "space_race_events.2.e": {
   "en": "History will remember this day!",
   "zh": "历史将铭记这一天！"
  },
  "space_race_events.2.f": {
-  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the astronaut's voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
-  "zh": "在跟踪室里，飞行控制员把一支铅笔放在地球地图上，每当有站点来电，就沿着航线移动一下。“三号站收到信号。语音清晰。”座舱飞越地球背面时安静下来，正如飞行计划所预料的，直到下一个站点接上，房间里无人说话。当宇航员的声音再次从扬声器里响起，报出舱内气压时，控制员在铅笔线旁写下时间，并通知回收队去哪里等候。"
+  "en": "In the tracking room the flight controller kept a pencil on the map of the Earth and moved it along the line each time a station called in. \\\"Station three has the signal. Voice is clear.\\\" Over the far side of the world the capsule went quiet, as the flight plan said it would, and nobody in the room spoke until the next station picked it up. When the [ROOT.GetCountry.GetCustom('te_crew_word')]'s voice came back on the speaker, reading out the cabin pressure, the controller wrote the time beside the pencil line and called the recovery crews to tell them where to wait.",
+  "zh": "在跟踪室里，飞行控制员把一支铅笔放在地球地图上，每当有站点来电，就沿着航线移动一下。“三号站收到信号。语音清晰。”座舱飞越地球背面时安静下来，正如飞行计划所预料的，直到下一个站点接上，房间里无人说话。当[ROOT.GetCountry.GetCustom('te_crew_word')]的声音再次从扬声器里响起，报出舱内气压时，控制员在铅笔线旁写下时间，并通知回收队去哪里等候。"
  },
  "space_race_events.2.t": {
   "en": "Around the World",
@@ -21476,20 +21488,20 @@
   "zh": "[SCOPE.sCountry('sr_achiever').GetName]已向另一颗恒星发射了一枚探测器。它还要飞行数年，其信号传回家园还需更多年。"
  },
  "space_race_events.20.d_mars_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on Mars, after a crossing of months, and its crew is at work on the surface.",
-  "zh": "[SCOPE.sCountry('sr_achiever').GetName]历经数月航行，已将宇航员送上火星，乘员正在地表工作。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on Mars, after a crossing of months, and its crew is at work on the surface.",
+  "zh": "[SCOPE.sCountry('sr_achiever').GetName]历经数月航行，已将[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]送上火星，乘员正在地表工作。"
  },
  "space_race_events.20.d_moon_base": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has founded a colony on the Moon, with a habitat built and pressurized for the settlers who will follow.",
   "zh": "[SCOPE.sCountry('sr_achiever').GetName]已在月球上建立殖民地，并为随后而来的定居者建成了加压的居住舱。"
  },
  "space_race_events.20.d_moon_landing": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed astronauts on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
-  "zh": "[SCOPE.sCountry('sr_achiever').GetName]已将宇航员送上月球。其乘员在地表行走并返回着陆器，其政府已发布来自月面的首批报告。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has landed [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] on the Moon. Its crew walked on the surface and returned to the lander, and its government has published the first reports from the surface.",
+  "zh": "[SCOPE.sCountry('sr_achiever').GetName]已将[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]送上月球。其乘员在地表行走并返回着陆器，其政府已发布来自月面的首批报告。"
  },
  "space_race_events.20.d_orbital": {
-  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put astronauts into orbit around the Earth and brought them home safely.",
-  "zh": "[SCOPE.sCountry('sr_achiever').GetName]已将宇航员送入环绕地球的轨道并平安接回。"
+  "en": "[SCOPE.sCountry('sr_achiever').GetName] has put [SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')] into orbit around the Earth and brought them home safely.",
+  "zh": "[SCOPE.sCountry('sr_achiever').GetName]已将[SCOPE.sCountry('sr_achiever').GetCustom('te_crew_word_plural')]送入环绕地球的轨道并平安接回。"
  },
  "space_race_events.20.d_probe": {
   "en": "[SCOPE.sCountry('sr_achiever').GetName] has sent a probe into deep space, and it has completed its survey of the target it was sent to.",
@@ -21752,8 +21764,8 @@
   "zh": "派出国际乘员组，为我们的伙伴留出席位。"
  },
  "space_race_events.32.d": {
-  "en": "More applications for the astronaut program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
-  "zh": "宇航员计划收到的申请多得遴选办公室一个月都读不完，来自各行各业的人。遴选委员会现在必须决定，由什么样的乘员组代表[ROOT.GetCountry.GetName]登上月球。"
+  "en": "More applications for the [ROOT.GetCountry.GetCustom('te_crew_word')] program have arrived than the selection office can read in a month, from people in every kind of work. The selection committee must now decide what sort of crew will represent [ROOT.GetCountry.GetName] on the Moon.",
+  "zh": "[ROOT.GetCountry.GetCustom('te_crew_word')]计划收到了来自各行各业的申请，多得遴选办公室一个月都读不完。遴选委员会现在必须决定，由什么样的乘员组代表[ROOT.GetCountry.GetName]登上月球。"
  },
  "space_race_events.32.f": {
   "en": "Remarks from the applicants and the screening staff, as the selection committee heard them.\\n\\n\\\"I teach physics at a secondary school. My students filled in half of my application for me and mailed it themselves.\\\"\\n\\n\\\"I have flown test aircraft for twelve years. I have ejected twice and walked away both times, and I know what a cockpit does when something goes wrong.\\\"\\n\\n\\\"I am a geologist. If the crew is going to collect rocks on the Moon, someone in it should know which rocks to collect.\\\"\\n\\n\\\"I run the medical screening. Every applicant goes through the centrifuge and the pressure chamber, and the results go to the committee with no names on them.\\\"",
@@ -22256,8 +22268,8 @@
   "zh": "建造我们自己的空间站：不与任何人共享。"
  },
  "space_race_events.52.d": {
-  "en": "Our space agency has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
-  "zh": "我们的航天机构拟定了一份关于联合运营轨道空间站的提案，将与[SCOPE.sCountry('sr_station_partner').GetName]共同建造，并向其他任何进入轨道的联合国成员国开放：一座轨道实验室，机组不间断驻留，由各成员国出资。共享它意味着要与其他成员国的工程师并肩工作，并向他们展示我们的设备和程序。"
+  "en": "The [ROOT.GetCountry.GetCustom('te_space_agency_name')] has drawn up a proposal for a jointly operated orbital station, to be built with [SCOPE.sCountry('sr_station_partner').GetName] and open to any other member of the United Nations that reaches orbit: a laboratory in orbit, crewed without a break and paid for by its members. Sharing it would mean working beside the other members' engineers and showing them our equipment and procedures.",
+  "zh": "[ROOT.GetCountry.GetCustom('te_space_agency_name')]拟定了一份关于联合运营轨道空间站的提案，将与[SCOPE.sCountry('sr_station_partner').GetName]共同建造，并向其他任何进入轨道的联合国成员国开放：一座轨道实验室，机组不间断驻留，由各成员国出资。共享它意味着要与其他成员国的工程师并肩工作，并向他们展示我们的设备和程序。"
  },
  "space_race_events.52.f": {
   "en": "\\\"A station that stays up lets our scientists run experiments for months instead of days: crystals, cell cultures, combustion, the body's own response to weightlessness. [SCOPE.sCountry('sr_station_partner').GetName] has the launchers to share the building of it, and we would share the cost of keeping a crew there.\\\"\\n\\n\\\"And every docking procedure we use, every seal and every flight computer we bolt onto it, their engineers will see at close range. I am not saying no. I am saying that whatever we send up there, we should assume they will copy.\\\"\\n\\n\\\"Then we send up what we are willing to share and keep the rest on the ground. The science comes back to both of us either way.\\\"\\n\\n\\\"Then put that in writing before anything is signed, and let our military advisers read it.\\\"",
@@ -22900,8 +22912,8 @@
   "zh": "我们的轨道计划已经启动，必须决定由谁执行首次载人任务。一名平民志愿者能表明太空向普通人开放。一名军事试飞员在快速、高要求的飞机上经验最丰富。一名科学家能让首次飞行从第一圈轨道起就成为一次研究任务。"
  },
  "space_race_events.80.f": {
-  "en": "Minutes of the astronaut selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
-  "zh": "宇航员遴选委员会致计划主任的会议纪要。委员会已把候选人缩减为三人：一名平民志愿者、一名军事试飞员和一名研究科学家。三人均通过了体检和离心机测试，教官报告说其中任何一人都能完成这次任务。飞行员在高性能飞机上的飞行小时数最多，所需的指导也最少。科学家提出了一套可在轨道上进行的实验，并会从首次飞行中带回数据。志愿者收到的公众来信比另外两人加起来还多。委员会无法达成一致，把选择交由政府决定。"
+  "en": "Minutes of the [ROOT.GetCountry.GetCustom('te_crew_word')] selection committee, for the program director. The committee has reduced the candidates to three: a civilian volunteer, a military test pilot and a research scientist. All three have passed the medical examination and the centrifuge, and the instructors report that any of them can fly the mission. The pilot has the most hours in high-performance aircraft and has needed the least instruction. The scientist proposes a set of experiments to run in orbit and would bring back data from the first flight. The volunteer has drawn more letters from the public than the other two together. The committee could not agree, and refers the choice to the government.",
+  "zh": "[ROOT.GetCountry.GetCustom('te_crew_word')]遴选委员会致计划主任的会议纪要。委员会已把候选人缩减为三人：一名平民志愿者、一名军事试飞员和一名研究科学家。三人均通过了体检和离心机测试，教官报告说其中任何一人都能完成这次任务。飞行员在高性能飞机上的飞行小时数最多，所需的指导也最少。科学家提出了一套可在轨道上进行的实验，并会从首次飞行中带回数据。志愿者收到的公众来信比另外两人加起来还多。委员会无法达成一致，把选择交由政府决定。"
  },
  "space_race_events.80.t": {
   "en": "Who Flies First?",
@@ -27290,6 +27302,98 @@
  "te_lum_stand_events.4.t": {
   "en": "A Banned Book",
   "zh": "禁书"
+ },
+ "te_lum_stand_events.5.a": {
+  "en": "Send them, with an escort.",
+  "zh": "派人护送他们前去。"
+ },
+ "te_lum_stand_events.5.b": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetLastName] is worth more to us at home.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetLastName]留在国内对我们更有价值。"
+ },
+ "te_lum_stand_events.5.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has asked to tour the front and perform for the troops, and will take no fee. The general staff wants the tour, because letters home have grown gloomy. It can't promise that every stop will be out of range of the guns.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]是[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]，主动要求巡回前线为部队献演，且分文不取。总参谋部希望促成这次巡演，因为家书的情绪日渐低沉。但它无法保证每一站都在敌方炮火射程之外。"
+ },
+ "te_lum_stand_events.5.f": {
+  "en": "The stage was two trucks parked back to back. The men sat on the ground in their coats, and those at the rear stood on ammunition boxes. The generator failed during the second number, so somebody turned the headlights of an ambulance on the stage. It lasted an hour and ten minutes. Afterward there was a line for autographs. Most of the men had no paper, and held out their pay books.",
+  "zh": "舞台是两辆背靠背停着的卡车。士兵们裹着大衣坐在地上，后排的人站在弹药箱上。第二个节目时发电机坏了，于是有人把一辆救护车的车灯打向舞台。演出持续了一小时十分钟。结束后大家排队求签名。多数人没有纸，便递上了自己的军饷簿。"
+ },
+ "te_lum_stand_events.5.t": {
+  "en": "A Star for the Front",
+  "zh": "明星赴前线"
+ },
+ "te_lum_stand_events.6.a": {
+  "en": "Excuse [SCOPE.sCharacter('te_lum_c').GetLastName] from service.",
+  "zh": "免除[SCOPE.sCharacter('te_lum_c').GetLastName]的兵役。"
+ },
+ "te_lum_stand_events.6.b": {
+  "en": "The law is the same for everyone. Bring charges.",
+  "zh": "法律面前人人平等。提起指控。"
+ },
+ "te_lum_stand_events.6.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], [SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')], has refused in public to serve in the war, and has sent the draft papers back. The newspapers printed the letter that went with them. The army says that recruits at two depots have asked whether they may refuse as well.",
+  "zh": "[SCOPE.sCharacter('te_lum_c').GetFullName]是[SCOPE.sCharacter('te_lum_c').GetCustom('te_lum_job_low')]，公开拒绝参战服役，并已退回征兵文件。报纸刊登了随文件寄出的信。军方称，两个新兵训练站的新兵已询问自己是否也可以拒绝。"
+ },
+ "te_lum_stand_events.6.f": {
+  "en": "\\\"I am returning your papers unsigned. I don't doubt that the people who sent them believe in this war. I have thought about it for a long time, and I don't believe in killing anyone, and I would be lying if I put on the uniform and hoped to be posted to an office. I know that I am able to say this because people know my name, and that others who feel the same will have a harder time. I will be at my home address all month if you want to send somebody.\\\"",
+  "zh": "“我把你们的文件原样退回，未予签署。我不怀疑寄来这些文件的人相信这场战争。我考虑了很久，我不认为应当杀害任何人，如果我穿上军装，指望被派去办公室，那就是在撒谎。我知道，我之所以能说出这番话，是因为人们知道我的名字，而其他有同样感受的人处境会更艰难。如果你们想派人来，整个月我都在家中地址。”"
+ },
+ "te_lum_stand_events.6.t": {
+  "en": "Papers Returned",
+  "zh": "退回的文件"
+ },
+ "te_lum_stand_events.7.a": {
+  "en": "Meet the [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] delegation, and promise changes.",
+  "zh": "会见[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]代表团，并承诺改变。"
+ },
+ "te_lum_stand_events.7.b": {
+  "en": "Nobody can be made to compete.",
+  "zh": "谁也不能被强迫参赛。"
+ },
+ "te_lum_stand_events.7.c": {
+  "en": "Bar [SCOPE.sCharacter('te_lum_c').GetLastName] from the team for good.",
+  "zh": "永久禁止[SCOPE.sCharacter('te_lum_c').GetLastName]进入代表队。"
+ },
+ "te_lum_stand_events.7.d": {
+  "en": "We hold [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')], and [SCOPE.sCharacter('te_lum_c').GetFullName], the best-known athlete in the country, will not compete for us. [SCOPE.sCharacter('te_lum_c').GetLastName] is [SCOPE.sCharacter('te_lum_c').GetCulture.GetName], and says that a country that treats [SCOPE.sCharacter('te_lum_c').GetCulture.GetName] people as ours does can't ask them for medals. Foreign reporters who came to write about [ROOT.GetCountry.GetCustom('te_lum_stand_host_word')] are writing about this instead.",
+  "zh": "我国主办[ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]，而全国最知名的运动员[SCOPE.sCharacter('te_lum_c').GetFullName]却不肯为我们参赛。[SCOPE.sCharacter('te_lum_c').GetLastName]是[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]人，说一个像我们这样对待[SCOPE.sCharacter('te_lum_c').GetCulture.GetName]人的国家，没资格向他们要奖牌。前来报道[ROOT.GetCountry.GetCustom('te_lum_stand_host_word')]的外国记者如今写的全是这件事。"
+ },
+ "te_lum_stand_events.7.f": {
+  "en": "The reporters waited by the gate of the practice ground from seven o'clock. [SCOPE.sCharacter('te_lum_c').GetLastName] came out at nine, in ordinary clothes, and read from a card.\\n\\n\\\"I have trained here since I was a child. There are three doors into this building, and my mother may use one of them. I asked for that to be changed four years ago, and again last spring. I would like to compete. I will do it when she can come in by the front to watch.\\\"\\n\\nThere were questions. The card went back into the pocket, and nobody got an answer.",
+  "zh": "记者们从七点钟起就守在训练场门口。[SCOPE.sCharacter('te_lum_c').GetLastName]九点出来，穿着便装，照着卡片念道。\\n\\n“我从小就在这里训练。这栋楼有三扇门，我母亲只能走其中一扇。四年前我就要求改变这一点，去年春天又提了一次。我很想参赛。等她能从正门进来观看时，我就参赛。”\\n\\n记者们纷纷提问。卡片被收回口袋，没人得到回答。"
+ },
+ "te_lum_stand_events.7.t": {
+  "en": "The Athlete Who Won't Play",
+  "zh": "拒绝参赛的运动员"
+ },
+ "te_lum_stand_events.8.a": {
+  "en": "Pay for it.",
+  "zh": "出钱资助。"
+ },
+ "te_lum_stand_events.8.b": {
+  "en": "Thank [SCOPE.sCharacter('te_lum_c').GetLastName], and decline.",
+  "zh": "感谢[SCOPE.sCharacter('te_lum_c').GetLastName]，并婉拒。"
+ },
+ "te_lum_stand_events.8.d": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the explorer, has asked us to pay for another expedition. The route is drawn and the crew have been asked. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "zh": "探险家[SCOPE.sCharacter('te_lum_c').GetFullName]请求我们再资助一次探险。路线已经画好，队员也已问过。报纸仍记得这个名字，但上一次把它登在头版已是几年前的事了。"
+ },
+ "te_lum_stand_events.8.d_fly": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the aviator, has asked us to pay for a new machine and a record attempt in it. The route is drawn and two mechanics have been hired on credit. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "zh": "飞行员[SCOPE.sCharacter('te_lum_c').GetFullName]请求我们出资购置一架新飞机，用它冲击纪录。路线已经画好，两名机械师已赊账雇下。报纸仍记得这个名字，但上一次把它登在头版已是几年前的事了。"
+ },
+ "te_lum_stand_events.8.d_space": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName], the astronaut, has asked us to pay for the next mission and has offered to train its crew. The proposal runs to forty pages, most of them costs. The newspapers still know the name, but it has been some years since they printed it on the front page.",
+  "zh": "宇航员[SCOPE.sCharacter('te_lum_c').GetFullName]请求我们资助下一次任务，并主动提出训练乘员。提案长达四十页，大部分是费用。报纸仍记得这个名字，但上一次把它登在头版已是几年前的事了。"
+ },
+ "te_lum_stand_events.8.f": {
+  "en": "\\\"People ask me at dinners what it was like, and I tell them, and I have noticed that I now tell it the same way every time. I don't think I remember it anymore. I remember telling it.\\n\\nI am fit. The doctor has put that in writing and I have attached it. I am not asking for a pension or a statue, and I would ask you not to offer me either. I would like to go again while I still can.\\\"",
+  "zh": "“宴席上人们问我那是什么感觉，我就告诉他们，而我发现，如今我每次讲得都一模一样。我想我已经不记得那件事本身了。我记得的是讲述它。\\n\\n我身体很好。医生已出具书面证明，我附在信后。我不是来要养老金或塑像的，也请你们两样都别提。我只想趁还能动的时候再去一次。”"
+ },
+ "te_lum_stand_events.8.t": {
+  "en": "One More Time",
+  "zh": "再来一次"
  },
  "te_mandate.1.a": {
   "en": "Pass an Inflation Targeting Act",

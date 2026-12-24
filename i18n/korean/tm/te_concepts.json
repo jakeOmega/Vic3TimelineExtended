@@ -1023,6 +1023,22 @@
   "en": "The powerful govern as peers, and aristocrats and capitalists hold more of the country's political strength.",
   "ko": "권력자들이 동료로서 통치하며, 귀족과 자본가가 국가의 정치적 힘을 더 많이 차지합니다."
  },
+ "amendment_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ko": "원로원 공화국"
+ },
+ "amendment_collective_senatorial_republic_desc": {
+  "en": "The great families govern through a senate in Rome, with the army's officers beside them. It stands while the country holds Lazio and keeps its revived Latin.",
+  "ko": "명문가들이 군 장교들과 나란히 로마의 원로원을 통해 통치합니다. 국가가 라치오를 보유하고 부활시킨 라틴어를 유지하는 동안 지속됩니다."
+ },
+ "amendment_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ko": "고귀한 공화국"
+ },
+ "amendment_collective_serene_republic_desc": {
+  "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
+  "ko": "상인 가문들이 동등한 자격으로 통치하며 자신들이 선출한 수반을 면밀히 감시합니다. 수도가 베네치아이거나, 상무부 레벨이 5인 항구인 동안 지속됩니다."
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "ko": "사회봉사 대체형"
@@ -1126,6 +1142,10 @@
  "amendment_langreform_national_focus_desc": {
   "en": "The state language reform concentrates all resources on promoting the national language, accelerating [concept_assimilation] but fueling minority resentment.",
   "ko": "국가 언어 개혁이 모든 자원을 국어 보급에 집중하여 [concept_assimilation]를 가속하지만 소수 집단의 반감을 키웁니다."
+ },
+ "amendment_langreform_national_script_desc": {
+  "en": "The language is written in a new script that a child can learn in a season. The old books must be printed again, and the clergy resent it.",
+  "ko": "언어를 아이가 한 철이면 배울 수 있는 새 문자로 적습니다. 옛 책은 다시 찍어야 하며, 성직자들은 이에 반감을 품습니다."
  },
  "amendment_langreform_powerful_academy_desc": {
   "en": "A powerful state language academy has been established with authority to regulate terminology, grammar, and orthography.",
@@ -1603,6 +1623,14 @@
   "en": "Applies the effects of the Asset Relief Program banking policy.",
   "ko": "자산 구제 프로그램 금융 정책의 효과를 적용합니다."
  },
+ "banking_auto_label": {
+  "en": "Interventions",
+  "ko": "개입 조치"
+ },
+ "banking_auto_tt": {
+  "en": "#header Interventions#!\\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours.",
+  "ko": "#header 개입 조치#!\\n#b 자동#!으로 설정한 동안 관리들은 AI 국가가 하는 방식으로 개입 조치를 선택합니다. 매달 국고 자금을 포함한 통상 비용을 들여 수단 하나를 켜거나 끌 수 있습니다. 우리가 직접 켠 수단을 해제할 수도 있습니다. 그동안 규제 담당자는 아무것도 하지 않습니다. 통화 정책과 사건 선택지는 우리 몫으로 남습니다."
+ },
  "banking_bail_in_regime_desc": {
   "en": "Applies the effects of the Bail-in Regime banking policy.",
   "ko": "베일인 제도 금융 정책의 효과를 적용합니다."
@@ -2036,12 +2064,12 @@
   "ko": "외국 사상에 대한 개방성이 지적 교류를 자극하고 연구를 가속합니다."
  },
  "ch_cultural_institute_action_action_notification_break_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 둔 문화원을 폐쇄했습니다."
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 둔 [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]을 폐쇄했습니다."
  },
  "ch_cultural_institute_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 문화원을 열었습니다."
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ko": "[INITIATOR_COUNTRY.GetName](이)가 [TARGET_COUNTRY.GetName]에 [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]을 열었습니다."
  },
  "ch_cultural_institute_action_desc": {
   "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
@@ -2423,6 +2451,10 @@
   "en": "The running cost of funding kindred organizations abroad.",
   "ko": "해외의 동류 단체에 자금을 대는 데 드는 운영비입니다."
  },
+ "ch_spv_laureates": {
+  "en": "Home of Laureates",
+  "ko": "수상자들의 고국"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "ko": "국가 선전"
@@ -2511,9 +2543,17 @@
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "ko": "예술 분야의 [concept_te_luminary]입니다. 거주하는 국가의 $building_group_bg_arts_throughput_add$을 높입니다."
  },
+ "character_role_te_pioneer_desc": {
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
+  "ko": "탐험이나 비행, 우주 임무 같은 위업으로 탄생한 [concept_te_luminary]입니다. 거주하는 국가의 [concept_prestige]을 높이며, 명성은 10년에 걸쳐 희미해집니다."
+ },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
   "ko": "과학 분야의 [concept_te_luminary]입니다. 거주하는 국가의 $country_tech_research_speed_mult$를 높입니다."
+ },
+ "character_role_te_star_desc": {
+  "en": "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in.",
+  "ko": "영화, 음악, 스포츠 분야의 [concept_te_luminary]입니다. 거주하는 국가의 $country_mass_migration_attraction_mult$와 $country_cultural_pull_mult$를 높입니다."
  },
  "cheaty": {
   "en": "Debug Boost",
@@ -3883,13 +3923,21 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "ko": "우리의 주가 육로로 수도와 이어져 있지 않으면 수도와 단절된 것입니다. 여기서는 우리의 직속 종속국, 우리의 지배국과 그 다른 직속 종속국의 주도 우리 땅으로 계산합니다. [concept_strait]은 양쪽이 모두 우리 주류 문화의 [concept_homeland]인 경우에만 두 주를 잇습니다.\\n두 가지 허용 규정으로 더 많은 주가 연결됩니다. 육상 국경이 없는 섬 주는 이어진 우리 땅과 해상 접점을 공유하면 연결됩니다. 또한 다른 국가의 주가 그 주와 이어진 우리 땅 사이에 있어도 연결됩니다. 각 허용 규정의 범위는 주 주민이 우리와 얼마나 가까운지에 달려 있습니다:\\n• 가까움: 주민이 우리와 [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] 특성 또는 [Concept('concept_language_trait','$concept_language_trait_short|q$')] 특성을 공유합니다. 섬은 어느 지역에서든, 또한 이 방식으로 연결된 다른 섬에서도 연결됩니다. 사이에 최대 두 개의 주가 있어도 됩니다.\\n• 연관됨: 주민이 우리와 명맥 또는 언어 [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')]을 공유합니다. 섬은 어느 지역에서든 연결됩니다. 사이에 주 하나가 있어도 됩니다.\\n• 멂: 주민이 우리와 특성도 특성 집단도 공유하지 않습니다. 섬은 우리 수도의 전략 지역에서만 연결됩니다. 사이에 어떤 주도 있을 수 없습니다.\\n주는 주민의 #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#!를 넘는 문화 중 가장 먼 문화의 가까움으로 판정합니다. 그런 문화가 없는 주는 먼 것으로 간주합니다."
  },
+ "concept_skilled_public": {
+  "en": "Skilled Public",
+  "ko": "숙련된 국민"
+ },
+ "concept_skilled_public_desc": {
+  "en": "A public is skilled when most people share a skill, whatever their jobs. Each of the six [concept_skills] then gives the country one bonus.\\n\\nThe bonus starts where a state's skill passes 1 and is full at 4. The country gets the average over its states, weighted by their workforce. A state above 4 counts no more than one at 4, so a few brilliant cities can't stand in for the rest.\\n\\nThe bonuses change once a year, with the census, and only under the Demographics rule's Full setting.",
+  "ko": "직업과 상관없이 대부분의 사람이 어떤 숙련 기능을 갖추면 국민이 숙련된 것입니다. 그러면 여섯 가지 [concept_skills] 각각이 국가에 보너스를 하나씩 줍니다.\\n\\n보너스는 주의 숙련 기능이 1을 넘으면서 시작되어 4에서 최대가 됩니다. 국가는 각 주의 수치를 노동 종사자 수로 가중한 평균을 받습니다. 4를 넘는 주도 4인 주보다 더 크게 계산되지 않으므로, 뛰어난 도시 몇 곳이 나머지를 대신할 수는 없습니다.\\n\\n보너스는 인구조사와 함께 1년에 한 번 바뀌며, 인구통계 규칙이 '전체' 설정일 때에만 적용됩니다."
+ },
  "concept_skills": {
   "en": "Skills",
   "ko": "숙련 기능"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
-  "ko": "숙련 기능은 주의 주민이 무엇을 할 줄 아는지를 측정합니다. 인구조사는 여섯 가지를 집계합니다: 인문, 과학, 기계, 공예, 상업, 지휘. 숙련 기능 1은 수용받고 글을 읽으며 생활이 넉넉한 사람이 평범한 직업에서 도달하는 수준입니다.\\n\\n식자율과 재산이 각 숙련 기능이 향하는 수준을 정합니다. 학교와 부처가 이를 높입니다. 사람은 대부분 일을 시작하기 전에 배우므로, 숙련 기능은 매년 그 수준을 향해 조금씩만 움직입니다.\\n\\n숙련된 사람도 이동합니다. 다른 주나 국가로 떠나는 사람은 자신의 숙련 기능을 가져갑니다.\\n\\n주의 숙련 기능은 직업별 [concept_trained_workforce]를 결정합니다."
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "ko": "숙련 기능은 주의 주민이 무엇을 할 줄 아는지를 측정합니다. 인구조사는 여섯 가지를 집계합니다: 인문, 과학, 기계, 공예, 상업, 지휘. 수용받고 글을 읽으며 생활이 넉넉한 사람이 평범한 직업에서 일하면 대부분의 기능에서 약 1에 도달합니다.\\n\\n식자율과 재산이 각 숙련 기능이 향하는 수준을 정합니다. 학교와 부처가 이를 높입니다. 사람은 대부분 일을 시작하기 전에 배우므로, 숙련 기능은 매년 그 수준을 향해 조금씩만 움직입니다.\\n\\n숙련된 사람도 이동합니다. 다른 주나 국가로 떠나는 사람은 자신의 숙련 기능을 가져갑니다.\\n\\n주의 숙련 기능은 직업별 [concept_trained_workforce]를 결정합니다. 대부분의 사람이 공유하는 숙련 기능은 국가에 [concept_skilled_public]의 보너스도 줍니다."
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4176,16 +4224,16 @@
   "ko": "건설 대기열은 매주 대기 중인 레벨마다 최대 1주치의 진척도까지만 사용할 수 있습니다. 정부의 구매와 민간 투자자의 구매는 각자 대기열의 수치를 한도로 하므로, 그 이상 사도 추가 비용이 들지 않으며, 건설이 일시 정지된 동안에는 아무것도 사지 않습니다."
  },
  "concept_te_lum_appeal_desc": {
-  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
-  "ko": "매력도는 국가가 특정 [concept_te_luminary]에게 얼마나 잘 맞는지를 0에서 100까지 나타냅니다. 40에서 시작합니다.\\n\\n다음이 매력도를 높입니다: 해당 분야에서의 국가 역량, 높은 평균 [concept_sol], 공유하는 언어, 거주하는 국가와의 유대. 해당 문화에 대한 낮은 수용도, 표현의 자유 제한, 전쟁은 매력도를 낮춥니다.\\n\\n[concept_te_world_prize]을 받으면 해당 인물에 대한 다른 모든 국가의 매력도가 오릅니다.\\n\\n거장은 때때로 공개 입장을 표명합니다. 거주하는 국가가 어떻게 응답했는지를 10년 동안 기억합니다.\\n\\n이민법에 따라 들어갈 수 없는 국가에는 끌리지 않습니다."
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "ko": "매력도는 국가가 특정 [concept_te_luminary]에게 얼마나 잘 맞는지를 0에서 100까지 나타냅니다. 40에서 시작합니다.\\n\\n다음이 매력도를 높입니다: 해당 분야에서의 국가 역량, 높은 평균 [concept_sol], 공유하는 언어, 거주하는 국가와의 유대. 해당 문화에 대한 낮은 수용도, 표현의 자유 제한, 전쟁은 매력도를 낮춥니다.\\n\\n스타에게는 해당 분야와 [concept_sol]이 더 크게, 표현의 자유가 더 작게 반영됩니다. $law_proportional_taxation$와 $law_graduated_taxation$는 스타를 멀어지게 합니다. 선구자에게는 고국과의 유대가 두 배로 반영되며 비교할 분야가 없습니다.\\n\\n[concept_te_world_prize]을 받으면 해당 인물에 대한 다른 모든 국가의 매력도가 오릅니다.\\n\\n거장은 때때로 공개 입장을 표명합니다. 거주하는 국가가 어떻게 응답했는지를 10년 동안 기억합니다.\\n\\n이민법에 따라 들어갈 수 없는 국가에는 끌리지 않습니다."
  },
  "concept_te_luminary": {
   "en": "Luminary",
   "ko": "거장"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "ko": "거장은 이름을 떨친 과학자나 예술가입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다.\\n\\n거장은 학교가 좋은 국가에 더 자주 나타납니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. 타임라인 확장 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "ko": "거장은 이름을 떨친 과학자, 예술가, 스타 또는 선구자입니다. 과학자는 거주하는 국가에 $country_tech_research_speed_mult$ #P +5%#!를, 예술가는 $building_group_bg_arts_throughput_add$ #P +5%#!를 줍니다. [concept_te_world_prize]을 받으면 이 효과가 두 배가 됩니다. 스타는 $country_mass_migration_attraction_mult$ #P +3%#!와 $country_cultural_pull_mult$ #P +3%#!를 줍니다. 선구자는 [concept_prestige] #P +5%#!를 주며 이는 10년에 걸쳐 #P +1%#!까지 희미해지고, 우주비행사는 $country_space_race_progress_mult$ #P +3%#!도 줍니다.\\n\\n과학자와 예술가는 학교가 좋은 국가에 더 자주 나타납니다. 영화 스타, 가수, 운동선수는 국가가 $film$ 기술을 갖춘 뒤에 나타나며, 많은 사람이 잘사는 곳에서 더 자주 나타납니다. 운동선수는 10년 뒤 은퇴합니다. 선구자는 탐험, 비행, 유인 우주 임무 같은 위업으로 탄생합니다. 다른 국가의 [concept_te_lum_appeal]가 1년 동안 본국보다 계속 높으면 거장은 해외로 이주합니다. 한 국가에 온 지 처음 2년 동안은 떠날 움직임을 보이지 않습니다. 타임라인 확장 창의 국가 탭에는 우리 거장과 이들을 붙잡을 수 있는 방법이 나열됩니다."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -7443,6 +7491,30 @@
   "en": "A closed council of the powerful governs as equals. Its Syndic presides over its sittings but commands no one.",
   "ko": "유력자들의 폐쇄된 평의회가 동등하게 통치합니다. 총대는 회의를 주재할 뿐 누구에게도 명령하지 않습니다."
  },
+ "gov_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ko": "원로원 공화국"
+ },
+ "gov_collective_senatorial_republic_desc": {
+  "en": "The great families sit in a senate in Rome and debate in Latin. The Consul leads the government on their behalf.",
+  "ko": "명문가들이 로마의 원로원에 앉아 라틴어로 토론합니다. 집정관이 이들을 대신해 정부를 이끕니다."
+ },
+ "gov_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ko": "고귀한 공화국"
+ },
+ "gov_collective_serene_republic_desc": {
+  "en": "The port's merchant houses govern as peers. The First Syndic they elect answers to them for every decision.",
+  "ko": "항구의 상인 가문들이 동등한 자격으로 통치합니다. 이들이 선출한 수석 신디크는 모든 결정에 대해 이들에게 책임을 집니다."
+ },
+ "gov_collective_serene_republic_venice": {
+  "en": "Serene Republic",
+  "ko": "고귀한 공화국"
+ },
+ "gov_collective_serene_republic_venice_desc": {
+  "en": "The merchant houses of Venice elect a Doge, whose every letter their councils may open.",
+  "ko": "베네치아의 상인 가문들이 도제를 선출하며, 그 평의회는 도제가 받는 편지를 모두 열어 볼 수 있습니다."
+ },
  "gov_corporate_state_autocracy_desc": {
   "en": "An authoritarian regime where the state is governed with the direct influence of a powerful corporate elite. The autocrat and corporate leaders work closely, with the autocrat wielding ultimate power while relying on corporations to maintain economic control and enforce social order.",
   "ko": "강력한 기업 엘리트의 직접적인 영향 아래 국가를 다스리는 권위주의 정권입니다. 독재자와 기업 지도자들은 긴밀히 협력하며, 독재자가 최고 권력을 휘두르되 경제를 장악하고 사회 질서를 유지하는 데에는 기업에 의존합니다."
@@ -7502,6 +7574,14 @@
  "gov_te_byz_social_basileia_fascist_desc": {
   "en": "$gov_social_monarchy_fascist_desc1$ A [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] or [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] is Head of State, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
   "ko": "$gov_social_monarchy_fascist_desc1$ [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] 또는 [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')](이)가 국가 원수이며, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_machine_oracle_desc": {
+  "en": "The algorithm governs and the clergy tend it. The Oracle reads out its decisions, and the faithful take them as holy.",
+  "ko": "알고리즘이 통치하고 성직자가 이를 돌봅니다. 신탁관이 그 결정을 낭독하면 신자들은 이를 거룩한 것으로 받아들입니다."
+ },
+ "gov_te_machine_oracle_republic_desc": {
+  "en": "The algorithm governs a republic that worships it. The elected Oracle reads out its decisions to the faithful.",
+  "ko": "알고리즘이 자신을 숭배하는 공화국을 다스립니다. 선출된 신탁관이 신자들에게 그 결정을 낭독합니다."
  },
  "government_systems_breached_modifier_desc": {
   "en": "Hackers have broken into government systems and published what they found, an embarrassment no response can undo.",
@@ -10320,8 +10400,8 @@
   "ko": "[SOURCE_COUNTRY.GetNameNoFormatting]의 [TARGET_COUNTRY.GetAdjectiveNoFormatting] 문화 인구를 [TARGET_COUNTRY.GetNameNoFormatting](으)로 이송"
  },
  "population_transfer_desc": {
-  "en": "An agreement to transfer all primary culture populations of one country currently residing in another back to their [concept_homeland], dispersed among existing states.",
-  "ko": "다른 국가에 거주하는 한 국가의 주류 문화 인구 전체를 [concept_homeland]로 이송하여 기존 주에 분산시키는 합의입니다."
+  "en": "An agreement to transfer some or all of one country's primary culture populations currently residing in another back to their [concept_homeland], dispersed among existing states.",
+  "ko": "다른 국가에 거주하는 한 국가의 주류 문화 인구 일부 또는 전부를 [concept_homeland]로 이송하여 기존 주에 분산시키는 합의입니다."
  },
  "population_transfer_disruption": {
   "en": "Population Transfer Disruption",
@@ -10332,8 +10412,8 @@
   "ko": "인구 이송 협정에 따른 대규모 이동이 행정 역량에 부담을 주고 주민을 동요시켰습니다."
  },
  "population_transfer_effects_desc": {
-  "en": "• Moves every pop of the target country's primary cultures from the source country to the target country, however well accepted it is there.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
-  "ko": "• 대상국 주류 문화의 모든 인구층을 수용도와 관계없이 제공국에서 대상국으로 옮깁니다.\\n• 두 국가 모두의 주류 문화는 제외됩니다.\\n• 두 국가는 이동한 인구의 비율에 비례하여 5년에 걸쳐 감소하는 혼란을 겪습니다. [concept_bureaucracy]과 [concept_legitimacy]이 낮아지고 정복에 따른 [Concept('concept_radical', '급진파')]가 늘어납니다.\\n• 조약 비준 시 한 번 실행되는 효과입니다."
+  "en": "• Moves pops of the target country's primary cultures from the source country to the target country, however well accepted they are there. The treaty sets the share, from #v 10%#! to #v 100%#!.\\n• Moves at most as many people as already live in the target country.\\n• If not everyone goes, each pop sends the same share and slaves stay.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
+  "ko": "• 대상국 주류 문화의 인구층을 수용도와 관계없이 제공국에서 대상국으로 옮깁니다. 옮기는 비율은 조약에서 #v 10%#!부터 #v 100%#!까지 정합니다.\\n• 대상국에 이미 사는 인구수보다 많이 옮기지는 않습니다.\\n• 전원이 이동하지 않는 경우 각 인구층은 같은 비율을 보내며 노예는 남습니다.\\n• 두 국가 모두의 주류 문화는 제외됩니다.\\n• 두 국가는 이동한 인구의 비율에 비례하여 5년에 걸쳐 감소하는 혼란을 겪습니다. [concept_bureaucracy]과 [concept_legitimacy]이 낮아지고 정복에 따른 [Concept('concept_radical', '급진파')]가 늘어납니다.\\n• 조약 비준 시 한 번 실행되는 효과입니다."
  },
  "population_transfer_neglect_modifier_desc": {
   "en": "Transferred populations have been left to fend for themselves, breeding resentment.",
@@ -11491,6 +11571,550 @@
   "en": "Slavic Union",
   "ko": "슬라브 연합"
  },
+ "sn_te_akula": {
+  "en": "Akula",
+  "ko": "아쿨라"
+ },
+ "sn_te_alsace": {
+  "en": "Alsace",
+  "ko": "알자스"
+ },
+ "sn_te_amazonas": {
+  "en": "Amazonas",
+  "ko": "아마조나스"
+ },
+ "sn_te_ambush": {
+  "en": "Ambush",
+  "ko": "앰부시"
+ },
+ "sn_te_amethyste": {
+  "en": "Améthyste",
+  "ko": "아메티스트"
+ },
+ "sn_te_anhui": {
+  "en": "Anhui",
+  "ko": "안후이"
+ },
+ "sn_te_argonauta": {
+  "en": "Argonauta",
+  "ko": "아르고나우타"
+ },
+ "sn_te_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "ko": "아르한겔스크"
+ },
+ "sn_te_arromanches": {
+  "en": "Arromanches",
+  "ko": "아로망슈"
+ },
+ "sn_te_artful": {
+  "en": "Artful",
+  "ko": "아트풀"
+ },
+ "sn_te_astute": {
+  "en": "Astute",
+  "ko": "아스튜트"
+ },
+ "sn_te_atlantico": {
+  "en": "Atlântico",
+  "ko": "아틀란치쿠"
+ },
+ "sn_te_bahia": {
+  "en": "Bahia",
+  "ko": "바이아"
+ },
+ "sn_te_baku": {
+  "en": "Baku",
+  "ko": "바쿠"
+ },
+ "sn_te_barb": {
+  "en": "Barb",
+  "ko": "바브"
+ },
+ "sn_te_barbarigo": {
+  "en": "Barbarigo",
+  "ko": "바르바리고"
+ },
+ "sn_te_barracuda": {
+  "en": "Barracuda",
+  "ko": "바라쿠다"
+ },
+ "sn_te_bars": {
+  "en": "Bars",
+  "ko": "바르스"
+ },
+ "sn_te_bearn": {
+  "en": "Béarn",
+  "ko": "베아른"
+ },
+ "sn_te_bennington": {
+  "en": "Bennington",
+  "ko": "베닝턴"
+ },
+ "sn_te_bismarck": {
+  "en": "Bismarck",
+  "ko": "비스마르크"
+ },
+ "sn_te_bourgogne": {
+  "en": "Bourgogne",
+  "ko": "부르고뉴"
+ },
+ "sn_te_bretagne": {
+  "en": "Bretagne",
+  "ko": "브르타뉴"
+ },
+ "sn_te_bulwark": {
+  "en": "Bulwark",
+  "ko": "불워크"
+ },
+ "sn_te_casabianca": {
+  "en": "Casabianca",
+  "ko": "카사비앙카"
+ },
+ "sn_te_charlemagne": {
+  "en": "Charlemagne",
+  "ko": "샤를마뉴"
+ },
+ "sn_te_colbert": {
+  "en": "Colbert",
+  "ko": "콜베르"
+ },
+ "sn_te_dandolo": {
+  "en": "Dandolo",
+  "ko": "단돌로"
+ },
+ "sn_te_dauphin": {
+  "en": "Dauphin",
+  "ko": "도팽"
+ },
+ "sn_te_dedalo": {
+  "en": "Dédalo",
+  "ko": "데달로"
+ },
+ "sn_te_dixmude": {
+  "en": "Dixmude",
+  "ko": "딕스뮈드"
+ },
+ "sn_te_dunkerque": {
+  "en": "Dunkerque",
+  "ko": "됭케르크"
+ },
+ "sn_te_elbe": {
+  "en": "Elbe",
+  "ko": "엘베"
+ },
+ "sn_te_emeraude": {
+  "en": "Émeraude",
+  "ko": "에메로드"
+ },
+ "sn_te_foca": {
+  "en": "Foca",
+  "ko": "포카"
+ },
+ "sn_te_fujian": {
+  "en": "Fujian",
+  "ko": "푸젠"
+ },
+ "sn_te_gato": {
+  "en": "Gato",
+  "ko": "가토"
+ },
+ "sn_te_gepard": {
+  "en": "Gepard",
+  "ko": "게파르트"
+ },
+ "sn_te_germania": {
+  "en": "Germania",
+  "ko": "게르마니아"
+ },
+ "sn_te_glory": {
+  "en": "Glory",
+  "ko": "글로리"
+ },
+ "sn_te_grayling": {
+  "en": "Grayling",
+  "ko": "그레일링"
+ },
+ "sn_te_guangdong": {
+  "en": "Guangdong",
+  "ko": "광둥"
+ },
+ "sn_te_guangxi": {
+  "en": "Guangxi",
+  "ko": "광시"
+ },
+ "sn_te_hakuryu": {
+  "en": "Hakuryū",
+  "ko": "하쿠류"
+ },
+ "sn_te_halibut": {
+  "en": "Halibut",
+  "ko": "핼리벗"
+ },
+ "sn_te_hancock": {
+  "en": "Hancock",
+  "ko": "핸콕"
+ },
+ "sn_te_hebei": {
+  "en": "Hebei",
+  "ko": "허베이"
+ },
+ "sn_te_henan": {
+  "en": "Henan",
+  "ko": "허난"
+ },
+ "sn_te_hubei": {
+  "en": "Hubei",
+  "ko": "후베이"
+ },
+ "sn_te_hunan": {
+  "en": "Hunan",
+  "ko": "후난"
+ },
+ "sn_te_indomitable": {
+  "en": "Indomitable",
+  "ko": "인도미터블"
+ },
+ "sn_te_isoshio": {
+  "en": "Isoshio",
+  "ko": "이소시오"
+ },
+ "sn_te_jade": {
+  "en": "Jade",
+  "ko": "자드"
+ },
+ "sn_te_jalea": {
+  "en": "Jalea",
+  "ko": "얄레아"
+ },
+ "sn_te_jiangsu": {
+  "en": "Jiangsu",
+  "ko": "장쑤"
+ },
+ "sn_te_jinryu": {
+  "en": "Jinryū",
+  "ko": "진류"
+ },
+ "sn_te_karp": {
+  "en": "Karp",
+  "ko": "카르프"
+ },
+ "sn_te_kenryu": {
+  "en": "Kenryū",
+  "ko": "겐류"
+ },
+ "sn_te_kiev": {
+  "en": "Kiev",
+  "ko": "키예프"
+ },
+ "sn_te_kokuryu": {
+  "en": "Kokuryū",
+  "ko": "고쿠류"
+ },
+ "sn_te_lexington": {
+  "en": "Lexington",
+  "ko": "렉싱턴"
+ },
+ "sn_te_liaoning": {
+  "en": "Liaoning",
+  "ko": "랴오닝"
+ },
+ "sn_te_makishio": {
+  "en": "Makishio",
+  "ko": "마키시오"
+ },
+ "sn_te_marlin": {
+  "en": "Marlin",
+  "ko": "말린"
+ },
+ "sn_te_marsouin": {
+  "en": "Marsouin",
+  "ko": "마르수앵"
+ },
+ "sn_te_minsk": {
+  "en": "Minsk",
+  "ko": "민스크"
+ },
+ "sn_te_mocenigo": {
+  "en": "Mocenigo",
+  "ko": "모체니고"
+ },
+ "sn_te_mochishio": {
+  "en": "Mochishio",
+  "ko": "모치시오"
+ },
+ "sn_te_morosini": {
+  "en": "Morosini",
+  "ko": "모로시니"
+ },
+ "sn_te_morzh": {
+  "en": "Morzh",
+  "ko": "모르시"
+ },
+ "sn_te_moskva": {
+  "en": "Moskva",
+  "ko": "모스크바"
+ },
+ "sn_te_narushio": {
+  "en": "Narushio",
+  "ko": "나루시오"
+ },
+ "sn_te_narval": {
+  "en": "Narval",
+  "ko": "나르발"
+ },
+ "sn_te_narvalo": {
+  "en": "Narvalo",
+  "ko": "나르발로"
+ },
+ "sn_te_normandie": {
+  "en": "Normandie",
+  "ko": "노르망디"
+ },
+ "sn_te_novorossiysk": {
+  "en": "Novorossiysk",
+  "ko": "노보로시스크"
+ },
+ "sn_te_oriskany": {
+  "en": "Oriskany",
+  "ko": "오리스커니"
+ },
+ "sn_te_oryu": {
+  "en": "Ōryū",
+  "ko": "오류"
+ },
+ "sn_te_osetr": {
+  "en": "Osetr",
+  "ko": "오세트르"
+ },
+ "sn_te_otaria": {
+  "en": "Otaria",
+  "ko": "오타리아"
+ },
+ "sn_te_pargo": {
+  "en": "Pargo",
+  "ko": "파르고"
+ },
+ "sn_te_pelayo": {
+  "en": "Pelayo",
+  "ko": "펠라요"
+ },
+ "sn_te_perle": {
+  "en": "Perle",
+  "ko": "페를"
+ },
+ "sn_te_permit": {
+  "en": "Permit",
+  "ko": "퍼밋"
+ },
+ "sn_te_pernambuco": {
+  "en": "Pernambuco",
+  "ko": "페르남부쿠"
+ },
+ "sn_te_plunger": {
+  "en": "Plunger",
+  "ko": "플런저"
+ },
+ "sn_te_potsdam": {
+  "en": "Potsdam",
+  "ko": "포츠담"
+ },
+ "sn_te_princeton": {
+  "en": "Princeton",
+  "ko": "프린스턴"
+ },
+ "sn_te_provence": {
+  "en": "Provence",
+  "ko": "프로방스"
+ },
+ "sn_te_puma": {
+  "en": "Puma",
+  "ko": "퓨마"
+ },
+ "sn_te_requin": {
+  "en": "Requin",
+  "ko": "르캥"
+ },
+ "sn_te_riachuelo": {
+  "en": "Riachuelo",
+  "ko": "리아슈엘루"
+ },
+ "sn_te_richelieu": {
+  "en": "Richelieu",
+  "ko": "리슐리외"
+ },
+ "sn_te_rubis": {
+  "en": "Rubis",
+  "ko": "뤼비"
+ },
+ "sn_te_rys": {
+  "en": "Rys",
+  "ko": "리스"
+ },
+ "sn_te_salpa": {
+  "en": "Salpa",
+  "ko": "살파"
+ },
+ "sn_te_saphir": {
+  "en": "Saphir",
+  "ko": "사피르"
+ },
+ "sn_te_saratoga": {
+  "en": "Saratoga",
+  "ko": "새러토가"
+ },
+ "sn_te_seiryu": {
+  "en": "Seiryū",
+  "ko": "세이류"
+ },
+ "sn_te_sekiryu": {
+  "en": "Sekiryū",
+  "ko": "세키류"
+ },
+ "sn_te_setoshio": {
+  "en": "Setoshio",
+  "ko": "세토시오"
+ },
+ "sn_te_seydlitz": {
+  "en": "Seydlitz",
+  "ko": "자이들리츠"
+ },
+ "sn_te_shandong": {
+  "en": "Shandong",
+  "ko": "산둥"
+ },
+ "sn_te_shoryu": {
+  "en": "Shōryū",
+  "ko": "소류"
+ },
+ "sn_te_sichuan": {
+  "en": "Sichuan",
+  "ko": "쓰촨"
+ },
+ "sn_te_skipjack": {
+  "en": "Skipjack",
+  "ko": "스킵잭"
+ },
+ "sn_te_sovereign": {
+  "en": "Sovereign",
+  "ko": "소버린"
+ },
+ "sn_te_squalo": {
+  "en": "Squalo",
+  "ko": "스콸로"
+ },
+ "sn_te_sterlyad": {
+  "en": "Sterlyad",
+  "ko": "스테를랴디"
+ },
+ "sn_te_takashio": {
+  "en": "Takashio",
+  "ko": "다카시오"
+ },
+ "sn_te_talent": {
+  "en": "Talent",
+  "ko": "탤런트"
+ },
+ "sn_te_tang": {
+  "en": "Tang",
+  "ko": "탱"
+ },
+ "sn_te_tautog": {
+  "en": "Tautog",
+  "ko": "토톡"
+ },
+ "sn_te_tbilisi": {
+  "en": "Tbilisi",
+  "ko": "트빌리시"
+ },
+ "sn_te_thresher": {
+  "en": "Thresher",
+  "ko": "스레셔"
+ },
+ "sn_te_ticonderoga": {
+  "en": "Ticonderoga",
+  "ko": "타이컨데로가"
+ },
+ "sn_te_tigr": {
+  "en": "Tigr",
+  "ko": "티그르"
+ },
+ "sn_te_tiradentes": {
+  "en": "Tiradentes",
+  "ko": "치라덴치스"
+ },
+ "sn_te_tireless": {
+  "en": "Tireless",
+  "ko": "타이어리스"
+ },
+ "sn_te_toryu": {
+  "en": "Tōryū",
+  "ko": "도류"
+ },
+ "sn_te_tricheco": {
+  "en": "Tricheco",
+  "ko": "트리케코"
+ },
+ "sn_te_trout": {
+  "en": "Trout",
+  "ko": "트라우트"
+ },
+ "sn_te_uzushio": {
+  "en": "Uzushio",
+  "ko": "우즈시오"
+ },
+ "sn_te_varyag": {
+  "en": "Varyag",
+  "ko": "바랴크"
+ },
+ "sn_te_velella": {
+  "en": "Velella",
+  "ko": "벨렐라"
+ },
+ "sn_te_vepr": {
+  "en": "Vepr",
+  "ko": "베프르"
+ },
+ "sn_te_vladivostok": {
+  "en": "Vladivostok",
+  "ko": "블라디보스토크"
+ },
+ "sn_te_volk": {
+  "en": "Volk",
+  "ko": "볼크"
+ },
+ "sn_te_wahoo": {
+  "en": "Wahoo",
+  "ko": "와후"
+ },
+ "sn_te_wasp": {
+  "en": "Wasp",
+  "ko": "와스프"
+ },
+ "sn_te_weser": {
+  "en": "Weser",
+  "ko": "베저"
+ },
+ "sn_te_yaeshio": {
+  "en": "Yaeshio",
+  "ko": "야에시오"
+ },
+ "sn_te_yorktown": {
+  "en": "Yorktown",
+  "ko": "요크타운"
+ },
+ "sn_te_yunnan": {
+  "en": "Yunnan",
+  "ko": "윈난"
+ },
+ "sn_te_zhejiang": {
+  "en": "Zhejiang",
+  "ko": "저장"
+ },
+ "sn_te_zuiryu": {
+  "en": "Zuiryū",
+  "ko": "즈이류"
+ },
  "social_media_regulation_modifier_desc": {
   "en": "Social media regulation reduces youth mental health harm.",
   "ko": "소셜 미디어 규제가 청소년의 정신 건강 피해를 줄입니다."
@@ -12260,8 +12884,8 @@
   "ko": "화성 착륙 성공"
  },
  "sr_mars_landing_desc": {
-  "en": "Our astronauts have set foot on Mars: humanity's reach now extends to another planet.",
-  "ko": "우리 우주비행사가 화성에 발을 디뎠습니다. 이제 인류의 손길은 또 다른 행성까지 뻗습니다."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have set foot on Mars: humanity's reach now extends to another planet.",
+  "ko": "우리 [GetPlayer.GetCustom('te_crew_word_plural')]가 화성에 발을 디뎠습니다. 이제 인류의 손길은 또 다른 행성까지 뻗습니다."
  },
  "sr_mars_orbital_first_desc": {
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
@@ -12356,8 +12980,8 @@
   "ko": "달 착륙 성공"
  },
  "sr_moon_landing_desc": {
-  "en": "Our astronauts have walked on the Moon.",
-  "ko": "우리 우주비행사가 달 위를 걸었습니다."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
+  "ko": "우리 [GetPlayer.GetCustom('te_crew_word_plural')]가 달 위를 걸었습니다."
  },
  "sr_offworld_population": {
   "en": "Off-World Population",
@@ -12371,25 +12995,21 @@
   "en": "Orbital Flight Achieved",
   "ko": "궤도 비행 성공"
  },
- "sr_orbital_civilian_astronaut_desc": {
-  "en": "Our first astronaut was a civilian volunteer, inspiring the public and boosting cultural influence.",
-  "ko": "우리의 첫 우주비행사는 민간인 자원자로, 대중에게 영감을 주고 문화적 영향력을 높였습니다."
- },
  "sr_orbital_desc": {
   "en": "We have achieved orbital flight, marking a major step in our space program.",
   "ko": "우리는 궤도 비행에 성공하여 우주 계획의 큰 걸음을 내디뎠습니다."
  },
  "sr_orbital_military_pilot_desc": {
-  "en": "Our first astronaut was a military test pilot, advancing military technology and influence.",
-  "ko": "우리의 첫 우주비행사는 군 시험 비행 조종사로, 군사 기술과 영향력을 진전시켰습니다."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
+  "ko": "우리의 첫 [GetPlayer.GetCustom('te_crew_word')]는 군 시험 비행 조종사로, 군사 기술과 영향력을 진전시켰습니다."
  },
  "sr_orbital_scientist": {
-  "en": "Scientist-Astronaut Pioneer",
-  "ko": "과학자 우주비행사의 개척"
+  "en": "Scientist Pioneer",
+  "ko": "과학자 선구자"
  },
  "sr_orbital_scientist_desc": {
-  "en": "Our first astronaut was a scientist, accelerating research breakthroughs from orbit.",
-  "ko": "우리의 첫 우주비행사는 과학자로, 궤도에서 연구의 돌파구를 앞당겼습니다."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a scientist, accelerating research breakthroughs from orbit.",
+  "ko": "우리의 첫 [GetPlayer.GetCustom('te_crew_word')]는 과학자로, 궤도에서 연구의 돌파구를 앞당겼습니다."
  },
  "sr_orbital_superiority": {
   "en": "Orbital Superiority",
@@ -12572,8 +13192,8 @@
   "ko": "우주 유영 중계"
  },
  "sr_spacewalk_broadcast_desc": {
-  "en": "The whole country watched our astronaut walk in space.",
-  "ko": "온 나라가 우리 우주비행사의 우주 유영을 지켜보았습니다."
+  "en": "The whole country watched our [GetPlayer.GetCustom('te_crew_word')] walk in space.",
+  "ko": "온 나라가 우리 [GetPlayer.GetCustom('te_crew_word')]의 우주 유영을 지켜보았습니다."
  },
  "sr_spacewalk_experiments": {
   "en": "Experiments in Open Space",
@@ -13527,6 +14147,10 @@
   "en": "The new congregations answer to nobody, the government included.",
   "ko": "새 신도회는 정부를 포함해 누구의 지시도 받지 않습니다."
  },
+ "te_cr_hallowed_ground_desc": {
+  "en": "Most of the country has settled into the faith we founded, and the faith holds the land its name comes from.",
+  "ko": "나라의 대부분이 우리가 창시한 신앙에 정착했고, 그 신앙은 이름의 유래가 된 땅을 차지하고 있습니다."
+ },
  "te_cr_hierarchy_spurned_desc": {
   "en": "The senior clergy offered us terms and we turned them down.",
   "ko": "고위 성직자가 조건을 제시했으나 우리는 거절했습니다."
@@ -13606,6 +14230,10 @@
  "te_cr_revelation_doubted_desc": {
   "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
   "ko": "우리 통치자가 계시를 주장하지만 나라의 상당수는 아직 믿지 않습니다."
+ },
+ "te_cr_royal_supremacy_desc": {
+  "en": "The crown is the head of the church, and the title passes to the heir with it.",
+  "ko": "국왕이 교회의 수장이며, 그 칭호는 왕위와 함께 후계자에게 넘어갑니다."
  },
  "te_cr_second_vision_desc": {
   "en": "Many people think this ruler’s second vision came when the government needed one.",
@@ -14259,6 +14887,10 @@
   "en": "The artists living here fill our theaters, galleries and bookshops.",
   "ko": "이곳에 사는 예술가들이 극장, 화랑, 서점을 채웁니다."
  },
+ "te_lum_astronauts": {
+  "en": "Resident Astronauts",
+  "ko": "거주 우주비행사"
+ },
  "te_lum_find": {
   "en": "Find Talent Abroad",
   "ko": "해외 인재 찾기"
@@ -14287,6 +14919,10 @@
   "en": "Living Here",
   "ko": "국내 거주"
  },
+ "te_lum_pioneers": {
+  "en": "Resident Pioneers",
+  "ko": "거주 선구자"
+ },
  "te_lum_scientists": {
   "en": "Resident Scientists",
   "ko": "국내 과학자"
@@ -14294,6 +14930,10 @@
  "te_lum_scientists_desc": {
   "en": "The scientists living here teach, publish and draw students.",
   "ko": "이곳에 사는 과학자들이 가르치고, 논문을 내고, 학생을 끌어모읍니다."
+ },
+ "te_lum_stand_absent_desc": {
+  "en": "The hosts' best athlete stayed at home.",
+  "ko": "개최국 최고의 운동선수가 나오지 않았습니다."
  },
  "te_lum_stand_backed_desc": {
   "en": "A famous scientist has the government's backing in asking for the bomb.",
@@ -14306,6 +14946,10 @@
  "te_lum_stand_endorsed_desc": {
   "en": "A scientist who speaks for this movement holds an official post.",
   "ko": "이 운동을 대변하는 과학자가 공직에 있습니다."
+ },
+ "te_lum_stand_excused_desc": {
+  "en": "A star was excused from the draft.",
+  "ko": "스타가 징집에서 면제되었습니다."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -14326,6 +14970,18 @@
  "te_lum_stand_respected_desc": {
   "en": "Someone admired for their work speaks for this movement.",
   "ko": "업적으로 존경받는 누군가가 이 운동을 대변합니다."
+ },
+ "te_lum_stand_tour_desc": {
+  "en": "A star performs for the troops.",
+  "ko": "스타가 장병들을 위해 공연합니다."
+ },
+ "te_lum_stars": {
+  "en": "Resident Stars",
+  "ko": "거주 스타"
+ },
+ "te_lum_stars_desc": {
+  "en": "The film stars, singers and athletes who live here are known abroad.",
+  "ko": "이곳에 사는 영화 스타, 가수, 운동선수는 해외에도 이름이 알려져 있습니다."
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",

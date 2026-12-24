@@ -1023,6 +1023,22 @@
   "en": "The powerful govern as peers, and aristocrats and capitalists hold more of the country's political strength.",
   "ja": "有力者が対等な立場で統治し、貴族と資本家が国の政治力をより多く握る。"
  },
+ "amendment_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ja": "元老院共和国"
+ },
+ "amendment_collective_senatorial_republic_desc": {
+  "en": "The great families govern through a senate in Rome, with the army's officers beside them. It stands while the country holds Lazio and keeps its revived Latin.",
+  "ja": "名門の一族がローマの元老院を通じて統治し、軍の士官がその傍らに立つ。国がラツィオを保持し、復興したラテン語を守っている間は存続する。"
+ },
+ "amendment_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ja": "晴朗なる共和国"
+ },
+ "amendment_collective_serene_republic_desc": {
+  "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
+  "ja": "商家が対等な立場で統治し、自ら選んだ首長を厳しく監視する。首都がヴェネツィアであるか、レベル5の商務省を持つ港である間は存続する。"
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "ja": "社会奉仕による代替"
@@ -1126,6 +1142,10 @@
  "amendment_langreform_national_focus_desc": {
   "en": "The state language reform concentrates all resources on promoting the national language, accelerating [concept_assimilation] but fueling minority resentment.",
   "ja": "国家の言語改革は、すべての資源を国語の普及に集中させ、[concept_assimilation]を加速させるが、少数派の反発を招く。"
+ },
+ "amendment_langreform_national_script_desc": {
+  "en": "The language is written in a new script that a child can learn in a season. The old books must be printed again, and the clergy resent it.",
+  "ja": "言語は、子供が一季節で覚えられる新しい文字で記される。古い書物は刷り直さなければならず、聖職者はそれに憤っている。"
  },
  "amendment_langreform_powerful_academy_desc": {
   "en": "A powerful state language academy has been established with authority to regulate terminology, grammar, and orthography.",
@@ -1603,6 +1623,14 @@
   "en": "Applies the effects of the Asset Relief Program banking policy.",
   "ja": "資産救済プログラム銀行政策の効果を適用する。"
  },
+ "banking_auto_label": {
+  "en": "Interventions",
+  "ja": "介入措置"
+ },
+ "banking_auto_tt": {
+  "en": "#header Interventions#!\\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours.",
+  "ja": "#header 介入措置#!\\nこれが#b 自動#!の間、我が国の役人はAIの国と同じように介入措置を選びます。毎月、1つの手段を、国庫の資金を含む通常の費用で有効または無効に切り替えることがあります。我々が自分で有効にした手段を解除することもあります。その間、規制当局は何もしません。金融政策とイベントの選択は引き続き我々が行います。"
+ },
  "banking_bail_in_regime_desc": {
   "en": "Applies the effects of the Bail-in Regime banking policy.",
   "ja": "ベイルイン制度の銀行政策の効果を適用する。"
@@ -2036,12 +2064,12 @@
   "ja": "外国の思想に対する開放性が知的交流を刺激し、研究を加速させている。"
  },
  "ch_cultural_institute_action_action_notification_break_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]にある文化機関を閉鎖しました。"
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]にある[INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]を閉鎖しました。"
  },
  "ch_cultural_institute_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]に文化機関を開設しました。"
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ja": "[INITIATOR_COUNTRY.GetName]は、[TARGET_COUNTRY.GetName]に[INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]を開設しました。"
  },
  "ch_cultural_institute_action_desc": {
   "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
@@ -2423,6 +2451,10 @@
   "en": "The running cost of funding kindred organizations abroad.",
   "ja": "国外の同志組織に資金を提供するための運営費。"
  },
+ "ch_spv_laureates": {
+  "en": "Home of Laureates",
+  "ja": "受賞者の祖国"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "ja": "国家プロパガンダ"
@@ -2511,9 +2543,17 @@
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "ja": "芸術の[concept_te_luminary]です。住んでいる国の$building_group_bg_arts_throughput_add$を高めます。"
  },
+ "character_role_te_pioneer_desc": {
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
+  "ja": "探検、飛行、宇宙ミッションなどの偉業によって生まれた[concept_te_luminary]。住んでいる国の[concept_prestige]を高め、その名声は10年かけて薄れていく。"
+ },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
   "ja": "科学の[concept_te_luminary]です。住んでいる国の$country_tech_research_speed_mult$を高めます。"
+ },
+ "character_role_te_star_desc": {
+  "en": "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in.",
+  "ja": "映画、音楽、スポーツの[concept_te_luminary]。住んでいる国の$country_mass_migration_attraction_mult$と$country_cultural_pull_mult$を高める。"
  },
  "cheaty": {
   "en": "Debug Boost",
@@ -3883,13 +3923,21 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "ja": "我々の州は、首都と陸続きでつながっていない場合、首都からの分断の状態にあります。我々の直接の従属国、宗主国、およびその宗主国の他の直接の従属国の州は、ここでは我々の陸地として数えられます。[concept_strait]がつなぐのは、両方の州が我々の主要文化の[concept_homeland]である場合に限られます。\\nさらに2つの許容によって、より多くの州がつながります。島、つまり陸の国境を持たない州は、我々のつながった陸地と海域ノードを共有していればつながります。また、他国の州が、その州と我々のつながった陸地の間に挟まっている場合にもつながります。各許容がどこまで及ぶかは、その州の人々が我々とどれだけ近いかによって決まります。\\n• 近い：人々が、我々と[Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')]または[Concept('concept_language_trait','$concept_language_trait_short|q$')]の特性を共有している。島はどの地域でもつながり、この方法でつながった別の島からもつながる。間に最大2つの州が挟まっていてもよい。\\n• 関連：人々が、我々と系統または言語の[Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')]を共有している。島はどの地域でもつながる。間に挟まってよい州は1つ。\\n• 遠い：人々が、我々と特性も特性グループも共有していない。島は、我々の首都の戦略的重要地域でのみつながる。間に州が挟まってはならない。\\n州は、人口の#v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#!を超える文化のうち、最も近くない文化と同じだけ近いと数えられます。そのような文化がない州は、遠いと数えられます。"
  },
+ "concept_skilled_public": {
+  "en": "Skilled Public",
+  "ja": "技能豊かな国民"
+ },
+ "concept_skilled_public_desc": {
+  "en": "A public is skilled when most people share a skill, whatever their jobs. Each of the six [concept_skills] then gives the country one bonus.\\n\\nThe bonus starts where a state's skill passes 1 and is full at 4. The country gets the average over its states, weighted by their workforce. A state above 4 counts no more than one at 4, so a few brilliant cities can't stand in for the rest.\\n\\nThe bonuses change once a year, with the census, and only under the Demographics rule's Full setting.",
+  "ja": "国民の大半が、職業にかかわらず、ある技能を分かち持っているとき、その国民は技能豊かな国民です。6つの[concept_skills]はそれぞれ、国に1つの恩恵をもたらします。\\n\\n恩恵は州の技能が1を超えると始まり、4で最大になります。国が得るのは、各州の値を労働力で加重平均したものです。4を超える州も4と同じ扱いのため、少数の優れた都市が他の地域の分を補うことはできません。\\n\\n恩恵は年に1回、国勢調査とともに変わり、人口動態のゲームルールが「フル」設定の場合にのみ適用されます。"
+ },
  "concept_skills": {
   "en": "Skills",
   "ja": "技能"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
-  "ja": "技能は、州の人々が何をする方法を知っているかを測るものです。国勢調査は6つを記録します：人文、科学、機械、手工芸、商業、指揮。技能1は、受容され、読み書きができ、暮らしに余裕のある人々が普通の仕事で到達する水準です。\\n\\n識字率と財力が、各技能の向かう水準を定めます。学校と省庁はそれを引き上げます。人は主に働き始める前に学ぶため、技能は毎年その水準へ少しずつしか近づきません。\\n\\n技能を持つ人々も移動します。他の州や国へ去る人は、技能も持っていきます。\\n\\n州の技能によって、職業ごとの[concept_trained_workforce]が決まります。"
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "ja": "技能は、州の人々が何をする方法を知っているかを測るものです。国勢調査は6つを記録します：人文、科学、機械、手工芸、商業、指揮。受容され、読み書きができ、暮らしに余裕のある人々は、普通の仕事で、そのほとんどがおよそ1に達します。\\n\\n識字率と財力が、各技能の向かう水準を定めます。学校と省庁はそれを引き上げます。人は主に働き始める前に学ぶため、技能は毎年その水準へ少しずつしか近づきません。\\n\\n技能を持つ人々も移動します。他の州や国へ去る人は、技能も持っていきます。\\n\\n州の技能によって、職業ごとの[concept_trained_workforce]が決まります。大半の人々が分かち持つ技能は、国に[concept_skilled_public]の恩恵ももたらします。"
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4176,16 +4224,16 @@
   "ja": "建設キューは、毎週、キューに入れたレベルごとに、最大でその1週間分の最大進捗までしか使えません。政府の購入と民間投資家の購入は、それぞれ自分のキューの上限に抑えられるため、それ以上に買っても追加の費用はかからず、建設が一時停止中は何も購入されません。"
  },
  "concept_te_lum_appeal_desc": {
-  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
-  "ja": "魅力は、ある国が一人の[concept_te_luminary]にどれだけ合っているかを示す、0から100までの値です。初期値は40です。\\n\\n次のものが値を高めます：その分野での国の強さ、高い平均[concept_sol]、共通の言語、現在住んでいる国とのつながり。その文化への受容の低さ、言論の自由の制限、戦争は値を下げます。\\n\\n[concept_te_world_prize]を受賞すると、他のすべての国の受賞者に対する魅力が上がります。\\n\\n巨匠はときに公の立場を表明します。住んでいる国がどう応じたかは、10年間記憶されます。\\n\\n移住法のために入国できない国に、心が引かれることはありません。"
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "ja": "魅力は、ある国が一人の[concept_te_luminary]にどれだけ合っているかを示す、0から100までの値です。初期値は40です。\\n\\n次のものが値を高めます：その分野での国の強さ、高い平均[concept_sol]、共通の言語、現在住んでいる国とのつながり。その文化への受容の低さ、言論の自由の制限、戦争は値を下げます。\\n\\nスターの場合は、分野と[concept_sol]の比重が大きく、言論の自由の比重は小さくなります。$law_proportional_taxation$と$law_graduated_taxation$はスターを遠ざけます。先駆者の場合は、本国とのつながりが2倍に数えられ、比べる分野はありません。\\n\\n[concept_te_world_prize]を受賞すると、他のすべての国の受賞者に対する魅力が上がります。\\n\\n巨匠はときに公の立場を表明します。住んでいる国がどう応じたかは、10年間記憶されます。\\n\\n移住法のために入国できない国に、心が引かれることはありません。"
  },
  "concept_te_luminary": {
   "en": "Luminary",
   "ja": "巨匠"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "ja": "巨匠とは、名を成した科学者または芸術家です。科学者は住んでいる国の$country_tech_research_speed_mult$を#P +5%#!、芸術家は$building_group_bg_arts_throughput_add$を#P +5%#!高めます。[concept_te_world_prize]を受賞すると、この効果は2倍になります。\\n\\n巨匠は、良い学校のある国ほど多く現れます。他国の[concept_te_lum_appeal]が自国を1年間上回り続けると、巨匠は国外へ移ります。ある国に来て最初の2年間は、去り始めることはありません。Timeline Extendedウィンドウの国家タブに、我が国の巨匠と、引き留めるための手立てが一覧表示されます。"
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "ja": "巨匠とは、名を成した科学者、芸術家、スター、または先駆者です。科学者は住んでいる国の$country_tech_research_speed_mult$を#P +5%#!、芸術家は$building_group_bg_arts_throughput_add$を#P +5%#!高めます。[concept_te_world_prize]を受賞すると、この効果は2倍になります。スターは$country_mass_migration_attraction_mult$を#P +3%#!、$country_cultural_pull_mult$を#P +3%#!高めます。先駆者は[concept_prestige]を#P +5%#!高め、この効果は10年かけて#P +1%#!まで薄れます。宇宙飛行士はさらに$country_space_race_progress_mult$を#P +3%#!高めます。\\n\\n科学者と芸術家は、良い学校のある国ほど多く現れます。映画スター、歌手、アスリートは、国が$film$を得ると現れるようになり、暮らし向きの良い人が多いほど多く現れます。アスリートは10年後に引退します。探検、飛行、有人の宇宙ミッションといった偉業は先駆者を生みます。他国の[concept_te_lum_appeal]が自国を1年間上回り続けると、巨匠は国外へ移ります。ある国に来て最初の2年間は、去り始めることはありません。Timeline Extendedウィンドウの国家タブに、我が国の巨匠と、引き留めるための手立てが一覧表示されます。"
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -7443,6 +7491,30 @@
   "en": "A closed council of the powerful governs as equals. Its Syndic presides over its sittings but commands no one.",
   "ja": "有力者からなる閉鎖的な評議会が、対等な立場で統治します。その議長は会議を主宰しますが、誰も指揮しません。"
  },
+ "gov_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ja": "元老院共和国"
+ },
+ "gov_collective_senatorial_republic_desc": {
+  "en": "The great families sit in a senate in Rome and debate in Latin. The Consul leads the government on their behalf.",
+  "ja": "名門の一族がローマの元老院に座し、ラテン語で論じ合います。執政官が彼らに代わって政府を率います。"
+ },
+ "gov_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ja": "晴朗なる共和国"
+ },
+ "gov_collective_serene_republic_desc": {
+  "en": "The port's merchant houses govern as peers. The First Syndic they elect answers to them for every decision.",
+  "ja": "港の商家が対等な立場で統治します。彼らが選ぶ首席シンディクは、あらゆる決定について彼らに責任を負います。"
+ },
+ "gov_collective_serene_republic_venice": {
+  "en": "Serene Republic",
+  "ja": "晴朗なる共和国"
+ },
+ "gov_collective_serene_republic_venice_desc": {
+  "en": "The merchant houses of Venice elect a Doge, whose every letter their councils may open.",
+  "ja": "ヴェネツィアの商家はドージェを選び、その手紙は一通残らず評議会が開封できます。"
+ },
  "gov_corporate_state_autocracy_desc": {
   "en": "An authoritarian regime where the state is governed with the direct influence of a powerful corporate elite. The autocrat and corporate leaders work closely, with the autocrat wielding ultimate power while relying on corporations to maintain economic control and enforce social order.",
   "ja": "国家が強力な企業エリートの直接的な影響下で統治される権威主義体制です。独裁者と企業の指導者は緊密に協力し、独裁者が最高権力を握りつつ、経済の支配と社会秩序の維持を企業に頼ります。"
@@ -7502,6 +7574,14 @@
  "gov_te_byz_social_basileia_fascist_desc": {
   "en": "$gov_social_monarchy_fascist_desc1$ A [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] or [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] is Head of State, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
   "ja": "$gov_social_monarchy_fascist_desc1$[Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')]または[Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')]が元首です。$gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_machine_oracle_desc": {
+  "en": "The algorithm governs and the clergy tend it. The Oracle reads out its decisions, and the faithful take them as holy.",
+  "ja": "アルゴリズムが統治し、聖職者がそれに仕えます。神託官がその決定を読み上げ、信徒はそれを神聖なものとして受け取ります。"
+ },
+ "gov_te_machine_oracle_republic_desc": {
+  "en": "The algorithm governs a republic that worships it. The elected Oracle reads out its decisions to the faithful.",
+  "ja": "アルゴリズムが、自らを崇める共和国を統治します。選ばれた神託官が、その決定を信徒に読み上げます。"
  },
  "government_systems_breached_modifier_desc": {
   "en": "Hackers have broken into government systems and published what they found, an embarrassment no response can undo.",
@@ -10320,8 +10400,8 @@
   "ja": "[SOURCE_COUNTRY.GetNameNoFormatting]にいる[TARGET_COUNTRY.GetAdjectiveNoFormatting]文化の人口が[TARGET_COUNTRY.GetNameNoFormatting]に移される"
  },
  "population_transfer_desc": {
-  "en": "An agreement to transfer all primary culture populations of one country currently residing in another back to their [concept_homeland], dispersed among existing states.",
-  "ja": "ある国の主要文化の人口のうち、現在他国に居住しているすべてを[concept_homeland]に戻し、既存の州に分散させる協定。"
+  "en": "An agreement to transfer some or all of one country's primary culture populations currently residing in another back to their [concept_homeland], dispersed among existing states.",
+  "ja": "ある国の主要文化の人口のうち、現在他国に居住している者の一部または全部を[concept_homeland]に戻し、既存の州に分散させる協定。"
  },
  "population_transfer_disruption": {
   "en": "Population Transfer Disruption",
@@ -10332,8 +10412,8 @@
   "ja": "住民移送協定に基づく大規模な人の移動が、行政能力を圧迫し、住民を動揺させた。"
  },
  "population_transfer_effects_desc": {
-  "en": "• Moves every pop of the target country's primary cultures from the source country to the target country, however well accepted it is there.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
-  "ja": "• 対象国の主要文化のPOPを、受け入れ状況にかかわらず、すべて移送元の国から対象国に移す。\\n• 両国の主要文化である文化は除外される。\\n• 両国は、移動した人口の割合に応じて、5年間かけて減衰する混乱を受ける。[concept_bureaucracy]と[concept_legitimacy]が低下し、征服による[Concept('concept_radical', '急進派')]が増える。\\n• 条約の批准時に実行される一度限りの効果。"
+  "en": "• Moves pops of the target country's primary cultures from the source country to the target country, however well accepted they are there. The treaty sets the share, from #v 10%#! to #v 100%#!.\\n• Moves at most as many people as already live in the target country.\\n• If not everyone goes, each pop sends the same share and slaves stay.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
+  "ja": "• 対象国の主要文化のPOPを、受け入れ状況にかかわらず、移送元の国から対象国に移す。割合は条約で定め、#v 10%#!から#v 100%#!まで。\\n• 移す人数は、対象国にすでに住んでいる人数が上限。\\n• 全員が移らない場合は、各POPが同じ割合を送り出し、奴隷は残る。\\n• 両国の主要文化である文化は除外される。\\n• 両国は、移動した人口の割合に応じて、5年間かけて減衰する混乱を受ける。[concept_bureaucracy]と[concept_legitimacy]が低下し、征服による[Concept('concept_radical', '急進派')]が増える。\\n• 条約の批准時に実行される一度限りの効果。"
  },
  "population_transfer_neglect_modifier_desc": {
   "en": "Transferred populations have been left to fend for themselves, breeding resentment.",
@@ -11491,6 +11571,550 @@
   "en": "Slavic Union",
   "ja": "スラヴ連合"
  },
+ "sn_te_akula": {
+  "en": "Akula",
+  "ja": "アクラ"
+ },
+ "sn_te_alsace": {
+  "en": "Alsace",
+  "ja": "アルザス"
+ },
+ "sn_te_amazonas": {
+  "en": "Amazonas",
+  "ja": "アマゾナス"
+ },
+ "sn_te_ambush": {
+  "en": "Ambush",
+  "ja": "アンブッシュ"
+ },
+ "sn_te_amethyste": {
+  "en": "Améthyste",
+  "ja": "アメティスト"
+ },
+ "sn_te_anhui": {
+  "en": "Anhui",
+  "ja": "安徽"
+ },
+ "sn_te_argonauta": {
+  "en": "Argonauta",
+  "ja": "アルゴナウタ"
+ },
+ "sn_te_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "ja": "アルハンゲリスク"
+ },
+ "sn_te_arromanches": {
+  "en": "Arromanches",
+  "ja": "アロマンシュ"
+ },
+ "sn_te_artful": {
+  "en": "Artful",
+  "ja": "アートフル"
+ },
+ "sn_te_astute": {
+  "en": "Astute",
+  "ja": "アスチュート"
+ },
+ "sn_te_atlantico": {
+  "en": "Atlântico",
+  "ja": "アトランチコ"
+ },
+ "sn_te_bahia": {
+  "en": "Bahia",
+  "ja": "バイーア"
+ },
+ "sn_te_baku": {
+  "en": "Baku",
+  "ja": "バクー"
+ },
+ "sn_te_barb": {
+  "en": "Barb",
+  "ja": "バーブ"
+ },
+ "sn_te_barbarigo": {
+  "en": "Barbarigo",
+  "ja": "バルバリーゴ"
+ },
+ "sn_te_barracuda": {
+  "en": "Barracuda",
+  "ja": "バラクーダ"
+ },
+ "sn_te_bars": {
+  "en": "Bars",
+  "ja": "バルス"
+ },
+ "sn_te_bearn": {
+  "en": "Béarn",
+  "ja": "ベアルン"
+ },
+ "sn_te_bennington": {
+  "en": "Bennington",
+  "ja": "ベニントン"
+ },
+ "sn_te_bismarck": {
+  "en": "Bismarck",
+  "ja": "ビスマルク"
+ },
+ "sn_te_bourgogne": {
+  "en": "Bourgogne",
+  "ja": "ブルゴーニュ"
+ },
+ "sn_te_bretagne": {
+  "en": "Bretagne",
+  "ja": "ブルターニュ"
+ },
+ "sn_te_bulwark": {
+  "en": "Bulwark",
+  "ja": "ブルワーク"
+ },
+ "sn_te_casabianca": {
+  "en": "Casabianca",
+  "ja": "カサビアンカ"
+ },
+ "sn_te_charlemagne": {
+  "en": "Charlemagne",
+  "ja": "シャルルマーニュ"
+ },
+ "sn_te_colbert": {
+  "en": "Colbert",
+  "ja": "コルベール"
+ },
+ "sn_te_dandolo": {
+  "en": "Dandolo",
+  "ja": "ダンドロ"
+ },
+ "sn_te_dauphin": {
+  "en": "Dauphin",
+  "ja": "ドーファン"
+ },
+ "sn_te_dedalo": {
+  "en": "Dédalo",
+  "ja": "デダロ"
+ },
+ "sn_te_dixmude": {
+  "en": "Dixmude",
+  "ja": "ディクスミュード"
+ },
+ "sn_te_dunkerque": {
+  "en": "Dunkerque",
+  "ja": "ダンケルク"
+ },
+ "sn_te_elbe": {
+  "en": "Elbe",
+  "ja": "エルベ"
+ },
+ "sn_te_emeraude": {
+  "en": "Émeraude",
+  "ja": "エムロード"
+ },
+ "sn_te_foca": {
+  "en": "Foca",
+  "ja": "フォカ"
+ },
+ "sn_te_fujian": {
+  "en": "Fujian",
+  "ja": "福建"
+ },
+ "sn_te_gato": {
+  "en": "Gato",
+  "ja": "ガトー"
+ },
+ "sn_te_gepard": {
+  "en": "Gepard",
+  "ja": "ゲパルト"
+ },
+ "sn_te_germania": {
+  "en": "Germania",
+  "ja": "ゲルマニア"
+ },
+ "sn_te_glory": {
+  "en": "Glory",
+  "ja": "グローリー"
+ },
+ "sn_te_grayling": {
+  "en": "Grayling",
+  "ja": "グレイリング"
+ },
+ "sn_te_guangdong": {
+  "en": "Guangdong",
+  "ja": "広東"
+ },
+ "sn_te_guangxi": {
+  "en": "Guangxi",
+  "ja": "広西"
+ },
+ "sn_te_hakuryu": {
+  "en": "Hakuryū",
+  "ja": "はくりゅう"
+ },
+ "sn_te_halibut": {
+  "en": "Halibut",
+  "ja": "ハリバット"
+ },
+ "sn_te_hancock": {
+  "en": "Hancock",
+  "ja": "ハンコック"
+ },
+ "sn_te_hebei": {
+  "en": "Hebei",
+  "ja": "河北"
+ },
+ "sn_te_henan": {
+  "en": "Henan",
+  "ja": "河南"
+ },
+ "sn_te_hubei": {
+  "en": "Hubei",
+  "ja": "湖北"
+ },
+ "sn_te_hunan": {
+  "en": "Hunan",
+  "ja": "湖南"
+ },
+ "sn_te_indomitable": {
+  "en": "Indomitable",
+  "ja": "インドミタブル"
+ },
+ "sn_te_isoshio": {
+  "en": "Isoshio",
+  "ja": "いそしお"
+ },
+ "sn_te_jade": {
+  "en": "Jade",
+  "ja": "ジャード"
+ },
+ "sn_te_jalea": {
+  "en": "Jalea",
+  "ja": "ヤレア"
+ },
+ "sn_te_jiangsu": {
+  "en": "Jiangsu",
+  "ja": "江蘇"
+ },
+ "sn_te_jinryu": {
+  "en": "Jinryū",
+  "ja": "じんりゅう"
+ },
+ "sn_te_karp": {
+  "en": "Karp",
+  "ja": "カルプ"
+ },
+ "sn_te_kenryu": {
+  "en": "Kenryū",
+  "ja": "けんりゅう"
+ },
+ "sn_te_kiev": {
+  "en": "Kiev",
+  "ja": "キエフ"
+ },
+ "sn_te_kokuryu": {
+  "en": "Kokuryū",
+  "ja": "こくりゅう"
+ },
+ "sn_te_lexington": {
+  "en": "Lexington",
+  "ja": "レキシントン"
+ },
+ "sn_te_liaoning": {
+  "en": "Liaoning",
+  "ja": "遼寧"
+ },
+ "sn_te_makishio": {
+  "en": "Makishio",
+  "ja": "まきしお"
+ },
+ "sn_te_marlin": {
+  "en": "Marlin",
+  "ja": "マーリン"
+ },
+ "sn_te_marsouin": {
+  "en": "Marsouin",
+  "ja": "マルスワン"
+ },
+ "sn_te_minsk": {
+  "en": "Minsk",
+  "ja": "ミンスク"
+ },
+ "sn_te_mocenigo": {
+  "en": "Mocenigo",
+  "ja": "モチェニーゴ"
+ },
+ "sn_te_mochishio": {
+  "en": "Mochishio",
+  "ja": "もちしお"
+ },
+ "sn_te_morosini": {
+  "en": "Morosini",
+  "ja": "モロシニ"
+ },
+ "sn_te_morzh": {
+  "en": "Morzh",
+  "ja": "モルジュ"
+ },
+ "sn_te_moskva": {
+  "en": "Moskva",
+  "ja": "モスクワ"
+ },
+ "sn_te_narushio": {
+  "en": "Narushio",
+  "ja": "なるしお"
+ },
+ "sn_te_narval": {
+  "en": "Narval",
+  "ja": "ナルヴァル"
+ },
+ "sn_te_narvalo": {
+  "en": "Narvalo",
+  "ja": "ナルヴァーロ"
+ },
+ "sn_te_normandie": {
+  "en": "Normandie",
+  "ja": "ノルマンディー"
+ },
+ "sn_te_novorossiysk": {
+  "en": "Novorossiysk",
+  "ja": "ノヴォロシースク"
+ },
+ "sn_te_oriskany": {
+  "en": "Oriskany",
+  "ja": "オリスカニー"
+ },
+ "sn_te_oryu": {
+  "en": "Ōryū",
+  "ja": "おうりゅう"
+ },
+ "sn_te_osetr": {
+  "en": "Osetr",
+  "ja": "オショートル"
+ },
+ "sn_te_otaria": {
+  "en": "Otaria",
+  "ja": "オタリア"
+ },
+ "sn_te_pargo": {
+  "en": "Pargo",
+  "ja": "パーゴ"
+ },
+ "sn_te_pelayo": {
+  "en": "Pelayo",
+  "ja": "ペラーヨ"
+ },
+ "sn_te_perle": {
+  "en": "Perle",
+  "ja": "ペルル"
+ },
+ "sn_te_permit": {
+  "en": "Permit",
+  "ja": "パーミット"
+ },
+ "sn_te_pernambuco": {
+  "en": "Pernambuco",
+  "ja": "ペルナンブーコ"
+ },
+ "sn_te_plunger": {
+  "en": "Plunger",
+  "ja": "プランジャー"
+ },
+ "sn_te_potsdam": {
+  "en": "Potsdam",
+  "ja": "ポツダム"
+ },
+ "sn_te_princeton": {
+  "en": "Princeton",
+  "ja": "プリンストン"
+ },
+ "sn_te_provence": {
+  "en": "Provence",
+  "ja": "プロヴァンス"
+ },
+ "sn_te_puma": {
+  "en": "Puma",
+  "ja": "プーマ"
+ },
+ "sn_te_requin": {
+  "en": "Requin",
+  "ja": "ルカン"
+ },
+ "sn_te_riachuelo": {
+  "en": "Riachuelo",
+  "ja": "リアシュエロ"
+ },
+ "sn_te_richelieu": {
+  "en": "Richelieu",
+  "ja": "リシュリュー"
+ },
+ "sn_te_rubis": {
+  "en": "Rubis",
+  "ja": "リュビ"
+ },
+ "sn_te_rys": {
+  "en": "Rys",
+  "ja": "ルィシ"
+ },
+ "sn_te_salpa": {
+  "en": "Salpa",
+  "ja": "サルパ"
+ },
+ "sn_te_saphir": {
+  "en": "Saphir",
+  "ja": "サフィール"
+ },
+ "sn_te_saratoga": {
+  "en": "Saratoga",
+  "ja": "サラトガ"
+ },
+ "sn_te_seiryu": {
+  "en": "Seiryū",
+  "ja": "せいりゅう"
+ },
+ "sn_te_sekiryu": {
+  "en": "Sekiryū",
+  "ja": "せきりゅう"
+ },
+ "sn_te_setoshio": {
+  "en": "Setoshio",
+  "ja": "せとしお"
+ },
+ "sn_te_seydlitz": {
+  "en": "Seydlitz",
+  "ja": "ザイドリッツ"
+ },
+ "sn_te_shandong": {
+  "en": "Shandong",
+  "ja": "山東"
+ },
+ "sn_te_shoryu": {
+  "en": "Shōryū",
+  "ja": "しょうりゅう"
+ },
+ "sn_te_sichuan": {
+  "en": "Sichuan",
+  "ja": "四川"
+ },
+ "sn_te_skipjack": {
+  "en": "Skipjack",
+  "ja": "スキップジャック"
+ },
+ "sn_te_sovereign": {
+  "en": "Sovereign",
+  "ja": "ソヴリン"
+ },
+ "sn_te_squalo": {
+  "en": "Squalo",
+  "ja": "スクアーロ"
+ },
+ "sn_te_sterlyad": {
+  "en": "Sterlyad",
+  "ja": "ステルリャジ"
+ },
+ "sn_te_takashio": {
+  "en": "Takashio",
+  "ja": "たかしお"
+ },
+ "sn_te_talent": {
+  "en": "Talent",
+  "ja": "タレント"
+ },
+ "sn_te_tang": {
+  "en": "Tang",
+  "ja": "タング"
+ },
+ "sn_te_tautog": {
+  "en": "Tautog",
+  "ja": "トートグ"
+ },
+ "sn_te_tbilisi": {
+  "en": "Tbilisi",
+  "ja": "トビリシ"
+ },
+ "sn_te_thresher": {
+  "en": "Thresher",
+  "ja": "スレッシャー"
+ },
+ "sn_te_ticonderoga": {
+  "en": "Ticonderoga",
+  "ja": "タイコンデロガ"
+ },
+ "sn_te_tigr": {
+  "en": "Tigr",
+  "ja": "チーグル"
+ },
+ "sn_te_tiradentes": {
+  "en": "Tiradentes",
+  "ja": "チラデンテス"
+ },
+ "sn_te_tireless": {
+  "en": "Tireless",
+  "ja": "タイアレス"
+ },
+ "sn_te_toryu": {
+  "en": "Tōryū",
+  "ja": "とうりゅう"
+ },
+ "sn_te_tricheco": {
+  "en": "Tricheco",
+  "ja": "トリケーコ"
+ },
+ "sn_te_trout": {
+  "en": "Trout",
+  "ja": "トラウト"
+ },
+ "sn_te_uzushio": {
+  "en": "Uzushio",
+  "ja": "うずしお"
+ },
+ "sn_te_varyag": {
+  "en": "Varyag",
+  "ja": "ヴァリャーグ"
+ },
+ "sn_te_velella": {
+  "en": "Velella",
+  "ja": "ヴェレッラ"
+ },
+ "sn_te_vepr": {
+  "en": "Vepr",
+  "ja": "ヴェープリ"
+ },
+ "sn_te_vladivostok": {
+  "en": "Vladivostok",
+  "ja": "ウラジオストク"
+ },
+ "sn_te_volk": {
+  "en": "Volk",
+  "ja": "ヴォルク"
+ },
+ "sn_te_wahoo": {
+  "en": "Wahoo",
+  "ja": "ワフー"
+ },
+ "sn_te_wasp": {
+  "en": "Wasp",
+  "ja": "ワスプ"
+ },
+ "sn_te_weser": {
+  "en": "Weser",
+  "ja": "ヴェーザー"
+ },
+ "sn_te_yaeshio": {
+  "en": "Yaeshio",
+  "ja": "やえしお"
+ },
+ "sn_te_yorktown": {
+  "en": "Yorktown",
+  "ja": "ヨークタウン"
+ },
+ "sn_te_yunnan": {
+  "en": "Yunnan",
+  "ja": "雲南"
+ },
+ "sn_te_zhejiang": {
+  "en": "Zhejiang",
+  "ja": "浙江"
+ },
+ "sn_te_zuiryu": {
+  "en": "Zuiryū",
+  "ja": "ずいりゅう"
+ },
  "social_media_regulation_modifier_desc": {
   "en": "Social media regulation reduces youth mental health harm.",
   "ja": "ソーシャルメディアの規制は、若者の心の健康への害を減らす。"
@@ -12260,8 +12884,8 @@
   "ja": "火星着陸の達成"
  },
  "sr_mars_landing_desc": {
-  "en": "Our astronauts have set foot on Mars: humanity's reach now extends to another planet.",
-  "ja": "我々の宇宙飛行士が火星に降り立った。人類の到達範囲は別の惑星に及んだ。"
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have set foot on Mars: humanity's reach now extends to another planet.",
+  "ja": "我々の[GetPlayer.GetCustom('te_crew_word_plural')]が火星に降り立った。人類の到達範囲は別の惑星に及んだ。"
  },
  "sr_mars_orbital_first_desc": {
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
@@ -12356,8 +12980,8 @@
   "ja": "月面着陸の達成"
  },
  "sr_moon_landing_desc": {
-  "en": "Our astronauts have walked on the Moon.",
-  "ja": "我々の宇宙飛行士が月面を歩いた。"
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
+  "ja": "我々の[GetPlayer.GetCustom('te_crew_word_plural')]が月面を歩いた。"
  },
  "sr_offworld_population": {
   "en": "Off-World Population",
@@ -12371,25 +12995,21 @@
   "en": "Orbital Flight Achieved",
   "ja": "軌道飛行の達成"
  },
- "sr_orbital_civilian_astronaut_desc": {
-  "en": "Our first astronaut was a civilian volunteer, inspiring the public and boosting cultural influence.",
-  "ja": "我々の最初の宇宙飛行士は民間の志願者で、国民を奮い立たせ、文化的影響力を高めた。"
- },
  "sr_orbital_desc": {
   "en": "We have achieved orbital flight, marking a major step in our space program.",
   "ja": "我々は軌道飛行を達成し、宇宙計画で大きな一歩を踏み出した。"
  },
  "sr_orbital_military_pilot_desc": {
-  "en": "Our first astronaut was a military test pilot, advancing military technology and influence.",
-  "ja": "我々の最初の宇宙飛行士は軍のテストパイロットで、軍事技術と影響力を前進させた。"
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
+  "ja": "我々の最初の[GetPlayer.GetCustom('te_crew_word')]は軍のテストパイロットで、軍事技術と影響力を前進させた。"
  },
  "sr_orbital_scientist": {
-  "en": "Scientist-Astronaut Pioneer",
-  "ja": "科学者宇宙飛行士の先駆者"
+  "en": "Scientist Pioneer",
+  "ja": "科学者の先駆者"
  },
  "sr_orbital_scientist_desc": {
-  "en": "Our first astronaut was a scientist, accelerating research breakthroughs from orbit.",
-  "ja": "我々の最初の宇宙飛行士は科学者で、軌道上から研究の躍進を加速させた。"
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a scientist, accelerating research breakthroughs from orbit.",
+  "ja": "我々の最初の[GetPlayer.GetCustom('te_crew_word')]は科学者で、軌道上から研究の躍進を加速させた。"
  },
  "sr_orbital_superiority": {
   "en": "Orbital Superiority",
@@ -12572,8 +13192,8 @@
   "ja": "宇宙遊泳の中継"
  },
  "sr_spacewalk_broadcast_desc": {
-  "en": "The whole country watched our astronaut walk in space.",
-  "ja": "国中が、我が国の宇宙飛行士が宇宙を歩く姿を見守った。"
+  "en": "The whole country watched our [GetPlayer.GetCustom('te_crew_word')] walk in space.",
+  "ja": "国中が、我が国の[GetPlayer.GetCustom('te_crew_word')]が宇宙を歩く姿を見守った。"
  },
  "sr_spacewalk_experiments": {
   "en": "Experiments in Open Space",
@@ -13527,6 +14147,10 @@
   "en": "The new congregations answer to nobody, the government included.",
   "ja": "新しい信徒の集まりは、政府を含め、誰にも従わない。"
  },
+ "te_cr_hallowed_ground_desc": {
+  "en": "Most of the country has settled into the faith we founded, and the faith holds the land its name comes from.",
+  "ja": "国の大部分が我々の興した信仰に落ち着き、その信仰は自らの名の由来となった土地を保持している。"
+ },
  "te_cr_hierarchy_spurned_desc": {
   "en": "The senior clergy offered us terms and we turned them down.",
   "ja": "高位の聖職者たちが条件を提示したが、我々はそれを拒んだ。"
@@ -13606,6 +14230,10 @@
  "te_cr_revelation_doubted_desc": {
   "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
   "ja": "我らが支配者は啓示を受けたと主張しているが、国の多くはまだそれを信じていない。"
+ },
+ "te_cr_royal_supremacy_desc": {
+  "en": "The crown is the head of the church, and the title passes to the heir with it.",
+  "ja": "君主が教会の長であり、その称号は王位とともに後継者に受け継がれる。"
  },
  "te_cr_second_vision_desc": {
   "en": "Many people think this ruler’s second vision came when the government needed one.",
@@ -14259,6 +14887,10 @@
   "en": "The artists living here fill our theaters, galleries and bookshops.",
   "ja": "この国に住む芸術家たちが、劇場、画廊、書店を満たしています。"
  },
+ "te_lum_astronauts": {
+  "en": "Resident Astronauts",
+  "ja": "在住の宇宙飛行士"
+ },
  "te_lum_find": {
   "en": "Find Talent Abroad",
   "ja": "海外で人材を探す"
@@ -14287,6 +14919,10 @@
   "en": "Living Here",
   "ja": "在住者"
  },
+ "te_lum_pioneers": {
+  "en": "Resident Pioneers",
+  "ja": "在住の先駆者"
+ },
  "te_lum_scientists": {
   "en": "Resident Scientists",
   "ja": "在住の科学者"
@@ -14294,6 +14930,10 @@
  "te_lum_scientists_desc": {
   "en": "The scientists living here teach, publish and draw students.",
   "ja": "この国に住む科学者たちが、教え、発表し、学生を引きつけています。"
+ },
+ "te_lum_stand_absent_desc": {
+  "en": "The hosts' best athlete stayed at home.",
+  "ja": "開催国の最高のアスリートは出場しなかった。"
  },
  "te_lum_stand_backed_desc": {
   "en": "A famous scientist has the government's backing in asking for the bomb.",
@@ -14306,6 +14946,10 @@
  "te_lum_stand_endorsed_desc": {
   "en": "A scientist who speaks for this movement holds an official post.",
   "ja": "この運動を代弁する科学者が、公職に就いています。"
+ },
+ "te_lum_stand_excused_desc": {
+  "en": "A star was excused from the draft.",
+  "ja": "スターが徴兵を免除された。"
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -14326,6 +14970,18 @@
  "te_lum_stand_respected_desc": {
   "en": "Someone admired for their work speaks for this movement.",
   "ja": "その仕事を称賛される人物が、この運動を代弁しています。"
+ },
+ "te_lum_stand_tour_desc": {
+  "en": "A star performs for the troops.",
+  "ja": "スターが部隊を慰問する。"
+ },
+ "te_lum_stars": {
+  "en": "Resident Stars",
+  "ja": "在住のスター"
+ },
+ "te_lum_stars_desc": {
+  "en": "The film stars, singers and athletes who live here are known abroad.",
+  "ja": "ここに暮らす映画スター、歌手、アスリートは、国外にも名が知られている。"
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",

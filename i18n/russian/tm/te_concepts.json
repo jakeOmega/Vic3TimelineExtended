@@ -1023,6 +1023,22 @@
   "en": "The powerful govern as peers, and aristocrats and capitalists hold more of the country's political strength.",
   "ru": "Могущественные правят как равные, и аристократы и капиталисты получают больше политической силы в стране."
  },
+ "amendment_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ru": "Сенаторская республика"
+ },
+ "amendment_collective_senatorial_republic_desc": {
+  "en": "The great families govern through a senate in Rome, with the army's officers beside them. It stands while the country holds Lazio and keeps its revived Latin.",
+  "ru": "Великие семьи правят через сенат в Риме, а рядом с ними стоят армейские офицеры. Поправка действует, пока страна удерживает Лацио и сохраняет возрождённую латынь."
+ },
+ "amendment_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ru": "Светлейшая республика"
+ },
+ "amendment_collective_serene_republic_desc": {
+  "en": "The merchant houses govern as peers and watch the head they elect closely. It stands while the capital is Venice, or a port with a Ministry of Commerce at level 5.",
+  "ru": "Купеческие дома правят как равные и пристально следят за главой, которого сами избирают. Поправка действует, пока столица находится в Венеции или в порту с министерством торговли 5-го уровня."
+ },
  "amendment_community_service": {
   "en": "Community Service Alternative",
   "ru": "Общественные работы вместо службы"
@@ -1126,6 +1142,10 @@
  "amendment_langreform_national_focus_desc": {
   "en": "The state language reform concentrates all resources on promoting the national language, accelerating [concept_assimilation] but fueling minority resentment.",
   "ru": "Реформа государственного языка направляет все ресурсы на продвижение национального языка, ускоряя [Concept('concept_assimilation', 'ассимиляцию')], но подпитывая обиды меньшинств."
+ },
+ "amendment_langreform_national_script_desc": {
+  "en": "The language is written in a new script that a child can learn in a season. The old books must be printed again, and the clergy resent it.",
+  "ru": "Язык записывают новой письменностью, которую ребёнок может освоить за один сезон. Старые книги придётся печатать заново, и духовенство этим возмущено."
  },
  "amendment_langreform_powerful_academy_desc": {
   "en": "A powerful state language academy has been established with authority to regulate terminology, grammar, and orthography.",
@@ -1603,6 +1623,14 @@
   "en": "Applies the effects of the Asset Relief Program banking policy.",
   "ru": "Применяет эффекты банковской политики «Программа помощи активам»."
  },
+ "banking_auto_label": {
+  "en": "Interventions",
+  "ru": "Вмешательства"
+ },
+ "banking_auto_tt": {
+  "en": "#header Interventions#!\\nWhile this is on #b Automatic#!, our officials choose the interventions the way an AI country does. Each month they may switch one tool on or off, at its usual cost, including money from the treasury. They may lift a tool that we switched on ourselves. The Regulator does nothing meanwhile. Monetary policy and event choices remain ours.",
+  "ru": "#header Вмешательства#!\\nПока выбрано #b «Автоматически»#!, наши чиновники выбирают вмешательства так, как это делают страны под управлением ИИ. Каждый месяц они могут включить или отключить один инструмент по обычной цене, включая деньги из казны. Они могут отменить и тот инструмент, который мы включили сами. Регулятор тем временем бездействует. Денежная политика и выбор в событиях остаются за нами."
+ },
  "banking_bail_in_regime_desc": {
   "en": "Applies the effects of the Bail-in Regime banking policy.",
   "ru": "Применяет эффекты банковской политики «Режим внутренней рекапитализации»."
@@ -2036,12 +2064,12 @@
   "ru": "Открытость иностранным идеям стимулирует интеллектуальный обмен и ускоряет исследования."
  },
  "ch_cultural_institute_action_action_notification_break_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has closed its Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] закрыла свой культурный институт в стране [TARGET_COUNTRY.GetName]."
+  "en": "[INITIATOR_COUNTRY.GetName] has closed its [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName]: [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] в стране [TARGET_COUNTRY.GetName] закрыт."
  },
  "ch_cultural_institute_action_action_notification_desc": {
-  "en": "[INITIATOR_COUNTRY.GetName] has opened a Cultural Institute in [TARGET_COUNTRY.GetName].",
-  "ru": "Страна [INITIATOR_COUNTRY.GetName] открыла культурный институт в стране [TARGET_COUNTRY.GetName]."
+  "en": "[INITIATOR_COUNTRY.GetName] has opened a [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')] in [TARGET_COUNTRY.GetName].",
+  "ru": "Страна [INITIATOR_COUNTRY.GetName]: в стране [TARGET_COUNTRY.GetName] открыт [INITIATOR_COUNTRY.GetCustom('te_cultural_institute_name')]."
  },
  "ch_cultural_institute_action_desc": {
   "en": "A Cultural Institute is a [concept_diplomatic_action] of the Cultural Hegemony system. It raises our [concept_ch_reach] into the host, adds to our Pull Multiplier, slowly improves relations, and makes our other Soft Power acts there cheaper. It takes [concept_influence] while it stands.",
@@ -2423,6 +2451,10 @@
   "en": "The running cost of funding kindred organizations abroad.",
   "ru": "Текущие расходы на финансирование родственных организаций за рубежом."
  },
+ "ch_spv_laureates": {
+  "en": "Home of Laureates",
+  "ru": "Родина лауреатов"
+ },
  "ch_state_propaganda": {
   "en": "State Propaganda",
   "ru": "Государственная пропаганда"
@@ -2511,9 +2543,17 @@
   "en": "A [concept_te_luminary] of the arts. They raise the $building_group_bg_arts_throughput_add$ of the country they live in.",
   "ru": "[concept_te_luminary] искусства. Повышает показатель «$building_group_bg_arts_throughput_add$» страны, в которой живёт."
  },
+ "character_role_te_pioneer_desc": {
+  "en": "A [concept_te_luminary] made by a great deed: an expedition, a flight or a mission to space. They raise the [concept_prestige] of the country they live in, and their fame fades over ten years.",
+  "ru": "[concept_te_luminary], прославившееся великим свершением: экспедицией, перелётом или космической миссией. Повышает [concept_prestige|l] страны, в которой живёт, а слава угасает за десять лет."
+ },
  "character_role_te_scientist_desc": {
   "en": "A [concept_te_luminary] of the sciences. They raise the $country_tech_research_speed_mult$ of the country they live in.",
   "ru": "[concept_te_luminary] науки. Повышает показатель «$country_tech_research_speed_mult$» страны, в которой живёт."
+ },
+ "character_role_te_star_desc": {
+  "en": "A [concept_te_luminary] of film, music or sport. They raise the $country_mass_migration_attraction_mult$ and the $country_cultural_pull_mult$ of the country they live in.",
+  "ru": "[concept_te_luminary] кино, музыки или спорта. Повышает показатели «$country_mass_migration_attraction_mult$» и «$country_cultural_pull_mult$» страны, в которой живёт."
  },
  "cheaty": {
   "en": "Debug Boost",
@@ -3883,13 +3923,21 @@
   "en": "A state of ours is Separated from the Capital when it is not joined to our capital over land. The states of our direct subjects, our overlord and its other direct subjects count as our land here. A [concept_strait] joins two states only when both are [concept_homeland]s of our primary cultures.\\nTwo allowances join more states. An island, a state with no land border, joins when it shares a Sea Node with our joined land. A state also joins when states of other countries lie between it and our joined land. How far each allowance reaches depends on how close the state's people are to ours:\\n• Close: the people share a [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] or [Concept('concept_language_trait','$concept_language_trait_short|q$')] trait with ours. An island joins in any region, and also from another island joined this way. Up to two states may lie in the way.\\n• Related: the people share a Heritage or Language [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] with ours. An island joins in any region. One state may lie in the way.\\n• Distant: the people share no trait and no Trait Group with ours. An island joins only in our capital's strategic region. No state may lie in the way.\\nA state counts as close as its least close culture over #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! of its people. A state with no such culture counts as distant.",
   "ru": "Наша область оторвана от столицы, если она не соединена с нашей столицей по суше. Области наших прямых зависимых государств, нашего сюзерена и его прочих прямых зависимых государств здесь считаются нашей землёй. [Concept('concept_strait','Пролив')] соединяет две области, только если обе являются [Concept('concept_homeland','историческими родинами')] наших основных культур.\\nЕщё два послабления соединяют больше областей. Остров, то есть область без сухопутной границы, считается соединённым, если делит морской узел с нашей соединённой землёй. Область также считается соединённой, если между ней и нашей соединённой землёй лежат области других стран. Насколько далеко действует каждое послабление, зависит от того, насколько близки жители области к нашим:\\n• Близкие: у людей с нами общая черта — [Concept('concept_heritage_trait','$concept_heritage_trait_short|q$')] или [Concept('concept_language_trait','$concept_language_trait_short|q$')]. Остров соединяется в любом регионе, а также от другого острова, соединённого таким образом. На пути могут лежать до двух областей.\\n• Родственные: у людей с нами общая [Concept('concept_discrimination_trait_group','$concept_discrimination_trait_group_short|q$')] по наследию или по языку. Остров соединяется в любом регионе. На пути может лежать одна область.\\n• Дальние: у людей нет с нами ни общей черты, ни общей группы черт. Остров соединяется только в стратегическом регионе нашей столицы. На пути не может лежать ни одной области.\\nОбласть считается столь близкой, сколь наименее близка её культура, составляющая более #v [GetPlayer.MakeScope.ScriptValue('colonial_state_indigenous_min_share')|%0]#! жителей области. Область без такой культуры считается дальней."
  },
+ "concept_skilled_public": {
+  "en": "Skilled Public",
+  "ru": "Умелое население"
+ },
+ "concept_skilled_public_desc": {
+  "en": "A public is skilled when most people share a skill, whatever their jobs. Each of the six [concept_skills] then gives the country one bonus.\\n\\nThe bonus starts where a state's skill passes 1 and is full at 4. The country gets the average over its states, weighted by their workforce. A state above 4 counts no more than one at 4, so a few brilliant cities can't stand in for the rest.\\n\\nThe bonuses change once a year, with the census, and only under the Demographics rule's Full setting.",
+  "ru": "Население считается умелым, когда большинство людей владеет каким-то навыком, кем бы они ни работали. Тогда каждый из шести [Concept('concept_skills','навыков')] даёт стране один бонус.\\n\\nБонус начинается там, где навык области превышает 1, и достигает полной силы при 4. Страна получает среднее по своим областям, взвешенное по их рабочей силе. Область выше 4 учитывается не больше, чем область с 4, так что несколько блестящих городов не заменят остальные.\\n\\nБонусы меняются раз в год, вместе с переписью населения, и только если правило «Демография» выставлено в режим «Полное»."
+ },
  "concept_skills": {
   "en": "Skills",
   "ru": "Навыки"
  },
  "concept_skills_desc": {
-  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. A skill of 1 is what accepted, literate, comfortable people in ordinary jobs reach.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession.",
-  "ru": "Навыки показывают, что умеют делать жители области. Перепись населения учитывает шесть: словесность, наука, механика, ремёсла, торговля и командование. Навык 1 — это уровень принятых, грамотных, обеспеченных людей на обычной работе.\\n\\nГрамотность и богатство задают уровень, к которому стремится каждый навык. Школы и министерства повышают его. За год навык продвигается к этому уровню лишь немного, потому что люди учатся главным образом до начала работы.\\n\\nКвалифицированные люди также переезжают. Уезжающие в другую область или страну забирают свои навыки с собой.\\n\\nНавыки области определяют её [Concept('concept_trained_workforce','обученную рабочую силу')] для каждой профессии."
+  "en": "Skills measure what a state's people know how to do. The census keeps six: Letters, Science, Mechanics, Crafts, Commerce and Command. Accepted, literate, comfortable people in ordinary jobs reach about 1 in most of them.\\n\\nLiteracy and wealth set the level each skill is heading for. Schools and ministries raise it. A skill moves only a little toward that level each year, because people learn mostly before they start work.\\n\\nSkilled people also move. Those who leave for another state or country take their skills with them.\\n\\nThe skills of a state decide its [concept_trained_workforce] for each profession. Skills that most people share also give the country the bonuses of a [concept_skilled_public].",
+  "ru": "Навыки показывают, что умеют делать жители области. Перепись населения учитывает шесть: словесность, наука, механика, ремёсла, торговля и командование. Принятые, грамотные, обеспеченные люди на обычной работе достигают примерно 1 в большинстве из них.\\n\\nГрамотность и богатство задают уровень, к которому стремится каждый навык. Школы и министерства повышают его. За год навык продвигается к этому уровню лишь немного, потому что люди учатся главным образом до начала работы.\\n\\nКвалифицированные люди также переезжают. Уезжающие в другую область или страну забирают свои навыки с собой.\\n\\nНавыки области определяют её [Concept('concept_trained_workforce','обученную рабочую силу')] для каждой профессии. Навыки, которыми владеет большинство, к тому же дают стране бонусы, которые получает [Concept('concept_skilled_public','умелое население')]."
  },
  "concept_sol_expectations": {
   "en": "Adaptive SoL Expectations",
@@ -4176,16 +4224,16 @@
   "ru": "Каждую неделю очередь строительства может использовать не более максимального недельного прогресса на каждый поставленный в неё уровень. Покупки правительства и частных инвесторов ограничиваются каждая показателем своей очереди, поэтому покупка сверх этого не влечёт лишних расходов, а пока строительство приостановлено, ничего не покупается."
  },
  "concept_te_lum_appeal_desc": {
-  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
-  "ru": "Привлекательность показывает, насколько страна подходит конкретному [Concept('concept_te_luminary','светилу')], от 0 до 100. Начальное значение — 40.\\n\\nЕё повышают: сила страны в его области, высокий средний [concept_sol|l], общий язык и связи со страной, где он живёт. Слабое принятие его культуры, ограничения свободы слова и война снижают её.\\n\\nПолучение [Concept('concept_te_world_prize','Всемирной премии')] повышает привлекательность всех остальных стран для него.\\n\\nИногда светила занимают публичную позицию. Они десять лет помнят, как ответила страна, в которой они живут.\\n\\nСтрана, в которую они не могут въехать по её миграционному закону, их не прельщает."
+  "en": "Appeal is how much a country suits one [concept_te_luminary], from 0 to 100. It starts at 40.\\n\\nThese raise it: the country's strength in their field, a high average [concept_sol], a language they share, and ties to the country they live in. Weak acceptance of their culture, limits on free speech and war lower it.\\n\\nFor a star, their field and the [concept_sol] count for more and free speech for less. $law_proportional_taxation$ and $law_graduated_taxation$ put a star off. For a pioneer, ties to home count double and there is no field to compare.\\n\\nWinning the [concept_te_world_prize] raises every other country's appeal to them.\\n\\nLuminaries sometimes take a public stand. They remember for ten years how the country they live in answered.\\n\\nA country they cannot enter under its migration law does not tempt them.",
+  "ru": "Привлекательность показывает, насколько страна подходит конкретному [Concept('concept_te_luminary','светилу')], от 0 до 100. Начальное значение — 40.\\n\\nЕё повышают: сила страны в его области, высокий средний [concept_sol|l], общий язык и связи со страной, где он живёт. Слабое принятие его культуры, ограничения свободы слова и война снижают её.\\n\\nДля звезды её область и [concept_sol|l] значат больше, а свобода слова — меньше. Законы «$law_proportional_taxation$» и «$law_graduated_taxation$» отталкивают звезду. Для первопроходца связи с родиной считаются вдвойне, а области для сравнения нет.\\n\\nПолучение [Concept('concept_te_world_prize','Всемирной премии')] повышает привлекательность всех остальных стран для него.\\n\\nИногда светила занимают публичную позицию. Они десять лет помнят, как ответила страна, в которой они живут.\\n\\nСтрана, в которую они не могут въехать по её миграционному закону, их не прельщает."
  },
  "concept_te_luminary": {
   "en": "Luminary",
   "ru": "Светило"
  },
  "concept_te_luminary_desc": {
-  "en": "A Luminary is a scientist or an artist who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this.\\n\\nLuminaries appear more often in countries with good schools. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
-  "ru": "Светило — это учёный или деятель искусства, сделавший себе имя. Учёный даёт стране, где живёт, #P +5%#! к показателю «$country_tech_research_speed_mult$», а деятель искусства — #P +5%#! к показателю «$building_group_bg_arts_throughput_add$». Получение [Concept('concept_te_world_prize','Всемирной премии')] удваивает это.\\n\\nСветила чаще появляются в странах с хорошими школами. Светило переезжает за границу, когда [concept_te_lum_appeal|l] другой страны в течение года остаётся выше, чем у нынешней. В первые два года в стране они не собираются уезжать. На вкладке «Нация» окна Timeline Extended перечислены наши светила и то, что могло бы их удержать."
+  "en": "A Luminary is a scientist, an artist, a star or a pioneer who has made their name. A scientist gives #P +5%#! $country_tech_research_speed_mult$ to the country they live in, and an artist #P +5%#! $building_group_bg_arts_throughput_add$. Winning the [concept_te_world_prize] doubles this. A star gives #P +3%#! $country_mass_migration_attraction_mult$ and #P +3%#! $country_cultural_pull_mult$. A pioneer gives #P +5%#! [concept_prestige], which fades to #P +1%#! over ten years, and an astronaut also #P +3%#! $country_space_race_progress_mult$.\\n\\nScientists and artists appear more often in countries with good schools. Film stars, singers and athletes appear once a country has $film$, more often where many people live well. An athlete retires after ten years. A great deed makes a pioneer: an expedition, a flight or a crewed mission to space. A Luminary moves abroad once another country's [concept_te_lum_appeal] stays higher than home's for a year. They do not start to leave in their first two years in a country. The Nation tab of the Timeline Extended window lists ours, and what would keep them.",
+  "ru": "Светило — это учёный, деятель искусства, звезда или первопроходец, сделавший себе имя. Учёный даёт стране, где живёт, #P +5%#! к показателю «$country_tech_research_speed_mult$», а деятель искусства — #P +5%#! к показателю «$building_group_bg_arts_throughput_add$». Получение [Concept('concept_te_world_prize','Всемирной премии')] удваивает это. Звезда даёт #P +3%#! к показателю «$country_mass_migration_attraction_mult$» и #P +3%#! к показателю «$country_cultural_pull_mult$». Первопроходец даёт #P +5%#! [Concept('concept_prestige','престижа')], и за десять лет бонус угасает до #P +1%#!, а астронавт — ещё и #P +3%#! к показателю «$country_space_race_progress_mult$».\\n\\nУчёные и деятели искусства чаще появляются в странах с хорошими школами. Кинозвёзды, певцы и спортсмены появляются, когда в стране изучена технология $film$, и чаще там, где многие живут хорошо. Спортсмен уходит из спорта через десять лет. Первопроходца рождает великое свершение: экспедиция, перелёт или пилотируемый полёт в космос. Светило переезжает за границу, когда [concept_te_lum_appeal|l] другой страны в течение года остаётся выше, чем у нынешней. В первые два года в стране они не собираются уезжать. На вкладке «Нация» окна Timeline Extended перечислены наши светила и то, что могло бы их удержать."
  },
  "concept_te_pa_armed_wing_desc": {
   "en": "An organization's armed wing is its fighters, with a strength from 0 to 100. The wing opens at Armed. A paramilitary's militia opens at Militant instead, and marches in the open.\\n\\nThe wing's strength scales its armed acts, such as sabotage or a street fight. Each act is scaled by the strength divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_div')|0]#!, kept between #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_min')|%0]#! and #v [GetPlayer.MakeScope.ScriptValue('te_pa_orgv_rally_reach_max')|%0]#!.\\n\\nThe wing's ceiling follows these rules:\\n• The ceiling starts at #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_base')|0]#!.\\n• The ceiling moves with the posture.\\n• The ceiling rises by the organization's [Concept('concept_te_pa_militancy','militancy')] divided by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_arm_mil_div')|0]#!.\\n• The ceiling falls by #v [GetPlayer.MakeScope.ScriptValue('te_pa_ceiling_police_step')|0]#! for each level of policing above $law_local_police$.\\n\\nA conviction of the wing's leaders disbands the wing for #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_convict_hold_months')|0]#! months.",
@@ -7443,6 +7491,30 @@
   "en": "A closed council of the powerful governs as equals. Its Syndic presides over its sittings but commands no one.",
   "ru": "Закрытый совет сильных правит на равных. Его синдик председательствует на заседаниях, но никем не командует."
  },
+ "gov_collective_senatorial_republic": {
+  "en": "Senatorial Republic",
+  "ru": "Сенаторская республика"
+ },
+ "gov_collective_senatorial_republic_desc": {
+  "en": "The great families sit in a senate in Rome and debate in Latin. The Consul leads the government on their behalf.",
+  "ru": "Великие семьи заседают в римском сенате и ведут прения на латыни. Консул возглавляет правительство от их имени."
+ },
+ "gov_collective_serene_republic": {
+  "en": "Serene Republic",
+  "ru": "Светлейшая республика"
+ },
+ "gov_collective_serene_republic_desc": {
+  "en": "The port's merchant houses govern as peers. The First Syndic they elect answers to them for every decision.",
+  "ru": "Купеческие дома портового города правят как равные. Избранный ими первый синдик отвечает перед ними за каждое решение."
+ },
+ "gov_collective_serene_republic_venice": {
+  "en": "Serene Republic",
+  "ru": "Светлейшая республика"
+ },
+ "gov_collective_serene_republic_venice_desc": {
+  "en": "The merchant houses of Venice elect a Doge, whose every letter their councils may open.",
+  "ru": "Купеческие дома Венеции избирают дожа, любое письмо которого их советы вправе вскрыть."
+ },
  "gov_corporate_state_autocracy_desc": {
   "en": "An authoritarian regime where the state is governed with the direct influence of a powerful corporate elite. The autocrat and corporate leaders work closely, with the autocrat wielding ultimate power while relying on corporations to maintain economic control and enforce social order.",
   "ru": "Авторитарный режим, при котором государством управляют при непосредственном влиянии могущественной корпоративной элиты. Автократ и корпоративные лидеры тесно сотрудничают: автократ обладает высшей властью, но полагается на корпорации в поддержании экономического контроля и общественного порядка."
@@ -7502,6 +7574,14 @@
  "gov_te_byz_social_basileia_fascist_desc": {
   "en": "$gov_social_monarchy_fascist_desc1$ A [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] or [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')] is Head of State, $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$",
   "ru": "$gov_social_monarchy_fascist_desc1$ Глава государства — [Concept('concept_ruler','$RULER_TITLE_TE_BASILEUS|q$')] или [Concept('concept_ruler','$RULER_TITLE_TE_BASILISSA|q$')], $gov_social_monarchy_fascist_desc2$\\n\\n$TRANSFER_OF_POWER_NAME_DESC$"
+ },
+ "gov_te_machine_oracle_desc": {
+  "en": "The algorithm governs and the clergy tend it. The Oracle reads out its decisions, and the faithful take them as holy.",
+  "ru": "Правит алгоритм, а духовенство его обслуживает. Оракул оглашает его решения, и верующие принимают их как святыню."
+ },
+ "gov_te_machine_oracle_republic_desc": {
+  "en": "The algorithm governs a republic that worships it. The elected Oracle reads out its decisions to the faithful.",
+  "ru": "Алгоритм правит республикой, которая ему поклоняется. Избранный оракул оглашает его решения верующим."
  },
  "government_systems_breached_modifier_desc": {
   "en": "Hackers have broken into government systems and published what they found, an embarrassment no response can undo.",
@@ -10320,8 +10400,8 @@
   "ru": "Население [TARGET_COUNTRY.GetAdjectiveNoFormatting] культуры в стране [SOURCE_COUNTRY.GetNameNoFormatting] будет переселено в страну [TARGET_COUNTRY.GetNameNoFormatting]"
  },
  "population_transfer_desc": {
-  "en": "An agreement to transfer all primary culture populations of one country currently residing in another back to their [concept_homeland], dispersed among existing states.",
-  "ru": "Соглашение о переселении всего населения основных культур одной страны, проживающего сейчас в другой, обратно на их [Concept('concept_homeland','историческую родину')] с расселением по существующим областям."
+  "en": "An agreement to transfer some or all of one country's primary culture populations currently residing in another back to their [concept_homeland], dispersed among existing states.",
+  "ru": "Соглашение о переселении части или всего населения основных культур одной страны, проживающего сейчас в другой, обратно на их [Concept('concept_homeland','историческую родину')] с расселением по существующим областям."
  },
  "population_transfer_disruption": {
   "en": "Population Transfer Disruption",
@@ -10332,8 +10412,8 @@
   "ru": "Массовое перемещение людей по соглашению о переселении перегрузило административные мощности и встревожило население."
  },
  "population_transfer_effects_desc": {
-  "en": "• Moves every pop of the target country's primary cultures from the source country to the target country, however well accepted it is there.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
-  "ru": "• Переселяет все группы населения основных культур целевой страны из страны-источника в целевую страну, как бы хорошо они там ни были приняты.\\n• Культуры, основные для обеих стран, исключаются.\\n• Обе страны терпят затухающие нарушения в течение 5 лет, масштаб которых зависит от доли переселённого населения: снижаются [Concept('concept_bureaucracy','бюрократия')] и [Concept('concept_legitimacy','легитимность')], а от завоевания появляется больше [Concept('concept_radical', 'радикалов')].\\n• Разовый эффект, срабатывающий при ратификации договора."
+  "en": "• Moves pops of the target country's primary cultures from the source country to the target country, however well accepted they are there. The treaty sets the share, from #v 10%#! to #v 100%#!.\\n• Moves at most as many people as already live in the target country.\\n• If not everyone goes, each pop sends the same share and slaves stay.\\n• Cultures that are primary to both countries are excluded.\\n• Both countries suffer a decaying disruption for 5 years, scaled by the share of their population that moved: lower [concept_bureaucracy] and [concept_legitimacy], and more [Concept('concept_radical', 'radicals')] from conquest.\\n• A one-time effect executed upon treaty ratification.",
+  "ru": "• Переселяет группы населения основных культур целевой страны из страны-источника в целевую страну, как бы хорошо они там ни были приняты. Долю задаёт договор: от #v 10%#! до #v 100%#!.\\n• Переселяется не больше людей, чем уже живёт в целевой стране.\\n• Если переезжают не все, каждая группа населения отдаёт одинаковую долю, а рабы остаются.\\n• Культуры, основные для обеих стран, исключаются.\\n• Обе страны терпят затухающие нарушения в течение 5 лет, масштаб которых зависит от доли переселённого населения: снижаются [Concept('concept_bureaucracy','бюрократия')] и [Concept('concept_legitimacy','легитимность')], а от завоевания появляется больше [Concept('concept_radical', 'радикалов')].\\n• Разовый эффект, срабатывающий при ратификации договора."
  },
  "population_transfer_neglect_modifier_desc": {
   "en": "Transferred populations have been left to fend for themselves, breeding resentment.",
@@ -11491,6 +11571,550 @@
   "en": "Slavic Union",
   "ru": "Славянский союз"
  },
+ "sn_te_akula": {
+  "en": "Akula",
+  "ru": "Акула"
+ },
+ "sn_te_alsace": {
+  "en": "Alsace",
+  "ru": "Эльзас"
+ },
+ "sn_te_amazonas": {
+  "en": "Amazonas",
+  "ru": "Амазонас"
+ },
+ "sn_te_ambush": {
+  "en": "Ambush",
+  "ru": "Эмбуш"
+ },
+ "sn_te_amethyste": {
+  "en": "Améthyste",
+  "ru": "Аметист"
+ },
+ "sn_te_anhui": {
+  "en": "Anhui",
+  "ru": "Аньхой"
+ },
+ "sn_te_argonauta": {
+  "en": "Argonauta",
+  "ru": "Аргонаута"
+ },
+ "sn_te_arkhangelsk": {
+  "en": "Arkhangelsk",
+  "ru": "Архангельск"
+ },
+ "sn_te_arromanches": {
+  "en": "Arromanches",
+  "ru": "Арроманш"
+ },
+ "sn_te_artful": {
+  "en": "Artful",
+  "ru": "Артфул"
+ },
+ "sn_te_astute": {
+  "en": "Astute",
+  "ru": "Астьют"
+ },
+ "sn_te_atlantico": {
+  "en": "Atlântico",
+  "ru": "Атлантико"
+ },
+ "sn_te_bahia": {
+  "en": "Bahia",
+  "ru": "Баия"
+ },
+ "sn_te_baku": {
+  "en": "Baku",
+  "ru": "Баку"
+ },
+ "sn_te_barb": {
+  "en": "Barb",
+  "ru": "Барб"
+ },
+ "sn_te_barbarigo": {
+  "en": "Barbarigo",
+  "ru": "Барбариго"
+ },
+ "sn_te_barracuda": {
+  "en": "Barracuda",
+  "ru": "Барракуда"
+ },
+ "sn_te_bars": {
+  "en": "Bars",
+  "ru": "Барс"
+ },
+ "sn_te_bearn": {
+  "en": "Béarn",
+  "ru": "Беарн"
+ },
+ "sn_te_bennington": {
+  "en": "Bennington",
+  "ru": "Беннингтон"
+ },
+ "sn_te_bismarck": {
+  "en": "Bismarck",
+  "ru": "Бисмарк"
+ },
+ "sn_te_bourgogne": {
+  "en": "Bourgogne",
+  "ru": "Бургонь"
+ },
+ "sn_te_bretagne": {
+  "en": "Bretagne",
+  "ru": "Бретань"
+ },
+ "sn_te_bulwark": {
+  "en": "Bulwark",
+  "ru": "Булварк"
+ },
+ "sn_te_casabianca": {
+  "en": "Casabianca",
+  "ru": "Касабьянка"
+ },
+ "sn_te_charlemagne": {
+  "en": "Charlemagne",
+  "ru": "Шарлемань"
+ },
+ "sn_te_colbert": {
+  "en": "Colbert",
+  "ru": "Кольбер"
+ },
+ "sn_te_dandolo": {
+  "en": "Dandolo",
+  "ru": "Дандоло"
+ },
+ "sn_te_dauphin": {
+  "en": "Dauphin",
+  "ru": "Дофин"
+ },
+ "sn_te_dedalo": {
+  "en": "Dédalo",
+  "ru": "Дедало"
+ },
+ "sn_te_dixmude": {
+  "en": "Dixmude",
+  "ru": "Диксмюд"
+ },
+ "sn_te_dunkerque": {
+  "en": "Dunkerque",
+  "ru": "Дюнкерк"
+ },
+ "sn_te_elbe": {
+  "en": "Elbe",
+  "ru": "Эльбе"
+ },
+ "sn_te_emeraude": {
+  "en": "Émeraude",
+  "ru": "Эмерод"
+ },
+ "sn_te_foca": {
+  "en": "Foca",
+  "ru": "Фока"
+ },
+ "sn_te_fujian": {
+  "en": "Fujian",
+  "ru": "Фуцзянь"
+ },
+ "sn_te_gato": {
+  "en": "Gato",
+  "ru": "Гато"
+ },
+ "sn_te_gepard": {
+  "en": "Gepard",
+  "ru": "Гепард"
+ },
+ "sn_te_germania": {
+  "en": "Germania",
+  "ru": "Германия"
+ },
+ "sn_te_glory": {
+  "en": "Glory",
+  "ru": "Глори"
+ },
+ "sn_te_grayling": {
+  "en": "Grayling",
+  "ru": "Грейлинг"
+ },
+ "sn_te_guangdong": {
+  "en": "Guangdong",
+  "ru": "Гуандун"
+ },
+ "sn_te_guangxi": {
+  "en": "Guangxi",
+  "ru": "Гуанси"
+ },
+ "sn_te_hakuryu": {
+  "en": "Hakuryū",
+  "ru": "Хакурю"
+ },
+ "sn_te_halibut": {
+  "en": "Halibut",
+  "ru": "Хэлибат"
+ },
+ "sn_te_hancock": {
+  "en": "Hancock",
+  "ru": "Хэнкок"
+ },
+ "sn_te_hebei": {
+  "en": "Hebei",
+  "ru": "Хэбэй"
+ },
+ "sn_te_henan": {
+  "en": "Henan",
+  "ru": "Хэнань"
+ },
+ "sn_te_hubei": {
+  "en": "Hubei",
+  "ru": "Хубэй"
+ },
+ "sn_te_hunan": {
+  "en": "Hunan",
+  "ru": "Хунань"
+ },
+ "sn_te_indomitable": {
+  "en": "Indomitable",
+  "ru": "Индомитебл"
+ },
+ "sn_te_isoshio": {
+  "en": "Isoshio",
+  "ru": "Исосио"
+ },
+ "sn_te_jade": {
+  "en": "Jade",
+  "ru": "Жад"
+ },
+ "sn_te_jalea": {
+  "en": "Jalea",
+  "ru": "Джалеа"
+ },
+ "sn_te_jiangsu": {
+  "en": "Jiangsu",
+  "ru": "Цзянсу"
+ },
+ "sn_te_jinryu": {
+  "en": "Jinryū",
+  "ru": "Дзинрю"
+ },
+ "sn_te_karp": {
+  "en": "Karp",
+  "ru": "Карп"
+ },
+ "sn_te_kenryu": {
+  "en": "Kenryū",
+  "ru": "Кэнрю"
+ },
+ "sn_te_kiev": {
+  "en": "Kiev",
+  "ru": "Киев"
+ },
+ "sn_te_kokuryu": {
+  "en": "Kokuryū",
+  "ru": "Кокурю"
+ },
+ "sn_te_lexington": {
+  "en": "Lexington",
+  "ru": "Лексингтон"
+ },
+ "sn_te_liaoning": {
+  "en": "Liaoning",
+  "ru": "Ляонин"
+ },
+ "sn_te_makishio": {
+  "en": "Makishio",
+  "ru": "Макисио"
+ },
+ "sn_te_marlin": {
+  "en": "Marlin",
+  "ru": "Марлин"
+ },
+ "sn_te_marsouin": {
+  "en": "Marsouin",
+  "ru": "Марсуэн"
+ },
+ "sn_te_minsk": {
+  "en": "Minsk",
+  "ru": "Минск"
+ },
+ "sn_te_mocenigo": {
+  "en": "Mocenigo",
+  "ru": "Мочениго"
+ },
+ "sn_te_mochishio": {
+  "en": "Mochishio",
+  "ru": "Мотисио"
+ },
+ "sn_te_morosini": {
+  "en": "Morosini",
+  "ru": "Морозини"
+ },
+ "sn_te_morzh": {
+  "en": "Morzh",
+  "ru": "Морж"
+ },
+ "sn_te_moskva": {
+  "en": "Moskva",
+  "ru": "Москва"
+ },
+ "sn_te_narushio": {
+  "en": "Narushio",
+  "ru": "Нарусио"
+ },
+ "sn_te_narval": {
+  "en": "Narval",
+  "ru": "Нарваль"
+ },
+ "sn_te_narvalo": {
+  "en": "Narvalo",
+  "ru": "Нарвало"
+ },
+ "sn_te_normandie": {
+  "en": "Normandie",
+  "ru": "Нормандия"
+ },
+ "sn_te_novorossiysk": {
+  "en": "Novorossiysk",
+  "ru": "Новороссийск"
+ },
+ "sn_te_oriskany": {
+  "en": "Oriskany",
+  "ru": "Орискани"
+ },
+ "sn_te_oryu": {
+  "en": "Ōryū",
+  "ru": "Орю"
+ },
+ "sn_te_osetr": {
+  "en": "Osetr",
+  "ru": "Осётр"
+ },
+ "sn_te_otaria": {
+  "en": "Otaria",
+  "ru": "Отария"
+ },
+ "sn_te_pargo": {
+  "en": "Pargo",
+  "ru": "Парго"
+ },
+ "sn_te_pelayo": {
+  "en": "Pelayo",
+  "ru": "Пелайо"
+ },
+ "sn_te_perle": {
+  "en": "Perle",
+  "ru": "Перль"
+ },
+ "sn_te_permit": {
+  "en": "Permit",
+  "ru": "Пермит"
+ },
+ "sn_te_pernambuco": {
+  "en": "Pernambuco",
+  "ru": "Пернамбуку"
+ },
+ "sn_te_plunger": {
+  "en": "Plunger",
+  "ru": "Планджер"
+ },
+ "sn_te_potsdam": {
+  "en": "Potsdam",
+  "ru": "Потсдам"
+ },
+ "sn_te_princeton": {
+  "en": "Princeton",
+  "ru": "Принстон"
+ },
+ "sn_te_provence": {
+  "en": "Provence",
+  "ru": "Прованс"
+ },
+ "sn_te_puma": {
+  "en": "Puma",
+  "ru": "Пума"
+ },
+ "sn_te_requin": {
+  "en": "Requin",
+  "ru": "Рекен"
+ },
+ "sn_te_riachuelo": {
+  "en": "Riachuelo",
+  "ru": "Риашуэлу"
+ },
+ "sn_te_richelieu": {
+  "en": "Richelieu",
+  "ru": "Ришельё"
+ },
+ "sn_te_rubis": {
+  "en": "Rubis",
+  "ru": "Рюби"
+ },
+ "sn_te_rys": {
+  "en": "Rys",
+  "ru": "Рысь"
+ },
+ "sn_te_salpa": {
+  "en": "Salpa",
+  "ru": "Сальпа"
+ },
+ "sn_te_saphir": {
+  "en": "Saphir",
+  "ru": "Сафир"
+ },
+ "sn_te_saratoga": {
+  "en": "Saratoga",
+  "ru": "Саратога"
+ },
+ "sn_te_seiryu": {
+  "en": "Seiryū",
+  "ru": "Сэйрю"
+ },
+ "sn_te_sekiryu": {
+  "en": "Sekiryū",
+  "ru": "Сэкирю"
+ },
+ "sn_te_setoshio": {
+  "en": "Setoshio",
+  "ru": "Сэтосио"
+ },
+ "sn_te_seydlitz": {
+  "en": "Seydlitz",
+  "ru": "Зейдлиц"
+ },
+ "sn_te_shandong": {
+  "en": "Shandong",
+  "ru": "Шаньдун"
+ },
+ "sn_te_shoryu": {
+  "en": "Shōryū",
+  "ru": "Сёрю"
+ },
+ "sn_te_sichuan": {
+  "en": "Sichuan",
+  "ru": "Сычуань"
+ },
+ "sn_te_skipjack": {
+  "en": "Skipjack",
+  "ru": "Скипджек"
+ },
+ "sn_te_sovereign": {
+  "en": "Sovereign",
+  "ru": "Соверен"
+ },
+ "sn_te_squalo": {
+  "en": "Squalo",
+  "ru": "Скуало"
+ },
+ "sn_te_sterlyad": {
+  "en": "Sterlyad",
+  "ru": "Стерлядь"
+ },
+ "sn_te_takashio": {
+  "en": "Takashio",
+  "ru": "Такасио"
+ },
+ "sn_te_talent": {
+  "en": "Talent",
+  "ru": "Талент"
+ },
+ "sn_te_tang": {
+  "en": "Tang",
+  "ru": "Танг"
+ },
+ "sn_te_tautog": {
+  "en": "Tautog",
+  "ru": "Тотог"
+ },
+ "sn_te_tbilisi": {
+  "en": "Tbilisi",
+  "ru": "Тбилиси"
+ },
+ "sn_te_thresher": {
+  "en": "Thresher",
+  "ru": "Трешер"
+ },
+ "sn_te_ticonderoga": {
+  "en": "Ticonderoga",
+  "ru": "Тикондерога"
+ },
+ "sn_te_tigr": {
+  "en": "Tigr",
+  "ru": "Тигр"
+ },
+ "sn_te_tiradentes": {
+  "en": "Tiradentes",
+  "ru": "Тирадентис"
+ },
+ "sn_te_tireless": {
+  "en": "Tireless",
+  "ru": "Тайрлесс"
+ },
+ "sn_te_toryu": {
+  "en": "Tōryū",
+  "ru": "Торю"
+ },
+ "sn_te_tricheco": {
+  "en": "Tricheco",
+  "ru": "Трикеко"
+ },
+ "sn_te_trout": {
+  "en": "Trout",
+  "ru": "Траут"
+ },
+ "sn_te_uzushio": {
+  "en": "Uzushio",
+  "ru": "Удзусио"
+ },
+ "sn_te_varyag": {
+  "en": "Varyag",
+  "ru": "Варяг"
+ },
+ "sn_te_velella": {
+  "en": "Velella",
+  "ru": "Велелла"
+ },
+ "sn_te_vepr": {
+  "en": "Vepr",
+  "ru": "Вепрь"
+ },
+ "sn_te_vladivostok": {
+  "en": "Vladivostok",
+  "ru": "Владивосток"
+ },
+ "sn_te_volk": {
+  "en": "Volk",
+  "ru": "Волк"
+ },
+ "sn_te_wahoo": {
+  "en": "Wahoo",
+  "ru": "Уаху"
+ },
+ "sn_te_wasp": {
+  "en": "Wasp",
+  "ru": "Уосп"
+ },
+ "sn_te_weser": {
+  "en": "Weser",
+  "ru": "Везер"
+ },
+ "sn_te_yaeshio": {
+  "en": "Yaeshio",
+  "ru": "Яэсио"
+ },
+ "sn_te_yorktown": {
+  "en": "Yorktown",
+  "ru": "Йорктаун"
+ },
+ "sn_te_yunnan": {
+  "en": "Yunnan",
+  "ru": "Юньнань"
+ },
+ "sn_te_zhejiang": {
+  "en": "Zhejiang",
+  "ru": "Чжэцзян"
+ },
+ "sn_te_zuiryu": {
+  "en": "Zuiryū",
+  "ru": "Дзуйрю"
+ },
  "social_media_regulation_modifier_desc": {
   "en": "Social media regulation reduces youth mental health harm.",
   "ru": "Регулирование социальных сетей снижает вред для психического здоровья молодёжи."
@@ -12260,8 +12884,8 @@
   "ru": "Высадка на Марс совершена"
  },
  "sr_mars_landing_desc": {
-  "en": "Our astronauts have set foot on Mars: humanity's reach now extends to another planet.",
-  "ru": "Наши астронавты ступили на Марс: досягаемость человечества теперь простирается на другую планету."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have set foot on Mars: humanity's reach now extends to another planet.",
+  "ru": "Наши [GetPlayer.GetCustom('te_crew_word_plural')] ступили на Марс: досягаемость человечества теперь простирается на другую планету."
  },
  "sr_mars_orbital_first_desc": {
   "en": "Our methodical orbital-first strategy yielded invaluable Mars orbit experience.",
@@ -12356,8 +12980,8 @@
   "ru": "Высадка на Луну совершена"
  },
  "sr_moon_landing_desc": {
-  "en": "Our astronauts have walked on the Moon.",
-  "ru": "Наши астронавты прошлись по Луне."
+  "en": "Our [GetPlayer.GetCustom('te_crew_word_plural')] have walked on the Moon.",
+  "ru": "Наши [GetPlayer.GetCustom('te_crew_word_plural')] прошлись по Луне."
  },
  "sr_offworld_population": {
   "en": "Off-World Population",
@@ -12371,25 +12995,21 @@
   "en": "Orbital Flight Achieved",
   "ru": "Орбитальный полёт совершён"
  },
- "sr_orbital_civilian_astronaut_desc": {
-  "en": "Our first astronaut was a civilian volunteer, inspiring the public and boosting cultural influence.",
-  "ru": "Наш первый астронавт был гражданским добровольцем: он вдохновил общество и повысил культурное влияние."
- },
  "sr_orbital_desc": {
   "en": "We have achieved orbital flight, marking a major step in our space program.",
   "ru": "Мы совершили орбитальный полёт, сделав важный шаг в нашей космической программе."
  },
  "sr_orbital_military_pilot_desc": {
-  "en": "Our first astronaut was a military test pilot, advancing military technology and influence.",
-  "ru": "Наш первый астронавт был военным лётчиком-испытателем: это продвинуло военные технологии и влияние."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a military test pilot, advancing military technology and influence.",
+  "ru": "Наш первый [GetPlayer.GetCustom('te_crew_word')] был военным лётчиком-испытателем: это продвинуло военные технологии и влияние."
  },
  "sr_orbital_scientist": {
-  "en": "Scientist-Astronaut Pioneer",
-  "ru": "Пионер: учёный-астронавт"
+  "en": "Scientist Pioneer",
+  "ru": "Первопроходец из учёных"
  },
  "sr_orbital_scientist_desc": {
-  "en": "Our first astronaut was a scientist, accelerating research breakthroughs from orbit.",
-  "ru": "Наш первый астронавт был учёным, что ускорило научные прорывы с орбиты."
+  "en": "Our first [GetPlayer.GetCustom('te_crew_word')] was a scientist, accelerating research breakthroughs from orbit.",
+  "ru": "Наш первый [GetPlayer.GetCustom('te_crew_word')] был учёным, что ускорило научные прорывы с орбиты."
  },
  "sr_orbital_superiority": {
   "en": "Orbital Superiority",
@@ -12572,8 +13192,8 @@
   "ru": "Трансляция выхода в открытый космос"
  },
  "sr_spacewalk_broadcast_desc": {
-  "en": "The whole country watched our astronaut walk in space.",
-  "ru": "Вся страна наблюдала, как наш космонавт вышел в открытый космос."
+  "en": "The whole country watched our [GetPlayer.GetCustom('te_crew_word')] walk in space.",
+  "ru": "Вся страна наблюдала, как наш [GetPlayer.GetCustom('te_crew_word')] выходит в открытый космос."
  },
  "sr_spacewalk_experiments": {
   "en": "Experiments in Open Space",
@@ -13527,6 +14147,10 @@
   "en": "The new congregations answer to nobody, the government included.",
   "ru": "Новые общины не отчитываются ни перед кем, включая правительство."
  },
+ "te_cr_hallowed_ground_desc": {
+  "en": "Most of the country has settled into the faith we founded, and the faith holds the land its name comes from.",
+  "ru": "Большинство в стране утвердилось в основанной нами вере, а вера владеет землёй, от которой происходит её название."
+ },
  "te_cr_hierarchy_spurned_desc": {
   "en": "The senior clergy offered us terms and we turned them down.",
   "ru": "Высшее духовенство предложило нам условия, а мы отвергли их."
@@ -13606,6 +14230,10 @@
  "te_cr_revelation_doubted_desc": {
   "en": "Our ruler claims a revelation, and much of the country does not believe it yet.",
   "ru": "Наш правитель заявляет об откровении, и значительная часть страны пока в него не верит."
+ },
+ "te_cr_royal_supremacy_desc": {
+  "en": "The crown is the head of the church, and the title passes to the heir with it.",
+  "ru": "Корона стоит во главе церкви, и этот титул переходит к наследнику вместе с ней."
  },
  "te_cr_second_vision_desc": {
   "en": "Many people think this ruler’s second vision came when the government needed one.",
@@ -14259,6 +14887,10 @@
   "en": "The artists living here fill our theaters, galleries and bookshops.",
   "ru": "Живущие здесь деятели искусства наполняют наши театры, галереи и книжные лавки."
  },
+ "te_lum_astronauts": {
+  "en": "Resident Astronauts",
+  "ru": "Астронавты у нас"
+ },
  "te_lum_find": {
   "en": "Find Talent Abroad",
   "ru": "Искать таланты за рубежом"
@@ -14287,6 +14919,10 @@
   "en": "Living Here",
   "ru": "Живут у нас"
  },
+ "te_lum_pioneers": {
+  "en": "Resident Pioneers",
+  "ru": "Первопроходцы у нас"
+ },
  "te_lum_scientists": {
   "en": "Resident Scientists",
   "ru": "Наши учёные"
@@ -14294,6 +14930,10 @@
  "te_lum_scientists_desc": {
   "en": "The scientists living here teach, publish and draw students.",
   "ru": "Живущие здесь учёные преподают, публикуются и привлекают студентов."
+ },
+ "te_lum_stand_absent_desc": {
+  "en": "The hosts' best athlete stayed at home.",
+  "ru": "Лучший спортсмен хозяев остался дома."
  },
  "te_lum_stand_backed_desc": {
   "en": "A famous scientist has the government's backing in asking for the bomb.",
@@ -14306,6 +14946,10 @@
  "te_lum_stand_endorsed_desc": {
   "en": "A scientist who speaks for this movement holds an official post.",
   "ru": "Учёный, говорящий от имени этого движения, занимает официальный пост."
+ },
+ "te_lum_stand_excused_desc": {
+  "en": "A star was excused from the draft.",
+  "ru": "Звезду освободили от призыва."
  },
  "te_lum_stand_famous_desc": {
   "en": "The book that speaks for this movement is banned, copied and widely read.",
@@ -14326,6 +14970,18 @@
  "te_lum_stand_respected_desc": {
   "en": "Someone admired for their work speaks for this movement.",
   "ru": "За это движение говорит человек, которым восхищаются за его труды."
+ },
+ "te_lum_stand_tour_desc": {
+  "en": "A star performs for the troops.",
+  "ru": "Звезда выступает перед войсками."
+ },
+ "te_lum_stars": {
+  "en": "Resident Stars",
+  "ru": "Звёзды у нас"
+ },
+ "te_lum_stars_desc": {
+  "en": "The film stars, singers and athletes who live here are known abroad.",
+  "ru": "Живущие здесь кинозвёзды, певцы и спортсмены известны за рубежом."
  },
  "te_officer_academies_standing_desc": {
   "en": "Officers schooled in the national academies form a confident, close-knit caste with a voice in politics. Scales with the share of your regular battalions trained under $pm_officer_academies$.",

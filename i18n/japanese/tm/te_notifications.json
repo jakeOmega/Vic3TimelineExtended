@@ -483,6 +483,14 @@
   "en": "Crackdown Begun",
   "ja": "弾圧の開始"
  },
+ "notification_colonial_dominion_granted_notice_desc": {
+  "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has raised us from a colony to a dominion.",
+  "ja": "[SCOPE.sCountry('decol_colonial_power').GetName]が、我が国を植民地から自治領に昇格させました。"
+ },
+ "notification_colonial_dominion_granted_notice_name": {
+  "en": "Dominion Status Granted",
+  "ja": "自治領の地位の付与"
+ },
  "notification_colonial_independence_granted_notice_desc": {
   "en": "[SCOPE.sCountry('decol_colonial_power').GetName] has granted us independence.",
   "ja": "[SCOPE.sCountry('decol_colonial_power').GetName]は我が国の独立を認めました。"
@@ -2747,6 +2755,34 @@
   "en": "Fleet Arrived: $sr_loc_name_vesta$",
   "ja": "艦隊が到着：$sr_loc_name_vesta$"
  },
+ "notification_sr_milestone_interstellar_probe_abroad_notice_name": {
+  "en": "Interstellar Probe Abroad",
+  "ja": "他国の恒星間探査機"
+ },
+ "notification_sr_milestone_mars_landing_abroad_notice_name": {
+  "en": "Mars Landing Abroad",
+  "ja": "他国の火星着陸"
+ },
+ "notification_sr_milestone_moon_base_abroad_notice_name": {
+  "en": "Lunar Colony Abroad",
+  "ja": "他国の月面植民地"
+ },
+ "notification_sr_milestone_moon_landing_abroad_notice_name": {
+  "en": "Moon Landing Abroad",
+  "ja": "他国の月面着陸"
+ },
+ "notification_sr_milestone_orbital_abroad_notice_name": {
+  "en": "Orbital Flight Abroad",
+  "ja": "他国の軌道飛行"
+ },
+ "notification_sr_milestone_probe_abroad_notice_name": {
+  "en": "Deep-Space Probe Abroad",
+  "ja": "他国の深宇宙探査機"
+ },
+ "notification_sr_milestone_suborbital_abroad_notice_name": {
+  "en": "Suborbital Flight Abroad",
+  "ja": "他国のサブオービタル飛行"
+ },
  "notification_sr_space_command_dismantled_notice_desc": {
   "en": "The $building_space_command$ in [SCOPE.sState('sr_sc_dismantled').GetName] was dismantled: a nation runs one $building_space_command$, and ours stays in [SCOPE.sState('sr_sc_keeper').GetName], the larger (or the capital's, if they are the same size).",
   "ja": "[SCOPE.sState('sr_sc_dismantled').GetName]の$building_space_command$は解体されました。1つの国が運営できる$building_space_command$は1つだけで、我々のものは規模の大きい[SCOPE.sState('sr_sc_keeper').GetName]に残ります（同じ規模の場合は首都のもの）。"
@@ -2932,12 +2968,20 @@
   "ja": "招聘の失効"
  },
  "notification_te_lum_offer_refused_desc": {
-  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our chair. We cannot ask them again for five years.",
-  "ja": "[SCOPE.sCharacter('te_lum_c').GetFullName]が我々の教授職を辞退しました。今後5年間は再び招聘できません。"
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has turned down our offer. We cannot ask them again for five years.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetFullName]が我々の申し出を辞退しました。今後5年間は再び招聘できません。"
  },
  "notification_te_lum_offer_refused_name": {
   "en": "Offer Refused",
   "ja": "申し出の拒絶"
+ },
+ "notification_te_lum_retired_desc": {
+  "en": "[SCOPE.sCharacter('te_lum_c').GetFullName] has retired after ten years at the top, and is no longer a star.",
+  "ja": "[SCOPE.sCharacter('te_lum_c').GetFullName]は10年間の第一線での活躍を終えて引退し、もはやスターではありません。"
+ },
+ "notification_te_lum_retired_name": {
+  "en": "An Athlete Retires",
+  "ja": "アスリートの引退"
  },
  "notification_te_mon_swap_repaid_notice_desc": {
   "en": "Our $swap_line$ to [SCOPE.sCountry('te_mon_swap_settle_recipient').GetName] has ended, and it has repaid the whole balance it had drawn in one payment: @money!#v [SCOPE.sCountry('te_mon_swap_settle_recipient').MakeScope.Var('te_mon_swap_settled_amount').GetValue|D]#!.",
