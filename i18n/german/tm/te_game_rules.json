@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "de": "Gebündelte Privatinvestitionen"
  },
+ "rule_te_frontier_ai_rule": {
+  "en": "Frontier AI Race",
+  "de": "Wettlauf um Frontier-KI"
+ },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "de": "Koryphäen"
@@ -518,6 +522,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "de": "Jedes Jahr misst ein Land, wie viele Neuankömmlinge, die seinen Hauptkulturen nicht ähneln, ankommen und sich niederlassen. Diese Reibung erhöht die Unterstützung für die Bewegungen der kulturellen Mehrheit und der Faschisten sowie die Militanz ihrer Organisationen. Eine radikale Stimmung und schwere Zeiten erhöhen diese Unterstützung ebenfalls."
+ },
+ "setting_te_frontier_ai_disabled": {
+  "en": "Frontier AI Race Disabled",
+  "de": "Wettlauf um Frontier-KI deaktiviert"
+ },
+ "setting_te_frontier_ai_disabled_desc": {
+  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
+  "de": "Der [concept_journal_entry] Der Wettlauf um Frontier-KI ist deaktiviert. KI-Technologien und die Gesetze der Gruppe $lawgroup_frontier_ai_control$ behalten ihre gewöhnlichen Wirkungen. Wird die Regel mitten im Spiel abgeschaltet, wird der Eintrag geschlossen, und seine Boni und Schäden verschwinden mit ihm."
+ },
+ "setting_te_frontier_ai_enabled": {
+  "en": "Frontier AI Race Enabled",
+  "de": "Wettlauf um Frontier-KI aktiviert"
+ },
+ "setting_te_frontier_ai_enabled_desc": {
+  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
+  "de": "Ab der Technologie $ai_agents$ hat jedes Land einen [concept_journal_entry], der abwägt, wie leistungsfähig seine KI-Systeme sind und wie gut es sie kontrollieren kann. Ein leistungsfähiges System, das außer Kontrolle gerät, kann einem Land jahrelang schweren Schaden zufügen."
  },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",

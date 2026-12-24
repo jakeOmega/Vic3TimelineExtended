@@ -5959,6 +5959,10 @@
   "en": "Geophysical Survey Techniques",
   "ko": "지구물리 탐사 기법"
  },
+ "pm_geothermal_fields": {
+  "en": "Geothermal Fields",
+  "ko": "지열 지대"
+ },
  "pm_getzner_bludenz_textile_works": {
   "en": "Getzner Bludenz Textile Works",
   "ko": "게츠너 블루덴츠 직물 공장"
@@ -8091,6 +8095,10 @@
   "en": "Growth hormone brewed by engineered bacteria, given by injection or implant, makes each animal put on more lean meat from the same feed. The herds are also dosed against the diseases that spread through crowded pens.",
   "ko": "개량 세균이 만든 성장 호르몬을 주사나 삽입물로 투여하면 가축이 같은 양의 사료로 살코기를 더 많이 늘립니다. 밀집 사육장에서 퍼지는 질병을 막기 위한 약도 가축 떼에 투여합니다."
  },
+ "pm_regimental_chaplains": {
+  "en": "Regimental Chaplains",
+  "ko": "연대 군종"
+ },
  "pm_regional_branding_building_furniture_manufactory": {
   "en": "Regional Marketing",
   "ko": "지역 마케팅"
@@ -8974,6 +8982,14 @@
  "pm_trade_center_trade_quantity_advanced_4": {
   "en": "Autonomous Logistics",
   "ko": "자율 물류"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers": {
+  "en": "Hired Carriers",
+  "ko": "고용 운송업자"
+ },
+ "pm_trade_center_trade_quantity_hired_carriers_desc": {
+  "en": "Foreign merchants collect the goods and carry them away by cart, barge and rail. The Trade Center needs no Merchant Marine of its own, but each employee handles very little trade.",
+  "ko": "외국 상인들이 상품을 거둬 수레, 바지선, 철도로 실어 갑니다. 무역소에 자체 상선이 필요 없지만, 직원 한 명이 다루는 무역량은 매우 적습니다."
  },
  "pm_transistors": {
   "en": "Transistors",

@@ -10239,6 +10239,10 @@
   "en": "$te_pa_oshort_movement_technocratic$ League",
   "ja": "$te_pa_oshort_movement_technocratic$同盟"
  },
+ "te_pa_oname_f_37_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ League",
+  "ja": "$te_pa_oshort_movement_corpocratic$同盟"
+ },
  "te_pa_oname_f_37_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ League",
   "ja": "$te_pa_oshort_movement_civil_rights$同盟"
@@ -10302,6 +10306,10 @@
  "te_pa_oname_f_38_46": {
   "en": "$te_pa_oshort_movement_technocratic$ Society",
   "ja": "$te_pa_oshort_movement_technocratic$協会"
+ },
+ "te_pa_oname_f_38_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Society",
+  "ja": "$te_pa_oshort_movement_corpocratic$協会"
  },
  "te_pa_oname_f_38_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Society",
@@ -10367,6 +10375,10 @@
   "en": "$te_pa_oshort_movement_technocratic$ Association",
   "ja": "$te_pa_oshort_movement_technocratic$協会"
  },
+ "te_pa_oname_f_39_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Association",
+  "ja": "$te_pa_oshort_movement_corpocratic$協会"
+ },
  "te_pa_oname_f_39_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Association",
   "ja": "$te_pa_oshort_movement_civil_rights$協会"
@@ -10430,6 +10442,10 @@
  "te_pa_oname_f_40_46": {
   "en": "$te_pa_oshort_movement_technocratic$ Union",
   "ja": "$te_pa_oshort_movement_technocratic$連合"
+ },
+ "te_pa_oname_f_40_48": {
+  "en": "$te_pa_oshort_movement_corpocratic$ Union",
+  "ja": "$te_pa_oshort_movement_corpocratic$連合"
  },
  "te_pa_oname_f_40_7": {
   "en": "$te_pa_oshort_movement_civil_rights$ Union",

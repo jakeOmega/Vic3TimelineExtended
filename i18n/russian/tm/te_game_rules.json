@@ -79,6 +79,10 @@
   "en": "Batched Private Investment",
   "ru": "Пакетные частные инвестиции"
  },
+ "rule_te_frontier_ai_rule": {
+  "en": "Frontier AI Race",
+  "ru": "Гонка передового ИИ"
+ },
  "rule_te_luminaries_rule": {
   "en": "Luminaries",
   "ru": "Светила"
@@ -518,6 +522,22 @@
  "setting_te_cultural_friction_enabled_desc": {
   "en": "Each year a country measures how many newcomers unlike its primary cultures arrive and settle. This friction raises support for the cultural majority and fascist movements, and the militancy of their organizations. A radical mood and hard times raise that support too.",
   "ru": "Каждый год страна измеряет, сколько приезжих, не похожих на её основные культуры, прибывает и оседает. Это трение повышает поддержку движений культурного большинства и фашистов, а также воинственность их организаций. Радикальное настроение и тяжёлые времена тоже повышают эту поддержку."
+ },
+ "setting_te_frontier_ai_disabled": {
+  "en": "Frontier AI Race Disabled",
+  "ru": "Гонка передового ИИ отключена"
+ },
+ "setting_te_frontier_ai_disabled_desc": {
+  "en": "The Frontier AI Race [concept_journal_entry] is disabled. AI technologies and the $lawgroup_frontier_ai_control$ laws keep their ordinary effects. Turned off mid-game, the entry closes and its bonuses and damage go with it.",
+  "ru": "[Concept('concept_journal_entry','Запись в дневнике')] «Гонка передового ИИ» отключена. Технологии ИИ и законы группы «$lawgroup_frontier_ai_control$» сохраняют свои обычные эффекты. При отключении по ходу игры запись закрывается, а её бонусы и ущерб исчезают вместе с ней."
+ },
+ "setting_te_frontier_ai_enabled": {
+  "en": "Frontier AI Race Enabled",
+  "ru": "Гонка передового ИИ включена"
+ },
+ "setting_te_frontier_ai_enabled_desc": {
+  "en": "From $ai_agents$ on, every country has a [concept_journal_entry] that weighs how capable its AI systems are against how well it can control them. A capable system out of control can damage a country badly for years.",
+  "ru": "Начиная с технологии «$ai_agents$» у каждой страны есть [Concept('concept_journal_entry','запись в дневнике')], где сопоставляется, насколько способны её системы ИИ и насколько хорошо она может их контролировать. Мощная система, вышедшая из-под контроля, может тяжело вредить стране годами."
  },
  "setting_te_luminaries_disabled": {
   "en": "Luminaries Disabled",

@@ -15,6 +15,10 @@
   "en": "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves.",
   "zh": "这位领袖认为殖民统治是错误的，被殖民的民族应当自主治理。"
  },
+ "ideology_corpocratic_movement_desc": {
+  "en": "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners.",
+  "zh": "该运动希望像经营公司一样治理国家，由持有国家股份的人治理、为他们服务。它反对凌驾于所有者之上的君主、教会和议事会。"
+ },
  "ideology_corporate": {
   "en": "Corpocrat",
   "zh": "企业官僚"

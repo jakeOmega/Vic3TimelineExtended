@@ -531,6 +531,10 @@
   "en": "#b [THIS.GetState.GetName]#!\\nIn your bombers' reach: your subject #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! holds a state in its strategic region, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!.",
   "de": "#b [THIS.GetState.GetName]#!\\nIn der Reichweite Ihrer Bomber: Ihr Klientelland #v [THIS.GetState.MakeScope.Var('te_jmap_rch_via').GetCountry.GetName]#! hält einen Staat in seiner Strategieregion, #v [THIS.GetState.GetStateRegion.GetStrategicRegion.GetNameNoFormatting]#!."
  },
+ "te_px_arms_action_pact_desc": {
+  "en": "[SCOPE.sCountry('country').GetName] is sending arms to [SCOPE.sCountry('target_country').GetName].",
+  "de": "[SCOPE.sCountry('country').GetAltName('NOM')|U] liefert Waffen an [SCOPE.sCountry('target_country').GetAltName('AKK')]."
+ },
  "te_rc_technology_embargo_pact_desc": {
   "en": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] has placed [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] under a technology embargo.",
   "de": "[SCOPE.GetRootScope.GetDiplomaticPact.GetFirstCountry.GetName] hat [SCOPE.GetRootScope.GetDiplomaticPact.GetSecondCountry.GetName] mit einem Technologieembargo belegt."

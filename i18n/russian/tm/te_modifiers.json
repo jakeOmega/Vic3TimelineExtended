@@ -103,6 +103,14 @@
   "en": "[concept_ch_soft_power] added to the nation's stock each month. The Ministry of Culture is not needed, but without it the nation earns half.",
   "ru": "[concept_ch_soft_power] прибавляется к запасу государства ежемесячно. Министерство культуры не обязательно, но без него государство получает вдвое меньше."
  },
+ "country_chaplain_battalions_add": {
+  "en": "Battalions with Chaplains",
+  "ru": "Батальоны с капелланами"
+ },
+ "country_chaplain_battalions_add_desc": {
+  "en": "Battalions whose barracks train under $pm_regimental_chaplains$. An understaffed barracks counts for less. Each month their share of your regular battalions sets the strength of $te_regimental_chaplains_ministry$.",
+  "ru": "Батальоны, казармы которых ведут подготовку по методу «$pm_regimental_chaplains$». Недоукомплектованная казарма засчитывается меньше. Каждый месяц их доля в ваших батальонах регуляров определяет силу модификатора «$te_regimental_chaplains_ministry$»."
+ },
  "country_climate_adaptation_rate_add": {
   "en": "Climate Adaptation Rate",
   "ru": "Скорость климатической адаптации"
@@ -396,6 +404,14 @@
   "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_ministry_of_war').GetName]"
  },
  "country_enactment_success_chance_law_ministry_of_war_add_desc": {
+  "en": "A flat percentage point increase to the likelihood of enacting this specific law",
+  "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add": {
+  "en": "[concept_enactment_success] chance for [GetLawType('law_minority_rights_protection').GetName]",
+  "ru": "Шанс [Concept('concept_enactment_success','успешного принятия')]: [GetLawType('law_minority_rights_protection').GetName]"
+ },
+ "country_enactment_success_chance_law_minority_rights_protection_add_desc": {
   "en": "A flat percentage point increase to the likelihood of enacting this specific law",
   "ru": "Фиксированное повышение в процентных пунктах вероятности принятия именно этого закона"
  },
@@ -6630,6 +6646,14 @@
  "state_pop_support_movement_civil_rights_mult_desc": {
   "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_civil_rights_name$.",
   "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_civil_rights_name$»."
+ },
+ "state_pop_support_movement_corpocratic_mult": {
+  "en": "$movement_corpocratic_name$ [concept_pop] Attraction",
+  "ru": "Привлекательность для [Concept('concept_pop','групп населения')]: «$movement_corpocratic_name$»"
+ },
+ "state_pop_support_movement_corpocratic_mult_desc": {
+  "en": "An increase or decrease to the share of [Concept('concept_pop', 'pops')] attracted to the $movement_corpocratic_name$.",
+  "ru": "Увеличение или уменьшение доли [Concept('concept_pop', 'групп населения')], привлечённых движением «$movement_corpocratic_name$»."
  },
  "state_pop_support_movement_environmental_mult": {
   "en": "$movement_environmental_name$ [concept_pop] Attraction",
