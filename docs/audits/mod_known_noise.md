@@ -77,7 +77,7 @@ is defined in script but not in code
 - tracked: `docs/audits/open_issues.md#l13-mod-event-override-duplicate-event-id-notices`
 
 ```
-Duplicated event ID 'formation.17' found
+Duplicated event ID 'formation.17' found. New Location: 'events/00_te_formation_overrides.txt
 ```
 
 `events/te_formation_overrides.txt` deliberately redefines vanilla `formation.17`. The engine keeps `Previous` (the mod file) and rejects `New` (vanilla), so the override works; the notice is by-design. Signature pinned to the specific event ID so a *different* duplicated-ID collision still surfaces in triage. Tracked at `docs/audits/open_issues.md#l13-mod-event-override-duplicate-event-id-notices`.

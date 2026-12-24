@@ -547,9 +547,9 @@ Vanilla `event_values.txt` only defines `small_radicals = 0.02 / medium_radicals
 
 Pure 3D asset-load instrumentation, never actionable. Now registered in `vanilla_known_bugs.md` § "Engine noise (source-anchored)" with signature `Total time "` so `vanilla_bugs=hide` swallows them. If a triage curl returns an inflated count dominated by mesh-load entries, the registry entry may have been removed or the source line shifted in an engine patch — check `vanilla_known_bugs.md`.
 
-### `Duplicated event ID 'X' found. New Location: A, Previous Location: B` — the engine KEEPS `Previous` (B) and rejects `New` (A) (2026-05-24)
+### `Duplicated event ID 'X' found. New Location: A, Previous Location: B`: the engine keeps `New` (A) (2026-12-24)
 
-So a mod event override of a vanilla event *works* iff the mod file is reported as `Previous`. Example this session: `te_formation_overrides.txt` (mod) was `Previous`, vanilla `misc_unifications.txt` was `New` → mod's `formation.17` won, the warning is benign by-design noise. A drift-warning comment that says "if you see Duplicated key X, the engine dropped THIS copy" is too coarse — it ignores the New/Previous field, which tells you *which* copy was dropped. Only conclude the override failed if the **mod** file is `New`. (Definitive confirmation still needs in-game observation of the overridden behavior.)
+This entry said the opposite until 2026-12-24. The 1946 companion's stub of `hungary_events.13` was `Previous` in six test games, and vanilla's event fired in all six; in the one game where the stub was `New` it didn't. So a mod's copy of a vanilla event works only when the **mod** file is `New`. In every pair logged, `New` was the file that comes first in `debug.log`'s `Events loaded` list: the files in `events/` itself from A to Z, then the folders inside it. An override therefore goes in `events/` with a name that sorts before vanilla's (`00_te_formation_overrides.txt`).
 
 ### `Event X is orphaned` (`jomini_eventmanager.cpp:376`) = the event is fully defined but reachable from no dispatch path (2026-05-24)
 
