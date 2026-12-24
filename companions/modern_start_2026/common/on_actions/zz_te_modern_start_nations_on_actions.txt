@@ -1,0 +1,12 @@
+﻿# The 2026 start's governments and leaders: the check a month in
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_nations_month_pulse
+	}
+}
+
+te_modern_start_nations_month_pulse = {
+	effect = {
+		te_modern_start_nations_month = yes
+	}
+}

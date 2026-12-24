@@ -20,7 +20,7 @@ BHN,BHR,closed,NF,0.17,65.0,yes,,,L/N/N/N/Y
 BHT,IND,elec_aut,PF,0.46,71.25,,yes,,L/N/N/P/Y
 BHU,BTN,elec_dem,F,0.68,75.0,yes,,,L/N/N/P/Y
 BLZ,BLZ,,F,,80.0,,yes,,L/N/N/A/N
-BOL,BOL,elec_dem,PF,0.68,88.75,,yes,yes,L/U/Y/A/Y
+BOL,BOL,elec_dem,F,0.68,88.75,,yes,yes,L/U/Y/A/Y
 BOS,BIH,elec_aut,PF,0.65,81.875,,yes,,L/N/N/A/P
 BRB,BRB,lib_dem,F,0.91,80.0,,yes,,L/N/N/P/N
 BRD,BDI,elec_aut,NF,0.16,76.25,,yes,,I/N/N/N/N
@@ -60,7 +60,7 @@ ERI,ERI,closed,NF,0.02,69.375,,yes,yes,I/N/N/N/N
 EST,EST,lib_dem,F,0.97,97.5,,yes,yes,L/M/Y/A/Y
 ETH,ETH,elec_aut,NF,0.29,80.0,,yes,,I/N/N/N/N
 FIN,FIN,lib_dem,F,0.95,97.5,,yes,yes,L/M/Y/A/Y
-FJI,FJI,elec_dem,PF,0.72,83.125,,yes,,L/N/N/A/N
+FJI,FJI,elec_dem,F,0.72,83.125,,yes,,L/N/N/A/N
 FRA,FRA,lib_dem,F,0.96,100.0,,yes,,L/M/Y/A/Y
 GAB,GAB,elec_aut,NF,0.75,91.875,,yes,,L/N/N/P/?
 GBR,GBR,elec_dem,F,0.83,97.5,yes,,,L/M/Y/A/Y
@@ -118,7 +118,7 @@ MOS,BFA,closed,NF,0.26,85.625,,yes,,I/N/N/P/?
 MOZ,MOZ,elec_aut,PF,0.52,79.375,,yes,yes,L/N/N/P/?
 MRT,MRT,elec_aut,PF,0.63,51.25,yes,,,I/N/N/N/N
 MUS,MUS,elec_dem,F,0.89,89.375,,,,L/N/N/A/?
-MWI,MWI,elec_dem,PF,0.75,80.0,,yes,,I/N/N/P/N
+MWI,MWI,elec_dem,F,0.75,80.0,,yes,,I/N/N/P/N
 NEP,NPL,elec_dem,PF,0.81,75.625,,yes,,L/M/N/P/N
 NER,NER,closed,NF,0.76,53.75,,yes,yes,I/N/N/P/N
 NET,NLD,lib_dem,F,0.91,100.0,,yes,,L/M/Y/A/Y
@@ -154,8 +154,8 @@ SIA,THA,elec_aut,NF,0.59,78.125,,,yes,L/M/Y/A/P
 SIL,SLE,elec_aut,PF,0.82,92.5,,yes,,I/N/N/P/N
 SKO,KOR,lib_dem,F,0.93,88.125,,yes,yes,L/N/N/P/Y
 SLB,SLB,elec_dem,F,0.84,56.875,,,,I/N/N/P/N
-SLO,SVK,elec_dem,F,0.77,87.5,,yes,,L/N/N/A/N
-SLV,SVN,elec_dem,F,0.69,100.0,,yes,,L/M/Y/A/Y
+SLO,SVN,elec_dem,F,0.69,100.0,,yes,,L/M/Y/A/Y
+SLV,SVK,elec_dem,F,0.77,87.5,,yes,,L/N/N/A/N
 SOL,SOL,,PF,,,,,,
 SOM,SOM,closed,NF,0.62,55.625,yes,,,I/N/N/N/N
 SPA,ESP,lib_dem,F,0.84,100.0,,yes,,L/M/Y/A/Y

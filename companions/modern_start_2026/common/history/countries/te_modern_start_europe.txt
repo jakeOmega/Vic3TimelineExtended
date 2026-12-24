@@ -93,7 +93,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.6.3
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:AUS ?= {
@@ -182,7 +182,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.9.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:BEL ?= {
 		set_country_type = recognized
@@ -270,7 +270,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.6.15
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:BOS ?= {
 		set_country_type = recognized
@@ -365,8 +365,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.10.4
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:BUL ?= {
 		set_country_type = recognized
@@ -471,7 +471,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.4.19
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:BYE ?= {
 		set_country_type = recognized
@@ -574,8 +574,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.3.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:CPV ?= {
 		set_country_type = recognized
@@ -671,7 +671,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.11.15
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:CRO ?= {
@@ -783,7 +783,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2028.4.30
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:CZE ?= {
 		set_country_type = recognized
@@ -870,8 +870,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.10.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:DEN ?= {
 		set_country_type = recognized
@@ -958,7 +958,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.3.24
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:EST ?= {
@@ -1070,7 +1070,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.3.7
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:FIN ?= {
 		set_country_type = recognized
@@ -1158,7 +1158,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.4.18
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:FRA ?= {
 		set_country_type = recognized
@@ -1250,8 +1250,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.4.18
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:GBR ?= {
 		set_country_type = recognized
@@ -1343,7 +1343,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.8.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:GER ?= {
@@ -1435,8 +1435,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.3.25
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:GRE ?= {
 		set_country_type = recognized
@@ -1541,7 +1541,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.7.25
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:HUN ?= {
 		set_country_type = recognized
@@ -1651,8 +1651,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.4.12
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:ICL ?= {
 		set_country_type = recognized
@@ -1739,7 +1739,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2028.12.2
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:IRE ?= {
@@ -1851,8 +1851,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.1.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:ITA ?= {
 		set_country_type = recognized
@@ -1939,8 +1939,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.12.22
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:KAZ ?= {
 		set_country_type = recognized
@@ -2049,8 +2049,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.11.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:KOS ?= {
 		set_country_type = recognized
@@ -2135,7 +2135,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:KYR ?= {
@@ -2221,8 +2221,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.1.27
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:LAT ?= {
 		set_country_type = recognized
@@ -2327,7 +2327,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.10.3
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:LIT ?= {
 		set_country_type = recognized
@@ -2437,8 +2437,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.5.13
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 	}
 	c:LUX ?= {
 		set_country_type = recognized
@@ -2526,7 +2526,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2028.10.8
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:MKD ?= {
 		set_country_type = recognized
@@ -2621,8 +2621,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2028.5.15
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:MLT ?= {
 		set_country_type = recognized
@@ -2709,7 +2709,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.5.30
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:MOL ?= {
@@ -2796,8 +2796,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.9.15
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:MON ?= {
 		set_country_type = recognized
@@ -2900,8 +2900,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.6.30
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:NET ?= {
 		set_country_type = recognized
@@ -2988,8 +2988,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.5.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:NOR ?= {
 		set_country_type = recognized
@@ -3076,7 +3076,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.9.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:POL ?= {
@@ -3187,8 +3187,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.11.11
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:POR ?= {
 		set_country_type = recognized
@@ -3299,7 +3299,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.1.18
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:ROM ?= {
 		set_country_type = recognized
@@ -3409,8 +3409,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.5.15
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:RUS ?= {
 		set_country_type = recognized
@@ -3495,8 +3495,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.3.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:SER ?= {
 		set_country_type = recognized
@@ -3599,123 +3599,12 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.10.25
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:SLO ?= {
 		set_country_type = recognized
 		set_capital = STATE_SLOVENIA
-		add_era_researched = era_1
-		add_era_researched = era_2
-		add_era_researched = era_3
-		add_era_researched = era_4
-		add_era_researched = era_5
-		add_era_researched = era_6
-		add_era_researched = era_7
-		add_era_researched = era_8
-		add_technology_researched = carbon_capture_and_storage
-		add_technology_researched = machine_learning
-		add_technology_researched = mrna_therapeutics
-		add_technology_researched = decline_of_organized_religion
-		add_technology_researched = mental_health_awareness
-		add_technology_researched = hydraulic_fracturing
-		add_technology_researched = cloud_computing
-		add_technology_researched = biotechnology
-		add_technology_researched = early_nanotechnology
-		add_technology_researched = world_wide_web
-		add_technology_researched = digital_telecommunications
-		add_technology_researched = clean_energy_technologies
-		add_technology_researched = supply_chain_management
-		add_technology_researched = e-commerce
-		add_technology_researched = wireless_internet
-		add_technology_researched = unmanned_aerial_vehicles
-		add_technology_researched = military_grade_cybersecurity
-		add_technology_researched = network_centric_warfare
-		add_technology_researched = missile_defense_systems
-		add_technology_researched = advanced_body_armor
-		add_technology_researched = rapid_deployment_forces
-		add_technology_researched = globalization
-		add_technology_researched = social_media
-		add_technology_researched = virtual_reality
-		add_technology_researched = knowledge_economy
-		add_technology_researched = digital_entertainment
-		add_technology_researched = digital_education
-		add_technology_researched = social_justice_movements
-		add_technology_researched = terrorism_and_anti_terrorism
-		add_technology_researched = LGBTQ_rights_movement
-		add_technology_researched = cybersecurity
-		add_technology_researched = advanced_workflow_optimization
-		activate_law = law_type:law_parliamentary_republic
-		activate_law = law_type:law_universal_suffrage
-		activate_law = law_type:law_multicultural
-		activate_law = law_type:law_total_separation
-		activate_law = law_type:law_appointed_bureaucrats
-		activate_law = law_type:law_professional_army
-		activate_law = law_type:law_professional_navy
-		activate_law = law_type:law_guaranteed_liberties
-		activate_law = law_type:law_interventionism
-		activate_law = law_type:law_free_trade
-		activate_law = law_type:law_graduated_taxation
-		activate_law = law_type:law_commercialized_agriculture
-		activate_law = law_type:law_dedicated_police
-		activate_law = law_type:law_public_schools
-		activate_law = law_type:law_public_health_insurance
-		activate_law = law_type:law_protected_speech
-		activate_law = law_type:law_worker_protections
-		activate_law = law_type:law_compulsory_secondary_education
-		activate_law = law_type:law_protected_class
-		activate_law = law_type:law_old_age_pension
-		activate_law = law_type:law_selective_immigration
-		activate_law = law_type:law_right_to_associate
-		activate_law = law_type:law_equal_inheritance
-		activate_law = law_type:law_war_crimes_forbidden
-		activate_law = law_type:law_strict_ip_protection
-		activate_law = law_type:law_fiat_currency
-		activate_law = law_type:law_freedom_of_information
-		activate_law = law_type:law_minority_rights_protection
-		activate_law = law_type:law_rehabilitation_focused_criminal_justice
-		activate_law = law_type:law_basic_protections
-		activate_law = law_type:law_unitary_state
-		activate_law = law_type:law_constitutional_review
-		activate_law = law_type:law_publicly_funded_elections
-		activate_law = law_type:law_central_bank_independence
-		activate_law = law_type:law_state_sponsored_family_planning
-		activate_law = law_type:law_civic_monolingualism
-		activate_law = law_type:law_trust_busting
-		activate_law = law_type:law_ministry_of_foreign_affairs
-		activate_law = law_type:law_ministry_of_war
-		activate_law = law_type:law_ministry_of_intelligence_and_security
-		activate_law = law_type:law_ministry_of_commerce
-		activate_law = law_type:law_national_bank
-		activate_law = law_type:law_ministry_of_culture
-		activate_law = law_type:law_pro_labor_ministry_of_labor
-		activate_law = law_type:law_no_ministry_of_propaganda
-		activate_law = law_type:law_slavery_banned
-		activate_law = law_type:law_no_colonial_affairs
-		activate_law = law_type:law_moderate_data_privacy
-		activate_law = law_type:law_no_augmentation
-		activate_law = law_type:law_natural_form
-		activate_law = law_type:law_traditional_heredity
-		activate_law = law_type:law_net_neutrality
-		activate_law = law_type:law_no_frontier_ai_policy
-		activate_law = law_type:law_unrestricted_extraction
-		activate_law = law_type:law_capture_standard_none
-		activate_law = law_type:law_unrestricted_automation
-		activate_law = law_type:law_ministry_of_the_environment
-		activate_law = law_type:law_ministry_of_refugee_affairs
-		activate_law = law_type:law_ministry_of_science
-		activate_law = law_type:law_no_ministry_of_thought_control
-		activate_law = law_type:law_ministry_of_consumer_protection
-		activate_law = law_type:law_no_ministry_of_urban_planning
-		activate_law = law_type:law_no_ministry_of_religion
-		activate_law = law_type:law_no_ministry_of_international_aid
-		set_next_election_date = 2027.9.28
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
-	}
-	c:SLV ?= {
-		set_country_type = recognized
-		set_capital = STATE_SLOVAKIA
 		add_era_researched = era_1
 		add_era_researched = era_2
 		add_era_researched = era_3
@@ -3821,7 +3710,118 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.3.22
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+	}
+	c:SLV ?= {
+		set_country_type = recognized
+		set_capital = STATE_SLOVAKIA
+		add_era_researched = era_1
+		add_era_researched = era_2
+		add_era_researched = era_3
+		add_era_researched = era_4
+		add_era_researched = era_5
+		add_era_researched = era_6
+		add_era_researched = era_7
+		add_era_researched = era_8
+		add_technology_researched = carbon_capture_and_storage
+		add_technology_researched = machine_learning
+		add_technology_researched = mrna_therapeutics
+		add_technology_researched = decline_of_organized_religion
+		add_technology_researched = mental_health_awareness
+		add_technology_researched = hydraulic_fracturing
+		add_technology_researched = cloud_computing
+		add_technology_researched = biotechnology
+		add_technology_researched = early_nanotechnology
+		add_technology_researched = world_wide_web
+		add_technology_researched = digital_telecommunications
+		add_technology_researched = clean_energy_technologies
+		add_technology_researched = supply_chain_management
+		add_technology_researched = e-commerce
+		add_technology_researched = wireless_internet
+		add_technology_researched = unmanned_aerial_vehicles
+		add_technology_researched = military_grade_cybersecurity
+		add_technology_researched = network_centric_warfare
+		add_technology_researched = missile_defense_systems
+		add_technology_researched = advanced_body_armor
+		add_technology_researched = rapid_deployment_forces
+		add_technology_researched = globalization
+		add_technology_researched = social_media
+		add_technology_researched = virtual_reality
+		add_technology_researched = knowledge_economy
+		add_technology_researched = digital_entertainment
+		add_technology_researched = digital_education
+		add_technology_researched = social_justice_movements
+		add_technology_researched = terrorism_and_anti_terrorism
+		add_technology_researched = LGBTQ_rights_movement
+		add_technology_researched = cybersecurity
+		add_technology_researched = advanced_workflow_optimization
+		activate_law = law_type:law_parliamentary_republic
+		activate_law = law_type:law_universal_suffrage
+		activate_law = law_type:law_multicultural
+		activate_law = law_type:law_total_separation
+		activate_law = law_type:law_appointed_bureaucrats
+		activate_law = law_type:law_professional_army
+		activate_law = law_type:law_professional_navy
+		activate_law = law_type:law_guaranteed_liberties
+		activate_law = law_type:law_interventionism
+		activate_law = law_type:law_free_trade
+		activate_law = law_type:law_graduated_taxation
+		activate_law = law_type:law_commercialized_agriculture
+		activate_law = law_type:law_dedicated_police
+		activate_law = law_type:law_public_schools
+		activate_law = law_type:law_public_health_insurance
+		activate_law = law_type:law_protected_speech
+		activate_law = law_type:law_worker_protections
+		activate_law = law_type:law_compulsory_secondary_education
+		activate_law = law_type:law_protected_class
+		activate_law = law_type:law_old_age_pension
+		activate_law = law_type:law_selective_immigration
+		activate_law = law_type:law_right_to_associate
+		activate_law = law_type:law_equal_inheritance
+		activate_law = law_type:law_war_crimes_forbidden
+		activate_law = law_type:law_strict_ip_protection
+		activate_law = law_type:law_fiat_currency
+		activate_law = law_type:law_freedom_of_information
+		activate_law = law_type:law_minority_rights_protection
+		activate_law = law_type:law_rehabilitation_focused_criminal_justice
+		activate_law = law_type:law_basic_protections
+		activate_law = law_type:law_unitary_state
+		activate_law = law_type:law_constitutional_review
+		activate_law = law_type:law_publicly_funded_elections
+		activate_law = law_type:law_central_bank_independence
+		activate_law = law_type:law_state_sponsored_family_planning
+		activate_law = law_type:law_civic_monolingualism
+		activate_law = law_type:law_trust_busting
+		activate_law = law_type:law_ministry_of_foreign_affairs
+		activate_law = law_type:law_ministry_of_war
+		activate_law = law_type:law_ministry_of_intelligence_and_security
+		activate_law = law_type:law_ministry_of_commerce
+		activate_law = law_type:law_national_bank
+		activate_law = law_type:law_ministry_of_culture
+		activate_law = law_type:law_pro_labor_ministry_of_labor
+		activate_law = law_type:law_no_ministry_of_propaganda
+		activate_law = law_type:law_slavery_banned
+		activate_law = law_type:law_no_colonial_affairs
+		activate_law = law_type:law_moderate_data_privacy
+		activate_law = law_type:law_no_augmentation
+		activate_law = law_type:law_natural_form
+		activate_law = law_type:law_traditional_heredity
+		activate_law = law_type:law_net_neutrality
+		activate_law = law_type:law_no_frontier_ai_policy
+		activate_law = law_type:law_unrestricted_extraction
+		activate_law = law_type:law_capture_standard_none
+		activate_law = law_type:law_unrestricted_automation
+		activate_law = law_type:law_ministry_of_the_environment
+		activate_law = law_type:law_ministry_of_refugee_affairs
+		activate_law = law_type:law_ministry_of_science
+		activate_law = law_type:law_no_ministry_of_thought_control
+		activate_law = law_type:law_ministry_of_consumer_protection
+		activate_law = law_type:law_no_ministry_of_urban_planning
+		activate_law = law_type:law_no_ministry_of_religion
+		activate_law = law_type:law_no_ministry_of_international_aid
+		set_next_election_date = 2027.9.28
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:SPA ?= {
@@ -3932,7 +3932,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.8.22
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:SWE ?= {
@@ -4021,7 +4021,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2026.9.13
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:SWI ?= {
 		set_country_type = recognized
@@ -4108,8 +4108,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.10.24
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
-		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:TJI ?= {
 		set_country_type = recognized
@@ -4194,8 +4194,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2027.10.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_trade_unions ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
 	}
 	c:TRC ?= {
 		set_country_type = recognized
@@ -4290,7 +4290,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2029.3.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
 	}
 	c:UKR ?= {
@@ -4394,8 +4394,8 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_urban_planning
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
-		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 	c:UZB ?= {
 		set_country_type = recognized
@@ -4491,7 +4491,7 @@ COUNTRIES = {
 		activate_law = law_type:law_no_ministry_of_religion
 		activate_law = law_type:law_no_ministry_of_international_aid
 		set_next_election_date = 2030.7.15
-		ig:ig_armed_forces ?= { add_ruling_interest_group = yes }
-		ig:ig_industrialists ?= { add_ruling_interest_group = yes }
+		ig:ig_intelligentsia ?= { add_ruling_interest_group = yes }
+		ig:ig_petty_bourgeoisie ?= { add_ruling_interest_group = yes }
 	}
 }

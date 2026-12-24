@@ -300,7 +300,7 @@ def leader_problems(row: dict[str, str]) -> list[str]:
     if row["tag"] not in nations():
         return [f"no nations row for {row['tag']!r}"]
     found += [f"no role {r!r}" for r in roles if r not in ROLES] or ([] if roles else ["no role"])
-    if not re.fullmatch(r"1[89]\d\d\.([1-9]|1[0-2])\.([1-9]|[12]\d|3[01])", row["born"]):
+    if not re.fullmatch(r"(?:1[89]|20)\d\d\.([1-9]|1[0-2])\.([1-9]|[12]\d|3[01])", row["born"]):
         found.append(f"born {row['born']!r} is not a date such as 1884.5.8")
     if not row["last"]:
         found.append("no last name")
