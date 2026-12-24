@@ -14,6 +14,8 @@ What is in it:
   within a country follows the 1946 start. Oil, gold and other minerals are those of 2025 ([docs/resources_method.md](docs/resources_method.md)).
 - **Money and debt:** inflation, interest rates and currency pegs ([docs/money_method.md](docs/money_method.md)), and treasuries by
   public debt ([docs/budgets_method.md](docs/budgets_method.md)).
+- **Government services:** health, pensions, police, ministries and the rest, from published figures
+  ([docs/services_method.md](docs/services_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.
 - **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
@@ -34,7 +36,7 @@ as the campaign opens, one in February, three in April 2026) and a census of eve
 The files under `common/history` are written by `tools/`, from the tables in `data/`. Run them in this order:
 `build_map.py`, `build_nations.py`, `build_people.py`, `build_economy.py` (about four minutes, on eight processes).
 `VIC3_BASE_GAME` names the game's folder. `build_money.py` and `build_budgets.py` need only `build_nations.py`'s
-tables. The tools for services, ages and war damage are still copies of the 1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
+tables. The tools for ages and war damage are still copies of the 1946 start's and have no tables here. [docs/economy_trial.md](docs/economy_trial.md) has the first results of the economy model.
 
 ## Working on it side by side
 

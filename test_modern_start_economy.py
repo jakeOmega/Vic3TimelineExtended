@@ -1,4 +1,4 @@
-"""companions/modern_start_2026: resources, money, budgets and companies. The tables hold together and the game files fit them."""
+"""companions/modern_start_2026: resources, money, budgets, companies and services. The tables hold together and the game files fit them."""
 import csv
 import importlib.util
 import re
@@ -11,7 +11,7 @@ import conftest  # noqa: F401  (stands in for the game's paths)
 
 REPO = Path(__file__).resolve().parent
 MOD = REPO / "companions" / "modern_start_2026"
-TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies")
+TOOLS = ("build_map", "build_nations", "build_money", "build_budgets", "build_companies", "build_services")
 
 
 def load_tools():
@@ -161,6 +161,40 @@ class CompaniesTest(EconomyTest):
                     gives.add(name)
         ahead = {"lab-grown_food", "neural_lace", "telepathic_communities", "law_algorithmic_governance"}     # nobody has them yet
         self.assertEqual(gives - ahead, set(self.companies.SLOTS) & gives)
+
+
+class ServicesTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tool = load_tools()["build_services"]
+
+    def test_table_and_file_have_no_problems(self):
+        self.assertEqual([], self.tool.problems())
+        for path, text in self.tool.outputs().items():
+            self.assertEqual(text, path.read_text(encoding="utf-8-sig"), path.name)
+
+    def test_every_service_has_a_column_and_a_level_the_laws_allow(self):
+        for tag in self.tool.nations():
+            self.assertEqual(set(self.tool.held(tag)), set(self.tool.levels(tag)), f"{tag} has a service with no column")
+            for institution, level in self.tool.levels(tag).items():
+                self.assertTrue(1 <= level <= self.tool.most(tag, institution), (tag, institution, level))
+
+    def test_every_country_has_figures_or_levels_by_hand(self):
+        known = {tag for tag, found in self.tool.figures().items() if {"health_cover", "social_cover"} & set(found)}
+        # Abkhazia, Western Sahara, Somaliland and Transnistria are in no table of the UN's, and small
+        self.assertEqual({"ABK", "SAH", "SOL", "TNC"}, set(self.tool.nations()) - known - set(self.tool.rows()))
+
+    def test_levels_follow_the_figures(self):
+        def level(tag, column):
+            return self.tool.levels(tag)[self.tool.SERVICES[column]]
+        self.assertGreater(level("SWE", "health"), level("BRZ", "health"))
+        self.assertGreater(level("BRZ", "health"), level("NIG", "health"))
+        self.assertGreater(level("CHI", "commerce"), level("GER", "commerce"))
+        self.assertEqual(1, level("SOM", "police"))
+        self.assertEqual({1}, {n for i, n in self.tool.levels("TVL").items() if i != "institution_schools"})
+
+    def test_treasuries_stay_in_the_budget_table(self):
+        self.assertEqual({""}, {row["treasury"] for row in self.tool.rows().values()})
 
 
 if __name__ == "__main__":
