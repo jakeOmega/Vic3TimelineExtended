@@ -179,9 +179,10 @@ te_late_start_log_budgets = {
 	}
 }
 
-# With each census: what stands behind the figures of six big economies, and of four small ones that lost much of their
-# income in the first half year of the ninth test game (Switzerland, Venezuela, Paraguay and Bolivia). Prices are shares above or below the base price
-# (0.75 is a shortage, -0.75 a glut). `levels` counts buildings by kind, and `staffed` the levels their workers fill.
+# With each census: what stands behind the figures of eight big economies (India and the British zone for their idle workers),
+# of four small ones that lost much of their income in the first half year of the ninth test game (Switzerland, Venezuela,
+# Paraguay and Bolivia) and of three that stay poor (Denmark, Finland and Ireland). Prices are shares above or below the
+# base price (0.75 is a shortage, -0.75 a glut). `levels` counts buildings by kind, and `staffed` the levels their workers fill.
 te_late_start_log_markets = {
 	every_country = {
 		limit = {
@@ -196,6 +197,11 @@ te_late_start_log_markets = {
 				c:VNZ ?= this
 				c:PRG ?= this
 				c:BOL ?= this
+				c:HND ?= this
+				c:GUK ?= this
+				c:DEN ?= this
+				c:FIN ?= this
+				c:IRE ?= this
 			}
 		}
 		debug_log = "TE_LATE_START prices [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] grain=[THIS.ScriptValue('te_late_start_price_grain')|2] meat=[THIS.ScriptValue('te_late_start_price_meat')|2] fruit=[THIS.ScriptValue('te_late_start_price_fruit')|2] fish=[THIS.ScriptValue('te_late_start_price_fish')|2] groceries=[THIS.ScriptValue('te_late_start_price_groceries')|2] sugar=[THIS.ScriptValue('te_late_start_price_sugar')|2] liquor=[THIS.ScriptValue('te_late_start_price_liquor')|2] tobacco=[THIS.ScriptValue('te_late_start_price_tobacco')|2] coffee=[THIS.ScriptValue('te_late_start_price_coffee')|2] tea=[THIS.ScriptValue('te_late_start_price_tea')|2] clothes=[THIS.ScriptValue('te_late_start_price_clothes')|2] fabric=[THIS.ScriptValue('te_late_start_price_fabric')|2] furniture=[THIS.ScriptValue('te_late_start_price_furniture')|2] paper=[THIS.ScriptValue('te_late_start_price_paper')|2] services=[THIS.ScriptValue('te_late_start_price_services')|2] transportation=[THIS.ScriptValue('te_late_start_price_transportation')|2] electricity=[THIS.ScriptValue('te_late_start_price_electricity')|2] automobiles=[THIS.ScriptValue('te_late_start_price_automobiles')|2] telephones=[THIS.ScriptValue('te_late_start_price_telephones')|2] radios=[THIS.ScriptValue('te_late_start_price_radios')|2] wood=[THIS.ScriptValue('te_late_start_price_wood')|2] coal=[THIS.ScriptValue('te_late_start_price_coal')|2]"

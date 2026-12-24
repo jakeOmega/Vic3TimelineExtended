@@ -8,8 +8,8 @@ the start, after a month, each half year until 1948 and each January from then t
 data/economy/, in 1990 dollars. The game's money has no fixed rate against those dollars, so both are shown as a share of the United States' figure:
 `off` is the game's share over the real one, and 1.0 is right.
 
-After the tables come the markets of six big economies and four small ones: each good's price above or below its base (75% is a shortage,
--75% a glut), dearest first, and how full each kind of building is."""
+After the tables come the markets of eight big economies and seven small ones: each good's price above or below its base
+(75% is a shortage, -75% a glut), dearest first, and how full each kind of building is."""
 
 from __future__ import annotations
 
