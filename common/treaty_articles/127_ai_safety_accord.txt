@@ -1,0 +1,220 @@
+﻿# =================================================================
+# TREATY ARTICLE: te_fai_safety_accord, the AI Safety Accord
+# Two countries agree to slow down together and to share how they keep
+# their AI systems under control (docs/systems/mod_systems/frontier_ai.md).
+#
+# No modifier: each side's monthly count reads the article
+# (te_fai_has_accord), once however many accords the country holds. It
+# ends in war and when the system's switch is off.
+# =================================================================
+te_fai_safety_accord = {
+	# Borrowed until it has art of its own.
+	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/nuclear_arms_limitation.dds"
+	kind = mutual
+	cost = 50
+
+	relations_progress_per_day = 0.25
+	relations_improvement_max = 20
+	max_target_involvement = 1000
+	target_involvement_applies_to = mutual
+
+	flags = {
+		show_in_lens
+		can_be_renegotiated
+		friendly
+	}
+
+	usage_limit = once_per_treaty
+
+	mutual_exclusions = {
+		te_fai_safety_accord
+	}
+
+	unlocked_by_technologies = {
+		ai_agents
+	}
+
+	visible = {
+		te_fai_on = yes
+	}
+
+	show_in_lens = {
+		te_fai_on = yes
+	}
+
+	possible = {
+		NOT = { has_war_with = scope:other_country }
+		custom_tooltip = {
+			text = te_fai_accord_programs_tt
+			te_fai_has_program = yes
+			scope:other_country = { te_fai_has_program = yes }
+		}
+	}
+
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_fai_accord_programs_tt
+				te_fai_on = yes
+			}
+		}
+	}
+	requirement_to_maintain = {
+		trigger = {
+			custom_tooltip = {
+				text = te_visa_waiver_peace_tt
+				scope:first_country = { NOT = { has_war_with = scope:second_country } }
+			}
+		}
+	}
+
+	can_ratify = {
+		custom_tooltip = {
+			text = DUPLICATE_ARTICLE_SAME_INPUTS
+			NOT = {
+				scope:first_country = {
+					any_scope_treaty = {
+						binds = scope:second_country
+						hidden_trigger = {
+							OR = {
+								scope:treaty = {
+									is_renegotiation = no
+								}
+								scope:treaty.amended_treaty != this
+							}
+						}
+						any_scope_article = {
+							has_type = te_fai_safety_accord
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai = {
+		treaty_categories = { other }
+		article_ai_usage = { offer request }
+
+		evaluation_chance = {
+			# Root-only proposal frequency; partner preferences belong in acceptance.
+			value = 0
+			if = {
+				limit = { te_fai_has_program = yes }
+				add = 0.03
+				if = {
+					limit = {
+						OR = {
+							te_fai_gap >= 10
+							te_fai_alarm_value >= 30
+						}
+					}
+					add = 0.07
+				}
+			}
+		}
+
+		inherent_accept_score = {
+			value = -10
+
+			# Mutual articles bind first/second, not other_country, here.
+			if = {
+				limit = { root = scope:first_country }
+				scope:second_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+			else = {
+				scope:first_country = { save_temporary_scope_as = te_treaty_partner }
+			}
+
+			if = {
+				limit = {
+					OR = {
+						has_attitude = { who = scope:te_treaty_partner attitude = antagonistic }
+						has_attitude = { who = scope:te_treaty_partner attitude = domineering }
+						has_attitude = { who = scope:te_treaty_partner attitude = belligerent }
+					}
+				}
+				add = {
+					desc = "AI_HOSTILE_ATTITUDE"
+					value = -1000
+				}
+			}
+			if = {
+				limit = { te_fai_gap >= 10 }
+				add = {
+					desc = "te_fai_ai_accord_gap"
+					value = te_fai_accord_ai_gap
+				}
+			}
+			if = {
+				limit = { te_fai_alarm_value > 0 }
+				add = {
+					desc = "te_fai_ai_accord_alarm"
+					value = te_fai_accord_ai_alarm
+				}
+			}
+			# Far ahead, a country has more to lose by slowing down.
+			if = {
+				limit = {
+					te_fai_cap_value >= {
+						value = scope:te_treaty_partner.te_fai_cap_value
+						add = 20
+					}
+				}
+				add = {
+					desc = "te_fai_ai_accord_lead"
+					value = -40
+				}
+			}
+			if = {
+				limit = { has_law = law_type:law_international_ai_oversight }
+				add = {
+					desc = "te_fai_ai_accord_law"
+					value = 15
+				}
+			}
+			else_if = {
+				limit = {
+					OR = {
+						has_law = law_type:law_state_ai_monopoly
+						has_law = law_type:law_private_ai_labs
+					}
+				}
+				add = {
+					desc = "te_fai_ai_accord_law"
+					value = -15
+				}
+			}
+			if = {
+				limit = { has_attitude = { who = scope:te_treaty_partner attitude = cooperative } }
+				add = {
+					desc = "AI_COOPERATIVE_ATTITUDE"
+					value = 10
+				}
+			}
+			if = {
+				limit = { has_attitude = { who = scope:te_treaty_partner attitude = genial } }
+				add = {
+					desc = "AI_FRIENDLY_ATTITUDE"
+					value = 15
+				}
+			}
+			if = {
+				limit = { is_in_same_power_bloc = scope:te_treaty_partner }
+				add = {
+					desc = "AI_SAME_POWER_BLOC"
+					value = 10
+				}
+			}
+		}
+
+		# Treaty length, pattern B (te_treaty_length_ai_values.txt): both sides are bound, as in vanilla's alliance.
+		contextual_accept_score = {
+			value = 0
+			add = {
+				desc = "DIPLOMATIC_ACCEPTANCE_BINDING_PERIOD"
+				value = te_treaty_binding_period_mutual_acceptance
+			}
+		}
+	}
+}

@@ -469,6 +469,17 @@ treaty_name_un_mission_support = {
 
 ### Treaties remembered by one article
 
+treaty_name_ai_safety_accord = {
+	trigger = {
+		any_scope_article_option = {
+			has_type = te_fai_safety_accord
+		}
+	}
+	weight = {
+		value = 120
+	}
+}
+
 treaty_name_strategic_arms_limitation_treaty = {
 	trigger = {
 		any_scope_article_option = {
