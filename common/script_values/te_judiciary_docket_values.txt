@@ -1,0 +1,829 @@
+﻿# ======================================================================
+#  JUDICIARY, the landmark docket (landmark cases, wave 2): script values (country scope)
+#  Spec: docs/superpowers/specs/2026-12-24-judiciary-landmark-cases-wave-2-design.md
+# ======================================================================
+
+# Months since the last landmark ruling, and since the country last had Commodity
+# Money or the Gold Standard (te_jud_lc_monthly keeps both). Read behind has_variable.
+te_jud_lc_since_last = {
+	value = te_history_month_index
+	subtract = var:te_jud_lc_last
+}
+
+te_jud_lc_metal_months = {
+	value = te_history_month_index
+	subtract = var:te_jud_lc_metal
+}
+
+# ----------------------------------------------------------------------
+#  Which way the court leans on the case before it (spec § 4). Above 0 the
+#  claim is upheld, at 0 or below it is refused; te_jud_lc_monthly rules by
+#  this sum when the case falls due, with no roll. Each term is a line of the
+#  National Politics tab's tooltip (te_np_lc_lean_tt).
+# ----------------------------------------------------------------------
+te_jud_lc_lean = {
+	value = te_jud_lc_t_settled
+	add = te_jud_lc_t_score
+	add = te_jud_lc_t_law
+	add = te_jud_lc_t_groups
+	add = te_jud_lc_t_movement
+	add = te_jud_lc_t_war
+	add = te_jud_lc_t_brief
+}
+
+# The law as it was settled before the case.
+te_jud_lc_t_settled = {
+	value = 0
+	if = {
+		limit = { var:te_jud_lc_case ?= 2 }
+		value = -5 # dossier
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 3 }
+		value = 10 # trust
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 4 }
+		value = -5 # gold
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 5 }
+		value = 5 # seizure
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 6 }
+		value = -15 # schools
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 7 }
+		value = -5 # archive
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 8 }
+		value = -15 # title
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 9 }
+		value = -15 # climate
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 10 }
+		value = -10 # warrant
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 11 }
+		value = -5 # formula
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 12 }
+		value = -10 # shift
+	}
+}
+
+# Judicial Independence, in a claim against the state: -4 at 30, +10 at 100.
+te_jud_lc_t_score = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_state_case = yes }
+		value = te_jud_display
+		subtract = 50
+		multiply = 0.2
+	}
+}
+
+# The Judiciary law, in a claim of right.
+te_jud_lc_t_law = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_rights_case = yes }
+		value = -5
+		if = {
+			limit = { has_law = law_type:law_judicial_supremacy }
+			value = 10
+		}
+		else_if = {
+			limit = { has_law = law_type:law_constitutional_review }
+			value = 5
+		}
+	}
+}
+
+# Half a point for each point of clout between the group behind the claim and
+# the group against it, at most 15 either way.
+te_jud_lc_t_groups = {
+	value = 0
+	if = {
+		limit = { var:te_jud_lc_case ?= 1 }
+		add = ig:ig_industrialists.ig_clout
+		subtract = ig:ig_trade_unions.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 2 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_armed_forces.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 3 }
+		add = ig:ig_petty_bourgeoisie.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 4 }
+		add = ig:ig_industrialists.ig_clout
+		subtract = ig:ig_rural_folk.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 5 }
+		add = ig:ig_industrialists.ig_clout
+		subtract = ig:ig_armed_forces.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 6 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_petty_bourgeoisie.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 7 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_armed_forces.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 8 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 9 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 10 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_armed_forces.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 11 }
+		add = ig:ig_intelligentsia.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 12 }
+		add = ig:ig_trade_unions.ig_clout
+		subtract = ig:ig_industrialists.ig_clout
+	}
+	multiply = 50
+	min = -15
+	max = 15
+}
+
+# A point for each percent of support for the movement that speaks to the case,
+# at most 15.
+te_jud_lc_t_movement = {
+	value = 0
+	if = {
+		limit = { var:te_jud_lc_case ?= 1 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_labor }
+			subtract = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 6 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_civil_rights }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 7 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_anti_war }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 8 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_cultural_minority }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 9 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_environmental }
+			add = this.political_movement_support
+		}
+	}
+	else_if = {
+		limit = { var:te_jud_lc_case ?= 12 }
+		every_political_movement = {
+			limit = { is_political_movement_type = movement_labor }
+			add = this.political_movement_support
+		}
+	}
+	multiply = 100
+	min = -15
+	max = 15
+}
+
+# Judges defer to a government at war, in a claim against the state.
+te_jud_lc_t_war = {
+	value = 0
+	if = {
+		limit = {
+			te_jud_lc_state_case = yes
+			is_at_war = yes
+		}
+		value = -10
+	}
+}
+
+# The government's brief (te_jud_lc_brief): 1 against the claim, 2 for it, 3 a
+# word with the judges, 0 or unset none.
+te_jud_lc_t_brief = {
+	value = 0
+	if = {
+		limit = { var:te_jud_lc_brief ?= 1 }
+		value = -10
+	}
+	else_if = {
+		limit = { var:te_jud_lc_brief ?= 2 }
+		value = 10
+	}
+	else_if = {
+		limit = { var:te_jud_lc_brief ?= 3 }
+		value = -25
+	}
+}
+
+# ----------------------------------------------------------------------
+#  The months a ruling has left, by case; 0 with none.
+# ----------------------------------------------------------------------
+te_jud_lc_left_strike = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_strike }
+		value = var:te_jud_lc_until_strike
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_dossier = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_dossier }
+		value = var:te_jud_lc_until_dossier
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_trust = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_trust }
+		value = var:te_jud_lc_until_trust
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_gold = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_gold }
+		value = var:te_jud_lc_until_gold
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_seizure = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_seizure }
+		value = var:te_jud_lc_until_seizure
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_schools = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_schools }
+		value = var:te_jud_lc_until_schools
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_archive = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_archive }
+		value = var:te_jud_lc_until_archive
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_title = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_title }
+		value = var:te_jud_lc_until_title
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_climate = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_climate }
+		value = var:te_jud_lc_until_climate
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_warrant = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_warrant }
+		value = var:te_jud_lc_until_warrant
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_formula = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_formula }
+		value = var:te_jud_lc_until_formula
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_jud_lc_left_shift = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_until_shift }
+		value = var:te_jud_lc_until_shift
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+# ----------------------------------------------------------------------
+#  The National Politics tab's Landmark Cases section (display only)
+# ----------------------------------------------------------------------
+# 1 while the switch is on and the score exists.
+te_np_lc_on = {
+	value = 0
+	if = {
+		limit = {
+			te_jud_landmark_docket_on = yes
+			has_variable = te_judicial_independence
+		}
+		value = 1
+	}
+}
+
+# 0 no court that hears such cases, 1 a court and no case, 2 a case before it,
+# 3 the court has ruled and waits for the government's answer.
+te_np_lc_state = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_ruled }
+		value = 3
+	}
+	else_if = {
+		limit = { has_variable = te_jud_lc_case }
+		value = 2
+	}
+	else_if = {
+		limit = { te_jud_lc_court_hears = yes }
+		value = 1
+	}
+}
+
+te_np_lc_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_due }
+		value = var:te_jud_lc_due
+		subtract = te_history_month_index
+		min = 0
+	}
+}
+
+te_np_lc_months_gone = {
+	value = 12
+	subtract = te_np_lc_months
+	min = 0
+}
+
+# The bar's lean, held to its ends; the figure beside it is the true sum.
+te_np_lc_lean_bar = {
+	value = te_jud_lc_lean
+	min = -50
+	max = 50
+}
+
+te_np_lc_brief = {
+	value = 0
+	if = {
+		limit = { has_variable = te_jud_lc_brief }
+		value = var:te_jud_lc_brief
+	}
+}
+
+# How many rulings are in force, and how many are past.
+te_np_lc_force_count = {
+	value = 0
+	if = { limit = { te_np_lc_code_strike > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_dossier > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_trust > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_gold > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_seizure > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_schools > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_archive > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_title > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_climate > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_warrant > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_formula > 0 } add = 1 }
+	if = { limit = { te_np_lc_code_shift > 0 } add = 1 }
+}
+
+te_np_lc_past_count = {
+	value = 0
+	if = { limit = { te_np_lc_past_strike > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_dossier > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_trust > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_gold > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_seizure > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_schools > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_archive > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_title > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_climate > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_warrant > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_formula > 0 } add = 1 }
+	if = { limit = { te_np_lc_past_shift > 0 } add = 1 }
+}
+
+# By case: which side is in force (1 the claim's, 2 the other), and what became
+# of a ruling no longer in force (te_jud_lc_side_<key>, 0 with none).
+te_np_lc_code_strike = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = strike } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = strike } }
+		value = 2
+	}
+}
+
+te_np_lc_past_strike = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_strike
+			te_np_lc_code_strike = 0
+		}
+		value = var:te_jud_lc_side_strike
+	}
+}
+
+te_np_lc_years_strike = {
+	value = te_jud_lc_left_strike
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_dossier = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = dossier } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = dossier } }
+		value = 2
+	}
+}
+
+te_np_lc_past_dossier = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_dossier
+			te_np_lc_code_dossier = 0
+		}
+		value = var:te_jud_lc_side_dossier
+	}
+}
+
+te_np_lc_years_dossier = {
+	value = te_jud_lc_left_dossier
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_trust = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = trust } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = trust } }
+		value = 2
+	}
+}
+
+te_np_lc_past_trust = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_trust
+			te_np_lc_code_trust = 0
+		}
+		value = var:te_jud_lc_side_trust
+	}
+}
+
+te_np_lc_years_trust = {
+	value = te_jud_lc_left_trust
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_gold = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = gold } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = gold } }
+		value = 2
+	}
+}
+
+te_np_lc_past_gold = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_gold
+			te_np_lc_code_gold = 0
+		}
+		value = var:te_jud_lc_side_gold
+	}
+}
+
+te_np_lc_years_gold = {
+	value = te_jud_lc_left_gold
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_seizure = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = seizure } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = seizure } }
+		value = 2
+	}
+}
+
+te_np_lc_past_seizure = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_seizure
+			te_np_lc_code_seizure = 0
+		}
+		value = var:te_jud_lc_side_seizure
+	}
+}
+
+te_np_lc_years_seizure = {
+	value = te_jud_lc_left_seizure
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_schools = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = schools } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = schools } }
+		value = 2
+	}
+}
+
+te_np_lc_past_schools = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_schools
+			te_np_lc_code_schools = 0
+		}
+		value = var:te_jud_lc_side_schools
+	}
+}
+
+te_np_lc_years_schools = {
+	value = te_jud_lc_left_schools
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_archive = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = archive } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = archive } }
+		value = 2
+	}
+}
+
+te_np_lc_past_archive = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_archive
+			te_np_lc_code_archive = 0
+		}
+		value = var:te_jud_lc_side_archive
+	}
+}
+
+te_np_lc_years_archive = {
+	value = te_jud_lc_left_archive
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_title = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = title } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = title } }
+		value = 2
+	}
+}
+
+te_np_lc_past_title = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_title
+			te_np_lc_code_title = 0
+		}
+		value = var:te_jud_lc_side_title
+	}
+}
+
+te_np_lc_years_title = {
+	value = te_jud_lc_left_title
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_climate = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = climate } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = climate } }
+		value = 2
+	}
+}
+
+te_np_lc_past_climate = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_climate
+			te_np_lc_code_climate = 0
+		}
+		value = var:te_jud_lc_side_climate
+	}
+}
+
+te_np_lc_years_climate = {
+	value = te_jud_lc_left_climate
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_warrant = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = warrant } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = warrant } }
+		value = 2
+	}
+}
+
+te_np_lc_past_warrant = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_warrant
+			te_np_lc_code_warrant = 0
+		}
+		value = var:te_jud_lc_side_warrant
+	}
+}
+
+te_np_lc_years_warrant = {
+	value = te_jud_lc_left_warrant
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_formula = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = formula } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = formula } }
+		value = 2
+	}
+}
+
+te_np_lc_past_formula = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_formula
+			te_np_lc_code_formula = 0
+		}
+		value = var:te_jud_lc_side_formula
+	}
+}
+
+te_np_lc_years_formula = {
+	value = te_jud_lc_left_formula
+	divide = 12
+	ceiling = yes
+}
+
+te_np_lc_code_shift = {
+	value = 0
+	if = {
+		limit = { te_jud_lc_up_in_force = { KEY = shift } }
+		value = 1
+	}
+	else_if = {
+		limit = { te_jud_lc_no_in_force = { KEY = shift } }
+		value = 2
+	}
+}
+
+te_np_lc_past_shift = {
+	value = 0
+	if = {
+		limit = {
+			has_variable = te_jud_lc_side_shift
+			te_np_lc_code_shift = 0
+		}
+		value = var:te_jud_lc_side_shift
+	}
+}
+
+te_np_lc_years_shift = {
+	value = te_jud_lc_left_shift
+	divide = 12
+	ceiling = yes
+}
