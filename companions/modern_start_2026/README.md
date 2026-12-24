@@ -16,12 +16,14 @@ What is in it:
   public debt ([docs/budgets_method.md](docs/budgets_method.md)).
 - **Companies:** 85 in `data/companies.csv`, handed their buildings by `build_economy.py` ([docs/companies_method.md](docs/companies_method.md)).
 - **Armies:** `data/forces/`, one a country, with round sizes from memory. No navies yet.
-- **EU and NATO:** a trade league of 27 led by Germany, whose euro members adopt the shared currency in February, and a
+- **EU and NATO:** a trade league of 27 led by Germany, held together for 20 years by leverage and the European Treaties modifier,
+  whose euro members adopt the shared currency in February, and a
   defense treaty between the United States and each NATO ally, Japan, South Korea, Australia and the Philippines.
 - **Wars:** Russia and Ukraine, and Sudan's two governments, are at war as the campaign opens.
 - **AI limits:** the AI founds no unions such as Bharat or a Balkan Federation before 2046, and no regional ones such as the Atlantic
   Union before 2036 (`te_start_date_triggers.txt`). `common/country_formation/` does the same for Scandinavia, Yugoslavia and
-  Turkestan, and `common/defines/` keeps members from leaving a bloc over trifles. Players may form them at any time.
+  Turkestan, and `common/defines/` keeps members from leaving a bloc over trifles
+  and the AI from founding blocs of its own. Players may form them at any time.
 - **Opening script:** `common/history/extra_history.txt` replaces the main mod's file of that name and closes vanilla's story
   content of the 1800s, with `common/journal_entries/`.
 
