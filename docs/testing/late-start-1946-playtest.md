@@ -3,7 +3,8 @@
 What only the game can show about `companions/late_start_1946`. Thirteen test games had run by December 24, 2026, none with a
 crash: the first through 1946, the others to August 1947. In the tenth Britain was asked about India and divided it on
 June 1, 1947 (71 million people in Pakistan), but the AI's United States had formed the North American Union by September
-1946. The AI has left such unions alone since, with the block until 1966. No game has shown yet that Switzerland keeps its
+1946. The AI left such unions alone in the next four, under a block until 1966. The main mod's stricter rules (PR 2992)
+have replaced the block for the regional unions since, so the next game should again end with none. No game has shown yet that Switzerland keeps its
 trade, or that the Eastern bloc holds together.
 
 ## How to run

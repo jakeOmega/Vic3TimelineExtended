@@ -18,7 +18,7 @@ te_awaits_scripted_settlement = {
 	always = no
 }
 
-# Any scope. May the AI go for the unions that need decolonization (common/country_formation/te_formable_countries.txt)? A
+# Any scope. May the AI unite India, Indonesia or China (common/country_formation/te_formable_countries.txt)? A
 # campaign that begins with that technology says no for its first years.
 te_ai_may_found_unions = {
 	always = yes

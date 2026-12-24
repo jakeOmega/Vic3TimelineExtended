@@ -116,9 +116,10 @@ turns them into script. [docs/culture_method.md](docs/culture_method.md) has the
   and their sources. `common/script_values/te_late_start_expectations.txt` follows `data/prewar_incomes.csv`: change both.
 - `common/scripted_triggers/te_start_date_triggers.txt` replaces the main mod's file of that name, so that its rules about
   "after the start date" mean 1946. It also names the subjects the AI's monthly colonial review leaves alone until a dated
-  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies and Newfoundland. And it keeps the AI from founding
-  continental unions before 1966 (`te_ai_may_found_unions`) and from freeing all its colonies at once before 1956
-  (`te_ai_may_free_whole_empire`).
+  event has asked about them (`te_awaits_scripted_settlement`): India, Trieste, the Dutch East Indies and Newfoundland. And
+  it keeps the AI from uniting India, Indonesia or China before 1966 (`te_ai_may_found_unions`) and from freeing all its
+  colonies at once before 1956 (`te_ai_may_free_whole_empire`). The regional unions, such as the North American, need no
+  hold: the main mod's AI wants one only while a stronger great power stands outside the region.
 - `common/journal_entries/te_late_start_retired_entries.txt` and the flags at the end of `extra_history.txt` close
   vanilla's journal entries about events that were over by 1946. [docs/vanilla_content.md](docs/vanilla_content.md)
   explains the inventory they follow.

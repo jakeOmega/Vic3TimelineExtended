@@ -34,8 +34,8 @@ te_awaits_scripted_settlement = {
 	}
 }
 
-# Any scope. In the tenth test game the United States and Mexico were a North American Union by September 1946. The year
-# is a choice. Players may form these unions at any time.
+# Any scope. India, Indonesia and China begin with the technology their unions need, and nothing else holds the AI back.
+# The year is a choice. Players may form these unions at any time.
 te_ai_may_found_unions = {
 	game_date >= 1966.1.1
 }
