@@ -297,7 +297,7 @@ te_demog_sk_store_area = {
 			value = local_var:te_sk_t_$A$
 			divide = { value = local_var:te_sk_w min = 1 }
 			multiply = { value = 1 add = modifier:state_pop_qualifications_mult add = modifier:state_skill_$A$_training_mult min = 0 }
-			divide = te_demog_k_sk_u_$A$
+			divide = { value = te_demog_k_sk_u_$A$ min = 0.1 }
 		}
 	}
 	set_local_variable = { name = te_sk_h value = local_var:te_sk_t_$A$ }
@@ -777,7 +777,7 @@ te_demog_sk_public_area = {
 				add = {
 					value = var:te_dg_sk_$A$
 					subtract = te_demog_k_sk_public_start
-					divide = te_demog_k_sk_public_span
+					divide = { value = te_demog_k_sk_public_span min = 0.1 }
 					min = 0
 					max = 1
 					multiply = var:te_dg_sk_w
@@ -842,23 +842,23 @@ te_demog_sk_rescale = {
 		}
 		if = {
 			limit = { has_global_variable = te_dg_wsk_science }
-			set_global_variable = { name = te_dg_wsk_science value = { value = global_var:te_dg_wsk_science divide = te_demog_k_sk_u_science } }
-			set_global_variable = { name = te_dg_wsk_crafts value = { value = global_var:te_dg_wsk_crafts divide = te_demog_k_sk_u_crafts } }
-			set_global_variable = { name = te_dg_wsk_commerce value = { value = global_var:te_dg_wsk_commerce divide = te_demog_k_sk_u_commerce } }
+			set_global_variable = { name = te_dg_wsk_science value = { value = global_var:te_dg_wsk_science divide = { value = te_demog_k_sk_u_science min = 0.1 } } }
+			set_global_variable = { name = te_dg_wsk_crafts value = { value = global_var:te_dg_wsk_crafts divide = { value = te_demog_k_sk_u_crafts min = 0.1 } } }
+			set_global_variable = { name = te_dg_wsk_commerce value = { value = global_var:te_dg_wsk_commerce divide = { value = te_demog_k_sk_u_commerce min = 0.1 } } }
 		}
 	}
 }
 
 # THIS = a state or a country, from te_demog_sk_rescale: skill $A$, its target and what the pool last moved.
 te_demog_sk_rescale_area = {
-	set_variable = { name = te_dg_sk_$A$ value = { value = var:te_dg_sk_$A$ divide = te_demog_k_sk_u_$A$ } }
+	set_variable = { name = te_dg_sk_$A$ value = { value = var:te_dg_sk_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
 	if = {
 		limit = { has_variable = te_dg_skt_$A$ }
-		set_variable = { name = te_dg_skt_$A$ value = { value = var:te_dg_skt_$A$ divide = te_demog_k_sk_u_$A$ } }
+		set_variable = { name = te_dg_skt_$A$ value = { value = var:te_dg_skt_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
 	}
 	if = {
 		limit = { has_variable = te_dg_skp_$A$ }
-		set_variable = { name = te_dg_skp_$A$ value = { value = var:te_dg_skp_$A$ divide = te_demog_k_sk_u_$A$ } }
+		set_variable = { name = te_dg_skp_$A$ value = { value = var:te_dg_skp_$A$ divide = { value = te_demog_k_sk_u_$A$ min = 0.1 } } }
 	}
 }
 

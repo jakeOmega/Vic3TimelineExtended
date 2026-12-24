@@ -329,7 +329,7 @@ class TestPublicBonus(unittest.TestCase):
         pops = [(1000.0, 1.0, features(0.7, 14)), (400.0, 0.8, features(0.3, 8, accepted=False))]
         for p in PROFESSIONS:
             self.assertAlmostEqual(trained(targets(pops), p), trained(targets(pops, k=plain), p, k=plain), msg=p)
-        self.assertIn("divide = te_demog_k_sk_u_$A$", _body(self.text, "te_demog_sk_store_area"))
+        self.assertIn("divide = { value = te_demog_k_sk_u_$A$ min = 0.1 }", _body(self.text, "te_demog_sk_store_area"))
         self.assertEqual(_body(self.text, "te_demog_sk_add_weight").count("multiply = te_demog_k_sk_u_$A$"), 2)
 
 
