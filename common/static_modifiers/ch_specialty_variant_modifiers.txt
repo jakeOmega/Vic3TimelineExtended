@@ -56,3 +56,39 @@ ch_spv_haute_couture_modifier = {
 	country_prestige_mult = 0.06
 	goods_output_luxury_clothes_mult = 0.15
 }
+
+ch_spv_tea_ceremony_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.1
+	goods_output_tea_mult = 0.25
+	goods_output_porcelain_mult = 0.1
+	country_loyalists_from_legitimacy_mult = 0.05
+}
+
+ch_spv_coffeehouse_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.1
+	goods_output_coffee_mult = 0.25
+	country_society_tech_research_speed_mult = 0.05
+}
+
+ch_spv_spice_table_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_groceries_mult = 0.25
+	goods_output_tea_mult = 0.1
+	goods_output_coffee_mult = 0.1
+	state_migration_pull_mult = 0.05
+}
+
+ch_spv_opera_season_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_prestige_mult = 0.03
+	country_ch_soft_power_income_add = 1
+	interest_group_ig_intelligentsia_approval_add = 1
+}
+
+ch_spv_carnival_republic_modifier = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	goods_output_tourism_mult = 0.15
+	country_loyalists_from_legitimacy_mult = 0.05
+}

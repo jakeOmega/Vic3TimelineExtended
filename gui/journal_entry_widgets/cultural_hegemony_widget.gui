@@ -2994,7 +2994,7 @@ types cultural_hegemony_widget_types
 					using = ch_fontsize_row
 					elide = right
 					alwaystransparent = yes
-					text = "ch_sp_music"
+					text = "ch_spv_music_row_name"
 				}
 				textbox = {
 					position = { 40 24 }
@@ -5469,7 +5469,7 @@ types cultural_hegemony_widget_types
 						using = ch_sp_tex_music
 					}
 					blockoverride "tile_name" {
-						text = "ch_sp_music"
+						text = "ch_spv_music_name"
 					}
 					blockoverride "tile_figure" {
 						text = "ch_sp_music_tile_fig"

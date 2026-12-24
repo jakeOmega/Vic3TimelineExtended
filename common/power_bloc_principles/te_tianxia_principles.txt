@@ -1,0 +1,113 @@
+﻿# TIANXIA (2026-12-24): an extra principle for a Confucian leader whose
+# neighbors pay it court. Unlike the three regime variants it is never swapped in:
+# the leader picks it beside whatever else the bloc holds, and it works only for the
+# leader. te_pb_tianxia_open gates it; as with every principle, one already held
+# stays when the conditions lapse. Tiers IV and V share Colonial Offices' technologies
+# (decolonization, then globalization). Tiers replace each other, so each restates
+# the one below. System doc: docs/systems/mod_systems/power_blocs.md § Tianxia.
+
+principle_tianxia_1 = {
+	icon = "gfx/interface/icons/principles_icons/principle_diplomacy_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_1.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_tianxia }
+		te_pb_tianxia_open = yes
+	}
+
+	visible = {
+		has_dlc_feature = power_bloc_features
+	}
+
+	leader_modifier = {
+		country_influence_mult = 0.05
+		country_prestige_mult = 0.05
+		country_liberty_desire_of_subjects_add = -0.02
+	}
+
+	ai_weight = {
+		value = 100
+	}
+}
+
+principle_tianxia_2 = {
+	icon = "gfx/interface/icons/principles_icons/principle_diplomacy_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_2.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_tianxia }
+		te_pb_tianxia_open = yes
+	}
+
+	leader_modifier = {
+		country_influence_mult = 0.08
+		country_prestige_mult = 0.08
+		country_liberty_desire_of_subjects_add = -0.05
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_tianxia_3 = {
+	icon = "gfx/interface/icons/principles_icons/principle_diplomacy_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_3.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_tianxia }
+		te_pb_tianxia_open = yes
+	}
+
+	leader_modifier = {
+		country_influence_mult = 0.12
+		country_prestige_mult = 0.12
+		country_liberty_desire_of_subjects_add = -0.08
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_tianxia_4 = {
+	icon = "gfx/interface/icons/principles_icons/principle_diplomacy_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_4.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_tianxia }
+		te_pb_tianxia_open = yes
+		modifier:country_decolonization_pb_principles_bool = yes
+	}
+
+	leader_modifier = {
+		country_influence_mult = 0.16
+		country_prestige_mult = 0.16
+		country_liberty_desire_of_subjects_add = -0.11
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
+
+principle_tianxia_5 = {
+	icon = "gfx/interface/icons/principles_icons/principle_diplomacy_1.dds"
+	background = "gfx/interface/icons/principles_icons/principle_tier_5.dds"
+
+	possible = {
+		te_pb_principle_slot_free = { GROUP = principle_group_tianxia }
+		te_pb_tianxia_open = yes
+		modifier:country_globalization_pb_principles_bool = yes
+	}
+
+	leader_modifier = {
+		country_influence_mult = 0.2
+		country_prestige_mult = 0.2
+		country_liberty_desire_of_subjects_add = -0.15
+	}
+
+	ai_weight = {
+		value = 1000 # AI prefers upgrading groups it has already picked to unlocking new ones
+	}
+}
