@@ -2,7 +2,7 @@
 
 One check on the owner's laptop, about 40 minutes with two loads. It answers:
 
-1. **Does `main` load for a player?** Its script is 220.8 M tokens (`expansion_cost.py --deployed`); 222.8 M loaded and 229.7 M hung.
+1. **Does `main` load for a player?** Take the figure with `expansion_cost.py --deployed` (220.8 M tokens at `be103b8`); 222.8 M loaded and 229.7 M hung.
 2. **With the seven switches on, do the new panels draw, and is the log clean?**
 
 Nothing is deployed. The build is a variant folder over the installed mod, and the switches a second one.
@@ -69,6 +69,7 @@ Keep the reply's `gui_load_errors`. Then, paused:
    | `space` | `view W set:te_systems_window_tab=space_race` | the Colonies section with two colonies, its People view |
    | `colony_old` | `view set:sr_colony_focus=valles_marineris set:te_popup=sr_colony` | the colony's page with its economy: focus, births and deaths, exports |
    | `colony_new` | `view set:sr_colony_focus=kraken_mare set:te_popup=sr_colony` | the same for a new site |
+   | `map_moon`, `map_titan` | `view set:sr_surface_body=moon set:te_popup=sr_surface`, then with `titan` | the picture, a pin on each site, the row under the map after a click on a pin |
    | `hegemony` | `view W set:te_systems_window_tab=cultural_hegemony` | the models legend: a Corpocratic row and its swatch |
 
    One hover each on a bench's votes, a doctrine and a goal: `hover X Y`, then `crop`.
