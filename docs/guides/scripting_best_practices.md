@@ -4372,6 +4372,10 @@ over time) by hand. Another modifier read in movement scope was not tried.
 
 An `ordered_*` effect that names no `position`, `min` or `max` runs its body on every element, largest first. A `save_scope_as` or `set_variable` inside it is written once per element, so it ends on the **smallest**. The Private Actors Year in Brief named the smallest giver as the one who gave the most: £392K beside £36.4M spent by nine actors, where the firms had given millions each (the owner's save, 2026-12-13; every country's brief in the save showed the same, a top of £250, the spend floor, beside thousands). Eleven other picks had the same slip: regional blocs' seats and seeds, foreign backing's target, resource transition's retirement order, debris, the world war rival, banking's fraternal ally and the AI's nuclear backing. A pick says `max = 1` (or `position = 0`). A pass that is meant to walk every element, as the leaderboards do (`update_nuclear_powers_ranking`, the cultural hegemony board), says so in a comment containing "every element" just above it. `test_ordered_iterators.py` fails on any `ordered_*` with neither.
 
+## `ordered_*` with `min = 0 max = N` Walks N Elements, Not N + 1
+
+`max` is a count to stop at, not the last position. `ordered_in_list = { variable = ch_sp_rows order_by = … min = 0 max = 17 check_range_bounds = no }` over eighteen rows copied seventeen (self-check `ch_sp_picker picker=17 rows=18`, 2026-12-24, #2759), so the specialty picker lacked its last row. The World Events window had it three times: a short list of four for "the best five", two of its rows and two past hosts for three. For the first N elements write `max = N`; for all of them, name no `position`, `min` or `max`.
+
 ## `ordered_scope_state` `position = N` + `check_range_bounds = no` Clamps Out-of-Range
 
 For picking distinct top-N elements:
