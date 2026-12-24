@@ -186,7 +186,7 @@ POPULATION = {
 		region_state:ARG = { te_late_start_people = { WEALTH = 18 LITERACY = 0.86 } }
 	}
 	s:STATE_LA_PAZ = {
-		region_state:BOL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.30 } }
+		region_state:BOL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.33 } }
 	}
 	s:STATE_LIMA = {
 		region_state:PEU = { te_late_start_people = { WEALTH = 14 LITERACY = 0.45 } }
@@ -322,7 +322,7 @@ POPULATION = {
 		region_state:BRZ = { te_late_start_people = { WEALTH = 8 LITERACY = 0.27 } }
 	}
 	s:STATE_POTOSI = {
-		region_state:BOL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.30 } }
+		region_state:BOL = { te_late_start_people = { WEALTH = 14 LITERACY = 0.28 } }
 	}
 	s:STATE_PUERTO_RICO = {
 		region_state:USA = { te_late_start_people = { WEALTH = 14 LITERACY = 0.70 } }
@@ -352,7 +352,7 @@ POPULATION = {
 		region_state:BRZ = { te_late_start_people = { WEALTH = 13 LITERACY = 0.58 } }
 	}
 	s:STATE_SANTA_CRUZ = {
-		region_state:BOL = { te_late_start_people = { WEALTH = 13 LITERACY = 0.30 } }
+		region_state:BOL = { te_late_start_people = { WEALTH = 11 LITERACY = 0.26 } }
 	}
 	s:STATE_SANTA_FE = {
 		region_state:ARG = { te_late_start_people = { WEALTH = 18 LITERACY = 0.86 } }

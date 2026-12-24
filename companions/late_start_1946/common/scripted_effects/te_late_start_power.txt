@@ -188,7 +188,6 @@ te_late_start_power_on = {
 		te_activate_production_method = { BUILDING = building_tobacco_plantation PM = electric_rollers }
 	}
 	c:GBR ?= {
-		te_activate_production_method = { BUILDING = building_urban_center PM = pm_arcades }
 		te_activate_production_method = { BUILDING = building_arms_industry PM = pm_semiautomatic_rifles }
 		te_activate_production_method = { BUILDING = building_art_academy PM = pm_sound_film }
 		te_activate_production_method = { BUILDING = building_construction_sector PM = pm_arc_welded_buildings }
@@ -259,6 +258,8 @@ te_late_start_power_on = {
 	}
 	c:HND ?= {
 		te_activate_production_method = { BUILDING = building_fishing_wharf PM = pm_flash_freezing_building_fishing_wharf }
+		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
+		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_refrigerated_rail_cars_building_livestock_ranch }
 	}
 	c:HON ?= {
 		te_activate_production_method = { BUILDING = building_livestock_ranch PM = pm_electric_fencing }
