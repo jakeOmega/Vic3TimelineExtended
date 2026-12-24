@@ -810,12 +810,15 @@ ch_add_to_model_bucket = {
 }
 
 # Scope: any. Parameter: $MODEL$
-# Divides by global_var:ch_cached_global_raw, which the same rebuild refreshed
-# before the totals were summed, so the sixteen shares add up to 100. Do not
-# sum var:ch_total instead: its denominator is the previous rebuild's.
+# Divides by the sixteen totals' own sum, taken once before the first call
+# (global_var:ch_ideology_raw_sum), so the shares add up to 100. Not by
+# global_var:ch_cached_global_raw: the same rebuild sums that before it deals
+# out the specialties' cuts, which the totals include, and the shares came to
+# 104.6 (seen 2026-12-24). Nor by var:ch_total's sum: its denominator is the
+# previous rebuild's.
 ch_finish_model_bucket = {
 	set_global_variable = { name = ch_ideology_$MODEL$_share value = global_var:ch_ideology_$MODEL$_raw }
-	change_global_variable = { name = ch_ideology_$MODEL$_share divide = global_var:ch_cached_global_raw }
+	change_global_variable = { name = ch_ideology_$MODEL$_share divide = global_var:ch_ideology_raw_sum }
 	change_global_variable = { name = ch_ideology_$MODEL$_share multiply = 100 }
 }
 
@@ -1335,6 +1338,7 @@ ch_yearly_global_update = {
 			ch_add_country_to_model_totals = yes
 		}
 		# Scope: any
+		set_global_variable = { name = ch_ideology_raw_sum value = ch_ideology_raw_total }
 		ch_finish_model_bucket = { MODEL = communist }
 		ch_finish_model_bucket = { MODEL = anarchist }
 		ch_finish_model_bucket = { MODEL = fascist }
@@ -1351,6 +1355,7 @@ ch_yearly_global_update = {
 		ch_finish_model_bucket = { MODEL = republican }
 		ch_finish_model_bucket = { MODEL = developmentalist_junta }
 		ch_finish_model_bucket = { MODEL = corpocratic }
+		remove_global_variable = ch_ideology_raw_sum
 		# The Top Cultural Powers board, now the ranks and models are set.
 		# Each country's benchmark power: of the top five, the one whose share times
 		# its reach into the country is largest (ch_reach_from_src), among those
