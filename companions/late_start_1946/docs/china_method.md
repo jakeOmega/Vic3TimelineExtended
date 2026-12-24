@@ -1,0 +1,83 @@
+# China's truce of January 1946
+
+On day one the Nationalists (CHI) and the Communists (PCN) are under the truce of January 10, 1946. This chain decides
+whether it breaks. Nothing here has been tried in the game yet.
+
+It should not run on rails (Jake, December 24, 2026): the first months follow what came up in 1946, every event has
+alternatives, and what comes later follows the state of the truce or the war, not the calendar.
+
+## Files
+
+All are named `te_late_start_china*`. Events and script use the prefix `te_china_1946`, so that neither the settlements'
+event ids nor their tests are shared.
+
+| Part | File |
+|---|---|
+| The months, how war starts, how it ends | `common/scripted_effects/te_late_start_china.txt` |
+| When they run | `common/on_actions/zz_te_late_start_china_on_actions.txt` |
+| 27 visible events and two hidden steps | `events/te_late_start_china_events.txt` |
+| The truce's and the war's journal entries | `common/journal_entries/te_late_start_china_entries.txt` |
+| Their six buttons and the strain bar | `common/scripted_buttons/`, `common/scripted_progress_bars/` |
+| The war itself | `common/diplomatic_plays/`, `common/war_goal_types/` |
+| Tests | `test_late_start_china.py` at the top of the repo |
+
+## The truce
+
+**Strain** starts at 30 of 100 and rises 3 a month: 1 less with relations of -40 or better, 1 less again from 0, 2 less
+once the armies merge, 1 more if the American mission has gone. Choices move it by 5 to 25. At 100 one side, more often
+the stronger, must attack or pull back.
+
+**The term** is six months, as at the start. A week before it ends the Nationalists attack, or offer another year, a
+line between two countries, or (strain 35 or less) one government. The Communists answer. A renewed truce that is
+still holding in January 1951 ends the chain.
+
+| Month of 1946 | Who decides | Choices, the first as in history |
+|---|---|---|
+| February | Nationalists | The political conference: accept and revise, accept, reject |
+| March | Communists | One army of 50 and 10 divisions: sign and delay, sign and merge, refuse |
+| April | Soviet Union | Manchuria: leave the villages and depots to the Communists, hold the cities for the Nationalists, just leave |
+| May | Communists | Land: divide it, or keep to lower rents |
+| May | Nationalists | Siping: break through, stop, run the Northeast jointly |
+| June | United States | Stop the arms, arm the Nationalists, more truce teams, go home |
+| June | Nationalists | The truce runs out |
+
+A sketch of these odds outside the game (20,000 runs, the event file's AI weights, relations staying at -80, the
+Nationalist army stronger, a guess at how often the AI presses the buttons) gave war in 83% of games, mostly in the summer
+of 1946, one government in 13% and a truce to 1951 in 4%. The AI offers a line only when its army is the weaker.
+
+## The war
+
+`te_china_1946_attack` ends the truce and opens `dp_te_china_1946_civil_war` at escalation 80, since the engine doesn't
+honor `war = yes` during play. Both sides hold the goal Rule over China. If one gives way before the fighting, nobody
+wins China for nothing: the truce comes back for a year. The same happens if the engine refuses the play.
+
+- The Nationalists' **overstretch**, 0 to 10, takes 3% off their army's defense and 1 off legitimacy a point. It starts at 1, and
+  rises with Siping, bad money and every six months of war. American aid and a smaller army lower it.
+- The Communists get Armed Villages for as long as the war lasts, and Land for the Tillers if they divided the land. They
+  start with half the men and older weapons. These figures are guesses until a test game shows how the war goes.
+- Events wait on the war: Soviet arms from month 3, American aid once the Nationalists have lost 10% of their land and
+  five months have passed, or from month 14, prices from month 10, a garrison's terms at 15%, a line at 35% or after two and a half years.
+
+| Ending | What happens |
+|---|---|
+| Communists win | They take everything but Formosa, where the Nationalists go on. Without Formosa they are annexed |
+| Nationalists win | They annex the Communists |
+| A line | Each keeps what its armies hold, claims and rivalry go, five years of truce |
+| One government | The Nationalists annex the Communists peacefully. A Communist player goes on as China |
+| A peace without either | Nothing is settled, claims stay |
+| One side gone or a subject | The entries close without a word |
+
+China's seat in the United Nations stays with the Nationalists while they hold Formosa, as it did until 1971. If they are
+annexed, the seat goes with them.
+
+`te_ai_may_found_unions` fits as it is. It holds back only the AI's formation of Greater China (ZHO), which would change
+the winner's tag, until 1966. No step here forms a country.
+
+## Sources
+
+- The truce, the conference and the end of the talks: ANU Press, chapters 4 and 7 of the book at press-files.anu.edu.au,
+  number n10954.
+- The army agreement of February 25, 1946: *Foreign Relations of the United States*, 1946, volume IX, document 100.
+- American policy: the same series, 1946 volumes IX and X, and 1948 volume VIII.
+- From memory: the dates at Siping and Changchun, the fall of Yan'an, the May 1946 land directive, the 1948 aid act and
+  the gold yuan.

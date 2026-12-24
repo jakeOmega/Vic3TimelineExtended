@@ -33,6 +33,7 @@ BY_HAND = (
     "common/history/power_blocs/te_late_start_power_blocs.txt",
     "common/character_templates/zz_te_late_start_executives.txt",
     "localization/english/te_late_start_l_english.yml",
+    "localization/english/te_late_start_china_l_english.yml",
 )
 # The folders of vanilla's common/history in 1.15.3
 VANILLA_HISTORY = (

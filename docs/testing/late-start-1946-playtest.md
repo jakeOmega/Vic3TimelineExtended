@@ -36,6 +36,9 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_currency_areas` | Australia, Egypt and British India follow the pound, Canada and Mexico the dollar, Morocco the franc | If only India is tied, the history treaties failed: set `te_mon_debug_anchor` and `te_mon_debug_anchor_on = 1` on each country instead |
 | `late_start_india_asked` | India is still Britain's when Britain is asked about the partition, June 1947 | A player or a war may have freed it. If neither did, look for `decol_ai_review freed` in `debug.log` and check `te_awaits_scripted_settlement`. `TE_LATE_START India partitioned` follows if Britain agrees |
 | `late_start_nato` | A month after the US founds NATO (April 1949) and after each country accepts, one line each: the US leads it with Defensive Cooperation III, and the country is a member | The line says which step failed: `create_power_bloc`, a principle above tier I at founding, or `join_power_bloc` |
+| `late_start_china_truce` | In March 1946, the truce entry is open for China and the first event went out | `te_china_1946_start`: the entry was refused, or `should_be_involved` did not take |
+| `late_start_china_war` | The war broke out after an attack was ordered. Silent while the truce holds | The engine refused the play, or a side backed down without its goal being enforced. The truce comes back for a year, so the game goes on. Read `te_china_1946_open_play` |
+| `late_start_china_settled` | Five days after the war is won or a line agreed, the land has changed hands and nobody is fighting | `te_china_1946_do_settle`. With `late_start_china_peace` BROKEN too, `end_play` doesn't stop a war |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -117,6 +120,12 @@ beside the real incomes.
   and self-government in `event te_late_start.18`, make it a dominion with universal suffrage.
 - **The transfers of Germans.** By 1948, are Lower Silesia's and Pomerania's farms and factories staffed again, or do they
   stand empty? If empty, raise `te_late_start_empty_farms`, or move Poles there by script.
+- **China.** `TE_LATE_START China ending=N` says how it ended (the numbers are in `te_late_start_china.txt`). When it comes to
+  war: does it last one to four years, who wins, and does the United States join it? The strengths in
+  `common/static_modifiers/te_late_start_china.txt` are guesses. If the Nationalists still win every game, raise Armed
+  Villages. After a Communist victory the Nationalists should hold Formosa, with their capital there. As the Communists,
+  `event te_china_1946.10`, second option, should carry the player over to China. As China during the war,
+  `event te_china_1946.25`, second option, should stop the war and leave each side what it occupies.
 - **NATO.** As the US, `event te_late_start.10`: the Pan-American Union goes, NATO stands two days later with two mandates
   to spend, and the AI doesn't leave it within a few years. As Britain, `event te_late_start.12` (NATO must exist): joining
   brings Canada in, and declining keeps the Commonwealth bloc.
