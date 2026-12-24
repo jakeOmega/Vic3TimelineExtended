@@ -97,7 +97,7 @@ State-Led Language Reform starts a chain of choices. On enactment an event asks
 whether to revive a classical language, build a constructed one or simplify the
 existing tongue. Revival offers the classical language that fits your primary
 culture or state religion (Latin for Romance speakers, Sanskrit for Indo-Aryan
-ones and so on, 18 in all), each with a small bonus of its own. A country with a
+ones and so on, 22 in all), each with a small bonus of its own. A country with a
 Turkic, Sinitic, Korean or Vietic primary culture, or one that has spent ten years
 under Civic Monolingualism, can also adopt a national script: cheaper schools,
 better access to education and faster assimilation, resented by the Devout. Later
