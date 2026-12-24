@@ -114,15 +114,30 @@ un_league_stage = {
 # with common/subject_types/ when a patch adds one. Do not swap in
 # te_mon_is_board_subject: it groups by autonomy_level, which puts the personal
 # union (level 2, but no plays of its own) on the other side.
+# Nor may a government the UN doesn't recognize (below).
 # Scope: country
 un_membership_eligible = {
 	NOT = { is_country_type = decentralized }
+	NOT = { un_government_unrecognized = yes }
 	OR = {
 		is_subject = no
 		is_subject_type = subject_type_dominion
 		is_subject_type = subject_type_protectorate
 		is_subject_type = subject_type_tributary
 	}
+}
+
+# A government most members don't recognize (Taiwan or Kosovo in 2026): it may
+# not join, is not invited, and is no pariah for staying out. A companion mod
+# with a late start marks it with the country variable; nothing in this mod
+# does. It is not is_country_type = unrecognized, the standing the great powers
+# denied Qing China or Persia, which Decolonization ends. A country that is a
+# member already keeps its seat, whatever the mark: the mirror covers a
+# revolution's winner too.
+# Scope: country
+un_government_unrecognized = {
+	has_variable = un_unrecognized_government
+	NOT = { has_variable = un_member_modifier_on }
 }
 
 # A member whose seat is active: it conducts its own foreign policy and the
