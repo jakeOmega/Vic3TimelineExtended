@@ -6747,15 +6747,22 @@ def _in_play(site: Site, test: str) -> str:
     return f"And( {_eq('sr_disp_expansion_on', 1)}, {test} )" if in_expansion(site) else test
 
 
-def _site_row(site: Site, *, picker: bool) -> list[str]:
+def _site_row(site: Site, *, picker: bool, surface: bool = False) -> list[str]:
     """One world: in Solar System (a list to read), or in the colony target
-    popup (UI pass design § 5) with its Target button and launch window."""
+    popup (UI pass design § 5) with its Target button and launch window. `surface`:
+    the popup's row again, under the Surface Maps window's map, shown while the
+    site is the one picked there; ours has the arrow to its page, and choosing a
+    target leaves the window open."""
     k = site.key
     disp, target = f"sr_disp_site_{k}", f"sr_disp_site_target_{k}"
     inbound, months, ours = f"sr_disp_site_inbound_{k}", f"sr_disp_site_inbound_months_{k}", f"sr_disp_site_inbound_ours_{k}"
     figure = f"[{_sv(inbound)}|0]·[{_sv(months)}|0]"
     out = ["\t\tte_sr_site_row = {"]
-    if picker:
+    if surface:
+        picked = f"GetVariableSystem.HasValue('{SURFACE_SITE}', '{k}')"
+        out += _override("site_visible", f'visible = "[{_in_play(site, picked)}]"')
+        out += _override("site_open", f'visible = "[And( {_CONTESTED}, {_eq(disp, 1)} )]"', *_open_colony(k))
+    elif picker:
         listed = f"Or( GetVariableSystem.Exists('{TP_ALL}'), {_eq(f'sr_disp_tp_shown_{k}', 1)} )"
         out += _override("site_visible", f'visible = "[{_in_play(site, listed)}]"')
     else:
@@ -6787,7 +6794,7 @@ def _site_row(site: Site, *, picker: bool) -> list[str]:
                          f'enabled = "{_sgui_call("sr_colony_target_sgui", "IsValid", site)}"',
                          f'onclick = "{_sgui_call("sr_colony_target_sgui", "Execute", site)}"',
                          # Choosing closes the popup, as a picked destination does.
-                         "onclick = \"[GetVariableSystem.Clear('te_popup')]\"",
+                         *([] if surface else ["onclick = \"[GetVariableSystem.Clear('te_popup')]\""]),
                          f'tooltip = "{_reasoned("sr_colony_target_sgui", _site_scope(site))}"')
         out += _override("site_target_set_visible", f'visible = "[Not( {_eq(target, 2)} )]"')
         out += _override("site_target_clear_visible", f'visible = "[{_eq(target, 2)}]"')
@@ -6877,6 +6884,13 @@ def _colony_page(site: Site) -> list[str]:
     out += _override("page_place", f'text = "je_space_race_widget_ss_loc_{site.location}"')
     # A strip of its founding event's picture, cut by gen_colony_banners.py (the owner, 2026-12-08).
     out += _override("colony_banner", f'texture = "{COLONY_BANNER_DIR}/colony_banner_{k}.dds"')
+    if site.key in SURFACE_COORDS:
+        # To its place on its world's map, and from there back (solar expansion design § C).
+        out += _override("page_map", "te_sr_surface_open_button = {",
+                         f'\tvisible = "[{_eq("sr_disp_expansion_on", 1)}]"',
+                         "\tparentanchor = top|right", "\tposition = { -10 10 }",
+                         '\tblockoverride "surface_open" {',
+                         *[f"\t\t{line}" for line in _open_surface(site)], "\t}", "}")
     return out + _without(_colony_blocks(site), _ROW_ONLY) + ["\t\t}"]
 
 
@@ -7244,6 +7258,121 @@ def _map_location(loc: str) -> list[str]:
     return out + ["\t\t}"]
 
 
+# --- The surface maps (te_sr_surface_popup; solar expansion design § C) -------
+# The worlds with several sites, in order from the Sun but the Moon first, each
+# with the longitude (east) at the middle of its mosaic (gen_surface_maps.py).
+SURFACE_BODIES = {"moon": 0, "mercury": 0, "venus": 0, "mars": 0, "titan": 180}
+SURFACE_BODY, SURFACE_SITE = "sr_surface_body", "sr_surface_site"   # client-side: the world shown, the site picked
+SURFACE_W, SURFACE_H = 960, 480
+SURFACE_LABEL_W = 150
+# A site's latitude (north) and longitude (east), from the IAU gazetteer. Three
+# aren't a named feature of the site's own name: Mercury's polar base is put at
+# Prokofiev, a crater with ice; Titan's first colony where Huygens landed; and the
+# Venus habitat drifts with the wind, so its place on the equator is nominal.
+SURFACE_COORDS: dict[str, tuple[float, float]] = {
+    "shackleton": (-89.7, 129.8), "peary": (88.6, 24.4), "tranquility": (0.7, 23.5),
+    "marius_hills": (12.5, -54.0), "daedalus": (-5.9, 179.4), "imbrium": (32.8, -15.6),
+    "mercury": (85.8, 62.9), "caloris": (31.5, 162.7), "rachmaninoff": (27.6, 57.5),
+    "venus": (0.0, 60.0), "maat_mons": (0.5, 194.6), "maxwell_montes": (65.2, 3.3),
+    "valles_marineris": (-13.9, -59.2), "olympus_mons": (18.7, -133.8), "hellas_planitia": (-42.4, 70.5),
+    "utopia_planitia": (46.7, 117.5), "arcadia_planitia": (47.2, -175.7),
+    "titan": (-10.6, 167.7), "kraken_mare": (68.0, 50.0),
+}
+
+
+def surface_position(site: Site) -> tuple[int, int]:
+    """The site's point on its world's map, in the map's units, its marker kept
+    whole inside the frame (a pole's row is the map's edge)."""
+    lat, lon = SURFACE_COORDS[site.key]
+    across = ((lon - SURFACE_BODIES[world_of(site)] + 180) % 360) / 360
+    half = MAP_PIP // 2 + 2
+    return (min(max(round(across * SURFACE_W), half), SURFACE_W - half),
+            min(max(round((90 - lat) / 180 * SURFACE_H), half), SURFACE_H - half))
+
+
+def surface_label_left(site: Site) -> bool:
+    """Its name goes left of its marker where the map ends too soon on the right."""
+    return surface_position(site)[0] + MAP_PIP + SURFACE_LABEL_W > SURFACE_W
+
+
+def _open_surface(site: Site) -> list[str]:
+    """The click that opens the Surface Maps window on `site`."""
+    return [f"onclick = \"[GetVariableSystem.Set('{key}', '{value}')]\""
+            for key, value in ((SURFACE_BODY, world_of(site)), (SURFACE_SITE, site.key), ("te_popup", "sr_surface"))]
+
+
+def _surface_shown(world: str) -> str:
+    """The GUI test that the window is on `world`; the first shows until one is picked."""
+    here = f"GetVariableSystem.HasValue('{SURFACE_BODY}', '{world}')"
+    return here if world != next(iter(SURFACE_BODIES)) else f"Or( {here}, Not( GetVariableSystem.Exists('{SURFACE_BODY}') ) )"
+
+
+def _surface_tab(world: str) -> list[str]:
+    shown = _surface_shown(world)
+    out = ["\t\tte_sr_surface_tab = {"]
+    out += _override("tab_shown_visible", f'visible = "[{shown}]"')
+    out += _override("tab_click", f"onclick = \"[GetVariableSystem.Set('{SURFACE_BODY}', '{world}')]\"",
+                     f"onclick = \"[GetVariableSystem.Clear('{SURFACE_SITE}')]\"")
+    out += _override("tab_icon", f'texture = "{_SR_ICONS}/colony_{world_sites(world)[0].kind}.dds"')
+    out += _override("tab_label", f'text = "je_space_race_widget_surface_{world}"')
+    return out + ["\t\t}"]
+
+
+def _surface_pin(site: Site) -> list[str]:
+    """One site on its world's map: the system map's own marker, its name beside it,
+    and a frame while it is the one picked. A click picks it, ours or not."""
+    k = site.key
+    x, y = surface_position(site)
+    left = surface_label_left(site)
+    out = ["te_sr_surface_pin = {"]
+    blocks = [("pin_place", [f"position = {{ {x - MAP_PIP // 2} {y - MAP_PIP // 2} }}",
+                             *([f'visible = "[{_eq("sr_disp_expansion_on", 1)}]"'] if in_expansion(site) else [])]),
+              ("pin_picked_visible", [f"visible = \"[GetVariableSystem.HasValue('{SURFACE_SITE}', '{k}')]\""]),
+              ("pin_label", [f"parentanchor = {'right' if left else 'left'}|vcenter",
+                             f"position = {{ {-MAP_PIP - 2 if left else MAP_PIP + 2} 0 }}",
+                             f'text = "{overview_name_key(site)}"'])]
+    for name, lines in blocks:
+        out += [f'\tblockoverride "{name}" {{', *[f"\t\t{line}" for line in lines], "\t}"]
+    pip, skipping = _map_pip(site, 0, 1), False
+    for line in pip[1:-1]:   # the marker's own blocks, less its place and its two clicks
+        opened = re.fullmatch(r'\tblockoverride "(\w+)" \{', line)
+        if opened:
+            skipping = opened.group(1) in ("pip_position", "pip_open", "pip_select")
+        if not skipping:
+            out.append(line)
+        elif line == "\t}":
+            skipping = False
+    hover = f'tooltip = "je_space_race_widget_ss_site_tt_{k}"'
+    out += ['\tblockoverride "pip_open" {', "\t\tvisible = no", "\t}",
+            '\tblockoverride "pip_select" {',
+            f"\t\tonclick = \"[GetVariableSystem.Set('{SURFACE_SITE}', '{k}')]\"", f"\t\t{hover}", "\t}"]
+    return out + ["}"]
+
+
+def surface_rows() -> list[str]:
+    """The Surface Maps window's tabs, its maps with their pins (only the shown
+    world's are drawn), and a row of figures a site, shown while it is picked."""
+    out = ["\ttype te_sr_surface_tabs = flowcontainer {", "\t\tdirection = horizontal", "\t\tspacing = 8"]
+    for world in SURFACE_BODIES:
+        out += [""] + _surface_tab(world)
+    out += ["\t}", "", "\ttype te_sr_surface_maps = widget {", f"\t\tsize = {{ {SURFACE_W} {SURFACE_H} }}"]
+    for world in SURFACE_BODIES:
+        out += ["", "\t\twidget = {", f"\t\t\tsize = {{ {SURFACE_W} {SURFACE_H} }}",
+                f'\t\t\tvisible = "[{_surface_shown(world)}]"', "", "\t\t\ticon = {",
+                f"\t\t\t\tsize = {{ {SURFACE_W} {SURFACE_H} }}",
+                f'\t\t\t\ttexture = "{COLONY_BANNER_DIR}/surface_{world}.dds"',
+                "\t\t\t\talwaystransparent = yes", "\t\t\t}"]
+        for site in world_sites(world):
+            out += ["\t\t\t" + line for line in _surface_pin(site)]
+        out += ["\t\t}"]
+    out += ["\t}", "", "\ttype te_sr_surface_site_rows = flowcontainer {", "\t\tdirection = vertical",
+            "\t\tignoreinvisible = yes"]
+    for world in SURFACE_BODIES:
+        for site in world_sites(world):
+            out += [""] + _site_row(site, picker=True, surface=True)
+    return out + ["\t}"]
+
+
 def _op_scope(op: int) -> str:
     return (f"GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'op', MakeScopeValue( "
             f"'(CFixedPoint){op}' ) ).End")
@@ -7386,7 +7515,8 @@ def render_gui() -> str:
            "### (te_sr_colony_page) filled from its row's blocks. te_sr_map_locations is the",
            "### system map's nine columns (te_sr_map_location), each with its sites'",
            "### markers (te_sr_map_pip); a location picked there (sr_ss_loc) lists that",
-           "### location alone in te_sr_solar_system_rows.",
+           "### location alone in te_sr_solar_system_rows. te_sr_surface_tabs, _maps and",
+           "### _site_rows fill the Surface Maps window (te_sr_surface_popup).",
            "",
            "types sr_sites_generated_rows_types",
            "{",
@@ -7444,7 +7574,7 @@ def render_gui() -> str:
             "\t\tdirection = horizontal"]
     for loc in LOCATIONS:
         out += [""] + _map_location(loc)
-    out += ["\t}", ""]
+    out += ["\t}", ""] + surface_rows() + [""]
     # The near-Earth asteroids' box in the Bases view (gen_ebase.near_earth_row).
     out += _ebase_view().near_earth_row()
     out += ["",

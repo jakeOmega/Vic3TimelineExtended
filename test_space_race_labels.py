@@ -472,7 +472,7 @@ BOUNDED_WORDS = {"je_space_race_widget_ovc_ebase_word_split": _ebase_split_bound
 MULTILINE = (r"je_space_race_widget_(how_\w+|profile_\w+|colonies_(?:brief_)?empty|solar_system_note"
              r"|powers_(?:more|pending|none)|free_empty|sc_blockaded_note|sc_site_lost_note|space_fleets_empty|space_fleets_no_sc|space_fleets_short"
              r"|howc_(?!sub_)\w+|win_none|win_beyond|tp_intro|tp_none|tp_gone|xf_intro|xf_gone|dp_why_\w+|dp_gone|ft_intro"
-             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro|fw_\d_disband_ledger)")
+             r"|eb_no_gain|cw_gone|ld_intro|fw_gone|fw_in_transit|cf_hold|fo_intro|surface_none|fw_\d_disband_ledger)")
 CELLS = {
     # (type, marker picking the textbox): patterns of the keys it shows
     "state, risk, first and stage (te_sr_ov_icon_label)": (
@@ -660,6 +660,12 @@ CELLS = {
     "the colony views (te_sr_colony_view_button)": (
         ("te_sr_colony_view_button", 'block "view_label"'),
         r"je_space_race_widget_cv_(people|modules|autonomy|defences|bases|back)"),
+    "the Surface Maps window's tabs (te_sr_surface_tab)": (
+        ("te_sr_surface_tab", 'block "tab_label"'),
+        r"je_space_race_widget_surface_(moon|mercury|venus|mars|titan)"),
+    "the Surface Maps button (te_sr_surface_open_button)": (
+        ("te_sr_surface_open_button", 'text = "je_space_race_widget_surface_open"'),
+        r"je_space_race_widget_surface_open"),
     # The Bases view (Extraplanetary Base ground types design § 9.1): the
     # checkbox, a box's words, the totals' rows, and the move area's lines
     # that name no place (MOVE_PLACES has those).
@@ -1236,7 +1242,7 @@ class FigureBudgetTest(unittest.TestCase):
         as each generated row prints it (the owner, 2026-10-30)."""
         box = _textbox_with(_type_body(_read(GUI), "te_sr_site_row"), 'block "site_bases"')
         figures = re.findall(r'blockoverride "site_bases" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 90)   # Solar System's and the colony target popup's
+        self.assertEqual(len(figures), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for figure in figures:
             with self.subTest(figure=figure):
                 text = _render(figure)
@@ -1258,7 +1264,7 @@ class FigureBudgetTest(unittest.TestCase):
         (2026-11-28)."""
         box = _textbox_with(_type_body(_read(GUI), "te_sr_site_row"), 'block "site_resorts"')
         figures = re.findall(r'blockoverride "site_resorts" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 90)   # Solar System's and the colony target popup's
+        self.assertEqual(len(figures), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for figure in figures:
             with self.subTest(figure=figure):
                 # The draw's "|+0" (sign first) is a form _render doesn't read: put in its longest.
@@ -1273,7 +1279,7 @@ class FigureBudgetTest(unittest.TestCase):
         body = _type_body(_read(GUI), "te_sr_site_row")
         box = _textbox_with(body, 'block "site_ground"')
         words = re.findall(r'blockoverride "site_ground" \{\s*text = "(sr_ground_\w+)"', _read(ROWS))
-        self.assertEqual(len(words), 90)   # Solar System's and the colony target popup's
+        self.assertEqual(len(words), 109)   # Solar System's, the colony target popup's and the Surface Maps window's
         for key in sorted(set(words)):
             with self.subTest(key=key):
                 text = _render(_loc(key))
@@ -1313,7 +1319,7 @@ class FigureBudgetTest(unittest.TestCase):
         cell = _type_body(gui, "te_sr_site_people_cell")
         box = _textbox_with(cell, 'block "people_room"')
         figures = re.findall(r'blockoverride "people_room" \{\s*raw_text = "([^"]*)"', _read(ROWS))
-        self.assertEqual(len(figures), 45)   # the popup's rows; Solar System's line has no width for it
+        self.assertEqual(len(figures), 64)   # the popup's rows and the Surface Maps window's; Solar System's line has no width for it
         for figure in figures:
             with self.subTest(figure=figure):
                 text = _render(figure)

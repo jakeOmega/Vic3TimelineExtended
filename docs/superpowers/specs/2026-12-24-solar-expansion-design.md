@@ -55,6 +55,8 @@ When switched on, these texts need the further sites (they state today's 40, or 
 
 A Surface Maps button under the system map opens a popup: Moon, Mercury, Venus, Mars or Titan over a 960 x 480 map, each site pinned at its real latitude and longitude. A click on a pin fills a strip below with the site's figures and a Target button, which says why when it can't be used; our own colonies open their page. The maps are USGS and NASA mosaics, public domain. Only the shown body's pins are visible.
 
+Built with these choices: the strip is the colony target popup's own row, and the site's hover carries its specializations. Three pins aren't at a feature of their site's name: Mercury's polar base is at Prokofiev, a crater with ice; Titan's first colony is where Huygens landed; the Venus habitat drifts, so its place on the equator is nominal. The first sites on Mercury and Titan are named only "Mercury" and "Titan", which reads oddly beside their neighbors on the map: worth a name each when this is switched on.
+
 ## Not in this
 
 Trade or migration between colonies, professions, a colony's own government, single-site bodies on the maps.

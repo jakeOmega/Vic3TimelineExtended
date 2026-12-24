@@ -24,7 +24,8 @@
 ### (te_sr_colony_page) filled from its row's blocks. te_sr_map_locations is the
 ### system map's nine columns (te_sr_map_location), each with its sites'
 ### markers (te_sr_map_pip); a location picked there (sr_ss_loc) lists that
-### location alone in te_sr_solar_system_rows.
+### location alone in te_sr_solar_system_rows. te_sr_surface_tabs, _maps and
+### _site_rows fill the Surface Maps window (te_sr_surface_popup).
 
 types sr_sites_generated_rows_types
 {
@@ -29257,6 +29258,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_shackleton.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'shackleton')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -30058,6 +30071,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_peary.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'peary')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
@@ -30861,6 +30886,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_tranquility.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'tranquility')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -31662,6 +31699,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_marius_hills.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'marius_hills')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
@@ -32465,6 +32514,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_daedalus.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'daedalus')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -33267,6 +33328,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_imbrium.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'imbrium')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
 			}
@@ -34068,6 +34141,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_venus.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'venus')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'venus')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
@@ -34902,6 +34987,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_mercury.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mercury')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'mercury')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
 			}
@@ -35735,6 +35832,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_caloris.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mercury')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'caloris')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
 			}
@@ -36551,6 +36660,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_rachmaninoff.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mercury')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'rachmaninoff')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
@@ -37369,6 +37490,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_maat_mons.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'venus')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'maat_mons')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
 			}
@@ -38185,6 +38318,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_maxwell_montes.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'venus')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'maxwell_montes')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
@@ -39003,6 +39148,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_valles_marineris.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'valles_marineris')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -39819,6 +39976,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_olympus_mons.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'olympus_mons')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
@@ -40653,6 +40822,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_hellas_planitia.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'hellas_planitia')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -41486,6 +41667,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_utopia_planitia.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'utopia_planitia')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
 			}
@@ -42318,6 +42511,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_arcadia_planitia.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'arcadia_planitia')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
@@ -51723,6 +51928,18 @@ types sr_sites_generated_rows_types
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_titan.dds"
 			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'titan')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'titan')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
+			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
 			}
@@ -55583,6 +55800,18 @@ types sr_sites_generated_rows_types
 			}
 			blockoverride "colony_banner" {
 				texture = "gfx/interface/illustrations/space_race/colony_banner_kraken_mare.dds"
+			}
+			blockoverride "page_map" {
+				te_sr_surface_open_button = {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+					parentanchor = top|right
+					position = { -10 10 }
+					blockoverride "surface_open" {
+						onclick = "[GetVariableSystem.Set('sr_surface_body', 'titan')]"
+						onclick = "[GetVariableSystem.Set('sr_surface_site', 'kraken_mare')]"
+						onclick = "[GetVariableSystem.Set('te_popup', 'sr_surface')]"
+					}
+				}
 			}
 			blockoverride "colony_icon" {
 				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
@@ -67023,6 +67252,3244 @@ types sr_sites_generated_rows_types
 						tooltip = "je_space_race_widget_ss_site_tt_sedna"
 					}
 				}
+			}
+		}
+	}
+
+	type te_sr_surface_tabs = flowcontainer {
+		direction = horizontal
+		spacing = 8
+
+		te_sr_surface_tab = {
+			blockoverride "tab_shown_visible" {
+				visible = "[Or( GetVariableSystem.HasValue('sr_surface_body', 'moon'), Not( GetVariableSystem.Exists('sr_surface_body') ) )]"
+			}
+			blockoverride "tab_click" {
+				onclick = "[GetVariableSystem.Set('sr_surface_body', 'moon')]"
+				onclick = "[GetVariableSystem.Clear('sr_surface_site')]"
+			}
+			blockoverride "tab_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "tab_label" {
+				text = "je_space_race_widget_surface_moon"
+			}
+		}
+
+		te_sr_surface_tab = {
+			blockoverride "tab_shown_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_body', 'mercury')]"
+			}
+			blockoverride "tab_click" {
+				onclick = "[GetVariableSystem.Set('sr_surface_body', 'mercury')]"
+				onclick = "[GetVariableSystem.Clear('sr_surface_site')]"
+			}
+			blockoverride "tab_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+			}
+			blockoverride "tab_label" {
+				text = "je_space_race_widget_surface_mercury"
+			}
+		}
+
+		te_sr_surface_tab = {
+			blockoverride "tab_shown_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_body', 'venus')]"
+			}
+			blockoverride "tab_click" {
+				onclick = "[GetVariableSystem.Set('sr_surface_body', 'venus')]"
+				onclick = "[GetVariableSystem.Clear('sr_surface_site')]"
+			}
+			blockoverride "tab_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
+			}
+			blockoverride "tab_label" {
+				text = "je_space_race_widget_surface_venus"
+			}
+		}
+
+		te_sr_surface_tab = {
+			blockoverride "tab_shown_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_body', 'mars')]"
+			}
+			blockoverride "tab_click" {
+				onclick = "[GetVariableSystem.Set('sr_surface_body', 'mars')]"
+				onclick = "[GetVariableSystem.Clear('sr_surface_site')]"
+			}
+			blockoverride "tab_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "tab_label" {
+				text = "je_space_race_widget_surface_mars"
+			}
+		}
+
+		te_sr_surface_tab = {
+			blockoverride "tab_shown_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_body', 'titan')]"
+			}
+			blockoverride "tab_click" {
+				onclick = "[GetVariableSystem.Set('sr_surface_body', 'titan')]"
+				onclick = "[GetVariableSystem.Clear('sr_surface_site')]"
+			}
+			blockoverride "tab_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
+			}
+			blockoverride "tab_label" {
+				text = "je_space_race_widget_surface_titan"
+			}
+		}
+	}
+
+	type te_sr_surface_maps = widget {
+		size = { 960 480 }
+
+		widget = {
+			size = { 960 480 }
+			visible = "[Or( GetVariableSystem.HasValue('sr_surface_body', 'moon'), Not( GetVariableSystem.Exists('sr_surface_body') ) )]"
+
+			icon = {
+				size = { 960 480 }
+				texture = "gfx/interface/illustrations/space_race/surface_moon.dds"
+				alwaystransparent = yes
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 816 458 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'shackleton')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = right|vcenter
+					position = { -22 0 }
+					text = "sr_site_short_shackleton"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_shackleton'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_shackleton').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_shackleton'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'shackleton')]"
+					tooltip = "je_space_race_widget_ss_site_tt_shackleton"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 535 2 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'peary')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_peary"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_peary'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_peary').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_peary'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'peary')]"
+					tooltip = "je_space_race_widget_ss_site_tt_peary"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 533 228 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'tranquility')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_tranquility"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_tranquility'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_tranquility').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_tranquility'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'tranquility')]"
+					tooltip = "je_space_race_widget_ss_site_tt_tranquility"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 326 197 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'marius_hills')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_marius_hills"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_marius_hills'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_marius_hills').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_marius_hills'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'marius_hills')]"
+					tooltip = "je_space_race_widget_ss_site_tt_marius_hills"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 938 246 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'daedalus')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = right|vcenter
+					position = { -22 0 }
+					text = "sr_site_name_daedalus"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_daedalus'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_daedalus').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_daedalus'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'daedalus')]"
+					tooltip = "je_space_race_widget_ss_site_tt_daedalus"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 428 143 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'imbrium')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_imbrium"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_imbrium'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_imbrium').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_imbrium'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'imbrium')]"
+					tooltip = "je_space_race_widget_ss_site_tt_imbrium"
+				}
+			}
+		}
+
+		widget = {
+			size = { 960 480 }
+			visible = "[GetVariableSystem.HasValue('sr_surface_body', 'mercury')]"
+
+			icon = {
+				size = { 960 480 }
+				texture = "gfx/interface/illustrations/space_race/surface_mercury.dds"
+				alwaystransparent = yes
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 638 2 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'mercury')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_mercury"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_mercury'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_mercury').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_mercury'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'mercury')]"
+					tooltip = "je_space_race_widget_ss_site_tt_mercury"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 904 146 }
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'caloris')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = right|vcenter
+					position = { -22 0 }
+					text = "sr_site_name_caloris"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_caloris').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_caloris'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'caloris')]"
+					tooltip = "je_space_race_widget_ss_site_tt_caloris"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 623 156 }
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'rachmaninoff')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_short_rachmaninoff"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_rachmaninoff').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_rachmaninoff'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'rachmaninoff')]"
+					tooltip = "je_space_race_widget_ss_site_tt_rachmaninoff"
+				}
+			}
+		}
+
+		widget = {
+			size = { 960 480 }
+			visible = "[GetVariableSystem.HasValue('sr_surface_body', 'venus')]"
+
+			icon = {
+				size = { 960 480 }
+				texture = "gfx/interface/illustrations/space_race/surface_venus.dds"
+				alwaystransparent = yes
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 630 230 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'venus')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_short_venus"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_venus'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_venus').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_venus'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'venus')]"
+					tooltip = "je_space_race_widget_ss_site_tt_venus"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 29 229 }
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'maat_mons')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_maat_mons"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_maat_mons').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maat_mons'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'maat_mons')]"
+					tooltip = "je_space_race_widget_ss_site_tt_maat_mons"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 479 56 }
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'maxwell_montes')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_maxwell_montes"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_maxwell_montes').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maxwell_montes'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'maxwell_montes')]"
+					tooltip = "je_space_race_widget_ss_site_tt_maxwell_montes"
+				}
+			}
+		}
+
+		widget = {
+			size = { 960 480 }
+			visible = "[GetVariableSystem.HasValue('sr_surface_body', 'mars')]"
+
+			icon = {
+				size = { 960 480 }
+				texture = "gfx/interface/illustrations/space_race/surface_mars.dds"
+				alwaystransparent = yes
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 312 267 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'valles_marineris')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_valles_marineris"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_valles_marineris'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_valles_marineris').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_valles_marineris'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'valles_marineris')]"
+					tooltip = "je_space_race_widget_ss_site_tt_valles_marineris"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 113 180 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'olympus_mons')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_olympus_mons"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_olympus_mons'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_olympus_mons').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_olympus_mons'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'olympus_mons')]"
+					tooltip = "je_space_race_widget_ss_site_tt_olympus_mons"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 658 343 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'hellas_planitia')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_hellas_planitia"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_hellas_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_hellas_planitia').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_hellas_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'hellas_planitia')]"
+					tooltip = "je_space_race_widget_ss_site_tt_hellas_planitia"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 783 105 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'utopia_planitia')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = right|vcenter
+					position = { -22 0 }
+					text = "sr_site_name_utopia_planitia"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_utopia_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_utopia_planitia').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_utopia_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'utopia_planitia')]"
+					tooltip = "je_space_race_widget_ss_site_tt_utopia_planitia"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 2 104 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'arcadia_planitia')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_arcadia_planitia"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_arcadia_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_arcadia_planitia').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_arcadia_planitia'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'arcadia_planitia')]"
+					tooltip = "je_space_race_widget_ss_site_tt_arcadia_planitia"
+				}
+			}
+		}
+
+		widget = {
+			size = { 960 480 }
+			visible = "[GetVariableSystem.HasValue('sr_surface_body', 'titan')]"
+
+			icon = {
+				size = { 960 480 }
+				texture = "gfx/interface/illustrations/space_race/surface_titan.dds"
+				alwaystransparent = yes
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 437 258 }
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'titan')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_titan"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_titan'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_titan').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_titan'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'titan')]"
+					tooltip = "je_space_race_widget_ss_site_tt_titan"
+				}
+			}
+			te_sr_surface_pin = {
+				blockoverride "pin_place" {
+					position = { 123 49 }
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pin_picked_visible" {
+					visible = "[GetVariableSystem.HasValue('sr_surface_site', 'kraken_mare')]"
+				}
+				blockoverride "pin_label" {
+					parentanchor = left|vcenter
+					position = { 22 0 }
+					text = "sr_site_name_kraken_mare"
+				}
+				blockoverride "pip_target_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_unclaimed_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)0' )]"
+				}
+				blockoverride "pip_ours_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_other_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)2' )]"
+				}
+				blockoverride "pip_context" {
+					datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_kraken_mare').GetState]"
+				}
+				blockoverride "pip_unknown_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)3' )]"
+				}
+				blockoverride "pip_free_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)4' )]"
+				}
+				blockoverride "pip_occupied_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)5' )]"
+				}
+				blockoverride "pip_ruined_visible" {
+					visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)6' )]"
+				}
+				blockoverride "pip_inbound_visible" {
+					visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_kraken_mare'), '(CFixedPoint)1' )]"
+				}
+				blockoverride "pip_open" {
+					visible = no
+				}
+				blockoverride "pip_select" {
+					onclick = "[GetVariableSystem.Set('sr_surface_site', 'kraken_mare')]"
+					tooltip = "je_space_race_widget_ss_site_tt_kraken_mare"
+				}
+			}
+		}
+	}
+
+	type te_sr_surface_site_rows = flowcontainer {
+		direction = vertical
+		ignoreinvisible = yes
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'shackleton')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'shackleton')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_shackleton"
+				tooltip = "je_space_race_widget_ss_site_tt_shackleton"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_shackleton').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_shackleton'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_shackleton'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_shackleton'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_shackleton'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_shackleton'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_shackleton')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_shackleton')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_shackleton'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_shackleton')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_shackleton')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)35' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_shackleton'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_shackleton'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_shackleton')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_shackleton')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_shackleton"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_icy"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 75#! (+0%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_icy"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 100#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_shackleton')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'peary')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'peary')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_peary"
+				tooltip = "je_space_race_widget_ss_site_tt_peary"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_peary').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_peary'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_peary'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_peary'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_peary'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_peary'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_peary')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_peary')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_peary'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_peary')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_peary')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)36' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_peary'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_peary'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_peary')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_peary')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_peary"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_icy"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 50#! (+0%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_icy"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 60#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_peary')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'tranquility')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'tranquility')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_tranquility"
+				tooltip = "je_space_race_widget_ss_site_tt_tranquility"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_tranquility').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_tranquility'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_tranquility'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_tranquility'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_tranquility'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_tranquility'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_tranquility')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_tranquility')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_tranquility'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_tranquility')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_tranquility')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)37' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_tranquility'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_tranquility'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_tranquility')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_tranquility')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_tranquility"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 100#! (+5%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 80#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_tranquility')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'marius_hills')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'marius_hills')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_marius_hills"
+				tooltip = "je_space_race_widget_ss_site_tt_marius_hills"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_marius_hills').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_marius_hills'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_marius_hills'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_marius_hills'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_marius_hills'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_marius_hills'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_marius_hills')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_marius_hills')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_marius_hills'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_marius_hills')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_marius_hills')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)38' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_marius_hills'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_marius_hills'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_marius_hills')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_marius_hills')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_marius_hills"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 125#! (+5%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 160#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_marius_hills')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'daedalus')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'daedalus')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_daedalus"
+				tooltip = "je_space_race_widget_ss_site_tt_daedalus"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_daedalus').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_daedalus'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_daedalus'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_daedalus'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_daedalus'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_daedalus'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_daedalus')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_daedalus')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_daedalus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_daedalus')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_daedalus')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)39' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_daedalus'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_daedalus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_daedalus')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_daedalus')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_daedalus"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 50#! (+0%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 40#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_daedalus')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'imbrium')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'imbrium')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_moon.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_imbrium"
+				tooltip = "je_space_race_widget_ss_site_tt_imbrium"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_imbrium').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_imbrium'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_imbrium'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_moon"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_imbrium'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_imbrium'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_imbrium'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_imbrium')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_imbrium')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_imbrium'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_imbrium')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_imbrium')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_moon'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)40' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_imbrium'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_imbrium'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_imbrium')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_imbrium')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_imbrium"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 125#! (+0%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 100#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_imbrium')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'mercury')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'mercury')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_mercury"
+				tooltip = "je_space_race_widget_ss_site_tt_mercury"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_mercury').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_mercury'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_mercury'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_mercury'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_mercury'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_mercury'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_mercury')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_mercury')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_mercury'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_mercury')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_mercury')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)18' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_mercury'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_mercury'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_mercury')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_mercury')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_mercury"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 200#! (+5%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 100#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_mercury')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'caloris') )]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'caloris')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_caloris"
+				tooltip = "je_space_race_widget_ss_site_tt_caloris"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_caloris').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_caloris'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_caloris'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_caloris'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_caloris')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_caloris')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_caloris'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_caloris')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_caloris')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)41' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)41' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)41' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)41' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_caloris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_caloris')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_caloris')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_caloris"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 200#! (+5%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 100#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_caloris')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'rachmaninoff') )]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'rachmaninoff')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mercury.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_rachmaninoff"
+				tooltip = "je_space_race_widget_ss_site_tt_rachmaninoff"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_rachmaninoff').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_rachmaninoff'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_rachmaninoff'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_rachmaninoff'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_rachmaninoff')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_rachmaninoff')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_rachmaninoff'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_rachmaninoff')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_rachmaninoff')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mercury'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = no
+					}
+					blockoverride "win_paid" {
+						visible = no
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)42' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)42' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)42' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)42' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_rachmaninoff'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_rachmaninoff')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_rachmaninoff')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_rachmaninoff"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_sulfurous"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 150#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_sulfurous"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 80#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_rachmaninoff')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'venus')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'venus')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_venus"
+				tooltip = "je_space_race_widget_ss_site_tt_venus"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_venus').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_venus'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_venus'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_venus'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_venus'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_venus'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_venus')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_venus')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_venus'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_venus')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_venus')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_venus"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_venus'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_venus', 'je_space_race_widget_win_site_over_venus' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_venus"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)17' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_venus'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_venus'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_venus')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_venus')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_venus"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_sulfurous"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 50#! (−10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_sulfurous"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 120#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_venus')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maat_mons') )]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'maat_mons')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_maat_mons"
+				tooltip = "je_space_race_widget_ss_site_tt_maat_mons"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_maat_mons').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maat_mons'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maat_mons'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_maat_mons'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maat_mons')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_maat_mons')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_maat_mons'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maat_mons')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_maat_mons')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_venus"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_venus'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_venus', 'je_space_race_widget_win_site_over_venus' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_venus"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)43' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)43' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)43' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)43' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maat_mons'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_maat_mons')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_maat_mons')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_maat_mons"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_sulfurous"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 50#! (−10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_sulfurous"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 80#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_maat_mons')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'maxwell_montes') )]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'maxwell_montes')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_venus.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_maxwell_montes"
+				tooltip = "je_space_race_widget_ss_site_tt_maxwell_montes"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_maxwell_montes').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_maxwell_montes'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maxwell_montes'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_maxwell_montes'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maxwell_montes')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_maxwell_montes')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_maxwell_montes'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_maxwell_montes')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_maxwell_montes')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_venus"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_venus'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_venus'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_venus', 'je_space_race_widget_win_site_over_venus' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_venus"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)44' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)44' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)44' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)44' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_maxwell_montes'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_maxwell_montes')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_maxwell_montes')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_maxwell_montes"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_metallic"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 75#! (−20%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_metallic"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 40#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_maxwell_montes')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'valles_marineris')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'valles_marineris')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_valles_marineris"
+				tooltip = "je_space_race_widget_ss_site_tt_valles_marineris"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_valles_marineris').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_valles_marineris'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_valles_marineris'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_mars"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_valles_marineris'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_valles_marineris'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_valles_marineris'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_valles_marineris')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_valles_marineris')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_valles_marineris'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_valles_marineris')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_valles_marineris')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_mars"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_mars', 'je_space_race_widget_win_site_over_mars' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_mars"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_valles_marineris'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_valles_marineris'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_valles_marineris')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_valles_marineris')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_valles_marineris"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 200#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 200#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_valles_marineris')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'olympus_mons')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'olympus_mons')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_olympus_mons"
+				tooltip = "je_space_race_widget_ss_site_tt_olympus_mons"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_olympus_mons').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_olympus_mons'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_olympus_mons'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_mars"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_olympus_mons'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_olympus_mons'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_olympus_mons'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_olympus_mons')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_olympus_mons')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_olympus_mons'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_olympus_mons')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_olympus_mons')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_mars"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_mars', 'je_space_race_widget_win_site_over_mars' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_mars"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_olympus_mons'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_olympus_mons'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_olympus_mons')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_olympus_mons')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_olympus_mons"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 150#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 160#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_olympus_mons')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'hellas_planitia')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'hellas_planitia')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_hellas_planitia"
+				tooltip = "je_space_race_widget_ss_site_tt_hellas_planitia"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_hellas_planitia').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_hellas_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_hellas_planitia'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_mars"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_hellas_planitia'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_hellas_planitia'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_hellas_planitia'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_hellas_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_hellas_planitia')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_hellas_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_hellas_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_hellas_planitia')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_mars"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_mars', 'je_space_race_widget_win_site_over_mars' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_mars"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_hellas_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_hellas_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_hellas_planitia')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_hellas_planitia')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_hellas_planitia"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_rocky"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 200#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_rocky"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 200#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_hellas_planitia')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'utopia_planitia')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'utopia_planitia')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_utopia_planitia"
+				tooltip = "je_space_race_widget_ss_site_tt_utopia_planitia"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_utopia_planitia').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_utopia_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_utopia_planitia'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_mars"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_utopia_planitia'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_utopia_planitia'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_utopia_planitia'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_utopia_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_utopia_planitia')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_utopia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_utopia_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_utopia_planitia')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_mars"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_mars', 'je_space_race_widget_win_site_over_mars' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_mars"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_utopia_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_utopia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_utopia_planitia')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_utopia_planitia')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_utopia_planitia"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_icy"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 200#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_icy"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 200#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_utopia_planitia')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'arcadia_planitia')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'arcadia_planitia')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_mars.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_arcadia_planitia"
+				tooltip = "je_space_race_widget_ss_site_tt_arcadia_planitia"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_arcadia_planitia').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_arcadia_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_arcadia_planitia'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_free_tooltip" {
+				tooltip = "je_space_race_widget_ss_free_tt_mars"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_arcadia_planitia'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_arcadia_planitia'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_arcadia_planitia'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_arcadia_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_arcadia_planitia')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_arcadia_planitia'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_arcadia_planitia')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_arcadia_planitia')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_mars"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_mars'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_mars'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_mars', 'je_space_race_widget_win_site_over_mars' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_mars"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_arcadia_planitia'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_arcadia_planitia'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_arcadia_planitia')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_arcadia_planitia')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_arcadia_planitia"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_icy"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 150#! (+10%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_icy"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 160#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_arcadia_planitia')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[GetVariableSystem.HasValue('sr_surface_site', 'titan')]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'titan')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_titan"
+				tooltip = "je_space_race_widget_ss_site_tt_titan"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_titan').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_titan'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_titan'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_titan'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_titan'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_titan'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_titan')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_titan')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_titan'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_titan')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_titan')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_saturn"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_saturn'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_saturn', 'je_space_race_widget_win_site_over_saturn' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_saturn"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)19' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_titan'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_titan'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_titan')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_titan')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_titan"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_hydrocarbon"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 100#! (−15%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_hydrocarbon"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 160#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_titan')|+0]%)"
+			}
+		}
+
+		te_sr_site_row = {
+			blockoverride "site_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_expansion_on'), '(CFixedPoint)1' ), GetVariableSystem.HasValue('sr_surface_site', 'kraken_mare') )]"
+			}
+			blockoverride "site_open" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_colonies_contested'), '(CFixedPoint)1' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)1' ) )]"
+				onclick = "[GetVariableSystem.Set('sr_colony_focus', 'kraken_mare')]"
+				onclick = "[GetVariableSystem.Set('te_popup', 'sr_colony')]"
+			}
+			blockoverride "site_icon" {
+				texture = "gfx/interface/icons/space_race_icons/colony_saturnian.dds"
+			}
+			blockoverride "site_name" {
+				text = "sr_site_name_kraken_mare"
+				tooltip = "je_space_race_widget_ss_site_tt_kraken_mare"
+			}
+			blockoverride "site_ours_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)1' )]"
+			}
+			blockoverride "site_other_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_context" {
+				datacontext = "[JournalEntry.GetCountry.MakeScope.Var('sr_ss_cap_kraken_mare').GetState]"
+			}
+			blockoverride "site_unknown_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)3' )]"
+			}
+			blockoverride "site_target_mark_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)0' ), EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_unclaimed_visible" {
+				visible = "[And( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)0' ), Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' ) ) )]"
+			}
+			blockoverride "site_free_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)4' )]"
+			}
+			blockoverride "site_occupied_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)5' )]"
+			}
+			blockoverride "site_ruined_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_kraken_mare'), '(CFixedPoint)6' )]"
+			}
+			blockoverride "site_inbound" {
+				visible = "[GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_kraken_mare'), '(CFixedPoint)1' )]"
+				tooltip = "je_space_race_widget_ss_inbound_tt"
+			}
+			blockoverride "site_inbound_ours" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_kraken_mare'), '(CFixedPoint)1' )]"
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_kraken_mare')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_kraken_mare')|0]#!"
+			}
+			blockoverride "site_inbound_rival" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_ours_kraken_mare'), '(CFixedPoint)0' )]"
+				raw_text = "[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_kraken_mare')|0]·[JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_inbound_months_kraken_mare')|0]"
+			}
+			blockoverride "site_window" {
+				te_sr_site_window_cell = {
+					blockoverride "win_any_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)0' )]"
+					}
+					blockoverride "win_open_visible" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)1' )]"
+					}
+					blockoverride "win_wait" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)2' )]"
+						text = "je_space_race_widget_win_wait_saturn"
+					}
+					blockoverride "win_paid" {
+						visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_state_saturn'), '(CFixedPoint)3' )]"
+						text = "[SelectLocalization( Not( GreaterThanOrEqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_win_premium_saturn'), '(CFixedPoint)9.99' ) ), 'je_space_race_widget_win_paid_saturn', 'je_space_race_widget_win_site_over_saturn' )]"
+						tooltip = "je_space_race_widget_win_paid_tt_saturn"
+					}
+				}
+			}
+			blockoverride "site_target_button" {
+				enabled = "[GetScriptedGui('sr_colony_target_sgui').IsValid( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)45' ) ).End )]"
+				onclick = "[GetScriptedGui('sr_colony_target_sgui').Execute( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)45' ) ).End )]"
+				tooltip = "[Concatenate( GetScriptedGui('sr_colony_target_sgui').IsValidTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)45' ) ).End ), Concatenate( Localize( 'te_tt_break' ), GetScriptedGui('sr_colony_target_sgui').ExecuteTooltip( GuiScope.SetRoot( JournalEntry.GetCountry.MakeScope ).AddScope( 'site', MakeScopeValue( '(CFixedPoint)45' ) ).End ) ) )]"
+			}
+			blockoverride "site_target_set_visible" {
+				visible = "[Not( EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' ) )]"
+			}
+			blockoverride "site_target_clear_visible" {
+				visible = "[EqualTo_CFixedPoint( JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_target_kraken_mare'), '(CFixedPoint)2' )]"
+			}
+			blockoverride "site_people" {
+				te_sr_site_people_cell = {
+					blockoverride "people_room" {
+						raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_people_room_kraken_mare')|D]#!"
+					}
+				}
+			}
+			blockoverride "site_slots" {
+				raw_text = "#v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_ss_hab_cap_kraken_mare')|0]#!"
+			}
+			blockoverride "site_slots_tooltip" {
+				tooltip = "je_space_race_widget_ss_habs_tt_kraken_mare"
+			}
+			blockoverride "site_bases_tooltip" {
+				tooltip = "je_space_race_widget_ss_bases_tt_hydrocarbon"
+			}
+			blockoverride "site_bases" {
+				raw_text = "#v 100#! (−15%)"
+			}
+			blockoverride "site_ground" {
+				text = "sr_ground_hydrocarbon"
+			}
+			blockoverride "site_resorts" {
+				raw_text = "#v 120#! ([JournalEntry.GetCountry.MakeScope.ScriptValue('sr_disp_site_resort_draw_kraken_mare')|+0]%)"
 			}
 		}
 	}

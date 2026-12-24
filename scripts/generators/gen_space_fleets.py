@@ -2273,11 +2273,16 @@ def render_combat() -> list[str]:
             "sr_fl_charge_icpt_at = {"]
     out += _chain([(f"has_variable = sr_fl_$N$_target var:sr_fl_$N$_target = {w.index}",
                     [f"sr_cb_charge_interdict = {{ N = $N$ KEY = {w.key} }}"]) for w in gss.SITES])
-    out += ["}", "sr_fl_check_icpt_at = {"]
+    out += ["}",
+            "# What a world's check says (sr_cb_check_icpt) is done after the chain.",
+            "sr_fl_check_icpt_at = {",
+            "\tset_local_variable = { name = sr_icpt_check value = 0 }"]
     out += _chain([("NOT = { has_variable = sr_fl_$N$_target }", ["sr_fl_end_icpt = { N = $N$ }"])]
                   + [(f"var:sr_fl_$N$_target = {w.index}",
                       [f"sr_cb_check_icpt = {{ N = $N$ KEY = {w.key} LOC = {_site_loc_code(w)} }}"])
                      for w in gss.SITES])
+    out += _chain([("local_var:sr_icpt_check = 1", ["sr_fl_end_icpt = { N = $N$ }"]),
+                   ("local_var:sr_icpt_check = 2", ["sr_cb_charge_icpt_target = { N = $N$ }"])])
     out += ["}", "",
             "# Country scope: our interdiction lists (sr_icpt_<loc>, the countries our",
             "# fleets interdict at each location), rebuilt from every interdicting slot with",
@@ -2916,8 +2921,9 @@ def render_colony_effects() -> list[str]:
             "# Slot N founds one world at its location (§ 3.4): a programme fleet's own world",
             "# first, else the first there it may found and can afford (§ 14), in table",
             "# order. The caller has checked sr_fl_<n>_can_found.",
-            "sr_fl_cf_found_here_at = {"]
-    found = lambda w: [f"sr_fl_cf_found_site = {{ N = $N$ KEY = {w.key} INDEX = {w.index} }}"]  # noqa: E731
+            "sr_fl_cf_found_here_at = {",
+            "\tset_local_variable = { name = sr_cf_founded value = 0 }"]
+    found = lambda w: [f"sr_fl_cf_found_claim = {{ N = $N$ KEY = {w.key} INDEX = {w.index} }}"]  # noqa: E731
     ok = lambda w: f"sr_cf_targetable_{w.key} = yes sr_fl_$N$_colony_strength_value >= sr_cf_goal_{w.key}"  # noqa: E731
 
     def found_any(ws: list[gss.Site]) -> list[str]:
@@ -2928,6 +2934,7 @@ def render_colony_effects() -> list[str]:
         return _chain(cases, 0)
 
     out += _chain([(f"var:sr_fl_$N$_loc = {lc.code}", found_any(worlds_at(lc.key))) for lc in CLOSE_IN_LOCATIONS])
+    out += _chain([("local_var:sr_cf_founded = 1", ["sr_fl_cf_found_settle = { N = $N$ }"])])
     out.append("}")
     out += ["",
             "# Found (Stage 3, § 3.4; sr_fleet_found_on_sgui): slot N founds the world whose",
