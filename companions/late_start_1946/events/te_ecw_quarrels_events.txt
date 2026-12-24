@@ -634,7 +634,7 @@ te_ecw.35 = {
 			set_global_variable = { name = te_ecw_italy_american value = 1 }
 			add_treasury = {
 				value = gdp
-				multiply = -5e-05
+				multiply = -0.00005
 			}
 		}
 		if = {

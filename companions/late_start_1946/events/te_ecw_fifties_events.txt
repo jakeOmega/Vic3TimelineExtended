@@ -782,7 +782,7 @@ te_ecw.75 = {
 			text = te_ecw_tt_oil_coup
 			add_treasury = {
 				value = gdp
-				multiply = -1e-05
+				multiply = -0.00001
 			}
 			random_list = {
 				60 = {
@@ -1275,7 +1275,7 @@ te_ecw.82 = {
 			text = te_ecw_tt_rising_parcels
 			add_treasury = {
 				value = gdp
-				multiply = -2e-05
+				multiply = -0.00002
 			}
 			c:GSV ?= { add_radicals = { value = 0.03 } }
 		}

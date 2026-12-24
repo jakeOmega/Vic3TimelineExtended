@@ -17,6 +17,7 @@ What went wrong in the long games, each with a change that the nineteenth plays 
 | Moscow expelled Yugoslavia, Mongolia and North Korea in 1947 and 1948 | "The Eastern bloc", below |
 | A Soviet civil war in 1949, begun by a movement of 2% strength (16th) | `te_late_start_stalins_order`; none in the 18th |
 | Private investors' money piled up, 883M in the United States by October 1950 | The main mod's PR 3024 |
+| The United States lost five times its GDP in March 1948, went bankrupt, and its government built nothing after that (16th to 19th) | `te_ecw.35` wrote a share as `-5e-05`, which the game reads as -5. American figures after that date prove nothing |
 | Peasants went from 9% to 33% of Americans by 1952, and the Soviet Union's from 43% to 68% | Open: the workforce grows faster than the jobs |
 
 ## How to run
