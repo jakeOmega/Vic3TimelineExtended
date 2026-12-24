@@ -2,7 +2,7 @@
 
 One check on the owner's laptop, about 40 minutes with two loads. It answers:
 
-1. **Does `main` load for a player?** Take the figure with `expansion_cost.py --deployed` (220.8 M tokens at `be103b8`); 222.8 M loaded and 229.7 M hung.
+1. **Does `main` load for a player?** Take the figure with `expansion_cost.py --deployed` (172.0 M tokens at `faae28c`); 222.8 M loaded and 229.7 M hung.
 2. **With the seven switches on, do the new panels draw, and is the log clean?**
 
 Nothing is deployed. The build is a variant folder over the installed mod, and the switches a second one.
@@ -20,7 +20,7 @@ In the QA checkout, clean and on this branch or newer `main`:
     cp docs/testing/probes/new_features_2026_12_24/te_qa_open_je.gui gui/
     python3 -m game_qa doctor
 
-It prints how many files differ and which old ones it emptied. On a laptop mod of `db40442`: 269 and 2.
+It prints how many files differ and which old ones it emptied. On a laptop mod of `db40442` and `main` at `faae28c`: 280 and 2.
 
 ## 1. The load, as a player's (no debug mode, no switches, no harness overlay)
 
