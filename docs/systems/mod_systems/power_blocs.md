@@ -6,6 +6,10 @@ The mod's power bloc content outside this file: principle slots 5 to 8 and their
 
 Market Unification IV and V and Internal Trade IV and V join the members' power grids as a Grid Interconnection Agreement would (2026-11-14). Their `power_bloc_modifier` blocks carry the script-only marker `power_bloc_grid_interconnection_bool` (`power_bloc_extra_modifier_types.txt`) for the tooltip alone. Script reads the tier through `has_principle` (`te_grid_bloc_links_grids`), as the Monetary Union does, and `TE_SELF_CHECK grid_bloc_link` compares the two reads. A tier VI of either group must be added to that trigger. The mechanism is in `power_grids.md` § Bloc partners.
 
+## Founding: the AI's wait in a later start
+
+`can_form_power_bloc` (`common/scripted_rules/00_scripted_rules.txt`) asks `te_ai_may_found_power_blocs` of AI countries, on top of vanilla's conditions. It is `always = yes` here, so nothing changes in this mod's own start. A companion mod that starts later, when many countries qualify at once, replaces `common/scripted_triggers/te_start_date_triggers.txt` (same path, every trigger defined) with a date in it, such as `game_date >= 2036.1.1`. Players are never held to it, and standing blocs keep their leaders (`can_lead_power_bloc` is a separate rule). It needs no define: `MIN_RANK_TO_FORM_POWER_BLOC` (`NAI`) can't change during a campaign. Not verified in game: that the rule leaves `create_power_bloc` alone, in history or in an event. Test: `test_start_date_switches.py`.
+
 ## Power Bloc Summits (`te_pb_summit.1`)
 
 A use for mandates other than principles (#1442), for a bloc whose slots are full. A leader spends one mandate on one initiative the whole bloc carries for ten years. Five initiatives are open to every bloc, and each bloc identity has one more of its own. It replaced the Mandate Reserve (+3 cohesion a year per unspent mandate, up to +12), a 1.14.5 stand-in from when script couldn't spend a mandate; a bonus for holding mandates would pull against spending them. The reserve was deleted outright, with no save cleanup, since 1.15 breaks saves anyway (owner, 2026-11-06).
