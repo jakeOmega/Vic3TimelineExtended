@@ -278,7 +278,7 @@ te_cm_chk_conversion = {
 	# ---- cm_conversion_merges_pops: stage 0, a state to watch ----
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v3 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
 			te_cm_system_enabled = yes
 			NOT = { has_global_variable = te_cm_chk_conv_stage }
 		}
@@ -310,7 +310,7 @@ te_cm_chk_conversion = {
 	# A part can sit in two merges (Scottish in British and in Anglophone), so the result is matched as well as the part.
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v3 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
 			te_cm_system_enabled = yes
 			has_global_variable = te_cm_chk_conv_stage
 			global_var:te_cm_chk_conv_stage = 2
@@ -361,6 +361,7 @@ te_cm_chk_conversion_clear = {
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_merge }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_sum }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_twice }
+	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_exp }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_pre2 }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_part_first }
 	te_cm_chk_remove_global = { NAME = te_cm_chk_conv_part_second }
@@ -381,6 +382,10 @@ te_cm_chk_conversion_clear = {
 # gives its verdict once in a game that had the old one. Until 2026-12-22 a merge's prediction was after_first alone, so
 # result pops the year itself brought read as the second pass's: Sierra Leone, October 1869, 7, 9, 17, 17 read BROKEN
 # on a second pass that added none. The latch became _v3 then.
+# Since 2026-12-24 (_v4) first_pass is scaled by the part's growth, part_second over part_first where above 1
+# (te_cm_chk_conv_exp): a part with more pops makes more result pops under either behaviour, and a merge's figure is at
+# least before + that. A game from 1946 read BROKEN at 0, 21, 14, 31 with the part at 28 then 37 pops: a merge predicts
+# 28 and a split 42, not 21 and 35.
 #   no verdict  kept below 3: the predictions are too close, the sample starts over.
 #   OK          after_second is nearer the merge's prediction: twice it is below the two predictions' sum.
 #   BROKEN      nearer the split's prediction or above it: every pass splits off a new pop beside the old one, so the
@@ -388,7 +393,7 @@ te_cm_chk_conversion_clear = {
 te_cm_chk_conversion_monthly = {
 	if = {
 		limit = {
-			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v3 }
+			NOT = { has_global_variable = te_cm_chk_conversion_merges_pops_done_v4 }
 			te_cm_system_enabled = yes
 			has_global_variable = te_cm_chk_conv_stage
 			NOT = { has_global_variable = te_cm_chk_conv_wait }
@@ -427,16 +432,33 @@ te_cm_chk_conversion_monthly = {
 				te_cm_chk_conversion_clear = yes
 			}
 			else = {
-				set_global_variable = { name = te_cm_chk_conversion_merges_pops_done_v3 value = yes }
-				# a merge's prediction: the larger of the counts after the first pass and before the second
+				set_global_variable = { name = te_cm_chk_conversion_merges_pops_done_v4 value = yes }
+				# the pops a pass makes from nothing: the first pass's, scaled up where the part has more pops now
+				set_global_variable = { name = te_cm_chk_conv_exp value = global_var:te_cm_chk_conv_inc1 }
+				if = {
+					limit = {
+						global_var:te_cm_chk_conv_part_first > 0
+						global_var:te_cm_chk_conv_part_second > global_var:te_cm_chk_conv_part_first
+					}
+					change_global_variable = { name = te_cm_chk_conv_exp multiply = global_var:te_cm_chk_conv_part_second }
+					change_global_variable = { name = te_cm_chk_conv_exp divide = global_var:te_cm_chk_conv_part_first }
+				}
+				# a merge's prediction: the largest of the counts after the first pass and before the second, and the
+				# starting count plus what a pass makes
 				set_global_variable = { name = te_cm_chk_conv_merge value = global_var:te_cm_chk_conv_mid }
 				if = {
 					limit = { global_var:te_cm_chk_conv_pre2 > global_var:te_cm_chk_conv_mid }
 					set_global_variable = { name = te_cm_chk_conv_merge value = global_var:te_cm_chk_conv_pre2 }
 				}
+				set_global_variable = { name = te_cm_chk_conv_sum value = global_var:te_cm_chk_conv_before }
+				change_global_variable = { name = te_cm_chk_conv_sum add = global_var:te_cm_chk_conv_exp }
+				if = {
+					limit = { global_var:te_cm_chk_conv_sum > global_var:te_cm_chk_conv_merge }
+					set_global_variable = { name = te_cm_chk_conv_merge value = global_var:te_cm_chk_conv_sum }
+				}
 				# a split's prediction, and twice the count against the two predictions' sum (nearer which)
 				set_global_variable = { name = te_cm_chk_conv_split value = global_var:te_cm_chk_conv_pre2 }
-				change_global_variable = { name = te_cm_chk_conv_split add = global_var:te_cm_chk_conv_inc1 }
+				change_global_variable = { name = te_cm_chk_conv_split add = global_var:te_cm_chk_conv_exp }
 				set_global_variable = { name = te_cm_chk_conv_sum value = global_var:te_cm_chk_conv_split }
 				change_global_variable = { name = te_cm_chk_conv_sum add = global_var:te_cm_chk_conv_merge }
 				set_global_variable = { name = te_cm_chk_conv_twice value = global_var:te_cm_chk_conv_now }
@@ -447,10 +469,10 @@ te_cm_chk_conversion_monthly = {
 				}
 				if = {
 					limit = { global_var:te_cm_chk_conv_twice < global_var:te_cm_chk_conv_sum }
-					debug_log = "TE_SELF_CHECK OK cm_conversion_merges_pops before=[GetGlobalVariable('te_cm_chk_conv_before').GetValue|0] after_first=[GetGlobalVariable('te_cm_chk_conv_mid').GetValue|0] before_second=[GetGlobalVariable('te_cm_chk_conv_pre2').GetValue|0] after_second=[GetGlobalVariable('te_cm_chk_conv_now').GetValue|0] first_pass=+[GetGlobalVariable('te_cm_chk_conv_inc1').GetValue|0] second_pass=+[GetGlobalVariable('te_cm_chk_conv_inc2').GetValue|0] part_first=[GetGlobalVariable('te_cm_chk_conv_part_first').GetValue|0] part_second=[GetGlobalVariable('te_cm_chk_conv_part_second').GetValue|0] merge_predicts=[GetGlobalVariable('te_cm_chk_conv_merge').GetValue|0] split_predicts=[GetGlobalVariable('te_cm_chk_conv_split').GetValue|0] kept=[GetGlobalVariable('te_cm_chk_conv_kept').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (after_second is nearer what a merge predicts, the larger of after_first and before_second, than what a split predicts, before_second + first_pass: the second pass merged what it converted into the result pops the first pass made, remaking only those lost over the year)"
+					debug_log = "TE_SELF_CHECK OK cm_conversion_merges_pops before=[GetGlobalVariable('te_cm_chk_conv_before').GetValue|0] after_first=[GetGlobalVariable('te_cm_chk_conv_mid').GetValue|0] before_second=[GetGlobalVariable('te_cm_chk_conv_pre2').GetValue|0] after_second=[GetGlobalVariable('te_cm_chk_conv_now').GetValue|0] first_pass=+[GetGlobalVariable('te_cm_chk_conv_inc1').GetValue|0] second_pass=+[GetGlobalVariable('te_cm_chk_conv_inc2').GetValue|0] part_first=[GetGlobalVariable('te_cm_chk_conv_part_first').GetValue|0] part_second=[GetGlobalVariable('te_cm_chk_conv_part_second').GetValue|0] merge_predicts=[GetGlobalVariable('te_cm_chk_conv_merge').GetValue|0] split_predicts=[GetGlobalVariable('te_cm_chk_conv_split').GetValue|0] kept=[GetGlobalVariable('te_cm_chk_conv_kept').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (after_second is nearer what a merge predicts than what a split predicts, before_second + first_pass scaled by the part's growth: the second pass merged what it converted into the result pops the first pass made, remaking only those lost over the year)"
 				}
 				else = {
-					debug_log = "TE_SELF_CHECK BROKEN cm_conversion_merges_pops before=[GetGlobalVariable('te_cm_chk_conv_before').GetValue|0] after_first=[GetGlobalVariable('te_cm_chk_conv_mid').GetValue|0] before_second=[GetGlobalVariable('te_cm_chk_conv_pre2').GetValue|0] after_second=[GetGlobalVariable('te_cm_chk_conv_now').GetValue|0] first_pass=+[GetGlobalVariable('te_cm_chk_conv_inc1').GetValue|0] second_pass=+[GetGlobalVariable('te_cm_chk_conv_inc2').GetValue|0] part_first=[GetGlobalVariable('te_cm_chk_conv_part_first').GetValue|0] part_second=[GetGlobalVariable('te_cm_chk_conv_part_second').GetValue|0] merge_predicts=[GetGlobalVariable('te_cm_chk_conv_merge').GetValue|0] split_predicts=[GetGlobalVariable('te_cm_chk_conv_split').GetValue|0] kept=[GetGlobalVariable('te_cm_chk_conv_kept').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (after_second is nearer what a split predicts, before_second + first_pass, than what a merge predicts, the larger of after_first and before_second, or above it: change_pop_culture does not merge into an existing pop of the result, so every yearly pass adds pops until the switch; take the fallback in docs/testing/culture-merges-playtest.md)"
+					debug_log = "TE_SELF_CHECK BROKEN cm_conversion_merges_pops before=[GetGlobalVariable('te_cm_chk_conv_before').GetValue|0] after_first=[GetGlobalVariable('te_cm_chk_conv_mid').GetValue|0] before_second=[GetGlobalVariable('te_cm_chk_conv_pre2').GetValue|0] after_second=[GetGlobalVariable('te_cm_chk_conv_now').GetValue|0] first_pass=+[GetGlobalVariable('te_cm_chk_conv_inc1').GetValue|0] second_pass=+[GetGlobalVariable('te_cm_chk_conv_inc2').GetValue|0] part_first=[GetGlobalVariable('te_cm_chk_conv_part_first').GetValue|0] part_second=[GetGlobalVariable('te_cm_chk_conv_part_second').GetValue|0] merge_predicts=[GetGlobalVariable('te_cm_chk_conv_merge').GetValue|0] split_predicts=[GetGlobalVariable('te_cm_chk_conv_split').GetValue|0] kept=[GetGlobalVariable('te_cm_chk_conv_kept').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString] (after_second is nearer what a split predicts, before_second + first_pass scaled by the part's growth, than what a merge predicts, or above it: change_pop_culture does not merge into an existing pop of the result, so every yearly pass adds pops until the switch; take the fallback in docs/testing/culture-merges-playtest.md)"
 				}
 				te_cm_chk_conversion_clear = yes
 			}
