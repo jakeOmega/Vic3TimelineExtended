@@ -17,6 +17,7 @@ from test_ai_space_mission_budget import blocks, cut, field, parse
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts" / "generators"))
 
+import gen_launch_windows as glw  # noqa: E402
 import gen_solar_sites as gss  # noqa: E402
 
 GEN_VALUES = ROOT / gss.VALUES_OUT
@@ -313,6 +314,64 @@ class SwitchTest(unittest.TestCase):
     def test_the_panel_hides_whole_boxes(self):
         gui = read(ROOT / "gui/journal_entry_widgets/space_race_widget.gui")
         self.assertEqual(gui.count("sr_disp_econ_on"), 2)
+
+
+class SitesTest(unittest.TestCase):
+    """The five further sites are out of play while the switch is off."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.triggers = blocks(read(ROOT / gss.TRIGGERS_OUT))
+        cls.sites = [s for s in gss.SITES if gss.in_expansion(s)]
+
+    def test_they_close_the_table(self):
+        """A save stores a site's index, so the table only grows at its end."""
+        self.assertEqual([s.key for s in gss.SITES[40:]], [s.key for s in self.sites])
+        self.assertEqual({s.key for s in self.sites}, set(gss.EXPANSION_SITES))
+
+    def test_nothing_founds_or_targets_one(self):
+        for s in self.sites:
+            with self.subTest(site=s.key):
+                self.assertIn(f"{SWITCH} = yes", self.triggers[f"sr_cf_targetable_{s.key}"])
+                self.assertIn(f"{SWITCH} = yes", self.triggers[f"sr_site_unclaimed_{s.key}"])
+                self.assertEqual(gss.unclaimed(s), f"AND = {{ {SWITCH} = yes NOT = {{ has_global_variable = sr_colony_{s.key} }} }}")
+        for s in gss.SITES[:40]:
+            self.assertNotIn(SWITCH, self.triggers[f"sr_cf_targetable_{s.key}"])
+
+    def test_none_holds_the_race_or_a_set_open(self):
+        self.assertIn(f"{SWITCH} = yes", self.triggers["sr_sites_expansion_open"])
+        for name, body in self.triggers.items():
+            if not name.startswith("sr_holds_set_"):
+                continue
+            for s in self.sites:
+                for line in body.splitlines():
+                    if f"sr_site_holder_{s.key} " in line:
+                        self.assertIn(f"NOT = {{ {SWITCH} = yes }}", line, name)
+
+    def test_the_counts_leave_them_out(self):
+        values = blocks(read(GEN_VALUES))
+        self.assertEqual(flat(values["sr_sites_world_count"]),
+                         f"value = 40 if = {{ limit = {{ {SWITCH} = yes }} add = 5 }}")
+        for world, before, added in (("mercury", 1, 2), ("venus", 1, 2), ("titan", 1, 1)):
+            self.assertEqual(flat(values[f"sr_world_sites_{world}"]),
+                             f"value = {before} if = {{ limit = {{ {SWITCH} = yes }} add = {added} }}")
+
+    def test_the_launch_windows_gate_the_same_sites(self):
+        self.assertEqual(set(glw.EXPANSION_SITES), set(gss.EXPANSION_SITES))
+
+    def test_only_the_moon_and_mars_confederate(self):
+        self.assertEqual(set(gss.CONFED_WORLDS), {"moon", "mars"})
+        self.assertEqual(set(gss.SHARED_WORLDS), {"moon", "mars", "mercury", "venus", "titan"})
+
+    def test_terraforming_is_scaled_once(self):
+        """A finished world stays finished when the switch adds sites to it."""
+        calls = [flat(body) for name, body in blocks(read(ROOT / "common/scripted_effects/sr_site_effects.txt")).items()
+                 if "sr_expansion_sites_begin = yes" in body]
+        self.assertEqual(len(calls), 1)
+        begin = flat(calls[0])
+        at = begin.index("sr_expansion_sites_begin = yes")
+        self.assertIn(f"{SWITCH} = yes", begin[max(0, at - 160):at])
+        self.assertRegex(begin[max(0, at - 160):at], r"NOT = \{ has_global_variable = \w+ \}")
 
 
 class RecordTest(unittest.TestCase):

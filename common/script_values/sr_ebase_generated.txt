@@ -249,6 +249,36 @@ sr_eb_room_imbrium = {
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_blockaded_imbrium } NOT = { has_global_variable = sr_site_occupier_imbrium } } value = sr_site_ebase_room_imbrium }
 }
 sr_eb_grade_imbrium = { value = 0 }
+# Caloris Basin (place 41)
+sr_eb_room_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_blockaded_caloris } NOT = { has_global_variable = sr_site_occupier_caloris } } value = sr_site_ebase_room_caloris }
+}
+sr_eb_grade_caloris = { value = 5 }
+# Rachmaninoff Basin (place 42)
+sr_eb_room_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_blockaded_rachmaninoff } NOT = { has_global_variable = sr_site_occupier_rachmaninoff } } value = sr_site_ebase_room_rachmaninoff }
+}
+sr_eb_grade_rachmaninoff = { value = 10 }
+# Maat Mons (place 43)
+sr_eb_room_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_blockaded_maat_mons } NOT = { has_global_variable = sr_site_occupier_maat_mons } } value = sr_site_ebase_room_maat_mons }
+}
+sr_eb_grade_maat_mons = { value = -10 }
+# Maxwell Montes (place 44)
+sr_eb_room_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_blockaded_maxwell_montes } NOT = { has_global_variable = sr_site_occupier_maxwell_montes } } value = sr_site_ebase_room_maxwell_montes }
+}
+sr_eb_grade_maxwell_montes = { value = -20 }
+# Kraken Mare (place 45)
+sr_eb_room_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_blockaded_kraken_mare } NOT = { has_global_variable = sr_site_occupier_kraken_mare } } value = sr_site_ebase_room_kraken_mare }
+}
+sr_eb_grade_kraken_mare = { value = -15 }
 
 # ---- Each good's premium on our market (§ 8.3), a signed fraction (0 = base price) ----
 # Built as max(pricier, 0) less max(cheaper, 0), right whether the engine clamps
@@ -902,6 +932,11 @@ sr_eb_profit_tranquility = { value = sr_eb_margin_rocky multiply = 105 divide = 
 sr_eb_profit_marius_hills = { value = sr_eb_margin_rocky multiply = 105 divide = 100 }
 sr_eb_profit_daedalus = { value = sr_eb_margin_rocky multiply = 100 divide = 100 }
 sr_eb_profit_imbrium = { value = sr_eb_margin_rocky multiply = 100 divide = 100 }
+sr_eb_profit_caloris = { value = sr_eb_margin_rocky multiply = 105 divide = 100 }
+sr_eb_profit_rachmaninoff = { value = sr_eb_margin_sulfurous multiply = 110 divide = 100 }
+sr_eb_profit_maat_mons = { value = sr_eb_margin_sulfurous multiply = 90 divide = 100 }
+sr_eb_profit_maxwell_montes = { value = sr_eb_margin_metallic multiply = 80 divide = 100 }
+sr_eb_profit_kraken_mare = { value = sr_eb_margin_hydrocarbon multiply = 85 divide = 100 }
 
 # The yardstick (§ 8.3): our methods' profit a level at grade 0 and base prices,
 # weighted by their levels, the input cuts counted as in the margins. A move must gain
@@ -1154,6 +1189,26 @@ sr_eb_held_room_imbrium = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_imbrium ?= this } value = sr_site_ebase_room_imbrium }
 }
+sr_eb_held_room_caloris = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_caloris ?= this } value = sr_site_ebase_room_caloris }
+}
+sr_eb_held_room_rachmaninoff = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this } value = sr_site_ebase_room_rachmaninoff }
+}
+sr_eb_held_room_maat_mons = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this } value = sr_site_ebase_room_maat_mons }
+}
+sr_eb_held_room_maxwell_montes = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this } value = sr_site_ebase_room_maxwell_montes }
+}
+sr_eb_held_room_kraken_mare = {
+	value = 0
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this } value = sr_site_ebase_room_kraken_mare }
+}
 # The levels assigned: the targets with the checkbox off; with it on, what switching it off
 # would set them to, each place's levels and those it is owed, less what the return will
 # take back from it (ebase_ground.set_checkbox, the refresh's sr_eb_switch_cut_<k>).
@@ -1202,6 +1257,11 @@ sr_eb_assigned = {
 		if = { limit = { has_variable = sr_eb_target_marius_hills } add = var:sr_eb_target_marius_hills }
 		if = { limit = { has_variable = sr_eb_target_daedalus } add = var:sr_eb_target_daedalus }
 		if = { limit = { has_variable = sr_eb_target_imbrium } add = var:sr_eb_target_imbrium }
+		if = { limit = { has_variable = sr_eb_target_caloris } add = var:sr_eb_target_caloris }
+		if = { limit = { has_variable = sr_eb_target_rachmaninoff } add = var:sr_eb_target_rachmaninoff }
+		if = { limit = { has_variable = sr_eb_target_maat_mons } add = var:sr_eb_target_maat_mons }
+		if = { limit = { has_variable = sr_eb_target_maxwell_montes } add = var:sr_eb_target_maxwell_montes }
+		if = { limit = { has_variable = sr_eb_target_kraken_mare } add = var:sr_eb_target_kraken_mare }
 	}
 	else = {
 		if = { limit = { has_variable = sr_eb_at_near_earth } add = var:sr_eb_at_near_earth }
@@ -1327,6 +1387,21 @@ sr_eb_assigned = {
 		if = { limit = { has_variable = sr_eb_at_imbrium } add = var:sr_eb_at_imbrium }
 		if = { limit = { has_variable = sr_eb_away_imbrium } add = var:sr_eb_away_imbrium }
 		if = { limit = { has_variable = sr_eb_switch_cut_imbrium } subtract = var:sr_eb_switch_cut_imbrium }
+		if = { limit = { has_variable = sr_eb_at_caloris } add = var:sr_eb_at_caloris }
+		if = { limit = { has_variable = sr_eb_away_caloris } add = var:sr_eb_away_caloris }
+		if = { limit = { has_variable = sr_eb_switch_cut_caloris } subtract = var:sr_eb_switch_cut_caloris }
+		if = { limit = { has_variable = sr_eb_at_rachmaninoff } add = var:sr_eb_at_rachmaninoff }
+		if = { limit = { has_variable = sr_eb_away_rachmaninoff } add = var:sr_eb_away_rachmaninoff }
+		if = { limit = { has_variable = sr_eb_switch_cut_rachmaninoff } subtract = var:sr_eb_switch_cut_rachmaninoff }
+		if = { limit = { has_variable = sr_eb_at_maat_mons } add = var:sr_eb_at_maat_mons }
+		if = { limit = { has_variable = sr_eb_away_maat_mons } add = var:sr_eb_away_maat_mons }
+		if = { limit = { has_variable = sr_eb_switch_cut_maat_mons } subtract = var:sr_eb_switch_cut_maat_mons }
+		if = { limit = { has_variable = sr_eb_at_maxwell_montes } add = var:sr_eb_at_maxwell_montes }
+		if = { limit = { has_variable = sr_eb_away_maxwell_montes } add = var:sr_eb_away_maxwell_montes }
+		if = { limit = { has_variable = sr_eb_switch_cut_maxwell_montes } subtract = var:sr_eb_switch_cut_maxwell_montes }
+		if = { limit = { has_variable = sr_eb_at_kraken_mare } add = var:sr_eb_at_kraken_mare }
+		if = { limit = { has_variable = sr_eb_away_kraken_mare } add = var:sr_eb_away_kraken_mare }
+		if = { limit = { has_variable = sr_eb_switch_cut_kraken_mare } subtract = var:sr_eb_switch_cut_kraken_mare }
 	}
 }
 # scope:site's target, the same way, and its room while we hold it.
@@ -1497,6 +1572,26 @@ sr_eb_scope_target = {
 		else_if = {
 			limit = { scope:site = 40 }
 			if = { limit = { has_variable = sr_eb_target_imbrium } value = var:sr_eb_target_imbrium }
+		}
+		else_if = {
+			limit = { scope:site = 41 }
+			if = { limit = { has_variable = sr_eb_target_caloris } value = var:sr_eb_target_caloris }
+		}
+		else_if = {
+			limit = { scope:site = 42 }
+			if = { limit = { has_variable = sr_eb_target_rachmaninoff } value = var:sr_eb_target_rachmaninoff }
+		}
+		else_if = {
+			limit = { scope:site = 43 }
+			if = { limit = { has_variable = sr_eb_target_maat_mons } value = var:sr_eb_target_maat_mons }
+		}
+		else_if = {
+			limit = { scope:site = 44 }
+			if = { limit = { has_variable = sr_eb_target_maxwell_montes } value = var:sr_eb_target_maxwell_montes }
+		}
+		else_if = {
+			limit = { scope:site = 45 }
+			if = { limit = { has_variable = sr_eb_target_kraken_mare } value = var:sr_eb_target_kraken_mare }
 		}
 	}
 	else = {
@@ -1746,6 +1841,36 @@ sr_eb_scope_target = {
 			if = { limit = { has_variable = sr_eb_away_imbrium } add = var:sr_eb_away_imbrium }
 			if = { limit = { has_variable = sr_eb_switch_cut_imbrium } subtract = var:sr_eb_switch_cut_imbrium }
 		}
+		else_if = {
+			limit = { scope:site = 41 }
+			if = { limit = { has_variable = sr_eb_at_caloris } add = var:sr_eb_at_caloris }
+			if = { limit = { has_variable = sr_eb_away_caloris } add = var:sr_eb_away_caloris }
+			if = { limit = { has_variable = sr_eb_switch_cut_caloris } subtract = var:sr_eb_switch_cut_caloris }
+		}
+		else_if = {
+			limit = { scope:site = 42 }
+			if = { limit = { has_variable = sr_eb_at_rachmaninoff } add = var:sr_eb_at_rachmaninoff }
+			if = { limit = { has_variable = sr_eb_away_rachmaninoff } add = var:sr_eb_away_rachmaninoff }
+			if = { limit = { has_variable = sr_eb_switch_cut_rachmaninoff } subtract = var:sr_eb_switch_cut_rachmaninoff }
+		}
+		else_if = {
+			limit = { scope:site = 43 }
+			if = { limit = { has_variable = sr_eb_at_maat_mons } add = var:sr_eb_at_maat_mons }
+			if = { limit = { has_variable = sr_eb_away_maat_mons } add = var:sr_eb_away_maat_mons }
+			if = { limit = { has_variable = sr_eb_switch_cut_maat_mons } subtract = var:sr_eb_switch_cut_maat_mons }
+		}
+		else_if = {
+			limit = { scope:site = 44 }
+			if = { limit = { has_variable = sr_eb_at_maxwell_montes } add = var:sr_eb_at_maxwell_montes }
+			if = { limit = { has_variable = sr_eb_away_maxwell_montes } add = var:sr_eb_away_maxwell_montes }
+			if = { limit = { has_variable = sr_eb_switch_cut_maxwell_montes } subtract = var:sr_eb_switch_cut_maxwell_montes }
+		}
+		else_if = {
+			limit = { scope:site = 45 }
+			if = { limit = { has_variable = sr_eb_at_kraken_mare } add = var:sr_eb_at_kraken_mare }
+			if = { limit = { has_variable = sr_eb_away_kraken_mare } add = var:sr_eb_away_kraken_mare }
+			if = { limit = { has_variable = sr_eb_switch_cut_kraken_mare } subtract = var:sr_eb_switch_cut_kraken_mare }
+		}
 	}
 }
 sr_eb_scope_room = {
@@ -1791,6 +1916,11 @@ sr_eb_scope_room = {
 	else_if = { limit = { scope:site = 38 } value = sr_eb_held_room_marius_hills }
 	else_if = { limit = { scope:site = 39 } value = sr_eb_held_room_daedalus }
 	else_if = { limit = { scope:site = 40 } value = sr_eb_held_room_imbrium }
+	else_if = { limit = { scope:site = 41 } value = sr_eb_held_room_caloris }
+	else_if = { limit = { scope:site = 42 } value = sr_eb_held_room_rachmaninoff }
+	else_if = { limit = { scope:site = 43 } value = sr_eb_held_room_maat_mons }
+	else_if = { limit = { scope:site = 44 } value = sr_eb_held_room_maxwell_montes }
+	else_if = { limit = { scope:site = 45 } value = sr_eb_held_room_kraken_mare }
 }
 
 # ---- The move notice (§ 9.4): it waits until a move has carried 0.05 of our levels ----

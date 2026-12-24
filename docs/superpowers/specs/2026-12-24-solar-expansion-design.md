@@ -36,13 +36,20 @@ At base prices the two meet at a freight of about 69%: nearer, Export pays best;
 |---|---|---|---|
 | Caloris Basin | Mercury | 3 | Basin mines / impact science |
 | Rachmaninoff Basin | Mercury | 3 | Volcanic mining / hollows survey |
-| Maat Mons | Venus | 2 | Volcano watch / sulfur chemistry, from a tethered station |
-| Maxwell Montes | Venus | 3 | Metal frost mining / surface laboratories |
+| Maat Mons | Venus | 2 | Volcano watch / sulfur chemistry, from a powered station in the clouds |
+| Maxwell Montes | Venus | 2 | Metal frost mining / surface laboratories |
 | Kraken Mare | Titan | 3 | Shipping / submarine exploration |
 
-Appended to `SITES` as 41 to 45, since saves store the index. Mercury, Venus and Titan become shared worlds as the Moon and Mars are: Defenses, marines and Orbital Yards cover every colony there. No confederations there: two or three sites are too few.
+Appended to `SITES` as 41 to 45, since saves store the index. Both Venus sites are stage 2, as the first is, because a body's launch windows open at one stage. Mercury, Venus and Titan become shared worlds as the Moon and Mars are: Defenses, marines and Orbital Yards cover every colony there. No confederations there: two or three sites are too few.
 
 While off, a dormant site is never drawn, targetable, listed or counted, and holds nothing open. Terraforming's job counts a world's sites in play, and the work done is scaled once when the switch first runs, or finished worlds would lose room. A finished race can be resumed for the new sites, as for the Moon.
+
+When switched on, these texts need the further sites (they state today's 40, or name a world as having one site):
+
+- `concept_solar_colonization`, `space_race_events.158.f` and `je_space_race_widget_reward_solar_colonization`: "forty", "all 40".
+- The Yard Reach concept: it lists Mercury and Venus as places alone, and Kraken Mare belongs with Saturn's. `test_solar_sites.py` fails until it does.
+- `sr_colonization_by_choice_tt` and the Resume Solar Colonization decision's two texts: they give the Moon as the only place left.
+- Events 41 to 45 show the pictures of the first colonies on Mercury, Venus and Titan; own pictures would be better.
 
 ## C. Surface maps
 

@@ -114,6 +114,13 @@ CUTOUTS: dict[str, Cutout] = {
     "marius_hills": _c("space_habitat_future", 0, 560),
     "daedalus": _c("colony_daedalus", 0, 640, mirror=True),
     "imbrium": _c("colony_imbrium", 0, 580, mirror=True),
+    # The solar expansion's sites: their events show their world's first site's picture
+    # until they have their own, so each strip is another part of it.
+    "caloris": _c("colony_mercury", 0, 760, 1500),
+    "rachmaninoff": _c("colony_mercury", 0, 420, 1500, mirror=True),
+    "maat_mons": _c("colony_venus_cloud", 0, 600),
+    "maxwell_montes": _c("colony_venus_cloud", 0, 820, mirror=True),
+    "kraken_mare": _c("colony_titan", 0, 560),
 }
 
 

@@ -2310,11 +2310,14 @@ class SharedWorldTest(unittest.TestCase):
     def _shares(a, b):
         return f"sr_site_shares = {{ A = {a} B = {b} }}"
 
-    def test_the_moon_and_mars_are_the_shared_worlds(self):
+    def test_the_worlds_with_several_sites_are_the_shared_worlds(self):
         lunar = [s.key for s in gss.SITES if s.stage == 0]
         mars = [s.key for s in gss.SITES if s.location == "mars"]
         self.assertEqual(len(lunar), 6)
         self.assertEqual(len(mars), 5)
+        # The solar expansion's: Mercury's, Venus's and Titan's.
+        mercury, venus = {"mercury", "caloris", "rachmaninoff"}, {"venus", "maat_mons", "maxwell_montes"}
+        titan = {"titan", "kraken_mare"}
         for site in gss.SITES:
             with self.subTest(site=site.key):
                 mates = [t.key for t in gss.world_mates(site)]
@@ -2322,8 +2325,14 @@ class SharedWorldTest(unittest.TestCase):
                     self.assertEqual(mates, [k for k in lunar if k != site.key])
                 elif site.key in mars:
                     self.assertEqual(mates, [k for k in mars if k != site.key])
+                elif site.key in mercury:
+                    self.assertEqual(sorted(mates), sorted(mercury - {site.key}))
+                elif site.key in venus:
+                    self.assertEqual(sorted(mates), sorted(venus - {site.key}))
+                elif site.key in titan:
+                    self.assertEqual(sorted(mates), sorted(titan - {site.key}))
                 else:
-                    # Jupiter's six, Saturn's five and the rest are each a world of their own,
+                    # Jupiter's six, Saturn's other four and the rest are each a world of their own,
                     # though an Orbital Yard builds for all of a planet's moons (owner,
                     # 2026-11-25: "This should not be the case for defenses").
                     self.assertEqual(mates, [])

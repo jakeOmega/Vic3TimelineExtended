@@ -286,7 +286,8 @@ sr_solar_colonization_running = {
 # Colonization and Resume Solar System Colonization. Any scope.
 sr_race_over_moon_free = {
 	has_global_variable = sr_all_colonies_complete
-	sr_sites_lunar_open = yes
+	# ... or one of the solar expansion's sites, while its switch is on.
+	sr_sites_late_open = yes
 }
 
 # Colonizing the Moon after the race is over is a choice (owner, 2026-10-29).

@@ -189,19 +189,56 @@ SITES: tuple[Site, ...] = (
     _s("marius_hills", "Marius Hills", 0, "earth", None, 38, ("lavatubes", "hardened"), (), "moon", 40, 3, 125, 5),
     _s("daedalus", "Daedalus Crater", 0, "earth", None, 39, ("telescope", "relay"), (), "moon", 10, 1, 50, 0),
     _s("imbrium", "Mare Imbrium", 0, "earth", None, 40, ("massdriver", "kreep"), (), "moon", 25, 2, 125, 0),
+    # The solar expansion's further sites (EXPANSION_SITES): on Mercury, Venus and
+    # Titan, beside the one each has above. Out of play while its switch is off.
+    _s("caloris", "Caloris Basin", 3, "inner", None, 41, ("mining", "impact"), (), "mercury", 25, 2, 200, 5),
+    _s("rachmaninoff", "Rachmaninoff Basin", 3, "inner", None, 42, ("volcanic", "hollows"), (), "mercury", 20, 2, 150, 10),
+    _s("maat_mons", "Maat Mons", 2, "inner", "venus", 43, ("watch", "sulfur"), (), "venus", 20, 2, 50, -10),
+    _s("maxwell_montes", "Maxwell Montes", 2, "inner", "venus", 44, ("frost", "laboratories"), (), "venus", 10, 1, 75, -20),
+    _s("kraken_mare", "Kraken Mare", 3, "saturn", "saturn", 45, ("shipping", "submarine"), (), "saturnian", 30, 2, 100, -15),
 )
+
+# The solar expansion's one switch (te_solar_expansion_on, sr_site_triggers.txt;
+# docs/superpowers/specs/2026-12-24-solar-expansion-design.md) and the sites it
+# puts in play. While it is off such a site is never drawn, targeted, listed or
+# counted, and an unclaimed one holds no stage, race or launch window open: every
+# test of "is it still unclaimed?" goes through unclaimed() and claimed_or_out()
+# below. What reads a site's holder needs no gate: a site out of play has none.
+EXPANSION_ON = "te_solar_expansion_on"
+# On a read of a site's record that a tooltip can walk: tooltip_walk_variable_audit
+# asks why a new site's needs no guard.
+CLAIMED_ONLY = ("  # REVIEWED 2026-12-24 (tooltip_walk_new): runs only for a claimed site, whose record its "
+                "founding wrote; an unclaimed one has none in any save")
+EXPANSION_SITES = frozenset({"caloris", "rachmaninoff", "maat_mons", "maxwell_montes", "kraken_mare"})
+
+
+def in_expansion(site: Site) -> bool:
+    return site.key in EXPANSION_SITES
+
+
+def unclaimed(site: Site) -> str:
+    """A trigger, any scope: the site is in play and nobody has claimed it."""
+    test = f"NOT = {{ has_global_variable = sr_colony_{site.key} }}"
+    return f"AND = {{ {EXPANSION_ON} = yes {test} }}" if in_expansion(site) else test
+
+
+def claimed_or_out(site: Site) -> str:
+    """A trigger, any scope: the site is claimed, or not in play."""
+    test = f"has_global_variable = sr_colony_{site.key}"
+    return f"OR = {{ {test} NOT = {{ {EXPANSION_ON} = yes }} }}" if in_expansion(site) else test
 
 # Propellant worlds (slice 6 design § 2): water or volatiles to crack, so a
 # Spaceport there refills a fleet fully; any other Spaceport refills a quarter.
 PROPELLANT_WORLDS = frozenset({"utopia_planitia", "ceres", "europa", "ganymede", "callisto", "titan",
-                               "enceladus", "rhea", "triton", "pluto"})
+                               "enceladus", "rhea", "triton", "pluto", "kraken_mare"})
 
 # The sites with neither water nor volatiles at hand (solar expansion design § A):
 # everywhere else a colony's local industry grows faster (sr_econ_pace_water). Not
 # PROPELLANT_WORLDS turned round, which is about filling a fleet's tanks: the polar
 # craters' ice and Mars's buried ice keep a colony, not a fleet.
 DRY_SITES = frozenset({"valles_marineris", "olympus_mons", "vesta", "psyche", "io", "himalia", "amalthea", "venus",
-                       "tranquility", "marius_hills", "daedalus", "imbrium"})
+                       "tranquility", "marius_hills", "daedalus", "imbrium",
+                       "caloris", "rachmaninoff", "maat_mons", "maxwell_montes"})
 
 # The specializations that ship goods to Earth (slice 6 design § 8), (first,
 # second) in option order: those whose goods and throughput terms
@@ -222,6 +259,8 @@ SHIPPING: dict[str, tuple[bool, bool]] = {
     "eris": (True, False), "makemake": (False, False), "haumea": (False, True), "sedna": (False, False),
     "shackleton": (True, False), "peary": (True, False), "tranquility": (True, True),
     "marius_hills": (False, False), "daedalus": (False, False), "imbrium": (True, True),
+    "caloris": (True, False), "rachmaninoff": (True, False), "maat_mons": (False, True),
+    "maxwell_montes": (True, False), "kraken_mare": (True, False),
 }
 
 # The Resort Colony (#1948, docs/superpowers/specs/2026-11-21-resort-colony-building-design.md
@@ -277,6 +316,11 @@ RESORTS: dict[str, tuple[int, int]] = {
     "marius_hills": (160, 15),  # lava tubes to walk through
     "daedalus": (40, 0),  # the far side: no Earth in the sky
     "imbrium": (100, 10),  # Earth over the grey plains
+    "caloris": (100, 0),  # one of the largest impact basins in the solar system
+    "rachmaninoff": (80, -5),
+    "maat_mons": (80, 10),  # a volcano that may still erupt, seen from above it
+    "maxwell_montes": (40, -20),  # ground hot enough to melt lead, under 45 atmospheres
+    "kraken_mare": (120, 15),  # a sea of liquid methane to sail on
 }
 
 # Discoveries' site boons (the owner, 2026-11-25: "module-specific modifiers that
@@ -349,6 +393,9 @@ SPEC_PREFIX = {
     "utopia_planitia": "utopia",
     "arcadia_planitia": "arcadia",
     "marius_hills": "marius",
+    "maat_mons": "maat",
+    "maxwell_montes": "maxwell",
+    "kraken_mare": "kraken",
 }
 
 # A colony's goal at each stage (space_race_values.txt's sr_solar_colonization_goal
@@ -636,18 +683,25 @@ LUNAR: tuple[Site, ...] = tuple(s for s in SITES if s.stage == 0)
 # marines on one of its colonies there defend each of its colonies on that
 # world, and its Defences fire for each of them and add half their hardness.
 # The Moon's six sites are its Earth location's, Mars's five its location's;
-# every other site is a world of its own (Jupiter's six are six moons). An
-# Orbital Yard reaches further: YARD_SYSTEMS below.
-SHARED_WORLDS: dict[str, str] = {"moon": "the Moon", "mars": "Mars"}
+# with the solar expansion Mercury and Venus have three each and Titan two
+# (inert while it is off: the further sites have no holder). Every other site
+# is a world of its own (Jupiter's six are six moons). An Orbital Yard reaches
+# further: YARD_SYSTEMS below.
+SHARED_WORLDS: dict[str, str] = {"moon": "the Moon", "mars": "Mars", "mercury": "Mercury", "venus": "Venus",
+                                 "titan": "Titan"}
+
+# The expansion's sites' worlds, each named after the site it had before.
+_EXPANSION_WORLD: dict[str, str] = {"caloris": "mercury", "rachmaninoff": "mercury", "maat_mons": "venus",
+                                    "maxwell_montes": "venus", "kraken_mare": "titan"}
 
 
 def world_of(site: Site) -> str:
-    """The world the site stands on: "moon", "mars", or the site's own key."""
+    """The world the site stands on: a SHARED_WORLDS key, or the site's own."""
     if site in LUNAR:
         return "moon"
     if site.location == "mars":
         return "mars"
-    return site.key
+    return _EXPANSION_WORLD.get(site.key, site.key)
 
 
 def world_mates(site: Site) -> list[Site]:
@@ -658,6 +712,16 @@ def world_mates(site: Site) -> list[Site]:
 def world_sites(world: str) -> list[Site]:
     """The sites on a world (world_of), in table order."""
     return [s for s in SITES if world_of(s) == world]
+
+
+def expansion_world(world: str) -> bool:
+    """The solar expansion adds sites to the world."""
+    return any(in_expansion(s) for s in world_sites(world))
+
+
+def sites_before(world: str) -> int:
+    """The world's sites in play while the solar expansion is off."""
+    return sum(not in_expansion(s) for s in world_sites(world))
 
 
 def world_name(world: str) -> str:
@@ -918,7 +982,7 @@ def site_building(site: Site) -> str:
 # A world's name in the overview's 154-wide cells (audit SPC-6; 16-point
 # tooltip face): sr_site_name_<key>, or for a name too long for them its short
 # form, sr_site_short_<key> (test_space_race_labels.py measures every one).
-SHORT_NAMES = frozenset({"venus", "shackleton"})
+SHORT_NAMES = frozenset({"venus", "shackleton", "rachmaninoff"})
 
 
 def overview_name_key(site: Site) -> str:
@@ -973,7 +1037,7 @@ def _draw_branch(site: Site, stage0: bool = False) -> list[str]:
     first stage founds; lunar colonization plan, review focus 4)."""
     t = "\t\t\t"
     lines = [f"{t}10 = {{", f"{t}\ttrigger = {{",
-             f"{t}\t\tNOT = {{ has_global_variable = sr_colony_{site.key} }}"]
+             f"{t}\t\t{unclaimed(site)}"]
     if site.stage >= 1:
         # Beyond the Moon needs the Mars Landing (lunar colonization design § 4),
         # in whichever stage's block the world is listed.
@@ -1060,7 +1124,7 @@ def render_stage_check() -> list[str]:
         out.append(f"\t# Stage {stage} complete → {nxt}")
         out.append("\tif = {" if stage == STAGES[0] else "\telse_if = {")
         out += ["\t\tlimit = {", f"\t\t\tglobal_var:sr_colonization_stage = {stage}"]
-        out += [f"\t\t\thas_global_variable = sr_colony_{s.key}" for s in stage_sites(stage)]
+        out += [f"\t\t\t{claimed_or_out(s)}" for s in stage_sites(stage)]
         out.append("\t\t}")
         if stage == 5:
             out.append("\t\tset_global_variable = { name = sr_all_colonies_complete value = yes }")
@@ -1160,7 +1224,7 @@ def cf_dispatch_call(site: Site) -> str:
 def fleet_location(site: Site) -> str:
     """Where a fleet guarding or bound for the world is: the world itself in a
     split group (SPLIT_LOCATIONS), else its panel group."""
-    return site.key if site.location in SPLIT_LOCATIONS else site.location
+    return world_of(site) if site.location in SPLIT_LOCATIONS else site.location
 
 
 # The fleet locations in the panel's order: a split group's worlds in its place,
@@ -1574,7 +1638,7 @@ def _sync() -> list[str]:
         f"\t\t\tNOT = {{ has_global_variable = sr_site_occupier_{k} }}",
         "\t\t}",
         f"\t\tglobal_var:sr_site_holder_{k} = {{ {by_key_call('mirror_on', k)} }}",
-        f"\t\tset_global_variable = {{ name = sr_site_mirror_{k} value = global_var:sr_site_holder_{k} }}",
+        f"\t\tset_global_variable = {{ name = sr_site_mirror_{k} value = global_var:sr_site_holder_{k} }}{CLAIMED_ONLY}",
         "\t}",
         "}",
     ]
@@ -1657,7 +1721,7 @@ def _terra_monthly(site: Site, k: str | None = None) -> list[str]:
     if not terraformable(site):
         return []
     k = site.key if k is None else k
-    world = k if world_of(site) == site.key else world_of(site)
+    world = world_of(site) if shares_world(site) else k
     return [
         "\t# 3b. Terraforming (simple and full; era 13 spec § 7.11): the colony's staffed",
         "\t# levels add to its world's works, up to the whole job, unless it is occupied",
@@ -1670,6 +1734,24 @@ def _terra_monthly(site: Site, k: str | None = None) -> list[str]:
         f"\t\t{_call('sr_site_terra_step', KEY=k, WORLD=world, MONTHS=1)}",
         "\t}",
     ]
+
+
+def render_expansion_begin() -> list[str]:
+    """Once a game, the month the solar expansion's switch is first found on."""
+    out = ["# The solar expansion's sites come into play (once a game, sr_sites_global_monthly). A",
+           "# world's terraforming is a job a site, so on a world that gains sites the work done",
+           "# grows with the job: its colonies keep the share of room it has given them.",
+           "sr_expansion_sites_begin = {",
+           "\tset_global_variable = { name = sr_expansion_sites_begun value = yes }"]
+    for w in terra_worlds():
+        if not expansion_world(w):
+            continue
+        out += ["\tif = {",
+                f"\t\tlimit = {{ has_global_variable = sr_world_terra_done_{w} }}",
+                f"\t\tset_global_variable = {{ name = sr_world_terra_done_{w} value = {{ "
+                f"value = sr_world_terra_done_value_{w} multiply = sr_world_sites_{w} divide = {sites_before(w)} }} }}",
+                "\t}"]
+    return out + ["}"]
 
 
 def _terra_step() -> list[str]:
@@ -1706,10 +1788,6 @@ def _terra_step() -> list[str]:
         "\t}",
         "}",
     ]
-
-
-# The solar expansion's one switch (sr_site_triggers.txt; solar expansion design).
-EXPANSION_ON = "te_solar_expansion_on"
 
 
 def _monthly_body(site: Site, args: dict[str, object]) -> list[str]:
@@ -1996,16 +2074,17 @@ def render_snapshot() -> list[str]:
            "sr_sites_refresh_snapshot = {"]
     for site in SITES:
         k = site.key
+        claimed = CLAIMED_ONLY if in_expansion(site) else ""
         out += ["\tif = {",
                 f"\t\tlimit = {{ global_var:sr_site_holder_{k} ?= {{ is_country_alive = yes exists = capital }} }}",
-                f"\t\tglobal_var:sr_site_holder_{k} = {{ save_scope_as = sr_ss_holder }}",
+                f"\t\tglobal_var:sr_site_holder_{k} = {{ save_scope_as = sr_ss_holder }}{claimed}",
                 f"\t\tset_variable = {{ name = sr_ss_cap_{k} value = scope:sr_ss_holder.capital }}",
                 "\t}",
                 f"\telse_if = {{ limit = {{ has_variable = sr_ss_cap_{k} }} remove_variable = sr_ss_cap_{k} }}",
                 # The occupier's, for Colony Defences' flag (slice 6 design § 16).
                 "\tif = {",
                 f"\t\tlimit = {{ global_var:sr_site_occupier_{k} ?= {{ is_country_alive = yes exists = capital }} }}",
-                f"\t\tglobal_var:sr_site_occupier_{k} = {{ save_scope_as = sr_ss_occupier }}",
+                f"\t\tglobal_var:sr_site_occupier_{k} = {{ save_scope_as = sr_ss_occupier }}{claimed}",
                 f"\t\tset_variable = {{ name = sr_ss_occ_{k} value = scope:sr_ss_occupier.capital }}",
                 "\t}",
                 f"\telse_if = {{ limit = {{ has_variable = sr_ss_occ_{k} }} remove_variable = sr_ss_occ_{k} }}"]
@@ -2162,7 +2241,7 @@ def window_worlds(body: str) -> list[Site]:
 
 def body_group(site: Site) -> list[Site]:
     """The worlds a fleet bound for this one can divert to: its window body's
-    (design § 5). Mercury, alone, has none but itself."""
+    (design § 5)."""
     return [s for s in SITES if transit_body(s) == transit_body(site)]
 
 
@@ -2228,7 +2307,7 @@ def _arrive_body(site: Site, a: dict[str, object]) -> list[str]:
            "\t}"]
     for other, other_i in _mates_of(a):
         out += ["\telse_if = {",
-                f"\t\tlimit = {{ NOT = {{ has_global_variable = sr_colony_{other} }} }}",
+                f"\t\tlimit = {{ sr_site_unclaimed_{other} = yes }}",
                 f"\t\t{by_key_call('found', other)}",
                 f"\t\tsr_cf_after_found = {{ INDEX = {other_i} }}",
                 f"\t\tsr_cf_note_diverted = {{ TARGET = {i} FOUNDED = {other_i} }}",
@@ -2374,7 +2453,7 @@ def render_fleet_effects() -> list[str]:
     for stage in STAGES:
         out += ["\tif = {" if stage == STAGES[0] else "\telse_if = {",
                 "\t\tlimit = {", "\t\t\tOR = {"]
-        out += [f"\t\t\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in stage_sites(stage)]
+        out += [f"\t\t\t\t{unclaimed(s)}" for s in stage_sites(stage)]
         out += ["\t\t\t}", "\t\t}",
                 f"\t\tset_global_variable = {{ name = sr_colonization_stage value = {stage} }}", "\t}"]
     out += ["\telse = {",
@@ -2489,7 +2568,7 @@ def render_effects() -> str:
               *render_repoint(), "", *render_snapshot(), "", *render_cede_apply(), "", *render_debug(),
               "", *render_fleet_effects(), "", *render_population_effects(), "", *render_module_effects(),
               "", *render_dismantle_effects(), "", *render_autonomy_effects(), "", *render_economy_effects(), "", *render_overview_effects(),
-              "", *render_autonomy_alert_effects(), "", *render_group_effects()]
+              "", *render_autonomy_alert_effects(), "", *render_group_effects(), "", *render_expansion_begin()]
     return "\n".join(parts) + "\n"
 
 
@@ -2527,7 +2606,8 @@ def render_autonomy_alert_effects() -> list[str]:
         for kind, level, cond in AUTONOMY_ALERTS:
             site_var, n_var = f"sr_aut_alert_{kind}_site", f"sr_aut_alert_{kind}_n"
             out += ["\t\t\tif = {",
-                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}",
+                    f"\t\t\t\tlimit = {{ {cond.format(k=k)} sr_site_aut_ahead_{k} >= {level} }}"
+                    + (CLAIMED_ONLY if in_expansion(site) else ""),
                     "\t\t\t\tif = {",
                     f"\t\t\t\t\tlimit = {{ has_variable = {n_var} }}",
                     f"\t\t\t\t\tchange_variable = {{ name = {n_var} add = 1 }}",
@@ -2547,7 +2627,8 @@ def render_autonomy_alert_effects() -> list[str]:
 # ---------------------------------------------------------------------------
 
 # ===== World groups: free colony confederations (#2061) and colony sets =====
-# Free colonies sharing a world (SHARED_WORLDS: the Moon, Mars) form a
+# Free colonies sharing the Moon or Mars (CONFED_WORLDS; Mercury, Venus and Titan
+# have too few sites for one) form a
 # confederation once two or more of them are free (sr_confed_<world>, global,
 # its name's number 1 to CONFED_NAMES; space_race_events.<CONFED_EVENTS>), and
 # dissolve below two. A supplier of one member gains ties with every other
@@ -2555,6 +2636,7 @@ def render_autonomy_alert_effects() -> list[str]:
 # names: common/customizable_localization/sr_confed_custom_loc.txt.
 CONFED_NAMES = 3
 CONFED_EVENTS = {"moon": 160, "mars": 161}
+CONFED_WORLDS: dict[str, str] = {w: SHARED_WORLDS[w] for w in CONFED_EVENTS}
 
 
 @dataclass(frozen=True)
@@ -2586,11 +2668,13 @@ def render_group_triggers() -> list[str]:
            "# Country scope: THIS country holds every world of the set (COLONY_SETS)."]
     for cs in COLONY_SETS:
         out += [f"# {cs.name}", f"sr_holds_set_{cs.key} = {{"]
-        out += [f"\tglobal_var:sr_site_holder_{s.key} ?= this" for s in cs.sites]
+        # The expansion's sites count toward their sets only while it is on.
+        out += [f"\tOR = {{ {holds} NOT = {{ {EXPANSION_ON} = yes }} }}" if in_expansion(s) else f"\t{holds}"
+                for s in cs.sites for holds in (f"global_var:sr_site_holder_{s.key} ?= this",)]
         out.append("}")
     out += ["# Country scope: THIS country supplies a free colony on the world's other",
             "# sites (a confederation's member besides KEY: _confed_spill)."]
-    for world in SHARED_WORLDS:
+    for world in CONFED_WORLDS:
         for site in world_sites(world):
             out += [f"sr_confed_supplies_other_{site.key} = {{", "\tOR = {"]
             out += [f"\t\tAND = {{ has_variable = sr_free_supply_{m.key} has_global_variable = sr_site_free_{m.key} }}"
@@ -2602,7 +2686,7 @@ def render_group_triggers() -> list[str]:
 def render_group_values() -> list[str]:
     out = ["# ===== World groups (#2061, colony sets) =====",
            "# The free colonies on a shared world, any scope."]
-    for world in SHARED_WORLDS:
+    for world in CONFED_WORLDS:
         out += [f"sr_world_free_count_{world} = {{", "\tvalue = 0"]
         out += [f"\tif = {{ limit = {{ has_global_variable = sr_site_free_{s.key} }} add = 1 }}" for s in world_sites(world)]
         out.append("}")
@@ -2612,7 +2696,7 @@ def render_group_values() -> list[str]:
 def render_confed_display() -> list[str]:
     out = ["# The panel's confederation lines (#2061; the Autonomy view's Free Colonies): 1",
            "# while the world's free colonies form one. Any scope."]
-    for world in SHARED_WORLDS:
+    for world in CONFED_WORLDS:
         out.append(f"sr_disp_confed_{world} = {{ value = 0 if = {{ limit = {{ has_global_variable = sr_confed_{world} }} "
                    "value = 1 } }")
     return out
@@ -2649,7 +2733,7 @@ def render_group_effects() -> list[str]:
            "# Then each country holding every world of a set for the first time gets its",
            "# flavor event (COLONY_SETS, sr_set_done_<set>).",
            "sr_world_groups_monthly = {"]
-    for world, name in SHARED_WORLDS.items():
+    for world, name in CONFED_WORLDS.items():
         sites = world_sites(world)
         out += [f"\t# {name}",
                 "\tif = {",
@@ -2704,8 +2788,20 @@ def render_triggers() -> str:
             "# Some world is unclaimed (never founded, or released). Any scope.",
             "sr_any_site_unclaimed = {",
             "\tOR = {"]
-    out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES]
-    out += ["\t}", "}", ""]
+    out += [f"\t\t{unclaimed(s)}" for s in SITES]
+    out += ["\t}", "}", "",
+            "# The site KEY is in play and unclaimed: what a fleet that finds its target taken",
+            "# asks of the other sites of its body (sr_cf_arrive_of_<n>). Any scope."]
+    out += [f"sr_site_unclaimed_{s.key} = {{ {unclaimed(s)} }}" for s in SITES if len(body_group(s)) > 1]
+    late = [s for s in SITES if in_expansion(s)]
+    out += ["",
+            "# One of the solar expansion's sites is in play, unclaimed and not a ruin. A race",
+            "# that was over before they came can be taken up again for them, as for the Moon",
+            "# (sr_sites_late_open, sr_site_triggers.txt). Any scope.",
+            "sr_sites_expansion_open = {", f"\t{EXPANSION_ON} = yes", "\tOR = {",
+            *[f"\t\tAND = {{ NOT = {{ has_global_variable = sr_colony_{s.key} }} "
+              f"NOT = {{ has_global_variable = sr_site_ruined_{s.key} }} }}" for s in late],
+            "\t}", "}", ""]
     out += (render_fleet_triggers() + [""] + render_module_triggers() + [""] + render_dismantle_triggers()
             + [""] + render_economy_triggers() + [""] + render_autonomy_triggers() + [""] + render_group_triggers())
     out += ["", "# ===== The room buildings' build gates (#1951; ROOM_BUILDINGS) ====="]
@@ -2721,14 +2817,14 @@ def render_fleet_triggers() -> list[str]:
            "# (sr_colonization_inner_open).",
            "sr_sites_inner_unclaimed = {",
            "\tOR = {"]
-    out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES if s.stage <= 2]
+    out += [f"\t\t{unclaimed(s)}" for s in SITES if s.stage <= 2]
     out += ["\t}", "}", "",
             "# A world of stages 1 and 2 is unclaimed: the inner worlds beyond the Moon,",
             "# where Begin Deep Space Exploration reads the inner rule without the Moon",
             "# (sr_colonization_inner_beyond_moon_open; lunar colonization 2b, review M4).",
             "sr_sites_inner_beyond_moon_unclaimed = {",
             "\tOR = {"]
-    out += [f"\t\tNOT = {{ has_global_variable = sr_colony_{s.key} }}" for s in SITES if 1 <= s.stage <= 2]
+    out += [f"\t\t{unclaimed(s)}" for s in SITES if 1 <= s.stage <= 2]
     out += ["\t}", "}", "",
             "# A lunar world (stage 0) is free to colonize: unclaimed and not a ruin, as",
             "# sr_cf_targetable_<key> reads it (review M4). Any scope.",
@@ -2859,6 +2955,7 @@ def render_fleet_triggers() -> list[str]:
     for site in SITES:
         k, tb = site.key, transit_body(site)
         out += [f"sr_cf_targetable_{k} = {{",
+                *([f"\t{EXPANSION_ON} = yes"] if in_expansion(site) else []),
                 f"\tNOT = {{ has_global_variable = sr_colony_{k} }}",
                 f"\tNOT = {{ has_global_variable = sr_site_ruined_{k} }}"]
         if site.stage >= 1:
@@ -2975,7 +3072,9 @@ def render_values() -> str:
             "\tvalue = 0"]
     out += [f"\tif = {{ limit = {{ has_global_variable = sr_colony_{s.key} }} add = 1 }}" for s in SITES]
     out += ["}",
-            f"sr_sites_world_count = {{ value = {len(SITES)} }}",
+            "# The sites in play: the solar expansion's only while it is on.",
+            "sr_sites_world_count = {", f"\tvalue = {len(SITES) - len(EXPANSION_SITES)}",
+            f"\tif = {{ limit = {{ {EXPANSION_ON} = yes }} add = {len(EXPANSION_SITES)} }}", "}",
             "",
             "# Each world's index (gen_solar_sites.SITES), for sr_site_by_key: a call that has only",
             "# the key reaches its world's shaped effect through the family's chain by index."]
@@ -3531,9 +3630,14 @@ def render_terra_values() -> list[str]:
     for w in terra_worlds():
         sites = world_sites(w)
         n = len(sites)
-        times_n = [] if n == 1 else [f"\tmultiply = {n}"]
-        out += ["", f"# {world_name(w)}: difficulty {terra_difficulty(w)}, {n} site{'s' * (n > 1)}, "
+        grows = expansion_world(w)
+        by = f"sr_world_sites_{w}" if grows else str(n)
+        times_n = [] if n == 1 else [f"\tmultiply = {by}"]
+        out += ["", f"# {world_name(w)}: difficulty {terra_difficulty(w)}, {n} site{'s' * (n > 1)}"
+                + (f" ({sites_before(w)} while the solar expansion is off)" if grows else "") + ", "
                 f"{terra_cap(w)} levels at once, {terra_full(w)} months of work.",
+                *([f"sr_world_sites_{w} = {{ value = {sites_before(w)} if = {{ limit = {{ {EXPANSION_ON} = yes }} "
+                   f"add = {n - sites_before(w)} }} }}"] if grows else []),
                 f"sr_terra_difficulty_{w} = {{ value = {terra_difficulty(w)} }}",
                 f"sr_world_terra_full_{w} = {{",
                 "\tvalue = sr_terra_full_months",
@@ -3550,7 +3654,7 @@ def render_terra_values() -> list[str]:
                 f"\tvalue = sr_world_terra_done_value_{w}",
                 "\tdivide = sr_terra_level_months",
                 f"\tdivide = sr_terra_difficulty_{w}",
-                *([] if n == 1 else [f"\tdivide = {n}"]),
+                *([] if n == 1 else [f"\tdivide = {by}"]),
                 *([] if TERRA_ROOM_SHARE == 1 else [f"\tmultiply = {TERRA_ROOM_SHARE}"]),
                 "}",
                 f"sr_world_terra_rate_{w} = {{",
@@ -4852,7 +4956,7 @@ HOLD = Shaped(
 DECLARE = Shaped(
     name=lambda s: f"sr_site_declare_on_{world_of(s)}",
     args=_world_args,
-    body=lambda s, a: _declare_lines(a["KEY"], a["INDEX"], _mates_of(a), {"moon": 1, "mars": 2}[world_of(s)]),
+    body=lambda s, a: _declare_lines(a["KEY"], a["INDEX"], _mates_of(a), {"moon": 1, "mars": 2}.get(world_of(s), 0)),
     head=lambda name: [f"# The world KEY (index INDEX) declares itself free ({name}; sr_aut_break_away), with",
                        "# every colony of ours there (Mn, index In) held at the break level, whose marines",
                        "# go with them. The marines lost (ours at the colonies freed, while none is",
@@ -4953,7 +5057,7 @@ def _aut_step_lines(k: object, i: object, hold: str, declare: str) -> list[str]:
         f"\t\tname = sr_site_autonomy_{k}",
         "\t\tvalue = {",
         f"\t\t\tvalue = sr_site_autonomy_value_{k}",
-        f"\t\t\tadd = sr_site_aut_drift_{k}",
+        f"\t\t\tadd = sr_site_aut_drift_{k}{CLAIMED_ONLY}",
         "\t\t\tmin = 0",
         "\t\t\tmax = sr_aut_break_level",
         "\t\t}",
@@ -5035,7 +5139,7 @@ def _hold_lines(k: object, mates: list[tuple[object, object]], declare: str, i: 
            f"\t\tset_global_variable = {{ name = sr_site_resisting_{k} value = yes }}",
            "\t\tset_local_variable = { name = sr_hold_new value = 1 }",
            "\t}",
-           f"\tset_local_variable = {{ name = sr_hold_left value = sr_site_hold_loss_{k} }}",
+           f"\tset_local_variable = {{ name = sr_hold_left value = sr_site_hold_loss_{k} }}{CLAIMED_ONLY}",
            "\tset_local_variable = { name = sr_hold_lost value = local_var:sr_hold_left }",
            "\tif = {",
            "\t\tlimit = { local_var:sr_hold_left > 0 }",
@@ -5066,7 +5170,7 @@ def _hold_lines(k: object, mates: list[tuple[object, object]], declare: str, i: 
 
 def _declare_lines(k: object, i: object, mates: list[tuple[object, object]], world: int) -> list[str]:
     """The declaration's body: `world` the event's world, the Moon 1, Mars 2, any
-    world alone on its own 0."""
+    other world 0 (the event then tells one colony from several)."""
     out = ["\tset_local_variable = { name = sr_freed_marines_now value = 0 }",
            "\tset_local_variable = { name = sr_freed_together value = 0 }",
            "\tif = {",
@@ -6638,6 +6742,11 @@ def _ebase_view():
     return gen_ebase
 
 
+def _in_play(site: Site, test: str) -> str:
+    """The GUI test `test`, and for one of the solar expansion's sites that it is in play."""
+    return f"And( {_eq('sr_disp_expansion_on', 1)}, {test} )" if in_expansion(site) else test
+
+
 def _site_row(site: Site, *, picker: bool) -> list[str]:
     """One world: in Solar System (a list to read), or in the colony target
     popup (UI pass design § 5) with its Target button and launch window."""
@@ -6647,9 +6756,11 @@ def _site_row(site: Site, *, picker: bool) -> list[str]:
     figure = f"[{_sv(inbound)}|0]·[{_sv(months)}|0]"
     out = ["\t\tte_sr_site_row = {"]
     if picker:
-        out += _override("site_visible", f'visible = "[Or( GetVariableSystem.Exists(\'{TP_ALL}\'), {_eq(f"sr_disp_tp_shown_{k}", 1)} )]"')
+        listed = f"Or( GetVariableSystem.Exists('{TP_ALL}'), {_eq(f'sr_disp_tp_shown_{k}', 1)} )"
+        out += _override("site_visible", f'visible = "[{_in_play(site, listed)}]"')
     else:
-        out += _override("site_visible", f'visible = "[{_ss_listed(site.location, _eq(f"sr_disp_ss_shown_{k}", 1))}]"')
+        listed = _ss_listed(site.location, _eq(f"sr_disp_ss_shown_{k}", 1))
+        out += _override("site_visible", f'visible = "[{_in_play(site, listed)}]"')
         # Ours: the arrow beside the word opens the colony's window (the owner, 2026-11-23).
         out += _override("site_open", f'visible = "[And( {_CONTESTED}, {_eq(disp, 1)} )]"', *_open_colony(k))
     out += _override("site_icon", f'texture = "gfx/interface/icons/space_race_icons/colony_{site.kind}.dds"')
@@ -6661,7 +6772,7 @@ def _site_row(site: Site, *, picker: bool) -> list[str]:
     out += _override("site_target_mark_visible", f'visible = "[And( {_eq(disp, 0)}, {_eq(target, 2)} )]"')
     out += _override("site_unclaimed_visible", f'visible = "[And( {_eq(disp, 0)}, Not( {_eq(target, 2)} ) )]"')
     out += _override("site_free_visible", f'visible = "[{_eq(disp, 4)}]"')
-    if world_of(site) in SHARED_WORLDS:
+    if world_of(site) in CONFED_WORLDS:
         # A free colony on the Moon or Mars names its confederation (#2061).
         out += _override("site_free_tooltip", f'tooltip = "je_space_race_widget_ss_free_tt_{world_of(site)}"')
     out += _override("site_occupied_visible", f'visible = "[{_eq(disp, 5)}]"')
@@ -7013,7 +7124,9 @@ def _colony_blocks(site: Site) -> list[str]:
     # concept, the figure |0 under 1,000 and |K from it.
     if (world := world_of(site)) in SHARED_WORLDS:
         out += _override("def_marines_tt", f'tooltip = "je_space_race_widget_def_marines_tt_{world}"')
-        out += _override("world_people_visible", "visible = yes")
+        # One site while the solar expansion is off: its People box says it already.
+        out += _override("world_people_visible", f'visible = "[{_eq("sr_disp_expansion_on", 1)}]"'
+                         if expansion_world(world) else "visible = yes")
         out += _override("world_people_tt", f'tooltip = "je_space_race_widget_world_people_tt_{world}"')
         out += _override("world_people_caption", f'text = "je_space_race_widget_world_people_label_{world}"')
         out += _override("world_people",
@@ -7063,7 +7176,10 @@ FLEET_LOCATION_ICONS = {
 }
 # A marker's place in its location's column (te_sr_map_location, 50 wide): two
 # abreast from 80 down, 20 apart, the pair centred; an odd one out centred alone.
+# Past three rows (Saturn's seven, with the solar expansion) the rows close up, so
+# the fourth still fits the map.
 MAP_PIP, MAP_PIPS_TOP, MAP_COLUMN = 20, 80, 50
+MAP_ROWS, MAP_CLOSE_ROW = 3, 15
 # A location's short name, 100 wide and centred on its column, on one of two
 # lines by turns so that neighbours never share one (the type's comment).
 MAP_NAME_WIDTH, MAP_NAME_LINES = 100, (40, 58)
@@ -7074,7 +7190,7 @@ def map_pip_position(i: int, n: int) -> tuple[int, int]:
     row, col = divmod(i, 2)
     alone = n % 2 == 1 and i == n - 1
     x = (MAP_COLUMN - MAP_PIP) // 2 if alone else (MAP_COLUMN - 2 * MAP_PIP) // 2 + col * MAP_PIP
-    return x, MAP_PIPS_TOP + row * MAP_PIP
+    return x, MAP_PIPS_TOP + row * (MAP_PIP if n <= 2 * MAP_ROWS else MAP_CLOSE_ROW)
 
 
 def _map_pip(site: Site, i: int, n: int) -> list[str]:
@@ -7084,7 +7200,8 @@ def _map_pip(site: Site, i: int, n: int) -> list[str]:
     x, y = map_pip_position(i, n)
     ours = f"And( {_CONTESTED}, {_eq(disp, 1)} )"
     hover = f'tooltip = "je_space_race_widget_ss_site_tt_{k}"'
-    blocks = [("pip_position", [f"position = {{ {x} {y} }}"]),
+    out_of_play = [f'visible = "[{_eq("sr_disp_expansion_on", 1)}]"'] if in_expansion(site) else []
+    blocks = [("pip_position", [f"position = {{ {x} {y} }}", *out_of_play]),
               ("pip_target_visible", [f'visible = "[{_eq(f"sr_disp_site_target_{k}", 2)}]"']),
               ("pip_unclaimed_visible", [f'visible = "[{_eq(disp, 0)}]"']),
               ("pip_ours_visible", [f'visible = "[{_eq(disp, 1)}]"']),
@@ -7358,7 +7475,7 @@ def render_gui() -> str:
             "\t\tspacing = 2"]
     # A confederation of a shared world's free colonies (#2061), above the rows
     # (te_sr_confed_line, space_race_widget.gui).
-    for world in SHARED_WORLDS:
+    for world in CONFED_WORLDS:
         out += ["", "\t\tte_sr_confed_line = {",
                 f'\t\t\tvisible = "[{_eq(f"sr_disp_confed_{world}", 1)}]"',
                 f'\t\t\ttext = "je_space_race_widget_free_confed_{world}"',

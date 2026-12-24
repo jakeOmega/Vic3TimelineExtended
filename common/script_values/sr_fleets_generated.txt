@@ -92155,6 +92155,11 @@ sr_pers_marines_garrison = {
 	if = { limit = { has_global_variable = sr_site_marines_marius_hills OR = { global_var:sr_site_occupier_marius_hills ?= this AND = { global_var:sr_site_holder_marius_hills ?= this NOT = { has_global_variable = sr_site_occupier_marius_hills } } } } add = sr_site_marines_value_marius_hills }
 	if = { limit = { has_global_variable = sr_site_marines_daedalus OR = { global_var:sr_site_occupier_daedalus ?= this AND = { global_var:sr_site_holder_daedalus ?= this NOT = { has_global_variable = sr_site_occupier_daedalus } } } } add = sr_site_marines_value_daedalus }
 	if = { limit = { has_global_variable = sr_site_marines_imbrium OR = { global_var:sr_site_occupier_imbrium ?= this AND = { global_var:sr_site_holder_imbrium ?= this NOT = { has_global_variable = sr_site_occupier_imbrium } } } } add = sr_site_marines_value_imbrium }
+	if = { limit = { has_global_variable = sr_site_marines_caloris OR = { global_var:sr_site_occupier_caloris ?= this AND = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } } } } add = sr_site_marines_value_caloris }
+	if = { limit = { has_global_variable = sr_site_marines_rachmaninoff OR = { global_var:sr_site_occupier_rachmaninoff ?= this AND = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } } } } add = sr_site_marines_value_rachmaninoff }
+	if = { limit = { has_global_variable = sr_site_marines_maat_mons OR = { global_var:sr_site_occupier_maat_mons ?= this AND = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } } } } add = sr_site_marines_value_maat_mons }
+	if = { limit = { has_global_variable = sr_site_marines_maxwell_montes OR = { global_var:sr_site_occupier_maxwell_montes ?= this AND = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } } } } add = sr_site_marines_value_maxwell_montes }
+	if = { limit = { has_global_variable = sr_site_marines_kraken_mare OR = { global_var:sr_site_occupier_kraken_mare ?= this AND = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } } } } add = sr_site_marines_value_kraken_mare }
 }
 
 # ===== The build mix (design § 5), country scope: each role's weight (its start
@@ -92868,6 +92873,8 @@ sr_cb_edge_amalthea = {
 sr_cb_c_shared_venus = {
 	value = 0
 	if = { limit = { has_global_variable = sr_cb_c_venus } add = global_var:sr_cb_c_venus }
+	if = { limit = { has_global_variable = sr_cb_c_maat_mons sr_site_shares = { A = venus B = maat_mons } } add = global_var:sr_cb_c_maat_mons }
+	if = { limit = { has_global_variable = sr_cb_c_maxwell_montes sr_site_shares = { A = venus B = maxwell_montes } } add = global_var:sr_cb_c_maxwell_montes }
 }
 sr_cb_closing_venus = {
 	value = 0
@@ -92901,6 +92908,8 @@ sr_cb_edge_venus = {
 sr_cb_c_shared_mercury = {
 	value = 0
 	if = { limit = { has_global_variable = sr_cb_c_mercury } add = global_var:sr_cb_c_mercury }
+	if = { limit = { has_global_variable = sr_cb_c_caloris sr_site_shares = { A = mercury B = caloris } } add = global_var:sr_cb_c_caloris }
+	if = { limit = { has_global_variable = sr_cb_c_rachmaninoff sr_site_shares = { A = mercury B = rachmaninoff } } add = global_var:sr_cb_c_rachmaninoff }
 }
 sr_cb_closing_mercury = {
 	value = 0
@@ -92934,6 +92943,7 @@ sr_cb_edge_mercury = {
 sr_cb_c_shared_titan = {
 	value = 0
 	if = { limit = { has_global_variable = sr_cb_c_titan } add = global_var:sr_cb_c_titan }
+	if = { limit = { has_global_variable = sr_cb_c_kraken_mare sr_site_shares = { A = titan B = kraken_mare } } add = global_var:sr_cb_c_kraken_mare }
 }
 sr_cb_closing_titan = {
 	value = 0
@@ -93687,6 +93697,180 @@ sr_cb_edge_imbrium = {
 		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
 	}
 }
+sr_cb_c_shared_caloris = {
+	value = 0
+	if = { limit = { has_global_variable = sr_cb_c_caloris } add = global_var:sr_cb_c_caloris }
+	if = { limit = { has_global_variable = sr_cb_c_mercury sr_site_shares = { A = caloris B = mercury } } add = global_var:sr_cb_c_mercury }
+	if = { limit = { has_global_variable = sr_cb_c_rachmaninoff sr_site_shares = { A = caloris B = rachmaninoff } } add = global_var:sr_cb_c_rachmaninoff }
+}
+sr_cb_closing_caloris = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_s3_caloris }
+			add = var:sr_cb_s3_caloris
+		}
+	}
+}
+sr_cb_fd_total_caloris = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_fd3_caloris }
+			add = { value = var:sr_cb_fd3_caloris multiply = sr_site_target_strength_caloris divide = { value = sr_site_target_strength_caloris add = sr_cb_hs_value } }
+		}
+	}
+}
+sr_cb_edge_caloris = {
+	value = 1
+	if = {
+		limit = { sr_cov_surveys_caloris = yes has_variable = sr_cov_survey_mult }
+		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
+	}
+}
+sr_cb_c_shared_rachmaninoff = {
+	value = 0
+	if = { limit = { has_global_variable = sr_cb_c_rachmaninoff } add = global_var:sr_cb_c_rachmaninoff }
+	if = { limit = { has_global_variable = sr_cb_c_mercury sr_site_shares = { A = rachmaninoff B = mercury } } add = global_var:sr_cb_c_mercury }
+	if = { limit = { has_global_variable = sr_cb_c_caloris sr_site_shares = { A = rachmaninoff B = caloris } } add = global_var:sr_cb_c_caloris }
+}
+sr_cb_closing_rachmaninoff = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_s3_rachmaninoff }
+			add = var:sr_cb_s3_rachmaninoff
+		}
+	}
+}
+sr_cb_fd_total_rachmaninoff = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_fd3_rachmaninoff }
+			add = { value = var:sr_cb_fd3_rachmaninoff multiply = sr_site_target_strength_rachmaninoff divide = { value = sr_site_target_strength_rachmaninoff add = sr_cb_hs_value } }
+		}
+	}
+}
+sr_cb_edge_rachmaninoff = {
+	value = 1
+	if = {
+		limit = { sr_cov_surveys_rachmaninoff = yes has_variable = sr_cov_survey_mult }
+		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
+	}
+}
+sr_cb_c_shared_maat_mons = {
+	value = 0
+	if = { limit = { has_global_variable = sr_cb_c_maat_mons } add = global_var:sr_cb_c_maat_mons }
+	if = { limit = { has_global_variable = sr_cb_c_venus sr_site_shares = { A = maat_mons B = venus } } add = global_var:sr_cb_c_venus }
+	if = { limit = { has_global_variable = sr_cb_c_maxwell_montes sr_site_shares = { A = maat_mons B = maxwell_montes } } add = global_var:sr_cb_c_maxwell_montes }
+}
+sr_cb_closing_maat_mons = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_s3_maat_mons }
+			add = var:sr_cb_s3_maat_mons
+		}
+	}
+}
+sr_cb_fd_total_maat_mons = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_fd3_maat_mons }
+			add = { value = var:sr_cb_fd3_maat_mons multiply = sr_site_target_strength_maat_mons divide = { value = sr_site_target_strength_maat_mons add = sr_cb_hs_value } }
+		}
+	}
+}
+sr_cb_edge_maat_mons = {
+	value = 1
+	if = {
+		limit = { sr_cov_surveys_maat_mons = yes has_variable = sr_cov_survey_mult }
+		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
+	}
+}
+sr_cb_c_shared_maxwell_montes = {
+	value = 0
+	if = { limit = { has_global_variable = sr_cb_c_maxwell_montes } add = global_var:sr_cb_c_maxwell_montes }
+	if = { limit = { has_global_variable = sr_cb_c_venus sr_site_shares = { A = maxwell_montes B = venus } } add = global_var:sr_cb_c_venus }
+	if = { limit = { has_global_variable = sr_cb_c_maat_mons sr_site_shares = { A = maxwell_montes B = maat_mons } } add = global_var:sr_cb_c_maat_mons }
+}
+sr_cb_closing_maxwell_montes = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_s3_maxwell_montes }
+			add = var:sr_cb_s3_maxwell_montes
+		}
+	}
+}
+sr_cb_fd_total_maxwell_montes = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_fd3_maxwell_montes }
+			add = { value = var:sr_cb_fd3_maxwell_montes multiply = sr_site_target_strength_maxwell_montes divide = { value = sr_site_target_strength_maxwell_montes add = sr_cb_hs_value } }
+		}
+	}
+}
+sr_cb_edge_maxwell_montes = {
+	value = 1
+	if = {
+		limit = { sr_cov_surveys_maxwell_montes = yes has_variable = sr_cov_survey_mult }
+		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
+	}
+}
+sr_cb_c_shared_kraken_mare = {
+	value = 0
+	if = { limit = { has_global_variable = sr_cb_c_kraken_mare } add = global_var:sr_cb_c_kraken_mare }
+	if = { limit = { has_global_variable = sr_cb_c_titan sr_site_shares = { A = kraken_mare B = titan } } add = global_var:sr_cb_c_titan }
+}
+sr_cb_closing_kraken_mare = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_s3_kraken_mare }
+			add = var:sr_cb_s3_kraken_mare
+		}
+	}
+}
+sr_cb_fd_total_kraken_mare = {
+	value = 0
+	if = {
+		limit = { has_global_variable_list = sr_fleet_powers }
+		every_in_global_list = {
+			variable = sr_fleet_powers
+			limit = { has_variable = sr_cb_fd3_kraken_mare }
+			add = { value = var:sr_cb_fd3_kraken_mare multiply = sr_site_target_strength_kraken_mare divide = { value = sr_site_target_strength_kraken_mare add = sr_cb_hs_value } }
+		}
+	}
+}
+sr_cb_edge_kraken_mare = {
+	value = 1
+	if = {
+		limit = { sr_cov_surveys_kraken_mare = yes has_variable = sr_cov_survey_mult }
+		add = { value = var:sr_cov_survey_mult multiply = sr_cov_survey_edge }
+	}
+}
 
 # ===== Per location, country scope: our losses to its worlds' Defences =====
 sr_cb_ld_total_earth = {
@@ -93701,10 +93885,14 @@ sr_cb_ld_total_earth = {
 sr_cb_ld_total_mercury = {
 	value = 0
 	if = { limit = { has_variable = sr_cb_ld_mercury } add = var:sr_cb_ld_mercury }
+	if = { limit = { has_variable = sr_cb_ld_caloris } add = var:sr_cb_ld_caloris }
+	if = { limit = { has_variable = sr_cb_ld_rachmaninoff } add = var:sr_cb_ld_rachmaninoff }
 }
 sr_cb_ld_total_venus = {
 	value = 0
 	if = { limit = { has_variable = sr_cb_ld_venus } add = var:sr_cb_ld_venus }
+	if = { limit = { has_variable = sr_cb_ld_maat_mons } add = var:sr_cb_ld_maat_mons }
+	if = { limit = { has_variable = sr_cb_ld_maxwell_montes } add = var:sr_cb_ld_maxwell_montes }
 }
 sr_cb_ld_total_mars = {
 	value = 0
@@ -93750,6 +93938,7 @@ sr_cb_ld_total_saturn = {
 	if = { limit = { has_variable = sr_cb_ld_rhea } add = var:sr_cb_ld_rhea }
 	if = { limit = { has_variable = sr_cb_ld_mimas } add = var:sr_cb_ld_mimas }
 	if = { limit = { has_variable = sr_cb_ld_iapetus } add = var:sr_cb_ld_iapetus }
+	if = { limit = { has_variable = sr_cb_ld_kraken_mare } add = var:sr_cb_ld_kraken_mare }
 }
 sr_cb_ld_total_uranus = {
 	value = 0
@@ -95040,10 +95229,14 @@ sr_loc_hostile_inbound_first_sedna = {
 sr_loc_ai_enemy_force_mercury = {
 	value = sr_loc_ai_enemy_fleets_mercury
 	if = { limit = { sr_site_ai_attack_target = { KEY = mercury } } add = sr_site_target_strength_mercury }
+	if = { limit = { sr_site_ai_attack_target = { KEY = caloris } } add = sr_site_target_strength_caloris }
+	if = { limit = { sr_site_ai_attack_target = { KEY = rachmaninoff } } add = sr_site_target_strength_rachmaninoff }
 }
 sr_loc_ai_enemy_force_venus = {
 	value = sr_loc_ai_enemy_fleets_venus
 	if = { limit = { sr_site_ai_attack_target = { KEY = venus } } add = sr_site_target_strength_venus }
+	if = { limit = { sr_site_ai_attack_target = { KEY = maat_mons } } add = sr_site_target_strength_maat_mons }
+	if = { limit = { sr_site_ai_attack_target = { KEY = maxwell_montes } } add = sr_site_target_strength_maxwell_montes }
 }
 sr_loc_ai_enemy_force_mars = {
 	value = sr_loc_ai_enemy_fleets_mars
@@ -95089,6 +95282,7 @@ sr_loc_ai_enemy_force_saturn = {
 	if = { limit = { sr_site_ai_attack_target = { KEY = rhea } } add = sr_site_target_strength_rhea }
 	if = { limit = { sr_site_ai_attack_target = { KEY = mimas } } add = sr_site_target_strength_mimas }
 	if = { limit = { sr_site_ai_attack_target = { KEY = iapetus } } add = sr_site_target_strength_iapetus }
+	if = { limit = { sr_site_ai_attack_target = { KEY = kraken_mare } } add = sr_site_target_strength_kraken_mare }
 }
 sr_loc_ai_enemy_force_uranus = {
 	value = sr_loc_ai_enemy_fleets_uranus
@@ -95165,6 +95359,11 @@ sr_site_ai_worth_tranquility = { value = sr_site_pop_value_tranquility divide = 
 sr_site_ai_worth_marius_hills = { value = sr_site_pop_value_marius_hills divide = 10000 add = sr_site_spec_built_marius_hills add = sr_site_generic_built_marius_hills }
 sr_site_ai_worth_daedalus = { value = sr_site_pop_value_daedalus divide = 10000 add = sr_site_spec_built_daedalus add = sr_site_generic_built_daedalus }
 sr_site_ai_worth_imbrium = { value = sr_site_pop_value_imbrium divide = 10000 add = sr_site_spec_built_imbrium add = sr_site_generic_built_imbrium }
+sr_site_ai_worth_caloris = { value = sr_site_pop_value_caloris divide = 10000 add = sr_site_spec_built_caloris add = sr_site_generic_built_caloris }
+sr_site_ai_worth_rachmaninoff = { value = sr_site_pop_value_rachmaninoff divide = 10000 add = sr_site_spec_built_rachmaninoff add = sr_site_generic_built_rachmaninoff }
+sr_site_ai_worth_maat_mons = { value = sr_site_pop_value_maat_mons divide = 10000 add = sr_site_spec_built_maat_mons add = sr_site_generic_built_maat_mons }
+sr_site_ai_worth_maxwell_montes = { value = sr_site_pop_value_maxwell_montes divide = 10000 add = sr_site_spec_built_maxwell_montes add = sr_site_generic_built_maxwell_montes }
+sr_site_ai_worth_kraken_mare = { value = sr_site_pop_value_kraken_mare divide = 10000 add = sr_site_spec_built_kraken_mare add = sr_site_generic_built_kraken_mare }
 
 # ===== Per location, country scope: the best Spaceport level of ours there =====
 # (an occupied world's serves no one), at our Space Forces Personnel's crewed
@@ -95173,10 +95372,14 @@ sr_site_ai_worth_imbrium = { value = sr_site_pop_value_imbrium divide = 10000 ad
 sr_loc_port_level_mercury = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_mercury ?= this NOT = { has_global_variable = sr_site_occupier_mercury } } min = sr_site_port_crewed_mercury }
+	if = { limit = { global_var:sr_site_holder_caloris ?= this NOT = { has_global_variable = sr_site_occupier_caloris } } min = sr_site_port_crewed_caloris }
+	if = { limit = { global_var:sr_site_holder_rachmaninoff ?= this NOT = { has_global_variable = sr_site_occupier_rachmaninoff } } min = sr_site_port_crewed_rachmaninoff }
 }
 sr_loc_port_level_venus = {
 	value = 0
 	if = { limit = { global_var:sr_site_holder_venus ?= this NOT = { has_global_variable = sr_site_occupier_venus } } min = sr_site_port_crewed_venus }
+	if = { limit = { global_var:sr_site_holder_maat_mons ?= this NOT = { has_global_variable = sr_site_occupier_maat_mons } } min = sr_site_port_crewed_maat_mons }
+	if = { limit = { global_var:sr_site_holder_maxwell_montes ?= this NOT = { has_global_variable = sr_site_occupier_maxwell_montes } } min = sr_site_port_crewed_maxwell_montes }
 }
 sr_loc_port_level_mars = {
 	value = 0
@@ -95222,6 +95425,7 @@ sr_loc_port_level_saturn = {
 	if = { limit = { global_var:sr_site_holder_rhea ?= this NOT = { has_global_variable = sr_site_occupier_rhea } } min = sr_site_port_crewed_rhea }
 	if = { limit = { global_var:sr_site_holder_mimas ?= this NOT = { has_global_variable = sr_site_occupier_mimas } } min = sr_site_port_crewed_mimas }
 	if = { limit = { global_var:sr_site_holder_iapetus ?= this NOT = { has_global_variable = sr_site_occupier_iapetus } } min = sr_site_port_crewed_iapetus }
+	if = { limit = { global_var:sr_site_holder_kraken_mare ?= this NOT = { has_global_variable = sr_site_occupier_kraken_mare } } min = sr_site_port_crewed_kraken_mare }
 }
 sr_loc_port_level_uranus = {
 	value = 0

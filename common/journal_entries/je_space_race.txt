@@ -2461,7 +2461,7 @@ je_space_race_solar_colonization = {
 					sr_has_space_colony = yes
 					OR = {
 						NOT = { has_variable = sr_colonization_resumed }
-						NOT = { sr_sites_lunar_open = yes }
+						NOT = { sr_sites_late_open = yes }
 					}
 				}
 				set_variable = { name = sr_completed_solar_colonization value = yes }

@@ -22,9 +22,9 @@ sr_window_open_pallas = { sr_window_months_to_next_pallas <= 0 }
 sr_window_open_hygiea = { sr_window_months_to_next_hygiea <= 0 }
 # Jupiter system: 219 windows, sites io, europa, ganymede, callisto, himalia, amalthea
 sr_window_open_jupiter = { sr_window_months_to_next_jupiter <= 0 }
-# Venus: 150 windows, sites venus
+# Venus: 150 windows, sites venus, maat_mons, maxwell_montes
 sr_window_open_venus = { sr_window_months_to_next_venus <= 0 }
-# Saturn system: 230 windows, sites titan, enceladus, rhea, mimas, iapetus
+# Saturn system: 230 windows, sites titan, enceladus, rhea, mimas, iapetus, kraken_mare
 sr_window_open_saturn = { sr_window_months_to_next_saturn <= 0 }
 # Uranus system: 236 windows, sites titania, oberon, miranda, ariel
 sr_window_open_uranus = { sr_window_months_to_next_uranus <= 0 }
@@ -118,7 +118,11 @@ sr_window_body_in_play_venus = {
 		sr_colonies_contested_enabled = yes
 		sr_current_colonization_stage >= 2
 	}
-	NOT = { has_global_variable = sr_colony_venus }
+	OR = {
+		NOT = { has_global_variable = sr_colony_venus }
+		AND = { te_solar_expansion_on = yes NOT = { has_global_variable = sr_colony_maat_mons } }
+		AND = { te_solar_expansion_on = yes NOT = { has_global_variable = sr_colony_maxwell_montes } }
+	}
 }
 sr_window_body_in_play_saturn = {
 	OR = {
@@ -131,6 +135,7 @@ sr_window_body_in_play_saturn = {
 		NOT = { has_global_variable = sr_colony_rhea }
 		NOT = { has_global_variable = sr_colony_mimas }
 		NOT = { has_global_variable = sr_colony_iapetus }
+		AND = { te_solar_expansion_on = yes NOT = { has_global_variable = sr_colony_kraken_mare } }
 	}
 }
 sr_window_body_in_play_uranus = {
@@ -195,7 +200,11 @@ sr_window_mercury_in_play = {
 		sr_colonies_contested_enabled = yes
 		sr_current_colonization_stage >= 3
 	}
-	NOT = { has_global_variable = sr_colony_mercury }
+	OR = {
+		NOT = { has_global_variable = sr_colony_mercury }
+		AND = { te_solar_expansion_on = yes NOT = { has_global_variable = sr_colony_caloris } }
+		AND = { te_solar_expansion_on = yes NOT = { has_global_variable = sr_colony_rachmaninoff } }
+	}
 }
 sr_window_moon_in_play = {
 	OR = {

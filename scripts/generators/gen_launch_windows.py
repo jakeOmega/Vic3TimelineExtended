@@ -199,8 +199,8 @@ BODIES = (
     Body("pallas", "Pallas", 1, ("pallas",)),
     Body("hygiea", "Hygiea", 1, ("hygiea",)),
     Body("jupiter", "Jupiter system", 2, ("io", "europa", "ganymede", "callisto", "himalia", "amalthea")),
-    Body("venus", "Venus", 2, ("venus",)),
-    Body("saturn", "Saturn system", 3, ("titan", "enceladus", "rhea", "mimas", "iapetus")),
+    Body("venus", "Venus", 2, ("venus", "maat_mons", "maxwell_montes")),
+    Body("saturn", "Saturn system", 3, ("titan", "enceladus", "rhea", "mimas", "iapetus", "kraken_mare")),
     Body("uranus", "Uranus system", 4, ("titania", "oberon", "miranda", "ariel")),
     Body("neptune", "Neptune system", 4, ("triton", "proteus")),
     Body("pluto", "Pluto", 5, ("pluto",)),
@@ -283,7 +283,7 @@ FLEET_VALUES = Path("common/script_values/sr_fleet_values.txt")
 # (lunar colonization design § 3.3). Its sites are gen_solar_sites' stage-0
 # rows (test_launch_windows.py holds the two equal). It has no premium.
 TRANSIT_ONLY = (
-    Body("mercury", "Mercury", 3, ("mercury",)),
+    Body("mercury", "Mercury", 3, ("mercury", "caloris", "rachmaninoff")),
     Body("moon", "The Moon", 0, ("shackleton", "peary", "tranquility", "marius_hills", "daedalus", "imbrium")),
 )
 FIXED_TRANSIT = {"moon": 0}  # body -> months on every drive
@@ -1082,14 +1082,26 @@ def render_triggers(plans: list[BodyPlan]) -> str:
     return "\n".join(out) + "\n"
 
 
+# The solar expansion's switch and its sites (gen_solar_sites.EXPANSION_SITES;
+# test_launch_windows.py holds the two equal): out of play while it is off, so an
+# unclaimed one then keeps no body's windows in play.
+EXPANSION_ON = "te_solar_expansion_on"
+EXPANSION_SITES = frozenset({"caloris", "rachmaninoff", "maat_mons", "maxwell_montes", "kraken_mare"})
+
+
+def _unclaimed(site: str) -> str:
+    test = f"NOT = {{ has_global_variable = sr_colony_{site} }}"
+    return f"AND = {{ {EXPANSION_ON} = yes {test} }}" if site in EXPANSION_SITES else test
+
+
 def _in_play(name: str, stage: int, sites: tuple[str, ...]) -> list[str]:
     lines = [f"{name} = {{", "\tOR = {", "\t\tsr_colonies_contested_enabled = yes",
              f"\t\tsr_current_colonization_stage >= {stage}", "\t}"]
     if len(sites) == 1:
-        lines.append(f"\tNOT = {{ has_global_variable = sr_colony_{sites[0]} }}")
+        lines.append(f"\t{_unclaimed(sites[0])}")
     else:
         lines.append("\tOR = {")
-        lines += [f"\t\tNOT = {{ has_global_variable = sr_colony_{site} }}" for site in sites]
+        lines += [f"\t\t{_unclaimed(site)}" for site in sites]
         lines.append("\t}")
     return lines + ["}"]
 

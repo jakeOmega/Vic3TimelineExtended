@@ -6236,7 +6236,7 @@ space_race_events.114 = {
 
 	duration = 3
 
-	trigger = { has_variable = sr_rising_site } # REVIEWED 2026-11-25 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [3 calls]
+	trigger = { has_variable = sr_rising_site } # REVIEWED 2026-11-25 (delayed_trigger): sr_site_event_open sets the variable the trigger reads just before the call; a filter [6 calls]
 
 	# Hold it: the marines stay, at their losses and our anticolonial groups' anger.
 	option = {

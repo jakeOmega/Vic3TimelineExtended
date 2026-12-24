@@ -298,6 +298,8 @@ class Script:
         if key == "has_building":
             assert value == "building_space_program", value
             return c.pms is not None
+        if key == "sr_sites_late_open":      # the solar expansion's sites are out of play
+            key = "sr_sites_lunar_open"
         if key == "sr_sites_lunar_open":
             return c.lunar_open == yes
         if key == "sr_colonization_inner_open":

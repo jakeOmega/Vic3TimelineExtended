@@ -127,7 +127,7 @@ class GeneratedDeclarationTests(unittest.TestCase):
         expected = {m for m, _, _ in gss.entry_declarations()}
         # 5 facility modifiers: the Off-World Resort became a room hook (#1948);
         # and the Administration's authority cost (colony people design § 7).
-        self.assertEqual(len(expected), 80 + 40 + 5 + 1)
+        self.assertEqual(len(expected), 90 + 40 + 5 + 1)
         self.assertEqual(set(self.declared), expected)
 
     def test_the_multiplier_reads_the_global_record_only(self):
