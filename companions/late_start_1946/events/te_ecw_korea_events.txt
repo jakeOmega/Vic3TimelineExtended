@@ -901,6 +901,10 @@ te_ecw.58 = {
 				trigger = { enemy_occupation >= 0.4 }
 				add = 6
 			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 12
+			}
 		}
 	}
 }
@@ -941,6 +945,10 @@ te_ecw.59 = {
 			modifier = {
 				trigger = { te_ecw_korea_months_now >= 30 }
 				add = 15
+			}
+			modifier = {
+				trigger = { has_global_variable = te_ecw_stalin_gone }
+				add = 12
 			}
 		}
 	}

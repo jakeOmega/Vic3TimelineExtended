@@ -50,6 +50,8 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_koreas` | In 1949 South Korea is nobody's subject | `te_ecw.47` didn't reach South Korea, or `make_independent` failed |
 | `late_start_korea_war` | The north's play became a war | BROKEN: the engine refused `dp_te_ecw_korean_war`. See `te_ecw_korea_open_play`, and China's `late_start_china_war`, which works the same way |
 | `late_start_korea_peace` | The day after an armistice or a victory the two are at peace | `end_play` didn't stop the war: use Vietnam's way, dropping both goals and the war support |
+| `late_start_iran_oil` | A month or two after Iran takes its oil, the wells of Khuzestan are the state's | `te_ecw_rebuild_rig`: the `country` block of `add_ownership`, or a field over 12 levels. The quarrel runs all the same |
+| `late_start_stalins_heir` | A month after Stalin's death the man chosen in `te_ecw.79` rules | `te_ecw_seat_heir`: seat him a day after making him |
 
 `TE_LATE_START ruler put back <TAG>` is the start correcting the game. `ruler lost <TAG>` or `law lost <TAG> <law>`, a month
 in, means the table's ruler or law did not hold: look for a death or a reform first.
@@ -162,6 +164,9 @@ beside the real incomes.
   each end the entry it concerns, with no more event of that chain.
 - **Korea** (a game to 1952). `TE_LATE_START Korea closed` gives the result. Did the United States and China join on the right
   sides, and does the winner become Korea with both halves?
+- **After 1952** (a game to 1956). `TE_LATE_START` lines date the Soviet bomb, Stalin's end, the coal and steel pool, Iran's
+  settlement and West Germany's independence. Is West Germany in NATO a few days after `West Germany sovereign`? A bomb
+  before 1948 or after 1953 means that the Soviet program's funding is off.
 - **The armed convoy** (`te_ecw.26`, as the US, pushing on): does the diplomatic play open under the truce of 1946?
 - **Vietnam.** `TE_LATE_START Vietnam closed end=` says how it went: 1 free state, 2 independence, 3 French terms, 4 Vietnam won,
   5 divided, 6 overtaken by events, 7 no settlement. After `end=5`, South Vietnam holds Hue and the whole Mekong, and nobody's

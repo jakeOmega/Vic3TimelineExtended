@@ -1,0 +1,353 @@
+﻿# The early Cold War, the last part (docs/cold_war_method.md). Timed, but for te_ecw_oil_boycott and te_ecw_abadan_lost,
+# which te_ecw_close_oil takes away.
+
+te_ecw_first_lightning = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.05
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_bomb_paraded = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.15
+	country_influence_mult = -0.05
+}
+
+te_ecw_super = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_weekly_innovation_mult = 0.05
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_rearmament = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.12
+	country_prestige_mult = 0.05
+	building_training_rate_mult = 0.1
+}
+
+te_ecw_inspectors = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.1
+	country_military_goods_cost_mult = -0.03
+}
+
+te_ecw_own_steel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.03
+}
+
+te_ecw_ruhr_watched = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+	building_group_bg_heavy_industry_throughput_add = 0.03
+}
+
+te_ecw_ruhr_held = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_group_bg_heavy_industry_throughput_add = -0.07
+	country_legitimacy_base_add = -3
+}
+
+te_ecw_ruhr_unbound = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_no_takers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = -0.1
+}
+
+te_ecw_unity_first = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 3
+	country_influence_mult = -0.05
+}
+
+te_ecw_associate = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	state_trade_capacity_mult = 0.02
+	country_influence_mult = 0.02
+}
+
+te_ecw_coal_and_steel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.05
+	building_group_bg_mining_throughput_add = 0.05
+	state_trade_capacity_mult = 0.05
+}
+
+te_ecw_coal_and_vetoes = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_group_bg_heavy_industry_throughput_add = 0.02
+	building_group_bg_mining_throughput_add = 0.03
+	state_trade_capacity_mult = 0.03
+}
+
+te_ecw_political_community = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_sovereign_steel = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_oil_is_ours = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 10
+	country_prestige_mult = 0.05
+}
+
+te_ecw_concession_stands = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	state_turmoil_effects_mult = 0.1
+}
+
+te_ecw_let_abadan_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	state_trade_capacity_mult = -0.02
+}
+
+te_ecw_oil_boycott = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	building_oil_rig_throughput_add = -0.7
+	state_trade_capacity_mult = -0.05
+}
+
+te_ecw_abadan_lost = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_trade_capacity_mult = -0.05
+	country_prestige_mult = -0.05
+}
+
+te_ecw_economy_without_oil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	state_construction_mult = -0.05
+}
+
+te_ecw_full_powers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = -0.1
+	country_influence_mult = 0.05
+}
+
+te_ecw_oil_for_iran = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.05
+	state_trade_capacity_mult = 0.03
+}
+
+te_ecw_half_the_profits = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.1
+	state_construction_mult = 0.05
+}
+
+te_ecw_consortium = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	building_oil_rig_throughput_add = 0.15
+	state_construction_mult = 0.05
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_consortium_share = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.03
+	country_influence_mult = 0.03
+}
+
+te_ecw_shah_rules = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = -0.15
+	country_influence_mult = 0.05
+}
+
+te_ecw_shah_shares = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_plot_failed = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 15
+	country_influence_mult = -0.05
+}
+
+te_ecw_iranian_republic = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_prestige_mult = 0.05
+	country_influence_mult = -0.1
+}
+
+te_ecw_tankers_return = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.05
+}
+
+te_ecw_oil_won = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_prestige_mult = 0.1
+	country_legitimacy_base_add = 5
+}
+
+te_ecw_oil_given_up = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+}
+
+te_ecw_stalin_ill = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -10
+	country_influence_mult = -0.05
+}
+
+te_ecw_collective = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	state_construction_mult = 0.02
+}
+
+te_ecw_new_lands = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_construction_mult = 0.03
+	state_turmoil_effects_mult = -0.1
+}
+
+te_ecw_amnesty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	state_turmoil_effects_mult = 0.1
+	country_influence_mult = 0.1
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_chance_for_peace = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.08
+}
+
+te_ecw_radio = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_influence_mult = -0.03
+	country_prestige_mult = 0.03
+}
+
+te_ecw_tanks_in_berlin = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -15
+	state_construction_mult = -0.05
+	state_turmoil_effects_mult = -0.2
+}
+
+te_ecw_tanks_sent = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_negative.dds
+	country_prestige_mult = -0.05
+	country_legitimacy_base_add = 3
+}
+
+te_ecw_new_course = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	state_construction_mult = -0.03
+	state_turmoil_effects_mult = -0.1
+}
+
+te_ecw_parcels = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	country_influence_mult = 0.05
+}
+
+te_ecw_garrison_on_rhine = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_negative.dds
+	country_military_goods_cost_mult = 0.05
+	country_influence_mult = 0.03
+}
+
+te_ecw_paris_agreements = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.05
+	country_military_goods_cost_mult = -0.03
+}
+
+te_ecw_no_german_soldiers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+	country_influence_mult = -0.05
+}
+
+te_ecw_new_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = -0.1
+	building_training_rate_mult = 0.15
+	country_legitimacy_base_add = -5
+}
+
+te_ecw_peoples_army = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	country_military_goods_cost_mult = 0.05
+	building_training_rate_mult = 0.1
+}
+
+te_ecw_warsaw_command = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	unit_army_offense_mult = 0.03
+	country_military_goods_cost_mult = 0.03
+}
+
+te_ecw_leaves_austria = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_influence_mult = 0.08
+	country_military_goods_cost_mult = -0.03
+}
+
+te_ecw_austrian_oil = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
+	state_trade_capacity_mult = 0.02
+}
+
+te_ecw_oil_for_moscow = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_negative.dds
+	state_construction_mult = -0.03
+	state_trade_capacity_mult = -0.02
+}
+
+te_ecw_still_occupied = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_legitimacy_base_add = -5
+	state_turmoil_effects_mult = 0.1
+	state_trade_capacity_mult = -0.05
+}
+
+te_ecw_austria_is_free = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_statue_positive.dds
+	country_legitimacy_base_add = 10
+	state_trade_capacity_mult = 0.05
+	country_prestige_mult = 0.05
+}
+
+te_ecw_word_broken = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_negative.dds
+	country_influence_mult = 0.05
+	country_legitimacy_base_add = -5
+	country_military_goods_cost_mult = 0.05
+}
+
+te_ecw_austria_undecided = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
+	country_legitimacy_base_add = 5
+}
+
+# On the Eastern bloc
+te_ecw_warsaw_treaty = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_rifle_positive.dds
+	power_bloc_cohesion_add = 10
+}
