@@ -798,6 +798,8 @@ your country is Underground or Armed, and it stays open. With Private Actors
 off, a political movement at 50% activism opens it. The organizations' own
 attacks work as described above. This entry is about everyone else: small cells
 that no organization controls, a frightened public, and what your answer costs.
+The same panel is a card on the
+[National Politics tab](01-introduction.md#the-national-politics-tab).
 
 It has three meters, each from 0 to 100.
 

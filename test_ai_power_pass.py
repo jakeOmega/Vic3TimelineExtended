@@ -346,6 +346,10 @@ class SelfChecks(unittest.TestCase):
                       "te_ai_power_g_judged ADD = 1 } }", effect)
         check = _norm(_block(_code(ON_ACTIONS), "te_ai_power_lights_selfcheck"))
         self.assertIn("te_ai_power_judged_g >= TE_AI_POWER_CHECK_JUDGED", check)
+        # Not while most switches wait out their 180 days: only reverts are judged early (31 of 521, 1946 start).
+        self.assertIn("te_ai_power_judged_share >= 0.5", check)
+        self.assertTrue(_norm(_block(_code(VALUES), "te_ai_power_judged_share")).startswith(
+            "value = te_ai_power_judged_g divide = { value = te_ai_power_switches_g min = 1 }"))
         share = _norm(_block(_code(VALUES), "te_ai_power_revert_share"))
         self.assertTrue(share.startswith("value = te_ai_power_early_reverts_g divide = { value = te_ai_power_judged_g"),
                         share)

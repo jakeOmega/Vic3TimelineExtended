@@ -102,6 +102,14 @@ class InjectTest(ScanCase):
             ["buildings/building_a: ai_value > add = 2"])
         self.assertEqual(self.count, 1)
 
+    def test_an_inject_replaces_a_bare_copys_field_too(self):
+        # gen_party_names.py's copies of vanilla's parties, under gen_party_join_weights.py's INJECTs.
+        vanilla = "building_a = {\n\tbuilding_group = bg_a\n\tai_value = { value = 5 add = 2 }\n}\n"
+        self.assertEqual(
+            self.drops("Buildings", "buildings", vanilla, _00_vanilla=vanilla,
+                       zz_te="INJECT:building_a = {\n\tai_value = { value = 9 }\n}\n"),
+            ["buildings/building_a: ai_value > add = 2"])
+
     def test_a_modifier_block_sums(self):
         self.assertEqual(
             self.drops("Laws", "laws", "law_a = {\n\tmodifier = { x_add = 1 }\n}\n",
