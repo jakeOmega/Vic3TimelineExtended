@@ -104,6 +104,7 @@ REPLACE:aeroplanes = {
 	obsession_chance = 0.5
 	prestige_factor = 10
 	traded_quantity = 3
+	convoy_cost_multiplier = 1.5
 	pop_consumption_can_add_infrastructure = yes
 }
 
@@ -137,6 +138,7 @@ REPLACE:tanks = {
 
 	prestige_factor = 10
 	traded_quantity = 3
+	convoy_cost_multiplier = 1.5
 }
 
 tourism = {

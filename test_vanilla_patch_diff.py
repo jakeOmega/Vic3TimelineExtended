@@ -962,8 +962,9 @@ class InjectFieldsTest(unittest.TestCase):
             ("static_modifiers", "icon"):
                 ("replaced", "the game reads the mod's copy alone: port vanilla's change"),
             ("script_values", "value"):
-                ("replaced", "a `value` step starts the count again: port vanilla's change"),
-            ("script_values", "add"): ("appended", "a step: it runs after vanilla's steps"),
+                ("replaced", "an INJECT replaces a script value whole: port vanilla's change"),
+            ("script_values", "add"):
+                ("replaced", "an INJECT replaces a script value whole: port vanilla's change"),
             ("journal_entries", "outcome"): ("appended", "another entry beside vanilla's"),
             ("ideologies", "lawgroup_army"):
                 ("appended", "a second block beside vanilla's: both apply"),
@@ -981,13 +982,14 @@ class InjectFieldsTest(unittest.TestCase):
         # The replaced first, then the merged, the appended and the summed.
         kinds = [r["kind"] for r in report["inject_fields"]]
         self.assertEqual(kinds, sorted(kinds, key=vpd._KIND_ORDER.get))
-        self.assertEqual(kinds[:6], ["replaced"] * 6)
+        self.assertEqual(kinds[:7], ["replaced"] * 7)
         # One diff per replaced field, each of the field's lines alone.
         self.assertEqual([(d["group"], d["key"], d["field"]) for d in report["inject_diffs"]], [
             ("ai_strategies", "ai_strategy_default", "change_law_chance"),
             ("company_types", "company_a", "ai_will_do"),
             ("laws", "law_a", "ai_enact_weight_modifier"),
             ("laws", "law_a", "progressiveness"),
+            ("script_values", "war_support", "add"),
             ("script_values", "war_support", "value"),
             ("static_modifiers", "base_values", "icon")])
         diff = next(d for d in report["inject_diffs"] if d["field"] == "progressiveness")

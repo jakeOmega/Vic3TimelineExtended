@@ -39,7 +39,7 @@ Expected on such a branch, by design: `organize_loc.py --check` wants to move th
 
 ## 3. Upload, tag, publish
 
-1. From the full checkout (not a sparse worktree: `deploy.sh` would delete `gfx/`): `./scripts/deploy.sh`, read the dry run, then `--apply`, and upload to the Workshop with the change notes.
+1. From the full checkout (not a sparse worktree: `deploy.sh` would delete `gfx/`): `./scripts/deploy.sh --release`, read the dry run, then `./scripts/deploy.sh --apply --release`, and upload to the Workshop with the change notes. `--release` leaves out the edits in `<mod folder>.local_edits.json` (a cheat would ship to every player); close VS Code first, whose watcher deploys without it.
 2. Tag the commit you uploaded and publish the GitHub release (title = tag, as for 1.1.x):
    ```bash
    git tag <version> && git push origin <version>
