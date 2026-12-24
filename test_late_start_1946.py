@@ -1018,6 +1018,12 @@ class ScriptTest(unittest.TestCase):
             for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
                 self.assertNotIn("$", re.sub(r"\$[A-Za-z_][\w|+=%-]*\$", "", line), f"{path.name}:{number}")
 
+    def test_each_sent_flag_is_set_in_one_place(self):
+        """The loan to Britain shared its flag with the transfers of Germans, which set it first, so it was never offered."""
+        found = re.findall(r"set_global_variable = (?:\{ name = )?(\w+_sent_\w+)", "\n".join(self.text.values()))
+        self.assertGreater(len(found), 10)
+        self.assertEqual(set(), {name for name in found if found.count(name) > 1})
+
     def test_relations_are_not_read_through_a_tag(self):
         for name, text in self.text.items():
             self.assertNotRegex(text, r"relations:c:", f"{name}: write c:TAG ?= {{ relations:root ... }}")

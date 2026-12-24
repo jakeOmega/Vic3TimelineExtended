@@ -39,7 +39,7 @@ te_late_start_stalins_order = {
 	political_movement_radicalism_add = -0.4
 }
 
-# On every trade center for the first five years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
+# On every trade center for the first ten years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
 # points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
 # where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160
 te_late_start_trade_clerks = {

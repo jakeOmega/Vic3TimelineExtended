@@ -604,10 +604,10 @@ te_late_start_settlements = {
 		if = {
 			limit = {
 				game_date >= 1946.6.20
-				NOT = { has_global_variable = te_late_start_sent_21 }
+				NOT = { has_global_variable = te_late_start_sent_26 }
 				exists = c:USA
 			}
-			set_global_variable = te_late_start_sent_21
+			set_global_variable = te_late_start_sent_26
 			c:USA = { trigger_event = { id = te_late_start.26 days = 12 popup = yes } }
 		}
 		# The pound could be changed for dollars from July 15, 1947 until August 20
