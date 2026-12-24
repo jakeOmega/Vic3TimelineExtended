@@ -153,15 +153,18 @@ class LiftCheckTest(unittest.TestCase):
 
 
 class RedirectCheckTest(unittest.TestCase):
-    def test_broken_is_a_read_of_nothing_or_no_move_placed(self):
+    def test_broken_is_a_read_of_nothing_or_no_move_placed_in_twenty_states(self):
         # Review, 2026-12-12: a read that gives one figure for every culture places nothing (a source must read
-        # strictly below its receivers), so placed 0 is BROKEN, not a pass.
+        # strictly below its receivers), so placed 0 is BROKEN, not a pass. Since 2026-12-24 only once 20 states
+        # have placed nothing: the first state may hold a pop or two with no receiver.
         text = body("te_hc_chk_redirect")
         broken = text.index('debug_log = "TE_SELF_CHECK BROKEN hc_redirect')
-        self.assertIn("OR = { global_var:te_hc_chk_rd_host = 0 global_var:te_hc_chk_rd_placed = 0 }",
-                      text[broken - 200:broken])
+        self.assertIn("OR = { global_var:te_hc_chk_rd_host = 0 AND = { global_var:te_hc_chk_rd_placed = 0 "
+                      "NOT = { has_global_variable = te_hc_chk_rd_ever } global_var:te_hc_chk_rd_tries ?= 19 } }",
+                      text[broken - 300:broken])
         ok = text.index('debug_log = "TE_SELF_CHECK OK hc_redirect')
-        self.assertIn("else_if = { limit = { global_var:te_hc_chk_rd_unplaced = 0 }", text[ok - 160:ok])
+        self.assertIn("else_if = { limit = { global_var:te_hc_chk_rd_unplaced = 0 global_var:te_hc_chk_rd_placed > 0 }",
+                      text[ok - 200:ok])
         self.assertIn("scope:te_hc_host = { save_temporary_scope_as = te_hc_rcand } "
                       "set_global_variable = { name = te_hc_chk_rd_host value = te_hc_rcand_acceptance }", text)
         self.assertIn("global_var:te_hc_chk_rd_tries >= 20", text)

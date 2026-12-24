@@ -6,6 +6,8 @@ add_technology_researched = rocketry
 add_technology_researched = guided_missiles
 add_technology_researched = ai_agents
 add_technology_researched = geoengineering
+# Opens the Cultural Hegemony entry for everybody
+add_technology_researched = mass_media
 # Legislature: a bill before the chamber
 if = {
 	limit = {
@@ -26,6 +28,11 @@ te_debug_gw_set_anomaly = { HUNDREDTHS = 32000 }
 gw_effect_aerosol_injection = yes
 # Space: in the race, with two colonies at half their room
 set_variable = { name = sr_completed_suborbital value = yes }
+# The stage a first landing sets, which the claims read
+if = {
+	limit = { NOT = { has_global_variable = sr_colonization_stage } }
+	set_global_variable = { name = sr_colonization_stage value = 0 }
+}
 sr_sites_debug_claim_first_free = yes
 # One of the five new sites, as sr_sites_debug_claim_first_free claims it
 set_global_variable = { name = sr_colony_kraken_mare value = yes }

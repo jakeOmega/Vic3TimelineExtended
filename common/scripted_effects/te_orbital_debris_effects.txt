@@ -316,6 +316,8 @@ te_asat_rebuild_disruption = {
 }
 
 # te_orbital_debris at multiplier = the index, on a country that uses orbit.
+# From 1 point: a few hundredths of one, which the first launches leave, showed
+# five lines of "-0.0%" on the Nation tab.
 # Remove-then-add: a same-name add_modifier stacks (scripting_best_practices.md).
 # Scope: country
 te_debris_refresh_penalty = {
@@ -325,7 +327,7 @@ te_debris_refresh_penalty = {
 	}
 	if = {
 		limit = {
-			te_debris_index > 0
+			te_debris_index >= 1
 			te_debris_uses_orbit = yes
 		}
 		add_modifier = { name = te_orbital_debris multiplier = te_debris_index }
