@@ -1,6 +1,6 @@
 """The regime principle groups (owner request, 2026-12-18).
 
-docs/systems/mod_systems/power_blocs.md § Regime principles. Eight principle groups, one
+docs/systems/mod_systems/power_blocs.md § Regime principles. Nine principle groups, one
 per family of political model, primary for the Ideological Union and open to every
 identity. A group is adopted only while the bloc's leader counts as its family, and the
 monthly pulse swaps a held principle for the new family's when the leader's model changes.
@@ -12,12 +12,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 FAMILIES = ["communist", "socialist", "fascist", "technocratic", "theocratic", "monarchist", "liberal",
-            "authoritarian"]
+            "authoritarian", "corpocratic"]
 # Rare forms of a family's own group (2026-12-24): variant -> the family it takes the place of.
 VARIANTS = {"universal_see": "theocratic", "mandate_of_heaven": "monarchist", "house_of_wisdom": "technocratic"}
 GROUPS = FAMILIES + list(VARIANTS)
 # The classifier's codes (ch_set_political_model's table); 12, Mixed / Other, is in no family.
-MODEL_CODES = set(range(1, 16)) - {12}
+MODEL_CODES = set(range(1, 17)) - {12}
 
 
 def read(rel):
@@ -86,6 +86,20 @@ class RegimePrincipleTests(unittest.TestCase):
             self.assertNotIn("member_modifier", body)
         self.assertNotIn("tianxia", self.on_actions + self.effects)
         self.assertRegex(entry(self.triggers, "te_pb_tianxia_open"), r"count >= 3\s+is_subject_type = subject_type_protectorate")
+
+    def test_one_switch_hides_the_corpocratic_group(self):
+        first = entry(self.principles, "principle_regime_corpocratic_1")
+        visible = re.search(r"visible = \{(.*?)\}", first, re.S).group(1)
+        self.assertIn("te_corpocratic_model_on = yes", visible)
+
+    def test_the_corpocratic_values_the_owner_settled(self):
+        # The owner, 2026-12-24: +15 points on capitalists' 30% base was "huge", and a private construction
+        # share "would break the construction market system".
+        body = entry(self.principles, "principle_regime_corpocratic_5")
+        self.assertIn("state_capitalists_investment_pool_contribution_add = 0.05", body)
+        for tier in range(1, 6):
+            self.assertNotIn("private_construction_allocation",
+                             entry(self.principles, f"principle_regime_corpocratic_{tier}"))
 
     def test_open_trigger_reads_its_family_and_its_group(self):
         for family in GROUPS:

@@ -185,6 +185,7 @@ IMAGES = {
             "banking_cycle_events.48", "banking_cycle_events.68", "te_lolr.1",
             "te_lolr.2", "te_union.1", "un_events.35",
             "te_union.2", "te_pa.2",
+            "te_jud_docket_events.4",
         ],
     },
     # Rendered again 2026-11-21 (s0): the first render had prominent garbled lettering (a lettered chart board, an
@@ -459,7 +460,7 @@ IMAGES = {
     "climate_flooding_city": {
         "prompt": "A coastal city partially submerged in floodwater.",
         "style": "oil painting, landscape, dramatic sky",
-        "events": ["environmentalism_events.15"],
+        "events": ["environmentalism_events.15", "te_jud_docket_events.9"],
     },
     "drought_devastation": {
         "prompt": "A cracked, parched landscape under a blazing sun.",
@@ -582,6 +583,7 @@ IMAGES = {
             "extra_law_events.6", "extra_law_events.41",
             "extra_law_events.42", "extra_law_events.65", "extra_law_events.66",
             "society_technology_events.12",
+            "te_jud_docket_events.10",
         ],
     },
     "genetics_laboratory": {
@@ -1220,7 +1222,7 @@ IMAGES = {
     "automation_displacement": {
         "prompt": "A factory floor where robots replace human workers.",
         "style": "oil painting, social realism, industrial contrast",
-        "events": ["repeatable_events.30", "modern_election_events.35"],
+        "events": ["repeatable_events.30", "modern_election_events.35", "te_jud_docket_events.12"],
     },
     "media_moral_panic": {
         "prompt": "Television studio with an agitated anchor and anxious viewers gathered in a dim living room.",
@@ -1487,7 +1489,7 @@ IMAGES = {
     "algorithmic_governance_office": {
         "prompt": "At the left of the frame, a middle-aged clerk in a cardigan sits at a desk in a quiet government office with his hands folded, watching a printer feed out a long sheet of paper, a monitor beside him turned away from the viewer. Behind him a few citizens wait on a row of plastic chairs. The right of the frame is a pale, empty corridor of plain frosted glass doors under fluorescent light.",
         "style": "oil painting, contemporary realism, sterile light",
-        "events": ["extra_law_events.59", "extra_law_events.83", "society_technology_events.27", "te_fai_events.21"],
+        "events": ["extra_law_events.59", "extra_law_events.83", "society_technology_events.27", "te_fai_events.21", "te_jud_docket_events.11"],
     },
     "genetic_designer_baby_clinic": {
         "prompt": "Prospective parents reviewing an embryo's genetic profile in clinic.",
@@ -2027,7 +2029,7 @@ IMAGES = {
     "program_scandal_newsroom": {
         "prompt": "At the left of the frame, a journalist in shirtsleeves sits at a cluttered wooden desk late at night under a green-shaded lamp, leaning over a thick stack of loose papers with a pencil in one hand and a telephone receiver held to his ear with the other. Two colleagues stand just behind his chair, bending to look at the papers. The right of the frame is a dark open office of empty desks and tall windows onto a city at night.",
         "style": "oil painting, contemporary realism, warm lamplight in a dark room",
-        "events": ["space_race_events.18", "space_race_events.73"],
+        "events": ["space_race_events.18", "space_race_events.73", "te_jud_docket_events.7"],
     },
     "sabotage_investigation": {
         "prompt": "Investigators in a rocket assembly building examining a sabotaged component with flashlights and magnifying glasses. Security personnel seal the area. Someone deliberately damaged the spacecraft. Espionage amid the stars.",
@@ -2511,7 +2513,7 @@ IMAGES = {
     "home_front_factory": {
         "prompt": "Packed wartime factory with workers assembling shells and engines under bright industrial lamps.",
         "style": "oil painting, dramatic shadows, military painting",
-        "events": ["world_war_events.10", "te_demog_wave.1"],
+        "events": ["world_war_events.10", "te_demog_wave.1", "te_jud_docket_events.5"],
     },
     "strategic_bombing_ruins": {
         "prompt": "A city devastated by strategic bombing: entire blocks reduced to rubble, fires still burning, civilians picking through the ruins. A cathedral standing skeletal against a smoke-filled sky. The deliberate destruction of civilization from the air.",
@@ -2660,7 +2662,7 @@ IMAGES = {
     "industrial_monopoly": {
         "prompt": "At the left of the frame, a heavy-set industrialist in a dark three-piece suit, seen from behind, stands at the tall window of a wood-panelled boardroom with his hands clasped behind his back, looking down on a vast steelworks of blast furnaces, chimneys and rail sidings that stretches to the horizon. The right of the frame is the long boardroom table with empty leather chairs under a brass chandelier.",
         "style": "oil painting, academic art, warm lamplight against a smoky dusk",
-        "events": ["amendment_petition_events.4", "extra_law_events.85", "te_pa.1", "te_pa.5"],
+        "events": ["amendment_petition_events.4", "extra_law_events.85", "te_pa.1", "te_pa.5", "te_jud_docket_events.3"],
     },
     "industrial_pollution": {
         "prompt": "At the left of the frame, a chemist in a long dark coat crouches on the stony bank below an old stone bridge, filling a glass jar with dark, oily river water. Behind him rise a mining town of soot-blackened brick terraces with grey washing hung between the houses, and colliery headframes and chimneys pouring black smoke. The right of the frame is the black river winding away under a brown sky.",

@@ -114,7 +114,7 @@ must join a category: list it in `SOURCES` in
 accounting field (`test_budget_breakdown.py` fails on a monetary modifier left
 out). Adding a name to an existing category changes no generated file, so the
 generator need not be rerun; a new category regenerates the values, the charts
-and the loc. It needs no new pie color: slices take the fifteen textures in
+and the loc. It needs no new pie color: slices take the sixteen textures in
 turn, by position. The Global Commons put the
 seabed royalties under United Nations and the Antarctic station's upkeep under
 Space Race for that reason.

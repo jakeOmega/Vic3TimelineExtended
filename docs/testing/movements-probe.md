@@ -186,5 +186,6 @@ From `te_mvp_type_code`. Change this table and the script value together.
 | 15 | movement_land_reform | 30 | movement_utilitarian | 45 | movement_transhumanist (mod) |
 |  |  |  |  | 46 | movement_technocratic (mod) |
 |  |  |  |  | 47 | movement_pan_religious (mod) |
+|  |  |  |  | 48 | movement_corpocratic (mod) |
 
 Code 0 is a type the table does not know: a vanilla type added later, or another mod's type.

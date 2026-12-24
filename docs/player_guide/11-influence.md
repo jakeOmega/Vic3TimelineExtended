@@ -176,7 +176,7 @@ figures](08-states.md#reading-the-figures)).
 
 ### Political models of the world
 
-At each recount the game sorts every country into one of fifteen political
+At each recount the game sorts every country into one of sixteen political
 models by its laws, from Liberal / Progressive Democratic and Constitutional
 Monarchist to Communist / Vanguardist, Technocratic, Developmentalist Junta and
 Mixed / Other. Some tests also ask who runs the government, meaning the
@@ -201,8 +201,10 @@ Universal Suffrage is Constitutional Monarchist, not Liberal, and a Single-Party
 State with Ancestral Citizenship and a Command Economy is Fascist, not Communist.
 A monarchy or a republic under Technocracy is Technocratic, but a Council
 Republic, a Corporate State, a Theocracy or a country under Neocameralism is
-not: a Theocracy stays Theocratic, and Neocameralism has no
-model of its own, so it usually counts as Mixed / Other.
+not: a Theocracy stays Theocratic, for example.
+A country under Neocameralism is Corpocratic: its state belongs to its
+shareholders. So is a Presidential or Parliamentary Republic with Proprietary
+Citizenship and either Oligarchy or Wealth Voting.
 A Council Republic that holds elections and has no Command Economy is Socialist
 rather than Communist. A republic under Autocracy or a Single-Party State is
 Reactionary / Authoritarian, not Republican, unless its army and police laws make
@@ -225,7 +227,8 @@ It is less likely to form than most movements while the model holds little of
 world culture. Once the model holds more than 5%, the movement becomes likelier
 to form in every country with Central Archives, and pops everywhere join it
 more readily, the more so the larger the share. It is likelier still in a
-country that trails a leading cultural power running Technocracy.
+country that trails a leading cultural power running Technocracy. The Corpocratic
+model has its own movement too, which works the same way from Corporate Charters.
 
 ### Cultural programs
 

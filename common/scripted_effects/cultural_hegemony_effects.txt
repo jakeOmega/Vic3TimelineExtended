@@ -520,6 +520,7 @@ ch_effect_disable_cultural_protectionism = {
 #    3 fascist             8 religious                13 technocratic
 #    4 corporatist         9 reactionary              14 republican
 #    5 socialist          10 military_junta           15 developmentalist_junta
+#                                                   16 corpocratic
 #
 # The ORDER of the checks is part of the classification: a country that fits
 # several families is the first one it reaches. A council republic under
@@ -539,8 +540,11 @@ ch_effect_disable_cultural_protectionism = {
 # monarchy with universal suffrage is Constitutional Monarchist, not Liberal.
 # Every law test is has_law_or_variant, so Bakufu and Neo-Absolutism count as
 # Autocracy.
-# Neocameralism is deliberately absent: it is not corporatism in Victoria 3's
-# sense, and it resolves on the country's other laws, Technocracy excepted.
+# Neocameralism is Corpocratic, not Corporatist: in a Corporate State companies
+# serve the nation, in a corpocracy the state serves its shareholders (owner,
+# 2026-12-24). te_corpocratic_model_on (cultural_hegemony_triggers.txt) switches
+# the model off; then Neocameralism resolves on the country's other laws,
+# Technocracy excepted.
 # The journal entry's legend hovers restate these tests in words
 # (ch_model_<model>_tt and ch_model_order_tt in te_miscellaneous_l_english.yml);
 # a change here needs the matching change there. country_is_fascist
@@ -647,11 +651,20 @@ ch_set_political_model = {
 		limit = { has_law_or_variant = law_type:law_theocracy }
 		set_variable = { name = ch_model value = 8 }
 	}
+	# Corpocratic: the state belongs to its shareholders. Neocameralism always, or
+	# a republic whose citizenship is owned (Proprietary Citizenship) and whose
+	# vote goes with money (ch_is_corpocratic; owner, 2026-12-24).
+	else_if = {
+		limit = {
+			te_corpocratic_model_on = yes
+			ch_is_corpocratic = yes
+		}
+		set_variable = { name = ch_model value = 16 }
+	}
 	# Technocratic: rule by experts, or by the mod's algorithmic successor. The
 	# governance principles that say whose the state is keep their identity
-	# (owner, 2026-12-24): Council Republic, Corporate State and Theocracy are
-	# taken above; a Neocameralist state is never Technocratic, and one no
-	# other branch takes is Mixed / Other.
+	# (owner, 2026-12-24): all four are taken above. The Neocameralism test
+	# matters only while te_corpocratic_model_on is off.
 	else_if = {
 		limit = {
 			NOT = { has_law_or_variant = law_type:law_neocameralism }
@@ -798,7 +811,7 @@ ch_add_to_model_bucket = {
 
 # Scope: any. Parameter: $MODEL$
 # Divides by global_var:ch_cached_global_raw, which the same rebuild refreshed
-# before the totals were summed, so the fifteen shares add up to 100. Do not
+# before the totals were summed, so the sixteen shares add up to 100. Do not
 # sum var:ch_total instead: its denominator is the previous rebuild's.
 ch_finish_model_bucket = {
 	set_global_variable = { name = ch_ideology_$MODEL$_share value = global_var:ch_ideology_$MODEL$_raw }
@@ -876,6 +889,10 @@ ch_add_country_to_model_totals = {
 		limit = { var:ch_model = 15 }
 		ch_add_to_model_bucket = { MODEL = developmentalist_junta }
 	}
+	else_if = {
+		limit = { var:ch_model = 16 }
+		ch_add_to_model_bucket = { MODEL = corpocratic }
+	}
 	else = {
 		ch_add_to_model_bucket = { MODEL = other }
 	}
@@ -948,6 +965,10 @@ ch_cache_rank_1_ideology_alignment_summary = {
 	else_if = {
 		limit = { var:ch_model = 15 }
 		ch_cache_rank_1_model_bucket = { MODEL = developmentalist_junta }
+	}
+	else_if = {
+		limit = { var:ch_model = 16 }
+		ch_cache_rank_1_model_bucket = { MODEL = corpocratic }
 	}
 	else = {
 		ch_cache_rank_1_model_bucket = { MODEL = other }
@@ -1309,6 +1330,7 @@ ch_yearly_global_update = {
 		ch_reset_model_bucket = { MODEL = technocratic }
 		ch_reset_model_bucket = { MODEL = republican }
 		ch_reset_model_bucket = { MODEL = developmentalist_junta }
+		ch_reset_model_bucket = { MODEL = corpocratic }
 		every_country = {
 			ch_add_country_to_model_totals = yes
 		}
@@ -1328,6 +1350,7 @@ ch_yearly_global_update = {
 		ch_finish_model_bucket = { MODEL = technocratic }
 		ch_finish_model_bucket = { MODEL = republican }
 		ch_finish_model_bucket = { MODEL = developmentalist_junta }
+		ch_finish_model_bucket = { MODEL = corpocratic }
 		# The Top Cultural Powers board, now the ranks and models are set.
 		# Each country's benchmark power: of the top five, the one whose share times
 		# its reach into the country is largest (ch_reach_from_src), among those
@@ -1941,6 +1964,24 @@ ch_apply_hegemon_movement_pressure = {
 				PRIMARY = movement_modernizer
 				FALLBACK_1 = movement_land_reform
 				FALLBACK_2 = movement_labor
+				MODIFIER = $MODIFIER$
+				FALLBACK_MODIFIER = $FALLBACK_MODIFIER$
+				MONTHS = $MONTHS$
+				DECAYING = $DECAYING$
+				MULT = $MULT$
+			}
+		}
+		# 16 Corpocratic. The Corpocratic Movement, which the model's share of world
+		# culture makes likely to form (te_corpocratic_movement_values.txt); else
+		# the anti-communists, the one other movement that approves of Proprietary
+		# Citizenship. No third movement approves of either law, so both fallbacks
+		# name them.
+		else_if = {
+			limit = { scope:cultural_hegemon = { var:ch_model = 16 } }
+			ch_apply_primary_or_fallback_movement_pressure = {
+				PRIMARY = movement_corpocratic
+				FALLBACK_1 = movement_anti_communist
+				FALLBACK_2 = movement_anti_communist
 				MODIFIER = $MODIFIER$
 				FALLBACK_MODIFIER = $FALLBACK_MODIFIER$
 				MONTHS = $MONTHS$

@@ -7,6 +7,8 @@
  ideology_anti_colonialist_desc:0 "Anti-Colonialists believe that colonialism is wrong and that colonized peoples should be free to govern themselves."
  ideology_anti_colonialist_leader:0 "Anti-Colonialist"
  ideology_anti_colonialist_leader_desc:0 "This leader holds that colonial rule is wrong and that colonized peoples should govern themselves."
+ ideology_corpocratic_movement:0 "$ch_model_corpocratic$"
+ ideology_corpocratic_movement_desc:0 "This movement wants the state run as a company, by and for the people who own shares in it. It opposes monarchs, churches and councils that would stand above the owners."
  ideology_corporate:0 "Corpocrat"
  ideology_corporate_desc:0 "This leader believes in a system where corporations play a central role in governance and decision-making, shaping policy to benefit business interests. The state and corporations are closely intertwined, with the private sector exerting significant influence over public affairs."
  ideology_custom_religion_aristocratic_governance:0 "Aristocracy"
