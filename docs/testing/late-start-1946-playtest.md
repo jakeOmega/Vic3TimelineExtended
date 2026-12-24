@@ -94,17 +94,17 @@ beside the real incomes.
   as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
   worth about 200 since. In the sixteenth none emptied to August 1947, against 6 to 17 a game before, and 4 in six years.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
-  the bloc's cohesion about 40. `te_late_start_red_army` adds 25 until March 1953, and in the fourteenth cohesion stayed
+  the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began
   with the lowest relations with Moscow, 40 and 20, and begin at 55 and 50 since. In the fifteenth Yugoslavia, Romania and
   Poland were expelled between April 7 and May 2 at a cohesion of 68, all three on friendly terms with Moscow, so neither
   relations nor cohesion is the reason. By the game's own scores none should have come near the 100 that expels a member. The
   companion asks for 250 (`POWER_BLOC_KICK_MEMBER_SCORE_THRESHOLD`), in force since the seventeenth. In the eighteenth nobody was
-  expelled at a healthy cohesion, but it fell from 68 to 33 in 1946, a point a week, while the rural folk governed the USSR
-  alone: cohesion heads for 30 plus 0.7 of the leader's legitimacy. It fell again from August 1947, during the war with
-  Persia, to 14. Yugoslavia went in December 1947 at 37, Mongolia in March 1948 at 14. The cabinet is put back since
-  (`late_start_cabinets`) and the war shouldn't come. All the members of January 1946 should still belong in March 1948,
-  when the quarrel with Tito may begin.
+  expelled at a healthy cohesion, but it fell from 68 to 33 in 1946, a point a week, and to 14 by March 1948. Yugoslavia went in
+  December 1947 at 37, Mongolia in March 1948 at 14. In the nineteenth it fell the same way with the right Soviet cabinet and no
+  war, to 8 in June 1947. Cohesion heads for 30 plus 0.7 of the leader's legitimacy, and the 75 points that single-party
+  rule brings run out on April 1, 1946. So the USSR has 25 more for as long as Stalin rules, and `te_late_start_red_army` is 45.
+  Expect about 60. All the members of January 1946 should still belong in March 1948, when the quarrel with Tito may begin.
 - **Conquests before 1951.** In the eighteenth game the USSR annexed Persia (war from August 1947), Brazil annexed Uruguay,
   Italy fought Yugoslavia, and Hungary and Poland fought Czechoslovakia. The AI had 66 plans of conquest by February 1946;
   now it drops them monthly (`TE_LATE_START conquests dropped=` says how many). If such wars still come, the plan isn't

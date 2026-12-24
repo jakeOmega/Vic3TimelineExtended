@@ -25,10 +25,12 @@ te_late_start_pound_kept = {
 	country_prestige_mult = 0.1
 }
 
-# On the Eastern bloc (common/history/power_blocs)
+# On the Eastern bloc (common/history/power_blocs). Cohesion heads for 30 plus 0.7 of Soviet legitimacy, less the gaps between
+# the members' laws and Moscow's. In two test games it sank from 67 to 33 in 1946 and lower after that: single-party rule
+# brings 75 legitimacy for its first 90 days only, and Romania, Bulgaria and Hungary still have the laws of kingdoms
 te_late_start_red_army = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_flag_positive.dds
-	power_bloc_cohesion_add = 25
+	power_bloc_cohesion_add = 45
 }
 
 # On the Soviet Union. A movement rises on its anger alone, whatever its size, and the opposition to a council republic is
@@ -37,6 +39,7 @@ te_late_start_red_army = {
 te_late_start_stalins_order = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_fist_positive.dds
 	political_movement_radicalism_add = -0.4
+	country_legitimacy_base_add = 25
 }
 
 # On every trade center for the first ten years (te_late_start_keep_trade_clerks). Each 1.0 is about 100

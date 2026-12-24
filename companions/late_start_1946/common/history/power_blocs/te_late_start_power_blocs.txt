@@ -36,7 +36,7 @@ POWER_BLOCS = {
 		power_bloc ?= {
 			add_leverage = { target = c:CZH value = 300 }
 			add_leverage = { target = c:HUN value = 300 }
-			# For as long as Stalin rules (te_ecw_stalin_rules_no_more takes it away), and to 1961 at the latest. The bloc opens at a cohesion of about 40,
+			# For as long as Stalin rules, and fading over five years after that (te_ecw_stalin_rules_no_more); to 1961 at the latest. The bloc opens at a cohesion of about 40,
 			# below which the AI expels members: in three test games out of three the USSR threw out Poland and Mongolia by May 1946.
 			add_cohesion_number = 25
 			add_modifier = { name = te_late_start_red_army days = 5479 }

@@ -303,13 +303,19 @@ te_ecw_after_stalin = {
 	trigger_event = { id = te_ecw.79 days = 4 popup = yes }
 }
 
-# Any scope, once: the hold that the bloc started with goes (common/history/power_blocs), and the quiet at home fades
+# Any scope, once: the hold that the bloc started with (common/history/power_blocs) and the quiet at home begin to fade
 te_ecw_stalin_rules_no_more = {
 	set_global_variable = te_ecw_stalin_settled
 	c:RUS ?= {
 		if = {
-			limit = { is_power_bloc_leader = yes }
-			power_bloc = { te_ecw_drop_modifier = { NAME = te_late_start_red_army } }
+			limit = {
+				is_power_bloc_leader = yes
+				power_bloc = { has_modifier = te_late_start_red_army }
+			}
+			power_bloc = {
+				remove_modifier = te_late_start_red_army
+				add_modifier = { name = te_late_start_red_army months = 60 is_decaying = yes }
+			}
 		}
 		# The fear outlives him, but fades
 		if = {
