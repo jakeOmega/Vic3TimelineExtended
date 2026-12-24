@@ -31,7 +31,6 @@ on_monthly_pulse_country = {
 te_late_start_selfcheck_start = {
 	effect = {
 		te_late_start_restore_rulers = yes
-		te_late_start_inland_trade_refresh = yes
 		te_late_start_add_farmland = yes
 		te_late_start_train_armies = yes
 		te_late_start_log_barracks = { WHEN = start }
@@ -488,7 +487,6 @@ te_late_start_expectations = {
 # countries are gone by then does nothing.
 te_late_start_settlements = {
 	effect = {
-		te_late_start_inland_trade_refresh = yes
 		# Britain left Iran by the treaty's date, March 2, 1946
 		if = {
 			limit = {

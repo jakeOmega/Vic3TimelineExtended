@@ -24,9 +24,3 @@ te_late_start_pound_kept = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
 	country_prestige_mult = 0.1
 }
-
-# Country without a coast (te_late_start_inland_trade_refresh)
-te_late_start_inland_trade = {
-	icon = gfx/interface/icons/timed_modifier_icons/modifier_gear_positive.dds
-	goods_input_merchant_marine_mult = -0.9
-}

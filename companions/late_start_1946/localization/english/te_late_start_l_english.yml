@@ -191,8 +191,6 @@
  te_late_start_army_overruled_desc:0 "The army wanted to fight for land we gave up."
  te_late_start_empty_farms:0 "Empty Farms"
  te_late_start_empty_farms_desc:0 "The Germans have gone, and the government gives their farms and houses to settlers."
- te_late_start_inland_trade:0 "Trade by Rail and River"
- te_late_start_inland_trade_desc:0 "Our goods leave by train and barge for a neighbor's port, and other countries' ships carry them from there."
  te_late_start_newcomers_unhoused:0 "Newcomers Without Rooms"
  te_late_start_newcomers_unhoused_desc:0 "Families from the east live in barns, bunkers and dance halls."
  te_late_start_west_germany:0 "West Germany"

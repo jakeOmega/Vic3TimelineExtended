@@ -51,8 +51,8 @@ files, in about a minute; `--check` says whether they are current; `report` prin
    Government offices follow what the country's services need, less what economies of scale add: without that China made
    almost twice the bureaucracy it used, on a third of its GDP. Universities, railways, power plants and ports follow population and what the state's buildings
    use. A country without a coast trades through a neighbor's ports, by a transit rights article in
-   `common/history/treaties/`: without one it can't buy or sell anything. Its trade centers need a tenth of the ships others' do
-   (`te_late_start_inland_trade`), since it can make none. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
+   `common/history/treaties/`: without one it can't buy or sell anything. Its trade centers import the ships they need,
+   and need the full amount: with a tenth of it they bought none and lost three quarters of their trade. Every coastal state gets at least one port, because without one a state overseas is cut off from its market.
    A state whose buildings need electricity gets at least one power plant, and where people earned over $1,500 a year
    (1990 dollars) each state with one starts with a grid transfer station, the main mod's regional power grid.
    A split state's land and deposits are shared as the game does: a prime province counts five times, an impassable one

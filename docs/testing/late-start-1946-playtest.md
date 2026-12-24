@@ -1,6 +1,6 @@
 # 1946 start play-test list
 
-What only the game can show about `companions/late_start_1946`. Ten test games had run by December 24, 2026, none with a
+What only the game can show about `companions/late_start_1946`. Thirteen test games had run by December 24, 2026, none with a
 crash: the first through 1946, the others to August 1947. In the tenth Britain was asked about India and divided it on
 June 1, 1947 (71 million people in Pakistan), but the AI's United States had formed the North American Union by September
 1946. No game has shown yet that the AI leaves such unions alone until 1966, or that Switzerland keeps its trade.
@@ -48,12 +48,14 @@ beside the real incomes.
 - **Incomes against the US.** In the ninth game, by July 1947: Britain 1.16, the USSR 1.17, France 0.94, Italy 0.98, Japan
   1.29, India 1.08, China 1.13 (1.0 is right). `data/measured.csv` still holds the eighth game's, which the buildings
   were sized by.
-- **Countries without a coast.** In the ninth and tenth games Switzerland's trade centers lost their staff by July 1946: they
-  need ships, which only trade could bring. Its GDP fell from 11.7M to 7.5M in the tenth (12.0M to 2.4M in the ninth).
-  With `te_late_start_inland_trade` the `staffed` line's `trade` should stay near 8, and copper, sulfur and oil under +75%.
-  Look at Paraguay and Bolivia too.
-- **Colonies freed early.** In the tenth game Mali, Algeria and two more colonies had left France by July 1947; in the ninth
-  none had.
+- **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
+  Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
+  used, so they bought none and lost three quarters of their trade. Don't cut the need again.
+- **Switzerland's trade center** lost its staff in all three games from the eleventh to the thirteenth, even with no need for
+  ships, and its GDP in July 1947 was 7M to 12M. The cause isn't known.
+- **The Eastern bloc.** In the same three games the USSR expelled Poland by May 1946 and Mongolia later, and Romania left.
+- **Colonies freed early.** France had lost colonies by July or August 1947 in the tenth game (Mali, Algeria and two more),
+  the twelfth (seven states in central Africa) and the thirteenth (Togo and Volta), and none in the ninth and eleventh.
 - **Loading time.** `te_demog_start_ring` is 18,500 lines long and runs once for every state at the start. Compare the
   time from the lobby to the map with an earlier test game's.
 - **Ages after a partition.** India, Pakistan (1947) and West Germany (1949) keep their ages: West Germany's pyramid still

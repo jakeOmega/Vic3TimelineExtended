@@ -326,25 +326,3 @@ te_late_start_check_war_damage_fades = {
 		}
 	}
 }
-
-# Global scope, as the campaign opens and every month. A trade center needs 6 merchant marine a level, which only ports,
-# and so only coasts, make. A country with no coast has to import it through those same trade centers, so any shortage
-# feeds itself: in the tenth test game Switzerland had 7 of its 8 trade levels staffed in February 1946 and 1 in July, with
-# copper, sulfur and oil out of reach. Its goods in fact went by train and Rhine barge to Genoa, Marseille and Antwerp.
-te_late_start_inland_trade_refresh = {
-	every_country = {
-		limit = {
-			any_scope_state = { always = yes }
-			NOT = { any_scope_state = { is_coastal = yes } }
-			NOT = { has_modifier = te_late_start_inland_trade }
-		}
-		add_modifier = { name = te_late_start_inland_trade }
-	}
-	every_country = {
-		limit = {
-			has_modifier = te_late_start_inland_trade
-			any_scope_state = { is_coastal = yes }
-		}
-		remove_modifier = te_late_start_inland_trade
-	}
-}
