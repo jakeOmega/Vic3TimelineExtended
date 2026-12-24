@@ -3,6 +3,9 @@
 A separate mod, switched on in the playset **after** Vic3TimelineExtended. `scripts/deploy.sh` doesn't copy it.
 `python3 companions/late_start_1946/tools/build_mod.py OUT` writes it to the mod folder `OUT`.
 
+How to play it: [docs/player_guide.md](docs/player_guide.md). A new dated event, journal entry or AI limit gets its row there in the
+same change.
+
 The repository holds the English text only, as for the main mod. The game shows raw keys for text the player's language
 lacks, so the build copies the English into the ten other languages every time. Don't copy this folder by hand, and never
 commit another language's folder. A translation waits until the events are settled.
