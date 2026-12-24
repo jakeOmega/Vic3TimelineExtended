@@ -1,0 +1,85 @@
+﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md). Values: te_ct_values.txt;
+# effects: te_ct_effects.txt. The groups are Private Actors' organizations: this system reads them and never writes one.
+
+# THE SWITCH for the whole system (2026-12-24): off until the owner has seen it. While it is off no entry opens, no
+# pulse computes, and the two older terror events (social_tensions_events.1, society_technology_events.11) fire as
+# before. Change `no` to `yes` to turn it on; nothing else needs editing.
+te_ct_on = {
+	always = no
+}
+
+# Country scope: the entry's gate, read by its possible and by the net (te_ct_entry_due). A group that hides or is
+# armed or, with Private Actors off, a movement whose activism is past vanilla's protest line.
+te_ct_entry_unlocked = {
+	any_political_movement = { te_ct_mv_hidden = yes }
+}
+# Country scope: the net adds the entry (te_entry_net): the switch on, the gate met, and no record of the entry.
+te_ct_entry_due = {
+	te_ct_on = yes
+	NOT = { has_journal_entry = je_te_political_violence }
+	NOT = { has_inactive_journal_entry = je_te_political_violence }
+	NOT = { is_country_type = decentralized }
+	is_revolutionary = no
+	te_ct_entry_unlocked = yes
+}
+
+# Political movement scope: its organization is Underground or Armed (level 2 or 3 of te_ct_mv_level).
+te_ct_mv_hidden = {
+	te_ct_mv_level >= 2
+}
+# Political movement scope: an organization this system may read. Private Actors' marks outlive its rule, so the rule
+# is asked first. One whose uprising is under way is at war, which is another matter.
+te_ct_mv_is_org = {
+	te_pa_on = yes
+	te_pa_osa_is_org = yes
+	te_pa_org_frozen = no
+}
+
+# Country scope: the doctrine in force.
+te_ct_is_protection = { te_ct_v_doctrine = 1 }
+te_ct_is_intelligence = { te_ct_v_doctrine = 2 }
+te_ct_is_powers = { te_ct_v_doctrine = 3 }
+te_ct_is_reconciliation = { te_ct_v_doctrine = 4 }
+
+# Country scope: laws under which watching people, or holding them without charge, costs more.
+te_ct_liberal_watch = {
+	OR = {
+		has_law_or_variant = law_type:law_guaranteed_liberties
+		has_law_or_variant = law_type:law_strong_privacy_rights
+	}
+}
+te_ct_liberal_speech = {
+	OR = {
+		has_law_or_variant = law_type:law_right_of_assembly
+		has_law_or_variant = law_type:law_protected_speech
+	}
+}
+# Country scope, the AI's: a government that rules by force, and a liberal one.
+te_ct_ai_hard = {
+	OR = {
+		has_law_or_variant = law_type:law_secret_police
+		has_law_or_variant = law_type:law_outlawed_dissent
+		has_law_or_variant = law_type:law_autocracy
+	}
+}
+te_ct_ai_liberal = {
+	OR = {
+		has_law_or_variant = law_type:law_protected_speech
+		has_law_or_variant = law_type:law_guaranteed_liberties
+	}
+}
+
+# Country scope: the player's controls (te_ct_buttons.txt).
+te_ct_can_raise = {
+	custom_tooltip = {
+		text = te_ct_effort_not_full_tt
+		te_ct_v_effort < te_ct_effort_max
+	}
+	in_default = no
+}
+te_ct_can_lower = {
+	custom_tooltip = {
+		text = te_ct_effort_not_zero_tt
+		te_ct_v_effort > 0
+	}
+}

@@ -1,0 +1,107 @@
+﻿# Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md): the three meters, the
+# security doctrine and its Effort. Behind te_ct_on (te_ct_triggers.txt), off for now. It opens in a country with a
+# group that hides or is armed, and stays open. No disable_evaluation while the switch is a constant: dropping every
+# inactive record would leave only the net (te_ct_monthly_country) to open the entry once it is on.
+je_te_political_violence = {
+	icon = "gfx/interface/icons/event_icons/je_covert_warfare.dds"
+	group = je_group_te_systems
+
+	activation_description = {
+		always = yes
+	}
+
+	is_shown_when_inactive = {
+		te_ct_on = yes
+		NOT = { is_country_type = decentralized }
+		is_revolutionary = no
+	}
+	possible = {
+		te_ct_on = yes
+		custom_tooltip = {
+			text = te_ct_entry_unlocked_tt
+			te_ct_entry_unlocked = yes
+		}
+	}
+
+	scripted_progress_bar = te_ct_threat_bar
+	scripted_progress_bar = te_ct_fear_bar
+	scripted_progress_bar = te_ct_resent_bar
+
+	scripted_button = te_ct_doctrine_protection_button
+	scripted_button = te_ct_doctrine_intelligence_button
+	scripted_button = te_ct_doctrine_powers_button
+	scripted_button = te_ct_doctrine_reconciliation_button
+	scripted_button = te_ct_effort_raise_button
+	scripted_button = te_ct_effort_lower_button
+
+	scaling_modifiers_while_active = {
+		modifier = te_ct_public_fear
+		value = { value = te_ct_v_fear }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_resentment
+		value = { value = te_ct_v_resent }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_doctrine_cost
+		value = { value = te_ct_cost_week }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_doctrine_authority
+		value = { value = te_ct_authority_held }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_powers_unlawful
+		value = { value = te_ct_powers_legit_now }
+	}
+	scaling_modifiers_while_active = {
+		modifier = te_ct_soft_on_violence
+		value = { value = te_ct_soft_now }
+	}
+
+	immediate = {
+		te_ct_open = yes
+		scope:journal_entry = {
+			set_bar_progress = { name = te_ct_threat_bar value = root.var:te_ct_threat }
+			set_bar_progress = { name = te_ct_fear_bar value = root.var:te_ct_fear }
+			set_bar_progress = { name = te_ct_resent_bar value = root.var:te_ct_resent }
+		}
+	}
+
+	status_desc = {
+		first_valid = {
+			triggered_desc = {
+				desc = je_te_political_violence_status
+				trigger = { has_variable = te_ct_threat }
+			}
+		}
+	}
+
+	on_monthly_pulse = {
+		effect = {
+			te_ct_month = yes
+			scope:journal_entry = {
+				set_bar_progress = { name = te_ct_threat_bar value = root.var:te_ct_threat }
+				set_bar_progress = { name = te_ct_fear_bar value = root.var:te_ct_fear }
+				set_bar_progress = { name = te_ct_resent_bar value = root.var:te_ct_resent }
+			}
+		}
+	}
+
+	outcome = {
+		flags = { hidden invalid_outcome }
+		conclusion_desc = je_te_political_violence_invalid_conclusion_desc
+		trigger = {
+			te_ct_on = no
+		}
+		effect = {
+			te_ct_close = yes
+		}
+	}
+
+	weight = 400
+	should_be_pinned_by_default_uninvolved_or_context = yes
+	can_revolution_inherit = yes
+	can_deactivate = no
+	should_update_on_player_command = yes
+}

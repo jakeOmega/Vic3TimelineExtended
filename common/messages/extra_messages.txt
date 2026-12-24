@@ -2956,3 +2956,32 @@ nd_treaty_disarm_verified = {
 	notification_type = feed
 	color = good
 }
+
+# Political violence (docs/systems/mod_systems/counterterrorism.md)
+te_ct_foiled = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = good
+}
+
+te_ct_strike_minor = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = feed
+	color = bad
+}
+
+te_ct_strike_serious = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
+
+te_ct_strike_major = {
+	type = country
+	texture = "gfx/interface/icons/notification_icons/journal.dds"
+	notification_type = toast
+	color = bad
+}
