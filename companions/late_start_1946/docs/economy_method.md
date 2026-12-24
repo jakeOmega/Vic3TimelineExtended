@@ -98,6 +98,14 @@ before a test game: prices should sit near base, and few buildings should lose m
 test game a month in, the big countries' GDP came within a fifth but for Japan's, Canada's, Belgium's and Mexico's, and goods' prices close but for services, which the game had far cheaper. `--no-power --game <every debug.log>` sets it beside a game's first day instead.
 `--apart` shows the markets after India has left Britain's: neither's GDP should fall much.
 
+`--real [GOOD]...` sets each country's part of the world's cars, steel, coal, oil, electricity, ships and grain beside its
+real part in 1946 or 1947, from `data/real_output.csv` (sources in `data/sources/real_output.csv`, estimates marked), and
+lists the widest gaps. On December 24 America made half the world's cars instead of four fifths, and Britain a sixth
+instead of a thirteenth. `solve()` balances each country by itself, and only goods tied to land cross borders, so 51
+countries made cars where ten made nearly all of them. Oil had another cause: a country may leave half of what it promised to
+sell undelivered (`bearable`), and oil sold abroad counts against its real income (`t.output`), so Venezuela pumped a
+quarter of what `data/oil.csv` gives it.
+
 By the owner's experience of games that began in 1836, oil, automobiles, tools, rubber and most mines earn well at this
 stage, farms and food moderately, power little, and steel, engines, textiles, furniture, shipyards and most arms hardly
 at all. A big difference is a warning, not a mistake in itself.
