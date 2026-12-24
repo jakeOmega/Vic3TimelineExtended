@@ -40,6 +40,8 @@ for s in S:
             read += yes_no(r, "is_coastal = yes", f"{k}.coastal")
             read += number(r, "market_access", f"{k}.market_access")
             read += yes_no(r, "has_building = building_port", f"{k}.port")
+            for b in ("port", "iron_mine", "barrack"):
+                read += number(f"{r}.b:building_{b}", "occupancy", f"{k}.{b}_staffed")
         read += number(r, "state_population", f"{k}.population")
 for tag in ("USA", "GBR"):
     for target in ("LUN", "GBR", "USA"):
@@ -54,25 +56,35 @@ read += yes_no(
     "has_building = building_te_spaceport",
     "spaceport",
 )
+read += number(
+    "s:STATE_FLORIDA.region_state:USA.b:building_te_spaceport",
+    "occupancy",
+    "spaceport_staffed",
+)
 out("moon_read", read)
 
 
+CULTURE = {"USA": "yankee", "GBR": "british"}
+
+
 def settle(state, tag, provinces=None):
-    """Hand a Moon state to `tag` with people, a port, a mine and barracks. With `provinces`, make the state first: a
-    save from before the Moon has no country there, so its provinces belong to nobody."""
+    """Hand a Moon state to `tag` with people, a port, a mine, barracks and an army raised there. With `provinces`, make
+    the state first: a save from before the Moon has no country there, so its provinces belong to nobody."""
     take = f"\ts:{state}.region_state:LUN ?= {{ set_state_owner = c:{tag} }}\n"
     if provinces:
         take = f"\ts:{state} = {{ create_state = {{ country = c:{tag} owned_provinces = {{ {provinces} }} }} }}\n"
+    build = "\t\tcreate_building = {{ building = {} level = {} reserves = 1 }}\n"
     return (
-        (
-            take + f"\ts:{state}.region_state:{tag} ?= {{\n"
-            f"\t\tcreate_pop = {{ culture = c:{tag}.culture size = 60000 }}\n"
-            "\t\tcreate_building = { building = building_port level = 2 }\n"
-            "\t\tcreate_building = { building = building_iron_mine level = 3 }\n"
-            "\t\tcreate_building = { building = building_barracks level = 5 }\n\t}\n"
-        )
-        .replace("c:USA.culture", "cu:yankee")
-        .replace("c:GBR.culture", "cu:british")
+        take
+        + f"\ts:{state}.region_state:{tag} ?= {{\n"
+        + f"\t\tcreate_pop = {{ culture = {CULTURE[tag]} size = 60000 }}\n"
+        + build.format("building_port", 2)
+        + build.format("building_iron_mine", 3)
+        + build.format("building_barrack", 5)
+        + "\t}\n"
+        + f"\tc:{tag} ?= {{ create_military_formation = {{ type = army hq_region = sr:region_te_moon "
+        + "combat_unit = { type = unit_type:combat_unit_type_line_infantry "
+        + f"state_region = s:{state} count = 5 }} }} }}\n"
     )
 
 
@@ -103,18 +115,26 @@ if variant:
         "moon_settle_old_save",
         settle(S[0], "USA", land[S[0]]) + settle(S[1], "GBR", land[S[1]]),
     )
-if (
-    variant
-):  # two provinces that face each other across the Imbrium / Serenitatis border
-    text = (variant / "map_data/state_regions/zz_te_moon.txt").read_text(
-        encoding="utf-8-sig"
+    # Any province of either state that is on a front: log it, and send an army of each side to the first one.
+    front = (
+        '\tdebug_log = "TE_MOON ---- front"\n\tremove_global_variable = te_moon_sent\n'
     )
-    city = {
-        m[1]: m[2]
-        for m in re.finditer(r"(STATE_\w+) = \{.*?city = \"(x\w+)\"", text, re.S)
-    }
-    front = f"p:{city[S[1]]}.front"
-    out("moon_front", f"\tc:USA ?= {{ random_scope_army = {{ limit = {{ exists = {front} }} teleport_to_front = {front} }} }}\n"
-        f"\tc:GBR ?= {{ random_scope_army = {{ limit = {{ exists = {front} }} teleport_to_front = {front} }} }}\n"
-        + yes_no(f"p:{city[S[1]]}", f"exists = {front}", "front_at_serenitatis_city")
-        + yes_no("c:USA", "any_scope_war = { any_scope_front = { always = yes } }", "war_has_a_front"))  # fmt: skip
+    for state in (S[1], S[0]):
+        for p in land[state].split():
+            front += (
+                f"\tif = {{\n\t\tlimit = {{ exists = p:{p}.front }}\n"
+                f'\t\tdebug_log = "TE_MOON front_at {state} {p}"\n'
+                "\t\tif = {\n\t\t\tlimit = { NOT = { has_global_variable = te_moon_sent } }\n"
+                "\t\t\tset_global_variable = te_moon_sent\n"
+                + "".join(
+                    f"\t\t\tc:{t} ?= {{ random_scope_army = {{ fully_mobilize_army = yes teleport_to_front = p:{p}.front }} }}\n"
+                    for t in ("USA", "GBR")
+                )
+                + "\t\t}\n\t}\n"
+            )
+    front += yes_no(
+        "c:USA",
+        "any_scope_war = { any_scope_front = { always = yes } }",
+        "war_has_a_front",
+    )
+    out("moon_front", front)

@@ -334,7 +334,9 @@ def build(map_data, game, out):
     row = f"{hx(GULF)};{hx(SEA)};canal_te_moon;-1;{begin[0]};{begin[1]};{stop[0]};{stop[1]};;Moon"
     write(
         out / "map_data/adjacencies.csv",
-        "\n".join([rows[0], row, *rows[1:]]) + "\n",
+        "\n".join(
+            [rows[0], row, *rows[1:]]
+        ),  # a blank last line is an error in the log
         bom=False,
     )
     terrains = read(map_data / "province_terrains.txt").rstrip("\n")
