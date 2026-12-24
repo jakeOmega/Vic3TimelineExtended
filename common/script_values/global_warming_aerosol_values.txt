@@ -148,9 +148,15 @@ gw_aerosol_ceiling = {
 
 # The target this month: the deployers' share of world GDP, in degrees, capped,
 # to the nearest hundredth. Needs this month's counts.
+# With te_geoengineering_politics_on, the deployers' goals decide it
+# (gw_aerosol_goal_values.txt).
 gw_aerosol_target_value = {
 	value = 0
 	if = {
+		limit = { te_geoengineering_politics_on = yes }
+		add = gw_aerosol_goal_target_value
+	}
+	else_if = {
 		limit = {
 			has_global_variable = gw_g_aerosol_gdp
 			has_global_variable = gw_g_gdp_sum

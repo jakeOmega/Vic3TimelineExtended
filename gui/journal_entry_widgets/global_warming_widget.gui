@@ -258,6 +258,46 @@ types global_warming_widget_types
 		tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
 	}
 
+	### One goal of the aerosol haze: a button, or, for the goal in force,
+	### vanilla's selected-tab look (as te_sr_sc_mode_choice). Six to the line
+	### after the label: 126 + 6 x 52 + 6 x 4 = 462.
+	type gw_aerosol_goal_choice = widget {
+		size = { 52 28 }
+		parentanchor = vcenter
+
+		button = {
+			using = default_button_action
+			size = { 100% 100% }
+			block "goal_button" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 48
+				elide = right
+				using = gw_fontsize_row
+				block "goal_label" {}
+			}
+		}
+		icon = {
+			using = selected_tabs
+			size = { 100% 100% }
+			block "goal_selected" {}
+
+			textbox = {
+				parentanchor = center
+				align = center|nobaseline
+				autoresize = yes
+				max_width = 48
+				elide = right
+				using = gw_fontsize_row
+				default_format = "#variable"
+				block "goal_label" {}
+			}
+		}
+	}
+
 	### One policy: its icon, lit while in force and dimmed while not (style
 	### rule 4; hover: in force or not), its name (hover: what it does), a
 	### green check while in force, and exactly one of the Adopt / Repeal
@@ -1294,6 +1334,148 @@ types global_warming_widget_types
 				blockoverride "repeal_action" {
 					gw_repeal_button = {
 						datacontext = "[GetScriptedGui('gw_policy_aerosol_injection_sgui')]"
+					}
+				}
+			}
+
+			### The temperature the haze is flown to hold, under its policy's row and
+			### only while that is in force (te_geoengineering_politics_on). Op 1 to 6
+			### set the goal, op 7 winds the haze down (gw_aerosol_goal_sgui).
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				datacontext = "[GetScriptedGui('gw_aerosol_goal_sgui')]"
+				visible = "[ScriptedGui.IsShown( GuiScope.SetRoot( Country.MakeScope ).End )]"
+				parentanchor = hcenter
+				spacing = 3
+				margin_bottom = 4
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					textbox = {
+						size = { 126 28 }
+						parentanchor = vcenter
+						align = left|nobaseline
+						using = gw_fontsize_row
+						elide = right
+						text = "gw_aerosol_goal_label"
+						tooltip = "gw_aerosol_goal_tt"
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)1' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)1' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)1' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_1"
+						}
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)2' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)2' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)2' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_2"
+						}
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)3' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)3' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)3' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_3"
+						}
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)4' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)4' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)4' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_4"
+						}
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)5' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)5' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)5' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_5"
+						}
+					}
+					gw_aerosol_goal_choice = {
+						blockoverride "goal_button" {
+							visible = "[Not( EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)6' ) )]"
+							enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) )]"
+							onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End )]"
+							tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)6' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
+						}
+						blockoverride "goal_selected" {
+							visible = "[EqualTo_CFixedPoint( Country.MakeScope.ScriptValue('gw_aerosol_goal_shown'), '(CFixedPoint)6' )]"
+							tooltip = "gw_aerosol_goal_in_force_tt"
+						}
+						blockoverride "goal_label" {
+							text = "gw_aerosol_goal_6"
+						}
+					}
+				}
+
+				flowcontainer = {
+					direction = horizontal
+					spacing = 4
+
+					textbox = {
+						size = { 338 28 }
+						parentanchor = vcenter
+						align = left|nobaseline
+						using = gw_fontsize_row
+						elide = right
+						text = "gw_aerosol_state_line"
+						tooltip = "gw_aerosol_state_tt"
+					}
+					button = {
+						using = default_button_action
+						size = { 120 28 }
+						parentanchor = vcenter
+						text = "gw_aerosol_wind_down"
+						enabled = "[And( Country.IsLocalPlayer, ScriptedGui.IsValid( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) )]"
+						onclick = "[ScriptedGui.Execute( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End )]"
+						tooltip = "[SelectLocalization( Country.IsLocalPlayer, Concatenate( ScriptedGui.IsValidTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ), Concatenate( Localize( 'te_tt_break' ), ScriptedGui.ExecuteTooltip( GuiScope.SetRoot( Country.MakeScope ).AddScope( 'op', MakeScopeValue( '(CFixedPoint)7' ) ).End ) ) ), 'gw_btn_not_ours_tt' )]"
 					}
 				}
 			}
