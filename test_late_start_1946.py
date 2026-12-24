@@ -1107,6 +1107,16 @@ class ScriptTest(unittest.TestCase):
         files = [*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]
         cls.text = {f.name: re.sub(r"#.*", "", f.read_text(encoding="utf-8-sig")) for f in files}
 
+    def test_modifiers_given_by_name_exist(self):
+        """A parameter hides the name from the engine's own check: the first Asian events gave one that nobody had made."""
+        def text(root: Path, pattern: str) -> str:
+            return "\n".join(f.read_text(encoding="utf-8-sig") for f in sorted(root.glob(pattern)))
+        made = {name for root in (MOD, MOD.parents[1])
+                for name in re.findall(r"^(\w+) = \{", text(root, "common/static_modifiers/*.txt"), re.M)}
+        given = set(re.findall(r"\bMODIFIER = (\w+)", text(MOD, "events/*.txt") + text(MOD, "common/**/*.txt")))
+        self.assertTrue(given)
+        self.assertEqual(set(), given - made)
+
     def test_geographic_regions_exist(self):
         known = set(json.loads((REPO / "vanilla_parsed" / "localization_english.json").read_text(encoding="utf-8")))
         for path in (REPO / "common" / "geographic_regions").glob("*.txt"):

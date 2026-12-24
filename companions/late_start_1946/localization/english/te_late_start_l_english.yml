@@ -270,3 +270,5 @@
  te_late_start.30.a:0 "Fix it to the dollar and hold it there."
  te_late_start.30.b:0 "Give them the figure. We set our own rate."
  te_late_start.30.c:0 "Our money is our own business. Stay out."
+ ig_approval_very_positive_modifier:0 "Strongly Approves of Policy"
+ ig_approval_very_positive_modifier_desc:0 "This [concept_interest_group] is delighted with the government's recent policy decision."
