@@ -1,6 +1,6 @@
 # Legislature: play-test
 
-The elected chamber (`docs/systems/mod_systems/legislature.md`). It is off: set `te_leg_on` in `common/scripted_triggers/te_legislature_triggers.txt` to `always = yes` first. Nothing here was run in game before merging.
+The elected chamber (`docs/systems/mod_systems/legislature.md`). On since 2026-12-24 (`te_leg_on`). The card was seen in game that day; nothing on this list was.
 
 ## Self-checks
 

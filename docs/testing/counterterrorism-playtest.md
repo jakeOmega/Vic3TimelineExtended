@@ -1,6 +1,6 @@
 # Counterterrorism play-test checklist
 
-What only the game can show of political violence and counterterrorism ([`counterterrorism.md`](../systems/mod_systems/counterterrorism.md)). The system is off: change `te_ct_on` in `common/scripted_triggers/te_ct_triggers.txt` to `always = yes` first. None of it gates a merge. Search `debug.log` for `TE_CT`.
+What only the game can show of political violence and counterterrorism ([`counterterrorism.md`](../systems/mod_systems/counterterrorism.md)). On since 2026-12-24 (`te_ct_on`). None of it gates a merge. Search `debug.log` for `TE_CT`.
 
 ## Self-checks
 

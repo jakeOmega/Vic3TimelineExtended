@@ -46,7 +46,7 @@ Keep `error.log` and `debug.log` of the run. **If it hung, stop here and report.
       --setup nf_prep=$P/nf_prep.txt --setup nf_groups=$P/nf_groups.txt --setup nf_arms=$P/nf_arms.txt --setup nf_case=$P/nf_case.txt \
       --setup nf_queue=$P/nf_queue.txt --setup nf_clear=$P/nf_clear.txt
 
-Without `--save` it makes a new game on the default rules first, so it is two loads. The laptop's old copy
+Without `--save` it makes a new game first, on the rules last used in the lobby (see Results), so it is two loads. The laptop's old copy
 (`te_qa_copy_laptoptrial_20261223`) is one load, but its rules have no contested colonies and no Private Actors.
 On the laptop's 1920x1200 screen `gui-show` clicks beside the console: open those three entries from the journal instead.
 
@@ -110,3 +110,11 @@ Mended after it: a lean of "-0", five "-0.0%" lines on the Nation tab, and a sel
 Not seen, for want of the rules: the colonies' economy, Colony Exports in the budget, Cultural Hegemony, organizations' causes.
 The principle picker did not open (the bloc has no mandate), so the Shareholder Compact is unseen too.
 Global Warming's 194 nations with a Carbon Tax are the AI answering the 3.2 degrees `nf_prep` sets.
+
+**2026-12-24, the second look, `main` at `77cd69e`, a new game.** Drew as they should: both colonies' economy (growth, exports,
+imports, the focus button), the set-all buttons, the exports as budget income, three causes of violence, the hegemony history chart.
+The "-0.0%" lines are gone and `hc_redirect` reads OK. Mended after it: the shares of the political models added up to 104.6%, and the
+specialty picker lacked its eighteenth row (`ch_sp_picker`). Not seen: a Corpocratic row (no country runs that model in 1836, and the
+legend lists only models in use), the Shareholder Compact (no mandate), Launch Capacity on the building.
+**The harness's new game takes the rules last used in the game's lobby, not the defaults:** on the laptop it needs
+`--switch-rule space_race_rule=space_race_colonies_full` for the colonies' economy.

@@ -710,7 +710,7 @@ class PageTest(unittest.TestCase):
         listed = {entry for page in PAGES for entry in page.entries}
         # every entry with an overview root is a page's, but the Map Room: its widget is a row of map picks on a
         # contextless page the map buttons open, not a system's overview (journal_map_modes.md)
-        # nor has Political Violence a page yet: it gets one with its tab when te_ct_on is switched on
+        # nor has Political Violence a page yet: it gets one with a window tab of its own
         # (counterterrorism.md § The Panel)
         self.assertEqual(set(overview) - {"je_te_map_room", "je_te_political_violence"}, listed)
         self.assertIn("je_te_map_room", overview, "the Map Room's exemption is still needed")

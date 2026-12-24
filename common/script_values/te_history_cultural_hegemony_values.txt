@@ -21,7 +21,30 @@ ch_model_hist_last_year = {
 	}
 }
 
-# The census denominator has a floor of 1. Normalize the cached model shares
+# What the sixteen models' pull adds up to, the denominator of their shares
+# (ch_finish_model_bucket). At least 1.
+ch_ideology_raw_total = {
+	value = 0
+	add = global_var:ch_ideology_republican_raw
+	add = global_var:ch_ideology_corporatist_raw
+	add = global_var:ch_ideology_anarchist_raw
+	add = global_var:ch_ideology_other_raw
+	add = global_var:ch_ideology_royalist_absolutist_raw
+	add = global_var:ch_ideology_technocratic_raw
+	add = global_var:ch_ideology_religious_raw
+	add = global_var:ch_ideology_socialist_raw
+	add = global_var:ch_ideology_military_junta_raw
+	add = global_var:ch_ideology_royalist_constitutional_raw
+	add = global_var:ch_ideology_communist_raw
+	add = global_var:ch_ideology_liberal_raw
+	add = global_var:ch_ideology_reactionary_raw
+	add = global_var:ch_ideology_developmentalist_junta_raw
+	add = global_var:ch_ideology_corpocratic_raw
+	add = global_var:ch_ideology_fascist_raw
+	min = 1
+}
+
+# The denominator has a floor of 1. Normalize the cached model shares
 # if that floor binds; a world with no pull has no meaningful distribution.
 ch_model_hist_total_share = {
 	value = 0

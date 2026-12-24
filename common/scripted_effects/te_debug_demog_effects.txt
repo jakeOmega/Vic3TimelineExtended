@@ -475,7 +475,9 @@ te_debug_demog_step3_selfchecks = {
 #   workforce_ratio_scale (the design §1.8's stop rule): before any W (Display only, or the capital's first step under
 #     Full), is the engine's figure the set ratio read as workforce over people (about 0.25 in 1836: the reading the
 #     census's rates in the game's units and W rest on) or as workforce over dependents (about 0.20)? OK names the
-#     first, BROKEN the second.
+#     first, BROKEN the second. Judged only where the figure stands within 0.03 of one of them: a game that opens
+#     later sets a high ratio by its laws while its new pops still hold the default 0.25 (a 2026 start: 0.250 against
+#     0.649 and 0.393, a false BROKEN of 2026-12-24).
 #   workforce_follows_target (§2.1's open fact, the pull's speed): once W has run five census years in a capital and
 #     the census's aim now (te_demog_wf_engine_target) stands at least 0.03 from where the engine's figure stood at the
 #     landing, has the engine covered at least half of that move? (Not W's own move: W lands from the moved lines'
@@ -508,6 +510,10 @@ te_debug_demog_wf_term_checks = {
 			NOT = { has_variable = te_dg_mw }
 			state_population > 10000
 			var:te_dg_wf_engine > 0.01
+			OR = {
+				te_debug_demog_wf_people_gap <= 0.03
+				te_debug_demog_wf_dependents_gap <= 0.03
+			}
 		}
 		set_global_variable = { name = te_demog_selfcheck_wf_scale_done value = yes }
 		if = {
