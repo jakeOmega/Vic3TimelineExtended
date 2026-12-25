@@ -1,0 +1,12 @@
+﻿# The 2026 start's opening briefings, one for each player
+on_game_started_after_lobby = {
+	on_actions = {
+		te_modern_start_briefings
+	}
+}
+
+te_modern_start_briefings = {
+	effect = {
+		te_modern_start_briefings_opening = yes
+	}
+}
