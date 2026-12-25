@@ -6,3 +6,10 @@ te_modern_start_eu_treaties = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	power_bloc_cohesion_add = 60
 }
+
+# On the AI's parliamentary governments until their election, at most two years (te_modern_start_settle_governments).
+# A new coalition brings its own prime minister, and the AI would change most of them in the first weeks
+te_modern_start_settled_government = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_block_government_reform_bool = yes
+}

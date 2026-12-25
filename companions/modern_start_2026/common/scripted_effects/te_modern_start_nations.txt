@@ -9,6 +9,9 @@ te_modern_start_nations_opening = {
 	debug_log = "TE_MODERN_START opening nations"
 	# The game can put another person in the post while it sorts out who governs: data/leaders says who held it
 	te_modern_start_restore_rulers = yes
+	# The AI has none of them abdicate (common/character_interactions)
+	every_country = { ruler ?= { set_variable = te_modern_start_ruler } }
+	te_modern_start_settle_governments = yes
 	if = {
 		limit = {
 			c:USA ?= { ruler ?= { has_template = te_modern_start_USA_donald_trump } }
@@ -25,15 +28,32 @@ te_modern_start_nations_opening = {
 	}
 }
 
-# No scope. Once a game, a month in: prints the rulers and the laws that the game did not keep
+# No scope. Every month: a player who takes over a country may change its government.
+# Once a game, a month in: prints the rulers and the laws that the game did not keep
 te_modern_start_nations_month = {
+	every_country = {
+		limit = {
+			is_player = yes
+			has_modifier = te_modern_start_settled_government
+		}
+		remove_modifier = te_modern_start_settled_government
+	}
 	if = {
 		limit = {
 			NOT = { has_global_variable = te_modern_start_nations_month_done }
 			game_date >= 2026.1.15
 		}
 		set_global_variable = { name = te_modern_start_nations_month_done value = 1 }
+		set_global_variable = { name = te_modern_start_rulers_lost value = 0 }
 		te_modern_start_log_rulers = yes
+		# One or two of 202 may die in a month
+		if = {
+			limit = { global_var:te_modern_start_rulers_lost <= 3 }
+			debug_log = "TE_SELF_CHECK OK modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0]"
+		}
+		else = {
+			debug_log = "TE_SELF_CHECK BROKEN modern_start_rulers_kept lost=[GetGlobalVariable('te_modern_start_rulers_lost').GetValue|0] (more rulers of January 1 are gone than deaths explain: the TE_LATE_START ruler lines name them)"
+		}
 		te_modern_start_log_laws = yes
 	}
 }
