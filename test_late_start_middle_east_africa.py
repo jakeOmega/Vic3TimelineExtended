@@ -1,4 +1,4 @@
-"""The Middle East and Africa from 1946 to 1957 in the 1946 start (companions/late_start_1946, te_meaf46): every event can
+"""The Middle East and Africa from 1946 to 1962 in the 1946 start (companions/late_start_1946, te_meaf46): every event can
 be sent and answered, has its text, and names what exists."""
 import re
 import unittest
@@ -44,7 +44,7 @@ class MiddleEastAfricaTest(unittest.TestCase):
         """`te_meaf46_send` marks event N as sent, and the monthly pulse looks for that mark before it calls it."""
         for number, event in re.findall(r"te_meaf46_send = \{\s*N = (\d+)\s+EVENT = te_meaf46\.(\d+)", self.script):
             self.assertEqual(number, event)
-            if number != "84":  # sent as the emergency ends, which happens once
+            if number not in ("84", "127"):  # sent as Kenya's emergency or Algeria's war ends, which happens once
                 self.assertIn(f"NOT = {{ has_global_variable = te_meaf46_sent_{number} }}", self.script, number)
 
     def test_every_effect_and_trigger_called_exists_and_gets_its_arguments(self):
@@ -98,7 +98,7 @@ class MiddleEastAfricaTest(unittest.TestCase):
             self.assertIn(default[0], free, name)
 
     def test_history_is_the_likeliest_answer_and_not_the_only_one(self):
-        """The AI's bases, without what the game's state adds. In .6, .11, .51, .85 and .95 no answer has half of them."""
+        """The AI's bases, without what the game's state adds. In .6, .11, .51, .85, .95 and .127 no answer has half of them."""
         for name, event in self.visible.items():
             bases = [int(re.search(r"ai_chance = \{\s*base = (\d+)", o)[1]) for o in options(event)]
             self.assertTrue(all(base >= 1 for base in bases), name)
@@ -109,6 +109,28 @@ class MiddleEastAfricaTest(unittest.TestCase):
         self.assertIn("te_meaf46_waits = yes", waits)
         for tag in ("SUD", "GHA", "MOR", "TUN"):
             self.assertIn(f"c:{tag}", self.triggers["te_meaf46_waits"])
+
+    def test_the_main_mods_wars_of_independence_wait(self):
+        """Without the hook Algeria could rise a second time, under the main mod's rules, beside the war told here."""
+        hook = "te_state_awaits_scripted_settlement"
+        ours = blocks(read(MOD / "common/scripted_triggers/te_start_date_triggers.txt"))[hook]
+        self.assertIn("te_meaf46_state_waits = yes", ours)
+        self.assertIn("te_meaf46_is_algeria = yes", self.triggers["te_meaf46_state_waits"])
+        self.assertIn("always = no", blocks(read(REPO / "common/scripted_triggers/te_start_date_triggers.txt"))[hook])
+        wars = blocks(read(REPO / "common/scripted_triggers/decolonization_war_triggers.txt"))
+        for name in ("decol_iw_can_declare", "decol_wave_candidate"):
+            self.assertIn(f"{hook} = no", wars[name])
+        events = blocks(read(REPO / "events/decolonization_events.txt"))
+        for name in ("decolonization_events.9", "decolonization_events.13"):
+            self.assertEqual(2, events[name].count(f"{hook} = no"), f"{name}: its trigger and its pick")
+
+    def test_algerias_war_ends_before_the_land_changes_hands(self):
+        """The states' modifier is taken off, and a divided Algeria is told apart by the result, so the result comes first."""
+        for name in ("te_meaf46_algeria_leaves", "te_meaf46_algeria_divided", "te_meaf46_algeria_home_rule"):
+            effect = self.effects[name]
+            self.assertLess(effect.index("te_meaf46_end_algeria"), effect.index("te_meaf46_found_algeria"), name)
+        for modifier in ("te_meaf46_war_without_a_name", "te_meaf46_called_up"):
+            self.assertIn(f"NAME = {modifier}", self.effects["te_meaf46_end_algeria"])
 
     def test_the_war_is_made_a_war_the_next_day(self):
         """A play that script opens in a running game stays a play: te_late_start.32 has the same remedy."""
