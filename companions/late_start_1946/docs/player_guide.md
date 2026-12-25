@@ -203,6 +203,7 @@ World After the War. China's two are listed with the international situations.
 | [Beside the Canal](#beside-the-canal) | Egypt, Britain | October 1951 |
 | [The Two Protectorates](#the-two-protectorates) | France, Morocco, Tunisia | Early 1952 |
 | [The Emergency in Kenya](#the-emergency-in-kenya) | Britain | October 1952 |
+| [The War in Algeria](#the-war-in-algeria) | France | November 1954 |
 
 ### Two Powers
 
@@ -514,6 +515,26 @@ brigades.
 Once a year you can Offer an Amnesty, for 5 less, or Send Another Battalion, for 6
 less.
 
+### The War in Algeria
+
+If the election of 1948 is rigged, or Algeria gets no assembly at all, the FLN rises in
+November 1954. After honest elections its deputies ask for home rule instead, and there is
+only a war if you refuse.
+
+Two bars run through it. The FLN's strength starts between 12 and 20 and grows by about a
+point a month, faster with camps in Tunisia and Morocco or rifles from Egypt, and slower
+with reforms, conscripts or a fence along the frontier. At 0 you have won. At 95 the
+countryside is lost. France's patience starts at 100, or 85 if the war in Indochina is
+still on, and only falls: faster while the FLN is strong or conscripts serve.
+
+With patience at 50 or less in May 1958, or at 25 or less from June 1956, the generals in
+Algiers turn against Paris, and you can call de Gaulle back. At 5 talks begin. They also
+begin in 1962 if you have promised the Algerians the choice.
+
+Once a year you can Offer the Peace of the Braves, for 5 less strength, or Launch a Sweep,
+for 8 less strength and 4 less patience. After a year of war you can Send for the FLN and
+talk at once. If the war ends in independence, most of the settlers leave for France.
+
 ## Country by country
 
 Each table lists the main events a country is asked about, in order, with the month they
@@ -682,14 +703,22 @@ government.
 | May 1947 | A Vote of Confidence | Whether to dismiss the Communist ministers |
 | Eighteen months into the war | The Emperor Abroad | A State of Vietnam, a conference, or neither |
 | Fourth year of the war | The Dirty War | A conference, one more plan, or Saigon's own army |
+| September 1947 | The Statute of Algeria | Who votes for Algeria's assembly |
+| April 1948 | An Algerian Election | Whether to rig it |
 | April 1949 | An Invitation to Washington | Whether to join NATO |
 | May 1950 | An Authority for Coal and Steel | Whether to pool coal and steel with Germany |
 | Spring 1951 | A Treaty Without a Text | What kind of pool to sign |
 | December 1951 | A Note for the Bey | Home rule for Tunisia, or a refusal |
 | August 1953 | The Pasha's Petition | Whether to exile the Sultan of Morocco |
 | July 1954 | A Flight to Carthage | Home rule, troops or freedom for Tunisia, if you refused before |
+| November 1954 | All Saints' Day, or The Deputies from Algiers | A war in Algeria, or an offer of home rule |
 | Late 1954 | Germans in Uniform | Whether West Germany may join NATO |
+| February 1956 | Tomatoes in Algiers | Whether to send conscripts to Algeria |
 | March 1956 | Two Protectorates | Freedom for Morocco and Tunisia, a delay, or neither |
+| January 1957 | The Casbah | Paratroops, police or a truce in Algiers |
+| May 1958 | The Balcony in Algiers | De Gaulle, the parliament, the generals, or leave Algeria |
+| September 1959 | Three Choices | Whether the Algerians may choose |
+| March 1962 | Évian | Independence, a division, or more war |
 
 If you answer "never" to Germans in Uniform, West Germany stays out of NATO.
 
@@ -845,6 +874,8 @@ France. These are the ones African governments answer.
 | South Africa | June 1952 | Europeans Only | How to answer the Defiance Campaign |
 | Libya | After independence | Two Capitals and a King | A federation, one kingdom, or a republic |
 | Tunisia | June 1955 | The Boat from Marseille | Who leads home rule |
+| Tunisia, Morocco | Spring 1956, once independent | Guests with Rifles | Whether the FLN gets camps on your soil |
+| Algeria | After independence by agreement | Enough | Who governs |
 | The Sudan | December 1955 | Neither the One nor the Other | Independence, union with Egypt, or a dominion |
 
 The National Party wins in 1948 about 65 times in 100 if Smuts stands by Judge
@@ -939,6 +970,9 @@ about that country is still to come.
 A war, the United Nations or a player can still free any of them sooner. For
 Transjordan, the Philippines, Burma and Ceylon the wait ends in 1955 at the latest, for
 the Sudan and the Gold Coast in 1958, and for Morocco and Tunisia in 1959.
+
+Algeria, Kenya, the Gold Coast and Libya don't start a war of independence by the main
+mod's rules while their own events are still to come.
 
 ### Never
 
