@@ -189,7 +189,7 @@ te_io_st_need = {
 				add = -60
 			}
 			else_if = {
-				limit = { te_io_threat = yes }
+				limit = { te_io_threat_to_others = yes }
 				add = 20
 			}
 		}
@@ -338,6 +338,11 @@ te_io_opinion = {
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 2 }
 		add = te_io_deepen_view
+		# A closer charter takes authority, 25 a seat.
+		if = {
+			limit = { authority < 0 }
+			add = -60
+		}
 	}
 	else_if = {
 		limit = { scope:te_io_o.var:te_io_mt = 3 }

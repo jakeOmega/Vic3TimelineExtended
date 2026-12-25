@@ -347,6 +347,8 @@ ce_invest_pool_inject = {
 		# Don't inject when treasury is tight
 		if = { limit = { gold_reserves < 50000 } add = -50 }
 		if = { limit = { in_default = yes } add = -100 }
+		# Nor into debt: a click moves a share of GDP, not a fixed sum
+		if = { limit = { gold_reserves < ce_pool_transfer_amount } multiply = 0 }
 	}
 	possible = { banking_possible_ce_invest_pool_inject = yes }
 	effect = { banking_effect_ce_invest_pool_inject = yes }

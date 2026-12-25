@@ -68,6 +68,7 @@ The companion (`companions/late_start_1946`) has a "Price and Credit Controls" m
 
 Set `te_prc_on` to `always = yes`. In the same change:
 
+- take `shown_in_encyclopedia = no` off its two concepts (`test_hidden_while_off.py` asks for it);
 - a paragraph in the player guide's banking chapter after "Inflation and price bands" (draft below);
 - the text of `banking_dash_mon_band_tt` and `concept_banking_inflation`, which say that inflation sets the price band; the text of Organized Crime's "Banned goods", which then counts controls; and `WW_WARTIME_RATIONING_BUTTON_DESC` and `WW_STOP_WARTIME_RATIONING_BUTTON_DESC`, since ending it leaves Price Ceilings. They were left alone because editing an English line drops its translations;
 - translations, and a game with `docs/testing/price-controls-playtest.md`. Consider a game rule.
