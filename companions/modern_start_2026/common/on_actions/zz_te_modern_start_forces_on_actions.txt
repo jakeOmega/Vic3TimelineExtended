@@ -1,0 +1,19 @@
+﻿# The 2026 start: the check of the nuclear arsenals, once, in April 2026
+on_monthly_pulse = {
+	on_actions = {
+		te_modern_start_forces_month
+	}
+}
+
+te_modern_start_forces_month = {
+	effect = {
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_forces_checked }
+				game_date >= 2026.4.1
+			}
+			set_global_variable = te_modern_start_forces_checked
+			te_modern_start_forces_check = yes
+		}
+	}
+}

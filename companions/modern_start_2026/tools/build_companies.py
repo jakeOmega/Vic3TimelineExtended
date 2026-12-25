@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give the countries of 1946 the companies in data/companies.csv. The method is in docs/companies_method.md.
+"""Give the countries of 2026 the companies in data/companies.csv. The method is in docs/companies_method.md.
 
     build_companies.py              hand the companies their buildings, in the building files as build_economy.py wrote them
     build_companies.py --check      list what is wrong in the table, and in the game files if they have companies
@@ -40,9 +40,10 @@ ABROAD = True               # False if a test game shows that a company can't ow
 STATUSES = {"pick", "no", "blocked", "abroad"}
 # What the start leaves to the state in every country, so that no company gets it
 PUBLIC = {"government_administration", "university", "railway", "port", "construction_sector", "grid_transfer_station"}
-# country_max_companies_add of the technologies and laws a country of 1946 can have
+# country_max_companies_add of the technologies and laws a country of 2026 can have
 SLOTS = {"corporate_charters": 1, "joint_stock_companies": 1, "investment_banks": 1, "corporate_management": 1,
-         "macroeconomics": 1, "marketing_research": 1, "law_technocracy": 1, "law_trust_busting": 1}
+         "macroeconomics": 1, "marketing_research": 1, "television_broadcasting": 1, "video_games": 1, "digital_entertainment": 1,
+         "law_technocracy": 1, "law_trust_busting": 1}
 
 
 @dataclass
@@ -153,7 +154,7 @@ def problems() -> list[str]:
             continue
         if c.country not in held.get(c.state, ()):
             found.append(f"{where}: {c.country} does not hold {c.state}")
-        if not re.fullmatch(r"\d{4}\.\d{1,2}\.\d{1,2}", c.founded) or int(c.founded[:4]) > 1945:
+        if not re.fullmatch(r"\d{4}\.\d{1,2}\.\d{1,2}", c.founded) or int(c.founded[:4]) > 2025:
             found.append(f"{where}: founded {c.founded or 'never'}")
         if c.score < FLOOR:
             found.append(f"{where}: scores {c.score}, under {FLOOR}")
@@ -216,10 +217,11 @@ def places_in(text: str) -> list[Place]:
 
 
 def needed() -> Counter:
-    """{(country, building): the levels it needs for the companies that own nothing else to stay open}."""
+    """{(country, building): the levels it needs for the companies that own nothing else to stay open}. Not for
+    oil: a country pumps what data/oil.csv says, and five rigs can be more than that."""
     found = Counter()
     for c in picks():
-        if len(c.holdings) == 1 and c.holdings[0][0] == c.country:
+        if len(c.holdings) == 1 and c.holdings[0][0] == c.country and c.holdings[0][1] != "oil_rig":
             found[c.holdings[0][:2]] += LEAST
     return found
 
@@ -309,7 +311,7 @@ def checks(of: dict[str, list[Company]], seated: list[Company], alone: list[tupl
         return f"c:{tag} ?= {{ " + " ".join(f"has_company = company_type:company_{c.type}" for c in listed) + " }"
     gone = [f"""\t\tif = {{
 \t\t\tlimit = {{ NOT = {{ {held(tag, [c])} }} }}
-\t\t\tdebug_log = "TE_LATE_START company gone: {tag} company_{c.type}"
+\t\t\tdebug_log = "TE_MODERN_START company gone: {tag} company_{c.type}"
 \t\t}}""" for tag, listed in of.items() for c in listed]
     abroad = sorted({(c.country, tag, b) for c in seated for tag, b in c.levels if tag != c.country})
     owns = {(home, tag, b): f"c:{tag} ?= {{ any_scope_building = {{ is_building_type = building_{b} "
@@ -323,35 +325,35 @@ def checks(of: dict[str, list[Company]], seated: list[Company], alone: list[tupl
 \t\t\t\t\t}}
 \t\t\t\t}}
 \t\t\t}}
-\t\t\tdebug_log = "TE_LATE_START company at home: {home} owns the {b} of {state}"
+\t\t\tdebug_log = "TE_MODERN_START company at home: {home} owns the {b} of {state}"
 \t\t}}
 \t\telse = {{
-\t\t\tdebug_log = "TE_LATE_START company at home: {home} owns NO {b} of {state}"
+\t\t\tdebug_log = "TE_MODERN_START company at home: {home} owns NO {b} of {state}"
 \t\t}}""" for home, state, b in alone[-1:]]
     lands = [f"""\t\tif = {{
 \t\t\tlimit = {{ {test} }}
-\t\t\tdebug_log = "TE_LATE_START company abroad: {home} owns {b} of {tag}{'' if foreign(home, tag) else ' (subject)'}"
+\t\t\tdebug_log = "TE_MODERN_START company abroad: {home} owns {b} of {tag}{'' if foreign(home, tag) else ' (subject)'}"
 \t\t}}
 \t\telse = {{
-\t\t\tdebug_log = "TE_LATE_START company abroad: {home} owns NO {b} of {tag}{'' if foreign(home, tag) else ' (subject)'}"
+\t\t\tdebug_log = "TE_MODERN_START company abroad: {home} owns NO {b} of {tag}{'' if foreign(home, tag) else ' (subject)'}"
 \t\t}}""" for (home, tag, b), test in owns.items()]
     tests = [test for (home, tag, _), test in owns.items() if foreign(home, tag)]
     verdict = [
         "\t\tif = {", "\t\t\tlimit = {", *(f"\t\t\t\t{test}" for test in tests), "\t\t\t}",
-        '\t\t\tdebug_log = "TE_SELF_CHECK OK late_start_companies_abroad date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}",
+        '\t\t\tdebug_log = "TE_SELF_CHECK OK modern_start_companies_abroad date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}",
         "\t\telse = {",
-        '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN late_start_companies_abroad (a company of one country owns nothing in another '
-        'that is not its subject: see the TE_LATE_START lines above. If the one about a company at home says NO too, the check is wrong; '
+        '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN modern_start_companies_abroad (a company of one country owns nothing in another '
+        'that is not its subject: see the TE_MODERN_START lines above. If the one about a company at home says NO too, the check is wrong; '
         'if not, set ABROAD = False in build_companies.py and run build_economy.py) date=[TimeKeeper.GetCurrentDate.GetString]"',
         "\t\t}"] if tests else []
     return "\n".join([
         STAMP, "on_monthly_pulse = {", "\ton_actions = {", "\t\tte_modern_start_selfcheck_companies", "\t}", "}", "",
-        "te_modern_start_selfcheck_companies = {", "\ttrigger = {", "\t\tOR = {", "\t\t\tgame_date < 1946.2.15",
-        "\t\t\tAND = { game_date >= 1947.1.1 game_date < 1947.2.1 }", "\t\t}", "\t}", "\teffect = {", *gone,
+        "te_modern_start_selfcheck_companies = {", "\ttrigger = {", "\t\tOR = {", "\t\t\tgame_date < 2026.2.15",
+        "\t\t\tAND = { game_date >= 2027.1.1 game_date < 2027.2.1 }", "\t\t}", "\t}", "\teffect = {", *gone,
         "\t\tif = {", "\t\t\tlimit = {", *(f"\t\t\t\t{held(tag, listed)}" for tag, listed in of.items()), "\t\t\t}",
-        '\t\t\tdebug_log = "TE_SELF_CHECK OK late_start_companies date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}",
+        '\t\t\tdebug_log = "TE_SELF_CHECK OK modern_start_companies date=[TimeKeeper.GetCurrentDate.GetString]"', "\t\t}",
         "\t\telse = {",
-        '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN late_start_companies (the companies named in the TE_LATE_START lines above were '
+        '\t\t\tdebug_log = "TE_SELF_CHECK BROKEN modern_start_companies (the companies named in the TE_MODERN_START lines above were '
         'not founded, or the game closed them for owning too little) date=[TimeKeeper.GetCurrentDate.GetString]"',
         "\t\t}", *control, *lands, *verdict, "\t}", "}", ""])
 

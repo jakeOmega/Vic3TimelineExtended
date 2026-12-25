@@ -1,61 +1,84 @@
 tag,kbd,sources,note
-USA,13600,,"Crude oil in 2025, from memory, to be checked"
-ARA,9500,,"Crude oil in 2025, from memory, to be checked"
-RUS,9100,,"Crude oil in 2025, from memory, to be checked"
-CAN,4900,,"Crude oil in 2025, from memory, to be checked"
-IRQ,4100,,"Crude oil in 2025, from memory, to be checked"
-CHI,4300,,"Crude oil in 2025, from memory, to be checked"
-PER,3300,,"Crude oil in 2025, from memory, to be checked"
-ABU,3600,,"Crude oil in 2025, from memory, to be checked"
-BRZ,3700,,"Crude oil in 2025, from memory, to be checked"
-KUW,2550,,"Crude oil in 2025, from memory, to be checked"
-KAZ,1900,,"Crude oil in 2025, from memory, to be checked"
-NOR,1750,,"Crude oil in 2025, from memory, to be checked"
-MEX,1450,,"Crude oil in 2025, from memory, to be checked"
-NIG,1500,,"Crude oil in 2025, from memory, to be checked"
-LBE,1100,,"Crude oil in 2025, from memory, to be checked"
-LBY,250,,"Crude oil in 2025, from memory, to be checked"
-ALD,950,,"Crude oil in 2025, from memory, to be checked"
-AGO,1050,,"Crude oil in 2025, from memory, to be checked"
-OMA,780,,"Crude oil in 2025, from memory, to be checked"
-COG,250,,"Crude oil in 2025, from memory, to be checked"
-VNZ,950,,"Crude oil in 2025, from memory, to be checked"
-CLM,750,,"Crude oil in 2025, from memory, to be checked"
-GBR,560,,"Crude oil in 2025, from memory, to be checked"
-QTR,600,,"Crude oil in 2025, from memory, to be checked"
-ARG,800,,"Crude oil in 2025, from memory, to be checked"
-GUY,700,,"Crude oil in 2025, from memory, to be checked"
-AZB,460,,"Crude oil in 2025, from memory, to be checked"
-IDN,580,,"Crude oil in 2025, from memory, to be checked"
-EGY,490,,"Crude oil in 2025, from memory, to be checked"
-MLY,350,,"Crude oil in 2025, from memory, to be checked"
-BHT,560,,"Crude oil in 2025, from memory, to be checked"
-ECU,440,,"Crude oil in 2025, from memory, to be checked"
-AST,280,,"Crude oil in 2025, from memory, to be checked"
-GAB,220,,"Crude oil in 2025, from memory, to be checked"
-VNM,160,,"Crude oil in 2025, from memory, to be checked"
-SDS,120,,"Crude oil in 2025, from memory, to be checked"
-GNQ,60,,"Crude oil in 2025, from memory, to be checked"
-TCD,130,,"Crude oil in 2025, from memory, to be checked"
-GHA,150,,"Crude oil in 2025, from memory, to be checked"
-TRC,180,,"Crude oil in 2025, from memory, to be checked"
-TUR,130,,"Crude oil in 2025, from memory, to be checked"
-SYE,20,,"Crude oil in 2025, from memory, to be checked"
-YEM,10,,"Crude oil in 2025, from memory, to be checked"
-SIA,180,,"Crude oil in 2025, from memory, to be checked"
-BRU,80,,"Crude oil in 2025, from memory, to be checked"
-DEN,60,,"Crude oil in 2025, from memory, to be checked"
-ITA,80,,"Crude oil in 2025, from memory, to be checked"
-ROM,55,,"Crude oil in 2025, from memory, to be checked"
-PEU,40,,"Crude oil in 2025, from memory, to be checked"
-TTO,50,,"Crude oil in 2025, from memory, to be checked"
-BHN,180,,"Crude oil in 2025, from memory, to be checked"
-SEN,100,,"Crude oil in 2025, from memory, to be checked"
-NER,90,,"Crude oil in 2025, from memory, to be checked"
-CIV,60,,"Crude oil in 2025, from memory, to be checked"
-PAK,60,,"Crude oil in 2025, from memory, to be checked"
-CUB,30,,"Crude oil in 2025, from memory, to be checked"
-UZB,40,,"Crude oil in 2025, from memory, to be checked"
-UKR,30,,"Crude oil in 2025, from memory, to be checked"
-BYE,35,,"Crude oil in 2025, from memory, to be checked"
-BOL,15,,"Crude oil in 2025, from memory, to be checked"
+USA,13662,eia_crude_2025,
+RUS,9885,eia_crude_2025,"The Energy Institute gives 10,161"
+ARA,9549,eia_crude_2025,
+CAN,4964,eia_crude_2025,
+IRQ,4388,eia_crude_2025,
+CHI,4325,eia_crude_2025,
+PER,4051,eia_crude_2025,
+ABU,3771,eia_crude_2025,
+BRZ,3769,eia_crude_2025,
+KUW,2584,eia_crude_2025,
+KAZ,2047,eia_crude_2025,"January 2026 was far lower (1,280), a month of outages, so the year's average stands"
+MEX,1939,eia_crude_2025,
+NOR,1858,eia_crude_2025,
+NIG,1605,eia_crude_2025,
+QTR,1297,eia_crude_2025,
+ALD,1143,eia_crude_2025,
+LBE,1110,eia_crude_2025,"Libya's 1,363, split four to one as most fields and ports lie in the east. The shares are an estimate"
+AGO,1031,eia_crude_2025,
+OMA,1002,eia_crude_2025,
+VNZ,973,eia_crude_2025,"Before the American raid of January 3, 2026"
+ARG,794,eia_crude_2025,
+GUY,747,eia_crude_2025,
+CLM,746,eia_crude_2025,
+GBR,616,eia_crude_2025,
+IDN,582,eia_crude_2025,
+BHT,581,eia_crude_2025,
+AZB,571,eia_crude_2025,
+MLY,513,eia_crude_2025,
+EGY,505,eia_crude_2025,
+ECU,441,eia_crude_2025,
+LBY,253,eia_crude_2025,"Libya's 1,363, split four to one as most fields and ports lie in the east. The shares are an estimate"
+AST,246,eia_crude_2025,
+COG,241,eia_crude_2025,
+GAB,239,eia_crude_2025,
+TRC,191,eia_crude_2025,
+GHA,183,eia_crude_2025,
+BHN,176,eia_crude_2025,
+VNM,165,eia_crude_2025,
+SIA,162,eia_crude_2025,
+TCD,126,eia_crude_2025,
+TUR,125,eia_crude_2025,
+SDS,113,eia_crude_2025,
+BRU,101,eia_crude_2025,
+NER,101,eia_crude_2025,
+SEN,100,eia_crude_2025,
+ITA,84,eia_crude_2025,
+GNQ,76,eia_crude_2025,
+DEN,72,eia_crude_2025,
+SDF,65,eia_crude_2025;omar_2026,Syria's 75: the SDF held the fields of Hasakah and east of the Euphrates until January 2026. The shares are an estimate
+CMR,59,eia_crude_2025,
+PAK,58,eia_crude_2025,
+CIV,55,eia_crude_2025,
+ROM,52,eia_crude_2025,
+TTO,51,eia_crude_2025,
+PEU,44,eia_crude_2025,
+GER,32,eia_crude_2025,
+PPU,32,eia_crude_2025,
+UKR,31,eia_crude_2025,
+RSF,30,eia_crude_2025;heglig_2025,"All of Sudan's 30: the RSF took Heglig, the last big field, on December 8, 2025"
+UZB,30,eia_crude_2025,
+BYE,26,eia_crude_2025,
+CUB,25,eia_crude_2025,
+TUN,25,eia_crude_2025,
+HUN,23,eia_crude_2025,
+NET,21,eia_crude_2025,
+ISR,20,eia_crude_2025,
+BOL,18,eia_crude_2025,
+POL,17,eia_crude_2025,
+KON,16,eia_crude_2025,
+MGL,14,eia_crude_2025,
+ALB,12,eia_crude_2025,
+SRN,12,eia_crude_2025,
+SER,11,eia_crude_2025,
+FRA,10,eia_crude_2025,
+SYR,10,eia_crude_2025;omar_2026,Syria's 75: the SDF held the fields of Hasakah and east of the Euphrates until January 2026. The shares are an estimate
+YEM,10,eia_crude_2025,"Yemen's 15, from Marib, Shabwa and Hadramawt. The shares are an estimate"
+AUS,9,eia_crude_2025,
+CRO,9,eia_crude_2025,
+NZL,8,eia_crude_2025,
+BUR,6,eia_crude_2025,
+KYR,6,eia_crude_2025,
+GUA,5,eia_crude_2025,
+SYE,5,eia_crude_2025,"Yemen's 15, from Marib, Shabwa and Hadramawt. The shares are an estimate"

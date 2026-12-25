@@ -4662,132 +4662,132 @@ te_modern_start_log_laws = {
 te_modern_start_log_barracks = {
 	s:STATE_PYONGYANG.region_state:NKO ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 141 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK NKO PYONGYANG 141"
+			limit = { has_building = building_barrack b:building_barrack.level = 151 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK NKO PYONGYANG 151"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 141 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over NKO PYONGYANG 141"
+			limit = { has_building = building_barrack b:building_barrack.level > 151 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over NKO PYONGYANG 151"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under NKO PYONGYANG 141"
+			debug_log = "TE_LATE_START barracks $WHEN$ under NKO PYONGYANG 151"
 		}
 	}
 	s:STATE_SARIWON.region_state:NKO ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 71 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK NKO SARIWON 71"
+			limit = { has_building = building_barrack b:building_barrack.level = 75 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK NKO SARIWON 75"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 71 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over NKO SARIWON 71"
+			limit = { has_building = building_barrack b:building_barrack.level > 75 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over NKO SARIWON 75"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under NKO SARIWON 71"
-		}
-	}
-	s:STATE_PUNJAB.region_state:PAK ?= {
-		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 68 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK PAK PUNJAB 68"
-		}
-		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 68 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over PAK PUNJAB 68"
-		}
-		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under PAK PUNJAB 68"
-		}
-	}
-	s:STATE_KIEV.region_state:UKR ?= {
-		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 47 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK UKR KIEV 47"
-		}
-		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 47 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over UKR KIEV 47"
-		}
-		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under UKR KIEV 47"
-		}
-	}
-	s:STATE_LOWER_EGYPT.region_state:EGY ?= {
-		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 45 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK EGY LOWER_EGYPT 45"
-		}
-		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 45 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over EGY LOWER_EGYPT 45"
-		}
-		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under EGY LOWER_EGYPT 45"
+			debug_log = "TE_LATE_START barracks $WHEN$ under NKO SARIWON 75"
 		}
 	}
 	s:STATE_YEMEN.region_state:HOU ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 40 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK HOU YEMEN 40"
+			limit = { has_building = building_barrack b:building_barrack.level = 70 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK HOU YEMEN 70"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 40 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over HOU YEMEN 40"
+			limit = { has_building = building_barrack b:building_barrack.level > 70 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over HOU YEMEN 70"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under HOU YEMEN 40"
+			debug_log = "TE_LATE_START barracks $WHEN$ under HOU YEMEN 70"
 		}
 	}
-	s:STATE_YANGHO.region_state:SKO ?= {
+	s:STATE_PUNJAB.region_state:PAK ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 40 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK SKO YANGHO 40"
+			limit = { has_building = building_barrack b:building_barrack.level = 69 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK PAK PUNJAB 69"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 40 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over SKO YANGHO 40"
+			limit = { has_building = building_barrack b:building_barrack.level > 69 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over PAK PUNJAB 69"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under SKO YANGHO 40"
+			debug_log = "TE_LATE_START barracks $WHEN$ under PAK PUNJAB 69"
 		}
 	}
-	s:STATE_TONKIN.region_state:VNM ?= {
+	s:STATE_CEYLON.region_state:CEY ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 38 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK VNM TONKIN 38"
+			limit = { has_building = building_barrack b:building_barrack.level = 52 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CEY CEYLON 52"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 38 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over VNM TONKIN 38"
+			limit = { has_building = building_barrack b:building_barrack.level > 52 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over CEY CEYLON 52"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under VNM TONKIN 38"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CEY CEYLON 52"
+		}
+	}
+	s:STATE_KIEV.region_state:UKR ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 50 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK UKR KIEV 50"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 50 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over UKR KIEV 50"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks $WHEN$ under UKR KIEV 50"
+		}
+	}
+	s:STATE_LOWER_EGYPT.region_state:EGY ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 46 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK EGY LOWER_EGYPT 46"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 46 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over EGY LOWER_EGYPT 46"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks $WHEN$ under EGY LOWER_EGYPT 46"
+		}
+	}
+	s:STATE_AMHARA.region_state:ETH ?= {
+		if = {
+			limit = { has_building = building_barrack b:building_barrack.level = 39 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK ETH AMHARA 39"
+		}
+		else_if = {
+			limit = { has_building = building_barrack b:building_barrack.level > 39 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over ETH AMHARA 39"
+		}
+		else = {
+			debug_log = "TE_LATE_START barracks $WHEN$ under ETH AMHARA 39"
 		}
 	}
 	s:STATE_SHANDONG.region_state:CHI ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 37 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI SHANDONG 37"
+			limit = { has_building = building_barrack b:building_barrack.level = 38 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK CHI SHANDONG 38"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 37 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over CHI SHANDONG 37"
+			limit = { has_building = building_barrack b:building_barrack.level > 38 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over CHI SHANDONG 38"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under CHI SHANDONG 37"
+			debug_log = "TE_LATE_START barracks $WHEN$ under CHI SHANDONG 38"
 		}
 	}
-	s:STATE_NEW_YORK.region_state:USA ?= {
+	s:STATE_YANGHO.region_state:SKO ?= {
 		if = {
-			limit = { has_building = building_barrack b:building_barrack.level = 37 }
-			debug_log = "TE_LATE_START barracks $WHEN$ OK USA NEW_YORK 37"
+			limit = { has_building = building_barrack b:building_barrack.level = 38 }
+			debug_log = "TE_LATE_START barracks $WHEN$ OK SKO YANGHO 38"
 		}
 		else_if = {
-			limit = { has_building = building_barrack b:building_barrack.level > 37 }
-			debug_log = "TE_LATE_START barracks $WHEN$ over USA NEW_YORK 37"
+			limit = { has_building = building_barrack b:building_barrack.level > 38 }
+			debug_log = "TE_LATE_START barracks $WHEN$ over SKO YANGHO 38"
 		}
 		else = {
-			debug_log = "TE_LATE_START barracks $WHEN$ under USA NEW_YORK 37"
+			debug_log = "TE_LATE_START barracks $WHEN$ under SKO YANGHO 38"
 		}
 	}
 }

@@ -1,0 +1,72 @@
+"""companions/modern_start_2026: the UN, climate, space and the other systems fit their tables and the main mod."""
+import re
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent
+MOD = REPO / "companions" / "modern_start_2026"
+TOOL = MOD / "tools" / "build_systems.py"
+
+
+def read(path):
+    return path.read_text(encoding="utf-8-sig")
+
+
+def block(text, name):
+    """The body of a top-level `name = { }`."""
+    return re.search(rf"^{name} = {{$(.*?)^}}", text, re.M | re.S)[1]
+
+
+class ModernStartSystemsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.records = read(MOD / "common/scripted_effects/te_modern_start_systems_records.txt")
+        cls.effects = read(MOD / "common/scripted_effects/te_modern_start_systems.txt")
+
+    def test_written_files_match_the_tables(self):
+        run = subprocess.run([sys.executable, str(TOOL), "--check"], capture_output=True, text=True, timeout=60)
+        self.assertEqual(0, run.returncode, run.stdout + run.stderr)
+
+    def test_conventions_are_the_main_mods(self):
+        ratified = block(read(REPO / "common/scripted_effects/un_vote_effects.txt"), "un_apply_ratified_conventions")
+        known = set(re.findall(r"has_global_variable = (un_agency_\w+)\s+NOT = { has_variable = (un_\w+_modifier_on) }", ratified))
+        ours = set(re.findall(r"set_global_variable = (un_agency_\w+)\n(?:(?!set_global_variable).)*?set_variable = (un_\w+_modifier_on)",
+                              self.records, re.S))
+        self.assertEqual(14, len(ours))
+        self.assertLessEqual(ours, known)
+
+    def test_permanent_members_belong(self):
+        five = set(re.findall(r"c:(\w+) \?= {\s*(?:set_variable = un_headquarters_modifier_on\s*)?te_modern_start_permanent_seat", self.effects))
+        self.assertEqual({"USA", "RUS", "CHI", "GBR", "FRA"}, five)
+        outside = block(self.records, "te_modern_start_un_records").split("set_variable = un_member_modifier_on")[0]
+        self.assertFalse(five & set(re.findall(r"c:(\w+)", outside)))
+
+    def test_joining_differs_from_the_main_mod_by_one_line(self):
+        ours = block(read(MOD / "common/script_values/zz_te_modern_start_systems.txt"), "un_join_ai_chance")
+        theirs = block(read(REPO / "common/script_values/un_ai_values.txt"), "un_join_ai_chance")
+        self.assertEqual(theirs.split(), ours.replace("NOT = { has_variable = te_modern_start_outside_un }", "").split())
+
+    def test_marks_and_milestones_are_read_by_the_main_mod(self):
+        script = "".join(read(p) for folder in ("common/scripted_effects", "common/scripted_triggers", "common/journal_entries",
+                                                "common/on_actions", "common/script_values")
+                         for p in (REPO / folder).glob("*.txt"))
+        marks = set(re.findall(r"name = (\w+) value = yes", block(self.records, "te_modern_start_country_marks")))
+        marks |= {"sr_completed_" + m for m in re.findall(r"MILESTONE = (\w+)", self.effects)}
+        marks |= {"gw_t_adapted", "gw_t_warm_gap_last", "gw_g_emis_prev", "gw_mild_event_fired", "gw_moderate_event_fired",
+                  "colonial_empire_completed", "decol_collapse_grace", "un_igo_age", "un_hq_country", "sol_expectations_shift"}
+        for name in marks:
+            self.assertRegex(script, rf"\b{name}\b", name)
+
+    def test_each_treaty_has_a_name_and_two_countries(self):
+        treaties = read(MOD / "common/history/treaties/te_modern_start_treaties_other.txt")
+        loc = read(MOD / "localization/english/te_modern_start_systems_l_english.yml")
+        pairs = re.findall(r"name = (\w+)\s+first_country = c:(\w+)\s+second_country = c:(\w+)", treaties)
+        self.assertEqual(treaties.count("create_treaty"), len(pairs))
+        self.assertEqual(len(pairs), len({frozenset(p[1:]) for p in pairs}))
+        self.assertEqual({p[0] for p in pairs}, set(re.findall(r"^ (\w+):", loc, re.M)))
+
+
+if __name__ == "__main__":
+    unittest.main()

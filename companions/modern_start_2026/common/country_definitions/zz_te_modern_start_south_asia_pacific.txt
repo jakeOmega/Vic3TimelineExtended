@@ -12,7 +12,7 @@ TLS = { # East Timor
 	color = { 184 229 69 }
 	country_type = recognized
 	tier = principality
-	cultures = { moluccan balinese }
+	cultures = { moluccan }
 	capital = STATE_SUNDA_ISLANDS
 }
 
@@ -52,7 +52,7 @@ TVL = { # Tuvalu
 	color = { 159 94 170 }
 	country_type = recognized
 	tier = city_state
-	cultures = { micronesian }
+	cultures = { polynesian }
 	capital = STATE_EAST_MICRONESIA
 }
 
@@ -60,6 +60,6 @@ UWS = { # Wa State
 	color = { 60 115 140 }
 	country_type = unrecognized
 	tier = principality
-	cultures = { kachin shan }
+	cultures = { mon shan yi }
 	capital = STATE_SHAN_STATES
 }

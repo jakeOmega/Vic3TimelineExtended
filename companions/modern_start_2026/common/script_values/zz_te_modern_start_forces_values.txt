@@ -1,0 +1,63 @@
+﻿# The main mod's AI builds and keeps a few dozen warheads at most, which suits a world where the bomb is new. These copies of
+# its script values let the AI hold the arsenals of 2026. Of two script values with one name the game keeps the one it reads
+# last, so this file's name has to sort after the main mod's. A country without te_modern_start_arsenal has none
+
+# Above this the AI trims its arsenal: never below what it started with
+nd_taboo_ai_reduce_line_value = {
+	value = nuclear_ai_desired_stockpile
+	multiply = nd_taboo_ai_reduce_margin
+	if = {
+		limit = { has_variable = te_modern_start_arsenal }
+		min = var:te_modern_start_arsenal
+	}
+}
+
+# How much the taboo must weigh before the AI gives the bomb up altogether. For the nine, out of reach before 2046
+nd_taboo_ai_dismantle_burden = {
+	value = 0.3
+	if = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			game_date < 2046.1.1
+		}
+		value = 1000
+	}
+}
+nd_taboo_ai_dismantle_line = {
+	value = 70
+	if = {
+		limit = {
+			has_variable = te_modern_start_arsenal
+			game_date < 2046.1.1
+		}
+		value = 1000
+	}
+}
+
+# The most warheads the AI builds: none before 2036 where there were none at the start. Players may at any time
+nuclear_ai_stockpile_cap = {
+	value = nuclear_ai_desired_stockpile
+	multiply = 2
+	if = {
+		limit = {
+			NOT = { has_variable = te_modern_start_arsenal }
+			game_date < 2036.1.1
+		}
+		value = 0
+	}
+}
+
+# How many launchers the AI wants in its missile fields: with a start arsenal, as many as it has plus one for each warhead added
+nd_mf_ai_capacity_wanted = {
+	value = nd_stockpile
+	if = {
+		limit = { has_variable = te_modern_start_unfielded }
+		subtract = var:te_modern_start_unfielded
+	}
+	min = nd_mf_capacity_per_level
+}
+
+# No scope: what te_modern_start_forces_check prints
+te_modern_start_fields_usa = { value = c:USA.var:nd_mf_cap }
+te_modern_start_fields_rus = { value = c:RUS.var:nd_mf_cap }
+te_modern_start_fields_chi = { value = c:CHI.var:nd_mf_cap }

@@ -5,7 +5,7 @@ REPLACE:FJI = { # Fiji
 	color = { 159 173 219 }
 	country_type = recognized
 	tier = principality
-	cultures = { melanesian }
+	cultures = { melanesian hindustani }
 	capital = STATE_FIJI
 }
 
@@ -21,7 +21,7 @@ REPLACE:MOS = { # Burkina Faso
 	color = { 27 128 45 }
 	country_type = recognized
 	tier = principality
-	cultures = { mossi }
+	cultures = { mossi mande fulbe senufo }
 	capital = STATE_VOLTA
 }
 
@@ -29,7 +29,7 @@ REPLACE:NRU = { # Nauru
 	color = { 231 131 17 }
 	country_type = recognized
 	tier = principality
-	cultures = { melanesian }
+	cultures = { micronesian }
 	capital = STATE_NAURU
 }
 
@@ -45,7 +45,7 @@ REPLACE:SAH = { # Sahrawi
 	color = { 220 202 96 }
 	country_type = recognized
 	tier = principality
-	cultures = { bidan }
+	cultures = { bidan maghrebi }
 	capital = STATE_WEST_SAHARA
 }
 
@@ -61,7 +61,7 @@ REPLACE:TSW = { # Botswana
 	color = { 117 170 219 }
 	country_type = recognized
 	tier = principality
-	cultures = { tswana }
+	cultures = { tswana shona }
 	capital = STATE_BOTSWANA
 }
 

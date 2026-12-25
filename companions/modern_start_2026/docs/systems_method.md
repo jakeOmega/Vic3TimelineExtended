@@ -1,0 +1,106 @@
+# The UN, climate, space, empires, movements and expected living standards
+
+Where the main mod's systems stand on January 1, 2026. The script is
+`common/scripted_effects/te_modern_start_systems.txt`; `tools/build_systems.py` writes the long lists of countries from
+`data/systems/`. Not played yet: only the file checks have run.
+
+Records are set while history loads, before a country's journal entries open. What needs the finished world (buildings,
+modifiers, which land is overseas) waits for the campaign to open, and expected living standards for February's figures.
+`TE_SELF_CHECK` lines named `modern_start_un`, `_climate`, `_space` and `_empires` are written in March 2026 and
+`_expectations` in October. Each system stays off when its game rule is off.
+
+## United Nations
+
+- **Members:** every country on the map except the fifteen in `un_outsiders.csv`. The main mod admits whoever asks, and the
+  AI of Taiwan, Kosovo and the others would ask within weeks. So `un_join_ai_chance` is restated here with one line more:
+  their AI never asks. A player still can.
+- **Permanent members:** the United States, Russia, China, Britain and France. The main mod takes a seat from a country that
+  has been below great power for ten years.
+- **Headquarters:** New York, with the building. The main mod's seat for the founder, and its bonus for founding members
+  (10% prestige for good), are left out.
+- **Authority:** 50, where the main mod founds it, under the unreformed charter. It moves toward the main mod's own figure
+  from the first month.
+- **Conventions:** the fourteen of the main mod's that are in force, each binding who had joined by January 1, 2026
+  (`un_conventions.csv` has the lists and sources). A country that had given notice and was out within weeks counts as out:
+  the United States from the Paris Agreement and the WHO, and Argentina from the WHO.
+- **Left out:** the ban on anti-satellite tests, the space settlement and seabed conservation conventions, the standing force
+  and the World Food Reserve don't exist. The declaration against colonialism of 1960 does, but in the main mod it stirs up
+  colonies and weakens their owners.
+
+## Climate
+
+- **Warming:** 1.4 °C. The WMO has 2025 at 1.44 ± 0.13 [1]; NASA's series gives 1.41 and NOAA's 1.40 over 1850 to 1900 [2].
+- **Adaptation:** countries are built for 0.95 °C. The main mod closes a twentieth of the gap a year; run over the two series
+  from 1901, that gives 0.91 and 0.98. The gap of 0.45 costs about 2% of throughput and 7% of farm output, which fades only
+  if warming slows.
+- **Carbon pricing:** in force in the EU, Iceland, Norway, Switzerland and Britain [3]. Other policies are left to the AI.
+- The announcements of the first 0.5 and 1 degrees are marked as past.
+
+## Space
+
+| Milestone | First | Also |
+|---|---|---|
+| A person in space, and in orbit | Russia (Gagarin, 1961) | United States, China: the only others to launch their own crews |
+| Moon landing | United States (Apollo 11, 1969) | nobody |
+| Deep-space probe | United States (Pioneer 10, past Jupiter in 1973) | Russia, China, Japan, India, and Germany, France, Italy and Britain for Europe's agency [4] |
+
+Russia, the United States and China open with a Space Program, on its cheapest mission. It employs 40,000 and costs a lot,
+so the AI may close one it can't afford. India and others can found theirs.
+
+## Colonial empires
+
+Without help the Colonial Empire entry would open for Britain, France, the United States and others over a few islands,
+and could break them up. So every country that holds land overseas, away from its own people's homelands, opens with
+the question settled for good (`colonial_empire_completed`). A country without such land can still build an empire and lose it.
+No country falls apart for being small and poor in the first twenty years (`decol_collapse_grace`).
+
+## Social movements
+
+| Movement | Finished in | Elsewhere |
+|---|---|---|
+| Civil rights | the EU (its directive of 2000 [5]), and Britain, Norway, the United States (1964), Canada (1977), Australia (1975), New Zealand (1993) and South Africa (1996), by law | open |
+| Marriage for same-sex couples | 36 countries on the map [6] | open, where the main mod's other conditions hold |
+| Digital rights, mental health | nowhere | open: both are argued about today |
+| Human augmentation, bodily freedom, post-scarcity | nowhere | needs technology of the future |
+
+## Expected living standards
+
+As in the 1946 start ([systems_method.md](../../late_start_1946/docs/systems_method.md)): in February 2026 every country comes to
+expect what it has, and again in July. Otherwise everyone would be delighted for decades.
+
+Where people have become poorer since 2018 they expect more: 0.7 of the wealth lost, which is what a half-life of ten years
+leaves of a loss about five years old. The sum is 0.7 × 17 × ln(income in 2018 / income in 2025) / ln(23). Incomes are the
+IMF's at purchasing power, 2018 raised by American inflation; losses under 0.3 points are left out. Sudan and Lebanon are the
+highest, at more than 3 points. The IMF has no figure for Syria or Cuba, and Venezuela's fall before 2018 isn't counted.
+
+## Alliances
+
+NATO has all 31 allies of the United States and the EU all 27 members, so neither is touched. `te_modern_start_treaties_other.txt` adds
+defense treaties, one a pair, in the same form:
+
+| Treaty | Countries |
+|---|---|
+| Russia's alliance, the CSTO [7] | Russia with Belarus, Kazakhstan, Kyrgyzstan and Tajikistan. Armenia froze its part in 2024 |
+| Russia and North Korea, 2024 [8] | the two |
+| China and North Korea, 1961 [9] | the two |
+| Saudi Arabia and Pakistan, 2025 [10] | the two |
+| Shusha Declaration, 2022 [11] | Turkey and Azerbaijan |
+| Alliance of Sahel States, 2023 [12] | Mali, Burkina Faso and Niger |
+
+Russia's alliance is treaties and not a bloc because a country can be in only one bloc, and its members trade freely with others.
+
+## Sources
+
+1. WMO: https://wmo.int/news/media-centre/wmo-confirms-2025-was-one-of-warmest-years-record
+2. GISTEMP and GCAG, yearly: https://github.com/datasets/global-temp
+3. World Bank: https://carbonpricingdashboard.worldbank.org/compliance/price
+4. Wikipedia, list of Solar System probes: https://en.wikipedia.org/wiki/List_of_Solar_System_probes
+5. Directive 2000/43/EC: https://eur-lex.europa.eu/eli/dir/2000/43/oj. The national laws are from memory: the Civil Rights Act, the
+   Canadian Human Rights Act, the Racial Discrimination Act, the Human Rights Act, South Africa's constitution
+6. Pew Research Center: https://www.pewresearch.org/religion/fact-sheet/same-sex-marriage-around-the-world/
+7. Wikipedia: https://en.wikipedia.org/wiki/Collective_Security_Treaty_Organization and https://en.wikipedia.org/wiki/Armenia%E2%80%93CSTO_relations
+8. Moscow Times: https://www.themoscowtimes.com/2024/12/05/russia-north-korea-defense-pact-enters-force-a87233
+9. Wikipedia: https://en.wikipedia.org/wiki/Sino-North_Korean_Mutual_Aid_and_Cooperation_Friendship_Treaty
+10. Al Jazeera: https://www.aljazeera.com/news/2025/9/18/watershed-how-saudi-pakistan-defence-pact-reshapes-regions-geopolitics
+11. Daily Sabah: https://dailysabah.com/politics/diplomacy/shusha-declaration-published-in-turkeys-official-gazette
+12. Al Jazeera: https://www.aljazeera.com/news/2023/9/16/mali-niger-and-burkina-faso-establish-sahel-security-alliance

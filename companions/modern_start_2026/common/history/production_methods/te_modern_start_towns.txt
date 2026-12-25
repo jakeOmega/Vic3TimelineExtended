@@ -109,7 +109,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GER ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -145,7 +145,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:ITA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -162,6 +162,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:BUR ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:BUG ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
@@ -174,14 +180,8 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:BUR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:SPA ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -211,7 +211,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_state_urban_clergy }
 	}
 	c:CAN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -228,12 +228,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:SUD ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:POL ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
@@ -244,6 +238,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:MLY ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:MOZ ?= {
@@ -258,18 +258,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:UKR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:MLY ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:ARA ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
@@ -280,6 +268,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:SUD ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:MAD ?= {
@@ -304,6 +298,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:UKR ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:VNZ ?= {
@@ -360,6 +360,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:SYR ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:MWI ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
@@ -370,12 +376,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:SYR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:TCD ?= {
@@ -426,6 +426,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:RSF ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:CAM ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
@@ -436,12 +442,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:SOM ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GIN ?= {
@@ -468,7 +468,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:RSF ?= {
+	c:SOM ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
@@ -480,16 +480,16 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:SDS ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:TUN ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:SDS ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:HAI ?= {
@@ -499,18 +499,18 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:BEL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:ABU ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:DOM ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:ABU ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
@@ -532,7 +532,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_urban_clergy }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:TJI ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
@@ -547,7 +547,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:SWE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -565,13 +565,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:POR ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GRE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -583,7 +583,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:HUN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -595,7 +595,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:AUS ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -618,22 +618,22 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:SYE ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:LAO ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_urban_clergy }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:TRC ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:SYE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:KYR ?= {
@@ -654,7 +654,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:AFC ?= {
+	c:YEM ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
@@ -684,14 +684,8 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:YEM ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:DEN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -714,6 +708,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:SOL ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:NOR ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
@@ -727,7 +727,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:FIN ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -774,16 +774,16 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:LBY ?= {
+	c:KUW ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:KUW ?= {
+	c:AFC ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:PNM ?= {
@@ -792,23 +792,11 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:SOL ?= {
+	c:LBY ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:SDF ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:ERI ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_urban_clergy }
 	}
 	c:CRO ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
@@ -816,10 +804,10 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:MGL ?= {
+	c:ERI ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GEO ?= {
@@ -828,16 +816,22 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:URU ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+	c:SDF ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:MGL ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:ARK ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
+	c:URU ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:QTR ?= {
@@ -858,10 +852,22 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
+	c:MOL ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
 	c:ARM ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:LBE ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
+		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
+		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GMB ?= {
@@ -888,12 +894,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:MOL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
 	c:GAB ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
@@ -906,13 +906,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:LBE ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
-		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
-		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+	c:BST ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:BST ?= {
+	c:ARK ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
 		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
@@ -931,7 +931,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:GNQ ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_squares }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -979,7 +979,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:MUS ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -1057,7 +1057,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:MLT ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -1093,7 +1093,7 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:ICL ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_arcades }
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_electric_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
@@ -1116,13 +1116,13 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_motor_carriages }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:STP ?= {
+	c:ABK ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
-	c:ABK ?= {
+	c:STP ?= {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
@@ -1132,6 +1132,12 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
+		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
+	}
+	c:SAH ?= {
+		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
+		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:LCA ?= {
@@ -1162,12 +1168,6 @@ PRODUCTION_METHODS = {
 		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
 		activate_production_method = { building_type = building_urban_center production_method = pm_gas_streetlights }
 		activate_production_method = { building_type = building_urban_center production_method = pm_public_trams }
-		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
-	}
-	c:SAH ?= {
-		activate_production_method = { building_type = building_urban_center production_method = pm_market_stalls }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_street_lighting }
-		activate_production_method = { building_type = building_urban_center production_method = pm_no_public_transport }
 		activate_production_method = { building_type = building_urban_center production_method = pm_free_urban_clergy }
 	}
 	c:VCT ?= {
