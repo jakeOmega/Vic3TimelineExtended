@@ -3,9 +3,473 @@
   "en": "Strongly Approves of Policy",
   "ja": "政策を強く支持"
  },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "ja": "条約に調印したのだ。軍は帰国させる。"
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "ja": "北部には我々の保護が必要だ。両政府は存続させる。"
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "ja": "石油協定が結ばれるまで軍はとどまる。"
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえ、その背後にはタブリーズとマハーバードの政府があります。テヘランはこれを反徒と呼んでいます。我々が去れば、二つの政府は単独でイラン軍と向き合うことになります。とどまれば、テヘランはこの問題を国際連合に持ち込むでしょう。"
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "ja": "1942年にイラン、イギリスと結んだ条約により、我が軍は終戦から6か月以内にイランから撤退することになっています。イギリス軍は撤退中です。我が軍は今も北部を押さえていますが、その後ろ盾を得ていたタブリーズの政府はもうありません。テヘランは撤退の期日を求めており、我々がとどまれば国際連合に持ち込むでしょう。石油省は、イランがカスピ海沿岸の油田の契約に調印するまで、軍を駐留させたいと考えています。"
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ja": "タブリーズ守備隊司令官より幕僚部へ。北部の師団を5週間で移送できる鉄道車両は揃っています。州政府は、我々が去る際に小銃を譲ってもらえるのかと毎日尋ねてきますが、その件の指示はありません。カスピ海近くの石油調査隊は、護衛か、さもなくば荷造りの命令を求めています。どの道路を確保すべきかご指示ください。"
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "ja": "タブリーズ守備隊司令官より幕僚部へ。北部の師団を5週間で移送できる鉄道車両は揃っています。市長室は、我々が去った後は誰が電話交換局を運営するのかと毎日尋ねてきますが、その件の指示はありません。カスピ海近くの石油調査隊は、護衛か、さもなくば荷造りの命令を求めています。どの道路を確保すべきかご指示ください。"
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "ja": "イラン条約の期日"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "ja": "軍を北へ送れ。イランの政府は一つだ。"
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "ja": "イラン内で自治させる。"
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "ja": "ソ連軍は北部から去り、我が軍とタブリーズ、マハーバードの政府を隔てるものはもうありません。どちらも外国の兵を後ろ盾に権力を握りました。アゼルバイジャンの政府は小作人に土地を与え、学校には自らの言語を取り入れ、クルド人はマハーバード周辺に独自の共和国を持っています。軍は数日で両都市に入れると言っています。"
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "ja": "「俺はタブリーズ行きの郵便を運んでいるから、両方の哨所を見ている。こっちの若いのは新しい長靴を履いていて、向こうの若いのは何も履いていない。連中は俺に煙草と、相手が何を言っているかを聞きたがる。妹の亭主は去年の春、タブリーズの連中から4ヘクタールもらった。大麦を植えている。柵を立てるべきかと聞くから、政府に聞けと言ってやった」"
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "ja": "タブリーズへの道"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "ja": "どちらでもない。自由地区にする。"
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "ja": "この都市はイタリアのものだ。イタリアに渡す。"
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "ja": "ユーゴスラビアは味方として戦った。彼らに渡す。"
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "ja": "イタリアとの講和条約は、一つの都市を除いて準備が整っています。トリエステの住民は大半がイタリア人、周辺の村々は大半がスロベニア人で、南の半島はユーゴスラビア軍が押さえています。我が兵は1945年以来、1週間で引かれた線の内側で港を守ってきました。ローマもベオグラードもこの都市を欲しています。他の大国は国際連合の下の自由地区なら受け入れるでしょうが、それはどちらの国も求めたものではありません。"
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "ja": "トリエステの波止場で耳にした声：\\n\\n「親父はここでウィーンの下に生まれ、俺はここでローマの下に生まれ、息子は先月、イギリス人の少佐の下で生まれた」\\n\\n「昔は中央ヨーロッパ全体のために船が来たものだ。船を呼び戻してくれるなら、誰に港をやってもいい」\\n\\n「うちの村はあの丘を6キロ登った所だが、誰もスロベニア語で聞きに来ない」\\n\\n「今じゃ配給手帳が三か国語で刷られている」"
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "ja": "トリエステは誰の都市か"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "ja": "インドとパキスタンの二国に、できるだけ早く。"
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "ja": "イギリス連邦内の一つのインド。"
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "ja": "まだだ。総督はとどまる。"
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "ja": "我々はインドに独立を約束しており、総督は期日を求めています。国民会議派は一つの国を望んでいます。ムスリム連盟は北西部と東部のイスラム教徒の州からなるパキスタンを望み、それなしでは政府に加わりません。両者の間の秩序を保つ軍はインド人の軍隊で、その将校はどちらの国に仕えることになるのか知りません。分割すれば、線はパンジャーブの真ん中を通ることになります。"
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "ja": "県庁の財産分割に関する規則、全徴税官宛て：\\n\\nタイプライターは台数で分ける。状態について合意できないため、大きい側に3台、小さい側に1台とする。\\n土地台帳は土地とともに残し、どちらの側もページを抜く前に写しを作ること。\\n書籍は揃いのまま分ける。百科事典は半分では誰の役にも立たない。\\n職員は仕える政府を選んでよい。月末までに書面で申し出ること。"
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "ja": "インド独立の期日"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "ja": "委任統治を放棄し、分割案を進める。"
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "ja": "そこに住むすべての人のための一つの国。"
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "ja": "双方が合意するまでとどまる。"
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "ja": "国際連合の委員会が、パレスチナをユダヤ人国家とアラブ人国家に分割することを提案しました。ユダヤ機関はこの案を受け入れています。アラブ諸国とパレスチナのアラブ人指導者は、いかなる分割も拒否しています。我々は守備隊でこの地を押さえていますが、今では双方が守備隊を撃っており、ヨーロッパの収容所からの難民を満載した船は港で追い返されています。"
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "ja": "2年前、我々は双方が合意するまでパレスチナにとどまると国際連合に伝えました。合意は成っていません。国をユダヤ人国家とアラブ人国家に分ける案が、再び総会にかけられています。ユダヤ機関は今も受け入れ、アラブ諸国とパレスチナのアラブ人指導者は今も拒否しています。双方は今も我が守備隊を撃っています。代表たちは、三度目は我々に問わないと言っています。"
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "ja": "「ここで何をしているのかとお尋ねでしたので、お話しします。私はハイファの桟橋に立って、規則を読み上げています。聞かされる人々は、6年間どこかしらの収容所にいた人たちです。とても礼儀正しく聞いてくれます。それから私たちは彼らを別の船に乗せます。昨夜、私たちが渡ってきた橋を誰かが爆破しました。帰り道を教えてくれたパン屋は、ユダヤ人地区に兄弟がいるアラブ人でした。もう故郷に帰りたいのです」"
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "ja": "ヤッファ街道の検問所で、ある軍曹が次の軍曹に残した覚え書き。\\n\\n双方とも巡回の時刻を知っているので、時刻は変えること。オレンジを売る少年は大丈夫、その伯父も大丈夫だが、バンの物売りからは買うな。暗渠のそばの鉄条網は修理が要る。私が受け取った覚え書きにも修理が要ると書いてあった。それも同封する。婚礼の行列が通ったら、入る車と出る車を数えること。犬は誰のものでもなく、四つの連隊に餌をもらってきた。哨舎で寝るので、またいで通ることになる。"
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "ja": "委任統治の採決"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "ja": "西側の占領地区を一つの共和国にまとめる。"
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "ja": "どちらの側にもつかない一つのドイツをモスクワに提案する。"
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "ja": "占領地区はそのままにする。"
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "ja": "ドイツは今も四つの占領地区に分けられ、それぞれを外国の将軍が治めています。そして四人の将軍は、重要なことでは何一つ一致しなくなりました。我々が主導すれば、イギリスとフランスは占領地区を我々の地区と合併します。そうすればドイツ人の大半は再び自分たちの政府を持ち、東はソ連に残されます。もう一つの道は、非武装で、どの同盟にも属さない一つのドイツをモスクワに提案することです。"
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "ja": "2年前、我々はドイツをそのままにし、外国の将軍がそれぞれ治める占領地区のままにしました。イギリスとフランスが同じ提案を持って戻ってきました。我々が主導すれば、占領地区を我々の地区と合併し、ドイツ人の大半は再び自分たちの政府を持つことになります。東はソ連に残ります。もう一つの道は今も、非武装で、どの同盟にも属さない一つのドイツをモスクワに提案することです。ロンドンとパリは、二度と持ちかけないと言っています。"
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "ja": "ドイツは今も占領地区に分けられ、外国の将軍が治めています。しかし、その後土地の持ち主が変わったため、1945年に合意した四者ではなくなっています。我々が主導すれば、同盟国は西側で今も治めている地区を我々の地区と合併し、そこの人々は再び自分たちの政府を持つことになります。今なら、より小さなドイツを建国できます。待って、我々の地区だけを治め続けることもできます。"
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "ja": "西ドイツ諸州の閣僚会合の議事録。議長は新しい国を何と呼ぶかを問い、委員はこれを最後に回すことで合意した。ルールの委員は、鉱夫たちはまずパンと石炭のことを聞き、憲法はその後だと述べた。東の諸州が後で加われるよう、今書くものは暫定のものと称することで合意した。コーヒーはアメリカ連絡事務所が提供し、書記は委員会の謝意を記録するよう求められた。"
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "ja": "「私はヴィースバーデンに住んでいて、妹はマインツに住んでいます。川のこちら側から妹の通りが見えます。でもあそこはフランス占領地区なので、妹の誕生日には通行証が要ります。通行証には3週間かかって、持っていく物を書かなければなりません。最初の年はケーキと書いたら、中身は何かと聞かれました。次の年はプラムケーキ一個と書いたら、別の係官で、そのプラムはどの占領地区産かと聞かれました」"
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "ja": "西ドイツか、一つのドイツか"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "ja": "拒否する。東で手にしたものは手放さない。"
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "ja": "受け入れる。中立のドイツには占領地区一つの価値がある。"
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "ja": "アメリカが占領の終結を提案してきました。占領地区は一つのドイツとなり、選挙で選ばれた一つの政府と小規模な軍を持ち、どの同盟にも加わりません。西側諸国の軍はこの国から締め出されます。しかし我々は占領地区も失います。そこでは我々の友人が政権に就いていますが、自由な投票で勝てる見込みはありません。"
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "ja": "外交担当委員へ、ベルリンの政治顧問より。ドイツの同志たちと草案を読みました。彼らは、受諾の決定には従うと伝えてほしいと述べました。また、自分たちのうち何人に他所で仕事を見つけてもらえるのかとも尋ねました。私の判断では、中立のドイツは我々と貿易はするでしょうが、感謝はしないでしょう。まだ搬出していない発電所、圧延工場、鉄道線路の数字を添付します。"
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "ja": "ドイツに関する提案"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "ja": "調印する。共和国は保持するものを維持する。"
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "ja": "東インドは我々のものだ。軍の準備をせよ。"
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "ja": "イギリスはジャワとスマトラから軍を引き揚げ、港を我々に引き渡します。両島の残りはインドネシア共和国が治めており、独自の軍と通貨、そして日本に協力した大統領を持っています。その首相は調印に応じる用意があります。我々は共和国が保持する島々でこれを承認し、共和国は我が王冠の下の連合に加わるのです。将軍たちは、2週間で農園を取り戻せると言っています。"
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "ja": "お母さんへ。また移動になりましたが、場所は書けません。町から出る道は午後4時までは私たちのもので、その後は彼らのものになります。私たちが泊まっている家の農園主は、毎朝畝を歩いて、夜の間に樹液を取られた木を数えています。料理番の女の人の息子は向こうの側にいます。彼女は自分からそう話して、それから、ご飯とパンのどちらがいいかと聞きました。私は元気で、乾いた毛布もあります。"
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "ja": "共和国との会談"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "ja": "島々を引き渡すが、ニューギニアは保持する。"
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "ja": "すべて引き渡す。"
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "ja": "もう島一つ渡さない。"
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "ja": "インドネシア共和国は今も健在で、これに対して東インドの残りを保持する費用は、そこから本国にもたらされる利益を上回っています。アメリカは我々の決着を望んでいます。共和国は、我々がまだ保持するものを最後の島に至るまで要求しています。ニューギニアを除くすべてを譲ることもできます。そこの人々はジャワとの縁が薄く、我が役人の中にはそこに残りたい者もいます。"
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "ja": "引き渡しのために作成した、総督官邸の目録：\\n\\n歴代総督の肖像画40点は、新しい住人が望まないため、梱包してアムステルダムへ送る。\\n時計は壁に固定されているので残す。\\n銀器は双方から一人ずつ出た事務官二人が二度数え、両者が署名した。\\nテニスコートのネットは張り替えが必要で、庭師には次の政府に頼むよう伝えてある。"
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "ja": "東インド最後の旗"
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "ja": "当該の国が現在の場所に存続していれば、約2年後にもう一度問われます。その時の回答が最終となります。"
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "ja": "イギリス連邦"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "ja": "東側陣営"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "ja": "NATO"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "ja": "汎米連合"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "ja": "東ドイツ"
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "ja": "ソビエト連邦が占領地区を手放すかどうかを決めます。拒否した場合、西側の地区は東抜きで合併します。"
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "ja": "西側の占領地区は西ドイツとなり、我が地区は東ドイツになります。"
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "ja": "占領地区は現状のままです。我が地区のドイツ人は急進派になります。"
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
+  "ja": "イギリスとフランスの占領地区がアメリカの地区と合併して西ドイツとなり、我が国の保護下に入ります。ソ連占領地区は東ドイツになります。"
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
+  "ja": "まだイギリスかフランスの手にある西側の占領地区がアメリカの地区と合併して西ドイツとなり、我が国の保護下に入ります。ソ連がまだ占領地区を保持していれば、そこは東ドイツになります。"
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "ja": "占領地区は一つの独立したドイツとなります。我々は自分の地区を失います。"
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "ja": "インドは統一を保ったまま自治領になります。北西部と東部の多くのイスラム教徒が急進派になります。"
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "ja": "インドとパキスタンが独立します。パキスタンはシンド、北西辺境、バルチスタン、西パンジャーブ、東ベンガルを獲得し、カシミールを請求します。パンジャーブを通る線により、ラホールはパキスタンに、アムリトサルはインドに残ります。"
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "ja": "インドは総督の下にとどまり、国の大部分が我々に反発します。この問題は1年後に再び持ち上がります。"
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "ja": "我々はオランダ領東インドを保持し、その住民は急進派になります。"
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "ja": "イギリスはジャワの担当地域をオランダ領東インドに引き渡します。我々はジャワとスマトラの請求権を得ますが、停戦はありません。"
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "ja": "インドネシアと2年間の停戦に調印します。イギリスはジャワの担当地域をオランダ領東インドに引き渡します。"
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "ja": "インドネシアは西ニューギニアを除くオランダ領東インドのすべてを獲得し、西ニューギニアを請求します。"
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "ja": "ソ連軍がイランから撤退します。テヘランは年内にタブリーズとマハーバードをどうするか決めます。"
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "ja": "ソ連軍がイランから撤退します。"
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "ja": "タブリーズとマハーバードの政府が我が国の保護国になります。"
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "ja": "ソ連軍はイラン北部に残ります。"
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "ja": "パレスチナはアラブ人が多数を占める一つの独立国となります。ユダヤ人住民は急進派になります。"
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "ja": "イスラエルがパレスチナの大部分で独立します。トランスヨルダンはヨルダン川西岸の丘陵地帯を獲得し、残りを請求します。アラブ諸国はイスラエルに敵対的になります。"
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "ja": "守備隊はとどまり、パレスチナの大部分が急進派になります。"
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "ja": "この回答は最終です。再び問われることはありません。"
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "ja": "イランはタブリーズとマハーバードの政府が持つすべての土地を取り戻します。"
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "ja": "タブリーズとマハーバードの政府は、イランの保護国として存続します。"
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "ja": "アメリカ防衛協定"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "ja": "イギリス・エジプト条約"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "ja": "イギリス・イラク条約"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "ja": "英葡同盟"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "ja": "アンカラ三国条約"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "ja": "トリエステ通過協定"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "ja": "1904年の平和友好条約"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "ja": "ブルガリア休戦協定"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "ja": "アメリカの対中援助"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "ja": "バルト海通過協定"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "ja": "ジブチ鉄道協定"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "ja": "モスクワ休戦協定"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "ja": "イギリスの対ギリシャ援助"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "ja": "ハンガリー休戦協定"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "ja": "ハンガリー連合国管理委員会"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "ja": "ドナウ川規程"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "ja": "イベリア協定"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "ja": "イランとの三国同盟条約"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "ja": "イタリア休戦協定"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "ja": "ベルギー・ルクセンブルク経済同盟"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "ja": "ソ連・モンゴル貿易協定"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "ja": "河川航行の自由"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "ja": "レイキャビク防衛協定"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "ja": "ルーマニア休戦協定"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "ja": "ソ連・チェコスロバキア条約"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "ja": "ソ連・モンゴル議定書"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "ja": "ソ連・ポーランド条約"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "ja": "ソ連・ユーゴスラビア条約"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "ja": "スイス通過協定"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "ja": "トリエステは独立国となります。イタリアとユーゴスラビアは請求権を保持します。"
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

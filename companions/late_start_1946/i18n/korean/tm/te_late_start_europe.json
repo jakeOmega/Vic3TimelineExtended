@@ -3,7 +3,15 @@
   "en": "French Zone",
   "ko": "프랑스 점령 지구"
  },
+ "GFR_ADJ": {
+  "en": "French Zone",
+  "ko": "프랑스 점령 지구"
+ },
  "GSV": {
+  "en": "Soviet Zone",
+  "ko": "소련 점령 지구"
+ },
+ "GSV_ADJ": {
   "en": "Soviet Zone",
   "ko": "소련 점령 지구"
  },
@@ -11,7 +19,15 @@
   "en": "British Zone",
   "ko": "영국 점령 지구"
  },
+ "GUK_ADJ": {
+  "en": "British Zone",
+  "ko": "영국 점령 지구"
+ },
  "GUS": {
+  "en": "American Zone",
+  "ko": "미국 점령 지구"
+ },
+ "GUS_ADJ": {
   "en": "American Zone",
   "ko": "미국 점령 지구"
  }

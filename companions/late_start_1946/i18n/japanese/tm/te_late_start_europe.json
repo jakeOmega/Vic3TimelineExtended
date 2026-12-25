@@ -3,7 +3,15 @@
   "en": "French Zone",
   "ja": "フランス占領地区"
  },
+ "GFR_ADJ": {
+  "en": "French Zone",
+  "ja": "フランス占領地区"
+ },
  "GSV": {
+  "en": "Soviet Zone",
+  "ja": "ソ連占領地区"
+ },
+ "GSV_ADJ": {
   "en": "Soviet Zone",
   "ja": "ソ連占領地区"
  },
@@ -11,7 +19,15 @@
   "en": "British Zone",
   "ja": "イギリス占領地区"
  },
+ "GUK_ADJ": {
+  "en": "British Zone",
+  "ja": "イギリス占領地区"
+ },
  "GUS": {
+  "en": "American Zone",
+  "ja": "アメリカ占領地区"
+ },
+ "GUS_ADJ": {
   "en": "American Zone",
   "ja": "アメリカ占領地区"
  }

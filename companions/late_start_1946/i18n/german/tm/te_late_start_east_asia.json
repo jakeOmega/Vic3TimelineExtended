@@ -3,6 +3,10 @@
   "en": "French Indochina",
   "de": "Französisch-Indochina"
  },
+ "INC_ADJ": {
+  "en": "Indochinese",
+  "de": "Indochinesisch"
+ },
  "INC_AKK": {
   "en": "French Indochina",
   "de": "Französisch-Indochina",
@@ -41,6 +45,10 @@
  "NKO": {
   "en": "North Korea",
   "de": "Nordkorea"
+ },
+ "NKO_ADJ": {
+  "en": "North Korean",
+  "de": "Nordkoreanisch"
  },
  "NKO_AKK": {
   "en": "North Korea",
@@ -81,6 +89,10 @@
   "en": "Communist China",
   "de": "Kommunistisches China"
  },
+ "PCN_ADJ": {
+  "en": "Communist Chinese",
+  "de": "Kommunistisch-Chinesisch"
+ },
  "PCN_AKK": {
   "en": "Communist China",
   "de": "das Kommunistische China",
@@ -120,6 +132,10 @@
   "en": "South Korea",
   "de": "Südkorea"
  },
+ "SKO_ADJ": {
+  "en": "South Korean",
+  "de": "Südkoreanisch"
+ },
  "SKO_AKK": {
   "en": "South Korea",
   "de": "Südkorea",
@@ -158,6 +174,10 @@
  "VNM": {
   "en": "Vietnam",
   "de": "Vietnam"
+ },
+ "VNM_ADJ": {
+  "en": "Vietnamese",
+  "de": "Vietnamesisch"
  },
  "VNM_AKK": {
   "en": "Vietnam",

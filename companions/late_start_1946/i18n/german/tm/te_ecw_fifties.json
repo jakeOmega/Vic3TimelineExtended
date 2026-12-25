@@ -699,6 +699,14 @@
   "en": "The largest refinery in the world stands idle, and it used to be ours.",
   "de": "Die größte Raffinerie der Welt steht still, und sie hat einmal uns gehört."
  },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "de": "Die Amnestie"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "de": "Eine Million Häftlinge sind auf dem Heimweg, und der Polizeichef hält Reden über Gesetzlichkeit."
+ },
  "te_ecw_associate": {
   "en": "An Observer in Luxembourg",
   "de": "Ein Beobachter in Luxemburg"
@@ -707,6 +715,26 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "de": "Unsere Delegation sitzt bei den Gesprächen über Kohle und Stahl dabei und unterzeichnet nichts."
  },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "de": "Der letzte fremde Soldat ist fort, und wir haben geschworen, neutral zu bleiben."
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "de": "Keine Versprechen"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "de": "Die fremden Soldaten sind fort, und wir haben nicht gesagt, was wir als Nächstes tun."
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "de": "Öl aus Zistersdorf"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "de": "Österreich bezahlt seinen Vertrag in Rohöl."
+ },
  "te_ecw_bomb_paraded": {
   "en": "A Bomb Announced",
   "de": "Eine Bombe verkündet"
@@ -714,6 +742,14 @@
  "te_ecw_bomb_paraded_desc": {
   "en": "The whole world knows that we have the bomb.",
   "de": "Die ganze Welt weiß, dass wir die Bombe haben."
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "de": "Eine Chance für den Frieden"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "de": "Der Präsident hat die Sowjetunion um Taten gebeten."
  },
  "te_ecw_coal_and_steel": {
   "en": "Coal and Steel Pool",
@@ -731,6 +767,14 @@
   "en": "The member countries share coal and steel, and each may block what it doesn't like.",
   "de": "Die Mitgliedsländer teilen Kohle und Stahl, und jedes kann blockieren, was ihm nicht gefällt."
  },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "de": "Kollektive Führung"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "de": "Mehrere Männer teilen sich die Macht, die einer allein hatte, und belauern einander."
+ },
  "te_ecw_concession_stands": {
   "en": "The Concession Stands",
   "de": "Die Konzession bleibt"
@@ -739,9 +783,57 @@
   "en": "A foreign company keeps the oil on the terms of 1933.",
   "de": "Eine ausländische Gesellschaft behält das Öl zu den Bedingungen von 1933."
  },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "de": "Das Konsortium"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "de": "Britische, amerikanische, niederländische und französische Gesellschaften fördern unser Öl und zahlen uns die Hälfte."
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "de": "Ein Anteil am Öl Irans"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "de": "Unsere Gesellschaften sind am Konsortium in Abadan beteiligt."
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "de": "Eine Wirtschaft ohne Öl"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "de": "Die Regierung bestreitet ihre Ausgaben mit Anleihen, Teppichen und Trockenfrüchten."
+ },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "de": "Unsere Bombe funktioniert, und nur wenige unserer eigenen Leute wissen es bisher."
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "de": "Sondervollmachten"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "de": "Das Parlament hat dem Premierminister erlaubt, per Erlass zu regieren."
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "de": "Eine Armee am Rhein"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "de": "Unsere Divisionen bleiben in Deutschland, solange man sie dort will."
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "de": "Halbe Gewinne"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "de": "Die Gesellschaft hält die Quellen in Betrieb und zahlt uns die Hälfte ihrer Einnahmen."
  },
  "te_ecw_inspectors": {
   "en": "Inspectors",
@@ -750,6 +842,22 @@
  "te_ecw_inspectors_desc": {
   "en": "Foreign inspectors count our bombs, and ours count theirs.",
   "de": "Ausländische Inspektoren zählen unsere Bomben, und unsere zählen ihre."
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "de": "Die Republik Iran"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "de": "Der Schah ist gegangen, und das Land hat nicht auf ihn gewartet."
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "de": "Abzug aus Österreich"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "de": "Unsere Truppen haben Österreich verlassen, womit niemand gerechnet hatte."
  },
  "te_ecw_let_abadan_go": {
   "en": "Abadan Let Go",
@@ -779,6 +887,38 @@
   "en": "Nikita",
   "de": "Nikita"
  },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "de": "Eine Armee in neuen Uniformen"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "de": "Aus dem Nichts entsteht eine deutsche Armee, mit amerikanischen Panzern und einem Streit über Stahlhelme."
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "de": "Der Neue Kurs"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "de": "Die Arbeitsnormen sind wieder auf dem alten Stand, und in den Läden gibt es Butter."
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "de": "Neuland und Mais"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "de": "Der neue Erste Sekretär will die Steppe umpflügen und fährt selbst hin, um sie sich anzusehen."
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "de": "Keine deutschen Soldaten"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "de": "Wir haben eine deutsche Armee abgelehnt."
+ },
  "te_ecw_no_takers": {
   "en": "No Takers",
   "de": "Keine Abnehmer"
@@ -798,6 +938,30 @@
  "te_ecw_oil_coup_header": {
   "en": "Coup in Tehran",
   "de": "Putsch in Teheran"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "de": "Nationales Öl"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "de": "Irans Ölgesellschaft verkauft an jeden, der einen Tanker schickt."
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "de": "Öl für Moskau"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "de": "Wir schulden der Sowjetunion zehn Jahre lang Öl und Waren."
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "de": "Abadan aufgegeben"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "de": "Wir tun nicht länger so, als gehöre die Raffinerie uns."
  },
  "te_ecw_oil_half_button": {
   "en": "Settle for Half",
@@ -827,6 +991,14 @@
   "en": "Half Each",
   "de": "Halbe-halbe"
  },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "de": "Abadan behauptet"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "de": "Wir haben einen Boykott überdauert und unser Öl behalten."
+ },
  "te_ecw_own_steel": {
   "en": "Our Own Steel",
   "de": "Unser eigener Stahl"
@@ -835,6 +1007,38 @@
   "en": "We buy and sell coal and steel as we see fit.",
   "de": "Wir kaufen und verkaufen Kohle und Stahl, wie wir es für richtig halten."
  },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "de": "Lebensmittelpakete"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "de": "Die Ostdeutschen kommen herüber, um sich unser Schmalz und Milchpulver abzuholen."
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "de": "Die Pariser Verträge"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "de": "Westdeutschland hat schriftlich zugesagt, was es nicht bauen wird."
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "de": "Die Nationale Volksarmee"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "de": "Die kasernierte Polizei hat feldgraue Uniformen und einen neuen Namen bekommen."
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "de": "Der gescheiterte Putschplan"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "de": "Die Verschwörer sitzen im Gefängnis, und jeder weiß, wer sie bezahlt hat."
+ },
  "te_ecw_political_community": {
   "en": "Talk of a United Europe",
   "de": "Rede vom vereinten Europa"
@@ -842,6 +1046,14 @@
  "te_ecw_political_community_desc": {
   "en": "We are drafting a constitution for the countries of the coal and steel pool.",
   "de": "Wir entwerfen eine Verfassung für die Länder der Montanunion."
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "de": "Rundfunk nach Osten"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "de": "Unsere Sender berichten Osteuropa, was seine Zeitungen verschweigen."
  },
  "te_ecw_rearmament": {
   "en": "Rearmament",
@@ -875,6 +1087,22 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "de": "Unsere Beamten sitzen in dem Gremium, das die Ruhrkohle verteilt."
  },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "de": "Der Schah herrscht"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "de": "Der Schah regiert mit Armee und Polizei, und das Parlament tut, was man ihm sagt."
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "de": "Schah und Parlament"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "de": "Der alte Premierminister steht unter Hausarrest, und das Parlament tagt noch immer."
+ },
  "te_ecw_sovereign_steel": {
   "en": "A Veto on Steel",
   "de": "Ein Veto beim Stahl"
@@ -883,6 +1111,22 @@
   "en": "The new council can do nothing to our mills without us.",
   "de": "Der neue Rat kann ohne uns nichts gegen unsere Hütten unternehmen."
  },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "de": "Der Führer ist krank"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "de": "Seit Monaten hat niemand den Führer in der Öffentlichkeit gesehen, und niemand fragt nach."
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "de": "Die Vier im Jeep"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "de": "Noch immer fahren Soldaten der vier Mächte gemeinsam Streife durch Wien."
+ },
  "te_ecw_super": {
   "en": "The Super",
   "de": "Die Superbombe"
@@ -890,6 +1134,30 @@
  "te_ecw_super_desc": {
   "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
   "de": "Laboratorien in New Mexico und Kalifornien arbeiten an einer Wasserstoffbombe."
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "de": "Die Tanker kehren zurück"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "de": "In Abadan werden wieder Schiffe beladen."
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "de": "Panzer am Potsdamer Platz"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "de": "Sowjetische Panzer haben einen Arbeiteraufstand niedergeschlagen."
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "de": "Panzer gegen Arbeiter"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "de": "Unsere Panzer haben auf Streikende geschossen."
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1146,5 +1414,29 @@
  "te_ecw_unity_first_desc": {
   "en": "We sign nothing in the west that might close the door to the east.",
   "de": "Wir unterzeichnen im Westen nichts, was die Tür nach Osten zuschlagen könnte."
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "de": "Das Warschauer Oberkommando"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "de": "Ein sowjetischer Marschall befehligt die Armeen des ganzen Blocks."
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "de": "Der Warschauer Vertrag"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "de": "Die Mitglieder des Blocks haben versprochen, einander unter einem gemeinsamen Oberkommando zu verteidigen."
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "de": "Ein gebrochenes Versprechen"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "de": "Wir haben Moskau gesagt, wir würden neutral sein, und es uns dann anders überlegt."
  }
 }

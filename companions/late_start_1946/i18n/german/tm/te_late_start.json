@@ -3,6 +3,258 @@
   "en": "Strongly Approves of Policy",
   "de": "Billigt die Politik stark"
  },
+ "te_late_start.1.a": {
+  "en": "We signed the treaty, and the troops will come home.",
+  "de": "Wir haben den Vertrag unterzeichnet, und die Truppen kommen heim."
+ },
+ "te_late_start.1.b": {
+  "en": "The north needs our protection. Both governments stay.",
+  "de": "Der Norden braucht unseren Schutz. Beide Regierungen bleiben."
+ },
+ "te_late_start.1.c": {
+  "en": "The troops stay until there is an oil agreement.",
+  "de": "Die Truppen bleiben, bis es ein Erdölabkommen gibt."
+ },
+ "te_late_start.1.d": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, and behind them stand the governments in Tabriz and Mahabad, which Tehran calls rebels. If we go, those two governments face the Iranian army alone. If we stay, Tehran will take the matter to the United Nations.",
+  "de": "Nach dem Vertrag, den wir 1942 mit Iran und Großbritannien unterzeichnet haben, müssen unsere Truppen binnen sechs Monaten nach Kriegsende das Land verlassen haben. Die britischen Truppen ziehen ab. Unsere halten noch den Norden, und hinter ihnen stehen die Regierungen in Täbris und Mahabad, die Teheran Rebellen nennt. Gehen wir, stehen diese beiden Regierungen der iranischen Armee allein gegenüber. Bleiben wir, bringt Teheran die Sache vor die Vereinten Nationen."
+ },
+ "te_late_start.1.d_alone": {
+  "en": "The treaty we signed with Iran and Britain in 1942 has our troops out of the country within six months of the end of the war. British troops are leaving. Ours still hold the north, though the government in Tabriz that they stood behind is gone. Tehran asks for a date, and will take the matter to the United Nations if we stay. The oil ministry would like the army there until Iran has signed for the fields along the Caspian.",
+  "de": "Nach dem Vertrag, den wir 1942 mit Iran und Großbritannien unterzeichnet haben, müssen unsere Truppen binnen sechs Monaten nach Kriegsende das Land verlassen haben. Die britischen Truppen ziehen ab. Unsere halten noch den Norden, doch die Regierung in Täbris, hinter der sie standen, ist fort. Teheran verlangt einen Termin und wird die Sache vor die Vereinten Nationen bringen, wenn wir bleiben. Das Erdölministerium sähe die Armee gern dort, bis Iran für die Felder am Kaspischen Meer unterschrieben hat."
+ },
+ "te_late_start.1.f": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The provincial government asks each day whether it is to have our rifles when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "de": "Vom Kommandeur der Garnison Täbris an den Generalstab. Wir haben das Rollmaterial, um die nördlichen Divisionen in fünf Wochen abzutransportieren. Die Provinzregierung fragt täglich, ob sie bei unserem Abzug unsere Gewehre bekommt, und ich habe dazu keine Weisung. Die Erdöl-Erkundungstrupps am Kaspischen Meer wollen eine Eskorte oder den Befehl zum Packen. Bitte teilen Sie mit, welche Straßen offen zu halten sind."
+ },
+ "te_late_start.1.f_alone": {
+  "en": "From the commander of the garrison at Tabriz, to the General Staff. We have the rolling stock to move the northern divisions out in five weeks. The mayor's office asks each day who will run the telephone exchange when we go, and I have no instructions on that. The oil survey teams near the Caspian want an escort, or an order to pack. Please say which roads are to be kept open.",
+  "de": "Vom Kommandeur der Garnison Täbris an den Generalstab. Wir haben das Rollmaterial, um die nördlichen Divisionen in fünf Wochen abzutransportieren. Das Bürgermeisteramt fragt täglich, wer bei unserem Abzug die Telefonzentrale betreiben wird, und ich habe dazu keine Weisung. Die Erdöl-Erkundungstrupps am Kaspischen Meer wollen eine Eskorte oder den Befehl zum Packen. Bitte teilen Sie mit, welche Straßen offen zu halten sind."
+ },
+ "te_late_start.1.t": {
+  "en": "The Date in the Iran Treaty",
+  "de": "Die Frist im Iran-Vertrag"
+ },
+ "te_late_start.2.a": {
+  "en": "Send the army north. There is one government in Iran.",
+  "de": "Die Armee nach Norden schicken. In Iran gibt es eine Regierung."
+ },
+ "te_late_start.2.b": {
+  "en": "Let them govern themselves, inside Iran.",
+  "de": "Sie sich selbst regieren lassen, innerhalb Irans."
+ },
+ "te_late_start.2.d": {
+  "en": "The Soviet army has gone from the north, and nothing now stands between our troops and the governments in Tabriz and Mahabad. Both came to power behind foreign soldiers. The Azerbaijan government has given land to tenants and schools to its own language, and the Kurds have a republic of their own around Mahabad. The army says it can be in both cities within days.",
+  "de": "Die sowjetische Armee ist aus dem Norden abgezogen, und nun steht nichts mehr zwischen unseren Truppen und den Regierungen in Täbris und Mahabad. Beide kamen hinter fremden Soldaten an die Macht. Die Regierung Aserbaidschans hat den Pächtern Land und der eigenen Sprache Schulen gegeben, und die Kurden haben rund um Mahabad eine eigene Republik. Die Armee sagt, sie könne in wenigen Tagen in beiden Städten sein."
+ },
+ "te_late_start.2.f": {
+  "en": "\\\"I drive the mail to Tabriz, so I see both posts. The boys on this side have new boots and the boys on that side have none. They ask me for cigarettes and what the other ones are saying. My sister's husband got four hectares from the Tabriz people last spring. He has barley in it. He wants to know whether he should put up a fence, and I told him to ask the government.\\\"",
+  "de": "„Ich fahre die Post nach Täbris, also sehe ich beide Posten. Die Jungs auf dieser Seite haben neue Stiefel und die auf der anderen keine. Sie fragen mich nach Zigaretten und was die anderen so sagen. Der Mann meiner Schwester hat letztes Frühjahr vier Hektar von den Leuten in Täbris bekommen. Er hat Gerste darauf. Er will wissen, ob er einen Zaun ziehen soll, und ich habe ihm gesagt, er soll die Regierung fragen.“"
+ },
+ "te_late_start.2.t": {
+  "en": "The Road to Tabriz",
+  "de": "Der Weg nach Täbris"
+ },
+ "te_late_start.3.a": {
+  "en": "Neither. Make it a free territory.",
+  "de": "Keinem. Ein Freies Territorium daraus machen."
+ },
+ "te_late_start.3.b": {
+  "en": "The city is Italian. Give it to Italy.",
+  "de": "Die Stadt ist italienisch. Sie Italien geben."
+ },
+ "te_late_start.3.c": {
+  "en": "Yugoslavia fought on our side. Let them have it.",
+  "de": "Jugoslawien hat auf unserer Seite gekämpft. Soll es sie haben."
+ },
+ "te_late_start.3.d": {
+  "en": "The peace treaty with Italy is ready but for one city. Trieste is mostly Italian, the villages around it are mostly Slovene, and Yugoslav troops hold the peninsula to the south. Our soldiers have kept the port since 1945 behind a line drawn in a week. Rome and Belgrade each want it. The other powers would accept a free territory under the United Nations, which neither of them asked for.",
+  "de": "Der Friedensvertrag mit Italien ist fertig bis auf eine Stadt. Triest ist überwiegend italienisch, die Dörfer ringsum sind überwiegend slowenisch, und jugoslawische Truppen halten die Halbinsel im Süden. Unsere Soldaten halten den Hafen seit 1945 hinter einer Linie, die in einer Woche gezogen wurde. Rom und Belgrad wollen ihn beide. Die anderen Mächte würden ein Freies Territorium unter den Vereinten Nationen akzeptieren, um das keiner von beiden gebeten hat."
+ },
+ "te_late_start.3.f": {
+  "en": "Heard along the quay in Trieste:\\n\\n\\\"My father was born here under Vienna, I was born here under Rome, and my son was born last month under a British major.\\\"\\n\\n\\\"The ships used to come for the whole of Central Europe. Give the port to anyone who will bring them back.\\\"\\n\\n\\\"Our village is six kilometers up that hill, and nobody has asked us in Slovene.\\\"\\n\\n\\\"They print the ration cards in three languages now.\\\"",
+  "de": "Gehört am Kai von Triest:\\n\\n„Mein Vater wurde hier unter Wien geboren, ich wurde hier unter Rom geboren, und mein Sohn kam letzten Monat unter einem britischen Major zur Welt.“\\n\\n„Früher kamen die Schiffe für ganz Mitteleuropa. Gebt den Hafen dem, der sie zurückholt.“\\n\\n„Unser Dorf liegt sechs Kilometer den Hügel dort hinauf, und niemand hat uns auf Slowenisch gefragt.“\\n\\n„Die Lebensmittelkarten drucken sie jetzt in drei Sprachen.“"
+ },
+ "te_late_start.3.t": {
+  "en": "Whose City Is Trieste?",
+  "de": "Wem gehört Triest?"
+ },
+ "te_late_start.4.a": {
+  "en": "Two countries, India and Pakistan, as soon as it can be done.",
+  "de": "Zwei Länder, Indien und Pakistan, so bald wie möglich."
+ },
+ "te_late_start.4.b": {
+  "en": "One India, inside the Commonwealth.",
+  "de": "Ein Indien, innerhalb des Commonwealth."
+ },
+ "te_late_start.4.c": {
+  "en": "Not yet. The viceroy stays.",
+  "de": "Noch nicht. Der Vizekönig bleibt."
+ },
+ "te_late_start.4.d": {
+  "en": "We have promised India its independence and the viceroy now asks for a date. The Congress wants one country. The Muslim League wants Pakistan, made of the Muslim provinces of the northwest and the east, and will not join a government without it. The army that keeps order between them is Indian, and its officers do not know which country they will serve. A division would run through the middle of the Punjab.",
+  "de": "Wir haben Indien die Unabhängigkeit versprochen, und der Vizekönig verlangt nun einen Termin. Der Kongress will ein einziges Land. Die Muslimliga will Pakistan, gebildet aus den muslimischen Provinzen des Nordwestens und des Ostens, und tritt ohne das keiner Regierung bei. Die Armee, die zwischen ihnen Ordnung hält, ist indisch, und ihre Offiziere wissen nicht, welchem Land sie dienen werden. Eine Teilung liefe mitten durch den Punjab."
+ },
+ "te_late_start.4.f": {
+  "en": "Rules for the division of a district office's property, sent to all collectors:\\n\\nTypewriters go by number, three to the larger share and one to the smaller, because no one could agree on their condition.\\nLand records stay with the land, and copies are to be made before either side removes a page.\\nBooks go as sets, since half an encyclopedia is of use to nobody.\\nStaff may choose which government they will serve, and must say so in writing by the end of the month.",
+  "de": "Regeln für die Aufteilung des Eigentums eines Bezirksamts, an alle Bezirkseinnehmer versandt:\\n\\nSchreibmaschinen werden nach Nummern verteilt, drei an den größeren Anteil und eine an den kleineren, da man sich über ihren Zustand nicht einigen konnte.\\nDie Grundbücher bleiben beim Land, und Abschriften sind anzufertigen, ehe eine Seite ein Blatt entnimmt.\\nBücher gehen als Ganzes, da eine halbe Enzyklopädie niemandem nützt.\\nDas Personal darf wählen, welcher Regierung es dienen will, und muss dies bis Monatsende schriftlich erklären."
+ },
+ "te_late_start.4.t": {
+  "en": "A Date for India",
+  "de": "Ein Termin für Indien"
+ },
+ "te_late_start.5.a": {
+  "en": "We will give up the mandate, and the plan can go ahead.",
+  "de": "Wir geben das Mandat auf, und der Plan kann verwirklicht werden."
+ },
+ "te_late_start.5.b": {
+  "en": "One state for everyone who lives there.",
+  "de": "Ein Staat für alle, die dort leben."
+ },
+ "te_late_start.5.c": {
+  "en": "We stay until both sides agree.",
+  "de": "Wir bleiben, bis sich beide Seiten einigen."
+ },
+ "te_late_start.5.d": {
+  "en": "A committee of the United Nations has proposed to divide Palestine into a Jewish state and an Arab one. The Jewish Agency accepts the plan. The Arab states and the Arab leaders in Palestine reject any division. We hold the country with a garrison that both sides now shoot at, and shiploads of refugees from the camps of Europe are turned back at its ports.",
+  "de": "Ein Ausschuss der Vereinten Nationen hat vorgeschlagen, Palästina in einen jüdischen und einen arabischen Staat zu teilen. Die Jewish Agency nimmt den Plan an. Die arabischen Staaten und die arabischen Führer in Palästina lehnen jede Teilung ab. Wir halten das Land mit einer Garnison, auf die nun beide Seiten schießen, und Schiffsladungen von Flüchtlingen aus den Lagern Europas werden an seinen Häfen abgewiesen."
+ },
+ "te_late_start.5.d_again": {
+  "en": "Two years ago we told the United Nations that we would stay in Palestine until both sides agreed. They have not agreed. The plan to divide the country into a Jewish state and an Arab one is before the assembly again. The Jewish Agency still accepts it, and the Arab states and the Arab leaders in Palestine still reject it. Both sides still shoot at our garrison. The delegates say that they will not put the question to us a third time.",
+  "de": "Vor zwei Jahren haben wir den Vereinten Nationen erklärt, wir würden in Palästina bleiben, bis sich beide Seiten einigen. Sie haben sich nicht geeinigt. Der Plan, das Land in einen jüdischen und einen arabischen Staat zu teilen, liegt der Versammlung wieder vor. Die Jewish Agency nimmt ihn noch immer an, und die arabischen Staaten und die arabischen Führer in Palästina lehnen ihn noch immer ab. Beide Seiten schießen noch immer auf unsere Garnison. Die Delegierten sagen, sie würden uns die Frage kein drittes Mal stellen."
+ },
+ "te_late_start.5.f": {
+  "en": "\\\"You asked me what I do here, so I will tell you. I stand on a pier at Haifa and I read out a rule. The people I read it to have been in one camp or another for six years. They listen very politely. Then we take them onto a different ship. Last night somebody blew up the bridge we came in by, and the baker who told us which road to take home was an Arab with a brother in the Jewish quarter. I should like to go home, sir.\\\"",
+  "de": "„Sie haben mich gefragt, was ich hier tue, also sage ich es Ihnen. Ich stehe an einer Mole in Haifa und verlese eine Vorschrift. Die Leute, denen ich sie vorlese, waren sechs Jahre lang in diesem oder jenem Lager. Sie hören sehr höflich zu. Dann bringen wir sie auf ein anderes Schiff. Gestern Nacht hat jemand die Brücke gesprengt, über die wir gekommen waren, und der Bäcker, der uns sagte, welchen Weg wir nach Hause nehmen sollten, war ein Araber mit einem Bruder im jüdischen Viertel. Ich möchte nach Hause, Sir.“"
+ },
+ "te_late_start.5.f_again": {
+  "en": "Notes left by one sergeant for the next, at the checkpoint on the Jaffa road.\\n\\nBoth sides know the times of the patrols, so change them. The boy who sells oranges is all right, and so is his uncle, but don't buy from the van. The wire by the culvert needs mending. It needed mending in the notes that were left for me, which I enclose. If a wedding comes through, count the cars in and count them out. The dog belongs to nobody and has been fed by four regiments. She sleeps in the sentry box and you will have to step over her.",
+  "de": "Notizen eines Sergeanten für den nächsten, am Kontrollpunkt an der Straße nach Jaffa.\\n\\nBeide Seiten kennen die Zeiten der Streifen, also ändere sie. Der Junge, der Orangen verkauft, ist in Ordnung, sein Onkel auch, aber kauf nichts vom Lieferwagen. Der Draht am Durchlass muss geflickt werden. Er musste schon in den Notizen geflickt werden, die man mir hinterlassen hat und die ich beilege. Kommt ein Hochzeitszug durch, zähl die Wagen hinein und wieder hinaus. Der Hund gehört niemandem und ist von vier Regimentern gefüttert worden. Sie schläft im Schilderhaus, und du wirst über sie steigen müssen."
+ },
+ "te_late_start.5.t": {
+  "en": "The Mandate Comes Up for a Vote",
+  "de": "Das Mandat kommt zur Abstimmung"
+ },
+ "te_late_start.6.a": {
+  "en": "Join the western zones into one republic.",
+  "de": "Die westlichen Zonen zu einer Republik vereinen."
+ },
+ "te_late_start.6.b": {
+  "en": "Offer Moscow one Germany that joins neither side.",
+  "de": "Moskau ein Deutschland anbieten, das sich keiner Seite anschließt."
+ },
+ "te_late_start.6.c": {
+  "en": "Leave the zones as they are.",
+  "de": "Die Zonen lassen, wie sie sind."
+ },
+ "te_late_start.6.d": {
+  "en": "Germany is still run in four zones, each by a foreign general, and the four generals no longer agree on anything that matters. The British and the French will put their zones together with ours if we lead. That would give most Germans a government of their own again, and leave the east to the Soviets. The other course is to offer Moscow one Germany, disarmed and outside every alliance.",
+  "de": "Deutschland wird noch immer in vier Zonen regiert, jede von einem fremden General, und die vier Generäle sind sich in nichts Wichtigem mehr einig. Briten und Franzosen legen ihre Zonen mit unserer zusammen, wenn wir vorangehen. Damit hätten die meisten Deutschen wieder eine eigene Regierung, und der Osten bliebe den Sowjets. Der andere Weg ist, Moskau ein einziges Deutschland anzubieten, entwaffnet und außerhalb jedes Bündnisses."
+ },
+ "te_late_start.6.d_again": {
+  "en": "Two years ago we left Germany as it was, in zones, each run by a foreign general. The British and the French have come back with the same offer. They will put their zones together with ours if we lead, and most Germans would have a government of their own again. The east would stay with the Soviets. The other course is still to offer Moscow one Germany, disarmed and outside every alliance. London and Paris say that they will not ask again.",
+  "de": "Vor zwei Jahren haben wir Deutschland so gelassen, wie es war, in Zonen, jede von einem fremden General regiert. Briten und Franzosen sind mit demselben Angebot wiedergekommen. Sie legen ihre Zonen mit unserer zusammen, wenn wir vorangehen, und die meisten Deutschen hätten wieder eine eigene Regierung. Der Osten bliebe bei den Sowjets. Der andere Weg ist noch immer, Moskau ein einziges Deutschland anzubieten, entwaffnet und außerhalb jedes Bündnisses. London und Paris sagen, sie würden nicht noch einmal fragen."
+ },
+ "te_late_start.6.d_some": {
+  "en": "Germany is still run in zones by foreign generals, but they are no longer the four that we agreed on in 1945, because land there has changed hands since. Our allies will put what they still govern in the west together with ours if we lead, and the people there would have a government of their own again. A smaller Germany could be founded now. We could also wait, and keep governing ours alone.",
+  "de": "Deutschland wird noch immer in Zonen von fremden Generälen regiert, doch es sind nicht mehr die vier, auf die wir uns 1945 geeinigt haben, weil seither Land den Besitzer gewechselt hat. Unsere Verbündeten legen das, was sie im Westen noch regieren, mit unserem zusammen, wenn wir vorangehen, und die Menschen dort hätten wieder eine eigene Regierung. Ein kleineres Deutschland ließe sich jetzt gründen. Wir könnten auch abwarten und unsere Zone weiter allein regieren."
+ },
+ "te_late_start.6.f": {
+  "en": "Minutes of the ministers of the western German states. The chair asked what the new country should be called, and the members agreed to leave this to the end. The member from the Ruhr said that the miners would ask first about bread and coal, and only then about a constitution. It was agreed that whatever is written now should be called provisional, so that the states of the east can join later. Coffee was provided by the American liaison office, and the secretary was asked to record the committee's thanks.",
+  "de": "Protokoll der Minister der westdeutschen Länder. Der Vorsitzende fragte, wie das neue Land heißen solle, und die Mitglieder kamen überein, dies bis zuletzt aufzuschieben. Das Mitglied aus dem Ruhrgebiet sagte, die Bergleute würden zuerst nach Brot und Kohle fragen und dann erst nach einer Verfassung. Man kam überein, alles, was jetzt geschrieben wird, vorläufig zu nennen, damit die Länder des Ostens später beitreten können. Den Kaffee stellte die amerikanische Verbindungsstelle, und der Schriftführer wurde gebeten, den Dank des Ausschusses zu vermerken."
+ },
+ "te_late_start.6.f_again": {
+  "en": "\\\"I live in Wiesbaden and my sister lives in Mainz. You can see her street from our side of the river. But that's the French zone, so for her birthday I need a paper, and the paper takes three weeks, and you have to put down what you are carrying. The first year I put down a cake, and the man asked me what was in it. The next year I wrote one cake, plum, and it was a different man, and he wanted to know which zone the plums were from.\\\"",
+  "de": "„Ich wohne in Wiesbaden und meine Schwester in Mainz. Von unserer Seite des Flusses sieht man ihre Straße. Aber das ist die französische Zone, also brauche ich zu ihrem Geburtstag einen Schein, und der Schein dauert drei Wochen, und man muss angeben, was man bei sich trägt. Im ersten Jahr trug ich einen Kuchen ein, und der Mann fragte, was darin sei. Im Jahr darauf schrieb ich: ein Kuchen, Pflaume, und es war ein anderer Mann, und er wollte wissen, aus welcher Zone die Pflaumen stammten.“"
+ },
+ "te_late_start.6.t": {
+  "en": "West Germany or One Germany",
+  "de": "Westdeutschland oder ein Deutschland"
+ },
+ "te_late_start.7.a": {
+  "en": "Refuse. We keep what we hold in the east.",
+  "de": "Ablehnen. Wir behalten, was wir im Osten halten."
+ },
+ "te_late_start.7.b": {
+  "en": "Accept. A neutral Germany is worth a zone.",
+  "de": "Annehmen. Ein neutrales Deutschland ist eine Zone wert."
+ },
+ "te_late_start.7.d": {
+  "en": "The Americans offer to end the occupation. The zones would become one Germany, with one elected government, a small army, and no part in any alliance. It would keep the western powers' troops out of the country. It would also cost us our zone, where our friends are in office and could not hope to win a free vote.",
+  "de": "Die Amerikaner bieten an, die Besatzung zu beenden. Aus den Zonen würde ein Deutschland mit einer gewählten Regierung, einer kleinen Armee und ohne Beteiligung an irgendeinem Bündnis. Die Truppen der Westmächte wären damit aus dem Land. Es würde uns aber auch unsere Zone kosten, in der unsere Freunde im Amt sind und nicht hoffen könnten, eine freie Wahl zu gewinnen."
+ },
+ "te_late_start.7.f": {
+  "en": "To the member for foreign affairs, from the political adviser in Berlin. I have read the draft with our German comrades. They have asked me to say that they would obey a decision to accept it. They also asked how many of them we could find work for elsewhere. In my judgment a neutral Germany would trade with us, and would not thank us. I attach the figures for the power stations, rolling mills and rail lines still to be shipped.",
+  "de": "An das Mitglied für Auswärtige Angelegenheiten, vom politischen Berater in Berlin. Ich habe den Entwurf mit unseren deutschen Genossen gelesen. Sie haben mich gebeten zu sagen, dass sie einen Beschluss, ihn anzunehmen, befolgen würden. Sie fragten auch, für wie viele von ihnen wir anderswo Arbeit finden könnten. Nach meinem Urteil würde ein neutrales Deutschland mit uns Handel treiben und uns nicht danken. Ich füge die Zahlen zu den Kraftwerken, Walzwerken und Bahnstrecken bei, die noch zu verschiffen sind."
+ },
+ "te_late_start.7.t": {
+  "en": "An Offer About Germany",
+  "de": "Ein Angebot zu Deutschland"
+ },
+ "te_late_start.8.a": {
+  "en": "Sign. The Republic keeps what it holds.",
+  "de": "Unterzeichnen. Die Republik behält, was sie hält."
+ },
+ "te_late_start.8.b": {
+  "en": "The Indies are ours. Prepare the army.",
+  "de": "Niederländisch-Indien gehört uns. Die Armee bereit machen."
+ },
+ "te_late_start.8.d": {
+  "en": "The British are taking their troops out of Java and Sumatra and will hand the ports to us. The rest of both islands is run by the Republic of Indonesia, which has its own army, its own money and a president who worked with the Japanese. Its prime minister is willing to sign: we recognize the Republic on the islands it holds, and it joins a union under our crown. Our generals say they could take the plantations back in two weeks.",
+  "de": "Die Briten ziehen ihre Truppen aus Java und Sumatra ab und werden uns die Häfen übergeben. Den Rest beider Inseln regiert die Republik Indonesien, die eine eigene Armee, eigenes Geld und einen Präsidenten hat, der mit den Japanern zusammengearbeitet hat. Ihr Premierminister ist bereit zu unterzeichnen: Wir erkennen die Republik auf den Inseln an, die sie hält, und sie tritt einer Union unter unserer Krone bei. Unsere Generäle sagen, sie könnten die Plantagen in zwei Wochen zurückholen."
+ },
+ "te_late_start.8.f": {
+  "en": "Dear Mother, we have been moved again and I may not write where. The road out of town belongs to us until four in the afternoon, and after that it belongs to them. The planter whose house we sleep in walks through his rows each morning and counts the trees they have tapped in the night. Our cook's son is with the others. She told us so herself, and then asked whether we wanted rice or bread. I am well, and we have dry blankets.",
+  "de": "Liebe Mutter, wir sind wieder verlegt worden, und ich darf nicht schreiben, wohin. Die Straße aus der Stadt gehört uns bis vier Uhr nachmittags, danach gehört sie ihnen. Der Pflanzer, in dessen Haus wir schlafen, geht jeden Morgen seine Reihen ab und zählt die Bäume, die sie nachts angezapft haben. Der Sohn unserer Köchin ist bei den anderen. Das hat sie uns selbst gesagt und dann gefragt, ob wir Reis oder Brot wollen. Mir geht es gut, und wir haben trockene Decken."
+ },
+ "te_late_start.8.t": {
+  "en": "Talks With the Republic",
+  "de": "Gespräche mit der Republik"
+ },
+ "te_late_start.9.a": {
+  "en": "Hand over the islands, but keep New Guinea.",
+  "de": "Die Inseln übergeben, aber Neuguinea behalten."
+ },
+ "te_late_start.9.b": {
+  "en": "Hand over everything.",
+  "de": "Alles übergeben."
+ },
+ "te_late_start.9.c": {
+  "en": "Not one island more.",
+  "de": "Keine einzige Insel mehr."
+ },
+ "te_late_start.9.d": {
+  "en": "The Republic of Indonesia is still there, and holding the rest of the Indies against it costs us more than they send home. The Americans would like to see us settle. The Republic asks for everything we still hold, down to the last island. We could give up all but New Guinea, whose people have little to do with Java and where some of our officials would like to stay.",
+  "de": "Die Republik Indonesien besteht noch immer, und den Rest Ostindiens gegen sie zu halten, kostet uns mehr, als er nach Hause schickt. Die Amerikaner sähen es gern, wenn wir uns einigten. Die Republik verlangt alles, was wir noch halten, bis zur letzten Insel. Wir könnten alles aufgeben außer Neuguinea, dessen Bewohner wenig mit Java zu tun haben und wo einige unserer Beamten gern bleiben würden."
+ },
+ "te_late_start.9.f": {
+  "en": "Inventory of the governor's residence, drawn up for the handover:\\n\\nPortraits of the governors, forty of them, are to be crated for Amsterdam because the new tenants have not asked for them.\\nThe clocks stay, as they are fixed to the walls.\\nThe silver has been counted twice by two clerks, one from each side, who both signed.\\nThe tennis court needs a new net, and the gardener has been told to ask the next government.",
+  "de": "Inventar der Residenz des Gouverneurs, aufgestellt für die Übergabe:\\n\\nDie Porträts der Gouverneure, vierzig an der Zahl, sind für Amsterdam in Kisten zu verpacken, da die neuen Mieter nicht um sie gebeten haben.\\nDie Uhren bleiben, da sie an den Wänden befestigt sind.\\nDas Silber ist von zwei Schreibern, einem von jeder Seite, zweimal gezählt worden, und beide haben unterschrieben.\\nDer Tennisplatz braucht ein neues Netz, und der Gärtner ist angewiesen, die nächste Regierung darum zu bitten."
+ },
+ "te_late_start.9.t": {
+  "en": "The Last Flag in the Indies",
+  "de": "Die letzte Flagge in Ostindien"
+ },
+ "te_late_start_asked_again_tt": {
+  "en": "We will be asked once more in about two years, if the country in question still stands where it does now. That answer will be final.",
+  "de": "Man wird uns in etwa zwei Jahren noch einmal fragen, falls das betreffende Land dann noch dort steht, wo es heute steht. Diese Antwort ist dann endgültig."
+ },
+ "te_late_start_bloc_commonwealth": {
+  "en": "The British Commonwealth",
+  "de": "Britisches Commonwealth"
+ },
+ "te_late_start_bloc_eastern": {
+  "en": "The Eastern Bloc",
+  "de": "Ostblock"
+ },
+ "te_late_start_bloc_nato": {
+  "en": "NATO",
+  "de": "NATO"
+ },
+ "te_late_start_bloc_pan_american": {
+  "en": "The Pan-American Union",
+  "de": "Panamerikanische Union"
+ },
  "te_late_start_east_germany": {
   "en": "East Germany",
   "de": "Ostdeutschland"
@@ -41,6 +293,218 @@
   "en": "East Germany",
   "de": "von Ostdeutschland",
   "base": "te_late_start_east_germany"
+ },
+ "te_late_start_germany_offer": {
+  "en": "The Soviet Union decides whether to give up its zone. If it refuses, the western zones join without the east.",
+  "de": "Die Sowjetunion entscheidet, ob sie ihre Zone aufgibt. Lehnt sie ab, schließen sich die westlichen Zonen ohne den Osten zusammen."
+ },
+ "te_late_start_germany_refused": {
+  "en": "The western zones join as West Germany, and our zone becomes East Germany.",
+  "de": "Die westlichen Zonen schließen sich zu Westdeutschland zusammen, und unsere Zone wird zu Ostdeutschland."
+ },
+ "te_late_start_germany_wait": {
+  "en": "The zones stay as they are. Germans in ours turn radical.",
+  "de": "Die Zonen bleiben, wie sie sind. Die Deutschen in unserer radikalisieren sich."
+ },
+ "te_late_start_germany_west": {
+  "en": "The British and French zones join the American one as West Germany, under our protection. The Soviet zone becomes East Germany.",
+  "de": "Die britische und die französische Zone schließen sich der amerikanischen zu Westdeutschland an, unter unserem Schutz. Die sowjetische Zone wird zu Ostdeutschland."
+ },
+ "te_late_start_germany_west_some": {
+  "en": "Each western zone that is still in British or French hands joins the American one as West Germany, under our protection. If the Soviets still hold their zone, it becomes East Germany.",
+  "de": "Jede westliche Zone, die noch in britischer oder französischer Hand ist, schließt sich der amerikanischen zu Westdeutschland an, unter unserem Schutz. Halten die Sowjets ihre Zone noch, wird sie zu Ostdeutschland."
+ },
+ "te_late_start_germany_whole": {
+  "en": "The occupation zones become one independent Germany. We lose ours.",
+  "de": "Die Besatzungszonen werden zu einem unabhängigen Deutschland. Wir verlieren unsere."
+ },
+ "te_late_start_india_dominion": {
+  "en": "India becomes a dominion and stays whole. Many Muslims in the northwest and the east turn radical.",
+  "de": "Indien wird ein Dominion und bleibt ungeteilt. Viele Muslime im Nordwesten und im Osten radikalisieren sich."
+ },
+ "te_late_start_india_partition": {
+  "en": "India and Pakistan become independent. Pakistan takes Sindh, the northwest frontier, Baluchistan, the western Punjab and eastern Bengal, and claims Kashmir. The line through the Punjab leaves Lahore to Pakistan and Amritsar to India.",
+  "de": "Indien und Pakistan werden unabhängig. Pakistan erhält Sindh, die Nordwestgrenze, Belutschistan, den westlichen Punjab und Ostbengalen und beansprucht Kaschmir. Die Linie durch den Punjab lässt Lahore bei Pakistan und Amritsar bei Indien."
+ },
+ "te_late_start_india_wait": {
+  "en": "India stays under the viceroy, and a large part of the country turns against us. The question comes back in a year.",
+  "de": "Indien bleibt unter dem Vizekönig, und ein großer Teil des Landes wendet sich gegen uns. Die Frage stellt sich in einem Jahr erneut."
+ },
+ "te_late_start_indies_hold": {
+  "en": "We keep the Dutch East Indies, and its people turn radical.",
+  "de": "Wir behalten Niederländisch-Indien, und seine Bevölkerung radikalisiert sich."
+ },
+ "te_late_start_indies_refuse": {
+  "en": "The British hand their part of Java to the Dutch East Indies. We gain claims on Java and Sumatra, and there is no truce.",
+  "de": "Die Briten übergeben ihren Teil Javas an Niederländisch-Indien. Wir erhalten Ansprüche auf Java und Sumatra, und es gibt keine Waffenruhe."
+ },
+ "te_late_start_indies_sign": {
+  "en": "We sign a two-year truce with Indonesia. The British hand their part of Java to the Dutch East Indies.",
+  "de": "Wir unterzeichnen eine zweijährige Waffenruhe mit Indonesien. Die Briten übergeben ihren Teil Javas an Niederländisch-Indien."
+ },
+ "te_late_start_indies_transfer": {
+  "en": "Indonesia takes all of the Dutch East Indies except western New Guinea, and claims that.",
+  "de": "Indonesien erhält ganz Niederländisch-Indien außer West-Neu-Guinea und beansprucht auch dieses."
+ },
+ "te_late_start_iran_leave": {
+  "en": "Soviet troops leave Iran. Tehran will decide what to do about Tabriz and Mahabad before the year is out.",
+  "de": "Die sowjetischen Truppen verlassen Iran. Teheran wird noch vor Jahresende entscheiden, was mit Täbris und Mahabad geschieht."
+ },
+ "te_late_start_iran_leave_alone": {
+  "en": "Soviet troops leave Iran.",
+  "de": "Die sowjetischen Truppen verlassen Iran."
+ },
+ "te_late_start_iran_stay": {
+  "en": "The governments in Tabriz and Mahabad become our protectorates.",
+  "de": "Die Regierungen in Täbris und Mahabad werden unsere Protektorate."
+ },
+ "te_late_start_iran_stay_alone": {
+  "en": "Soviet troops stay in northern Iran.",
+  "de": "Die sowjetischen Truppen bleiben in Nordiran."
+ },
+ "te_late_start_palestine_one_state": {
+  "en": "Palestine becomes one independent state with an Arab majority. Its Jewish population turns radical.",
+  "de": "Palästina wird ein einziger unabhängiger Staat mit arabischer Mehrheit. Seine jüdische Bevölkerung radikalisiert sich."
+ },
+ "te_late_start_palestine_partition": {
+  "en": "Israel becomes independent in most of Palestine. Transjordan takes the hill country west of the Jordan and claims the rest. The Arab states become hostile to Israel.",
+  "de": "Israel wird im größten Teil Palästinas unabhängig. Transjordanien nimmt das Bergland westlich des Jordan und beansprucht den Rest. Die arabischen Staaten werden Israel gegenüber feindselig."
+ },
+ "te_late_start_palestine_stay": {
+  "en": "The garrison stays, and most of Palestine turns radical.",
+  "de": "Die Garnison bleibt, und der größte Teil Palästinas radikalisiert sich."
+ },
+ "te_late_start_refused_for_good_tt": {
+  "en": "This answer is final. We will not be asked again.",
+  "de": "Diese Antwort ist endgültig. Man wird uns nicht noch einmal fragen."
+ },
+ "te_late_start_tabriz_army": {
+  "en": "Iran takes back all the land held by the governments in Tabriz and Mahabad.",
+  "de": "Iran nimmt sich das gesamte Land zurück, das die Regierungen in Täbris und Mahabad halten."
+ },
+ "te_late_start_tabriz_autonomy": {
+  "en": "The governments in Tabriz and Mahabad stay, as protectorates of Iran.",
+  "de": "Die Regierungen in Täbris und Mahabad bleiben, als Protektorate Irans."
+ },
+ "te_late_start_treaty_american_pact": {
+  "en": "The American Defense Pact",
+  "de": "Amerikanischer Verteidigungspakt"
+ },
+ "te_late_start_treaty_anglo_egyptian": {
+  "en": "The Anglo-Egyptian Treaty",
+  "de": "Anglo-Ägyptischer Vertrag"
+ },
+ "te_late_start_treaty_anglo_iraqi": {
+  "en": "The Anglo-Iraqi Treaty",
+  "de": "Anglo-Irakischer Vertrag"
+ },
+ "te_late_start_treaty_anglo_portuguese": {
+  "en": "The Anglo-Portuguese Alliance",
+  "de": "Anglo-Portugiesisches Bündnis"
+ },
+ "te_late_start_treaty_anglo_turkish": {
+  "en": "The Tripartite Treaty of Ankara",
+  "de": "Dreimächtevertrag von Ankara"
+ },
+ "te_late_start_treaty_austrian_transit": {
+  "en": "The Trieste Transit Agreement",
+  "de": "Transitabkommen von Triest"
+ },
+ "te_late_start_treaty_bolivian_transit": {
+  "en": "The Treaty of Peace and Friendship of 1904",
+  "de": "Friedens- und Freundschaftsvertrag von 1904"
+ },
+ "te_late_start_treaty_bulgarian_armistice": {
+  "en": "The Bulgarian Armistice",
+  "de": "Bulgarischer Waffenstillstand"
+ },
+ "te_late_start_treaty_china_theater": {
+  "en": "American Aid to China",
+  "de": "Amerikanische Hilfe für China"
+ },
+ "te_late_start_treaty_czechoslovak_transit": {
+  "en": "The Baltic Transit Agreement",
+  "de": "Ostsee-Transitabkommen"
+ },
+ "te_late_start_treaty_ethiopian_transit": {
+  "en": "The Djibouti Railway Convention",
+  "de": "Dschibuti-Eisenbahnkonvention"
+ },
+ "te_late_start_treaty_finnish_armistice": {
+  "en": "The Moscow Armistice",
+  "de": "Moskauer Waffenstillstand"
+ },
+ "te_late_start_treaty_greek_aid": {
+  "en": "British Aid to Greece",
+  "de": "Britische Hilfe für Griechenland"
+ },
+ "te_late_start_treaty_hungarian_armistice": {
+  "en": "The Hungarian Armistice",
+  "de": "Ungarischer Waffenstillstand"
+ },
+ "te_late_start_treaty_hungarian_control": {
+  "en": "Allied Control Commission in Hungary",
+  "de": "Alliierte Kontrollkommission in Ungarn"
+ },
+ "te_late_start_treaty_hungarian_transit": {
+  "en": "The Danube Statute",
+  "de": "Donaustatut"
+ },
+ "te_late_start_treaty_iberian": {
+  "en": "The Iberian Pact",
+  "de": "Iberischer Pakt"
+ },
+ "te_late_start_treaty_iran_british": {
+  "en": "The Tripartite Treaty of Alliance with Iran",
+  "de": "Dreimächte-Bündnisvertrag mit Iran"
+ },
+ "te_late_start_treaty_italian_armistice": {
+  "en": "The Italian Armistice",
+  "de": "Italienischer Waffenstillstand"
+ },
+ "te_late_start_treaty_luxembourg_transit": {
+  "en": "The Belgium-Luxembourg Economic Union",
+  "de": "Belgisch-Luxemburgische Wirtschaftsunion"
+ },
+ "te_late_start_treaty_mongolian_transit": {
+  "en": "The Soviet-Mongolian Trade Agreement",
+  "de": "Sowjetisch-Mongolisches Handelsabkommen"
+ },
+ "te_late_start_treaty_paraguayan_transit": {
+  "en": "The Freedom of the Rivers",
+  "de": "Freiheit der Flüsse"
+ },
+ "te_late_start_treaty_reykjavik": {
+  "en": "The Reykjavik Defense Agreement",
+  "de": "Verteidigungsabkommen von Reykjavík"
+ },
+ "te_late_start_treaty_romanian_armistice": {
+  "en": "The Romanian Armistice",
+  "de": "Rumänischer Waffenstillstand"
+ },
+ "te_late_start_treaty_soviet_czechoslovak": {
+  "en": "The Soviet-Czechoslovak Treaty",
+  "de": "Sowjetisch-Tschechoslowakischer Vertrag"
+ },
+ "te_late_start_treaty_soviet_mongolian": {
+  "en": "The Soviet-Mongolian Protocol",
+  "de": "Sowjetisch-Mongolisches Protokoll"
+ },
+ "te_late_start_treaty_soviet_polish": {
+  "en": "The Soviet-Polish Treaty",
+  "de": "Sowjetisch-Polnischer Vertrag"
+ },
+ "te_late_start_treaty_soviet_yugoslav": {
+  "en": "The Soviet-Yugoslav Treaty",
+  "de": "Sowjetisch-Jugoslawischer Vertrag"
+ },
+ "te_late_start_treaty_swiss_transit": {
+  "en": "The Swiss Transit Agreement",
+  "de": "Schweizer Transitabkommen"
+ },
+ "te_late_start_trieste_free": {
+  "en": "Trieste becomes an independent country. Italy and Yugoslavia keep their claims.",
+  "de": "Triest wird ein unabhängiges Land. Italien und Jugoslawien halten ihre Ansprüche aufrecht."
  },
  "te_late_start_west_germany": {
   "en": "West Germany",

@@ -699,6 +699,14 @@
   "en": "The largest refinery in the world stands idle, and it used to be ours.",
   "zh": "世界上最大的炼油厂闲置着，它曾经是我们的。"
  },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "zh": "大赦"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "zh": "一百万囚犯正在回家路上，警察头子则大谈法制。"
+ },
  "te_ecw_associate": {
   "en": "An Observer in Luxembourg",
   "zh": "驻卢森堡观察员"
@@ -707,6 +715,26 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "zh": "我国代表团列席煤钢会谈，但什么也不签。"
  },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "zh": "最后一名外国士兵走了，我们也宣誓保持中立。"
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "zh": "不作承诺"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "zh": "外国军人走了，我们还没说下一步要做什么。"
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "zh": "齐斯特斯多夫的石油"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "zh": "奥地利用原油换取条约。"
+ },
  "te_ecw_bomb_paraded": {
   "en": "A Bomb Announced",
   "zh": "高调宣布的炸弹"
@@ -714,6 +742,14 @@
  "te_ecw_bomb_paraded_desc": {
   "en": "The whole world knows that we have the bomb.",
   "zh": "全世界都知道我们有了炸弹。"
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "zh": "和平的机会"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "zh": "总统要求苏联拿出实际行动。"
  },
  "te_ecw_coal_and_steel": {
   "en": "Coal and Steel Pool",
@@ -731,6 +767,14 @@
   "en": "The member countries share coal and steel, and each may block what it doesn't like.",
   "zh": "成员国共享煤钢，但任何一国都可以否决自己不喜欢的事项。"
  },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "zh": "集体领导"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "zh": "从前一个人独掌的权力，如今由几个人分享，彼此盯着对方。"
+ },
  "te_ecw_concession_stands": {
   "en": "The Concession Stands",
   "zh": "租让权不变"
@@ -739,9 +783,57 @@
   "en": "A foreign company keeps the oil on the terms of 1933.",
   "zh": "一家外国公司按1933年的条款保有石油经营权。"
  },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "zh": "国际财团"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "zh": "英国、美国、荷兰和法国的公司开采我们的石油，付给我们一半。"
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "zh": "伊朗石油的一份"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "zh": "我们的公司在阿巴丹的财团中占有一份。"
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "zh": "无石油经济"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "zh": "政府靠债券、地毯和干果维持开支。"
+ },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "zh": "我们的炸弹成功了，本国还很少有人知道。"
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "zh": "全权"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "zh": "议会已允许首相以敕令治国。"
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "zh": "莱茵河上的军队"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "zh": "只要德国需要，我们的师就一直留在那里。"
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "zh": "利润对半"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "zh": "公司让油井继续运转，并把所得的一半付给我们。"
  },
  "te_ecw_inspectors": {
   "en": "Inspectors",
@@ -750,6 +842,22 @@
  "te_ecw_inspectors_desc": {
   "en": "Foreign inspectors count our bombs, and ours count theirs.",
   "zh": "外国核查员清点我们的炸弹，我们的核查员清点他们的。"
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "zh": "伊朗共和国"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "zh": "沙阿走了，国家没有等他回来。"
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "zh": "撤出奥地利"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "zh": "我们的部队撤离了奥地利，谁也没料到。"
  },
  "te_ecw_let_abadan_go": {
   "en": "Abadan Let Go",
@@ -779,6 +887,38 @@
   "en": "Nikita",
   "zh": "尼基塔"
  },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "zh": "换上新军装的军队"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "zh": "一支德国军队正在从零组建，配着美国坦克，还为钢盔争论不休。"
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "zh": "新方针"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "zh": "劳动定额恢复原状，商店里也有黄油了。"
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "zh": "开荒与玉米"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "zh": "新任第一书记想开垦草原，还亲自跑去察看。"
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "zh": "不要德国兵"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "zh": "我们投票否决了一支德国军队。"
+ },
  "te_ecw_no_takers": {
   "en": "No Takers",
   "zh": "无人应邀"
@@ -798,6 +938,30 @@
  "te_ecw_oil_coup_header": {
   "en": "Coup in Tehran",
   "zh": "德黑兰政变"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "zh": "国有石油"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "zh": "谁派来油轮，伊朗的石油公司就卖给谁。"
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "zh": "给莫斯科的石油"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "zh": "我们欠苏联十年的石油和货物。"
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "zh": "放弃阿巴丹"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "zh": "我们不再假装那座炼油厂是我们的了。"
  },
  "te_ecw_oil_half_button": {
   "en": "Settle for Half",
@@ -827,6 +991,14 @@
   "en": "Half Each",
   "zh": "各得一半"
  },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "zh": "保住阿巴丹"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "zh": "我们熬过了抵制，保住了自己的石油。"
+ },
  "te_ecw_own_steel": {
   "en": "Our Own Steel",
   "zh": "我们自己的钢铁"
@@ -835,6 +1007,38 @@
   "en": "We buy and sell coal and steel as we see fit.",
   "zh": "我们按自己的意愿买卖煤炭和钢铁。"
  },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "zh": "食品包裹"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "zh": "东德人纷纷过来领取我们的猪油和奶粉。"
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "zh": "巴黎协定"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "zh": "西德已书面承诺不制造哪些东西。"
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "zh": "国家人民军"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "zh": "驻营人民警察换上了灰绿色军装，也有了新名称。"
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "zh": "失败的密谋"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "zh": "密谋者进了监狱，人人都知道是谁出的钱。"
+ },
  "te_ecw_political_community": {
   "en": "Talk of a United Europe",
   "zh": "欧洲联合之议"
@@ -842,6 +1046,14 @@
  "te_ecw_political_community_desc": {
   "en": "We are drafting a constitution for the countries of the coal and steel pool.",
   "zh": "我们正在为煤钢联营各国起草一部宪法。"
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "zh": "对东方广播"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "zh": "我们的电台把东欧报纸略去不提的事告诉那里的人。"
  },
  "te_ecw_rearmament": {
   "en": "Rearmament",
@@ -875,6 +1087,22 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "zh": "我国官员在分配鲁尔煤炭的委员会中占有席位。"
  },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "zh": "沙阿亲政"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "zh": "沙阿凭借军队和警察治国，议会唯命是从。"
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "zh": "沙阿与议会"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "zh": "老首相遭到软禁，议会仍照常开会。"
+ },
  "te_ecw_sovereign_steel": {
   "en": "A Veto on Steel",
   "zh": "钢铁否决权"
@@ -883,6 +1111,22 @@
   "en": "The new council can do nothing to our mills without us.",
   "zh": "没有我国同意，新理事会对我国钢厂无可奈何。"
  },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "zh": "领袖病了"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "zh": "几个月来没人在公开场合见过领袖，也没人敢问。"
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "zh": "吉普车上的四国兵"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "zh": "四大国的士兵仍在维也纳联合巡逻。"
+ },
  "te_ecw_super": {
   "en": "The Super",
   "zh": "超级炸弹"
@@ -890,6 +1134,30 @@
  "te_ecw_super_desc": {
   "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
   "zh": "新墨西哥和加利福尼亚的实验室正在研制氢弹。"
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "zh": "油轮归来"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "zh": "船只又在阿巴丹装油了。"
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "zh": "波茨坦广场上的坦克"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "zh": "一场工人起义被苏联坦克镇压了。"
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "zh": "坦克对付工人"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "zh": "我们的坦克向罢工者开了火。"
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1146,5 +1414,29 @@
  "te_ecw_unity_first_desc": {
   "en": "We sign nothing in the west that might close the door to the east.",
   "zh": "凡是可能关上东方大门的东西，我们一概不在西方签署。"
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "zh": "华沙司令部"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "zh": "一位苏联元帅统率整个阵营的军队。"
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "zh": "华沙条约"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "zh": "阵营各成员承诺在统一指挥下互相保卫。"
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "zh": "食言"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "zh": "我们告诉莫斯科将保持中立，后来又改了主意。"
  }
 }

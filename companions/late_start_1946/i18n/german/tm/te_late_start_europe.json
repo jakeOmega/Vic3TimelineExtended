@@ -3,6 +3,10 @@
   "en": "French Zone",
   "de": "Französische Zone"
  },
+ "GFR_ADJ": {
+  "en": "French Zone",
+  "de": "Französisch-Zonendeutsch"
+ },
  "GFR_AKK": {
   "en": "French Zone",
   "de": "die Französische Zone",
@@ -41,6 +45,10 @@
  "GSV": {
   "en": "Soviet Zone",
   "de": "Sowjetische Zone"
+ },
+ "GSV_ADJ": {
+  "en": "Soviet Zone",
+  "de": "Sowjetzonendeutsch"
  },
  "GSV_AKK": {
   "en": "Soviet Zone",
@@ -81,6 +89,10 @@
   "en": "British Zone",
   "de": "Britische Zone"
  },
+ "GUK_ADJ": {
+  "en": "British Zone",
+  "de": "Britisch-Zonendeutsch"
+ },
  "GUK_AKK": {
   "en": "British Zone",
   "de": "die Britische Zone",
@@ -119,6 +131,10 @@
  "GUS": {
   "en": "American Zone",
   "de": "Amerikanische Zone"
+ },
+ "GUS_ADJ": {
+  "en": "American Zone",
+  "de": "US-Zonendeutsch"
  },
  "GUS_AKK": {
   "en": "American Zone",

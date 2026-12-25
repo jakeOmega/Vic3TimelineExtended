@@ -699,6 +699,14 @@
   "en": "The largest refinery in the world stands idle, and it used to be ours.",
   "ko": "세계 최대의 정유소가 멈춰 서 있으며, 그것은 한때 우리 것이었습니다."
  },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "ko": "대사면"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "ko": "죄수 100만 명이 집으로 돌아가는 중이고, 경찰 수장은 합법성에 대해 연설합니다."
+ },
  "te_ecw_associate": {
   "en": "An Observer in Luxembourg",
   "ko": "룩셈부르크의 옵서버"
@@ -707,6 +715,26 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "ko": "우리 대표단은 석탄·철강 회담에 참관하되 아무것에도 서명하지 않습니다."
  },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "ko": "마지막 외국 군인이 떠났고, 우리는 중립을 지키겠다고 맹세했습니다."
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "ko": "약속 없음"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "ko": "외국 군인들은 떠났고, 우리는 다음에 무엇을 할지 말하지 않았습니다."
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "ko": "치스터스도르프의 석유"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "ko": "오스트리아는 조약의 대가를 원유로 치릅니다."
+ },
  "te_ecw_bomb_paraded": {
   "en": "A Bomb Announced",
   "ko": "폭탄 공표"
@@ -714,6 +742,14 @@
  "te_ecw_bomb_paraded_desc": {
   "en": "The whole world knows that we have the bomb.",
   "ko": "우리가 폭탄을 가졌다는 것을 온 세상이 압니다."
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "ko": "평화의 기회"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "ko": "대통령이 소련에 행동으로 보여 달라고 요청했습니다."
  },
  "te_ecw_coal_and_steel": {
   "en": "Coal and Steel Pool",
@@ -731,6 +767,14 @@
   "en": "The member countries share coal and steel, and each may block what it doesn't like.",
   "ko": "회원국들이 석탄과 강철을 함께 나누며, 각국은 마음에 들지 않는 것을 막을 수 있습니다."
  },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "ko": "집단 지도 체제"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "ko": "한 사람이 쥐었던 권력을 여러 사람이 나눠 갖고 서로를 감시합니다."
+ },
  "te_ecw_concession_stands": {
   "en": "The Concession Stands",
   "ko": "유지되는 조차권"
@@ -739,9 +783,57 @@
   "en": "A foreign company keeps the oil on the terms of 1933.",
   "ko": "외국 회사가 1933년의 조건으로 석유를 계속 차지합니다."
  },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "ko": "컨소시엄"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "ko": "영국, 미국, 네덜란드, 프랑스의 회사들이 우리 석유를 퍼 올리고 절반을 우리에게 지급합니다."
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "ko": "이란 석유의 지분"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "ko": "우리 회사들이 아바단의 컨소시엄에 참여하고 있습니다."
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "ko": "석유 없는 경제"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "ko": "정부는 채권과 양탄자와 말린 과일로 살림을 꾸려 갑니다."
+ },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "ko": "우리 폭탄은 성공했지만, 우리 국민 중에도 아는 사람이 거의 없습니다."
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "ko": "전권"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "ko": "의회가 내각총리에게 칙령으로 통치할 권한을 주었습니다."
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "ko": "라인강의 군대"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "ko": "우리 사단은 필요로 하는 동안 독일에 남습니다."
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "ko": "이익의 절반"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "ko": "회사가 유정을 계속 가동하고 버는 돈의 절반을 우리에게 지급합니다."
  },
  "te_ecw_inspectors": {
   "en": "Inspectors",
@@ -750,6 +842,22 @@
  "te_ecw_inspectors_desc": {
   "en": "Foreign inspectors count our bombs, and ours count theirs.",
   "ko": "외국 사찰단이 우리 폭탄을 세고, 우리 사찰단은 그들의 폭탄을 셉니다."
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "ko": "이란 공화국"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "ko": "샤는 떠났고, 나라는 그를 기다리지 않았습니다."
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "ko": "오스트리아 철수"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "ko": "아무도 예상하지 못했지만, 우리 군대가 오스트리아를 떠났습니다."
  },
  "te_ecw_let_abadan_go": {
   "en": "Abadan Let Go",
@@ -779,6 +887,38 @@
   "en": "Nikita",
   "ko": "니키타"
  },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "ko": "새 군복의 군대"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "ko": "미국 전차와 철모를 둘러싼 논쟁과 함께, 독일 군대가 맨바닥에서 창설되고 있습니다."
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "ko": "신노선"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "ko": "작업 할당량이 예전 수준으로 돌아갔고, 상점에는 버터가 있습니다."
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "ko": "처녀지와 옥수수"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "ko": "새 제1서기는 초원을 갈아엎고 싶어 하며, 직접 보러 갑니다."
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "ko": "독일 군인은 없다"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "ko": "우리는 독일 군대를 표결로 부결했습니다."
+ },
  "te_ecw_no_takers": {
   "en": "No Takers",
   "ko": "응하는 이 없음"
@@ -798,6 +938,30 @@
  "te_ecw_oil_coup_header": {
   "en": "Coup in Tehran",
   "ko": "테헤란의 쿠데타"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "ko": "국유 석유"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "ko": "이란의 석유 회사는 유조선을 보내는 사람이면 누구에게나 팝니다."
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "ko": "모스크바로 가는 석유"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "ko": "우리는 소련에 10년 치의 석유와 상품을 빚지고 있습니다."
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "ko": "포기한 아바단"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "ko": "우리는 그 정유소가 우리 것인 척하기를 그만두었습니다."
  },
  "te_ecw_oil_half_button": {
   "en": "Settle for Half",
@@ -827,6 +991,14 @@
   "en": "Half Each",
   "ko": "절반씩"
  },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "ko": "지켜 낸 아바단"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "ko": "우리는 불매 운동을 끝까지 버텨 내고 석유를 지켰습니다."
+ },
  "te_ecw_own_steel": {
   "en": "Our Own Steel",
   "ko": "우리 자신의 강철"
@@ -835,6 +1007,38 @@
   "en": "We buy and sell coal and steel as we see fit.",
   "ko": "우리는 석탄과 강철을 우리 뜻대로 사고팝니다."
  },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "ko": "식료품 꾸러미"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "ko": "동독 사람들이 우리의 돼지기름과 분유를 받으러 넘어오고 있습니다."
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "ko": "파리 협정"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "ko": "서독은 무엇을 만들지 않을지 문서로 약속했습니다."
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "ko": "국가인민군"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "ko": "병영 경찰이 야전 회색 군복과 새 이름을 받았습니다."
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "ko": "실패한 음모"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "ko": "음모자들은 감옥에 있고, 누가 그들에게 돈을 댔는지는 모두가 압니다."
+ },
  "te_ecw_political_community": {
   "en": "Talk of a United Europe",
   "ko": "하나의 유럽 논의"
@@ -842,6 +1046,14 @@
  "te_ecw_political_community_desc": {
   "en": "We are drafting a constitution for the countries of the coal and steel pool.",
   "ko": "우리는 석탄·철강 공동체 국가들을 위한 헌법 초안을 쓰고 있습니다."
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "ko": "동방을 향한 방송"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "ko": "우리 방송국은 동유럽의 신문이 빼놓는 것을 동유럽에 알려 줍니다."
  },
  "te_ecw_rearmament": {
   "en": "Rearmament",
@@ -875,6 +1087,22 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "ko": "우리 관리들이 루르의 석탄을 배분하는 위원회에 참여합니다."
  },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "ko": "샤의 통치"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "ko": "샤가 군대와 경찰을 앞세워 통치하고, 의회는 시키는 대로 합니다."
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "ko": "샤와 의회"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "ko": "전 내각총리인 노인은 가택 연금 중이고, 의회는 여전히 열립니다."
+ },
  "te_ecw_sovereign_steel": {
   "en": "A Veto on Steel",
   "ko": "강철에 대한 거부권"
@@ -883,6 +1111,22 @@
   "en": "The new council can do nothing to our mills without us.",
   "ko": "새 이사회는 우리 동의 없이는 우리 제철소에 아무것도 할 수 없습니다."
  },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "ko": "병석의 지도자"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "ko": "몇 달째 지도자를 공개 석상에서 본 사람이 없고, 아무도 묻지 않습니다."
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "ko": "지프 한 대에 네 사람"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "ko": "4대국의 군인들이 아직도 함께 빈을 순찰합니다."
+ },
  "te_ecw_super": {
   "en": "The Super",
   "ko": "슈퍼 폭탄"
@@ -890,6 +1134,30 @@
  "te_ecw_super_desc": {
   "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
   "ko": "뉴 멕시코와 캘리포니아의 연구소들이 수소 폭탄을 개발하고 있습니다."
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "ko": "돌아온 유조선"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "ko": "아바단에서 다시 배에 짐이 실리고 있습니다."
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "ko": "포츠담 광장의 전차"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "ko": "노동자들의 봉기가 소련 전차에 진압되었습니다."
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "ko": "노동자를 향한 전차"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "ko": "우리 전차가 파업 현장에 발포했습니다."
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1146,5 +1414,29 @@
  "te_ecw_unity_first_desc": {
   "en": "We sign nothing in the west that might close the door to the east.",
   "ko": "우리는 동쪽으로 가는 문을 닫을지도 모르는 것에는 서방에서 서명하지 않습니다."
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "ko": "바르샤바 사령부"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "ko": "소련의 원수 한 사람이 블록 전체의 군대를 지휘합니다."
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "ko": "바르샤바 조약"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "ko": "블록의 회원국들이 하나의 지휘 아래 서로를 방위하기로 약속했습니다."
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "ko": "지키지 않은 약속"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "ko": "우리는 모스크바에 중립을 지키겠다고 말했다가 마음을 바꿨습니다."
  }
 }

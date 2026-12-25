@@ -699,6 +699,14 @@
   "en": "The largest refinery in the world stands idle, and it used to be ours.",
   "ja": "世界最大の製油所が止まったままです。かつては我が国のものでした。"
  },
+ "te_ecw_amnesty": {
+  "en": "The Amnesty",
+  "ja": "大赦"
+ },
+ "te_ecw_amnesty_desc": {
+  "en": "A million prisoners are on their way home, and the police chief gives speeches about legality.",
+  "ja": "100万人の囚人が家路につき、警察長官は合法性について演説している。"
+ },
  "te_ecw_associate": {
   "en": "An Observer in Luxembourg",
   "ja": "ルクセンブルクのオブザーバー"
@@ -707,6 +715,26 @@
   "en": "Our mission sits in on the coal and steel talks and signs nothing.",
   "ja": "我が国の代表団は石炭と鉄鋼の協議に同席し、何にも署名しません。"
  },
+ "te_ecw_austria_is_free_desc": {
+  "en": "The last foreign soldier has gone, and we have sworn to stay neutral.",
+  "ja": "最後の外国兵が去り、我々は中立を守ると誓った。"
+ },
+ "te_ecw_austria_undecided": {
+  "en": "No Promises",
+  "ja": "約束はしない"
+ },
+ "te_ecw_austria_undecided_desc": {
+  "en": "The foreign soldiers have gone, and we have not said what we will do next.",
+  "ja": "外国兵は去ったが、我々は次に何をするかを明言していない。"
+ },
+ "te_ecw_austrian_oil": {
+  "en": "Oil from Zistersdorf",
+  "ja": "ツィスタースドルフの石油"
+ },
+ "te_ecw_austrian_oil_desc": {
+  "en": "Austria pays for its treaty in crude oil.",
+  "ja": "オーストリアは条約の代価を原油で支払っている。"
+ },
  "te_ecw_bomb_paraded": {
   "en": "A Bomb Announced",
   "ja": "公表された爆弾"
@@ -714,6 +742,14 @@
  "te_ecw_bomb_paraded_desc": {
   "en": "The whole world knows that we have the bomb.",
   "ja": "我が国が爆弾を持っていることは全世界が知っています。"
+ },
+ "te_ecw_chance_for_peace": {
+  "en": "A Chance for Peace",
+  "ja": "平和への機会"
+ },
+ "te_ecw_chance_for_peace_desc": {
+  "en": "The president has asked the Soviet Union for deeds.",
+  "ja": "大統領はソビエト連邦に行動で示すよう求めた。"
  },
  "te_ecw_coal_and_steel": {
   "en": "Coal and Steel Pool",
@@ -731,6 +767,14 @@
   "en": "The member countries share coal and steel, and each may block what it doesn't like.",
   "ja": "加盟国は石炭と鉄鋼を分かち合い、各国は気に入らない決定を阻止できます。"
  },
+ "te_ecw_collective": {
+  "en": "Collective Leadership",
+  "ja": "集団指導体制"
+ },
+ "te_ecw_collective_desc": {
+  "en": "Several men share the power that one man had, and watch each other.",
+  "ja": "一人が握っていた権力を数人で分け合い、互いを見張っている。"
+ },
  "te_ecw_concession_stands": {
   "en": "The Concession Stands",
   "ja": "利権の存続"
@@ -739,9 +783,57 @@
   "en": "A foreign company keeps the oil on the terms of 1933.",
   "ja": "外国の会社が、1933年の条件で石油を握り続けます。"
  },
+ "te_ecw_consortium": {
+  "en": "The Consortium",
+  "ja": "国際石油合弁"
+ },
+ "te_ecw_consortium_desc": {
+  "en": "British, American, Dutch and French companies pump our oil and pay us half.",
+  "ja": "イギリス、アメリカ、オランダ、フランスの企業が我々の石油を汲み上げ、半分を我々に支払う。"
+ },
+ "te_ecw_consortium_share": {
+  "en": "A Share in Iran’s Oil",
+  "ja": "イラン石油の分け前"
+ },
+ "te_ecw_consortium_share_desc": {
+  "en": "Our companies have a part in the consortium at Abadan.",
+  "ja": "我が国の企業がアーバーダーンの合弁事業に参加している。"
+ },
+ "te_ecw_economy_without_oil": {
+  "en": "An Economy Without Oil",
+  "ja": "石油なき経済"
+ },
+ "te_ecw_economy_without_oil_desc": {
+  "en": "The government pays its way with bonds, carpets and dried fruit.",
+  "ja": "政府は国債と絨毯と干し果物で支払いをまかなっている。"
+ },
  "te_ecw_first_lightning_desc": {
   "en": "Our bomb works, and few of our own people know it yet.",
   "ja": "我が国の爆弾は成功しましたが、国内でもそれを知る者はまだわずかです。"
+ },
+ "te_ecw_full_powers": {
+  "en": "Full Powers",
+  "ja": "全権"
+ },
+ "te_ecw_full_powers_desc": {
+  "en": "Parliament has let the prime minister rule by decree.",
+  "ja": "議会は首相に法令による統治を認めた。"
+ },
+ "te_ecw_garrison_on_rhine": {
+  "en": "An Army on the Rhine",
+  "ja": "ライン駐留軍"
+ },
+ "te_ecw_garrison_on_rhine_desc": {
+  "en": "Our divisions stay in Germany for as long as they are wanted.",
+  "ja": "我が国の師団は、望まれる限りドイツに留まる。"
+ },
+ "te_ecw_half_the_profits": {
+  "en": "Half the Profits",
+  "ja": "利益の折半"
+ },
+ "te_ecw_half_the_profits_desc": {
+  "en": "The company keeps the wells running and pays us half of what it earns.",
+  "ja": "会社は油井の操業を続け、収益の半分を我々に支払う。"
  },
  "te_ecw_inspectors": {
   "en": "Inspectors",
@@ -750,6 +842,22 @@
  "te_ecw_inspectors_desc": {
   "en": "Foreign inspectors count our bombs, and ours count theirs.",
   "ja": "外国の査察官が我が国の爆弾を数え、我が国の査察官が相手の爆弾を数えます。"
+ },
+ "te_ecw_iranian_republic": {
+  "en": "The Republic of Iran",
+  "ja": "イラン共和国"
+ },
+ "te_ecw_iranian_republic_desc": {
+  "en": "The shah left, and the country did not wait for him.",
+  "ja": "シャーは去り、国は彼を待たなかった。"
+ },
+ "te_ecw_leaves_austria": {
+  "en": "Out of Austria",
+  "ja": "オーストリアからの撤退"
+ },
+ "te_ecw_leaves_austria_desc": {
+  "en": "Our troops have left Austria, which nobody expected.",
+  "ja": "我が軍はオーストリアから撤退した。誰も予想しなかったことだ。"
  },
  "te_ecw_let_abadan_go": {
   "en": "Abadan Let Go",
@@ -779,6 +887,38 @@
   "en": "Nikita",
   "ja": "ニキータ"
  },
+ "te_ecw_new_army": {
+  "en": "An Army in New Uniforms",
+  "ja": "新しい軍服の軍隊"
+ },
+ "te_ecw_new_army_desc": {
+  "en": "A German army is being raised from nothing, with American tanks and an argument about helmets.",
+  "ja": "ドイツ軍が一から編成されている。アメリカ製の戦車と、鉄帽をめぐる論争とともに。"
+ },
+ "te_ecw_new_course": {
+  "en": "The New Course",
+  "ja": "新路線"
+ },
+ "te_ecw_new_course_desc": {
+  "en": "The work quotas are back where they were, and there is butter in the shops.",
+  "ja": "作業ノルマは元の水準に戻り、店にはバターがある。"
+ },
+ "te_ecw_new_lands": {
+  "en": "New Lands and Maize",
+  "ja": "処女地とトウモロコシ"
+ },
+ "te_ecw_new_lands_desc": {
+  "en": "The new first secretary wants to plow the steppe, and goes to look at it himself.",
+  "ja": "新しい第一書記は草原を開墾しようとし、自ら視察に出かけていく。"
+ },
+ "te_ecw_no_german_soldiers": {
+  "en": "No German Soldiers",
+  "ja": "ドイツ兵は不要"
+ },
+ "te_ecw_no_german_soldiers_desc": {
+  "en": "We voted down a German army.",
+  "ja": "我々はドイツ軍の創設を否決した。"
+ },
  "te_ecw_no_takers": {
   "en": "No Takers",
   "ja": "応じる者なし"
@@ -798,6 +938,30 @@
  "te_ecw_oil_coup_header": {
   "en": "Coup in Tehran",
   "ja": "テヘランのクーデター"
+ },
+ "te_ecw_oil_for_iran": {
+  "en": "National Oil",
+  "ja": "国営の石油"
+ },
+ "te_ecw_oil_for_iran_desc": {
+  "en": "Iran's oil company sells to whoever sends a tanker.",
+  "ja": "イランの石油会社は、タンカーをよこした者なら誰にでも売る。"
+ },
+ "te_ecw_oil_for_moscow": {
+  "en": "Oil for Moscow",
+  "ja": "モスクワへの石油"
+ },
+ "te_ecw_oil_for_moscow_desc": {
+  "en": "We owe the Soviet Union ten years of oil and goods.",
+  "ja": "我々はソビエト連邦に10年分の石油と物資を負っている。"
+ },
+ "te_ecw_oil_given_up": {
+  "en": "Abadan Given Up",
+  "ja": "手放したアーバーダーン"
+ },
+ "te_ecw_oil_given_up_desc": {
+  "en": "We have stopped pretending that the refinery is ours.",
+  "ja": "製油所が我々のものだというふりは、もうやめた。"
  },
  "te_ecw_oil_half_button": {
   "en": "Settle for Half",
@@ -827,6 +991,14 @@
   "en": "Half Each",
   "ja": "利益の折半"
  },
+ "te_ecw_oil_won": {
+  "en": "Abadan Kept",
+  "ja": "守り抜いたアーバーダーン"
+ },
+ "te_ecw_oil_won_desc": {
+  "en": "We outlasted a boycott and kept our oil.",
+  "ja": "我々は不買運動に耐え抜き、石油を守った。"
+ },
  "te_ecw_own_steel": {
   "en": "Our Own Steel",
   "ja": "自前の鉄鋼"
@@ -835,6 +1007,38 @@
   "en": "We buy and sell coal and steel as we see fit.",
   "ja": "石炭と鉄鋼は、我々の判断で自由に売買します。"
  },
+ "te_ecw_parcels": {
+  "en": "Food Parcels",
+  "ja": "食料小包"
+ },
+ "te_ecw_parcels_desc": {
+  "en": "East Germans are coming over to collect our lard and milk powder.",
+  "ja": "東ドイツ人がラードと粉ミルクを受け取りに越境してくる。"
+ },
+ "te_ecw_paris_agreements": {
+  "en": "The Paris Agreements",
+  "ja": "パリ協定"
+ },
+ "te_ecw_paris_agreements_desc": {
+  "en": "West Germany has promised in writing what it will not build.",
+  "ja": "西ドイツは製造しない兵器を文書で約束した。"
+ },
+ "te_ecw_peoples_army": {
+  "en": "The National People’s Army",
+  "ja": "国家人民軍"
+ },
+ "te_ecw_peoples_army_desc": {
+  "en": "The barracked police have been given field-gray uniforms and a new name.",
+  "ja": "兵営人民警察には灰緑色の軍服と新しい名が与えられた。"
+ },
+ "te_ecw_plot_failed": {
+  "en": "The Plot That Failed",
+  "ja": "失敗した陰謀"
+ },
+ "te_ecw_plot_failed_desc": {
+  "en": "The plotters are in prison, and everyone knows who paid them.",
+  "ja": "首謀者たちは獄中にあり、誰が金を出したかは皆が知っている。"
+ },
  "te_ecw_political_community": {
   "en": "Talk of a United Europe",
   "ja": "欧州統合の機運"
@@ -842,6 +1046,14 @@
  "te_ecw_political_community_desc": {
   "en": "We are drafting a constitution for the countries of the coal and steel pool.",
   "ja": "石炭鉄鋼プールの加盟国のための憲法を起草しています。"
+ },
+ "te_ecw_radio": {
+  "en": "Radio to the East",
+  "ja": "東方向けラジオ"
+ },
+ "te_ecw_radio_desc": {
+  "en": "Our stations tell eastern Europe what its papers leave out.",
+  "ja": "我々の放送局は、東ヨーロッパの新聞が書かないことを伝えている。"
  },
  "te_ecw_rearmament": {
   "en": "Rearmament",
@@ -875,6 +1087,22 @@
   "en": "Our officials sit on the board that shares out the coal of the Ruhr.",
   "ja": "ルールの石炭を配分する委員会に、我が国の役人が座っています。"
  },
+ "te_ecw_shah_rules": {
+  "en": "The Shah Rules",
+  "ja": "シャーの統治"
+ },
+ "te_ecw_shah_rules_desc": {
+  "en": "The shah governs with the army and the police, and parliament does as it is told.",
+  "ja": "シャーは軍と警察によって統治し、議会は言われたとおりに動く。"
+ },
+ "te_ecw_shah_shares": {
+  "en": "The Shah and Parliament",
+  "ja": "シャーと議会"
+ },
+ "te_ecw_shah_shares_desc": {
+  "en": "The old prime minister is under house arrest, and parliament still meets.",
+  "ja": "前首相は自宅軟禁となり、議会はなおも開かれている。"
+ },
  "te_ecw_sovereign_steel": {
   "en": "A Veto on Steel",
   "ja": "鉄鋼への拒否権"
@@ -883,6 +1111,22 @@
   "en": "The new council can do nothing to our mills without us.",
   "ja": "新しい理事会は、我が国抜きでは我が国の製鉄所に何もできません。"
  },
+ "te_ecw_stalin_ill": {
+  "en": "The Leader Is Ill",
+  "ja": "病床の指導者"
+ },
+ "te_ecw_stalin_ill_desc": {
+  "en": "Nobody has seen the leader in public for months, and nobody asks.",
+  "ja": "指導者はもう何か月も公の場に姿を見せず、誰もそのわけを尋ねない。"
+ },
+ "te_ecw_still_occupied": {
+  "en": "Four in a Jeep",
+  "ja": "ジープの四人"
+ },
+ "te_ecw_still_occupied_desc": {
+  "en": "Soldiers of four powers still patrol Vienna together.",
+  "ja": "四大国の兵士が今もそろってウィーンを巡回している。"
+ },
  "te_ecw_super": {
   "en": "The Super",
   "ja": "スーパー"
@@ -890,6 +1134,30 @@
  "te_ecw_super_desc": {
   "en": "Laboratories in New Mexico and California are working on a hydrogen bomb.",
   "ja": "ニューメキシコとカリフォルニアの研究所が水素爆弾の開発を進めています。"
+ },
+ "te_ecw_tankers_return": {
+  "en": "The Tankers Return",
+  "ja": "タンカーの帰還"
+ },
+ "te_ecw_tankers_return_desc": {
+  "en": "Ships are loading at Abadan again.",
+  "ja": "アーバーダーンで再び船の積み込みが始まっている。"
+ },
+ "te_ecw_tanks_in_berlin": {
+  "en": "Tanks on Potsdamer Platz",
+  "ja": "ポツダム広場の戦車"
+ },
+ "te_ecw_tanks_in_berlin_desc": {
+  "en": "A workers’ rising was put down by Soviet tanks.",
+  "ja": "労働者の蜂起はソ連の戦車に鎮圧された。"
+ },
+ "te_ecw_tanks_sent": {
+  "en": "Tanks Against Workers",
+  "ja": "労働者に向けた戦車"
+ },
+ "te_ecw_tanks_sent_desc": {
+  "en": "Our tanks fired on a strike.",
+  "ja": "我々の戦車がストライキに発砲した。"
  },
  "te_ecw_tt_austria_neutral": {
   "en": "We stay out of every bloc of the great powers.",
@@ -1146,5 +1414,29 @@
  "te_ecw_unity_first_desc": {
   "en": "We sign nothing in the west that might close the door to the east.",
   "ja": "東への扉を閉ざしかねないものは、西側で一切署名しません。"
+ },
+ "te_ecw_warsaw_command": {
+  "en": "The Warsaw Command",
+  "ja": "ワルシャワの司令部"
+ },
+ "te_ecw_warsaw_command_desc": {
+  "en": "A Soviet marshal commands the armies of the whole bloc.",
+  "ja": "ソ連の元帥が陣営全体の軍を指揮している。"
+ },
+ "te_ecw_warsaw_treaty": {
+  "en": "The Warsaw Treaty",
+  "ja": "ワルシャワ条約"
+ },
+ "te_ecw_warsaw_treaty_desc": {
+  "en": "The members of the bloc have promised to defend each other under one command.",
+  "ja": "陣営の加盟国は、単一の指揮下で互いを防衛すると約束した。"
+ },
+ "te_ecw_word_broken": {
+  "en": "A Promise Not Kept",
+  "ja": "守られなかった約束"
+ },
+ "te_ecw_word_broken_desc": {
+  "en": "We told Moscow that we would be neutral, and changed our minds.",
+  "ja": "我々はモスクワに中立を約束しておきながら、考えを変えた。"
  }
 }
