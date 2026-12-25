@@ -1,0 +1,46 @@
+﻿# Era themes: entries for the game's own Theme menu (Settings), one group an era.
+# Design, readability rules and how to add an era:
+# docs/systems/mod_systems/era_themes.md. Images: scripts/image_pipeline/gen_era_themes.py.
+#
+# Field names follow vanilla's 00_themes.txt; its themes.md is out of date.
+# No dynamic_weight yet, so "Country Dynamic" never picks one of these.
+
+########## MODERN ##########
+gui_skin_te_modern = {
+	category = ui_skin_theme
+	bulk_selection_group = "te_modern"
+
+	ui_skin = "te_modern"
+}
+
+papermap_te_modern = {
+	category = papermap_theme
+	bulk_selection_group = "te_modern"
+
+	papermap_textures_file = "gfx/map/textures/maptextures_te_modern.settings"
+
+	map_object = {
+		pdxmesh = "papermap_extension_top_te_modern_mesh"
+		locator = "papermap_extension_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_extension_bottom_te_modern_mesh"
+		locator = "papermap_extension_bottom_locator"
+	}
+}
+
+table_te_modern = {
+	category = table_top_theme
+	bulk_selection_group = "te_modern"
+
+	map_object = {
+		pdxmesh = "papermap_table_top_te_modern_mesh"
+		locator = "papermap_table_top_locator"
+	}
+
+	map_object = {
+		pdxmesh = "papermap_table_bottom_te_modern_mesh"
+		locator = "papermap_table_bottom_locator"
+	}
+}
