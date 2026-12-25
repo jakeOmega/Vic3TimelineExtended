@@ -1109,13 +1109,15 @@ So some costs paid the player, and a refund charged them. The rules:
 
 ## `credit` Wraps Past 2,147,483,647: Read `scaled_debt`, or `te_credit_limit` for the Amount
 
-`credit`, a country's debt ceiling, comes back as a signed 32-bit number, though the save holds the real one. In a 2026
-start (2026-12-25) it read negative for the US, India and China, whose saves held up to £5.74 billion. A ratio of debt to
-the ceiling is `scaled_debt`, the engine's own. For the amount, `te_credit_limit` (`te_construction_market_ai_values.txt`)
-puts the engine's own floor under the reading: £100,000 and half of GDP (`COUNTRY_MIN_CREDIT_BASE`,
-`COUNTRY_MIN_CREDIT_SCALED`), below which only a wrapped figure falls. `gdp` doesn't wrap (the section above). Whether
-`principal`, `gold_reserves`, `gold_reserves_limit` and `investment_pool` do isn't known; the AI probe's `TE_AIP S F1`
-line prints all of them beside `credit`. `test_credit_reads.py` fails on a new bare read.
+`credit`, a country's debt ceiling, comes back as a signed 32-bit number, though the save holds the real one. In two runs
+of a 2026 start (2026-12-25), each log line matched the save of its date or was off by exactly one or two times 2^32:
+China's £6.58 billion read −2.01, and its £6.28 billion read +1.99, so a wrapped figure can look right. A ratio of debt to
+the ceiling is `scaled_debt`, the engine's own, which matched principal over the real ceiling. For the amount,
+`te_credit_limit` (`te_construction_market_ai_values.txt`) reads `principal / scaled_debt` in a country with a debt of 1%
+or more. Otherwise it puts the engine's own floor under the reading: £100,000 and half of GDP (`COUNTRY_MIN_CREDIT_BASE`,
+`COUNTRY_MIN_CREDIT_SCALED`), which can still be a third of the truth. `gdp` doesn't wrap (4.59 billion there).
+`principal`, `gold_reserves`, `gold_reserves_limit` and `investment_pool` were right up to £2.1 billion and are untested
+past it; the AI probe's `TE_AIP S F1` line prints all of them. `test_credit_reads.py` fails on a new bare read.
 
 ## Repeated `min` / `max` in a script value are sequential clamps
 

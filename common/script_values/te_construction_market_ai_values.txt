@@ -425,9 +425,19 @@ te_construction_market_ai_credit_stress_rate = {
 # past 2,147,483,647: a 2026 start's US, India and China read a negative one
 # (scripting_best_practices.md § `credit` Wraps). The engine never sets a ceiling
 # under 100,000 and half of GDP (COUNTRY_MIN_CREDIT_BASE, COUNTRY_MIN_CREDIT_SCALED),
-# so a lower reading is a wrapped one, and that floor stands in for it.
+# so a lower reading is a wrapped one, and that floor stands in for it. A wrapped
+# reading can also look right (China's 6.28 billion read 1.99), so a country with
+# a debt of 1% or more is read from the debt instead: scaled_debt doesn't wrap.
 te_credit_limit = {
 	value = credit
+	if = {
+		limit = {
+			scaled_debt >= 0.01
+			principal > 0
+		}
+		value = principal
+		divide = scaled_debt
+	}
 	min = {
 		value = gdp
 		multiply = 0.5
