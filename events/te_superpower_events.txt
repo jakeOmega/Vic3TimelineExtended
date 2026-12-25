@@ -36,7 +36,6 @@ te_spr.1 = {
 	option = {
 		name = te_spr.1.a
 		default_option = yes
-		# REVIEWED 2026-12-25 (no_effect_option): the news that a rivalry opened; te_spr_begin has done the rest
 		custom_tooltip = te_spr_opens_tt
 	}
 }
