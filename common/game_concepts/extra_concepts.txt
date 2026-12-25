@@ -714,3 +714,12 @@ concept_te_army_coup = {
 concept_te_new_government = {
 	shown_in_encyclopedia = no
 }
+
+# Superpower rivalry and non-alignment (docs/systems/mod_systems/superpower_rivalry.md).
+# Kept out of the encyclopedia while te_spr_on is off (test_hidden_while_off.py).
+concept_te_spr_strain = {
+	shown_in_encyclopedia = no
+}
+concept_te_non_alignment = {
+	shown_in_encyclopedia = no
+}
