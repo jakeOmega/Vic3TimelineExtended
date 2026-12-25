@@ -693,7 +693,7 @@ WALKS = {
     "te_pa_can_declare_suit": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_can_press_cartel_but_money": {"any_in_list:te_pa_cartels": ["firm"]},
     "te_pa_debug_lawtip_read": {"any_company": ["firm"]},
-    "te_pa_debug_revolution_arm": {"any_company": ["firm", "firm"], "every_company": ["firm"]},
+    "te_pa_debug_revolution_arm": {"any_company": ["firm", "firm"], "every_company": ["firm", "firm"]},
     "te_pa_debug_revolution_read": {"every_company": ["firm"]},
     "te_pa_act": {"ordered_in_list:te_pa_cartels": ["firm"], "random_in_list:te_pa_cartels": ["firm"], "ordered_company": ["own", "own", "own", "own"]},
     "te_pa_favored_rival_quarter": {"any_company": ["firm"]},
