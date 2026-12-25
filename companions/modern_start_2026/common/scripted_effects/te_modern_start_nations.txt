@@ -21,6 +21,9 @@ te_modern_start_nations_opening = {
 	c:USA ?= {
 		trigger_event = { id = te_modern_start_nations.3 days = 1 }
 		trigger_event = { id = te_modern_start_nations.4 days = 3 }
+		# The methods that need electricity, once power plants have run a week, and again for buildings that had none yet
+		trigger_event = { id = te_modern_start_nations.8 days = 8 }
+		trigger_event = { id = te_modern_start_nations.8 days = 15 }
 		trigger_event = { id = te_modern_start_nations.1 days = 9 }
 		trigger_event = { id = te_modern_start_nations.2 days = 11 }
 		# Leaders elected in 2025 take office. Honduras's did on January 27, but waits here for the count of rulers on February 1

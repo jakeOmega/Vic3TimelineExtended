@@ -2,7 +2,7 @@
 
 `tools/build_economy.py` turns `data/economy/` (people, income, work and schooling by territory) into populations, buildings, methods,
 farmland and companies. How it balances a market is described in the 1946 start's `../../late_start_1946/docs/economy_method.md`.
-What differs in 2026 is below. None of it has been played: the first game with it is still to come.
+What differs in 2026 is below.
 
 ## What stands where
 
@@ -37,6 +37,12 @@ countries, since the Congo is too poor in the plan to run more mines.
   everywhere and makes three times the services people want, so services left unsold cost it dearly (`UNSOLD`).
 - **Methods.** Countries over 16,000 dollars of 1990 a person run the newest method or the one two steps behind, poorer ones older ones too (`OLDER`).
   On the newest alone, nearly half of America's workers had no job.
+- **Methods that need electricity** come on by script on January 9 and 16 (`te_modern_start_power_on`), since no plant has run as the
+  campaign opens. A building switched to a method it already has runs it twice, and makes, uses and employs double: 2,796 did in the
+  seventh test game, nearly every town center among them. So every switch asks first (`te_modern_start_switch_on_here`).
+- **What a level makes** counts technology and trade unions as well as size (`extra`). Power plants make half as much again as their
+  method says, farms up to a fifth more, and factories a fifth more where influential unions approve of their country (`data/unions.csv`,
+  from the seventh test game's save). With these, most kinds of building come within a few percent of that game's.
 - **People without land.** The Comoros and East Congo hold next to no farmland on the map. Those who would farm work in simple
   factories instead (`LANDLESS`). A quarter to two fifths of them are still idle in the estimate.
 - **Trade.** Every country of 30,000 people has a trade center. The game counts what one carries by value, and globalization's method
@@ -56,7 +62,7 @@ profit on the first day. It carries goods between about 190 markets. In December
 their base. Ships were half as dear again, and tanks, wine, tea and coffee a quarter to a third. Airports and tourism run at a loss
 everywhere, because the main mod's methods use nearly as much as they make.
 
-It is an estimate. It leaves out throughput bonuses, qualifications and tariffs, and its trade is freer than the game's.
+It is an estimate. It leaves out companies' and passing throughput bonuses, qualifications and tariffs, and its trade is freer than the game's.
 
 In the game, `TE_MODERN_START poor` names each month of 2026 the countries whose average standard of living is under 5. The main mod's
 State Collapse opens under 4 and takes a country down a year later.

@@ -385,5 +385,47 @@ class ModernEconomyTest(EconomyTest):
             self.assertAlmostEqual(real, read + round((gdp * factor - read) / turn) * turn, delta=2)
 
 
+class ProductionMethods(unittest.TestCase):
+    def test_nothing_switches_a_building_to_a_method_it_has(self):
+        """The game then runs the method twice: in the seventh test game 2,796 buildings used, made and employed double."""
+        switches = 0
+        for path in sorted([*(MOD / "common").rglob("*.txt"), *(MOD / "events").glob("*.txt")]):
+            lines = path.read_text(encoding="utf-8-sig").split("\n")
+            for i, line in enumerate(lines):
+                if not re.match(r"\s*(te_)?activate_production_method = ", line):
+                    continue
+                switches += 1
+                name = re.search(r"(?:PM|production_method) = ([\w$]+)", line)[1]
+                building = re.search(r"(?:BUILDING|building_type) = ([\w$]+)", line)[1]
+                asked = f"limit = {{ b:{building} ?= {{ NOT = {{ has_active_production_method = {name} }} }} }}"
+                self.assertEqual(asked, lines[i - 1].strip(), f"{path.name}:{i + 1}")
+        self.assertGreater(switches, 500)
+
+    def test_each_building_is_put_on_one_method_of_a_group(self):
+        """The effect runs twice. Were a state's building named for two methods of a group, it would go back and forth."""
+        text = (MOD / "common/scripted_effects/te_modern_start_power.txt").read_text(encoding="utf-8-sig")
+        everywhere, seen = set(), Counter()
+        for tag, block in re.findall(r"^\tc:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            everywhere |= {(tag, *pair) for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block)}
+        for state, tag, block in re.findall(r"^\ts:(\w+)\.region_state:(\w+) \?= \{(.*?)^\t\}", text, re.S | re.M):
+            for pair in re.findall(r"BUILDING = (\w+) PM = (\w+)", block):
+                self.assertNotIn((tag, *pair), everywhere)
+                seen[state, tag, *pair] += 1
+        self.assertGreater(len(everywhere), 500)
+        self.assertEqual([], [k for k, n in seen.items() if n > 1])
+
+    def test_the_methods_come_on_in_january(self):
+        nations = (MOD / "common/scripted_effects/te_modern_start_nations.txt").read_text(encoding="utf-8-sig")
+        event = (MOD / "events/te_modern_start_nations_events.txt").read_text(encoding="utf-8-sig").split("te_modern_start_nations.8 = {")[1]
+        self.assertIn("te_modern_start_nations.8 days = 8", nations)
+        self.assertIn("te_modern_start_power_on = yes", event)
+
+    def test_unions_are_of_countries_on_the_map(self):
+        tags = [r["tag"] for r in table("unions.csv")]
+        self.assertEqual(len(tags), len(set(tags)))
+        text = "".join(p.read_text(encoding="utf-8-sig") for p in (MOD / "common/history/buildings").glob("*.txt"))
+        self.assertEqual([], [t for t in tags if f"region_state:{t} " not in text])
+
+
 if __name__ == "__main__":
     unittest.main()

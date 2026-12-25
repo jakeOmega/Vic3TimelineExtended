@@ -172,3 +172,17 @@ te_modern_start_log_poor = {
 		debug_log = "TE_MODERN_START poor [TimeKeeper.GetCurrentDate.GetString] | [THIS.GetCountry.GetTagName] sol=[THIS.ScriptValue('te_modern_start_census_sol')|2]"
 	}
 }
+
+# Country scope: puts its buildings of type BUILDING on PM, but for those that have it. A building switched to a method it
+# already has gets it twice, and makes, uses and employs double: in the seventh test game nearly every town center did
+te_modern_start_switch_on = {
+	every_scope_state = { te_modern_start_switch_on_here = { BUILDING = $BUILDING$ PM = $PM$ } }
+}
+
+# State scope: the same in one state
+te_modern_start_switch_on_here = {
+	if = {
+		limit = { b:$BUILDING$ ?= { NOT = { has_active_production_method = $PM$ } } }
+		te_activate_production_method = { BUILDING = $BUILDING$ PM = $PM$ }
+	}
+}

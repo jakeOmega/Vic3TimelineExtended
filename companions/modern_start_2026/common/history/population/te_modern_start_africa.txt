@@ -146,7 +146,7 @@ POPULATION = {
 	}
 	s:STATE_SOUTH_MADAGASCAR = {
 		region_state:MAD = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.75 } }
-		region_state:CMO = { te_modern_start_people = { WEALTH = 12 LITERACY = 0.76 } }
+		region_state:CMO = { te_modern_start_people = { WEALTH = 13 LITERACY = 0.76 } }
 	}
 	s:STATE_TANGANYIKA = {
 		region_state:TZA = { te_modern_start_people = { WEALTH = 9 LITERACY = 0.78 } }
