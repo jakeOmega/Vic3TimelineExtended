@@ -631,6 +631,10 @@
   "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
   "ko": "제재 대신 외교를 택하여 무역 흐름은 유지했지만, 경쟁국에 맞설 의지가 없어 보이게 되었습니다."
  },
+ "treaty_name_city_renunciation_pact": {
+  "en": "$SIGNING_LOCATION$ Pact",
+  "ko": "$SIGNING_LOCATION$ 협정"
+ },
  "treaty_name_education_and_training_pact": {
   "en": "Education and Training Pact",
   "ko": "교육 훈련 협정"

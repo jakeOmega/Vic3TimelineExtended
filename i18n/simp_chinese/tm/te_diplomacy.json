@@ -631,6 +631,10 @@
   "en": "We chose diplomacy over sanctions, maintaining trade flows but appearing unwilling to confront our rival.",
   "zh": "我们选择了外交而非制裁，维持了贸易往来，但显得不愿与对手正面交锋。"
  },
+ "treaty_name_city_renunciation_pact": {
+  "en": "$SIGNING_LOCATION$ Pact",
+  "zh": "$SIGNING_LOCATION$公约"
+ },
  "treaty_name_education_and_training_pact": {
   "en": "Education and Training Pact",
   "zh": "教育与培训条约"
