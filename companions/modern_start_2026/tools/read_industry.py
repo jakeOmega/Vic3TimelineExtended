@@ -111,8 +111,8 @@ def build(folder: Path) -> list[dict[str, str]]:
     energy = read_table(folder / "owid-energy-data.csv")
     for row in energy:
         row["iso_code"] = "OWID_KOS" if row["country"] == "Kosovo" else row["iso_code"]
-    # Coal is given, if only as 0, wherever the year's mix is known
-    energy = [r for r in energy if r["iso_code"] and r["coal_electricity"]]
+    # A year with neither coal nor hydro given, if only as 0, has no mix by source yet. A total of 0 is a gap
+    energy = [r for r in energy if r["iso_code"] and (r["coal_electricity"] or r["hydro_electricity"]) and float(r["electricity_generation"] or 0)]
     for product, columns in ELECTRICITY.items():
         figures = latest(energy, "iso_code", "year", lambda r: sum(float(r[c] or 0) for c in columns))
         rows += share_out(product, "TWh", "owid_energy", 0.005, figures)

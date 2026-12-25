@@ -72,6 +72,42 @@ class ResourcesTest(EconomyTest):
         self.assertAlmostEqual(3300, sum(float(r["tonnes"]) for r in table("gold.csv")), delta=300)
 
 
+class IndustryTest(EconomyTest):
+    # What the world makes, from the same sources or their own totals (docs/industry_method.md), and how far off the rows may be
+    WORLD = {"electricity": (31770, 0.02), "steel": (1849, 0.02), "semiconductor_capacity": (33700, 0.01),
+             "electronics_exports": (3154, 0.04), "motor_vehicles": (96384, 0.03), "ships": (77300, 0.01),
+             "refrigerator_exports": (66, 0.03), "air_conditioner_exports": (70.3, 0.05), "tourist_arrivals": (1520, 0.16),
+             "air_passengers": (4269, 0.01), "grain": (3133, 0.01), "meat": (374, 0.01), "fertilizer": (215.6, 0.01),
+             "cotton": (26570, 0.05), "cement": (3800, 0.02)}
+
+    def test_rows_are_sound(self):
+        known = {r["key"] for r in table("sources/industry.csv")}
+        rows = table("industry.csv")
+        self.assertEqual([], [k for k, n in Counter((r["tag"], r["product"]) for r in rows).items() if n > 1])
+        units = {}
+        for r in rows:
+            self.assertIn(r["tag"], self.tags, r)
+            self.assertGreater(float(r["amount"]), 0, r)
+            self.assertTrue(2017 <= int(r["year"]) <= 2025, r)
+            self.assertTrue(r["sources"], r)
+            self.assertLessEqual(set(r["sources"].split(";")), known, r)
+            self.assertEqual(r["unit"], units.setdefault(r["product"], r["unit"]), r)
+        self.assertEqual(known, {key for r in rows for key in r["sources"].split(";")})
+
+    def test_world_totals_are_near_the_published_ones(self):
+        made = Counter()
+        for r in table("industry.csv"):
+            group = r["product"].split("_")[0]
+            made[group if group in ("electricity", "steel", "fertilizer") else r["product"]] += float(r["amount"])
+        for product, (world, margin) in self.WORLD.items():
+            self.assertAlmostEqual(1, made[product] / world, delta=margin, msg=product)
+
+    def test_an_old_figure_says_so(self):
+        for r in table("industry.csv"):
+            if int(r["year"]) < 2022:
+                self.assertIn("Old figure", r["note"], r)
+
+
 class FoodTest(unittest.TestCase):
     def test_big_countries_grow_grain(self):
         """Held to the 1% of people who farm today, Germany and the United States grew none (fourth test game)."""
