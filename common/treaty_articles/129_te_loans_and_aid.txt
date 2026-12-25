@@ -289,8 +289,9 @@ te_government_loan = {  # REVIEWED 2026-12-25 (involvement): a one-off payment, 
 te_economic_aid = {
 	icon = "gfx/interface/icons/diplomatic_treaties_articles_icons/bankroll_treaties.dds"
 	kind = directed
-	# Low, so that a donor can sign with many: the money is the cost
-	cost = 10
+	# The money is the cost. A great power's AI keeps its influence spent, and at 10 each only the first three of ten
+	# accepted offers became treaties (1946 test game F; influence is the likely cause, not a proven one).
+	cost = 0
 
 	relations_progress_per_day = 0.5
 	relations_improvement_max = 50
