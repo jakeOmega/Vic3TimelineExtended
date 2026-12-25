@@ -1348,7 +1348,10 @@ def settle(zone: Territory, trading: int = 0) -> dict[str, list[Site]]:
             if building in FARMS | WILD:        # nor more than the few people of an atoll can work
                 caps[s] = min(caps[s], max(0, int((0.9 * WORKING * n - busy[s]) / options[0][0].jobs)))
         if building == "building_trade_center" and any(zone.port(s) for s in states):
-            weights = {s: w * zone.port(s) for s, w in weights.items()}
+            # In ports, unless they would take more than a third of the hands there: Romania has one coastal state
+            docks = {s: w * zone.port(s) for s, w in weights.items()}
+            if sum(x * r.jobs for r, x in options) < sum(docks.values()) / 3:
+                weights = docks
         whole = sum(x for _, x in options)
         if building in FACTORIES | MODERN_SERVICES | {"building_trade_center"} and building != "building_network_infrastructure":
             # A few works of a good size, where the most hands are still free, before one in every state: fewer buildings for

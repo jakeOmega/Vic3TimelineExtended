@@ -11,11 +11,11 @@ POPS = {
 	}
 	s:STATE_ALABAMA = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 3079321 }
+			create_pop = { culture = cm_american religion = protestant size = 3079433 }
 			create_pop = { culture = afro_american religion = protestant size = 1126499 }
 			create_pop = { culture = afro_american religion = atheist size = 336487 }
-			create_pop = { culture = cm_american religion = catholic size = 263179 }
-			create_pop = { culture = cm_american religion = atheist size = 254353 }
+			create_pop = { culture = cm_american religion = catholic size = 263121 }
+			create_pop = { culture = cm_american religion = atheist size = 254298 }
 			create_pop = { culture = mexican religion = protestant size = 244661 }
 		}
 	}
@@ -268,24 +268,26 @@ POPS = {
 	}
 	s:STATE_CALIFORNIA = {
 		region_state:USA = {
-			create_pop = { culture = mexican religion = protestant size = 6061148 }
-			create_pop = { culture = cm_american religion = protestant size = 5995303 }
-			create_pop = { culture = mexican religion = catholic size = 4635714 }
-			create_pop = { culture = cm_american religion = catholic size = 4585354 }
-			create_pop = { culture = mexican religion = atheist size = 3653578 }
-			create_pop = { culture = cm_american religion = atheist size = 3613888 }
-			create_pop = { culture = afro_american religion = protestant size = 1990108 }
-			create_pop = { culture = han religion = atheist size = 1919956 }
-			create_pop = { culture = filipino religion = catholic size = 1407147 }
-			create_pop = { culture = ashkenazi religion = jewish size = 1230741 }
-			create_pop = { culture = central_american religion = protestant size = 819589 }
-			create_pop = { culture = vietnamese religion = atheist size = 701522 }
-			create_pop = { culture = central_american religion = catholic size = 626842 }
-			create_pop = { culture = afro_american religion = atheist size = 594448 }
-			create_pop = { culture = hindustani religion = hindu size = 574346 }
-			create_pop = { culture = persian religion = shiite size = 512809 }
-			create_pop = { culture = central_american religion = atheist size = 494037 }
-			create_pop = { culture = korean religion = atheist size = 447169 }
+			create_pop = { culture = mexican religion = protestant size = 5995122 }
+			create_pop = { culture = cm_american religion = protestant size = 5612294 }
+			create_pop = { culture = mexican religion = catholic size = 4608730 }
+			create_pop = { culture = cm_american religion = catholic size = 4558664 }
+			create_pop = { culture = mexican religion = atheist size = 3632311 }
+			create_pop = { culture = cm_american religion = atheist size = 3592852 }
+			create_pop = { culture = afro_american religion = protestant size = 1974260 }
+			create_pop = { culture = han religion = atheist size = 1904667 }
+			create_pop = { culture = filipino religion = catholic size = 1395942 }
+			create_pop = { culture = ashkenazi religion = jewish size = 1220940 }
+			create_pop = { culture = central_american religion = protestant size = 810661 }
+			create_pop = { culture = vietnamese religion = atheist size = 695936 }
+			create_pop = { culture = central_american religion = catholic size = 623193 }
+			create_pop = { culture = afro_american religion = atheist size = 589714 }
+			create_pop = { culture = hindustani religion = hindu size = 569772 }
+			create_pop = { culture = persian religion = shiite size = 508725 }
+			create_pop = { culture = central_american religion = atheist size = 491162 }
+			create_pop = { culture = korean religion = atheist size = 443608 }
+			create_pop = { culture = cm_american religion = sunni size = 317701 }
+			create_pop = { culture = panjabi religion = sunni size = 317444 }
 		}
 	}
 	s:STATE_CAUCA = {
@@ -473,13 +475,14 @@ POPS = {
 	}
 	s:STATE_GEORGIA = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 5018879 }
-			create_pop = { culture = afro_american religion = protestant size = 3057003 }
+			create_pop = { culture = cm_american religion = protestant size = 5019140 }
+			create_pop = { culture = afro_american religion = protestant size = 2977601 }
 			create_pop = { culture = afro_american religion = atheist size = 913131 }
-			create_pop = { culture = cm_american religion = atheist size = 895840 }
+			create_pop = { culture = cm_american religion = atheist size = 895689 }
 			create_pop = { culture = mexican religion = protestant size = 741479 }
-			create_pop = { culture = cm_american religion = catholic size = 658803 }
+			create_pop = { culture = cm_american religion = catholic size = 658692 }
 			create_pop = { culture = caribeno religion = protestant size = 265265 }
+			create_pop = { culture = afro_american religion = sunni size = 79403 }
 		}
 	}
 	s:STATE_GOIAS = {
@@ -654,9 +657,9 @@ POPS = {
 	}
 	s:STATE_IOWA = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 1863182 }
-			create_pop = { culture = cm_american religion = atheist size = 554441 }
-			create_pop = { culture = cm_american religion = catholic size = 516603 }
+			create_pop = { culture = cm_american religion = protestant size = 1863136 }
+			create_pop = { culture = cm_american religion = atheist size = 554465 }
+			create_pop = { culture = cm_american religion = catholic size = 516625 }
 			create_pop = { culture = mexican religion = protestant size = 197887 }
 			create_pop = { culture = afro_american religion = protestant size = 166587 }
 		}
@@ -764,11 +767,11 @@ POPS = {
 	}
 	s:STATE_LOUISIANA = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 1603136 }
+			create_pop = { culture = cm_american religion = protestant size = 1603475 }
 			create_pop = { culture = afro_american religion = protestant size = 1209051 }
-			create_pop = { culture = cm_american religion = catholic size = 1018142 }
+			create_pop = { culture = cm_american religion = catholic size = 1017859 }
 			create_pop = { culture = afro_american religion = atheist size = 361145 }
-			create_pop = { culture = cm_american religion = atheist size = 204780 }
+			create_pop = { culture = cm_american religion = atheist size = 204723 }
 			create_pop = { culture = central_american religion = protestant size = 177090 }
 			create_pop = { culture = mexican religion = protestant size = 112157 }
 		}
@@ -784,20 +787,20 @@ POPS = {
 	}
 	s:STATE_MANITOBA = {
 		region_state:CAN = {
-			create_pop = { culture = anglo_canadian religion = atheist size = 346063 }
-			create_pop = { culture = anglo_canadian religion = protestant size = 260421 }
-			create_pop = { culture = anglo_canadian religion = catholic size = 159163 }
+			create_pop = { culture = anglo_canadian religion = atheist size = 346078 }
+			create_pop = { culture = anglo_canadian religion = protestant size = 260412 }
+			create_pop = { culture = anglo_canadian religion = catholic size = 159157 }
 			create_pop = { culture = filipino religion = catholic size = 95706 }
-			create_pop = { culture = cree religion = atheist size = 86516 }
+			create_pop = { culture = cree religion = atheist size = 86520 }
 			create_pop = { culture = ukrainian religion = orthodox size = 79755 }
-			create_pop = { culture = cree religion = protestant size = 65105 }
-			create_pop = { culture = cm_german religion = atheist size = 63153 }
-			create_pop = { culture = metis religion = atheist size = 63153 }
-			create_pop = { culture = panjabi religion = sikh size = 41473 }
-			create_pop = { culture = cree religion = catholic size = 39791 }
+			create_pop = { culture = cree religion = protestant size = 65103 }
+			create_pop = { culture = cm_german religion = atheist size = 63154 }
+			create_pop = { culture = metis religion = atheist size = 63154 }
+			create_pop = { culture = panjabi religion = sunni size = 41473 }
+			create_pop = { culture = cree religion = catholic size = 39789 }
 			create_pop = { culture = yoruba religion = protestant size = 35092 }
-			create_pop = { culture = cm_german religion = protestant size = 32553 }
-			create_pop = { culture = metis religion = protestant size = 32553 }
+			create_pop = { culture = cm_german religion = protestant size = 32551 }
+			create_pop = { culture = metis religion = protestant size = 32551 }
 			create_pop = { culture = hindustani religion = hindu size = 31902 }
 			create_pop = { culture = franco_canadian religion = atheist size = 31902 }
 		}
@@ -860,9 +863,9 @@ POPS = {
 	}
 	s:STATE_MICHIGAN = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 4512431 }
-			create_pop = { culture = cm_american religion = atheist size = 1860587 }
-			create_pop = { culture = cm_american religion = catholic size = 1586814 }
+			create_pop = { culture = cm_american religion = protestant size = 4513665 }
+			create_pop = { culture = cm_american religion = atheist size = 1859921 }
+			create_pop = { culture = cm_american religion = catholic size = 1586245 }
 			create_pop = { culture = afro_american religion = protestant size = 1219392 }
 			create_pop = { culture = mexican religion = protestant size = 515803 }
 			create_pop = { culture = afro_american religion = atheist size = 364234 }
@@ -881,11 +884,12 @@ POPS = {
 	}
 	s:STATE_MINNESOTA = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 2881872 }
-			create_pop = { culture = cm_american religion = catholic size = 1267402 }
-			create_pop = { culture = cm_american religion = atheist size = 1038078 }
-			create_pop = { culture = afro_american religion = protestant size = 421596 }
-			create_pop = { culture = mexican religion = protestant size = 336352 }
+			create_pop = { culture = cm_american religion = protestant size = 2837715 }
+			create_pop = { culture = cm_american religion = catholic size = 1247983 }
+			create_pop = { culture = cm_american religion = atheist size = 1022172 }
+			create_pop = { culture = afro_american religion = protestant size = 415136 }
+			create_pop = { culture = mexican religion = protestant size = 331198 }
+			create_pop = { culture = somali religion = sunni size = 91096 }
 		}
 	}
 	s:STATE_MIRANDA = {
@@ -960,9 +964,9 @@ POPS = {
 	}
 	s:STATE_NEW_BRUNSWICK = {
 		region_state:CAN = {
-			create_pop = { culture = anglo_canadian religion = atheist size = 724554 }
-			create_pop = { culture = anglo_canadian religion = protestant size = 539328 }
-			create_pop = { culture = anglo_canadian religion = catholic size = 402429 }
+			create_pop = { culture = anglo_canadian religion = atheist size = 727034 }
+			create_pop = { culture = anglo_canadian religion = protestant size = 537908 }
+			create_pop = { culture = anglo_canadian religion = catholic size = 401369 }
 			create_pop = { culture = franco_canadian religion = catholic size = 272239 }
 			create_pop = { culture = algonquian religion = atheist size = 81064 }
 			create_pop = { culture = franco_canadian religion = atheist size = 76785 }
@@ -979,19 +983,20 @@ POPS = {
 	}
 	s:STATE_NEW_JERSEY = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = catholic size = 2671156 }
-			create_pop = { culture = cm_american religion = protestant size = 1641644 }
+			create_pop = { culture = cm_american religion = catholic size = 2528670 }
+			create_pop = { culture = cm_american religion = protestant size = 1644290 }
 			create_pop = { culture = afro_american religion = protestant size = 1100178 }
-			create_pop = { culture = cm_american religion = atheist size = 910990 }
-			create_pop = { culture = caribeno religion = catholic size = 736322 }
+			create_pop = { culture = cm_american religion = atheist size = 912458 }
+			create_pop = { culture = caribeno religion = catholic size = 735778 }
 			create_pop = { culture = ashkenazi religion = jewish size = 649456 }
-			create_pop = { culture = caribeno religion = protestant size = 337445 }
+			create_pop = { culture = caribeno religion = protestant size = 337989 }
 			create_pop = { culture = afro_american religion = atheist size = 328625 }
 			create_pop = { culture = colombian religion = catholic size = 303079 }
 			create_pop = { culture = central_american religion = catholic size = 280348 }
 			create_pop = { culture = mexican religion = catholic size = 280348 }
 			create_pop = { culture = hindustani religion = hindu size = 251123 }
 			create_pop = { culture = han religion = atheist size = 216485 }
+			create_pop = { culture = cm_american religion = sunni size = 138372 }
 		}
 	}
 	s:STATE_NEW_MEXICO = {
@@ -1011,20 +1016,22 @@ POPS = {
 	}
 	s:STATE_NEW_YORK = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = catholic size = 4435757 }
-			create_pop = { culture = cm_american religion = atheist size = 2983729 }
-			create_pop = { culture = cm_american religion = protestant size = 2763207 }
-			create_pop = { culture = ashkenazi religion = jewish size = 1979785 }
-			create_pop = { culture = afro_american religion = protestant size = 1790363 }
-			create_pop = { culture = caribeno religion = catholic size = 1010958 }
-			create_pop = { culture = han religion = atheist size = 1005291 }
-			create_pop = { culture = afro_caribbean religion = catholic size = 879904 }
-			create_pop = { culture = caribeno religion = atheist size = 680025 }
-			create_pop = { culture = caribeno religion = protestant size = 629765 }
-			create_pop = { culture = mexican religion = catholic size = 602734 }
-			create_pop = { culture = afro_american religion = atheist size = 534784 }
-			create_pop = { culture = central_american religion = catholic size = 472949 }
-			create_pop = { culture = ecuadorian religion = catholic size = 472949 }
+			create_pop = { culture = cm_american religion = catholic size = 4355297 }
+			create_pop = { culture = cm_american religion = atheist size = 2929606 }
+			create_pop = { culture = cm_american religion = protestant size = 2713085 }
+			create_pop = { culture = ashkenazi religion = jewish size = 1943873 }
+			create_pop = { culture = afro_american religion = protestant size = 1757888 }
+			create_pop = { culture = caribeno religion = catholic size = 992620 }
+			create_pop = { culture = han religion = atheist size = 987056 }
+			create_pop = { culture = afro_caribbean religion = catholic size = 863944 }
+			create_pop = { culture = caribeno religion = atheist size = 667689 }
+			create_pop = { culture = caribeno religion = protestant size = 618342 }
+			create_pop = { culture = mexican religion = catholic size = 591801 }
+			create_pop = { culture = afro_american religion = atheist size = 525083 }
+			create_pop = { culture = central_american religion = catholic size = 464370 }
+			create_pop = { culture = ecuadorian religion = catholic size = 464370 }
+			create_pop = { culture = bengali religion = sunni size = 194387 }
+			create_pop = { culture = panjabi religion = sunni size = 172789 }
 		}
 	}
 	s:STATE_NICARAGUA = {
@@ -1125,17 +1132,19 @@ POPS = {
 	}
 	s:STATE_ONTARIO = {
 		region_state:CAN = {
-			create_pop = { culture = anglo_canadian religion = atheist size = 4030326 }
-			create_pop = { culture = anglo_canadian religion = protestant size = 3317433 }
-			create_pop = { culture = anglo_canadian religion = catholic size = 2895395 }
-			create_pop = { culture = hindustani religion = hindu size = 1138128 }
-			create_pop = { culture = han religion = atheist size = 1043284 }
-			create_pop = { culture = franco_canadian religion = atheist size = 682877 }
-			create_pop = { culture = panjabi religion = sikh size = 682877 }
-			create_pop = { culture = cm_italian religion = catholic size = 569064 }
-			create_pop = { culture = filipino religion = catholic size = 493189 }
-			create_pop = { culture = afro_caribbean religion = atheist size = 455251 }
-			create_pop = { culture = cree religion = atheist size = 379376 }
+			create_pop = { culture = anglo_canadian religion = atheist size = 3837417 }
+			create_pop = { culture = anglo_canadian religion = protestant size = 3314284 }
+			create_pop = { culture = anglo_canadian religion = catholic size = 2897040 }
+			create_pop = { culture = han religion = atheist size = 1023483 }
+			create_pop = { culture = hindustani religion = hindu size = 692247 }
+			create_pop = { culture = franco_canadian religion = atheist size = 669916 }
+			create_pop = { culture = panjabi religion = sikh size = 669916 }
+			create_pop = { culture = cm_italian religion = catholic size = 558263 }
+			create_pop = { culture = filipino religion = catholic size = 483828 }
+			create_pop = { culture = afro_caribbean religion = atheist size = 446611 }
+			create_pop = { culture = hindustani religion = sunni size = 424280 }
+			create_pop = { culture = cree religion = atheist size = 372176 }
+			create_pop = { culture = mashriqi religion = sunni size = 297740 }
 		}
 	}
 	s:STATE_OREGON = {
@@ -1410,20 +1419,20 @@ POPS = {
 	}
 	s:STATE_SASKATCHEWAN = {
 		region_state:CAN = {
-			create_pop = { culture = anglo_canadian religion = atheist size = 291659 }
-			create_pop = { culture = anglo_canadian religion = protestant size = 219481 }
-			create_pop = { culture = anglo_canadian religion = catholic size = 134141 }
+			create_pop = { culture = anglo_canadian religion = atheist size = 291672 }
+			create_pop = { culture = anglo_canadian religion = protestant size = 219473 }
+			create_pop = { culture = anglo_canadian religion = catholic size = 134136 }
 			create_pop = { culture = filipino religion = catholic size = 80660 }
-			create_pop = { culture = cree religion = atheist size = 72915 }
+			create_pop = { culture = cree religion = atheist size = 72918 }
 			create_pop = { culture = ukrainian religion = orthodox size = 67217 }
-			create_pop = { culture = cree religion = protestant size = 54870 }
-			create_pop = { culture = cm_german religion = atheist size = 53225 }
-			create_pop = { culture = metis religion = atheist size = 53225 }
-			create_pop = { culture = panjabi religion = sikh size = 34953 }
-			create_pop = { culture = cree religion = catholic size = 33535 }
+			create_pop = { culture = cree religion = protestant size = 54868 }
+			create_pop = { culture = cm_german religion = atheist size = 53226 }
+			create_pop = { culture = metis religion = atheist size = 53226 }
+			create_pop = { culture = panjabi religion = sunni size = 34953 }
+			create_pop = { culture = cree religion = catholic size = 33534 }
 			create_pop = { culture = yoruba religion = protestant size = 29575 }
-			create_pop = { culture = cm_german religion = protestant size = 27435 }
-			create_pop = { culture = metis religion = protestant size = 27435 }
+			create_pop = { culture = cm_german religion = protestant size = 27434 }
+			create_pop = { culture = metis religion = protestant size = 27434 }
 			create_pop = { culture = hindustani religion = hindu size = 26887 }
 			create_pop = { culture = franco_canadian religion = atheist size = 26887 }
 		}
@@ -1500,16 +1509,18 @@ POPS = {
 	}
 	s:STATE_TEXAS = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = protestant size = 8072885 }
-			create_pop = { culture = mexican religion = protestant size = 6909278 }
-			create_pop = { culture = cm_american religion = catholic size = 3855144 }
-			create_pop = { culture = afro_american religion = protestant size = 3345867 }
-			create_pop = { culture = mexican religion = catholic size = 3299473 }
-			create_pop = { culture = cm_american religion = atheist size = 2410359 }
-			create_pop = { culture = mexican religion = atheist size = 2062936 }
+			create_pop = { culture = cm_american religion = protestant size = 7959144 }
+			create_pop = { culture = mexican religion = protestant size = 6908759 }
+			create_pop = { culture = cm_american religion = catholic size = 3855517 }
+			create_pop = { culture = mexican religion = catholic size = 3299792 }
+			create_pop = { culture = afro_american religion = protestant size = 3258961 }
+			create_pop = { culture = cm_american religion = atheist size = 2410593 }
+			create_pop = { culture = mexican religion = atheist size = 2063136 }
 			create_pop = { culture = central_american religion = protestant size = 1090662 }
 			create_pop = { culture = afro_american religion = atheist size = 999415 }
 			create_pop = { culture = hindustani religion = hindu size = 434181 }
+			create_pop = { culture = cm_american religion = sunni size = 113134 }
+			create_pop = { culture = afro_american religion = sunni size = 86906 }
 		}
 	}
 	s:STATE_TUCUMAN = {
@@ -1552,10 +1563,10 @@ POPS = {
 	}
 	s:STATE_VERMONT = {
 		region_state:USA = {
-			create_pop = { culture = cm_american religion = atheist size = 265195 }
+			create_pop = { culture = cm_american religion = atheist size = 265315 }
 			create_pop = { culture = cm_american religion = protestant size = 194342 }
 			create_pop = { culture = cm_american religion = catholic size = 143410 }
-			create_pop = { culture = cm_american religion = sunni size = 19721 }
+			create_pop = { culture = cm_american religion = sunni size = 19602 }
 			create_pop = { culture = afro_american religion = protestant size = 15903 }
 			create_pop = { culture = mexican religion = atheist size = 13728 }
 		}
