@@ -576,6 +576,16 @@ Monthly, an AI country with Electrical Generation treats each of its power grids
 |---|---|---|
 | **The government queue.** The share of the 20 largest with universities, administrations and railways waiting behind the pass's batches. | Batches take their turn; the other kinds still get built. | Universities starved for years: lower `TE_AI_POWER_MAX_BATCH`, or queue only while the government queue is under half a year. |
 
+## Welfare under Universal Basic Income and Post-Scarcity (2026-12-25)
+
+The AI's enactment weight for the two laws never reads the welfare bill: welfare per Social Security level is 1.0 of the Normal Wage under Universal Basic Income and 5.0 under Post-Scarcity. Nobody has measured what that is of GDP, so nothing was built (`common/laws/extra_laws.txt`; the review of AI choices of 2026-12-25).
+
+### Checks
+
+| Check | Expect | If it fails |
+|---|---|---|
+| **The bill.** For AI countries under each law, the year before enactment and one, three and five years after: `welfare` over `week_income` and over a week of GDP (the `TE_AIP X 2` lines, `ai-probe-runbook.md`), debt against the credit limit, and defaults. | Under about a tenth of income more than before, and no wave of defaults. | An affordability term in both laws' `ai_enact_weight_modifier`, on the Capture Standard's pattern (`gw_ai_capture_standard_cost`). |
+
 ## The AI chooses methods by profit (#1877, 2026-11-28)
 
 `extra_defines.txt` sets `NAI.PRODUCTION_METHOD_PRODUCED_VALUE_FACTOR` and `PRODUCTION_METHOD_EMPLOYMENT_CHANGE_FACTOR` to 0. The owner, 2026-11-28: "include the defines change for now and check through the next long game how the AI does." What one five-year run showed, and what it can't: `docs/systems/mod_systems/construction.md`, "The AI chooses methods by profit". No self-check: the defines load or they don't, and the first row shows which.

@@ -90,3 +90,8 @@ banking_restructuring_ai_value = {
 		add = 10
 	}
 }
+
+# The share of its credit limit an AI may owe before a crisis's dearest rescues
+# (5 to 8% of GDP over five years, banking_cycle_events) weigh a quarter, and Asset
+# Relief (2.5% of GDP at once) nothing: banking_ai_rescue_too_dear.
+banking_ai_rescue_debt_line = 0.5
