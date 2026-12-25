@@ -104,8 +104,8 @@ great powers aren't asked, since that system sorts them into sides itself.
   takes a rival. It founds no more of a purpose once the world has four (`te_io_max`); a player always may.
 - **Stance** (`te_io_stance`): half the average relations with the members; +20 or -40 by fit; need; and what speaks
   against. Need for defense is 20 for each rival shared with a member and -60 for each rival *among* the members, whichever
-  of the two declared it, so rivals form sides instead of one pact. Founding asks each willing country again as it sits
-  down, for the same reason (`te_io_activate`); for trade it is the members' share of world GDP, up to 25.
+  of the two declared it, so rivals form sides instead of one pact. As an organization is
+  founded, a willing country whose rival has already sat down stays out (`te_io_seat_clear`); for trade it is the members' share of world GDP, up to 25.
   Against: 40 for a like organization already joined, 60 without the influence or in the month of another seat,
   60 under Isolationism, 40 for a common defense with another bloc's leader, 200 at war with a member.
 - **Members** move something about one idle month in four, mostly to let in a country that wants in. They leave below a
