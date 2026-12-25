@@ -977,6 +977,7 @@ te_late_start.14 = {
 		if = {
 			limit = { te_late_start_nato_stands = yes }
 			power_bloc = { add_power_bloc_mandate = 2 }
+			te_late_start_nato_deters = yes
 			te_late_start_invite_to_nato = { TAG = BEL }
 			te_late_start_invite_to_nato = { TAG = CAN }
 			te_late_start_invite_to_nato = { TAG = DEN }
@@ -1007,6 +1008,7 @@ te_late_start.15 = {
 			join_power_bloc = c:USA
 			# Members may leave this kind of bloc once its hold on them is weak, so they start with some
 			c:USA.power_bloc = { add_leverage = { target = ROOT value = 300 } }
+			te_late_start_nato_deters = yes
 		}
 		trigger_event = { id = te_late_start.17 days = 30 }
 	}
@@ -1071,7 +1073,8 @@ te_late_start.16 = {
 }
 
 # Self-check late_start_nato (docs/testing/late-start-1946-playtest.md): a month on, did NATO form with the principle that
-# calls allies, and did each country that accepted get in? One that is a subject by then, or a NATO since dissolved, gives
+# calls allies, and did each country that accepted get in? late_start_nato_deters: did America and the Soviet Union get their
+# truce (te_late_start_nato_deters), if the AI plays both? One that is a subject by then, or a NATO since dissolved, gives
 # no verdict on a member.
 te_late_start.17 = {
 	type = country_event
@@ -1086,6 +1089,19 @@ te_late_start.17 = {
 					power_bloc ?= { has_principle = principle:principle_defensive_cooperation_3 }
 				}
 				debug_log = "TE_SELF_CHECK OK late_start_nato country=[THIS.GetCountry.GetTagName] leads it with Defensive Cooperation III"
+				if = {
+					limit = {
+						is_ai = yes
+						c:RUS ?= { is_ai = yes }
+					}
+					if = {
+						limit = { has_truce_with = c:RUS }
+						debug_log = "TE_SELF_CHECK OK late_start_nato_deters"
+					}
+					else = {
+						debug_log = "TE_SELF_CHECK BROKEN late_start_nato_deters (America has no truce with the Soviet Union a month after NATO)"
+					}
+				}
 			}
 			else_if = {
 				limit = { te_late_start_nato_stands = yes }

@@ -943,6 +943,13 @@ These limits end on January 1, 1956.
 | Set out to free its whole empire | It doesn't use the Colonial Empire entry's buttons for that and seldom gives up a colony in an event. Monthly drift doesn't take its Colonial Stability below 20. A colony can still break away, and the dated events still free countries |
 | Merge its power bloc into a regional union, such as an Atlantic or European one | From 1956 it needs ten years in the bloc and 75% cohesion first |
 
+### Six years from joining NATO
+
+A country in NATO has a truce of six years with the Soviet Union and with the countries of
+its bloc in Europe, counted from the day it joined, wherever the AI plays both sides. So
+neither camp opens a war in Europe against the other before about 1955. A player on
+either side has no such truce.
+
 ### Until 1966
 
 Until January 1, 1966, the AI may not form these countries, although some
