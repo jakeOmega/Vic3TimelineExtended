@@ -292,6 +292,12 @@ class ModelTests(unittest.TestCase):
                      f"days = {model.AI_KEEPS // 12 * 365} "):
             self.assertIn(line, ai)
 
+    def test_the_ai_affords_relief(self):
+        cost = re.search(r"country_authority_cost_add = (\d+)", _block(MODIFIERS, "te_reb_relief_modifier")).group(1)
+        self.assertIn(f"owner = {{ authority >= {cost} }}", _block(TRIGGERS, "te_reb_ai_can_relieve"))
+        ai = _block(EFFECTS, "te_reb_ai_month")
+        self.assertEqual(ai.count("te_reb_ai_can_relieve = yes"), ai.count("te_reb_set_answer = { N = 3 }"))
+
     def test_the_design_s_table(self):
         rows = [[cell.strip() for cell in line.strip("| ").split("|")] for line in DESIGN.splitlines()
                 if re.match(r"\| 0\.\d+, ", line)]

@@ -10571,6 +10571,86 @@
   "en": "Build a $building_strategic_reserve_hub$ in your capital, or take the decision #b $te_decision_establish_strategic_reserve$#!.",
   "ko": "수도에 $building_strategic_reserve_hub$를 짓거나 #b $te_decision_establish_strategic_reserve$#! 결정을 내리십시오."
  },
+ "je_te_cease_fire_line": {
+  "en": "The Cease-Fire Line",
+  "ko": "휴전선"
+ },
+ "je_te_cease_fire_line_invalid_conclusion_desc": {
+  "en": "The cease-fire line is gone.",
+  "ko": "휴전선이 사라졌습니다."
+ },
+ "je_te_cease_fire_line_reason": {
+  "en": "An armistice stopped a war without settling it. Soldiers of both countries still stand on either side of the line, and neither government has said that the line is its border.",
+  "ko": "정전 협정은 전쟁을 해결하지 못한 채 멈추었다. 두 나라의 병사들은 여전히 선 양쪽에 서 있고, 어느 정부도 그 선이 국경이라고 말한 적이 없다."
+ },
+ "je_te_cease_fire_line_status": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName].",
+  "ko": "휴전선이 우리와 [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] 사이를 지납니다."
+ },
+ "je_te_cease_fire_line_status_divided": {
+  "en": "The line runs between us and [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName]. One people lives on both sides of it, under two governments.",
+  "ko": "휴전선이 우리와 [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] 사이를 지납니다. 한 민족이 선 양쪽에서 두 정부 아래 살고 있습니다."
+ },
+ "je_te_cease_fire_line_terms": {
+  "en": "Tension is moving toward #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#! by up to [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0] a month.\\n• Armistice: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• Relations: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• Rivalry: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• Opposed governments: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• Divided people: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• Fortifications: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• UN peacekeepers: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• Years since the armistice: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\nThe chance of an incident is [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]% a month. When Tension is at [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] or higher, and the armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old, a side that claims land across the line and is allowed to start a [concept_diplomatic_play] can use an incident to end the truce and demand that land. Ending the truce that way costs no [concept_infamy] of its own.\\n\\nOnce Tension has been at [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] or lower for [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0] months in all, the line becomes an ordinary border. So far it has been for [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0].",
+  "ko": "긴장도는 매달 최대 [GetPlayer.MakeScope.ScriptValue('te_cfl_step_max')|0]씩 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_target')|0]#!를 향해 움직입니다.\\n• 정전 협정: [GetPlayer.MakeScope.ScriptValue('te_cfl_t_base')|+=0]\\n• 관계: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_relations')|+=0]\\n• 경쟁 관계: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_rivals')|+=0]\\n• 대립하는 정부: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_politics')|+=0]\\n• 갈라진 민족: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_divided')|+=0]\\n• 요새화: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_forts')|+=0]\\n• 유엔 평화유지군: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_peacekeepers')|+=0]\\n• 정전 협정 이후 경과 연수: [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_t_years')|+=0]\\n\\n사건이 일어날 확률은 매달 [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_incident_chance')|1]%입니다. 긴장도가 [GetPlayer.MakeScope.ScriptValue('te_cfl_flash_tension')|0] 이상이고 정전 협정이 [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]개월 이상 지났으면, 선 너머의 땅에 명분이 있고 [concept_diplomatic_play]을 시작할 수 있는 쪽은 사건을 빌미로 휴전을 끝내고 그 땅을 요구할 수 있습니다. 이렇게 휴전을 끝내는 것 자체에는 [concept_infamy]이 들지 않습니다.\\n\\n긴장도가 [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_tension')|0] 이하인 기간이 통산 [GetPlayer.MakeScope.ScriptValue('te_cfl_quiet_months')|0]개월이 되면 휴전선은 보통의 국경이 됩니다. 지금까지 [ROOT.GetCountry.MakeScope.ScriptValue('te_cfl_quiet_now')|0]개월이 지났습니다."
+ },
+ "je_te_cease_fire_line_truce_holds": {
+  "en": "Our [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName] holds.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName](와)과의 [concept_truce]이 유지되고 있습니다."
+ },
+ "je_te_cease_fire_line_truce_open": {
+  "en": "We have no [concept_truce] with [ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName], so either side can start a war.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_cfl_other').GetCountry.GetName](와)과의 [concept_truce]이 없으므로, 어느 쪽이든 전쟁을 시작할 수 있습니다."
+ },
+ "je_te_foreign_property": {
+  "en": "Foreign Property",
+  "ko": "외국인 재산"
+ },
+ "je_te_foreign_property_claim": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and lenders stay wary of us while the claim is open. If nobody settles it, the claim lapses ten years after the takeover.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName](이)가 우리가 가져온 재산에 대해 #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!를 청구하고 있으며, 청구가 남아 있는 동안 대부업자들은 우리를 경계합니다. 아무도 해결하지 않으면 청구는 인수 10년 뒤에 소멸합니다."
+ },
+ "je_te_foreign_property_claim_boycott": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and has organized a boycott of our trade. The boycott, #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#! as strong as it could be, weakens each month. If nobody settles the claim, it lapses ten years after the takeover.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName](이)가 우리가 가져온 재산에 대해 #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!를 청구하며, 우리 무역에 대한 불매 운동을 조직했습니다. 불매 운동의 강도는 최대치의 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_nz_boycott_now')|%0]#!이며 매달 약해집니다. 아무도 해결하지 않으면 청구는 인수 10년 뒤에 소멸합니다."
+ },
+ "je_te_foreign_property_claim_ultimatum": {
+  "en": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName] claims #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#! from us for the property we took, and is ready to use force. If it humiliates us, we owe the whole claim. If it fails, the claim is void.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_nz_claimant').GetCountry.GetName](이)가 우리가 가져온 재산에 대해 #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_claim').GetValue|K]#!를 청구하며, 무력을 쓸 준비가 되어 있습니다. 우리에게 굴욕을 주면 청구액 전부를 빚지게 됩니다. 실패하면 청구는 무효가 됩니다."
+ },
+ "je_te_foreign_property_deal": {
+  "en": "Firms from [ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName] share their profits with us. Last month, its government paid us #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!. While the agreement runs, for ten years in all, we can't give any owner notice.",
+  "ko": "[ROOT.GetCountry.MakeScope.Var('te_nz_deal').GetCountry.GetName]의 회사들이 이익을 우리와 나눕니다. 지난달 해당 정부가 #G @money![ROOT.GetCountry.MakeScope.Var('te_nz_deal_now').GetValue|K]#!를 우리에게 지급했습니다. 협정이 이어지는 총 10년 동안에는 어떤 소유자에게도 통보할 수 없습니다."
+ },
+ "je_te_foreign_property_due": {
+  "en": "We still owe the former owners #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! in compensation. We pay #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#! a month, except while we are in [concept_default].",
+  "ko": "옛 소유자들에게 갚을 보상금이 아직 #R @money![ROOT.GetCountry.MakeScope.Var('te_nz_due').GetValue|K]#! 남아 있습니다. [concept_default] 상태인 동안을 제외하고 매달 #R @money![ROOT.GetCountry.MakeScope.ScriptValue('te_nz_pay_now')|K]#!를 지급합니다."
+ },
+ "je_te_foreign_property_invalid_conclusion_desc": {
+  "en": "Foreign property is no longer a question for our government.",
+  "ko": "외국인 재산은 더 이상 우리 정부의 현안이 아닙니다."
+ },
+ "je_te_foreign_property_reason": {
+  "en": "Foreigners own a large part of our economy, and their profits leave the country. We can give one owner's government notice that we mean to take its property. It answers with a price, a share in the profits or a refusal, and then we decide.",
+  "ko": "외국인이 우리 경제의 큰 부분을 소유하고 있으며, 그 이익은 나라 밖으로 빠져나간다. 한 소유자의 정부에 그 재산을 가져가겠다고 통보할 수 있다. 상대는 가격이나 이익 배분, 또는 거절로 답하고, 그다음 우리가 결정한다."
+ },
+ "je_te_foreign_property_status": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다."
+ },
+ "je_te_foreign_property_status_notice": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have given [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName] notice that we mean to take its property here, and the talks are under way.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 우리는 [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]에 이곳의 재산을 가져가겠다고 통보했으며, 협상이 진행 중입니다."
+ },
+ "je_te_foreign_property_status_order": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. We have signed the decree that takes the property of [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]. It takes effect once we are at peace, neither of us is in a [concept_diplomatic_play], and we have no [concept_truce] with it. If that takes more than two years, it lapses.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 우리는 [ROOT.GetCountry.MakeScope.Var('te_nz_who').GetCountry.GetName]의 재산을 가져오는 포고령에 서명했습니다. 이 포고령은 우리가 평화 상태이고, 양국 모두 [concept_diplomatic_play] 중이 아니며, 해당 국가와 [concept_truce]이 없을 때 발효됩니다. 2년 넘게 걸리면 효력을 잃습니다."
+ },
+ "je_te_foreign_property_status_owners": {
+  "en": "Foreigners own #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#! of our economy. The largest owner is [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName], with #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!.",
+  "ko": "외국인이 우리 경제의 #v [ROOT.GetCountry.MakeScope.Var('te_nz_share').GetValue|%0]#!를 소유하고 있습니다. 가장 큰 소유국은 [ROOT.GetCountry.MakeScope.Var('te_nz_o1').GetCountry.GetName](으)로, #v [ROOT.GetCountry.MakeScope.Var('te_nz_g1').GetValue|%0]#!를 가지고 있습니다."
+ },
  "je_te_map_room": {
   "en": "Map Room",
   "ko": "지도실"
@@ -10606,6 +10686,50 @@
  "je_te_occupation_status_reprisals": {
   "en": "Our posture is #v Reprisals#!. We punish whole districts for each attack, which costs us #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#! [concept_infamy] a month.",
   "ko": "우리의 태세는 #v 보복#!입니다. 공격이 있을 때마다 지역 전체를 처벌하며, 그 대가로 매월 [concept_infamy] #R [ROOT.GetCountry.MakeScope.ScriptValue('te_ins_reprisals_infamy')|0]#!을 얻습니다."
+ },
+ "je_te_one_party": {
+  "en": "The Party Leadership",
+  "ko": "당 지도부"
+ },
+ "je_te_one_party_invalid_conclusion_desc": {
+  "en": "The country is no longer ruled by a single party without a monarch.",
+  "ko": "이 나라는 더 이상 군주 없이 한 정당이 통치하는 나라가 아닙니다."
+ },
+ "je_te_one_party_no_rival": {
+  "en": "\\n\\nNobody is challenging the leader at present.",
+  "ko": "\\n\\n현재 지도자에게 도전하는 사람은 없습니다."
+ },
+ "je_te_one_party_reason": {
+  "en": "One party rules, and its leader depends on the people around the table. The leader needs [concept_te_backing_party], [concept_te_backing_army] and [concept_te_backing_police]. Together they make up [concept_te_hold_on_power]: #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#! of 100.\\n\\nThis entry lasts for as long as the country is a $law_single_party_state$ without a monarch.",
+  "ko": "한 정당이 통치하며, 그 지도자는 탁자에 둘러앉은 사람들에게 기댄다. 지도자에게는 [concept_te_backing_party], [concept_te_backing_army], [concept_te_backing_police]가 필요하다. 이 셋이 [concept_te_hold_on_power]을 이룬다: 100 중 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_hold')|0]#!.\\n\\n이 항목은 이 나라가 군주 없는 $law_single_party_state$ 국가인 동안 유지된다."
+ },
+ "je_te_one_party_rival_army": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v army#!. The chance of a plot or a coup is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "ko": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName](은)는 #v 군부#!에 추종 세력을 둔 [concept_te_party_rival]입니다. 음모나 쿠데타가 일어날 확률은 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!입니다."
+ },
+ "je_te_one_party_rival_party": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v party#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "ko": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName](은)는 #v 당#!에 추종 세력을 둔 [concept_te_party_rival]입니다. 음모가 일어날 확률은 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!입니다."
+ },
+ "je_te_one_party_rival_police": {
+  "en": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] is a [concept_te_party_rival] with a following in the #v police#!. The chance of a plot is #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#! a month.",
+  "ko": "\\n\\n[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName](은)는 #v 경찰#!에 추종 세력을 둔 [concept_te_party_rival]입니다. 음모가 일어날 확률은 매달 #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_plot_chance')|1]%#!입니다."
+ },
+ "je_te_one_party_status": {
+  "en": "The leader rules through the party, as its rules lay down.",
+  "ko": "지도자는 당의 규칙에 따라 당을 통해 통치합니다."
+ },
+ "je_te_one_party_status_inactive": {
+  "en": "We are a $law_single_party_state$. Soon our leader's standing in the party, the army and the police will be shown here.",
+  "ko": "우리는 $law_single_party_state$ 국가입니다. 곧 당, 군부, 경찰에서의 지도자의 입지가 여기에 표시됩니다."
+ },
+ "je_te_one_party_status_personal": {
+  "en": "We are under #v Personal Rule#!. The leader's backing in the police is 10 higher. The leader's age costs twice as much backing, and the succession will be hard.",
+  "ko": "우리는 #v 개인 통치#! 아래 있습니다. 지도자에 대한 경찰의 지지가 10 더 높습니다. 지도자의 나이로 인한 지지 감소가 두 배이며, 승계가 험난할 것입니다."
+ },
+ "je_te_one_party_status_shared": {
+  "en": "We are under #v Shared Leadership#!. The leader's backing in the party is 10 higher and in the police 10 lower. Plots are half as likely.",
+  "ko": "우리는 #v 집단 지도#! 아래 있습니다. 지도자에 대한 당내 지지가 10 더 높고 경찰의 지지는 10 더 낮습니다. 음모가 일어날 가능성이 절반입니다."
  },
  "je_te_pa_pledge_1": {
   "en": "Pledge: [GetPlayer.GetCustom('te_pa_pje_kind_name_1')]",
@@ -10844,8 +10968,8 @@
   "ko": "정치 폭력"
  },
  "je_te_political_violence_invalid_conclusion_desc": {
-  "en": "The $concept_journal_entry$ ended with the Political Violence system switched off",
-  "ko": "정치 폭력 시스템이 꺼져 $concept_journal_entry$이 종료되었습니다"
+  "en": "The $concept_journal_entry$ ended with the Political Violence game rule switched off",
+  "ko": "정치 폭력 게임 규칙이 꺼져 $concept_journal_entry$이 종료되었습니다"
  },
  "je_te_political_violence_reason": {
   "en": "Armed and hidden groups are at work in our country. Attacks spread [concept_te_ct_fear], and harsh answers breed [concept_te_ct_resentment], which feeds the [concept_te_ct_threat] in turn. Choose a [concept_te_ct_doctrine] and how much [concept_te_ct_effort] to put behind it.",
@@ -10854,6 +10978,26 @@
  "je_te_political_violence_status_inactive": {
   "en": "This opens once an extremist group in our country is in hiding or armed.",
   "ko": "우리나라의 극단주의 집단이 잠복하거나 무장하면 열립니다."
+ },
+ "je_te_rebellions": {
+  "en": "Rebellion",
+  "ko": "반란"
+ },
+ "je_te_rebellions_invalid_conclusion_desc": {
+  "en": "There is no rebellion in the country.",
+  "ko": "국내에 반란이 없습니다."
+ },
+ "je_te_rebellions_reason": {
+  "en": "A [concept_political_movement] has taken up arms in part of our country. Choose how we answer each [concept_te_rebellion]. Force takes back ground and raises the movement's [Concept('concept_activism','Activism')]. At 100% [Concept('concept_activism','Activism')] it starts a [concept_civil_war].",
+  "ko": "[concept_political_movement]이 우리나라 일부에서 무기를 들었다. 각 [concept_te_rebellion]에 어떻게 대응할지 고르라. 무력은 장악 지역을 되찾지만 운동의 [Concept('concept_activism','운동 참여 활동')]을 높인다. [Concept('concept_activism','운동 참여 활동')]이 100%가 되면 [concept_civil_war]이 시작된다."
+ },
+ "je_te_rebellions_status": {
+  "en": "The rebels gain or lose ground each month. A [concept_te_rebellion] ends when the army has beaten it, or when its movement's [Concept('concept_activism','Activism')] stays under 40% for six months. An organization that was Armed ends it too if it gives up its weapons, for which we can offer it terms.",
+  "ko": "반군은 매달 장악 지역을 넓히거나 잃습니다. [concept_te_rebellion]은 군대가 진압하거나, 그 운동의 [Concept('concept_activism','운동 참여 활동')]이 6개월 동안 40% 미만에 머물면 끝납니다. 무장 상태였던 조직이 무기를 내려놓아도 끝나며, 이를 위해 조건을 제시할 수 있습니다."
+ },
+ "je_te_rebellions_status_after": {
+  "en": "The fighting is over. The [concept_te_reb_campaign] fades each month, and this entry closes when it reaches zero.",
+  "ko": "전투는 끝났습니다. [concept_te_reb_campaign]은 매달 사그라들며, 0이 되면 이 항목이 닫힙니다."
  },
  "je_te_resistance": {
   "en": "The Resistance",
@@ -15850,6 +15994,10 @@
  "je_un_status_not_member": {
   "en": "#v Not a member.#! Joining brings access to UN programs, and:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\nFrom the [concept_un_tier_contested] tier, also, at [concept_un_authority] 50 and in proportion to it:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]",
   "ko": "#v 회원국이 아닙니다.#! 가입하면 유엔 프로그램에 참여할 수 있으며, 다음을 얻습니다:\\n[GetStaticModifier('un_member_privileges_modifier').GetDesc]\\n또한 [concept_un_tier_contested] 등급부터는 [concept_un_authority] 50에서, 권위에 비례하여 다음을 얻습니다:\\n[GetStaticModifier('un_membership_benefits_modifier').GetDesc]"
+ },
+ "je_un_status_unrecognized": {
+  "en": "#v Not a member, and not eligible.#! Most members do not recognize our government, so we cannot join.",
+  "ko": "#v 회원국이 아니며 자격도 없습니다.#! 대부분의 회원국이 우리 정부를 승인하지 않으므로 가입할 수 없습니다."
  },
  "je_un_tally_counts": {
   "en": "#G [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_yes')|0] for#! · #R [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_no')|0] against#! of [JournalEntry.GetCountry.MakeScope.ScriptValue('un_disp_res_eligible')|0]",

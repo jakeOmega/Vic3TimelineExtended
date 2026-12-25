@@ -3791,6 +3791,110 @@
   "en": "warheads",
   "zh": "枚弹头"
  },
+ "TE_CFL_ACCEPT_BASE": {
+  "en": "We have not given up on this war",
+  "zh": "我们对这场战争尚未死心"
+ },
+ "TE_CFL_ACCEPT_DEFAULT": {
+  "en": "We are in default",
+  "zh": "我国处于债务违约状态"
+ },
+ "TE_CFL_ACCEPT_INFAMY": {
+  "en": "The land would make us an outcast",
+  "zh": "夺取这些土地会使我们为世所不容"
+ },
+ "TE_CFL_ACCEPT_LAND_LOST": {
+  "en": "Our people would be left behind the line",
+  "zh": "我们的人民将被留在线的另一边"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_1": {
+  "en": "The war has lasted a year",
+  "zh": "战争已持续一年"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_2": {
+  "en": "The war has lasted two years",
+  "zh": "战争已持续两年"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_3": {
+  "en": "The war has lasted three years",
+  "zh": "战争已持续三年"
+ },
+ "TE_CFL_ACCEPT_LONG_WAR_4": {
+  "en": "The war has lasted four years",
+  "zh": "战争已持续四年"
+ },
+ "TE_CFL_ACCEPT_MOVEMENT": {
+  "en": "Our people are demonstrating against war",
+  "zh": "我国人民正在示威反战"
+ },
+ "TE_CFL_ACCEPT_OCCUPIED": {
+  "en": "The enemy occupies much of our country",
+  "zh": "敌人占领了我国大片国土"
+ },
+ "TE_CFL_ACCEPT_ORDER": {
+  "en": "The United Nations has ordered a cease-fire",
+  "zh": "联合国已下令停火"
+ },
+ "TE_CFL_ACCEPT_STALEMATE": {
+  "en": "The war is not moving",
+  "zh": "战局陷入僵持"
+ },
+ "TE_CFL_ACCEPT_WEARY": {
+  "en": "Our war support is low",
+  "zh": "我国战争支持度低迷"
+ },
+ "TE_CFL_ACCEPT_WINNING": {
+  "en": "We occupy much of the enemy's country",
+  "zh": "我们占领了敌国大片国土"
+ },
+ "TE_CFL_ASK_BACK_BUTTON": {
+  "en": "Ask for the Other Half",
+  "zh": "索要另一半"
+ },
+ "TE_CFL_ASK_BACK_BUTTON_DESC": {
+  "en": "Ask the country that protects the other half of our people to give it up.",
+  "zh": "要求保护我们另一半人民的国家放手。"
+ },
+ "TE_CFL_BREAK_BUTTON": {
+  "en": "Break the Cease-Fire",
+  "zh": "破坏停火"
+ },
+ "TE_CFL_BREAK_BUTTON_DESC": {
+  "en": "End the truce today and demand our land back.",
+  "zh": "今日结束停战，索回我们的土地。"
+ },
+ "TE_CFL_EXTEND_BUTTON": {
+  "en": "Offer to Extend the Truce",
+  "zh": "提议延长停战"
+ },
+ "TE_CFL_EXTEND_BUTTON_DESC": {
+  "en": "Propose that the truce start again from today.",
+  "zh": "提议停战自今日起重新计算。"
+ },
+ "TE_CFL_FORTIFY_BUTTON": {
+  "en": "Fortify the Line",
+  "zh": "停火线设防"
+ },
+ "TE_CFL_FORTIFY_BUTTON_DESC": {
+  "en": "Dig in along the line and keep the army there.",
+  "zh": "沿线构筑工事，让军队驻守。"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON": {
+  "en": "Offer to Recognize the Line",
+  "zh": "提议承认停火线"
+ },
+ "TE_CFL_RECOGNIZE_BUTTON_DESC": {
+  "en": "Propose that both countries accept the line as their border.",
+  "zh": "提议两国接受停火线为边界。"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON": {
+  "en": "Stand Down",
+  "zh": "停止行动"
+ },
+ "TE_CFL_STAND_DOWN_BUTTON_DESC": {
+  "en": "Send the garrison of the line back to its barracks.",
+  "zh": "让停火线守军返回营房。"
+ },
  "TE_CLIMATE_HUMIDITY_0": {
   "en": "Dry",
   "zh": "干燥"
@@ -4615,6 +4719,102 @@
   "en": "This amendment follows the country's other laws and leaders, and can't be repealed while they call for it",
   "zh": "此修正案随国家的其他法律和领导人而定，在它们仍要求时无法废除"
  },
+ "TE_NZ_NOTICE_BUTTON": {
+  "en": "Give Notice to an Owner",
+  "zh": "向业主国发出通知"
+ },
+ "TE_NZ_NOTICE_BUTTON_DESC": {
+  "en": "Tell the government of one foreign owner that we mean to take its property here.",
+  "zh": "告知某一外国业主的政府，我方打算收归其在此的财产。"
+ },
+ "TE_NZ_SETTLE_BUTTON": {
+  "en": "Pay the Claim",
+  "zh": "支付索赔"
+ },
+ "TE_NZ_SETTLE_BUTTON_DESC": {
+  "en": "Agree to pay the owners everything they claim.",
+  "zh": "同意按业主索要的全部数额付款。"
+ },
+ "TE_NZ_WITHDRAW_BUTTON": {
+  "en": "Withdraw the Decree",
+  "zh": "撤回法令"
+ },
+ "TE_NZ_WITHDRAW_BUTTON_DESC": {
+  "en": "Give up the takeover we have signed.",
+  "zh": "放弃我们已签署的接管。"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON": {
+  "en": "Strengthen the Security Service",
+  "zh": "加强安全部门"
+ },
+ "TE_OPS_BUILD_SECURITY_BUTTON_DESC": {
+  "en": "Give the police more agents and a freer hand, for as long as we choose.",
+  "zh": "给警方更多特工和更大的行动自由，时限由我们决定。"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON": {
+  "en": "Give the Rival an Office",
+  "zh": "授予对手职位"
+ },
+ "TE_OPS_GIVE_OFFICE_BUTTON_DESC": {
+  "en": "Offer [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName] a high office for 5 years.",
+  "zh": "授予[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]一个高级职务，为期5年。"
+ },
+ "TE_OPS_ORDINARY_BUTTON": {
+  "en": "Return to Party Rule",
+  "zh": "回归党治"
+ },
+ "TE_OPS_ORDINARY_BUTTON_DESC": {
+  "en": "End the present style of leadership and govern by the party's ordinary rules.",
+  "zh": "结束现行领导方式，按党的常规规则治理。"
+ },
+ "TE_OPS_PERSONAL_BUTTON": {
+  "en": "Take Personal Rule",
+  "zh": "实行个人统治"
+ },
+ "TE_OPS_PERSONAL_BUTTON_DESC": {
+  "en": "Have the leader decide alone. The state obeys faster, and nobody is ready to follow when the leader dies.",
+  "zh": "由领导人独自决断。国家服从得更快，但领导人一死，没有人做好了接班准备。"
+ },
+ "TE_OPS_PURGE_BUTTON": {
+  "en": "Open a Purge",
+  "zh": "发动清洗"
+ },
+ "TE_OPS_PURGE_BUTTON_DESC": {
+  "en": "Move against [ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]. We then choose how far the purge goes.",
+  "zh": "对[ROOT.GetCountry.MakeScope.Var('te_ops_rival').GetCharacter.GetFullName]下手。随后再决定清洗的范围。"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON": {
+  "en": "Reward the Generals",
+  "zh": "犒赏将领"
+ },
+ "TE_OPS_REWARD_GENERALS_BUTTON_DESC": {
+  "en": "Pay the commanders well for their loyalty, for as long as we choose.",
+  "zh": "为换取指挥官的忠诚而厚加犒赏，时限由我们决定。"
+ },
+ "TE_OPS_SHARED_BUTTON": {
+  "en": "Adopt Shared Leadership",
+  "zh": "实行集体领导"
+ },
+ "TE_OPS_SHARED_BUTTON_DESC": {
+  "en": "Have the senior leadership decide together. The leader gives up some control over the police, and the party grows calmer.",
+  "zh": "由高层领导集体决策。领导人放弃对警方的部分控制，党内气氛趋于平静。"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON": {
+  "en": "Stop Rewarding the Generals",
+  "zh": "停止犒赏将领"
+ },
+ "TE_OPS_STOP_REWARDS_BUTTON_DESC": {
+  "en": "End the payments to our commanders.",
+  "zh": "停止向指挥官付款。"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON": {
+  "en": "Rein In the Security Service",
+  "zh": "约束安全部门"
+ },
+ "TE_OPS_STOP_SECURITY_BUTTON_DESC": {
+  "en": "Return the police to their ordinary size and powers.",
+  "zh": "让警方恢复到正常的规模和权力。"
+ },
  "TE_STATE_ARABLE_ROW_MULT": {
   "en": "Multiplier",
   "zh": "倍率"
@@ -4990,6 +5190,30 @@
  "TE_TECHNOCRATIC_MODEL_ABROAD": {
   "en": "$ch_model_technocratic$ Model's Share of World Culture",
   "zh": "$ch_model_technocratic$模式在世界文化中的份额"
+ },
+ "THEME_BULK_GROUP_te_future": {
+  "en": "Future",
+  "zh": "未来"
+ },
+ "THEME_BULK_GROUP_te_future_DESC": {
+  "en": "Dark glass panels, a night sea and a black desk, for the twenty-first century on",
+  "zh": "深色玻璃面板、夜色海洋和黑色办公桌，适用于二十一世纪及以后"
+ },
+ "THEME_BULK_GROUP_te_midcentury": {
+  "en": "Mid-Century",
+  "zh": "世纪中叶"
+ },
+ "THEME_BULK_GROUP_te_midcentury_DESC": {
+  "en": "Enamel panels with brass edges, an atlas sea and a teak desk, for the middle of the twentieth century",
+  "zh": "黄铜镶边的珐琅面板、地图集风格的海洋和柚木办公桌，适用于二十世纪中叶"
+ },
+ "THEME_BULK_GROUP_te_modern": {
+  "en": "Modern",
+  "zh": "现代"
+ },
+ "THEME_BULK_GROUP_te_modern_DESC": {
+  "en": "Slate panels, a plain sea chart and a dark desk, for the later twentieth century on",
+  "zh": "石板色面板、素净的海图和深色办公桌，适用于二十世纪后期及以后"
  },
  "UN_ARMS_CONTROL_DESC": {
   "en": "Join the UN's arms control agreements. While we keep them, they count toward the UN's #bold Funding#! pillar, in proportion to our [concept_un_weight].",
@@ -11303,6 +11527,18 @@
   "en": "Static Estimate",
   "zh": "静态估算"
  },
+ "concept_te_backing_army": {
+  "en": "Backing in the Army",
+  "zh": "军中支持"
+ },
+ "concept_te_backing_party": {
+  "en": "Backing in the Party",
+  "zh": "党内支持"
+ },
+ "concept_te_backing_police": {
+  "en": "Backing in the Police",
+  "zh": "警方支持"
+ },
  "concept_te_construction_market": {
   "en": "Construction Market",
   "zh": "建造市场"
@@ -11366,6 +11602,10 @@
  "concept_te_fai_control_gap": {
   "en": "Control Gap",
   "zh": "控制缺口"
+ },
+ "concept_te_hold_on_power": {
+  "en": "Hold on Power",
+  "zh": "权力稳固度"
  },
  "concept_te_lum_appeal": {
   "en": "Appeal",
@@ -11835,9 +12075,33 @@
   "en": "Unlocated",
   "zh": "未定位"
  },
+ "concept_te_party_rival": {
+  "en": "Rival",
+  "zh": "对手"
+ },
+ "concept_te_pent_up_prices": {
+  "en": "Pent-up Prices",
+  "zh": "积压的涨价"
+ },
+ "concept_te_price_controls": {
+  "en": "Price Controls",
+  "zh": "价格管制"
+ },
  "concept_te_rb_cohesion": {
   "en": "Regional Cohesion",
   "zh": "地区凝聚力"
+ },
+ "concept_te_reb_campaign": {
+  "en": "Long Campaign",
+  "zh": "长期作战"
+ },
+ "concept_te_reb_ground": {
+  "en": "Ground Held",
+  "zh": "控制地盘"
+ },
+ "concept_te_reb_reach": {
+  "en": "Army's Reach",
+  "zh": "军队触及范围"
  },
  "concept_te_world_prize": {
   "en": "World Prize",
@@ -20407,6 +20671,30 @@
   "en": "Green Technology Stimulus",
   "zh": "绿色科技刺激"
  },
+ "gui_skin_te_future": {
+  "en": "Future",
+  "zh": "未来"
+ },
+ "gui_skin_te_future_desc": {
+  "en": "Dark glass panels with cut corners and thin cyan lines",
+  "zh": "切角的深色玻璃面板配细青色线条"
+ },
+ "gui_skin_te_midcentury": {
+  "en": "Mid-Century",
+  "zh": "世纪中叶"
+ },
+ "gui_skin_te_midcentury_desc": {
+  "en": "Deep green panels, brass edges and rounded corners",
+  "zh": "墨绿色面板、黄铜镶边和圆角"
+ },
+ "gui_skin_te_modern": {
+  "en": "Modern",
+  "zh": "现代"
+ },
+ "gui_skin_te_modern_desc": {
+  "en": "Flat slate panels and plain buttons",
+  "zh": "扁平的石板色面板和朴素的按钮"
+ },
  "gw_aerosol_adopt_goal_tt": {
   "en": "We choose the warming to hold, and start with the warmest goal below today's. The running cost above is for full effort: we pay only for the share of our fleet that flies. Countries that the haze leaves at least #v 0.5 °C#! colder than suits them lose relations with us each January.",
   "zh": "我们选择要守住的升温幅度，起始值为低于当前水平的最高目标。上面的运行成本按全力投入计算：我们只为实际出动的那部分机队付费。凡被雾霾弄得比其适宜气候至少冷#v 0.5 °C#!的国家，每年一月都会与我们的关系恶化。"
@@ -26851,6 +27139,30 @@
   "en": "One-Party Consolidation",
   "zh": "一党巩固"
  },
+ "papermap_te_future": {
+  "en": "Night Chart",
+  "zh": "夜间海图"
+ },
+ "papermap_te_future_desc": {
+  "en": "A dark blue sea with a faint grid",
+  "zh": "带淡淡网格的深蓝色海洋"
+ },
+ "papermap_te_midcentury": {
+  "en": "Mid-Century Atlas",
+  "zh": "世纪中叶地图集"
+ },
+ "papermap_te_midcentury_desc": {
+  "en": "The pale sea of a printed school atlas",
+  "zh": "印刷版学校地图集里的浅色海洋"
+ },
+ "papermap_te_modern": {
+  "en": "Modern Sea Chart",
+  "zh": "现代海图"
+ },
+ "papermap_te_modern_desc": {
+  "en": "A plain blue sea with a light grid",
+  "zh": "带浅色网格的素蓝海洋"
+ },
  "partition_accepted_borders_modifier": {
   "en": "Accepted Borders",
   "zh": "接受边界"
@@ -32735,6 +33047,30 @@
   "en": "Massive Surveillance Expansion",
   "zh": "监控大规模扩张"
  },
+ "table_te_future": {
+  "en": "Glass Desk",
+  "zh": "玻璃办公桌"
+ },
+ "table_te_future_desc": {
+  "en": "A black desk with a cyan edge",
+  "zh": "青色边缘的黑色办公桌"
+ },
+ "table_te_midcentury": {
+  "en": "Mid-Century Desk",
+  "zh": "世纪中叶办公桌"
+ },
+ "table_te_midcentury_desc": {
+  "en": "A teak desk with a brass edge",
+  "zh": "黄铜镶边的柚木办公桌"
+ },
+ "table_te_modern": {
+  "en": "Modern Desk",
+  "zh": "现代办公桌"
+ },
+ "table_te_modern_desc": {
+  "en": "A dark desk without woodgrain",
+  "zh": "无木纹的深色办公桌"
+ },
  "te_ai_arrangement_rivalry": {
   "en": "from their [concept_rivalry]",
   "zh": "源于他们的[concept_rivalry]"
@@ -33270,6 +33606,142 @@
  "te_cede_colony_ai_worth_lost": {
   "en": "What the colony is worth to us",
   "zh": "该殖民地对我们的价值"
+ },
+ "te_cfl_armistice_action": {
+  "en": "Offer an Armistice",
+  "zh": "提议停战"
+ },
+ "te_cfl_armistice_action_action_notification_name": {
+  "en": "Armistice",
+  "zh": "停战"
+ },
+ "te_cfl_armistice_action_action_notification_third_party_name": {
+  "en": "Armistice",
+  "zh": "停战"
+ },
+ "te_cfl_armistice_action_action_propose_name": {
+  "en": "Offer an Armistice",
+  "zh": "提议停战"
+ },
+ "te_cfl_armistice_declined_tt": {
+  "en": "The country that made the offer can't offer this country an armistice again for six months",
+  "zh": "提出提议的国家六个月内不能再向该国提议停战"
+ },
+ "te_cfl_armistice_effect_land_tt": {
+  "en": "The war ends for everyone in it, and no war goal is enforced.\\nEach of the two countries takes the states of the other that it occupies, except the capital state. States that belong to an ally, or that an ally occupies, go back to their owners. Where each country occupies the other's part of the same state, both parts go back.\\nThe country that loses a state keeps a [concept_claim] on it. Taking a state costs the full [concept_infamy] of a conquest.\\nIf the United Nations has ordered one of the two to cease its attack on the other, that country gives back what it occupies.",
+  "zh": "战争对所有参战方结束，任何战争目标都不会强制执行。\\n两国各自取得所占领的对方地区，首都地区除外。属于盟友或被盟友占领的地区归还原主。若两国各占同一地区中对方的部分，两部分都归还。\\n失去地区的国家保留对它的[concept_claim]。取得地区要承担征服的全部[concept_infamy]。\\n若联合国已下令两国之一停止对另一方的进攻，该国须交还所占之地。"
+ },
+ "te_cfl_armistice_effect_line_tt": {
+  "en": "A [concept_truce] of [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months begins, and a cease-fire line divides the two countries.",
+  "zh": "开始一段为期[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]个月的[concept_truce]，一条停火线将两国分开。"
+ },
+ "te_cfl_ask_back_button_tt": {
+  "en": "The protector decides whether to accept. If it does, the other half joins us and we owe the protector an [concept_obligation].\\nWhatever the answer, neither side of the line can make another offer for a year.\\nIf the other half were independent, we could ask it for a $voluntary_union$ instead.",
+  "zh": "由保护国决定是否接受。若接受，另一半并入我国，我们欠保护国一项[concept_obligation]。\\n无论答复如何，停火线任何一侧一年内都不能再提出其他提议。\\n若另一半是独立国家，我们就可以改为向它提议$voluntary_union$。"
+ },
+ "te_cfl_asked_tt": {
+  "en": "No offer has crossed the line in the last year",
+  "zh": "过去一年内没有提议越过停火线"
+ },
+ "te_cfl_break_button_tt": {
+  "en": "$te_cfl_demand_tt$\\nBreaking the truce costs more [concept_infamy] on top of that, and the calmer the line is, the more it costs.",
+  "zh": "$te_cfl_demand_tt$\\n在此之外，破坏停战还要增加[concept_infamy]，停火线越平静，代价越高。"
+ },
+ "te_cfl_break_claim_tt": {
+  "en": "We have a [concept_claim] on a state across the line, we are allowed to start a [concept_diplomatic_play], neither side is in one already, and our relations with the other side are below cordial. If it has an overlord, our relations with the overlord are below cordial too, and we have no [concept_truce] with it",
+  "zh": "我们对线对面的某个地区有[concept_claim]，能够发起[concept_diplomatic_play]，双方均未处于其中，且我们与对方的关系低于友好。若对方有宗主国，我们与宗主国的关系也低于友好，且我们与宗主国之间没有[concept_truce]"
+ },
+ "te_cfl_break_wait_tt": {
+  "en": "The armistice is at least [GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0] months old",
+  "zh": "停战协定已至少满[GetPlayer.MakeScope.ScriptValue('te_cfl_break_wait')|0]个月"
+ },
+ "te_cfl_demand_tt": {
+  "en": "The [concept_truce] ends today, and we open a [concept_diplomatic_play] against [GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] for a state that we claim, at the play's usual cost in [concept_infamy]. Tension rises to #R 100#! and our relations fall by #R 30#!.",
+  "zh": "[concept_truce]今日结束，我们针对[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]发起一场[concept_diplomatic_play]，索要一个我们宣称的地区，承担该外交博弈通常的[concept_infamy]代价。紧张度升至#R 100#!，关系下降#R 30#!。"
+ },
+ "te_cfl_extend_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. If it does, the [concept_truce] starts again at [GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0] months and Tension falls by #G 20#!. If it refuses, Tension rises by #R 10#!.\\nWhatever the answer, neither side can make another offer for a year.",
+  "zh": "由[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]决定是否接受。若接受，[concept_truce]重新计时，为期[GetPlayer.MakeScope.ScriptValue('te_cfl_truce_months')|0]个月，紧张度下降#G 20#!。若拒绝，紧张度上升#R 10#!。\\n无论答复如何，任何一方一年内都不能再提出其他提议。"
+ },
+ "te_cfl_fortified_modifier": {
+  "en": "Fortified Line",
+  "zh": "设防的停火线"
+ },
+ "te_cfl_fortify_button_tt": {
+  "en": "Our armies gain #G +15%#! defense on our own land, and the fortifications use #R 100#! [concept_authority].\\nTension on the line moves toward a level #R 10#! points higher.\\nWe can't stand down for a year.",
+  "zh": "我军在本土的防御提高#G +15%#!，工事占用#R 100#![concept_authority]。\\n停火线紧张度所趋向的水平提高#R 10#!点。\\n一年内不能撤回部队。"
+ },
+ "te_cfl_fresh_tt": {
+  "en": "Our [concept_truce] has a year or less left to run, or has run out",
+  "zh": "我们的[concept_truce]剩余时间不超过一年，或已经到期"
+ },
+ "te_cfl_held_land_modifier": {
+  "en": "Taken at the Armistice",
+  "zh": "停战时占取"
+ },
+ "te_cfl_lapsed_tt": {
+  "en": "Things have changed since the question was put to us, so nothing comes of this.",
+  "zh": "自问题摆到我们面前以来情况已经变化，因此此事不了了之。"
+ },
+ "te_cfl_need_land_tt": {
+  "en": "One of the two armies occupies a state of the other country that is not its capital",
+  "zh": "两军之一占领着对方国家某个并非首都的地区"
+ },
+ "te_cfl_need_months_tt": {
+  "en": "The war has lasted at least [GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0] months",
+  "zh": "战争已至少持续[GetPlayer.MakeScope.ScriptValue('te_cfl_min_months')|0]个月"
+ },
+ "te_cfl_need_not_refused_tt": {
+  "en": "The target has not refused an armistice in the last six months",
+  "zh": "目标国在过去六个月内没有拒绝过停战"
+ },
+ "te_cfl_need_war_tt": {
+  "en": "We and the target began this war, and neither of us is the other's [concept_subject] or a people rising against its rulers",
+  "zh": "这场战争由我国与目标国开启，且双方互非对方的[concept_subject]，也不是起来反抗统治者的人民"
+ },
+ "te_cfl_posture_lock_tt": {
+  "en": "We have not fortified the line or stood down in the last year",
+  "zh": "过去一年内我们没有在停火线设防或撤回部队"
+ },
+ "te_cfl_recognize_button_tt": {
+  "en": "[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName] decides whether to accept. Whatever the answer, neither side can make another offer for a year.",
+  "zh": "由[GetPlayer.MakeScope.Var('te_cfl_other').GetCountry.GetName]决定是否接受。无论答复如何，任何一方一年内都不能再提出其他提议。"
+ },
+ "te_cfl_recognized_effect_tt": {
+  "en": "If the line is recognized:\\n• Both countries give up every [concept_claim] on the other's states.\\n• The country that took land with more people pays the other [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1] of its [concept_gdp], and at most [GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0] of the other's.\\n• The two are under a [concept_truce] for 10 years.\\n• The cease-fire line ends.",
+  "zh": "若停火线获得承认：\\n• 两国放弃对对方地区的一切[concept_claim]。\\n• 所占土地人口较多的一国向另一国支付相当于自身[concept_gdp]的[GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_rate')|%1]，且不超过对方的[GetPlayer.MakeScope.ScriptValue('te_cfl_settlement_cap')|%0]。\\n• 两国进入为期10年的[concept_truce]。\\n• 停火线终止。"
+ },
+ "te_cfl_sign_infamy_tt": {
+  "en": "[THIS.GetCountry.GetName] gains at most #R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#! [concept_infamy].",
+  "zh": "[THIS.GetCountry.GetName]至多增加#R [THIS.GetCountry.MakeScope.ScriptValue('te_cfl_sign_infamy')|0]#![concept_infamy]。"
+ },
+ "te_cfl_stand_down_button_tt": {
+  "en": "We lose the defense bonus and get the [concept_authority] back.\\nTension on the line moves toward a level #G 10#! points lower.\\nWe can't fortify the line again for a year.",
+  "zh": "我们失去防御加成，收回[concept_authority]。\\n停火线紧张度所趋向的水平降低#G 10#!点。\\n一年内不能再次设防。"
+ },
+ "te_cfl_state_goes_tt": {
+  "en": "[THIS.GetState.GetName] passes from [THIS.GetState.GetOwner.GetName] to the country that occupies it.",
+  "zh": "[THIS.GetState.GetName]由[THIS.GetState.GetOwner.GetName]转归占领它的国家。"
+ },
+ "te_cfl_tension_add_10": {
+  "en": "Tension on the line rises by #R 10#!",
+  "zh": "停火线紧张度上升#R 10#!"
+ },
+ "te_cfl_tension_add_20": {
+  "en": "Tension on the line rises by #R 20#!",
+  "zh": "停火线紧张度上升#R 20#!"
+ },
+ "te_cfl_tension_bar_name": {
+  "en": "Tension",
+  "zh": "紧张度"
+ },
+ "te_cfl_tension_subtract_10": {
+  "en": "Tension on the line falls by #G 10#!",
+  "zh": "停火线紧张度下降#G 10#!"
+ },
+ "te_cfl_tension_subtract_20": {
+  "en": "Tension on the line falls by #G 20#!",
+  "zh": "停火线紧张度下降#G 20#!"
  },
  "te_chart_open_tt": {
   "en": "See this chart at full size.",
@@ -41847,6 +42319,578 @@
   "en": "Fighting the Resistance",
   "zh": "与抵抗运动作战"
  },
+ "te_io_acts_1": {
+  "en": "It has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers], and members are readier to answer when it attacks one of them.",
+  "zh": "该国的[concept_diplomatic_maneuvers]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!，当它攻击某个成员时，其他成员更愿意回应。"
+ },
+ "te_io_acts_2": {
+  "en": "Members shut its goods out: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage].",
+  "zh": "成员将其货物拒之门外：该国的[concept_trade_advantage]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。"
+ },
+ "te_io_acts_3": {
+  "en": "Its conduct is condemned: it has #negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige].",
+  "zh": "其行径受到谴责：该国的[concept_prestige]为#negative_value -[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!。"
+ },
+ "te_io_answer_tt": {
+  "en": "We join the diplomatic play on the side of [SCOPE.sCountry('te_io_target').GetName], or its war if one has begun, and our relations with it improve by #positive_value 15#!.",
+  "zh": "我们在外交博弈中加入[SCOPE.sCountry('te_io_target').GetName]一方，若战争已经爆发则加入其战争，我们与该国的关系改善#positive_value 15#!。"
+ },
+ "te_io_binds_0": {
+  "en": "It asks nothing of its members when one of them is attacked.",
+  "zh": "当某个成员遭到攻击时，它对其他成员没有任何要求。"
+ },
+ "te_io_binds_1": {
+  "en": "A member that stays out of another's defense loses a little goodwill.",
+  "zh": "不参与保卫他国的成员会损失少许好感。"
+ },
+ "te_io_binds_2": {
+  "en": "A member that stays out of another's defense loses much goodwill, and #negative_value -10%#! [concept_prestige] for five years.",
+  "zh": "不参与保卫他国的成员会损失大量好感，且[concept_prestige]#negative_value -10%#!，持续五年。"
+ },
+ "te_io_btn_act": {
+  "en": "Act Against",
+  "zh": "对其采取行动"
+ },
+ "te_io_btn_act_tt": {
+  "en": "Moves that the members act against this country for five years. Their relations with it fall by #negative_value 15#!. For defense, it loses [concept_diplomatic_maneuvers] and members answer more readily when it attacks; for trade, it loses [concept_trade_advantage]; for consultation, it loses [concept_prestige].",
+  "zh": "提议成员对该国采取为期五年的行动。成员与该国的关系下降#negative_value 15#!。防务组织使其丧失[concept_diplomatic_maneuvers]，且当它发动攻击时成员更愿意回应；贸易组织使其丧失[concept_trade_advantage]；协商组织使其丧失[concept_prestige]。"
+ },
+ "te_io_btn_admit": {
+  "en": "Propose",
+  "zh": "提议"
+ },
+ "te_io_btn_admit_tt": {
+  "en": "Moves that the members admit this country.",
+  "zh": "提议成员接纳该国。"
+ },
+ "te_io_btn_against": {
+  "en": "Vote Against",
+  "zh": "投反对票"
+ },
+ "te_io_btn_against_tt": {
+  "en": "Votes against the motion.",
+  "zh": "投票反对该动议。"
+ },
+ "te_io_btn_apply": {
+  "en": "Apply",
+  "zh": "申请加入"
+ },
+ "te_io_btn_apply_tt": {
+  "en": "Asks the members to admit us. They vote, each by its relations with us.",
+  "zh": "请求成员接纳我们。各成员依据与我们的关系投票。"
+ },
+ "te_io_btn_deepen": {
+  "en": "Deepen Charter",
+  "zh": "深化宪章"
+ },
+ "te_io_btn_deepen_tt": {
+  "en": "Moves that the charter go up a level: a stronger bonus, and more asked of every member.",
+  "zh": "提议将宪章提升一级：加成更强，对每个成员的要求也更多。"
+ },
+ "te_io_btn_expel": {
+  "en": "Expel",
+  "zh": "驱逐"
+ },
+ "te_io_btn_expel_tt": {
+  "en": "Moves that the members expel this country. It has no vote on it.",
+  "zh": "提议成员开除该国。该国对此没有投票权。"
+ },
+ "te_io_btn_for": {
+  "en": "Vote For",
+  "zh": "投赞成票"
+ },
+ "te_io_btn_for_tt": {
+  "en": "Votes for the motion.",
+  "zh": "投票赞成该动议。"
+ },
+ "te_io_btn_found": {
+  "en": "Found It",
+  "zh": "创建"
+ },
+ "te_io_btn_found_tt": {
+  "en": "Founds the organization with the countries listed as members. One that won't sit with another on the list stays out.",
+  "zh": "与名单所列国家作为成员创建该组织。不愿与名单上另一国同席的国家不会加入。"
+ },
+ "te_io_btn_leave": {
+  "en": "Leave",
+  "zh": "退出"
+ },
+ "te_io_btn_leave_tt": {
+  "en": "We give up our place at once, and every member thinks a little less of us (#negative_value -10#! relations).",
+  "zh": "我们立即放弃席位，每个成员对我们的看法都略有下降（关系#negative_value -10#!）。"
+ },
+ "te_io_btn_loosen": {
+  "en": "Loosen Charter",
+  "zh": "放宽宪章"
+ },
+ "te_io_btn_loosen_tt": {
+  "en": "Moves that the charter go down a level.",
+  "zh": "提议将宪章降低一级。"
+ },
+ "te_io_btn_new": {
+  "en": "Found an Organization",
+  "zh": "创建组织"
+ },
+ "te_io_btn_new_tt": {
+  "en": "Choose a purpose and whom it is for, and see who would come.",
+  "zh": "选择宗旨和面向对象，看看哪些国家会加入。"
+ },
+ "te_io_draft_gives": {
+  "en": "[ScriptContainer.GetCustom('te_io_offers_t')] It is for [ScriptContainer.GetCustom('te_io_for_t')].",
+  "zh": "[ScriptContainer.GetCustom('te_io_offers_t')]它面向[ScriptContainer.GetCustom('te_io_for_t')]。"
+ },
+ "te_io_draft_willing": {
+  "en": "Would join us today: #v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!",
+  "zh": "现在愿意与我们一起加入的国家：#v [ScriptContainer.GetVariableValue('te_io_wn')|0]#!"
+ },
+ "te_io_draft_willing_tt": {
+  "en": "#header Would Join#!\\nCountries it is for whose relations with us, needs and other memberships speak for joining. At least two must be willing. Players are asked once it is founded.",
+  "zh": "#header 愿意加入#!\\n该组织所面向的国家中，与我们的关系、自身需求及其他成员身份都有利于加入的国家。至少须有两国愿意。玩家会在组织创建后收到询问。"
+ },
+ "te_io_ev_nm_110": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]条约组织"
+ },
+ "te_io_ev_nm_210": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]贸易协会"
+ },
+ "te_io_ev_nm_307": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]联邦"
+ },
+ "te_io_ev_nm_310": {
+  "en": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "zh": "[GetPlayer.MakeScope.Var('te_io_ev_f').GetCountry.GetAdjectiveNoFormatting]理事会"
+ },
+ "te_io_ev_what_0": {
+  "en": "on a motion",
+  "zh": "通过一项动议"
+ },
+ "te_io_ev_what_1": {
+  "en": "to admit [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "zh": "接纳[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_ev_what_2": {
+  "en": "to deepen the charter",
+  "zh": "深化宪章"
+ },
+ "te_io_ev_what_3": {
+  "en": "to loosen the charter",
+  "zh": "放宽宪章"
+ },
+ "te_io_ev_what_4": {
+  "en": "to expel [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "zh": "开除[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]"
+ },
+ "te_io_ev_what_5": {
+  "en": "to act against [GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]",
+  "zh": "对[GetPlayer.MakeScope.Var('te_io_ev_s').GetCountry.GetName]采取行动"
+ },
+ "te_io_for_any": {
+  "en": "any country",
+  "zh": "任何国家"
+ },
+ "te_io_for_empire": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName] and the countries that were once its own",
+  "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]及其昔日统治下的国家"
+ },
+ "te_io_for_heritage": {
+  "en": "countries that share a heritage with [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]",
+  "zh": "与[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetName]共享传承的国家"
+ },
+ "te_io_for_region_1": {
+  "en": "countries in Europe",
+  "zh": "欧洲国家"
+ },
+ "te_io_for_region_2": {
+  "en": "countries in the Americas",
+  "zh": "美洲国家"
+ },
+ "te_io_for_region_3": {
+  "en": "countries in Africa",
+  "zh": "非洲国家"
+ },
+ "te_io_for_region_4": {
+  "en": "countries in Asia",
+  "zh": "亚洲国家"
+ },
+ "te_io_for_region_5": {
+  "en": "countries in Oceania",
+  "zh": "大洋洲国家"
+ },
+ "te_io_for_unaligned": {
+  "en": "countries outside any [concept_power_bloc]",
+  "zh": "不属于任何[concept_power_bloc]的国家"
+ },
+ "te_io_found_for": {
+  "en": "Whom is it for?",
+  "zh": "面向哪些国家？"
+ },
+ "te_io_found_purpose": {
+  "en": "What is it for?",
+  "zh": "宗旨是什么？"
+ },
+ "te_io_found_title": {
+  "en": "Found an Organization",
+  "zh": "创建组织"
+ },
+ "te_io_gives_1": {
+  "en": "Each member's units defend at #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#! and it has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#! [concept_diplomatic_maneuvers]. When a member is attacked, the others are asked to stand with it.",
+  "zh": "每个成员的部队防御提高#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_2')|0]%#!，且[concept_diplomatic_maneuvers]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]#!。当某个成员遭到攻击时，其他成员会被要求与之并肩。"
+ },
+ "te_io_gives_2": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! [concept_trade_advantage] and #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! trade capacity.",
+  "zh": "每个成员的[concept_trade_advantage]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!，贸易容量#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。"
+ },
+ "te_io_gives_3": {
+  "en": "Each member has #positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#! [concept_prestige], its [concept_infamy] fades #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#! faster and its relations improve #positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#! faster. Members grow friendlier every year.",
+  "zh": "每个成员的[concept_prestige]#positive_value +[ScriptContainer.MakeScope.ScriptValue('te_io_show_3')|0]%#!，[concept_infamy]消退速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_5')|0]%#!，关系改善速度加快#positive_value [ScriptContainer.MakeScope.ScriptValue('te_io_show_10')|0]%#!。成员之间每年都更加友好。"
+ },
+ "te_io_item_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], [ScriptContainer.GetVariableValue('te_io_n')|0] members",
+  "zh": "[ScriptContainer.GetCustom('te_io_kind_t')]，[ScriptContainer.GetVariableValue('te_io_n')|0]个成员"
+ },
+ "te_io_join_tt": {
+  "en": "We become a member. The seat takes [concept_influence] for as long as we stay: #negative_value 100#! for defense and 5 more for each member past the third, #negative_value 75#! for trade, #negative_value 50#! for consultation, and twice that from a great power.",
+  "zh": "我们成为成员。只要留在其中，席位就持续占用[concept_influence]：防务组织为#negative_value 100#!，第三个成员之后每多一个成员再加5；贸易组织为#negative_value 75#!；协商组织为#negative_value 50#!；列强则加倍。"
+ },
+ "te_io_kind_1": {
+  "en": "Defense",
+  "zh": "防务"
+ },
+ "te_io_kind_2": {
+  "en": "Trade",
+  "zh": "交换"
+ },
+ "te_io_kind_3": {
+  "en": "Consultation",
+  "zh": "协商"
+ },
+ "te_io_mod_charter": {
+  "en": "Deeper Charters",
+  "zh": "深化宪章"
+ },
+ "te_io_mod_con": {
+  "en": "Standing Consultation",
+  "zh": "常设协商"
+ },
+ "te_io_mod_def": {
+  "en": "Common Defense",
+  "zh": "共同防务"
+ },
+ "te_io_mod_inf": {
+  "en": "Seats in Organizations",
+  "zh": "组织席位"
+ },
+ "te_io_mod_trd": {
+  "en": "Common Trade",
+  "zh": "共同贸易"
+ },
+ "te_io_mod_xcon": {
+  "en": "Condemned by a Council",
+  "zh": "受理事会谴责"
+ },
+ "te_io_mod_xdef": {
+  "en": "Marked as a Threat",
+  "zh": "被列为威胁"
+ },
+ "te_io_mod_xtrd": {
+  "en": "Shut Out of a Common Market",
+  "zh": "被逐出共同市场"
+ },
+ "te_io_motion_1": {
+  "en": "Motion: admit [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "zh": "动议：接纳[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_motion_2": {
+  "en": "Motion: deepen the charter",
+  "zh": "动议：深化宪章"
+ },
+ "te_io_motion_3": {
+  "en": "Motion: loosen the charter",
+  "zh": "动议：放宽宪章"
+ },
+ "te_io_motion_4": {
+  "en": "Motion: expel [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "zh": "动议：开除[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]"
+ },
+ "te_io_motion_5": {
+  "en": "Motion: act against [ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]",
+  "zh": "动议：对[ScriptContainer.MakeScope.Var('te_io_mw').GetCountry.GetName]采取行动"
+ },
+ "te_io_nation_row_tt": {
+  "en": "#header $te_io_title$#!\\nHow many this country is a member of. Each membership takes [concept_influence], whatever bloc the country is in.",
+  "zh": "#header $te_io_title$#!\\n该国加入的组织数量。无论该国身处哪个集团，每个成员身份都占用[concept_influence]。"
+ },
+ "te_io_need_deep": {
+  "en": "The charter is above its lowest level",
+  "zh": "宪章高于最低级别"
+ },
+ "te_io_need_depth_tech": {
+  "en": "We have the technology for a closer charter: [GetTechnology('multilateral_alliances').GetName] or [GetTechnology('international_exchange_standards').GetName] for the second level, [GetTechnology('intergovernmental_organizations').GetName] for the third",
+  "zh": "我们拥有订立更紧密宪章所需的科技：第二级需要[GetTechnology('multilateral_alliances').GetName]或[GetTechnology('international_exchange_standards').GetName]，第三级需要[GetTechnology('intergovernmental_organizations').GetName]"
+ },
+ "te_io_need_fit": {
+  "en": "The organization would be meant for us too",
+  "zh": "该组织也面向我们"
+ },
+ "te_io_need_free": {
+  "en": "The members are acting against nobody yet",
+  "zh": "成员目前没有对任何国家采取行动"
+ },
+ "te_io_need_idle": {
+  "en": "No motion is before the members, and the last was settled some months ago",
+  "zh": "没有待成员审议的动议，且上一项动议已在数月前了结"
+ },
+ "te_io_need_influence": {
+  "en": "We have the [concept_influence] for a seat",
+  "zh": "我们有足够的[concept_influence]占一个席位"
+ },
+ "te_io_need_member": {
+  "en": "We are a member",
+  "zh": "我们是成员"
+ },
+ "te_io_need_members": {
+  "en": "At least two countries would join",
+  "zh": "至少有两个国家愿意加入"
+ },
+ "te_io_need_other": {
+  "en": "The country is not our own",
+  "zh": "该国不是我国自己"
+ },
+ "te_io_need_outside": {
+  "en": "We are not a member",
+  "zh": "我们不是成员"
+ },
+ "te_io_need_shallow": {
+  "en": "The charter is below its highest level",
+  "zh": "宪章低于最高级别"
+ },
+ "te_io_need_sovereign": {
+  "en": "We conduct our own foreign policy",
+  "zh": "我们自主决定外交政策"
+ },
+ "te_io_need_tech": {
+  "en": "We have the technology for this purpose: [GetTechnology('international_exchange_standards').GetName] for trade, [GetTechnology('multilateral_alliances').GetName] for defense and consultation",
+  "zh": "我们拥有这一宗旨所需的科技：贸易需要[GetTechnology('international_exchange_standards').GetName]，防务和协商需要[GetTechnology('multilateral_alliances').GetName]"
+ },
+ "te_io_need_untaken": {
+  "en": "We are in no other organization for this purpose",
+  "zh": "我们未加入其他同一宗旨的组织"
+ },
+ "te_io_need_vote": {
+  "en": "A motion waits for our vote",
+  "zh": "有一项动议等待我们投票"
+ },
+ "te_io_need_willing": {
+  "en": "The country wants to join",
+  "zh": "该国愿意加入"
+ },
+ "te_io_nm_101": {
+  "en": "European Defense Community",
+  "zh": "欧洲防务共同体"
+ },
+ "te_io_nm_102": {
+  "en": "Inter-American Defense Treaty",
+  "zh": "美洲间防务条约"
+ },
+ "te_io_nm_103": {
+  "en": "African Defense Pact",
+  "zh": "非洲防务公约"
+ },
+ "te_io_nm_104": {
+  "en": "Asian Treaty Organization",
+  "zh": "亚洲条约组织"
+ },
+ "te_io_nm_105": {
+  "en": "Pacific Security Treaty",
+  "zh": "太平洋安全条约"
+ },
+ "te_io_nm_110": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Treaty Organization",
+  "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]条约组织"
+ },
+ "te_io_nm_201": {
+  "en": "European Economic Community",
+  "zh": "欧洲经济共同体"
+ },
+ "te_io_nm_202": {
+  "en": "Inter-American Trade Association",
+  "zh": "美洲贸易协会"
+ },
+ "te_io_nm_203": {
+  "en": "African Economic Community",
+  "zh": "非洲经济共同体"
+ },
+ "te_io_nm_204": {
+  "en": "Asian Economic Community",
+  "zh": "亚洲经济共同体"
+ },
+ "te_io_nm_205": {
+  "en": "Pacific Economic Community",
+  "zh": "太平洋经济共同体"
+ },
+ "te_io_nm_210": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Trade Association",
+  "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]贸易协会"
+ },
+ "te_io_nm_301": {
+  "en": "European Congress",
+  "zh": "欧洲大会"
+ },
+ "te_io_nm_302": {
+  "en": "Pan-American Union",
+  "zh": "泛美联盟"
+ },
+ "te_io_nm_303": {
+  "en": "Pan-African Congress",
+  "zh": "泛非大会"
+ },
+ "te_io_nm_304": {
+  "en": "Asian Congress",
+  "zh": "亚洲大会"
+ },
+ "te_io_nm_305": {
+  "en": "Pacific Council",
+  "zh": "太平洋理事会"
+ },
+ "te_io_nm_306": {
+  "en": "Arab League",
+  "zh": "阿拉伯联盟"
+ },
+ "te_io_nm_307": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Commonwealth",
+  "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]联邦"
+ },
+ "te_io_nm_308": {
+  "en": "Non-Aligned Movement",
+  "zh": "不结盟运动"
+ },
+ "te_io_nm_310": {
+  "en": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting] Council",
+  "zh": "[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetAdjectiveNoFormatting]理事会"
+ },
+ "te_io_offers_1": {
+  "en": "Members' units defend better, and when one is attacked the others are asked to stand with it.",
+  "zh": "成员部队防御更强，当某个成员遭到攻击时，其他成员会被要求与之并肩。"
+ },
+ "te_io_offers_2": {
+  "en": "Members trade at an advantage, a larger one the more of the world's economy they make up.",
+  "zh": "成员在贸易中享有优势，它们在世界经济中所占份额越大，优势越大。"
+ },
+ "te_io_offers_3": {
+  "en": "Members gain [concept_prestige], lose [concept_infamy] sooner and grow friendlier, the more so the more of them there are.",
+  "zh": "成员获得[concept_prestige]，[concept_infamy]消退得更快，彼此也更加友好，成员越多，效果越强。"
+ },
+ "te_io_open_tt": {
+  "en": "#header $te_io_title$#!\\nThe world's organizations for defense, trade and consultation: join, vote, or found one.",
+  "zh": "#header $te_io_title$#!\\n世界上的防务、贸易和协商组织：加入、投票，或创建一个。"
+ },
+ "te_io_page_acts": {
+  "en": "Acting against [ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName] for #v [ScriptContainer.GetVariableValue('te_io_am')|0]#! more months. [ScriptContainer.GetCustom('te_io_acts_t')]",
+  "zh": "正对[ScriptContainer.MakeScope.Var('te_io_ad').GetCountry.GetName]采取行动，还将持续#v [ScriptContainer.GetVariableValue('te_io_am')|0]#!个月。[ScriptContainer.GetCustom('te_io_acts_t')]"
+ },
+ "te_io_page_charter": {
+  "en": "Charter: level #v [ScriptContainer.GetVariableValue('te_io_d')|0]#! of 3. [ScriptContainer.GetCustom('te_io_binds_t')]",
+  "zh": "宪章：第#v [ScriptContainer.GetVariableValue('te_io_d')|0]#!级（共3级）。[ScriptContainer.GetCustom('te_io_binds_t')]"
+ },
+ "te_io_page_charter_tt": {
+  "en": "#header Charter#!\\nEach level strengthens the bonus and takes another 25 [concept_authority] from every member, [ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0] now.",
+  "zh": "#header 宪章#!\\n每一级都会增强加成，并再占用每个成员25点[concept_authority]，目前为[ScriptContainer.MakeScope.ScriptValue('te_io_show_authority')|0]点。"
+ },
+ "te_io_page_gives_tt": {
+  "en": "#header What It Gives#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\nA country in several organizations for the same purpose has only the best one's bonus. A seat takes #negative_value 100#! [concept_influence] for defense and 5 more for each member past the third, #negative_value 75#! for trade and #negative_value 50#! for consultation, twice that from a great power.",
+  "zh": "#header 成员收益#!\\n[ScriptContainer.GetCustom('te_io_offers_t')]\\n加入多个同一宗旨组织的国家只享受其中最好的一项加成。席位占用[concept_influence]：防务组织为#negative_value 100#!，第三个成员之后每多一个成员再加5；贸易组织为#negative_value 75#!，协商组织为#negative_value 50#!，列强则加倍。"
+ },
+ "te_io_page_line": {
+  "en": "[ScriptContainer.GetCustom('te_io_kind_t')], for [ScriptContainer.GetCustom('te_io_for_t')]. Founded in [ScriptContainer.GetVariableValue('te_io_y0')|0] by [ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]. Its [ScriptContainer.GetVariableValue('te_io_n')|0] members make up [ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]% of the world's [concept_gdp].",
+  "zh": "[ScriptContainer.GetCustom('te_io_kind_t')]组织，面向[ScriptContainer.GetCustom('te_io_for_t')]。由[ScriptContainer.MakeScope.Var('te_io_f').GetCountry.GetNameNoFlag]于[ScriptContainer.GetVariableValue('te_io_y0')|0]年创建。其[ScriptContainer.GetVariableValue('te_io_n')|0]个成员占全世界[concept_gdp]的[ScriptContainer.MakeScope.ScriptValue('te_io_show_share')|0]%。"
+ },
+ "te_io_page_votes": {
+  "en": "For: #v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   Against: #v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   Months left: #v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!",
+  "zh": "赞成：#v [ScriptContainer.GetVariableValue('te_io_y')|0]#!   反对：#v [ScriptContainer.GetVariableValue('te_io_x')|0]#!   剩余月数：#v [ScriptContainer.GetVariableValue('te_io_ml')|0]#!"
+ },
+ "te_io_page_votes_tt": {
+  "en": "#header The Vote#!\\nEach member has one vote. Admitting a country and loosening the charter take more votes for than against. Deepening the charter, expelling a member and acting against a country take two votes for each one against.",
+  "zh": "#header 表决#!\\n每个成员一票。接纳国家和放宽宪章需要赞成票多于反对票。深化宪章、开除成员和对某国采取行动，需要赞成票与反对票之比达到二比一。"
+ },
+ "te_io_pick_for_1": {
+  "en": "Our Part of the World",
+  "zh": "我们所在的地区"
+ },
+ "te_io_pick_for_2": {
+  "en": "Our Heritage",
+  "zh": "我们的传承"
+ },
+ "te_io_pick_for_3": {
+  "en": "Our Former Empire",
+  "zh": "我们昔日的帝国"
+ },
+ "te_io_pick_for_4": {
+  "en": "The Unaligned",
+  "zh": "不结盟国家"
+ },
+ "te_io_pick_for_5": {
+  "en": "Anyone",
+  "zh": "任何国家"
+ },
+ "te_io_refuse_bound_tt": {
+  "en": "The charter binds us. Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 25#!, and we have #negative_value -10%#! [concept_prestige] for five years.",
+  "zh": "宪章对我们有约束力。我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 25#!，且[concept_prestige]#negative_value -10%#!，持续五年。"
+ },
+ "te_io_refuse_tt": {
+  "en": "Our relations with [SCOPE.sCountry('te_io_target').GetName] fall by #negative_value 5#!.",
+  "zh": "我们与[SCOPE.sCountry('te_io_target').GetName]的关系下降#negative_value 5#!。"
+ },
+ "te_io_row_odds_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nA member has it as a rival, or is at war with it.",
+  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n某个成员将其视为宿敌，或正与之交战。"
+ },
+ "te_io_row_tt": {
+  "en": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\nHow much it wants a place here: [ScriptContainer.GetVariableValue('te_io_rs')|0]. At $te_io_join_at_n$ it would join.\\n• Relations with the members: [ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• Whether the organization is meant for it: [ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• What it needs: [ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• What keeps it away: [ScriptContainer.GetVariableValue('te_io_r4')|+0]",
+  "zh": "#header [ScriptContainer.MakeScope.Var('te_io_rx').GetCountry.GetNameNoFlag]#!\\n它有多想在此占一席位：[ScriptContainer.GetVariableValue('te_io_rs')|0]。达到$te_io_join_at_n$时它就会加入。\\n• 与成员的关系：[ScriptContainer.GetVariableValue('te_io_r1')|+0]\\n• 组织是否面向它：[ScriptContainer.GetVariableValue('te_io_r2')|+0]\\n• 它的需求：[ScriptContainer.GetVariableValue('te_io_r3')|+0]\\n• 使它却步的因素：[ScriptContainer.GetVariableValue('te_io_r4')|+0]"
+ },
+ "te_io_row_view": {
+  "en": "Wants in: #v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!",
+  "zh": "加入意愿：#v [ScriptContainer.GetVariableValue('te_io_rs')|0]#!"
+ },
+ "te_io_sec_members": {
+  "en": "Members",
+  "zh": "成员"
+ },
+ "te_io_sec_odds": {
+  "en": "At Odds with Members",
+  "zh": "与成员不和"
+ },
+ "te_io_sec_ours": {
+  "en": "Ours",
+  "zh": "我方"
+ },
+ "te_io_sec_outside": {
+  "en": "Could Join",
+  "zh": "可能加入"
+ },
+ "te_io_sec_world": {
+  "en": "All Organizations",
+  "zh": "所有组织"
+ },
+ "te_io_stay_tt": {
+  "en": "Nothing changes. We can still apply later, in the $te_io_title$ window.",
+  "zh": "一切不变。我们之后仍可在$te_io_title$窗口中申请。"
+ },
+ "te_io_voted_against": {
+  "en": "#negative_value Against#!",
+  "zh": "#negative_value 反对#!"
+ },
+ "te_io_voted_for": {
+  "en": "#positive_value For#!",
+  "zh": "#positive_value 赞成#!"
+ },
+ "te_io_voted_not": {
+  "en": "Not yet",
+  "zh": "尚未投票"
+ },
  "te_irredentist_bloc_check_peace_target_tt": {
   "en": "[SCOPE.sCountry('target_country').GetName]'s bloc situation permits this union when any of these holds:\\n• The country is not in a [concept_power_bloc]\\n• The country leads one itself\\n• The country's bloc is a Diplomatic Framework\\n• The country belongs to a bloc that we lead\\n• The country's [Concept('concept_power_bloc_leader', 'bloc leader')] has blessed the union",
   "zh": "当满足以下任一条件时，[SCOPE.sCountry('target_country').GetName]的集团状况允许这一合并：\\n• 该国不在任何[concept_power_bloc]中\\n• 该国自己领导一个集团\\n• 该国所在的集团是外交框架\\n• 该国属于由我们领导的集团\\n• 该国的[Concept('concept_power_bloc_leader', '集团领袖')]已为这一合并祝福"
@@ -47051,9 +48095,301 @@
   "en": "Effects",
   "zh": "效果"
  },
+ "te_nz_boycott_kept": {
+  "en": "Keeping a Boycott Together",
+  "zh": "维持联合抵制"
+ },
+ "te_nz_investor_distrust": {
+  "en": "Investor Distrust",
+  "zh": "投资者不信任"
+ },
+ "te_nz_law_broken": {
+  "en": "Decree Against the Law",
+  "zh": "违法的法令"
+ },
+ "te_nz_law_broken_tt": {
+  "en": "Our laws forbid taking property without paying its full value. If we do it anyway, it costs us more [concept_infamy], which is counted above, and #R 10#! [concept_legitimacy] for five years.",
+  "zh": "我国法律禁止不按全价就收归财产。若我们执意如此，将付出更多[concept_infamy]（已计入上文），且[concept_legitimacy]下降#R 10#!点，持续五年。"
+ },
+ "te_nz_need_independence_tt": {
+  "en": "We are independent",
+  "zh": "我国是独立国家"
+ },
+ "te_nz_need_law_tt": {
+  "en": "Our laws allow [Concept('concept_nationalize', '$concept_nationalization|q$')]",
+  "zh": "我国法律允许[Concept('concept_nationalize', '$concept_nationalization|q$')]"
+ },
+ "te_nz_need_no_claim_tt": {
+  "en": "No claim against us is open from an earlier takeover",
+  "zh": "没有因先前接管而针对我国的未决索赔"
+ },
+ "te_nz_need_no_deal_tt": {
+  "en": "No foreign owner is sharing its profits with us under an agreement",
+  "zh": "没有外国业主正按协议与我们分享利润"
+ },
+ "te_nz_need_no_order_tt": {
+  "en": "We have given no other owner notice",
+  "zh": "我们没有向其他业主国发出过尚在处理的通知"
+ },
+ "te_nz_need_owner_tt": {
+  "en": "One of the three largest owners holds at least 2% of our economy, is independent, has no [concept_truce] with us, and has no right to invest here through a shared [concept_power_bloc]",
+  "zh": "三大业主国中有一国至少持有我国经济的2%、是独立国家、与我国没有[concept_truce]，且无权通过共同的[concept_power_bloc]在此投资"
+ },
+ "te_nz_need_paid_tt": {
+  "en": "We have paid all the compensation we owe",
+  "zh": "我们欠下的补偿已全部付清"
+ },
+ "te_nz_need_peace_tt": {
+  "en": "We are not at war with the claimant",
+  "zh": "我们没有与索赔方交战"
+ },
+ "te_nz_need_rest_tt": {
+  "en": "We have taken no foreign property in the last five years, and withdrawn no notice in the last two",
+  "zh": "过去五年内我们没有收归外国财产，过去两年内没有撤回过通知"
+ },
+ "te_nz_notice_button_tt": {
+  "en": "We choose one of the three largest owners next. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers within a week or two. If the demand for nationalization is below #v 50#!, it may think that we are bluffing. Only then do we decide whether to take anything.",
+  "zh": "接下来我们从三大业主国中选择一个。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。对方政府将在一两周内答复。若国有化呼声低于#v 50#!，它可能认为我们在虚张声势。在此之后我们才决定是否收归任何财产。"
+ },
+ "te_nz_pressure_bar_name": {
+  "en": "Demand for Nationalization",
+  "zh": "国有化呼声"
+ },
+ "te_nz_question_all_tt": {
+  "en": "Our government takes everything that [SCOPE.sCountry('biggest_foreign_owner').GetName] owns here and pays nothing. That country will claim the value of the property from us.",
+  "zh": "我国政府收归[SCOPE.sCountry('biggest_foreign_owner').GetName]在此拥有的一切，分文不付。该国将向我们索赔这些财产的价值。"
+ },
+ "te_nz_question_some_tt": {
+  "en": "We give [SCOPE.sCountry('biggest_foreign_owner').GetName], the largest foreign owner, notice that we mean to take its property. Our [concept_relations] with it fall by #R 10#!, and lenders grow wary of us for a year. Its government answers before we decide.",
+  "zh": "我们通知最大的外国业主国[SCOPE.sCountry('biggest_foreign_owner').GetName]，打算收归其财产。我们与该国的[concept_relations]下降#R 10#!，放贷人一年内对我们心存戒备。对方政府会在我们作出决定前答复。"
+ },
+ "te_nz_settle_button_tt": {
+  "en": "We pay #R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#! over the next five years. The claim ends, and so does any boycott. Our [concept_relations] with the claimant improve by #G 30#!.",
+  "zh": "我们在今后五年内支付#R @money![GetPlayer.MakeScope.Var('te_nz_claim').GetValue|K]#!。索赔结束，任何抵制也随之终止。我们与索赔方的[concept_relations]改善#G 30#!。"
+ },
+ "te_nz_withdraw_button_tt": {
+  "en": "We withdraw the decree, and nothing is taken. We can give notice again in two years. If we have already ended a treaty for it, we still gain #R 5#! [concept_infamy].",
+  "zh": "我们撤回法令，什么都不收归。两年后可以再次发出通知。若我们已为此终止过某项条约，仍会增加#R 5#![concept_infamy]。"
+ },
  "te_officer_academies_standing": {
   "en": "Academy Officer Corps",
   "zh": "军官学院军官团"
+ },
+ "te_ops_army_bar_name": {
+  "en": "Backing in the Army",
+  "zh": "军中支持"
+ },
+ "te_ops_army_called": {
+  "en": "In the Generals’ Debt",
+  "zh": "欠将领的人情"
+ },
+ "te_ops_army_guard": {
+  "en": "Troops Loyal to the Leader",
+  "zh": "忠于领导人的部队"
+ },
+ "te_ops_army_risk": {
+  "en": "Troops Cool to the Leader",
+  "zh": "对领导人冷淡的部队"
+ },
+ "te_ops_build_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #G 15#! higher. Meanwhile we pay #R 50#! [concept_authority].",
+  "zh": "领导人的警方支持所趋向的水平提高#G 15#!。与此同时我们付出#R 50#![concept_authority]。"
+ },
+ "te_ops_busy_tt": {
+  "en": "No coup, plot or change of leader is being settled",
+  "zh": "当前没有正在处理的政变、阴谋或领导人更迭"
+ },
+ "te_ops_call_army_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#! chance that the army defeats the plot. This is the leader's backing in the army. If the plot succeeds, the rival takes over. If the army wins, the generals expect something for 2 years:\\n[GetStaticModifier('te_ops_army_called').GetDesc]",
+  "zh": "军队挫败阴谋的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_army')|0]%#!。这就是领导人的军中支持。若阴谋得逞，对手将接掌大权。若军队获胜，将领们在2年内指望得到回报：\\n[GetStaticModifier('te_ops_army_called').GetDesc]"
+ },
+ "te_ops_call_party_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#! chance that the Central Committee defeats the plot. This is the leader's backing in the party. If the plot succeeds, the rival takes over.",
+  "zh": "中央委员会挫败阴谋的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_party')|0]%#!。这就是领导人的党内支持。若阴谋得逞，对手将接掌大权。"
+ },
+ "te_ops_call_police_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police defeats the plot. This is the leader's backing in the police. If the plot succeeds, the rival takes over.",
+  "zh": "警察挫败阴谋的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!。这就是领导人的警方支持。若阴谋得逞，对手将接掌大权。"
+ },
+ "te_ops_defied_congress": {
+  "en": "A Congress Defied",
+  "zh": "被违抗的党代表大会"
+ },
+ "te_ops_defy_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#! chance that the old leader stays. This is the old leader's [concept_te_hold_on_power]. Otherwise the old leader goes into exile, and the new one takes over at most 35 of each backing.",
+  "zh": "老领导人留任的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_hold')|0]%#!。这就是老领导人的[concept_te_hold_on_power]。否则老领导人流亡国外，新领导人每项支持至多接手35。"
+ },
+ "te_ops_exile_rival_tt": {
+  "en": "No new [concept_te_party_rival] appears for 2 years.",
+  "zh": "2年内不会出现新的[concept_te_party_rival]。"
+ },
+ "te_ops_firm_hand": {
+  "en": "Firm Hold on Power",
+  "zh": "权力稳固"
+ },
+ "te_ops_forgive_rival_tt": {
+  "en": "The rival stays in a high office for 5 years. During that time the rival takes half as much backing from the leader. No plot can come for 2 years.",
+  "zh": "对手担任高级职务5年。在此期间，对手从领导人那里分走的支持减半。2年内不会出现阴谋。"
+ },
+ "te_ops_generals_paid": {
+  "en": "Rewards for the Generals",
+  "zh": "犒赏将领"
+ },
+ "te_ops_give_office_tt": {
+  "en": "For 5 years the rival takes half as much backing from the leader, and a plot is half as likely.",
+  "zh": "5年内，对手从领导人那里分走的支持减半，发生阴谋的可能性也减半。"
+ },
+ "te_ops_group_honored": {
+  "en": "A Friend in High Office",
+  "zh": "朝中有人"
+ },
+ "te_ops_group_purged": {
+  "en": "Purged from the Leadership",
+  "zh": "被清出领导层"
+ },
+ "te_ops_high_office": {
+  "en": "A Rival in High Office",
+  "zh": "身居高位的对手"
+ },
+ "te_ops_office_lock_tt": {
+  "en": "The rival does not hold a high office already",
+  "zh": "对手尚未担任高级职务"
+ },
+ "te_ops_open_congress": {
+  "en": "An Open Congress",
+  "zh": "开放的党代表大会"
+ },
+ "te_ops_open_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 5 lower.",
+  "zh": "4年内，领导人的党内支持所趋向的水平降低5。"
+ },
+ "te_ops_ordinary_tt": {
+  "en": "The present style of leadership ends, with all its effects. The style can't change again for 5 years.",
+  "zh": "现行领导方式及其全部效果结束。5年内不能再次改变领导方式。"
+ },
+ "te_ops_packed_congress": {
+  "en": "A Packed Congress",
+  "zh": "受操控的党代表大会"
+ },
+ "te_ops_packed_tt": {
+  "en": "For 4 years the leader's backing in the party moves toward a level 10 higher.",
+  "zh": "4年内，领导人的党内支持所趋向的水平提高10。"
+ },
+ "te_ops_party_bar_name": {
+  "en": "Backing in the Party",
+  "zh": "党内支持"
+ },
+ "te_ops_personal_needs_tt": {
+  "en": "[concept_te_hold_on_power] is at least #v 60#!",
+  "zh": "[concept_te_hold_on_power]至少为#v 60#!"
+ },
+ "te_ops_personal_no_council_tt": {
+  "en": "We do not have $law_direct_democracy$",
+  "zh": "我们没有实行$law_direct_democracy$"
+ },
+ "te_ops_personal_rule": {
+  "en": "Personal Rule",
+  "zh": "个人统治"
+ },
+ "te_ops_personal_tt": {
+  "en": "The leader's backing in the police moves toward a level 10 higher. The leader's age costs twice as much backing from 70 on. When the leader dies, the next leader keeps at most 30 of each backing, and we lose 15 [concept_legitimacy], fading over 2 years. Giving up Personal Rule costs 10 [concept_legitimacy], also fading over 2 years. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]",
+  "zh": "领导人的警方支持所趋向的水平提高10。从70岁起，领导人的年龄使支持的损失加倍。领导人去世时，继任者每项支持至多保留30，我们失去15点[concept_legitimacy]，此影响在2年内逐渐消退。放弃个人统治要付出10点[concept_legitimacy]，同样在2年内逐渐消退。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_personal_rule').GetDesc]"
+ },
+ "te_ops_police_bar_name": {
+  "en": "Backing in the Police",
+  "zh": "警方支持"
+ },
+ "te_ops_purge_all_tt": {
+  "en": "For 5 years the leader's backing in the party, the army and the police moves toward a level 15 higher. No new [concept_te_party_rival] appears for 2 years. There can be no other purge for 5 years.",
+  "zh": "5年内，领导人的党内支持、军中支持和警方支持所趋向的水平提高15。2年内不会出现新的[concept_te_party_rival]。5年内不能再次清洗。"
+ },
+ "te_ops_purge_lock_tt": {
+  "en": "The police are ready for another purge: 5 years after the last, or 2 after calling one off",
+  "zh": "警方已准备好再次清洗：距上次清洗满5年，或距取消清洗满2年"
+ },
+ "te_ops_purge_off_tt": {
+  "en": "Word of the lists gets out. There can be no purge for 2 years.",
+  "zh": "名单的风声走漏。2年内不能进行清洗。"
+ },
+ "te_ops_purge_one_tt": {
+  "en": "There is a #v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#! chance that the police arrest the rival, who goes into exile. This is the leader's backing in the police. No new [concept_te_party_rival] then appears for 2 years, and the rival's [concept_interest_group] has #R 4#! less [concept_approval], fading over 5 years.\\n\\nOtherwise the rival is warned and strikes at once, with a plot or a coup.",
+  "zh": "警察逮捕对手的几率为#v [ROOT.GetCountry.MakeScope.ScriptValue('te_ops_odds_police')|0]%#!，对手随后流亡国外。这就是领导人的警方支持。此后2年内不会出现新的[concept_te_party_rival]，且对手所在[concept_interest_group]的[concept_approval]降低#R 4#!，此影响在5年内逐渐消退。\\n\\n否则对手得到风声，立即发难，发动阴谋或政变。"
+ },
+ "te_ops_purge_tt": {
+  "en": "We choose between moving against the rival alone and purging the whole apparatus.",
+  "zh": "我们选择只对对手下手，还是清洗整个党政机关。"
+ },
+ "te_ops_reward_generals_tt": {
+  "en": "Every commander gains #G 15#! loyalty. The leader's backing in the army follows their average loyalty. This costs 0.4% of our GDP a year.",
+  "zh": "每位指挥官的忠诚度提高#G 15#!。领导人的军中支持取决于他们的平均忠诚度。每年花费我国GDP的0.4%。"
+ },
+ "te_ops_rival_costs_tt": {
+  "en": "The leader loses backing in the party, the army or the police, whichever the rival stands on. The stronger the rival's [concept_interest_group], the more the leader loses, from 10 to 35. A plot can come only while [concept_te_hold_on_power] is below 45.",
+  "zh": "领导人在党、军队或警方中的支持下降，取决于对手立足于哪一方。对手所在的[concept_interest_group]越强，领导人损失越多，从10到35。只有当[concept_te_hold_on_power]低于45时，才可能出现阴谋。"
+ },
+ "te_ops_security_built": {
+  "en": "A Stronger Security Service",
+  "zh": "加强的安全部门"
+ },
+ "te_ops_shared_leadership": {
+  "en": "Shared Leadership",
+  "zh": "集体领导"
+ },
+ "te_ops_shared_succession_tt": {
+  "en": "We then adopt Shared Leadership for at least 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "zh": "随后我们实行集体领导，至少5年。\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_shared_tt": {
+  "en": "The leader's backing moves toward a level 10 higher in the party and 10 lower in the police. The chance of a plot is halved. When the leader dies, the next leader keeps up to 55 of each backing. The style can't change again for 5 years.\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]",
+  "zh": "领导人的支持所趋向的水平，党内提高10，警方降低10。发生阴谋的几率减半。领导人去世时，继任者每项支持至多保留55。5年内不能再次改变领导方式。\\n[GetStaticModifier('te_ops_shared_leadership').GetDesc]"
+ },
+ "te_ops_show_trial": {
+  "en": "A Show Trial",
+  "zh": "公审大会"
+ },
+ "te_ops_start_30_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 30#! of the last one's backing.",
+  "zh": "在党、军队和警方中，新领导人至多接手前任支持的#v 30#!。"
+ },
+ "te_ops_start_40_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 40#! of the last one's backing.",
+  "zh": "在党、军队和警方中，新领导人至多接手前任支持的#v 40#!。"
+ },
+ "te_ops_start_45_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 45#! of the last one's backing.",
+  "zh": "在党、军队和警方中，新领导人至多接手前任支持的#v 45#!。"
+ },
+ "te_ops_start_55_tt": {
+  "en": "In the party, the army and the police, the new leader takes over at most #v 55#! of the last one's backing.",
+  "zh": "在党、军队和警方中，新领导人至多接手前任支持的#v 55#!。"
+ },
+ "te_ops_stop_rewards_tt": {
+  "en": "Every commander loses the #R 15#! loyalty that the rewards gave, and we no longer pay for it.",
+  "zh": "每位指挥官失去犒赏带来的#R 15#!忠诚度，我们也不再为此付款。"
+ },
+ "te_ops_stop_security_tt": {
+  "en": "The leader's backing in the police moves toward a level #R 15#! lower. We no longer pay #G 50#! [concept_authority].",
+  "zh": "领导人的警方支持所趋向的水平降低#R 15#!。我们不再付出#G 50#![concept_authority]。"
+ },
+ "te_ops_style_lock_tt": {
+  "en": "The style of leadership has not changed in the last 5 years",
+  "zh": "领导方式在过去5年内没有改变"
+ },
+ "te_ops_takes_over_tt": {
+  "en": "The rival becomes our leader and takes over at most #v 35#! of each backing. The rival's own following adds #G 20#! to one of them. No new [concept_te_party_rival] appears for 2 years.",
+  "zh": "对手成为我们的领导人，每项支持至多接手#v 35#!。对手自己的追随者使其中一项增加#G 20#!。2年内不会出现新的[concept_te_party_rival]。"
+ },
+ "te_ops_war_lost": {
+  "en": "Defeat Blamed on the Leader",
+  "zh": "战败归咎于领导人"
+ },
+ "te_ops_war_won": {
+  "en": "Victory Credited to the Leader",
+  "zh": "胜利归功于领导人"
+ },
+ "te_ops_weak_hand": {
+  "en": "Weak Hold on Power",
+  "zh": "权力不稳"
  },
  "te_orbit_moratorium_tt": {
   "en": "#header Moratorium on Destructive Anti-Satellite Tests#!\\n[Country.GetCustom('te_asat_moratorium_detail')]",
@@ -64303,6 +65639,90 @@
   "en": "Who your people are: their ages, how many children they have, how long they live, how wealth is held and where they live, from the yearly census.",
   "zh": "你的人民是谁：他们的年龄、生育子女数、寿命、财富如何分布、居住在何处，数据来自年度人口普查。"
  },
+ "te_prc_below_rationing_tt": {
+  "en": "We are not at $te_prc_rationing_modifier$, the strictest stage",
+  "zh": "我们尚未实行最严格的级别$te_prc_rationing_modifier$"
+ },
+ "te_prc_ceilings_modifier": {
+  "en": "Price Ceilings",
+  "zh": "最高限价"
+ },
+ "te_prc_empty_shelves_modifier": {
+  "en": "Goods Held Back",
+  "zh": "囤货惜售"
+ },
+ "te_prc_have_controls_tt": {
+  "en": "We have [concept_te_price_controls]",
+  "zh": "我们已掌握[concept_te_price_controls]"
+ },
+ "te_prc_inflation_tt": {
+  "en": "Our inflation is above #v 2%#! and below #v 50%#!, where controls can hold it back",
+  "zh": "我国通货膨胀高于#v 2%#!且低于#v 50%#!，管制在此区间能够压住物价"
+ },
+ "te_prc_leak_down_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #G 15%#! lower for two years.",
+  "zh": "两年内，我们[concept_te_price_controls]的规避率至多降低#G 15%#!。"
+ },
+ "te_prc_leak_up_tt": {
+  "en": "Evasion of our [concept_te_price_controls] is up to #R 15%#! higher for two years.",
+  "zh": "两年内，我们[concept_te_price_controls]的规避率至多提高#R 15%#!。"
+ },
+ "te_prc_left_alone_modifier": {
+  "en": "Traders Left Alone",
+  "zh": "放任商贩"
+ },
+ "te_prc_lock_tt": {
+  "en": "We have not changed the stage of controls in the last three months, or ended controls in the last year",
+  "zh": "过去三个月内我们没有调整过管制级别，过去一年内没有结束过管制"
+ },
+ "te_prc_raids_modifier": {
+  "en": "Raids on Traders",
+  "zh": "查抄商贩"
+ },
+ "te_prc_rationing_modifier": {
+  "en": "Rationing",
+  "zh": "配给制"
+ },
+ "te_prc_release_modifier": {
+  "en": "Pent-up Prices Coming Out",
+  "zh": "积压涨价释放"
+ },
+ "te_prc_requisition_modifier": {
+  "en": "Stocks Seized",
+  "zh": "征用库存"
+ },
+ "te_prc_row_state_controls": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\nHeld back: #G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\nEvasion is #v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!. [concept_te_pent_up_prices] have reached #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "zh": "#title 每年物价涨幅：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n被压住：#G [Country.MakeScope.Var('te_prc_held').GetValue|1]%#!\\n释放中的[concept_te_pent_up_prices]：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n民众实际支付：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!，它决定$banking_dash_mon_band_label$\\n\\n规避率为#v [Country.MakeScope.ScriptValue('te_prc_leak_pct')|0]%#!。[concept_te_pent_up_prices]已达#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!。"
+ },
+ "te_prc_row_state_none": {
+  "en": "The country has no controls and no [concept_te_pent_up_prices].",
+  "zh": "该国没有管制，也没有[concept_te_pent_up_prices]。"
+ },
+ "te_prc_row_state_release": {
+  "en": "#title Price rises a year:#!\\n[concept_banking_inflation]: #v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n[concept_te_pent_up_prices] coming out: #R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\nWhat people pay: #v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!, which sets the $banking_dash_mon_band_label$\\n\\n[concept_te_pent_up_prices] are down to #v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!.",
+  "zh": "#title 每年物价涨幅：#!\\n[concept_banking_inflation]：#v [Country.MakeScope.ScriptValue('te_mon_inflation_display')|1]%#!\\n释放中的[concept_te_pent_up_prices]：#R [Country.MakeScope.Var('te_prc_out').GetValue|1]%#!\\n民众实际支付：#v [Country.MakeScope.ScriptValue('te_prc_paid')|1]%#!，它决定$banking_dash_mon_band_label$\\n\\n[concept_te_pent_up_prices]已降至#v [Country.MakeScope.Var('te_prc_pent').GetValue|1]%#!。"
+ },
+ "te_prc_row_tt": {
+  "en": "#header Price Controls#!\\nLegal limits on prices. What they hold back comes out later.\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]",
+  "zh": "#header 价格管制#!\\n对物价的法定限制。被压住的涨价日后会释放出来。\\n$TOOLTIP_DELIMITER$\\n[Country.GetCustom('te_prc_row_state')]"
+ },
+ "te_prc_stage_none": {
+  "en": "None",
+  "zh": "无"
+ },
+ "te_prc_to_ceilings_tt": {
+  "en": "We go to #v $te_prc_ceilings_modifier$#!, which hold back up to #v 5#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_1')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "zh": "我们改为实行#v $te_prc_ceilings_modifier$#!，它能压住#v 2%#!以上至多#v 5#!点通货膨胀。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_1')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_1')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_ceilings_modifier').GetDesc]\\n三个月内不能再次调整级别。"
+ },
+ "te_prc_to_none_tt": {
+  "en": "Our controls end, and [concept_te_pent_up_prices] come out. At first, this adds #R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#! [concept_tax_waste].\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_0')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\nWe can't bring controls back for a year.",
+  "zh": "我们的管制结束，[concept_te_pent_up_prices]释放出来。起初这会增加#R [GetPlayer.MakeScope.ScriptValue('te_prc_waste_at_0')|0]%#![concept_tax_waste]。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_0')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_0')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n一年内不能恢复管制。"
+ },
+ "te_prc_to_rationing_tt": {
+  "en": "We go to #v $te_prc_rationing_modifier$#!, which holds back up to #v 10#! points of inflation above #v 2%#!.\\nWhat people pay would rise by about #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#! a year, against #v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#! now. The $banking_dash_mon_band_label$ would be #v [GetPlayer.GetCustom('te_prc_band_at_2')]#!, and is #v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#! now.\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\nWe can't change the stage again for three months.",
+  "zh": "我们改为实行#v $te_prc_rationing_modifier$#!，它能压住#v 2%#!以上至多#v 10#!点通货膨胀。\\n民众实际支付的价格每年将上涨约#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid_at_2')|1]%#!，目前为#v [GetPlayer.MakeScope.ScriptValue('te_prc_paid')|1]%#!。$banking_dash_mon_band_label$将为#v [GetPlayer.GetCustom('te_prc_band_at_2')]#!，目前为#v [GetPlayer.GetCustom('te_mon_inflation_band_name')]#!。\\n[GetStaticModifier('te_prc_rationing_modifier').GetDesc]\\n三个月内不能再次调整级别。"
+ },
  "te_prescribed_form_parity_tt": {
   "en": "No one can be told apart by looks. Each month, [concept_acceptance] from a shared heritage trait, a shared heritage trait group and no shared heritage is raised to the highest of the three, so every [concept_pop] gets the same heritage figure. Unlike $law_clade_citizenship$, nothing is added on top. The figure is the highest our citizenship law and technologies already give",
   "zh": "无人能凭外貌区分。每月，来自共同传承特质、共同传承特质组以及无共同传承的[concept_acceptance]，会被提升到三者中最高的一项，因此每个[concept_pop]的传承数值都相同。与$law_clade_citizenship$不同，不会在此之上另行叠加。该数值是我们的公民权法律和科技已给出的最高值"
@@ -65558,6 +66978,174 @@
  "te_rc_technology_embargoed": {
   "en": "Technology Embargo",
   "zh": "科技禁运"
+ },
+ "te_reb_abroad_known": {
+  "en": "Help from abroad",
+  "zh": "外国援助"
+ },
+ "te_reb_abroad_unknown": {
+  "en": "Help from abroad, some of it from a source we do not know",
+  "zh": "外国援助，其中部分来源不明"
+ },
+ "te_reb_anger_tt": {
+  "en": "The movement's [Concept('concept_activism','Activism')]. At 100% it starts a [concept_civil_war], and the rebels take the ground they hold into it.\\n\\nThis [concept_te_rebellion] and our answer to it change it by #v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!.",
+  "zh": "该运动的[Concept('concept_activism','活跃度')]。达到100%时它将发动[concept_civil_war]，叛军会带着所控制的地盘投入内战。\\n\\n这场[concept_te_rebellion]以及我们的应对使其变化#v [State.MakeScope.ScriptValue('te_reb_act_step')|+=0]%#!。"
+ },
+ "te_reb_anger_value": {
+  "en": "[Concept('concept_activism','Activism')]: #v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!, [concept_civil_war] at 100%",
+  "zh": "[Concept('concept_activism','活跃度')]：#v [State.MakeScope.Var('te_reb_anger').GetValue|%0]#!，达到100%即爆发[concept_civil_war]"
+ },
+ "te_reb_answer_columns": {
+  "en": "Columns",
+  "zh": "机动纵队"
+ },
+ "te_reb_answer_columns_tt": {
+  "en": "#b Columns#!\\nThe army searches the countryside. This takes #G 24#! to #G 55#! off the [concept_te_reb_ground] the rebellion is heading for, by our [concept_te_reb_reach].\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 6%#! at once and by #R 18%#! after two years. It costs up to 1% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "zh": "#b 机动纵队#!\\n军队在乡村清剿。这使叛乱正趋向的[concept_te_reb_ground]减少#G 24#!至#G 55#!，取决于我们的[concept_te_reb_reach]。\\n\\n该运动的[Concept('concept_activism','活跃度')]立即上升#R 6%#!，两年后上升#R 18%#!。每年花费至多为[concept_gdp]的1%。花费取决于我国人口中生活在叛乱地区者所占比例。这还会开始一场[concept_te_reb_campaign]。"
+ },
+ "te_reb_answer_hold": {
+  "en": "Hold Towns",
+  "zh": "固守城镇"
+ },
+ "te_reb_answer_hold_tt": {
+  "en": "#b Hold the Towns#!\\nSoldiers keep to the towns and the roads. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and costs nothing.",
+  "zh": "#b 固守城镇#!\\n士兵固守城镇和道路。这使叛乱正趋向的[concept_te_reb_ground]减少#G 10#!，且不花钱。"
+ },
+ "te_reb_answer_relief": {
+  "en": "Relief",
+  "zh": "救济"
+ },
+ "te_reb_answer_relief_tt": {
+  "en": "#b Relief#!\\nWe take up what the movement's people complain of. Its [Concept('concept_activism','Activism')] falls by #G 5%#! at once and by #G 25%#! after two years, and the Grievance of its organization falls by #G 1#! a year. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for.\\n\\nIt costs #R 50#! [concept_authority] and up to 1.5% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion.",
+  "zh": "#b 救济#!\\n我们着手解决运动成员所抱怨的问题。其[Concept('concept_activism','活跃度')]立即下降#G 5%#!，两年后下降#G 25%#!，其组织的怨气每年下降#G 1#!。这使叛乱正趋向的[concept_te_reb_ground]减少#G 10#!。\\n\\n它花费#R 50#![concept_authority]，每年至多为[concept_gdp]的1.5%。花费取决于我国人口中生活在叛乱地区者所占比例。"
+ },
+ "te_reb_answer_villages": {
+  "en": "Villages",
+  "zh": "村庄"
+ },
+ "te_reb_answer_villages_tt": {
+  "en": "#b Guarded Villages#!\\nPeople move into fenced villages under guard, which takes ten months. This takes #G 10#! off the [concept_te_reb_ground] the rebellion is heading for, and then #G 28#! to #G 70#!, by our [concept_te_reb_reach]. They also halve what comes from abroad.\\n\\nThe movement's [Concept('concept_activism','Activism')] rises by #R 3%#! at once and by #R 10%#! after two years. Farms there produce #R 20%#! less. It costs up to 2% of [concept_gdp] a year. The cost depends on the share of our people who live in the states in rebellion. It also starts a [concept_te_reb_campaign].",
+  "zh": "#b 设防村庄#!\\n人们迁入有人看守的围栏村庄，这需要十个月。这使叛乱正趋向的[concept_te_reb_ground]先减少#G 10#!，之后减少#G 28#!至#G 70#!，取决于我们的[concept_te_reb_reach]。这些村庄还使来自国外的援助减半。\\n\\n该运动的[Concept('concept_activism','活跃度')]立即上升#R 3%#!，两年后上升#R 10%#!。当地农场产出减少#R 20%#!。每年花费至多为[concept_gdp]的2%。花费取决于我国人口中生活在叛乱地区者所占比例。这还会开始一场[concept_te_reb_campaign]。"
+ },
+ "te_reb_bill_label": {
+  "en": "Cost per week",
+  "zh": "每周花费"
+ },
+ "te_reb_bill_tt": {
+  "en": "What our answers cost. The cost grows with our [concept_gdp] and with the share of our people who live in the states in rebellion.",
+  "zh": "我们应对措施的花费。花费随我国[concept_gdp]以及我国人口中生活在叛乱地区者所占比例而增长。"
+ },
+ "te_reb_calmed_modifier": {
+  "en": "Relief in the Countryside",
+  "zh": "乡村救济"
+ },
+ "te_reb_campaign_modifier": {
+  "en": "A Long Campaign",
+  "zh": "长期作战"
+ },
+ "te_reb_campaign_tt": {
+  "en": "Each point lowers [concept_legitimacy] by 1 and draws 4% more people to the peace movement. Columns and Guarded Villages raise it, and it fades by 0.6 a month once we use neither.",
+  "zh": "每1点使[concept_legitimacy]降低1，并使和平运动多吸引4%的人。机动纵队和设防村庄使其上升，两者都停用后它每月消退0.6。"
+ },
+ "te_reb_campaign_value": {
+  "en": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!, toward #v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!",
+  "zh": "#v [Country.MakeScope.ScriptValue('te_reb_v_campaign')|1]#!，正趋向#v [Country.MakeScope.ScriptValue('te_reb_campaign_goal')|1]#!"
+ },
+ "te_reb_cost_modifier": {
+  "en": "Answering a Rebellion",
+  "zh": "应对叛乱"
+ },
+ "te_reb_courts_modifier": {
+  "en": "Rebels on Trial",
+  "zh": "叛军受审"
+ },
+ "te_reb_escorts_modifier": {
+  "en": "Escorted Convoys",
+  "zh": "车队护送"
+ },
+ "te_reb_ground_tt": {
+  "en": "#b [concept_te_reb_ground]#!\\nIt moves toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!, by at most 2.5 a month up and 1.5 a month down.\\n\\n[Concept('concept_activism','Activism')]: #v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\nIts fighters: #v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\nHard ground: #v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\nArms from an earlier war: #v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]: #v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\nLasting more than three years: #v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\nOur answer: #v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!",
+  "zh": "#b [concept_te_reb_ground]#!\\n它正向#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!移动，每月至多上升2.5、下降1.5。\\n\\n[Concept('concept_activism','活跃度')]：#v [State.MakeScope.ScriptValue('te_reb_h_anger')|0]#!\\n其战士：#v [State.MakeScope.Var('te_reb_arms').GetValue|0]#!\\n险要地形：#v [State.MakeScope.Var('te_reb_ground').GetValue|0]#!\\n早前战争遗留的武器：#v [State.MakeScope.ScriptValue('te_reb_h_leftover')|0]#!\\n[SelectLocalization( State.MakeScope.Var('te_reb_unknown').IsSet, 'te_reb_abroad_unknown', 'te_reb_abroad_known' )]：#v [State.MakeScope.ScriptValue('te_reb_h_abroad')|0]#!\\n持续超过三年：#v [State.MakeScope.ScriptValue('te_reb_h_tired')|0]#!\\n我们的应对：#v [State.MakeScope.ScriptValue('te_reb_h_answer')|0]#!"
+ },
+ "te_reb_ground_value": {
+  "en": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!, toward #v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!",
+  "zh": "#v [State.MakeScope.Var('te_reb_held').GetValue|0]#!，正趋向#v [State.MakeScope.ScriptValue('te_reb_heading')|0]#!"
+ },
+ "te_reb_home_heading": {
+  "en": "At Home",
+  "zh": "国内"
+ },
+ "te_reb_how_answers": {
+  "en": "Hold the Towns costs nothing and waits.\\n\\nColumns work at once, best with a large army, and suit a rebellion that one campaign can end.\\n\\nGuarded Villages take ten months to build and cost the most. They can end a rebellion that Columns cannot.\\n\\nRelief lowers the movement's [Concept('concept_activism','Activism')] and suits a movement that can still be calmed.\\n\\nColumns and Guarded Villages raise [Concept('concept_activism','Activism')] and start a [concept_te_reb_campaign]. When we change our answer, what the old one did to the movement fades slowly.",
+  "zh": "固守城镇不花钱，以静待变。\\n\\n机动纵队立即见效，军队庞大时效果最好，适合一次作战就能平息的叛乱。\\n\\n设防村庄需要十个月建成，花费最高。它能终结机动纵队无法终结的叛乱。\\n\\n救济降低运动的[Concept('concept_activism','活跃度')]，适合尚能安抚的运动。\\n\\n机动纵队和设防村庄会提高[Concept('concept_activism','活跃度')]，并开始一场[concept_te_reb_campaign]。当我们改变应对方式时，旧方式对运动造成的影响缓慢消退。"
+ },
+ "te_reb_how_end": {
+  "en": "The army has beaten a rebellion of a year or more when its [concept_te_reb_ground] has been 10 or less for three months. Its organization then goes Underground and loses its armed wing for five years.\\n\\nA rebellion also ends when its movement's [Concept('concept_activism','Activism')] has been under 40% for six months, or when an organization that was Armed no longer is.\\n\\nAt 100% [Concept('concept_activism','Activism')] the movement starts a [concept_civil_war]. The more ground its rebels held, the better its soldiers fight.",
+  "zh": "持续一年及以上的叛乱，其[concept_te_reb_ground]连续三个月不超过10时，即被军队击败。其组织随后转入地下，五年内失去武装派别。\\n\\n当运动的[Concept('concept_activism','活跃度')]连续六个月低于40%，或原处于武装阶段的组织不再武装时，叛乱也会结束。\\n\\n当[Concept('concept_activism','活跃度')]达到100%时，运动发动[concept_civil_war]。其叛军控制的地盘越大，其士兵作战越强。"
+ },
+ "te_reb_how_ground": {
+  "en": "The rebels' [concept_te_reb_ground] moves each month toward the figure their [Concept('concept_activism','Activism')], their fighters, the ground and help from abroad support, less what our answer takes off. The fighters are the organization's armed wing, so a Sweep or a prosecution weakens the rebellion too.\\n\\nAt 40 it can spread to a neighboring state. After three years the rebels begin to tire.",
+  "zh": "叛军的[concept_te_reb_ground]每月向某一数值移动，该数值由其[Concept('concept_activism','活跃度')]、战士、地形和外国援助支撑，再减去我们的应对所抵消的部分。战士即组织的武装派别，因此清剿或起诉也会削弱叛乱。\\n\\n达到40时，叛乱可能蔓延到邻近地区。三年之后叛军开始疲惫。"
+ },
+ "te_reb_how_header": {
+  "en": "How Rebellions Work",
+  "zh": "叛乱如何运作"
+ },
+ "te_reb_how_rise": {
+  "en": "A [concept_political_movement] can start a [concept_te_rebellion] when it has at least 65% [Concept('concept_activism','Activism')]. If it has an organization, 50% is enough, but only once the organization is Armed. An organization that is not Armed keeps its movement from rebelling.\\n\\nMovements of peoples and faiths can rebel, and so can those that fight for land, for revolution or for a king. A country has at most two rebellions at a time, and a movement that has rebelled waits five years before it can do so again.",
+  "zh": "当一个[concept_political_movement]的[Concept('concept_activism','活跃度')]至少达到65%时，它可以发动[concept_te_rebellion]。若它有自己的组织，50%即可，但前提是该组织已进入武装阶段。尚未武装的组织会阻止其运动起事。\\n\\n民族和信仰的运动可以叛乱，为土地、革命或国王而战的运动也可以。一个国家同时至多有两场叛乱，起事过的运动须等五年才能再次起事。"
+ },
+ "te_reb_how_sub_answers": {
+  "en": "Our Answers",
+  "zh": "我们的应对"
+ },
+ "te_reb_how_sub_end": {
+  "en": "How One Ends",
+  "zh": "叛乱如何结束"
+ },
+ "te_reb_how_sub_rise": {
+  "en": "How One Starts",
+  "zh": "叛乱如何开始"
+ },
+ "te_reb_officers_tried_modifier": {
+  "en": "Officers on Trial",
+  "zh": "军官受审"
+ },
+ "te_reb_other_answer_tt": {
+  "en": "Another answer is in force",
+  "zh": "另一种应对方式正在实行"
+ },
+ "te_reb_pardons_modifier": {
+  "en": "Pardons for Rebels",
+  "zh": "赦免叛军"
+ },
+ "te_reb_reach_tt": {
+  "en": "How much of the states in rebellion our soldiers can hold. Columns and Guarded Villages work in proportion to it.",
+  "zh": "我军能守住叛乱地区的多大部分。机动纵队和设防村庄的效果与之成正比。"
+ },
+ "te_reb_relief_modifier": {
+  "en": "Relief in Rebel States",
+  "zh": "叛乱地区救济"
+ },
+ "te_reb_rising_modifier": {
+  "en": "Rebellion",
+  "zh": "叛乱"
+ },
+ "te_reb_seat_tt": {
+  "en": "The [concept_te_rebellion] started here. States in rebellion: #v [State.MakeScope.Var('te_reb_states').GetValue|0]#!",
+  "zh": "[concept_te_rebellion]从这里开始。叛乱地区数：#v [State.MakeScope.Var('te_reb_states').GetValue|0]#!"
+ },
+ "te_reb_stirred_modifier": {
+  "en": "Rebellion in the Countryside",
+  "zh": "乡村叛乱"
+ },
+ "te_reb_veterans_modifier": {
+  "en": "Fighters from the Rebellion",
+  "zh": "叛乱中的老兵"
+ },
+ "te_reb_villages_modifier": {
+  "en": "Guarded Villages",
+  "zh": "设防村庄"
  },
  "te_receivership_pretext_tt": {
   "en": "The receiving country keeps a national bank and outranks the debtor or has the larger economy — and the debtor is #R in default#!. An insolvent government is the only ground for demanding this.",
@@ -69274,6 +70862,10 @@
  "un_ga_resolution_modifier": {
   "en": "General Assembly Resolution Participant",
   "zh": "联合国大会决议参与国"
+ },
+ "un_government_recognized_tt": {
+  "en": "Most members of the UN recognize this government",
+  "zh": "联合国多数成员国承认该政府"
  },
  "un_grounds_condemn_tt": {
   "en": "A rival prosecuting a war of its own making has a record that supports a censure (case strength 30 or more)",

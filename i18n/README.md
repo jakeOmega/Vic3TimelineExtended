@@ -218,6 +218,12 @@ The nineteenth update pass (2026-12-24, the same day) brought all six languages 
 - **"Upheld" depends on what is upheld.** A claim that wins is 获支持 in Chinese; 维持原判 is an appeal court letting a judgment stand.
 - **Read a `_third` line beside its `_first`.** The script copies the adjective line's wording onto the country's name, which gave "El gobierno Francia" and its Russian equivalent.
 
+The twentieth update pass (2026-12-25) brought all six languages up together once six new systems were in `main`, all switched off (rebellions, cease-fire lines, nationalization, international organizations, one-party leadership, price controls), with the base game's loc: 847 keys and about 14,700 words of English each, 1 of them stale. The 15 glossary names were settled by hand, and a list of about 60 of the systems' ordinary words (motion, charter, columns, purge, give notice) went into each prompt. All the rest was one chunk of 810 lines, so one Sonnet agent per language wrote every system's names, buttons and tooltips together, in 5 to 11 minutes. Merge rejected no line, `expand` wrote the 22 copies, and 5 lines were corrected by script. What the pass adds:
+
+- **One agent for a whole system leaves nothing to reconcile.** No label came back two ways. Up to about 15,000 words, prefer one large chunk (`--chunk-words 20000 --max-keys 2000`) to two that share a system.
+- **An example already in the memory can give a short label the wrong meaning.** "Not yet" for a member that hasn't voted was expanded from a line where it means "not started", in Chinese and Japanese. Read the `x-NNN` copies that are only a word or two long.
+- **German *Führer*.** "My guide" came back as *Mein Führer*. Use *Begleiter* for a guide and *Anführer* or *Parteiführer* for a leader.
+
 `merge` also drops every TM entry, in every file, whose key the English no longer has. In a feature branch that translates only its own files (`prepare --files te_tax`), revert the other TM files it pruned (`git checkout -- i18n/<language>/tm/<file>.json`) so the pruning lands with a translation pass instead.
 
 Runs are resumable: whatever has merged is done, and `prepare` only offers what is still missing or stale. The merge check passes 97% of the base game's own English/German pairs unchanged; what it rejects there is vanilla German that has drifted from its English.
