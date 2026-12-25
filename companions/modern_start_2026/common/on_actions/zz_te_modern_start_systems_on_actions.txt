@@ -40,9 +40,12 @@ te_modern_start_systems_month = {
 		if = {
 			limit = {
 				has_game_rule = global_warming_enabled
-				NOT = { has_global_variable = gw_g_global_emis }
 				game_date >= 2026.2.1
 				game_date < 2027.1.1
+				OR = {
+					NOT = { has_global_variable = gw_g_global_emis }
+					game_date < 2026.4.15
+				}
 			}
 			te_modern_start_count_emissions = yes
 		}
@@ -53,10 +56,15 @@ te_modern_start_systems_month = {
 			}
 			set_global_variable = te_modern_start_systems_checked
 			te_modern_start_selfcheck_systems = yes
-			if = {
-				limit = { has_game_rule = global_warming_enabled }
-				te_modern_start_selfcheck_emissions = yes
+		}
+		if = {
+			limit = {
+				NOT = { has_global_variable = te_modern_start_emissions_checked }
+				has_game_rule = global_warming_enabled
+				game_date >= 2026.4.1
 			}
+			set_global_variable = te_modern_start_emissions_checked
+			te_modern_start_selfcheck_emissions = yes
 		}
 		if = {
 			limit = {
