@@ -3116,6 +3116,10 @@ te_late_start_log_laws = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
 			debug_log = "TE_LATE_START law lost NZL law_pro_labor_ministry_of_labor"
 		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_selective_immigration } }
+			debug_log = "TE_LATE_START law lost NZL law_selective_immigration"
+		}
 	}
 	c:OMA ?= {
 		if = {
@@ -3155,6 +3159,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost PEU law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
+			debug_log = "TE_LATE_START law lost PEU law_militarized_police"
 		}
 	}
 	c:PHI ?= {
@@ -3409,6 +3417,10 @@ te_late_start_log_laws = {
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost VNZ law_fiat_currency"
+		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_militarized_police } }
+			debug_log = "TE_LATE_START law lost VNZ law_militarized_police"
 		}
 		if = {
 			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
