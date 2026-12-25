@@ -46,8 +46,19 @@ te_awaits_scripted_settlement = {
 
 # State scope. Land that Britain or France governs directly while the events of te_meaf46 tell its story: without this the main
 # mod's wars of independence could break out in Algeria or Kenya beside the ones the events tell.
+# Nor do Hawaii and Alaska, on the way to statehood, rise against the United States: one islander in six is Hawaiian,
+# and the islands declared their independence in July 1953 in a test game.
 te_state_awaits_scripted_settlement = {
-	te_meaf46_state_waits = yes
+	OR = {
+		te_meaf46_state_waits = yes
+		AND = {
+			owner = c:USA
+			OR = {
+				state_region = s:STATE_HAWAIIAN_ISLANDS
+				state_region = s:STATE_ALASKA
+			}
+		}
+	}
 }
 
 # Any scope. India, Indonesia, China, the Balkans, Germany and Italy begin with the technology their unions need, and nothing

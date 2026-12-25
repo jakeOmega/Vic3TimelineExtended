@@ -245,7 +245,7 @@
  te_ecw_tt_year_of_calm:0 "Tension has been at 10 or less for a year"
  te_ecw_tt_until_1956:0 "It is January 1956. The side that is ahead by then gains prestige, and the other loses some"
  je_te_ecw_greek_war:0 "War in the Mountains"
- je_te_ecw_greek_war_reason:0 "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\n\nThe war itself: -1\nBritish help: +1.5\nAmerican help: +4, and +6 after a year\nPaying for it ourselves: +1\nArms from Yugoslavia: -1.5\nArms from Albania or Bulgaria: -0.5 each\n\nA neighbor that leaves Moscow's camp stops sending arms."
+ je_te_ecw_greek_war_reason:0 "The Democratic Army fights our government from the mountains. Our hold on the country moves each month:\n\nThe war itself: -1\nBritish help: +1.5\nAmerican help: +4, and +6 after a year\nPaying for it ourselves: +1\nArms from Yugoslavia: -1.5\nArms from Albania or Bulgaria: -0.5 each\nNo arms from any neighbor: +2\nMore than five years of war, when the villages have no recruits left: +4\n\nA neighbor that leaves Moscow's camp stops sending arms."
  je_te_ecw_greek_war_status_american:0 "The Americans are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s)."
  je_te_ecw_greek_war_status_british:0 "The British are paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s)."
  je_te_ecw_greek_war_status_alone:0 "Nobody else is paying for our army. The war has gone on for [GetGlobalVariable('te_ecw_greek_months').GetValue|0] month(s)."

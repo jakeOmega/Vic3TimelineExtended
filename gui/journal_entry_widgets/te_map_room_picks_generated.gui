@@ -19,7 +19,7 @@ types te_map_room_picks_generated
 
 		# Population: where people live and how their numbers move: the people, the people per km² and the yearly
 		# walk's urban share; the walk's growth, the census's net migration, and the crowding that cuts a state's
-		# migration attraction; tourism's ranking of the cities.
+		# migration attraction; tourism's ranking of the cities and the refugees who crossed borders.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_population"
@@ -117,6 +117,15 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_city_rank_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_city_rank_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_city_rank_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_refugees"
+					tooltip = "te_jmap_pick_refugees_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_refugees_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_refugees_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_refugees_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}
@@ -375,6 +384,96 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_health_care_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_health_care_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_health_care_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+		}
+
+		# Skills: the census's six skills, hidden while it doesn't run: what each state's people know how to do.
+		te_jmap_category_header = {
+			visible = "[GetScriptedGui('te_jmap_cat_skills_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			blockoverride "left_text" {
+				text = "te_jmap_cat_skills"
+			}
+			blockoverride "onclick" {
+				onclick = "[GetVariableSystem.Toggle('te_jmap_cat_skills_open')]"
+			}
+			blockoverride "onclick_showmore" {
+				visible = "[Not(GetVariableSystem.Exists('te_jmap_cat_skills_open'))]"
+			}
+			blockoverride "onclick_showless" {
+				visible = "[GetVariableSystem.Exists('te_jmap_cat_skills_open')]"
+			}
+		}
+		te_jmap_category = {
+			visible = "[And( GetVariableSystem.Exists('te_jmap_cat_skills_open'), GetScriptedGui('te_jmap_cat_skills_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_jmap_pick_skill_letters_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_letters"
+					tooltip = "te_jmap_pick_skill_letters_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_letters_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_letters_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_letters_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_science"
+					tooltip = "te_jmap_pick_skill_science_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_science_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_science_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_science_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_mechanics"
+					tooltip = "te_jmap_pick_skill_mechanics_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_mechanics_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_mechanics_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_mechanics_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetScriptedGui('te_jmap_pick_skill_crafts_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				direction = horizontal
+				parentanchor = hcenter
+				ignoreinvisible = yes
+				spacing = 4
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_crafts"
+					tooltip = "te_jmap_pick_skill_crafts_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_crafts_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_crafts_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_crafts_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_commerce"
+					tooltip = "te_jmap_pick_skill_commerce_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_commerce_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_commerce_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_commerce_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_skill_command"
+					tooltip = "te_jmap_pick_skill_command_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_skill_command_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_skill_command_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_skill_command_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}
@@ -1150,7 +1249,8 @@ types te_map_room_picks_generated
 
 		# Military and Security: where the soldiers are, the men of fighting age and the war dead, on one row since
 		# the census shares a country's war dead out to its states by their soldiers; then devastation, the nuclear
-		# powers and the viewer's nuclear reach; and the viewer's agent networks.
+		# powers and the viewer's nuclear reach; and the viewer's agent networks and the occupied countries'
+		# Resistance.
 		te_jmap_category_header = {
 			blockoverride "left_text" {
 				text = "te_jmap_cat_military"
@@ -1237,7 +1337,6 @@ types te_map_room_picks_generated
 			}
 
 			flowcontainer = {
-				visible = "[GetScriptedGui('te_jmap_pick_networks_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 				direction = horizontal
 				parentanchor = hcenter
 				ignoreinvisible = yes
@@ -1249,6 +1348,15 @@ types te_map_room_picks_generated
 					visible = "[GetScriptedGui('te_jmap_pick_networks_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					down = "[Not( GetScriptedGui('te_jmap_pick_networks_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
 					onclick = "[GetScriptedGui('te_jmap_pick_networks_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
+				}
+
+				te_jmap_pick_button = {
+					text = "te_jmap_pick_resistance"
+					tooltip = "te_jmap_pick_resistance_desc"
+					visible = "[GetScriptedGui('te_jmap_pick_resistance_sgui').IsShown( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+					down = "[Not( GetScriptedGui('te_jmap_pick_resistance_sgui').IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End ) )]"
+					onclick = "[GetScriptedGui('te_jmap_pick_resistance_sgui').Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
 					onclick = "[PdxGuiTriggerAllAnimations('te_jmap_repaint')]"
 				}
 			}

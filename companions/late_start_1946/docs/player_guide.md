@@ -377,6 +377,8 @@ and at 0 Athens falls.
 | Paying for it alone | +1 |
 | Arms from Yugoslavia | −1.5 |
 | Arms from Albania or Bulgaria | −0.5 each |
+| No arms from any neighbor | +2 |
+| After five years of war | +4 |
 
 If Britain stops paying it also withdraws its guarantee. The Truman Doctrine brings an
 American one for Greece, and for Turkey if it takes the grant.
@@ -1087,14 +1089,18 @@ A player's own empire has no floor under its stability and can fall at any time.
 
 ## Rough edges
 
-The AI has played three test games to January 1956 without a crash. In the newest one no great
-power attacked a neutral country, Vietnam won its war with France in June 1948, and West Germany
-became sovereign in May 1955. These things were off in that game:
+The AI has played four test games to January 1956 without a crash. In the newest one no great
+power fought another, prices in Britain rose 1% to 2% a year, and South Korea won the Korean
+War. These things were off in that game:
 
-- The United States and the Soviet Union, with both Germanys, fought each other from July 1949 to
-  May 1950 over Yugoslavia's civil war. The AI now goes home from such wars, but no test game has shown it
-  yet.
-- There was no Korean War. It isn't certain to come: the North and Moscow can each decide against it.
+- Greece's civil war was still going on after nine years. It should now end by 1954, but no test game
+  has shown it yet.
+- A civil war broke out in the Soviet Union in June 1948 and lasted nine months. The government won.
+- Hawaii declared its independence in 1953 and was retaken within a year. It no longer can while the
+  United States owns it.
+- Turkey, Mongolia and the Soviet Union changed rulers too early or without a clear reason. Turkey's case is
+  fixed.
+- The United States went into debt after 1952.
 - The Communists have won China's civil war in no test game that ran past 1948.
 - Many ports stand empty, because every coastal state has one and trade needs fewer.
 

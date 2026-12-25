@@ -864,6 +864,8 @@ types te_demographics_widgets
 			position = { 40 3 }
 			block "trend" {}
 		}
+		### A map button, bottom right, on the cell whose figure has a map (gui/te_map_widgets.gui).
+		block "map_button" {}
 	}
 
 	### One row of the overview's grid: two cells, anchored left, so a row with one cell shown keeps it in the left column.
@@ -1102,6 +1104,9 @@ types te_demographics_widgets
 				}
 				te_demog_ov_cell = {
 					tooltip = "te_demog_ov_mig_cell_tt"
+					blockoverride "map_button" {
+						te_jmap_refugees_map_button = {}
+					}
 					blockoverride "icon" {
 						texture = "gfx/interface/icons/demographics_icons/ov_migration.dds"
 					}
@@ -7158,6 +7163,8 @@ types te_demographics_widgets
 			using = te_demog_fontsize_overview
 			block "value" {}
 		}
+		### The skill's map, in the corner beside the icon (te_jmap_skill_map_button, gui/te_map_widgets.gui).
+		block "map_button" {}
 	}
 
 	### A profession's row: its name, the icons of the (at most three) skills it draws on, the heaviest first, and the
@@ -7301,6 +7308,9 @@ types te_demographics_widgets
 
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_letters"
+						blockoverride "map_button" {
+							te_jmap_skill_letters_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_letters = {
 								blockoverride "size" {
@@ -7318,6 +7328,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_science"
+						blockoverride "map_button" {
+							te_jmap_skill_science_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_science = {
 								blockoverride "size" {
@@ -7335,6 +7348,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_mechanics"
+						blockoverride "map_button" {
+							te_jmap_skill_mechanics_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_mechanics = {
 								blockoverride "size" {
@@ -7357,6 +7373,9 @@ types te_demographics_widgets
 
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_crafts"
+						blockoverride "map_button" {
+							te_jmap_skill_crafts_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_crafts = {
 								blockoverride "size" {
@@ -7374,6 +7393,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_commerce"
+						blockoverride "map_button" {
+							te_jmap_skill_commerce_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_commerce = {
 								blockoverride "size" {
@@ -7391,6 +7413,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_sk_atl_command"
+						blockoverride "map_button" {
+							te_jmap_skill_command_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_command = {
 								blockoverride "size" {
@@ -7617,6 +7642,9 @@ types te_demographics_widgets
 
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_letters"
+						blockoverride "map_button" {
+							te_jmap_state_skill_letters_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_letters = {
 								blockoverride "size" {
@@ -7634,6 +7662,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_science"
+						blockoverride "map_button" {
+							te_jmap_state_skill_science_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_science = {
 								blockoverride "size" {
@@ -7651,6 +7682,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_mechanics"
+						blockoverride "map_button" {
+							te_jmap_state_skill_mechanics_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_mechanics = {
 								blockoverride "size" {
@@ -7673,6 +7707,9 @@ types te_demographics_widgets
 
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_crafts"
+						blockoverride "map_button" {
+							te_jmap_state_skill_crafts_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_crafts = {
 								blockoverride "size" {
@@ -7690,6 +7727,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_commerce"
+						blockoverride "map_button" {
+							te_jmap_state_skill_commerce_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_commerce = {
 								blockoverride "size" {
@@ -7707,6 +7747,9 @@ types te_demographics_widgets
 					}
 					te_demog_sk_cell = {
 						tooltip = "te_demog_st_sk_atl_command"
+						blockoverride "map_button" {
+							te_jmap_state_skill_command_map_button = {}
+						}
 						blockoverride "icon" {
 							te_demog_sk_icon_command = {
 								blockoverride "size" {
