@@ -112,9 +112,10 @@ From the prep doc's § 7.1 shortlist and § 4.11. Thresholds here are first gues
   economy's capital reads `state_harvest_condition_wildfire_duration_mult` at 0.5 a degree, and the country is
   involved). **First verdict: OK, 2026-11-17**, in the owner's 1.15.1 game (a 1929 save, launch of 14:46), 1 November 1949: the United States'
   capital read `wildfire_duration=0.25` against `expected=0.25`, `involved=1`. BROKEN: put the declaration back on `je_global_warming` and `gw_warming_felt` back on
-  `has_journal_entry = je_global_warming` (the parent of #1448's commit). Also note: a `TE_GW_WORLD
-  fallback_involved` line, and its date, says the engine doesn't involve a country created after activation on its
-  own (C21); none after a revolution won means it does. A revolution's winner carries Climate Warming within a month.
+  `has_journal_entry = je_global_warming` (the parent of #1448's commit). C21's involvement question is
+  answered (a 1946 start, 2026-12-25): the engine doesn't involve a country created after activation on its own.
+  Pakistan, created in June 1947, was added by the entry's monthly pulse on July 1 (`TE_GW_WORLD fallback_involved`,
+  a line retired since). A revolution's winner carries Climate Warming within a month.
   The recurring climate events (coastal flooding, crop failures) still fire. The page's Involved Countries list and
   the entry's tooltip are long: say if either is a problem.
 - **Losing a war (#1447).** A country a quarter of whose GDP sits in blockaded states, or whose enemies press it at

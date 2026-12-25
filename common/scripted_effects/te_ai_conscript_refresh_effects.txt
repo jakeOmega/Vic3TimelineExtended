@@ -111,8 +111,11 @@ te_ai_conscript_refresh_effect = {
 			#   OK          the state has a conscription center again, with at least one battalion and none of them stale.
 			#   BROKEN no_center  no center or no battalion there: the AI does not rebuild a removed center. Fallback: take the
 			#               pass's on_action line out and take this to the owner.
-			#   BROKEN stale      the rebuilt battalions are stale again: the country's formation defaults are themselves out of
-			#               date. The country then clears one center a year, as a trial, until one comes back current.
+			#   NO_VERDICT stale  the rebuilt battalions are stale again: the country's formation defaults are themselves out of
+			#               date, as a start's fresh armies' are (Hungary, Azerbaijan, Switzerland). The trial catches it:
+			#               the country clears one center a year until one comes back current. Re-armed for the next clear.
+			#   BROKEN stale      five samples came back stale and none current: the pass renews nothing in this game (or the
+			#               removal does nothing). Same fallback.
 			#   NO_VERDICT  the state changed owner, it or its country is gone, or the country is at war, before the verdict:
 			#               re-armed for the next clear.
 			# Play-test row: docs/testing/ai-economy-playtest.md § The AI conscript refresh. Delete the sample's call, the
@@ -121,10 +124,10 @@ te_ai_conscript_refresh_effect = {
 			# State scope, the state about to be cleared.
 			if = {
 				limit = {
-					NOT = { has_global_variable = te_ai_conscript_sc_state }
-					NOT = { has_global_variable = te_ai_conscript_sc_done }
+					NOT = { has_global_variable = te_ai_conscript_sc_state_v2 }
+					NOT = { has_global_variable = te_ai_conscript_sc_done_v2 }
 				}
-				set_global_variable = { name = te_ai_conscript_sc_state value = this }
+				set_global_variable = { name = te_ai_conscript_sc_state_v2 value = this }
 				set_global_variable = { name = te_ai_conscript_sc_country value = owner }
 				set_global_variable = { name = te_ai_conscript_sc_months value = 0 }
 				set_global_variable = { name = te_ai_conscript_sc_before value = 0 }
@@ -145,13 +148,14 @@ te_ai_conscript_refresh_effect = {
 	}
 }
 
-# No scope (the world's monthly pulse), three months after the sample.
+# No scope (the world's monthly pulse), three months after the sample. A stale rebuild is one miss
+# (te_ai_conscript_sc_misses) and lets the next clear be sampled; the other two verdicts end the check.
 te_ai_conscript_refresh_verdict = {
 	if = {
 		limit = { te_ai_conscript_refresh_sample_intact = yes }
 		set_global_variable = { name = te_ai_conscript_sc_after value = 0 }
 		set_global_variable = { name = te_ai_conscript_sc_after_stale value = 0 }
-		global_var:te_ai_conscript_sc_state = {
+		global_var:te_ai_conscript_sc_state_v2 = {
 			if = {
 				limit = { has_building = building_conscription_center }
 				b:building_conscription_center = {
@@ -165,7 +169,6 @@ te_ai_conscript_refresh_verdict = {
 				}
 			}
 		}
-		set_global_variable = te_ai_conscript_sc_done
 		global_var:te_ai_conscript_sc_country = {
 			debug_log = "TE_SELF_CHECK START ai_conscript_refresh (the verdict line follows; none after this one means the engine dropped the templated line)"
 			if = {
@@ -173,22 +176,41 @@ te_ai_conscript_refresh_verdict = {
 					global_var:te_ai_conscript_sc_after >= 1
 					global_var:te_ai_conscript_sc_after_stale = 0
 				}
+				set_global_variable = te_ai_conscript_sc_done_v2
 				debug_log = "TE_SELF_CHECK OK ai_conscript_refresh country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=0 date=[TimeKeeper.GetCurrentDate.GetString] (three months after its conscription center was removed, the state has one again and none of its battalions is stale: the AI rebuilds in current types)"
 			}
 			else_if = {
 				limit = { global_var:te_ai_conscript_sc_after = 0 }
+				set_global_variable = te_ai_conscript_sc_done_v2
 				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh no_center country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=0 date=[TimeKeeper.GetCurrentDate.GetString] (three months after its conscription center was removed, the state holds no conscripts: the AI did not rebuild; fallback in te_ai_conscript_refresh_effects.txt)"
 			}
 			else = {
-				debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh stale country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=[THIS.ScriptValue('te_ai_conscript_sc_after_stale_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the rebuilt conscripts are stale again: the country's formation defaults are out of date; it clears no other center this year)"
+				if = {
+					limit = { NOT = { has_global_variable = te_ai_conscript_sc_misses } }
+					set_global_variable = { name = te_ai_conscript_sc_misses value = 0 }
+				}
+				change_global_variable = { name = te_ai_conscript_sc_misses add = 1 }
+				if = {
+					limit = { global_var:te_ai_conscript_sc_misses >= 5 }
+					set_global_variable = te_ai_conscript_sc_done_v2
+					debug_log = "TE_SELF_CHECK BROKEN ai_conscript_refresh stale country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=[THIS.ScriptValue('te_ai_conscript_sc_after_stale_g')|0] misses=[THIS.ScriptValue('te_ai_conscript_sc_misses_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (five cleared centers were read and every one came back with stale conscripts: the pass renews nothing in this game)"
+				}
+				else = {
+					debug_log = "TE_SELF_CHECK NO_VERDICT ai_conscript_refresh stale country=[THIS.GetCountry.GetTagName] before=[THIS.ScriptValue('te_ai_conscript_sc_before_g')|0] before_stale=[THIS.ScriptValue('te_ai_conscript_sc_before_stale_g')|0] after=[THIS.ScriptValue('te_ai_conscript_sc_after_g')|0] after_stale=[THIS.ScriptValue('te_ai_conscript_sc_after_stale_g')|0] misses=[THIS.ScriptValue('te_ai_conscript_sc_misses_g')|0] date=[TimeKeeper.GetCurrentDate.GetString] (the rebuilt conscripts are stale again: the country's formation defaults are out of date, and it clears no other center this year; re-armed for the next clear, BROKEN at five misses)"
+				}
 			}
+		}
+		if = {
+			limit = { NOT = { has_global_variable = te_ai_conscript_sc_done_v2 } }
+			remove_global_variable = te_ai_conscript_sc_state_v2
+			remove_global_variable = te_ai_conscript_sc_country
 		}
 	}
 	else = {
 		random_country = {
 			debug_log = "TE_SELF_CHECK NO_VERDICT ai_conscript_refresh date=[TimeKeeper.GetCurrentDate.GetString] (the sampled state changed owner, it or its country is gone, or the country is at war, before the verdict: re-armed for the next clear)"
 		}
-		remove_global_variable = te_ai_conscript_sc_state
+		remove_global_variable = te_ai_conscript_sc_state_v2
 		remove_global_variable = te_ai_conscript_sc_country
 	}
 }

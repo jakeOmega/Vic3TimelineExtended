@@ -1,9 +1,10 @@
 ﻿# TEMPORARY: what TE_SELF_CHECK ai_conscript_refresh's lines print (te_ai_conscript_refresh_effects.txt). Read only
-# after te_ai_conscript_refresh_verdict has set every one of them.
+# after te_ai_conscript_refresh_verdict has set every one of them (the misses only on a stale line).
 te_ai_conscript_sc_before_g = { value = global_var:te_ai_conscript_sc_before }
 te_ai_conscript_sc_before_stale_g = { value = global_var:te_ai_conscript_sc_before_stale }
 te_ai_conscript_sc_after_g = { value = global_var:te_ai_conscript_sc_after }
 te_ai_conscript_sc_after_stale_g = { value = global_var:te_ai_conscript_sc_after_stale }
+te_ai_conscript_sc_misses_g = { value = global_var:te_ai_conscript_sc_misses }
 
 # State scope, not temporary: the order the pass picks its trial center by, the smallest first (an ordered walk visits
 # the highest first).
