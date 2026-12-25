@@ -6,7 +6,7 @@
 # in (owner, 2026-12-25). Off, no country opens the entry, no hook runs, and an
 # entry from a session with it on closes at its next update.
 te_ops_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Scope: country. The system applies: a party-state whose ruler is not crowned.

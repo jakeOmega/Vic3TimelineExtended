@@ -7,7 +7,7 @@
 # its own rationing, and the monthly update takes away what a save holds.
 # always = yes turns it on.
 te_prc_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Scope: country. One that can control its prices: it has inflation to hold down

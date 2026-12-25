@@ -5,7 +5,7 @@
 # opens, no pulse computes and no event of the system fires: vanilla's Nationalize button, its war goal and the
 # Nationalization Question (decolonization_events.15) are all there is.
 te_nz_on = {
-	has_game_rule = te_nationalization_enabled
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Country scope: a government that can take property in its own name.

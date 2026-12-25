@@ -1078,6 +1078,13 @@ te_ecw.79 = {
 
 	duration = 3
 
+	after = {
+		if = {
+			limit = { has_variable = te_ops_own_succession }
+			remove_variable = te_ops_own_succession
+		}
+	}
+
 	trigger = { # REVIEWED 2026-12-24 (delayed_trigger): sent only by the effects that have just seen Stalin dead; cancels if the party no longer rules
 		c:RUS ?= this
 		is_revolutionary = no
