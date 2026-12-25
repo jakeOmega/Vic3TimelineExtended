@@ -324,6 +324,10 @@ te_spr_neutrals = {
 			is_player = no
 			country_rank < rank_value:great_power
 			te_spr_can_declare = yes
+			trigger_if = {
+				limit = { te_six_nato_invites = yes }
+				game_date >= 1950.1.1
+			}
 		}
 		random = {
 			chance = 10
@@ -347,6 +351,7 @@ te_spr_measure = {
 
 # Scope: country, te_spr_can_declare. The decision, two events and the AI.
 te_spr_declare = {
+	debug_log = "TE_SIX2 spr non_aligned [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	custom_tooltip = {
 		text = te_spr_declare_tt
 		set_variable = te_spr_na
@@ -359,6 +364,7 @@ te_spr_declare = {
 # Scope: a non-aligned country that gives the stance up, by its button, a bloc or a
 # pact. One price whatever the reason.
 te_spr_go_over = {
+	debug_log = "TE_SIX2 spr goes_over [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	custom_tooltip = {
 		text = te_spr_go_over_tt
 		te_spr_clear_neutral = yes

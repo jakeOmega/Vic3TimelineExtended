@@ -7,6 +7,7 @@
 
 # Scope: Czechoslovakia
 te_ecw_prague_turns = {
+	hidden_effect = { te_rec_open = yes }
 	te_enact_law_checked = { LAW = law_type:law_single_party_state AS = te_enact_law }
 	te_enact_law_checked = { LAW = law_type:law_command_economy AS = te_enact_law_2 }
 	every_interest_group = {

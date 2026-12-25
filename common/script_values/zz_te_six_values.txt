@@ -337,3 +337,121 @@ te_six_cfl_holds = {
 		add = 1
 	}
 }
+te_six_v_te_occ_consent = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_consent }
+		add = var:te_occ_consent
+	}
+}
+te_six_v_te_occ_rooted = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_rooted }
+		add = var:te_occ_rooted
+	}
+}
+te_six_v_te_occ_months = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_months }
+		add = var:te_occ_months
+	}
+}
+te_six_v_te_occ_course = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_course }
+		add = var:te_occ_course
+	}
+}
+te_six_v_te_occ_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_occ_left }
+		add = var:te_occ_left
+	}
+}
+te_six_v_te_sg_count_all = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_count_all }
+		add = var:te_sg_count_all
+	}
+}
+te_six_v_te_sg_count_free = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_count_free }
+		add = var:te_sg_count_free
+	}
+}
+te_six_v_te_sg_ai_wait = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_ai_wait }
+		add = var:te_sg_ai_wait
+	}
+}
+te_six_v_te_sg_left = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_left }
+		add = var:te_sg_left
+	}
+}
+te_six_v_te_sg_total = {
+	value = 0
+	if = {
+		limit = { has_variable = te_sg_total }
+		add = var:te_sg_total
+	}
+}
+te_six_v_te_ln_rate = {
+	value = 0
+	if = {
+		limit = { has_variable = te_ln_rate }
+		add = var:te_ln_rate
+	}
+}
+te_six_v_te_spr_share = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_share }
+		add = var:te_spr_share
+	}
+}
+te_six_v_te_spr_st_a = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_a }
+		add = var:te_spr_st_a
+	}
+}
+te_six_v_te_spr_st_b = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_st_b }
+		add = var:te_spr_st_b
+	}
+}
+te_six_v_te_spr_w = {
+	value = 0
+	if = {
+		limit = { has_variable = te_spr_w }
+		add = var:te_spr_w
+	}
+}
+te_six_ln_share = { value = te_ln_left_share }
+te_six_rank = { value = country_rank }
+te_six_refusals = {
+	value = 0
+	save_temporary_scope_as = te_six_t_us
+	every_scope_diplomatic_pact = {
+		limit = {
+			is_diplomatic_action_type = te_rec_refuse_action
+			second_country = { this = scope:te_six_t_us }
+		}
+		add = 1
+	}
+}

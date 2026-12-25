@@ -5,7 +5,7 @@
 # Scope: any. The one switch for the whole system. A proposal (2026-12-25): it
 # stays off until the owner picks it.
 te_coup_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # ---------------------------------------------------------------------------

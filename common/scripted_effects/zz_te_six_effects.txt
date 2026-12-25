@@ -476,6 +476,10 @@ te_six_stage = {
 	te_six_once = { WHEN = 1946.2.1 DO = wars }
 	te_six_once = { WHEN = 1946.12.1 DO = organization }
 	te_six_once = { WHEN = 1947.3.1 DO = attack }
+	te_six_once = { WHEN = 1946.3.1 DO = occupation }
+	te_six_once = { WHEN = 1946.4.1 DO = swedish_loan }
+	te_six_once = { WHEN = 1946.5.1 DO = regime_war }
+	te_six_once = { WHEN = 1949.6.1 DO = coup }
 	te_six_wars_month = yes
 }
 
@@ -849,3 +853,335 @@ te_six_do_attack = {
 	}
 }
 # END STAGED
+# Game D: the five newer systems (occupation, coups and recognition, self-government, superpower rivalry, loans and aid)
+te_six2_census = {
+	debug_log = "TE_SIX2 census date=[TimeKeeper.GetCurrentDate.GetString]"
+	# Occupation
+	every_country = {
+		limit = { has_variable = te_occ_power }
+		debug_log = "TE_SIX2 occ [THIS.GetCountry.GetTagName] consent=[THIS.ScriptValue('te_six_v_te_occ_consent')|0] rooted=[THIS.ScriptValue('te_six_v_te_occ_rooted')|1] months=[THIS.ScriptValue('te_six_v_te_occ_months')|0] course=[THIS.ScriptValue('te_six_v_te_occ_course')|0] left=[THIS.ScriptValue('te_six_v_te_occ_left')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		var:te_occ_power ?= { debug_log = "TE_SIX2 occ_power [THIS.GetCountry.GetTagName]" }
+	}
+	# Self-government
+	every_country = {
+		limit = { has_variable = te_sg_open }
+		debug_log = "TE_SIX2 sg [THIS.GetCountry.GetTagName] colonies=[THIS.ScriptValue('te_six_v_te_sg_count_all')|0] unpromised=[THIS.ScriptValue('te_six_v_te_sg_count_free')|0] wait=[THIS.ScriptValue('te_six_v_te_sg_ai_wait')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		if = {
+			limit = { month = 0 }
+			every_scope_state = {
+				limit = { te_sg_is_seat = yes }
+				debug_log = "TE_SIX2 sg_seat [THIS.GetState.GetName] owner=[THIS.GetState.GetOwner.GetTagName] months_left=[THIS.ScriptValue('te_six_v_te_sg_left')|0] of=[THIS.ScriptValue('te_six_v_te_sg_total')|0]"
+			}
+			every_direct_subject = {
+				limit = { te_sg_subject_kept = yes }
+				debug_log = "TE_SIX2 sg_subject [THIS.GetCountry.GetTagName] months_left=[THIS.ScriptValue('te_six_v_te_sg_left')|0] of=[THIS.ScriptValue('te_six_v_te_sg_total')|0]"
+			}
+		}
+	}
+	# Loans and aid
+	every_country = {
+		limit = { te_ln_owes = yes }
+		debug_log = "TE_SIX2 ln [THIS.GetCountry.GetTagName] share_of_gdp=[THIS.ScriptValue('te_six_ln_share')|3] rate=[THIS.ScriptValue('te_six_v_te_ln_rate')|1] date=[TimeKeeper.GetCurrentDate.GetString]"
+		var:te_ln_lender ?= { debug_log = "TE_SIX2 ln_lender [THIS.GetCountry.GetTagName]" }
+	}
+	every_country = {
+		limit = { has_variable = te_ln_aided }
+		debug_log = "TE_SIX2 ln_aided [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
+	}
+	# Superpowers
+	if = {
+		limit = { te_spr_runs = yes }
+		debug_log = "TE_SIX2 spr strain=[GetGlobalVariable('te_spr_strain').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+		global_var:te_spr_a ?= { debug_log = "TE_SIX2 spr_a [THIS.GetCountry.GetTagName] share=[THIS.ScriptValue('te_six_v_te_spr_share')|2]" }
+		global_var:te_spr_b ?= { debug_log = "TE_SIX2 spr_b [THIS.GetCountry.GetTagName] share=[THIS.ScriptValue('te_six_v_te_spr_share')|2]" }
+		every_country = {
+			limit = { has_variable = te_spr_na }
+			debug_log = "TE_SIX2 spr_neutral [THIS.GetCountry.GetTagName] with_a=[THIS.ScriptValue('te_six_v_te_spr_st_a')|0] with_b=[THIS.ScriptValue('te_six_v_te_spr_st_b')|0] weight=[THIS.ScriptValue('te_six_v_te_spr_w')|2]"
+		}
+	}
+	else = {
+		debug_log = "TE_SIX2 spr none date=[TimeKeeper.GetCurrentDate.GetString]"
+		every_country = {
+			limit = { te_spr_pole = yes }
+			if = {
+				limit = { has_technology_researched = multilateral_alliances }
+				debug_log = "TE_SIX2 spr_pole [THIS.GetCountry.GetTagName] with multilateral alliances"
+			}
+			else = {
+				debug_log = "TE_SIX2 spr_pole [THIS.GetCountry.GetTagName] without multilateral alliances"
+			}
+		}
+	}
+	# Coups and recognition
+	set_global_variable = { name = te_six_n1 value = 0 }
+	set_global_variable = { name = te_six_n2 value = 0 }
+	set_global_variable = { name = te_six_n3 value = 0 }
+	every_country = {
+		limit = { is_revolutionary = no }
+		if = {
+			limit = { te_coup_has_reason = yes }
+			change_global_variable = { name = te_six_n1 add = 1 }
+		}
+		if = {
+			limit = {
+				any_scope_character = { te_coup_commander = yes }
+			}
+			change_global_variable = { name = te_six_n2 add = 1 }
+		}
+		if = {
+			limit = { te_coup_may_start = yes }
+			change_global_variable = { name = te_six_n3 add = 1 }
+			debug_log = "TE_SIX2 coup_could_start [THIS.GetCountry.GetTagName]"
+		}
+		if = {
+			limit = { te_rec_in_question = yes }
+			debug_log = "TE_SIX2 rec [THIS.GetCountry.GetTagName] refused_by=[THIS.ScriptValue('te_six_refusals')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+			every_scope_diplomatic_pact = {
+				limit = { is_diplomatic_action_type = te_rec_refuse_action }
+				first_country = { debug_log = "TE_SIX2 rec_refuser [THIS.GetCountry.GetTagName]" }
+			}
+		}
+	}
+	debug_log = "TE_SIX2 coups with_reason=[GetGlobalVariable('te_six_n1').GetValue|0] with_commander=[GetGlobalVariable('te_six_n2').GetValue|0] could_start=[GetGlobalVariable('te_six_n3').GetValue|0] date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+te_six2_leftovers = {
+	debug_log = "TE_SIX2 leftovers_begin date=[TimeKeeper.GetCurrentDate.GetString]"
+	if = {
+		limit = {
+			OR = {
+				has_global_variable = te_spr_a
+				has_global_variable = te_spr_strain
+			}
+		}
+		debug_log = "TE_SIX2 left world te_spr"
+	}
+	every_country = {
+		if = {
+			limit = { has_modifier = te_occ_occupied_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_occupied_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_unrest_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_unrest_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_punished_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_punished_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_rebuilt_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_rebuilt_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_duty_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_duty_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_order_stands_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_order_stands_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_order_falls_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_order_falls_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_rebuilder_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_rebuilder_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_occ_wasted_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_occ_wasted_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_sg_promised_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_sg_promised_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_sg_betrayed_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_sg_betrayed_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_sg_subject_promised_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_sg_subject_promised_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_sg_prepared_modifier }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_sg_prepared_modifier"
+		}
+		if = {
+			limit = { has_modifier = te_spr_footing }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_footing"
+		}
+		if = {
+			limit = { has_modifier = te_spr_dividend }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_dividend"
+		}
+		if = {
+			limit = { has_modifier = te_spr_following }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_following"
+		}
+		if = {
+			limit = { has_modifier = te_spr_vow }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_vow"
+		}
+		if = {
+			limit = { has_modifier = te_spr_courted }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_courted"
+		}
+		if = {
+			limit = { has_modifier = te_spr_went_over }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_went_over"
+		}
+		if = {
+			limit = { has_modifier = te_spr_stood_firm }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_stood_firm"
+		}
+		if = {
+			limit = { has_modifier = te_spr_outlasted }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_outlasted"
+		}
+		if = {
+			limit = { has_modifier = te_spr_settled }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_spr_settled"
+		}
+		if = {
+			limit = { has_modifier = te_rec_refused }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] modifier=te_rec_refused"
+		}
+		if = {
+			limit = { has_variable = te_occ_power }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_occ_power"
+		}
+		if = {
+			limit = { has_variable = te_occ_focus }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_occ_focus"
+		}
+		if = {
+			limit = { has_variable = te_occ_due }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_occ_due"
+		}
+		if = {
+			limit = { has_variable = te_sg_open }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_sg_open"
+		}
+		if = {
+			limit = { has_variable = te_ln_left }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_ln_left"
+		}
+		if = {
+			limit = { has_variable = te_ln_lent }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_ln_lent"
+		}
+		if = {
+			limit = { has_variable = te_spr_is }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_spr_is"
+		}
+		if = {
+			limit = { has_variable = te_spr_na }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_spr_na"
+		}
+		if = {
+			limit = { has_variable = te_rec_coup_seen }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] variable=te_rec_coup_seen"
+		}
+		if = {
+			limit = { has_journal_entry = je_te_occ_land }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] journal_entry=je_te_occ_land"
+		}
+		if = {
+			limit = { has_journal_entry = je_te_occ_power }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] journal_entry=je_te_occ_power"
+		}
+		if = {
+			limit = { has_journal_entry = je_te_government_loans }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] journal_entry=je_te_government_loans"
+		}
+		if = {
+			limit = { has_journal_entry = je_te_superpowers }
+			debug_log = "TE_SIX2 left [THIS.GetCountry.GetTagName] journal_entry=je_te_superpowers"
+		}
+	}
+	debug_log = "TE_SIX2 leftovers_end date=[TimeKeeper.GetCurrentDate.GetString]"
+}
+
+# ---- Staged cases ----
+te_six_do_swedish_loan = {
+	c:FIN ?= {
+		if = {
+			limit = {
+				exists = c:SWE
+				te_ln_owes = no
+			}
+			c:SWE = { save_scope_as = te_ln_creditor }
+			set_variable = { name = te_ln_new_sum value = gdp }
+			change_variable = { name = te_ln_new_sum multiply = 0.02 }
+			set_variable = { name = te_ln_new_rate value = 3 }
+			set_variable = { name = te_ln_new_months value = 240 }
+			set_variable = { name = te_ln_new_wait value = 0 }
+			te_ln_open = yes
+		}
+		else = {
+			debug_log = "TE_SIX stage_failed no loan"
+		}
+	}
+}
+# An occupation opened by script between two countries at peace: the entries, the AI's courses, the end
+te_six_do_occupation = {
+	if = {
+		limit = {
+			exists = c:DOM
+			exists = c:HAI
+		}
+		te_occ_open = { LAND = c:HAI POWER = c:DOM }
+	}
+}
+# A war for a Regime Change: does the war goal's on_enforced run?
+te_six_do_regime_war = {
+	c:ARA ?= {
+		debug_log = "TE_SIX regime_war by [THIS.GetCountry.GetTagName] rank=[THIS.ScriptValue('te_six_rank')|0]"
+		c:YEM ?= { debug_log = "TE_SIX regime_war against [THIS.GetCountry.GetTagName] rank=[THIS.ScriptValue('te_six_rank')|0]" }
+		if = {
+			limit = {
+				exists = c:YEM
+				NOT = { has_war_with = c:YEM }
+			}
+			set_variable = te_six_regime_war
+			if = {
+				limit = { has_truce_with = c:YEM }
+				end_truce = c:YEM
+			}
+			change_relations = { country = c:YEM value = -80 }
+			create_diplomatic_play = {
+				target_country = c:YEM
+				type = dp_regime_change
+			}
+			trigger_event = { id = te_six.21 days = 1 }
+		}
+	}
+}
+# If no army has moved by itself in three years, one is made to: does the base game's coup run?
+te_six_do_coup = {
+	if = {
+		limit = { has_global_variable = te_sc_coup_logged }
+		debug_log = "TE_SIX coup: one has come by itself"
+	}
+	else = {
+		random_country = {
+			limit = {
+				is_ai = yes
+				is_subject = no
+				is_revolutionary = no
+				is_at_war = no
+				country_rank < rank_value:major_power
+				NOT = { has_journal_entry = je_ip4_coup }
+				NOT = { has_variable = coup_event_active }
+				NOT = { has_variable = coup_cooldown_var }
+				any_scope_character = { te_coup_commander = yes }
+			}
+			debug_log = "TE_SIX coup staged in [THIS.GetCountry.GetTagName]"
+			# The base game's coup reads ROOT, and a world pulse has none
+			trigger_event = { id = te_six.22 }
+		}
+	}
+}

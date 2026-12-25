@@ -6,3 +6,21 @@ te_six_may_control = {
 	NOT = { has_variable = te_prc_stage }
 	NOT = { has_variable = te_six_watch }
 }
+# Invited to NATO in 1949
+te_six_nato_invites = {
+	OR = {
+		c:BEL ?= this
+		c:CAN ?= this
+		c:DEN ?= this
+		c:FRA ?= this
+		c:GBR ?= this
+		c:GUS ?= this
+		c:ICL ?= this
+		c:ITA ?= this
+		c:LUX ?= this
+		c:NET ?= this
+		c:NOR ?= this
+		c:POR ?= this
+		c:AUS ?= this
+	}
+}

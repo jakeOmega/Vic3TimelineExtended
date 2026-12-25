@@ -748,6 +748,7 @@ te_meaf46_join_banks = {
 
 # Scope: Syria. Al-Atassi, who had been president before the war, came back
 te_meaf46_second_coup = {
+	hidden_effect = { te_rec_open = yes }
 	hidden_effect = {
 		random_scope_character = {
 			limit = { has_template = te_meaf46_SYR_husni_al_zaim }
@@ -1028,6 +1029,7 @@ te_meaf46_king_sails = {
 
 # Scope: Egypt. te_meaf46.103 seats Naguib once the law has picked a president of its own
 te_meaf46_make_republic = {
+	hidden_effect = { te_rec_open = yes }
 	set_global_variable = { name = te_meaf46_officers value = 2 }
 	te_enact_law_checked = { LAW = law_type:law_presidential_republic AS = te_enact_law }
 	hidden_effect = {

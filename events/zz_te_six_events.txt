@@ -131,3 +131,35 @@ te_six.13 = {
 		debug_log = "TE_SIX wish_of [THIS.GetCountry.GetTagName] toward [SCOPE.sCountry('target_country').GetTagName] wish=[THIS.ScriptValue('te_six_v_te_six_wish')|0] people_lost=[THIS.ScriptValue('te_six_v_te_six_lost')|1] infamy=[THIS.GetCountry.GetInfamy|1] date=[TimeKeeper.GetCurrentDate.GetString]"
 	}
 }
+
+# The regime change play is a war the day after it opens
+te_six.21 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		every_diplomatic_play = {
+			limit = {
+				initiator ?= ROOT
+				is_diplomatic_play_type = dp_regime_change
+				is_war = no
+			}
+			set_war = yes
+		}
+		if = {
+			limit = { has_war_with = c:YEM }
+			debug_log = "TE_SIX regime_war began date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+		else = {
+			debug_log = "TE_SIX stage_failed regime_war date=[TimeKeeper.GetCurrentDate.GetString]"
+		}
+	}
+}
+
+te_six.22 = {
+	type = country_event
+	hidden = yes
+	immediate = {
+		set_variable = { name = te_coup_reason value = 2 }
+		te_coup_begin = yes
+	}
+}

@@ -7,7 +7,7 @@
 # turns everything on. A save that ran with it on and is loaded with it off ends its
 # promises at the next monthly pulse.
 te_sg_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # Scope: country. The switch and the entry's game rule.
@@ -58,6 +58,7 @@ te_sg_word_is_good = {
 
 # Scope: state, a territory a release could take.
 te_sg_state_can_be_promised = {
+	te_state_awaits_scripted_settlement = no
 	is_decolonization_eligible_state = yes
 	te_sg_state_kept = no
 	custom_tooltip = {
@@ -68,6 +69,9 @@ te_sg_state_can_be_promised = {
 
 # Scope: a direct subject.
 te_sg_subject_can_be_promised = {
+	te_awaits_scripted_settlement = no
+	NOT = { has_modifier = te_ls_under_four_powers }
+	NOT = { c:JAP ?= this }
 	is_qualifying_colonial_subject = yes
 	te_sg_subject_kept = no
 	custom_tooltip = {

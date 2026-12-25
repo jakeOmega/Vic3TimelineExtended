@@ -13,6 +13,11 @@ te_decision_aid_program = {
 			NOT = { has_variable = te_ln_program }
 		}
 		scaled_debt < 0.25
+		trigger_if = {
+			limit = { c:USA ?= this }
+			game_date >= 1947.8.1
+			NOT = { has_global_variable = te_ecw_plan }
+		}
 		is_revolutionary = no
 	}
 

@@ -31,7 +31,9 @@ te_occ_note_regime_change = {
 			te_occ_on = yes
 			exists = scope:target_country
 		}
+		debug_log = "TE_SIX2 occ regime_change_enforced by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		save_scope_as = te_occ_winner
+		scope:target_country ?= { debug_log = "TE_SIX2 occ regime_change_enforced on=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 		scope:target_country = {
 			set_variable = { name = te_occ_due value = scope:te_occ_winner days = te_occ_due_days }
 			if = {
@@ -98,6 +100,7 @@ te_occ_open = {
 				te_occ_may_hold = { POWER = $POWER$ }
 			}
 		}
+		$LAND$ = { debug_log = "TE_SIX2 occ opens [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]" }
 		$LAND$ = {
 			set_variable = { name = te_occ_power value = $POWER$ }
 			set_variable = { name = te_occ_months value = 0 }
@@ -328,6 +331,7 @@ te_occ_look_at_next = {
 
 # Scope: an occupier, from its buttons. $N$: 0 Hold, 1 Punish, 2 Rebuild.
 te_occ_set_course = {
+	debug_log = "TE_SIX2 occ course_$N$ by=[THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 	var:te_occ_focus ?= {
 		set_variable = { name = te_occ_course value = $N$ }
 		set_variable = { name = te_occ_course_lock days = te_occ_course_days }
@@ -348,6 +352,7 @@ te_occ_name_the_day = {
 
 # Scope: an occupied country. The occupier leaves, and Rooted says what stays.
 te_occ_finish = {
+	debug_log = "TE_SIX2 occ ends [THIS.GetCountry.GetTagName] months=[THIS.ScriptValue('te_six_v_te_occ_months')|0] rooted=[THIS.ScriptValue('te_six_v_te_occ_rooted')|0] date=[TimeKeeper.GetCurrentDate.GetString]"
 	save_scope_as = te_occ_l
 	var:te_occ_power = { save_scope_as = te_occ_p }
 	set_variable = { name = te_occ_result value = 1 days = te_occ_result_days }
@@ -381,6 +386,7 @@ te_occ_finish = {
 te_occ_break = {
 	if = {
 		limit = { has_variable = te_occ_power }
+		debug_log = "TE_SIX2 occ breaks_off [THIS.GetCountry.GetTagName] date=[TimeKeeper.GetCurrentDate.GetString]"
 		save_scope_as = te_occ_l
 		post_notification = te_occ_broken_notice
 		var:te_occ_power ?= {

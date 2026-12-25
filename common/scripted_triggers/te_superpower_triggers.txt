@@ -6,7 +6,7 @@
 # Scope: any. The one switch for the whole system. Off until the owner turns it
 # on; a save that ran with it on clears up at its next monthly pulse.
 te_spr_on = {
-	always = no
+	NOT = { has_global_variable = te_six_off }
 }
 
 # ---- the pair ---------------------------------------------------------------
