@@ -7845,6 +7845,21 @@
  te_peg.3.t:0 "The Suspension Lapses"
 
 #
+# TE_PRC
+#
+ te_prc.1.a:0 "Search the storerooms, and take the worst of them to court."
+ te_prc.1.b:0 "Leave them be. People have to eat."
+ te_prc.1.d:0 "Goods that shops say they do not have can be bought at the back door for more than the legal price. Some traders keep two sets of books. The price inspectors have brought us a list of names and asked for more men. The traders on the list say that at the legal price they lose money on every sale."
+ te_prc.1.f:0 "The inspector bought a pound of sugar at the front counter, and the shopkeeper weighed it and took the legal price. Then she walked around to the yard. Six people were waiting there with bags. A boy was handing out parcels from a cart and taking the money in his cap. He asked her how many she wanted. She bought one, wrote the price on the wrapping, and put it in her case beside the first."
+ te_prc.1.t:0 "Under the Counter"
+ te_prc.2.a:0 "They have made their point. Loosen the controls."
+ te_prc.2.b:0 "We will not be hurried. The controls stay as they are."
+ te_prc.2.c:0 "Then we will come and collect the goods ourselves."
+ te_prc.2.d:0 "Producers have decided that our price controls can't last much longer. Until they end, many producers are keeping their goods. Herds stay on the farms, and finished cloth stays in the warehouses. Shops open in the morning with little to sell. Producers say that they will send everything they have on the day the controls are lifted."
+ te_prc.2.f:0 "To the office of prices, from the owner of a cloth mill.\n\nYou ask why I have shipped nothing this month. My warehouse is full, as your inspector saw. The legal price is below what I paid for the yarn. My competitors are holding their stock until the price is free, and if I sell now I will have nothing left when they begin. I am breaking no law by keeping my own cloth dry. When the order on cloth is withdrawn, I can load the first wagons the same afternoon."
+ te_prc.2.t:0 "Nothing to Sell"
+
+#
 # TE_PX
 #
  te_px.1.a:0 "Arm the government. We know who we are dealing with."
@@ -9126,5 +9141,6 @@
  nuclear_event_prestige_desc:0 "This country's nuclear capabilities have affected its standing in the eyes of the world."
  te_fai_events_pause_tt:0 "Our AI posture becomes #v $te_fai_pause_button$#!."
  te_fai_events_safety_tt:0 "Our AI posture becomes #v $te_fai_safety_button$#!."
+ te_prc_loosen_event_tt:0 "Our [concept_te_price_controls] become one stage looser. We can't change the stage again for three months, or for a year if they end."
  te_we_col_event:0 "Event"
  te_wr_event_t:0 "[ScriptContainer.GetCustom('te_wr_event')]"
