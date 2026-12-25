@@ -145,7 +145,8 @@ AUDITS: tuple[Audit, ...] = (
     Audit(
         "effect_trigger_validity_audit",
         "An effect or trigger name the engine doesn't know, or a known one in the wrong kind of block (an "
-        "effect where triggers are read, or the reverse). The engine logs it at load and drops the line.",
+        "effect where triggers are read, or the reverse), in front of `=` or a comparison. The engine logs it "
+        "at load and drops the line.",
         where=VALUE_LINE,
         note="Reads only the committed catalogs under docs/engine/ (#1142).",
     ),
