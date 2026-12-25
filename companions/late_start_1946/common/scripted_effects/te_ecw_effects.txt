@@ -340,7 +340,7 @@ te_ecw_leave_program = {
 te_ecw_enter_zones = {
 	c:GUS ?= {
 		if = {
-			limit = { is_subject_of = c:USA }
+			limit = { te_ls_answers_to_america = yes }
 			te_ecw_join_program = yes
 		}
 	}
@@ -626,12 +626,6 @@ te_ecw_berlin_month = {
 # Country scope (the Soviet Union). Moscow renounced the treaty of 1945 on September 28, 1949. The armies on the border never
 # crossed it, so the truce outlasts Stalin
 te_ecw_disown_tito = {
-	every_scope_treaty = {
-		limit = {
-			binds = c:YUG
-			any_scope_article = { has_type = defensive_pact }
-		}
-		withdraw = { country = PREV }
-	}
+	te_ls_leave_treaties = { WITH = c:YUG ARTICLE = defensive_pact }
 	create_bidirectional_truce = { country = c:YUG months = 72 }
 }

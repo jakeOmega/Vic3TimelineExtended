@@ -73,10 +73,11 @@ te_late_start_trade_clerks = {
 # (Jewish Virtual Library, American Jewish Contributions to Israel): some 104 million a year. A pound here is about 260
 # dollars, since the United States opens at 841 million against 222 billion, so that is 400,000 a year. From 1953 West Germany
 # paid 3 billion marks over 14 years, some 50 million dollars a year, while the gifts went on. With five years of them
-# Israel's debt grew again in 1953 in the twenty-second test game
+# Israel's debt grew again in 1953 in the twenty-second test game. That is 7,500 a week. The other 5,500 are for the army it
+# opens with: in the twenty-fourth a manned battalion cost some 800 a week, and Israel already spent more than it took in
 te_late_start_gifts_from_abroad = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_coins_positive.dds
-	country_tax_income_add = 7500
+	country_tax_income_add = 13000
 }
 
 # On every dominion for 20 years (te_late_start_statute_of_westminster). Since 1931 Britain could make no law for a dominion
@@ -92,6 +93,33 @@ te_late_start_statute = {
 te_late_start_no_strings = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_leverage_resistance_add = 300
+}
+
+# On both Germanys for 20 years, and on whatever they become. The four powers kept their rights over Germany as a whole and
+# its borders until 1990. Infamy at the start would fade within a few years and invite an attack meanwhile: this costs
+# nothing until Germany expands. No German expected independence yet either: in the twenty-fourth test game the American
+# zone's liberty desire was 97 by January 1948, half a point more each week
+te_ls_under_four_powers = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_infamy_generation_mult = 0.5
+	country_infamy_decay_mult = -0.25
+	country_liberty_desire_add = -0.6
+}
+
+# West Germany from its founding until America has decided about its army (te_ls_statute_begins, te_ls_statute_ends). The
+# Occupation Statute of 1949 kept disarmament, foreign affairs and atomic research for the three powers
+te_ls_occupation_statute = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_disallow_aggressive_plays_bool = yes
+	country_cannot_join_power_bloc_bool = yes
+	country_nuclear_program_pause_bool = yes
+	state_conscription_rate_mult = -0.75
+}
+
+# A power of 1945 that let Germany keep Austria (te_ls_germany.1)
+te_ls_let_austria_go = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_negative.dds
+	country_prestige_mult = -0.05
 }
 
 # The Soviet Union: it stayed in northern Iran with no government there to protect (te_late_start.1)

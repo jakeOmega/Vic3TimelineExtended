@@ -19,6 +19,13 @@ on_monthly_pulse = {
 		te_late_start_transfers
 		te_late_start_quiet_borders
 		te_late_start_old_age
+		te_ls_germany_monthly
+	}
+}
+
+te_ls_germany_monthly = {
+	effect = {
+		te_ls_germany_month = yes
 	}
 }
 
@@ -67,6 +74,13 @@ te_late_start_selfcheck_start = {
 			}
 		}
 		c:USA ?= { trigger_event = { id = te_late_start.20 days = 10 } }
+		c:GUS ?= {
+			te_ls_watch_germany = yes
+			te_ls_no_army = yes
+		}
+		c:GUK ?= { te_ls_no_army = yes }
+		c:GFR ?= { te_ls_no_army = yes }
+		c:GSV ?= { te_ls_watch_germany = yes }
 		c:AST ?= { te_late_start_statute_of_westminster = yes }
 		c:CAN ?= { te_late_start_statute_of_westminster = yes }
 		c:NZL ?= { te_late_start_statute_of_westminster = yes }

@@ -776,9 +776,12 @@ from the east.
 
 In May 1949 the United States usually joins the three western zones into West
 Germany, which grows out of the American Zone, and the Soviet Zone becomes East
-Germany. If the Americans agree in October 1954, West Germany is independent the
-next spring under Adenauer, and NATO invites it the day after unless France objected.
-Without NATO, they may free it unarmed or with a defensive pact of their own.
+Germany. West Germany is its own country under Adenauer, but the Occupation Statute
+binds it: it can't start a diplomatic play, join a power bloc or build atomic bombs. The
+United States, Britain and France each guarantee its independence and may station troops
+there. If the Americans agree in October 1954, the statute ends the next spring, and NATO
+invites West Germany the day after unless France objected. Without NATO, they may leave it
+unarmed or sign a defensive pact of their own with it.
 
 ### Eastern Europe and the Balkans
 
@@ -983,6 +986,12 @@ already have the technology for them:
 
 Nor may it take in a whole country of its own nation, by a voluntary union or by a war
 to reunify the two. West Germany leaves Austria alone, for example.
+
+A player can do all of this at any time, but the powers that won the war watch Germany. For
+20 years both Germanys gain 50% more infamy and lose it 25% more slowly. If a German state
+takes any of Austria, the United States, Britain, France and the Soviet Union each decide
+whether to demand it back. Germany can free Austria, keep it as a protectorate for 10
+infamy, or refuse for 30.
 
 West Germany and East Germany still appear in 1949, because an event makes them. One
 neutral Germany can still come from an event too.

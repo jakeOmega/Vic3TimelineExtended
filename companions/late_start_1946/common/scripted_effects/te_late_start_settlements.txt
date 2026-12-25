@@ -210,6 +210,17 @@ te_late_start_partition_palestine = {
 		state = s:STATE_PALESTINE.region_state:GBR
 		on_created = { set_country_type = recognized }
 	}
+	# Before the army is raised: land that changes hands takes its share of the barracks along, 3 of 12 in the twenty-fourth game
+	if = {
+		limit = { exists = c:EOT }
+		s:STATE_PALESTINE = {
+			set_owner_of_provinces = {
+				country = c:EOT
+				provinces = { xC9CBC0 xE05060 }
+			}
+			add_claim = c:EOT
+		}
+	}
 	c:ISR ?= {
 		if = {
 			limit = { is_subject = yes }
@@ -223,19 +234,11 @@ te_late_start_partition_palestine = {
 			name = te_late_start_haganah
 			combat_unit = { type = unit_type:combat_unit_type_trench_infantry state_region = s:STATE_PALESTINE count = 12 }
 		}
+		# The AI wants 2 or 3 barracks in so small a country and closes the rest within two months
+		set_variable = { name = te_ai_army_floor value = 12 years = 6 }
 		add_modifier = { name = te_late_start_gifts_from_abroad months = 120 }
 		trigger_event = { id = te_late_start.34 days = 1 }
-		trigger_event = { id = te_late_start.33 days = 30 }
-	}
-	if = {
-		limit = { exists = c:EOT }
-		s:STATE_PALESTINE = {
-			set_owner_of_provinces = {
-				country = c:EOT
-				provinces = { xC9CBC0 xE05060 }
-			}
-			add_claim = c:EOT
-		}
+		trigger_event = { id = te_late_start.33 days = 60 }
 	}
 	te_late_start_hostile_to_israel = { TAG = EGY }
 	te_late_start_hostile_to_israel = { TAG = SYR }
@@ -296,10 +299,7 @@ te_late_start_two_germanies = {
 	te_late_start_join_western_zones = yes
 	c:GUS ?= {
 		set_variable = te_late_start_divided_germany
-		if = {
-			limit = { is_subject = yes }
-			change_subject_type = subject_type_protectorate
-		}
+		hidden_effect = { te_ls_statute_begins = yes }
 		if = {
 			limit = { exists = c:GSV }
 			change_relations = { country = c:GSV value = -60 }
@@ -318,6 +318,15 @@ te_late_start_one_germany = {
 		if = {
 			limit = { is_subject = yes }
 			make_independent = yes
+		}
+		hidden_effect = {
+			te_ls_statute_ends = yes
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = guarantee_independence }
+			te_ls_leave_treaties = { WITH = c:USA ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:GBR ARTICLE = military_access }
+			te_ls_leave_treaties = { WITH = c:FRA ARTICLE = military_access }
 		}
 		change_tag = GER
 	}
