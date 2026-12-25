@@ -7,7 +7,7 @@
 te_ops_step_max = 2			# points a pillar moves in a month
 te_ops_congress_keeps = 40	# Hold on Power that keeps the office at a congress, before clout
 te_ops_personal_needs = 60	# Hold on Power that Personal Rule asks for
-te_ops_plot_below = 45		# Hold on Power under which plots begin
+te_ops_plot_below = 50		# Hold on Power under which plots begin
 
 # ---- Hold on Power: party 40%, army 30%, police 30% ----
 te_ops_hold = {
@@ -469,7 +469,7 @@ te_ops_rival_weight = {
 }
 
 # Percent a month that a plot comes: half a point for each point of Hold on Power
-# below 45, up to 10. Then half of that from a contented group and twice from an
+# below te_ops_plot_below, up to 10. Then half of that from a contented group and twice from an
 # angry one, half under a high office and half under Shared Leadership: the limit
 # comes first, or they would do nothing for the weakest leaders.
 te_ops_plot_chance = {

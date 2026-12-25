@@ -97,8 +97,9 @@ class InflationTests(unittest.TestCase):
 class RecordTests(unittest.TestCase):
     def test_end_clears_the_record(self):
         used = set(re.findall(r"set_variable = \{ name = (te_prc_\w+)", EFFECTS + EVENTS))
-        cleared = set(re.findall(r"remove_variable = (te_prc_\w+)", _block(EFFECTS, "te_prc_end")))
-        self.assertEqual(used - cleared, {"te_prc_lock", "te_prc_leak_event", "te_prc_ev_evade", "te_prc_ev_goods"})
+        cleared = set(re.findall(r"remove_variable = (te_prc_\w+)", _block(EFFECTS, "te_prc_end")
+                                 + _block(EFFECTS, "te_prc_drop_event_modifiers")))
+        self.assertEqual(used - cleared, {"te_prc_lock", "te_prc_ev_evade", "te_prc_ev_goods"})
 
     def test_what_outlives_the_record_is_timed_and_a_civil_war_ends_it(self):
         repaired = set(re.findall(r"remove_variable = (te_prc_\w+)", _block(EFFECTS, "te_prc_repair_after_civil_war")))
@@ -115,13 +116,22 @@ class RecordTests(unittest.TestCase):
         self.assertNotIn("te_prc_refresh", _block(EFFECTS, "te_prc_set_stage"))
         self.assertNotIn("te_prc_choose_stage", _block(EFFECTS, "te_prc_ai_choose"))
 
-    def test_goods_held_back_until_controls_end_come_out_then(self):
-        self.assertRegex(_block(EFFECTS, "te_prc_refresh"), r"else = \{\s*te_prc_drop_empty_shelves = yes")
-        self.assertIn("te_prc_drop_empty_shelves = yes", _block(EFFECTS, "te_prc_end"))
+    def test_what_an_event_left_ends_with_the_controls(self):
+        """In the first test game a colony kept Raids on Traders, and their authority, after its controls had ended."""
+        self.assertRegex(_block(EFFECTS, "te_prc_refresh"), r"else = \{\s*te_prc_drop_event_modifiers = yes")
+        self.assertIn("te_prc_drop_event_modifiers = yes", _block(EFFECTS, "te_prc_end"))
+        dropped = _block(EFFECTS, "te_prc_drop_event_modifiers")
+        added = set(re.findall(r"add_modifier = \{ name = (\w+)", EVENTS))
+        self.assertEqual(len(added), 4)
+        for name in added:
+            self.assertIn(f"\t\tremove_modifier = {name}\n", dropped)
+        self.assertIn("remove_variable = te_prc_leak_event", dropped)
+        # An option taken after the end would add them again.
+        self.assertEqual(EVENTS.count("cancellation_trigger = { te_prc_controlled = no }"), 2)
 
     def test_every_event_modifier_has_a_term(self):
         for line in re.findall(r"add_modifier = \{[^}]*\}", EVENTS):
-            self.assertIn("months = ", line)
+            self.assertRegex(line, r"years = \d")
 
 
 class AuthorityTests(unittest.TestCase):

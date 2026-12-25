@@ -123,7 +123,7 @@ te_ops_land_given_up = {
 	if = {
 		limit = { te_ops_runs = yes }
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_land_lost }
-		add_modifier = { name = te_ops_land_lost months = 36 }
+		add_modifier = { name = te_ops_land_lost years = 3 }
 	}
 }
 
@@ -409,7 +409,7 @@ te_ops_new_leader = {
 te_ops_succeed = {
 	if = {
 		limit = { var:te_ops_style ?= 2 }
-		add_modifier = { name = te_ops_interregnum multiplier = 15 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 15 years = 2 is_decaying = yes }
 		custom_tooltip = {
 			text = te_ops_start_30_tt
 			te_ops_new_leader = { START = 30 }
@@ -423,7 +423,7 @@ te_ops_succeed = {
 		}
 	}
 	else = {
-		add_modifier = { name = te_ops_interregnum multiplier = 7 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 7 years = 2 is_decaying = yes }
 		custom_tooltip = {
 			text = te_ops_start_45_tt
 			te_ops_new_leader = { START = 45 }
@@ -510,7 +510,7 @@ te_ops_plot_ends = {
 te_ops_punish_group = {
 	scope:te_ops_rival_now.interest_group ?= {
 		remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_purged }
-		add_modifier = { name = te_ops_group_purged months = 60 is_decaying = yes }
+		add_modifier = { name = te_ops_group_purged years = 5 is_decaying = yes }
 	}
 }
 
@@ -518,7 +518,7 @@ te_ops_punish_group = {
 te_ops_leave_personal_rule = {
 	if = {
 		limit = { var:te_ops_style ?= 2 }
-		add_modifier = { name = te_ops_interregnum multiplier = 10 months = 24 is_decaying = yes }
+		add_modifier = { name = te_ops_interregnum multiplier = 10 years = 2 is_decaying = yes }
 	}
 }
 
@@ -528,14 +528,19 @@ te_ops_rival_removed = {
 	set_variable = { name = te_ops_quiet days = 730 }
 }
 
-# Country scope. The rival gets a high office for five years.
+# Country scope. The rival gets a high office for five years, anew if they hold one:
+# the old one goes unseen, or the tooltip would list everything twice.
 te_ops_placate_rival = {
-	remove_modifier_if_exists_effect = { MODIFIER = te_ops_high_office }
-	add_modifier = { name = te_ops_high_office months = 60 }
+	hidden_effect = {
+		remove_modifier_if_exists_effect = { MODIFIER = te_ops_high_office }
+	}
+	add_modifier = { name = te_ops_high_office years = 5 }
 	var:te_ops_rival ?= {
 		interest_group ?= {
-			remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_honored }
-			add_modifier = { name = te_ops_group_honored months = 60 }
+			hidden_effect = {
+				remove_modifier_if_exists_effect = { MODIFIER = te_ops_group_honored }
+			}
+			add_modifier = { name = te_ops_group_honored years = 5 }
 		}
 	}
 }

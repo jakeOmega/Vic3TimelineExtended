@@ -4368,8 +4368,8 @@
   "ko": "통제 격차는 국가의 AI [concept_te_fai_capability]에서 [concept_te_fai_control]를 뺀 값입니다.\\n\\n• 10 미만, 통제됨: 위험 없음\\n• 10부터, 긴장: 시스템이 사고를 일으킬 수 있으며, 대중의 경계심이 더 느리게 감소\\n• 30부터, 통제 이탈: 국가가 $te_fai_safety_button$, $te_fai_pause_button$ 또는 $te_fai_safety_accord$ 하에 있지 않으면 대중의 경계심 증가\\n• 45부터, 위급: 국가가 고도 능력 시스템의 통제권을 잃을 수 있음"
  },
  "concept_te_hold_on_power_desc": {
-  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 45, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
-  "ko": "권력 장악은 $law_single_party_state$ 국가의 지도자가 얼마나 안전하게 자리를 지키는지를 나타냅니다. 당내 지지(40%), 군부의 지지(30%), 경찰의 지지(30%)로 이루어집니다.\\n\\n각 지지는 매달 최대 2씩, 원인들을 합산한 수치를 향해 움직입니다.\\n\\n권력 장악의 효과는 다음과 같습니다:\\n• 50을 넘는 5포인트마다 [concept_legitimacy]이 1 증가하고, 50에 못 미치는 5포인트마다 1 감소합니다.\\n• 권력 장악이 45 미만이면 [concept_te_party_rival]가 지도자에 맞서 음모를 꾸밀 수 있습니다.\\n• 선거로 통치자를 뽑는 곳에서는, 40 미만인 지도자가 더 강한 [concept_interest_group]의 지도자에게 자리를 빼앗길 수 있습니다. 해당 집단의 [concept_clout]이 1% 앞설 때마다 지도자에게 필요한 수치가 1씩 늘어나며, 최대 75까지입니다."
+  "en": "Hold on Power measures how safely the leader of a $law_single_party_state$ sits in office. It is made of the leader's backing in the party (40%), the army (30%) and the police (30%).\\n\\nEach backing moves by up to 2 a month toward the level its causes add up to.\\n\\nHold on Power has these effects:\\n• Each 5 points above 50 give 1 [concept_legitimacy], and each 5 points below 50 take 1.\\n• While Hold on Power is below 50, a [concept_te_party_rival] may plot against the leader.\\n• Where elections choose the ruler, a leader with less than 40 may lose the office to the leader of a stronger [concept_interest_group]. The leader needs 1 more for each 1% of [concept_clout] by which that group is ahead, up to 75.",
+  "ko": "권력 장악은 $law_single_party_state$ 국가의 지도자가 얼마나 안전하게 자리를 지키는지를 나타냅니다. 당내 지지(40%), 군부의 지지(30%), 경찰의 지지(30%)로 이루어집니다.\\n\\n각 지지는 매달 최대 2씩, 원인들을 합산한 수치를 향해 움직입니다.\\n\\n권력 장악의 효과는 다음과 같습니다:\\n• 50을 넘는 5포인트마다 [concept_legitimacy]이 1 증가하고, 50에 못 미치는 5포인트마다 1 감소합니다.\\n• 권력 장악이 50 미만이면 [concept_te_party_rival]가 지도자에 맞서 음모를 꾸밀 수 있습니다.\\n• 선거로 통치자를 뽑는 곳에서는, 40 미만인 지도자가 더 강한 [concept_interest_group]의 지도자에게 자리를 빼앗길 수 있습니다. 해당 집단의 [concept_clout]이 1% 앞설 때마다 지도자에게 필요한 수치가 1씩 늘어나며, 최대 75까지입니다."
  },
  "concept_te_legislature": {
   "en": "Legislature",
@@ -5036,8 +5036,8 @@
   "ko": "소재 불명 보유 자산은 국가가 장악력은 알지만 구성원을 찾지 못하는 조직의 [Concept('concept_te_pa_cells','비밀 조직망')] 또는 [Concept('concept_te_pa_armed_wing','무장 조직')]입니다. 폭로되면 #v [GetPlayer.MakeScope.ScriptValue('te_pa_org_known_months')|0]#!개월 동안 소재가 파악됩니다.\\n\\n조직이 지하에 있거나 무장한 동안:\\n• 소재 불명 보유 자산을 통해 벌인 행동은 배후가 밝혀지지 않습니다. 같은 방식으로 할 수 있었던 다른 조직이 없으면 정보 요원이 용의자를 지목합니다.\\n• 기소에는 소재가 파악된 보유 자산이나 공개적으로 행진하는 민병대가 필요합니다.\\n• 일제 단속에도 같은 조건 또는 비상 조치가 필요합니다."
  },
  "concept_te_party_rival_desc": {
-  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 45. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
-  "ko": "경쟁자는 지도자를 대신해 당을 이끌 수 있는 인물입니다. 경쟁자는 여권의 [concept_interest_group]을 이끌거나, 병력을 지휘하면서 여권의 이해 집단에 속해 있습니다.\\n\\n지도자의 지지는 경쟁자가 기반으로 하는 축에서 떨어집니다. 지휘관이면 군부, 그 밖의 인물이면 당 또는 경찰입니다. 10만큼 떨어지고, 경쟁자가 속한 집단의 [concept_clout] 1%마다 0.5가 더 떨어지며, 최대 35까지입니다.\\n\\n[concept_te_hold_on_power]이 45 미만이면 매달 음모가 일어날 수 있습니다. 확률은 모자라는 1포인트마다 0.5%이며, 최대 10%입니다:\\n• 경쟁자가 속한 집단의 [concept_approval]이 5 이상이면 절반이 되고, -5 이하이면 두 배가 됩니다.\\n• 집단 지도에서는 절반이 됩니다.\\n• 경쟁자가 고위직에 있는 동안에는 확률과 지지 감소가 모두 절반이 됩니다.\\n\\n충분한 병력을 지휘하는 경쟁자는 음모 대신 쿠데타를 일으킬 수 있습니다."
+  "en": "A Rival is somebody who could lead the party in the leader's place. A Rival leads an [concept_interest_group] in government, or commands troops and belongs to one.\\n\\nThe leader's backing falls in the pillar that the Rival stands on: the army for a commander, and the party or the police for anyone else. It falls by 10, and by 0.5 more for each 1% of [concept_clout] that the Rival's group has, up to 35.\\n\\nA plot may come each month while [concept_te_hold_on_power] is below 50. The chance is 0.5% for each point below, up to 10%:\\n• It is halved if the Rival's group has an [concept_approval] of 5 or more, and doubled at -5 or less.\\n• It is halved under Shared Leadership.\\n• While the Rival holds a high office, the chance and the lost backing are both halved.\\n\\nA Rival who commands enough troops may start a coup instead of a plot.",
+  "ko": "경쟁자는 지도자를 대신해 당을 이끌 수 있는 인물입니다. 경쟁자는 여권의 [concept_interest_group]을 이끌거나, 병력을 지휘하면서 여권의 이해 집단에 속해 있습니다.\\n\\n지도자의 지지는 경쟁자가 기반으로 하는 축에서 떨어집니다. 지휘관이면 군부, 그 밖의 인물이면 당 또는 경찰입니다. 10만큼 떨어지고, 경쟁자가 속한 집단의 [concept_clout] 1%마다 0.5가 더 떨어지며, 최대 35까지입니다.\\n\\n[concept_te_hold_on_power]이 50 미만이면 매달 음모가 일어날 수 있습니다. 확률은 모자라는 1포인트마다 0.5%이며, 최대 10%입니다:\\n• 경쟁자가 속한 집단의 [concept_approval]이 5 이상이면 절반이 되고, -5 이하이면 두 배가 됩니다.\\n• 집단 지도에서는 절반이 됩니다.\\n• 경쟁자가 고위직에 있는 동안에는 확률과 지지 감소가 모두 절반이 됩니다.\\n\\n충분한 병력을 지휘하는 경쟁자는 음모 대신 쿠데타를 일으킬 수 있습니다."
  },
  "concept_te_pent_up_prices_desc": {
   "en": "Pent-up Prices are the price rises that [concept_te_price_controls] have held back, as a percentage of all prices. Holding back 6 points of inflation for a year adds 6%.\\n\\nPent-up Prices come out later. Once controls stop, Pent-up Prices of 12% make prices rise 12 points faster at first, and about 4 points faster after a year. While controls last, only part of them comes out: at 40% Evasion, 40% of that.\\n\\nWhen more comes out than controls hold back, each point a year adds 1% [concept_tax_waste], makes investment by capitalists and shopkeepers 3% less efficient and makes the lower strata expect a better life. This counts up to 10 points.",
@@ -15988,8 +15988,8 @@
   "ko": "군부의 장교와 그 가족입니다. 시민권법이 복무를 기준으로 판단할 수 있도록 별도의 [concept_social_class]을 이룹니다."
  },
  "te_ops_army_bar_desc": {
-  "en": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
-  "ko": "$te_ops_army_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!",
+  "ko": "[concept_te_backing_army]: #v [GetPlayer.MakeScope.Var('te_ops_army').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_army_target')|0]#!(으)로 이동 중"
  },
  "te_ops_army_called_desc": {
   "en": "The generals saved our leader from a plot, and they expect to be consulted.",
@@ -16048,16 +16048,16 @@
   "ko": "지난 당 대회의 모든 대의원은 지도자의 집무실에서 직접 골랐습니다."
  },
  "te_ops_party_bar_desc": {
-  "en": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
-  "ko": "$te_ops_party_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!",
+  "ko": "[concept_te_backing_party]: #v [GetPlayer.MakeScope.Var('te_ops_party').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_party_target')|0]#!(으)로 이동 중"
  },
  "te_ops_personal_rule_desc": {
   "en": "The leader decides alone, and the party's committees sign what they are sent.",
   "ko": "지도자가 혼자 결정하고, 당의 위원회는 내려온 것에 서명합니다."
  },
  "te_ops_police_bar_desc": {
-  "en": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
-  "ko": "$te_ops_police_bar_name$: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!(으)로 이동 중"
+  "en": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, moving to #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!",
+  "ko": "[concept_te_backing_police]: #v [GetPlayer.MakeScope.Var('te_ops_police').GetValue|0]#!, #v [GetPlayer.MakeScope.ScriptValue('te_ops_police_target')|0]#!(으)로 이동 중"
  },
  "te_ops_purged": {
   "en": "The Apparatus Purged",
