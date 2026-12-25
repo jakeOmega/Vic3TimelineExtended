@@ -3,9 +3,10 @@
 # ============================================================================
 # A fifth group on building_space_program (extra_buildings.txt). Its methods
 # carry nothing: each is a ceiling on the mission group above it. Every
-# mission above Earth Orbit lists, in its unlocking_production_methods, the
-# ceilings that allow it (extra_pms.txt), so a building on the Moon Mission
-# ceiling can run Earth Orbit or the Moon Mission and nothing dearer.
+# mission lists, in its unlocking_production_methods, the one that allows it
+# and Any Mission (extra_pms.txt), so a building on the Moon Mission's limit
+# can run the Moon Mission and nothing else, dearer or cheaper (until
+# 2026-12-25 it could run Earth Orbit too, and the engine's AI stepped down).
 #
 # Why a group: a production method has no trigger of its own, and the only
 # per-building gate the engine checks for everyone, its own AI included, is
@@ -14,7 +15,7 @@
 # under which the engine's AI climbs to the dearest mission it is allowed;
 # the ceiling is what it is allowed. sr_ai_mission_budget_review
 # (sr_ai_mission_budget_effects.txt) sets it once a month for an AI country,
-# to the dearest mission its budget covers.
+# to the mission it puts the program on.
 #
 # Every method lists only itself (the self-reference ratchet, as the Grand
 # Monuments' dedications do), so none is ever available from the panel or to
