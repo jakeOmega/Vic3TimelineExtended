@@ -111,7 +111,9 @@ class ArmisticeTests(unittest.TestCase):
     def test_only_the_two_signers_trade_land(self):
         """An ally was never asked, so nothing of its own may change hands."""
         signing = EFFECTS[:EFFECTS.index("te_cfl_draw_line = {")]
-        self.assertNotIn("every_country", signing)
+        for name in re.findall(r"^(te_cfl_\w+) = \{", signing, re.M):
+            if "te_cfl_to" in _block(EFFECTS, name):
+                self.assertNotIn("every_country", _block(EFFECTS, name), name)
         self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_a HOLDER = scope:te_cfl_b \}")
         self.assertRegex(signing, r"te_cfl_mark_land = \{ OWNER = scope:te_cfl_b HOLDER = scope:te_cfl_a \}")
 
@@ -151,6 +153,11 @@ class ArmisticeTests(unittest.TestCase):
             self.assertIn("{ SIGNER = scope:te_cfl_a ENEMY = scope:te_cfl_b }", block)
             self.assertIn("{ SIGNER = scope:te_cfl_b ENEMY = scope:te_cfl_a }", block)
         self.assertIn("te_cfl.13 popup = yes", _block(EFFECTS, "te_cfl_ask_side"))
+
+    def test_allies_are_looked_for_among_all_countries(self):
+        """In a test game the engine's list of cobelligerents was empty beside a country that had been given an ally."""
+        for text in (TRIGGERS, EFFECTS):
+            self.assertNotRegex(text, r"(any|every)_cobelligerent_in_war\s*=")
 
     def test_no_veto_against_a_un_order(self):
         """Also one that comes while an ally thinks it over, or after an ally refused."""

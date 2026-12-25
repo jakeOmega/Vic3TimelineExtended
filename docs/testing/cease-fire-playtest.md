@@ -44,7 +44,17 @@ which skips the offer.
 - The AI offered none again. Neither game had more than one or two wars that lasted two years between the countries that began them, so
   a game from 1836 will say more about `te_cfl_w_base` than a third from 1946.
 
-In both games:
+**A third time, December 25, 2026.** Three armistices were staged again.
+
+- All three were signed the next day. Turkey and Bolivia had their truces extended in 1950 and 1951, and Syria's line was at Tension 84 after
+  112 months. The AI offered none.
+- Afghanistan's early break is the test script's own doing: it orders the break two months in. This time war followed by July 1947.
+- Chile had been put into the war on Bolivia's side with a war goal of its own, and wasn't asked. A day earlier the test script's own
+  `every_cobelligerent_in_war` found nobody beside Bolivia, so either Chile had made its own peace or that iterator misses a war that
+  script began. Allies are now looked for among all countries at war with the other signer, and each is logged as the offer is taken
+  (`TE_CFL ally`, with `must_agree` and why not).
+
+In all three games:
 
 - **Still untested**: the offer itself (the diplomatic action, its text and an AI's answer), allies that are asked, and the world war rule.
 
