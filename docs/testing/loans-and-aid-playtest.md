@@ -2,7 +2,7 @@
 
 The system is `docs/systems/mod_systems/loans_and_aid.md`. It is off (`te_ln_on`); a test build sets it to `always = yes`. 
 
-**Seen in a 1946 game to January 1956 (December 25, 2026):** six countries accepted one aid program in April 1951, and five stayed marked as aided until their four years ended; the sixth, North Korea, had lost its war by the next count in July. A staged loan from Sweden to Finland was paid down. The AI made one loan by itself, from Morocco to Tunisia, both French protectorates, so an AI subject no longer lends to others. The records stayed after the switch went off; they are cleared now, which is unplayed.
+**Seen in a 1946 game to January 1956 (December 25, 2026):** six countries accepted one aid program in April 1951, and five stayed marked as aided until their four years ended; the sixth, North Korea, had lost its war by the next count in July. A staged loan from Sweden to Finland was paid down. The AI made one loan by itself, from Morocco to Tunisia, both French protectorates, so an AI subject no longer lends to others. The records stayed after the switch went off; they are cleared now, and the second game left none.
 
 **And in a second one (December 25, 2026):** the AI made no loan in ten years. America announced one program in March 1954; ten countries accepted, and only Britain, Iceland and China, the first three, got their treaty (`te_ln_aid_treaty` OK for Britain, no treaty error). America's influence was near nothing that winter, so the cost of 10 a treaty is the likely cause. The article now costs none, countries the engine would refuse aren't asked, and a refusal is logged. Unplayed.
 
