@@ -38,6 +38,10 @@ What the twenty-fifth plays first:
 | Israel had 3 battalions in its war and lost it: of the 12 barracks it opens with, 3 went with the land given to Transjordan the same day, and the AI closed 6 within two months, since vanilla has it want 2 or 3 in so small a country (24th) | The land goes first, the AI wants 12 for six years (`te_ai_army_floor`, read by the main mod), and the gifts from abroad pay for them. Check `late_start_israel`; the `Palestine month=` lines count the manned battalions |
 | The main mod's review of colonies freed West Germany in June 1949, 24 days after it became a protectorate: no alliance, -62 with America, and none of the events of 1954 (24th) | It is independent from its first day, under the Occupation Statute and guaranteed by America, Britain and France, who may station troops there (`te_ls_statute_begins`). It opens on better terms with all three. Look for `West Germany sovereign` in 1955 |
 | Shared states got their farmland from an effect of ours | The main mod gives it to them (PR 3050): `late_start_split_land` and `arable_shared_region` should both be OK |
+| Britain's treaty with Portugal was gone by the first save, and the Soviet one with Mongolia by 1948 (24th) | Dated 1943 instead of 1373, and binding for twenty years instead of ten. `late_start_treaties` counts all 66 treaties in the first month |
+| Romania, Bulgaria, Hungary and Albania had no claim on Moscow, nor Greece, Norway, Denmark, Italy, Iran or Austria on anybody (24th) | Fourteen guarantees (`data/ties/commitments.csv`). `TE_LATE_START commitments` lines with each census say how many stand, and `tie gone` lines which don't. Watch for a great power in a war over one of them, and America's spare influence: 243 at the end of 1947, and its guarantees cost 50 each, 200 at the start, 100 more with the Truman Doctrine and 50 for West Germany |
+| Iraq joined the Commonwealth in March 1946 and Greece in January 1947 (24th) | Leverage from pacts and guarantees is canceled for the years before NATO (`te_late_start_no_strings`) |
+| Moscow was bound to defend Yugoslavia after their break (24th) | It renounces the pact in te_ecw.42, with a truce of six years |
 
 Still open after the twenty-fourth:
 
@@ -66,6 +70,7 @@ Each prints one `TE_SELF_CHECK OK` or `BROKEN` line to `debug.log`.
 | `late_start_people` | US and Indian population | `common/history/pops` |
 | `late_start_buildings` | American states with engine factories | `common/history/buildings` |
 | `late_start_month` | The first month passed | The crash log |
+| `late_start_treaties` | On about January 15, every treaty of `common/history/treaties/` stands, by country pair and article | The `TE_LATE_START tie gone` lines name them. A guarantee gone at once was refused for the giver's rank or interest in the region, or dropped by its AI: create it again with `te_late_start_give_guarantee` in the first month, or drop its row |
 | `late_start_cabinets` | On January 28, the Soviet AI governs with the cabinet of `data/nations/`, put back on January 11 after the engine formed another | `te_late_start_seat_cabinets`: the list `te_late_start_cabinet` set in history is empty, or the AI changed it again within 17 days |
 | `late_start_parties` | On January 28, the trade unions of Britain, the United States and France are in Labour, the Democrats and the Communists | `te_late_start_join_party`: vanilla never uses `add_ig_to_party`. If it does nothing, the groups still sort themselves out at the first election campaign |
 | `late_start_literacy` | The tables' literacy, which the game replaces as a new game starts, was put back (Americans 96%, Ethiopians 3%) | Empty skilled jobs everywhere; set it in the first monthly pulse instead |
@@ -122,6 +127,10 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
 - **Countries without a coast.** They import the ships their trade centers need. In the twelfth game Austria, Hungary,
   Czechoslovakia, Bolivia and Paraguay did; in the eleventh, with a tenth of the need, one shipment was more than they
   used, so they bought none and lost three quarters of their trade. Don't cut the need again.
+  In the twenty-fourth Switzerland still bought too few: 16 of the 57 its center used, at 1.7 to 1.85 times the base price
+  from 1948 on, so freight took nearly all a level earned and 6 of 15 levels had staff. A French goods transfer of 60 a week
+  (`te_late_start_treaty_swiss_fleet`) makes up the rest since. The census should show Swiss merchant marine below 1.3 times
+  the base price; if it stays above 1.6, the treaty is frozen or gone.
 - **Incomes in the long games.** The mean distance from the real income against the US was .25 in February 1946, .31 in July
   1947, .35 in January 1950 and .42 in February 1952 (the sixteenth game). The world may diverge; the first two years shouldn't.
 - **Trade centers that empty.** Between 5 and 16 of them a game lose nearly their whole staff within a week or so, London's in
@@ -132,6 +141,9 @@ was the engine's rate times 4, up to a fifth too high; it now divides by the mai
   points, and the center's jobs stood open afterwards. There `te_late_start_trade_clerks` was worth 50 points: 11 centers emptied,
   as often as before (1.1% of the well-staffed months against 1.2%), though on average they were 90% staffed against 83%. It is
   worth about 200 since. In the sixteenth none emptied to August 1947, against 6 to 17 a game before, and 4 in six years.
+  In the twenty-fourth Finland's went slowly, from 14 staffed levels in 1948 to 10 in 1951 and 3 in 1953: it paid a clerk 0.66 a
+  year against the town's 4.03. Its paper exports went with it, and the biggest paper mill fell back to its simplest method.
+  The bonus is worth about 500 since, and lasts 20 years. Finland's 17 levels should be over half staffed in 1951 and 1955.
 - **The Eastern bloc.** In the eleventh to thirteenth games the USSR expelled Poland by May 1946 and Mongolia in April, with
   the bloc's cohesion about 40. `te_late_start_red_army` added 25 at first, and in the fourteenth cohesion stayed
   between 54 and 69 and both stayed. Albania was expelled all the same on April 7 and Romania left on April 22: they began

@@ -61,12 +61,14 @@ te_late_start_few_shops = {
 	state_urbanization_per_level_add = 100
 }
 
-# On every trade center for the first ten years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
+# On every trade center for its first 20 years (te_late_start_keep_trade_clerks). Each 1.0 is about 100
 # points of a pop's satisfaction with the job. In the fifteenth test game 0.5 raised a clerk's by 50 and wasn't enough:
-# where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160
+# where a center emptied, the city's shops and offices beat it by 60 to 320, mostly 60 to 160. With 2 it was enough at first,
+# but Finland's center went from 14 staffed levels in 1948 to 3 in 1953: at 0.66 a year against the town's 4.03 clerks left it,
+# and a building over half staffed doesn't raise its pay. 5 is what the main mod gives crews that must be hired
 te_late_start_trade_clerks = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
-	building_job_attractiveness_mult = 2
+	building_job_attractiveness_mult = 5
 }
 
 # On Israel for its first ten years. American Jews' campaigns sent it 147, 102, 87 and 79 million dollars from 1948 to 1951
@@ -85,6 +87,14 @@ te_late_start_gifts_from_abroad = {
 te_late_start_statute = {
 	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
 	country_cannot_decrease_autonomy_bool = yes
+}
+
+# From data/ties/commitments.csv (zz_te_late_start_ties.txt). A pact or guarantee gives the stronger side's bloc 300
+# leverage on the country, and in the twenty-fourth test game Iraq was in the Commonwealth by March 1946 and Greece a year
+# later. It ends before NATO is founded for those NATO asks
+te_late_start_no_strings = {
+	icon = gfx/interface/icons/timed_modifier_icons/modifier_documents_positive.dds
+	country_leverage_resistance_add = 300
 }
 
 # On both Germanys for 20 years, and on whatever they become. The four powers kept their rights over Germany as a whole and
