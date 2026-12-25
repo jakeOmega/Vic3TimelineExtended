@@ -3170,6 +3170,10 @@ te_late_start_log_laws = {
 			limit = { NOT = { has_law_or_variant = law_type:law_fiat_currency } }
 			debug_log = "TE_LATE_START law lost PHI law_fiat_currency"
 		}
+		if = {
+			limit = { NOT = { has_law_or_variant = law_type:law_pro_labor_ministry_of_labor } }
+			debug_log = "TE_LATE_START law lost PHI law_pro_labor_ministry_of_labor"
+		}
 	}
 	c:PNM ?= {
 		if = {
