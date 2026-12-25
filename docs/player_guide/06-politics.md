@@ -254,21 +254,6 @@ organize, a foreign power demanding an execution, a labor law struck down under
 Judicial Supremacy, an election voided, a new regime asking its courts to call
 it lawful, and two paths out of Religious Courts toward Statutory Courts.
 
-Seventeen more landmark cases are decided by the court, not by you: a union sued
-for its strike's losses, bonds that promised gold, separate schools, a duty to
-cut emissions, a sentence passed by a sealed model, a death under a driverless
-car, the robot tax. They come under Statutory
-Courts, Constitutional Review, Judicial Supremacy and Algorithmic Jurisprudence
-once Judicial Independence is 30, about one a decade. When one is filed you
-argue for the claim, argue against it, stay out, or, where the claim is against
-the state, lean on the judges. The court rules a year later by its lean, with no
-luck involved. The Landmark Cases section of the National Politics tab shows the
-lean and what makes it. A ruling is a precedent for 20 years, with effects of its
-own, or until its subject is gone: repealing segregation ends a precedent on
-separate schools. You can answer an unwelcome ruling with a statute, which costs
-authority, though not a claim upheld against the state by a court that strikes
-down laws. A court that strikes down laws can also be defied or packed.
-
 ### Who builds frontier AI
 
 Every country holds No Frontier AI Policy until it researches AI Agents, and
@@ -296,88 +281,6 @@ country, up to 300 from all the countries that hold it, so it helps the world
 catch up on what you and the other leaders have researched. The Industrialists
 back Private Labs, the Armed Forces State Monopoly and the Intelligentsia Open
 Weights; most other interest groups prefer National Licensing.
-
-### The frontier AI race
-
-From AI Agents (era 11) every country has a Frontier AI Race journal entry
-with three bars from 0 to 100. Capability is what your best AI system can do.
-Control is how well your people understand it and can stop it. Public Alarm is
-how worried your people are. Capability less control is the control gap, and
-the gap is the danger.
-
-Both bars rise each month, faster with more Software Industry levels compared
-with the country that has the most, and faster for a country behind the leader.
-Control stops rising once it is 5 above capability, so you can't secure a system
-you haven't built. Capability stops at 40 until you research Artificial General
-Intelligence. You set the pace with one of four postures, and can change it at
-any time:
-
-| Posture | Capability effort | Control effort | When to use it |
-|---|---|---|---|
-| Race | 100% | 25% | A rival is about to get there first, and you accept the risk |
-| Balanced | 75% | 50% | The default. Safe under a law that favors control |
-| Safety First | 55% | 100% | The gap is past 25, or your law favors speed |
-| Pause | 0 | 100% | The gap is near 45, or you wait at 100 to activate safely |
-
-The law matters as much. Private Labs adds 20% to capability and takes 25% from
-control, and State Monopoly adds 10% and takes 10%. National Licensing adds 10%
-to control, International Oversight adds 40% to control and takes 15% from
-capability, and Open Weights adds 5% and 20%, but lets everyone catch up with
-you twice as fast while you lead the world.
-
-Capability brings up to +10% production and military research speed and +5%
-prestige. A major power 10 or more points behind the best major power loses
-approval with the Armed Forces and the Industrialists. A gap over 10 raises
-alarm, which costs approval with the Trade Unions and the Intelligentsia. Alarm
-falls faster under Safety First and Pause.
-
-| Control gap | What it brings |
-|---|---|
-| Under 10 | No danger |
-| 10 to 30 | Incidents from capability 20. Study one (6 capability lost), repair it (money and alarm), or say nothing and risk that it comes out |
-| 30 to 45 | A first warning from your evaluators. Activating a superintelligence is a coin toss or worse |
-| 45 and over | A second warning. From capability 70, and six months after that warning at the earliest, you can lose control in any month |
-
-At capability 100 your laboratories have a superintelligence, which stays
-switched off until you activate it. The entry shows the chance that it stays
-under control: 100% at a gap of 10 or less, 75% at 20, 50% at 30, none at 50.
-Waiting under Pause until the chance is 100% costs only time, unless a rival is
-close. If it stays under control you choose its purpose for good:
-
-| Purpose | For you | For others |
-|---|---|---|
-| Shared with the World | +15% research speed, +15% prestige, +5 diplomatic reputation | Every other country with AI Agents gains up to 20 control and 10% research speed for ten years |
-| A National Advantage | +25% research speed, +25% more for military research, +25% prestige | You gain 25 infamy and lose 30 relations with each great power; those without a superintelligence feel fully behind for fifteen years |
-| Public Service | +15% research speed, +1 standard of living, +10% bureaucracy | Nothing |
-
-The first country to do it also gains 10% prestige for twenty years.
-
-A failed activation, or a gap left critical, ends in a loss of control. The
-system spreads from 30 to 60 at the start, and faster in an automated economy.
-It costs tax collection, authority and stability as it spreads. You answer it
-in one of three ways, and each button shows the change it brings each month:
-
-- Contain Quietly costs nothing and works only with high control and little
-  automation.
-- Call for Help costs 5% prestige while it lasts. Countries with control of 40
-  or more are asked for engineers once a year, and up to six can help.
-- Shut It Down costs 15% throughput and 10% bureaucracy while it lasts, and
-  always works, within two years at worst.
-
-At 0 the crisis is over: capability is halved, control rises and the damage to
-research and prestige lasts five years. At 100 the system runs your offices,
-which costs 20% prestige, 15 legitimacy and 15% research speed until you bring
-it back to 0. You never lose land or the game to it.
-
-A loss of control abroad raises your control by up to 10 and your alarm by 20.
-A large one also lowers throughput in all your buildings, by more the more of
-your industry is automated, until your own control reaches 60. An AI Safety Accord, a [treaty article](09-diplomacy.md),
-slows both signatories' capability by 10% and speeds their control by 25%, and
-closes Race to both until six months after it ends. Industrial Espionage against
-a more capable country speeds your capability, never your control. The AI turns
-to Safety First at a gap of 25, races when it is a major power far behind or a
-leader under Private Labs or State Monopoly, and shuts down a crisis that a call
-for help can't end.
 
 ### The rules of war
 
@@ -1141,43 +1044,6 @@ at most), and each fires at most once every 20 years. Most options shift
 momentum between the governing and opposition parties or trade loyalists,
 radicals or a temporary modifier. Your laws, such as an unregulated internet or
 strong privacy rights, decide which option the AI favors.
-
-## The Legislature
-
-A country with elections has a chamber. Ten days after each election its seats
-are shared out among the interest groups by their clout, and they stay as they
-are until the next one unless members cross the floor. A bigger population has a bigger chamber, from 40 to
-750 seats. Groups in no party win half as many seats, and under First Past the
-Post the groups of the largest party win 25% more. The Legislature card in the
-National Politics tab shows it all.
-
-While a law is being enacted, each group's members lean for or against it.
-Their view of the law matters most, then whether they are in government, how
-much they approve of it and what the rest of their party thinks. The chamber
-changes the law's chance to pass by how far it stands from the country, up to
-15 percentage points either way. A chamber that matches the country changes
-nothing.
-
-You can work the vote (once per law, or once per group for a deal):
-
-- **Whip the Vote** moves your government's members toward the law. It costs
-  authority while the law is debated, and the government groups that dislike
-  the law approve of you less for three years.
-- **Strike a Deal** wins over one group that is undecided or opposed. It costs
-  money, more for each further deal on the same law, and makes that group
-  stronger for five years.
-- **Question of Confidence** stakes the government on the law. You gain
-  legitimacy if it passes, more the less likely it was. If it fails you lose at
-  least 15 legitimacy and an election follows.
-
-**Dissolve the Chamber** calls an election in six months. It costs 20
-legitimacy just after a count and falls to 2 after three years, so it pays when
-your government has gained clout since the last vote. Under Presidential
-Republic it costs 50% more, and a Question of Confidence moves fewer votes.
-
-A government with under 40% of the seats can face a motion of no confidence.
-Unhappy members can cross the floor to the opposition, and opponents of a law
-can talk it to a standstill.
 
 ## Heir Education
 

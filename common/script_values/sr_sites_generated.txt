@@ -106,6 +106,13 @@ sr_total_global_colonies = {
 sr_sites_world_count = {
 	value = 40
 	if = { limit = { te_solar_expansion_on = yes } add = 5 }
+	else = {
+		if = { limit = { has_global_variable = sr_colony_caloris } add = 1 }
+		if = { limit = { has_global_variable = sr_colony_rachmaninoff } add = 1 }
+		if = { limit = { has_global_variable = sr_colony_maat_mons } add = 1 }
+		if = { limit = { has_global_variable = sr_colony_maxwell_montes } add = 1 }
+		if = { limit = { has_global_variable = sr_colony_kraken_mare } add = 1 }
+	}
 }
 
 # Each world's index (gen_solar_sites.SITES), for sr_site_by_key: a call that has only

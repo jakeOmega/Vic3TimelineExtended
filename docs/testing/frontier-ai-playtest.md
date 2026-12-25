@@ -1,6 +1,6 @@
 # The Frontier AI Race: play-test
 
-The race for a controllable superintelligence (`docs/systems/mod_systems/frontier_ai.md`). On since 2026-12-24, behind the Frontier AI Race rule. Test it in a save with AI Agents or a game moved there by console. Ordinary play covers the rest.
+The race for a controllable superintelligence (`docs/systems/mod_systems/frontier_ai.md`). Switched off for the next release (2026-12-25), so set it to `always = yes` on a scratch copy to test (`te_fai_on`). Test it in a save with AI Agents or a game moved there by console. Ordinary play covers the rest.
 
 ## Look for
 
@@ -12,7 +12,7 @@ The race for a controllable superintelligence (`docs/systems/mod_systems/frontie
 | 4 | Computer countries sign accords, and not all of them | The same run: count treaties with an AI Safety Accord | None in ten years, or nearly every pair |
 | 5 | Leaving an accord keeps Race closed | Sign one, withdraw, press Race in the next six months | Race can be pressed, or stays closed after seven |
 | 6 | A revolution's winner keeps the figures | Let one win in a country with a program | Capability, control or a superintelligence's use is reset |
-| 7 | Switching off cleans up | Disable the rule in a running game | The entry or a `te_fai_*` variable is left after a month |
+| 7 | Switching off cleans up | Load a running game with `te_fai_on` off (or its rule disabled, once that is back) | The entry or a `te_fai_*` variable is left after a month |
 | 8 | Espionage counts | Run Industrial Espionage to its second phase against a leader | `te_fai_spy_lead` is missing on us, or stays after the operation ends |
 
 ## Numbers to judge

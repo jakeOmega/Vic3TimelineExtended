@@ -5536,12 +5536,12 @@
   "zh": "#header 完整度#!\\n殖民地的[concept_sr_integrity]，范围为 #v 0#! 至 #v 100%#!。降至 #v 0#! 时，敌方可以夺取或摧毁它。"
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "zh": "#header 防御设施#!\\n据点的防御设施等级。每级会对逼近的敌方[concept_sr_space_fleet]打出 #v 15#! 点强度、系数为 #v 1.5#! 的火力，并按[concept_sr_integrity]折算。每级都让殖民地更难被消耗殆尽。在月球和火星上，防御设施也会保卫我们在该处的其他殖民地：对这些殖民地，它们以全额强度开火，并按遭到攻击的殖民地的完整度折算，而削弱该殖民地被消耗速度的效果减半。"
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球、水星、金星、火星和土卫六上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每20,000人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "zh": "#header 海军陆战队#!\\n守卫该据点的我方[concept_sr_marines]：驻在此处的，以及在月球和火星上驻在我们其他殖民地的。敌方要夺取据点，所需兵力必须超过这些陆战队与据点民兵之和的1.5倍（每2万人一个营，至少一个营）。攻击会杀伤相当于该总数一半的敌方陆战队。据点一旦陷落，这些陆战队全部损失。"
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -6716,8 +6716,8 @@
   "zh": "出发"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "zh": "持有者在同一天体上的其他殖民地也计入在内。"
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "zh": "在月球和火星上，持有者在当地的其他殖民地也计入在内。"
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7580,8 +7580,8 @@
   "zh": "登船"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球、水星、金星、火星和土卫六上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "zh": "“登陆”最多把舰上所述数量的陆战队放在殖民地，作为其驻军；“登舰”最多把我方在该处所述数量的陆战队接回舰上，数量以舰队的容纳空间为限。在月球和火星上，我们某处殖民地的陆战队会保卫我们在该处的所有殖民地；在其他任何地方，只保卫它们所在的殖民地。"
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7720,8 +7720,8 @@
   "zh": "#header 文化中心#!\\n剧院、广播以及殖民地自己的节庆：每级满员 #v +3%#! 文化吸引力和 #v +1%#! 威望，并且每级满员为该殖民地增加 #v +1#! 点[concept_sr_resort_draw]，来吸引前来观赏的游客。"
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级需要 #v 1,000#! [concept_sr_space_personnel]。"
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "zh": "#header 防御设施#!\\n防御设施对逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球和火星上，它们也保卫我们在该天体上的其他殖民地。木星、土星、天王星或海王星的每颗卫星只由自己的防御设施守卫，尽管轨道船坞的[concept_sr_yard_reach]覆盖其行星的所有卫星。在“简易殖民”下，防御设施不起作用。防御设施是一种[concept_sr_module]，需要乘员。每级还需要 #v 1,000#! [concept_sr_space_personnel]。"
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8832,8 +8832,8 @@
   "zh": "#header 深空探测器#!\\n#bold 如果我们是第一个完成此事的国家：#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold 如果另一强国抢先：#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部45处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "zh": "#header 太阳系殖民#!\\n每建立一处殖民地，就会为此日志条目永久增加该据点自身的修正，且一处据点只能被宣称一次。当全部40处都被宣称后，计划将授予：\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 登月竞赛#!\\n旧的月球基地里程碑的奖励，即各据点之间唯一的竞赛，归于由我们自己的舰队建立的第一处月球殖民地。\\n#bold 如果这是任何国家建立的第一处：#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 如果另一国家的先建成：#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",

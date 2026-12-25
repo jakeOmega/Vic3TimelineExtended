@@ -20991,6 +20991,10 @@
   "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "zh": "正在逐步停止，剩余年数：#v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
+ "gw_aerosol_treaties_on_tt": {
+  "en": "Treaties can govern Aerosol Injection",
+  "zh": "条约可以约束气溶胶注入"
+ },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
   "zh": "逐步停止"
@@ -28652,8 +28656,8 @@
   "zh": "殖民地的自治度下降#v 30#!，此后每月再下降#v 0.4#!。只要特许状仍然有效，其各项专业分工对我们按#v 80%#!的效率运作。"
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
-  "zh": "在完整殖民下，驻军指一年内由舰队登陆的#v 2#!个海军陆战营。在月球、水星、金星、火星和土卫六，我们在当地任一殖民地的驻军均计入。若无人登陆，该命令即告失效。"
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
+  "zh": "在完整殖民下，驻军指一年内由舰队登陆的#v 2#!个海军陆战营。在月球和火星，我们在当地任一殖民地的驻军均计入。若无人登陆，该命令即告失效。"
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -28880,8 +28884,8 @@
   "zh": "静海登陆"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
-  "zh": "我们选择开拓仍然空闲的地点（$te_decision_resume_solar_colonization$）"
+  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
+  "zh": "在其他所有地点都已被占据的情况下，我们选择现在就开拓月球（$te_decision_resume_solar_colonization$）"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -29976,8 +29980,8 @@
   "zh": "打开海军陆战队界面，选择舰队的海军陆战队在我方此处的哪个殖民地登陆，以及登陆多少。"
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
-  "zh": "最多相当于舰上海军陆战队人数的部队在此殖民地登陆，作为其驻军。每个营都会使殖民地更难被夺取；在月球、水星、金星、火星和土卫六，则使我方在当地的每处殖民地都更难被夺取。"
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
+  "zh": "最多相当于舰上海军陆战队人数的部队在此殖民地登陆，作为其驻军。每个营都会使殖民地更难被夺取；在月球和火星，则使我方在当地的每处殖民地都更难被夺取。"
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -30592,8 +30596,8 @@
   "zh": "排入文化中心：每个已配员等级在该殖民地提供#v +3%#!文化吸引力、#v +1%#!威望和#v +1#!点[concept_sr_resort_draw]。"
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
-  "zh": "排入防御设施（仅限完整殖民）。防御设施会向逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球、水星、金星、火星和土卫六上，它们还会保卫我们在该星球上的其他殖民地。"
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
+  "zh": "排入防御设施（仅限完整殖民）。防御设施会向逼近殖民地的敌方[concept_sr_space_fleet]开火，并使殖民地更难被消耗殆尽。在月球和火星上，它们还会保卫我们在该星球上的其他殖民地。"
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -36032,8 +36036,8 @@
   "zh": "恢复$je_space_race_solar_colonization$"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
-  "zh": "太阳系的竞赛已经结束，但仍有几处地点空闲。如今是否前往定居成了一个选择，我们的航天机构建议这样做：我们的殖民计划将一直运行，直至这些地点全部被占据。"
+  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
+  "zh": "月球以外的所有地点都已被占据，而月球上的地点仍然空着。如今是否前往定居成了一个选择，我们的航天机构建议这样做：我们的殖民计划将针对月球运行，直至月球殖民地满员。"
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -36148,8 +36152,8 @@
   "zh": "与债权人开启谈判，由我们选择核销多少债务，或中止谈判。谈判#b 一年#!内不能重新开启。"
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居仍然空闲的地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。此类地点全部被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "zh": "我们的$je_space_race_solar_colonization$计划将运行以定居月球上的空闲地点。其资金与方式需要付费，且计划运行期间，#b $sr_commercial_space_dividend$#!会暂停，我们任何一项计划运行时都是如此。月球上的所有地点都被占据后，计划会自行停止。已经完成的计划仍保有#b $sr_solar_system_trade$#!。"
  },
  "te_declare_non_alignment": {
   "en": "Declare Non-Alignment",

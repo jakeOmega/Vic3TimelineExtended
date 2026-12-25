@@ -5532,12 +5532,12 @@
   "ko": "#header 내구도#!\\n식민지의 [concept_sr_integrity]로, #v 0#!에서 #v 100%#!까지입니다. #v 0#!이 되면 적이 점령하거나 파괴할 수 있습니다."
  },
  "je_space_race_widget_def_level_tt": {
-  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
-  "ko": "#header 방어 시설#!\\n부지의 방어 시설 레벨입니다. 레벨마다 접근하는 적 [concept_sr_space_fleet]에 전력 #v 15#!, 계수 #v 1.5#!의 포격을 가하며, [concept_sr_integrity]에 비례합니다. 레벨이 높을수록 식민지를 마모시키기가 어려워집니다. 달, 수성, 금성, 화성, 타이탄에서는 방어 시설이 그곳의 다른 식민지도 방어합니다. 이때 방어 시설은 전력으로 포격하며, 공격받는 식민지의 내구도에 비례합니다. 해당 식민지의 마모 저항에 대한 효과는 절반이 됩니다."
+  "en": "#header Defenses#!\\nThe site's Defenses levels. Each level fires #v 15#! strength at factor #v 1.5#! on enemy [concept_sr_space_fleet]s closing in, scaled by [concept_sr_integrity]. Each level makes the colony harder to wear down. On the Moon and Mars, Defenses also defend our other colonies there. For those colonies, they fire at full strength, scaled by the integrity of the colony under attack. Their effect on how hard that colony is to wear down is halved.",
+  "ko": "#header 방어 시설#!\\n부지의 방어 시설 레벨입니다. 레벨마다 접근하는 적 [concept_sr_space_fleet]에 전력 #v 15#!, 계수 #v 1.5#!의 포격을 가하며, [concept_sr_integrity]에 비례합니다. 레벨이 높을수록 식민지를 마모시키기가 어려워집니다. 달과 화성에서는 방어 시설이 그곳의 다른 식민지도 방어합니다. 이때 방어 시설은 전력으로 포격하며, 공격받는 식민지의 내구도에 비례합니다. 해당 식민지의 마모 저항에 대한 효과는 절반이 됩니다."
  },
  "je_space_race_widget_def_marines_tt": {
-  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon, Mercury, Venus, Mars and Titan, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, they are all lost.",
-  "ko": "#header 해병#!\\n부지를 지키는 우리 [concept_sr_marines]입니다. 해당 부지의 병력과, 달, 수성, 금성, 화성, 타이탄에서는 그곳 다른 식민지의 병력이 포함됩니다. 적이 부지를 점령하려면 이 해병과 부지의 민병대(인구 20,000명당 1개 대대, 최소 1개)를 합친 것의 1.5배가 넘는 병력이 필요합니다. 강습 시 그 합계의 절반에 해당하는 적 해병이 사망합니다. 부지가 함락되면 이 해병은 모두 잃습니다."
+  "en": "#header Marines#!\\nOur [concept_sr_marines] defending the site: those at it and, on the Moon and Mars, at our other colonies there. To seize it, an enemy needs over 1.5 times these and its militia together (a battalion for every 20,000 people, at least one). The assault kills enemy marines equal to half that total. If the site falls, all these marines are lost.",
+  "ko": "#header 해병#!\\n부지를 지키는 우리 [concept_sr_marines]입니다. 해당 부지의 병력과, 달과 화성에서는 그곳 다른 식민지의 병력이 포함됩니다. 적이 부지를 점령하려면 이 해병과 부지의 민병대(인구 20,000명당 1개 대대, 최소 1개)를 합친 것의 1.5배가 넘는 병력이 필요합니다. 강습 시 그 합계의 절반에 해당하는 적 해병이 사망합니다. 부지가 함락되면 이 해병은 모두 잃습니다."
  },
  "je_space_race_widget_def_marines_tt_mars": {
   "en": "$je_space_race_widget_def_marines_tt$\\n\\n$je_space_race_widget_world_people_mars$\\nHolding all our colonies there by force at #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_aut_break_level')|0]#! [concept_sr_colony_autonomy] would take #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_world_hold_need_mars')|1]#! battalions: one for every #v [JournalEntry.GetCountry.MakeScope.ScriptValue('sr_hold_people_per_battalion')|D0]#! people.",
@@ -6712,8 +6712,8 @@
   "ko": "출발"
  },
  "je_space_race_widget_fl_intel_shared": {
-  "en": "The holder's other colonies on the same world count too.",
-  "ko": "같은 천체에 있는 보유국의 다른 식민지도 포함됩니다."
+  "en": "On the Moon and Mars, the holder's other colonies there count too.",
+  "ko": "달과 화성에서는 해당 천체에 있는 보유국의 다른 식민지도 포함됩니다."
  },
  "je_space_race_widget_fl_land": {
   "en": "Land",
@@ -7576,8 +7576,8 @@
   "ko": "승선"
  },
  "je_space_race_widget_ld_intro": {
-  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon, Mercury, Venus, Mars and Titan, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
-  "ko": "'상륙'은 탑승한 해병을 지정한 수까지 식민지에 내려 주둔군으로 삼습니다. '탑승'은 그곳의 우리 해병을 지정한 수까지, 함대에 자리가 있는 만큼 다시 태웁니다. 달, 수성, 금성, 화성, 타이탄에서는 우리 식민지 한 곳의 해병이 그곳의 우리 식민지 전부를 지키며, 다른 곳에서는 주둔한 식민지만 지킵니다."
+  "en": "Land puts up to the amount of the marines aboard at a colony, as its garrison; Embark takes up to the amount of ours there back aboard, as many as the fleet has room for. On the Moon and Mars, marines at one of our colonies defend all of ours there; anywhere else, only the colony they stand at.",
+  "ko": "'상륙'은 탑승한 해병을 지정한 수까지 식민지에 내려 주둔군으로 삼습니다. '탑승'은 그곳의 우리 해병을 지정한 수까지, 함대에 자리가 있는 만큼 다시 태웁니다. 달과 화성에서는 우리 식민지 한 곳의 해병이 그곳의 우리 식민지 전부를 지키며, 다른 곳에서는 주둔한 식민지만 지킵니다."
  },
  "je_space_race_widget_ld_title": {
   "en": "Marines",
@@ -7716,8 +7716,8 @@
   "ko": "#header 문화 센터#!\\n극장, 방송, 식민지 고유의 축제입니다. 직원이 배치된 레벨당 문화적 흡인력 #v +3%#!와 위신 #v +1%#!를 제공하고, 직원이 배치된 레벨마다 이를 보러 오는 손님을 위해 식민지의 [concept_sr_resort_draw]에 #v +1#!포인트를 더합니다."
  },
  "je_space_race_widget_mod_def_tt": {
-  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level needs #v 1,000#! [concept_sr_space_personnel].",
-  "ko": "#header 방어 시설#!\\n방어 시설은 식민지로 접근하는 적 [concept_sr_space_fleet]를 포격하고, 식민지를 쉽게 무너뜨리지 못하게 합니다. 달, 수성, 금성, 화성, 타이탄에서는 해당 천체의 다른 우리 식민지도 방어합니다. 목성, 토성, 천왕성, 해왕성의 각 위성은 궤도 조선소의 [concept_sr_yard_reach]가 행성의 모든 위성에 미치더라도 자체 방어 시설만으로 방어됩니다. 간소한 식민지에서는 방어 시설이 아무 효과가 없습니다. 방어 시설은 [concept_sr_module]이며 승무원이 필요합니다. 각 레벨에는 [concept_sr_space_personnel] #v 1,000#!명이 필요합니다."
+  "en": "#header Defenses#!\\nDefenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world. Each moon of Jupiter, Saturn, Uranus or Neptune is defended by its own alone, even though an Orbital Yard's [concept_sr_yard_reach] spans all of its planet's moons. Under Simple Colonies, Defenses do nothing. Defenses are a [concept_sr_module] and need a crew. Each level also needs #v 1,000#! [concept_sr_space_personnel].",
+  "ko": "#header 방어 시설#!\\n방어 시설은 식민지로 접근하는 적 [concept_sr_space_fleet]를 포격하고, 식민지를 쉽게 무너뜨리지 못하게 합니다. 달과 화성에서는 해당 천체의 다른 우리 식민지도 방어합니다. 목성, 토성, 천왕성, 해왕성의 각 위성은 궤도 조선소의 [concept_sr_yard_reach]가 행성의 모든 위성에 미치더라도 자체 방어 시설만으로 방어됩니다. 간소한 식민지에서는 방어 시설이 아무 효과가 없습니다. 방어 시설은 [concept_sr_module]이며 승무원이 필요합니다. 각 레벨에는 [concept_sr_space_personnel]도 #v 1,000#!명 필요합니다."
  },
  "je_space_race_widget_mod_dismantling_tt": {
   "en": "#header Coming Down#!\\nLevels of this module are being taken down. They come down together when the months shown run out, and they work until then. A blockade holds the work where it is. Losing the colony, or its occupation, ends the work. While Habitats come down, the colony takes in no more people than the room it will have.",
@@ -8828,8 +8828,8 @@
   "ko": "#header 심우주 탐사선#!\\n#bold 우리가 최초로 달성하면:#!\\n[GetStaticModifier('sr_first_probe').GetDesc]\\n#bold 다른 열강이 먼저 달성하면:#!\\n[GetStaticModifier('sr_probe').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization": {
-  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 45 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
-  "ko": "#header 태양계 식민화#!\\n식민지를 건설할 때마다 해당 부지 고유의 변화 요인이 이 일지 항목에 영구히 추가되며, 부지는 한 번만 선점할 수 있습니다. 45곳이 모두 선점되면 계획이 다음을 부여합니다:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 달 경쟁#!\\n예전 달 기지 단계 목표의 포상은 부지 중 유일한 경쟁이며, 우리 선단이 처음 건설한 달 식민지에 따라옵니다.\\n#bold 어느 국가보다 먼저 건설하면:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 다른 국가가 먼저 건설했다면:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
+  "en": "#header Solar System Colonization#!\\nEach colony founded adds its site's own modifier to this journal entry for good, and a site can be claimed only once. When all 40 are claimed, the program grants:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold The race to the Moon#!\\nThe old Moon Base milestone's prize, the one race among the sites, goes with our first lunar colony founded by our own fleet.\\n#bold If it is the first any nation founds:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold If another nation's came first:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]",
+  "ko": "#header 태양계 식민화#!\\n식민지를 건설할 때마다 해당 부지 고유의 변화 요인이 이 일지 항목에 영구히 추가되며, 부지는 한 번만 선점할 수 있습니다. 40곳이 모두 선점되면 계획이 다음을 부여합니다:\\n[GetStaticModifier('sr_solar_system_trade').GetDesc]\\n#bold 달 경쟁#!\\n예전 달 기지 단계 목표의 포상은 부지 중 유일한 경쟁이며, 우리 선단이 처음 건설한 달 식민지에 따라옵니다.\\n#bold 어느 국가보다 먼저 건설하면:#!\\n[GetStaticModifier('sr_first_moon_base').GetDesc]\\n#bold 다른 국가가 먼저 건설했다면:#!\\n[GetStaticModifier('sr_moon_base').GetDesc]"
  },
  "je_space_race_widget_reward_solar_colonization_full": {
   "en": "#header Colony Ships#!\\nOur colony ships at Earth, less any setback debt, toward the next colony.\\n\\n$je_space_race_widget_reward_solar_colonization$",

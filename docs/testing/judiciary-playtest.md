@@ -65,7 +65,7 @@ Spec § 14. Built before phase 1's play-test, so read phase 1's items first: the
 20. **Habeas corpus lapses.** With the Suspension of Habeas Corpus attached, make peace: within a month the amendment
     is gone, and the ceiling's −20% with it.
 
-### Landmark cases, wave 2 (2026-12-24)
+### Landmark cases, wave 2 (2026-12-24; switched off for the next release, `te_jud_landmark_docket_on`)
 
 21. **A revolution's winner keeps the docket.** With a case before the court and a precedent in force, let a revolution win:
     the National Politics tab still shows both, the precedent's modifier is back within a month, and the case is ruled on

@@ -36,6 +36,10 @@ te_security_cooperation = {
 		international_relations
 	}
 
+	show_in_lens = {
+		te_ct_on = yes
+	}
+
 	visible = {
 		te_ct_on = yes
 	}

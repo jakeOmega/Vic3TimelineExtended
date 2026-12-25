@@ -20991,6 +20991,10 @@
   "en": "Winding down, years left: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!",
   "ko": "단계적 중단 중, 남은 연수: #v [Country.MakeScope.ScriptValue('gw_aerosol_wind_years_left')|0]#!"
  },
+ "gw_aerosol_treaties_on_tt": {
+  "en": "Treaties can govern Aerosol Injection",
+  "ko": "조약으로 에어로졸 주입을 규율할 수 있음"
+ },
  "gw_aerosol_wind_down": {
   "en": "Wind Down",
   "ko": "단계적 중단"
@@ -28652,8 +28656,8 @@
   "ko": "식민지의 자율성이 #v 30#! 감소하고, 매달 #v 0.4#!씩 더 감소합니다. 헌장이 유지되는 동안 특화가 우리에게 #v 80%#!로 작동합니다."
  },
  "sr_aut_garrison_marines_tt": {
-  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon, Mercury, Venus, Mars and Titan, ours at any of our colonies there count. If none land, the order lapses.",
-  "ko": "완전한 식민지에서 주둔군은 1년 안에 선단이 상륙시키는 해병 대대 #v 2#!개입니다. 달, 수성, 금성, 화성, 타이탄에서는 그곳의 우리 식민지에 있는 대대도 계산됩니다. 아무도 상륙하지 않으면 명령이 소멸합니다."
+  "en": "Under Full Colonies a garrison is #v 2#! marine battalions landed by a fleet within a year. On the Moon and Mars, ours at any of our colonies there count. If none land, the order lapses.",
+  "ko": "완전한 식민지에서 주둔군은 1년 안에 선단이 상륙시키는 해병 대대 #v 2#!개입니다. 달과 화성에서는 그곳의 우리 식민지에 있는 대대도 계산됩니다. 아무도 상륙하지 않으면 명령이 소멸합니다."
  },
  "sr_aut_garrison_tt": {
   "en": "The colony's autonomy falls by #v 25#!. For ten years our garrison costs #v 200#! Launch Capacity a week, and the colony's resentment adds #v 0.2#! autonomy a month.",
@@ -28880,8 +28884,8 @@
   "ko": "고요의 바다 착륙"
  },
  "sr_colonization_by_choice_tt": {
-  "en": "We have chosen to settle the sites that are still free ($te_decision_resume_solar_colonization$)",
-  "ko": "우리는 아직 비어 있는 부지의 정착을 선택했음($te_decision_resume_solar_colonization$)"
+  "en": "We have chosen to settle the Moon now that every other site is claimed ($te_decision_resume_solar_colonization$)",
+  "ko": "다른 모든 부지가 선점된 지금, 우리는 달 정착을 선택했음($te_decision_resume_solar_colonization$)"
  },
  "sr_colony_amalthea_physics": {
   "en": "Amalthea Physics Lab",
@@ -29976,8 +29980,8 @@
   "ko": "해병대 창을 열어, 선단의 해병이 이곳의 어느 우리 식민지에 몇 명 상륙할지 선택합니다."
  },
  "sr_fl_land_tt": {
-  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon, Mercury, Venus, Mars and Titan every colony of ours there.",
-  "ko": "선상의 해병이 지정한 수까지 이 식민지에 주둔군으로 상륙합니다. 대대마다 식민지를 점령하기 어렵게 만들며, 달, 수성, 금성, 화성, 타이탄에서는 그곳의 모든 우리 식민지에 해당합니다."
+  "en": "Up to the amount of the marines aboard land at this colony, as its garrison. Each battalion makes the colony harder to seize, and on the Moon and Mars every colony of ours there.",
+  "ko": "선상의 해병이 지정한 수까지 이 식민지에 주둔군으로 상륙합니다. 대대마다 식민지를 점령하기 어렵게 만들며, 달과 화성에서는 그곳의 모든 우리 식민지에 해당합니다."
  },
  "sr_fl_ld_fewer_tt": {
   "en": "The amount is above none",
@@ -30592,8 +30596,8 @@
   "ko": "문화 센터 대기열 추가: 인력이 배치된 레벨당 이 식민지에서 문화적 흡인력 #v +3%#!, 위신 #v +1%#!, [concept_sr_resort_draw] #v +1#!포인트."
  },
  "sr_mod_queue_def_tt": {
-  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon, Mercury, Venus, Mars and Titan, they also defend our other colonies on that world.",
-  "ko": "방어 시설 대기열 추가(완전한 식민지 전용). 방어 시설은 식민지에 근접하는 적 [concept_sr_space_fleet]에 사격하며 식민지를 소모시키기 어렵게 만듭니다. 달, 수성, 금성, 화성, 타이탄에서는 같은 천체의 다른 우리 식민지도 방어합니다."
+  "en": "Queue Defenses (Full Colonies only). Defenses fire on enemy [concept_sr_space_fleet]s closing in on the colony, and make the colony harder to wear down. On the Moon and on Mars, they also defend our other colonies on that world.",
+  "ko": "방어 시설 대기열 추가(완전한 식민지 전용). 방어 시설은 식민지에 근접하는 적 [concept_sr_space_fleet]에 사격하며 식민지를 소모시키기 어렵게 만듭니다. 달과 화성에서는 같은 천체의 다른 우리 식민지도 방어합니다."
  },
  "sr_mod_queue_foundry_tt": {
   "en": "Queue a Materials Foundry: #v +3%#! advanced materials output a staffed level.",
@@ -36032,8 +36036,8 @@
   "ko": "$je_space_race_solar_colonization$ 재개"
  },
  "te_decision_resume_solar_colonization_desc": {
-  "en": "The race for the solar system is over, but a few sites are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run until every one of them is claimed.",
-  "ko": "태양계를 향한 경쟁은 끝났지만 아직 빈 부지가 몇 곳 남아 있습니다. 이를 개척할지는 이제 선택의 문제이며, 우리 우주국은 그 선택을 하자고 제안합니다. 식민화 계획은 모든 부지가 청구될 때까지 진행됩니다."
+  "en": "Every site beyond the Moon has been claimed, and sites on the Moon are still free. Settling them is now a choice, and our space agency proposes that we make it: our colonization program would run for the Moon until it is full.",
+  "ko": "달 너머의 모든 부지는 이미 청구되었지만 달의 부지는 아직 비어 있습니다. 이를 개척할지는 이제 선택의 문제이며, 우리 우주국은 그 선택을 하자고 제안합니다. 식민화 계획은 달이 가득 찰 때까지 진행됩니다."
  },
  "te_decision_secularize_bloc_name": {
   "en": "Secularize the Bloc's Name",
@@ -36148,8 +36152,8 @@
   "ko": "채권자와의 협상이 열리며, 탕감할 부채의 양을 정하거나 협상을 결렬시킬 수 있습니다. 협상은 #b 1년 동안#! 다시 열 수 없습니다."
  },
  "te_decision_tt_resume_solar_colonization": {
-  "en": "Our $je_space_race_solar_colonization$ program runs to settle the sites that are still free. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every such site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
-  "ko": "우리 $je_space_race_solar_colonization$ 계획이 아직 비어 있는 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 해당 부지가 모두 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
+  "en": "Our $je_space_race_solar_colonization$ program runs to settle the Moon's free sites. Its funding and approach are billed, and #b $sr_commercial_space_dividend$#! pauses while it runs, as it does whenever one of our programs runs. It stops on its own once every lunar site is claimed. A program that had finished keeps #b $sr_solar_system_trade$#!.",
+  "ko": "우리 $je_space_race_solar_colonization$ 계획이 달의 빈 부지를 개척하기 위해 진행됩니다. 그 자금과 접근 방식의 비용이 청구되며, 우리의 계획 중 하나가 진행될 때와 마찬가지로 #b $sr_commercial_space_dividend$#!이 일시 중지됩니다. 달의 모든 부지가 청구되면 스스로 멈춥니다. 이미 완료했던 계획은 #b $sr_solar_system_trade$#!을 유지합니다."
  },
  "te_declare_non_alignment": {
   "en": "Declare Non-Alignment",

@@ -341,7 +341,9 @@ concept_ministry_system = {}
 # Government & Lawmaking
 concept_legislative_override_capacity = {}
 concept_judicial_independence = {}
-concept_te_legislature = {}
+concept_te_legislature = {
+	shown_in_encyclopedia = no
+}
 
 # Strategic Reserve
 concept_st_res_rate_setting = {}
@@ -662,15 +664,33 @@ concept_te_lum_appeal = {}
 concept_te_world_prize = {}
 
 # Political violence and counterterrorism (docs/systems/mod_systems/counterterrorism.md)
-concept_te_ct_threat = {}
-concept_te_ct_fear = {}
-concept_te_ct_resentment = {}
-concept_te_ct_cell = {}
-concept_te_ct_cause = {}
-concept_te_ct_doctrine = {}
-concept_te_ct_effort = {}
-concept_te_ct_readiness = {}
-concept_te_ct_foil = {}
+concept_te_ct_threat = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_fear = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_resentment = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_cell = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_cause = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_doctrine = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_effort = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_readiness = {
+	shown_in_encyclopedia = no
+}
+concept_te_ct_foil = {
+	shown_in_encyclopedia = no
+}
 
 # Strategic air war (docs/systems/mod_systems/air_war.md). Kept out of the
 # encyclopedia while its game rule is off by default (test_air_war.py).
@@ -680,7 +700,9 @@ concept_te_aw_campaign = {
 concept_te_aw_strength = {
 	shown_in_encyclopedia = no
 }
-concept_te_ct_network = {}
+concept_te_ct_network = {
+	shown_in_encyclopedia = no
+}
 
 # One-party leadership (docs/systems/mod_systems/one_party_leadership.md). Kept out
 # of the encyclopedia while its switch is off (test_hidden_while_off.py).

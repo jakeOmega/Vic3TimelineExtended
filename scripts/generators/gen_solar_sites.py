@@ -1753,6 +1753,19 @@ def render_expansion_begin() -> list[str]:
                 f"\t\tset_global_variable = {{ name = sr_world_terra_done_{w} value = {{ "
                 f"value = sr_world_terra_done_value_{w} multiply = sr_world_sites_{w} divide = {sites_before(w)} }} }}",
                 "\t}"]
+    out += ["}", "",
+            "# The switch found off again: the job is a site's once more, so the work done shrinks",
+            "# with it and the colonies keep their share. Rounded to a hundred-thousandth.",
+            "sr_expansion_sites_end = {",
+            "\tremove_global_variable = sr_expansion_sites_begun"]
+    for w in terra_worlds():
+        if not expansion_world(w):
+            continue
+        out += ["\tif = {",
+                f"\t\tlimit = {{ has_global_variable = sr_world_terra_done_{w} }}",
+                f"\t\tset_global_variable = {{ name = sr_world_terra_done_{w} value = {{ "
+                f"value = sr_world_terra_done_value_{w} multiply = {sites_before(w)} divide = {len(world_sites(w))} }} }}",
+                "\t}"]
     return out + ["}"]
 
 
@@ -3076,7 +3089,12 @@ def render_values() -> str:
     out += ["}",
             "# The sites in play: the solar expansion's only while it is on.",
             "sr_sites_world_count = {", f"\tvalue = {len(SITES) - len(EXPANSION_SITES)}",
-            f"\tif = {{ limit = {{ {EXPANSION_ON} = yes }} add = {len(EXPANSION_SITES)} }}", "}",
+            f"\tif = {{ limit = {{ {EXPANSION_ON} = yes }} add = {len(EXPANSION_SITES)} }}",
+            # A site settled while it was on is still a colony, and still counted.
+            "\telse = {",
+            *(f"\t\tif = {{ limit = {{ has_global_variable = sr_colony_{s.key} }} add = 1 }}"
+              for s in SITES if in_expansion(s)),
+            "\t}", "}",
             "",
             "# Each world's index (gen_solar_sites.SITES), for sr_site_by_key: a call that has only",
             "# the key reaches its world's shaped effect through the family's chain by index."]
@@ -6241,6 +6259,11 @@ def render_display() -> str:
         out.append(f"\tif = {{ limit = {{ OR = {{ has_variable = {a}_held has_variable = {b}_held }} }} add = 1 }}")
     out += ["}"]
     out += ["",
+            "# 1 where one of the solar expansion's sites is drawn on the maps and lists: while the",
+            "# expansion is on, and one settled before it was switched off."]
+    out += [f"sr_disp_drawn_{s.key} = {{ value = 0 if = {{ limit = {{ OR = {{ {EXPANSION_ON} = yes "
+            f"has_global_variable = sr_colony_{s.key} }} }} value = 1 }} }}" for s in SITES if in_expansion(s)]
+    out += ["",
             "# Colony fleets and population (slices 2-3 design §§ 3, 8, 10), per world:",
             "#   sr_disp_site_target_<key>         2 our target, 1 we may target it now, 0 neither",
             "#   sr_disp_site_inbound_<key>        fleets on their way there",
@@ -6751,8 +6774,8 @@ def _ebase_view():
 
 
 def _in_play(site: Site, test: str) -> str:
-    """The GUI test `test`, and for one of the solar expansion's sites that it is in play."""
-    return f"And( {_eq('sr_disp_expansion_on', 1)}, {test} )" if in_expansion(site) else test
+    """The GUI test `test`, and for one of the solar expansion's sites that it is drawn."""
+    return f"And( {_eq(f'sr_disp_drawn_{site.key}', 1)}, {test} )" if in_expansion(site) else test
 
 
 def _site_row(site: Site, *, picker: bool, surface: bool = False) -> list[str]:
@@ -7222,7 +7245,7 @@ def _map_pip(site: Site, i: int, n: int) -> list[str]:
     x, y = map_pip_position(i, n)
     ours = f"And( {_CONTESTED}, {_eq(disp, 1)} )"
     hover = f'tooltip = "je_space_race_widget_ss_site_tt_{k}"'
-    out_of_play = [f'visible = "[{_eq("sr_disp_expansion_on", 1)}]"'] if in_expansion(site) else []
+    out_of_play = [f'visible = "[{_eq(f"sr_disp_drawn_{k}", 1)}]"'] if in_expansion(site) else []
     blocks = [("pip_position", [f"position = {{ {x} {y} }}", *out_of_play]),
               ("pip_target_visible", [f'visible = "[{_eq(f"sr_disp_site_target_{k}", 2)}]"']),
               ("pip_unclaimed_visible", [f'visible = "[{_eq(disp, 0)}]"']),
@@ -7334,7 +7357,7 @@ def _surface_pin(site: Site) -> list[str]:
     left = surface_label_left(site)
     out = ["te_sr_surface_pin = {"]
     blocks = [("pin_place", [f"position = {{ {x - MAP_PIP // 2} {y - MAP_PIP // 2} }}",
-                             *([f'visible = "[{_eq("sr_disp_expansion_on", 1)}]"'] if in_expansion(site) else [])]),
+                             *([f'visible = "[{_eq(f"sr_disp_drawn_{k}", 1)}]"'] if in_expansion(site) else [])]),
               ("pin_picked_visible", [f"visible = \"[GetVariableSystem.HasValue('{SURFACE_SITE}', '{k}')]\""]),
               ("pin_label", [f"parentanchor = {'right' if left else 'left'}|vcenter",
                              f"position = {{ {-MAP_PIP - 2 if left else MAP_PIP + 2} 0 }}",
