@@ -323,6 +323,10 @@ and buttons, the paper map's sea and the table:
 Pick all three parts together or each one alone. A theme changes nothing but
 looks, and you can switch back at any time.
 
+The mod also adds loading screens from later times, from a 1950s car factory to
+a shipyard in orbit. They come up at random among the game's own, whatever the
+theme or the year.
+
 ### Game rules
 
 The mod adds thirty game rules to the game setup screen. Each one turns a
